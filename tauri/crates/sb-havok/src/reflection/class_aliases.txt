@@ -1,0 +1,161 @@
+[20180100]
+hkHandle<unsigned int, -1>	hkHandle<unsigned int, 2147483647>
+hkHandle<hkInt16, 32767>	hkHandle<short, 32767>
+hkHandle<hkUint32, 2147483647>	hkHandle<unsigned int, 2147483647>
+hkHandle<hkUint16, 65535>	hkHandle<unsigned short, 65535>
+hkHandle<hkUint32, -1>	hkHandle<unsigned int, 2147483647>
+hkcdDynamicTree::CodecRaw<unsigned long long>	hkcdDynamicTree::CodecRaw<hkUlong>
+hkTuple<hkUint32, hkUint32, void, void, void, void, void, void>	hkTuple<unsigned int, unsigned int, void, void, void, void, void, void>
+hkMapOperations<unsigned int>	hkMapOperations<unsigned long long>
+hkMapOperations<hkUint64>	hkMapOperations<unsigned long long>
+hkMapOperations<hkUint32>	hkMapOperations<unsigned long long>
+hkOffsetBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>	hkOffsetBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>
+hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>	hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>
+TestContainerThingEnd<hkReal, 2>	TestContainerThingEnd<float, 2>
+TestContainerThingEnd<hkInt32, 2>	TestContainerThingEnd<int, 2>
+TestContainerThingStart<hkInt32>	TestContainerThingStart<int>
+hk::ValueAttribute<hkUlong>	hk::ValueAttribute<unsigned long long>
+hk::ValueAttribute<hkUint16>	hk::ValueAttribute<unsigned short>
+hk::ValueAttribute<T*<hkReflect::Type>>	hk::ValueAttribute<hkReflect::QualifiedType<hkReflect::Type>>
+hk::ValueAttribute<T*<hkUint16>>	hk::ValueAttribute<T*<unsigned short>>
+hk::ValueAttribute<hkUint32>	hk::ValueAttribute<unsigned int>
+hkSet<hkUint64, hkContainerHeapAllocator, hkMapOperations<hkUint64>>	hkSet<unsigned long long, hkContainerHeapAllocator, hkMapOperations<unsigned long long>>
+hkSet<hkUint32, hkContainerHeapAllocator, hkMapOperations<hkUint32>>	hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int>>
+hkBitFieldBase<hkOffsetBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>>	hkBitFieldBase<hkOffsetBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>
+hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>>	hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>
+hkMapOperations<hkIntRealPair>	hkMapOperations<unsigned long long>
+hkTuple<hkUlong, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>, void, void, void, void, void, void>	hkTuple<unsigned long long, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>, void, void, void, void, void, void>
+hkHashMapDetail::MapTuple<hkUlong, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>	hkHashMapDetail::MapTuple<unsigned long long, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkUlong, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>>	hkHashBase<hkHashMapDetail::MapTuple<unsigned long long, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>>
+hkHashMap<hkUlong, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>	hkHashMap<unsigned long long, T*<hkHashMap<T*<hkReflect::Type>, T*<void>>>>
+hkTuple<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases, void, void, void, void, void, void>	hkTuple<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section, void, void, void, void, void, void>	hkTuple<int, hkaiDefaultDynamicUserEdgeSetInfo::Section, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>, void, void, void, void, void, void>	hkTuple<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section, void, void, void, void, void, void>	hkTuple<int, hkaiDynamicUserEdgeSetInfo::Section, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>, void, void, void, void, void, void>	hkTuple<int, hkRefPtr<hkaiStreamingSet>, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, int, void, void, void, void, void, void>	hkTuple<int, int, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkaiModifiedSections::Section, void, void, void, void, void, void>	hkTuple<int, hkaiModifiedSections::Section, void, void, void, void, void, void>
+hkTuple<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo, void, void, void, void, void, void>	hkTuple<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>, void, void, void, void, void, void>	hkTuple<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo, void, void, void, void, void, void>	hkTuple<int, hkaiNavMeshCutConfiguration::BigFaceInfo, void, void, void, void, void, void>
+hkTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo, void, void, void, void, void, void>	hkTuple<int, hkaiNavMeshCutConfiguration::FaceInfo, void, void, void, void, void, void>
+hkAtomic::Variable<hkUint8>	hkAtomic::Variable<unsigned char>
+hkaiReferencedArray<int>	hkaiReferencedArray<hkaiIndex<int>>
+hkaiReferencedArray<unsigned int>	hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<int>, hkaiIndex<int>>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>	hkHashMapDetail::MapTuple<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>	hkHashMapDetail::MapTuple<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>	hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>	hkHashMapDetail::MapTuple<int, hkaiDynamicUserEdgeSetInfo::Section>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>	hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiStreamingSet>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, int>	hkHashMapDetail::MapTuple<int, int>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>	hkHashMapDetail::MapTuple<int, hkaiModifiedSections::Section>
+hkHashMapDetail::MapTuple<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>	hkHashMapDetail::MapTuple<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>	hkHashMapDetail::MapTuple<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>	hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::BigFaceInfo>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>	hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::FaceInfo>
+hkaiCopyOnWriteDefaultTraits<hkaiStreamingSetInstance>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkHandle<unsigned char, 255>	hkHandle<hkUint8, 255>
+hkaiCopyOnWriteDefaultTraits<hkaiNavVolumeInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkaiNavMeshInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkcdDynamicAabbTree>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkaiDirectedGraphInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiDynamicUserEdgeSetInfo::Section>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiStreamingSet>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, int>>	hkHashBase<hkHashMapDetail::MapTuple<int, int>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiModifiedSections::Section>>
+hkHashBase<hkaiIndex<hkInt32>>	hkHashBase<int>
+hkHashBase<hkHashMapDetail::MapTuple<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>>	hkHashBase<hkHashMapDetail::MapTuple<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::BigFaceInfo>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::FaceInfo>>
+hkaiReferencedArray<hkaiIndex<hkInt32>>	hkaiReferencedArray<hkaiIndex<int>>
+hkaiReferencedArray<hkVector4>	hkaiReferencedArray<hkVector4f>
+hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<hkInt32>, hkaiIndex<hkInt32>>>	hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<int>, hkaiIndex<int>>>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>	hkHashMap<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>
+hkHashMap<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>	hkHashMap<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>
+hkHashMap<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>	hkHashMap<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>
+hkHashMap<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>	hkHashMap<int, hkaiDynamicUserEdgeSetInfo::Section>
+hkHashMap<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>	hkHashMap<int, hkRefPtr<hkaiStreamingSet>>
+hkHashMap<hkaiIndex<hkInt32>, int>	hkHashMap<int, int>
+hkHashMap<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>	hkHashMap<int, hkaiModifiedSections::Section>
+hkHashSet<hkaiIndex<hkInt32>>	hkHashSet<int>
+hkHashMap<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>	hkHashMap<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>
+hkHashMap<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>	hkHashMap<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>	hkHashMap<int, hkaiNavMeshCutConfiguration::BigFaceInfo>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>	hkHashMap<int, hkaiNavMeshCutConfiguration::FaceInfo>
+[20190100]
+hkHashMapDetail::MapTuple<hkUint32, hkRefPtr<hknpShape>>	hkHashMapDetail::MapTuple<unsigned int, hkRefPtr<hknpShape>>
+hkHashBase<hkHashMapDetail::MapTuple<hkUint32, hkRefPtr<hknpShape>>>	hkHashBase<hkHashMapDetail::MapTuple<unsigned int, hkRefPtr<hknpShape>>>
+hkHandle<hkUint16, 65535>	hkHandle<unsigned short, 65535>
+hkHandle<hkUint32, 2147483647>	hkHandle<unsigned int, 2147483647>
+hkHashMap<hkUint32, hkRefPtr<hknpShape>>	hkHashMap<unsigned int, hkRefPtr<hknpShape>>
+hkHandle<hkUint32, -1>	hkHandle<unsigned int, 2147483647>
+hkcdDynamicTree::CodecRaw<unsigned long long>	hkcdDynamicTree::CodecRaw<hkUlong>
+hkTuple<hkUint32, hkUint32, void, void, void, void, void, void>	hkTuple<unsigned int, unsigned int, void, void, void, void, void, void>
+hkMapOperations<unsigned int>	hkMapOperations<unsigned long long>
+hkMapOperations<hkUint64>	hkMapOperations<unsigned long long>
+hkMapOperations<hkUint32>	hkMapOperations<unsigned long long>
+hkOffsetBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>	hkOffsetBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>
+hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>	hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>
+TestContainerThingEnd<hkReal, 2>	TestContainerThingEnd<float, 2>
+TestContainerThingEnd<hkInt32, 2>	TestContainerThingEnd<int, 2>
+TestContainerThingStart<hkInt32>	TestContainerThingStart<int>
+hk::ValueAttribute<hkUlong>	hk::ValueAttribute<unsigned long long>
+hk::ValueAttribute<const char*>	hk::ValueAttribute<hkStringPtr>
+hk::ValueAttribute<hkUint32>	hk::ValueAttribute<unsigned int>
+hkSet<hkUint64, hkContainerHeapAllocator, hkMapOperations<hkUint64>>	hkSet<unsigned long long, hkContainerHeapAllocator, hkMapOperations<unsigned long long>>
+hkSet<hkUint32, hkContainerHeapAllocator, hkMapOperations<hkUint32>>	hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int>>
+hkBitFieldBase<hkOffsetBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>>	hkBitFieldBase<hkOffsetBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>
+hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>>	hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator>>>
+hkMapOperations<hkIntRealPair>	hkMapOperations<unsigned long long>
+hkAtomic::Variable<hkUint8>	hkAtomic::Variable<unsigned char>
+hkaiReferencedArray<int>	hkaiReferencedArray<hkaiIndex<int>>
+hkaiReferencedArray<unsigned int>	hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<int>, hkaiIndex<int>>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>	hkHashMapDetail::MapTuple<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>	hkHashMapDetail::MapTuple<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>	hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>	hkHashMapDetail::MapTuple<int, hkaiDynamicUserEdgeSetInfo::Section>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>	hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiStreamingSet>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, int>	hkHashMapDetail::MapTuple<int, int>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>	hkHashMapDetail::MapTuple<int, hkaiModifiedSections::Section>
+hkHashMapDetail::MapTuple<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>	hkHashMapDetail::MapTuple<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>	hkHashMapDetail::MapTuple<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>	hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::BigFaceInfo>
+hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>	hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::FaceInfo>
+hkaiCopyOnWriteDefaultTraits<hkaiStreamingSetInstance>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkHandle<unsigned int, -1>	hkHandle<unsigned int, 2147483647>
+hkaiCopyOnWriteDefaultTraits<hkaiNavVolumeInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkaiNavMeshInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkcdDynamicAabbTree>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkaiCopyOnWriteDefaultTraits<hkaiDirectedGraphInstanceData>	hkaiCopyOnWriteDefaultTraits<hkaiNavMeshClearanceCache>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiDynamicUserEdgeSetInfo::Section>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkRefPtr<hkaiStreamingSet>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, int>>	hkHashBase<hkHashMapDetail::MapTuple<int, int>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiModifiedSections::Section>>
+hkHashBase<hkaiIndex<hkInt32>>	hkHashBase<int>
+hkHashBase<hkHashMapDetail::MapTuple<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>>	hkHashBase<hkHashMapDetail::MapTuple<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::BigFaceInfo>>
+hkHashBase<hkHashMapDetail::MapTuple<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>>	hkHashBase<hkHashMapDetail::MapTuple<int, hkaiNavMeshCutConfiguration::FaceInfo>>
+hkaiReferencedArray<hkaiIndex<hkInt32>>	hkaiReferencedArray<hkaiIndex<int>>
+hkaiReferencedArray<hkVector4>	hkaiReferencedArray<hkVector4f>
+hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<hkInt32>, hkaiIndex<hkInt32>>>	hkaiReferencedArray<hkaiPackedKey_<hkaiIndex<int>, hkaiIndex<int>>>
+hkHandle<hkUint8, 255>	hkHandle<unsigned char, 255>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>	hkHashMap<int, hkaiNavMeshInstanceData::FaceDynUserEdgeBases>
+hkHashMap<hkaiIndex<hkInt32>, hkaiDefaultDynamicUserEdgeSetInfo::Section>	hkHashMap<int, hkaiDefaultDynamicUserEdgeSetInfo::Section>
+hkHashMap<hkaiIndex<hkInt32>, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>	hkHashMap<int, hkRefPtr<hkaiDynamicUserEdgeSetInfo::ExternalEdges>>
+hkHashMap<hkaiIndex<hkInt32>, hkaiDynamicUserEdgeSetInfo::Section>	hkHashMap<int, hkaiDynamicUserEdgeSetInfo::Section>
+hkHashMap<hkaiIndex<hkInt32>, hkRefPtr<hkaiStreamingSet>>	hkHashMap<int, hkRefPtr<hkaiStreamingSet>>
+hkHashMap<hkaiIndex<hkInt32>, int>	hkHashMap<int, int>
+hkHashMap<hkaiIndex<hkInt32>, hkaiModifiedSections::Section>	hkHashMap<int, hkaiModifiedSections::Section>
+hkHashSet<hkaiIndex<hkInt32>>	hkHashSet<int>
+hkHashMap<hkHandle<hkUint32, -1>, hkaiDynamicUserEdgeSetInfo>	hkHashMap<hkHandle<unsigned int, -1>, hkaiDynamicUserEdgeSetInfo>
+hkHashMap<hkaiIndex<hkInt32>, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>	hkHashMap<int, hkArray<hkaiNavMeshCutConfiguration::DynamicUserEdge, hkContainerHeapAllocator>>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::BigFaceInfo>	hkHashMap<int, hkaiNavMeshCutConfiguration::BigFaceInfo>
+hkHashMap<hkaiIndex<hkInt32>, hkaiNavMeshCutConfiguration::FaceInfo>	hkHashMap<int, hkaiNavMeshCutConfiguration::FaceInfo>

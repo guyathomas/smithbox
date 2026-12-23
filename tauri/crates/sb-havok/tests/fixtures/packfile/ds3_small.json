@@ -1,0 +1,104 @@
+{
+  "Game": "DS3",
+  "FileOrder": [
+    "hkRootLevelContainer",
+    "hkaSkeleton"
+  ],
+  "Objects": [
+    {
+      "Type": "hkRootLevelContainer",
+      "Fields": {
+        "namedVariants": [
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Skeleton",
+              "className": "hkaSkeleton",
+              "variant": {
+                "Object": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "Only",
+        "parentIndices": [
+          -1,
+          0
+        ],
+        "bones": [
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "é0",
+              "lockTranslation": true
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "é1",
+              "lockTranslation": false
+            }
+          }
+        ],
+        "referencePose": [
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                0,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                1,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.25,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    }
+  ]
+}

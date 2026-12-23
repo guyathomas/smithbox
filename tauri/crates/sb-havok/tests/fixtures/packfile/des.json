@@ -1,0 +1,347 @@
+{
+  "Game": "DES",
+  "FileOrder": [
+    "hkRootLevelContainer",
+    "hkaAnimationContainer",
+    "hkaSkeleton",
+    "hkaAnimationBinding",
+    "hkpLinkedCollidable",
+    "hkpLinkedCollidable",
+    "hkaSkeleton",
+    "hkaBone",
+    "hkaBone",
+    "hkaBone"
+  ],
+  "Objects": [
+    {
+      "Type": "hkRootLevelContainer",
+      "Fields": {
+        "namedVariants": [
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Merged Animation Container",
+              "className": "hkaAnimationContainer",
+              "variant": {
+                "Type": "hkVariant",
+                "Fields": {
+                  "object": {
+                    "Object": 1
+                  },
+                  "class": null
+                }
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Loop",
+              "className": "hkpLinkedCollidable",
+              "variant": {
+                "Type": "hkVariant",
+                "Fields": {
+                  "object": {
+                    "Object": 2
+                  },
+                  "class": null
+                }
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Shared",
+              "className": "hkaSkeleton",
+              "variant": {
+                "Type": "hkVariant",
+                "Fields": {
+                  "object": {
+                    "Object": 3
+                  },
+                  "class": null
+                }
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": null,
+              "className": "",
+              "variant": {
+                "Type": "hkVariant",
+                "Fields": {
+                  "object": null,
+                  "class": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "hkaAnimationContainer",
+      "Fields": {
+        "skeletons": [
+          {
+            "Object": 3
+          },
+          {
+            "Object": 4
+          },
+          null,
+          {
+            "Object": 3
+          }
+        ],
+        "animations": [],
+        "bindings": [
+          {
+            "Object": 5
+          }
+        ],
+        "attachments": [],
+        "skins": []
+      }
+    },
+    {
+      "Type": "hkpLinkedCollidable",
+      "Fields": {
+        "shape": null,
+        "shapeKey": 0,
+        "parent": {
+          "Object": 6
+        },
+        "forceCollideOntoPpu": 0,
+        "broadPhaseHandle": {
+          "Type": "hkpTypedBroadPhaseHandle",
+          "Fields": {
+            "type": 0,
+            "objectQualityType": 0,
+            "collisionFilterInfo": 0
+          }
+        },
+        "boundingVolumeData": {
+          "Type": "hkpCollidableBoundingVolumeData",
+          "Fields": {
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "expansionMin": [
+              0,
+              0,
+              0
+            ],
+            "expansionShift": 0,
+            "max": [
+              0,
+              0,
+              0
+            ],
+            "expansionMax": [
+              0,
+              0,
+              0
+            ],
+            "padding": 0,
+            "numChildShapeAabbs": 0,
+            "childShapeAabbs": null
+          }
+        },
+        "allowedPenetrationDepth": 0
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "Master",
+        "parentIndices": [
+          -1,
+          0,
+          1
+        ],
+        "bones": [
+          {
+            "Object": 7
+          },
+          {
+            "Object": 8
+          },
+          {
+            "Object": 9
+          }
+        ],
+        "referencePose": [
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                0,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                1,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.25,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                2,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.5,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "floatSlots": []
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "",
+        "parentIndices": [],
+        "bones": [],
+        "referencePose": [],
+        "floatSlots": []
+      }
+    },
+    {
+      "Type": "hkaAnimationBinding",
+      "Fields": {
+        "animation": null,
+        "transformTrackToBoneIndices": [
+          0,
+          -1,
+          300
+        ],
+        "floatTrackToFloatSlotIndices": [],
+        "blendHint": 1
+      }
+    },
+    {
+      "Type": "hkpLinkedCollidable",
+      "Fields": {
+        "shape": null,
+        "shapeKey": 0,
+        "parent": {
+          "Object": 2
+        },
+        "forceCollideOntoPpu": 0,
+        "broadPhaseHandle": {
+          "Type": "hkpTypedBroadPhaseHandle",
+          "Fields": {
+            "type": 0,
+            "objectQualityType": 0,
+            "collisionFilterInfo": 0
+          }
+        },
+        "boundingVolumeData": {
+          "Type": "hkpCollidableBoundingVolumeData",
+          "Fields": {
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "expansionMin": [
+              0,
+              0,
+              0
+            ],
+            "expansionShift": 0,
+            "max": [
+              0,
+              0,
+              0
+            ],
+            "expansionMax": [
+              0,
+              0,
+              0
+            ],
+            "padding": 0,
+            "numChildShapeAabbs": 0,
+            "childShapeAabbs": null
+          }
+        },
+        "allowedPenetrationDepth": 0
+      }
+    },
+    {
+      "Type": "hkaBone",
+      "Fields": {
+        "name": "骨0",
+        "lockTranslation": true
+      }
+    },
+    {
+      "Type": "hkaBone",
+      "Fields": {
+        "name": "骨1",
+        "lockTranslation": false
+      }
+    },
+    {
+      "Type": "hkaBone",
+      "Fields": {
+        "name": "骨2",
+        "lockTranslation": true
+      }
+    }
+  ]
+}

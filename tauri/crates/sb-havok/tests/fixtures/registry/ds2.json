@@ -1,0 +1,120 @@
+{
+  "SdkVersion": "hk_2012.1.0-r1",
+  "Overlays": [],
+  "Count": 473,
+  "Types": [
+    "552A0B11",
+    "4FA4FCEF",
+    "EB0B769A",
+    "EF6EB838",
+    "BE727823",
+    "0474D4A3",
+    "FEDBBD1F",
+    "368306B4",
+    "60A0CCD5",
+    "453B66F2",
+    "0EEBE768",
+    "4DFD8DF5",
+    "352E804C",
+    "55171A4A",
+    "827E89E8"
+  ],
+  "Layouts": [
+    {
+      "Rules": "MSVC",
+      "Infer": false,
+      "Types": [
+        "150A8BB2",
+        "D47B51D5",
+        "F06C73C2",
+        "590C7BC0",
+        "AAD235AF",
+        "3B8D0092",
+        "7519B956",
+        "E6C747A7",
+        "A829EB75",
+        "CA99AF8F",
+        "BE6FD841",
+        "D2B4C318",
+        "ABF5580D",
+        "C2E347F1",
+        "F4E12E31"
+      ],
+      "Notes": [
+        "6B03444C"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": false,
+      "Types": [
+        "920E415C",
+        "D47B51D5",
+        "F06C73C2",
+        "590C7BC0",
+        "AAD235AF",
+        "3B8D0092",
+        "7519B956",
+        "E6C747A7",
+        "A829EB75",
+        "CA99AF8F",
+        "D6EFCB1C",
+        "D2B4C318",
+        "ABF5580D",
+        "C2E347F1",
+        "F4E12E31"
+      ],
+      "Notes": [
+        "6B03444C"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": true,
+      "Types": [
+        "920E415C",
+        "D47B51D5",
+        "F06C73C2",
+        "590C7BC0",
+        "AAD235AF",
+        "3B8D0092",
+        "7519B956",
+        "E6C747A7",
+        "A829EB75",
+        "CA99AF8F",
+        "D6EFCB1C",
+        "D2B4C318",
+        "ABF5580D",
+        "C2E347F1",
+        "F4E12E31"
+      ],
+      "Notes": [
+        "6B03444C"
+      ]
+    },
+    {
+      "Rules": "Itanium (BB)",
+      "Infer": true,
+      "Types": [
+        "920E415C",
+        "D47B51D5",
+        "F06C73C2",
+        "590C7BC0",
+        "AAD235AF",
+        "3B8D0092",
+        "7519B956",
+        "E6C747A7",
+        "A829EB75",
+        "CA99AF8F",
+        "D6EFCB1C",
+        "D2B4C318",
+        "ABF5580D",
+        "C2E347F1",
+        "F4E12E31"
+      ],
+      "Notes": [
+        "6B03444C"
+      ]
+    }
+  ]
+}

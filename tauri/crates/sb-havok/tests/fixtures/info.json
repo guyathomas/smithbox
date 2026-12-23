@@ -1,0 +1,1350 @@
+[
+  {
+    "File": "packfile/des.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk5x",
+      "SdkVersion": "Havok-5.5.0-r1",
+      "HeaderVersion": 5,
+      "PointerSize": 4,
+      "BigEndian": true,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "hkpLinkedCollidable",
+        "hkaBone"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v5 Havok-5.5.0-r1 32-bit BE"
+    }
+  },
+  {
+    "File": "packfile/des_51.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk5x",
+      "SdkVersion": "Havok-5.1.0-r1",
+      "HeaderVersion": 5,
+      "PointerSize": 4,
+      "BigEndian": true,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "hkpLinkedCollidable",
+        "hkaBone"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v5 Havok-5.1.0-r1 32-bit BE"
+    }
+  },
+  {
+    "File": "packfile/ds1.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2010",
+      "SdkVersion": "hk_2010.2.0-r1",
+      "HeaderVersion": 8,
+      "PointerSize": 4,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "hkaBoneAttachment"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v8 hk_2010.2.0-r1 32-bit LE"
+    }
+  },
+  {
+    "File": "packfile/ds2.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2012",
+      "SdkVersion": "hk_2012.1.0-r1",
+      "HeaderVersion": 9,
+      "PointerSize": 4,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "hkaBoneAttachment"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v9 hk_2012.1.0-r1 32-bit LE"
+    }
+  },
+  {
+    "File": "packfile/ds3.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2014",
+      "SdkVersion": "hk_2014.1.0-r1",
+      "HeaderVersion": 11,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "CustomManualSelectorGenerator"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v11 hk_2014.1.0-r1 64-bit LE"
+    }
+  },
+  {
+    "File": "packfile/bb.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2014",
+      "SdkVersion": "hk_2014.1.0-r1",
+      "HeaderVersion": 11,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "CustomManualSelectorGenerator"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v11 hk_2014.1.0-r1 64-bit LE"
+    }
+  },
+  {
+    "File": "packfile/ds3_small.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2014",
+      "SdkVersion": "hk_2014.1.0-r1",
+      "HeaderVersion": 11,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaSkeleton"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v11 hk_2014.1.0-r1 64-bit LE"
+    }
+  },
+  {
+    "File": "packfile/ds3_big_endian.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2014",
+      "SdkVersion": "hk_2014.1.0-r1",
+      "HeaderVersion": 11,
+      "PointerSize": 8,
+      "BigEndian": true,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "CustomManualSelectorGenerator"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v11 hk_2014.1.0-r1 64-bit BE"
+    }
+  },
+  {
+    "File": "packfile/des_types.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk5x",
+      "SdkVersion": "Havok-5.5.0-r1",
+      "HeaderVersion": 5,
+      "PointerSize": 4,
+      "BigEndian": true,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkUnusedClass",
+        "hkaSkeleton",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaAnimationBinding",
+        "hkpLinkedCollidable",
+        "hkaBone",
+        "hkaRagdollInstance",
+        "hkpConstraintInstance"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v5 Havok-5.5.0-r1 32-bit BE"
+    }
+  },
+  {
+    "File": "packfile/ds3_unserialized.hkx",
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2014",
+      "SdkVersion": "hk_2014.1.0-r1",
+      "HeaderVersion": 11,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [
+        "hkClass",
+        "hkClassMember",
+        "hkClassEnum",
+        "hkClassEnumItem",
+        "hkRootLevelContainer",
+        "hkaAnimationContainer",
+        "hkaSkeleton",
+        "hkaAnimationBinding",
+        "CustomManualSelectorGenerator"
+      ],
+      "Magic": 1474355287,
+      "Text": "Packfile v11 hk_2014.1.0-r1 64-bit LE"
+    }
+  },
+  {
+    "File": "tagfile/ds1r.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2015",
+      "SdkVersion": "20150100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3425107968,
+      "Text": "Tagfile 20150100"
+    }
+  },
+  {
+    "File": "tagfile/ds1r_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2015",
+      "SdkVersion": "20150100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 4161339392,
+      "Text": "Tagfile 20150100"
+    }
+  },
+  {
+    "File": "tagfile/ds1r_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2015",
+      "SdkVersion": "20150100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3425107968,
+      "Text": "Tagfile 20150100"
+    }
+  },
+  {
+    "File": "tagfile/ds1r_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 3827302400,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/ds1r_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2015",
+      "SdkVersion": "20150100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3624271872,
+      "Text": "Tagfile 20150100 +compendium"
+    }
+  },
+  {
+    "File": "tagfile/sdt.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2016",
+      "SdkVersion": "20160200",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2016608256,
+      "Text": "Tagfile 20160200"
+    }
+  },
+  {
+    "File": "tagfile/sdt_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2016",
+      "SdkVersion": "20160200",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1477312512,
+      "Text": "Tagfile 20160200"
+    }
+  },
+  {
+    "File": "tagfile/sdt_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2016",
+      "SdkVersion": "20160200",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2016608256,
+      "Text": "Tagfile 20160200"
+    }
+  },
+  {
+    "File": "tagfile/sdt_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 69926912,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/sdt_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2016",
+      "SdkVersion": "20160200",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1678245888,
+      "Text": "Tagfile 20160200 +compendium"
+    }
+  },
+  {
+    "File": "tagfile/er.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1748631552,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/er_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2685272064,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/er_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1748631552,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/er_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 3761373184,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/er_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2013724672,
+      "Text": "Tagfile 20180100 +compendium"
+    }
+  },
+  {
+    "File": "tagfile/nr.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1748631552,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/nr_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2685272064,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/nr_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1748631552,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/nr_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 3761373184,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/nr_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2013724672,
+      "Text": "Tagfile 20180100 +compendium"
+    }
+  },
+  {
+    "File": "tagfile/db_nt.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1882849280,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/db_nt_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2685272064,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/db_nt_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1882849280,
+      "Text": "Tagfile 20180100"
+    }
+  },
+  {
+    "File": "tagfile/db_nt_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 3895590912,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/db_nt_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2018",
+      "SdkVersion": "20180100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2013724672,
+      "Text": "Tagfile 20180100 +compendium"
+    }
+  },
+  {
+    "File": "tagfile/ac6.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3895525376,
+      "Text": "Tagfile 20190100"
+    }
+  },
+  {
+    "File": "tagfile/ac6_small.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1678311424,
+      "Text": "Tagfile 20190100"
+    }
+  },
+  {
+    "File": "tagfile/ac6_no_bodies.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3895525376,
+      "Text": "Tagfile 20190100"
+    }
+  },
+  {
+    "File": "tagfile/ac6_compendium.hkx",
+    "Info": {
+      "Container": "Compendium",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [
+        1234605616436508552,
+        5
+      ],
+      "ClassNames": [],
+      "Magic": 1613365248,
+      "Text": "Compendium "
+    }
+  },
+  {
+    "File": "tagfile/ac6_uses_compendium.hkx",
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": true,
+      "CompendiumRef": 1234605616436508552,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 2013724672,
+      "Text": "Tagfile 20190100 +compendium"
+    }
+  },
+  {
+    "Bytes": [],
+    "Info": {
+      "Container": "Unknown",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 0,
+      "Text": "Unknown 00000000"
+    }
+  },
+  {
+    "Bytes": [
+      1,
+      2,
+      3
+    ],
+    "Info": {
+      "Container": "Unknown",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 0,
+      "Text": "Unknown 00000000"
+    }
+  },
+  {
+    "Bytes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "Info": {
+      "Container": "Unknown",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 67305985,
+      "Text": "Unknown 04030201"
+    }
+  },
+  {
+    "Bytes": [
+      32,
+      32,
+      60,
+      63,
+      120,
+      109,
+      108,
+      32,
+      118,
+      101,
+      114,
+      115,
+      105,
+      111,
+      110
+    ],
+    "Info": {
+      "Container": "Xml",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1060904992,
+      "Text": "Xml 3F3C2020"
+    }
+  },
+  {
+    "Bytes": [
+      239,
+      187,
+      191,
+      60,
+      104,
+      107,
+      116,
+      97,
+      103,
+      102,
+      105,
+      108,
+      101,
+      62
+    ],
+    "Info": {
+      "Container": "Xml",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1019198447,
+      "Text": "Xml 3CBFBBEF"
+    }
+  },
+  {
+    "Bytes": [
+      30,
+      13,
+      176,
+      202,
+      206,
+      250,
+      17,
+      208
+    ],
+    "Info": {
+      "Container": "LegacyTagfile",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 3400535326,
+      "Text": "LegacyTagfile CAB00D1E"
+    }
+  },
+  {
+    "Bytes": [
+      202,
+      176,
+      13,
+      30,
+      208,
+      17,
+      250,
+      206
+    ],
+    "Info": {
+      "Container": "LegacyTagfile",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 504213706,
+      "Text": "LegacyTagfile 1E0DB0CA"
+    }
+  },
+  {
+    "Bytes": [
+      0,
+      0,
+      0,
+      32,
+      84,
+      65,
+      71,
+      48,
+      64,
+      0,
+      0,
+      16,
+      83,
+      68,
+      75,
+      86,
+      50,
+      48,
+      49,
+      57,
+      48,
+      49,
+      48,
+      48,
+      64,
+      0,
+      0,
+      8,
+      68,
+      65,
+      84,
+      65
+    ],
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 536870912,
+      "Text": "Tagfile 20190100"
+    }
+  },
+  {
+    "Bytes": [
+      0,
+      0,
+      0,
+      32,
+      84,
+      65,
+      71,
+      48,
+      64,
+      0,
+      0,
+      16,
+      83,
+      68,
+      75,
+      86,
+      50,
+      48,
+      49,
+      57
+    ],
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "2019",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 536870912,
+      "Text": "Tagfile 2019"
+    }
+  },
+  {
+    "Bytes": [
+      0,
+      0,
+      0,
+      32,
+      84,
+      65,
+      71,
+      48,
+      64,
+      0,
+      0,
+      16,
+      83,
+      68,
+      75,
+      86,
+      50,
+      48,
+      49,
+      57,
+      48,
+      49,
+      48,
+      48,
+      64,
+      0,
+      0,
+      4,
+      68,
+      65,
+      84,
+      65
+    ],
+    "Info": {
+      "Container": "Tagfile",
+      "Sdk": "Hk2019",
+      "SdkVersion": "20190100",
+      "HeaderVersion": -1,
+      "PointerSize": 8,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 536870912,
+      "Text": "Tagfile 20190100"
+    }
+  },
+  {
+    "Bytes": [
+      87,
+      224,
+      224,
+      87,
+      16,
+      192,
+      192,
+      16,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      104,
+      107,
+      95,
+      50,
+      48,
+      49,
+      49,
+      46,
+      51,
+      46,
+      48,
+      45,
+      114,
+      49,
+      0,
+      255,
+      0,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      255
+    ],
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk2012",
+      "SdkVersion": "hk_2011.3.0-r1",
+      "HeaderVersion": 9,
+      "PointerSize": 4,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1474355287,
+      "Text": "Packfile v9 hk_2011.3.0-r1 32-bit LE"
+    }
+  },
+  {
+    "Bytes": [
+      87,
+      224,
+      224,
+      87,
+      16,
+      192,
+      192,
+      16,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      104,
+      107,
+      95,
+      50,
+      48,
+      49,
+      49,
+      46
+    ],
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Unknown",
+      "SdkVersion": "",
+      "HeaderVersion": -1,
+      "PointerSize": 0,
+      "BigEndian": false,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1474355287,
+      "Text": "Packfile v-1  0-bit LE"
+    }
+  },
+  {
+    "Bytes": [
+      87,
+      224,
+      224,
+      87,
+      16,
+      192,
+      192,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      4,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      72,
+      97,
+      118,
+      111,
+      107,
+      45,
+      52,
+      46,
+      53,
+      46,
+      48,
+      45,
+      114,
+      49,
+      0,
+      255,
+      0,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      255
+    ],
+    "Info": {
+      "Container": "Packfile",
+      "Sdk": "Hk4x",
+      "SdkVersion": "Havok-4.5.0-r1",
+      "HeaderVersion": 5,
+      "PointerSize": 4,
+      "BigEndian": true,
+      "UsesCompendium": false,
+      "CompendiumRef": 0,
+      "CompendiumIds": [],
+      "ClassNames": [],
+      "Magic": 1474355287,
+      "Text": "Packfile v5 Havok-4.5.0-r1 32-bit BE"
+    }
+  }
+]

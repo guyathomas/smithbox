@@ -1,0 +1,11 @@
+{
+  "Unusable": [
+    "hkBaseObject",
+    "hkContainerHeapAllocator",
+    "hkpCollidableCollidableFilter",
+    "hkpRayCollidableFilter",
+    "hkpRayShapeCollectionFilter",
+    "hkpShapeCollectionFilter",
+    "hkpShapeContainer"
+  ]
+}
