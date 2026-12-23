@@ -2,7 +2,7 @@
 
 use indexmap::IndexMap;
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, Bnd4};
+use sb_containers::{BinderFile, Bnd4, DcxType};
 use sb_fx::esd::binder::{self, WantedEsd};
 use sb_fx::esd::{self, CommandList, CommandPlace, DlseSource};
 use sb_fx::esddlse::{Event, EventId, ExternalEvent, Map, MapState, StateId, Target, Transition, TransitionId};
@@ -128,7 +128,7 @@ fn esd_dlse_is_converted() {
         as_new: Option<String>,
     }
     let cases: Vec<Case> = json("esd/convert.json");
-    assert_eq!(cases.len(), 22);
+    assert_eq!(cases.len(), 23);
     for Case { file, estimate, refused, esd, written, as_new } in cases {
         let original = dlse(&file);
         assert_eq!(esd::estimate_header_a(&original), estimate, "{file}");
@@ -338,17 +338,19 @@ fn esd_binder_with_the_same_name_twice_is_refused() {
     assert_eq!(error.to_string(), "the binder has two entries named T1.esd");
 }
 
-/// The fixtures have a / there.
+/// The fixtures have a / there. They don't show the compression either, which a new ESD has from the others.
 #[test]
 fn esd_entry_names_end_the_folder_at_a_backslash() {
-    let entry = |name: &str, id| BinderFile { name: Some(name.to_owned()), id, ..BinderFile::default() };
-    let mut bnd = Bnd4 { files: vec![entry("N:\\talk\\m10_00_00_00\\t1.esd", 7)], ..Bnd4::default() };
+    let name = "N:\\talk\\m10_00_00_00\\t1.esd".to_owned();
+    let old = BinderFile { name: Some(name), id: 7, compression_type: DcxType::DcxEdge, ..BinderFile::default() };
+    let mut bnd = Bnd4 { files: vec![old], ..Bnd4::default() };
     assert_eq!(binder::entry_name(&bnd.files[0]), "t1.esd");
     let wanted = |name: &str| WantedEsd { entry_name: name.to_owned(), bytes: Some(vec![1]) };
     let retarget = Some(("m10_00_00_00", "m11_00_00_00"));
     binder::apply(&mut bnd.files, vec![wanted("t1.esd"), wanted("t0.esd")], retarget).unwrap();
     let names: Vec<_> = bnd.files.iter().map(|file| (file.id, file.name.as_deref().unwrap())).collect();
     assert_eq!(names, [(7, "N:\\talk\\m11_00_00_00\\t0.esd"), (8, "N:\\talk\\m11_00_00_00\\t1.esd")]);
+    assert!(bnd.files.iter().all(|file| file.compression_type == DcxType::DcxEdge));
 }
 
 #[test]
@@ -356,7 +358,7 @@ fn esd_names() {
     let mut cases: Vec<Value> = json("esd/names.json");
     let taken: Vec<String> = serde_json::from_value(cases.remove(0)["taken"].take()).unwrap();
     let taken = || taken.iter().map(String::as_str);
-    assert_eq!(cases.len(), 37);
+    assert_eq!(cases.len(), 41);
     for case in cases {
         let name = case["name"].as_str().unwrap();
         let refusal = |key: &str, refusal: Option<&str>| assert_eq!(refusal, case[key].as_str(), "{key} {name:?}");

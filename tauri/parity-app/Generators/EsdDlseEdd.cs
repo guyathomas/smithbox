@@ -33,7 +33,7 @@ public sealed class EsdDlseEdd : IFixtureGenerator
     private void Convert()
     {
         Random = new Random(20);
-        foreach (var (name, make) in new (string, Func<ESDDLSE>)[] { ("machines", () => NewFile(3)), ("nested", Nested), ("shared", SharedByMachines) })
+        foreach (var (name, make) in new (string, Func<ESDDLSE>)[] { ("machines", () => NewFile(3)), ("nested", Nested), ("shared", SharedByMachines), ("mixed", Mixed) })
             Fixtures.Bytes($"esd/{name}.bin", make().Write());
 
         var folders = new[] { "ffxdlse_esd", "esd" };
@@ -70,33 +70,50 @@ public sealed class EsdDlseEdd : IFixtureGenerator
         foreach (var file in new[] { "ffxdlse_esd/random2.bin", "ffxdlse_esd/random_host_events0.bin", "esd/machines.bin", "esd/nested.bin", "esd/shared.bin" })
         {
             for (int i = 0; i < 12; i++)
-            {
-                var dlse = ESDDLSE.Read(File.ReadAllBytes(Path.Join(Fixtures.Directory, file)));
-                var esd = EsdDlseConvert.ToEsd(dlse, out var source);
-                for (int edits = 1 + i; edits > 0; edits--)
-                    Edit(esd, i % 4 == 3);
-                var problems = EsdDlseConvert.Problems(esd);
-                string written = null, refused = null;
-                try
+                Edited(file, esd =>
                 {
-                    written = Hex(EsdDlseConvert.FromEsd(esd, source).Write());
-                }
-                catch (InvalidOperationException e)
-                {
-                    refused = e.Message;
-                }
-                cases.Add(new
-                {
-                    file,
-                    esd = new Dump(source, esd).Value,
-                    problems = problems.Select(p => new { kind = p.Kind.ToString(), machine = p.Machine, state = p.State, detail = p.Detail, text = p.ToString() }),
-                    can_hold_subconditions = Conditions(esd).Select(EsdDlseConvert.CanHoldSubconditions),
-                    written,
-                    refused
+                    for (int edits = 1 + i; edits > 0; edits--)
+                        Edit(esd, i % 4 == 3);
                 });
-            }
         }
+        // The other places of the command stay as they are
+        Edited("esd/shared.bin", esd => esd.StateGroups[1][0].EntryCommands[0].CommandID++);
+        Edited("esd/nested.bin", esd => esd.StateGroups[1][int.MinValue - 1L] = new());
+        Edited("esd/shared.bin", esd =>
+        {
+            var state = esd.StateGroups[1][0];
+            state.Conditions[0].TargetState = 7;
+            state.Conditions[1].Subconditions.AddRange([new(8, [1]), new(9, [1])]);
+            esd.StateGroups[1][2] = new() { Conditions = [state.Conditions[0]] };
+            esd.StateGroups[2][0].Conditions.Add(state.Conditions[0]);
+        });
         Lines("esd/edited.json", cases);
+
+        void Edited(string file, Action<ESD> edit)
+        {
+            var dlse = ESDDLSE.Read(File.ReadAllBytes(Path.Join(Fixtures.Directory, file)));
+            var esd = EsdDlseConvert.ToEsd(dlse, out var source);
+            edit(esd);
+            var problems = EsdDlseConvert.Problems(esd);
+            string written = null, refused = null;
+            try
+            {
+                written = Hex(EsdDlseConvert.FromEsd(esd, source).Write());
+            }
+            catch (InvalidOperationException e)
+            {
+                refused = e.Message;
+            }
+            cases.Add(new
+            {
+                file,
+                esd = new Dump(source, esd).Value,
+                problems = problems.Select(p => new { kind = p.Kind.ToString(), machine = p.Machine, state = p.State, detail = p.Detail, text = p.ToString() }),
+                can_hold_subconditions = Conditions(esd).Select(EsdDlseConvert.CanHoldSubconditions),
+                written,
+                refused
+            });
+        }
     }
 
     /// <summary>As the original files are: conditions with subconditions of their own, and commands that are shared</summary>
@@ -142,7 +159,17 @@ public sealed class EsdDlseEdd : IFixtureGenerator
         var circle = Around(inner, last);
         circle.PassEvents.Insert(1, new ESDDLSE.HostEvent { Target = circle });
         var start = new ESDDLSE.MapState { Id = 0, Transitions = [circle, inner, circle] };
-        return new() { Maps = [new() { Id = 1, Initial = start, States = [start, end], Transitions = [last, circle, new() { Evaluator = [7] }] }] };
+        // The header value starts from 0 again when it grows
+        return new() { HeaderA = uint.MaxValue - 3, Maps = [new() { Id = 1, Initial = start, States = [start, end], Transitions = [last, circle, new() { Evaluator = [7] }] }] };
+    }
+
+    /// <summary>A list of subconditions that a command is in</summary>
+    private static ESDDLSE Mixed()
+    {
+        var state = new ESDDLSE.MapState { Id = 0 };
+        var last = new ESDDLSE.Transition { Evaluator = [1], Target = state };
+        state.Transitions = [new() { Evaluator = [2], Target = last, PassEvents = [new ESDDLSE.ExternalEvent(), new ESDDLSE.HostEvent()] }];
+        return new() { Maps = [new() { Id = 1, Initial = state, States = [state] }] };
     }
 
     /// <summary>Two machines with the same transitions, which they list in another order</summary>
@@ -240,9 +267,8 @@ public sealed class EsdDlseEdd : IFixtureGenerator
             case 14: if (conditions.Count > 0 && Any(conditions) is { Subconditions.Count: > 0 } parent) parent.Subconditions.RemoveAt(0); break;
             case 15: if (conditions.Count > 0 && Any(conditions) is { Subconditions.Count: > 0 } other) other.Subconditions.Insert(0, NewCondition(group, 1)); break;
             case 16:
-                // The machine goes to the end of the file
-                esd.StateGroups.Remove(id);
-                esd.StateGroups[id] = group;
+                // The machine goes to the end of the file. Taken out and added again, it would be back at its place
+                esd.StateGroups = esd.StateGroups.OrderBy(g => g.Key == id).ToDictionary();
                 break;
             case 17: state.WhileCommands.Add(Command()); break;
             case 18: Any(lists).Add(new ESD.CommandCall(Any(new[] { 5, 6, 7 }), 3)); break;
@@ -391,8 +417,21 @@ public sealed class EsdDlseEdd : IFixtureGenerator
                     wanted.Add((name, Chance(0.03) ? null : Encoding.ASCII.GetBytes("added")));
             if (Chance(0.05) && wanted.Count > 0)
                 wanted.Add((wanted[0].Name.ToUpperInvariant(), null));
-            (string, string)? retarget = Chance(0.3) ? (Any(new[] { "m10_00_00_00", "M10_00_00_00", "talk", "nothing" }), "m60_45_36_00") : null;
+            Applied(files, wanted, Chance(0.3) ? (Any(new[] { "m10_00_00_00", "M10_00_00_00", "talk", "nothing" }), "m60_45_36_00") : null);
+        }
 
+        BinderFile Old(string name, int id) => new(SoulsFormats.Binder.FileFlags.Flag2, id, folder + name, "old"u8.ToArray());
+        (string, byte[]) New(string name) => (name, "new"u8.ToArray());
+        // IDs start at the lowest number after the highest
+        Applied([Old("b.esd", int.MaxValue), Old("a.esd", 5)], [("a.esd", null), ("b.esd", null), New("c.esd")]);
+        Applied([Old("b.esd", int.MaxValue - 1), Old("a.esd", 5)], [("a.esd", null), ("b.esd", null), New("c.esd"), New("d.esd")]);
+        Applied([Old("a.esd", int.MaxValue), Old("b.esd", int.MinValue)], [("a.esd", null), New("c.esd")]);
+        // None of the old files is left
+        Applied([Old("b.esd", 7), Old("a.esd", 3)], [New("d.esd"), New("c.esd")]);
+        Lines("esd/binders.json", cases);
+
+        void Applied(List<BinderFile> files, List<(string Name, byte[] Bytes)> wanted, (string, string)? retarget = null)
+        {
             var binder = new BND4 { Files = files };
             object Dump(List<BinderFile> list) => list.Select(f => new { flags = (int)f.Flags, id = f.ID, name = f.Name, text = Encoding.ASCII.GetString(f.Bytes.Span) }).ToList();
             var before = Dump(files);
@@ -409,14 +448,13 @@ public sealed class EsdDlseEdd : IFixtureGenerator
                 after = error == null ? Dump(binder.Files) : null
             });
         }
-        Lines("esd/binders.json", cases);
     }
 
     private void Names()
     {
-        string[] names = ["t100", "T100", "t", "t0099", "t099999", "t9223372036854775807", "t9223372036854775806", "t9223372036854775808", "t-5", "t+5", "t 5", "t5 ", "t5\0", "t٣", "tx",
-            "m10_00_00_00", "M10_00_00_00", "m10_00_00_0", "m10_00_00_00\n", "m٣٣_00_00_00", "enemy", "enemy_copy", "ENEMY_COPY2", "a-b", "a b", " ", "", "É1", "ß", "\u0301", "Ⅷ", "½", "\U00010400", "ﾊ", "ǅ", "ʰ", "_"];
-        string[] taken = ["t101", "T0100", "t100000", "Enemy", "enemy_COPY", "enemy_copy2", "é1", "m10_00_00_00", "t-4"];
+        string[] names = ["t100", "T100", "t", "t0099", "t099999", "t9223372036854775807", "t9223372036854775806", "t9223372036854775808", "t-5", "t+5", "t 5", "t5 ", "t5\0", "t٣", "tx", "t\u00A05", "t9223372036854775800", "x",
+            "m10_00_00_00", "M10_00_00_00", "m10_00_00_0", "m10_00_00_000", "m10_00_00_00\n", "m٣٣_00_00_00", "enemy", "enemy_copy", "ENEMY_COPY2", "a-b", "a b", " ", "", "É1", "ß", "\u0301", "Ⅷ", "½", "\U00010400", "ﾊ", "ǅ", "ʰ", "_"];
+        string[] taken = ["t101", "T0100", "t100000", "Enemy", "enemy_COPY", "enemy_copy2", "é1", "m10_00_00_00", "t-4", "x_copy"];
         Lines("esd/names.json", names.Select(name => (object)new
         {
             name,

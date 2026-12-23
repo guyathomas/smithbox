@@ -21,6 +21,7 @@ pub struct DlseSource {
     pub original: EsdDlse,
     /// The order matters when machines share a transition: the first condition takes its place in the lists of both.
     pub conditions: IndexMap<ConditionId, TransitionId>,
+    /// An edit that moves a command has to move its place here too. Otherwise what was shared is written several times.
     pub commands: HashMap<CommandPlace, EventId>,
 }
 
