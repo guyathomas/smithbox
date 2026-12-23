@@ -1,5 +1,6 @@
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Project, Result};
+use sb_edit::Edit;
 use sb_settings::Localization;
 
 use super::views::ParamViews;
@@ -69,8 +70,9 @@ fn select(project: &mut Project, view: &str, param: &str, rest: &[&str]) -> Resu
 /// Selects the rows of an action in the view it came from. They can be of another param than the view shows by now.
 pub(crate) fn reveal(project: &mut Project, view: u32, rows: &[u32]) {
     let Ok(banks) = project.parts.get::<ParamBanks>() else { return };
-    let Some(doc) = rows.iter().find_map(|row| banks.doc_of(*row)) else { return };
-    let rows: Vec<_> = rows.iter().copied().filter(|row| banks.doc_of(*row) == Some(doc)).collect();
+    let doc_of = |row: u32| Some(banks.find(row)?.0.id).filter(|doc| project.documents().is_open(*doc));
+    let Some(doc) = rows.iter().find_map(|row| doc_of(*row)) else { return };
+    let rows: Vec<_> = rows.iter().copied().filter(|row| doc_of(*row) == Some(doc)).collect();
     // The view can have been closed since
     let _ = ParamViews::update(project, view, |view| {
         view.select_param(doc);

@@ -94,6 +94,7 @@ impl InsertRows {
         Self { references, ..self }
     }
 
+    /// How the history calls it, instead of `Add Rows`.
     #[must_use]
     pub fn described(self, description: Description) -> Self {
         Self { description: Some(description), ..self }
@@ -292,7 +293,11 @@ impl Action for InsertRows {
         if self.done.is_none() {
             let rows = self.rows.clone();
             match self.plan(project) {
-                Ok(done) => self.done = Some(done),
+                Ok(done) => {
+                    self.done = Some(done);
+                    let name = || Description::new(text(project, "PARAM_Action_Name_Add_Rows"));
+                    self.description.get_or_insert_with(name);
+                }
                 Err(error) => {
                     self.rows = rows;
                     return Err(error);
@@ -316,13 +321,12 @@ impl Action for InsertRows {
             }
         }
         let all = done.all.clone();
+        // Unless the user selected something else since
+        let view = ParamViews::showing(project, self.view, self.doc);
+        let view = view.filter(|(_, shown)| selection(shown) == all).map(|(view, _)| view);
         ParamViews::deselect(project, &uids);
-        let reveal = match ParamViews::showing(project, self.view, self.doc) {
-            Some((view, shown)) if shown.active_row().is_none() && !self.before.is_empty() => {
-                Some(Reveal { editor: "param", view, objects: self.before.clone() })
-            }
-            _ => None,
-        };
+        let view = view.filter(|_| !self.before.is_empty());
+        let reveal = view.map(|view| Reveal { editor: "param", view, objects: self.before.clone() });
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(all), reveal })
     }
 
@@ -351,10 +355,6 @@ pub(super) fn enabled_references(project: &Project, param: &Param) -> Vec<Column
     let targets = |column: &&Column| meta.fields.get(column.field_index()).map(|field| &field.deep_copy_targets);
     let moves = |column: &&Column| targets(column).is_some_and(|kinds| kinds.iter().any(is_enabled));
     param.columns().iter().filter(moves).copied().collect()
-}
-
-pub(super) fn add_description(project: &Project) -> Description {
-    Description::new(text(project, "PARAM_Action_Name_Add_Rows"))
 }
 
 fn gone() -> AppError {

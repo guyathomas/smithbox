@@ -329,7 +329,7 @@ unsaved-changes prompt, and an error panel in place of each panel that fails. Im
 // src/editors/param/param_ui/panels.ts. The page finds the file; titles are localization keys
 definePanels({ 'param/rows': { title, dock?: 'left' | 'center' | 'right' | 'bottom', size?, behind?, open?, closable?, shared?, load } })
 defineTools({ 'param/csv': { title, category?, load } })             // pages of the shared panel `param/tools`, which the shell adds
-defineViews('param', { list?, open, close, onactive? })              // an editor with several views; without it there is one view 0
+defineViews('param', { list?, open, close, onactive?, sharedHistory? })              // an editor with several views; without it there is one view 0
 defineShortcuts([{ id, context?, whileTyping?, repeat?, run }])      // run(context) -> false: not for me, ask the next one
 defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own
 defineDrafts(() => [{ guid, project, name, files, save }])           // in a component: unsaved things that only the page has
@@ -411,8 +411,8 @@ expand_rows(game, version, &mut Param)          // before a paramdef is applied 
 ```
 
 The paramdefs come with it: `load` puts `ParamAssets` into the project too. Documents are `DocKey::new("param", "NpcParam")` and
-`"MenuParam.stayparam"`. `ParamEditor` loads and saves; an editor can be registered only once, so param-edit-core adds `reveal`, `navigate`
-and `refuse` to it in `bank/loading.rs`. `start_from_vanilla` is for the upgrader (`_pendingUpgrade`). A missing Oodle library is the error of `load`.
+`"MenuParam.stayparam"`. `ParamEditor` loads and saves; an editor can be registered only once, so `reveal` and `navigate`
+of param-edit-core are in it too. `start_from_vanilla` is for the upgrader (`_pendingUpgrade`). A missing Oodle library is the error of `load`.
 
 All games, all save rules, bug list §9 as written there. Vanilla rows get ids too, so that columns can compare. The six DS2 generator params of a
 map live here (§5.4). The AC6 design binder stays untouched until param-ac-assembly. It registers the `Editor` for `param`.
@@ -422,18 +422,43 @@ The same over an installed game as an ignored test with `SMITHBOX_GAME_DATA`.
 
 ## param-edit-core
 
-`ed-param/src/edit_core`. map-param §2, §4. C#: `Actions/*` but `ParamDeltaImportAction`, `ParamSelection.cs`, `ParamClipboard.cs`, `ParamCommandQueue.cs`, `ParamRowGroups.cs`, `ParamRow{Operations,Duplicate,Delete}.cs`, `ParamSortTool.cs`,
+`ed-param/src/edit_core`. map-param §2, §4. C#: `Actions/*` but `ParamDeltaImportAction` and `TableGroupNamesChangedAction`, `ParamSelection.cs`, `ParamClipboard.cs`, `ParamCommandQueue.cs`, `ParamRowGroups.cs` (without its delta half), `ParamRow{Operations,Duplicate,Delete}.cs`, `ParamSortTool.cs`,
 `ParamFieldUtils.cs`, value parts of `ParamUtils.cs`.
 
 ```rust
-pub struct SetFields, InsertRows, DeleteRows, ReorderRows, ResetToVanilla;        // Actions, public for other editors
-pub struct ParamViews;                                                            // a Part
-view.param(), view.rows() -> &[u32], view.active_row(), view.select(..), view.back()
-field_value(doc, row, field) -> Value; parse_field(..) -> Result<Value>           // ID and Name count as fields; map-param "Field input"
+// Actions, public for other editors. A None has nothing to do and must not become a step
+SetFields::new(&Project, Vec<FieldEdit { row, field: ParamField, value }>) -> Result<Option<_>>      // any params, stay params by their uid
+InsertRows::new(doc, Vec<DetachedRow>, Place::{At(index), ById(IfTaken::{Next(step), Replace}), InGroup}, NewNames::{Suffix, Keep})
+    .selected_in(view).moving(columns)
+DeleteRows::new(&Project, doc, rows, Option<view>); ReorderRows::{moved, sorted, to}(..) -> Option<_>; ResetToVanilla::new(&Project, &ParamDoc) -> Result<Option<_>>
+duplicate(..), duplicate_to(..), reset_rows(..)                                   // make one of these; .described(..) names the step
+HISTORY                                                                           // of every action, whichever view it comes from
+
+pub struct ParamViews;                                                            // a Part, there while the params are loaded
+views.get(view)? -> &ParamView; views.open_views(); views.active(); ParamViews::update(&mut Project, view, |view| ..)     // and tells the page
+view.param(), view.stay(), view.rows() -> &[u32], view.is_selected(row), view.active_row(), view.select(&[row], SelectMode, clicked), view.back(..)
+view.row_search(), view.field_search(), view.compare_row(), view.compare_field()
+
+ParamField::{Id, Name, Column}; ParamField::of(param, "ID" | "Name" | internal name); ParamField::at(param, field_index)
+field_value(doc, row, &field) -> Result<Value>; stay.field(name)
+parse_field(&field, text, InputRules::of(&settings, meta), &Localization) -> Result<Value>; format_field(&value, rules); step_field(..); integer_range(&field)
 ```
 
-Commands: `param/view/{open,close,select-param,select-rows,back}`, `param/row/{add,duplicate,delete,copy,paste,move,sort,rename,set-id,reset}`, and the parser of
-`param/select/...` strings behind `navigate`. Views and slots as in `ParamViewHandler`.
+Commands: `param/views`, `param/view/{state,open,close,activate,select-param,select-rows,search,compare,back}`,
+`param/row/{add,duplicate,duplicate-to,duplicate-options,delete,copy,paste,move,sort,rename,set-id,reset}`, `param/clipboard`, `param/reset-preview`,
+`param/reset`, and the parser of `param/select/...` strings behind `navigate`. Views and slots as in `ParamViewHandler`.
+
+- The edits take the rows by id, or null for those the view has selected. Send the ids when a text field is committed: the selection can be another by then.
+  They answer null when there was nothing to do.
+- All views share one history, as in C#. The page says so with `defineViews('param', { .., sharedHistory: true })`; `context.history` and
+  `useView().history` are right then.
+- `param/row/copy` answers the text for the system's clipboard; the page puts it there. `navigate('param/menu/ctrlVPopup')` is an event only the page acts on.
+- The page writes the settings of Duplicate and Paste; the commands read only those of Duplicate. Paste takes its options as arguments.
+- `refuse` isn't there: a save has its own copy of the params, so edits and undo needn't wait for it as in C#.
+- A copy of a row without a name has none. C# calls it `_1`.
+- After a new load the views show the same params, with nothing selected. Row ids are new then.
+- `AddGeneratedRowsAction` is `InsertRows` with `ById(Replace)` and `Keep`; its caller sorts the rows, and leaves out those that shall not replace one.
+
 **Used by** param-search-engine, param-ui-shell-lists, param-ui-fields. **Tests**: `assert_undo` for every action with the written param bytes; duplicates and
 pasted rows against C#; undoing a delete brings the same id back; a row edited after the selection moved.
 
