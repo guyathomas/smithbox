@@ -3,6 +3,8 @@
 A rewrite of Smithbox in Rust with a web interface, on Tauri 3. It lives beside the C# application (`src/`), which stays
 the released program and the reference for behaviour until the rewrite covers it.
 
+The plan and the state of the work are in [docs/HANDOVER.md](docs/HANDOVER.md).
+
 ## Layout
 
 Crates arrive one milestone at a time: one listed here without a folder hasn't been ported yet.
@@ -16,6 +18,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-assets` | FLVER, TPF, MTD, MATBIN |
 | `crates/sb-havok` | Havok packfiles and tagfiles |
 | `parity` | C# program that writes the test fixtures with the original libraries |
+| `parity-app` | The same for behaviour that is in the C# application rather than its libraries |
 
 ## Building and testing
 

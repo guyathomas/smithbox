@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    As parity/Smithbox.Parity.csproj, for behaviour that lives in the C# application itself rather than in its format
+    libraries. It never starts the application. -p:Only=<Generator> compiles a single generator, and
+    -p:AppBinaries=<folder> uses an earlier build of the application (an output folder of this project) instead of building
+    it, which takes minutes.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>Smithbox.Parity</RootNamespace>
+    <Configurations>Debug-linux;Release-linux;Debug-win;Release-win;Debug-osx;Release-osx;Debug;Release</Configurations>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ProjectDirectory" Value="$(MSBuildProjectDirectory)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\parity\Program.cs" />
+    <Compile Include="..\parity\Fixtures.cs" />
+    <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
+    <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AppBinaries)' == ''">
+    <ProjectReference Include="..\..\src\Smithbox.Program\Smithbox.Program.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(AppBinaries)' != ''">
+    <Reference Include="$(AppBinaries)/*.dll" Exclude="$(AppBinaries)/Smithbox.ParityApp.dll" />
+    <None Include="$(AppBinaries)/runtimes/**" LinkBase="runtimes" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
