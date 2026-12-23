@@ -1,0 +1,22 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [
+      {
+        "name": "/a_long_name",
+        "property_index": 0,
+        "waveforms": []
+      }
+    ],
+    "events": [],
+    "error": null,
+    "legacy": true,
+    "bank_names": [],
+    "events_for_bank": [
+      [],
+      []
+    ]
+  },
+  "bank_names": [],
+  "strings": []
+}

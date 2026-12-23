@@ -413,6 +413,30 @@ fn a_theme_leaves_the_users_colours_alone() {
 }
 
 #[test]
+fn the_colours_of_a_theme_become_the_users_own_without_a_difference() {
+    let own = fixture("interface/changed.json").replacen('{', "{\"Of_A_Newer_Version\": [1, 2],", 1);
+    let folder = Folder::with(&[("Interface.json", &own)]);
+    let shared = folder.load();
+    select_theme(&shared, "Dark");
+    save_changed(&shared).unwrap();
+    assert_same(&folder.text("Interface.json"), &own);
+    let dark: Vec<_> = shared.get::<Theme>().colors().collect();
+
+    // A colour was changed and changed back: these are the user's now, and are those of the theme
+    shared.update(|theme: &mut Theme| theme.name.clear());
+    shared.update(|settings: &mut Settings| settings.interface.Interface_Selected_Theme.clear());
+    save_changed(&shared).unwrap();
+    assert_eq!(folder.json("Interface.json")["Of_A_Newer_Version"], json!([1, 2]));
+    assert_eq!(folder.load().get::<Theme>().colors().collect::<Vec<_>>(), dark);
+
+    // Once is enough
+    let written = folder.text("Interface.json");
+    shared.update(|_: &mut Theme| ());
+    save_changed(&shared).unwrap();
+    assert_same(&folder.text("Interface.json"), &written);
+}
+
+#[test]
 fn a_theme_name_must_be_a_file_name() {
     let shared = Folder::new().load();
     for name in ["", "a/b", "..", "a:b", "é", "a\nb"] {

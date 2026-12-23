@@ -154,6 +154,59 @@ test('bools, enums and long lists of options', async () => {
   await vi.waitFor(() => expect(fake.sent.at(-1)?.edit).toMatchObject({ path: 'Sound', text: ['99'] }))
 })
 
+test('the names of options follow an edit in another editor', async () => {
+  const { page, mock } = await setup([
+    { path: 'Sound', widget: { kind: 'Enum', options: { Named: 'sounds' } }, value: ['2'] },
+  ])
+  // Its list was open once: those names aren't kept either
+  await page.getByRole('combobox', { name: 'Sound: sounds 2' }).click()
+  await expect.element(page.getByRole('option').first()).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  let asked = 0
+  mock.use({
+    'props/options': async () => {
+      asked++
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      return [{ value: '2', label: 'Thunder' }]
+    },
+  })
+  const edited = (kind: 'Edit' | 'Live', editor: string) =>
+    mock.emit({
+      kind: 'doc-changed',
+      project: 1,
+      cause: { kind, history: { editor, view: 1 } },
+      version: 9,
+      docs: [77],
+      ids: 'All',
+    })
+  // Its own edits change no names, and what is dragged is not there to stay
+  edited('Edit', 'test')
+  edited('Live', 'project')
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  expect(asked).toBe(0)
+  for (let times = 0; times < 10; times++) edited('Edit', 'project')
+  await expect.element(page.getByRole('combobox', { name: 'Sound: Thunder' })).toBeVisible()
+  await new Promise((resolve) => setTimeout(resolve, 60))
+  expect(asked).toBe(2)
+})
+
+test('a number can be typed also when an option has no number yet', async () => {
+  const options = {
+    Inline: [
+      { value: '2', label: 'Rain' },
+      { value: 'NEW_ID', label: 'New Option' },
+    ],
+  }
+  const text = { Inline: ['A', 'B'].map((value) => ({ value, label: value })) }
+  const { page } = await setup([
+    { path: 'Sound', widget: { kind: 'Enum', options }, value: ['2'] },
+    { path: 'Kind', widget: { kind: 'Enum', options: text }, value: ['A'] },
+  ])
+  await expect.element(page.getByRole('textbox', { name: 'Sound', exact: true })).toHaveValue('2')
+  await expect.element(page.getByRole('combobox', { name: 'Kind: A' })).toBeVisible()
+  await expect.element(page.getByRole('textbox', { name: 'Kind', exact: true })).not.toBeInTheDocument()
+})
+
 test('flags: quick clicks add up', async () => {
   const options = { Inline: [1, 2, 4, 2 ** 31].map((bit) => ({ value: String(bit), label: `bit ${bit}` })) }
   const { page, fake } = await setup([{ path: 'Mask', widget: { kind: 'Flags', options }, value: ['1'] }])

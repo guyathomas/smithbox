@@ -1,0 +1,255 @@
+[
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpListShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpDynamicCompoundShape",
+      "hknpExternMeshShape",
+      "hknpStaticCompoundShape",
+      "hknpStaticCompoundShapeInternals",
+      "hknpTriangleShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpListShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape",
+      "hkpTransformShape"
+    ],
+    "LooseTree": true,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpDynamicCompoundShape",
+      "hknpExternMeshShape",
+      "hknpStaticCompoundShape",
+      "hknpStaticCompoundShapeInternals",
+      "hknpTriangleShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpListShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape",
+      "hkpTransformShape"
+    ],
+    "LooseTree": true,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "CustomParamStorageExtendedMeshShape",
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpDynamicCompoundShape",
+      "hknpExternMeshShape",
+      "hknpStaticCompoundShape",
+      "hknpStaticCompoundShapeInternals",
+      "hknpTriangleShape",
+      "hkpBoxShape",
+      "hkpCapsuleShape",
+      "hkpConvexTransformShape",
+      "hkpConvexTranslateShape",
+      "hkpConvexVerticesShape",
+      "hkpCylinderShape",
+      "hkpListShape",
+      "hkpMoppBvTreeShape",
+      "hkpSphereShape",
+      "hkpStorageExtendedMeshShape",
+      "hkpTransformShape"
+    ],
+    "LooseTree": true,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpExternMeshShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpCylinderShape",
+      "hknpExternMeshShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": true
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpCylinderShape",
+      "hknpExternMeshShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": true
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpCylinderShape",
+      "hknpExternMeshShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": true
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexPolytopeShape",
+      "hknpCylinderShape",
+      "hknpExternMeshShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": true
+  },
+  {
+    "Shapes": [
+      "fsnpCustomParamCompressedMeshShape",
+      "hknpBoxShape",
+      "hknpCapsuleShape",
+      "hknpCompoundShape",
+      "hknpCompressedMeshShape",
+      "hknpConvexShape",
+      "hknpCylinderShape",
+      "hknpExternMeshShape",
+      "hknpSphereShape",
+      "hknpTriangleShape"
+    ],
+    "LooseTree": false,
+    "Mediator": false
+  }
+]

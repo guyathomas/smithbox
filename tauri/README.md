@@ -22,8 +22,14 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-mapfiles` | The smaller files that go with maps |
 | `crates/sb-fx` | Effects (FXR3, FXR1, FFXDLSE) and Demon's Souls' ESD |
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
+| `crates/sb-sound` | Sounds: FMOD banks and event projects (FSB, FEV), Wwise banks (BNK, WEM), and the rules for their names |
 | `crates/sb-fields` | Access to the fields of any object by name, for the property editors |
 | `crates/sb-msb` | Maps (MSB) |
+| `crates/sb-maps` | Maps as the editors load and save them, and what is known about their fields |
+| `crates/sb-hkgeom` | Collision and navigation geometry in Havok files |
+| `crates/sb-fbx` | FBX files (binary and ASCII), and animations and skinned meshes in them |
+| `crates/sb-fxmodel` | One model over the effect files of every game, and the simulation that previews them |
+| `crates/sb-resources` | What the renderer loads: animation data and material definitions (started) |
 | `crates/sb-contract` | What all editors share: projects, commands, tasks, events, edits, properties, lists. Start here for anything above the formats |
 | `crates/sb-settings` | Settings, shortcuts, themes, texts |
 | `crates/sb-project` | Project files over the game's files, and what is known about a project |
@@ -56,9 +62,8 @@ cargo run -p app               # the program, with the page from ui/dist
 UPDATE_BINDINGS=1 cargo test   # after a change to a command or its types: rewrites ui/src/bindings
 ```
 
-A download that runs on Windows is attached to each CI run as `Smithbox-Tauri`.
-
-CI runs the tests on Windows and Linux. For macOS it only type-checks (`ci/no-cc.sh` explains how), so linking, packaging
+`sh ci/check.sh` runs all checks before a merge. Pull requests have no CI. The workflow `tauri.yml`, started by hand, runs the tests
+on Windows too and attaches a download that runs there, `Smithbox-Tauri`. For macOS both only type-check (`ci/no-cc.sh` explains how), so linking, packaging
 and running there need a real Mac.
 
 ## Porting a format

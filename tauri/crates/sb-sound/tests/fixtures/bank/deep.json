@@ -1,0 +1,1614 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 3237998215,
+    "in_bank_media": [],
+    "sounds": [
+      {
+        "id": 1,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1001,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 2,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1002,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 3,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1003,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 4,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1004,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 5,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1005,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 6,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1006,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 7,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1007,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 8,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1008,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 9,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1009,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 10,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1010,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 11,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1011,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 12,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1012,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 13,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1013,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 14,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1014,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 15,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1015,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 16,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1016,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 17,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1017,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 18,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1018,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 19,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1019,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 20,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1020,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 21,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1021,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 22,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1022,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 23,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1023,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 24,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1024,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 25,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1025,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 26,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1026,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 27,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1027,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 28,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1028,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 29,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1029,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 30,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1030,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 31,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1031,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 32,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1032,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 33,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1033,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 34,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1034,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 35,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1035,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 36,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1036,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 37,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1037,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 38,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1038,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 39,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1039,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 40,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1040,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 41,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1041,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 42,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1042,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 43,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1043,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 44,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1044,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 45,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1045,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 46,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1046,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 47,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1047,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 48,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1048,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 49,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1049,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 50,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1050,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 51,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1051,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 52,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1052,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 53,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1053,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 54,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1054,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 55,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1055,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 56,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1056,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 57,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1057,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 58,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1058,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 59,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1059,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 60,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1060,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 61,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1061,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 62,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1062,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 63,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1063,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 64,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1064,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 65,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1065,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 66,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1066,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 67,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1067,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 68,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1068,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 69,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1069,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 70,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 1070,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      }
+    ],
+    "event_ids": [
+      600,
+      601
+    ],
+    "bank_names": {},
+    "hirc_body": 40
+  },
+  "hirc": {
+    "version": 135,
+    "nodes": {
+      "1": {
+        "kind": "Sound",
+        "parent_id": 0,
+        "source_ids": [
+          1001
+        ],
+        "children": [
+          2
+        ]
+      },
+      "2": {
+        "kind": "Sound",
+        "parent_id": 1,
+        "source_ids": [
+          1002
+        ],
+        "children": [
+          3
+        ]
+      },
+      "3": {
+        "kind": "Sound",
+        "parent_id": 2,
+        "source_ids": [
+          1003
+        ],
+        "children": [
+          4
+        ]
+      },
+      "4": {
+        "kind": "Sound",
+        "parent_id": 3,
+        "source_ids": [
+          1004
+        ],
+        "children": [
+          5
+        ]
+      },
+      "5": {
+        "kind": "Sound",
+        "parent_id": 4,
+        "source_ids": [
+          1005
+        ],
+        "children": [
+          6
+        ]
+      },
+      "6": {
+        "kind": "Sound",
+        "parent_id": 5,
+        "source_ids": [
+          1006
+        ],
+        "children": [
+          7
+        ]
+      },
+      "7": {
+        "kind": "Sound",
+        "parent_id": 6,
+        "source_ids": [
+          1007
+        ],
+        "children": [
+          8
+        ]
+      },
+      "8": {
+        "kind": "Sound",
+        "parent_id": 7,
+        "source_ids": [
+          1008
+        ],
+        "children": [
+          9
+        ]
+      },
+      "9": {
+        "kind": "Sound",
+        "parent_id": 8,
+        "source_ids": [
+          1009
+        ],
+        "children": [
+          10
+        ]
+      },
+      "10": {
+        "kind": "Sound",
+        "parent_id": 9,
+        "source_ids": [
+          1010
+        ],
+        "children": [
+          11
+        ]
+      },
+      "11": {
+        "kind": "Sound",
+        "parent_id": 10,
+        "source_ids": [
+          1011
+        ],
+        "children": [
+          12
+        ]
+      },
+      "12": {
+        "kind": "Sound",
+        "parent_id": 11,
+        "source_ids": [
+          1012
+        ],
+        "children": [
+          13
+        ]
+      },
+      "13": {
+        "kind": "Sound",
+        "parent_id": 12,
+        "source_ids": [
+          1013
+        ],
+        "children": [
+          14
+        ]
+      },
+      "14": {
+        "kind": "Sound",
+        "parent_id": 13,
+        "source_ids": [
+          1014
+        ],
+        "children": [
+          15
+        ]
+      },
+      "15": {
+        "kind": "Sound",
+        "parent_id": 14,
+        "source_ids": [
+          1015
+        ],
+        "children": [
+          16
+        ]
+      },
+      "16": {
+        "kind": "Sound",
+        "parent_id": 15,
+        "source_ids": [
+          1016
+        ],
+        "children": [
+          17
+        ]
+      },
+      "17": {
+        "kind": "Sound",
+        "parent_id": 16,
+        "source_ids": [
+          1017
+        ],
+        "children": [
+          18
+        ]
+      },
+      "18": {
+        "kind": "Sound",
+        "parent_id": 17,
+        "source_ids": [
+          1018
+        ],
+        "children": [
+          19
+        ]
+      },
+      "19": {
+        "kind": "Sound",
+        "parent_id": 18,
+        "source_ids": [
+          1019
+        ],
+        "children": [
+          20
+        ]
+      },
+      "20": {
+        "kind": "Sound",
+        "parent_id": 19,
+        "source_ids": [
+          1020
+        ],
+        "children": [
+          21
+        ]
+      },
+      "21": {
+        "kind": "Sound",
+        "parent_id": 20,
+        "source_ids": [
+          1021
+        ],
+        "children": [
+          22
+        ]
+      },
+      "22": {
+        "kind": "Sound",
+        "parent_id": 21,
+        "source_ids": [
+          1022
+        ],
+        "children": [
+          23
+        ]
+      },
+      "23": {
+        "kind": "Sound",
+        "parent_id": 22,
+        "source_ids": [
+          1023
+        ],
+        "children": [
+          24
+        ]
+      },
+      "24": {
+        "kind": "Sound",
+        "parent_id": 23,
+        "source_ids": [
+          1024
+        ],
+        "children": [
+          25
+        ]
+      },
+      "25": {
+        "kind": "Sound",
+        "parent_id": 24,
+        "source_ids": [
+          1025
+        ],
+        "children": [
+          26
+        ]
+      },
+      "26": {
+        "kind": "Sound",
+        "parent_id": 25,
+        "source_ids": [
+          1026
+        ],
+        "children": [
+          27
+        ]
+      },
+      "27": {
+        "kind": "Sound",
+        "parent_id": 26,
+        "source_ids": [
+          1027
+        ],
+        "children": [
+          28
+        ]
+      },
+      "28": {
+        "kind": "Sound",
+        "parent_id": 27,
+        "source_ids": [
+          1028
+        ],
+        "children": [
+          29
+        ]
+      },
+      "29": {
+        "kind": "Sound",
+        "parent_id": 28,
+        "source_ids": [
+          1029
+        ],
+        "children": [
+          30
+        ]
+      },
+      "30": {
+        "kind": "Sound",
+        "parent_id": 29,
+        "source_ids": [
+          1030
+        ],
+        "children": [
+          31
+        ]
+      },
+      "31": {
+        "kind": "Sound",
+        "parent_id": 30,
+        "source_ids": [
+          1031
+        ],
+        "children": [
+          32
+        ]
+      },
+      "32": {
+        "kind": "Sound",
+        "parent_id": 31,
+        "source_ids": [
+          1032
+        ],
+        "children": [
+          33
+        ]
+      },
+      "33": {
+        "kind": "Sound",
+        "parent_id": 32,
+        "source_ids": [
+          1033
+        ],
+        "children": [
+          34
+        ]
+      },
+      "34": {
+        "kind": "Sound",
+        "parent_id": 33,
+        "source_ids": [
+          1034
+        ],
+        "children": [
+          35
+        ]
+      },
+      "35": {
+        "kind": "Sound",
+        "parent_id": 34,
+        "source_ids": [
+          1035
+        ],
+        "children": [
+          36
+        ]
+      },
+      "36": {
+        "kind": "Sound",
+        "parent_id": 35,
+        "source_ids": [
+          1036
+        ],
+        "children": [
+          37
+        ]
+      },
+      "37": {
+        "kind": "Sound",
+        "parent_id": 36,
+        "source_ids": [
+          1037
+        ],
+        "children": [
+          38
+        ]
+      },
+      "38": {
+        "kind": "Sound",
+        "parent_id": 37,
+        "source_ids": [
+          1038
+        ],
+        "children": [
+          39
+        ]
+      },
+      "39": {
+        "kind": "Sound",
+        "parent_id": 38,
+        "source_ids": [
+          1039
+        ],
+        "children": [
+          40
+        ]
+      },
+      "40": {
+        "kind": "Sound",
+        "parent_id": 39,
+        "source_ids": [
+          1040
+        ],
+        "children": [
+          41
+        ]
+      },
+      "41": {
+        "kind": "Sound",
+        "parent_id": 40,
+        "source_ids": [
+          1041
+        ],
+        "children": [
+          42
+        ]
+      },
+      "42": {
+        "kind": "Sound",
+        "parent_id": 41,
+        "source_ids": [
+          1042
+        ],
+        "children": [
+          43
+        ]
+      },
+      "43": {
+        "kind": "Sound",
+        "parent_id": 42,
+        "source_ids": [
+          1043
+        ],
+        "children": [
+          44
+        ]
+      },
+      "44": {
+        "kind": "Sound",
+        "parent_id": 43,
+        "source_ids": [
+          1044
+        ],
+        "children": [
+          45
+        ]
+      },
+      "45": {
+        "kind": "Sound",
+        "parent_id": 44,
+        "source_ids": [
+          1045
+        ],
+        "children": [
+          46
+        ]
+      },
+      "46": {
+        "kind": "Sound",
+        "parent_id": 45,
+        "source_ids": [
+          1046
+        ],
+        "children": [
+          47
+        ]
+      },
+      "47": {
+        "kind": "Sound",
+        "parent_id": 46,
+        "source_ids": [
+          1047
+        ],
+        "children": [
+          48
+        ]
+      },
+      "48": {
+        "kind": "Sound",
+        "parent_id": 47,
+        "source_ids": [
+          1048
+        ],
+        "children": [
+          49
+        ]
+      },
+      "49": {
+        "kind": "Sound",
+        "parent_id": 48,
+        "source_ids": [
+          1049
+        ],
+        "children": [
+          50
+        ]
+      },
+      "50": {
+        "kind": "Sound",
+        "parent_id": 49,
+        "source_ids": [
+          1050
+        ],
+        "children": [
+          51
+        ]
+      },
+      "51": {
+        "kind": "Sound",
+        "parent_id": 50,
+        "source_ids": [
+          1051
+        ],
+        "children": [
+          52
+        ]
+      },
+      "52": {
+        "kind": "Sound",
+        "parent_id": 51,
+        "source_ids": [
+          1052
+        ],
+        "children": [
+          53
+        ]
+      },
+      "53": {
+        "kind": "Sound",
+        "parent_id": 52,
+        "source_ids": [
+          1053
+        ],
+        "children": [
+          54
+        ]
+      },
+      "54": {
+        "kind": "Sound",
+        "parent_id": 53,
+        "source_ids": [
+          1054
+        ],
+        "children": [
+          55
+        ]
+      },
+      "55": {
+        "kind": "Sound",
+        "parent_id": 54,
+        "source_ids": [
+          1055
+        ],
+        "children": [
+          56
+        ]
+      },
+      "56": {
+        "kind": "Sound",
+        "parent_id": 55,
+        "source_ids": [
+          1056
+        ],
+        "children": [
+          57
+        ]
+      },
+      "57": {
+        "kind": "Sound",
+        "parent_id": 56,
+        "source_ids": [
+          1057
+        ],
+        "children": [
+          58
+        ]
+      },
+      "58": {
+        "kind": "Sound",
+        "parent_id": 57,
+        "source_ids": [
+          1058
+        ],
+        "children": [
+          59
+        ]
+      },
+      "59": {
+        "kind": "Sound",
+        "parent_id": 58,
+        "source_ids": [
+          1059
+        ],
+        "children": [
+          60
+        ]
+      },
+      "60": {
+        "kind": "Sound",
+        "parent_id": 59,
+        "source_ids": [
+          1060
+        ],
+        "children": [
+          61
+        ]
+      },
+      "61": {
+        "kind": "Sound",
+        "parent_id": 60,
+        "source_ids": [
+          1061
+        ],
+        "children": [
+          62
+        ]
+      },
+      "62": {
+        "kind": "Sound",
+        "parent_id": 61,
+        "source_ids": [
+          1062
+        ],
+        "children": [
+          63
+        ]
+      },
+      "63": {
+        "kind": "Sound",
+        "parent_id": 62,
+        "source_ids": [
+          1063
+        ],
+        "children": [
+          64
+        ]
+      },
+      "64": {
+        "kind": "Sound",
+        "parent_id": 63,
+        "source_ids": [
+          1064
+        ],
+        "children": [
+          65
+        ]
+      },
+      "65": {
+        "kind": "Sound",
+        "parent_id": 64,
+        "source_ids": [
+          1065
+        ],
+        "children": [
+          66
+        ]
+      },
+      "66": {
+        "kind": "Sound",
+        "parent_id": 65,
+        "source_ids": [
+          1066
+        ],
+        "children": [
+          67
+        ]
+      },
+      "67": {
+        "kind": "Sound",
+        "parent_id": 66,
+        "source_ids": [
+          1067
+        ],
+        "children": [
+          68
+        ]
+      },
+      "68": {
+        "kind": "Sound",
+        "parent_id": 67,
+        "source_ids": [
+          1068
+        ],
+        "children": [
+          69
+        ]
+      },
+      "69": {
+        "kind": "Sound",
+        "parent_id": 68,
+        "source_ids": [
+          1069
+        ],
+        "children": [
+          70
+        ]
+      },
+      "70": {
+        "kind": "Sound",
+        "parent_id": 69,
+        "source_ids": [
+          1070
+        ],
+        "children": []
+      }
+    },
+    "actions": {
+      "500": {
+        "action_type": 1027,
+        "target_id": 1,
+        "is_play": true,
+        "is_stop": false
+      },
+      "501": {
+        "action_type": 1027,
+        "target_id": 7,
+        "is_play": true,
+        "is_stop": false
+      }
+    },
+    "events": [
+      {
+        "id": 600,
+        "action_ids": [
+          500
+        ],
+        "media": [
+          1001,
+          1002,
+          1003,
+          1004,
+          1005,
+          1006,
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039,
+          1040,
+          1041,
+          1042,
+          1043,
+          1044,
+          1045,
+          1046,
+          1047,
+          1048,
+          1049,
+          1050,
+          1051,
+          1052,
+          1053,
+          1054,
+          1055,
+          1056,
+          1057,
+          1058,
+          1059,
+          1060,
+          1061,
+          1062,
+          1063,
+          1064,
+          1065
+        ]
+      },
+      {
+        "id": 601,
+        "action_ids": [
+          501
+        ],
+        "media": [
+          1007,
+          1008,
+          1009,
+          1010,
+          1011,
+          1012,
+          1013,
+          1014,
+          1015,
+          1016,
+          1017,
+          1018,
+          1019,
+          1020,
+          1021,
+          1022,
+          1023,
+          1024,
+          1025,
+          1026,
+          1027,
+          1028,
+          1029,
+          1030,
+          1031,
+          1032,
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038,
+          1039,
+          1040,
+          1041,
+          1042,
+          1043,
+          1044,
+          1045,
+          1046,
+          1047,
+          1048,
+          1049,
+          1050,
+          1051,
+          1052,
+          1053,
+          1054,
+          1055,
+          1056,
+          1057,
+          1058,
+          1059,
+          1060,
+          1061,
+          1062,
+          1063,
+          1064,
+          1065,
+          1066,
+          1067,
+          1068,
+          1069,
+          1070
+        ]
+      }
+    ],
+    "parse_errors": 0
+  },
+  "written": [
+    {
+      "size": 2488,
+      "hash": 2039942468,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 2488,
+      "hash": 2039942468,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 2488,
+      "hash": 2039942468,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 2488,
+      "hash": 2039942468,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+{
+  "file": {
+    "version": 150,
+    "bank_id": 3237998230,
+    "in_bank_media": [
+      {
+        "id": 100,
+        "offset": 120,
+        "size": 64,
+        "data": 1280089974
+      },
+      {
+        "id": 200,
+        "offset": 184,
+        "size": 100,
+        "data": 1716829098
+      },
+      {
+        "id": 300,
+        "offset": 296,
+        "size": 33,
+        "data": 2998058603
+      },
+      {
+        "id": 400,
+        "offset": 344,
+        "size": 0,
+        "data": 2166136261
+      },
+      {
+        "id": 500,
+        "offset": 344,
+        "size": 16,
+        "data": 1229680711
+      },
+      {
+        "id": 600,
+        "offset": 360,
+        "size": 7,
+        "data": 1135446927
+      }
+    ],
+    "sounds": [
+      {
+        "id": 10,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 11,
+        "plugin_id": 262145,
+        "stream_type": 1,
+        "source_id": 200,
+        "in_memory_size": 64,
+        "is_streamed": true,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 12,
+        "plugin_id": 262145,
+        "stream_type": 2,
+        "source_id": 300,
+        "in_memory_size": 2048,
+        "is_streamed": true,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 13,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 400,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 14,
+        "plugin_id": 6619138,
+        "stream_type": 0,
+        "source_id": 0,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": true,
+        "plugin_name": "Silence (generated)"
+      },
+      {
+        "id": 15,
+        "plugin_id": 262145,
+        "stream_type": 1,
+        "source_id": 700,
+        "in_memory_size": 4000,
+        "is_streamed": true,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 16,
+        "plugin_id": 1245185,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Opus"
+      },
+      {
+        "id": 42,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 200,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 13,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 500,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 51,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      }
+    ],
+    "event_ids": [
+      52,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "bank_names": {},
+    "hirc_body": 375
+  },
+  "hirc": {
+    "version": 150,
+    "nodes": {
+      "10": {
+        "kind": "Sound",
+        "parent_id": 20,
+        "source_ids": [
+          100
+        ],
+        "children": []
+      },
+      "11": {
+        "kind": "Sound",
+        "parent_id": 20,
+        "source_ids": [
+          200
+        ],
+        "children": []
+      },
+      "12": {
+        "kind": "Sound",
+        "parent_id": 21,
+        "source_ids": [
+          300
+        ],
+        "children": []
+      },
+      "13": {
+        "kind": "Sound",
+        "parent_id": 22,
+        "source_ids": [
+          500
+        ],
+        "children": []
+      },
+      "14": {
+        "kind": "Sound",
+        "parent_id": 21,
+        "source_ids": [
+          0
+        ],
+        "children": []
+      },
+      "15": {
+        "kind": "Sound",
+        "parent_id": 0,
+        "source_ids": [
+          700
+        ],
+        "children": []
+      },
+      "16": {
+        "kind": "Sound",
+        "parent_id": 9999,
+        "source_ids": [
+          100
+        ],
+        "children": []
+      },
+      "20": {
+        "kind": "RanSeq",
+        "parent_id": 22,
+        "source_ids": [],
+        "children": [
+          10,
+          11
+        ]
+      },
+      "21": {
+        "kind": "Switch",
+        "parent_id": 22,
+        "source_ids": [],
+        "children": [
+          12,
+          14
+        ]
+      },
+      "22": {
+        "kind": "ActorMixer",
+        "parent_id": 23,
+        "source_ids": [],
+        "children": [
+          13,
+          20,
+          21
+        ]
+      },
+      "23": {
+        "kind": "Layer",
+        "parent_id": 0,
+        "source_ids": [],
+        "children": [
+          22
+        ]
+      },
+      "30": {
+        "kind": "MusicSegment",
+        "parent_id": 32,
+        "source_ids": [],
+        "children": [
+          33,
+          34
+        ]
+      },
+      "31": {
+        "kind": "MusicSwitch",
+        "parent_id": 0,
+        "source_ids": [],
+        "children": [
+          32
+        ]
+      },
+      "32": {
+        "kind": "MusicRanSeq",
+        "parent_id": 31,
+        "source_ids": [],
+        "children": [
+          30
+        ]
+      },
+      "33": {
+        "kind": "MusicTrack",
+        "parent_id": 30,
+        "source_ids": [
+          500,
+          600,
+          100,
+          0
+        ],
+        "children": []
+      },
+      "34": {
+        "kind": "MusicTrack",
+        "parent_id": 30,
+        "source_ids": [],
+        "children": []
+      },
+      "35": {
+        "kind": "MusicTrack",
+        "parent_id": 0,
+        "source_ids": [
+          300
+        ],
+        "children": []
+      },
+      "40": {
+        "kind": "ActorMixer",
+        "parent_id": 41,
+        "source_ids": [],
+        "children": [
+          41,
+          42
+        ]
+      },
+      "41": {
+        "kind": "ActorMixer",
+        "parent_id": 40,
+        "source_ids": [],
+        "children": [
+          40
+        ]
+      },
+      "42": {
+        "kind": "Sound",
+        "parent_id": 40,
+        "source_ids": [
+          200
+        ],
+        "children": []
+      },
+      "43": {
+        "kind": "RanSeq",
+        "parent_id": 43,
+        "source_ids": [],
+        "children": [
+          43
+        ]
+      }
+    },
+    "actions": {
+      "60": {
+        "action_type": 1027,
+        "target_id": 20,
+        "is_play": true,
+        "is_stop": false
+      },
+      "61": {
+        "action_type": 1027,
+        "target_id": 23,
+        "is_play": true,
+        "is_stop": false
+      },
+      "62": {
+        "action_type": 258,
+        "target_id": 20,
+        "is_play": false,
+        "is_stop": true
+      },
+      "63": {
+        "action_type": 3074,
+        "target_id": 20,
+        "is_play": false,
+        "is_stop": false
+      },
+      "64": {
+        "action_type": 1279,
+        "target_id": 31,
+        "is_play": true,
+        "is_stop": false
+      },
+      "65": {
+        "action_type": 1027,
+        "target_id": 12345,
+        "is_play": true,
+        "is_stop": false
+      },
+      "66": {
+        "action_type": 1027,
+        "target_id": 41,
+        "is_play": true,
+        "is_stop": false
+      },
+      "67": {
+        "action_type": 1027,
+        "target_id": 43,
+        "is_play": true,
+        "is_stop": false
+      }
+    },
+    "events": [
+      {
+        "id": 70,
+        "action_ids": [
+          60,
+          62
+        ],
+        "media": [
+          100,
+          200
+        ]
+      },
+      {
+        "id": 71,
+        "action_ids": [
+          61,
+          64,
+          60
+        ],
+        "media": [
+          500,
+          100,
+          200,
+          300,
+          0,
+          600
+        ]
+      },
+      {
+        "id": 72,
+        "action_ids": [],
+        "media": []
+      },
+      {
+        "id": 73,
+        "action_ids": [
+          65,
+          66,
+          67,
+          5555
+        ],
+        "media": [
+          200
+        ]
+      },
+      {
+        "id": 74,
+        "action_ids": [
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          63,
+          60
+        ],
+        "media": [
+          100,
+          200
+        ]
+      }
+    ],
+    "parse_errors": 3
+  },
+  "written": [
+    {
+      "size": 2611,
+      "hash": 1963984520,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 2595,
+      "hash": 3547383622,
+      "media_replaced": 1,
+      "prefixes_replaced": 0,
+      "sources_patched": 4,
+      "changed": true
+    },
+    {
+      "size": 2579,
+      "hash": 1752714919,
+      "media_replaced": 1,
+      "prefixes_replaced": 2,
+      "sources_patched": 5,
+      "changed": true
+    },
+    {
+      "size": 2563,
+      "hash": 3401316847,
+      "media_replaced": 1,
+      "prefixes_replaced": 5,
+      "sources_patched": 12,
+      "changed": true
+    }
+  ]
+}

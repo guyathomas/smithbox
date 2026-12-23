@@ -1,0 +1,59 @@
+#!/bin/sh
+# All checks before a merge, on Linux: sh tauri/ci/check.sh
+# Runs what .github/workflows/tauri.yml runs, and type-checks the Windows and macOS code, which only a build there can run.
+# Needs the libraries in docs/HANDOVER.md, `pnpm install --frozen-lockfile` in ui/, and a Chromium: Playwright's own, or the
+# one that PLAYWRIGHT_CHROMIUM names. Browser tests use port 1431. A sparse checkout needs all of
+# src/Smithbox.Data/Assets and src/Smithbox.Tests/Golden.
+cd "$(dirname "$0")/.." || exit 1
+root=$PWD
+logs=$(mktemp -d)
+failed=$logs/failed
+
+step() {
+  name=$1
+  shift
+  start=$(date +%s)
+  if "$@" >> "$logs/$name.log" 2>&1; then
+    echo "ok      $name ($(($(date +%s) - start)) s)"
+  else
+    echo "$name" >> "$failed"
+    echo "FAILED  $name: $logs/$name.log"
+    grep -E "^test .* FAILED|panicked at|^error" "$logs/$name.log" | head -n 20
+    tail -n 40 "$logs/$name.log"
+  fi
+}
+
+other_system() {
+  target=$1
+  key=$(echo "$target" | tr - _)
+  rustup target add "$target" &&
+    env "CC_$key=$root/ci/no-cc.sh" "CXX_$key=$root/ci/no-cc.sh" "AR_$key=$root/ci/no-cc.sh" \
+      cargo clippy --workspace --exclude app --all-targets --locked --target "$target" -- -D warnings
+}
+
+page() {
+  cd ui || exit 1
+  step ui-format pnpm format:check
+  step ui-types pnpm check
+  step ui-tests pnpm test
+  step ui-build pnpm build
+}
+
+step packages sh ci/check-packages.sh
+step names sh ci/check-names.sh
+step format cargo fmt --all --check
+(page) &
+step lint cargo clippy --workspace --all-targets --locked -- -D warnings
+step windows other_system x86_64-pc-windows-msvc
+step macos other_system aarch64-apple-darwin
+step tests cargo test --workspace --exclude app --locked --no-fail-fast
+step headless cargo build --locked -p headless
+wait
+(cd ui && step browser pnpm e2e --trace off)
+
+if [ -s "$failed" ]; then
+  echo "Not ready to merge."
+  exit 1
+fi
+echo "All checks passed for $(git rev-parse --short HEAD)$(test -z "$(git status --porcelain)" || echo ', with changes that are not committed')."
+rm -r "$logs"

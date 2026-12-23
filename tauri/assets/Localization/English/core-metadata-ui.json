@@ -1,0 +1,34 @@
+{
+  "Entries": [
+    { "Key": "META_Step_Edit", "Text": "Edit" },
+    { "Key": "META_Step_Add", "Text": "Add" },
+    { "Key": "META_Step_Duplicate", "Text": "Duplicate" },
+    { "Key": "META_Step_Delete", "Text": "Delete" },
+    { "Key": "META_Step_Move", "Text": "Move" },
+    { "Key": "META_Step_Sort", "Text": "Sort" },
+    {
+      "Key": "META_Protected",
+      "Text": "The project's file with these aliases can't be read, and no copy of it could be made. To keep what is in it, they can't be edited or saved. The log says why."
+    },
+    {
+      "Key": "META_Not_The_Repo",
+      "Text": "{0} isn't the source of Smithbox: it has no folder src/Smithbox.Data."
+    },
+    {
+      "Key": "META_Unsaved_Aliases",
+      "Text": "There are unsaved aliases, which would be lost."
+    },
+    { "Key": "META_Reload_Anyway", "Text": "Read the aliases again without them?" },
+    {
+      "Key": "META_Save_Local_Enums_TT",
+      "Text": "Save the changed enums to this project:\n{0}"
+    },
+    { "Key": "META_List_Width", "Text": "Width of the list" },
+    { "Key": "META_Column_Id", "Text": "ID" },
+    { "Key": "META_Column_Value", "Text": "Value" },
+    { "Key": "META_Column_Name", "Text": "Name" },
+    { "Key": "META_Column_Tags", "Text": "Tags" },
+    { "Key": "META_Column_Tags_TT", "Text": "With commas between them." },
+    { "Key": "META_Column_Description", "Text": "Description" }
+  ]
+}

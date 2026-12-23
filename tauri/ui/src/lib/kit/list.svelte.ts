@@ -28,6 +28,20 @@ export interface ListOptions {
   onrebuilt: (because: 'args' | 'change') => void
 }
 
+/** Steps to a row that isn't loaded yet, and selections that wait for an earlier one: those of every list on the page. */
+const steps = new Set<Promise<unknown>>()
+const flushes = new Set<() => void>()
+
+/**
+ * Runs `act`, which is for the selected rows, after everything the user has selected up to now. Without this a key such as
+ * Delete, pressed right after an arrow key, is for the row before.
+ */
+export async function afterSelecting<T>(act: () => Promise<T>): Promise<T> {
+  if (steps.size) await Promise.allSettled([...steps])
+  flushes.forEach((flush) => flush())
+  return act()
+}
+
 export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOptions) {
   let count = $state(0)
   let loaded = $state.raw<{ first: number; rows: ListRow[] }>({ first: 0, rows: [] })
@@ -38,10 +52,14 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   let range = { first: 0, last: 0 }
   let ended = false
   let pumping = false
+  let pumped = Promise.resolve()
+  let building = false
   let rebuild = false
   let because: 'args' | 'change' = 'change'
   let rowsStale = false
   let sourceStale = false
+  /** How often the rows of this very range were asked for and didn't come. */
+  let tries = 0
   /** Changes that came while the list was being made, when it wasn't known yet which documents it is made from. */
   let early: DocChanged[] | undefined
 
@@ -71,14 +89,14 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
       if (event.kind === 'view-changed') because = 'args'
     } else if (what === 'rows') rowsStale = true
     else return
-    void pump()
+    pump()
   }
 
   const stops = [
     onAnyEvent(see),
     onMissedEvents(() => {
       rebuild = true
-      void pump()
+      pump()
     }),
   ]
 
@@ -88,11 +106,14 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   }
 
   /** One request after another, until there is nothing left to ask. So no answer can overtake a newer one. */
-  async function pump() {
-    if (pumping || ended) return
+  function pump() {
+    if (!pumping && !ended) pumped = work()
+  }
+
+  async function work() {
     pumping = true
     let retried = false
-    let tries = 0
+    tries = 0
     while (!ended) {
       try {
         if (sourceStale) {
@@ -101,6 +122,7 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
         }
         if (!info || rebuild) {
           const why = info ? because : 'args'
+          building = true
           rebuild = false
           because = 'change'
           early = []
@@ -115,6 +137,7 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
             rebuild = true
           }
           await fill()
+          building = false
           if (!ended && !sourceStale) onrebuilt(why)
         } else if (rowsStale || (!covered() && tries < 3)) {
           await fill()
@@ -123,6 +146,7 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
         } else break
         error = undefined
       } catch (reason) {
+        building = false
         early = undefined
         const problem = ApiError.from(reason)
         // Closed on the other side, as after a restart of the program without a window
@@ -160,8 +184,27 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
     if (old) api.call('list/close', { list: old.list }).catch(() => {})
   }
 
-  const queue: { rows: SelectRows; mode: SelectMode }[] = []
+  interface Selection {
+    rows: SelectRows
+    mode: SelectMode
+  }
+  const queue: Selection[] = []
+  /** Sent before their turn. */
+  let sent: Promise<void>[] = []
   let selecting = false
+
+  async function send({ rows, mode }: Selection) {
+    if (!info) return
+    try {
+      await api.call('list/select', { list: info.list, rows, mode })
+    } catch (reason) {
+      // The row went away meanwhile
+      if (ApiError.from(reason).code !== 'NotFound') throw reason
+    }
+  }
+
+  const flush = () => void sent.push(...queue.splice(0).map(send))
+  flushes.add(flush)
 
   return {
     get count() {
@@ -182,20 +225,22 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
     row: (index: number): ListRow | undefined => loaded.rows[index - loaded.first],
 
     setRange(first: number, last: number) {
+      // Answers for where the list was before are no reason to give up on where it is now
+      if (first !== range.first || last !== range.last) tries = 0
       range = { first, last }
-      void pump()
+      pump()
     },
     /** The arguments or the source are different. */
     changed(what: 'args' | 'source') {
       if (what === 'source') sourceStale = true
       rebuild = true
       because = 'args'
-      void pump()
+      pump()
     },
     retry() {
       error = undefined
       rebuild = true
-      void pump()
+      pump()
     },
 
     /** The row at an index, asked for if it isn't loaded. */
@@ -218,6 +263,18 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
       return info ? await quiet(api.call('list/find', { list: info.list, text, from })) : null
     },
 
+    /** While other rows were asked for that aren't here yet, a promise of them. */
+    get rebuilding(): Promise<void> | undefined {
+      return pumping && (rebuild || sourceStale || building) ? pumped : undefined
+    },
+    /** `afterSelecting` waits for this. */
+    step<T>(step: Promise<T>): Promise<T> {
+      steps.add(step)
+      const over = () => void steps.delete(step)
+      step.then(over, over)
+      return step
+    },
+
     /** Whether what is loaded still lags behind a selection. */
     get selecting() {
       return selecting
@@ -229,24 +286,24 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
       if (selecting) return
       selecting = true
       try {
-        for (let next = queue.shift(); next && info; next = queue.shift()) {
-          try {
-            await api.call('list/select', { list: info.list, ...next })
-          } catch (reason) {
-            // The row went away meanwhile
-            if (ApiError.from(reason).code !== 'NotFound') throw reason
-          }
+        for (;;) {
+          const next = queue.shift()
+          const answer = next ? send(next) : sent.shift()
+          if (!answer) break
+          await answer
         }
       } finally {
         queue.length = 0
+        sent = []
         selecting = false
         rowsStale = true
-        void pump()
+        pump()
       }
     },
 
     end() {
       ended = true
+      flushes.delete(flush)
       stops.forEach((stop) => stop())
       if (!pumping) close()
     },

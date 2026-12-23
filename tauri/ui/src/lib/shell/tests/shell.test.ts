@@ -63,6 +63,7 @@ afterEach(async () => {
   shell.logOpen = undefined
   unsaved.failed = []
   panels.delete('param/newer')
+  panels.delete('project/more')
   overlays.clear()
 })
 
@@ -76,7 +77,8 @@ const show = async (editor: string, first: string) => {
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 
 const contains = (locator: Locator, text: string) =>
-  vi.waitFor(() => expect(locator.element().textContent).toContain(text))
+  // The component may still be loading, which takes long beside a build
+  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
 
 function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
   const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })
@@ -515,6 +517,22 @@ test('files that can’t be saved are shown', async () => {
   await page.getByRole('menuitem', { name: 'File' }).click()
   await page.getByRole('menuitem', { name: 'Save All Modified' }).click()
   await contains(page.getByRole('dialog'), 'Another program has the file open.')
+})
+
+test('a view menu with nothing but the layout has no line above it', async () => {
+  const load = () => import('../demo/Note.svelte')
+  await start(() =>
+    // As the Project Editor, whose panels can't be closed
+    definePanels({
+      'project/projects': { title: 'Projects', closable: false, load },
+      'project/more': { title: 'More', closable: false, load },
+    }),
+  )
+  await page.getByRole('menuitem', { name: 'View' }).click()
+  const menu = page.getByRole('menu', { name: 'View' })
+  await expect.element(menu.getByRole('menuitem')).toHaveTextContent(texts.SHELL_Reset_Layout!)
+  await expect.element(menu.getByRole('separator')).not.toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
 })
 
 test('tasks and the menus of an editor', async () => {

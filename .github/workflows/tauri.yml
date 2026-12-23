@@ -1,30 +1,12 @@
-# Tests the Rust rewrite (tauri/). The C# application is built by dotnet-desktop.yml.
+# Tests the Rust rewrite (tauri/) and builds the Windows program to download. The C# application is built by dotnet-desktop.yml.
+#
+# Started by hand only (Actions, Tauri, "Run workflow"): pull requests are checked locally with tauri/ci/check.sh. Run it when a
+# Windows build is needed; it is also the only run of the tests on Windows.
 
 name: Tauri
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'tauri/**'
-      - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts and sb-settings tests
-      - 'src/Havok/Havok.Core/Res/**'
-      - 'src/Smithbox.Data/Assets/EMEVD/**'
-      - 'src/Smithbox.Data/Assets/TAE/**'
-      - 'src/Smithbox.Data/Assets/Localization/**'
-      - 'src/Smithbox.Data/Assets/Themes/**'
-  pull_request:
-    paths:
-      - 'tauri/**'
-      - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts and sb-settings tests
-      - 'src/Havok/Havok.Core/Res/**'
-      - 'src/Smithbox.Data/Assets/EMEVD/**'
-      - 'src/Smithbox.Data/Assets/TAE/**'
-      - 'src/Smithbox.Data/Assets/Localization/**'
-      - 'src/Smithbox.Data/Assets/Themes/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -153,7 +135,7 @@ jobs:
           data=../src/Smithbox.Data
           mkdir -p "$out/Assets"
           cp target/release/smithbox.exe "$out/Smithbox.exe"
-          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts "Game Link" "Character Reloader"; do
+          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts FMG MSB "Texture Indexes" "Texture Upgrades" "Game Link" "Character Reloader"; do
             cp -r "$data/Assets/$folder" "$out/Assets/"
           done
           if [ -d assets ]; then cp -r assets "$out/Assets/Tauri"; fi

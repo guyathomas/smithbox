@@ -1,0 +1,27 @@
+{
+  "List": {
+    "m10_00_00_00": {
+      "MapID": "m10_00_00_00",
+      "Groups": [
+        {
+          "GUID": "1-2",
+          "Name": "Zo\u00EB\u0027s \u0022q\u0022 \u003Ca\u003E \u0026 b\u002Bc \\ / \t\n\u0001\u007F\u0060 \u65E5\u672C \uD83D\uDE00 \u2028\u00A0 \u00E9",
+          "Objects": [
+            "b",
+            "c",
+            "z"
+          ]
+        },
+        {
+          "GUID": "3",
+          "Name": "Empty",
+          "Objects": []
+        }
+      ]
+    },
+    "Zo\u00EB\u0027s \u0022q\u0022 \u003Ca\u003E \u0026 b\u002Bc \\ / \t\n\u0001\u007F\u0060 \u65E5\u672C \uD83D\uDE00 \u2028\u00A0 \u00E9": {
+      "MapID": "Zo\u00EB\u0027s \u0022q\u0022 \u003Ca\u003E \u0026 b\u002Bc \\ / \t\n\u0001\u007F\u0060 \u65E5\u672C \uD83D\uDE00 \u2028\u00A0 \u00E9",
+      "Groups": []
+    }
+  }
+}
