@@ -45,6 +45,9 @@ export default definePanels({
 })
 ```
 
+An editor's own menus, such as Tools, come from `defineMenus` in the packages that have something to put there. Those with the same label
+are one menu, with a line between the parts, in the order in which the packages defined them.
+
 **State in the page.** Two kinds only: `resource(...)`, a cached query result fetched again when an event says its document
 changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
 data. If a tool, the viewport or MCP could need it (selection, filters, the active view), it lives in Rust.

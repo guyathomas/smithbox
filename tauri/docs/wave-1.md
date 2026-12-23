@@ -336,7 +336,7 @@ defineTools({ 'param/csv': { title, category?, load } })             // pages of
 defineOverlays({ 'project/findings': { load } })                      // over whatever editor is shown, once for the shown project; takes no focus and no shortcuts
 defineViews('param', { list?, open, close, onactive?, sharedHistory? })              // an editor with several views; without it there is one view 0
 defineShortcuts([{ id, context?, whileTyping?, repeat?, run }])      // run(context) -> false: not for me, ask the next one
-defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own
+defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own, one for each label
 defineDrafts(() => [{ guid, project, name, files, save, discard? }]) // in a component: unsaved things that only the page has
 
 const view = useView()       // in a panel: editor, panel, view, history, active, current, describe(text), close()

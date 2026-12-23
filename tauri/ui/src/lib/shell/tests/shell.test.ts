@@ -557,6 +557,18 @@ test('tasks and the menus of an editor', async () => {
   await page.getByRole('menuitem', { name: 'Extra' }).click()
   await page.getByRole('menuitem', { name: 'Item 1' }).click()
   expect(run).toHaveBeenCalledOnce()
+
+  // Another package adds to the same menu, one has nothing to add now
+  const others = [[], [{ label: 'More', onselect: run }]].map((items) =>
+    defineMenus({ editor: 'param', more: [{ label: 'Extra', items: () => items }] }),
+  )
+  await expect.poll(() => page.getByRole('menuitem', { name: 'Extra' }).elements().length).toBe(1)
+  await page.getByRole('menuitem', { name: 'Extra' }).click()
+  await expect.element(page.getByRole('menuitem', { name: 'More' })).toBeInTheDocument()
+  const parts = page.getByRole('menu').element().querySelectorAll('[role="menuitem"], [role="separator"]')
+  expect([...parts].map((part) => part.textContent?.trim())).toEqual(['Item 1', '', 'More'])
+  await userEvent.keyboard('{Escape}')
+  others.forEach((take) => take())
   shell.activate('project')
   await expect.element(page.getByRole('menuitem', { name: 'Extra' })).not.toBeInTheDocument()
   remove()
