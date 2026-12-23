@@ -62,13 +62,14 @@ pub fn load(cx: &TaskContext) -> Result<()> {
     let read: Vec<_> = wanted
         .par_iter()
         .map(|wanted| {
-            let own = reading.read(wanted, fs)?;
+            let mut own = reading.read(wanted, fs)?;
             // Without a file of the project both are the same
             let is_own = matches!(fs.source(&wanted.path), Some(Source::Project(_)));
             let vanilla = match is_own && vanilla.exists(&wanted.path) {
                 true => reading.read(wanted, vanilla)?,
                 false => own.clone().filter(|_| !is_own),
             };
+            own.iter_mut().for_each(|own| own.is_own = is_own);
             Ok((own, vanilla))
         })
         .collect::<Result<_>>()?;

@@ -12,7 +12,7 @@ use ed_material::bank::VanillaMaterials;
 use ed_material::edit::{history, EditMaterials};
 use ed_material::material::{short_name, Change, EntryList, FieldValue, Material, MaterialKinds, Templates};
 use sb_contract::list::VanillaStatus;
-use sb_contract::{ProjectType, SaveReport};
+use sb_contract::SaveReport;
 use sb_edit::Edit;
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
@@ -22,8 +22,6 @@ use serde_json::{json, Value as Json};
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct Case {
-    game: String,
-    files: BTreeMap<String, String>,
     loaded: Vec<Loaded>,
     missing: Vec<Missing>,
     scans: Scans,
@@ -74,9 +72,7 @@ struct Step {
 
 fn open(name: &str) -> (Case, World) {
     let mut case: Case = fixture(&format!("project_{name}.json"));
-    let game = ProjectType::GAMES.into_iter().find(|game| game.to_string() == case.game).unwrap();
-    let files = case.files.iter().map(|(path, data)| (path.clone(), from_base64(data))).collect();
-    let world = World::new(game, &files);
+    let world = common::project(name);
     let words = world.host.shared.get::<Localization>();
     for file in case.loaded.iter_mut().chain(&mut case.edited).flat_map(|binder| &mut binder.files) {
         *file = with_texts(file, &words);

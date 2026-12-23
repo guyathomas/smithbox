@@ -79,7 +79,11 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
 
 impl Save {
     fn run(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
-        let result = self.check(binder).and_then(|()| self.write(files, binder));
+        // When the project's file is gone, the game's is the one to start from, which has none of the user's changes. C#
+        // loses those that were saved before
+        let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
+        let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
+        let result = self.check(binder, is_written_anew).and_then(|()| self.write(files, binder, is_written_anew));
         // The files of a save are written one after the other
         if self.unfinished.fetch_sub(1, Ordering::Relaxed) == 1 {
             let warnings = self.warnings.load(Ordering::Relaxed);
@@ -90,14 +94,10 @@ impl Save {
         result
     }
 
-    fn is_written_anew(&self, file: &MaterialFile) -> bool {
-        file.is_modified() || self.forced == Some(file.id)
-    }
-
     /// A binder with a changed material that couldn't be written correctly isn't saved at all, so that the project's copy
     /// stays readable.
-    fn check(&self, binder: &Binder) -> Result<()> {
-        let changed: Vec<_> = binder.files().iter().filter(|file| self.is_written_anew(file)).collect();
+    fn check(&self, binder: &Binder, is_written_anew: impl Fn(&MaterialFile) -> bool) -> Result<()> {
+        let changed: Vec<_> = binder.files().iter().filter(|file| is_written_anew(file)).collect();
         let findings = changed.par_iter().filter_map(|file| Some((*file, check(file.material()?))));
         let (mut blocked, mut warnings) = (Vec::new(), 0);
         for (file, findings) in findings.collect::<Vec<_>>() {
@@ -114,7 +114,12 @@ impl Save {
     }
 
     /// The files are numbered from 0 in their order, as in every binder of the games, and have the flags of the binder.
-    fn write(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
+    fn write(
+        &self,
+        files: &SaveFiles,
+        binder: &Binder,
+        is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
+    ) -> Result<()> {
         let path = binder.path.as_str();
         let unreadable = || (self.text)("EDITOR_Data_Failed_Read_Container", &[path]);
         let data = files.files().fs().try_read(&binder.path)?.ok_or_else(|| AppError::not_found(unreadable()))?;
@@ -126,7 +131,7 @@ impl Save {
         drop(data);
 
         let on_disk = std::mem::take(container.files_mut());
-        *container.files_mut() = rebuild(binder, on_disk, |file| self.is_written_anew(file))?;
+        *container.files_mut() = rebuild(binder, on_disk, is_written_anew)?;
         let plain = container.write()?;
         drop(container);
         files.write(&binder.path, &compress_for_save(plain, compression, &self.text)?)

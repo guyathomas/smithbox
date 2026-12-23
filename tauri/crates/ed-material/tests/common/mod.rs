@@ -301,3 +301,15 @@ pub fn content(data: &[u8]) -> (DcxType, Vec<u8>) {
         (DcxType::None, data.to_vec())
     }
 }
+
+/// A project of the fixtures: `des`, `ds1`, `ds3`, `sdt`, `er` or `ac6`.
+pub fn project(name: &str) -> World {
+    let case: Json = fixture(&format!("project_{name}.json"));
+    let game = ProjectType::GAMES.into_iter().find(|game| game.to_string() == case["Game"]).unwrap();
+    World::new(game, &files_of(&case))
+}
+
+pub fn files_of(case: &Json) -> BTreeMap<String, Vec<u8>> {
+    let files = case["Files"].as_object().unwrap().iter();
+    files.map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap()))).collect()
+}

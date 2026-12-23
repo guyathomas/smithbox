@@ -14,6 +14,8 @@ pub struct Binder {
     pub path: VfsPath,
     /// The file name without its extensions.
     pub name: String,
+    /// Whether it was read from the project, or saved to it, and not only from the game.
+    pub(super) is_own: bool,
     files: Vec<MaterialFile>,
     /// The files that were in the binder when it was last read or saved, by name.
     names_on_disk: Arc<HashSet<Arc<str>>>,
@@ -125,7 +127,7 @@ impl Binder {
         };
         let files: Vec<_> = files.into_iter().map(file).collect();
         let names_on_disk = Arc::new(files.iter().map(|file| file.key.clone()).collect());
-        Self { doc: DocId(0), source, path, name, files, names_on_disk, saves: 0 }
+        Self { doc: DocId(0), source, path, name, is_own: false, files, names_on_disk, saves: 0 }
     }
 
     pub(super) fn set_ids(&mut self, doc: DocId, ids: std::ops::Range<u32>) {
@@ -183,6 +185,7 @@ impl Binder {
     /// Notes that the files of `written`, a copy of this binder from before, are on the disk now, in this order.
     pub(super) fn saved(&mut self, written: &Self) {
         self.saves += 1;
+        self.is_own = true;
         let mut places = Places::default();
         self.names_on_disk = Arc::new(written.files.iter().map(|file| file.key.clone()).collect());
         let on_disk = |file: &MaterialFile| {
