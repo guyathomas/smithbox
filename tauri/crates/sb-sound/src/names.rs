@@ -43,7 +43,7 @@ fn regex(pattern: &str) -> Regex {
     Regex::new(pattern).expect("the pattern is right")
 }
 
-// As in C#, a line feed at the end is let through and \d is any digit
+// As in C#, a line feed at the end is let through and \d is any digit (in C# only those up to U+FFFF)
 
 /// A letter and 6 to 10 digits, then letters (b, dummy) or anything after an underscore (_01, _stereo). Shorter numbers are
 /// characters (c3471_attack_swing).

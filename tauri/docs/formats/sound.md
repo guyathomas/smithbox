@@ -41,6 +41,15 @@ sb-sound, in tauri/crates. Knows nothing of projects, archives or playback.
   file's size.
 - **Where:** FevFile.cs, ReadLegacySoundDefs **Problem:** The search for the table ends when a wrong one breaks off in the last
   three bytes of the file (ArgumentException isn't caught there, other errors are). **Handled by:** Rust goes on searching.
+- **Where:** FevFile.cs, ReadSoundDefs and ReadLegacySoundDefs **Problem:** The table of definitions is searched for byte by
+  byte. In a damaged one every definition can look like the start of another table, and each is read to the place where they
+  break off. A file of 512 KB made for it takes 12 to 30 seconds, one of 2 MB 8 minutes. **Handled by:** Rust remembers how
+  many definitions can be read from a place, and finds the same table or none.
+- **Where:** WwiseBank.cs, WwiseBankWriter.cs, SoundBanksInfo.cs **Problem:** Chunks, objects, wems and lists of a damaged file
+  can be in the same place, so that half a megabyte takes gigabytes or minutes. **Handled by:** Rust returns an error once they
+  have more than four times the file's size (sections that share their banks 16 times), or more events than there is room for.
+- **Where:** WwiseHirc.cs, EventMedia **Problem:** A node is followed again for every action of an event that starts it.
+  **Handled by:** Rust follows it once, with the same wems in the same order.
 - **Where:** WwiseBankWriter.cs **Problem:** A chunk ID with bytes above 0x7F is written with question marks. **Handled by:**
   Rust writes the ID as it was.
 
@@ -49,8 +58,11 @@ sb-sound, in tauri/crates. Knows nothing of projects, archives or playback.
 - "None" is an `Option`, not -1 (`loop_start`, `loop_end`, `data_size`, `sample_count`, `hirc_body`).
 - A sound ID is a letter and a number (`SoundId`), not two strings. Displaying it gives the number as params have it.
 - `match_event_names` returns both results, `events_for_bank` an iterator, and names that several things share are `Arc<str>`.
-- Names, samples, objects and lists that overlap in a damaged file are an error past a limit, so that a small file can't take
-  all memory.
+- Names, samples, objects, wems and lists that overlap in a damaged file are an error past a limit, so that a small file can't
+  take all memory (`Budget` in data.rs). A good file has nothing that overlaps, and can't get near the limits.
+- An object of a Wwise bank is left out, and counted in `parse_errors`, if what its counts say doesn't fit between its start
+  and its end. C# keeps a few damaged music tracks whose sizes lead backwards, with a parent that is garbage.
+- A size of -1 that is worked out for a sample of a damaged FSB5 is `Some(-1)`. In C# it is the same as none.
 - Error texts that are .NET's own are worded differently.
 
 ## Api

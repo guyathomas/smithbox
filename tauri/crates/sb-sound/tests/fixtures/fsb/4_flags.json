@@ -1,0 +1,80 @@
+{
+  "version": "FSB4",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 75610,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 95064,
+      "has_data": true,
+      "seconds": 4614903896528486415
+    },
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 99292,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "IMA ADPCM",
+      "data_size": 59668,
+      "has_data": true,
+      "seconds": 4616755989109937465
+    },
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 31332,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "XMA",
+      "data_size": 28386,
+      "has_data": true,
+      "seconds": 4609078219786015274
+    },
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 77372,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "GC ADPCM",
+      "data_size": 7872,
+      "has_data": true,
+      "seconds": 4615083836268700175
+    },
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 35762,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "XMA",
+      "data_size": 67453,
+      "has_data": true,
+      "seconds": 4609983024609110571
+    },
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 65790,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 81097,
+      "has_data": true,
+      "seconds": 4613901054162482372
+    }
+  ],
+  "bytes": 1335349535
+}

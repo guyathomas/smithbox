@@ -197,7 +197,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("fsb/5_version_0", Fsb5(0, 15, true, samples[..3]));
         File("fsb/5_no_names", Fsb5(1, 11, false, samples[..4]));
         File("fsb/5_empty", Fsb5(1, 2, true));
-        for (int codec = -1; codec < 20; codec += codec is > 0 and < 15 ? 5 : 1)
+        for (int codec = -1; codec < 20; codec++)
             File($"fsb/5_codec_{codec}", Fsb5(1, codec, true, samples[..1]));
 
         samples[0].Extra = [(1, [6]), (2, new Data().I(12345).Bytes), (3, new Data().I(100, 900).Bytes)];
@@ -218,6 +218,11 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         for (int i = 0; i < modes.Length; i++)
             full.D(Sample4(i % 2 == 0 ? 0x50 : 0x68, $"s{i:D9}", modes[i], i % 3, i % 4 * 100).Bytes);
         File("fsb/4_full", full.Zeros(16).Bytes);
+        // Several codecs in one: which of them counts
+        var flags = Header4(6, 0);
+        foreach (uint mode in new uint[] { 0x400200, 0x1400000, 0x3000000, 0x2000010, 0x1000010, 0x2000200 })
+            flags.D(Sample4(0x50, "a", mode, 0, 0).Bytes);
+        File("fsb/4_flags", flags.Zeros(16).Bytes);
         File("fsb/4_names", Header4(4, 0).D(Sample4(0x50, new string('x', 30), 0x200, 0, 0).Bytes).D(Sample4(0x50, "a\0b", 0x200, 0, 5).Bytes)
             .D(Sample4(0x50, "", 0x200, 5, 0).Bytes).D(Sample4(0x50, "\u00E9.wav", 0x200, 0, 0).Bytes).Zeros(16).Bytes);
         File("fsb/4_basic", Header4(4, 2).D(Sample4(0x50, "v001000000.wav", 0x200, 0, 99).Bytes).I(500, 200, 0, 300, 700, 400).Zeros(8).Bytes);
@@ -434,7 +439,9 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         // How far the list of banks is searched for on its own
         foreach (int place in new[] { 0x3FFC, 0x3FFD })
             File($"fev/lgcy_at_{place:X}", Riff("FEV ", ("junk", new byte[place - 20]), ("LGCY", BankEntry("ab"))));
-        File("fev/riff_waveform_type", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(Defs(defs[1]), new byte[4], new Data().I(1, 7, 0, 2, 0, 100).Inline("a").I(0, 0, 0).I(1, 100).Inline("b").I(0, 0, 0).Bytes))));
+        File("fev/riff_waveform_type", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(new Data().I(1, 7, 0, 2, 0, 100).Inline("a").I(0, 0, 0).I(1, 100).Inline("b").I(0, 0, 0).Bytes, new byte[4], Defs(defs[1])))));
+        // The second layer isn't found, and that of the next event isn't it
+        File("fev/riff_next_event", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(banks, Defs(defs), Event(1, 2, Layer(0), new byte[8]), Event(2, 1, Layer(1)), new byte[24]))));
 
         string[] names = ["frpg_c1070", "frpg_main"];
         Def[] legacyDefs =
@@ -544,7 +551,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
 
     private static byte[] NewWem(int size) => Enumerable.Range(0, size).Select(i => (byte)(i * 7 + 1)).ToArray();
 
-    /// <summary>The tests replace the same (tests/parity.rs).</summary>
+    /// <summary>The tests replace the same (tests/common/mod.rs).</summary>
     private static readonly Dictionary<uint, WwiseMediaReplacement>[] Replacements =
     [
         [],
@@ -708,6 +715,8 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("bank/long_name", new Data().Chunk("STID", new Data().I(1, 2).U(8).B(200).T(new string('n', 200)).U(9).B(1).T("x").Bytes).Bytes);
 
         File("bank/many_places", WwiseFile(135, Hirc(Track(1, Base(135, 0), 0, new int[30], Enumerable.Repeat(Source(100), 1002).ToArray())), []));
+        // What follows the only wem of a track isn't another one of it
+        File("bank/track_count", WwiseFile(135, Hirc(Object(11, 1, new Data().B(0).I(1).D(Source(100)).D(Source(200)).D(Source(300)).Bytes)), [9, 9, 9]));
         // Just long enough for what they say they have, or not
         byte[] place = new Data().U(0x00040001).B(0).U(100).I(64).Bytes, places = new Data().B(0).I(2).D(place).D(place).D(place).Bytes;
         File("bank/shortest_objects", WwiseFile(135, Hirc(Object(2, 1, place), Object(2, 2, place[..12]), Object(11, 3, places[..18]), Object(11, 4, places[..19]), Object(11, 5, places[..5]),
@@ -725,6 +734,10 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             Object(2, 4, Concat(Source(9, plugin: 0x00120032, parameters: Junk(3)), Base(135, 7))),
             Object(4, 5, new Data().B(0x80, 0x80, 0x80, 0x80, 0x02).U(1, 2).Bytes),
             Object(4, 6, new Data().B(0x80, 0x80, 0x80, 0x80, 0x82).U(1, 2).Bytes)), []));
+        // A node with the ID that means no parent
+        File("bank/node_zero", WwiseFile(135, Hirc(Object(5, 0, Base(135, 0)), Object(2, 1, Concat(Source(100), Base(135, 0))), Action(2, 0x0403, 0), BankEvent(3, 135, 2)), [9]));
+        // The ID of a replaced wem in the place where a sound would have it, but after its end
+        File("bank/sound_before_id", WwiseFile(135, Hirc(Object(2, 1, new Data().U(0x00040001).B(0).Bytes), new Data().B(100).I(0).Bytes, Object(5, 2, Base(135, 0))), [9]));
         File("bank/nothing", []);
     }
 
@@ -792,6 +805,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("wem/format_cut_more", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 15))));
         File("wem/format_16", WemFile(false, ("fmt ", 0x10, Format(1, 16))));
         File("wem/no_samples", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, samples: 0)), ("data", 12000, [])));
+        File("wem/one_sample", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, samples: 1)), ("data", 12000, [])));
         File("wem/many_samples", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, samples: -2)), ("data", 12000, [])));
         File("wem/no_rate", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, 0, 0)), ("data", 12000, [])));
         File("wem/negative_rate", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, -1, -1)), ("data", 12000, [])));
@@ -896,14 +910,28 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
     }
 
     /// <summary>
-    /// Whether a byte is in the ID of a chunk. C# writes those outside ASCII as question marks, the Rust as they are.
+    /// Whether a bank has a chunk with an ID that isn't ASCII, which C# writes with question marks and the Rust as it was, or
+    /// a wem near 2 GB, whose place is negative in C#.
     /// </summary>
-    private static bool IsChunkId(byte[] data, int position)
+    private static bool IsKnownDifference(byte[] data)
     {
-        for (int at = 0; at <= position && at + 8 <= data.Length; at += 8 + BitConverter.ToInt32(data, at + 4))
+        try
         {
-            if (position < at + 4)
+            if (WwiseBank.Read(data).InBankMedia.Any(m => m.Offset < 0))
                 return true;
+        }
+        catch (Exception)
+        {
+            // An error in both
+        }
+        for (long at = 0; at + 8 <= data.Length;)
+        {
+            if (data.AsSpan((int)at, 4).ContainsAnyExceptInRange((byte)0, (byte)0x7F))
+                return true;
+            int size = BitConverter.ToInt32(data, (int)at + 4);
+            if (size < 0)
+                return false;
+            at += 8L + size;
         }
         return false;
     }
@@ -932,12 +960,12 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
                 else
                 {
                     byte value = (byte)(i % 3 == 0 ? _random.Next(256) : i % 3 == 1 ? data[position] ^ 1 << _random.Next(8) : new[] { 0, 1, 0x7F, 0x80, 0xFF }[_random.Next(5)]);
-                    if (name.StartsWith("bank/") && IsChunkId(data, position))
-                        value &= 0x7F;
                     damaged = (byte[])data.Clone();
                     damaged[position] = value;
                     change = $"{value:X2}";
                 }
+                if (name.StartsWith("bank/") && IsKnownDifference(damaged))
+                    continue;
                 list.Append($"{position:X} {change} {Hash(JsonSerializer.SerializeToNode(Read(name, damaged), Options)):X8}\n");
             }
         }
@@ -994,7 +1022,8 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             "\u00E9.wav", "wav", "a.wav", "cs_c2010", "CS_C2010", "fdp_c1070", "frpg2_c1000", "frpg_c1070", "sprj_c1020", "fdlc_c1", "fdlc_c1234", "cs_cs_c2010", "c2010", "c20100", "c201", "c2010\n", "vc100", "vc100a", "VC123", "vc12", "aeg027_002", "AEG027_002",
             "cs_aeg027_002", "aeg27_002", "aeg027_002_1", "cs_m10", "fdp_m30", "m10_00", "m10_00_01", "m10_00_01_02", "m10_00_01_02_03", "m1", "m100", "M61_44_54", "s10_00_0030", "frpg_s10_01_0030", "s10_00_003", "s10_00_00300", "m\u0661\u0662", "c\u0661\u0662\u0663\u0664",
             "cs_", "cs", "\u00E9\u00E9\u00E9", "sprj_c1020_eng", "vm10_enu", "vm10_ENU", "vm10_en", "_eng", "x_eng_eng", "a\nb_eng", "b_eng\n", "b_kok_", "main_thth", "a_ded", "a_eng", "a_enu", "a_esa", "a_ese", "a_frf", "a_iti", "a_jaj", "a_ptb", "a_kok", "a_zht", "a_zhs", "a_rur", "a_plp", "a_ara", "a_thth",
-            "\u00E9_jaj", "a_e\u017Fa", "Init", "\u00C9A", "\u212A", "\u0130", "\U0001F600", "init.bnk",
+            "\u00E9_jaj", "a_e\u017Fa", "Init", "\u00C9A", "\u212A", "\u0130", "\U0001F600", "init.bnk", "aeg027_002\n", "cs_m10\n", "m10_00_01_02\n", "s10_00_0030\n", "vc100\n", "aeg\u0660\u0662\u0667_002", "s\u0661\u0660_00_0030", "s10_00_00\u0663\u0660",
+            "m10_\u0660\u0660", "s10_00_0030_1", "s1_00_0030", "aeg0270_002", "aeg027_0020", "fdp_vc100", "fdp_c2010\n",
         ];
         _fixtures.Json("names.json", names.Select(name =>
         {
@@ -1029,6 +1058,10 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             ("cs_c2010\n", [], ["Play_c201000001"]),
             ("cs_c\u0662\u0660\u0661\u0660", [], ["Play_c\u0662\u0660\u0661\u066000001"]),
             ("cs_c2010", ["c201000001"], []),
+            ("fdp_c2010", [], ["Play_c201000001"]),
+            ("cs_vc100", [], ["Play_v100000001"]),
+            ("vc100\n", [], ["Play_v100000001"]),
+            ("vc\u0661\u0660\u0660", [], ["Play_v\u0661\u0660\u0660000001"]),
         ];
         _fixtures.Json("event_names.json", cases.Select(c =>
         {

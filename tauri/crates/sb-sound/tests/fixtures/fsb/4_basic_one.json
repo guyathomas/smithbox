@@ -7,14 +7,14 @@
       "name": "one",
       "sample_rate": 22050,
       "channels": 1,
-      "sample_count": 65790,
+      "sample_count": 84034,
       "loop_start": null,
       "loop_end": null,
       "codec": "PCM8",
-      "data_size": 81097,
+      "data_size": 48619,
       "has_data": true,
-      "seconds": 4613901054162482372
+      "seconds": 4615764175967510657
     }
   ],
-  "bytes": 952175073
+  "bytes": 41742845
 }

@@ -206,7 +206,7 @@ impl Fields<'_> {
     }
 
     /// Fails for a count that can't be right before anything is read for it. C# reads on, and seldom gets to an end, with
-    /// what it found in other objects.
+    /// what it found in other objects. It also gets there if the counts of a track lead back again and again (points of -1).
     fn check_count(&self, count: u32, size: i64) -> Result<()> {
         // What was read before can lead back to before the object
         if self.q.max(self.start) + i64::from(count) * size > self.end {

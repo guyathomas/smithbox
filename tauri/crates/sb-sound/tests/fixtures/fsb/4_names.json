@@ -7,50 +7,50 @@
       "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       "sample_rate": 22050,
       "channels": 1,
-      "sample_count": 75610,
+      "sample_count": 17397,
       "loop_start": null,
       "loop_end": null,
       "codec": "MPEG",
-      "data_size": 95064,
+      "data_size": 70165,
       "has_data": true,
-      "seconds": 4614903896528486415
+      "seconds": 4605281715936874105
     },
     {
       "name": "a\u0000b",
       "sample_rate": 22050,
       "channels": 1,
-      "sample_count": 99292,
+      "sample_count": 58441,
       "loop_start": 0,
       "loop_end": 5,
       "codec": "MPEG",
-      "data_size": 59668,
+      "data_size": 54018,
       "has_data": true,
-      "seconds": 4616755989109937465
+      "seconds": 4613150556347027820
     },
     {
       "name": "",
       "sample_rate": 22050,
       "channels": 1,
-      "sample_count": 31332,
+      "sample_count": 7214,
       "loop_start": 5,
       "loop_end": 0,
       "codec": "MPEG",
-      "data_size": 28386,
+      "data_size": 48276,
       "has_data": true,
-      "seconds": 4609078219786015274
+      "seconds": 4599565310205770003
     },
     {
       "name": "?.wav",
       "sample_rate": 22050,
       "channels": 3,
-      "sample_count": 77372,
+      "sample_count": 15564,
       "loop_start": null,
       "loop_end": null,
       "codec": "MPEG",
-      "data_size": 7872,
+      "data_size": 2415,
       "has_data": true,
-      "seconds": 4615083836268700175
+      "seconds": 4604532954202908561
     }
   ],
-  "bytes": 1739456657
+  "bytes": 4045406685
 }

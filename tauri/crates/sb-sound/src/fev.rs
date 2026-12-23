@@ -102,8 +102,8 @@ impl FevEvent {
 }
 
 impl FevFile {
-    /// A file that isn't an event project gives an empty one with an [`error`](Self::error). A RIFF FEV whose chunks or
-    /// string table are damaged fails.
+    /// A file that isn't an event project, or whose chunks aren't found, gives an empty one with an
+    /// [`error`](Self::error). A damaged string table fails.
     pub fn read(data: &[u8]) -> Result<Self> {
         let d = Data(data);
         if data.len() >= 8 && d.is_at(0, "FEV1") {

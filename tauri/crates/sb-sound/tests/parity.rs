@@ -20,6 +20,10 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
                 compare(expected, actual, &format!("{path}[{i}]"), differences);
             }
         }
+        (Value::Object(expected), Value::Object(actual)) => {
+            let keys = |object: &serde_json::Map<String, Value>| object.keys().cloned().collect::<Vec<_>>().join(", ");
+            differences.push(format!("{path}: {} in C#, {} here", keys(expected), keys(actual)));
+        }
         _ if expected != actual => differences.push(format!("{path}: {expected} in C#, {actual} here")),
         _ => (),
     }

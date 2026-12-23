@@ -7,26 +7,26 @@
       "name": "a",
       "sample_rate": 22050,
       "channels": 2,
-      "sample_count": 17397,
+      "sample_count": 28718,
       "loop_start": 1,
       "loop_end": 2,
       "codec": "MPEG",
-      "data_size": 70165,
+      "data_size": 84341,
       "has_data": true,
-      "seconds": 4605281715936874105
+      "seconds": 4608544323666924731
     },
     {
       "name": "b",
       "sample_rate": 22050,
       "channels": 2,
-      "sample_count": 58441,
+      "sample_count": 47534,
       "loop_start": null,
       "loop_end": null,
       "codec": "PCM8",
-      "data_size": 54018,
+      "data_size": 57092,
       "has_data": true,
-      "seconds": 4613150556347027820
+      "seconds": 4612036706888167729
     }
   ],
-  "bytes": 474372583
+  "bytes": 2297677214
 }

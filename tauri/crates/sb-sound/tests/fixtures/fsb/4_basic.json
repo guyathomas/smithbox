@@ -7,13 +7,13 @@
       "name": "v001000000.wav",
       "sample_rate": 22050,
       "channels": 3,
-      "sample_count": 35762,
+      "sample_count": 75261,
       "loop_start": 0,
       "loop_end": 99,
       "codec": "MPEG",
-      "data_size": 67453,
+      "data_size": 734,
       "has_data": true,
-      "seconds": 4609983024609110571
+      "seconds": 4614868255796741465
     },
     {
       "name": "v001000000.wav #1",
@@ -52,5 +52,5 @@
       "seconds": 4584735906371535888
     }
   ],
-  "bytes": 2892866062
+  "bytes": 3819954191
 }
