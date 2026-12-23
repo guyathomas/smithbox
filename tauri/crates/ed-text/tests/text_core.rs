@@ -1374,6 +1374,23 @@ fn loading_again_and_closing() {
     }
 }
 
+/// How many FMGs have a comparison that is kept.
+fn compared(world: &World) -> usize {
+    world.read(|_, banks| format!("{banks:?}").matches("Compared {").count())
+}
+
+/// Whoever reads a container compares it too, so that the first list of all doesn't keep edits waiting for that.
+#[test]
+fn what_is_read_is_compared() {
+    let world = World::of(&fixture("er_french"));
+    let count = || world.read(|_, banks| banks.primary.docs().filter(|doc| banks.vanilla_doc(doc).is_some()).count());
+    let before = count();
+    assert_eq!(compared(&world), before);
+    preload(&world.cx()).unwrap();
+    assert!(count() > before);
+    assert_eq!(compared(&world), count());
+}
+
 /// The texts of another project of the same game.
 #[test]
 fn other_projects_beside_this_one() {
@@ -1413,6 +1430,9 @@ fn other_projects_beside_this_one() {
         banks.remove_other("a");
         Ok(())
     });
+    // Nothing of them is left
+    let own = world.read(|_, banks| banks.primary.docs().filter(|doc| banks.vanilla_doc(doc).is_some()).count());
+    assert_eq!(compared(&world), own);
     let mut wrong = model.clone();
     wrong.descriptor.project_type = ProjectType::NR;
     assert_eq!(load_other(&world.cx(), "c", &wrong).unwrap_err().code, ErrorCode::Invalid);
@@ -1828,8 +1848,39 @@ fn a_comparison_is_always_current() {
     // Empty isn't the same as none
     set(&world, ITEM, 10, 1, "");
     assert_eq!(compare(), (VanillaStatus::Modified, vec![], vec![101], vec![]));
-    TextBanks::refresh_diffs(&world.cx()).unwrap();
+    TextBanks::refresh_diffs(&world.cx(), None).unwrap();
     assert_eq!(compare().2, [101]);
+}
+
+/// An FMG with two entries for an ID of which one goes, or that gets a third, isn't as in the game.
+#[test]
+fn repeated_ids_count() {
+    let world = World::edited();
+    type Make<'a> = &'a dyn Fn(&Project, Vec<u32>) -> Box<dyn Action>;
+    let change = |make: Make<'_>| {
+        world.edit(|project| {
+            let banks = project.parts.get::<TextBanks>()?;
+            let npc = banks.doc(doc(banks, ITEM, 18)).unwrap();
+            assert_eq!(banks.fmg_status(npc.id), VanillaStatus::Unchanged);
+            let same: Vec<_> = npc.with_id(105).map(|index| npc.uids()[index]).collect();
+            assert_eq!(same.len(), 2);
+            let (npc, action) = (npc.id, make(project, same));
+            project.execute(HISTORY, action)?;
+            assert_eq!(project.parts.get::<TextBanks>()?.fmg_status(npc), VanillaStatus::Modified);
+            Ok(())
+        });
+        let all = world.call("text/containers", json!(null)).unwrap();
+        assert_eq!(all["containers"][0]["vanilla"], "Modified");
+        world.edit(|project| project.undo(HISTORY));
+    };
+    for which in 0..2 {
+        change(&|project, same| Box::new(DeleteEntries::new(project, vec![same[which]]).unwrap().unwrap()));
+    }
+    // With the text of the last one, so that only their number is another
+    change(&|project, same| Box::new(AddEntries::copies(project, &[(same[1], 105)]).unwrap().unwrap()));
+    // One of 105 for one of 104: as many as before
+    change(&|project, same| Box::new(SetIds::new(project, vec![(same[1], 104)]).unwrap().unwrap()));
+    world.read(|_, banks| assert!(banks.diff(doc(banks, ITEM, 18)).unwrap().is_empty()));
 }
 
 #[test]
@@ -2016,6 +2067,14 @@ fn queries() {
     world.host.shared.update::<Settings, _>(|all| all.text_editor.TextEditor_Include_Vanilla_Cache = false);
     assert_eq!(window(0, 1)[0]["vanilla"], "None");
     assert_eq!(world.call("text/deleted", json!({ "fmg": fmg })).unwrap()["entries"], json!([]));
+    let entry = world.call("text/entry", json!({ "entry": entries[0]["entry"] })).unwrap();
+    assert_eq!((&entry["entry"]["vanilla"], &entry["vanillaText"]), (&json!("None"), &json!(null)));
+    let container = world.call("text/container", json!({ "container": info["container"] })).unwrap();
+    assert_eq!((&container["info"]["vanilla"], &container["fmgs"][0]["vanilla"]), (&json!("None"), &json!("None")));
+
+    let all = world.call("text/containers", json!(null)).unwrap();
+    assert!(all["containers"].as_array().unwrap().iter().all(|one| one["vanilla"] == "None"), "{all}");
+
     for (name, args) in [
         ("text/container", json!({ "container": 0 })),
         ("text/entries", json!({ "fmg": 0, "first": 0, "count": 1 })),

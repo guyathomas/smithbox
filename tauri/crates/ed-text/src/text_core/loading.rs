@@ -84,11 +84,15 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         project.parts.insert(banks);
         Ok(())
     })?;
-    // Only so that the first list doesn't wait for it
-    if let Err(error) = TextBanks::refresh_diffs(cx) {
+    compare_ahead(cx, None);
+    cx.progress(10, 10)
+}
+
+/// So that the first list of containers doesn't wait for the comparison, while edits wait for the list.
+pub(super) fn compare_ahead(cx: &TaskContext, container: Option<u32>) {
+    if let Err(error) = TextBanks::refresh_diffs(cx, container) {
         tracing::debug!("Texts weren't compared: {error}");
     }
-    cx.progress(10, 10)
 }
 
 /// Reads the containers of the other languages that the game uses, one after another so that it isn't felt

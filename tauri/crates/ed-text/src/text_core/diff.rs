@@ -2,7 +2,8 @@
 //! the same as an empty one.
 //!
 //! Of several entries with the same ID the first is compared with the first of the game, and so on. In C# all are compared with
-//! the last one, so that files nobody has changed show changes.
+//! the last one, so that files nobody has changed show changes. When there are more or fewer of them than in the game, the
+//! FMG is modified, whatever their texts.
 //!
 //! Everything here is of the current state. What was compared is kept until one of the two FMGs changes, so an edit costs one
 //! comparison of one FMG.
@@ -27,11 +28,13 @@ pub struct FmgDiff {
     /// Entries of the game's FMG with an ID that this one doesn't have, in the order they have there. Of several with the
     /// same one the first.
     pub deleted: Vec<u32>,
+    /// Whether there are more or fewer entries than in the game's with an ID that both have.
+    pub is_recounted: bool,
 }
 
 impl FmgDiff {
     pub fn is_empty(&self) -> bool {
-        self.added.is_empty() && self.modified.is_empty() && self.deleted.is_empty()
+        self.added.is_empty() && self.modified.is_empty() && self.deleted.is_empty() && !self.is_recounted
     }
 
     fn of(doc: &FmgDoc, vanilla: &FmgDoc) -> Self {
@@ -50,8 +53,17 @@ impl FmgDiff {
         let is_deleted = |index: usize, id: i32| !doc.has_id(id) && vanilla.first_with_id(id) == Some(index);
         diff.deleted
             .extend(theirs.filter(|(index, (entry, _))| is_deleted(*index, entry.id)).map(|(_, (_, uid))| *uid));
+        diff.is_recounted = has_repeats_unlike(doc, vanilla) || has_repeats_unlike(vanilla, doc);
         diff
     }
+}
+
+/// Whether one FMG has several entries with an ID, of which the other has some, but not as many.
+fn has_repeats_unlike(doc: &FmgDoc, other: &FmgDoc) -> bool {
+    doc.repeats().any(|(id, count)| {
+        let theirs = other.with_id(id).len();
+        theirs > 0 && theirs != count
+    })
 }
 
 /// The entry of the game that the one at `index` is compared with. When there are more with the ID than in the game, the last
@@ -89,6 +101,10 @@ impl DiffCache {
         let compared = Compared { with: vanilla.id, changes: (doc.changes(), vanilla.changes()), diff };
         self.0.lock().insert(doc.id, compared);
     }
+
+    pub fn retain(&self, keep: impl Fn(&DocId) -> bool) {
+        self.0.lock().retain(|doc, _| keep(doc));
+    }
 }
 
 /// Whether the user wants to see what differs from the game (`TextEditor_Include_Vanilla_Cache`). The functions of
@@ -119,7 +135,8 @@ impl TextBanks {
         }))
     }
 
-    /// `Added` when the game has no such FMG or container, `Modified` when an entry was added, removed or has another text.
+    /// `Added` when the game has no such FMG or container, `Modified` when an entry was added, removed or has another text, also
+    /// one of several with the same ID.
     pub fn fmg_status(&self, doc: DocId) -> VanillaStatus {
         let Some(container) = self.container_of(doc) else { return VanillaStatus::None };
         let twin = self.vanilla.twin(container, container.language);
@@ -164,13 +181,21 @@ impl TextBanks {
         Some(if is_same { VanillaStatus::Unchanged } else { VanillaStatus::Modified })
     }
 
-    /// Compares the FMGs of the project that are read, outside of any lock, so that the first list of them has the answers
-    /// ready. Nothing needs it to be right.
-    pub fn refresh_diffs(cx: &TaskContext) -> Result<()> {
+    /// Compares the FMGs of a container of any bank, or of all of the project's, outside of any lock, so that the first list
+    /// of them has the answers ready. Nothing needs it to be right.
+    pub fn refresh_diffs(cx: &TaskContext, container: Option<u32>) -> Result<()> {
         let pairs: Vec<_> = cx.read(|project| {
             let banks = project.parts.get::<Self>()?;
-            let docs = banks.primary.docs();
-            Ok(docs.filter_map(|doc| Some((doc.clone(), banks.vanilla_doc(doc)?.clone()))).collect())
+            let docs: Vec<_> = match container {
+                _ if !is_wanted(project) => Vec::new(),
+                None => banks.primary.docs().collect(),
+                Some(id) => {
+                    let place = banks.place_of(id).and_then(|(which, index)| banks.bank(which)?.containers.get(index));
+                    place.iter().flat_map(|container| container.fmgs()).collect()
+                }
+            };
+            let pair = |doc: &FmgDoc| Some((doc.clone(), banks.vanilla_doc(doc)?.clone()));
+            Ok(docs.into_iter().filter_map(pair).collect())
         })?;
         for (doc, vanilla) in pairs {
             cx.check()?;
@@ -185,10 +210,12 @@ impl TextBanks {
 }
 
 /// How a container compares with the game's: of one that is read the texts as they are now, otherwise the file. That answer
-/// is `None` until the file was compared, which happens in the background.
+/// is `None` until the file was compared, which happens in the background. Always `None` when the user doesn't want to see it.
 pub(super) fn container_status(project: &Project, container: &Container) -> Result<VanillaStatus> {
-    let read = is_wanted(project).then(|| project.parts.get::<TextBanks>().map(|banks| banks.read_status(container)));
-    match read.transpose()?.flatten() {
+    if !is_wanted(project) {
+        return Ok(VanillaStatus::None);
+    }
+    match project.parts.get::<TextBanks>()?.read_status(container) {
         Some(status) => Ok(status),
         None => Ok(project.parts.get::<ProjectModel>()?.files.status(&container.file.path)),
     }

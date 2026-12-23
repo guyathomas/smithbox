@@ -94,17 +94,27 @@ impl FmgDoc {
         index.ok_or_else(no_entry)
     }
 
-    /// The indices of the entries with an ID, which can be several, in their order.
-    pub fn with_id(&self, id: i32) -> impl DoubleEndedIterator<Item = usize> + ExactSizeIterator + '_ {
-        let sorted = self.by_id.get_or_init(|| {
+    fn by_id(&self) -> &[(i32, u32)] {
+        self.by_id.get_or_init(|| {
             let mut sorted: Vec<_> = self.fmg.entries.iter().zip(0..).map(|(entry, index)| (entry.id, index)).collect();
             // Most are sorted already, which this sees at once
             sorted.sort_unstable();
             Arc::new(sorted)
-        });
+        })
+    }
+
+    /// The indices of the entries with an ID, which can be several, in their order.
+    pub fn with_id(&self, id: i32) -> impl DoubleEndedIterator<Item = usize> + ExactSizeIterator + '_ {
+        let sorted = self.by_id();
         let start = sorted.partition_point(|(other, _)| *other < id);
         let count = sorted[start..].iter().take_while(|(other, _)| *other == id).count();
         sorted[start..start + count].iter().map(|(_, index)| *index as usize)
+    }
+
+    /// The IDs that several entries have, and how many.
+    pub(super) fn repeats(&self) -> impl Iterator<Item = (i32, usize)> + '_ {
+        let same = self.by_id().chunk_by(|a, b| a.0 == b.0);
+        same.filter(|same| same.len() > 1).map(|same| (same[0].0, same.len()))
     }
 
     /// The first entry with an ID, which is the one that the games and all lookups take.

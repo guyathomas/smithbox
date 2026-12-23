@@ -16,7 +16,7 @@ use sb_project::vfs::Text;
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
 
-use super::loading::{log_failure, EDITOR};
+use super::loading::{compare_ahead, log_failure, EDITOR};
 use super::names::Naming;
 use super::{text_of, FmgDoc, Origin, TextBanks, Which};
 
@@ -267,7 +267,7 @@ pub fn read_containers(cx: &TaskContext, containers: &[u32]) -> Result<usize> {
 pub(super) fn read_container(cx: &TaskContext, id: u32) -> Result<bool> {
     let Some(job) = cx.read(|project| Job::new(project, id))? else { return Ok(false) };
     // No lock of the project is held here, and whoever has this one takes them only for a moment
-    let _turn = loop {
+    let turn = loop {
         match job.reading.try_lock_for(Duration::from_millis(50)) {
             Some(turn) => break turn,
             None => cx.check()?,
@@ -281,7 +281,7 @@ pub(super) fn read_container(cx: &TaskContext, id: u32) -> Result<bool> {
     log_failure(&job.text, &job.file, &job.bank, read.as_ref().err());
     log_failure(&job.text, &job.file, "Vanilla", vanilla.as_ref().and_then(|read| read.as_ref().err()));
     let mut results = Some((read, vanilla));
-    cx.edit(|project| {
+    let is_read = cx.edit(|project| {
         let game = job.reader.game;
         let find = |project: &Project| project.parts.get::<TextBanks>().ok().and_then(|banks| banks.place_of(id));
         // Closed meanwhile, or loaded again
@@ -305,7 +305,12 @@ pub(super) fn read_container(cx: &TaskContext, id: u32) -> Result<bool> {
             project.emit(Event::DocChanged(changed));
         }
         Ok(is_read)
-    })
+    })?;
+    drop(turn);
+    if is_read {
+        compare_ahead(cx, Some(id));
+    }
+    Ok(is_read)
 }
 
 fn with_docs(

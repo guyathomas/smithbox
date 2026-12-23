@@ -315,6 +315,7 @@ impl TextBanks {
         });
         let places = &self.places;
         self.blocks.retain(|doc| places.contains_key(doc));
+        self.diffs.retain(|doc| places.contains_key(doc));
     }
 }
 
