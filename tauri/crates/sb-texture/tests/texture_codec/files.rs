@@ -126,8 +126,8 @@ fn targa_files_are_known_by_their_header() {
     }
 }
 
-/// The C# application takes the second byte of the first of these for alpha, makes the second black and clear, and fails
-/// on the last.
+/// The C# application takes the second byte of the first of these for alpha, makes the second black and clear, and
+/// fails on the last.
 #[test]
 fn targa_files_that_imagesharp_misreads() {
     let file =
