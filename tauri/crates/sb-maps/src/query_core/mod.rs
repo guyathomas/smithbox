@@ -14,6 +14,7 @@ mod kept;
 mod number;
 mod plan;
 mod random;
+mod references;
 mod run;
 mod source;
 mod step;
@@ -30,5 +31,5 @@ pub use plan::{matched_fields, plan, MatchedField, Plan, PlannedChange, PlannedS
 pub use random::{Random, RandomSource};
 pub use run::{search, MapAccess, MapFailure, Monitor, QueryMatch, SearchSummary};
 pub use source::{all_sources, open_sources, EditorMaps, OpenState, Source, SourceData};
-pub use step::{parse_enum, to_type, EditStep, Operator, SkipReason};
+pub use step::{EditStep, Operator, SkipReason};
 pub use value::{enum_name, shown_value, type_name, value_text, FieldKind};

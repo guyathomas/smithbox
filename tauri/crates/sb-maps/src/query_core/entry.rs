@@ -39,6 +39,15 @@ impl Category {
         }
     }
 
+    /// The C# name of the list.
+    pub(super) fn list(self) -> &'static str {
+        match self {
+            Self::Part => "Parts",
+            Self::Region => "Regions",
+            Self::Event => "Events",
+        }
+    }
+
     pub fn title(self, text: &Text) -> String {
         let key = match self {
             Self::Part => "MAP_SearchTool_Category_Part",
@@ -74,6 +83,21 @@ pub struct EntryKey {
     pub name: String,
     pub alias: Arc<str>,
     pub id: Option<u32>,
+}
+
+impl EntryKey {
+    /// The entry as lists show it, without what a search matched (`MsbQueryRunner.GetEntryLabel`).
+    pub fn label(&self, text: &Text) -> String {
+        label(&self.name, &self.alias, &self.category.title(text), self.type_name)
+    }
+}
+
+/// The name of an entry, the alias of its model and its type.
+fn label(name: &str, alias: &str, title: &str, type_name: &str) -> String {
+    match alias.is_empty() {
+        true => format!("{name}  [{title}: {type_name}]"),
+        false => format!("{name} <{alias}>  [{title}: {type_name}]"),
+    }
 }
 
 /// An entry on its way through a search or an edit.
@@ -137,7 +161,7 @@ impl Titles {
         Self(Category::ALL.map(|category| category.title(text)))
     }
 
-    /// An entry as it is listed: its name, the alias of its model and its type (`MsbQueryRunner.GetEntryLabel`).
+    /// As [`EntryKey::label`].
     pub fn label(&self, entry: &Entry) -> String {
         let [part, region, event] = &self.0;
         let title = match entry.category {
@@ -145,11 +169,7 @@ impl Titles {
             Category::Region => region,
             Category::Event => event,
         };
-        let Entry { name, alias, type_name, .. } = entry;
-        match alias.is_empty() {
-            true => format!("{name}  [{title}: {type_name}]"),
-            false => format!("{name} <{alias}>  [{title}: {type_name}]"),
-        }
+        label(entry.name, entry.alias, title, entry.type_name)
     }
 }
 

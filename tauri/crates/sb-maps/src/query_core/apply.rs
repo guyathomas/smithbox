@@ -1,22 +1,19 @@
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashSet};
 
 use indexmap::IndexMap;
 use sb_contract::{AppError, InFile, Result};
 use sb_fields::Value;
-use sb_io::encoding::to_lower_invariant;
-use sb_msb::{MissingReference, Msb, MsbEntry};
+use sb_msb::MsbEntry;
 use sb_project::project_model::names::culture_key;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::WriteOptions;
 
-use super::entry::{Category, EntryKey, OpenEntry, Resolver};
+use super::entry::{EntryKey, OpenEntry, Resolver};
 use super::plan::{Plan, PlannedChange};
+use super::references::{explain, keep_references, Place};
 use super::run::{MapAccess, MapFailure, Monitor, QueryMatch};
 use super::source::{EditorMaps, OpenState};
 use crate::read::{find_map, MapFile, MapInfo};
-
-/// More names of what still refers to deleted entries than this aren't listed.
-const MAX_LISTED: usize = 20;
 
 /// What an edit or a deletion did, and what is left for the Map Editor to do (`MsbMassEditApplier.Result`).
 #[derive(Debug, Clone, Default)]
@@ -174,15 +171,23 @@ impl Applier<'_> {
         let mut file = file.ok_or_else(|| AppError::not_found(text("MAP_MassEditTool_Map_Not_Read")))?;
 
         let found = resolve_all(&file, work);
-        let applied =
-            if is_delete { delete_from_file(&mut file, &found)? } else { edit_file(&mut file, work, &found)? };
+        let applied = if is_delete {
+            // One that was matched twice counts once
+            let places: BTreeSet<_> = found.into_iter().flatten().collect();
+            self.result.stale += work.len() - places.len();
+            delete_from_file(&mut file, &places)?;
+            places.len()
+        } else {
+            let edited = edit_file(&mut file, work, &found)?;
+            self.result.stale += work.len() - edited;
+            edited
+        };
         if applied > 0 {
             write_map(project, &map, &mut file, self.write).map_err(|error| explain(&file, error))?;
             tracing::info!("{}", text("MAP_MassEditTool_Written"));
             self.result.written.push(name.to_owned());
+            self.result.applied += applied;
         }
-        self.result.applied += applied;
-        self.result.stale += work.len() - applied;
         Ok(())
     }
 }
@@ -224,7 +229,7 @@ fn delete_from_open(map: &str, open: &[OpenEntry], work: &[Work], result: &mut A
 }
 
 /// Where the entries are now. `None` for those that are gone.
-fn resolve_all(file: &MapFile, work: &[Work]) -> Vec<Option<(Category, usize)>> {
+fn resolve_all(file: &MapFile, work: &[Work]) -> Vec<Option<Place>> {
     let mut resolver = Resolver::new(file);
     work.iter().map(|work| Some((work.key.category, resolver.resolve(work.key)?.index))).collect()
 }
@@ -235,7 +240,7 @@ fn is_as_planned(entry: &dyn MsbEntry, changes: &[&PlannedChange]) -> bool {
 }
 
 /// Gives how many entries were changed.
-fn edit_file(file: &mut MapFile, work: &[Work], found: &[Option<(Category, usize)>]) -> Result<usize> {
+fn edit_file(file: &mut MapFile, work: &[Work], found: &[Option<Place>]) -> Result<usize> {
     let mut edited = 0;
     for (Work { changes, .. }, found) in work.iter().zip(found) {
         let Some((category, index)) = *found else { continue };
@@ -249,88 +254,13 @@ fn edit_file(file: &mut MapFile, work: &[Work], found: &[Option<(Category, usize
     Ok(edited)
 }
 
-/// Gives how many entries were deleted. An entry that was matched twice counts once.
-fn delete_from_file(file: &mut MapFile, found: &[Option<(Category, usize)>]) -> Result<usize> {
-    let mut places: Vec<_> = found.iter().flatten().copied().collect();
+fn delete_from_file(file: &mut MapFile, places: &BTreeSet<Place>) -> Result<()> {
+    keep_references(file, places)?;
     // The last first, so that the positions of the others stay
-    places.sort_unstable_by(|a, b| b.cmp(a));
-    places.dedup();
-    let mut names: HashMap<Category, HashSet<String>> = HashMap::new();
-    for (category, index) in &places {
-        let param = category.param_mut(file);
-        if let Some(name) = param.entry(*index).map(|entry| entry.name().to_owned()) {
-            names.entry(*category).or_default().insert(name);
-        }
-        param.remove(*index);
+    for (category, index) in places.iter().rev() {
+        category.param_mut(file).remove(*index);
     }
-    refuse_other_targets(file, &names)?;
-    Ok(places.len())
-}
-
-/// References are names, which are looked up without regard to case if no entry has the exact one. After a deletion, a
-/// reference could so quietly mean another entry. Refuses that; a name that no entry has any more is an error when
-/// writing.
-///
-/// The C# writes the map with the reference to the other entry.
-fn refuse_other_targets(file: &mut MapFile, deleted: &HashMap<Category, HashSet<String>>) -> Result<()> {
-    let mut others = Vec::new();
-    for (category, names) in deleted {
-        let lower: HashSet<_> = names.iter().map(|name| to_lower_invariant(name)).collect();
-        let param = category.param_mut(file);
-        for index in 0..param.len() {
-            let name = param.entry(index).map(|entry| entry.name().to_owned()).unwrap_or_default();
-            if lower.contains(&to_lower_invariant(&name)) {
-                others.push((*category, index, name));
-            }
-        }
-    }
-    if others.is_empty() {
-        return Ok(());
-    }
-    // Without the others under their names, what refers to them is missing too
-    rename(file, &others, |index| format!("\u{1}{index}"));
-    let missing = file.missing_references();
-    rename(file, &others, |index| others.get(index).map(|(_, _, name)| name.clone()).unwrap_or_default());
-
-    let like_deleted: HashSet<_> = deleted.values().flatten().map(|name| to_lower_invariant(name)).collect();
-    let is_like_deleted = |name: &str| like_deleted.contains(&to_lower_invariant(name));
-    let is_deleted = |name: &str| deleted.values().any(|names| names.contains(name));
-    let other_names: HashSet<_> = others.iter().map(|(_, _, name)| name.as_str()).collect();
-    let is_other = |name: &str| other_names.contains(name);
-    let mut unclear = missing?;
-    unclear.retain(|reference| {
-        let name = without_number(&reference.name);
-        is_deleted(&reference.name) || is_deleted(name) || (!is_other(&reference.name) && is_like_deleted(name))
-    });
-    refuse(&unclear)
-}
-
-fn rename(file: &mut MapFile, entries: &[(Category, usize, String)], name: impl Fn(usize) -> String) {
-    for (number, (category, index, _)) in entries.iter().enumerate() {
-        if let Some(entry) = category.param_mut(file).entry_mut(*index) {
-            entry.set_name(name(number));
-        }
-    }
-}
-
-/// The name of an entry from a reference that tells it from others with the same name: `a {2}`.
-fn without_number(name: &str) -> &str {
-    name.strip_suffix('}').and_then(|name| name.rsplit_once(" {")).map_or(name, |(name, _)| name)
-}
-
-/// An error that lists what refers to entries that aren't there, instead of only the first.
-fn explain(file: &MapFile, error: AppError) -> AppError {
-    let missing = file.missing_references().unwrap_or_default();
-    refuse(&missing).err().unwrap_or(error)
-}
-
-fn refuse(references: &[MissingReference]) -> Result<()> {
-    let Some(first) = references.first() else { return Ok(()) };
-    let mut details: Vec<_> = references.iter().take(MAX_LISTED).map(ToString::to_string).collect();
-    if references.len() > MAX_LISTED {
-        details.push(format!("and {} more", references.len() - MAX_LISTED));
-    }
-    Err(AppError::refused(first.to_string()).with_details(details.join("\n")))
+    Ok(())
 }
 
 /// Saves a map that isn't open in the Map Editor (`MsbDirectWriter`).

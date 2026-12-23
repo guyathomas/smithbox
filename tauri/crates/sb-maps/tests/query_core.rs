@@ -17,6 +17,7 @@ use sb_io::{Color, Vector2, Vector3, Vector4};
 use sb_maps::meta::{FieldMeta, MapMeta};
 use sb_maps::query_core::*;
 use sb_maps::read::{find_map, MapFile, MapInfo};
+use sb_msb::{Msb, MsbEntry};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{Text, VfsPath, WriteOptions};
 use sb_settings::localization::Argument;
@@ -381,8 +382,9 @@ fn steps_give_what_they_give_in_csharp() {
     for (ty, expected) in numbers.iter().zip(&fixture.rounded) {
         for (bits, expected) in fixture.floats.iter().zip(expected.split('|')) {
             let number = f64::from_bits(u64::from_str_radix(bits, 16).unwrap());
-            let found = show(to_type(&types.0[*ty], number));
-            check.eq(format!("{ty} {number}"), found.trim_start_matches('!'), expected);
+            let (ty, set) = (&types.0[*ty], step("", Operator::Set, &value_text(&Value::F64(number))));
+            let found = show(set.apply(ty, &ty.parse("0").unwrap(), &mut Fixed(&[], 0)));
+            check.eq(format!("{} {number}", type_name(ty)), found.trim_start_matches('!'), expected);
         }
     }
     check.finish(4_000);
@@ -1071,6 +1073,7 @@ fn an_edit_writes_files_and_hands_back_the_changes_of_open_maps() {
     let access = world.access(&(), Some(&editor));
     let (found, _) = find(&access, &*enemies().filter(None), &sources(&world, Some(&editor)), 0);
     assert_eq!(found.len(), 15);
+    assert_eq!(found[0].entry.label(&world.text), found[0].label);
     assert_eq!(unopened_maps(Some(&editor), &found), [SECOND]);
 
     let steps = [step("EntityID", Operator::Add, "10"), step("EntityGroupIDs[7]", Operator::Set, "5")];
@@ -1129,6 +1132,24 @@ fn an_edit_finds_entries_that_moved() {
     let result = apply_edit(&access, &found, &plan, &WriteOptions::default(), &());
     assert_eq!((result.applied, result.stale, result.written.len()), (0, 5, 0));
     assert!(world.saved(FIRST) == before);
+}
+
+#[test]
+fn an_entry_that_moved_is_the_first_with_its_name_and_type() {
+    let game = ProjectType::BB;
+    let map = map_bytes("bb/patrols");
+    let world = World::new(game, &[(FIRST, &map)], &[]);
+    let filter = Query { category: QueryCategory::Events, name: "path".into(), ..Default::default() }.filter();
+    let (found, _) = find(&world.access(&(), None), &*filter, &sources(&world, None), 0);
+    let map = read(game, &map);
+    let mut resolver = Resolver::new(&map);
+    let mut resolve = |key: EntryKey| resolver.resolve(&key).map(|found| found.index);
+    let last = &found.last().unwrap().entry;
+    assert_eq!((last.index, last.type_name), (5, "PatrolInfo"));
+    assert_eq!(resolve(last.clone()), Some(5));
+    assert_eq!(resolve(EntryKey { index: 4, ..last.clone() }), Some(1));
+    assert_eq!(resolve(EntryKey { index: 9, ..last.clone() }), Some(1));
+    assert_eq!(resolve(EntryKey { index: 4, name: "Path".into(), ..last.clone() }), None);
 }
 
 #[test]
@@ -1211,6 +1232,97 @@ fn nothing_refers_to_another_entry_after_a_deletion() {
     set(&mut unused, Category::Event, "Patrol", "WalkRegionNames[0]", "Way 2");
     unused.regions_mut().entry_mut(0).unwrap().set_name("WAY 1".into());
     assert_eq!(refused_deletion(ProjectType::ER, &unused, "Way 1"), None);
+}
+
+/// The names of the patrols that the enemies of a map have, in their order.
+fn patrols(map: &MapFile) -> Vec<Option<String>> {
+    let name = |part: &dyn MsbEntry| sb_fields::get(part, "PatrolInfoName").unwrap().as_str().map(str::to_owned);
+    sb_maps::read::entries(map.parts()).map(name).collect()
+}
+
+/// Deletes the events at these positions. Gives the map as it was written, or the error with its details.
+fn without_events(game: ProjectType, map: &MapFile, events: &[usize]) -> std::result::Result<MapFile, String> {
+    let world = World::new(game, &[(FIRST, &map.to_bytes().unwrap())], &[]);
+    let access = world.access(&(), None);
+    let filter = MassEditFilter { category: QueryCategory::Events, ..Default::default() };
+    let (mut found, _) = find(&access, &*filter.filter(None), &sources(&world, None), 0);
+    found.retain(|found| events.contains(&found.entry.index));
+    // A second time, so that one is stale
+    found.push(found[0].clone());
+    let mut result = apply_delete(&access, &found, &WriteOptions::default(), &());
+    assert_eq!(result.stale, 1);
+    if let Some(failure) = result.failed.pop() {
+        assert_eq!((result.applied, result.written.len()), (0, 0));
+        return Err(failure.error.details.unwrap());
+    }
+    assert_eq!(result.applied, events.len());
+    Ok(read(game, &world.saved(FIRST)))
+}
+
+/// `bb/patrols` has the events Sound "path", and PatrolInfo "path", "path", "PATH", "last" and "path". Its enemies refer
+/// to the patrols 1, 2, 3, 4 and 5.
+#[test]
+fn events_with_the_same_name_stay_told_apart_after_a_deletion() {
+    let game = ProjectType::BB;
+    let mut map = read(game, &map_bytes("bb/patrols"));
+    let names = |names: [&str; 5]| names.map(|name| (!name.is_empty()).then(|| name.to_owned())).to_vec();
+    let all = names(["path", "path {2}", "PATH", "last", "path {3}"]);
+    assert_eq!(patrols(&map), all);
+    // Another type with the name of a patrol is no patrol
+    assert_eq!(patrols(&without_events(game, &map, &[0]).unwrap()), all);
+    for (event, enemy, name) in
+        [(1, "p000", "path"), (2, "p001", "path {2}"), (3, "p002", "PATH"), (5, "p004", "path {3}")]
+    {
+        let error = format!("\"Enemy enemy {enemy}\" references \"{name}\", which does not exist");
+        assert_eq!(without_events(game, &map, &[event]).unwrap_err(), error);
+    }
+
+    // The numbers of the others follow when nothing refers to an earlier one
+    sb_fields::set(map.parts_mut().entry_mut(0).unwrap(), "PatrolInfoName", Value::Null).unwrap();
+    let left = without_events(game, &map, &[1]).unwrap();
+    assert_eq!(patrols(&left), names(["", "path", "PATH", "last", "path {2}"]));
+    sb_fields::set(map.parts_mut().entry_mut(1).unwrap(), "PatrolInfoName", Value::Null).unwrap();
+    let left = without_events(game, &map, &[0, 1, 2]).unwrap();
+    assert_eq!(patrols(&left), names(["", "", "PATH", "last", "path"]));
+
+    // The same in another game: a light has the name of the environment that a part refers to
+    let map = read(ProjectType::DS1, &map_bytes("ds1/branches"));
+    let light = sb_maps::read::entries(map.events()).position(|event| event.kind().name == "Light").unwrap();
+    let mut left = map.clone();
+    left.events_mut().remove(light);
+    assert!(without_events(ProjectType::DS1, &map, &[light]).unwrap() == left);
+}
+
+/// A deletion finds the references by the attributes of the fields.
+#[test]
+fn every_reference_has_an_attribute() {
+    let files: BTreeMap<String, FieldFile> = fixture("fields");
+    let mut count = 0;
+    for (name, file) in files.iter().filter(|(name, _)| name.ends_with("full")) {
+        let mut map = read(file.game, &map_bytes(name));
+        let mut marked = Vec::new();
+        for (_, param) in map.params() {
+            for entry in sb_maps::read::entries(param) {
+                sb_fields::walk(entry, &mut |_, field, value| {
+                    let ty = field.attribute("MSBReference").and_then(|attribute| attribute.arg("ReferenceType"));
+                    let is_model = ty.is_none_or(|ty| ty.contains("+Model"));
+                    marked.extend(value.as_str().filter(|name| !is_model && !name.is_empty()).map(str::to_owned));
+                });
+            }
+        }
+        // Without the names that they have, whatever refers to entries finds none
+        for category in Category::ALL {
+            for index in 0..category.param(&map).len() {
+                category.param_mut(&mut map).entry_mut(index).unwrap().set_name(format!("\u{1}{index}"));
+            }
+        }
+        let mut missing: Vec<_> = map.missing_references().unwrap().into_iter().map(|missing| missing.name).collect();
+        marked.sort();
+        missing.sort();
+        assert_eq!(marked, missing, "{name}");
+        count += marked.len();
+    }
+    assert!(count > 1_000);
 }
 
 // ---- Searches of many maps ----
@@ -1298,6 +1410,18 @@ fn matches_keep_the_fields_that_they_had() {
         }
         assert_eq!(kept.get("Nothing"), None);
     }
+
+    // Of two enemies that only differ in the sign of a zero, each keeps its own
+    let (world, small) = small_world();
+    let mut map = read(ProjectType::ER, &small);
+    for (index, x) in [(1, 0.0), (2, -0.0)] {
+        let position = Value::Vector3(Vector3 { x, y: 0.0, z: 0.0 });
+        sb_fields::set(map.parts_mut().entry_mut(index).unwrap(), "Position", position).unwrap();
+    }
+    world.save(FIRST, &map.to_bytes().unwrap());
+    let (found, _) = find(&world.access(&(), None), &*enemies().filter(None), &sources(&world, None), 2);
+    let position = |found: &QueryMatch| value_text(found.fields.as_ref().unwrap().get("Position").unwrap().1);
+    assert_eq!([position(&found[0]), position(&found[1])], ["0, 0, 0", "-0, 0, 0"]);
 }
 
 #[test]

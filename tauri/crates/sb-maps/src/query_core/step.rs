@@ -279,7 +279,7 @@ fn components(value: &Value) -> Option<Vec<f64>> {
 
 /// A number as a value of a type (`MsbMassEditStep.TryConvertNumber`): rounded if the type is whole, and refused if it
 /// is outside of its range.
-pub fn to_type(ty: &FieldType, number: f64) -> Outcome {
+fn to_type(ty: &FieldType, number: f64) -> Outcome {
     /// The largest `i64` and `u64` aren't among the numbers of an `f64`, so their upper bounds are the next one. A cast
     /// then gives the largest.
     macro_rules! whole {
@@ -310,7 +310,7 @@ pub fn to_type(ty: &FieldType, number: f64) -> Outcome {
 ///
 /// The C# also takes a number that is too large and cuts it off: 300 becomes 44 in a byte. Here it isn't an option. A
 /// number that has the same bits in the enum's type is one, such as -1 for the largest.
-pub fn parse_enum(ty: &EnumDesc, text: &str) -> Option<i64> {
+fn parse_enum(ty: &EnumDesc, text: &str) -> Option<i64> {
     let text = text.trim();
     let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
     if !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()) {
