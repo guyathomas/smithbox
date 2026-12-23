@@ -453,18 +453,21 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
     /// <summary>A script that comes with Smithbox, as the menu fills it in, for the other project here.</summary>
     private static string Bundled(string name) => Menu.GenerateMassedit(new MassEditTemplate(Path.Join("Assets", "Scripts", name), name)).Replace(":mod;", ":other;");
 
+    /// <summary>Files of our own, and with a name those that come with Smithbox.</summary>
     private static IEnumerable<object> Templates(string temp)
     {
         string[] texts =
         [
             "", "##a", "##a\n", "newvar a:1;\nnewvar b:2;\n", "##a\n##b\nnewvar x:1;\n## not in front\nnewvar y:2;\nselection: weight: = $x;", "##a\r\nnewvar x:1:2;;\r\n\r\nclear;", "selection: weight: = 1;", "\n##a\nnewvar a:1;", "newvar a:1\nnewvar  b:2;\n newvar c:3;", "## a\nnewvar a:;\nselection"
         ];
-        foreach (var text in texts)
+        var scripts = Path.Join("Assets", "Scripts");
+        var bundled = Directory.GetFiles(scripts, "*.txt", SearchOption.AllDirectories).Order(StringComparer.Ordinal).Select(f => (Path.GetRelativePath(scripts, f), File.ReadAllText(f)));
+        foreach (var (name, text) in texts.Select(t => ("", t)).Concat(bundled))
         {
             var path = Path.Join(temp, "template.txt");
             File.WriteAllText(path, text);
             var template = new MassEditTemplate(path, "template");
-            yield return new { Text = text, Preamble = template.preamble, Inputs = template.args, Script = Menu.GenerateMassedit(template) };
+            yield return new { Name = name, Text = text, Preamble = template.preamble, Inputs = template.args, Script = Menu.GenerateMassedit(template) };
         }
     }
 }

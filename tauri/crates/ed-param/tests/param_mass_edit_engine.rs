@@ -520,6 +520,8 @@ fn operations_give_what_csharp_gives() {
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct TemplateCase {
+    /// Only those that come with Smithbox have one: `ER/GenerateAffinity.txt`.
+    name: String,
     text: String,
     preamble: Vec<String>,
     inputs: Vec<(String, String)>,
@@ -535,36 +537,24 @@ fn templates_are_read_like_in_csharp() {
     }
 }
 
-fn scripts_of_smithbox() -> Vec<(String, String)> {
-    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../src/Smithbox.Data/Assets/Scripts");
-    let mut scripts = Vec::new();
-    for game in fs::read_dir(folder).unwrap() {
-        for file in fs::read_dir(game.unwrap().path()).unwrap() {
-            let path = file.unwrap().path();
-            scripts
-                .push((path.file_stem().unwrap().to_string_lossy().into_owned(), fs::read_to_string(&path).unwrap()));
-        }
-    }
-    scripts
-}
-
 /// The comments in them have no `;`, so in the C# the commands behind them find nothing.
 #[test]
 fn understands_the_scripts_of_smithbox() {
     let world = World::new();
     world.prepare("");
-    let scripts = scripts_of_smithbox();
+    let mut scripts = fixture::<Vec<TemplateCase>>("templates");
+    scripts.retain(|case| !case.name.is_empty());
     assert_eq!(scripts.len(), 6);
-    for (name, text) in scripts {
-        let mut template = Template::parse(&name, &text);
+    for TemplateCase { name, text, .. } in scripts {
+        let mut template = Template::parse("a", &text);
         for (_, value) in &mut template.inputs {
             *value = value.replace("mod", "other");
         }
         let result = world.apply(&template.script());
         // Two of them look up armor and weapons, which this project doesn't have
         let missing = match &*name {
-            "GenerateAlteration" => "on line 22: Couldn't find param EquipParamProtector.",
-            "GenerateAffinity" => "on line 41: Couldn't find param EquipParamWeapon.",
+            "ER/GenerateAlteration.txt" => "on line 22: Couldn't find param EquipParamProtector.",
+            "ER/GenerateAffinity.txt" => "on line 41: Couldn't find param EquipParamWeapon.",
             _ => "",
         };
         let expected = if missing.is_empty() { Outcome::Success } else { Outcome::ParseError };
@@ -850,7 +840,7 @@ fn many_rows_are_changed_quickly() {
         run();
         let time = start.elapsed();
         println!("{name}: {time:?}");
-        // It is about a tenth of a second with optimization
+        // With optimization it is about a tenth of a second, and one second for the search
         assert!(time < Duration::from_secs(20), "{name} took {time:?}");
     };
     let expect = |script: &str, count: usize| assert_eq!(world.run(script).changed, count, "{script}");
@@ -860,7 +850,10 @@ fn many_rows_are_changed_quickly() {
     timed("a search for values", &|| expect(&format!("{all}: field_value 303: = 5"), COUNT + 1));
     timed("a function", &|| expect(&format!("{all}: weight: = max weight all"), COUNT));
     timed("a replacement", &|| expect(&format!("{all}: Name: replacex ^(S.)i:\"$1_\""), COUNT));
-    timed("preview", &|| drop(world.edit(|project| preview(project, 0, &format!("{all}: weight: + 1"))).unwrap()));
+    timed("preview", &|| {
+        let result = world.edit(|project| preview(project, 0, &format!("{all}: sortId: + 1"))).unwrap();
+        assert_eq!(result.changed, COUNT);
+    });
     timed("undo", &|| assert!(world.undo()));
     timed("copy and paste", &|| {
         expect(&format!("{all}: copy; clipboard: weight: = 2; clipboard: paste"), COUNT * 2);
