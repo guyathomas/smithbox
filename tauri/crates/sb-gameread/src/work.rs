@@ -11,7 +11,7 @@ pub struct Work {
 
 impl Work {
     /// What even an empty file may need.
-    pub const LEAST: i64 = 1 << 24;
+    pub const LEAST: i64 = 1 << 22;
 
     /// For a file of this many bytes. An undamaged one needs less than one read for each byte.
     pub fn new(length: usize) -> Self {

@@ -140,7 +140,10 @@ pub(crate) fn run_reader(
     }
     let mut report = GameReadReport::new(name, game, saved);
     let result = reader.check(name, file, &mut report);
-    work.check()?;
+    if let Err(error) = work.check() {
+        // What was found until then is still true
+        return if report.broken { Ok(Some(report)) } else { Err(error) };
+    }
     match result {
         Err(error @ ReadError::OutOfBounds { offset, .. }) => report.fatal(
             "OutOfBounds",

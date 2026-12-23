@@ -76,7 +76,7 @@ impl<'a> TimeAct<'a> {
     ///
     /// - `needed`: bytes the game reads at the target. 0 when it only makes the pointer, which can then be anywhere.
     pub fn bind(&mut self, field: i64, needed: i64, what: impl Display) -> i64 {
-        let Ok(target) = self.offset(field) else {
+        if !self.file.has(field, if self.wide { 8 } else { 4 }) {
             self.report.fatal(
                 "TAE-Pointer",
                 field,
@@ -85,7 +85,9 @@ impl<'a> TimeAct<'a> {
                 ),
             );
             return 0;
-        };
+        }
+        // Only fails when there was too much to read, and then the next read ends the check
+        let target = self.offset(field).unwrap_or_default();
         if target == 0 {
             return 0;
         }
@@ -145,7 +147,8 @@ impl<'a> TimeAct<'a> {
         let file = self.file;
         let (entry_size, range_size) = if self.wide { (ANIMATION_SIZE, RANGE_SIZE) } else { (8, 0xC) };
 
-        let mut ids: BTreeSet<u32> = (0..count).map_while(|i| file.u32(entries + i * entry_size).ok()).collect();
+        let places = (0..count).map(|i| entries + i * entry_size).take_while(|at| file.has(*at, 4));
+        let mut ids = places.map(|at| file.u32(at)).collect::<Result<BTreeSet<_>, _>>()?;
         let mut found = HashMap::with_capacity(ids.len());
         let mut steps = 0;
         for i in 0..range_count {
