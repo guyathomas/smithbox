@@ -30,6 +30,9 @@ Put these in crates of their own (suggested: `sb-nav`, `sb-recast`, `sb-collisio
 
 ## 10. Packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Line counts are C# lines. Files are under `Tools/` unless noted. Every live file is in exactly one package. The Navigation and port cuts were made from the type references between files, so they have no cycles.
 
 ### Navigation (29,448 lines)
