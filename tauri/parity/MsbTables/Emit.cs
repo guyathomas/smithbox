@@ -253,6 +253,20 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         }
     }
 
+    /// <summary>Keeps values the C# reads but doesn't store, and writes as a constant, in hidden fields.</summary>
+    private static void WriteIgnored(StringBuilder text, IEnumerable<Op> ops)
+    {
+        var count = 0;
+        foreach (var op in Generator.Flat(ops).Where(op => op.Is("ignored")).ToList())
+        {
+            var parts = op.Text[8..^1].Split(": ");
+            var (type, value) = (parts[0], parts[1]);
+            var name = $"ignored{++count}";
+            text.Append($"        /// Lost by the C#, which always writes {value}.\n        {name} \"Ignored{count}\" (hidden): {type} = {value},\n");
+            op.Text = $"fields({name})";
+        }
+    }
+
     // ---- Types ----
 
     /// <summary>A struct that entries have, with its layout.</summary>
@@ -274,6 +288,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var instance = Activator.CreateInstance(type, true);
         var fields = Fields(instance, _ => true);
         WriteFields(text, fields);
+        WriteIgnored(text, ops);
         text.Append("    }\n}\n");
         text.Append($"\nlayout! {{\n    {type.Name} {{\n");
         Ops(text, [.. Unread(type, fields, instance), .. ops], 2);
@@ -324,6 +339,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         Doc(text, "    ", source.Summary(param.Entry));
         text.Append($"    pub struct {name} as {Names.Quote(FullName(param.Entry))} {{\n");
         WriteFields(text, common);
+        WriteIgnored(text, head);
         text.Append($"    }}\n\n    pub enum {name}Data {{\n");
         var kinds = new StringBuilder();
         foreach (var kind in param.Kinds)
@@ -341,6 +357,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             Doc(own, "    ", source.Summary(data));
             own.Append($"    pub struct {data.Name} as {Names.Quote(FullName(data))} {{\n");
             WriteFields(own, fields);
+            WriteIgnored(own, kind.Layout.Sections.SelectMany(s => s.Ops));
             own.Append("    }\n}\n");
             var unread = Unread(kind.Type, fields, kind.New);
             if (unread.Count > 0 && kind.Layout.Sections.Count == 0)

@@ -3,6 +3,7 @@ use crate::names::{disambiguate, reambiguate, ParamId};
 use crate::Shape;
 use sb_fields::{FieldError, Object, ObjectValue, TypeRef};
 use sb_io::{Error, Reader, Result, Writer};
+use std::collections::HashSet;
 use std::fmt::Debug;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -397,18 +398,19 @@ impl FileParam for EmptyParam {
     }
 }
 
-/// The names of bones that poses refer to by index. Like C#, writes only those that are used, in the order of their use.
-/// Must come after the poses.
+/// The names of bones that poses refer to by index. They are written in the order of their use. Must come after the poses.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BoneNames {
     name: &'static str,
     reambiguate: bool,
+    /// The names in the file. Those that no bone uses are written last, where C# loses them.
+    pub names: Vec<String>,
 }
 
 impl BoneNames {
     /// `reambiguate` says whether the ` {2}` of a name is removed when writing.
     pub const fn new(name: &'static str, reambiguate: bool) -> Self {
-        Self { name, reambiguate }
+        Self { name, reambiguate, names: Vec::new() }
     }
 }
 
@@ -424,6 +426,7 @@ impl FileParam for BoneNames {
             names.push(cx.text(r, Encoding::Utf16)?);
         }
         disambiguate(&mut names);
+        self.names = names.clone();
         cx.set_names(ParamId::BoneNames, names.into_iter().map(|name| (name, "BoneName")).collect());
         r.set_position(next);
         Ok(())
@@ -434,8 +437,19 @@ impl FileParam for BoneNames {
     }
 
     fn write(&self, format: &Format, w: &mut Writer, cx: &mut WriteCx) -> Result<()> {
-        write_header(format, w, 0, self.name, cx.bone_names().len())?;
-        for (i, name) in cx.bone_names().iter().enumerate() {
+        let mut names = cx.bone_names().to_vec();
+        // The name of a bone without one is the first blank one, not another
+        let mut blank = names.iter().any(|name| name.is_empty());
+        let used: HashSet<_> = cx.bone_names().iter().collect();
+        for name in self.names.iter().filter(|name| !used.contains(name)) {
+            if blank && reambiguate(name).is_empty() {
+                blank = false;
+                continue;
+            }
+            names.push(name.clone());
+        }
+        write_header(format, w, 0, self.name, names.len())?;
+        for (i, name) in names.iter().enumerate() {
             let position = w.position();
             w.fill_varint(format!("EntryOffset{i}"), position)?;
             write_text(w, Encoding::Utf16, &if self.reambiguate { reambiguate(name) } else { name.clone() });
