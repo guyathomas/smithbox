@@ -24,6 +24,7 @@ sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
 sb-process = { path = "crates/sb-process" }
 sb-project = { path = "crates/sb-project" }
+sb-render = { path = "crates/sb-render" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
