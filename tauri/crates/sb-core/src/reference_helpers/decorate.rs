@@ -1,9 +1,9 @@
 use sb_contract::{Decoration, Project, PropertyRow};
 use sb_fields::Value;
-use sb_project::project_model::AliasEntry;
+use sb_project::project_model::{AliasEntry, AliasType};
 use sb_settings::settings::{Localization, Settings};
 
-use super::lists::{alias_type, aliases, find_alias, find_enum};
+use super::lists::{alias_type, aliases, find_alias, find_enum, has_character_files};
 use super::{convert_to_i64, parse_i32, resolve, Found, Link, ParamLink, Resolved};
 use crate::props::format;
 
@@ -18,9 +18,10 @@ fn effect_file(id: i64) -> String {
     format!("f{id:09}")
 }
 
-/// Adds what the value of a row leads to, as far as the settings show it: `ParamEditor_Field_List_Display_References` counts for
-/// param rows and `ParamEditor_Field_List_Display_Enums` for project enums, in every editor. For the other links the settings
-/// are the business of the editor.
+/// Adds what the value of a row leads to, unless the settings of the Param Editor hide it, which also count for other editors:
+/// `ParamEditor_Field_List_Display_References` for param rows, and `ParamEditor_Field_List_Display_Enums` for project enums. The
+/// rest is up to the editor. The C# Map Editor shows enums, and the Cutscene Editor param rows, whatever the settings are:
+/// that is [`decorations`].
 pub fn add(project: &Project, row: &mut PropertyRow, link: &Link, value: &Value) {
     let settings = project.shared.get::<Settings>();
     let shown = match link {
@@ -39,7 +40,7 @@ pub fn decorations(project: &Project, link: &Link, value: &Value) -> Vec<Decorat
     let mut all = Decorations { project, words: &words, link, list: Vec::new() };
     match link {
         Link::Param { params } => all.param(params, value),
-        Link::Effect | Link::Sound { .. } | Link::Alias { .. } => all.named(value),
+        Link::Effect | Link::Sound { .. } | Link::Alias { .. } | Link::Animation { .. } => all.named(value),
         Link::TalkScript { .. } | Link::MapGimmick => all.script(value),
         Link::Enum { name } => all.project_enum(name, value),
     }
@@ -82,6 +83,9 @@ impl Decorations<'_> {
 
     /// `ParamReferenceHelper`
     fn param(&mut self, params: &[ParamLink], value: &Value) {
+        // Asked also without an id: the answer says whether there are such params
+        let id = parse_i32(value);
+        let Some(resolved) = resolve(self.project, self.link, id.unwrap_or(-1).into()) else { return };
         // `<NpcParam` and below it `NpcThinkParam !Bullet>`: those that don't hold now come last
         let (active, inactive): (Vec<_>, Vec<_>) = params.iter().partition(|link| link.active);
         let names = active.iter().map(|link| (link.param.clone(), true));
@@ -94,12 +98,14 @@ impl Decorations<'_> {
         }
         self.list.extend(names.into_iter().map(|(text, active)| Decoration::Label { text, active }));
 
-        // Asked also without an id: the answer says whether there are params
-        let id = parse_i32(value);
-        let Some(resolved) = resolve(self.project, self.link, id.unwrap_or(-1).into()) else { return };
         let found = match resolved {
             Resolved::Found(found) if id.is_some() => found,
-            _ => Vec::new(),
+            Resolved::Reading | Resolved::Unread => return,
+            Resolved::Broken(reason) => {
+                self.missing(Some(reason.clone()));
+                return self.note(reason);
+            }
+            Resolved::Found(_) | Resolved::Failed => Vec::new(),
         };
         if found.is_empty() {
             self.missing(None);
@@ -124,9 +130,12 @@ impl Decorations<'_> {
     }
 
     /// `AliasEnumHelper`, with `FxReferenceHelper` and `SoundReferenceHelper` for what is more than a name.
+    ///
+    /// The label is the name of the list. In C# each editor has another one ("Name", "Particles" or none), and another text for
+    /// a value without an alias; those of the Param Editor are used here.
     fn named(&mut self, value: &Value) {
         let id = match self.link {
-            Link::Alias { .. } => None,
+            Link::Alias { .. } | Link::Animation { .. } => None,
             Link::Effect => convert_to_i64(value).filter(|id| (1..=i32::MAX.into()).contains(id)),
             _ => convert_to_i64(value).filter(|id| *id > 0),
         };
@@ -151,18 +160,20 @@ impl Decorations<'_> {
         let list = alias_type(self.link).expect("these links have aliases");
         let known = aliases(self.project).filter(|aliases| !aliases.list(list).is_empty());
         let value = format(value);
-        let alias = known.and_then(|aliases| find_alias(aliases, list, &value)).cloned();
-        if known.is_some() {
+        let alias = known.and_then(|aliases| find_alias(aliases, self.link, &value)).cloned();
+        let has_files = || has_character_files(self.project);
+        let is_listed = known.is_some() || (list == AliasType::Characters && has_files());
+        if is_listed || place.is_some() {
             self.label(self.text(list.name_key()));
         }
-        self.name(alias.as_ref(), place, known.is_some(), &value);
+        self.name(alias.as_ref(), place, is_listed, &value);
         if let Some((id, resolved)) = resolved {
             match self.link {
                 Link::Effect => self.effect_menu(id, resolved),
                 _ => self.sound_menu(id, resolved),
             }
         }
-        if known.is_some() {
+        if is_listed {
             self.pick("REFERENCES_Pick");
         }
     }
@@ -233,6 +244,7 @@ impl Decorations<'_> {
         };
         let Some(resolved) = resolve(self.project, self.link, id.into()) else { return };
         self.label(format!("<{}>", self.words.get("ESD_Reference_Label")));
+        let is_script = matches!(self.link, Link::TalkScript { .. });
         let script = format!("t{id}");
         let is_unread = matches!(resolved, Resolved::Unread | Resolved::Reading);
         let reason = match resolved {
@@ -245,12 +257,14 @@ impl Decorations<'_> {
                 return;
             }
             Resolved::Broken(reason) => reason,
+            // The id is that of a row, so there is no name to give
+            _ if !is_script => return self.missing(None),
             Resolved::Reading | Resolved::Unread => self.words.format("ESD_Reference_Missing", &[&script]),
             Resolved::Found(_) | Resolved::Failed => self.words.format("ESD_Reference_Missing_All", &[&script]),
         };
         self.missing(Some(reason.clone()));
         self.note(reason);
-        if is_unread && matches!(self.link, Link::TalkScript { .. }) {
+        if is_unread {
             self.list.push(Decoration::Search {
                 label: self.text("ESD_Reference_Search_All"),
                 tip: Some(self.text("ESD_Reference_Search_All_TT")),
@@ -260,15 +274,9 @@ impl Decorations<'_> {
         }
     }
 
-    /// `ProjectEnumHelper`
+    /// `ProjectEnumHelper`. An enum that the project doesn't have shows nothing.
     fn project_enum(&mut self, name: &str, value: &Value) {
-        let Some(found) = find_enum(self.project, name) else {
-            // The Param Editor says so; without it there are no project enums
-            if self.project.shared.service::<dyn super::ProjectEnums>().is_some() {
-                self.list.push(Decoration::hint(self.text("PARAM_FieldDecorator_EnumHelper_Not_Enumerated")));
-            }
-            return;
-        };
+        let Some(found) = find_enum(self.project, name) else { return };
         self.label(found.name);
         let value = format(value);
         if let Some(option) = found.options.into_iter().find(|option| option.key == value) {

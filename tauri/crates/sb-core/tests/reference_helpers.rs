@@ -74,6 +74,14 @@ struct World {
     id: ProjectId,
     folder: PathBuf,
     fake: Arc<Fake>,
+    descriptor: Descriptor,
+}
+
+fn load(project: &mut Project, descriptor: &Descriptor) -> Result<()> {
+    let settings = project.shared.get::<Settings>();
+    let (model, _) = ProjectModel::open(descriptor, &settings, &english(), |_| Ok(()))?;
+    project.parts.insert(model);
+    Ok(())
 }
 
 impl Drop for World {
@@ -104,6 +112,18 @@ impl World {
                 "project/.smithbox/Assets/Aliases/Characters.json",
                 aliases(&[("c0000", "Player", ""), ("c1000", "Demon", ""), ("c9999", "Without a file", "")]),
             ),
+            (
+                "project/.smithbox/Assets/Aliases/Animations.json",
+                aliases(&[
+                    ("a000_003000", "For all", ""),
+                    ("a001_000020", "Other category", ""),
+                    ("c2000_a000_003000", "Attack", ""),
+                    ("c2000_a00_0010", "Short", ""),
+                    ("c2041_a000_003001", "Own", "Its own"),
+                    ("c2041_blend", "No number", ""),
+                    ("c3000_a000_003000", "Of another one", ""),
+                ]),
+            ),
             ("project/chr/c1000.chrbnd.dcx", Vec::new()),
             ("project/chr/c9998.chrbnd.dcx", Vec::new()),
             ("project/chr/c9998_l.chrbnd.dcx", Vec::new()),
@@ -132,14 +152,8 @@ impl World {
             data_path: folder.join("game").display().to_string(),
             ..Descriptor::default()
         };
-        let fill = |project: &mut Project| {
-            let settings = project.shared.get::<Settings>();
-            let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
-            project.parts.insert(model);
-            Ok(())
-        };
-        let id = host.add_project(fill).unwrap();
-        Self { host, id, folder, fake }
+        let id = host.add_project(|project| load(project, &descriptor)).unwrap();
+        Self { host, id, folder, fake, descriptor }
     }
 
     fn answer(&self, link: &Link, resolved: Resolved) {
@@ -160,10 +174,11 @@ impl World {
     }
 
     fn choices(&self, link: &Link, search: &str, exact: bool) -> Vec<(String, String)> {
-        let args = json!({ "link": link, "search": search, "exact": exact });
+        let args = json!({ "link": link, "search": search, "exact": exact, "first": 0, "count": 9999 });
         let answer = self.call("references/choices", args).unwrap();
         let text = |choice: &Json, key: &str| choice[key].as_str().unwrap().to_owned();
-        answer.as_array().unwrap().iter().map(|choice| (text(choice, "value"), text(choice, "label"))).collect()
+        let choices = answer["choices"].as_array().unwrap().iter();
+        choices.map(|choice| (text(choice, "value"), text(choice, "label"))).collect()
     }
 }
 
@@ -251,7 +266,9 @@ fn rows_of_params() {
     let world = World::new(true);
     let link = Link::Param { params: vec![param("A", true), param("B", false), param("C", true), param("D", false)] };
     let names = ["label <A", "label C", "label !B (off)", "label !D> (off)"];
-    // No params are loaded: only what the value stands for
+    // The project has none of them
+    assert_eq!(world.show(&link, 100), [""; 0]);
+    world.answer(&link, Resolved::Reading);
     assert_eq!(world.show(&link, 100), names);
 
     world.answer(
@@ -275,7 +292,8 @@ fn rows_of_params() {
     world.answer(&link, Resolved::Found(Vec::new()));
     assert_eq!(world.show(&link, -1)[4..], missing);
     assert_eq!(world.fake.asked.lock().unwrap().last().unwrap().1, -1);
-    assert_eq!(world.show(&Link::param("X"), 1), ["label <X>"]);
+    world.answer(&link, Resolved::Broken("Damaged".to_owned()));
+    assert_eq!(world.show(&link, 1)[4..], ["to --- (tip): nowhere", "menu Damaged: nowhere"]);
 }
 
 #[test]
@@ -390,6 +408,11 @@ fn talk_scripts() {
     let missing = "menu MapGimmickParam has no row 0: nowhere";
     assert_eq!(world.show(&Link::MapGimmick, 0), ["label <Talk Script>", "to --- (tip): nowhere", missing]);
     assert_eq!(world.show(&Link::MapGimmick, -1), [""; 0]);
+    // 12 is a row and not the script t12
+    for state in [Resolved::Reading, Resolved::Failed, Resolved::Found(Vec::new())] {
+        world.answer(&Link::MapGimmick, state);
+        assert_eq!(world.show(&Link::MapGimmick, 12), ["label <Talk Script>", "to ---: nowhere"]);
+    }
 }
 
 #[test]
@@ -408,13 +431,39 @@ fn aliases_and_enums() {
     assert_eq!(world.show(&weather, 10i16), ["label Weather", "hint Rain (tip)", pick]);
     assert_eq!(world.show(&weather, 3), ["label Weather", pick]);
     let other = Link::Enum { name: "OTHER".to_owned() };
-    assert_eq!(world.show(&other, 3), ["hint Not Enumerated"]);
+    assert_eq!(world.show(&other, 3), [""; 0]);
     assert_eq!(world.choices(&other, "", false), []);
 
     let without = World::new(false);
     assert_eq!(without.show(&weather, 0), [""; 0]);
     assert_eq!(without.show(&Link::Effect, 100), ["label Particles", "hint Flame", pick]);
-    assert_eq!(without.show(&Link::param("NpcParam"), 100), ["label <NpcParam>"]);
+    assert_eq!(without.show(&Link::param("NpcParam"), 100), [""; 0]);
+
+    // Without aliases there are still the files to pick from
+    fs::remove_file(world.folder.join("project/.smithbox/Assets/Aliases/Characters.json")).unwrap();
+    world.host.edit_project(world.id, |project| load(project, &world.descriptor)).unwrap();
+    assert_eq!(world.show(&characters, 1000), ["label Characters", "hint Not Enumerated", pick]);
+    assert_eq!(world.choices(&characters, "c1000", false), [("1000".to_owned(), "1000: ".to_owned())]);
+}
+
+#[test]
+fn animations() {
+    let world = World::new(true);
+    let link = |character: &str, is_short| Link::Animation { character: Some(character.to_owned()), is_short };
+    let name = |link: &Link, value: i32| world.show(link, value)[1].clone();
+    // c2041 plays those of c2040, then those of c2000
+    let own = link("c2041", false);
+    assert_eq!(name(&own, 3000), "hint Attack");
+    let label = "label Animations";
+    assert_eq!(world.show(&own, 3001), [label, "hint Own", "hint Its own", "pick Pick from the list..."]);
+    assert_eq!(name(&link("c5000", false), 3000), "hint For all");
+    assert_eq!(name(&Link::Animation { character: None, is_short: false }, 1_000_020), "hint Other category");
+    assert_eq!((name(&own, -1), name(&own, 5)), ("hint None".to_owned(), "hint Not Enumerated".to_owned()));
+    assert_eq!((name(&link("c2000", true), 10), name(&own, 10)), ("hint Short".into(), "hint Not Enumerated".into()));
+
+    let labels: Vec<_> = world.choices(&own, "", false).into_iter().map(|(_, label)| label).collect();
+    assert_eq!(labels, ["3001: Own", "10: Short", "3000: Attack", "1000020: Other category"]);
+    assert_eq!(world.choices(&own, "300", false).len(), 2);
 }
 
 #[test]
@@ -439,14 +488,17 @@ fn values_to_pick() {
 
     let weather = Link::Enum { name: "WEATHER".to_owned() };
     assert_eq!(world.choices(&weather, "rain", false), texts(&[("10", "10: Rain")]));
-    let help = world.call("references/choices", json!({ "link": weather, "search": "", "exact": false })).unwrap();
-    assert_eq!(help[1]["help"], "It is wet");
+    // A part of them
+    let args = json!({ "link": weather, "search": "", "exact": false, "first": 1, "count": 5 });
+    let expected = json!({ "choices": [{ "value": "10", "label": "10: Rain", "help": "It is wet" }], "count": 2 });
+    assert_eq!(world.call("references/choices", args).unwrap(), expected);
 
     // Rows only come with a search
     let rows = Link::param("NpcParam");
     assert_eq!(world.choices(&rows, "", false), []);
     assert_eq!(world.choices(&rows, "dog", false), texts(&[("100", "100: dog")]));
-    let bad = world.call("references/choices", json!({ "link": rows, "search": "bad", "exact": false }));
+    let args = json!({ "link": rows, "search": "bad", "exact": false, "first": 0, "count": 5 });
+    let bad = world.call("references/choices", args);
     assert_eq!(bad.unwrap_err().message, "a bad search");
     assert_eq!(World::new(false).choices(&rows, "dog", false), []);
 }
@@ -477,6 +529,7 @@ fn settings_of_the_param_editor_count_everywhere() {
         world.host.read_project(world.id, add).unwrap()
     };
     let (rows, options) = (Link::param("NpcParam"), Link::Enum { name: "WEATHER".to_owned() });
+    world.answer(&rows, Resolved::Reading);
     assert_eq!((count(&rows), count(&options), count(&Link::Effect)), (1, 3, 3));
     world.host.shared.update::<Settings, _>(|all| {
         all.param_editor.ParamEditor_Field_List_Display_References = false;

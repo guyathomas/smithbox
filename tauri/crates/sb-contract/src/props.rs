@@ -230,6 +230,16 @@ pub enum Decoration {
         /// Null for one that only says something. It is grey.
         command: Option<String>,
     },
+    /// An entry in the context menu that runs an edit command of the project, such as one that copies a name.
+    Action {
+        label: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        tip: Option<String>,
+        command: String,
+        #[ts(type = "unknown")]
+        args: serde_json::Value,
+    },
     /// An entry in the context menu that opens a list of values to pick from. `sb-core` answers for the link
     /// (`references/choices`).
     Pick {

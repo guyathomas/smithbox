@@ -6,18 +6,31 @@
 export type AliasType = "Assets" | "Characters" | "Cutscenes" | "EventFlags" | "Gparams" | "MapPieces" | "MapNames" | "Movies" | "Particles" | "Parts" | "Sounds" | "TalkScripts" | "TimeActs" | "Animations" | "Events" | "EsdFiles" | "EsdMachines";
 
 /**
+ * The values to pick from, as far as they were asked for.
+ */
+export type Choices = { choices: Array<PickChoice>, 
+/**
+ * Of all that the search finds.
+ */
+count: number, };
+
+/**
  * A search while the user types it.
  */
 export type ChoicesOf = { link: Link, search: string, 
 /**
  * The box beside the search. A search for rows doesn't have it.
  */
-exact: boolean, };
+exact: boolean, 
+/**
+ * The first one that is wanted, and how many.
+ */
+first: number, count: number, };
 
 /**
  * What the value of a field is.
  */
-export type Link = { "kind": "Param", params: Array<ParamLink>, } | { "kind": "Effect" } | { "kind": "Sound", letter: string | null, } | { "kind": "TalkScript", map: string | null, } | { "kind": "MapGimmick" } | { "kind": "Alias", aliases: AliasType, } | { "kind": "Enum", name: string, };
+export type Link = { "kind": "Param", params: Array<ParamLink>, } | { "kind": "Effect" } | { "kind": "Sound", letter: string | null, } | { "kind": "TalkScript", map: string | null, } | { "kind": "MapGimmick" } | { "kind": "Alias", aliases: AliasType, } | { "kind": "Animation", character: string | null, isShort: boolean, } | { "kind": "Enum", name: string, };
 
 /**
  * `ParamRef`, with its condition already looked at.
@@ -55,7 +68,7 @@ export const kinds = {
 
 declare module '$lib/api' {
   interface ProjectCommands {
-    'references/choices': { args: ChoicesOf; result: Array<PickChoice> }
+    'references/choices': { args: ChoicesOf; result: Choices }
   }
   interface ProjectTasks {
     'references/search': { args: SearchOf; result: string | null }
