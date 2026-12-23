@@ -152,7 +152,7 @@ fn encode_working(mut image: Image, request: &EncodeRequest) -> Result<EncodedTe
         .map_err(|e| TextureError(format!("Failed to write the DDS file ({e})")))?;
     if let Some(name) = request.four_cc.as_deref().filter(|_| request.header == HeaderStyle::Legacy) {
         let written = &mut dds[FOUR_CC_OFFSET..FOUR_CC_OFFSET + 4];
-        if written != b"DX10" && name.len() == 4 && compression(written) == compression(name.as_bytes()) {
+        if name.len() == 4 && compression(written) == compression(name.as_bytes()) {
             written.copy_from_slice(name.as_bytes());
         }
     }

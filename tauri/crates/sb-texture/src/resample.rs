@@ -128,30 +128,7 @@ fn kernels(source: usize, target: usize, wanted: Range<usize>) -> Vec<Kernel> {
     let scale = ratio.max(1.0);
     let radius = ceil(scale * 2.0);
 
-    // The weights repeat, but for those near both ends, which lack pixels on one side. ImageSharp calculates the first
-    // ones and uses them again. Calculating every one would round otherwise.
-    let divisor = greatest_common_divisor(source, target);
-    let (period, source_period) = (target / divisor, source / divisor);
-    let first_whole = (radius - (ratio - 1.0) * 0.5 - 1.0) / ratio;
-    let mut corner = ceil(first_whole);
-    if is_zero(first_whole - corner) {
-        corner += 1.0;
-    }
-    let corner = corner as usize;
-    let repeats = 2 * (corner + period) < target;
-
-    wanted
-        .map(|position| {
-            let repetitions = if repeats && position >= corner + period && position < target - corner {
-                (position - corner) / period
-            } else {
-                0
-            };
-            let mut kernel = kernel(source, ratio, scale, radius, position - repetitions * period);
-            kernel.start += repetitions * source_period;
-            kernel
-        })
-        .collect()
+    wanted.map(|position| kernel(source, ratio, scale, radius, position)).collect()
 }
 
 fn kernel(source: usize, ratio: f64, scale: f64, radius: f64, position: usize) -> Kernel {
@@ -198,13 +175,5 @@ fn floor(value: f64) -> f64 {
         whole
     } else {
         value.floor()
-    }
-}
-
-fn greatest_common_divisor(a: usize, b: usize) -> usize {
-    if b == 0 {
-        a
-    } else {
-        greatest_common_divisor(b, a % b)
     }
 }

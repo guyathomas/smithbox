@@ -1,0 +1,217 @@
+//! What comes from DirectXTex: formats, DDS files, conversion, block compression, scaling.
+
+use crate::common::{assert_bytes, assert_srgb_pixels, Case, Topic, BYTES, BYTES_SRGB};
+use sb_assets::tpf::DxgiFormat;
+use sb_texture::dds::{Dimension, HeaderStyle, Metadata, Texture};
+use sb_texture::{
+    bits_per_pixel, compress, compute_pitch, convert, decompress, full_mip_chain, generate_mipmaps, is_compressed,
+    is_srgb, make_srgb, resize, Image, Result,
+};
+
+#[test]
+fn format_facts_match() {
+    let topic = Topic::open("facts");
+    for case in topic.cases() {
+        let format = case.format(0);
+        let facts = (bits_per_pixel(format), is_compressed(format), is_srgb(format), make_srgb(format));
+        assert_eq!(facts, (case.number(1), case.flag(2), case.flag(3), case.format(4)), "{}", case.name());
+        for (word, (width, height)) in [(5, (20, 12)), (7, (5, 3))] {
+            let (row, slice) = match compute_pitch(format, width, height) {
+                Ok(pitch) => (pitch.row.to_string(), pitch.slice),
+                Err(error) => (format!("{:08X}", error.0), 0),
+            };
+            assert_eq!((row.as_str(), slice), (case.words[word], case.number(word + 1)), "{}", case.name());
+        }
+    }
+}
+
+/// The nine numbers DirectXTex describes a texture with.
+fn describe(m: &Metadata) -> [usize; 9] {
+    let flags = m.misc_flags as usize | if m.cube { 4 } else { 0 };
+    let flags_2 = if m.premultiplied { 2 } else { 0 };
+    let format = m.format.0 as usize;
+    [m.width, m.height, m.depth, m.array_size, m.mip_levels, flags, flags_2, format, m.dimension as usize]
+}
+
+fn hex(error: sb_texture::CodecError) -> String {
+    format!("{:08X}", error.0)
+}
+
+#[test]
+fn dds_files_are_read_the_same() {
+    let topic = Topic::open("read");
+    for case in topic.cases() {
+        let name = case.name();
+        match (Texture::read_dds(case.blob(0)), case.error) {
+            (Err(error), Some(wanted)) => assert_eq!(hex(error), wanted, "{name}"),
+            (Ok(texture), None) => {
+                let mut wanted: Vec<usize> = (1..=9).map(|word| case.number(word)).collect();
+                // The other kinds of alpha make no difference to anything here.
+                if wanted[6] != 2 {
+                    wanted[6] = 0;
+                }
+                assert_eq!(describe(&texture.metadata).as_slice(), wanted, "{name}");
+                let pixels: Vec<u8> = texture.images.iter().flat_map(Image::pixels).copied().collect();
+                assert_bytes(&pixels, case.blob(10), &name);
+                assert_eq!(Metadata::read_dds(case.blob(0)), Ok(texture.metadata), "{name}");
+            }
+            (result, wanted) => panic!("{name}: {:?} instead of {wanted:?}", result.map(|texture| texture.metadata)),
+        }
+    }
+}
+
+#[test]
+fn damaged_headers_are_refused_the_same() {
+    let topic = Topic::open("damaged");
+    for case in topic.cases() {
+        let mut file = case.blob(0).to_vec();
+        if case.words[1] == "cut" {
+            file.truncate(case.number(2));
+        } else {
+            let offset: usize = case.number(1);
+            file[offset..offset + 4].copy_from_slice(&case.number::<u32>(2).to_le_bytes());
+        }
+        let error = Texture::read_dds(&file).map_or_else(|error| error.0, |_| 0);
+        assert_eq!(format!("{error:08X}"), case.words[3], "{}", case.name());
+    }
+}
+
+#[test]
+fn dds_files_are_written_the_same() {
+    let topic = Topic::open("write");
+    for case in topic.cases() {
+        let flags: u32 = case.number(5);
+        let metadata = Metadata {
+            format: case.format(7),
+            width: case.number(0),
+            height: case.number(1),
+            depth: case.number(2),
+            array_size: case.number(3),
+            mip_levels: case.number(4),
+            dimension: match case.words[8] {
+                "2" => Dimension::Texture1D,
+                "3" => Dimension::Texture2D,
+                _ => Dimension::Texture3D,
+            },
+            cube: flags & 4 != 0,
+            premultiplied: case.number::<u32>(6) == 2,
+            misc_flags: flags & !4,
+        };
+        let style = if case.flag(9) { HeaderStyle::Dx10 } else { HeaderStyle::Legacy };
+        let mut images = Vec::new();
+        for level in 0..metadata.mip_levels {
+            let size = |full: usize| (full >> level).max(1);
+            let image = Image::zeroed(metadata.format, size(metadata.width), size(metadata.height));
+            images.extend(std::iter::repeat_n(image.unwrap(), size(metadata.depth)));
+        }
+        images = std::iter::repeat_n(images, metadata.array_size).flatten().collect();
+        let texture = Texture { metadata, images };
+        let file = texture.write_dds(style).unwrap();
+        let wanted = case.blob(10);
+        assert_eq!(&file[..wanted.len()], wanted, "{}", case.name());
+        assert_eq!(file.len(), wanted.len() + texture.images.iter().map(|i| i.pixels().len()).sum::<usize>());
+        assert_eq!(Texture::read_dds(&file).unwrap().images, texture.images, "{}", case.name());
+    }
+}
+
+/// Runs a case that ends with the format, size and pixels of an image, then what comes of them.
+fn check_image(case: &Case, run: impl Fn(Image) -> Result<Vec<Image>>, converted: impl Fn(DxgiFormat) -> bool) {
+    let name = case.name();
+    let count = case.words.len() - if case.error.is_some() { 4 } else { 5 };
+    let (width, height) = (case.number(count + 1), case.number(count + 2));
+    let source = Image::new(case.format(count), width, height, case.blob(count + 3).to_vec());
+    let format = case.format(count);
+    match (source.and_then(run), case.error) {
+        (Err(error), Some(wanted)) => assert_eq!(hex(error), wanted, "{name}"),
+        (Ok(images), None) => {
+            let pixels: Vec<u8> = images.iter().flat_map(Image::pixels).copied().collect();
+            let wanted = case.blob(count + 4);
+            if converted(format) {
+                assert_srgb_pixels(images[0].format(), &pixels, wanted, &name);
+            } else {
+                assert_bytes(&pixels, wanted, &name);
+            }
+        }
+        (result, wanted) => panic!("{name}: {:?} instead of {wanted:?}", result.map(|images| images.len())),
+    }
+}
+
+#[test]
+fn conversions_match() {
+    let topic = Topic::open("convert");
+    for case in topic.cases() {
+        let format = case.format(0);
+        let converted = |source| is_srgb(source) != is_srgb(format);
+        check_image(&case, |image| Ok(vec![convert(&image, format)?]), converted);
+    }
+}
+
+#[test]
+fn blocks_match() {
+    let topic = Topic::open("compress");
+    for case in topic.cases() {
+        let (format, source) = (case.format(0), case.format(1));
+        let converted = is_srgb(source) != is_srgb(format);
+        let run = |image: Image| {
+            Ok(vec![if is_compressed(format) { compress(&image, format)? } else { decompress(&image, format)? }])
+        };
+        check_image(&case, run, |_| converted);
+    }
+}
+
+#[test]
+fn scaled_images_and_mipmaps_match() {
+    let topic = Topic::open("scale");
+    for case in topic.cases() {
+        if case.words[0] == "mips" {
+            check_image(&case, |image| generate_mipmaps(image, case.number(1)), is_srgb);
+        } else {
+            check_image(&case, |image| Ok(vec![resize(&image, case.number(0), case.number(1))?]), is_srgb);
+        }
+    }
+}
+
+/// DirectXTex reads memory it never set here, so there is nothing to compare with.
+#[test]
+fn mipmaps_of_a_single_row_average_two_pixels() {
+    let pixels = [[0, 10, 20, 30], [10, 20, 30, 41], [100, 0, 0, 0], [50, 0, 255, 3]].concat();
+    let levels = generate_mipmaps(Image::rgba8(4, 1, pixels).unwrap(), 0).unwrap();
+    let pixels: Vec<&[u8]> = levels.iter().skip(1).map(Image::pixels).collect();
+    assert_eq!(pixels, [&[5, 15, 25, 36, 75, 0, 128, 2][..], &[40, 8, 77, 19]]);
+}
+
+#[test]
+fn a_mip_chain_ends_at_one_pixel() {
+    for (width, height, levels) in [(1, 1, 1), (2, 1, 2), (4096, 2048, 13), (5, 3, 3), (1, 64, 7)] {
+        assert_eq!(full_mip_chain(width, height), levels);
+        let image = Image::rgba8(1, 1, vec![1, 2, 3, 4]).unwrap();
+        assert_eq!(generate_mipmaps(image.clone(), 1), Ok(vec![image]));
+    }
+}
+
+#[test]
+fn the_number_of_threads_changes_nothing() {
+    let pixels = (0..70 * 90 * 4).map(|i: u32| (i.wrapping_mul(2_654_435_761) >> 23) as u8).collect();
+    let image = Image::rgba8(70, 90, pixels).unwrap();
+    let run = |threads| {
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(threads).build().unwrap();
+        pool.install(|| {
+            let blocks = [71, 77, 83].map(|format| compress(&image, DxgiFormat(format)).unwrap());
+            let srgb = image.clone().reinterpret(BYTES_SRGB).unwrap();
+            (blocks, generate_mipmaps(srgb.clone(), 0).unwrap(), convert(&srgb, BYTES).unwrap())
+        })
+    };
+    assert_eq!(run(1), run(4));
+}
+
+#[test]
+fn images_need_pixels_that_fit() {
+    assert!(Image::rgba8(4, 4, vec![0; 63]).is_err());
+    assert!(Image::rgba8(0, 4, Vec::new()).is_err());
+    assert!(Image::zeroed(BYTES, 16385, 1).is_err());
+    assert!(Image::zeroed(DxgiFormat(0), 4, 4).is_err());
+    assert!(Image::zeroed(BYTES, 4, 4).unwrap().reinterpret(DxgiFormat(71)).is_err());
+    let image = Image::zeroed(BYTES, 4, 4).unwrap();
+    assert!(resize(&image, usize::MAX, 1).is_err());
+    assert!(generate_mipmaps(image, 4).is_err());
+}
