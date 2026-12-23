@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Scan_Folder_Skipped",
+      "Text": "The files in {0} aren't listed, because the folder couldn't be read: {1}"
+    }
+  ]
+}

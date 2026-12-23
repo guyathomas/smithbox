@@ -1,0 +1,28 @@
+//! Every command of the program without a window. The library puts the registry together, for `app` too; the program
+//! serves it over HTTP to a browser.
+
+pub mod demo;
+pub mod platform;
+pub mod server;
+
+use std::sync::Arc;
+
+use sb_contract::{Host, Registry, Shared};
+
+/// Registers all crates. A new one gets a line here.
+pub fn register(r: &mut Registry) {
+    sb_contract::register(r);
+    sb_settings::register(r);
+    sb_project::register(r);
+    sb_edit::register(r);
+    sb_core::register(r);
+    ed_param::register(r);
+    ed_project::register(r);
+}
+
+/// The whole program, before anything is loaded.
+pub fn host(shared: Shared) -> Arc<Host> {
+    let mut registry = Registry::default();
+    register(&mut registry);
+    Host::new(shared, registry)
+}

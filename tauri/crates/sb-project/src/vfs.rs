@@ -1,0 +1,431 @@
+//! Reads files from the project, the game's folder and its archives, and writes those of the project. Package `core-vfs`
+//! (tauri/docs/wave-1.md).
+//!
+//! No other code writes files of a project. [`ProjectFiles::write`] replaces a file as a whole or leaves it as it was, also
+//! when the disk is full, another program has the file open, or the program ends in between.
+
+mod archives;
+mod disk;
+mod journal;
+mod merged;
+mod operations;
+mod path;
+mod reserve;
+mod status;
+mod text;
+mod write;
+
+use std::borrow::Cow;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+
+use parking_lot::RwLock;
+use sb_contract::{AppError, Descriptor, ErrorCode, InFile, Part, ProjectType, Registry, Result, VanillaStatus};
+use sb_io::encoding::to_lower_invariant;
+
+use archives::Archives;
+use disk::{Disk, Folder};
+use journal::Recovered;
+use merged::Merged;
+use status::Statuses;
+use text::explain;
+use write::{Copies, Failure, NewFile};
+
+pub use path::VfsPath;
+pub use reserve::Reservation;
+pub use text::{english, Text, Warning};
+
+/// There are no commands: the page never gets files by their path.
+pub fn register(_r: &mut Registry) {}
+
+/// Where files can be read from. File access can wait for a save, so don't use it in an `edit`.
+pub trait FileSystem: Send + Sync {
+    /// `None` when there is no such file. A file that is there and can't be read is an error.
+    fn try_read(&self, path: &VfsPath) -> Result<Option<Arc<[u8]>>>;
+
+    /// Also `true` when that can't be told, so that reading it gives the reason.
+    fn exists(&self, path: &VfsPath) -> bool;
+
+    /// The files and folders in a folder, by name. Empty when there is no such folder. Files in archives whose names
+    /// aren't known are left out.
+    fn list(&self, folder: &VfsPath) -> Result<Vec<Listed>>;
+
+    fn source(&self, path: &VfsPath) -> Option<Source>;
+
+    /// The error of [`read`](Self::read) when there is no such file.
+    fn missing(&self, path: &VfsPath) -> AppError {
+        text::missing(&english(), path)
+    }
+
+    /// Fails when there is no such file.
+    fn read(&self, path: &VfsPath) -> Result<Arc<[u8]>> {
+        self.try_read(path)?.ok_or_else(|| self.missing(path))
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Listed {
+    /// As on disk. Lower case for files in archives.
+    pub name: String,
+    pub is_folder: bool,
+}
+
+/// Where a file comes from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Source {
+    /// The file on disk.
+    Project(PathBuf),
+    /// The file on disk.
+    GameFolder(PathBuf),
+    /// The header of the archive.
+    Archive(PathBuf),
+}
+
+/// By name. Of names that differ only in case the first one stays.
+fn sorted(mut listed: Vec<Listed>) -> Vec<Listed> {
+    listed.sort_by_cached_key(|entry| to_lower_invariant(&entry.name));
+    listed.dedup_by(|second, first| {
+        second.is_folder == first.is_folder && to_lower_invariant(&second.name) == to_lower_invariant(&first.name)
+    });
+    listed
+}
+
+#[derive(Clone)]
+pub struct OpenOptions {
+    /// Files in the game's folder win over those in its archives (`Project_VFS_Prefer_Loose_Files`).
+    pub prefer_loose: bool,
+    /// `Assets/UXM Dictionaries`, with the names of the files in the archives.
+    pub dictionaries: PathBuf,
+    /// The texts of errors and warnings in the user's language, such as [`english`].
+    pub text: Text,
+}
+
+/// Which copies of the old file to keep.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WriteOptions {
+    /// The last version, beside the file as `.prev` (`Project_Enable_Backup_Saves`).
+    pub prev: bool,
+    /// Every version, in `.backup/<time>` (`Project_Enable_Comprehensive_Backups`).
+    pub backup: bool,
+}
+
+impl Default for WriteOptions {
+    /// The defaults of the settings.
+    fn default() -> Self {
+        Self { prev: true, backup: false }
+    }
+}
+
+impl WriteOptions {
+    /// For files the program keeps for itself.
+    pub const NO_COPIES: Self = Self { prev: false, backup: false };
+}
+
+/// Looks at the files of one write before anything is changed. An error stops it.
+pub type BeforeWrite = dyn Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync;
+
+/// The files of a project and its game. Clones share everything, so a save can take one to its worker.
+#[derive(Clone)]
+pub struct ProjectFiles(Arc<Inner>);
+
+/// Whoever opens a project puts one in, for saves (`sb-edit`).
+impl Part for ProjectFiles {}
+
+struct Inner {
+    project: Arc<Folder>,
+    game_folder: Arc<dyn FileSystem>,
+    archives: Arc<dyn FileSystem>,
+    merged: Merged,
+    vanilla: Arc<dyn FileSystem>,
+    statuses: Statuses,
+    before_write: RwLock<Option<Arc<BeforeWrite>>>,
+    /// Demon's Souls has most files twice, as `X` and `X.dcx`.
+    has_twins: bool,
+    /// The project is the game's own folder, so a write replaces original files.
+    is_game_folder: bool,
+    text: Text,
+}
+
+impl ProjectFiles {
+    /// Opens the archives, which takes seconds for the larger games; `on_progress` gets how many are done and can stop it with
+    /// an error. An archive that can't be opened is a warning, so that the others can still be used.
+    ///
+    /// First finishes a save that was cut off the last time.
+    pub fn open(
+        descriptor: &Descriptor,
+        options: &OpenOptions,
+        mut on_progress: impl FnMut(usize, usize) -> Result<()>,
+    ) -> Result<(Self, Vec<Warning>)> {
+        let text = options.text.clone();
+        let (project_path, game_path) = (&descriptor.project_path, &descriptor.data_path);
+        // An empty path would be the folder the program runs in
+        let folder = |path: &str, is_project| match path.trim().is_empty() {
+            true => Err(std::io::ErrorKind::NotFound.into()),
+            false => Folder::new(Path::new(path), is_project, text.clone()),
+        };
+        let missing = |path: &str, error| {
+            let mut error = AppError::from(error).with_details(path);
+            error.message = text("VFS_Folder_Missing", &[path]);
+            error
+        };
+        let mut warnings = Vec::new();
+
+        let project = Arc::new(folder(project_path, true).map_err(|error| missing(project_path, error))?);
+        warnings.extend(recover(&project, &text));
+
+        let merged = |order| Merged { order, text: text.clone() };
+        let nothing = || Arc::new(merged(Vec::new())) as Arc<dyn FileSystem>;
+        let (mut game_folder, mut archives) = (nothing(), nothing());
+        let mut is_game_folder = false;
+        if descriptor.project_type != ProjectType::Undefined {
+            match folder(game_path, false) {
+                Ok(game) => {
+                    let opened = Archives::open(
+                        game.root(),
+                        descriptor.project_type,
+                        &options.dictionaries,
+                        text.clone(),
+                        &mut on_progress,
+                    )?;
+                    if let Some((opened, failures)) = opened {
+                        archives = Arc::new(opened);
+                        warnings.extend(failures.into_iter().map(|(path, error)| Warning {
+                            message: text("PROJECT_Setup_Archive_Skipped", &[&path.display().to_string()]),
+                            error: Err::<(), _>(error).in_file(&path).err(),
+                        }));
+                    }
+                    let root = VfsPath::root();
+                    is_game_folder = game.target().0.reserved_as(&root) == project.target().0.reserved_as(&root);
+                    game_folder = Arc::new(game);
+                }
+                Err(error) => {
+                    let error = missing(game_path, error);
+                    warnings.push(Warning { message: error.message.clone(), error: Some(error) });
+                }
+            }
+        }
+
+        let mut order: Vec<Arc<dyn FileSystem>> = vec![project.clone(), archives.clone(), game_folder.clone()];
+        if options.prefer_loose {
+            order.swap(1, 2);
+        }
+        let vanilla: Arc<dyn FileSystem> = Arc::new(merged(vec![archives.clone(), game_folder.clone()]));
+        let inner = Inner {
+            statuses: Statuses::new(project.clone(), vanilla.clone()),
+            project,
+            game_folder,
+            archives,
+            merged: merged(order),
+            vanilla,
+            before_write: RwLock::default(),
+            has_twins: descriptor.project_type == ProjectType::DES,
+            is_game_folder,
+            text: text.clone(),
+        };
+        Ok((Self(Arc::new(inner)), warnings))
+    }
+
+    /// The project's files over the game's.
+    pub fn fs(&self) -> &dyn FileSystem {
+        &self.0.merged
+    }
+
+    /// The game's files, those in archives first. What "compare with vanilla" uses.
+    pub fn vanilla(&self) -> &dyn FileSystem {
+        &*self.0.vanilla
+    }
+
+    /// Only the project's files.
+    pub fn project(&self) -> &dyn FileSystem {
+        &*self.0.project
+    }
+
+    /// Only the loose files in the game's folder.
+    pub fn game_folder(&self) -> &dyn FileSystem {
+        &*self.0.game_folder
+    }
+
+    /// Only the files in the game's archives.
+    pub fn archives(&self) -> &dyn FileSystem {
+        &*self.0.archives
+    }
+
+    /// The project's folder. Use [`write`](Self::write) for files in it.
+    pub fn root(&self) -> &Path {
+        self.0.project.root()
+    }
+
+    /// Makes everyone else who uses these files wait until the reservation is dropped. Waits itself while another save has one
+    /// of them. Reserve all files of a save at once: a second reservation could wait for a save that waits for the first.
+    pub fn reserve(&self, paths: &[VfsPath]) -> Reservation {
+        let paths: Vec<_> = paths.iter().cloned().chain(paths.iter().filter_map(|path| self.twin(path))).collect();
+        Reservation::wait_for(self.reserved_as(&paths))
+    }
+
+    fn reserved_as(&self, paths: &[VfsPath]) -> Vec<String> {
+        let (disk, _) = self.0.project.target();
+        paths.iter().map(|path| disk.reserved_as(path)).collect()
+    }
+
+    /// Writes a file of the project, making its folder. Demon's Souls: the plain copy of a `.dcx` is written with it.
+    ///
+    /// In a save with a [`Reservation`], call it inside of [`Reservation::run`]. When it fails the old file is unchanged.
+    pub fn write(&self, path: &VfsPath, data: &[u8], options: &WriteOptions) -> Result<()> {
+        self.write_all(&[(path, data)], options)
+    }
+
+    /// Writes two files that only fit each other, such as the header and the data of a split binder: both are replaced or
+    /// neither is.
+    pub fn write_pair(&self, header: (&VfsPath, &[u8]), data: (&VfsPath, &[u8]), options: &WriteOptions) -> Result<()> {
+        self.write_all(&[header, data], options)
+    }
+
+    fn write_all(&self, given: &[(&VfsPath, &[u8])], options: &WriteOptions) -> Result<()> {
+        for (i, (path, _)) in given.iter().enumerate() {
+            if path.file_name().is_empty() || given[..i].iter().any(|(other, _)| other == path) {
+                return Err(AppError::internal(format!("{path} can't be written in this way")));
+            }
+        }
+        let twins: Vec<_> = given.iter().map(|(path, _)| self.twin(path)).collect();
+        let paths: Vec<_> = given.iter().map(|(path, _)| *path).chain(twins.iter().flatten()).cloned().collect();
+        let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
+            AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[given[0].0.as_str()]))
+        })?;
+        reservation.run(|| {
+            let (disk, is_redirected) = self.0.project.target();
+            // Files saved after a crash are written whatever is wrong with them
+            let hook = self.0.before_write.read().clone().filter(|_| !is_redirected);
+            if let Some(hook) = hook {
+                hook(given)?;
+            }
+            let mut files: Vec<(&VfsPath, Cow<[u8]>)> =
+                given.iter().map(|(path, data)| (*path, Cow::Borrowed(*data))).collect();
+            for ((path, data), twin) in given.iter().zip(&twins) {
+                if let Some(twin) = twin.as_ref().filter(|twin| self.fs().exists(twin)) {
+                    if sb_containers::is_dcx(data) {
+                        let (plain, _) = sb_containers::decompress(data).in_file(path.as_str())?;
+                        files.push((twin, plain.into()));
+                    } else {
+                        tracing::warn!("{path} isn't compressed, so {twin} wasn't written");
+                    }
+                }
+            }
+            let files: Vec<_> = files.iter().map(|(path, data)| NewFile { path, data }).collect();
+            // After a crash the project's own files aren't touched, so there is nothing to copy
+            let copies = Copies {
+                prev: options.prev && !is_redirected,
+                original: options.prev && self.0.is_game_folder && !is_redirected,
+                backup: options.backup && !is_redirected,
+            };
+            let result = write::write_all(&disk, &files, &copies, !is_redirected);
+            for path in &paths {
+                self.0.statuses.forget(path);
+            }
+            result.map_err(|failure| match failure {
+                Failure::Unchanged(path, error) if operations::is_in_use(&error) => {
+                    explain(&self.0.text, "VFS_File_In_Use", path.as_str(), error)
+                }
+                Failure::Unchanged(path, error) => explain(&self.0.text, "VFS_Write_Failed", path.as_str(), error),
+                Failure::Half { id, error } => {
+                    let names = join(files.iter().map(|file| file.path));
+                    let mut error = AppError::from(error).with_details(names.clone());
+                    error.message = (self.0.text)("VFS_Half_Written", &[&names, &id]);
+                    error
+                }
+            })
+        })
+    }
+
+    /// Takes a file out of the project, so that the game's is used again. It isn't deleted but moved to
+    /// `.backup/<time>_deleted`; the answer is where. `None` when the project doesn't have it, and after
+    /// [`redirect_writes`](Self::redirect_writes), when the project must stay as it is.
+    pub fn remove(&self, path: &VfsPath) -> Result<Option<PathBuf>> {
+        let paths: Vec<_> = [path.clone()].into_iter().chain(self.twin(path)).collect();
+        let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
+            AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[path.as_str()]))
+        })?;
+        reservation.run(|| {
+            let (disk, is_redirected) = self.0.project.target();
+            if is_redirected {
+                return Ok(None);
+            }
+            let explained = |error| explain(&self.0.text, "VFS_Remove_Failed", path.as_str(), error);
+            if disk.file(path).map_err(explained)?.is_none() {
+                disk.check_root().map_err(explained)?;
+                return Ok(None);
+            }
+            let moved = write::move_to_backup(&disk, &paths).map_err(explained);
+            for path in &paths {
+                self.0.statuses.forget(path);
+            }
+            Ok(moved?.into_iter().next())
+        })
+    }
+
+    fn twin(&self, path: &VfsPath) -> Option<VfsPath> {
+        let is_compressed = self.0.has_twins && path.has_extension(".dcx");
+        let plain = &path.as_str()[..path.as_str().len().checked_sub(4).filter(|_| is_compressed)?];
+        VfsPath::new(plain).ok().filter(|plain| !plain.file_name().is_empty())
+    }
+
+    /// From now on writes go to this folder, which is made, and the project's own files stay as they are. Files in it are read
+    /// before the project's. For saving after a crash, when the documents may be half edited. There is no way back.
+    pub fn redirect_writes(&self, folder: &Path) -> Result<()> {
+        self.0.project.redirect(folder).in_file(folder)?;
+        self.0.statuses.forget_all();
+        Ok(())
+    }
+
+    /// Sets what looks at every write before it is made. There is only one. It can run on any thread.
+    pub fn before_write(&self, hook: impl Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync + 'static) {
+        *self.0.before_write.write() = Some(Arc::new(hook));
+    }
+
+    /// How a file compares with the game's copy. Doesn't wait for the comparison: until that is done the answer is `None`, and
+    /// [`status_version`](Self::status_version) changes afterwards.
+    pub fn status(&self, path: &VfsPath) -> VanillaStatus {
+        self.status_against(path, path)
+    }
+
+    /// For a file that the project has at another path than the game, such as `/sd/x.bnk` for `/x.bnk`.
+    pub fn status_against(&self, path: &VfsPath, vanilla: &VfsPath) -> VanillaStatus {
+        self.0.statuses.get(path, vanilla)
+    }
+
+    /// Goes up whenever a status may have changed.
+    pub fn status_version(&self) -> u32 {
+        self.0.statuses.version()
+    }
+
+    /// After another program changed files of the project.
+    pub fn forget_statuses(&self) {
+        self.0.statuses.forget_all();
+    }
+}
+
+fn join<'a>(paths: impl IntoIterator<Item = &'a VfsPath>) -> String {
+    paths.into_iter().map(VfsPath::as_str).collect::<Vec<_>>().join(", ")
+}
+
+fn recover(project: &Folder, text: &Text) -> Vec<Warning> {
+    let (disk, _): (Arc<Disk>, _) = project.target();
+    let reserve = |files: &[VfsPath]| Reservation::wait_for(files.iter().map(|file| disk.reserved_as(file)).collect());
+    let recovered = match journal::recover(&disk.root, reserve) {
+        Ok(recovered) => recovered,
+        Err(error) => {
+            let error = explain(text, "VFS_Read_Failed", "/.smithbox", error);
+            return vec![Warning { message: error.message.clone(), error: Some(error) }];
+        }
+    };
+    let warnings = recovered.into_iter().map(|recovered| {
+        let message = match recovered {
+            Recovered::Finished { files } => text("VFS_Save_Finished", &[&join(&files)]),
+            Recovered::Broken { files, id } => text("VFS_Save_Not_Finished", &[&join(&files), &id]),
+        };
+        Warning { message, error: None }
+    });
+    warnings.collect()
+}
+
+#[cfg(test)]
+mod tests;

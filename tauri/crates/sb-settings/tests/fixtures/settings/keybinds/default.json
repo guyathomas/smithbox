@@ -1,0 +1,1340 @@
+{
+  "Entries": {
+    "MoveForward": [
+      {
+        "Key": 105,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MoveBackward": [
+      {
+        "Key": 101,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MoveLeft": [
+      {
+        "Key": 83,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MoveRight": [
+      {
+        "Key": 86,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MoveUp": [
+      {
+        "Key": 99,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MoveDown": [
+      {
+        "Key": 87,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Frame": [
+      {
+        "Key": 88,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Pull": [
+      {
+        "Key": 106,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Reset": [
+      {
+        "Key": 100,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Cycle_Gizmo_Translation_Mode": [
+      {
+        "Key": 105,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "Cycle_Gizmo_Rotation_Mode": [
+      {
+        "Key": 87,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "Cycle_Gizmo_Scale_Mode": [
+      {
+        "Key": 89,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "Cycle_Gizmo_Origin_Mode": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Cycle_Gizmo_Space_Mode": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Cycle_Render_Outline_Mode": [
+      {
+        "Key": 110,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Viewport_View_Top": [
+      {
+        "Key": 74,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_View_Bottom": [
+      {
+        "Key": 74,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Viewport_View_Front": [
+      {
+        "Key": 68,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_View_Back": [
+      {
+        "Key": 68,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Viewport_View_Right": [
+      {
+        "Key": 70,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_View_Left": [
+      {
+        "Key": 70,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Viewport_Snap_View_To_Axis": [
+      {
+        "Key": 76,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_Cycle_View_Mode": [
+      {
+        "Key": 72,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Viewport_Toggle_Slice": [
+      {
+        "Key": 67,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Save": [
+      {
+        "Key": 101,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Undo": [
+      {
+        "Key": 108,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Redo": [
+      {
+        "Key": 107,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Undo_Repeat": [
+      {
+        "Key": 108,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Redo_Repeat": [
+      {
+        "Key": 107,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Up": [
+      {
+        "Key": 45,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Down": [
+      {
+        "Key": 46,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Left": [
+      {
+        "Key": 47,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Right": [
+      {
+        "Key": 48,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Add": [
+      {
+        "Key": 107,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "SelectAll": [
+      {
+        "Key": 83,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Copy": [
+      {
+        "Key": 85,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Paste": [
+      {
+        "Key": 104,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Duplicate": [
+      {
+        "Key": 86,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Delete": [
+      {
+        "Key": 55,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Jump": [
+      {
+        "Key": 99,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Find": [
+      {
+        "Key": 89,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "Reorder_Up": [
+      {
+        "Key": 45,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Reorder_Down": [
+      {
+        "Key": 46,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Reorder_Top": [
+      {
+        "Key": 45,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Reorder_Bottom": [
+      {
+        "Key": 46,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "Apply_to_All": [
+      {
+        "Key": 83,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "Toggle_Tools_Menu": [
+      {
+        "Key": 68,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Toggle_World_Map_Menu": [
+      {
+        "Key": 95,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Reset_World_Map_Zoom_Level": [
+      {
+        "Key": 100,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Create_Map_Object": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Duplicate_To_Map": [
+      {
+        "Key": 86,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Rotate_X_Axis": [
+      {
+        "Key": 100,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Rotate_Y_Axis": [
+      {
+        "Key": 100,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotate_Pivot_Y_Axis": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotate_Minus_X_Axis": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotate_Minus_Y_Axis": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotate_Minus_Pivot_Y_Axis": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotate_Fixed_Angle": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Reset_Rotation": [
+      {
+        "Key": 100,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Scramble": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Replicate": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Make_Dummy_Object": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Make_Normal_Object": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Raise": [
+      {
+        "Key": 99,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Lower": [
+      {
+        "Key": 87,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Drag": [
+      {
+        "Key": 89,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Smooth": [
+      {
+        "Key": 102,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Paint_Material": [
+      {
+        "Key": 84,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Pick_Material": [
+      {
+        "Key": 91,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_CollisionEditor_Select_Material": [
+      {
+        "Key": 104,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_NavigationEditor_Raise": [
+      {
+        "Key": 99,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_NavigationEditor_Lower": [
+      {
+        "Key": 87,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_NavigationEditor_Drag": [
+      {
+        "Key": 89,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_NavigationEditor_Smooth": [
+      {
+        "Key": 102,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_FirstPerson_Jump": [
+      {
+        "Key": 51,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_FirstPerson_Run": [
+      {
+        "Key": 1,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_FirstPerson_Release": [
+      {
+        "Key": 50,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Camera_Record_Toggle": [
+      {
+        "Key": 110,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_FirstPerson_Noclip": [
+      {
+        "Key": 96,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_FirstPerson_Teleport": [
+      {
+        "Key": 102,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "LuaEditor_FirstPerson_Roll": [
+      {
+        "Key": 88,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "LuaEditor_FirstPerson_Estus": [
+      {
+        "Key": 89,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Enable_Game_Presence": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Disable_Game_Presence": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Visibility_Flip": [
+      {
+        "Key": 108,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Visibility_Enable": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Visibility_Disable": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Global_Visibility_Flip": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Global_Visibility_Enable": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Global_Visibility_Disable": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Configure_Grid_Placement": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Cycle_Selected_Grid_Type": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Move_to_Primary_Grid": [
+      {
+        "Key": 106,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Move_to_Secondary_Grid": [
+      {
+        "Key": 106,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Move_to_Tertiary_Grid": [
+      {
+        "Key": 106,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_SelectAll_Configurable": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_SelectAll_ObjectType": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_SelectAll_ModelName": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_SelectAll_Ceremony": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Select_Group_0": [
+      {
+        "Key": 109,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_1": [
+      {
+        "Key": 110,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_2": [
+      {
+        "Key": 111,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_3": [
+      {
+        "Key": 112,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_4": [
+      {
+        "Key": 113,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_5": [
+      {
+        "Key": 114,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_6": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_7": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_8": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_9": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Select_Group_10": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Rotation_Increment_Cycle_Type": [
+      {
+        "Key": 11,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Rotation_Increment_Cycle_Type_Backwards": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Cycle_Type": [
+      {
+        "Key": 10,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Toggle_Discrete_Mode": [
+      {
+        "Key": 12,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Positive_X": [
+      {
+        "Key": 48,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Negative_X": [
+      {
+        "Key": 47,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Positive_Y": [
+      {
+        "Key": 45,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Negative_Y": [
+      {
+        "Key": 46,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Position_Increment_Positive_Z": [
+      {
+        "Key": 45,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Position_Increment_Negative_Z": [
+      {
+        "Key": 46,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Toggle_Patrol_Route_Visuals": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_View_Display_Group": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_View_Draw_Group": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Apply_Display_Group": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Apply_Draw_Group": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Hide_All_Display_Groups": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Show_All_Display_Groups": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Select_Display_Group_Highlights": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Select_Collision_References": [
+      {
+        "Key": 103,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Select_Referenced_Collision": [
+      {
+        "Key": 103,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "MapEditor_Deselect_All": [
+      {
+        "Key": 50,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "MapEditor_Create_Map_Group_Entry": [
+      {
+        "Key": 121,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ModelEditor_Select_Primitives_Only": [
+      {
+        "Key": 108,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Focus_Searchbar": [
+      {
+        "Key": 88,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Apply_Mass_Edit": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_View_Mass_Edit": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Import_CSV": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV_Names": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV_Param": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV_All_Rows": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV_Modified_Rows": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Export_CSV_Selected_Rows": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Reload_All_Params": [
+      {
+        "Key": 15,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_Reload_Selected_Param": [
+      {
+        "Key": 14,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_RowList_Sort_Rows": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_RowList_Jump_to_Row_ID": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "ParamEditor_RowList_Inherit_Referenced_Row_Name": [
+      {
+        "Key": 0,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "TextEditor_Focus_Searchbar": [
+      {
+        "Key": 88,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "TextEditor_Configurable_Duplicate": [
+      {
+        "Key": 86,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "TextEditor_Create_New_Entry": [
+      {
+        "Key": 54,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "TextEditor_Paste_As_New_Entries": [
+      {
+        "Key": 104,
+        "Ctrl": true,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "TextureViewer_Export_Texture": [
+      {
+        "Key": 106,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "TextureViewer_Reset_Zoom_Level": [
+      {
+        "Key": 100,
+        "Ctrl": true,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "HavokEditor_Navigate_Back": [
+      {
+        "Key": 47,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "HavokEditor_Navigate_Forward": [
+      {
+        "Key": 48,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": true
+      }
+    ],
+    "ProjectileEditor_Toggle_Playback": [
+      {
+        "Key": 51,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Zero_Key_First_Frame": [
+      {
+        "Key": 92,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Zero_Key_Current_Frame": [
+      {
+        "Key": 93,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Zero_Key_Last_Frame": [
+      {
+        "Key": 94,
+        "Ctrl": false,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Apply_Key_First_Frame": [
+      {
+        "Key": 92,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Apply_Key_Current_Frame": [
+      {
+        "Key": 93,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Apply_Key_Last_Frame": [
+      {
+        "Key": 94,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Copy_Pose": [
+      {
+        "Key": 85,
+        "Ctrl": true,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "AnimationEditor_Paste_Offsets": [
+      {
+        "Key": 104,
+        "Ctrl": true,
+        "Shift": true,
+        "Alt": false
+      }
+    ],
+    "CutsceneEditor_Deselect": [
+      {
+        "Key": 50,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ],
+    "CaptureThumbnailImage": [
+      {
+        "Key": 17,
+        "Ctrl": false,
+        "Shift": false,
+        "Alt": false
+      }
+    ]
+  }
+}

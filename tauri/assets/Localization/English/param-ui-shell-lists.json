@@ -1,0 +1,53 @@
+{
+  "Entries": [
+    { "Key": "PARAM_ParamWindow_Options", "Text": "Options" },
+    { "Key": "PARAM_ParamWindow_Search_Label", "Text": "Search the params" },
+    { "Key": "PARAM_ParamWindow_Pinned", "Text": "Pinned Params" },
+    {
+      "Key": "PARAM_ParamWindow_No_Match",
+      "Text": "No param matches the search."
+    },
+    { "Key": "PARAM_ParamWindow_Reset_Accept", "Text": "Reset" },
+    { "Key": "PARAM_RowWindow_Options", "Text": "Options" },
+    { "Key": "PARAM_RowWindow_Search_Label", "Text": "Search the rows" },
+    { "Key": "PARAM_RowWindow_Pinned", "Text": "Pinned Rows" },
+    { "Key": "PARAM_RowWindow_No_Match", "Text": "No row matches the search." },
+    { "Key": "PARAM_RowWindow_No_Rows", "Text": "This param has no rows." },
+    {
+      "Key": "PARAM_RowWindow_Stay_Hint",
+      "Text": "{0} is a stay param. It has no rows; its values are in the Fields panel."
+    },
+    { "Key": "PARAM_RowWindow_Add_Row", "Text": "Add Row" },
+    {
+      "Key": "PARAM_RowWindow_Add_Row_TT",
+      "Text": "Add a row with default values. It gets the next free ID after the active row."
+    },
+    { "Key": "PARAM_RowWindow_Edit_Row", "Text": "Edit ID and Name..." },
+    {
+      "Key": "PARAM_RowWindow_Edit_Row_TT",
+      "Text": "You can also Alt+click the ID or the name of a row in the list."
+    },
+    { "Key": "PARAM_RowWindow_Edit_Row_Title", "Text": "Edit {0} Row(s)" },
+    {
+      "Key": "PARAM_RowWindow_Edit_Row_Hint",
+      "Text": "What you change here is set in every selected row. What you leave stays as it is."
+    },
+    {
+      "Key": "PARAM_RowWindow_Duplicate_Options",
+      "Text": "Duplicate with Options..."
+    },
+    {
+      "Key": "PARAM_RowWindow_Duplicate_Invalid_Number",
+      "Text": "Offset must be a whole number, and Amount one of at least 1."
+    },
+    { "Key": "PARAM_RowWindow_Find_Row", "Text": "Go to Row ID" },
+    {
+      "Key": "PARAM_RowWindow_Find_Row_Missing",
+      "Text": "There is no row with the ID {0}."
+    },
+    {
+      "Key": "PARAM_RowWindow_Find_Row_Invalid",
+      "Text": "A row ID is a whole number."
+    }
+  ]
+}

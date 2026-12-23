@@ -1,0 +1,52 @@
+{
+  "PinnedParams": [
+    "NpcParam",
+    "Bullet"
+  ],
+  "PinnedRows": {
+    "NpcParam": [
+      100,
+      -1
+    ],
+    "Bullet": []
+  },
+  "PinnedFields": {
+    "NpcParam": [
+      "nameId"
+    ]
+  },
+  "DirectMergeSources": [
+    "a",
+    "b"
+  ],
+  "DirectMergeOutputPath": "c",
+  "ProjectGUID": "0f8fad5b-d9cb-469f-a165-70867728950e",
+  "ProjectName": "Zo\u00EB\u0027s \u0022mod\u0022 \u003C1\u003E \u0026 \u65E5\u672C \uD83D\uDE00",
+  "ProjectPath": "D:\\Mods\\Zo\u00EB",
+  "DataPath": "/games/ELDEN RING/Game",
+  "ProjectType": 8,
+  "ImportedParamRowNames": true,
+  "AutoSelect": true,
+  "FolderTag": "a\u002Bb",
+  "EnableExternalMaterialData": true,
+  "EnableMapEditor": true,
+  "EnableModelEditor": true,
+  "EnableTextEditor": true,
+  "EnableParamEditor": true,
+  "EnableGparamEditor": true,
+  "EnableMaterialEditor": true,
+  "EnableTextureViewer": true,
+  "EnableFileBrowser": true,
+  "EnableHavokEditor": true,
+  "EnableFxEditor": true,
+  "EnableCutsceneEditor": true,
+  "EnableAnimationEditor": true,
+  "EnableProjectileEditor": true,
+  "EnableFaceGenEditor": true,
+  "EnableBehaviorEditor": true,
+  "EnableEmevdEditor": true,
+  "EnableEsdEditor": true,
+  "EnableLuaEditor": true,
+  "EnableSoundEditor": false,
+  "EnableTimeActEditor": true
+}

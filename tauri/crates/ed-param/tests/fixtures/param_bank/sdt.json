@@ -1,0 +1,154 @@
+{
+  "Game": "SDT",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/map/m10_00_00_00/m10_00_00_00_farmodel.param.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAc0AAAC/RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjae8AAAYwMrGD6AQMe0Mp+egeaUAqUholzMqKKH4DSllDxEwyodCZUXAdKX4CKz4Tyv0DpG1Dx2VD+muiklnsVizhuyC2afmjWwstrl7iwbt+c1bb2nVr7xPfGLGsbXnY6px5lcA6O9/AMifd1DHEN8nT0iQ8OcHUG064hIZ5+7vEBjkGOvvHBIQy5DIYMBgzxDAYYZBpDIkMRQy5DPkMKQypDDoMCgwEDA0nqDUlUbwT2Iik6TMChAgAL3kmR",
+    "game/param/gameparam/gameparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABjsAAAKDRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGZgYGBgcIh8HQ2MDQwMDAQAXK/8AIVVXCAqZ3QPkg9f/////vyAThw2iY+jVIat5CxWC0AwvIVgYGHkaEGm6ofTDagI2B4TkzA0MNIwODH4MVgz6DO4Mjgy+DK4M+QwpDIkMJQyKDPkMBQyJDEUMiQy6DPoMTQylDDkMOQypDCYMzQxFDKlhVKoMPQyZDLkMmQwlDAFy1HpJOYs33AJvhCzW1iCGTIZEhhyGYoYAhlSEZzgPZXsKQyZDHkE6hffkMJQwZYJv0GJLAJoLADWgYgoJbgIMDGloM4DgEh/Hc1QdAcuW+r86A+O4rVF6DtETA4pGBFUzD+FhBK/vpHWhCKVAaJl7KiCp+A0ovh4qfgPJ/QOmbUHEdKC0Bpbmh6eYLlG8BpXmh4jfkFk0/NGvh5csqK6eIH1PXUXzBL6Jw6tWNND9fMV1uO2vmhw9XLd2zcP6uHifWbq/9GtMs3/D+0d1U87KkL37n55nnbqQ3S8y+mhUo/XLbIg+1zFv/05jqZbWll89hXnzjx/T3B29sTJ1VImB8PnndkQ0Vbas77z75+lKq26fs0vafs46oLPC46aw5R639yJkv5vfP3nLXfzbzwa39oj7rRGwVlspF2zKGOIX6+LiGxDsHuTqGuMb7ePp6hsQHOAY5+sYHh5CUJBUYDBgYSNRhSLIOI3CgkqYHWk6gggcMqOkJxic3PT1EEz8ApZXR0hOMTkVLTxfQ0h8sPcHS5Uoo38RivuHdlXP1E/7cdzl4es5vk6bGTdufpK41PZ1sPEFeT9s0Tt3MadoBDYqyuwI4LikzARS3lJkAiWvKzIDHfV5+iUKiQkFiUWIuALeXLV4=",
+    "game/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAusAAAFARENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjajZK9SgNBFIW/RMVIGsVGsNlCEESSjQpKsHA0QSMxGIxFsFjGxJ+A+SGuhQ8Q8A2srCx9gRQWKSwExUeQWFmInbUru97VGCz2wnD4zpy5M8zMai61gFchwsDKN5CYNxOmaZpTwhshSdmDnk4Iu3nHcZyWsK/bohc9maj08rUbhtcBeAZyJImzjmKLNHHKaGw0cRpommiq3nyJOjUOqXCEhUKR5wzNCRVszon15IN2rWNzzAFNYuxToQYsyfndOxmNRBD01B1P49FJl9+vbjr+nFuPP7mhP/xvtYYf2n1WWdT3X/r8W9ER2fReuOO/m/izonfiF4U/+tbtCX/mSoszY9ebzmW67XSnk87p2/LajqWUld9V2UyhaKXSBZXJBngCAxMC5RIBc3PeEYMk5S//Vq1uG9po6KaufgH0y2mM"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "BulletCreateLimitParam",
+        "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
+        "Rows": [
+          "100:BulletCreateLimitParam 0",
+          "100:BulletCreateLimitParam 1",
+          "200:BulletCreateLimitParam 2",
+          "300:",
+          "500:BulletCreateLimitParam 4"
+        ],
+        "Data": "27cb8138290b2ee6",
+        "Changed": []
+      },
+      {
+        "Name": "Gconfig_AAQuality",
+        "Type": "CS_AA_QUALITY_DETAIL",
+        "Rows": [
+          "100:Gconfig_AAQuality 0",
+          "100:Gconfig_AAQuality 1",
+          "200:Gconfig_AAQuality 2",
+          "300:",
+          "500:Gconfig_AAQuality 4"
+        ],
+        "Data": "defef68ee1de7c03",
+        "Changed": []
+      },
+      {
+        "Name": "HitMaterialSpecialSettingParam",
+        "Type": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
+        "Rows": [
+          "100:HitMaterialSpecialSettingParam 0",
+          "100:HitMaterialSpecialSettingParam 1",
+          "200:HitMaterialSpecialSettingParam 2",
+          "300:",
+          "500:HitMaterialSpecialSettingParam 4"
+        ],
+        "Data": "77bb6d962720aebb",
+        "Changed": []
+      },
+      {
+        "Name": "m10_00_00_00_farmodel",
+        "Type": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
+        "Rows": [
+          "100:m10_00_00_00_farmodel 0",
+          "100:m10_00_00_00_farmodel 1",
+          "200:m10_00_00_00_farmodel 2",
+          "300:",
+          "500:m10_00_00_00_farmodel 4"
+        ],
+        "Data": "13566c12321d5f26",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  },
+  "Edits": [
+    {
+      "Param": "HitMaterialSpecialSettingParam",
+      "Data": "358281B2B7E465AD",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "Gconfig_AAQuality",
+      "Data": "FE9745B8",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "m10_00_00_00_farmodel",
+      "Data": "ACA44405B7B36A86",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/map/m10_00_00_00/m10_00_00_00_farmodel.param.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAbEAAADORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjae8AAAYwMrGD6AQMe0Mp+egeaUAqUholzMqKKH4DSslDxEwyotC9UXAdKX4CK10L5X6D0Dah4PZS/Jjqp5V7FIo4bcoumH5q18PKaJS6s2zdnta19p9Y+8b0xy9qGl53OqUcZnIPjPTxD4n0dQ1yDPB194oMDXJ3BtGtIiKefe3yAY5Cjb3xwCEMRQypDHkMiQy5DKkMKgwIDbwgDQy6DIYMBQzyDAQaZxpDIUMSQy5DPkMKQypDDoMBgyECaeiOwN0jRYQL2OQDwTkV5",
+    "project/param/gameparam/gameparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABgsAAAKLRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjapVRtSFNhGD3XaQlL8oeVJNkNhhrq7l1zaYXhpsMZm5jeIAhaN73aYn4wrn2QEBUVYUQ/QtEU0xAzS8ofaRFMQyLSPkiCqyAqSDUrClIwEhb37r3mpB+tPX8O57zPBzzP4bUU5mVACQoaADkBAoORNbAsy+oI/06RLDFSwQHC5Xy/3+83RwS4imr+vRU5XqKpmBMpTwXWUX9ytGSeilgDfNQAdRRQiN1gkA8zHLCCQRl4iODBoAY8POBRCQYW1MINNwSIyIUHgpIlwA4XKuGCiKLlbP2Kyn/tb1N6OEhXD1zg4UYJaiCgdJnJ00W4UIWKMOdVQ8QxZZIeR5WOckhkh/K6Y6Oj1W0pN5Tja2vPoPx20jE3KvP8O7rPcslB9Y6IUlDlf42La0cGVkllBFW9lgrWJYJdRH9B+CLBcaKnEYwnqCW+mSc8i2AM0aXEjsZnze1jY7ruG5ueJ6dt+7Q+jn45J5UXOjama/fu0czM3O182t725Kolqn6fN6Vh15eYpfS+Op94zfn4R9NrqeJC/M33x/cn+B512JJcE/7yiLNbUhO6WjS3pcXGb0PSQ6FZjDW+Ke0dfnDqUs+VydkF3+Z6+4l3/T+bh3W3bOO521uSLg+PzmdOvZrIZz40TU94N9h747LpzsRD2RRnOWC3WzlnbrHVzFmd9gJHAecsMhebHc4SLiRL0mCBECsMIVfsUJYaWg35J4JjGsF+Uvn/+mlmlT5IcAHBflIxc5Wf3hL9NBXsJ9WXZwjPyGozTHa3MkeWpvKGRlp+mc6f6+ufFe6bRkqN17fqU02Hk3daGgZTlK1UKRsQUAYaMRzC+gIC1wqvQ+B64fUg16yqFmmeruE9fOVvQvgkQw==",
+    "project/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAtsAAAFKRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjajZKxSsNQFIa/VsVCERQXQYQMgiDSpiooxcFoS63UYrEOTiG2VQs2rTEOPoDgGzg5OfoCHRw6OAiK+ASik4O46dpI0hNpi0MOhI/v3P/eHG6ylk8t4lWIMLDaERILakJVVXVafCMkKXvQ44S4m3ccxzkR97ktvOzKROUsny9h+BiAVyBPkjgZNLZIE6eMgY1BnAYGFgY1b71EHZMDqhyio6FR4AyDY6rYnBPrygc9tY7NERUsYuxTxQSWZX73TkYjEUQ9us/zeHTS9a/r25a/5tbTX26ox/+ti+HHZl+rLPT77339O+GP8EHYEk7JMHPCe+mnxb+F/r6MeDtfWpodu9lsX6WbzttM0jn9XFnf0TVNL+xquWxxT0+li1o2h0UF07u4CmUURooE+CwKCfdlAXLznbECJOW/7S2zbiuG0jAso/YLiqBmiA=="
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "BulletCreateLimitParam",
+        "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
+        "Rows": [
+          "100:BulletCreateLimitParam 0",
+          "100:BulletCreateLimitParam 1",
+          "200:BulletCreateLimitParam 2",
+          "300:",
+          "500:BulletCreateLimitParam 4"
+        ],
+        "Data": "27cb8138290b2ee6",
+        "Changed": []
+      },
+      {
+        "Name": "Gconfig_AAQuality",
+        "Type": "CS_AA_QUALITY_DETAIL",
+        "Rows": [
+          "100:renamed 名",
+          "100:Gconfig_AAQuality 1",
+          "200:Gconfig_AAQuality 2",
+          "300:",
+          "500:Gconfig_AAQuality 4"
+        ],
+        "Data": "c5c7e01e5db3fe6e",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "HitMaterialSpecialSettingParam",
+        "Type": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:HitMaterialSpecialSettingParam 1",
+          "200:HitMaterialSpecialSettingParam 2",
+          "300:",
+          "500:HitMaterialSpecialSettingParam 4"
+        ],
+        "Data": "88e87848a32443e2",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "m10_00_00_00_farmodel",
+        "Type": "CS_HIT_MATERIAL_SPECIAL_SETTING_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:m10_00_00_00_farmodel 1",
+          "200:m10_00_00_00_farmodel 2",
+          "300:",
+          "500:m10_00_00_00_farmodel 4"
+        ],
+        "Data": "8965a6f248577593",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  }
+}

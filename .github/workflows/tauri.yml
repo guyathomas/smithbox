@@ -1,26 +1,12 @@
-# Tests the Rust rewrite (tauri/). The C# application is built by dotnet-desktop.yml.
+# Tests the Rust rewrite (tauri/) and builds the Windows program to download. The C# application is built by dotnet-desktop.yml.
+#
+# Started by hand only (Actions, Tauri, "Run workflow"): pull requests are checked locally with tauri/ci/check.sh. Run it when a
+# Windows build is needed; it is also the only run of the tests on Windows.
 
 name: Tauri
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'tauri/**'
-      - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts tests
-      - 'src/Havok/Havok.Core/Res/**'
-      - 'src/Smithbox.Data/Assets/EMEVD/**'
-      - 'src/Smithbox.Data/Assets/TAE/**'
-  pull_request:
-    paths:
-      - 'tauri/**'
-      - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts tests
-      - 'src/Havok/Havok.Core/Res/**'
-      - 'src/Smithbox.Data/Assets/EMEVD/**'
-      - 'src/Smithbox.Data/Assets/TAE/**'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,14 +35,21 @@ jobs:
       - name: Format
         run: cargo fmt --all --check
 
+      # The program with the window is linted on Linux and built by the windows-app job
+      - name: Install WebKitGTK
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev
+
       - name: Lint
-        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        run: cargo clippy --workspace ${{ runner.os != 'Linux' && '--exclude app' || '' }} --all-targets --locked -- -D warnings
 
       - name: Test
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --exclude app --locked
 
       # Type-checks the macOS code without a Mac. It doesn't link or run anything, so it can't find problems that
-      # only show on a real one.
+      # only show on a real one. `app` is left out: its Objective-C needs Apple's headers.
       - name: Check for macOS
         if: runner.os == 'Linux'
         env:
@@ -64,4 +57,95 @@ jobs:
           AR_aarch64_apple_darwin: ${{ github.workspace }}/tauri/ci/no-cc.sh
         run: |
           rustup target add aarch64-apple-darwin
-          cargo check --workspace --locked --target aarch64-apple-darwin
+          cargo check --workspace --exclude app --locked --target aarch64-apple-darwin
+
+  ui:
+    name: UI
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tauri/ui
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install packages
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+
+      - name: File names that Windows can tell apart
+        run: sh ../ci/check-names.sh
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Types
+        run: pnpm check
+
+      - name: Component tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Build the program without a window
+        run: |
+          rustup toolchain install --no-self-update
+          cargo build --locked -p headless
+
+      - name: Browser tests against Rust
+        run: pnpm e2e
+
+  windows-app:
+    name: Windows program
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: tauri
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Build the page
+        working-directory: tauri/ui
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Build the program
+        run: |
+          rustup toolchain install --no-self-update
+          cargo build --release --locked -p app
+          cargo test --release --locked -p app
+
+      # The program looks for `Assets` beside itself, so the folder works wherever it is unpacked
+      - name: Put the folder together
+        run: |
+          out=package/Smithbox-Tauri
+          data=../src/Smithbox.Data
+          mkdir -p "$out/Assets"
+          cp target/release/smithbox.exe "$out/Smithbox.exe"
+          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts "Game Link" "Character Reloader"; do
+            cp -r "$data/Assets/$folder" "$out/Assets/"
+          done
+          if [ -d assets ]; then cp -r assets "$out/Assets/Tauri"; fi
+          cp ../LICENSE "$out/"
+          cp -r "$data/Licenses" "$out/"
+
+      # Unpacks to one folder, Smithbox-Tauri
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Smithbox-Tauri
+          path: tauri/package
+          if-no-files-found: error
+          retention-days: 14

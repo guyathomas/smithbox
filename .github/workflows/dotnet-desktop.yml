@@ -4,11 +4,20 @@
 
 name: .NET
 
+# The Rust rewrite (tauri/) doesn't change the C#. It only adds its libraries to the third-party notices.
 on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'tauri/**'
+      - '.github/workflows/tauri.yml'
+      - 'src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt'
   pull_request:
+    paths-ignore:
+      - 'tauri/**'
+      - '.github/workflows/tauri.yml'
+      - 'src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt'
 
 concurrency:
   group: build-${{ github.ref }}

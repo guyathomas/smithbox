@@ -1,0 +1,7 @@
+{
+  "My_ER mod-0f8fad5b-d9cb-469f-a165-70867728950e.me3": "profileVersion = \"v1\"\r\nnatives = []\r\n\r\n[[packages]] \r\nid = \"My_ER mod-0f8fad5b-d9cb-469f-a165-70867728950e\" \r\nsource = \"D:/Mods/Zoë\" \r\n\r\n[[supports]]\r\ngame = \"er\"\r\n",
+  "My_AC6 mod-0f8fad5b-d9cb-469f-a165-70867728950e.me3": "profileVersion = \"v1\"\r\nnatives = []\r\n\r\n[[packages]] \r\nid = \"My_AC6 mod-0f8fad5b-d9cb-469f-a165-70867728950e\" \r\nsource = \"D:/Mods/Zoë\" \r\n\r\n[[supports]]\r\ngame = \"ac6\"\r\n",
+  "My_DS3 mod-0f8fad5b-d9cb-469f-a165-70867728950e.me3": "profileVersion = \"v1\"\r\nnatives = []\r\n\r\n[[packages]] \r\nid = \"My_DS3 mod-0f8fad5b-d9cb-469f-a165-70867728950e\" \r\nsource = \"D:/Mods/Zoë\" \r\n\r\n[[supports]]\r\ngame = \"ds3\"\r\n",
+  "My_SDT mod-0f8fad5b-d9cb-469f-a165-70867728950e.me3": "profileVersion = \"v1\"\r\nnatives = []\r\n\r\n[[packages]] \r\nid = \"My_SDT mod-0f8fad5b-d9cb-469f-a165-70867728950e\" \r\nsource = \"D:/Mods/Zoë\" \r\n\r\n[[supports]]\r\ngame = \"sdt\"\r\n",
+  "My_NR mod-0f8fad5b-d9cb-469f-a165-70867728950e.me3": "profileVersion = \"v1\"\r\nnatives = []\r\n\r\n[[packages]] \r\nid = \"My_NR mod-0f8fad5b-d9cb-469f-a165-70867728950e\" \r\nsource = \"D:/Mods/Zoë\" \r\n\r\n[[supports]]\r\ngame = \"nr\"\r\n"
+}

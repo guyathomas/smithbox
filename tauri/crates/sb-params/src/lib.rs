@@ -13,9 +13,9 @@ pub mod paramtdf;
 mod value;
 
 pub use cell_param::CellParam;
-pub use dotnet::{format_f32, format_f64};
+pub use dotnet::{format_f32, format_f64, parse_integer};
 pub use format_flags::{FormatFlags1, FormatFlags2};
 pub use param::{Column, DetachedRow, Layout, Param, Row};
-pub use paramdef::{DefType, EditFlags, Field, ParamDef};
+pub use paramdef::{xml_text, DefType, EditFlags, Field, ParamDef};
 pub use paramtdf::ParamTdf;
 pub use value::Value;

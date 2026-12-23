@@ -1,0 +1,8 @@
+/dist/
+/dist-e2e/
+/pnpm-lock.yaml
+/src/bindings/
+/test-results/
+/playwright-report/
+.vitest-attachments/
+__screenshots__/
