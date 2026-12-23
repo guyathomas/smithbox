@@ -51,6 +51,7 @@ fn assert_plan(plan: Option<BehaviorLayerPlan>, json: &Json, what: &str) {
             && same(layer.weight, &json["Weight"])
             && same(layer.blend_divisor, &json["BlendDivisor"])
             && same(layer.effective_weight(false), &json["NotAdditive"])
+            && same(layer.effective_weight(true), &json["Weight"])
             && layer.underlay == json["Underlay"]
             && layer.looping == json["Looping"];
         assert!(equal, "{what}: {layer:?} should be {json}");
@@ -95,7 +96,7 @@ macro_rules! matches_csharp {
     };
 }
 
-matches_csharp!(bb ds3 sdt er nr db_nt deep cycle spread);
+matches_csharp!(bb ds3 sdt er nr db_nt deep cycle spread bindings);
 
 /// A document made in memory, whose root generator is an object that the function adds.
 fn document(make: impl FnOnce(&mut ObjectGraph) -> ObjectId) -> HavokDocument {
@@ -207,6 +208,56 @@ fn long_lists_end() {
         assert_eq!(shared(|objects| add(objects, class, vec![(field, nulls())]), 0).layers, []);
         assert!(start.elapsed() < Duration::from_secs(20), "{class} takes {:?}", start.elapsed());
     }
+}
+
+/// Whether a graph and the plan of a000_000000 are ready soon.
+fn ends(document: &HavokDocument) -> BehaviorLayerPlan {
+    let start = Instant::now();
+    let plan = BehaviorPoseGraph::new(document, "").build("a000_000000", &VariableOverrides::default()).unwrap();
+    assert!(start.elapsed() < Duration::from_secs(20), "takes {:?}", start.elapsed());
+    plan
+}
+
+/// One child many times, whose long name goes into each label: beside the path, and just beyond the greatest depth.
+#[test]
+fn long_names_end() {
+    for depth in [0, 95] {
+        let document = document(|objects| {
+            let long = clip(objects, &"x".repeat(4 << 20));
+            let child =
+                add(objects, "hkbBlenderGeneratorChild", vec![("generator", long.into()), ("weight", 1f32.into())]);
+            let mut children = vec![Value::from(child); 200_000];
+            if depth == 0 {
+                let main = clip(objects, "a000_000000");
+                children.push(add(objects, "hkbBlenderGeneratorChild", vec![("generator", main.into())]).into());
+                return add(objects, "hkbBlenderGenerator", vec![("children", children.into())]);
+            }
+            let mut below = add(objects, "hkbBlenderGenerator", vec![("children", children.into())]);
+            for _ in 0..depth {
+                below = add(objects, "hkbScriptGenerator", vec![("child", below.into())]);
+            }
+            let main = clip(objects, "a000_000000");
+            blender(objects, &[main, below], None)
+        });
+        assert_eq!(ends(&document).layers.is_empty(), depth > 0);
+    }
+}
+
+/// Every node is bound with the same long list, in which nothing is for it.
+#[test]
+fn shared_bindings_end() {
+    let document = document(|objects| {
+        let bindings = vec![objects.new_record("hkbVariableBindingSet::Binding").unwrap(); 200_000];
+        let set = add(objects, "hkbVariableBindingSet", vec![("bindings", bindings.into())]);
+        let main = clip(objects, "a000_000000");
+        let blender = blender(objects, &[main; 30_000], None);
+        let children: Vec<_> = objects.objects_of("hkbBlenderGeneratorChild").map(|(id, _)| id).collect();
+        for child in children {
+            objects[child].set("variableBindingSet", set).unwrap();
+        }
+        blender
+    });
+    assert_eq!(ends(&document).layers.len(), 30_000 - 1);
 }
 
 /// More layers than any character has, which must all be there.

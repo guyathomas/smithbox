@@ -18,9 +18,8 @@ use std::sync::{Arc, LazyLock};
 /// How deep the walks go.
 const MAX_DEPTH: usize = 96;
 
-/// What working out one plan may take, about as many bytes. A node that blends in itself or shares its children can
-/// stand for more layers than fit in memory. It is enough for 200,000 nodes, of which a character plays some dozens at
-/// once.
+/// What working out one plan may take, about as many bytes. It is enough for 200,000 nodes with labels of 200 bytes, of
+/// which a character plays some dozens at once.
 const MAX_WORK: usize = 64 << 20;
 
 /// What each node on a walk counts for, besides its label and the lists it looks through.
@@ -180,7 +179,8 @@ impl BehaviorPoseGraph {
                 .find_map(|values| values.list("wordVariableValues").ok())
                 .unwrap_or_default(),
         );
-        let nodes: Vec<Node> = objects.iter().map(|(_, object)| Node::new(objects, object, &variables)).collect();
+        let mut bindings = Bindings { objects, variables, found: HashMap::new() };
+        let nodes: Vec<Node> = objects.iter().map(|(_, object)| Node::new(object, &mut bindings)).collect();
         let clips = nodes.iter().filter_map(Node::animation).map(|name| (ignoring_case(name), None)).collect();
         let parents = vec![None; nodes.len()];
         let mut graph = Self { file_name: file_name.into(), nodes, parents, clips };
@@ -234,6 +234,9 @@ impl BehaviorPoseGraph {
     }
 
     /// The layers played with an animation, or None if the graph doesn't reach a clip of it.
+    ///
+    /// A node that blends in itself or whose children are shared many times can stand for more layers than fit in
+    /// memory. The plan then ends early, with some 100,000 nodes looked at. No character plays that many.
     pub fn build(&self, animation_name: &str, overrides: &VariableOverrides) -> Option<BehaviorLayerPlan> {
         let clip = (*self.clips.get(&ignoring_case(animation_name))?)?;
         let mut path: Vec<ObjectId> =
@@ -295,47 +298,42 @@ impl BehaviorPoseGraph {
         self.nodes.get(id.0 as usize)
     }
 
-    /// The name of a layer or a blender's child. They have none of their own: their generator does.
+    /// The name of a layer or a blender's child: that of its generator, as neither class has one.
     fn label(&self, id: ObjectId) -> &str {
         let Some(node) = self.node(id) else { return "" };
-        let own = node.name.as_deref().filter(|name| !name.is_empty());
-        own.or_else(|| self.node(node.child?)?.name.as_deref()).unwrap_or(node.class)
+        node.child.and_then(|generator| self.node(generator)?.name.as_deref()).unwrap_or(node.class)
     }
 }
 
 impl Node {
-    fn new(objects: &ObjectGraph, object: &Record, variables: &[Option<Arc<Variable>>]) -> Self {
-        let setting = |member_path, field, fallback| {
-            bound(objects, object, member_path, variables)
-                .map_or_else(|| Setting::Value(number(object.get(field), fallback)), Setting::Variable)
-        };
+    fn new(object: &Record, bindings: &mut Bindings) -> Self {
+        let mut setting = |field, fallback| bindings.setting(object, field, number(object.get(field), fallback));
         let class: &'static str = &object.ty().data().name;
         let kind = match class {
             // Before hk_2016 a layer has its weight and event itself. They aren't read, as in the C# program
             "hkbLayer" => {
                 let blending = object.record("blendingControlData").ok();
                 let field = |name| blending.and_then(|blending| blending.get(name));
-                let weight = bound(objects, object, "blendingControlData/weight", variables);
+                let weight = number(field("weight"), 1.0);
                 Kind::Weighted {
-                    weight: weight.map_or(Setting::Value(number(field("weight"), 1.0)), Setting::Variable),
+                    weight: bindings.setting(object, "blendingControlData/weight", weight),
                     bone_weights: pointer(object, "boneWeights"),
                     waits: field("onByDefault") == Some(&Value::Bool(false)) && number(field("onEventId"), -1.0) >= 0.0,
                 }
             }
             "hkbBlenderGeneratorChild" => Kind::Weighted {
-                weight: setting("weight", "weight", 1.0),
+                weight: setting("weight", 1.0),
                 bone_weights: pointer(object, "boneWeights"),
                 waits: false,
             },
             "hkbLayerGenerator" => Kind::LayerGenerator(pointers(object, "layers")),
             "hkbBlenderGenerator" => Kind::Blender(pointers(object, "children")),
-            "hkbStateMachine" => Kind::StateMachine {
-                start: setting("startStateId", "startStateId", 0.0),
-                states: pointers(object, "states"),
-            },
+            "hkbStateMachine" => {
+                Kind::StateMachine { start: setting("startStateId", 0.0), states: pointers(object, "states") }
+            }
             "hkbStateMachine::StateInfo" => Kind::State { id: number(object.get("stateId"), -1.0) as i32 },
             "hkbManualSelectorGenerator" => Kind::Selector {
-                index: setting("selectedGeneratorIndex", "selectedGeneratorIndex", 0.0),
+                index: setting("selectedGeneratorIndex", 0.0),
                 generators: pointers(object, "generators"),
             },
             "CustomManualSelectorGenerator" => Kind::CategorySelector(pointers(object, "generators")),
@@ -382,6 +380,9 @@ struct Branch {
 impl<'a> LayerWalk<'a> {
     /// Adds the clips of a layer or blender's child that is beside the path.
     fn collect_beside(&mut self, id: ObjectId, blend_divisor: f32, underlay: bool) {
+        if self.work_left == 0 {
+            return;
+        }
         let label = self.graph.label(id).into();
         self.collect(Some(id), &Branch { label, weight: 1.0, blend_divisor, bone_weights: None, underlay }, 0);
     }
@@ -389,7 +390,8 @@ impl<'a> LayerWalk<'a> {
     fn collect(&mut self, id: Option<ObjectId>, branch: &Branch, depth: usize) {
         let graph = self.graph;
         let Some(node) = id.and_then(|id| graph.node(id)) else { return };
-        if branch.weight <= 0.0 || depth > MAX_DEPTH || !self.spend(Self::work(node, branch)) {
+        // The label was made before it shows that a node adds nothing, so that counts as well
+        if !self.spend(Self::work(node, branch)) || branch.weight <= 0.0 || depth > MAX_DEPTH {
             return;
         }
         let depth = depth + 1;
@@ -515,19 +517,32 @@ fn variables(names: &[Value], infos: &[Record], values: &[Record]) -> Vec<Option
     names.iter().enumerate().map(variable).collect()
 }
 
-/// The variable that is bound to a member of a node.
-fn bound(
-    objects: &ObjectGraph,
-    object: &Record,
-    member_path: &str,
-    variables: &[Option<Arc<Variable>>],
-) -> Option<Arc<Variable>> {
-    let bindings = objects.get(pointer(object, "variableBindingSet")?)?.list::<Record>("bindings").ok()?;
+/// Finds the variables that are bound to members of nodes.
+struct Bindings<'a> {
+    objects: &'a ObjectGraph,
+    variables: Vec<Option<Arc<Variable>>>,
+    /// By the set and the member. Any number of nodes can share a set, however long it is.
+    found: HashMap<(ObjectId, &'static str), Option<Arc<Variable>>>,
+}
+
+impl Bindings<'_> {
+    /// The variable that is bound to a member of a node, else the value the member has.
+    fn setting(&mut self, node: &Record, member_path: &'static str, value: f32) -> Setting {
+        let Some(set) = pointer(node, "variableBindingSet") else { return Setting::Value(value) };
+        let Self { objects, variables, found } = self;
+        let variable =
+            found.entry((set, member_path)).or_insert_with(|| bound(objects.get(set)?, member_path, variables));
+        variable.clone().map_or(Setting::Value(value), Setting::Variable)
+    }
+}
+
+/// The variable that a set of bindings binds to a member.
+fn bound(set: &Record, member_path: &str, variables: &[Option<Arc<Variable>>]) -> Option<Arc<Variable>> {
     let is_bound = |binding: &&Record| match binding.get("memberPath") {
         Some(Value::String(Some(path))) => path.eq_ignore_ascii_case(member_path),
         _ => false,
     };
-    let binding = bindings.iter().find(is_bound)?;
+    let binding = set.list::<Record>("bindings").ok()?.iter().find(is_bound)?;
     // Binding type 1 reads a character property, which the game sets
     if number(binding.get("bindingType"), 0.0) != 0.0 {
         return None;

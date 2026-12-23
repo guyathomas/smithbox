@@ -37,11 +37,11 @@ A made-up file of 97,570 objects (35 MB), release build, on a shared machine:
 | | Rust | C# |
 | --- | --- | --- |
 | Reading the file | 300 ms | 1.3 to 2.3 s |
-| `new` | 85 to 95 ms | 22 to 32 ms |
+| `new` | 90 to 150 ms | 22 to 32 ms |
 | `build`, clip at the end of the graph | 20 to 50 µs | 65 to 153 ms |
 | `build`, clip at the start | 5 µs | under 1 ms |
 
-`new` does the search for all clips at once, which the C# program does again in each `Build`.
+`new` does the search for all clips at once, which the C# program does again in each `Build`. With 300,000 objects `new` took 440 ms, and `build` 2 ms for 30 layers over state machines of 2,000 states.
 
 ## Differences from the C# program
 
@@ -49,6 +49,8 @@ A made-up file of 97,570 objects (35 MB), release build, on a shared machine:
 - A plan ends after 64 MB of work, about 200,000 nodes, with the layers found so far. Without a limit, a graph whose nodes share children or lead back to themselves can take for ever. Of 1,200 random graphs one reached the limit: a cyclic one with up to 68,518 layers.
 - The graph is a copy. The C# program reads the live objects, so there an edit shows at once.
 - Names compare without case as .NET does it, but 83 characters of Unicode differ (Greek letters with iota subscript, very new scripts). File names in Shift-JIS or Latin-1 can't hold them.
+- A tagfile whose nodes lead back to themselves is a cycle here. The C# reader gives null for a pointer back to an object that it is still reading.
+- Variables sort by the ICU library's tables, which .NET takes from the system. A few kanji (彪, 鵤) have another place in some versions.
 
 ## Kept from the C# program
 
@@ -58,9 +60,9 @@ A made-up file of 97,570 objects (35 MB), release build, on a shared machine:
 
 ## Tests
 
-`parity-app/Generators/HavokPoseLayers.cs` makes the graphs from the generated classes and records the C# plans: one graph for each of six games, and three for deep, cyclic and wide ones. The cyclic one is a packfile, since the C# tagfile reader gives null for a pointer back to an object that it is still reading.
+`parity-app/Generators/HavokPoseLayers.cs` makes the graphs from the generated classes and records the C# plans: one graph for each of six games, and four for deep, cyclic and spread out ones and for bindings. The cyclic one is a packfile, because of the C# tagfile reader.
 
-Beyond the stored files, 34,764 plans of the 1,200 random graphs were compared once, with odd names, NaN and infinite weights. All were equal except those of the one graph above.
+Beyond the stored files, 34,764 plans of the 1,200 random graphs were compared once, with odd names, NaN and infinite weights. All were equal except those of the one graph above. The check compared 295,000 more calls of `Build`, see [havok-pose-layers-check.md](havok-pose-layers-check.md).
 
 ## Not verified
 

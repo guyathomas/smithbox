@@ -92,6 +92,10 @@ public sealed class HavokPoseLayers : IFixtureGenerator
         spread.Add(spread.Names("First", "Second", "Third"));
         spread.Add(spread.Names("Other"));
         Save(fixtures, "spread", spread, [Overrides[0]]);
+
+        var bindings = new Graph(HavokProfile.SDT);
+        AddBound(bindings);
+        Save(fixtures, "bindings", bindings, [Overrides[0], new(StringComparer.OrdinalIgnoreCase) { ["ss"] = 10, ["I"] = 11, ["ſſ"] = 8, ["ı"] = 9 }]);
     }
 
     private static int Bits(float value) => BitConverter.SingleToInt32Bits(value);
@@ -197,6 +201,32 @@ public sealed class HavokPoseLayers : IFixtureGenerator
         object Chain(int count, object end) => Enumerable.Range(0, count).Aggregate(end, (child, _) => g.Script("s", child));
     }
 
+    /// <summary>Variables that are bound to every kind of member.</summary>
+    private static void AddBound(Graph g)
+    {
+        // Names that sort as equal, or that only some comparisons take for the same
+        string[] variables = ["b\u00AD", "\u00ADb", "B", "\u0001b", "ß", "SS", "i", "Weight", "Start", "Selector", "Waits"];
+        var names = g.Blender("Names", [g.Child(g.Clip("a000_000000", "Main")),
+            .. variables.Take(7).Select((v, i) => g.Child(g.Clip($"a000_00000{i + 1}", v), bindings: [("weight", i)]))]);
+
+        // One set of bindings for nodes that each read another member
+        (string, int)[] all = [("weight", 7), ("startStateId", 8), ("selectedGeneratorIndex", 9), ("blendingControlData/weight", 7)];
+        var clips = Enumerable.Range(10, 3).Select(i => g.Clip($"a000_0000{i}", $"Clip {i}")).ToArray();
+        var selector = g.Selector("Selector", 0, all, clips);
+        var child = g.Child(selector);
+        var layer = g.Layer(clips[0]);
+        var machine = g.Machine("States", 0, clips.Select((c, i) => g.State(i, c)).ToArray());
+        g.ShareBindings(selector, child, layer, machine);
+
+        // Ids pass through a float, which takes these two for the same
+        var ids = g.Machine("Ids", (1 << 24) + 1, g.State(0, clips[0]), g.State((1 << 24) + 1, clips[1]), g.State(1 << 24, clips[2]));
+
+        // A layer that waits doesn't read its variable
+        g.Add(g.Behavior(g.Layers("Root", g.Layer(names), g.Layer(g.Blender("Bound", child)), layer, g.Layer(machine), g.Layer(ids),
+            g.Layer(clips[0], onByDefault: false, onEvent: 0, bindings: [("blendingControlData/weight", 10)]))));
+        g.AddData(variables.Select((v, i) => (v, Graph.Real, Bits(i < 8 ? 0.5f + i : i - 7))).ToArray(), variables.Length, variables.Length);
+    }
+
     private static void Save(Fixtures fixtures, string name, Graph g, Dictionary<string, float>[] overrides)
     {
         var data = g.Write();
@@ -295,6 +325,13 @@ public sealed class HavokPoseLayers : IFixtureGenerator
             }
 
             return made;
+        }
+
+        /// <summary>Gives nodes the set of bindings that another one has.</summary>
+        public void ShareBindings(object from, params object[] nodes)
+        {
+            var set = from.GetType().GetField("m_variableBindingSet").GetValue(from);
+            foreach (var node in nodes) node.GetType().GetField("m_variableBindingSet").SetValue(node, set);
         }
 
         public object Behavior(object root) => Make("hkbBehaviorGraph", ("m_name", "Graph"), ("m_rootGenerator", root));
