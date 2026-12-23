@@ -1,0 +1,96 @@
+# Handover: the Rust rewrite of Smithbox
+
+Start here. The goal is the whole of Smithbox (about 690,000 lines of C# besides the format libraries) rewritten in Rust
+with a web interface on Tauri 3, with no .NET at the end. The C# application in `src/` stays unchanged as the reference.
+
+## Decided by the maintainer
+
+- A full Rust rewrite, not a C# backend behind a web interface.
+- One pull request per milestone. Review it, address the findings once, merge it when CI is green.
+- A macOS job that is stuck on billing doesn't hold up a merge.
+- Work in parallel as much as is useful.
+- The rules in the root `CLAUDE.md`: no Python, no deleting (move to `.archive`), no force-push, don't launch the
+  application to verify, how text fields and dialogs apply their values.
+
+## Where things stand
+
+| Part | State |
+|---|---|
+| Milestone 1: `sb-io`, C# reference data (`parity`) | Merged, PR #1 |
+| Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
+| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open. It is also on this branch |
+| `parity-app`: reference data from the C# application itself | On this branch only |
+| Remaining file formats | Being written: `unfinished/` |
+| Shared design (`docs/architecture.md`) | Being written. Missing here means it wasn't finished |
+| The application, every editor, the 3D view | Not started. There is nothing to run yet |
+
+No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
+Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a stand-in for Oodle.
+
+### `unfinished/`
+
+A copy of work in progress. It isn't part of the build, was not reviewed, and may not compile. Each folder has the new
+files at their paths under `tauri/`, and `changes.patch` for edits to existing files (its paths start at the repository
+root).
+
+| Folder | What it is |
+|---|---|
+| `msb` | `sb-fields` (by-name access to objects for every property editor) and `sb-msb`: engine, table generator, Elden Ring |
+| `nav` | `sb-nav`: NVA, NVC, NVM, MCP, MCG, NGP |
+| `mapfiles` | `sb-mapfiles`: small map and model companion formats |
+| `fxr3`, `ffxdlse`, `fxr1` | Three modules of one crate, `sb-fx`. Merge their `lib.rs` and `Cargo.toml` |
+| `gfx-facegen` | `sb-gfx`, `sb-facegen` |
+| `script-misc` | MQB, EDD and BHV for `sb-scripts`; ASTC and console textures for `sb-assets` |
+
+## The plan
+
+- `map-<area>.md`: what the C# does in each area, with file names, formats and rules that existing projects depend on.
+- `packages/<area>.md`: the work split into pieces that one agent can finish, with their dependencies and how to check
+  them. 257 in total.
+- `decisions.md`: choices the design has to fit.
+
+### Next, in this order
+
+1. Merge PR #3.
+2. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
+3. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
+   Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.
+4. These need nothing but the crates above, so they can all run at once: `core-vfs`, `core-settings`, `param-assets`,
+   `maptools-recast`, `havok-anim-codec`, `havok-geometry-read`, `visual-texture-codec`, `visual-fbx`,
+   `renderer-gpu-core`, `script-luadec-core`, `script-lua50-compiler`, `script-sound-formats`.
+5. The foundation: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor from
+   end to end. This is the first thing the maintainer can run, on Windows with real game files.
+6. The other editors, in parallel.
+
+The 3D view: draw in Rust with wgpu and send finished frames to the page (`map-renderer.md`). How fast that is hasn't been
+measured. Do that before building on it (`renderer-presenter`).
+
+## How to work on a piece
+
+1. Read `../README.md`, "Porting a format". It is the standard for all of this.
+2. Give each agent its own git worktree and its own `CARGO_TARGET_DIR`. A sparse checkout without `src/Smithbox.Data`
+   saves 550 MB each.
+3. Get reference data from the C#:
+   - `parity` for the format libraries
+   - `parity-app` for the application. Build it once (minutes), then pass
+     `-p:AppBinaries=<its output folder>` so that a generator runs in seconds
+   - `-p:Only=<Generator>` compiles one generator, `--artifacts-path <folder>` keeps parallel builds apart
+4. Have another agent try to break the result. In milestones 1 to 3 that found real faults every time, mostly in damaged
+   files and in the "Ignore asserts" setting.
+5. Before a pull request: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
+   `cargo test --workspace --locked`. Add new packages to `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
+
+### Things that cost time once
+
+- Rust's Shift JIS and lowercasing differ from .NET's. Use `sb_io::encoding`.
+- `flate2` is pinned to 1.1.8: a newer one compresses differently from .NET 10.
+- `*.out` is ignored by git, so fixtures can't use that name.
+- `tauri-plugin-dialog` needs `default-features = false, features = ["xdg-portal"]` on Linux, or its GTK clashes with
+  Tauri's. Versions that compiled together: tauri 3.0.0-alpha.7, tauri-build 3.0.0-alpha.5, tauri-runtime-wry
+  3.0.0-alpha.7, tauri-plugin-dialog 3.0.0-alpha.4; on npm @tauri-apps/api 3.0.0-alpha.4, @tauri-apps/cli 3.0.0-alpha.7.
+- Tauri 3 makes the application choose its runtime: `tauri::Builder::default().runtime(tauri_runtime_wry::Wry::default())`.
+
+### What a fresh Linux machine needs
+
+.NET SDK 10.0 (the C# reference data), Rust (the version in `../rust-toolchain.toml` installs itself), Node 22, and for
+the application `libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev build-essential`.

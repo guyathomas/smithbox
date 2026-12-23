@@ -1,0 +1,4823 @@
+>bb_bare
+unreadable cut 2A
+67C1E9D5 set 61 4
+unreadable set 5 FF
+67C1E9D5 copy 8 8
+67C1E9D5 lenient set 6A DA
+unreadable set 32 71
+67C1E9D5 copy 8 8
+67C1E9D5 set 2D 4
+67C1E9D5 set 61 0
+unreadable lenient cut 53
+6A5753E2 set 3F 1
+ED08B150 set 35 FF
+67C1E9D5 copy 8 8
+unreadable set 2 FF
+unreadable lenient set 50 4
+67C1E9D5 copy 8 8
+67C1E9D5 set 9 0
+67C1E9D5 set 5C 0
+unreadable cut 3C
+67C1E9D5 lenient set 68 A9
+67C1E9D5 set D 0
+67C1E9D5 copy 8 8
+unreadable set 50 4
+67C1E9D5 set 5D 0
+67C1E9D5 lenient copy 8 8
+4FB6ED9D set 4F 98
+67C1E9D5 set 5B 2
+unreadable cut 4A
+67C1E9D5 set 25 1
+67C1E9D5 lenient set 35 0
+67C1E9D5 copy 8 8
+67C1E9D5 set 5B 1
+unreadable set 2 42
+67C1E9D5 copy 8 8
+67C1E9D5 lenient set 68 0
+unreadable set 9 FF
+unreadable cut C
+67C1E9D5 set 62 FF
+67C1E9D5 set 22 FF
+67C1E9D5 lenient copy 8 8
+858148A0 set 37 97
+unreadable set 16 4
+67C1E9D5 copy 8 8
+67C1E9D5 set 48 FF
+unreadable lenient set 16 1
+unreadable cut 60
+unreadable set 14 FB
+67C1E9D5 set 31 0
+67C1E9D5 copy 8 8
+unreadable lenient set 1 5C
+67C1E9D5 set 3F 0
+67C1E9D5 copy 8 8
+7640E220 set 39 FF
+41713EEA set 41 1
+unreadable lenient cut 1A
+unreadable set 3 FF
+67C1E9D5 set 5C 0
+67C1E9D5 copy 8 8
+2CA264F1 set 3E 4
+265428ED lenient set 4F 8
+67C1E9D5 copy 8 8
+D908A731 set 42 4
+A3B73D1A set 64 FF
+unreadable cut E
+04ABDD72 lenient set 30 1
+67C1E9D5 set 61 2D
+67C1E9D5 copy 8 8
+67C1E9D5 set 5B 8
+unreadable set 6 C8
+67C1E9D5 lenient copy 8 8
+unreadable set 13 9
+unreadable set 5 FF
+unreadable cut 59
+67C1E9D5 set 63 4
+unreadable lenient set 51 10
+67C1E9D5 copy 8 8
+67C1E9D5 set 36 0
+A685F471 set 36 4
+67C1E9D5 copy 8 8
+67C1E9D5 lenient set 61 27
+99652919 set 37 4
+unreadable cut 2A
+FBF19052 set 4E FF
+unreadable set 53 1
+67C1E9D5 lenient copy 8 8
+67C1E9D5 set 4A 4
+64E7C658 set 67 FF
+67C1E9D5 copy 8 8
+67C1E9D5 set 5F 0
+67C1E9D5 lenient set 25 4
+>bb_empty
+23CD20C4 cut 25
+23CD20C4 set 7 0
+6326643A set 1D 0
+23CD20C4 set 19 1
+23CD20C4 lenient set 25 72
+23CD20C4 set 2E 1
+unreadable set 16 1
+unreadable set 0 FF
+23CD20C4 set 12 20
+unreadable lenient cut 14
+ECC2C20B set 6 1
+unreadable set 3 E8
+unreadable set 2 FF
+unreadable set 3 1
+unreadable lenient set B 40
+ECC2C20B set 6 1
+23CD20C4 set 8 0
+23CD20C4 set 15 0
+unreadable cut C
+23CD20C4 lenient set 8 0
+23CD20C4 set 2E 1
+unreadable set A 56
+unreadable set 5 4
+23CD20C4 set 12 FF
+23CD20C4 lenient set 28 1
+23CD20C4 set 13 69
+23CD20C4 set 15 0
+unreadable cut 6
+23CD20C4 set 21 0
+unreadable lenient set 2 1
+23CD20C4 set 1B 20
+unreadable set 4 1
+23CD20C4 set 7 0
+unreadable set 0 5B
+23CD20C4 lenient set 13 FF
+23CD20C4 set 12 1
+unreadable cut 3
+23CD20C4 set 29 0
+23CD20C4 set 1B D9
+23CD20C4 lenient set 20 8
+23CD20C4 set 1B FF
+unreadable set A BB
+23CD20C4 set 2C 1
+unreadable set F 1
+ECC2C20B lenient set 6 A
+unreadable cut 19
+23CD20C4 set 19 2
+23CD20C4 set 2D 4
+23CD20C4 set 12 4
+unreadable lenient set 17 80
+23CD20C4 set 18 1
+23CD20C4 set 11 1
+23CD20C4 set 5 0
+unreadable set 4 1
+unreadable lenient cut 1B
+23CD20C4 set 29 1
+unreadable set 5 4
+23CD20C4 set 2E 1
+23CD20C4 set 12 0
+974E4BE5 lenient set 1E 0
+unreadable set 9 FF
+CFCFAC74 set 1C 98
+23CD20C4 set 10 1
+unreadable cut 14
+unreadable lenient set 0 FF
+23CD20C4 set E 0
+23CD20C4 set 2A 10
+23CD20C4 set 21 4
+23CD20C4 set 11 2
+23CD20C4 lenient set 9 0
+23CD20C4 set 2D 1
+23CD20C4 set 18 1
+unreadable cut 13
+unreadable set 7 1
+23CD20C4 lenient set 21 0
+unreadable set E 77
+E8430670 set 1C 8C
+23CD20C4 set 2C FF
+23CD20C4 set 27 E5
+23CD20C4 lenient set 22 0
+23CD20C4 set 29 1
+unreadable cut 22
+unreadable set 14 1
+unreadable set 5 1
+CF4EE8FC lenient set 1C 0
+23CD20C4 set 11 FF
+23CD20C4 set 27 0
+23CD20C4 set 13 FF
+unreadable set C 1
+23CD20C4 lenient set 2C 0
+>bb_garbage
+unreadable cut 2AC
+unreadable set 33A 1
+unreadable set 0 1
+unreadable copy 120 300
+494766BA lenient set A42 2
+475C97DE set 5CC 2F
+unreadable copy 48 338
+unreadable set E8 CE
+494766BA set 85B 0
+unreadable lenient cut 80
+494766BA set 9D0 0
+66500DE7 set 151 7E
+DCC77CE0 copy 378 3C8
+A5B72EA6 set 1D4 4
+unreadable lenient set 246 FF
+71384A28 copy 4A0 6A8
+unreadable set 4FA 20
+10245733 set 2D5 FF
+unreadable cut 16
+24A3764B lenient set 13F 0
+95C42E18 set 51F FF
+unreadable copy 388 338
+BA670258 set 151 FF
+unreadable set A0 1
+89B6DEDA lenient copy 318 220
+4400B0B5 set 5F3 81
+5EA2268B set 39C 1
+unreadable cut D3
+200F5D7A set BD 40
+unreadable lenient set 762 2
+unreadable copy 98 720
+F5426FA1 set 956 FF
+38F39825 set 3B 1
+9411CF22 copy 3F8 300
+2E09233A lenient set 39E 80
+48D27E95 set 986 FF
+unreadable cut 7CA
+494766BA set 6F8 FF
+unreadable set 3FB 1
+unreadable lenient copy 4E0 318
+D7927D3A set 1A1 80
+unreadable set 158 20
+9B716CD8 copy 3A0 3B0
+C5B1D604 set 217 2
+8F5F9139 lenient set 49C FF
+unreadable cut 2A8
+unreadable set 461 FF
+76B7D436 set 740 A0
+7B531E3F copy 4A0 198
+494766BA lenient set 9A0 D1
+5E065FCC set 86F 1E
+51AA5312 copy 318 640
+unreadable set 49A 8
+61A37F4C set 569 1
+494766BA lenient cut A0D
+D87C9294 set D5 1
+unreadable set 11A 20
+unreadable copy 3B0 640
+C897D136 set 90F 4
+unreadable lenient set 69B 4
+8CB6F1C8 copy 370 388
+6A5DC4E5 set 207 1
+FA79DB1A set 259 6C
+494766BA cut A5A
+unreadable lenient set 6AA 72
+494766BA set 6FA 0
+9215C461 copy 400 148
+12FA122F set 270 0
+DF165A6E set 1A7 4
+unreadable lenient copy 400 1C0
+unreadable set 223 FF
+unreadable set 1D2 1
+unreadable cut 384
+494766BA set A02 0
+5883F833 lenient set 49E 1
+1562436A copy 120 A0
+F6F566A5 set 55B 1
+FA71ED6E set 353 E
+unreadable copy E8 400
+86C5EC39 lenient set 241 AA
+5A5D4A16 set 5CE 96
+494766BA cut A8C
+F4238206 set 6C6 40
+494766BA set A2A FF
+unreadable lenient copy 3D8 658
+unreadable set 4EB 80
+655A2B22 set 2E8 59
+unreadable copy 48 B0
+DDF2E5B2 set 169 C8
+unreadable lenient set 751 4
+>bb_graph0
+unreadable cut 191
+C48E30A4 set 39A 1
+C48E30A4 set 9A F5
+unreadable copy 148 78
+unreadable lenient set 9 8B
+04EDFD3F set 2B5 1
+unreadable copy F8 180
+33A00368 set 228 8
+4C9D5C2F set 186 FF
+unreadable lenient cut 75
+8F09D950 set 30C 4
+9788579D set D4 1
+unreadable copy 298 E0
+BA4E8689 set 22A E9
+0DE9FE67 lenient set 145 1
+602825FD copy 8 2B0
+C48E30A4 set DE 0
+38CCE809 set 187 FF
+unreadable cut 15
+B8F8024A lenient set 210 F4
+unreadable set 1CB 8
+943E5EAD copy 198 180
+C48E30A4 set 309 4
+E08A2278 set 1EB D0
+unreadable lenient copy D0 148
+CD172994 set 243 91
+4FE46F47 set 225 0
+C48E30A4 cut 3B1
+C48E30A4 set 21F 8F
+EF88E344 lenient set 34C A0
+E17BC369 copy 1A0 D8
+unreadable set AA FF
+C48E30A4 set 184 0
+unreadable copy D8 A8
+C48E30A4 lenient set 3C1 1
+249C8941 set 270 1
+unreadable cut 27A
+C48E30A4 set 30A 4
+C48E30A4 set 2EA 1
+unreadable lenient copy B0 298
+unreadable set 1F9 40
+6BC99665 set 1AE 1
+9ED43E95 copy 150 180
+4BDF646F set 15E FF
+330F4320 lenient set 1F6 4
+unreadable cut 101
+241BDF59 set 14F FF
+C48E30A4 set 79 0
+unreadable copy 148 278
+0A87871D lenient set 18C 1
+unreadable set 14A 1
+unreadable copy E0 90
+4BFA8B43 set 10E 0
+22DFD537 set 134 47
+unreadable lenient cut 127
+6499BBC4 set 334 20
+unreadable set 273 4
+unreadable copy 148 1D8
+CA7BC4B1 set 115 C7
+02344404 lenient set 357 20
+unreadable copy E8 270
+unreadable set 33 1
+C48E30A4 set 37B 4
+unreadable cut 2AF
+5A31E96F lenient set 2ED 1
+C48E30A4 set 342 80
+unreadable copy 198 90
+C48E30A4 set 1E4 0
+D38080CD set 4C 1
+unreadable lenient copy 58 188
+4EED2D44 set D6 20
+37302224 set 27D 80
+unreadable cut 134
+B49A10B8 set 25D 3
+6D75F550 lenient set 245 43
+unreadable copy 148 E0
+C4824573 set 287 1
+C48E30A4 set 3DD 1
+unreadable copy E8 270
+unreadable lenient set 1AA 4
+24AAA400 set 23A 8E
+C48E30A4 cut 3EC
+C48E30A4 set 3B4 4
+C48E30A4 set A2 0
+4DB718A8 lenient copy 250 88
+unreadable set 1F0 1
+C48E30A4 set 301 FF
+unreadable copy 1A0 A8
+82E9A3A0 set 1B5 4
+C48E30A4 lenient set 3B2 1
+>bb_graph1
+unreadable cut 87
+unreadable set A9 4
+unreadable set 15B 1
+unreadable copy 240 150
+unreadable lenient set 281 5
+3470887B set 63D 1
+unreadable copy E0 320
+AAB150EF set 302 5A
+8658FCDB set C9 20
+3470887B lenient cut 68F
+6D41BE04 set 408 0
+unreadable set 3C2 4
+774DD520 copy B0 280
+123E157D set 13B 5
+unreadable lenient set A9 1
+F305E576 copy 108 2A0
+unreadable set 35B 1
+unreadable set 380 FF
+unreadable cut 603
+0674710F lenient set 524 4
+unreadable set 248 D8
+unreadable copy D0 238
+F58C66EF set 45F 4
+3470887B set 69E 1
+unreadable lenient copy 80 318
+3470887B set 655 10
+8110856C set 217 0
+unreadable cut 365
+20903A92 set 3DC 14
+64E1D697 lenient set CE 78
+unreadable copy 100 150
+3470887B set 193 0
+3470887B set 5E0 FF
+8D52BCC3 copy 450 490
+67363AAC lenient set 14B 1
+3470887B set 664 0
+unreadable cut 447
+3470887B set 558 FF
+00FA3D60 set 54 FF
+unreadable lenient copy 230 80
+56ADE0A6 set 13D FF
+35A524E0 set 21B 0
+unreadable copy 80 110
+3470887B set 4D8 1
+3470887B lenient set 10F 0
+unreadable cut 5CB
+3470887B set 655 8
+3470887B set 4C8 FF
+unreadable copy 100 230
+5A89BA67 lenient set 1E 11
+unreadable set A FF
+DAD17076 copy 320 260
+3470887B set 691 8
+3470887B set 62D 4
+unreadable lenient cut 49B
+956E0410 set 310 1
+72FE9E77 set 5F7 4
+unreadable copy D0 458
+F3E4D21B set 73 1
+3470887B lenient set 620 0
+unreadable copy D0 B8
+D75127AD set 584 52
+926573B0 set 1B0 1
+unreadable cut 3DC
+3470887B lenient set 61E FF
+3470887B set 5B1 6
+3470887B copy F0 100
+3470887B set 132 0
+8C925EF8 set 485 1
+unreadable lenient copy 168 110
+3470887B set 54B 8
+D558CE07 set 3AA 1B
+unreadable cut 5D
+34256F67 set CB 4
+EB888197 lenient set 3B4 FF
+B3339B00 copy 118 F8
+3470887B set 617 4
+0EBC1486 set AE 1
+unreadable copy 110 1C8
+unreadable lenient set 3F1 1
+3470887B set F 0
+unreadable cut 589
+FABEEDFC set 496 9F
+unreadable set 243 1
+6A5DA00A lenient copy 80 150
+FDDC7BFF set 3FF 7B
+unreadable set 331 FF
+unreadable copy 270 140
+3470887B set 152 0
+3470887B lenient set 24 FF
+>bb_graph2
+unreadable cut 76
+495CA9F4 set 681 FF
+359E99ED set 46E 4
+9F91CFC8 copy 8 110
+8DFCC799 lenient set 6D3 FF
+D87EABB5 set 678 4
+unreadable copy 490 1D8
+646D153D set 626 BB
+B1DCDC39 set 964 8
+unreadable lenient cut 87D
+11F1E646 set 8CE FF
+A2B5D441 set A7F 1
+unreadable copy 180 428
+unreadable set 2D9 4
+A2B5D441 lenient set 8C7 0
+23ACDABA copy 200 3D0
+9F81E5A0 set 645 0
+E2D2D4C1 set 707 0
+unreadable cut 29C
+C488AFDD lenient set 304 6
+A2B5D441 set A7E 1
+unreadable copy 230 410
+unreadable set 32 FF
+unreadable set F FF
+41F2A1FD lenient copy 6F8 3A8
+A2B5D441 set 812 FF
+A2B5D441 set A7F 4
+unreadable cut 255
+A2B5D441 set 999 0
+5E659889 lenient set 431 9
+unreadable copy 200 138
+6ACEF4AC set 593 1
+5206C707 set 5AC 6A
+unreadable copy 1B8 48
+EC8F8878 lenient set 195 FF
+8EA7E195 set 43D 4
+unreadable cut 259
+unreadable set 521 4
+A2B5D441 set AB 0
+DD386D10 lenient copy 428 768
+A2B5D441 set 820 B1
+B0EDB051 set 7AB 0
+4E6024F9 copy 3E8 3C0
+FEDD776D set 6DA 1
+98B079C1 lenient set 914 80
+unreadable cut 952
+3C2A1920 set 6AD 1
+0C921511 set 624 11
+unreadable copy 1B8 740
+A2B5D441 lenient set 2D3 11
+86A4FFE0 set 497 FF
+70F93CDD copy 6F8 1E0
+F8DCBE4C set 826 1
+A2B5D441 set 8BC 0
+unreadable lenient cut 938
+unreadable set 17A 4
+59E1480C set A06 1
+DA1B4FA0 copy 4A0 3F8
+unreadable set 181 12
+A7585719 lenient set 636 A2
+unreadable copy 2A8 1F0
+E085E868 set 5D2 E3
+6E17C4E5 set 9E4 84
+unreadable cut 127
+EEC3A2EA lenient set 73E FF
+A2B5D441 set 851 5
+B56ADC14 copy 400 1B0
+unreadable set 7A0 54
+A2B5D441 set 468 80
+unreadable lenient copy 180 4E8
+A2B5D441 set 78E 0
+BDE7990E set 95E 67
+unreadable cut 35
+unreadable set 249 4
+844858A0 lenient set 6A3 0
+F1BFD399 copy 4A8 768
+A2B5D441 set A3D 63
+2C64ADA5 set A24 4
+unreadable copy 280 410
+A2B5D441 lenient set 176 0
+40952473 set 58A FF
+unreadable cut 5D3
+unreadable set 4A2 1
+unreadable set 1A5 1
+unreadable lenient copy 488 218
+unreadable set 50B 4
+46FD510C set 35E 1
+17B4D172 copy 98 500
+A2B5D441 set AB1 0
+B8A25B7E lenient set F2 FF
+>bb_narrow_bare
+unreadable cut 3A
+795DB252 set 2B 1
+unreadable set 10 FF
+E4D65E35 copy 8 8
+0BDD6B9A lenient set 4 79
+unreadable set 3 1
+E4D65E35 copy 8 8
+BB170E51 set 26 4
+E4D65E35 set 1E FF
+E4D65E35 lenient cut 46
+E4D65E35 set 3A 0
+unreadable set 20 C6
+E4D65E35 copy 8 8
+3701EFF1 set 24 4
+E4D65E35 lenient set 46 FF
+E4D65E35 copy 8 8
+E4D65E35 set 2F 0
+E4D65E35 set 17 4
+unreadable cut 16
+unreadable lenient set E 1
+C6DA2A12 set 26 FF
+E4D65E35 copy 8 8
+E4D65E35 set 43 4
+unreadable set 11 1
+E4D65E35 lenient copy 8 8
+E4D65E35 set 2C 4
+unreadable set 9 1
+unreadable cut 1C
+2B38D159 set 19 5C
+E4D65E35 lenient set 2F 0
+E4D65E35 copy 8 8
+unreadable set 5 4
+BD83B8D9 set 25 4
+E4D65E35 copy 8 8
+E4D65E35 lenient set 36 31
+E4D65E35 set 10 0
+unreadable cut 20
+C13D9D68 set 19 27
+E4D65E35 set 3A 0
+E4D65E35 lenient copy 8 8
+E4D65E35 set 14 9E
+E4D65E35 set 34 1
+E4D65E35 copy 8 8
+E4D65E35 set 2C B6
+E4D65E35 lenient set 44 24
+unreadable cut B
+unreadable set A FF
+unreadable set 0 4E
+E4D65E35 copy 8 8
+E4D65E35 lenient set 3E FF
+E4D65E35 set 37 1
+E4D65E35 copy 8 8
+unreadable set 31 6D
+E4D65E35 set E 0
+unreadable lenient cut 13
+87CAC137 set 1A 18
+unreadable set D FF
+E4D65E35 copy 8 8
+E4D65E35 set 9 0
+E4D65E35 lenient set 35 4
+E4D65E35 copy 8 8
+E4D65E35 set 47 1
+unreadable set 0 75
+unreadable cut 1C
+E4D65E35 lenient set 40 C
+unreadable set D 27
+E4D65E35 copy 8 8
+E4D65E35 set 3D 8
+unreadable set E 20
+E4D65E35 lenient copy 8 8
+E4D65E35 set D 0
+E4D65E35 set C 44
+unreadable cut 3B
+E4D65E35 set F 0
+E4D65E35 lenient set 2B 0
+E4D65E35 copy 8 8
+E4D65E35 set 42 8
+ED610157 set 1A 78
+E4D65E35 copy 8 8
+7EBEB7F5 lenient set 1A 1A
+E4D65E35 set 12 0
+unreadable cut 0
+C6DA2A12 set 26 FF
+E4D65E35 set 1E 10
+E4D65E35 lenient copy 8 8
+D2E60C31 set 28 4
+E4D65E35 set 3A 1
+E4D65E35 copy 8 8
+E4D65E35 set 2D 1
+E4D65E35 lenient set 3A F
+>bb_narrow_empty
+unreadable cut 5
+B4EA49C4 set 14 4
+B4EA49C4 set 14 FF
+unreadable set A 4
+B4EA49C4 lenient set 17 0
+unreadable set 1 1
+unreadable set B FF
+E7B54D1A set 19 0
+unreadable set 11 1
+unreadable lenient cut 1B
+B4EA49C4 set 14 91
+B4EA49C4 set 14 5E
+unreadable set 5 4
+B4EA49C4 set 3 0
+unreadable lenient set 2 0
+B4EA49C4 set E 4
+B4EA49C4 set 1C 1
+unreadable set B FF
+unreadable cut 1C
+B4EA49C4 lenient set 1E 0
+unreadable set 4 80
+unreadable set 11 1
+unreadable set 5 FF
+B4EA49C4 set F 40
+unreadable lenient set B 1
+B4EA49C4 set 5 0
+B4EA49C4 set F 4
+unreadable cut 17
+unreadable set 4 FF
+B4EA49C4 lenient set 17 1
+B4EA49C4 set F 4
+B4EA49C4 set 1D 4
+AD5ACB9F set 18 FF
+B4EA49C4 set 15 40
+unreadable lenient set 2 FF
+B4EA49C4 set 1D 4
+unreadable cut 18
+B4EA49C4 set 17 4
+B4EA49C4 set B 0
+unreadable lenient set 0 1
+B4EA49C4 set 14 FF
+unreadable set 7 2
+B4EA49C4 set C 3D
+unreadable set 11 4
+unreadable lenient set A FF
+unreadable cut 7
+4238D94A set 1B 5A
+unreadable set 2 7C
+B4EA49C4 set 16 40
+B4EA49C4 lenient set 1E 80
+B4EA49C4 set C 24
+unreadable set 8 40
+unreadable set C 0
+B4EA49C4 set E FF
+unreadable lenient cut 13
+unreadable set 3 FF
+unreadable set 5 FF
+B4EA49C4 set C 24
+B4EA49C4 set D 0
+75CED66B lenient set 4 80
+B4EA49C4 set 16 1
+unreadable set 12 4
+unreadable set B 4
+unreadable cut 9
+unreadable lenient set 10 6D
+B4EA49C4 set E 40
+6E96E830 set 18 8C
+B4EA49C4 set F 2
+unreadable set 9 BF
+unreadable lenient set 8 4
+B4EA49C4 set 17 90
+B4EA49C4 set 3 0
+unreadable cut A
+B4EA49C4 set 14 1
+unreadable lenient set 1 D8
+75CED66B set 6 1
+B4EA49C4 set 8 0
+unreadable set C 0
+B4EA49C4 set 1F 20
+B4EA49C4 lenient set 1F FF
+B4EA49C4 set 14 4
+unreadable cut 1E
+B4EA49C4 set 1E FF
+B4EA49C4 set 1D FF
+B4EA49C4 lenient set 1D 6B
+B4EA49C4 set F 20
+57BA88B0 set 19 22
+unreadable set 5 1
+unreadable set 6 6
+B4EA49C4 lenient set C 21
+>bb_narrow_graph0
+unreadable cut 1EB
+2F419323 set 103 1
+unreadable set F9 1
+259EC82D copy 188 18C
+F8707644 lenient set 1D8 70
+F8707644 set 227 8
+unreadable copy C4 18C
+unreadable set 6C FF
+unreadable set 74 9D
+unreadable lenient cut 42
+F8707644 set 1C2 4
+3F58185D set 1A7 FF
+unreadable copy 78 D0
+F8707644 set 209 C7
+15B73096 lenient set 155 0
+E2EC2D17 copy E8 D0
+0C7B2AB4 set 159 69
+F8707644 set 17D 0
+unreadable cut 1BD
+F8707644 lenient set 135 0
+unreadable set 67 95
+unreadable copy 6C 34
+F8707644 set 216 0
+F8707644 set 25A 1
+unreadable lenient copy 12C F8
+unreadable set 172 FF
+86A3B4C4 set AE 0
+unreadable cut 1FF
+F8707644 set 239 0
+F8707644 lenient set 222 F0
+unreadable copy 68 170
+F8707644 set 1D7 FF
+unreadable set 195 4
+unreadable copy 58 F8
+F8707644 lenient set 5D 0
+F8707644 set 17 4
+unreadable cut 16E
+AC56618B set 43 1
+unreadable set C9 FF
+unreadable lenient copy 1B0 130
+F8707644 set 24B 4
+94A39561 set BA 1
+unreadable copy CC 6C
+F8707644 set 1E6 2
+F8707644 lenient set 1E4 FF
+unreadable cut 68
+unreadable set 69 B9
+F8707644 set 219 FF
+unreadable copy 88 CC
+unreadable lenient set D0 0
+F8707644 set 208 E0
+unreadable copy D0 E4
+F8707644 set 1D3 10
+unreadable set 196 4
+unreadable lenient cut 15A
+unreadable set 99 7
+unreadable set EB 4
+24049373 copy E4 88
+F8707644 set 48 0
+F8707644 lenient set 204 0
+unreadable copy 84 19C
+unreadable set 192 65
+AD62A0C4 set 17A FF
+unreadable cut F6
+F8707644 lenient set 20F 6D
+C4A5FD76 set 17F B2
+unreadable copy 54 E8
+unreadable set 13A FF
+F8707644 set 202 1
+62138E46 lenient copy E4 1B0
+unreadable set 89 1
+F8707644 set 95 0
+unreadable cut 168
+unreadable set 69 4
+F8707644 lenient set 1D7 FF
+unreadable copy C4 78
+F8707644 set 256 3A
+unreadable set 8 24
+unreadable copy 6C 34
+E34F0460 lenient set A0 1C
+F8707644 set 1BE 4
+unreadable cut 4E
+unreadable set 1A3 4
+unreadable set 67 4
+F8A64774 lenient copy E4 7C
+CF03B9F2 set 31 1
+unreadable set 4F FF
+unreadable copy 78 DC
+unreadable set 12 1
+F8707644 lenient set 225 0
+>bb_narrow_graph1
+unreadable cut 1B8
+F6DF3B31 set BF 0
+C776B090 set 3B8 D4
+unreadable copy 1A0 60
+17211E10 lenient set 5A 80
+C776B090 set 2FC 0
+unreadable copy C4 11C
+C776B090 set 3DE 0
+C776B090 set 3AA FF
+unreadable lenient cut F8
+0600E310 set 276 C2
+C776B090 set 359 A3
+unreadable copy 124 60
+83879538 set 54 0
+C776B090 lenient set 1F 0
+unreadable copy 124 C4
+388D69DC set 144 7C
+unreadable set A2 1
+unreadable cut 3A4
+C776B090 lenient set 161 0
+unreadable set 170 8D
+D4A91F71 copy 148 11C
+C776B090 set 168 1
+227BE018 set 299 0
+unreadable lenient copy 94 13C
+unreadable set 85 AA
+D9A32F06 set 1F9 2
+unreadable cut 145
+C776B090 set C 0
+unreadable lenient set 199 4
+unreadable copy 2EC 14C
+C776B090 set 311 5F
+B1D1B4C7 set 201 1
+45BA3FF4 copy 188 148
+C776B090 lenient set 340 0
+unreadable set 2 0
+unreadable cut 105
+2A909710 set BC FF
+unreadable set 68 E8
+unreadable lenient copy 114 E0
+unreadable set 1D0 FF
+C776B090 set 393 27
+unreadable copy 48 140
+A453555F set 29B FF
+C776B090 lenient set 36D 1
+unreadable cut 303
+C776B090 set 3D7 4
+315F834C set 284 58
+unreadable copy 1A0 14C
+C776B090 lenient set 3F3 8
+79DDCE00 set 17F 70
+unreadable copy 1EC 68
+E7D65858 set 25D 1
+026E372E set 1FC 8A
+unreadable lenient cut 1D8
+45779E99 set 2FC 1D
+C776B090 set 14E 0
+C3120C0D copy 184 1E0
+9B35E83B set 2BF FF
+C776B090 lenient set 22F 1
+unreadable copy 12C 2DC
+C776B090 set 113 0
+D214C064 set 1FA 4
+unreadable cut 257
+76AC0D11 lenient set 2DC 1
+11055810 set 260 5F
+unreadable copy 124 5C
+F4563004 set 1CC 3D
+A60B3AC6 set 77 2
+C776B090 lenient copy 134 134
+C776B090 set 309 0
+unreadable set A FF
+unreadable cut 136
+5A5CED66 set 21A 9
+unreadable lenient set 133 1
+unreadable copy 48 2D8
+C776B090 set 3BC DB
+C776B090 set 34B 0
+D7759D9F copy 2D8 130
+unreadable lenient set 49 DE
+0FCAE59E set 2A 9
+unreadable cut 32D
+C002F034 set 29E 0
+0B15A0FC set 1F3 7
+unreadable lenient copy CC 12C
+9AF6B3AE set 2C5 1
+C776B090 set 374 1
+unreadable copy 8 48
+C776B090 set 15A 0
+C776B090 lenient set 34B 1
+>bb_narrow_graph2
+unreadable cut 200
+AF7C8BF3 set 2BB 0
+EECA1FB4 set 30 9
+unreadable copy 500 22C
+EC311E73 lenient set 34A 0
+288A2304 set 195 1
+5B381097 copy 24C 220
+AF7C8BF3 set 615 12
+unreadable set 312 4
+unreadable lenient cut 60C
+AF7C8BF3 set 5AA 4
+unreadable set 514 10
+unreadable copy 228 124
+AF7C8BF3 set 6D8 38
+AF7C8BF3 lenient set 549 0
+unreadable copy 2C8 108
+unreadable set 1CC 4
+B3FB6B17 set 403 45
+unreadable cut 5F5
+AF7C8BF3 lenient set 10 0
+unreadable set 49 0
+unwritable copy 218 8
+AF7C8BF3 set 28A 0
+unreadable set CD 4
+unreadable lenient copy 10C 52C
+AF7C8BF3 set 6BE 4
+AF7C8BF3 set 5A6 1
+AF7C8BF3 cut 6DE
+E34E0927 set 4DF 83
+3BDB47B7 lenient set 4CA 4
+unreadable copy 2C 23C
+085B6A7C set 43F 1
+B46F1D04 set 4ED F5
+3EF58C09 copy 110 128
+unreadable lenient set 67 1
+unreadable set 236 1
+unreadable cut 302
+AF01E7D3 set 274 20
+1C0070D6 set 3D0 1
+unreadable lenient copy 130 11C
+unreadable set 1BF 4
+unreadable set 223 10
+unreadable copy 240 15C
+unreadable set 1DA 6
+AF7C8BF3 lenient set 69A 1
+unreadable cut 26C
+unreadable set F8 FF
+AF7C8BF3 set 5C5 1
+E287DFDB copy 138 22C
+unreadable lenient set 546 10
+001D3B0D set 4A8 C3
+unreadable copy 15C A0
+218C7A2C set 270 1
+unreadable set 10F FF
+unreadable lenient cut 278
+unreadable set 10A FF
+unreadable set 37 4
+unreadable copy 500 8
+unreadable set 2CD 4
+AF7C8BF3 lenient set 4F1 0
+unreadable copy 108 94
+AF7C8BF3 set 288 15
+602649BF set 17C FF
+unreadable cut 5C0
+83E75A77 lenient set 1C8 8B
+AF7C8BF3 set 66A 4
+AF7C8BF3 copy 148 148
+unreadable set 262 FF
+unreadable set 2F FF
+unreadable lenient copy 114 540
+AF7C8BF3 set 682 20
+9E1DA01F set 422 1
+unreadable cut 688
+unreadable set C0 41
+unreadable lenient set 291 1
+unreadable copy 5C 4C0
+unreadable set 557 FF
+unreadable set 2C2 4
+322201A0 copy 5C 2DC
+48D54ED2 lenient set 1B5 7F
+AF7C8BF3 set 633 8
+unreadable cut 39E
+AF7C8BF3 set 6AB 4
+unreadable set 1BE 80
+unreadable lenient copy 1D4 8
+AF7C8BF3 set 2BF 0
+unreadable set 21F 4
+unreadable copy 250 264
+unreadable set F9 0
+FA1EC3B4 lenient set 3F7 0
+>bb_narrow_nodes
+unreadable cut 2DE7
+unreadable set 1370 0
+88D1D44B set 1DFF 80
+CDA2B83A copy 1280 1988
+45522030 lenient set 806 FF
+DACBF6CB set 2696 FF
+953D77C1 copy 1894 AD4
+DACBF6CB set 2D95 1
+8BC436B7 set 2187 84
+unreadable lenient cut 1DFB
+F90D3154 set 7AA FF
+unreadable set A58 FF
+unreadable copy FAC EF8
+DA231D8B set 711 8C
+A2AD9EA7 lenient set 7DB 24
+D450E1E5 copy B40 A2C
+AB399528 set 7A FF
+76DC85F9 set 1504 4A
+unreadable cut 1EA4
+unreadable lenient set FDE BD
+760AAEEE set 21B0 1F
+0744AE08 copy A70 F08
+DACBF6CB set 25E5 5
+DACBF6CB set 3C3 0
+60F1DA42 lenient copy 23B8 C60
+DACBF6CB set 2C93 FF
+E946F49F set 917 46
+DACBF6CB cut 300D
+DACBF6CB set 33A6 28
+DACBF6CB lenient set 2E4A 0
+0B666668 copy D60 AE8
+DACBF6CB set 336E E4
+DACBF6CB set 188B 20
+unreadable copy 191C 101C
+720833FD lenient set E1D 1
+DACBF6CB set 2614 98
+unreadable cut 2038
+D1522C6E set 2047 0
+DACBF6CB set 25F2 0
+DACBF6CB lenient copy 1B0 330
+DACBF6CB set 266B 4
+unreadable set 13C4 4
+unreadable copy 320 D40
+DACBF6CB set 27FD 0
+unreadable lenient set F46 2
+unreadable cut 285
+DACBF6CB set 2629 1
+DACBF6CB set 877 0
+unreadable copy B74 10C0
+unreadable lenient set D5A 5E
+unreadable set 187F 4
+unreadable copy F10 11B4
+DDA85ECF set 22F9 4
+698EC3C0 set 95 1
+DACBF6CB lenient cut 32A4
+DACBF6CB set 6A9 0
+9705EE76 set 220A B5
+unreadable copy D80 168
+unreadable set 110A 1
+5689E7DB lenient set C99 B0
+unreadable copy 2D0 A58
+DACBF6CB set 67F 0
+DACBF6CB set 33B2 FF
+unreadable cut 17C0
+587E5DB6 lenient set 1E7C 1
+unreadable set B8D 1B
+unreadable copy 37C 113C
+DACBF6CB set 2E4E 4
+DACBF6CB set 324D 9A
+unreadable lenient copy 1148 13A4
+7C435B4F set 1069 4
+unreadable set 231 FF
+unreadable cut 2A16
+9ECA5D18 set 1935 0
+F3FFDE67 lenient set 15E8 FF
+unreadable copy 88 2F8
+DACBF6CB set 2BFC 21
+unreadable set 17F3 4
+F08D29C1 copy FB8 B58
+unreadable lenient set E3B 4
+907F6E47 set 2511 4
+unreadable cut 2EE4
+3503C040 set FF3 1
+unreadable set B14 FF
+C87D09F8 lenient copy 19B8 26C
+unreadable set 1285 FF
+92598602 set 2116 1
+unreadable copy 1A4 2350
+DACBF6CB set 1ED6 0
+DACBF6CB lenient set 27A2 1
+>bb_narrow_small
+unreadable cut 103
+D7EAFBB0 set 67 0
+D7EAFBB0 set 11D 0
+unreadable copy 90 DC
+unreadable lenient set 8 1
+D7EAFBB0 set 81 0
+unreadable copy 4C 7C
+unreadable set 62 1
+D7EAFBB0 set 12A 4
+unreadable lenient cut D0
+unreadable set DC 0
+EEBE5A8D set B3 0
+unreadable copy 7C F0
+unreadable set 3 60
+57386A61 lenient set BA AA
+unreadable copy 90 DC
+unreadable set DC FF
+628F8EFF set 7B 1
+unreadable cut A5
+unreadable lenient set D3 86
+unreadable set D5 1
+FA59314B copy D0 54
+D7EAFBB0 set 109 20
+D7EAFBB0 set 5C 0
+unreadable lenient copy 7C F0
+D7EAFBB0 set 10D FF
+C6A18ECC set BE 54
+unreadable cut F5
+unreadable set 74 E
+665DC341 lenient set 32 FF
+97A2F645 copy 54 F0
+D7EAFBB0 set 36 4
+786E90F0 set A5 F8
+2AB29FE3 copy 8 F0
+FB2FE05C lenient set 85 CC
+B398CC8F set 3E FF
+unreadable cut 7C
+21C9230B set ED 1
+C8E4F851 set AF 0
+E21CB200 lenient copy 8 D0
+527D84E0 set B4 FA
+D7EAFBB0 set 122 0
+unreadable copy F0 8
+A7F3CC70 set B1 E9
+0F41589F lenient set E5 1
+unreadable cut EB
+D7EAFBB0 set 101 0
+738C3FF5 set 2F FF
+unreadable copy 54 4C
+D7EAFBB0 lenient set 75 0
+unreadable set A1 FF
+unreadable copy 4C 8
+E0D06279 set 40 1
+E101FFA1 set 8 0
+unreadable lenient cut 20
+D7EAFBB0 set F4 FF
+unreadable set 66 1
+D7EAFBB0 copy 90 90
+98859468 set B3 FF
+2F8142D8 lenient set BF 54
+unreadable copy 90 4C
+D7EAFBB0 set 39 0
+9BC3D504 set 1A FF
+unreadable cut A6
+2760C91E lenient set D8 0
+unreadable set 4B 57
+unreadable copy 90 D0
+D7EAFBB0 set 37 0
+D7EAFBB0 set 104 0
+unreadable lenient copy D0 F0
+D37D013C set A8 8C
+unreadable set E0 46
+unreadable cut E9
+723DDA6C set 89 1
+9D9388CC lenient set 8E 4
+D2E162D5 copy 90 F0
+D7EAFBB0 set 9C 0
+D7EAFBB0 set FA 44
+D7EAFBB0 copy 8 8
+A0B76CC4 lenient set AD 18
+D7EAFBB0 set 5C 0
+unreadable cut 101
+D7EAFBB0 set FA 0
+FAAB5FD8 set C7 C8
+unreadable lenient copy D0 7C
+0833937B set 6D BE
+E8F85BD4 set E6 4
+unreadable copy 4C DC
+1C4EC5C9 set EE 1
+D7EAFBB0 lenient set 35 1
+>bb_nodes
+unreadable cut 14D4
+25848F7D set 2B8D 1
+63AE8726 set 2882 CF
+1442AB33 copy 598 1D90
+22A8AFF6 lenient set 4962 F8
+22A8AFF6 set 1A42 0
+unreadable copy 1898 5F0
+22A8AFF6 set 4BFE 0
+22A8AFF6 set E4C 0
+unreadable lenient cut 3CDF
+22A8AFF6 set 4708 0
+14E855FA set 46FE 4
+7D03B46E copy 1398 1DB0
+unreadable set 190B 1
+CC143A76 lenient set 92F 0
+389FBFD8 copy 1D28 5A0
+unreadable set 221A 1
+unreadable set 570 B4
+unreadable cut 2F26
+6569A7DF lenient set 1E96 1
+ECD79E2F set 445 2F
+B18790E3 copy 27D8 1918
+FC252FBD set 2176 FF
+22A8AFF6 set 20 84
+89E5C8BC lenient copy 2B60 2B18
+01DA14D2 set A8F 4
+92C14715 set 10CC FF
+unreadable cut 2828
+C93A6656 set 13C5 20
+53D73839 lenient set 3DAE FF
+8FD1BF28 copy 1568 E40
+870087E6 set AF4 10
+87CA70F4 set 13C9 CD
+unreadable copy 70 4B8
+D8FD7276 lenient set 1CD7 80
+EEDDA9D6 set 56F 20
+unreadable cut 22D5
+22A8AFF6 set 5023 1
+unreadable set 1A10 FF
+BB341ACB lenient copy 1200 1FC8
+9271D512 set D76 9C
+7D98613E set 2E5E D7
+unreadable copy 2808 22E0
+1C2534DA set 46CC 4
+B1E26826 lenient set 4A36 10
+unreadable cut 4C7
+66502B49 set 41E7 1
+D3F845A2 set DAC 4
+1B07EFC2 copy F28 4E0
+22A8AFF6 lenient set 5027 4
+83674FB8 set 1F2C 2
+5B693778 copy 2230 1D90
+22A8AFF6 set 4640 58
+22A8AFF6 set 239E 0
+unreadable lenient cut 2E33
+unreadable set 5A0 ED
+22A8AFF6 set 5478 78
+01C5112A copy 1178 2BE8
+81FA9242 set 95F 4
+9239301D lenient set A7A 0
+unreadable copy 410 FB8
+2ABC76DA set 3285 D9
+E99F44B0 set 373A 0
+unreadable cut 4174
+EB87AB13 lenient set 1178 FF
+unreadable set 249A 4
+unreadable copy 2578 17E0
+1F41C16D set 2301 1
+B9C6EF5B set 1A3 0
+B3AFEB7B lenient copy CD8 410
+8FF81895 set 1299 2F
+22A8AFF6 set 2A57 0
+unreadable cut 4828
+unreadable set 19C0 FF
+17B47007 lenient set 303B 1
+9046F6BB copy 22D8 2C40
+4E401267 set 8D6 1
+B2892A66 set 3EC7 10
+22A8AFF6 copy 4B0 580
+246818BA lenient set 7D0 4
+3E147ED9 set 3779 B2
+unreadable cut 3655
+22A8AFF6 set 2438 FF
+EAF570CF set AB2 1
+240F7C77 lenient copy 2AF8 2038
+unreadable set 1DCB 36
+22A8AFF6 set 4D31 0
+FBE425BD copy 1A20 3E8
+038F21FA set 2B3C 4
+BE759F02 lenient set 2F8D 1
+>bb_small
+386D6DD3 cut 1AA
+8264E16F set D7 4
+E95C1556 set C2 1
+unreadable copy E0 78
+1F2F8393 lenient set 105 CD
+68F95D63 set 1C E2
+386D6DD3 copy 8 8
+386D6DD3 set 17A 4
+749B0E1D set C9 1
+unreadable lenient cut 55
+E5D73D80 set 157 1
+B86F668B set 10F E4
+unreadable copy E0 88
+62C67D5A set 11E B9
+4446CA53 lenient set AE A6
+6F855658 copy 138 C8
+6353FE33 set 106 0
+386D6DD3 set 1B0 0
+386D6DD3 cut 1B6
+E432CBEC lenient set 125 1
+9D70D437 set 43 4
+unreadable copy C8 150
+386D6DD3 set 94 0
+unreadable set 14 48
+unreadable lenient copy 78 88
+9B8E732A set 9F FF
+unreadable set 12A B9
+unreadable cut F2
+386D6DD3 set 1A6 4
+386D6DD3 lenient set 1A6 4
+unreadable copy C8 8
+unreadable set 8B 1E
+386D6DD3 set 59 4
+unreadable copy 120 138
+unreadable lenient set A1 1
+386D6DD3 set E8 4
+unreadable cut 3C
+386D6DD3 set 27 79
+unreadable set 0 FF
+unreadable lenient copy 78 E0
+386D6DD3 set 182 0
+3F95C05F set FD 18
+unreadable copy 78 8
+21DAC2AA set 13E 1
+386D6DD3 lenient set BD 0
+unreadable cut C5
+1EF6B54F set 136 4
+386D6DD3 set 27 0
+386D6DD3 copy E0 E0
+4C0F6EC5 lenient set 5F 8A
+386D6DD3 set 1AD 1
+386D6DD3 copy 150 150
+91755591 set 16F 8A
+386D6DD3 set 158 1
+386D6DD3 lenient cut 1A5
+E040CD08 set 23 FF
+D4FD577A set E6 1
+F70FD6DB copy 120 88
+386D6DD3 set 73 0
+unreadable lenient set 11 11
+386D6DD3 copy 78 78
+unreadable set 142 1
+unreadable set 15 69
+unreadable cut 18B
+386D6DD3 lenient set 158 4
+386D6DD3 set 1B 0
+1DEF393C copy 8 120
+B40CB349 set 102 FA
+B5017DF6 set 112 93
+unreadable lenient copy 78 88
+unreadable set A1 FF
+unreadable set 4 BF
+unreadable cut 16D
+unreadable set 88 0
+8D37CFAB lenient set 17E 8
+unreadable copy 120 150
+386D6DD3 set 71 0
+3B0A5194 set 156 FF
+unreadable copy 88 138
+F08757E6 lenient set 4E 1
+6E8D3528 set E5 1
+unreadable cut 9F
+unreadable set D2 1
+9D70D437 set 43 4
+unreadable lenient copy C8 150
+386D6DD3 set 170 E4
+CDB3546A set 1C FF
+unreadable copy 8 C8
+C4B0A694 set 41 1
+83F23667 lenient set 100 2B
+>ds1_actions
+unreadable cut 36EE
+unreadable set 397B 1
+unreadable set 399F 8
+F0DD38F9 copy 351C 15BC
+4342D9A5 lenient set 22A0 0
+unreadable set BD1 1
+unreadable copy 4800 A08
+C767AAF6 set 46A4 0
+1E921C46 set 35EC FF
+unreadable lenient cut 293A
+unreadable set 3882 2
+B671EB36 set 2605 89
+2E3F66FA copy 2FEC 138
+6F15F96D set 4A79 A
+701594A7 lenient set 3D0D FF
+EE4185B1 copy 3554 26FC
+unreadable set 3114 EC
+unreadable set 4575 AC
+unreadable cut 395C
+6F15F96D lenient set 4939 40
+unreadable set 2881 1
+9D955CC9 copy 3104 3280
+6F15F96D set 3BC9 0
+1F31E75C set 2B3B FF
+unreadable lenient copy 342C 1A54
+DC0F881C set 3DE1 CB
+unreadable set 2435 1
+unreadable cut 1F75
+unreadable set CDB 20
+9E6CFA03 lenient set 2496 1
+66123B6B copy 3874 3114
+3D58B5A9 set 3030 3
+7CF2BA95 set 3118 FF
+E804BDD4 copy 32C C4
+6F15F96D lenient set 5135 28
+6F15F96D set 4753 0
+unreadable cut 3DAC
+7309C764 set E97 1
+unreadable set 476B 1
+375821B5 lenient copy 1854 28EC
+F6621228 set A4E 1
+9D807F2D set 337D 7D
+unreadable copy 3F0 3874
+FE68EAB9 set 3200 4
+4D41AC9F lenient set 2B4F 29
+unreadable cut 200C
+unreadable set 312C FC
+E8520A64 set 9F1 1
+8D9EEA47 copy 28BC 658
+203CB852 lenient set 2A0B FF
+unreadable set 23A0 1F
+unreadable copy 3844 2A0
+A18E67AA set 39FD 0
+unreadable set C7C 1
+unreadable lenient cut 25B3
+806EDC48 set 9EA 0
+unreadable set 5CD FF
+unreadable copy 36C0 9C4
+6F15F96D set 3887 8
+unreadable lenient set 22A3 FF
+963B3CDD copy 39EC 1E7C
+unreadable set 25D9 FF
+98468AAB set 234A AF
+unreadable cut 907
+799D105B lenient set 394C 1
+unreadable set BB C5
+6F15F96D copy 2C30 4064
+36C72616 set 3A3B 81
+304A0099 set 206C 4
+49822DC4 lenient copy CC0 1ECC
+1EB80ADF set 2776 0
+915A1292 set 1AB4 74
+unreadable cut 2593
+6F15F96D set 1A2C FF
+8FED65E0 lenient set 290C 1
+unreadable copy 460 C20
+6F15F96D set 4B6B 2D
+4B1A2E01 set 3807 C5
+4A006D9F copy 36CC 1724
+6F15F96D lenient set 1F0D 0
+813668C4 set 330A 1
+unreadable cut 92E
+6F15F96D set 1025 1
+00AE2F89 set 2550 60
+6F15F96D lenient copy 402C 2DC
+6F15F96D set 4191 0
+1CAB66E1 set 48F4 3B
+58860CF0 copy 1A84 1650
+unreadable set C91 7C
+1F102693 lenient set 1F16 84
+>ds1_bare
+unreadable cut 3D
+0FDD7703 set 3A 40
+0FDD7703 set 43 FF
+0FDD7703 copy 8 8
+0FDD7703 lenient set 2E 4
+unreadable set C FF
+0FDD7703 copy 8 8
+0FDD7703 set 43 0
+0FDD7703 set F 0
+unreadable lenient cut 37
+0FDD7703 set 16 4
+CA98F430 set 27 1
+0FDD7703 copy 8 8
+0FDD7703 set 35 43
+FC4803A4 lenient set 1E FF
+0FDD7703 copy 8 8
+0FDD7703 set 15 FF
+A5F2417A set 1E 1
+unreadable cut 1D
+180EAC4F lenient set 1F 1C
+unreadable set 6 0
+0FDD7703 copy 8 8
+BF35A6F3 set 1B 52
+0FDD7703 set 2C 0
+0FDD7703 lenient copy 8 8
+unreadable set 31 FF
+00A4D21A set 2B FF
+unreadable cut 2B
+0FDD7703 set 15 4
+83A01A72 lenient set 28 31
+0FDD7703 copy 8 8
+0FDD7703 set 37 1
+B47161ED set 19 1
+0FDD7703 copy 8 8
+0FDD7703 lenient set 38 4
+unreadable set 33 8
+unreadable cut 30
+unreadable set 13 69
+0FDD7703 set 39 4
+0FDD7703 lenient copy 8 8
+unreadable set 32 8
+0FDD7703 set 37 8
+0FDD7703 copy 8 8
+unreadable set 8 24
+0FDD7703 lenient set 3C FF
+unreadable cut 17
+unreadable set 22 1
+0FDD7703 set 42 4
+0FDD7703 copy 8 8
+076B20C6 lenient set 1F FF
+0FDD7703 set 3B 1
+0FDD7703 copy 8 8
+0FDD7703 set 43 0
+unreadable set 32 D5
+unreadable lenient cut 4
+0FDD7703 set 2A 0
+0FDD7703 set 41 5D
+0FDD7703 copy 8 8
+0FDD7703 set 37 1
+9BED1583 lenient set 1A 8
+0FDD7703 copy 8 8
+unreadable set B 1
+unreadable set 0 77
+unreadable cut 38
+0FDD7703 lenient set 46 AE
+4FFB00BE set 19 18
+0FDD7703 copy 8 8
+unreadable set 21 1
+unreadable set 10 41
+0FDD7703 lenient copy 8 8
+50D47F38 set 29 1
+21CDC907 set 28 4
+unreadable cut 20
+0FDD7703 set 36 1
+0FDD7703 lenient set 4 40
+0FDD7703 copy 8 8
+0FDD7703 set 3B 2
+unreadable set 33 FF
+0FDD7703 copy 8 8
+0FDD7703 lenient set 2F FF
+0FDD7703 set 27 0
+unreadable cut 13
+399CC6E7 set 26 4
+D67126C2 set 28 1
+0FDD7703 lenient copy 8 8
+unreadable set 6 FF
+0FDD7703 set 42 4
+0FDD7703 copy 8 8
+0FDD7703 set 43 FF
+unreadable lenient set F 10
+>ds1_be_actions
+unreadable cut 3861
+54699BC9 set 94E 4
+unreadable set 1869 B5
+16F99A6D copy 1A7C 269C
+E0ED3FE9 lenient set 4292 BE
+C8FC7F5F set 1407 6
+3B68EDE5 copy 134C 123C
+54699BC9 set 5296 47
+130F5BC5 set 2510 43
+unreadable lenient cut 437F
+617B98C5 set 136A 58
+A40BB077 set F4F 23
+63299B98 copy 135C 1AEC
+unreadable set 2865 40
+54699BC9 lenient set 4B08 80
+BB9507A4 copy 2BC8 432C
+23F9BA1E set 1457 D8
+54699BC9 set D2 A6
+unreadable cut 20A6
+54699BC9 lenient set 1FEE 0
+54699BC9 set 5A3 4
+unreadable copy 658 1E84
+54699BC9 set 4F6A 6B
+unreadable set CE8 8
+unreadable lenient copy 1434 1B14
+F5239BF2 set 919 0
+31DE3C68 set 2F8F 0
+unreadable cut 96F
+54699BC9 set 1A2C 0
+54699BC9 lenient set 4517 FF
+unreadable copy 8F4 3F0
+E5A932A9 set 1DB9 20
+unreadable set 46B6 98
+8B2C2141 copy 289C 46B4
+F97DD60D lenient set 17D3 4
+E8A22B8D set 466E E2
+unreadable cut 5125
+E1D7CF65 set DE8 43
+unreadable set 2BF 0
+C6CDAC3E lenient copy 4590 3610
+unreadable set 2436 FF
+B822CCEA set 197C 0
+unreadable copy 18C 37A0
+54699BC9 set 49BF FC
+unreadable lenient set 1AE4 4
+unreadable cut 44D0
+54699BC9 set 522F FF
+A86FF4EC set 839 FF
+771A9400 copy 3BC4 C70
+54699BC9 lenient set 4DAE 22
+unreadable set 46D3 26
+unreadable copy 47C 15BC
+54699BC9 set 1127 0
+unreadable set CD5 C7
+unreadable lenient cut 302
+5C8ED4D4 set 3C47 50
+5E6D3F49 set AD2 80
+25D8F921 copy 2BD8 186C
+317D3BE9 set 67F 2F
+34C68E78 lenient set 13EE 1
+46C58259 copy 1AAC 4690
+unreadable set 1023 1D
+78B22F4D set 48EB FB
+unreadable cut 1141
+C5E91B2C lenient set E95 1
+41E92BB5 set 8B5 96
+C7AC4043 copy 473C 15AC
+476B584D set 3A4 4
+unreadable set 1D6 40
+54699BC9 lenient copy 12DC 269C
+unreadable set 4577 1
+70A2EA9B set 475D 2
+unreadable cut 59B
+501C9437 set 319C C0
+unreadable lenient set 46CD 4
+1B6CEC0A copy C08 2BD8
+54699BC9 set 4C37 58
+54699BC9 set 4AF2 1
+65A9D1AC copy 1E84 CD0
+B4DC781D lenient set 4535 4
+B4F4F5B1 set 225B 0
+unreadable cut B98
+30C93BA0 set 2E33 FF
+79F72A5D set 2F5D 4
+1091AAAD lenient copy 4770 37CC
+426D4C69 set 261D 5F
+54699BC9 set 30D6 1
+30C66B5A copy 2FCC 18D8
+A417A461 set 369C CA
+unreadable lenient set 3A1 FF
+>ds1_be_bare
+unreadable cut 23
+4838254F set 45 0
+4838254F set 4 0
+4838254F copy 8 8
+unreadable lenient set 20 4
+unreadable set 7 FF
+4838254F copy 8 8
+4838254F set 3B 4
+4838254F set 2F 4
+unreadable lenient cut 1
+unreadable set 10 FF
+4838254F set 3E 0
+4838254F copy 8 8
+4838254F set 17 57
+44D897FB lenient set 24 4
+4838254F copy 8 8
+E9EEE0EB set 1A 77
+unreadable set 5 5
+unreadable cut C
+120C4396 lenient set 1D FF
+EA7BDC37 set 1E 1
+4838254F copy 8 8
+4838254F set 40 4
+4838254F set F 1
+4838254F lenient copy 8 8
+4838254F set 3A FD
+unreadable set 32 1
+unreadable cut 31
+unreadable set 21 FF
+unreadable lenient set 3 4
+4838254F copy 8 8
+4838254F set 3F 4
+4838254F set 3B 60
+4838254F copy 8 8
+4838254F lenient set 35 1
+23A776F8 set 1D 1
+unreadable cut 17
+5DFB7F02 set 2B B3
+77409750 set 18 1
+4838254F lenient copy 8 8
+unreadable set 1 5A
+unreadable set 32 4
+4838254F copy 8 8
+unreadable set A 10
+4838254F lenient set D 0
+unreadable cut 38
+1CBFDE2C set 2B 1
+A320B95A set 1E 0
+4838254F copy 8 8
+unreadable lenient set F 0
+C08ADEB6 set 25 FF
+4838254F copy 8 8
+4838254F set 35 1
+4838254F set 14 22
+unreadable lenient cut 6
+4838254F set 34 FF
+unreadable set 32 FF
+4838254F copy 8 8
+unreadable set D FF
+71F521EA lenient set 19 F7
+4838254F copy 8 8
+4838254F set 14 FF
+unreadable set 33 FF
+unreadable cut 25
+4838254F lenient set 2F 4
+173C16D9 set 18 0
+4838254F copy 8 8
+B4993116 set 1B 1
+4838254F set 15 E9
+4838254F lenient copy 8 8
+4838254F set 3B FF
+unreadable set 7 FF
+unreadable cut 1F
+4838254F set 41 20
+unreadable lenient set 8 4
+4838254F copy 8 8
+unreadable set E 4
+4838254F set 13 0
+4838254F copy 8 8
+unreadable lenient set 32 4
+D0E6D0FF set 24 10
+unreadable cut D
+4838254F set E 0
+551549B3 set 1D 14
+4838254F lenient copy 8 8
+D9871ABA set 1F 0
+unreadable set A 4
+4838254F copy 8 8
+unreadable set 2 42
+4838254F lenient set 39 4
+>ds1_be_empty
+unreadable cut 3
+1B56174A set 1A 1
+5B01E7D0 set 1E 1A
+unreadable set 10 1
+6B7BD98B lenient set 14 36
+unreadable set 2 56
+6ECF048D set 1E FF
+413D03EE set 19 1
+6B7BD98B set 16 4
+unreadable lenient cut F
+6B7BD98B set 6 0
+6B7BD98B set D 0
+6B7BD98B set D 4
+20B03D2F set 18 1
+6B7BD98B lenient set 7 0
+unreadable set 2 C5
+6B7BD98B set C 5D
+unreadable set 7 1
+unreadable cut 1E
+A5D1389B lenient set 1C FF
+6B7BD98B set 15 4
+unreadable set 7 A4
+6B7BD98B set 16 4
+unreadable set 2 53
+EA422C4F lenient set 1C 73
+unreadable set 2 D3
+CB6E1210 set 1A 8B
+unreadable cut F
+11D41605 set 18 63
+71E2CA5D lenient set 19 0
+unreadable set 3 10
+6B7BD98B set E FF
+unreadable set 0 FF
+C6A6D1F1 set 18 FF
+unreadable lenient set 1 5C
+6B7BD98B set E 1
+unreadable cut 4
+9BB4AE2D set 18 1B
+unreadable set 5 FF
+unreadable lenient set 1 1
+6B7BD98B set E 8
+unreadable set 2 56
+6B7BD98B set C 8
+unreadable set 3 4
+unreadable lenient set 8 1
+unreadable cut 1B
+D5129285 set 1D 0
+unreadable set 6 4
+C8464AEF set 18 41
+6B7BD98B lenient set 3 0
+unreadable set 0 FF
+unreadable set B 4
+6B7BD98B set 16 10
+6B7BD98B set 15 80
+unreadable lenient cut 18
+5B72C5FF set 1E BD
+unreadable set 0 0
+unreadable set B A2
+20B03D2F set 18 1
+unreadable lenient set 9 4
+unreadable set 8 1
+unreadable set 8 CC
+EA422C4F set 1C 73
+unreadable cut 16
+6B7BD98B lenient set D 0
+6B7BD98B set C 2
+6B7BD98B set 17 AC
+CA8918F4 set 1D 73
+6B7BD98B set 17 FF
+9F7C2B67 lenient set 1F 0
+unreadable set 6 8
+AABF28A9 set 1B A0
+unreadable cut 1B
+C95ECDDB set 19 A6
+unreadable lenient set 2 56
+unreadable set 12 FF
+344A394B set 1D BA
+unreadable set 8 1
+unreadable set B 47
+unreadable lenient set B A2
+unreadable set 0 D7
+unreadable cut D
+339F160B set 1B 22
+6B7BD98B set 17 10
+6A7BD7F8 lenient set 1F 75
+6B7BD98B set 17 4
+unreadable set 11 1
+unreadable set 12 1
+unreadable set 2 0
+unreadable lenient set 9 1
+>ds1_be_graph0
+unreadable cut C
+unreadable set 85 8
+unreadable set 7F 7
+unreadable copy 394 CC
+2DB69A0A lenient set 2BF 0
+8EAF0237 set 11A 50
+unreadable copy 104 58
+83586CA1 set 4E3 76
+83586CA1 set 4A0 4
+unreadable lenient cut 1F4
+83586CA1 set 4DF 0
+unreadable set 3BA 7
+70AB4FB1 copy 2A8 264
+D800D82F set 330 2
+83586CA1 lenient set 48B D0
+83586CA1 copy 274 274
+83586CA1 set 44F FF
+unreadable set D4 1
+unreadable cut 44D
+unreadable lenient set 8F 5
+unreadable set BC FF
+83586CA1 copy 2B0 244
+unreadable set 5 FF
+unreadable set 29E A6
+unreadable lenient copy 38C 168
+unreadable set 104 4
+83586CA1 set 46F 0
+unreadable cut 74
+83586CA1 set 504 69
+83586CA1 lenient set 448 2
+unreadable copy BC F0
+83586CA1 set 372 0
+47F3390E set 249 1
+unreadable copy 2A0 58
+A3D8AFB2 lenient set 213 1
+B116D9BE set 410 0
+unreadable cut 138
+unreadable set 28F FF
+83586CA1 set 494 4
+unreadable lenient copy D4 CC
+496CF1E3 set 3C4 0
+unreadable set 3BE 5A
+6EDAE147 copy 380 84
+5AA66D8D set 3F2 1
+83586CA1 lenient set FF FF
+unreadable cut 228
+unreadable set 177 E7
+unreadable set 7F FF
+unreadable copy 8 A4
+83586CA1 lenient set 4F2 1
+83586CA1 set 46A E
+unreadable copy 13C 1A4
+C8D8993D set 34D 4
+FEAD97CA set 2FD 80
+unreadable lenient cut 222
+unreadable set A6 5
+83586CA1 set 4E2 1
+unreadable copy C4 23C
+unreadable set 19F 91
+3C67F8D1 lenient set 248 10
+unreadable copy 38C 58
+83586CA1 set 298 0
+74B75E2C set 1B7 FF
+unreadable cut 48D
+0CAC0935 lenient set 3B0 4
+83586CA1 set 1BB 0
+unreadable copy A4 380
+unreadable set 372 FF
+83586CA1 set 4DE FF
+unreadable lenient copy B0 C4
+DC09BC55 set 292 0
+83586CA1 set 500 1
+unreadable cut 3F4
+unreadable set 2A 8
+83586CA1 lenient set 116 16
+unreadable copy 380 138
+unreadable set 51 1
+unreadable set 2C 80
+DA63915B copy CC 1A8
+288C4700 lenient set ED 5F
+83586CA1 set 499 10
+unreadable cut 58
+unreadable set 2B DE
+5EBB8C1E set 1F0 FF
+unreadable lenient copy C4 D4
+unreadable set 186 FF
+unreadable set 4F 4
+8697BC9C copy 8 274
+77C036CB set 342 AB
+83586CA1 lenient set 46C FF
+>ds1_be_graph1
+1AB687C9 cut 231
+unreadable set 51 80
+unreadable set 175 1
+1F879D1D copy 18C 17C
+unreadable lenient set 3 4
+149BA44A set 1B3 0
+unreadable copy 8C 118
+1AB687C9 set 23B C
+BD86F8CE set C8 FF
+unreadable lenient cut 16F
+061DEEA5 set 28 4
+1AB687C9 set 1C6 80
+EAD1A12B copy 74 2C
+unreadable set 163 31
+1AB687C9 lenient set 93 1
+unreadable copy C4 120
+1AB687C9 set 1F3 FF
+1AB687C9 set 95 0
+unreadable cut C5
+unreadable lenient set 63 FF
+unreadable set 16D FF
+unreadable copy 16C 8C
+0C20D196 set 1B9 1E
+1AB687C9 set 125 0
+unreadable lenient copy B0 188
+unreadable set C2 FF
+1AB687C9 set 1E3 87
+unreadable cut 1B
+D89BAA93 set 37 89
+unreadable lenient set 17C 3F
+unreadable copy 174 98
+57BCF230 set F8 1
+unreadable set 174 4
+FE7FDEA4 copy 170 180
+unreadable lenient set 138 1
+1AB687C9 set 65 0
+unreadable cut 2
+1AB687C9 set 1A7 FF
+1AB687C9 set 39 0
+A308DAAD lenient copy 188 18C
+04318E9D set 191 84
+0ADC3589 set 19F FD
+5112CB26 copy 134 74
+1AB687C9 set 23A 35
+BD7E0859 lenient set 1C 8
+unreadable cut 125
+C1A8735A set DB 0
+unreadable set 125 1
+unreadable copy A4 120
+9639C0C5 lenient set 111 8E
+unreadable set BF FF
+unreadable copy 74 8C
+unreadable set 88 2
+unreadable set 66 A
+unreadable lenient cut 18A
+438B1E7E set 19E 1
+0A4979F5 set 194 C6
+87FC8FE9 copy 120 188
+E5613438 set 26 B1
+unreadable lenient set 3 4
+unreadable copy 118 C4
+unreadable set 17E 5
+unreadable set 176 5
+unreadable cut 1FD
+1AB687C9 lenient set 1F4 4
+unreadable set 17A FF
+unreadable copy 8C 2C
+unreadable set A1 4
+34FA9590 set 1A8 D1
+3F617B6C lenient copy 16C 178
+1AB687C9 set 98 0
+unreadable set 5 5
+unreadable cut 196
+C5F2E52D set 10A 4
+EF9C39D2 lenient set 1A2 FF
+unreadable copy 174 A4
+unreadable set 174 80
+1AB687C9 set 1C1 4
+unreadable copy 74 124
+740B41C4 lenient set 127 1
+unreadable set 3D 4
+unreadable cut 10
+1AB687C9 set 83 0
+5E0AB7A8 set 106 1
+unreadable lenient copy 17C A4
+unreadable set 55 1
+1AB687C9 set 211 1
+unreadable copy C4 8C
+unreadable set 120 4
+1AB687C9 lenient set 230 1
+>ds1_be_graph2
+unreadable cut 68B
+916A9D2F set 30F 0
+2655A742 set 63E 65
+D15FCBE7 copy 404 508
+unreadable lenient set 11B5 1
+B9B7BA1E set 739 83
+unreadable copy 48C 398
+unreadable set 365 FF
+696A809A set 1580 4
+unreadable lenient cut 428
+unreadable set 54F 0
+696A809A set 450 52
+206D7403 copy EAC 1B4
+9D3FE586 set 6A1 84
+FE33289D lenient set A75 1
+unreadable copy 240 84C
+unreadable set 520 1
+unreadable set 4D 76
+unreadable cut 1041
+280A1E97 lenient set B3C 1
+2984CD86 set 1E F2
+696A809A copy C84 7D4
+E71B09F6 set BE8 45
+696A809A set 1508 0
+unreadable lenient copy 574 F6C
+696A809A set 4D1 0
+211AD48A set F6B 0
+unreadable cut 23A
+251F322F set 5B8 43
+696A809A lenient set 123E 0
+B7278D0D copy CBC CCC
+DE6D87CE set BBF 3
+unreadable set 148 FF
+2084A899 copy 440 5C
+696A809A lenient set 432 0
+696A809A set 53E 0
+unreadable cut A4B
+696A809A set 4D0 0
+CEE78E4D set E05 1
+ED02E876 lenient copy 7DC 574
+47419F25 set 626 FF
+8E384A90 set A77 FF
+unreadable copy 554 AFC
+6FC048E6 set 31C 46
+unreadable lenient set 43D B3
+unreadable cut FE8
+8658AD0A set DCE E5
+696A809A set 3C2 0
+unreadable copy 160 74
+0DF738C1 lenient set 108E 0
+unreadable set CC0 4
+unreadable copy F44 ED4
+ADADEF07 set 5D5 0
+unreadable set E71 FF
+696A809A lenient cut 155B
+696A809A set A1C 0
+unreadable set 506 FF
+364E04C2 copy AFC 5A0
+unreadable set 82C FF
+C66B5F1A lenient set 10DD 0
+AA660ACE copy EA4 EEC
+5720BB5B set 11F4 FF
+unreadable set AB8 1
+unreadable cut D58
+unreadable lenient set 8F6 C
+696A809A set 14F4 4
+9517CEC9 copy AE4 1A4
+unreadable set AB5 20
+unreadable set CA2 4
+3295B289 lenient copy 420 570
+unreadable set A92 0
+unreadable set 4C9 FF
+unreadable cut F49
+696A809A set AE1 0
+A3CDD69E lenient set 2CD CC
+unreadable copy 1F8 C7C
+unreadable set 142 44
+696A809A set 10B4 0
+DED1B026 copy 814 4F0
+696A809A lenient set E64 40
+696A809A set 98C 0
+unreadable cut 1273
+696A809A set 12AE FF
+696A809A set 15C2 8
+9E320E2E lenient copy C94 C64
+66565232 set 5E8 8
+696A809A set 121C 4
+unreadable copy C44 F98
+8E6B0C23 set 1195 FF
+696A809A lenient set 629 0
+>ds1_be_nodes
+unreadable cut F51
+C4CFE5A4 set 91B FF
+D3EEA86D set 5C6 38
+AF36619C copy 1850 28AC
+DDF138D1 lenient set A22 D7
+0AA00995 set 25DF EF
+unreadable copy 1960 330
+94852665 set 33E1 0
+7E51F905 set 97F 1
+unreadable lenient cut 31DD
+FF4EA8AD set 25 FB
+FA75BE94 set 155F FF
+unreadable copy 2C0 1324
+9BD5D0BC set AC2 21
+94852665 lenient set 349A 1
+unreadable copy 1B60 1324
+unreadable set B71 79
+94852665 set 2E94 4
+unreadable cut 2F69
+94852665 lenient set 384F FF
+537BD749 set 26C0 6D
+unreadable copy 1B00 1F8
+unreadable set D4A FF
+unreadable set 1779 C8
+unreadable lenient copy 60 D80
+unreadable set C7C 1
+6F44AEBC set 9BD FF
+unreadable cut 2DCA
+26506425 set 1F17 A
+unreadable lenient set 1834 4
+unreadable copy 19D4 D8
+unreadable set AD8 6C
+94852665 set 1441 0
+unreadable copy 137C 1E8
+unreadable lenient set 1779 FF
+unreadable set 1583 FF
+unreadable cut 2C6
+846E7BEE set 220F 1
+B1709A52 set 2824 1
+A0BFA10F lenient copy 1B78 1B18
+F69C8DED set 295F 0
+94852665 set 3697 FF
+6BFEA270 copy 28D8 18AC
+94852665 set 2BAC 0
+unreadable lenient set CA 0
+94852665 cut 3CEE
+94852665 set 8C0 0
+294FDAFC set 54E C7
+C3D4D5C0 copy 1C24 1CE0
+94852665 lenient set 30AB 0
+unreadable set F35 55
+49E44523 copy 19D8 2750
+94852665 set 345D 1D
+94852665 set 331B FF
+unreadable lenient cut 3456
+25DF2A07 set 2214 0
+6669DB75 set 24EA F1
+8E18E16B copy 1AE8 1B14
+unreadable set 137B FF
+94852665 lenient set 25F8 0
+27D63D2E copy 10CC 1C4
+6D5338F6 set 17EF 1
+unreadable set 115D 1
+unreadable cut 73C
+94852665 lenient set 2FA0 FF
+94852665 set 3129 FF
+9840C721 copy 17BC 1A4C
+94852665 set 31F6 91
+94852665 set 3021 1
+C7EC940A lenient copy AD0 1944
+5655EF9A set 2017 1
+94852665 set 1AD9 0
+unreadable cut 1C9E
+7FB17F99 set D3B 5
+265A55E1 lenient set A97 4
+FF5F4DBD copy 1384 D8C
+unreadable set C3E 80
+F6DD6E17 set 20CC FF
+2E4062CB copy 18F0 1854
+94852665 lenient set 3D1E 0
+E3F4951C set 937 0
+unreadable cut 790
+94852665 set 13F2 0
+unreadable set 37F 1
+938350DE lenient copy 297C 1B78
+627CBBFE set 242E FF
+unreadable set 143 5A
+4A3E99B6 copy 293C 2FC
+BC53A6AE set 54D 27
+5D6A7493 lenient set 850 82
+>ds1_be_small
+unreadable cut 6A
+unreadable set 31 1
+75C855C3 set 8A 0
+F377A773 copy D8 120
+75C855C3 lenient set 8B 0
+unreadable set BC 4
+582CF88F copy C4 60
+unreadable set 3E 1
+75C855C3 set 141 FF
+unreadable lenient cut 3F
+75C855C3 set 136 1
+5FF054DC set 55 E3
+DC0ADE55 copy C4 D8
+unreadable set 5E 10
+unreadable lenient set 8B 10
+CFACAF77 copy C0 124
+75C855C3 set 189 80
+C57359D2 set 23 84
+unreadable cut A4
+77C0D3FF lenient set 90 4
+30910B64 set AC 6B
+unreadable copy 60 104
+unreadable set A 4
+unreadable set 71 FF
+BD3AF29A lenient copy C4 128
+85D8153D set D2 51
+unreadable set 5E 80
+unreadable cut 13C
+75C855C3 set D 0
+E1EE82B1 lenient set A1 BE
+BD3AF29A copy C4 128
+611BF488 set 93 1
+unreadable set 11E 2
+unreadable copy 124 C4
+39F3B9FF lenient set F1 4E
+75C855C3 set 177 0
+unreadable cut 143
+75C855C3 set 17 87
+F5057A0A set 1A FF
+176FCD04 lenient copy DC 104
+75C855C3 set 135 0
+13F41187 set BB 54
+unreadable copy 78 120
+A4BA379F set 96 4
+A1A2634F lenient set F3 0
+75C855C3 cut 18F
+B5643883 set 10E 40
+unreadable set 106 1
+7D575017 copy 11C FC
+75C855C3 lenient set 138 A9
+unreadable set 8C 4
+unreadable copy 5C 120
+unreadable set 125 1
+75C855C3 set 16A E
+unreadable lenient cut 87
+75C855C3 set 60 0
+B45F7E72 set 90 8D
+unreadable copy 128 D8
+75C855C3 set 164 5A
+75C855C3 lenient set 18D FF
+3531728C copy C0 128
+unreadable set 2A 1
+956D0C27 set 1F 74
+unreadable cut C7
+unreadable lenient set FF AC
+unreadable set 2D 20
+F3637986 copy DC D8
+unreadable set FE 4
+C5C23EAF set 1E DC
+87258A17 lenient copy 12C 118
+unreadable set 107 FF
+unreadable set E8 FF
+unreadable cut 12D
+75C855C3 set 135 0
+75C855C3 lenient set 136 1
+15636075 copy C4 C0
+unreadable set 7E FF
+75C855C3 set B5 0
+unreadable copy 60 D8
+unreadable lenient set 72 FF
+A27AC0C7 set A7 4
+unreadable cut 125
+unreadable set 3 2
+unreadable set 22 4B
+unreadable lenient copy 128 C4
+unreadable set 129 1
+3869DDAA set CF 1
+668BDF49 copy DC 128
+75C855C3 set 151 1
+75C855C3 lenient set 152 FF
+>ds1_empty
+unreadable cut 1B
+FC46194B set 1E FE
+6F4FAE5C set 19 1
+1C4F4607 set B 0
+unreadable lenient set 1 5C
+unreadable set 1 52
+unreadable set 7 4
+unreadable set 4 10
+1C4F4607 set 17 4
+unreadable lenient cut 15
+unreadable set 6 FF
+1C4F4607 set 10 0
+1C4F4607 set 12 0
+C49D7D7F set 19 0
+unreadable lenient set 11 4
+unreadable set 13 70
+unreadable set 2 56
+unreadable set 12 1
+unreadable cut 6
+unreadable lenient set B FA
+188C70BB set 1C 70
+unreadable set 2 FF
+unreadable set 2 21
+unreadable set 6 19
+C49D7D7F lenient set 19 0
+unreadable set 5 FF
+1C4F4607 set D FF
+unreadable cut 7
+unreadable set 9 4
+unreadable lenient set 0 FF
+unreadable set 3 FF
+1BD40789 set 1E 28
+004F19F3 set 1F 73
+1C4F4607 set E FF
+1C4F4607 lenient set C 24
+1C4F4607 set 16 1
+unreadable cut 19
+1C4F4607 set 5 0
+unreadable set 4 D4
+1C488A42 lenient set 1E FF
+unreadable set 11 4
+unreadable set 2 1
+A247D8CF set 1D 1
+unreadable set 4 80
+unreadable lenient set 2 FF
+unreadable cut 1E
+1C4F4607 set D 4
+114EFE48 set 1D 0
+unreadable set 11 F8
+unreadable lenient set 11 10
+1C4F4607 set 17 1
+1C4F4607 set E 94
+unreadable set 8 FF
+unreadable set 3 FF
+unreadable lenient cut 17
+unreadable set 2 0
+unreadable set 11 DB
+unreadable set 13 1
+7E7F4BAE set 1A FF
+1C4F4607 lenient set 14 FF
+unreadable set 9 1
+EB97DBA0 set 18 39
+unreadable set 7 99
+unreadable cut 0
+C4D98415 lenient set 1B FF
+unreadable set 13 CC
+6662FA20 set 1D B8
+unreadable set 13 6F
+9EBAF857 set 1B 2D
+4E6D8A7B lenient set 1B 1
+unreadable set 0 0
+unreadable set 8 AD
+unreadable cut 4
+1C4F4607 set 3 0
+1C4F4607 lenient set 6 FF
+1D020987 set 1C F4
+1C4F4607 set B 0
+1C4F4607 set E FF
+unreadable set A AE
+unreadable lenient set 11 4
+unreadable set 3 C5
+unreadable cut 6
+unreadable set 7 4
+unreadable set 6 5
+unreadable lenient set 12 4
+26DACBC3 set 1C 78
+1C4F4607 set 6 1
+1C4F4607 set 15 4
+unreadable set A 4
+unreadable lenient set 10 8
+>ds1_graph0
+unreadable cut 14
+D6DF3B89 set B8 0
+4EEF0B09 set 142 12
+A8D5261B copy 164 104
+421F73CD lenient set 3F1 1
+D6DF3B89 set 3CD FF
+unreadable copy D4 394
+unreadable set DD FF
+D6DF3B89 set 4D0 44
+unreadable lenient cut 48D
+D6DF3B89 set 36E 3B
+4BF160E0 set 425 FF
+unreadable copy 2B0 A0
+11A95209 set 42A 80
+944CB67D lenient set CC FF
+unreadable copy 2B0 8
+unreadable set 3BD A2
+unreadable set C6 BD
+unreadable cut 143
+unreadable lenient set C5 0
+D6DF3B89 set 4AE 80
+unreadable copy CC 2A8
+BC80C3C9 set 1DB FF
+D6DF3B89 set 484 88
+unreadable lenient copy 90 240
+0992C501 set 2BC 5
+3229B7E8 set 395 0
+unreadable cut 11
+unreadable set DA 4
+D6DF3B89 lenient set 25C 4
+BB595031 copy 26C 2A0
+ED0905AE set 304 1
+AD2E934D set 1F3 4
+46646348 copy 39C E8
+B8EC61F5 lenient set 41E 8A
+unreadable set 2A9 7
+unreadable cut 7F
+D6DF3B89 set 27E FF
+B57B3A1A set 2BB FF
+unreadable lenient copy 84 E8
+6F092EED set 1F1 4
+3EA64EAB set 1EE 2
+unreadable copy CC A0
+unreadable set 261 BA
+D6DF3B89 lenient set 69 4
+unreadable cut 38A
+C52AB331 set 188 2A
+D6DF3B89 set 125 0
+88E0BAAD copy 3A4 3B8
+FD81A709 lenient set 2D7 80
+unreadable set A 4
+50009E09 copy 168 2A8
+EE301500 set 143 1
+F3EAAE80 set 3F7 FF
+unreadable lenient cut 3BB
+unreadable set 115 FF
+4CD50CC3 set 134 0
+unreadable copy 380 F0
+unreadable set 7 1
+unreadable lenient set 13D 11
+unreadable copy 19C 78
+D6DF3B89 set 4B8 0
+unreadable set 2E 1
+unreadable cut 1A1
+unreadable lenient set 9C FF
+unreadable set 267 FF
+D6DF3B89 copy 19C 19C
+unreadable set 37B FF
+unreadable set A2 FF
+unreadable lenient copy 70 264
+43C5811D set 14B 0
+9A53D100 set 140 FF
+unreadable cut 20B
+D6DF3B89 set 1B1 0
+unreadable lenient set 3DA 4
+1A7A2B50 copy 284 84
+32F28749 set 3C1 40
+D6DF3B89 set 4A6 FF
+C1BCF4D7 copy 28C 264
+D6DF3B89 lenient set 228 0
+D6DF3B89 set 4A4 68
+unreadable cut 46
+013F0E02 set 154 CE
+unreadable set 393 FF
+26BB04F2 lenient copy 274 3B8
+EC98C4DD set 33B C6
+unreadable set F9 4
+unreadable copy 2B0 39C
+unreadable set 102 4
+E3FF67D5 lenient set 3A9 72
+>ds1_graph1
+unreadable cut 124
+958915DB set 1C1 FF
+A547A067 set 1A3 43
+4ECA5599 copy 178 180
+958915DB lenient set 1CA 6F
+94BAB725 set 164 1
+unreadable copy A4 18C
+317581C7 set 114 1
+unreadable set 3D 4
+unreadable lenient cut 134
+45A7E900 set DD 1
+958915DB set 1EF 4
+unreadable copy 8C C4
+958915DB set 13D 0
+958915DB lenient set 1DE 0
+unreadable copy 74 8C
+7F00658E set 2B FF
+F7CDE863 set 167 FF
+unreadable cut 20D
+A547A067 lenient set 1A3 43
+unreadable set 6C E8
+unreadable copy 2C 170
+958915DB set B3 0
+unreadable set 94 1
+unreadable lenient copy 118 94
+unreadable set 178 0
+958915DB set 236 1
+unreadable cut 161
+unreadable set 73 4
+958915DB lenient set 52 7C
+unreadable copy 178 70
+958915DB set 23F 20
+unreadable set 9D 4
+4E7F4B8F copy A8 17C
+958915DB lenient set 234 18
+unreadable set 11B 4
+unreadable cut DE
+unreadable set 159 FF
+3FAB5EE7 set 13C 55
+unreadable lenient copy 18C B0
+D04082F7 set CC 5
+2A47932A set 101 1
+unreadable copy 184 88
+958915DB set 1F5 FF
+3F12D11B lenient set 1B8 BF
+unreadable cut 23
+4260FCCB set 28 0
+958915DB set 22B 0
+unreadable copy 8 B0
+unreadable lenient set 122 FF
+958915DB set 1D9 1
+unreadable copy 74 184
+unreadable set 13B 4
+958915DB set 163 0
+unreadable lenient cut 187
+958915DB set 20F 8
+304997C4 set 130 68
+unreadable copy 94 134
+958915DB set 11E 0
+unreadable lenient set 17A FA
+unreadable copy 17C 88
+unreadable set 180 FF
+unreadable set B5 FF
+unreadable cut 137
+5399D46E lenient set 134 FF
+unreadable set A5 8F
+unreadable copy 118 120
+549917C6 set F2 1
+unreadable set 177 4
+unreadable lenient copy 170 94
+D6BE9960 set 1BC ED
+FE225B67 set E9 4
+unreadable cut B1
+unreadable set 55 1
+73E218DF lenient set 1B9 FB
+unreadable copy B0 17C
+958915DB set 1E6 0
+unreadable set 2F 4
+unreadable copy 94 8
+35B42657 lenient set 5A 4
+unreadable set 52 4
+unreadable cut 140
+unreadable set 11D 39
+unreadable set 123 1
+8E20E342 lenient copy 17C 18C
+7F35C93C set F8 FF
+unreadable set A3 1
+unreadable copy 184 A4
+unreadable set 97 2
+unreadable lenient set B2 1
+>ds1_graph2
+unreadable cut 1103
+2B2C82F2 set 8EA 1
+0E5E936E set 239 0
+unreadable copy 4CC A94
+D1FC9CFE lenient set 736 10
+0E5E936E set 7DF 0
+D95F4CA0 copy 7BC 160
+C58D882B set 6BB FF
+0E5E936E set 13F6 4
+unreadable lenient cut 1A2
+0E5E936E set E49 0
+57699729 set 1088 0
+8B2139B6 copy 570 5A8
+46ABB8FA set 33B 83
+EEA41518 lenient set 104D 1
+CB4A7230 copy 124 1F8
+B36D0B7F set 5CE 5D
+69CCBCDC set 7F0 0
+unreadable cut 55F
+D19518E7 lenient set 858 4
+unreadable set 208 38
+unreadable copy E8 1F0
+BCF83B9C set 4B0 1
+6669B944 set D7B 0
+1DB38F31 lenient copy 424 57C
+6EDF4FE8 set 7F4 A6
+0E5E936E set 455 0
+unreadable cut 6F6
+12D09DE2 set 100B 4
+0E5E936E lenient set 15A4 0
+unreadable copy 1A4 814
+08A0A222 set B60 4
+DAF8851D set 210 1
+unreadable copy 1F0 AD4
+0E5E936E lenient set 3AF 0
+D967C8BE set B9E 94
+unreadable cut C41
+D2C7D36A set 2D4 4
+0E5E936E set 1264 3C
+unreadable lenient copy F64 364
+0E5E936E set 1570 94
+0E5E936E set 13D9 1
+unreadable copy 1B0 1CC
+297823DE set 774 9B
+unreadable lenient set 1116 4
+unreadable cut 991
+F4989C8E set 10B7 20
+0E5E936E set 152B 6D
+unreadable copy EAC 48C
+unreadable lenient set 836 10
+0E5E936E set 7E2 0
+unreadable copy 564 EC
+0E5E936E set A79 1
+3378C5C4 set 6E0 0
+unreadable lenient cut 34C
+0E5E936E set 1504 FF
+CE117E2E set D6E C0
+45989F59 copy 75C 124
+0E5E936E set 13EB FF
+311322EE lenient set DC2 80
+unreadable copy 17C 1CC
+unreadable set 805 1A
+B2B42B1B set BC2 FF
+unreadable cut C1F
+876198EA lenient set D6D 4
+0E5E936E set 202 0
+unreadable copy 16C F5C
+F7FAC89F set 22D 57
+0E5E936E set 634 FF
+unreadable lenient copy 1DC C9C
+0E5E936E set A74 1
+unreadable set 1EA 34
+unreadable cut 1289
+0E5E936E set 12AC FF
+5E4D7DA5 lenient set BA9 51
+unreadable copy 1A8 814
+0E5E936E set 1530 4C
+unreadable set 82B 80
+079CB04A copy 58C 54C
+B61F3CBE lenient set 31C 1
+18B1271D set B6C 42
+0E5E936E cut 1542
+9D7E06B3 set A64 0
+0E5E936E set 15 FF
+unreadable lenient copy 16C 268
+0E5E936E set 157B 4
+unreadable set 1FB 2
+unreadable copy 578 414
+0E5E936E set F5A 0
+D43741D2 lenient set 63D 71
+>ds1_loop
+unreadable cut 8
+unreadable set 94 2
+unreadable set 7D 1
+unreadable copy CC F8
+unreadable lenient set A1 FF
+66585E3C set D7 FF
+unreadable copy CC 8
+671DBF15 set 55 FF
+66585E3C set 114 FF
+unreadable lenient cut 7E
+unreadable set A7 FF
+66585E3C set F6 4
+unreadable copy 9C 78
+unreadable set C1 35
+unreadable lenient set 71 FF
+unreadable copy 9C F0
+66585E3C set 10E 4
+unreadable set 9C 1
+66585E3C cut 134
+66585E3C lenient set 104 0
+66585E3C set 10E 0
+66585E3C copy F0 F0
+543A411F set EB 1
+66585E3C set 61 0
+66585E3C lenient copy F4 78
+66585E3C set 122 4
+unreadable set 66 40
+unreadable cut 2B
+unreadable set 4E A2
+66585E3C lenient set 104 7C
+unreadable copy 80 F0
+66585E3C set 14 9
+unreadable set 5F FF
+unreadable copy 8 AC
+66585E3C lenient set 17 FF
+unreadable set F 1
+unreadable cut AB
+unreadable set 9C AC
+unreadable set 1 D8
+unreadable lenient copy CC 8
+unreadable set E5 1
+unreadable set 8A 8
+unreadable copy 78 EC
+66585E3C set A4 1
+671DBF15 lenient set 55 FF
+unreadable cut 0
+unreadable set 5C 4
+A872C590 set 55 4
+unreadable copy 78 F0
+66585E3C lenient set 13A 10
+unreadable set 22 8
+unreadable copy 8 CC
+unreadable set 43 1
+66585E3C set 9B 1
+unreadable lenient cut 28
+unreadable set EE 2
+unreadable set B3 FF
+unreadable copy 80 F0
+unreadable set 39 8
+66585E3C lenient set 11C B0
+66585E3C copy 8 8
+unreadable set 2 39
+AC87664F set 27 1
+unreadable cut D2
+66585E3C lenient set 117 1
+unreadable set 0 4A
+66585E3C copy F8 AC
+FAA8AFBB set 46 FF
+unreadable set 82 7
+unreadable lenient copy 78 8
+DE7F927D set B8 1
+unreadable set 21 D2
+unreadable cut E6
+3BB84965 set 8E 51
+66585E3C lenient set 8F 4
+unreadable copy 9C 8
+66585E3C set AA 0
+66585E3C set 49 0
+66585E3C copy F8 9C
+unreadable lenient set 91 A1
+unreadable set 3A F4
+unreadable cut 108
+unreadable set B 4
+2F8A1966 set A9 D2
+unreadable lenient copy CC EC
+66585E3C set 10E FC
+82ABC06D set 7F FF
+7E44F2BE copy F0 F4
+unreadable set B3 4
+66585E3C lenient set 69 FF
+>ds1_nodes
+unreadable cut 2287
+06038CFC set 29FE FF
+unreadable set B1F 20
+unreadable copy 1A30 1A0
+F00A2EF3 lenient set 2BD1 9D
+B4CF1A1F set 387A 0
+43FE2415 copy 1C98 1C50
+unreadable set 198A 1
+unreadable set 330 D3
+unreadable lenient cut 1C5F
+unreadable set 15C9 AE
+49CF2165 set 6EF 1
+1BC479A4 copy 2AE8 19AC
+1F09BDFB set 601 4
+B4CF1A1F lenient set 37AB 9D
+0CD3AEFE copy C24 149C
+unreadable set 158C FF
+AF5601FD set 52A 2
+unreadable cut 2EA2
+B4CF1A1F lenient set 3C37 4
+B4CF1A1F set 3C49 88
+unreadable copy 12CC 15D8
+923003B3 set 2190 31
+B4CF1A1F set 318E FF
+13B31E75 lenient copy 254 1C60
+53FC118E set 29C1 0
+unreadable set 113A 2B
+unreadable cut 2A8A
+B4CF1A1F set 3B20 69
+CED197F7 lenient set 2812 0
+FAF7004F copy 10CC 12D4
+728C568E set 25D3 0
+B4CF1A1F set 30A1 2E
+4CB0D0FB copy 1A70 1980
+B4CF1A1F lenient set 16F6 0
+B4CF1A1F set 179A 0
+unreadable cut 12CA
+4FB00704 set 61C FF
+405CF180 set 28FB 1
+35E9E27A lenient copy 20C 1B68
+unreadable set 18C9 4
+2776245F set 2493 FF
+unreadable copy 29C 210
+5E20840B set 22CD E2
+B4CF1A1F lenient set 30E6 0
+unreadable cut 17A2
+82AAEBD6 set 278E 81
+02D417F0 set 8D5 5D
+E727B3DD copy 17CC 1B08
+CCEED170 lenient set 2658 2B
+B4CF1A1F set 2E01 5
+unreadable copy 2A0 197C
+B4CF1A1F set 26A6 0
+unreadable set DD8 1
+unreadable lenient cut 2DA7
+DFF5124B set 263B 83
+112FBC9E set 26FA 7E
+unreadable copy 1A9C F0
+005C78EF set 2A7A 6F
+5F232C9A lenient set 678 54
+2D0062E9 copy 1AE0 1A70
+unreadable set B83 80
+3F25E0AB set 23A8 1
+unreadable cut 1B09
+unreadable lenient set EB5 FF
+7EDF35CB set 2182 83
+unreadable copy 48 1954
+E1AF466E set 2CD8 84
+397D1835 set 1E99 1
+7D751AAC lenient copy D38 15CC
+B4CF1A1F set 2ECB 0
+unreadable set 12EF 1
+unreadable cut 352E
+37AFCEA3 set 27D2 0
+AFAD97A6 lenient set 2CBC 0
+B74A5818 copy B48 1B04
+unreadable set 19A2 E0
+B4CF1A1F set 3B10 C1
+575EB99B copy 2CC4 19CC
+unreadable lenient set 129D FF
+E53569AA set 4CF 0
+unreadable cut 768
+unreadable set 1AB4 0
+B4CF1A1F set 3C88 90
+unreadable lenient copy 1BBC 240
+unreadable set 18DC 0
+B4CF1A1F set 39AF 4
+EF560DAA copy 2BC4 1C70
+B4CF1A1F set 3431 39
+3BB2012E lenient set 1730 E8
+>ds1_small
+unreadable cut BA
+B60E1689 set 13D 1
+B60E1689 set 4A 0
+1E3E3BFD copy 12C 124
+4C6BB852 lenient set 113 FF
+unreadable set 101 4
+8789F593 copy C4 12C
+unreadable set 5 1
+5B758349 set 116 3F
+unreadable lenient cut 109
+B60E1689 set 80 FF
+B60E1689 set 164 DC
+unreadable copy 12C C4
+B60E1689 set 5B 0
+B60E1689 lenient set 153 1
+F97DB12C copy C0 128
+B60E1689 set 172 9C
+unreadable set 76 2
+unreadable cut 16A
+B60E1689 lenient set 35 10
+unreadable set 124 1
+06DE9E84 copy 8 128
+E2ED5A07 set E0 5
+unreadable set 107 1
+unreadable lenient copy 124 60
+B60E1689 set 18C 0
+unreadable set 21 4
+unreadable cut 156
+unreadable set B2 2
+unreadable lenient set F9 D7
+unreadable copy 11C 5C
+B60E1689 set 43 0
+unreadable set CA FF
+856FA40A copy 124 128
+4702474E lenient set A8 87
+unreadable set E3 2
+unreadable cut 131
+B60E1689 set 180 FF
+FC049175 set 9C E8
+unreadable lenient copy FC D8
+B60E1689 set 21 0
+unreadable set 8B CA
+AF022C2D copy D8 8
+6E01399C set 93 FF
+unreadable lenient set 12A 4
+unreadable cut 153
+B60E1689 set 134 4C
+85D39609 set B7 80
+unreadable copy 78 8
+unreadable lenient set 126 FF
+unreadable set 12F 76
+unreadable copy 78 DC
+B60E1689 set A5 0
+unreadable set C1 FF
+unreadable lenient cut 133
+unreadable set C FF
+B60E1689 set 6F 0
+8009BFF0 copy 120 118
+unreadable set 50 7
+unreadable lenient set C2 4
+unreadable copy 60 12C
+unreadable set 7 1
+1B7750D1 set DC 1
+unreadable cut 5D
+DF000CC9 lenient set 97 FF
+unreadable set 8E 2
+308FDAF7 copy 5C C0
+B60E1689 set 162 FF
+C0A682BD set D1 3
+unreadable lenient copy 128 C0
+B60E1689 set 18C 7A
+04FC72F2 set 92 FF
+unreadable cut E3
+B60E1689 set 143 C4
+B60E1689 lenient set 86 40
+CBDA1780 copy 120 128
+unreadable set 123 FF
+B60E1689 set 132 1
+001C44C8 copy 120 124
+704C1435 lenient set 64 0
+904D6949 set AC E
+unreadable cut 32
+unreadable set 11E 4
+B60E1689 set 175 2
+unreadable lenient copy 5C 11C
+unreadable set FA 37
+3D6B4DA0 set D8 FF
+E4C9880D copy 12C FC
+unreadable set C5 1
+unreadable lenient set F4 0
+>ds1_twice
+unreadable cut 2B9
+9BDEB21D set 275 1
+unreadable set 30B FF
+4A5F5607 copy 1A8 170
+unreadable lenient set 1B1 14
+unreadable set 393 8C
+F6B920FD copy 198 1E8
+unreadable set 212 4C
+51E19821 set 581 24
+unreadable lenient cut C1
+unreadable set 9E 1
+362D5F91 set 488 3
+A4AF9BBD copy 168 208
+17451B01 set 3C9 4B
+51E19821 lenient set 539 FF
+EACDEF95 copy EC 168
+unreadable set 206 2D
+unreadable set 8D FF
+unreadable cut 12A
+51E19821 lenient set 50A 96
+51E19821 set 59A 0
+9D2F1D6F copy 1D0 1C0
+76D6657D set 46D 1
+0DB6F750 set BC 1
+BF82EA51 lenient copy 1B8 150
+29F9DF15 set 4D7 FF
+unreadable set 1D7 BC
+unreadable cut 512
+6E25E05D set 311 1
+28A0189D lenient set 38C 42
+1347DFE9 copy 170 1C8
+unreadable set A8 4
+51E19821 set 131 4
+593F20E1 copy EC 1C0
+unreadable lenient set 2BE 2
+unreadable set E0 4A
+unreadable cut 18B
+38724E85 set 428 29
+220EB831 set 389 FF
+unreadable lenient copy A4 1D8
+1CD930C1 set 341 10
+189FC5A1 set 4C0 0
+6FBAF57A copy 170 200
+9A5CAA9D set 11F 1
+51E19821 lenient set 17E 0
+unreadable cut 1DB
+unreadable set 19B 4
+12707291 set 31D 0
+6F66AA9D copy 1C0 198
+4047141D lenient set 28F DC
+51E19821 set 534 54
+unreadable copy 1E8 EC
+158E7F4D set 40D E
+unreadable set 226 4
+unreadable lenient cut CD
+51E19821 set BC 0
+B039CFD5 set BC 4
+51E19821 copy 1E0 190
+8DA575C9 set 102 83
+51E19821 lenient set 156 0
+798668B7 copy 1D0 190
+51E19821 set 58C 0
+9EFB2C51 set 116 1E
+unreadable cut 1A3
+51E19821 lenient set 34 0
+7C8B0E3D set 489 1
+unreadable copy 1C8 B0
+51E19821 set 4F5 A6
+51E19821 set 149 0
+unreadable lenient copy C0 170
+unreadable set 32E FF
+unreadable set B1 2B
+unreadable cut DE
+51E19821 set 577 0
+unreadable lenient set 202 FF
+unreadable copy F0 84
+51E19821 set 596 1
+10B57499 set 10E 4
+692FF572 copy 1A8 C0
+F4E5F54D lenient set 41D C3
+unreadable set 1F1 7
+unreadable cut 1E7
+51E19821 set 4B5 0
+unreadable set 257 10
+unreadable lenient copy 250 B0
+08CFF521 set 2AA 40
+51E19821 set 583 1
+unreadable copy A4 1F8
+2FF46557 set 1F 26
+unreadable lenient set 199 23
+>ds1r_actions
+unreadable cut 63A5
+377893D6 set A88 0
+unreadable set 349B 4
+7DD385BC copy 4360 3798
+9CB6147E lenient set 38A3 43
+unreadable set 323F 1
+03CF9752 copy 55E0 6478
+03CF9752 set 11A1 0
+2845D19B set 625C 1
+unreadable lenient cut 3853
+unreadable set 1F4F FF
+unreadable set 4D82 FF
+ED60EFEA copy 2350 E08
+03CF9752 set 754A 1
+unreadable lenient set 4E6F BA
+21755262 copy 4958 3460
+03CF9752 set 7300 24
+unreadable set 6494 5
+unreadable cut A21
+unreadable lenient set 2111 4
+F8DD4BA8 set 2C83 0
+CC86E5E9 copy 3460 19A8
+unreadable set 64D7 FF
+unreadable set A1B E6
+F247501D lenient copy 6878 900
+03CF9752 set 7279 FF
+03CF9752 set 1C65 0
+unreadable cut 57B8
+03CF9752 set 833E 0
+9D60F2C6 lenient set 6BD6 4
+unreadable copy 238 3054
+B3A50750 set 46B0 E5
+03CF9752 set 49D0 0
+unreadable copy 2604 13D0
+D00390DC lenient set 18C8 FD
+D4CB69CE set 1742 84
+unreadable cut E9A
+194BDF0F set 473F 1
+unreadable set 564C 4
+unreadable lenient copy 4C80 3470
+unreadable set BE8 42
+A25DDB46 set 6762 4
+B98D8335 copy 48A8 1530
+B3692088 set 383D 0
+E24C529E lenient set 7E14 44
+unreadable cut 5A54
+unreadable set 1302 1
+EA231C8B set 44A3 FF
+6E26660E copy 1430 3EC8
+D8F9E216 lenient set 2F0F 94
+D9DB290D set 5F3C FF
+unreadable copy 4B60 5A10
+2B7BE7B3 set 6CDC 0
+752B5739 set 53F3 FF
+unreadable lenient cut 2CF1
+unreadable set 3E22 1
+03CF9752 set 751B FF
+D99E5756 copy 5094 2310
+03CF9752 set 7C2 1
+03CF9752 lenient set 2C90 FF
+unreadable copy 1DF8 5470
+9671DD12 set 1FC3 81
+85932D9D set 41FE FF
+unreadable cut 6ABA
+8FF6CE3B lenient set 29C 1
+03CF9752 set 32DA 0
+02650AB2 copy 3768 5750
+unreadable set 814E FF
+unreadable set 7EB4 66
+F22FA0D2 lenient copy 5640 3B38
+unreadable set 52DD 4
+5CE1E736 set 4295 CC
+unreadable cut 6600
+unreadable set 80D5 4
+unreadable lenient set 2982 F5
+26FE65E4 copy 1FB0 9C0
+87709E56 set 3F78 75
+unreadable set 806D 1
+96AEF99F copy 2060 22E0
+03CF9752 lenient set 5157 4
+unreadable set B47 1
+unreadable cut 965
+03CF9752 set 7368 FF
+03CF9752 set 293B 0
+184110BC lenient copy 65C8 2300
+03CF9752 set 708A A8
+unreadable set 53B0 1
+8C9F9FFC copy 4D50 6520
+5261BAE5 set 5F70 3C
+unreadable lenient set 3B3A 10
+>ds1r_bare
+unreadable cut 12
+unreadable set 4E 1
+unreadable set 37 80
+CF801993 copy 8 8
+CF801993 lenient set 1B 1
+CF801993 set 68 FF
+CF801993 copy 8 8
+unreadable set 51 99
+unreadable set 35 1
+CF801993 lenient cut 6D
+CF801993 set 68 0
+unreadable set E 4
+CF801993 copy 8 8
+unreadable set 5 FF
+60F95252 lenient set 45 FF
+CF801993 copy 8 8
+5A083437 set 3A 4
+unreadable set 2 FF
+unreadable cut 49
+CF801993 lenient set 61 4
+unreadable set D 4
+CF801993 copy 8 8
+CF801993 set 59 4
+CF801993 set 5D 1
+CF801993 lenient copy 8 8
+CF801993 set 1A 2
+unreadable set 56 4
+unreadable cut 6
+5E96F497 set 40 4
+CF801993 lenient set 48 FF
+CF801993 copy 8 8
+unreadable set 32 40
+unreadable set 4D 40
+CF801993 copy 8 8
+CF801993 lenient set 1A 80
+unreadable set C FF
+unreadable cut 7
+CE180608 set 39 1
+unreadable set 67 4
+CF801993 lenient copy 8 8
+31E44401 set 3A 2
+CF801993 set 44 0
+CF801993 copy 8 8
+CF801993 set 6C 1
+CF801993 lenient set 19 0
+unreadable cut 13
+CF801993 set 25 FF
+CF801993 set 5C 7
+CF801993 copy 8 8
+unreadable lenient set 33 4
+5E96F497 set 40 4
+CF801993 copy 8 8
+CF801993 set 2C 4
+unreadable set 3C 1
+unreadable lenient cut 48
+unreadable set A 13
+unreadable set 51 4
+CF801993 copy 8 8
+CF801993 set 49 0
+CF801993 lenient set 5F 10
+CF801993 copy 8 8
+CF801993 set 62 B
+CF801993 set 49 4
+unreadable cut 63
+CF801993 lenient set 7 4
+CF801993 set 2D 38
+CF801993 copy 8 8
+CF801993 set 69 FF
+unreadable set 36 FF
+CF801993 lenient copy 8 8
+unreadable set E 1
+unreadable set B 4
+unreadable cut 55
+30FA9977 set 1F 46
+CF801993 lenient set 2F 0
+CF801993 copy 8 8
+unreadable set 30 0
+CF801993 set 67 0
+CF801993 copy 8 8
+CF801993 lenient set 5E C0
+unreadable set 2 FF
+unreadable cut 4A
+CF801993 set 5B FF
+CF801993 set 5B FF
+CF801993 lenient copy 8 8
+CF801993 set 29 1
+unreadable set 3 4
+CF801993 copy 8 8
+unreadable set 31 69
+5A083437 lenient set 3A 4
+>ds1r_be_actions
+unreadable cut 5595
+7845A384 set 35F8 41
+46AA3184 set 691B 81
+5D7F76BF copy A0 5500
+unreadable lenient set 5362 4
+unreadable set 517A 1
+2BE4672A copy 2E40 5B10
+9BED3411 set 6916 FF
+unreadable set 3DBD FF
+unreadable lenient cut 5642
+unreadable set 5F7B 1
+unreadable set D7 20
+8020580C copy 2150 19B8
+7C6DE204 set 7973 6E
+04F7FE49 lenient set 3506 1
+unreadable copy 6808 2828
+7C6DE204 set 8253 A3
+4FD3FCF5 set BED FF
+unreadable cut 7CF1
+C92457A4 lenient set 5DAE D9
+86EE0900 set 37EF 43
+16AACAF7 copy 2940 5AC0
+unreadable set 563A 4
+7C6DE204 set 7E66 0
+86A9450D lenient copy 6560 5FB0
+unreadable set 54DE 1
+7C6DE204 set 739F 0
+unreadable cut BFE
+unreadable set 56F0 FF
+729116D0 lenient set C05 84
+1B2C1113 copy 14F0 F48
+unreadable set 3DED 80
+3678FA5E set 3C68 B1
+CD63BDFA copy 6598 25C0
+637F0F84 lenient set 5E60 0
+unreadable set 327 10
+unreadable cut 61E1
+6CE4ACAF set 31A7 FF
+unreadable set 79B4 1
+E8C60C21 lenient copy 3470 2990
+7C6DE204 set 26F3 FF
+87D8162A set 3CC3 1
+unreadable copy 688 4CF8
+3B1ACDEA set 4DE1 D6
+unreadable lenient set 3F21 4
+unreadable cut B03
+unreadable set 4CA0 1
+B3998705 set 470B 7
+9AF4E39A copy 6868 6618
+F5E71035 lenient set 6A69 93
+7C6DE204 set 179C 0
+unreadable copy 4340 64B8
+6E59B3D3 set 50AE 1
+92459590 set 2A7F D3
+unreadable lenient cut 492B
+20E5A176 set 6DDB 1
+A117EAA3 set 58DD 1B
+unreadable copy 4260 1D30
+8582175D set 64F4 5
+7C6DE204 lenient set 31E0 0
+41AE0496 copy 2910 19A8
+7C6DE204 set 7D34 0
+2F0A930D set 327C 1
+unreadable cut 6F4A
+94293FC2 lenient set 3D09 77
+unreadable set 4898 1D
+C01B16A6 copy 3B08 13D0
+BCB41D03 set 5BCA 0
+7C6DE204 set 690F 1
+9F288CF5 lenient copy 3E88 1E10
+unreadable set 7B06 40
+7C6DE204 set 78D3 1
+unreadable cut 38DE
+1BBC6741 set 23B9 FF
+7C6DE204 lenient set 1967 0
+20E23BBB copy 1410 52C8
+7C6DE204 set BB3 83
+47D9BFC0 set 5991 84
+unreadable copy B38 6150
+124DDA34 lenient set 752C 10
+unreadable set 2FFB 49
+unreadable cut 6B38
+7C6DE204 set 7941 80
+CFA370B5 set 591E D7
+32E636EE lenient copy 3748 8C8
+unreadable set 2948 4
+unreadable set EB9 1
+2EE66724 copy 5480 8F8
+4F1F2584 set 4B90 0
+D2F9157E lenient set 6701 FF
+>ds1r_be_bare
+unreadable cut 58
+86B8A6BF set 4F 0
+8536B887 set 1D 0
+86B8A6BF copy 8 8
+86B8A6BF lenient set 63 0
+86B8A6BF set 2D 4
+86B8A6BF copy 8 8
+unreadable set 10 FF
+26186A93 set 39 4
+unreadable lenient cut 2F
+86B8A6BF set 3A 0
+86B8A6BF set 66 0
+86B8A6BF copy 8 8
+unreadable set 64 4
+F1E6850B lenient set 22 6D
+86B8A6BF copy 8 8
+86B8A6BF set 5A EA
+unreadable set 5 21
+unreadable cut 4D
+86B8A6BF lenient set 64 0
+unreadable set B 10
+86B8A6BF copy 8 8
+unreadable set 14 B
+unreadable set 44 1
+86B8A6BF lenient copy 8 8
+643FF792 set 1C FF
+86B8A6BF set 62 4
+unreadable cut 32
+86B8A6BF set 48 0
+unreadable lenient set 32 1
+86B8A6BF copy 8 8
+86B8A6BF set 9 0
+39F5B6B3 set 3B 4
+86B8A6BF copy 8 8
+CACFBA15 lenient set 4E DA
+3A989C3E set 3B FF
+86B8A6BF cut 69
+86B8A6BF set 18 FF
+86B8A6BF set 5F 4
+86B8A6BF lenient copy 8 8
+A10FECC0 set 1D 1
+unreadable set 9 1
+86B8A6BF copy 8 8
+86B8A6BF set 39 0
+unreadable lenient set 32 1
+86B8A6BF cut 6F
+unreadable set 3E FF
+86B8A6BF set 5A 0
+86B8A6BF copy 8 8
+B226B6E6 lenient set 45 FF
+86B8A6BF set 4B 80
+86B8A6BF copy 8 8
+unreadable set 13 0
+86B8A6BF set 5B FF
+unreadable lenient cut 49
+unreadable set 14 4
+86B8A6BF set 6F FF
+86B8A6BF copy 8 8
+86B8A6BF set 62 40
+unreadable lenient set D FD
+86B8A6BF copy 8 8
+86B8A6BF set 29 4B
+unreadable set A 4
+unreadable cut 66
+86B8A6BF lenient set 24 2
+86B8A6BF set 17 0
+86B8A6BF copy 8 8
+888A03B0 set 1F E7
+86B8A6BF set 5C 1
+86B8A6BF lenient copy 8 8
+unreadable set 52 24
+unreadable set 3E 2
+unreadable cut 12
+86B8A6BF set 59 4
+DC48FF4F lenient set 34 10
+86B8A6BF copy 8 8
+DB98620F set 39 10
+unreadable set 15 4
+86B8A6BF copy 8 8
+86B8A6BF lenient set 28 8
+unreadable set 9 10
+unreadable cut 2
+unreadable set 4C 1
+86B8A6BF set 19 C9
+86B8A6BF lenient copy 8 8
+86B8A6BF set 62 0
+52E7A77F set 3B 40
+86B8A6BF copy 8 8
+unreadable set 51 4
+86B8A6BF lenient set 14 0
+>ds1r_be_empty
+unreadable cut 23
+unreadable set 8 1
+0049510B set 24 4
+0049510B set 17 0
+0049510B lenient set 2B FF
+unreadable set 9 8
+unreadable set 5 5
+0049510B set 7 0
+unreadable set 9 1
+unreadable lenient cut 23
+0049510B set 27 E8
+8B056A7B set 1E 28
+0049510B set 11 2
+0049510B set 10 4
+unreadable lenient set 2 0
+0049510B set 2B 40
+0049510B set 28 FF
+0049510B set 19 8
+unreadable cut 23
+unreadable lenient set 15 1
+FCA8447B set 20 FF
+unreadable set 2 50
+unreadable set 0 86
+unreadable set 17 4
+0049510B lenient set 11 0
+0049510B set 27 4
+0049510B set 18 1
+unreadable cut 8
+A0FD1CE2 set 22 90
+C3970647 lenient set 23 0
+23F6DC7F set 23 78
+unreadable set 14 4
+A523E1FB set 20 7F
+0049510B set E 0
+unreadable lenient set 17 4
+0049510B set 2E FF
+unreadable cut 16
+4309868F set 1F A6
+unreadable set 7 FF
+1905D7C5 lenient set 5 5
+0049510B set 13 34
+399DE9B3 set 1E 0
+unreadable set D 4E
+0049510B set 18 40
+0049510B lenient set 2A 4
+unreadable cut 19
+CC080BFC set 1E FF
+unreadable set E 4
+2B0241B6 set 21 1
+0049510B lenient set 29 4F
+unreadable set C 4
+unreadable set 8 4
+unreadable set 8 10
+unreadable set 7 1
+unreadable lenient cut 1E
+05B66951 set 1C FF
+unreadable set 1 78
+unreadable set 1 5C
+unreadable set 2 56
+unreadable lenient set B 4
+unreadable set 5 FF
+7AA5DE39 set 22 5B
+unreadable set 0 FF
+unreadable cut B
+unreadable lenient set B 4
+unreadable set 4 1
+unreadable set 2 B2
+23F6DC7F set 23 78
+0049510B set 2F 4
+1905D7C5 lenient set 6 80
+0049510B set 2D 1
+unreadable set 15 4
+0049510B cut 2A
+FCA8447B set 20 FF
+unreadable lenient set 17 BC
+unreadable set 1 F
+unreadable set 7 FF
+0049510B set 25 0
+unreadable set 7 1
+0049510B lenient set 29 FF
+0049510B set 2E 1
+0049510B cut 24
+DC9BC597 set 23 70
+unreadable set 1 59
+unreadable lenient set 0 0
+0049510B set 26 1
+unreadable set 17 FF
+0049510B set 19 22
+0049510B set 25 40
+F46A7396 lenient set 23 FF
+>ds1r_be_garbage
+unreadable cut 128
+unreadable set 48 10
+53108393 set 15B 4A
+22668E98 copy 2B0 1D0
+B1582B77 lenient set 467 D1
+8C6B8253 set 4B4 0
+A106B041 copy 280 268
+unreadable set 4D FF
+unreadable set 1FE 8D
+unreadable lenient cut 375
+8C6B8253 set 469 1
+8C6B8253 set 3F3 21
+unreadable copy 150 120
+unreadable set 11 FF
+unreadable lenient set 49 4
+A6D63E7E copy 2B0 110
+unreadable set 273 D1
+8C6B8253 set 3CA 1
+unreadable cut 136
+B4330262 lenient set 2D8 1
+8C6B8253 set 439 10
+unreadable copy 2A0 160
+8C6B8253 set 6E 0
+unreadable set 21F FF
+349FE2CC lenient copy 2D4 D0
+3E1D7C84 set 30F 1
+unreadable set 42F DE
+unreadable cut 129
+unreadable set 272 4
+C75DAE41 lenient set 1EC FF
+8C6B8253 copy 2B0 2B0
+832224D4 set 3A5 1
+8C6B8253 set E5 0
+4BC5A437 copy 1F8 8
+DD3FD7C7 lenient set 33D 93
+unreadable set 2AC 0
+unreadable cut 331
+unreadable set 16F 0
+unreadable set C8 8
+36810366 lenient copy 2E4 110
+unreadable set 33 96
+unreadable set 16A 1
+B6482F61 copy 290 110
+unreadable set 6C 7F
+9226517D lenient set 29C CF
+unreadable cut 43A
+8C6B8253 set 1B BD
+unreadable set F0 4
+unreadable copy 48 8
+8C6B8253 lenient set 448 8
+8366F2F7 set 1C0 93
+unreadable copy 208 260
+unreadable set 417 10
+unreadable set 6B 1
+unreadable lenient cut 230
+8C6B8253 set 191 1
+unreadable set 18F FF
+F375A77A copy 2F4 2E4
+unwritable set 14B A0
+8C6B8253 lenient set DD 0
+FB3B840F copy 2E4 290
+9A285E7D set 3BF 1
+unreadable set 126 FF
+unreadable cut 247
+957A7632 lenient set 3BE 1
+8C6B8253 set 44A 0
+unreadable copy D0 2F4
+8C6B8253 set 471 10
+unreadable set 11C 1
+36810366 lenient copy 2E4 110
+unreadable set 231 FF
+450E02DF set 383 DE
+unreadable cut 3FD
+unreadable set 287 1
+unreadable lenient set 140 4
+unreadable copy E8 270
+unreadable set 14B 4
+unreadable set 1E4 4
+2663B770 copy 2B0 208
+8C6B8253 lenient set 16D 4
+6FD9E701 set 15B 0
+unreadable cut 174
+3913CE45 set 5B 89
+unreadable set DE 1
+unreadable lenient copy 1F8 120
+unreadable set FD FF
+8C6B8253 set 2F 8
+unreadable copy 210 120
+unreadable set 1AD 1
+DE83FBA9 lenient set 115 FF
+>ds1r_be_graph0
+unreadable cut 58E
+unreadable set 125 1
+unreadable set 112 FF
+unreadable copy 518 41C
+DF70C366 lenient set 365 8
+unreadable set 12D 80
+unreadable copy 540 2D0
+DF70C366 set 681 0
+4478F4CB set 306 1
+unreadable lenient cut 2EE
+902D8823 set 4C2 1
+A678CAE6 set 5C4 0
+14145700 copy 3C0 128
+BB78DFCF set 33B 46
+DF70C366 lenient set 621 1
+unreadable copy 378 1C0
+unreadable set 6AF 23
+unreadable set 6DF 1
+unreadable cut 4B9
+DF70C366 lenient set 611 1
+unreadable set 62D 4
+unreadable copy C0 118
+DF70C366 set 614 0
+6E997013 set A3 FF
+DF70C366 lenient copy 270 268
+DF70C366 set 786 0
+unreadable set 6A6 6C
+unreadable cut 330
+unreadable set 13E C4
+DF70C366 lenient set 2E3 0
+64B1D411 copy 530 118
+unreadable set 159 1
+unreadable set 9C 40
+unreadable copy 57C 550
+F8020D39 lenient set 61C FF
+unreadable set 8B 20
+unreadable cut 483
+DF70C366 set 7CD FF
+688E9A27 set 4AA 1
+D98A2EC1 lenient copy 510 218
+unreadable set 28F 1
+C1A3ACE5 set 2BB 71
+D3DD4EF3 copy 3D0 278
+29C8CD6B set 5A0 1
+DF70C366 lenient set 688 FF
+unreadable cut 248
+ADC5A802 set 4EB 4
+DF70C366 set 7B7 1
+unreadable copy 98 3F0
+1D7AFAAE lenient set 2DE 8
+unreadable set 3AE 1
+unreadable copy 41C 370
+2E29B126 set 1D EE
+unreadable set 140 4
+unreadable lenient cut 156
+unreadable set 4C 4
+unreadable set 269 4
+unreadable copy 268 540
+DF70C366 set 1E7 0
+DF70C366 lenient set 1D6 0
+unreadable copy 400 148
+unreadable set 764 C7
+DF70C366 set 179 0
+unreadable cut 49B
+E3624DE9 lenient set 59B 13
+DF70C366 set 788 8
+unreadable copy C0 510
+DF70C366 set 5A3 0
+unreadable set E 80
+unreadable lenient copy 3B0 2A0
+unreadable set 531 FF
+unreadable set 52F 1
+unreadable cut 98
+unreadable set 6D 80
+DF70C366 lenient set 795 0
+unreadable copy 148 2D0
+6E1282F4 set 58B 1
+DF70C366 set 4FA 0
+E8DB8969 copy 2D0 43C
+0F013B18 lenient set 1E1 FF
+DF70C366 set 6B2 6
+unreadable cut 93
+DF70C366 set 739 B8
+unreadable set 6D5 2
+unreadable lenient copy 270 C0
+unreadable set 14F 1
+750C23EA set 233 48
+unreadable copy 518 F8
+unreadable set 7 4
+724F8FD9 lenient set 6BD 1
+>ds1r_be_graph1
+unreadable cut 25C
+C3346215 set 346 0
+C3346215 set 94 0
+unreadable copy A8 218
+unreadable lenient set 3 1
+unreadable set AF 4
+unreadable copy 218 C8
+A461DB60 set 40 1
+C3346215 set 2E8 FF
+unreadable lenient cut 167
+C3346215 set B5 0
+unreadable set 10A AF
+unreadable copy 1D8 158
+unreadable set 289 3
+C3346215 lenient set 381 9B
+A17880C0 copy 1D8 1F8
+2584D23C set 2B5 0
+4DC6270E set F3 C7
+unreadable cut 241
+93345C14 lenient set 33 8A
+unreadable set EA 46
+97760B76 copy 1D8 1C8
+unreadable set E3 1
+3CE891CB set 14A FF
+unreadable lenient copy 1E8 158
+23ABBB95 set 166 80
+5519CB76 set 2AA 0
+unreadable cut 285
+unreadable set 24D 4
+C3346215 lenient set 36D 0
+unreadable copy F8 C8
+unreadable set 239 89
+C3346215 set 98 0
+20558242 copy 230 48
+B9FB0EB7 lenient set 26D 2
+C3346215 set 217 0
+unreadable cut 38
+68B816F3 set 19B 1
+7685E9F5 set 1A5 5F
+C3346215 lenient copy 1C8 1C8
+C3346215 set 3C9 FF
+C3346215 set 36A 5
+unreadable copy F0 A8
+C3346215 set C3 0
+C3346215 lenient set B5 4
+unreadable cut 78
+unreadable set 288 10
+unreadable set 12 0
+unreadable copy 108 D0
+FEDEDA99 lenient set 1DC DC
+unreadable set E3 1
+unreadable copy 1E0 228
+C3346215 set 2E9 10
+C3346215 set 54 0
+unreadable lenient cut 182
+unreadable set 25A 10
+unreadable set 25E 4
+C4544AFB copy 248 1F8
+D8CC5126 set 2C7 FF
+DFBAB7CE lenient set 2CF FB
+unreadable copy 138 230
+E00E6398 set 2C0 FF
+C3346215 set 3E5 FF
+unreadable cut 248
+F9C577F6 lenient set 19F 0
+C3346215 set 278 0
+unreadable copy 1F0 C8
+unreadable set 396 4
+unreadable set 1F2 6
+unreadable lenient copy 48 250
+unreadable set A8 4
+C3346215 set 38E 0
+C3346215 cut 3C4
+unreadable set 15E 8
+765F5D1D lenient set 13E 8
+unreadable copy 108 D0
+unreadable set C9 35
+C3346215 set 29 1
+FFD3850D copy 1F8 1D8
+D5064D8B lenient set 22F 8E
+unreadable set 70 4
+unreadable cut 1E1
+C3346215 set 3DF FF
+C3346215 set 24 4
+unreadable lenient copy 208 F0
+unreadable set 2DC D0
+B2DB2B51 set 189 84
+unreadable copy 138 1D8
+unreadable set 286 4
+C3346215 lenient set A4 0
+>ds1r_be_graph2
+unreadable cut A23
+unreadable set 714 D8
+0F110286 set 11E9 7E
+94FD4442 copy 308 630
+212D33B4 lenient set 118 1
+84A65247 set 11FE 1
+3C1D8E35 copy 1440 18F8
+07D6477A set 1630 FF
+unreadable set D67 1
+unreadable lenient cut DF9
+17851C00 set 1A1B 4
+1C280B69 set 172D FF
+B4E61F84 copy 6F8 6E0
+unreadable set 14F7 8
+212D33B4 lenient set 211B 1A
+488F9237 copy 1790 700
+33EF9053 set A4D 8D
+84A98FC3 set 1730 FF
+unreadable cut 1288
+3D64F111 lenient set 13FE 1
+unreadable set 17E 8
+19F21CCD copy D08 728
+AE898E34 set F9B 80
+unreadable set 22B6 1
+0B46056C lenient copy 1418 6F0
+unreadable set E36 10
+DF930634 set 1364 FF
+unreadable cut 3BD
+unreadable set E06 40
+CA27B434 lenient set 9F9 0
+unreadable copy 268 2D8
+unreadable set BCA 40
+unreadable set 1D2 DE
+212D33B4 copy 14F8 11C8
+unreadable lenient set F51 4
+unreadable set 1F74 F4
+unreadable cut 1C2F
+unreadable set 55B 76
+unreadable set 232C 20
+820D9398 lenient copy 8E8 CE8
+unreadable set 1494 FF
+212D33B4 set F9 0
+unreadable copy 2A8 708
+018B2A8F set 1B9E FF
+62021150 lenient set 1C4C 7B
+unreadable cut BB1
+2CA9FBF4 set AF8 40
+212D33B4 set 2286 0
+9187A9DD copy D48 720
+212D33B4 lenient set 22D8 34
+F88E6DE8 set 1A02 3
+D1528539 copy 6A0 988
+212D33B4 set 8AA 8
+unreadable set B94 FF
+unreadable lenient cut F75
+908A34AE set 1201 2
+7AC2B1FB set 12EF 0
+unreadable copy 850 10E8
+F65A9D5E set 170B 0
+212D33B4 lenient set 2441 2
+unreadable copy D58 CE8
+unreadable set 1137 FF
+5277FB90 set 50F 4
+unreadable cut 1FAC
+A0C785B8 lenient set 98B 0
+unreadable set 184D 4
+F5614431 copy DA0 6C0
+92F606C8 set 104C 46
+unreadable set 22D F0
+unreadable lenient copy 800 F0
+unreadable set A23 D4
+unreadable set 1126 4
+unreadable cut C27
+unreadable set 21AD FF
+212D33B4 lenient set 226A 0
+EBD958D4 copy 1950 1760
+unreadable set 10F6 4
+212D33B4 set 23E3 DE
+F733D4F1 copy 1090 14D8
+A70F7363 lenient set 204C FF
+unreadable set 5BB 1
+unreadable cut 1E7B
+unreadable set B88 40
+4BDF9D34 set 1554 0
+658E8D2D lenient copy 1198 728
+unreadable set 54D 4A
+unreadable set 20AF 40
+D0A3AD27 copy 1450 8
+212D33B4 set 1DB0 4
+unreadable lenient set 10E2 1
+>ds1r_be_nodes
+unreadable cut 878
+67626393 set 5151 4
+67626393 set 5AD6 0
+C3A4156D copy 2540 1980
+67626393 lenient set 1389 0
+unreadable set 1B62 0
+8BCA5AD3 copy 430 8
+unreadable set 3B96 27
+67626393 set 5570 FF
+unreadable lenient cut 222E
+unreadable set 2349 4
+unreadable set 1B2B 11
+unreadable copy 1DC0 558
+67626393 set 1CE8 0
+67626393 lenient set 5820 0
+ACD5A7C3 copy 1068 2E88
+67626393 set 6544 2
+unreadable set 310 80
+unreadable cut 4D1E
+B09E5431 lenient set B75 1
+1076EC50 set 16A3 84
+F0A5A35F copy 1178 2790
+67626393 set 4E48 0
+67626393 set 5291 F4
+0F46E060 lenient copy 1068 1590
+AC5458D3 set B72 40
+C330F647 set 83D 4
+unreadable cut 4974
+unreadable set 2E1C 1
+67626393 lenient set 4638 1
+unreadable copy 1808 1D0
+67626393 set 59A9 0
+unreadable set 1D49 FF
+unreadable copy 1758 4268
+67626393 lenient set 6193 C2
+unreadable set 507 1
+unreadable cut 3BA3
+unreadable set 55C7 1
+unreadable set 59B7 2D
+unreadable lenient copy 170 EE0
+6FDBB47F set 7EC C6
+67626393 set 65C0 7
+5AAA0646 copy 3FB0 18A8
+67626393 set 1BD6 0
+unreadable lenient set 1F01 9B
+unreadable cut 5B3A
+8BE59AAC set 42D0 FF
+67626393 set 5E0C 1
+FBB503AA copy 25B0 19D0
+61FB91B4 lenient set 55AC FF
+67626393 set 658B BC
+unreadable copy 2E8 290
+19555D5A set 333E 1
+unreadable set 1845 1
+unreadable lenient cut 558C
+ADD8B123 set 39C7 0
+unreadable set 2BFD 1
+00D90AC3 copy 2F70 3FA0
+67626393 set 59B8 0
+8735A3E8 lenient set 1A45 5
+40188334 copy 2718 3C0
+3B01E8DD set 291A 1
+unreadable set 2CFD FF
+67626393 cut 5EA3
+5E2B37C6 lenient set 25CC 1
+unreadable set 3CE0 FF
+90471CD7 copy 1850 1828
+F7DA9436 set 3711 0
+unreadable set 5AA7 D1
+unreadable lenient copy 608 1AD8
+unreadable set 485D 51
+67626393 set 4B09 2C
+unreadable cut 3BAE
+unreadable set 4835 4
+9579FC53 lenient set 453 0
+F584DDD0 copy 2E48 690
+67626393 set 539A FF
+unreadable set 1430 1
+CB2A67F4 copy 1D00 2510
+12186788 lenient set A35 1
+67626393 set 5849 3E
+unreadable cut 10A1
+67626393 set 3CD1 0
+67626393 set 4E49 FD
+unreadable lenient copy 13A0 3CF8
+unreadable set 4A7F 4
+17A6DC4E set B0B FF
+4D27CCC1 copy 1748 1E10
+8268AC8B set 1B22 2E
+67626393 lenient set 4F73 1
+>ds1r_be_small
+unreadable cut 134
+unreadable set 7F 4
+FE4628E5 set 1A2 0
+A0CDD6A1 copy 160 198
+unreadable lenient set 8A 1
+unreadable set 12B D7
+unreadable copy 80 8
+F8F12E34 set 193 1
+unreadable set 70 40
+unreadable lenient cut 1A7
+unreadable set 4F 7D
+unreadable set 6D 4
+91F1C384 copy 168 D0
+unreadable set 18C FF
+876A27AA lenient set F9 1
+FE4628E5 copy 80 80
+45C5B965 set 1FD FF
+2293E080 set 23 FF
+unreadable cut 1A8
+FE4628E5 lenient set 2B5 1
+FE4628E5 set 204 0
+15B8D3A3 copy 190 128
+FE4628E5 set 147 0
+D4F08107 set 11B 0
+unreadable lenient copy 80 8
+FE4628E5 set 2BF FF
+FE4628E5 set 7E 0
+unreadable cut 19B
+unreadable set 1E5 FF
+E4A8C2D4 lenient set 3A 29
+DDB7436F copy 190 80
+FE4628E5 set 251 0
+FE4628E5 set 240 4
+unreadable copy 150 D0
+unreadable lenient set C1 2
+unreadable set 25C 1
+unreadable cut 10A
+unreadable set 20E 1
+FE4628E5 set F5 0
+unreadable lenient copy 128 A0
+unreadable set 14A FF
+unreadable set AE 1
+unreadable copy 1D8 160
+unreadable set 197 1
+235D6011 lenient set CE 4
+unreadable cut ED
+062B2E33 set 1F0 40
+unreadable set 287 1
+unreadable copy 1E8 A0
+229EB1F3 lenient set 1F3 EE
+unreadable set 161 4
+unreadable copy 140 190
+unreadable set 27E 40
+FE4628E5 set 162 0
+unreadable lenient cut 1A
+FE4628E5 set 201 A0
+unreadable set 14E 4
+unreadable copy 80 198
+unreadable set 256 1
+unreadable lenient set D2 4
+FEE49EA7 copy 140 130
+FE4628E5 set 1A 0
+unreadable set 143 FF
+unreadable cut F
+7BE53270 lenient set FD FF
+E97687B0 set FA 1
+48A896D3 copy 148 1E8
+FE4628E5 set 26A FF
+unreadable set 81 CF
+7222F5A8 lenient copy 190 130
+unreadable set 1B2 1
+FE4628E5 set 2AE 9A
+unreadable cut 138
+unreadable set 1D6 1
+4685DE7F lenient set 266 1A
+C6B1DFE6 copy A8 80
+unreadable set 6C 47
+unreadable set 153 4E
+EB079DC7 copy 140 128
+unreadable lenient set 1E0 4
+unreadable set 1D3 4
+unreadable cut 27E
+343EDF78 set 1F8 FF
+FE4628E5 set 28F E5
+unreadable lenient copy 140 160
+FE4628E5 set 2BF 0
+FE4628E5 set 176 0
+A6A0EBB2 copy 8 138
+unreadable set 23E 8
+unreadable lenient set 150 1
+>ds1r_empty
+unreadable cut 5
+DAE97287 set 24 FF
+DAE97287 set 2B 1
+D66A6358 set 21 0
+DAE97287 lenient set 18 0
+unreadable set E 99
+D4A3A128 set 1C 1
+DAE97287 set 2D 4
+DAE97287 set 2D F0
+unreadable lenient cut 0
+unreadable set A FF
+D66A6358 set 21 0
+DAE97287 set 29 8
+unreadable set 14 1
+DAE97287 lenient set 19 2
+DAE97287 set A 0
+DAE97287 set 1A 7E
+DAE97287 set 26 0
+unreadable cut B
+C4202ED2 lenient set 22 FF
+8E59C674 set 1E 1
+unreadable set 3 4
+DAE97287 set 2C 8
+unreadable set 16 C6
+DAE97287 lenient set 1A FF
+unreadable set 1 59
+DAE97287 set C 0
+unreadable cut 16
+unreadable set D 2
+unreadable lenient set 17 4
+D681D637 set 23 FF
+unreadable set 16 1
+unreadable set 2 0
+DAE97287 set 26 4
+DAE97287 lenient set 27 8
+unreadable set 4 FF
+DAE97287 cut 27
+2055150C set 1F D0
+EA17C86D set 20 A6
+DAE97287 lenient set 24 0
+DAE97287 set 28 2
+DAE97287 set 24 4
+DAE97287 set 2D 0
+DAE97287 set 8 0
+244C071B lenient set 1F 1
+unreadable cut 6
+DAE97287 set 15 0
+unreadable set 15 FF
+933C437C set 22 D5
+unreadable lenient set 8 1
+DAE97287 set 2D 4
+unreadable set 8 20
+7908AABF set 1E BE
+DAE97287 set 27 4
+unreadable lenient cut 4
+764C1746 set 1D FF
+DAE97287 set 2B 1
+DAE97287 set 26 FF
+unreadable set 6 5
+3B651B53 lenient set 1E BA
+DAE97287 set 28 2
+DAE97287 set 11 4
+unreadable set 17 FF
+DAE97287 cut 2D
+unreadable lenient set 0 56
+DAE97287 set 29 3F
+DAE97287 set 3 0
+unreadable set 0 1
+unreadable set B 4
+DAE97287 lenient set 4 1
+DAE97287 set 18 0
+unreadable set 4 1
+unreadable cut 1E
+DAE97287 set 10 11
+DAE97287 lenient set 2A 4
+unreadable set F 8
+unreadable set 15 1
+DAE97287 set 2E 1
+unreadable set 0 8A
+DAE97287 lenient set D 0
+DAE97287 set 19 F8
+unreadable cut 23
+DAE97287 set E 0
+DAE97287 set 15 0
+DAE97287 lenient set 29 1
+B73BE713 set 23 73
+D187AAC9 set 23 1
+DAE97287 set 1A 1
+DAE97287 set 24 4
+unreadable lenient set 8 20
+>ds1r_garbage
+unreadable cut 154
+unreadable set 2CD 4
+A45C3966 set 328 7
+unreadable copy 160 270
+5E03D593 lenient set 481 A
+unreadable set 2A6 77
+unreadable copy D0 1F8
+unreadable set 140 7
+AAAF455F set 361 B5
+unreadable lenient cut 412
+B5F6C638 set 376 0
+5E03D593 set 4C2 B5
+9290847D copy 1D0 2F4
+DAEE46BA set 3A 1
+unreadable lenient set 138 FF
+unreadable copy 160 1F8
+unreadable set 13C FF
+5E03D593 set 230 0
+unreadable cut 331
+5E03D593 lenient set 200 0
+5E03D593 set 7B 0
+unreadable copy 110 2A0
+0D3E4C44 set 2B1 1
+unreadable set 3C5 FF
+25636828 lenient copy 2B0 2F4
+unreadable set 2D1 FF
+unreadable set 9E 8D
+unreadable cut 2A5
+unreadable set 277 4D
+A56E5EF9 lenient set 374 E5
+unreadable copy 110 1F0
+unreadable set E8 FF
+unreadable set 89 1
+06F8BC17 copy 290 268
+5E03D593 lenient set 3DA FF
+unreadable set 161 6
+unreadable cut 396
+EB119CA5 set 303 1
+unreadable set 3DD 1
+unreadable lenient copy 110 1D0
+5E03D593 set 4A0 0
+unreadable set 1EA 4
+866B4F0F copy 1B0 2D4
+unreadable set 27C 40
+5E03D593 lenient set 481 1
+unreadable cut 388
+BD068CF0 set 354 1
+unreadable set FC D1
+3A874110 copy 2F4 260
+726A4692 lenient set 9C 0
+unreadable set 286 CF
+unreadable copy 120 48
+unreadable set DF 4
+unreadable set 66 5C
+unreadable lenient cut 362
+unreadable set 237 FF
+53EF91AA set 280 D5
+unreadable copy 1F8 D0
+unreadable set 16C 0
+unreadable lenient set 2D4 88
+CF65572A copy 2B0 2A0
+unreadable set 26B 4
+unreadable set 2D5 FF
+unreadable cut 29A
+5E03D593 lenient set 2C 4
+5E03D593 set 3E0 1
+unreadable copy 268 138
+unreadable set 10D 57
+unreadable set 215 40
+505AB896 lenient copy 290 1D0
+unreadable set 25C 1
+5E03D593 set 400 1
+unreadable cut D3
+unreadable set 100 FF
+F5AF292E lenient set 25E 0
+unreadable copy D0 268
+unreadable set 2B0 E6
+FFC026C7 set 188 A6
+D10F87D7 copy 208 210
+C4BD972F lenient set 14E D1
+unreadable set 43D 80
+unreadable cut 150
+unreadable set F1 BE
+unreadable set 48E 1
+unreadable lenient copy 120 208
+unreadable set BD C9
+unreadable set 2FF 4
+unreadable copy E8 1D0
+unreadable set D1 6
+5E03D593 lenient set 219 0
+>ds1r_graph0
+unreadable cut C5
+6EECF2A8 set 5AC FB
+F3DFE284 set 45D FE
+unreadable copy 288 F8
+D2E155C4 lenient set 703 AF
+unreadable set 2A2 4
+unreadable copy 190 C0
+unreadable set 3A4 FF
+68DD2844 set 5C7 0
+unreadable lenient cut DD
+D2E155C4 set 683 FF
+unreadable set 189 4
+unreadable copy 520 3B0
+unreadable set 1E3 1
+unreadable lenient set 119 FF
+unreadable copy 1C0 1A0
+D2E155C4 set 622 1
+D2E155C4 set 3AE 0
+unreadable cut 350
+50C87F59 lenient set 314 44
+unreadable set 3AA 4
+D2E155C4 copy 380 520
+D2E155C4 set 243 0
+D2E155C4 set 26E 0
+3EA9A6A8 lenient copy 3F0 380
+D2E155C4 set 642 FF
+unreadable set 1 1
+unreadable cut 27B
+unreadable set 3EB 40
+D2E155C4 lenient set 712 4
+unreadable copy 1C0 550
+7316635D set 424 14
+unreadable set 271 6
+B03ADC83 copy 2C8 218
+D2E155C4 lenient set 14B 0
+unreadable set 32 20
+unreadable cut 503
+D2E155C4 set AC 0
+unreadable set 276 67
+7E4F6975 lenient copy 540 400
+unreadable set 8D FF
+B23A0F80 set 4D0 86
+unreadable copy 41C 550
+D2E155C4 set 71D 0
+unreadable lenient set 519 9
+unreadable cut 421
+73669274 set 7B 10
+CAEB9190 set 2F8 4
+unreadable copy 3D0 1A0
+8B410244 lenient set 59E 4F
+853C9BE9 set 4E0 3
+unreadable copy 1A0 380
+D2E155C4 set 165 0
+unreadable set 174 76
+unreadable lenient cut FD
+unreadable set 51E E4
+D2E155C4 set 723 0
+3637F723 copy 400 1C0
+unreadable set 3B7 FF
+unreadable lenient set 401 FF
+1E163474 copy 3C0 280
+D2E155C4 set 7E 0
+unreadable set 583 FF
+D2E155C4 cut 7AB
+unreadable lenient set 417 4
+unreadable set 76 1
+22948B83 copy 510 100
+unreadable set 6F5 4
+unreadable set 21C FF
+B66AC8FE lenient copy 57C 3D0
+unreadable set 3A5 1
+D2E155C4 set 74D 0
+unreadable cut 505
+unreadable set 3CF 4
+D2E155C4 lenient set 7BD 3E
+46DC60F4 copy 268 160
+unreadable set 1D8 1
+unreadable set 27A 4
+unreadable copy 278 148
+C0DE53C1 lenient set 5CB 1
+unreadable set 2DD 1
+unreadable cut 386
+97411EB1 set 5C9 0
+D2E155C4 set 2E FF
+unreadable lenient copy 1A0 E8
+2E30EA6D set 5CF FF
+unreadable set 5C 4
+90540C6D copy 400 268
+unreadable set 46 FF
+D2E155C4 lenient set 1B3 4
+>ds1r_graph1
+unreadable cut 290
+unreadable set 219 42
+unreadable set 394 10
+unreadable copy F0 1E8
+3696668E lenient set 296 1
+unreadable set 104 1
+unreadable copy 128 108
+unreadable set 110 93
+unreadable set 38D FF
+unreadable lenient cut 31B
+C0B943FF set 352 A0
+unreadable set 1F7 5F
+B246289F copy 208 1E0
+unreadable set 221 4
+3DBC6514 lenient set 2FD 1
+unreadable copy 1D0 C8
+C0B943FF set 348 0
+unreadable set FE 4
+unreadable cut 18
+C0B943FF lenient set 1AF FF
+unreadable set 121 FF
+unreadable copy 1C8 D0
+unreadable set CA 2
+A1697598 set A0 75
+93BAEC0F lenient copy 200 1D8
+unreadable set 33D 20
+unreadable set 46 1
+unreadable cut 3C
+DD74F080 set 158 0
+5AA91C03 lenient set 365 4
+CBD9BE9F copy 138 A8
+C0B943FF set 3 0
+D8E1E97B set 2C9 3
+unreadable copy 1E0 D0
+3C3E1A73 lenient set 23 4
+C0B943FF set 1AF 4
+unreadable cut 1CC
+C0B943FF set 1DA 0
+unreadable set 28D 4
+355F0C51 lenient copy 1E8 128
+C0B943FF set 27B 0
+unreadable set B7 FF
+unreadable copy 200 110
+C0B943FF set C5 0
+C0B943FF lenient set 3AF FF
+unreadable cut 2AF
+C0B943FF set 1AD FF
+C0B943FF set 27A FF
+9CB156AD copy 1C8 1F8
+C0B943FF lenient set 55 0
+unreadable set 29C 4B
+unreadable copy 1F0 138
+C0B943FF set 2F9 FF
+unreadable set FC 1
+unreadable lenient cut 25B
+30898338 set 130 FF
+unreadable set 2F6 4
+unreadable copy 8 F0
+C0B943FF set 3C5 1
+B5CF5E7F lenient set 20C 80
+unreadable copy C8 120
+75ADC78B set 2AC C1
+unreadable set C4 4
+unreadable cut 3A7
+C0B943FF lenient set 3A6 0
+unreadable set 2ED 4
+6214A739 copy 1C8 1D8
+C0B943FF set 2D8 4C
+unreadable set 152 8
+1AE3C8E6 lenient copy 230 1F8
+C0B943FF set 1F4 0
+unreadable set 1B1 4
+unreadable cut 46
+C0B943FF set 3A9 4
+4BB4EA18 lenient set 25E FF
+0EAE40A6 copy 248 1C8
+C0B943FF set 116 0
+unreadable set 128 9D
+unreadable copy 1C8 228
+0220C9F2 lenient set A5 FF
+C0B943FF set 145 0
+unreadable cut 35E
+unreadable set 307 3D
+unreadable set 384 4
+unreadable lenient copy 108 1F0
+C0B943FF set 300 78
+unreadable set 1D3 FF
+unreadable copy 48 1F8
+unreadable set 1E7 1
+8167DE8B lenient set 314 4
+>ds1r_graph2
+unreadable cut BFB
+unreadable set 198C 1
+unreadable set 1503 1
+E272D6EE copy 748 710
+D7D0BC64 lenient set 1DAF 40
+F8EC4CA4 set 23FF 4
+unreadable copy 310 770
+F8EC4CA4 set 2230 94
+F8EC4CA4 set 1FD0 1
+unreadable lenient cut 1970
+F8EC4CA4 set 21B2 80
+2381DD8A set 528 2
+9873ED40 copy DA0 6E8
+F8EC4CA4 set 2298 0
+unreadable lenient set 150B FF
+unreadable copy 6F0 3C8
+unreadable set 1DFF 63
+109820C3 set 15DD 1
+unreadable cut 149C
+F8EC4CA4 lenient set 1EF2 FF
+448E6D4F set 1C06 6F
+unreadable copy 378 1418
+unreadable set 109C 1
+F8EC4CA4 set F9B 0
+unreadable lenient copy 540 318
+unreadable set 1512 F1
+2596EB10 set F4A 84
+unreadable cut 13F4
+B3125BD1 set ECF BE
+EF7E43E6 lenient set 11F1 2
+40851F06 copy 1198 768
+DDA439CC set 6B1 B
+unreadable set 686 4
+23FAD43B copy DFC 1940
+1FE53D73 lenient set 184E 73
+F8EC4CA4 set 22D3 B4
+unreadable cut 2261
+F8EC4CA4 set 2291 5C
+61328FF7 set 12FC 64
+9FEA4FD5 lenient copy DFC 2A8
+CD0FEF58 set 12FD 94
+F8EC4CA4 set 1EBC 0
+79022DAD copy DA0 1450
+unreadable set 385 16
+F8EC4CA4 lenient set 1E61 B
+unreadable cut 1B9
+F8EC4CA4 set 1E38 0
+F8EC4CA4 set 208B 0
+B20A1DF0 copy CC8 950
+F8EC4CA4 lenient set 1A94 FF
+F8EC4CA4 set 249A FF
+9B2CA500 copy CE8 1710
+unreadable set 1106 62
+F8EC4CA4 set 23BC 40
+unreadable lenient cut BB5
+unreadable set 2A9 7
+434FEBA0 set 1BD2 4
+F145CBD9 copy 1878 1118
+F8EC4CA4 set 2011 0
+52A22F33 lenient set 1BC0 FF
+unreadable copy 290 1720
+87B13128 set 1A31 E4
+unreadable set 3DF 1
+unreadable cut 1739
+F8EC4CA4 lenient set 1EDB 85
+F8EC4CA4 set 22B9 0
+unreadable copy 278 17A0
+F8EC4CA4 set 244C FF
+unreadable set C38 3C
+unreadable lenient copy 728 48
+unreadable set 2A3 80
+F8EC4CA4 set E05 0
+unreadable cut 12FA
+unreadable set 6A8 1
+unreadable lenient set 1790 28
+00772A17 copy 18A8 1920
+2394D664 set 50B FF
+F729A874 set 507 52
+unreadable copy 2C8 17A0
+unreadable lenient set C83 DF
+F8EC4CA4 set 1D56 0
+unreadable cut 14BF
+F8EC4CA4 set 204B FF
+E01714E7 set 1A5E FF
+7965EEA8 lenient copy 6A8 BE0
+unreadable set 18F FF
+F8EC4CA4 set 1068 0
+unreadable copy 1848 158
+9A6B2AE5 set 12D2 0
+0840F20B lenient set 1AFC FF
+>ds1r_loop
+unreadable cut 15A
+unreadable set 87 F9
+unreadable set 5B 20
+6B4207E0 copy 160 168
+unreadable lenient set 1B0 11
+30668194 set 179 4
+6B4207E0 copy 168 D0
+unreadable set 1DF 2
+unreadable set C FF
+unreadable lenient cut 1A7
+9748751B set 39 1
+unreadable set 20D FF
+unreadable copy 110 158
+61CE5755 set 38 1
+6B4207E0 lenient set 1DB FF
+unreadable copy E0 168
+6B4207E0 set 168 26
+6B4207E0 set E4 0
+unreadable cut 1AE
+D0EA3BA0 lenient set 1EC 40
+unreadable set 137 FF
+6B4207E0 copy 168 168
+6B4207E0 set 1DE 0
+6B4207E0 set 29 40
+unreadable lenient copy 180 160
+6B4207E0 set 1EA 0
+167DB4E4 set 180 0
+unreadable cut 187
+372C93EF set 1C FF
+6B4207E0 lenient set 1AA B4
+unreadable copy D0 180
+5150D05C set 1B8 FF
+6B4207E0 set 13F 0
+unreadable copy 128 158
+6A125E85 lenient set 1C 1
+unreadable set 153 52
+unreadable cut 18F
+unreadable set 106 40
+unreadable set 114 BA
+unreadable lenient copy 180 110
+unreadable set 187 5D
+unreadable set 11A 1
+6B4207E0 copy 160 D0
+unreadable set 31 FF
+6B4207E0 lenient set 42 1
+unreadable cut 151
+6B4207E0 set A2 0
+unreadable set 12A 1
+unreadable copy 110 D0
+CD1FA918 lenient set 9F 8
+unreadable set DC D0
+unreadable copy 150 180
+unreadable set A 1
+6B4207E0 set 20B 2
+unreadable lenient cut C1
+6B4207E0 set 227 FF
+unreadable set 1EF 10
+585313EE copy 150 168
+unreadable set 18D E9
+unreadable lenient set 111 0
+unreadable copy D0 E0
+unreadable set 63 4
+unreadable set A6 1
+unreadable cut 1C0
+6B4207E0 lenient set C5 0
+unreadable set 67 1
+unreadable copy 128 150
+unreadable set 183 1
+6B01E020 set 123 40
+unreadable lenient copy 110 128
+6B4207E0 set 168 B0
+6B4207E0 set 1C4 0
+unreadable cut 135
+A182CC09 set 79 FF
+6B4207E0 lenient set 1C1 4
+585313EE copy 150 168
+6B4207E0 set 203 10
+6B4207E0 set 1EB FF
+unreadable copy 180 110
+6B4207E0 lenient set 196 0
+6B4207E0 set 1E3 1
+unreadable cut 1C0
+unreadable set 8D FF
+unreadable set 117 FF
+576FF278 lenient copy 8 150
+unreadable set 2 0
+unreadable set 112 1
+6B4207E0 copy 150 150
+unreadable set 113 FF
+030FA360 lenient set 114 80
+>ds1r_nodes
+unreadable cut 2E41
+60A30059 set 38A0 4
+unreadable set 22F5 10
+unreadable copy 428 25A8
+5DC3130D lenient set 23D3 0
+unreadable set 2072 B6
+unreadable copy 2678 1148
+unreadable set 307D 8C
+5DC3130D set 5156 0
+unreadable lenient cut 549E
+5DC3130D set 4B08 88
+5DC3130D set 4A4F 0
+unreadable copy 610 22F8
+unreadable set 4C8 FF
+7D786818 lenient set 394 31
+unreadable copy 1BC0 2240
+unreadable set 1DF5 8
+4A904C6D set 3748 21
+unreadable cut 1AF0
+unreadable lenient set 1910 AF
+unreadable set 138F 80
+unreadable copy 260 23B0
+unreadable set 4230 E4
+5DC3130D set 46A0 0
+903D4629 lenient copy 2BB0 2200
+5DC3130D set 5E20 7C
+unreadable set 427C 91
+unreadable cut 745
+5DC3130D set 62D0 0
+5DC3130D lenient set 2B92 80
+unreadable copy 1A08 2218
+5DC3130D set 4971 FF
+5DC3130D set 86 0
+E04340F1 copy 1BC0 1500
+AC8F248D lenient set 31F7 80
+1CCFB0EC set 36C0 1
+unreadable cut 5605
+D882B9E2 set 2F78 0
+5DC3130D set 4A71 1
+unreadable lenient copy 1A30 618
+9B5EF289 set 3930 73
+5DC3130D set 548B 80
+EF617867 copy 510 2F30
+unreadable set 13AA 1
+5DC3130D lenient set 5D16 1
+unreadable cut 2F93
+unreadable set 4F04 1
+unreadable set 18E1 1
+BA69C132 copy 2998 F00
+9270832A lenient set 40FC FF
+unreadable set 3C89 1
+unreadable copy 230 3E8
+61F52744 set 7B5 FF
+5DC3130D set 2EA 0
+unreadable lenient cut 6A6
+unreadable set 185F 39
+unreadable set 1718 FF
+unreadable copy 258 2ED0
+unreadable set 5AB6 4
+CD8B8E18 lenient set BBB 1
+3250D24C copy 1758 560
+6F61FDAD set 15E7 E0
+A22CBF69 set 72C 4
+unreadable cut 44D4
+AB146A45 lenient set 1697 8
+unreadable set 26A3 4
+81D589A8 copy 4230 480
+unreadable set 3F5B FF
+5DC3130D set 514B 10
+unreadable lenient copy 2C8 2C20
+FB8914CE set D04 0
+5DC3130D set 59D 0
+unreadable cut 187A
+CEEF98F9 set 2338 1
+7E6BA47A lenient set 14E4 FF
+unreadable copy 20D8 2050
+unreadable set 2F63 1
+5DC3130D set 1686 0
+unreadable copy 17E0 1148
+75C33849 lenient set 88 5A
+unreadable set 596D FF
+unreadable cut 4E4E
+unreadable set 30D5 4
+unreadable set 989 FF
+F03E7605 lenient copy 1F90 E48
+3A247F1D set 96A 10
+5DC3130D set 211D 0
+unreadable copy 588 E28
+unreadable set 4DF4 4
+5DC3130D lenient set 5482 0
+>ds1r_small
+unreadable cut 10A
+unreadable set B 1
+43EE6CDB set 21B 1
+5F6DCCFB copy 168 1D8
+43EE6CDB lenient set 1AE 0
+unreadable set 11B 20
+unreadable copy A8 140
+unreadable set 20F 1
+unreadable set 195 FF
+unreadable lenient cut 67
+43EE6CDB set 26D 0
+unreadable set 166 FF
+unreadable copy 80 1D8
+43EE6CDB set 62 0
+43EE6CDB lenient set 2AE 10
+unreadable copy A0 190
+unreadable set 1EB DC
+43EE6CDB set 54 0
+unreadable cut 23A
+43EE6CDB lenient set 18A 0
+325A27CF set 1F8 6B
+613A1CA5 copy 160 150
+DCA108B5 set 23 D4
+43EE6CDB set 291 FF
+unreadable lenient copy A8 1D8
+unreadable set A2 4
+unreadable set E7 4
+43EE6CDB cut 289
+43EE6CDB set 260 6C
+43EE6CDB lenient set 2A3 C5
+unreadable copy 148 190
+unreadable set 1AC 4
+43EE6CDB set 2A6 4
+F6A7D9B2 copy 150 128
+18403C9B lenient set BA BB
+43EE6CDB set 2BA 0
+unreadable cut 122
+unreadable set 265 4
+43EE6CDB set 258 1
+unreadable lenient copy A0 128
+unreadable set 151 54
+unreadable set 18C FF
+10CA03C2 copy 150 138
+D316A21C set F9 1
+43EE6CDB lenient set 61 1
+unreadable cut 1A6
+43EE6CDB set D0 DB
+43EE6CDB set 48 0
+2466E9BB copy 1E8 140
+unreadable lenient set DA 4
+43EE6CDB set 262 4
+43EE6CDB copy 138 138
+43EE6CDB set 1E6 0
+unreadable set 285 4
+unreadable lenient cut C2
+unreadable set 7 FF
+unreadable set 1C9 4
+unreadable copy A8 198
+B7C54BAB set 20 0
+1FE9B399 lenient set 17F F6
+unreadable copy A0 138
+unreadable set 165 1
+unreadable set 1EA 1
+unreadable cut 185
+DD20311F lenient set 21C 4
+FD1885D6 set 10A 1
+ED2059A1 copy 148 1E8
+unreadable set 1AE 1
+43EE6CDB set 27D 0
+unreadable lenient copy 128 190
+43EE6CDB set 201 80
+unreadable set 5A F3
+unreadable cut 19A
+43EE6CDB set 1CD 0
+43EE6CDB lenient set 278 0
+1BBF41A8 copy 138 130
+unreadable set 133 4
+unreadable set 134 4
+unreadable copy A8 1D8
+43EE6CDB lenient set 2BB 5D
+43EE6CDB set 262 20
+unreadable cut 6D
+unreadable set 1C9 1
+unreadable set 1DE 4
+43EE6CDB lenient copy 1D8 128
+unreadable set C7 1
+unreadable set 65 1
+2466E9BB copy 1E8 140
+unreadable set 1B5 1
+43EE6CDB lenient set 50 4
+>ds1r_twice
+unreadable cut 4DE
+038AAF73 set 7B1 5
+unreadable set 8BE 10
+663D68BF copy 180 3F0
+7F1AEB97 lenient set 6A6 F0
+009D8833 set 723 FF
+37B7198B copy 3A0 240
+unreadable set 1DB FF
+F367B013 set 679 1
+unreadable lenient cut 38C
+038AAF73 set 8A3 FF
+038AAF73 set 54E 0
+6CBAC143 copy 180 130
+unreadable set 295 FF
+038AAF73 lenient set 839 6
+79B04D9F copy 430 200
+038AAF73 set 7C9 1
+49B8E1A3 set 730 2F
+unreadable cut 5B0
+038AAF73 lenient set 337 0
+unreadable set 2B2 4
+3D404F22 copy 220 390
+unreadable set 87C FF
+C980DE43 set 75A 77
+5E25046C lenient copy 2A0 200
+unreadable set 7DC B6
+99B34373 set 52E 0
+unreadable cut 263
+unreadable set 37A 9B
+E63A47A4 lenient set 266 FF
+unreadable copy 190 1D0
+1AFA8403 set 625 ED
+unreadable set AF 4
+unreadable copy D0 3A0
+038AAF73 lenient set 789 FF
+038AAF73 set 1E6 0
+unreadable cut 42A
+223F332F set 52E 1
+unreadable set 18D 4
+0F085A23 lenient copy 2B0 240
+038AAF73 set 27 4
+unreadable set 30 FF
+0C5563F3 copy 180 470
+4C386BB3 set 699 C8
+6DBB3C73 lenient set 6FD 40
+unreadable cut 734
+68A4EA53 set 768 1
+A832474B set 556 83
+BD6BB1DF copy 2D0 460
+C164F403 lenient set 6AB 1
+760B7957 set 4C2 1
+28C8F1E7 copy 2B0 310
+AB19BDCB set 697 4
+038AAF73 set 103 4
+unreadable lenient cut 8A7
+unreadable set 1EC 1
+unreadable set 247 8
+unreadable copy 188 300
+038AAF73 set 28E 0
+unreadable lenient set 6B5 1
+unreadable copy 148 3F0
+038AAF73 set 215 0
+3A41CF37 set 56C FF
+unreadable cut 248
+unreadable lenient set 1D9 AD
+038AAF73 set 1E3 0
+4C2293F3 copy 200 2F0
+C7D0AFAB set 43D FF
+unreadable set 349 3C
+79BE2AF4 lenient copy 310 2D0
+unreadable set 12C 10
+924F8133 set 486 FF
+unreadable cut 82
+unreadable set 36E 4
+unreadable lenient set 381 1
+987606CB copy 370 430
+unreadable set 3BD FF
+038AAF73 set 3A3 0
+0E45F94C copy 420 2E0
+CECBB3AC lenient set 30C FF
+038AAF73 set 801 6
+unreadable cut 2AA
+unreadable set 8 1
+04329EB3 set 5D7 FF
+A5345E70 lenient copy 1D0 460
+unreadable set 763 FF
+117E4E03 set 6DE 1
+897F51CB copy 350 340
+unreadable set 357 4
+038AAF73 lenient set 51E 0

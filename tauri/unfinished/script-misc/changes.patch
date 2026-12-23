@@ -1,0 +1,45 @@
+diff --git a/tauri/crates/sb-scripts/src/lib.rs b/tauri/crates/sb-scripts/src/lib.rs
+index 008e1418..683171b3 100644
+--- a/tauri/crates/sb-scripts/src/lib.rs
++++ b/tauri/crates/sb-scripts/src/lib.rs
+@@ -1,5 +1,8 @@
+-//! Event, state, animation event, text and graphics param files (EMEVD, ESD, TAE, FMG, GPARAM).
++//! Event, state, animation event, text and graphics param files (EMEVD, ESD, TAE, FMG, GPARAM), cutscenes (MQB) and
++//! behavior state machines (BHV).
+ 
++pub mod bhv;
++pub mod edd;
+ pub mod emeld;
+ pub mod emevd;
+ pub mod esd;
+@@ -7,9 +10,12 @@ pub mod fmg;
+ pub mod gparam;
+ pub mod luagnl;
+ pub mod luainfo;
++pub mod mqb;
+ pub mod tae;
+ mod util;
+ 
++pub use bhv::Bhv;
++pub use edd::Edd;
+ pub use emeld::Emeld;
+ pub use emevd::Emevd;
+ pub use esd::Esd;
+@@ -17,4 +23,5 @@ pub use fmg::Fmg;
+ pub use gparam::Gparam;
+ pub use luagnl::LuaGnl;
+ pub use luainfo::LuaInfo;
++pub use mqb::Mqb;
+ pub use tae::Tae;
+diff --git a/tauri/parity/Smithbox.Parity.csproj b/tauri/parity/Smithbox.Parity.csproj
+index 67f59c9a..84e7aabf 100644
+--- a/tauri/parity/Smithbox.Parity.csproj
++++ b/tauri/parity/Smithbox.Parity.csproj
+@@ -22,6 +22,7 @@
+   <ItemGroup>
+     <Compile Include="Program.cs" />
+     <Compile Include="Fixtures.cs" />
++    <Compile Include="FormatFixtures.cs" />
+     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
+     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
+   </ItemGroup>

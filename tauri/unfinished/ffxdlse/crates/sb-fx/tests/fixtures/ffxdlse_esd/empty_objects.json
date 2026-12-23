@@ -1,0 +1,1 @@
+{"header_a":0,"tail_value":[0,0,0,0,0,0,0,0],"maps":[{"id":-1,"initial":null,"states":[0],"transitions":[0]}],"states":[{"id":0,"transitions":[],"entry_events":[],"exit_events":[]}],"transitions":[{"evaluator":[],"pass_events":[],"target":null}],"events":[]}

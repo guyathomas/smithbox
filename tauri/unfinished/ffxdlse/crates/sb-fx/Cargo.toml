@@ -1,0 +1,13 @@
+[package]
+name = "sb-fx"
+description = "Effect files (FFX, FXR) and the serializer Demon's Souls shares between effects and state machines"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap = { version = "2", features = ["serde"] }

@@ -1,0 +1,12 @@
+diff --git a/tauri/Cargo.toml b/tauri/Cargo.toml
+index 241c2179..0e8da224 100644
+--- a/tauri/Cargo.toml
++++ b/tauri/Cargo.toml
+@@ -10,6 +10,7 @@ license = "GPL-3.0-or-later"
+ 
+ [workspace.dependencies]
+ sb-containers = { path = "crates/sb-containers" }
++sb-fields = { path = "crates/sb-fields" }
+ sb-io = { path = "crates/sb-io" }
+ thiserror = "2"
+ serde = { version = "1", features = ["derive"] }
