@@ -10,13 +10,22 @@ use sb_core::app_host::{log_warning, text};
 use sb_project::project_model::ProjectModel;
 use sb_settings::keybinds::key_from_code;
 use sb_settings::{
-    export_theme, json, select_language, select_theme, Action, Assets, Binding, Bindings, KeybindId, Keybinds,
-    Localization, MousebindId, Settings, Theme,
+    export_theme, json, save_changed, select_language, select_theme, Action, Assets, Binding, Bindings, KeybindId,
+    Keybinds, Localization, MousebindId, Settings, Theme,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 pub fn register(r: &mut Registry) {
+    r.app_task("settings/save", |cx, what: Saved| {
+        save_changed(cx.shared())?;
+        let key = match what {
+            Saved::Preferences => "PREF_Preferences_Saved",
+            Saved::Shortcuts => "INPUT_Saved_Keybinds",
+        };
+        tracing::info!("{}", cx.shared().get::<Localization>().get(key));
+        Ok(())
+    });
     r.app_task("settings/reset", |cx, (): ()| {
         cx.shared().update(|settings: &mut Settings| *settings = Settings::default());
         // A theme is one of the settings
@@ -74,6 +83,13 @@ pub fn register(r: &mut Registry) {
 
 fn all_changed() -> Event {
     Event::SettingsChanged(SettingsChanged { keys: Vec::new() })
+}
+
+/// What the message is about. Both are saved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+pub enum Saved {
+    Preferences,
+    Shortcuts,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]

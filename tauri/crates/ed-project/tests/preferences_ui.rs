@@ -273,3 +273,16 @@ fn what_a_project_can_choose_from() {
     assert!(program.root.join("mod/.smithbox/Assets/PARAM/ER").is_dir(), "the project got its own copies");
     assert_eq!(program.take_events(), ["settings", "settings"]);
 }
+
+#[test]
+fn saving_writes_the_files_at_once() {
+    let program = start();
+    let file = program.root.join("app/Configuration/Configuration.json");
+    program.call("settings/set", json!({ "values": { "System_Ignore_Read_Asserts": true } })).unwrap();
+    program.task("settings/save", json!("Preferences")).unwrap();
+    let saved: Value = serde_json::from_slice(&fs::read(file).unwrap()).unwrap();
+    assert_eq!(saved["System_Ignore_Read_Asserts"], true);
+    let lines = program.call("log/lines", json!({ "after": null })).unwrap();
+    let texts: Vec<_> = lines.as_array().unwrap().iter().map(|line| line["text"].as_str().unwrap()).collect();
+    assert!(texts.contains(&"Preferences saved."), "{texts:?}");
+}

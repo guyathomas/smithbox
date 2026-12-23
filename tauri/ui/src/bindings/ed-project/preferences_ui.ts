@@ -41,6 +41,11 @@ reloaderVersions: Array<string>, };
 export type Pressed = { "kind": "Key", code: string, } | { "kind": "Button", button: number, };
 
 /**
+ * What the message is about. Both are saved.
+ */
+export type Saved = "Preferences" | "Shortcuts";
+
+/**
  * Puts what the user pressed in the place of one binding.
  */
 export type SetBinding = { action: string, 
@@ -63,6 +68,7 @@ export type Themes = { folder: string, names: Array<string>, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
+  'settings/save': 'task',
   'settings/reset': 'task',
   'settings/set-binding': 'edit',
   'settings/clear-bindings': 'edit',
@@ -96,6 +102,7 @@ declare module '$lib/api' {
     'settings/cores': { args: null; result: number }
   }
   interface AppTasks {
+    'settings/save': { args: Saved; result: null }
     'settings/reset': { args: null; result: null }
     'settings/select-language': { args: string; result: null }
     'settings/themes': { args: null; result: Themes }

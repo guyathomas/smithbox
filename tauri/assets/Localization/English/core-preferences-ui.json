@@ -3,6 +3,22 @@
     {
       "Key": "INPUT_Unknown_Key",
       "Text": "The key {0} can't be used for a shortcut"
+    },
+    {
+      "Key": "PREF_Theme_Own_Colors",
+      "Text": "Your own colours"
+    },
+    {
+      "Key": "PREF_Theme_Reset_TT",
+      "Text": "Back to your own colours, as they were before a theme was chosen."
+    },
+    {
+      "Key": "PREF_Theme_Name",
+      "Text": "Name of the theme"
+    },
+    {
+      "Key": "PREF_Theme_Saved",
+      "Text": "The theme {0} was saved."
     }
   ]
 }
