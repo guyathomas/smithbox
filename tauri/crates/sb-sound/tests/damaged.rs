@@ -92,6 +92,15 @@ fn chunk(id: &[u8; 4], body: &[u8]) -> Vec<u8> {
     [id, &(body.len() as i32).to_le_bytes(), body].concat()
 }
 
+/// A size that can't be right only ends its chunk.
+#[test]
+fn chunks_after_a_wrong_size_are_read() {
+    let objects = [ints([1]), vec![0x99], ints([i32::MAX])].concat();
+    let names = [ints([1, 1, 7]), b"\x04Init".to_vec()].concat();
+    let data = [chunk(b"HIRC", &objects).repeat(3), chunk(b"STID", &names)].concat();
+    assert_eq!(WwiseBank::read(&data).unwrap().bank_names[&7], "Init");
+}
+
 fn replace(id: u32, wem: &[u8]) -> HashMap<u32, WwiseMediaReplacement<'_>> {
     HashMap::from([(id, WwiseMediaReplacement { wem, plugin_id: 0x00040001, old_streamed_size: 0 })])
 }
@@ -130,6 +139,52 @@ fn definitions_share_their_name() {
     let body = [b"FEV ".to_vec(), chunk(b"STRR", &strr), chunk(b"LGCY", &lgcy)].concat();
     let fev = limited(&chunk(b"RIFF", &body), "definitions", FevFile::read).unwrap();
     assert_eq!((fev.sound_defs.len(), fev.sound_defs[9].name.len()), (COUNT as usize, 60_001));
+}
+
+/// Every definition looks like the start of a table with as many definitions as the sound before it is long, and all these
+/// tables break off at the same place.
+#[test]
+fn tables_that_break_off_are_read_once() {
+    const COUNT: usize = 20_000;
+    let strr = [ints([1, 0]), b"a\0".to_vec()].concat();
+    let def = [ints([0, 0, 1, 0, 100, 2]), b"a\0".to_vec(), ints([0, 0, 200_000])].concat();
+    let table = [ints([200_000]), def.repeat(COUNT), ints([-1, 0, 0, 0, 0, 0, 0, 0])].concat();
+    let riff = chunk(b"RIFF", &[b"FEV ".to_vec(), chunk(b"STRR", &strr), chunk(b"LGCY", &table)].concat());
+
+    let name = |text: &str| [ints([text.len() as i32 + 1]), text.as_bytes().to_vec(), vec![0]].concat();
+    let def = [name("/a"), ints([0, 1, 0, 100]), name("a"), name("b"), ints([0, 200_000])].concat();
+    let legacy = [b"FEV1".to_vec(), ints([0, 200_000]), def.repeat(COUNT), vec![0; 40]].concat();
+    for data in [riff, legacy] {
+        let fev = limited(&data, "a project", FevFile::read).unwrap();
+        assert_eq!(fev.error.as_deref(), Some("Sound definitions: table not found"));
+    }
+}
+
+/// The limits of C#, in files that are too large for the fixtures.
+#[test]
+fn tables_have_limits() {
+    let strr = chunk(b"STRR", &[ints([1, 0]), b"a\0".to_vec()].concat());
+    let riff = |first: i32, defs: i32| {
+        let def = [ints([0, 0, first, 0, 100, 2]), b"a\0".to_vec(), ints([0, 0, 0])].concat();
+        let waveforms = [ints([0, 100, 1]), vec![0], ints([0, 0, 0])].concat().repeat(first as usize - 1);
+        let table = [ints([defs]), def, waveforms, ints([0, 0, 0].repeat(defs as usize - 1))].concat();
+        chunk(b"RIFF", &[b"FEV ".to_vec(), strr.clone(), chunk(b"LGCY", &table)].concat())
+    };
+    let name = |text: &str| [ints([text.len() as i32 + 1]), text.as_bytes().to_vec(), vec![0]].concat();
+    let legacy = |first: i32, defs: i32| {
+        let waveforms = [ints([0, 100]), name("a"), name("b"), ints([0, 0])].concat().repeat(first as usize);
+        let others = [name("a"), ints([0, 0])].concat().repeat(defs as usize - 1);
+        [b"FEV1".to_vec(), ints([0, defs]), name("/a"), ints([0, first]), waveforms, others].concat()
+    };
+    let count = |data: Vec<u8>| {
+        let fev = FevFile::read(&data).unwrap();
+        fev.sound_defs.first().map(|def| (def.waveforms.len(), fev.sound_defs.len()))
+    };
+    for (first, defs) in [(4096, 1), (4097, 1), (1, 200_000), (1, 200_001)] {
+        let expected = (first <= 4096 && defs <= 200_000).then_some((first as usize, defs as usize));
+        assert_eq!(count(riff(first, defs)), expected, "{first} waveforms, {defs} definitions");
+        assert_eq!(count(legacy(first, defs)), expected, "{first} waveforms, {defs} definitions in FEV1");
+    }
 }
 
 /// C# runs out of stack.
@@ -246,6 +301,24 @@ fn overlapping_bank_lists_fail() {
     };
     assert!(message(limited(&info(1, COUNT), "events", SoundBanksInfo::read)).contains("overlap"));
     assert!(message(limited(&info(100, 0), "banks", SoundBanksInfo::read)).contains("don't fit"));
+    // Lists that start a little later than the one before
+    let mut random = 1u32;
+    for (step, banks) in [(1, 15), (8, 15), (8, 100)] {
+        const SIZE: i32 = 922_000;
+        let start = 0x18 + 0x20 + banks * 16;
+        let bank = |i| ints([i, (SIZE - start - banks * step) / 8, start + i * step, 0]);
+        let data: Vec<u8> = [b"SBI\0".to_vec(), ints([1, 0x18, 0, 1, 0]), vec![0; 16], ints([banks, 0, 0x38, 0])]
+            .into_iter()
+            .chain((0..banks).map(bank))
+            .flatten()
+            .chain((start..SIZE).map(|_| {
+                random = random.wrapping_mul(1664525).wrapping_add(1013904223);
+                (random >> 24) as u8
+            }))
+            .collect();
+        let message = message(limited(&data, "shifted lists", SoundBanksInfo::read));
+        assert!(message.contains("overlap"), "{step} {banks}: {message}");
+    }
     // Languages may have the same banks
     assert_eq!(limited(&info(10, 1), "banks", SoundBanksInfo::read).unwrap().bank_count, 10 * COUNT as usize);
 }

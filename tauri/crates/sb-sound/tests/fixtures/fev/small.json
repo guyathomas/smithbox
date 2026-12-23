@@ -1,0 +1,98 @@
+{
+  "file": {
+    "strings": [
+      "c107000000",
+      "a",
+      "/c1070/c107000000"
+    ],
+    "sound_defs": [
+      {
+        "name": "c107000000",
+        "property_index": 0,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "a",
+            "bank": 0,
+            "bank_name": "ab",
+            "index": 0,
+            "length_ms": 4963,
+            "file_stem": "a"
+          },
+          {
+            "weight": 100,
+            "path": "",
+            "bank": 0,
+            "bank_name": "ab",
+            "index": 1,
+            "length_ms": 9102,
+            "file_stem": ""
+          }
+        ]
+      },
+      {
+        "name": "a",
+        "property_index": 1,
+        "waveforms": [
+          {
+            "weight": 2000,
+            "path": "b.wav",
+            "bank": 0,
+            "bank_name": "ab",
+            "index": 0,
+            "length_ms": 1341,
+            "file_stem": "b"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "c107000000",
+        "offset": 136,
+        "layer_count": 2,
+        "first_layer_instances": 1,
+        "def_indices": [
+          0,
+          1
+        ],
+        "layers_found": 2,
+        "partial": false,
+        "complete": true
+      },
+      {
+        "name": "c107000000",
+        "offset": 348,
+        "layer_count": 1,
+        "first_layer_instances": 1,
+        "def_indices": [
+          1
+        ],
+        "layers_found": 1,
+        "partial": false,
+        "complete": true
+      }
+    ],
+    "error": null,
+    "legacy": false,
+    "bank_names": [
+      "ab"
+    ],
+    "events_for_bank": [
+      [
+        136,
+        348
+      ],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "ab"
+  ],
+  "strings": [
+    "c107000000",
+    "a",
+    "/c1070/c107000000"
+  ]
+}

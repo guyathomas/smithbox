@@ -12,7 +12,7 @@
             "bank": -1,
             "bank_name": "frpg_c1070",
             "index": 0,
-            "length_ms": 10569,
+            "length_ms": 9736,
             "file_stem": "c107000000"
           },
           {
@@ -21,7 +21,7 @@
             "bank": -1,
             "bank_name": "frpg_main",
             "index": 7,
-            "length_ms": 9018,
+            "length_ms": 5207,
             "file_stem": "x"
           }
         ]
@@ -36,7 +36,7 @@
             "bank": -1,
             "bank_name": "frpg_main",
             "index": 3,
-            "length_ms": 4145,
+            "length_ms": 9167,
             "file_stem": "plain"
           }
         ]

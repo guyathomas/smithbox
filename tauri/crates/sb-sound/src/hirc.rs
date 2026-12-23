@@ -205,10 +205,11 @@ impl Fields<'_> {
         Ok(())
     }
 
-    /// Fails for a count that can't be right before anything is read for it. C# reads on, and rarely gets to an end, with
+    /// Fails for a count that can't be right before anything is read for it. C# reads on, and seldom gets to an end, with
     /// what it found in other objects.
     fn check_count(&self, count: u32, size: i64) -> Result<()> {
-        if self.q < self.start || self.q + i64::from(count) * size > self.end {
+        // What was read before can lead back to before the object
+        if self.q.max(self.start) + i64::from(count) * size > self.end {
             return Err(Error::invalid_data(format!("{count} entries don't fit at 0x{:X}", self.q)));
         }
         Ok(())

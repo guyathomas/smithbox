@@ -7,7 +7,7 @@
         "id": 100,
         "offset": 72,
         "size": 5,
-        "data": 802106633
+        "data": 1771598599
       },
       {
         "id": 200,
@@ -25,7 +25,7 @@
   "written": [
     {
       "size": 88,
-      "hash": 2663646771,
+      "hash": 748636677,
       "media_replaced": 0,
       "prefixes_replaced": 0,
       "sources_patched": 0,
@@ -33,7 +33,7 @@
     },
     {
       "size": 120,
-      "hash": 2560788752,
+      "hash": 1492157704,
       "media_replaced": 1,
       "prefixes_replaced": 0,
       "sources_patched": 0,
@@ -41,7 +41,7 @@
     },
     {
       "size": 88,
-      "hash": 2663646771,
+      "hash": 748636677,
       "media_replaced": 0,
       "prefixes_replaced": 1,
       "sources_patched": 0,
@@ -49,7 +49,7 @@
     },
     {
       "size": 88,
-      "hash": 928874000,
+      "hash": 175786696,
       "media_replaced": 0,
       "prefixes_replaced": 2,
       "sources_patched": 0,

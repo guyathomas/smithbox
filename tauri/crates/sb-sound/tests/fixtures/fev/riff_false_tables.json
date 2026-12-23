@@ -26,7 +26,7 @@
             "bank": 0,
             "bank_name": "frpg_c1070",
             "index": 0,
-            "length_ms": 7512,
+            "length_ms": 16712,
             "file_stem": "c107000000"
           },
           {
@@ -35,7 +35,7 @@
             "bank": 1,
             "bank_name": "frpg-c1080",
             "index": 7,
-            "length_ms": 3197,
+            "length_ms": 9493,
             "file_stem": "c107000000b"
           }
         ]
@@ -50,7 +50,7 @@
             "bank": 0,
             "bank_name": "frpg_c1070",
             "index": 3,
-            "length_ms": 607,
+            "length_ms": 7807,
             "file_stem": "plain"
           }
         ]
@@ -70,7 +70,7 @@
             "bank": 9,
             "bank_name": null,
             "index": 1,
-            "length_ms": 2754,
+            "length_ms": 3082,
             "file_stem": "c.d"
           },
           {
@@ -79,15 +79,15 @@
             "bank": -1,
             "bank_name": null,
             "index": 2,
-            "length_ms": 16712,
+            "length_ms": 9456,
             "file_stem": "."
           },
           {
             "weight": 100,
             "path": "dir.x/",
-            "bank": -201326590,
+            "bank": 285212674,
             "bank_name": null,
-            "index": 254646,
+            "index": 197242,
             "length_ms": 393216,
             "file_stem": ""
           }

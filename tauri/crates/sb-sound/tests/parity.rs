@@ -109,6 +109,49 @@ fn damaged_files_match() {
     assert!(wrong.is_empty(), "{} of {count} differ:\n{}", wrong.len(), wrong.join("\n"));
 }
 
+/// What the generator (Changed) tries in every place of some small files: values around the limits, and each bit alone.
+fn values() -> Vec<i32> {
+    let limits = [32, 64, 127, 256, 1024, 4096, 100_000, 200_000].into_iter().flat_map(|v| v - 1..=v + 1);
+    (-2..=20).chain(limits).chain((4..32).map(|bit| 1 << bit)).collect()
+}
+
+#[test]
+fn changed_files_match() {
+    let list = String::from_utf8(fixture("changed.txt")).unwrap();
+    let values = values();
+    let (mut count, mut wrong) = (0, Vec::new());
+    for file in list.split_terminator('>').skip(1) {
+        let (name, hashes) = file.split_once('\n').unwrap();
+        let data = fixture(&format!("{name}.bin"));
+        let mut read_all = |files: &mut dyn Iterator<Item = Vec<u8>>| {
+            files.fold(2166136261, |h: u32, file| {
+                count += 1;
+                (h ^ value_hash(&read(name, &file))).wrapping_mul(16777619)
+            })
+        };
+        let with = |position: usize, value: i32| {
+            let mut changed = data.clone();
+            changed[position..position + 4].copy_from_slice(&value.to_le_bytes());
+            changed
+        };
+        for (position, line) in hashes.lines().enumerate() {
+            let actual = match line.split_once(' ') {
+                None => read_all(&mut values.iter().map(|&value| with(position, value))),
+                Some(("cut", _)) => read_all(&mut (0..data.len()).map(|length| data[..length].to_vec())),
+                Some(_) => {
+                    let lgcy = data.windows(4).position(|id| id == b"LGCY").unwrap();
+                    read_all(&mut (0..data.len() - lgcy).map(|length| with(lgcy + 4, length as i32)))
+                }
+            };
+            if actual != u32::from_str_radix(line.rsplit(' ').next().unwrap(), 16).unwrap() {
+                wrong.push(format!("{name} at {position:X}: {line}"));
+            }
+        }
+    }
+    assert!(count > 100_000, "only {count} files");
+    assert!(wrong.is_empty(), "{} differ:\n{}", wrong.len(), wrong.join("\n"));
+}
+
 #[test]
 fn names_match() {
     let names = json_fixture("names.json");

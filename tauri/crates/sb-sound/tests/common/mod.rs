@@ -68,7 +68,11 @@ pub fn read(name: &str, data: &[u8]) -> Value {
 }
 
 fn fsb_json(fsb: &FsbFile) -> Value {
-    let sample = |s: &Sample| with(s, json!({ "has_data": s.has_data(), "seconds": s.seconds().to_bits() as i64 }));
+    let sample = |s: &Sample| {
+        // In C#, -1 also says that there is none
+        let data_size = s.data_size.filter(|&size| size != -1);
+        with(s, json!({ "has_data": s.has_data(), "seconds": s.seconds().to_bits() as i64, "data_size": data_size }))
+    };
     with(fsb, json!({ "samples": list(&fsb.samples, sample), "bytes": hash(&fsb.bytes) }))
 }
 

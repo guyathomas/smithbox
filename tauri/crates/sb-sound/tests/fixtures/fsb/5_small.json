@@ -1,0 +1,32 @@
+{
+  "version": "FSB5",
+  "codec": "Vorbis",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "c107000000.wav",
+      "sample_rate": 12345,
+      "channels": 6,
+      "sample_count": 843255156,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4679430463682446379
+    },
+    {
+      "name": "caf? \u0001",
+      "sample_rate": 8000,
+      "channels": 2,
+      "sample_count": 902070381,
+      "loop_start": 77,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 15360,
+      "has_data": true,
+      "seconds": 4682485138780745368
+    }
+  ],
+  "bytes": 3057180610
+}

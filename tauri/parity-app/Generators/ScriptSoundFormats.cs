@@ -33,6 +33,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         WemFiles();
         InfoFiles();
         Damaged();
+        Changed();
         Names();
     }
 
@@ -223,6 +224,10 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("fsb/4_basic_one", Header4(1, 0x22).D(Sample4(0x50, "one", 0x10, 0, 0).Bytes).Bytes);
         File("fsb/4_empty", Header4(0, 0).Bytes);
         File("fsb/4_encrypted", Encrypt(full.Bytes, "FDPrVuT4fAFvdHJYAgyMzRF4EcBAnKg"));
+        // Every value is tried in these (Changed)
+        samples[0].Extra = [(1, [6]), (2, new Data().I(12345).Bytes)];
+        File("fsb/5_small", Fsb5(1, 15, true, samples[..2]));
+        File("fsb/4_small", Header4(2, 0).D(Sample4(0x50, "a", 0x200, 1, 2).Bytes).D(Sample4(0x44, "b", 0x10, 0, 0).Bytes).Bytes);
         File("fsb/none", new Data().T("FSB3").Zeros(100).Bytes);
         File("fsb/short", new Data().T("FSB").Bytes);
         File("fsb/nothing", []);
@@ -416,6 +421,19 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("fev/riff_other", Riff("WAVE", ("STRR", strr), ("LGCY", lgcy)));
         // The first definition must have a waveform, and a table that breaks off isn't the one
         File("fev/riff_false_tables", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(banks, Defs(defs)[..^9], Junk(3), Defs(defs[2], defs[0], defs[1]), new byte[40], Defs(defs[1], defs[0]), Event(1, 1, Layer(1))))));
+        // Every value is tried in these two (Changed), and each length of LGCY
+        File("fev/small", Riff("FEV ", ("STRR", StringTable("c107000000", "a", "/c1070/c107000000")), ("LGCY", Concat(BankEntry("ab"),
+            Defs(new(0, [("a", 0, 0), ("", 0, 1)]), new(1, [("b.wav", 0, 0)])), Event(0, 2, Layer(0), Layer(1)), Event(0, 1, Layer(1))))));
+        File("fev/lgcy_first", Riff("FEV ", ("LGCY", Concat(BankEntry("ab"), Defs(new Def(0, [("a", 0, 0)])))), ("STRR", StringTable("a", "b", "c", "d"))));
+        foreach (int length in new[] { 1024, 1025 })
+        {
+            string path = new('~', length - 1);
+            File($"fev/first_path_{length}", Riff("FEV ", ("STRR", strr), ("LGCY", Defs(new Def(0, [(path, 0, 0)])))));
+            File($"fev/later_path_{length}", Riff("FEV ", ("STRR", strr), ("LGCY", Defs(new Def(0, [("a", 0, 0), (path, 0, 0)])))));
+        }
+        // How far the list of banks is searched for on its own
+        foreach (int place in new[] { 0x3FFC, 0x3FFD })
+            File($"fev/lgcy_at_{place:X}", Riff("FEV ", ("junk", new byte[place - 20]), ("LGCY", BankEntry("ab"))));
         File("fev/riff_waveform_type", Riff("FEV ", ("STRR", strr), ("LGCY", Concat(Defs(defs[1]), new byte[4], new Data().I(1, 7, 0, 2, 0, 100).Inline("a").I(0, 0, 0).I(1, 100).Inline("b").I(0, 0, 0).Bytes))));
 
         string[] names = ["frpg_c1070", "frpg_main"];
@@ -441,7 +459,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("fev/legacy_full", Legacy().I(5, 6).D(legacyBanks).D(Junk(5)).D(LegacyDefs(names, legacyDefs)).D(Concat(legacyEvents)).Bytes);
         File("fev/legacy_events_first", Legacy().D(Concat(legacyEvents)).D(legacyBanks).D(LegacyDefs(names, legacyDefs[2], legacyDefs[1])).Bytes);
         File("fev/legacy_no_table", Legacy().D(legacyBanks).D(Concat(legacyEvents)).Bytes);
-        File("fev/legacy_far_banks", Legacy().Zeros(0x3F0).D(legacyBanks).D(LegacyDefs(names, legacyDefs)).Bytes);
+        File("fev/legacy_far_banks", Legacy().Zeros(0x3E9).D(legacyBanks).D(LegacyDefs(names, legacyDefs)).Bytes);
         File("fev/legacy_last_place_for_banks", Legacy().Zeros(0x3E8).D(legacyBanks).D(LegacyDefs(names, legacyDefs)).Bytes);
         File("fev/legacy_false_tables", Legacy().D(LegacyDefs(names, legacyDefs)[..^2]).I(1, 1, 1).D(LegacyDefs(names, new Def(0, [], "no slash"))).D(LegacyDefs(names, legacyDefs[1])).Zeros(30).Bytes);
         var many = Enumerable.Range(0, 40).Select(i => BankEntry($"bank_{i}", riff: false, hashes: i % 33 + 1)).ToArray();
@@ -449,6 +467,16 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("fev/legacy_bad_banks", Legacy().D(BankEntry("frpg", 0x300, riff: false)).D(BankEntry("frpg", 0x8, riff: false)).D(BankEntry("frpg", 0x20000, riff: false))
             .D(BankEntry("a", riff: false)).D(BankEntry("a b", riff: false)).D(BankEntry("good", riff: false)).D(BankEntry("b\u00E9", riff: false)).D(BankEntry("after", riff: false)).Bytes);
         File("fev/legacy_empty", Legacy().Bytes);
+        File("fev/legacy_small", Legacy().D(BankEntry("ab", riff: false)).D(LegacyDefs(["ab"], new Def(0, [("a", 0, 0), ("b", 0, 1)], "/a"), new Def(0, [], "b")))
+            .D(LegacyEvent("c107000000", 2, Layer(0), Layer(1))).D(LegacyEvent("e", 1, Layer(1))).Bytes);
+        File("fev/legacy_bank_last", Legacy().D(BankEntry("abc", riff: false)).Bytes);
+        // A table needs 32 bytes, and 4 after the first definition if that has no waveforms
+        foreach (int more in new[] { 13, 14 })
+            File($"fev/legacy_last_table_{more}", Legacy().D(LegacyDefs([], new Def(0, [], "/"))).Zeros(more).Bytes);
+        foreach (int more in new[] { 3, 4 })
+            File($"fev/legacy_last_definition_{more}", Legacy().D(LegacyDefs([], new Def(0, [], "/a_long_name"))).Zeros(more).Bytes);
+        foreach (int length in new[] { 1024, 1025 })
+            File($"fev/legacy_name_{length}", Legacy().D(LegacyDefs([], new Def(0, [], "/".PadRight(length - 1, 'a')))).Zeros(4).Bytes);
         File("fev/nothing", []);
         File("fev/other", new Data().T("RIFF").I(4).T("WAVE").Bytes);
     }
@@ -918,6 +946,42 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
 
     #endregion
 
+    #region Changed values
+
+    /// <summary>What the counts and numbers in the files can be, values around the limits, and each bit alone.</summary>
+    private static readonly int[] Values =
+        [.. Enumerable.Range(-2, 23), .. new[] { 32, 64, 127, 256, 1024, 4096, 100_000, 200_000 }.SelectMany(v => new[] { v - 1, v, v + 1 }), .. Enumerable.Range(4, 28).Select(bit => 1 << bit)];
+
+    /// <summary>
+    ///     Small files with every value in every place, one hash for a place; then the file cut at every place, and the
+    ///     lengths that LGCY can have (tests/parity.rs does the same).
+    /// </summary>
+    private void Changed()
+    {
+        var list = new StringBuilder();
+        foreach (var (name, data) in _files.Where(f => f.Name is "fsb/5_small" or "fsb/4_small" or "fsb/4_basic" or "fev/small" or "fev/lgcy_first" or "fev/legacy_small"))
+        {
+            uint ReadAll(IEnumerable<byte[]> files) => files.Aggregate(2166136261, (h, file) => (h ^ Hash(JsonSerializer.SerializeToNode(Read(name, file), Options))) * 16777619);
+            byte[] With(int position, int value)
+            {
+                var changed = (byte[])data.Clone();
+                BitConverter.GetBytes(value).CopyTo(changed, position);
+                return changed;
+            }
+
+            list.Append($">{name}\n");
+            for (int position = 0; position <= data.Length - 4; position++)
+                list.Append($"{ReadAll(Values.Select(value => With(position, value))):X8}\n");
+            list.Append($"cut {ReadAll(Enumerable.Range(0, data.Length).Select(length => data[..length])):X8}\n");
+            int lgcy = Encoding.Latin1.GetString(data).IndexOf("LGCY");
+            if (lgcy >= 0)
+                list.Append($"lengths {ReadAll(Enumerable.Range(0, data.Length - lgcy).Select(length => With(lgcy + 4, length))):X8}\n");
+        }
+        _fixtures.Bytes("changed.txt", Encoding.ASCII.GetBytes(list.ToString()));
+    }
+
+    #endregion
+
     #region Names
 
     private void Names()
@@ -929,7 +993,8 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             "Play_Play_c123456", "c123456\n", "c123456\n\n", "c123456.wav.wav", "c\u0661\u0662\u0663\u0664\u0665\u0666", "c12345\u0666", "\u00E9123456", "\u0130123456", "\u017F123456", "S\u017Fop_c123456", "c000000", "v9999999999", "c123456 ", " c123456",
             "\u00E9.wav", "wav", "a.wav", "cs_c2010", "CS_C2010", "fdp_c1070", "frpg2_c1000", "frpg_c1070", "sprj_c1020", "fdlc_c1", "fdlc_c1234", "cs_cs_c2010", "c2010", "c20100", "c201", "c2010\n", "vc100", "vc100a", "VC123", "vc12", "aeg027_002", "AEG027_002",
             "cs_aeg027_002", "aeg27_002", "aeg027_002_1", "cs_m10", "fdp_m30", "m10_00", "m10_00_01", "m10_00_01_02", "m10_00_01_02_03", "m1", "m100", "M61_44_54", "s10_00_0030", "frpg_s10_01_0030", "s10_00_003", "s10_00_00300", "m\u0661\u0662", "c\u0661\u0662\u0663\u0664",
-            "cs_", "cs", "\u00E9\u00E9\u00E9", "sprj_c1020_eng", "vm10_enu", "vm10_ENU", "vm10_en", "_eng", "x_eng_eng", "a\nb_eng", "b_eng\n", "b_kok_", "main_thth", "\u00E9_jaj", "a_e\u017Fa", "Init", "\u00C9A", "\u212A", "\u0130", "\U0001F600", "init.bnk",
+            "cs_", "cs", "\u00E9\u00E9\u00E9", "sprj_c1020_eng", "vm10_enu", "vm10_ENU", "vm10_en", "_eng", "x_eng_eng", "a\nb_eng", "b_eng\n", "b_kok_", "main_thth", "a_ded", "a_eng", "a_enu", "a_esa", "a_ese", "a_frf", "a_iti", "a_jaj", "a_ptb", "a_kok", "a_zht", "a_zhs", "a_rur", "a_plp", "a_ara", "a_thth",
+            "\u00E9_jaj", "a_e\u017Fa", "Init", "\u00C9A", "\u212A", "\u0130", "\U0001F600", "init.bnk",
         ];
         _fixtures.Json("names.json", names.Select(name =>
         {

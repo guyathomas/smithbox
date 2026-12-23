@@ -55,6 +55,10 @@ impl SoundBanksInfo {
                     if seen.insert((event_id, bank_id)) {
                         budget.take(EVENT_SIZE, event)?;
                         info.event_banks.entry(event_id).or_default().push(bank_id);
+                        // There can't be more events than places for them. More come from lists that overlap in part
+                        if info.event_banks.len() as i64 * EVENT_SIZE > d.len() {
+                            return Err(Error::invalid_data("The events overlap."));
+                        }
                     }
                     info.event_count += 1;
                 }

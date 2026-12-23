@@ -3,6 +3,7 @@ use crate::names::file_stem;
 use regex::Regex;
 use sb_io::{Error, Result};
 use serde::Serialize;
+use std::collections::HashMap;
 use std::ops::Range;
 use std::sync::{Arc, LazyLock};
 
@@ -195,7 +196,7 @@ impl FevFile {
         let looks_right = |q: i64| -> Result<bool> {
             // One definition, whose first waveform has a path
             let size = i64::from(d.i32(q + 24)?);
-            Ok((1..=200_000).contains(&d.i32(q)?)
+            Ok(is_def_count(d.i32(q)?)
                 && self.string(d.i32(q + 4)?).is_some()
                 && (1..=4096).contains(&d.i32(q + 12)?)
                 && d.i32(q + 16)? == 0
@@ -205,43 +206,38 @@ impl FevFile {
                 && d.u8(q + 28 + size - 1)? == 0
                 && is_printable(d.bytes(q + 28, size - 1)?))
         };
-        let mut places = range.start..=range.end - 32;
-        places.find_map(|q| if looks_right(q).ok()? { self.read_sound_defs_at(d, q, range.end).ok() } else { None })
+        let places = (range.start..=range.end - 32).filter(|&q| looks_right(q).unwrap_or(false));
+        find_sound_defs(d, places, |p| self.read_sound_def(d, p, range.end))
     }
 
     fn string(&self, index: i32) -> Option<&Arc<str>> {
         self.strings.get(usize::try_from(index).ok()?)
     }
 
-    fn read_sound_defs_at(&self, d: Data, start: i64, end: i64) -> Result<Vec<SoundDef>> {
-        let mut defs = Vec::new();
-        let mut p = start + 4;
-        for _ in 0..d.i32(start)? {
-            let name = self.string(d.i32(p)?).ok_or_else(not_a_table)?.clone();
-            let property_index = d.i32(p + 4)?;
-            let count = waveform_count(d.i32(p + 8)?)?;
+    fn read_sound_def(&self, d: Data, mut p: i64, end: i64) -> Result<(SoundDef, i64)> {
+        let name = self.string(d.i32(p)?).ok_or_else(not_a_table)?.clone();
+        let property_index = d.i32(p + 4)?;
+        let count = waveform_count(d.i32(p + 8)?)?;
+        p += 12;
+        let mut waveforms = Vec::new();
+        for _ in 0..count {
+            let kind = d.i32(p)?;
+            let weight = d.i32(p + 4)?;
+            let size = i64::from(d.i32(p + 8)?);
             p += 12;
-            let mut waveforms = Vec::new();
-            for _ in 0..count {
-                let kind = d.i32(p)?;
-                let weight = d.i32(p + 4)?;
-                let size = i64::from(d.i32(p + 8)?);
-                p += 12;
-                if kind != 0 || !(1..=1024).contains(&size) || p + size > end || d.u8(p + size - 1)? != 0 {
-                    return Err(not_a_table());
-                }
-                let path = d.ascii(p, size - 1)?;
-                p += size;
-                let (bank, index, length_ms) = (d.i32(p)?, d.i32(p + 4)?, d.i32(p + 8)?);
-                p += 12;
-                waveforms.push(Waveform { weight, path, bank, bank_name: None, index, length_ms });
-            }
-            if p > end {
+            if kind != 0 || !(1..=1024).contains(&size) || p + size > end || d.u8(p + size - 1)? != 0 {
                 return Err(not_a_table());
             }
-            defs.push(SoundDef { name, property_index, waveforms });
+            let path = d.ascii(p, size - 1)?;
+            p += size;
+            let (bank, index, length_ms) = (d.i32(p)?, d.i32(p + 4)?, d.i32(p + 8)?);
+            p += 12;
+            waveforms.push(Waveform { weight, path, bank, bank_name: None, index, length_ms });
         }
-        Ok(defs)
+        if p > end {
+            return Err(not_a_table());
+        }
+        Ok((SoundDef { name, property_index, waveforms }, p))
     }
 
     fn read_events(&mut self, d: Data, range: Range<i64>) -> Result<()> {
@@ -481,55 +477,83 @@ fn is_printable(text: &[u8]) -> bool {
     text.iter().all(|b| (0x20..0x7F).contains(b))
 }
 
+/// The first table of sound definitions from the places given: i32 count, then the definitions. Each is read by its place,
+/// which also gives the place of the next.
+fn find_sound_defs(
+    d: Data,
+    mut places: impl Iterator<Item = i64>,
+    read: impl Fn(i64) -> Result<(SoundDef, i64)>,
+) -> Option<Vec<SoundDef>> {
+    // How many definitions follow each other from a place, up to one that can't be read. In a damaged table every definition
+    // can look like the start of another, which breaks off at the same place
+    let mut followed_by = HashMap::new();
+    places.find_map(|start| {
+        let count = d.i32(start).ok()?;
+        let (mut defs, mut passed) = (Vec::new(), Vec::new());
+        let mut place = start + 4;
+        for left in (1..=count).rev() {
+            let known = followed_by.get(&place).copied().filter(|&readable| readable < left);
+            passed.push(place);
+            match known.map_or_else(|| read(place).map_err(|_| 0), Err) {
+                Ok((def, next)) => {
+                    defs.push(def);
+                    place = next;
+                }
+                Err(readable) => {
+                    followed_by.extend(passed.into_iter().rev().zip(readable..));
+                    return None;
+                }
+            }
+        }
+        Some(defs)
+    })
+}
+
 fn read_legacy_sound_defs(d: Data, range: Range<i64>) -> Option<Vec<SoundDef>> {
     let looks_right = |q: i64| {
-        if !(1..=200_000).contains(&d.i32(q).ok()?) {
+        if !is_def_count(d.i32(q).ok()?) {
             return None;
         }
         let (name, next) = inline_string(d, q + 4, range.end)?;
         let count = d.i32(next + 4).ok()?;
         (name.starts_with('/') && next + 12 <= range.end && (0..=4096).contains(&count)).then_some(())
     };
-    let mut places = range.start..=range.end - 32;
-    places.find_map(|q| {
-        looks_right(q)?;
-        read_legacy_sound_defs_at(d, q, range.end).ok()
-    })
+    let places = (range.start..=range.end - 32).filter(|&q| looks_right(q).is_some());
+    find_sound_defs(d, places, |r| read_legacy_sound_def(d, r, range.end))
 }
 
-fn read_legacy_sound_defs_at(d: Data, start: i64, end: i64) -> Result<Vec<SoundDef>> {
-    let mut r = start + 4;
+fn read_legacy_sound_def(d: Data, mut r: i64, end: i64) -> Result<(SoundDef, i64)> {
     let string = |r: &mut i64| {
         let (text, next) = inline_string(d, *r, end).ok_or_else(not_a_table)?;
         *r = next;
         Ok::<_, Error>(text)
     };
-    let mut defs = Vec::new();
-    for _ in 0..d.i32(start)? {
-        let name = string(&mut r)?.into();
-        let property_index = d.i32(r)?;
-        let count = waveform_count(d.i32(r + 4)?)?;
+    let name = string(&mut r)?.into();
+    let property_index = d.i32(r)?;
+    let count = waveform_count(d.i32(r + 4)?)?;
+    r += 8;
+    let mut waveforms = Vec::new();
+    for _ in 0..count {
+        let kind = d.i32(r)?;
+        let weight = d.i32(r + 4)?;
         r += 8;
-        let mut waveforms = Vec::new();
-        for _ in 0..count {
-            let kind = d.i32(r)?;
-            let weight = d.i32(r + 4)?;
-            r += 8;
-            if kind != 0 {
-                return Err(not_a_table());
-            }
-            let path = string(&mut r)?;
-            let bank_name = Some(string(&mut r)?.into());
-            let (index, length_ms) = (d.i32(r)?, d.i32(r + 4)?);
-            r += 8;
-            waveforms.push(Waveform { weight, path, bank: -1, bank_name, index, length_ms });
-        }
-        if r > end {
+        if kind != 0 {
             return Err(not_a_table());
         }
-        defs.push(SoundDef { name, property_index, waveforms });
+        let path = string(&mut r)?;
+        let bank_name = Some(string(&mut r)?.into());
+        let (index, length_ms) = (d.i32(r)?, d.i32(r + 4)?);
+        r += 8;
+        waveforms.push(Waveform { weight, path, bank: -1, bank_name, index, length_ms });
     }
-    Ok(defs)
+    if r > end {
+        return Err(not_a_table());
+    }
+    Ok((SoundDef { name, property_index, waveforms }, r))
+}
+
+fn is_def_count(count: i32) -> bool {
+    (1..=200_000).contains(&count)
 }
 
 fn waveform_count(count: i32) -> Result<i32> {
