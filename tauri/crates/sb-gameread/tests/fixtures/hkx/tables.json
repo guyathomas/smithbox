@@ -1,257 +1,78 @@
 [
   {
     "Version": "hk_2012.1.0-r1",
-    "TypeSections": [],
-    "OlderVersions": [],
-    "Flags": [
-      false,
-      false,
-      true,
-      false,
-      true
-    ],
+    "TypeSections": "",
+    "OlderVersions": "",
+    "Flags": "Packfile Unread",
     "BaseSize": 24,
     "Compendiums": [],
-    "Hashes": [
-      0,
-      14695981039346656037
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "0 CBF29CE484222325",
+    "Classes": "1353 C3E2379BB28D765B"
   },
   {
     "Version": "hk_2014.1.0-r1",
-    "TypeSections": [],
-    "OlderVersions": [],
-    "Flags": [
-      false,
-      false,
-      true,
-      true,
-      false
-    ],
+    "TypeSections": "",
+    "OlderVersions": "",
+    "Flags": "Packfile SkipsBadDegree",
     "BaseSize": 16,
     "Compendiums": [],
-    "Hashes": [
-      0,
-      14695981039346656037
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "0 CBF29CE484222325",
+    "Classes": "1353 C3E2379BB28D765B"
   },
   {
     "Version": "20150100",
-    "TypeSections": [
-      "TPTR",
-      "TSTR",
-      "TNAM",
-      "FSTR",
-      "TBOD",
-      "THSH",
-      "TPAD",
-      "TSEQ"
-    ],
-    "OlderVersions": [],
-    "Flags": [
-      false,
-      true,
-      false,
-      false,
-      false
-    ],
+    "TypeSections": "TPTR TSTR TNAM FSTR TBOD THSH TPAD TSEQ",
+    "OlderVersions": "",
+    "Flags": "Streamed",
     "BaseSize": 16,
     "Compendiums": [],
-    "Hashes": [
-      60,
-      16666025288582031807
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "60 E7499DB3179BE9BF",
+    "Classes": "1353 C3E2379BB28D765B"
   },
   {
     "Version": "20160200",
-    "TypeSections": [
-      "TPTR",
-      "TSTR",
-      "FSTR",
-      "ASTR",
-      "TNA1",
-      "TBDY",
-      "THSH",
-      "TPAD",
-      "TSEQ",
-      "TNAM",
-      "TBOD"
-    ],
-    "OlderVersions": [
-      "20150100"
-    ],
-    "Flags": [
-      false,
-      true,
-      false,
-      false,
-      false
-    ],
+    "TypeSections": "TPTR TSTR FSTR ASTR TNA1 TBDY THSH TPAD TSEQ TNAM TBOD",
+    "OlderVersions": "20150100",
+    "Flags": "Streamed",
     "BaseSize": 24,
     "Compendiums": [
-      [
-        4735226560155063519,
-        219,
-        2664554979090920482
-      ],
-      [
-        7551017466977542413,
-        219,
-        2664554979090920482
-      ],
-      [
-        11082666878489035482,
-        219,
-        2664554979090920482
-      ],
-      [
-        14947612977982067521,
-        219,
-        2664554979090920482
-      ]
+      "41B6E777D90994DF 219 24FA66A2D5367422",
+      "68CA9A6113F7610D 219 24FA66A2D5367422",
+      "99CD8ACEB85382DA 219 24FA66A2D5367422",
+      "CF7096CEC0A3D341 219 24FA66A2D5367422"
     ],
-    "Hashes": [
-      235,
-      12829940384296933913
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "235 B20D1ACDB7751A19",
+    "Classes": "1353 C3E2379BB28D765B"
   },
   {
     "Version": "20180100",
-    "TypeSections": [
-      "TPTR",
-      "TSTR",
-      "FSTR",
-      "ASTR",
-      "TNA1",
-      "TBDY",
-      "TSHA",
-      "THSH",
-      "TPRO",
-      "TPHS",
-      "TPAD",
-      "TSEQ",
-      "TNAM",
-      "TBOD"
-    ],
-    "OlderVersions": [],
-    "Flags": [
-      false,
-      false,
-      false,
-      false,
-      false
-    ],
+    "TypeSections": "TPTR TSTR FSTR ASTR TNA1 TBDY TSHA THSH TPRO TPHS TPAD TSEQ TNAM TBOD",
+    "OlderVersions": "",
+    "Flags": "",
     "BaseSize": 24,
     "Compendiums": [
-      [
-        4343818826680335883,
-        217,
-        11552655020412048643
-      ],
-      [
-        5034003184855479547,
-        220,
-        3548616851223831470
-      ],
-      [
-        10548232073093339771,
-        220,
-        3548616851223831470
-      ],
-      [
-        18114984078494386363,
-        220,
-        3548616851223831470
-      ]
+      "3C48583554EF7E0B 217 A0534688504B1503",
+      "45DC5F39AF7EF4FB 220 313F38398D2963AE",
+      "9262D92EFD1C5A7B 220 313F38398D2963AE",
+      "FB655A0AC683C8BB 220 313F38398D2963AE"
     ],
-    "Hashes": [
-      157,
-      18161680953376197603
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "157 FC0B409A35F74BE3",
+    "Classes": "1353 C3E2379BB28D765B"
   },
   {
     "Version": "20190100",
-    "TypeSections": [
-      "TPTR",
-      "TST1",
-      "FST1",
-      "AST1",
-      "TSTR",
-      "FSTR",
-      "ASTR",
-      "TNA1",
-      "TBDY",
-      "TSHA",
-      "THSH",
-      "TPRO",
-      "TPHS",
-      "TPAD"
-    ],
-    "OlderVersions": [
-      "20160200"
-    ],
-    "Flags": [
-      true,
-      false,
-      false,
-      false,
-      false
-    ],
+    "TypeSections": "TPTR TST1 FST1 AST1 TSTR FSTR ASTR TNA1 TBDY TSHA THSH TPRO TPHS TPAD",
+    "OlderVersions": "20160200",
+    "Flags": "FieldExtras",
     "BaseSize": 24,
     "Compendiums": [
-      [
-        5795498994633658529,
-        76,
-        15778101162534434699
-      ],
-      [
-        5916864943547243975,
-        63,
-        10609758344059486298
-      ],
-      [
-        7135106651130406257,
-        63,
-        10609758344059486298
-      ],
-      [
-        8138526449720399203,
-        76,
-        15778101162534434699
-      ],
-      [
-        12889369057184328010,
-        76,
-        15778101162534434699
-      ]
+      "506DBFA13745D0A1 76 DAF713694F0AF78B",
+      "521CED5138185DC7 63 933D6F004267005A",
+      "6304FDB21F27A571 63 933D6F004267005A",
+      "70F1DAAFAEB49563 76 DAF713694F0AF78B",
+      "B2E03CDDE062294A 76 DAF713694F0AF78B"
     ],
-    "Hashes": [
-      84,
-      10947512437158683815
-    ],
-    "Classes": [
-      1353,
-      14114905323987629659
-    ]
+    "Hashes": "84 97ED608F2703A4A7",
+    "Classes": "1353 C3E2379BB28D765B"
   }
 ]

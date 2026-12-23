@@ -574,7 +574,10 @@ impl<'a, 'r> Walk<'a, 'r> {
                 self.report.fatal(
                     "HKX-BlockData",
                     at,
-                    format!("Block {block} starts at 0x{start:X}, but there are only 0x{size:X} bytes of data."),
+                    format!(
+                        "Block {block} starts at 0x{start:X}, but there are only 0x{:X} bytes of data.",
+                        bytes.count
+                    ),
                 );
                 return Ok(());
             }

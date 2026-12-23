@@ -5,7 +5,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [],
     "Report": [
       "loads"
@@ -17,7 +17,31 @@
     "Game": "DS2S",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014_usual.hkx",
+    "Length": 1712,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "DS2S",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014_usual.hkx",
+    "Length": 1712,
     "Edits": [],
     "Report": [
       "loads"
@@ -29,7 +53,19 @@
     "Game": "DS1R",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2015.hkx",
-    "Length": 12368,
+    "Length": 3540,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "DS1R",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2015_usual.hkx",
+    "Length": 1624,
     "Edits": [],
     "Report": [
       "loads"
@@ -41,7 +77,19 @@
     "Game": "SDT",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2016.hkx",
-    "Length": 4136,
+    "Length": 3032,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "SDT",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2016_usual.hkx",
+    "Length": 1268,
     "Edits": [],
     "Report": [
       "loads"
@@ -53,7 +101,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [],
     "Report": [
       "loads"
@@ -65,7 +113,31 @@
     "Game": "NR",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "NR",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
     "Edits": [],
     "Report": [
       "loads"
@@ -77,7 +149,19 @@
     "Game": "AC6",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2019.hkx",
-    "Length": 4136,
+    "Length": 3032,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "AC6",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2019_usual.hkx",
+    "Length": 1268,
     "Edits": [],
     "Report": [
       "loads"
@@ -89,19 +173,19 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3596,
+        "At": 2492,
         "Bytes": "2D"
       },
       {
-        "At": 3600,
+        "At": 2496,
         "Bytes": "60"
       }
     ],
     "Report": [
-      "- Fatal HKX-Root 3596 The first object is a hkaAnimationContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
+      "- Fatal HKX-Root 2492 The first object is a hkaAnimationContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
       "broken"
     ]
   },
@@ -111,10 +195,10 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -129,19 +213,19 @@
     "Game": "ER",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3596,
+        "At": 2492,
         "Bytes": "2D"
       },
       {
-        "At": 3600,
+        "At": 2496,
         "Bytes": "60"
       }
     ],
     "Report": [
-      "- Fatal HKX-Root 3596 The first object is a hkaAnimationContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
+      "- Fatal HKX-Root 2492 The first object is a hkaAnimationContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
       "broken"
     ]
   },
@@ -151,10 +235,10 @@
     "Game": "ER",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -169,14 +253,14 @@
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3596,
+        "At": 2492,
         "Bytes": "2D"
       },
       {
-        "At": 3600,
+        "At": 2496,
         "Bytes": "60"
       }
     ],
@@ -190,10 +274,10 @@
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -207,7 +291,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 64,
@@ -225,7 +309,7 @@
     "Game": "ER",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 152,
@@ -243,7 +327,7 @@
     "Game": "ER",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 240,
@@ -260,7 +344,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 152,
@@ -282,7 +366,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 256,
@@ -300,7 +384,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 184,
@@ -318,7 +402,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 272,
@@ -336,7 +420,7 @@
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 272,
@@ -353,14 +437,14 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 272,
         "Bytes": "05"
       },
       {
-        "At": 4036,
+        "At": 2932,
         "Bytes": "00"
       }
     ],
@@ -371,16 +455,20 @@
     ]
   },
   {
-    "Name": "no bones",
+    "Name": "no bones, and transforms that aren't aligned",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3748,
+        "At": 2644,
         "Bytes": "00"
+      },
+      {
+        "At": 2652,
+        "Bytes": "C8"
       }
     ],
     "Report": [
@@ -394,14 +482,18 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3736,
+        "At": 436,
         "Bytes": "02"
       },
       {
-        "At": 3760,
+        "At": 2632,
+        "Bytes": "02"
+      },
+      {
+        "At": 2656,
         "Bytes": "01"
       }
     ],
@@ -417,10 +509,10 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3756,
+        "At": 2652,
         "Bytes": "C8"
       }
     ],
@@ -430,20 +522,25 @@
     ]
   },
   {
-    "Name": "a bone before its parent",
+    "Name": "a bone before its parent, and one that is its own",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 434,
+        "Bytes": "02"
+      },
+      {
+        "At": 436,
         "Bytes": "02"
       }
     ],
     "Report": [
       "- Notice HKX-SkeletonOrder 434 Bone 1 comes before its parent 2. In the game's own skeletons parents always come first.",
+      "- Notice HKX-SkeletonOrder 436 Bone 2 comes before its parent 2. In the game's own skeletons parents always come first.",
       "loads"
     ]
   },
@@ -453,15 +550,15 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3296,
+        "At": 2192,
         "Bytes": "00"
       }
     ],
     "Report": [
-      "- Fatal HKX-BindingAnimation 3296 The binding has no animation. The game crashes when it plays it.",
+      "- Fatal HKX-BindingAnimation 2192 The binding has no animation. The game crashes when it plays it.",
       "broken"
     ]
   },
@@ -471,20 +568,20 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3868,
-        "Bytes": "03"
+        "At": 2764,
+        "Bytes": "01"
       },
       {
-        "At": 3880,
+        "At": 2776,
         "Bytes": "01"
       }
     ],
     "Report": [
-      "- Wrong HKX-TrackMap 3304 The animation has 8 bone tracks, but its binding names a bone for 3. The other tracks move random bones.",
-      "- Wrong HKX-TrackMap 3320 The animation has 2 float tracks, but its binding names a slot for 1. The other tracks go to random slots.",
+      "- Wrong HKX-TrackMap 2200 The animation has 8 bone tracks, but its binding names a bone for 1. The other tracks move random bones.",
+      "- Wrong HKX-TrackMap 2216 The animation has 2 float tracks, but its binding names a slot for 1. The other tracks go to random slots.",
       "loads"
     ]
   },
@@ -494,10 +591,10 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3868,
+        "At": 2764,
         "Bytes": "00"
       }
     ],
@@ -511,7 +608,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 700,
@@ -524,21 +621,39 @@
     ]
   },
   {
-    "Name": "1.5 seconds",
+    "Name": "0.2838 seconds",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 700,
-        "Bytes": "0000C03F"
+        "Bytes": "3C4E91"
       }
     ],
     "Report": [
-      "- Notice HKX-Duration 700 The animation is 1.5 s long, but its 9 frames of 0.0333 s make 0.267 s. The game spreads the frames over the length.",
-      "- Notice HKX-RootMotionLength 3456 The root motion is 0.267 s long and the animation 1.5 s. The game spreads the samples over the root motion's own length.",
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0.267 s long and the animation 0.284 s. The game spreads the samples over the root motion's own length.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "0.2853 seconds",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 700,
+        "Bytes": "D71292"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-Duration 700 The animation is 0.285 s long, but its 9 frames of 0.0333 s make 0.267 s. The game spreads the frames over the length.",
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0.267 s long and the animation 0.285 s. The game spreads the samples over the root motion's own length.",
       "loads"
     ]
   },
@@ -548,7 +663,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 700,
@@ -566,7 +681,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 700,
@@ -576,7 +691,7 @@
     "Report": [
       "- Wrong HKX-Duration 700 The animation's length is -1E-09 seconds, so the game can't tell which frame to show.",
       "- Notice HKX-Duration 700 The animation is -0 s long, but its 9 frames of 0.0333 s make 0.267 s. The game spreads the frames over the length.",
-      "- Notice HKX-RootMotionLength 3456 The root motion is 0.267 s long and the animation -0 s. The game spreads the samples over the root motion's own length.",
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0.267 s long and the animation -0 s. The game spreads the samples over the root motion's own length.",
       "loads"
     ]
   },
@@ -586,7 +701,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 696,
@@ -604,7 +719,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 704,
@@ -621,38 +736,126 @@
     ]
   },
   {
-    "Name": "root motion without samples",
+    "Name": "a negative number of float tracks",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3892,
-        "Bytes": "00"
+        "At": 708,
+        "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-RootMotion 3464 The root motion has no samples. The game reads one anyway and crashes.",
+      "- Fatal HKX-Tracks 704 The animation has 8 bone tracks and -1 float tracks.",
       "broken"
     ]
   },
   {
-    "Name": "root motion with one sample",
+    "Name": "root motion without samples, which isn't aligned",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3892,
-        "Bytes": "01"
+        "At": 2326,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2334,
+        "Bytes": "803F"
+      },
+      {
+        "At": 2346,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2352,
+        "Bytes": "0000803F"
+      },
+      {
+        "At": 2360,
+        "Bytes": "8988883E"
+      },
+      {
+        "At": 2368,
+        "Bytes": "19"
+      },
+      {
+        "At": 2712,
+        "Bytes": "D8"
+      },
+      {
+        "At": 2784,
+        "Bytes": "2C"
+      },
+      {
+        "At": 2788,
+        "Bytes": "00"
+      },
+      {
+        "At": 3028,
+        "Bytes": "20"
       }
     ],
     "Report": [
-      "- Fatal HKX-RootMotion 3464 The root motion has a single sample over a length of time. The game divides by zero and reads far outside the file. Use at least two samples.",
+      "- Fatal HKX-RootMotion 2368 The root motion has no samples. The game reads one anyway and crashes.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "root motion with one sample, whose object isn't aligned",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2326,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2334,
+        "Bytes": "803F"
+      },
+      {
+        "At": 2346,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2352,
+        "Bytes": "0000803F"
+      },
+      {
+        "At": 2360,
+        "Bytes": "CDCC4C3D"
+      },
+      {
+        "At": 2368,
+        "Bytes": "19"
+      },
+      {
+        "At": 2712,
+        "Bytes": "D8"
+      },
+      {
+        "At": 2788,
+        "Bytes": "01"
+      },
+      {
+        "At": 3028,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-RootMotion 2368 The root motion has a single sample over a length of time. The game divides by zero and reads far outside the file. Use at least two samples.",
+      "- Fatal HKX-Align 2296 The root motion object doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
+      "- Notice HKX-RootMotionLength 2360 The root motion is 0.05 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
       "broken"
     ]
   },
@@ -662,19 +865,19 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3456,
+        "At": 2352,
         "Bytes": "00000000"
       },
       {
-        "At": 3892,
+        "At": 2788,
         "Bytes": "01"
       }
     ],
     "Report": [
-      "- Notice HKX-RootMotionLength 3456 The root motion is 0 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
       "loads"
     ]
   },
@@ -684,61 +887,15 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3888,
-        "Bytes": "7C"
+        "At": 2784,
+        "Bytes": "2C"
       }
     ],
     "Report": [
-      "- Fatal HKX-Align 3484 The root motion doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "a root motion object that isn't aligned",
-    "Reader": "HkxGameReader",
-    "Game": "ER",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
-    "Edits": [
-      {
-        "At": 3430,
-        "Bytes": "0000"
-      },
-      {
-        "At": 3438,
-        "Bytes": "803F"
-      },
-      {
-        "At": 3450,
-        "Bytes": "0000"
-      },
-      {
-        "At": 3456,
-        "Bytes": "0000803F"
-      },
-      {
-        "At": 3464,
-        "Bytes": "8988883E"
-      },
-      {
-        "At": 3472,
-        "Bytes": "19"
-      },
-      {
-        "At": 3816,
-        "Bytes": "28"
-      },
-      {
-        "At": 4132,
-        "Bytes": "70"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Align 3400 The root motion object doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
+      "- Fatal HKX-Align 2380 The root motion doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
       "broken"
     ]
   },
@@ -748,30 +905,73 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3456,
+        "At": 2352,
         "Bytes": "38F3433F"
       },
       {
-        "At": 3514,
+        "At": 2386,
         "Bytes": "C0FF"
       }
     ],
     "Report": [
-      "- Notice HKX-RootMotionLength 3456 The root motion is 0.765 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
-      "- Wrong HKX-RootMotionValue 3512 Root motion sample 1 is not a number, which would move the character nowhere sensible.",
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0.765 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
+      "- Wrong HKX-RootMotionValue 2384 Root motion sample 0 is not a number, which would move the character nowhere sensible.",
       "loads"
     ]
   },
   {
-    "Name": "no frames",
+    "Name": "root motion that is as long, with no number behind it",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2352,
+        "Bytes": "CF2C89"
+      },
+      {
+        "At": 2418,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 2788,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "root motion that is a little longer",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2352,
+        "Bytes": "0E3289"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-RootMotionLength 2352 The root motion is 0.268 s long and the animation 0.267 s. The game spreads the samples over the root motion's own length.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "0 frames",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
     "Edits": [
       {
         "At": 736,
@@ -784,12 +984,47 @@
     ]
   },
   {
+    "Name": "1 frames",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 736,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "2 frames",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 736,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-Duration 700 The animation is 0.267 s long, but its 2 frames of 0.0333 s make 0.033 s. The game spreads the frames over the length.",
+      "loads"
+    ]
+  },
+  {
     "Name": "the lowest number of frames",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 736,
@@ -812,7 +1047,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 736,
@@ -831,7 +1066,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 744,
@@ -844,12 +1079,31 @@
     ]
   },
   {
+    "Name": "blocks of 2 frames",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 744,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong HKX-BlockFrames 740 2 blocks of 2 frames are too few for 9 frames. The end of the animation is read from the wrong part of the last block.",
+      "- Wrong HKX-BlockTiming 756 One frame moves 0.25 knots through the curves instead of 1: the frame duration, inverse block duration and frames per block don't fit together, so the animation plays the wrong moments.",
+      "loads"
+    ]
+  },
+  {
     "Name": "blocks of 257 frames",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 744,
@@ -868,7 +1122,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 744,
@@ -890,7 +1144,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 740,
@@ -909,7 +1163,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 740,
@@ -927,10 +1181,10 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3844,
+        "At": 2740,
         "Bytes": "01"
       }
     ],
@@ -945,7 +1199,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 756,
@@ -963,7 +1217,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 760,
@@ -982,7 +1236,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 748,
@@ -1000,7 +1254,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 868,
@@ -1008,7 +1262,29 @@
       }
     ],
     "Report": [
-      "- Fatal HKX-BlockData 868 Block 1 starts at 0x10000, but there are only 0x940 bytes of data.",
+      "- Fatal HKX-BlockData 868 Block 1 starts at 0x10000, but there are only 0x4F0 bytes of data.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "less than no data",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2747,
+        "Bytes": "00"
+      },
+      {
+        "At": 2752,
+        "Bytes": "D0FFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-BlockData 864 Block 0 starts at 0x0, but there are only 0xFFFFFFD0 bytes of data.",
       "broken"
     ]
   },
@@ -1018,7 +1294,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 904,
@@ -1036,7 +1312,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 904,
@@ -1054,7 +1330,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 904,
@@ -1072,7 +1348,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 929,
@@ -1090,7 +1366,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 897,
@@ -1108,8 +1384,30 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
+      {
+        "At": 880,
+        "Bytes": "54"
+      }
+    ],
+    "Report": [
+      "- Wrong HKX-BlockOverrun 2036 The bone tracks of block 0 take 0x20 bytes more than there are before the next part. The game reads other data as curves.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a wrong start of a single float",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 708,
+        "Bytes": "01"
+      },
       {
         "At": 880,
         "Bytes": "54"
@@ -1126,7 +1424,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 880,
@@ -1139,12 +1437,51 @@
     ]
   },
   {
+    "Name": "a float curve of 8 bits",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2113,
+        "Bytes": "11"
+      },
+      {
+        "At": 2752,
+        "Bytes": "E0"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "data that ends in the head of a curve",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018.hkx",
+    "Length": 3032,
+    "Edits": [
+      {
+        "At": 2752,
+        "Bytes": "8301"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-BlockData 1283 The rotation of track 4 in block 0 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "broken"
+    ]
+  },
+  {
     "Name": "blocks that overlap",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 868,
@@ -1162,15 +1499,15 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3856,
-        "Bytes": "3005"
+        "At": 2752,
+        "Bytes": "48"
       }
     ],
     "Report": [
-      "- Fatal HKX-BlockData 2219 The scale of track 2 in block 1 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "- Fatal HKX-BlockData 1992 The scale of track 7 in block 0 goes past the end of the animation's data. The game reads whatever follows in memory.",
       "broken"
     ]
   },
@@ -1180,7 +1517,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 938,
@@ -1203,7 +1540,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 1282,
@@ -1221,7 +1558,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 2042,
@@ -1239,7 +1576,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 1092,
@@ -1257,7 +1594,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 1649,
@@ -1275,7 +1612,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 1809,
@@ -1294,7 +1631,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 1512,
@@ -1312,7 +1649,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 28,
@@ -1330,7 +1667,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 520,
@@ -1343,89 +1680,19 @@
     ]
   },
   {
-    "Name": "another first object",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "skeleton.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 28,
-        "Bytes": "70"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Root 24 The first object is a hkaAnimationContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "no container",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "skeleton.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 520,
-        "Bytes": "00"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-NoContainer 512 The file has no hkaAnimationContainer. The game crashes looking for the skeleton (1401B5494).",
-      "broken"
-    ]
-  },
-  {
-    "Name": "another first object",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 28,
-        "Bytes": "70"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "no container",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 520,
-        "Bytes": "00"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "no skeleton",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 648,
         "Bytes": "00"
       },
       {
-        "At": 4072,
+        "At": 2968,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1440,10 +1707,10 @@
     "Game": "DS3",
     "As": "skeleton.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4220,
+        "At": 3116,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1457,7 +1724,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 648,
@@ -1468,11 +1735,11 @@
         "Bytes": "00"
       },
       {
-        "At": 4072,
+        "At": 2968,
         "Bytes": "FFFFFFFF"
       },
       {
-        "At": 4080,
+        "At": 2976,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1487,10 +1754,10 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4232,
+        "At": 3128,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1505,14 +1772,14 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 680,
         "Bytes": "00"
       },
       {
-        "At": 4088,
+        "At": 2984,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1527,10 +1794,10 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4244,
+        "At": 3140,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1540,36 +1807,19 @@
     ]
   },
   {
-    "Name": "an empty binding",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 4244,
-        "Bytes": "FFFFFFFF"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "a pointer that the file doesn't list",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 752,
         "Bytes": "05"
       },
       {
-        "At": 4244,
+        "At": 3140,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1580,133 +1830,20 @@
     ]
   },
   {
-    "Name": "fewer parents and transforms than bones",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 800,
-        "Bytes": "02"
-      },
-      {
-        "At": 832,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-SkeletonParents 792 The skeleton has 3 bones but 2 parent indices. The game reads one for every bone.",
-      "- Fatal HKX-SkeletonPose 824 The skeleton has 3 bones but 1 rest transforms. The game reads one for every bone.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "transforms that aren't aligned",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 4148,
-        "Bytes": "08"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Align 1032 The skeleton's rest pose doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
-      "broken"
-    ]
-  },
-  {
     "Name": "a binding without animation",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4268,
+        "At": 3164,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-BindingAnimation 3928 The binding has no animation. The game crashes when it plays it.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "marked as quantized",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 1200,
-        "Bytes": "04"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-AnimationType 1200 The animation is marked as quantized (4), but it is a hkaSplineCompressedAnimation. The game reads its data as something it is not.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "root motion that isn't aligned",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 4180,
-        "Bytes": "0C"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Align 3852 The root motion doesn't start on a multiple of 16 bytes. The game crashes when it reads it.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "a block past the end",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 1364,
-        "Bytes": "000001"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-BlockData 1364 Block 1 starts at 0x10000, but there are only 0x940 bytes of data.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "not enough data",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 1344,
-        "Bytes": "3005"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-BlockData 2715 The scale of track 2 in block 1 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "- Fatal HKX-BindingAnimation 2824 The binding has no animation. The game crashes when it plays it.",
       "broken"
     ]
   },
@@ -1716,7 +1853,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 1778,
@@ -1736,7 +1873,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 2538,
@@ -1747,6 +1884,94 @@
       "- Wrong HKX-CurveDegree 2538 The value curve of track 1 in block 0 has degree 4. The game only has functions for 1, 2 and 3, and leaves the curve out.",
       "- Wrong HKX-CurveKnots 2547 The knots of the value curve of track 1 in block 0 go backwards. The game searches them in order, so it can pick the wrong part of the curve or never stop.",
       "loads"
+    ]
+  },
+  {
+    "Name": "usual: floats at 0x10, but none",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [
+      {
+        "At": 464,
+        "Bytes": "1000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "usual: floats at 0x7FFFFFFF, but none",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [
+      {
+        "At": 464,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "usual: the last byte is missing",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [
+      {
+        "At": 1096,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-BlockData 764 The scale of track 7 in block 0 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "usual: data that ends right behind a curve",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [
+      {
+        "At": 1096,
+        "Bytes": "7A00"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-BlockData 604 The rotation of track 4 in block 0 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "usual: nothing behind the head of the block",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_usual.hkx",
+    "Length": 1268,
+    "Edits": [
+      {
+        "At": 1097,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-BlockData 512 The rotation of track 1 in block 0 goes past the end of the animation's data. The game reads whatever follows in memory.",
+      "broken"
     ]
   },
   {
@@ -1801,6 +2026,46 @@
       "- Fatal HKX-Frames 736 The animation has no tracks at all. The game divides by zero counting its frames and crashes.",
       "- Fatal HKX-Frames 736 The animation has no tracks at all. The game divides by zero counting its frames and crashes.",
       "broken"
+    ]
+  },
+  {
+    "Name": "plain: one track and no floats",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_plain.hkx",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 704,
+        "Bytes": "01"
+      },
+      {
+        "At": 708,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-ExtraBindings 184 The file has 2 bindings. The game only plays the first.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "plain: only floats",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2018_plain.hkx",
+    "Length": 1680,
+    "Edits": [
+      {
+        "At": 704,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-ExtraBindings 184 The file has 2 bindings. The game only plays the first.",
+      "loads"
     ]
   },
   {
@@ -1899,10 +2164,10 @@
     "Game": "DS1R",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2015.hkx",
-    "Length": 12368,
+    "Length": 3540,
     "Edits": [
       {
-        "At": 11848,
+        "At": 3020,
         "Bytes": "00"
       }
     ],
@@ -1917,7 +2182,7 @@
     "Game": "DS1R",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2015.hkx",
-    "Length": 12368,
+    "Length": 3540,
     "Edits": [
       {
         "At": 1234,
@@ -1935,10 +2200,10 @@
     "Game": "ER",
     "As": "A1_2.HKX",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -1953,10 +2218,10 @@
     "Game": "ER",
     "As": "a1_.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -1970,10 +2235,10 @@
     "Game": "ER",
     "As": "xa1_2.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -1987,10 +2252,10 @@
     "Game": "ER",
     "As": "a1_2.hkx.dcx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -2004,10 +2269,10 @@
     "Game": "ER",
     "As": "a٣_2.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -2022,10 +2287,10 @@
     "Game": "ER",
     "As": "SKELETON.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -2040,10 +2305,10 @@
     "Game": "ER",
     "As": "a_skeleton.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
-        "At": 3616,
+        "At": 2512,
         "Bytes": "00"
       }
     ],
@@ -2206,44 +2471,6 @@
   {
     "Name": "many classes",
     "Reader": "HkxGameReader",
-    "Game": "NR",
-    "As": "skeleton.hkx",
-    "File": "sb-havok/tagfile/nr.hkx",
-    "Length": 14952,
-    "Edits": [],
-    "Report": [
-      "- Fatal HKX-BindingAnimation 1120 The binding has no animation. The game crashes when it plays it.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "types without bodies",
-    "Reader": "HkxGameReader",
-    "Game": "NR",
-    "As": "skeleton.hkx",
-    "File": "sb-havok/tagfile/nr_no_bodies.hkx",
-    "Length": 14952,
-    "Edits": [],
-    "Report": [
-      "- Fatal HKX-BindingAnimation 1120 The binding has no animation. The game crashes when it plays it.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "a compendium",
-    "Reader": "HkxGameReader",
-    "Game": "NR",
-    "As": "c0000.compendium",
-    "File": "sb-havok/tagfile/nr_compendium.hkx",
-    "Length": 13024,
-    "Edits": [],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "many classes",
-    "Reader": "HkxGameReader",
     "Game": "AC6",
     "As": "skeleton.hkx",
     "File": "sb-havok/tagfile/ac6.hkx",
@@ -2298,7 +2525,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [],
     "Report": [
       "loads"
@@ -2310,11 +2537,12 @@
     "Game": "SDT",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2015.hkx",
-    "Length": 12368,
+    "Length": 3540,
     "Edits": [],
     "Report": [
-      "- Notice HKX-OldVersion 11644 The file was made with Havok 20150100, and the game has 20160200. A few of Sekiro's own files are like this too, but the game's normal loader refuses them, so it may not play.",
-      "loads"
+      "- Wrong HKX-NoAnimation 168 The animation container lists no animation. The game marks the file as broken.",
+      "- Fatal HKX-NoBinding 184 The animation container has no binding. The game doesn't find the animation, or crashes if it is in a split (_div) binder.",
+      "broken"
     ]
   },
   {
@@ -2323,7 +2551,7 @@
     "Game": "AC6",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [],
     "Report": [
       "- Notice HKX-CompendiumId 0 The file needs a compendium with the ID 45DC5F39AF7EF4FB, which none of the game's own binders has. Without one in the same binder the game can't load it.",
@@ -2336,7 +2564,7 @@
     "Game": "DS1R",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [],
     "Report": [
       "loads"
@@ -2348,7 +2576,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [],
     "Report": [
       "- Fatal HKX-Magic 0 The file is not a Havok packfile, the only Havok format the game reads.",
@@ -2361,7 +2589,7 @@
     "Game": "DS2S",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2015.hkx",
-    "Length": 12368,
+    "Length": 3540,
     "Edits": [],
     "Report": [
       "- Fatal HKX-Magic 0 The file is not a Havok packfile, the only Havok format the game reads.",
@@ -2374,7 +2602,7 @@
     "Game": "DS2",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [],
     "Report": [
       "loads"
@@ -2386,7 +2614,7 @@
     "Game": "DS2",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [],
     "Report": [
       "loads"
@@ -2464,7 +2692,7 @@
     "Game": "ER",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2018.hkx",
-    "Length": 4136,
+    "Length": 3032,
     "Edits": [
       {
         "At": 4,
@@ -2476,7 +2704,20 @@
     ]
   },
   {
-    "Name": "shorter than its header",
+    "Name": "the first 8 bytes",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 8,
+    "Edits": [],
+    "Report": [
+      "- Fatal HKX-Magic 0 The file is not a Havok packfile, the only Havok format the game reads.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the first 63 bytes",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
@@ -2489,12 +2730,25 @@
     ]
   },
   {
+    "Name": "the first 64 bytes",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 64,
+    "Edits": [],
+    "Report": [
+      "- Fatal HKX-Section 20 The file says it has 3 sections, but their headers don't fit in it. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "another second number",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 4,
@@ -2512,7 +2766,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 16,
@@ -2530,7 +2784,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 12,
@@ -2548,7 +2802,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 43,
@@ -2570,11 +2824,11 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 40,
-        "Bytes": "39393939393939393939393939393939"
+        "Bytes": "3939393939393939393939393939393939393939"
       }
     ],
     "Report": [
@@ -2588,7 +2842,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 20,
@@ -2601,20 +2855,42 @@
     ]
   },
   {
+    "Name": "one section",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "01"
+      },
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Root 24 The first object is a , not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
+      "broken"
+    ]
+  },
+  {
     "Name": "more sections than fit",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 20,
-        "Bytes": "FFFFFF7F"
+        "Bytes": "34"
       }
     ],
     "Report": [
-      "- Fatal HKX-Section 20 The file says it has 2147483647 sections, but their headers don't fit in it. The game will likely crash.",
+      "- Fatal HKX-Section 20 The file says it has 52 sections, but their headers don't fit in it. The game will likely crash.",
       "broken"
     ]
   },
@@ -2624,7 +2900,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 24,
@@ -2642,7 +2918,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 24,
@@ -2660,7 +2936,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 252,
@@ -2678,7 +2954,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 236,
@@ -2696,7 +2972,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 104,
@@ -2715,10 +2991,6 @@
         "Bytes": "E8"
       },
       {
-        "At": 120,
-        "Bytes": "E8"
-      },
-      {
         "At": 124,
         "Bytes": "E8"
       }
@@ -2729,20 +3001,186 @@
     ]
   },
   {
-    "Name": "the first object past the end",
+    "Name": "names that don't fill 16 bytes, and no objects",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 30,
-        "Bytes": "01"
+        "At": 104,
+        "Bytes": "E8"
+      },
+      {
+        "At": 108,
+        "Bytes": "E8"
+      },
+      {
+        "At": 112,
+        "Bytes": "E8"
+      },
+      {
+        "At": 116,
+        "Bytes": "E8"
+      },
+      {
+        "At": 124,
+        "Bytes": "E8"
+      },
+      {
+        "At": 232,
+        "Bytes": "0000"
+      },
+      {
+        "At": 236,
+        "Bytes": "0000"
+      },
+      {
+        "At": 240,
+        "Bytes": "0000"
+      },
+      {
+        "At": 244,
+        "Bytes": "0000"
+      },
+      {
+        "At": 248,
+        "Bytes": "0000"
+      },
+      {
+        "At": 252,
+        "Bytes": "0000"
       }
     ],
     "Report": [
-      "- Fatal HKX-Root 28 The first object is said to be at 0x10000, but there are only 0xDD0 bytes of objects. The game will likely crash.",
+      "- Fatal HKX-Root 28 The first object is said to be at 0x0, but there are only 0x0 bytes of objects. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "something behind the names",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "EC"
+      },
+      {
+        "At": 108,
+        "Bytes": "EC"
+      },
+      {
+        "At": 112,
+        "Bytes": "EC"
+      },
+      {
+        "At": 116,
+        "Bytes": "EC"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a list behind the names",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "E0"
+      },
+      {
+        "At": 108,
+        "Bytes": "E0"
+      },
+      {
+        "At": 496,
+        "Bytes": "000000000000000000000000"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Class 3252 An object has the class \"hkaAnim\", which the game doesn't have. It will likely crash when it uses the object.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name without end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "D00B"
+      },
+      {
+        "At": 3192,
+        "Bytes": "EF"
+      },
+      {
+        "At": 3263,
+        "Bytes": "78"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 3264 The file points to data outside itself: 0x1 bytes at 0xCC0 are outside the file (0xCC0 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the first object at the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "8009"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Root 28 The first object is said to be at 0x980, but there are only 0x980 bytes of objects. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "pointers at and to the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2944,
+        "Bytes": "7809"
+      },
+      {
+        "At": 2956,
+        "Bytes": "8009"
+      },
+      {
+        "At": 3112,
+        "Bytes": "8009"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Items 520 A list at 0x0 says it has 1 entries, but not where they are. The game crashes when it reads them.",
+      "- Fatal HKX-NoContainer 512 The file has no hkaAnimationContainer. The game uses it without looking and crashes.",
       "broken"
     ]
   },
@@ -2752,15 +3190,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4050,
-        "Bytes": "10"
+        "At": 2944,
+        "Bytes": "7909"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4048 The list of pointers has position 0x100000, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 2944 The list of pointers has position 0x979, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
       "broken"
     ]
   },
@@ -2770,15 +3208,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4048,
+        "At": 2944,
         "Bytes": "FEFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4048 The list of pointers has position 0xFFFFFFFE, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 2944 The list of pointers has position 0xFFFFFFFE, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
       "broken"
     ]
   },
@@ -2788,19 +3226,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4052,
-        "Bytes": "00"
-      },
-      {
-        "At": 4054,
-        "Bytes": "10"
+        "At": 2948,
+        "Bytes": "8109"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4052 A pointer leads to 0x100000, outside the 0xDD0 bytes of its section. The game reads other memory there.",
+      "- Fatal HKX-Patch 2948 A pointer leads to 0x981, outside the 0x980 bytes of its section. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2810,15 +3244,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4052,
+        "At": 2948,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4052 A pointer leads to 0xFFFFFFFF, outside the 0xDD0 bytes of its section. The game reads other memory there.",
+      "- Fatal HKX-Patch 2948 A pointer leads to 0xFFFFFFFF, outside the 0x980 bytes of its section. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2828,19 +3262,19 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4208,
+        "At": 3104,
         "Bytes": "00"
       },
       {
-        "At": 4210,
+        "At": 3106,
         "Bytes": "10"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4208 The list of links between objects has position 0x100000, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 3104 The list of links between objects has position 0x100000, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
       "broken"
     ]
   },
@@ -2850,15 +3284,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4212,
+        "At": 3108,
         "Bytes": "03"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4212 A link between objects leads to 0x70 in section 3, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Patch 3108 A link between objects leads to 0x70 in section 3, which is not in the file. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2868,15 +3302,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4212,
+        "At": 3108,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4212 A link between objects leads to 0x70 in section -1, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Patch 3108 A link between objects leads to 0x70 in section -1, which is not in the file. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2886,42 +3320,16 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4216,
-        "Bytes": "00"
-      },
-      {
-        "At": 4218,
-        "Bytes": "10"
+        "At": 3112,
+        "Bytes": "8109"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4212 A link between objects leads to 0x100000 in section 2, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Patch 3108 A link between objects leads to 0x981 in section 2, which is not in the file. The game reads other memory there.",
       "broken"
-    ]
-  },
-  {
-    "Name": "a link into another section",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 4212,
-        "Bytes": "00"
-      },
-      {
-        "At": 4216,
-        "Bytes": "00"
-      }
-    ],
-    "Report": [
-      "- Notice HKX-Sections 4212 The objects are spread over several sections, which none of the game's own files do. They were not checked.",
-      "loads"
     ]
   },
   {
@@ -2930,15 +3338,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4290,
+        "At": 3186,
         "Bytes": "10"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4288 The list of objects has position 0x100000, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 3184 The list of objects has position 0x100000, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
       "broken"
     ]
   },
@@ -2948,15 +3356,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4292,
+        "At": 3188,
         "Bytes": "07"
       }
     ],
     "Report": [
-      "- Fatal HKX-Class 4292 The class name of an object is at 0x4B in section 7, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Class 3188 The class name of an object is at 0x4B in section 7, which is not in the file. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2966,19 +3374,15 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4296,
-        "Bytes": "00"
-      },
-      {
-        "At": 4298,
-        "Bytes": "10"
+        "At": 3192,
+        "Bytes": "F0"
       }
     ],
     "Report": [
-      "- Fatal HKX-Class 4292 The class name of an object is at 0x100000 in section 0, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Class 3188 The class name of an object is at 0xF0 in section 0, which is not in the file. The game reads other memory there.",
       "broken"
     ]
   },
@@ -2988,7 +3392,7 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 347,
@@ -2996,7 +3400,7 @@
       }
     ],
     "Report": [
-      "- Fatal HKX-Class 4296 An object has the class \"?kRootLevelContainer\", which the game doesn't have. It will likely crash when it uses the object.",
+      "- Fatal HKX-Class 3192 An object has the class \"?kRootLevelContainer\", which the game doesn't have. It will likely crash when it uses the object.",
       "- Fatal HKX-Root 24 The first object is a ?kRootLevelContainer, not an hkRootLevelContainer. The game drops the file and crashes on the missing animation.",
       "broken"
     ]
@@ -3007,26 +3411,112 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4048,
+        "At": 28,
+        "Bytes": "8009"
+      },
+      {
+        "At": 2944,
         "Bytes": "FEFFFFFF"
       },
       {
-        "At": 4208,
+        "At": 2952,
         "Bytes": "FEFFFFFF"
       },
       {
-        "At": 4288,
+        "At": 3104,
+        "Bytes": "FEFFFFFF"
+      },
+      {
+        "At": 3116,
+        "Bytes": "FEFFFFFF"
+      },
+      {
+        "At": 3184,
+        "Bytes": "FEFFFFFF"
+      },
+      {
+        "At": 3196,
         "Bytes": "FEFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal HKX-Patch 4048 The list of pointers has position 0xFFFFFFFE, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
-      "- Fatal HKX-Patch 4208 The list of links between objects has position 0xFFFFFFFE, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
-      "- Fatal HKX-Patch 4288 The list of objects has position 0xFFFFFFFE, outside the 0xDD0 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 2944 The list of pointers has position 0xFFFFFFFE, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 3104 The list of links between objects has position 0xFFFFFFFE, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
+      "- Fatal HKX-Patch 3184 The list of objects has position 0xFFFFFFFE, outside the 0x980 bytes of its section. The game writes there anyway, over something else in memory.",
       "broken"
+    ]
+  },
+  {
+    "Name": "every list leads outside",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2948,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 2956,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 3108,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 3120,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 3188,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 3200,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Patch 2948 A pointer leads to 0xFFFFFFFF, outside the 0x980 bytes of its section. The game reads other memory there.",
+      "- Fatal HKX-Patch 3108 A link between objects leads to 0x70 in section -1, which is not in the file. The game reads other memory there.",
+      "- Fatal HKX-Class 3188 The class name of an object is at 0x4B in section -1, which is not in the file. The game reads other memory there.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two links into another section",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 3108,
+        "Bytes": "00"
+      },
+      {
+        "At": 3112,
+        "Bytes": "00"
+      },
+      {
+        "At": 3120,
+        "Bytes": "00"
+      },
+      {
+        "At": 3125,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-Sections 3108 The objects are spread over several sections, which none of the game's own files do. They were not checked.",
+      "loads"
     ]
   },
   {
@@ -3035,10 +3525,10 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4300,
+        "At": 3196,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -3052,14 +3542,14 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 592,
         "Bytes": "78"
       },
       {
-        "At": 4300,
+        "At": 3196,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -3074,14 +3564,14 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4064,
+        "At": 2960,
         "Bytes": "FFFFFFFF"
       },
       {
-        "At": 4300,
+        "At": 3196,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -3096,10 +3586,10 @@
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
-        "At": 4088,
+        "At": 2984,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -3110,35 +3600,12 @@
     ]
   },
   {
-    "Name": "a list that is too long",
-    "Reader": "HkxGameReader",
-    "Game": "DS3",
-    "As": "a000_000000.hkx",
-    "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
-    "Edits": [
-      {
-        "At": 680,
-        "Bytes": "00"
-      },
-      {
-        "At": 682,
-        "Bytes": "01"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Items 680 A list at 0xA0 says it has 65536 entries, which don't fit in the file. The game reads other memory as entries.",
-      "- Fatal HKX-NoBinding 672 The animation container has no binding. The game doesn't find the animation, or crashes if it is in a split (_div) binder.",
-      "broken"
-    ]
-  },
-  {
     "Name": "a list with a negative length",
     "Reader": "HkxGameReader",
     "Game": "DS3",
     "As": "a000_000000.hkx",
     "File": "sb-gameread/hkx/2014.hkx",
-    "Length": 4368,
+    "Length": 3264,
     "Edits": [
       {
         "At": 680,
@@ -3148,6 +3615,275 @@
     "Report": [
       "- Fatal HKX-Items 680 A list at 0xA0 says it has -1 entries, which don't fit in the file. The game reads other memory as entries.",
       "- Fatal HKX-NoBinding 672 The animation container has no binding. The game doesn't find the animation, or crashes if it is in a split (_div) binder.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an animation as the Havok library writes it",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014_plain.hkx",
+    "Length": 1952,
+    "Edits": [],
+    "Report": [
+      "- Notice HKX-ExtraBindings 640 The file has 2 bindings. The game only plays the first.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "variants at the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2948,
+        "Bytes": "6809"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-NoContainer 512 The file has no hkaAnimationContainer. The game uses it without looking and crashes.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "variants past the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2948,
+        "Bytes": "8009"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Items 520 A list at 0x0 says it has 1 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-NoContainer 512 The file has no hkaAnimationContainer. The game uses it without looking and crashes.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the lists of the container at the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2972,
+        "Bytes": "7809"
+      },
+      {
+        "At": 2980,
+        "Bytes": "7809"
+      },
+      {
+        "At": 2988,
+        "Bytes": "7809"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-NoAnimation 2936 The first animation of the container is empty. The game crashes on it.",
+      "- Fatal HKX-NoBinding 2936 The first binding of the container is empty. The game crashes on it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the lists of the container past the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 2972,
+        "Bytes": "8009"
+      },
+      {
+        "At": 2980,
+        "Bytes": "8009"
+      },
+      {
+        "At": 2988,
+        "Bytes": "8009"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Items 648 A list at 0x80 says it has 1 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 664 A list at 0x90 says it has 1 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 680 A list at 0xA0 says it has 1 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Wrong HKX-NoAnimation 656 The animation container lists no animation. The game marks the file as broken.",
+      "- Fatal HKX-NoBinding 672 The animation container has no binding. The game doesn't find the animation, or crashes if it is in a split (_div) binder.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "bones and curves at the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 3004,
+        "Bytes": "7A09"
+      },
+      {
+        "At": 3012,
+        "Bytes": "5009"
+      },
+      {
+        "At": 3044,
+        "Bytes": "F008"
+      },
+      {
+        "At": 3052,
+        "Bytes": "7809"
+      },
+      {
+        "At": 3060,
+        "Bytes": "7809"
+      },
+      {
+        "At": 3068,
+        "Bytes": "9004"
+      },
+      {
+        "At": 3076,
+        "Bytes": "5009"
+      },
+      {
+        "At": 3092,
+        "Bytes": "70"
+      },
+      {
+        "At": 3100,
+        "Bytes": "7C"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-SkeletonOrder 2938 Bone 0 comes before its parent 0. In the game's own skeletons parents always come first.",
+      "- Wrong HKX-Quantization 1684 Block 0, bone track 1 uses a compression the game doesn't have (0x03). It skips it, and reads the wrong data for the tracks after it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "bones and curves past the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014.hkx",
+    "Length": 3264,
+    "Edits": [
+      {
+        "At": 3004,
+        "Bytes": "7C09"
+      },
+      {
+        "At": 3012,
+        "Bytes": "6009"
+      },
+      {
+        "At": 3044,
+        "Bytes": "2009"
+      },
+      {
+        "At": 3052,
+        "Bytes": "7C09"
+      },
+      {
+        "At": 3060,
+        "Bytes": "7C09"
+      },
+      {
+        "At": 3068,
+        "Bytes": "9104"
+      },
+      {
+        "At": 3076,
+        "Bytes": "6009"
+      },
+      {
+        "At": 3092,
+        "Bytes": "72"
+      },
+      {
+        "At": 3100,
+        "Bytes": "7E"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Items 816 A list at 0x128 says it has 3 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 800 A list at 0x118 says it has 3 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 832 A list at 0x138 says it has 3 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-SkeletonBones 808 The skeleton has no bones. The game writes to the first one anyway and crashes.",
+      "- Fatal HKX-Items 2840 A list at 0x910 says it has 8 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 2856 A list at 0x920 says it has 2 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 1280 A list at 0x2F8 says it has 2 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 1296 A list at 0x308 says it has 2 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 1344 A list at 0x338 says it has 1264 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-BlockOffsets 1272 The animation says it has 2 blocks, and has 0 block offsets. The game reads outside the list.",
+      "- Fatal HKX-Items 2736 A list at 0x8A8 says it has 3 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-RootMotion 2728 The root motion has no samples. The game reads one anyway and crashes.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "transforms at the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014_plain.hkx",
+    "Length": 1952,
+    "Edits": [
+      {
+        "At": 1756,
+        "Bytes": "D0"
+      },
+      {
+        "At": 1764,
+        "Bytes": "8804"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-ExtraBindings 640 The file has 2 bindings. The game only plays the first.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "transforms past the end",
+    "Reader": "HkxGameReader",
+    "Game": "DS3",
+    "As": "a000_000000.hkx",
+    "File": "sb-gameread/hkx/2014_plain.hkx",
+    "Length": 1952,
+    "Edits": [
+      {
+        "At": 1757,
+        "Bytes": "04"
+      },
+      {
+        "At": 1764,
+        "Bytes": "8C04"
+      }
+    ],
+    "Report": [
+      "- Notice HKX-ExtraBindings 640 The file has 2 bindings. The game only plays the first.",
+      "- Fatal HKX-Items 1216 A list at 0x2D8 says it has 4 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 1232 A list at 0x2E8 says it has 2 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Frames 1208 The animation has no frames. The game reads one anyway and crashes.",
+      "- Fatal HKX-Items 1216 A list at 0x2D8 says it has 4 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Items 1232 A list at 0x2E8 says it has 2 entries, which don't fit in the file. The game reads other memory as entries.",
+      "- Fatal HKX-Frames 1208 The animation has no frames. The game reads one anyway and crashes.",
       "broken"
     ]
   },
@@ -3953,7 +4689,25 @@
     ]
   },
   {
-    "Name": "reference: in use",
+    "Name": "reference: in use at 8",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_reference.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "000000000000000001"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Compendium 96 The compendium reference (TCRF) has values where the game puts its own pointers. The game refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "reference: in use at 16",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
@@ -3995,7 +4749,7 @@
     "Length": 272,
     "Edits": [
       {
-        "At": 13,
+        "At": 253,
         "Bytes": "5041"
       }
     ],
@@ -4017,76 +4771,12 @@
         "Bytes": "00"
       },
       {
-        "At": 11,
+        "At": 251,
         "Bytes": "08"
-      },
-      {
-        "At": 16,
-        "Bytes": "40"
-      },
-      {
-        "At": 19,
-        "Bytes": "F05459504540"
-      },
-      {
-        "At": 27,
-        "Bytes": "2F54535452686B526F6F744C6576656C436F6E7461696E657200686B417272617900696E7400745400764E004000001B465354526E616D656456617269616E74730073697A6500400000295442445901002910100801"
-      },
-      {
-        "At": 114,
-        "Bytes": "00"
-      },
-      {
-        "At": 116,
-        "Bytes": "0202002B00031008010100000303"
-      },
-      {
-        "At": 131,
-        "Bytes": "0D8404010404000040000014544E4131040000"
-      },
-      {
-        "At": 151,
-        "Bytes": "0203030481"
-      },
-      {
-        "At": 157,
-        "Bytes": "02004000000E5448534801"
-      },
-      {
-        "At": 169,
-        "Bytes": "126822F240"
-      },
-      {
-        "At": 175,
-        "Bytes": "00285450"
-      },
-      {
-        "At": 180,
-        "Bytes": "52000000000000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 213,
-        "Bytes": "40"
-      },
-      {
-        "At": 216,
-        "Bytes": "2B54504144"
-      },
-      {
-        "At": 229,
-        "Bytes": "00"
-      },
-      {
-        "At": 232,
-        "Bytes": "0000000000"
       }
     ],
     "Report": [
-      "- Fatal HKX-Compendium 16 The compendium's ID list (TCID) is not a list of 8-byte IDs.",
+      "- Fatal HKX-Compendium 256 The compendium's ID list (TCID) is not a list of 8-byte IDs.",
       "broken"
     ]
   },
@@ -4103,52 +4793,12 @@
         "Bytes": "0C"
       },
       {
-        "At": 11,
+        "At": 251,
         "Bytes": "14"
-      },
-      {
-        "At": 28,
-        "Bytes": "40"
-      },
-      {
-        "At": 31,
-        "Bytes": "F0545950454000002F54535452686B526F6F744C6576656C436F6E746169"
-      },
-      {
-        "At": 62,
-        "Bytes": "657200686B417272617900696E74"
-      },
-      {
-        "At": 77,
-        "Bytes": "745400764E004000001B465354526E616D656456617269616E74730073697A65004000002954424459010029101008010000000202"
-      },
-      {
-        "At": 131,
-        "Bytes": "2B00031008010100000303"
-      },
-      {
-        "At": 143,
-        "Bytes": "0D840401040400004000"
-      },
-      {
-        "At": 154,
-        "Bytes": "14544E413104000001020303048100020040"
-      },
-      {
-        "At": 173,
-        "Bytes": "000E544853480103126822F2400000285450545200000000"
-      },
-      {
-        "At": 225,
-        "Bytes": "40"
-      },
-      {
-        "At": 228,
-        "Bytes": "2B5450414400000000"
       }
     ],
     "Report": [
-      "- Fatal HKX-Compendium 16 The compendium's ID list (TCID) is not a list of 8-byte IDs.",
+      "- Fatal HKX-Compendium 256 The compendium's ID list (TCID) is not a list of 8-byte IDs.",
       "broken"
     ]
   },
@@ -4179,108 +4829,8 @@
     "Length": 272,
     "Edits": [
       {
-        "At": 37,
-        "Bytes": "50414400"
-      },
-      {
-        "At": 43,
-        "Bytes": "00000000000000000000000000000000000000000000000000"
-      },
-      {
-        "At": 69,
-        "Bytes": "00000000000000"
-      },
-      {
-        "At": 77,
-        "Bytes": "000000"
-      },
-      {
-        "At": 81,
-        "Bytes": "0000"
-      },
-      {
-        "At": 84,
-        "Bytes": "0000"
-      },
-      {
-        "At": 87,
-        "Bytes": "00"
-      },
-      {
-        "At": 90,
-        "Bytes": "000000000000000000000000000000000000"
-      },
-      {
-        "At": 109,
-        "Bytes": "00000000"
-      },
-      {
-        "At": 114,
-        "Bytes": "00"
-      },
-      {
-        "At": 117,
-        "Bytes": "000000000000"
-      },
-      {
-        "At": 124,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 132,
-        "Bytes": "0000"
-      },
-      {
-        "At": 135,
-        "Bytes": "00"
-      },
-      {
-        "At": 137,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 144,
-        "Bytes": "0000"
-      },
-      {
-        "At": 147,
-        "Bytes": "000000000000"
-      },
-      {
-        "At": 155,
-        "Bytes": "00"
-      },
-      {
-        "At": 158,
-        "Bytes": "000000000000"
-      },
-      {
-        "At": 166,
-        "Bytes": "000000000000"
-      },
-      {
-        "At": 173,
-        "Bytes": "00"
-      },
-      {
-        "At": 175,
-        "Bytes": "00"
-      },
-      {
-        "At": 178,
-        "Bytes": "000000000000000000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 229,
-        "Bytes": "00"
-      },
-      {
-        "At": 232,
-        "Bytes": "0000000000"
+        "At": 13,
+        "Bytes": "504144"
       }
     ],
     "Report": [
@@ -4550,42 +5100,9 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
-    "Edits": [
-      {
-        "At": 206,
-        "Bytes": "09"
-      },
-      {
-        "At": 211,
-        "Bytes": "0040"
-      },
-      {
-        "At": 214,
-        "Bytes": "000E544853480103126822F2400000285450545200000000"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 266,
-        "Bytes": "40"
-      },
-      {
-        "At": 269,
-        "Bytes": "3654504144"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
-      }
-    ],
+    "Edits": [],
     "Report": [
       "- Fatal HKX-Types 211 The type name list says there are 0 types, more than it has room for. The game refuses the file.",
       "broken"
@@ -4596,40 +5113,12 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 206,
-        "Bytes": "09"
-      },
-      {
         "At": 211,
-        "Bytes": "6440"
-      },
-      {
-        "At": 214,
-        "Bytes": "000E544853480103126822F2400000285450545200000000"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 266,
-        "Bytes": "40"
-      },
-      {
-        "At": 269,
-        "Bytes": "3654504144"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "Bytes": "64"
       }
     ],
     "Report": [
@@ -4642,40 +5131,12 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 206,
-        "Bytes": "09"
-      },
-      {
         "At": 211,
-        "Bytes": "FA40"
-      },
-      {
-        "At": 214,
-        "Bytes": "000E544853480103126822F2400000285450545200000000"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 266,
-        "Bytes": "40"
-      },
-      {
-        "At": 269,
-        "Bytes": "3654504144"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "Bytes": "FA"
       }
     ],
     "Report": [
@@ -4688,40 +5149,12 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 206,
-        "Bytes": "0B"
-      },
-      {
         "At": 211,
         "Bytes": "0205"
-      },
-      {
-        "At": 214,
-        "Bytes": "4000000E544853480103126822F240000028545054520000"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 268,
-        "Bytes": "40"
-      },
-      {
-        "At": 271,
-        "Bytes": "3454504144"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
       }
     ],
     "Report": [
@@ -4826,7 +5259,7 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
@@ -4835,11 +5268,7 @@
       },
       {
         "At": 211,
-        "Bytes": "02F001000000000000"
-      },
-      {
-        "At": 221,
-        "Bytes": "00"
+        "Bytes": "02F001"
       },
       {
         "At": 223,
@@ -4914,36 +5343,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
-      {
-        "At": 206,
-        "Bytes": "0D"
-      },
       {
         "At": 211,
         "Bytes": "02"
       },
       {
         "At": 213,
-        "Bytes": "0102014000000E544853480103126822F24000002854505452"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 270,
-        "Bytes": "40"
-      },
-      {
-        "At": 273,
-        "Bytes": "3254504144"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "Bytes": "010201"
       }
     ],
     "Report": [
@@ -4956,36 +5365,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
-      {
-        "At": 206,
-        "Bytes": "0D"
-      },
       {
         "At": 211,
         "Bytes": "02"
       },
       {
         "At": 213,
-        "Bytes": "0163014000000E544853480103126822F24000002854505452"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 270,
-        "Bytes": "40"
-      },
-      {
-        "At": 273,
-        "Bytes": "3254504144"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "Bytes": "016301"
       }
     ],
     "Report": [
@@ -4998,40 +5387,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
-      {
-        "At": 206,
-        "Bytes": "0D"
-      },
       {
         "At": 211,
         "Bytes": "02"
       },
       {
         "At": 213,
-        "Bytes": "0103"
-      },
-      {
-        "At": 216,
-        "Bytes": "4000000E544853480103126822F24000002854505452"
-      },
-      {
-        "At": 240,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 270,
-        "Bytes": "40"
-      },
-      {
-        "At": 273,
-        "Bytes": "3254504144"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "Bytes": "010302"
       }
     ],
     "Report": [
@@ -5044,7 +5409,7 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
@@ -5057,11 +5422,7 @@
       },
       {
         "At": 213,
-        "Bytes": "0103F901000000"
-      },
-      {
-        "At": 221,
-        "Bytes": "00"
+        "Bytes": "0103F901"
       },
       {
         "At": 223,
@@ -5094,97 +5455,119 @@
     ]
   },
   {
-    "Name": "type names: every length of a number",
+    "Name": "type names: a missing one behind numbers of every length",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
-    "Length": 388,
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
+    "Length": 419,
     "Edits": [
       {
         "At": 3,
-        "Bytes": "84"
+        "Bytes": "A3"
       },
       {
-        "At": 83,
-        "Bytes": "EC"
+        "At": 82,
+        "Bytes": "010B"
       },
       {
         "At": 206,
-        "Bytes": "3B"
+        "Bytes": "5A"
       },
       {
         "At": 211,
-        "Bytes": "02"
+        "Bytes": "03E8"
       },
       {
-        "At": 213,
-        "Bytes": "09047F04BF0104DF010204E701020304EF0102"
+        "At": 217,
+        "Bytes": "0D047F04801104BF1104C0111104DF111104E011111104E711111104E81111111104EF1111111104F01111111111111104F71111111111111104F8111111111104F9111111111111111109"
       },
       {
-        "At": 233,
-        "Bytes": "0404F70102030405060704F8010203040504F9FF0203040506070804FF40"
-      },
-      {
-        "At": 265,
-        "Bytes": "0E544853480103126822F24000"
-      },
-      {
-        "At": 279,
-        "Bytes": "285450545200"
-      },
-      {
-        "At": 316,
+        "At": 293,
         "Bytes": "40"
       },
       {
-        "At": 319,
-        "Bytes": "48494E44584000002C4954454D00000000"
+        "At": 296,
+        "Bytes": "0E544853480103126822F240"
       },
       {
-        "At": 344,
-        "Bytes": "01"
+        "At": 310,
+        "Bytes": "2854505452"
+      },
+      {
+        "At": 320,
+        "Bytes": "00"
+      },
+      {
+        "At": 323,
+        "Bytes": "000000000000"
+      },
+      {
+        "At": 331,
+        "Bytes": "0000000000"
       },
       {
         "At": 347,
-        "Bytes": "1000"
+        "Bytes": "4000"
       },
       {
-        "At": 351,
-        "Bytes": "0001"
+        "At": 350,
+        "Bytes": "48494E44584000"
       },
       {
-        "At": 356,
-        "Bytes": "02"
-      },
-      {
-        "At": 359,
-        "Bytes": "2010"
-      },
-      {
-        "At": 363,
-        "Bytes": "0001"
+        "At": 358,
+        "Bytes": "2C4954454D0000"
       },
       {
         "At": 368,
-        "Bytes": "40"
-      },
-      {
-        "At": 371,
-        "Bytes": "14505443480200000001"
-      },
-      {
-        "At": 384,
         "Bytes": "00"
+      },
+      {
+        "At": 372,
+        "Bytes": "00"
+      },
+      {
+        "At": 375,
+        "Bytes": "010000100000"
+      },
+      {
+        "At": 383,
+        "Bytes": "0100"
+      },
+      {
+        "At": 387,
+        "Bytes": "02"
+      },
+      {
+        "At": 390,
+        "Bytes": "2010000000010000004000001450544348020000000100000000000000"
       }
     ],
     "Report": [
-      "- Fatal HKX-Types 262 Type 1 (hkRootLevelContainer) has a broken template parameter. The game refuses the file.",
+      "- Fatal HKX-Types 293 Type 2 has a name that is not in the string list. The game refuses the file.",
       "broken"
     ]
   },
   {
-    "Name": "a parameter with an empty name",
+    "Name": "type names: only the empty type",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 211,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-TypePointers 88 The type pointer table has 4 places, but the file only has 1 types. The game's normal loader refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a type with a parameter and another hash",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
@@ -5192,84 +5575,49 @@
     "Length": 392,
     "Edits": [
       {
-        "At": 91,
-        "Bytes": "11"
-      },
-      {
-        "At": 98,
-        "Bytes": "C40000696E74004000001B46535452"
-      },
-      {
-        "At": 114,
-        "Bytes": "616D65645661"
-      },
-      {
-        "At": 121,
-        "Bytes": "69"
-      },
-      {
-        "At": 123,
-        "Bytes": "6E74730073697A65"
-      },
-      {
-        "At": 132,
-        "Bytes": "4000"
-      },
-      {
-        "At": 135,
-        "Bytes": "2954424459010029101008010000000202002B00031008010100"
-      },
-      {
-        "At": 162,
-        "Bytes": "0303"
-      },
-      {
-        "At": 165,
-        "Bytes": "0D8404010404"
-      },
-      {
-        "At": 172,
-        "Bytes": "004000000D544E4131"
-      },
-      {
-        "At": 183,
-        "Bytes": "0101014000000E544853480103126822F240"
-      },
-      {
-        "At": 203,
-        "Bytes": "285450545200000000"
-      },
-      {
-        "At": 214,
-        "Bytes": "000000000000"
+        "At": 213,
+        "Bytes": "01030001000200"
       },
       {
         "At": 221,
         "Bytes": "00"
       },
       {
-        "At": 223,
-        "Bytes": "00"
-      },
-      {
-        "At": 226,
-        "Bytes": "000000000000000000000000"
-      },
-      {
-        "At": 240,
-        "Bytes": "4000005054504144"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "0000000000"
+        "At": 232,
+        "Bytes": "0109090909"
       }
     ],
     "Report": [
-      "- Fatal HKX-Types 186 Type 1 (hk?) has a broken template parameter. The game refuses the file.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a parameter with an empty name",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 98,
+        "Bytes": "C4"
+      },
+      {
+        "At": 117,
+        "Bytes": "00"
+      },
+      {
+        "At": 211,
+        "Bytes": "02"
+      },
+      {
+        "At": 213,
+        "Bytes": "010101"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Types 216 Type 1 (hk?ootLevelContainer) has a broken template parameter. The game refuses the file.",
       "broken"
     ]
   },
@@ -5278,36 +5626,12 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
         "At": 170,
         "Bytes": "04"
-      },
-      {
-        "At": 172,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
       }
     ],
     "Report": [
@@ -5320,32 +5644,12 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 171,
-        "Bytes": "040000000000"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 170,
+        "Bytes": "0104"
       }
     ],
     "Report": [
@@ -5358,32 +5662,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 172,
-        "Bytes": "0001000000"
+        "At": 170,
+        "Bytes": "01"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 173,
+        "Bytes": "01"
       }
     ],
     "Report": [
@@ -5396,36 +5684,20 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "7E090101"
+        "Bytes": "7E09010101"
       },
       {
         "At": 178,
         "Bytes": "05"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
       }
     ],
     "Report": [
@@ -5438,32 +5710,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "8100000000"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "Bytes": "81"
       }
     ],
     "Report": [
@@ -5472,36 +5728,71 @@
     ]
   },
   {
+    "Name": "type bodies: every flag",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
+        "At": 172,
+        "Bytes": "80FF010101080801"
+      },
+      {
+        "At": 182,
+        "Bytes": "4D"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "type bodies: a format and no size",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
+        "At": 172,
+        "Bytes": "01050209"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Types 177 The body of type 2 is broken: a type or name in it does not exist, or it is there twice. The game refuses the file.",
+      "broken"
+    ]
+  },
+  {
     "Name": "type bodies: a field name that isn't there",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "200202000001"
+        "Bytes": "200202"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 177,
+        "Bytes": "01"
       }
     ],
     "Report": [
@@ -5514,32 +5805,20 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "200101000009"
+        "Bytes": "200101"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 177,
+        "Bytes": "09"
       }
     ],
     "Report": [
@@ -5552,32 +5831,24 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "50070202000308"
+        "Bytes": "50070202"
       },
       {
-        "At": 181,
-        "Bytes": "00"
+        "At": 177,
+        "Bytes": "0308"
       },
       {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 180,
+        "Bytes": "02"
       }
     ],
     "Report": [
@@ -5589,32 +5860,20 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "400204000308"
+        "Bytes": "400204"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 176,
+        "Bytes": "0308"
       }
     ],
     "Report": [
@@ -5627,32 +5886,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
         "Bytes": "82094D4D4D"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
       }
     ],
     "Report": [
@@ -5665,32 +5908,16 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
         "At": 170,
-        "Bytes": "02030003020000"
+        "Bytes": "0203"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 173,
+        "Bytes": "0302"
       }
     ],
     "Report": [
@@ -5702,32 +5929,24 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
         "At": 170,
-        "Bytes": "020300030100"
+        "Bytes": "0203"
+      },
+      {
+        "At": 173,
+        "Bytes": "0301"
+      },
+      {
+        "At": 176,
+        "Bytes": "01"
       },
       {
         "At": 178,
-        "Bytes": "08210800"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "Bytes": "082108"
       }
     ],
     "Report": [
@@ -5736,11 +5955,162 @@
     ]
   },
   {
-    "Name": "type bodies: cut",
+    "Name": "type bodies: a size of 0",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
+    "Length": 404,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "94"
+      },
+      {
+        "At": 170,
+        "Bytes": "030108"
+      },
+      {
+        "At": 174,
+        "Bytes": "0101"
+      },
+      {
+        "At": 177,
+        "Bytes": "081008"
+      },
+      {
+        "At": 323,
+        "Bytes": "54"
+      },
+      {
+        "At": 331,
+        "Bytes": "38"
+      },
+      {
+        "At": 372,
+        "Bytes": "03"
+      },
+      {
+        "At": 375,
+        "Bytes": "200000000063"
+      },
+      {
+        "At": 384,
+        "Bytes": "40"
+      },
+      {
+        "At": 387,
+        "Bytes": "1450544348020000000100000000000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "type bodies: a size far away",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/small_er.hkx",
+    "Length": 404,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "94"
+      },
+      {
+        "At": 165,
+        "Bytes": "3D"
+      },
+      {
+        "At": 170,
+        "Bytes": "0304000405000506"
+      },
+      {
+        "At": 179,
+        "Bytes": "0607000708"
+      },
+      {
+        "At": 185,
+        "Bytes": "080900090A"
+      },
+      {
+        "At": 191,
+        "Bytes": "0A0B000B0C000C0D000D0E"
+      },
+      {
+        "At": 203,
+        "Bytes": "0E0F"
+      },
+      {
+        "At": 206,
+        "Bytes": "0F10001011001112001213001300086301"
+      },
+      {
+        "At": 226,
+        "Bytes": "2F"
+      },
+      {
+        "At": 228,
+        "Bytes": "4E413114000000000000"
+      },
+      {
+        "At": 240,
+        "Bytes": "0000000000"
+      },
+      {
+        "At": 270,
+        "Bytes": "40"
+      },
+      {
+        "At": 273,
+        "Bytes": "3254504144"
+      },
+      {
+        "At": 280,
+        "Bytes": "0000000000"
+      },
+      {
+        "At": 323,
+        "Bytes": "54"
+      },
+      {
+        "At": 331,
+        "Bytes": "38"
+      },
+      {
+        "At": 360,
+        "Bytes": "03"
+      },
+      {
+        "At": 372,
+        "Bytes": "04"
+      },
+      {
+        "At": 375,
+        "Bytes": "201000000001"
+      },
+      {
+        "At": 384,
+        "Bytes": "40"
+      },
+      {
+        "At": 387,
+        "Bytes": "1450544348020000000100000000000000"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-ItemRange 372 Item 3 (hkRootLevelContainer, 1 at 0x10) goes past the end of the data. The game doesn't check this and reads other memory.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "type bodies: cut",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_no_tna1.hkx",
     "Length": 392,
     "Edits": [
       {
@@ -5757,11 +6127,7 @@
       },
       {
         "At": 192,
-        "Bytes": "02004000000E544853480103126822F2400000285450545200000000"
-      },
-      {
-        "At": 221,
-        "Bytes": "00"
+        "Bytes": "02004000000E544853480103126822F24000002854505452"
       },
       {
         "At": 223,
@@ -5802,36 +6168,24 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "2001008080"
+        "Bytes": "2001"
+      },
+      {
+        "At": 175,
+        "Bytes": "8080"
       },
       {
         "At": 178,
         "Bytes": "03"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
       }
     ],
     "Report": [
@@ -5843,36 +6197,28 @@
     "Reader": "HkxGameReader",
     "Game": "AC6",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_ac6.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 19,
+        "Bytes": "39"
+      },
+      {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "2001008080"
+        "Bytes": "2001"
+      },
+      {
+        "At": 175,
+        "Bytes": "8080"
       },
       {
         "At": 178,
         "Bytes": "03"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
       }
     ],
     "Report": [
@@ -5884,32 +6230,24 @@
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "200100808009"
+        "Bytes": "2001"
+      },
+      {
+        "At": 175,
+        "Bytes": "808009"
       },
       {
         "At": 179,
-        "Bytes": "030000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "Bytes": "03"
       }
     ],
     "Report": [
@@ -5921,32 +6259,28 @@
     "Reader": "HkxGameReader",
     "Game": "AC6",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_ac6.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 19,
+        "Bytes": "39"
+      },
+      {
+        "At": 170,
+        "Bytes": "01"
+      },
+      {
         "At": 172,
-        "Bytes": "200100808009"
+        "Bytes": "2001"
+      },
+      {
+        "At": 175,
+        "Bytes": "808009"
       },
       {
         "At": 179,
-        "Bytes": "030000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "Bytes": "03"
       }
     ],
     "Report": [
@@ -5956,72 +6290,22 @@
   {
     "Name": "type bodies: broken",
     "Reader": "HkxGameReader",
-    "Game": "ER",
-    "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_er.hkx",
-    "Length": 392,
-    "Edits": [
-      {
-        "At": 170,
-        "Bytes": "09090900000000"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
-      }
-    ],
-    "Report": [
-      "- Fatal HKX-Types 173 The body of type 9 is broken: a type or name in it does not exist, or it is there twice. The game refuses the file.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "type bodies: broken",
-    "Reader": "HkxGameReader",
     "Game": "SDT",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_sdt.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
+        "At": 19,
+        "Bytes": "36"
+      },
+      {
+        "At": 21,
+        "Bytes": "32"
+      },
+      {
         "At": 170,
-        "Bytes": "09090900000000"
-      },
-      {
-        "At": 180,
-        "Bytes": "0000"
-      },
-      {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "Bytes": "090909"
       }
     ],
     "Report": [
@@ -6034,32 +6318,20 @@
     "Reader": "HkxGameReader",
     "Game": "DS1R",
     "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_ds1r.hkx",
+    "File": "sb-gameread/hkx/small_no_tbdy.hkx",
     "Length": 392,
     "Edits": [
       {
-        "At": 170,
-        "Bytes": "09090900000000"
+        "At": 19,
+        "Bytes": "35"
       },
       {
-        "At": 180,
-        "Bytes": "0000"
+        "At": 168,
+        "Bytes": "4F44090909"
       },
       {
-        "At": 183,
-        "Bytes": "00"
-      },
-      {
-        "At": 185,
-        "Bytes": "0000000000"
-      },
-      {
-        "At": 192,
-        "Bytes": "0000"
-      },
-      {
-        "At": 195,
-        "Bytes": "000000000000"
+        "At": 210,
+        "Bytes": "4D"
       }
     ],
     "Report": [
@@ -6126,6 +6398,35 @@
     ]
   },
   {
+    "Name": "type hashes: none",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_er.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 226,
+        "Bytes": "09"
+      },
+      {
+        "At": 231,
+        "Bytes": "0040000028545054520000000000"
+      },
+      {
+        "At": 272,
+        "Bytes": "40"
+      },
+      {
+        "At": 275,
+        "Bytes": "30545041440000000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "type hashes: cut",
     "Reader": "HkxGameReader",
     "Game": "ER",
@@ -6156,6 +6457,40 @@
     ]
   },
   {
+    "Name": "type hashes: half a hash",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_er.hkx",
+    "Length": 392,
+    "Edits": [
+      {
+        "At": 226,
+        "Bytes": "0F"
+      },
+      {
+        "At": 232,
+        "Bytes": "E0000001090940"
+      },
+      {
+        "At": 240,
+        "Bytes": "002854505452"
+      },
+      {
+        "At": 277,
+        "Bytes": "0040"
+      },
+      {
+        "At": 280,
+        "Bytes": "002A54504144"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-TypeHash 236 hkRootLevelContainer has the hash 00000000, but the game's own is A0F984BC: it was made for another Havok version. The game's normal loader refuses the file.",
+      "broken"
+    ]
+  },
+  {
     "Name": "type hashes: a type with parameters",
     "Reader": "HkxGameReader",
     "Game": "ER",
@@ -6180,10 +6515,6 @@
     "File": "sb-gameread/hkx/small_er.hkx",
     "Length": 392,
     "Edits": [
-      {
-        "At": 32,
-        "Bytes": "00"
-      },
       {
         "At": 226,
         "Bytes": "13"
@@ -6220,10 +6551,6 @@
     "Length": 392,
     "Edits": [
       {
-        "At": 32,
-        "Bytes": "00"
-      },
-      {
         "At": 226,
         "Bytes": "13"
       },
@@ -6258,10 +6585,6 @@
     "File": "sb-gameread/hkx/small_sdt.hkx",
     "Length": 392,
     "Edits": [
-      {
-        "At": 32,
-        "Bytes": "00"
-      },
       {
         "At": 226,
         "Bytes": "13"
@@ -6298,10 +6621,6 @@
     "Length": 392,
     "Edits": [
       {
-        "At": 32,
-        "Bytes": "00"
-      },
-      {
         "At": 226,
         "Bytes": "13"
       },
@@ -6326,52 +6645,6 @@
       "- Fatal HKX-TypeHash 233 hkRootLevelContainer has the hash 00000001, but the game's own is 96071661: it was made for another Havok version. The game's normal loader refuses the file.",
       "- Fatal HKX-TypeHash 238 int has the hash 00000002, but the game's own is F2226812: it was made for another Havok version. The game's normal loader refuses the file.",
       "broken"
-    ]
-  },
-  {
-    "Name": "another hash, from \"20160200\"",
-    "Reader": "HkxGameReader",
-    "Game": "AC6",
-    "As": "h000000.hkx",
-    "File": "sb-gameread/hkx/small_ac6.hkx",
-    "Length": 392,
-    "Edits": [
-      {
-        "At": 19,
-        "Bytes": "36"
-      },
-      {
-        "At": 21,
-        "Bytes": "32"
-      },
-      {
-        "At": 32,
-        "Bytes": "00"
-      },
-      {
-        "At": 226,
-        "Bytes": "13"
-      },
-      {
-        "At": 231,
-        "Bytes": "0201010000000302"
-      },
-      {
-        "At": 240,
-        "Bytes": "00004000002854505452"
-      },
-      {
-        "At": 277,
-        "Bytes": "00"
-      },
-      {
-        "At": 280,
-        "Bytes": "00004000002654504144"
-      }
-    ],
-    "Report": [
-      "- Notice HKX-OldVersion 233 The file was made with Havok 20160200, and the game has 20190100. A few of Armored Core VI's own files are like this too, but the game's normal loader refuses them, so it may not play.",
-      "loads"
     ]
   },
   {
@@ -6445,10 +6718,6 @@
         "Bytes": "35"
       },
       {
-        "At": 32,
-        "Bytes": "00"
-      },
-      {
         "At": 226,
         "Bytes": "13"
       },
@@ -6490,10 +6759,6 @@
       {
         "At": 21,
         "Bytes": "31"
-      },
-      {
-        "At": 32,
-        "Bytes": "00"
       },
       {
         "At": 226,
@@ -6685,6 +6950,48 @@
     ]
   },
   {
+    "Name": "items: one object",
+    "Reader": "HkxGameReader",
+    "Game": "ER",
+    "As": "h000000.hkx",
+    "File": "sb-gameread/hkx/small_er.hkx",
+    "Length": 380,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "7C"
+      },
+      {
+        "At": 323,
+        "Bytes": "3C"
+      },
+      {
+        "At": 331,
+        "Bytes": "20"
+      },
+      {
+        "At": 360,
+        "Bytes": "40"
+      },
+      {
+        "At": 363,
+        "Bytes": "145054434802"
+      },
+      {
+        "At": 372,
+        "Bytes": "01"
+      },
+      {
+        "At": 375,
+        "Bytes": "0000000000"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Patch 32 The pointer at 0x0 names item 2, but there are 2. The game doesn't check this and crashes.",
+      "broken"
+    ]
+  },
+  {
     "Name": "items: the empty type",
     "Reader": "HkxGameReader",
     "Game": "ER",
@@ -6747,19 +7054,19 @@
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/small_er.hkx",
-    "Length": 428,
+    "Length": 452,
     "Edits": [
       {
         "At": 3,
-        "Bytes": "AC"
+        "Bytes": "C4"
       },
       {
         "At": 323,
-        "Bytes": "6C"
+        "Bytes": "84"
       },
       {
         "At": 331,
-        "Bytes": "50"
+        "Bytes": "68"
       },
       {
         "At": 352,
@@ -6783,18 +7090,19 @@
       },
       {
         "At": 387,
-        "Bytes": "202C"
+        "Bytes": "2030"
       },
       {
         "At": 392,
-        "Bytes": "01000000030000202C000000FFFFFFFF4000001450544348020000000100000000000000"
+        "Bytes": "00000000030000203100000000000000030000202C00000001000000030000202C000000FFFFFFFF4000001450544348020000000100000000000000"
       }
     ],
     "Report": [
       "- Fatal HKX-ItemRange 348 Item 1 (hkRootLevelContainer, 1 at 0x7FFFFFFF) goes past the end of the data. The game doesn't check this and reads other memory.",
       "- Fatal HKX-ItemRange 360 Item 2 (hkArray, 1 at 0xFFFFFFFF) goes past the end of the data. The game doesn't check this and reads other memory.",
       "- Fatal HKX-ItemRange 372 Item 3 (int, 1 at 0x30) goes past the end of the data. The game doesn't check this and reads other memory.",
-      "- Fatal HKX-ItemRange 396 Item 5 (int, -1 at 0x2C) goes past the end of the data. The game doesn't check this and reads other memory.",
+      "- Fatal HKX-ItemRange 396 Item 5 (int, 0 at 0x31) goes past the end of the data. The game doesn't check this and reads other memory.",
+      "- Fatal HKX-ItemRange 420 Item 7 (int, -1 at 0x2C) goes past the end of the data. The game doesn't check this and reads other memory.",
       "broken"
     ]
   },
@@ -6887,27 +7195,27 @@
     "Game": "ER",
     "As": "h000000.hkx",
     "File": "sb-gameread/hkx/small_er.hkx",
-    "Length": 400,
+    "Length": 404,
     "Edits": [
       {
         "At": 3,
-        "Bytes": "90"
+        "Bytes": "94"
       },
       {
         "At": 323,
-        "Bytes": "50"
+        "Bytes": "54"
       },
       {
         "At": 375,
-        "Bytes": "1C"
+        "Bytes": "20"
       },
       {
         "At": 384,
-        "Bytes": "03"
+        "Bytes": "04"
       },
       {
         "At": 388,
-        "Bytes": "FFFFFFFF2900000000000000"
+        "Bytes": "FFFFFFFF290000002800000000000000"
       }
     ],
     "Report": [
@@ -6917,7 +7225,7 @@
     ]
   },
   {
-    "Name": "pointers: nothing after the last",
+    "Name": "pointers: nothing after the last, whatever its type",
     "Reader": "HkxGameReader",
     "Game": "ER",
     "As": "h000000.hkx",
@@ -6938,7 +7246,7 @@
       },
       {
         "At": 392,
-        "Bytes": "0200000000000000"
+        "Bytes": "6300000000000000"
       }
     ],
     "Report": [

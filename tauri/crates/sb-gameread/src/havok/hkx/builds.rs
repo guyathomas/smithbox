@@ -158,23 +158,23 @@ mod tests {
     #[serde(rename_all = "PascalCase")]
     struct Tables {
         version: String,
-        type_sections: Vec<String>,
-        older_versions: Vec<String>,
-        /// Field extras, streamed, packfile, skips a bad degree, unread
-        flags: Vec<bool>,
+        type_sections: String,
+        older_versions: String,
+        flags: String,
         base_size: i32,
-        /// Number of types and hash of their names and sizes
-        compendiums: Vec<(u64, usize, u64)>,
-        hashes: (usize, u64),
-        classes: (usize, u64),
+        /// ID and digest of the names and sizes
+        compendiums: Vec<String>,
+        hashes: String,
+        classes: String,
     }
 
     /// The number of lines and FNV-1a over them.
-    fn digest(lines: impl Iterator<Item = String>) -> (usize, u64) {
-        lines.fold((0, 0xCBF2_9CE4_8422_2325), |(count, hash), line| {
+    fn digest(lines: impl Iterator<Item = String>) -> String {
+        let (count, hash) = lines.fold((0, 0xCBF2_9CE4_8422_2325), |(count, hash), line| {
             let bytes = line.bytes().chain(*b"\n");
             (count + 1, bytes.fold(hash, |hash, byte| (hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01B3)))
-        })
+        });
+        format!("{count} {hash:X}")
     }
 
     #[test]
@@ -187,21 +187,28 @@ mod tests {
         for (kind, expected) in builds.into_iter().zip(all) {
             let build = kind.build();
             let sections: Vec<_> = build.type_sections.iter().map(|id| std::str::from_utf8(id).unwrap()).collect();
-            let mut compendiums: Vec<_> = (build.compendiums.iter())
+            let mut compendiums = build.compendiums.to_vec();
+            compendiums.sort_unstable_by_key(|(id, _)| *id);
+            let compendiums: Vec<_> = (compendiums.iter())
                 .map(|(id, types)| {
                     assert_eq!(types.names.len(), types.sizes.len());
-                    let (count, hash) =
-                        digest(types.names.iter().zip(types.sizes).map(|(name, size)| format!("{name} {size}")));
-                    (*id, count, hash)
+                    let lines = types.names.iter().zip(types.sizes).map(|(name, size)| format!("{name} {size}"));
+                    format!("{id:X} {}", digest(lines))
                 })
                 .collect();
-            compendiums.sort_unstable();
             assert_eq!(build.version, expected.version);
-            assert_eq!(sections, expected.type_sections, "{kind:?}");
-            assert_eq!(build.older_versions, expected.older_versions, "{kind:?}");
-            let flags =
-                [build.field_extras, build.streamed, build.packfile, build.skips_bad_degree, build.unread].to_vec();
-            assert_eq!((flags, build.base_size), (expected.flags, expected.base_size), "{kind:?}");
+            assert_eq!(sections.join(" "), expected.type_sections, "{kind:?}");
+            assert_eq!(build.older_versions.join(" "), expected.older_versions, "{kind:?}");
+            let flags = [
+                ("FieldExtras", build.field_extras),
+                ("Streamed", build.streamed),
+                ("Packfile", build.packfile),
+                ("SkipsBadDegree", build.skips_bad_degree),
+                ("Unread", build.unread),
+            ];
+            let flags: Vec<_> = flags.iter().filter(|(_, is_set)| *is_set).map(|(name, _)| *name).collect();
+            assert_eq!(flags.join(" "), expected.flags, "{kind:?}");
+            assert_eq!(build.base_size, expected.base_size, "{kind:?}");
             assert_eq!(compendiums, expected.compendiums, "{kind:?}");
             let hashes = digest(build.hashes.iter().map(|(name, hash)| format!("{name} {hash:08X}")));
             assert_eq!(hashes, expected.hashes, "{kind:?}");
