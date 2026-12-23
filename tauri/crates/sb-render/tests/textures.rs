@@ -755,6 +755,28 @@ fn a_texture_the_card_does_not_take_is_an_error() {
     assert_eq!(upload(&gpu, "test", &data).err(), Some(UploadError::TooLarge { side: limit + 1, limit }));
 }
 
+/// Rows are padded to 256 bytes on their way to the card, so these take 64 times as much there as in the file
+#[test]
+fn a_texture_without_memory_is_an_error_and_the_next_one_is_not() {
+    let Some(gpu) = gpu() else { return };
+    let limits = gpu.device.limits();
+    let height = u64::from(limits.max_texture_dimension_3d);
+    let depth = (limits.max_buffer_size / 256 + 1).div_ceil(height);
+    if depth > height {
+        eprintln!("left out: this card has room for everything");
+        return;
+    }
+    let too_much = dx10(28, [1, height as i32, depth as i32], 1, &vec![0; (height * depth * 4) as usize]);
+    let error = UploadError::NoMemory(1, height as u32);
+    assert_eq!(upload(&gpu, "test", &read(&too_much)).err(), Some(error.clone()));
+
+    let tables = TextureTables::new(&gpu, SMALL).unwrap();
+    let loaded = TextureResource::load(&tables, &too_much, Sizes::Any).err().unwrap();
+    assert!(matches!(&loaded, LoadError::Upload(actual) if *actual == error) && !loaded.is_expected());
+    assert_eq!(tables.stats(TextureKind::Volume).taken, 1);
+    TextureResource::load(&tables, &dot(1, 1), Sizes::Any).unwrap();
+}
+
 /// One pixel of a color
 fn dot(red: u8, green: u8) -> Texture {
     dx10(28, [1, 1, 1], 1, &[red, green, 0, 255])
@@ -1051,11 +1073,11 @@ fn nothing_panics_without_a_card() {
     let Some(gpu) = gpu() else { return };
     let tables = TextureTables::new(&gpu, SMALL).unwrap();
     let slot = tables.reserve(TextureKind::D2).unwrap();
+    let texture = upload(&gpu, "test", &read(&dot(1, 1))).unwrap();
     gpu.device.destroy();
+    assert_eq!(upload(&gpu, "test", &read(&dot(1, 1))).err(), Some(UploadError::Lost));
     let loaded = TextureResource::load(&tables, &dot(1, 1), Sizes::Any);
-    if let Ok(texture) = upload(&gpu, "test", &read(&dot(1, 1))) {
-        let _ = slot.fill(texture);
-    }
+    let _ = slot.fill(texture);
     tables.update();
     drop((slot, loaded));
     tables.update();
