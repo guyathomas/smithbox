@@ -1,0 +1,165 @@
+{
+  "Types": {
+    "SoulsFormats.NVA+GraphConnection": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "NodeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeNodeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NavMeshConnection": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "FaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "EdgeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeFaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeEdgeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVC": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "3",
+          "Attributes": []
+        },
+        {
+          "Name": "MapUID",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeMapUID",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Connectors",
+          "Type": "List<SoulsFormats.NVC+Connector>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVC+Connector": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "MainNameID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "TargetNameID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NavMeshConnections",
+          "Type": "List<SoulsFormats.NVA+NavMeshConnection>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GraphConnections",
+          "Type": "List<SoulsFormats.NVA+GraphConnection>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}

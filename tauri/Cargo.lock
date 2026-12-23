@@ -3352,6 +3352,7 @@ dependencies = [
 name = "sb-nav"
 version = "3.0.0"
 dependencies = [
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
