@@ -5,10 +5,14 @@
 mod binders;
 #[path = "core/import.rs"]
 mod import;
+#[path = "core/links.rs"]
+mod links;
 #[path = "core/loading.rs"]
 mod loading;
 #[path = "core/projects.rs"]
 mod projects;
+#[path = "core/races.rs"]
+mod races;
 #[path = "core/saving.rs"]
 mod saving;
 #[path = "core/undo.rs"]

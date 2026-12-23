@@ -59,8 +59,12 @@ fn check_all(world: &World, id: i32, version: usize, other: &str, places: &[&str
             binders.iter().map(|binder| bank.place_in(binder, bank.entry(doc).unwrap())).collect::<Vec<_>>()
         })
     };
-    let moved =
-        if world.read(|bank| bank.entry(doc).unwrap().binders().len()) == places.len() { &places[..1] } else { places };
+    let moved = match world.read(|bank| bank.entry(doc).unwrap().binders().len()) {
+        // A second version may not go where the first one is
+        _ if version > 0 => &[DES[2], "/sfx/ds_sfxbnd_commonresources.ffxbnd.dcx"],
+        count if count == places.len() => &places[..1],
+        _ => places,
+    };
     check(world, Move { doc, binders: binders(moved) });
     check(world, Rename { doc, alias: "Sparks".to_owned() });
     check(
@@ -140,6 +144,11 @@ fn what_cant_be_done_changes_nothing() {
     let demons = World::of("des_change");
     let second = demons.read(|bank| bank.get(30).unwrap().versions()[1]);
     let add = demons.host.edit_project(demons.id, |project| project.parts.get_mut::<FxBank>()?.add(second));
+    let place = demons.read(|bank| bank.get(30).unwrap().binders()[0].clone());
+    let join = demons.host.edit_project(demons.id, |project| {
+        project.parts.get_mut::<FxBank>()?.set_binders(second, vec![place]).map(drop)
+    });
+    assert_eq!(code(join), ErrorCode::Refused);
     assert_eq!(code(add), ErrorCode::Internal);
     assert_eq!(world.edit(|project| Ok(snapshot(project))), before);
 

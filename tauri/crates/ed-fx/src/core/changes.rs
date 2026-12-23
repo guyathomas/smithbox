@@ -28,9 +28,7 @@ pub struct NewEntry {
 pub fn new_entry(project: &mut Project, new: NewEntry) -> Result<DocId> {
     let bank = project.parts.get::<FxBank>()?;
     let text = bank.text.clone();
-    if !bank.is_indexed {
-        return Err(AppError::not_loaded(text("FX_Data_Not_Indexed", &[])));
-    }
+    bank.check_indexed()?;
     if new.effect.format() != bank.format.format() {
         return Err(AppError::invalid(text("FX_Data_Other_Format", &[])));
     }
@@ -58,6 +56,9 @@ pub fn new_entry(project: &mut Project, new: NewEntry) -> Result<DocId> {
         record: new.record,
         record_requests: 0,
         has_record: false,
+        has_lost_record: false,
+        replaces_record: false,
+        is_uneven: Arc::default(),
         alias: new.alias,
     };
     project.parts.get_mut::<FxBank>()?.entries.insert(id, entry);
@@ -76,8 +77,12 @@ pub(super) fn open_doc(project: &mut Project, name: &str) -> Result<DocId> {
 }
 
 /// Closes the entries that nothing leads back to: they aren't in the bank or a binder, and no undo step has them. Gives
-/// their number.
+/// their number. Does nothing during a save.
 pub fn close_unused(project: &mut Project) -> Result<usize> {
+    // The bank doesn't know yet which binders get one of them
+    if project.is_saving() {
+        return Ok(0);
+    }
     let in_history = project.docs_in_history();
     let bank = project.parts.get::<FxBank>()?;
     let deleted: HashSet<DocId> = bank.deleted().flat_map(|main| main.versions.iter().copied()).collect();
@@ -120,10 +125,19 @@ impl FxBank {
         Ok(())
     }
 
-    /// The record in the tables is that of the id, so another effect that had the id before leaves it to this one.
+    /// The record in the tables is that of the id, so another effect that had the id before leaves it to this one. If this
+    /// one kept a record of its own when a save removed it, that is written over the one in the tables.
     fn take_over_record(&mut self, main: DocId, effect_id: i32) {
         let is_other = |entry: &&FxEntry| entry.effect_id == effect_id && entry.id != main && entry.has_record;
-        let Some(other) = self.entries.values().find(is_other).map(|entry| entry.id) else { return };
+        let other = self.entries.values().find(is_other).map(|entry| entry.id);
+        if let Ok(entry) = self.entry_mut(main) {
+            entry.has_lost_record = false;
+            entry.replaces_record = other.is_some() && !entry.record.kept.is_empty();
+        }
+        let Some(other) = other else { return };
+        if let Ok(entry) = self.entry_mut(other) {
+            entry.has_lost_record = true;
+        }
         self.set_has_record(other, false);
         self.set_has_record(main, true);
     }
@@ -181,11 +195,19 @@ impl FxBank {
         Ok(old)
     }
 
-    /// Sets the binders that an effect should be in and gives the old ones. A save adds and removes the files. None of them
-    /// may be one of another [version](FxEntry::versions): there the files would have the same name.
+    /// Sets the binders that an effect should be in and gives the old ones. A save adds and removes the files. A binder that
+    /// has another [version](FxEntry::versions) is refused: there the files would have the same name.
     pub fn set_binders(&mut self, doc: DocId, binders: Vec<BinderRef>) -> Result<Vec<BinderRef>> {
         if binders.is_empty() {
             return Err(AppError::refused((self.text)("FX_Data_No_Binder", &[])));
+        }
+        let entry = self.entry(doc)?;
+        let is_taken = |place: &&BinderRef| {
+            let mut others = self.versions_of(entry).filter(|version| version.id != doc);
+            others.any(|version| version.is_in_binder(place.path()))
+        };
+        if let Some(place) = binders.iter().find(is_taken) {
+            return Err(AppError::refused((self.text)("FX_Data_Other_Version", &[place.path().as_str()])));
         }
         let old = std::mem::replace(&mut self.entry_mut(doc)?.binders, sorted(binders));
         self.touch();

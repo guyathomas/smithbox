@@ -96,9 +96,7 @@ impl FxBank {
         binders: &[FileEntry],
         sample: Option<&ResourceSample>,
     ) -> Result<Arc<PendingResource>> {
-        if !self.is_indexed {
-            return Err(AppError::not_loaded((self.text)("FX_Data_Not_Indexed", &[])));
-        }
+        self.check_indexed()?;
         if binders.is_empty() {
             return Err(AppError::invalid((self.text)("FX_Data_No_Binder", &[])));
         }

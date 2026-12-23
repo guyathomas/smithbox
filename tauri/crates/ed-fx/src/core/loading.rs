@@ -102,7 +102,7 @@ pub fn reload(project: &mut Project, doc: DocId) -> Result<()> {
         let entry = bank.entry_mut(doc)?;
         entry.state = LoadState::Unread;
         entry.revision = entry.revision.wrapping_add(1);
-        let is_saved = !entry.is_moved() && bank.has(doc);
+        let is_saved = entry.is_as_saved() && bank.has(doc);
         Ok(if is_saved { Replaced::AsSaved } else { Replaced::Unsaved })
     })?;
     open_effect(project, doc).map(drop)
@@ -243,6 +243,9 @@ mod tests {
             record: RecordState::default(),
             record_requests: 0,
             has_record: false,
+            has_lost_record: false,
+            replaces_record: false,
+            is_uneven: Arc::default(),
             alias: String::new(),
         };
         bank.entries.insert(DOC, entry);

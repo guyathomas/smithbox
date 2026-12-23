@@ -29,12 +29,14 @@ pub struct NewEffect<'a> {
 /// The records of an effect by the names of the tables, in upper case.
 pub type TableRecords = BTreeMap<String, Vec<u8>>;
 
-/// An effect that gets a record in each table where it has none.
+/// An effect that gets a record in each table, at least where it has none.
 #[derive(Debug, Clone, Copy)]
 pub struct RecordAdd<'a> {
     pub id: i32,
     /// Those it had before it was removed.
     pub kept: Option<&'a TableRecords>,
+    /// Whether a kept one goes in place of the one that the table has: that is of another effect that had the id.
+    pub is_replacing: bool,
     /// Without one of those, a copy of what this effect had before the edit. Else it gets the commonest one.
     pub copy_of: Option<i32>,
 }
@@ -44,7 +46,7 @@ pub struct RecordAdd<'a> {
 pub struct EditReport {
     /// Names to replace that the binder doesn't have.
     pub missing: Vec<String>,
-    /// By the id of the effect.
+    /// By the id of the effect. Also those that were replaced.
     pub removed_records: BTreeMap<i32, TableRecords>,
     pub records_added: usize,
     pub records_removed: usize,
@@ -103,6 +105,10 @@ fn edit_tables(files: &mut [BinderFile], edit: &BinderEdit, report: &mut EditRep
         }
         for add in &edit.add_records {
             let kept = add.kept.and_then(|kept| kept.get(&table_name));
+            let is_replacing = add.is_replacing && kept.is_some_and(|kept| kept.len() == table.record_size());
+            if let Some(other) = is_replacing.then(|| table.remove(add.id)).flatten() {
+                report.removed_records.entry(add.id).or_default().insert(table_name.clone(), other);
+            }
             let copy = || before.records().get(&add.copy_of?);
             let record = kept.or_else(copy).cloned().unwrap_or_else(|| before.commonest());
             // A kept one of another size, from another table with the name, is of no use

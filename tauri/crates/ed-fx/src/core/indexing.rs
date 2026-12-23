@@ -1,20 +1,26 @@
 //! Finding the effects and resources in the binders. That takes seconds, because the binders have to be decompressed whole:
 //! up to hundreds of MB in Elden Ring.
 
+mod adding;
+
+pub use adding::index_binder;
+
 use super::binders::{classify, read_order, FileKind, SfxReader};
 use super::changes::open_doc;
 use super::entry::{sorted, BinderRef, FxEntry, LoadState, RecordState, ResourceList};
-use super::files::read_options;
 use super::loading::failure;
-use super::{fxr3_stem, text, FxBank, GameFormat, Packed, ResourceIndex, ResourceKind};
+use super::{fxr3_stem, text, FxBank, GameFormat, IndexState, Packed, ResourceIndex, ResourceKind};
 use parking_lot::{Condvar, Mutex};
 use sb_containers::ReadOptions;
-use sb_contract::{AppError, DocId, Project, Result, TaskContext, VanillaStatus};
-use sb_edit::Edit;
-use sb_project::project_model::{AliasType, FileEntry, FileKind as ListKind, ProjectModel};
+use sb_contract::event::{Cause, DocChanged};
+use sb_contract::{AppError, ChangedIds, DocId, ErrorCode, Event, Project, Result, TaskContext, VanillaStatus};
+use sb_project::project_model::{
+    containers_game, read_options, AliasType, FileEntry, FileKind as ListKind, ProjectModel,
+};
 use sb_project::vfs::{FileSystem, Text, VfsPath};
 use sb_settings::Settings;
 use std::collections::{BTreeMap, HashMap};
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::thread;
@@ -23,29 +29,42 @@ use std::thread;
 const MEMORY: usize = 768 << 20;
 
 /// Finds the effects of the project and puts them in the bank, which must be [loaded](super::load). Does nothing if they
-/// are there already. The progress is in binders. One that can't be read is in the log, and the others are used; after a
-/// cancellation the bank is as before.
+/// are there already. The progress is in binders. One that can't be read is in the log, and the others are used. If none
+/// can be read, the bank keeps the reason in its [`IndexState`]. After a cancellation it is as before the first try.
 pub fn index(cx: &TaskContext) -> Result<()> {
-    let Some(source) = cx.read(Source::new)? else { return Ok(()) };
-    let binders = read_order(source.model.locator.list(ListKind::Effects), source.format.is_ffx());
-    let found = source.read_all(&binders, cx)?;
-    let found = Found::merge(found, &source.format);
-    let count = found.effects.len();
-    let mut found = Some(found);
-    let is_placed = cx.edit(|project| {
-        let bank = project.parts.get::<FxBank>()?;
-        // It was loaded again meanwhile, or another task was faster
-        if bank.is_indexed || !Arc::ptr_eq(&bank.format, &source.format) {
-            return Ok(false);
+    let begin = |project: &mut Project| {
+        let bank = project.parts.get_mut::<FxBank>()?;
+        if bank.is_indexed() {
+            return Ok(None);
         }
-        let found = found.take().ok_or_else(|| AppError::internal("Effects were found twice"))?;
-        place(project, found, &binders)?;
-        Ok(true)
-    })?;
-    if is_placed {
-        tracing::info!("{}", (source.text)("FX_Data_Indexed", &[&count.to_string(), &binders.len().to_string()]));
+        bank.index = IndexState::Unread;
+        Ok(Some(bank.format.clone()))
+    };
+    let Some(format) = cx.edit(begin)? else { return Ok(()) };
+    let found = catch_unwind(AssertUnwindSafe(|| cx.read(Source::of)?.index(cx)));
+    let error = match &found {
+        Ok(Ok(())) => return Ok(()),
+        Ok(Err(error)) => error.clone(),
+        Err(_) => AppError::internal("The search for effects crashed"),
+    };
+    if error.code != ErrorCode::Cancelled {
+        // The first error counts, not one of a project that was closed meanwhile
+        let _ = cx.edit(|project| {
+            let bank = project.parts.get_mut::<FxBank>()?;
+            if !bank.is_indexed() && Arc::ptr_eq(&bank.format, &format) {
+                bank.index = IndexState::Failed(error);
+                announce(project, project.next_version(), Vec::new());
+            }
+            Ok(())
+        });
     }
-    Ok(())
+    found.unwrap_or_else(|panic| resume_unwind(panic))
+}
+
+/// Tells everyone that effects were found or not. Links to effects ask again after any such event, also without documents.
+fn announce(project: &Project, version: u32, docs: Vec<DocId>) {
+    let changed = DocChanged { project: project.id, cause: Cause::Replace, version, docs, ids: ChangedIds::All };
+    project.emit(Event::DocChanged(changed));
 }
 
 /// What reading needs, so that it holds no lock.
@@ -57,17 +76,43 @@ struct Source {
 }
 
 impl Source {
-    /// None if the index is there.
-    fn new(project: &Project) -> Result<Option<Self>> {
-        let bank = project.parts.get::<FxBank>()?;
-        Ok((!bank.is_indexed).then_some(Self::of(project)?))
-    }
-
     fn of(project: &Project) -> Result<Self> {
         let bank = project.parts.get::<FxBank>()?;
         let model = project.parts.get::<ProjectModel>()?.clone();
-        let options = read_options(model.descriptor.project_type, &project.shared.get::<Settings>());
+        let game = containers_game(model.descriptor.project_type)?;
+        let options = read_options(game, &project.shared.get::<Settings>());
         Ok(Self { model, format: bank.format.clone(), options, text: bank.text.clone() })
+    }
+
+    fn index(&self, cx: &TaskContext) -> Result<()> {
+        let binders = read_order(self.model.locator.list(ListKind::Effects), self.format.is_ffx());
+        let found = self.read_all(&binders, cx)?;
+        // Some may be damaged. All of them means something else, such as a library that is missing, and not that the
+        // project has no effects
+        let failed = found.iter().find_map(|binder| binder.error.clone());
+        if let Some(error) = failed.filter(|_| found.iter().all(|binder| !binder.is_open)) {
+            return Err(error);
+        }
+        let found = Found::merge(found, &self.format);
+        let count = found.effects.len();
+        let mut found = Some(found);
+        let is_placed = cx.edit(|project| {
+            let bank = project.parts.get::<FxBank>()?;
+            // It was loaded again meanwhile, or another task was faster
+            if bank.is_indexed() || !Arc::ptr_eq(&bank.format, &self.format) {
+                return Ok(false);
+            }
+            let found = found.take().ok_or_else(|| AppError::internal("Effects were found twice"))?;
+            let version = project.next_version();
+            place(project, found, &binders)?;
+            // With all of them, which nobody can have open yet
+            announce(project, version, Vec::new());
+            Ok(true)
+        })?;
+        if is_placed {
+            tracing::info!("{}", (self.text)("FX_Data_Indexed", &[&count.to_string(), &binders.len().to_string()]));
+        }
+        Ok(())
     }
 
     /// In the order of the binders, whichever is ready first.
@@ -103,11 +148,14 @@ impl Source {
     }
 
     fn read_or_log(&self, binder: &FileEntry, gate: &Gate) -> InBinder {
-        let read = self.read(binder, gate);
-        read.unwrap_or_else(|error| {
+        self.read(binder, gate).unwrap_or_else(|error| {
             self.log(&binder.path, &error);
-            InBinder::new(binder.clone())
+            InBinder { error: Some(self.failed(&binder.path, error)), ..InBinder::new(binder.clone()) }
         })
+    }
+
+    fn failed(&self, binder: &VfsPath, error: AppError) -> AppError {
+        failure((self.text)("FX_Data_Failed_Index_Binder", &[binder.as_str()]), error)
     }
 
     fn log(&self, binder: &VfsPath, error: &AppError) {
@@ -126,6 +174,7 @@ impl Source {
         // The lists have files that some versions of a game don't
         let Some((data, _pass)) = gate.read(files.fs(), &binder.path)? else { return Ok(found) };
         let reader = SfxReader::open(data, self.format.is_ffx(), &self.options)?;
+        found.is_open = true;
         for file in reader.files() {
             let name: Arc<str> = file.name.as_deref().unwrap_or_default().into();
             let resource = |kind, key| (kind, key, name.clone());
@@ -210,6 +259,10 @@ struct InBinder {
     /// By the stem of the effect in upper case.
     lists: HashMap<String, Arc<[u8]>>,
     has_table: bool,
+    /// It is there and could be read, but for single files.
+    is_open: bool,
+    /// Why it couldn't be read.
+    error: Option<AppError>,
 }
 
 struct FoundEffect {
@@ -222,7 +275,15 @@ struct FoundEffect {
 
 impl InBinder {
     fn new(binder: FileEntry) -> Self {
-        Self { binder, effects: Vec::new(), resources: Vec::new(), lists: HashMap::new(), has_table: false }
+        Self {
+            binder,
+            effects: Vec::new(),
+            resources: Vec::new(),
+            lists: HashMap::new(),
+            has_table: false,
+            is_open: false,
+            error: None,
+        }
     }
 }
 
@@ -249,7 +310,7 @@ struct NewVersion {
 impl Found {
     fn merge(binders: Vec<InBinder>, format: &GameFormat) -> Self {
         let mut found = Self::default();
-        for InBinder { binder, effects, resources, lists, has_table } in binders {
+        for InBinder { binder, effects, resources, lists, has_table, .. } in binders {
             if has_table {
                 found.table_binders.push(binder.clone());
             }
@@ -315,7 +376,7 @@ fn place(project: &mut Project, found: Found, binders: &[FileEntry]) -> Result<(
     bank.table_binders = found.table_binders;
     bank.expect_records();
     bank.binders = binders.to_vec();
-    bank.is_indexed = true;
+    bank.index = IndexState::Done;
     bank.touch();
     bank.touch_resources();
     Ok(())
@@ -361,6 +422,9 @@ fn open_versions(
             record: RecordState::default(),
             record_requests: 0,
             has_record: false,
+            has_lost_record: false,
+            replaces_record: false,
+            is_uneven: Arc::default(),
             alias: alias.cloned().unwrap_or_default(),
         });
     }
@@ -385,98 +449,6 @@ impl FxBank {
             let mains: Vec<_> = self.effects.values().copied().collect();
             mains.into_iter().for_each(|main| self.set_has_record(main, true));
         }
-    }
-}
-
-/// Adds a binder that came to the project after the index was made, without touching what is unsaved. An effect that the
-/// bank has with the same content is in this binder too from now on. The answer is what was left out: the effects of which
-/// the bank has another content, by their names, or the binder itself when there is no such file.
-pub fn index_binder(cx: &TaskContext, binder: &FileEntry) -> Result<Vec<String>> {
-    let source = cx.read(Source::of)?;
-    let files = &source.model.files;
-    if !files.fs().exists(&binder.path) {
-        return Ok(vec![binder.path.to_string()]);
-    }
-    let is_in_game = files.vanilla().exists(&binder.path);
-    let read = source.read(binder, &Gate::new(MEMORY));
-    let mut found = Some(
-        read.map_err(|error| failure((source.text)("FX_Data_Failed_Index_Binder", &[binder.path.as_str()]), error))?,
-    );
-    cx.edit(|project| {
-        let bank = project.parts.get::<FxBank>()?;
-        if !bank.is_indexed {
-            return Err(AppError::not_loaded((source.text)("FX_Data_Not_Indexed", &[])));
-        }
-        let found = found.take().ok_or_else(|| AppError::internal("Effects were found twice"))?;
-        add_binder(project, found, is_in_game)
-    })
-}
-
-fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Result<Vec<String>> {
-    let aliases = aliases(project)?;
-    let InBinder { binder, effects, resources, lists, has_table } = found;
-    let mut left_out = Vec::new();
-    for effect in effects {
-        let place = BinderRef { binder: binder.clone(), name: effect.name.clone() };
-        let bank = project.parts.get::<FxBank>()?;
-        if bank.is_id_taken(effect.id) {
-            match bank.version_with(project, effect.id, &effect.content)? {
-                Some(doc) => project.parts.get_mut::<FxBank>()?.found_in(doc, place)?,
-                None => left_out.push(format!("f{}", effect.id)),
-            }
-            continue;
-        }
-        let id = effect.id;
-        let mut version = NewVersion::new(effect, place, &bank.format.clone());
-        version.resource_list = lists.get(&text::fold(text::file_stem(&version.binders[0].name))).cloned();
-        version.vanilla = if is_in_game { VanillaStatus::Unchanged } else { VanillaStatus::Added };
-        version.vanilla_packed = None;
-        for entry in open_versions(project, id, vec![version], aliases.get(&id))? {
-            project.parts.get_mut::<FxBank>()?.insert(entry);
-        }
-    }
-    let bank = project.parts.get_mut::<FxBank>()?;
-    for (kind, key, name) in resources {
-        bank.resources_mut(kind).add(&key, BinderRef { binder: binder.clone(), name });
-    }
-    if has_table && bank.table_binders.iter().all(|known| known.path != binder.path) {
-        bank.table_binders.push(binder.clone());
-        bank.expect_records();
-    }
-    if bank.binders.iter().all(|known| known.path != binder.path) {
-        bank.binders.push(binder);
-        bank.binders = read_order(&bank.binders, bank.format.is_ffx());
-    }
-    bank.touch();
-    bank.touch_resources();
-    Ok(left_out)
-}
-
-impl FxBank {
-    /// The version of an effect that has this content now, unsaved edits included.
-    fn version_with(&self, project: &Project, effect_id: i32, content: &Packed) -> Result<Option<DocId>> {
-        let Some(main) = self.get(effect_id) else { return Ok(None) };
-        for version in self.versions_of(main) {
-            let is_edited = version.effect().is_some() && project.documents().is_unsaved(version.id);
-            let is_same = match (&version.packed, is_edited) {
-                (Some(packed), false) => packed == content,
-                _ => content.is_same(&self.source(version.id)?.to_bytes()?)?,
-            };
-            if is_same {
-                return Ok(Some(version.id));
-            }
-        }
-        Ok(None)
-    }
-
-    /// An effect was found in one more binder.
-    fn found_in(&mut self, doc: DocId, place: BinderRef) -> Result<()> {
-        let entry = self.entry_mut(doc)?;
-        if !entry.is_in_binder(place.path()) {
-            entry.binders = sorted(entry.binders.iter().cloned().chain([place.clone()]).collect());
-        }
-        entry.on_disk = sorted(entry.on_disk.iter().cloned().chain([place]).collect());
-        Ok(())
     }
 }
 

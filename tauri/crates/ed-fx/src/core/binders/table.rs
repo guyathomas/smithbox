@@ -51,6 +51,11 @@ impl EffectTable {
         data
     }
 
+    /// The bytes of each record.
+    pub fn record_size(&self) -> usize {
+        self.record_size
+    }
+
     pub fn records(&self) -> &BTreeMap<i32, Vec<u8>> {
         &self.records
     }

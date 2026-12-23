@@ -1,31 +1,32 @@
 use super::write::Outcome;
-use super::{address, Job, Save};
+use super::{address, Job, Removal, Save};
 use crate::core::binders::TableRecords;
 use crate::core::entry::{sorted, BinderRef};
 use crate::core::{FxBank, FxEntry};
 use sb_contract::{DocId, Project};
 use sb_edit::Edit;
+use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
 impl Save {
     /// Notes what a binder has now. The bank may have changed since the save began, so only what was written counts.
     pub(super) fn note(&self, project: &mut Project, job: &Job, outcome: Outcome) {
         let Ok(bank) = project.parts.get_mut::<FxBank>() else { return };
-        for (_, id) in &job.remove_records {
-            if let Some(records) = outcome.removed_records.get(id) {
-                self.note_removed_records(bank, job, *id, records);
-            }
+        for (id, records) in &outcome.removed_records {
+            self.note_removed_records(bank, job, *id, records);
         }
         for doc in job.docs_written() {
             if !outcome.not_written.contains(&doc) {
                 self.note_effect(bank, job, doc);
             }
         }
-        for removal in &job.removals {
+        let is_gone = |removal: &&Removal| !outcome.not_removed.contains(&removal.doc);
+        for removal in job.removals.iter().filter(is_gone) {
             set_on_disk(bank, removal.doc, job, Vec::new());
         }
         self.note_tables(bank, job, &outcome);
         self.note_resources(bank, job, &outcome);
+        bank.note_save();
         bank.touch();
         // Their documents count as saved, because the file was written
         for doc in &outcome.not_written {
@@ -43,6 +44,7 @@ impl Save {
         let Some(write) = writes().next() else { return };
         let Ok(file) = write.effect.file(&self.text).0 else { return };
         let Ok(entry) = bank.entry_mut(doc) else { return };
+        entry.is_uneven.store(false, Ordering::Relaxed);
         entry.packed = Some(file.packed.clone());
         entry.vanilla = file.vanilla;
         entry.vanilla_packed = file.vanilla_packed.clone();
@@ -50,16 +52,28 @@ impl Save {
         entry.is_list_replaced |= is_replacing && !self.is_ffx;
     }
 
-    /// The records of a deleted effect stay with it. If it was restored meanwhile, it needs them again.
+    /// The records that a save took out of a table stay with the effect that had them. Those that had the id before it get
+    /// a copy if they have none of their own, because any of them may be restored.
     fn note_removed_records(&self, bank: &mut FxBank, job: &Job, id: i32, records: &TableRecords) {
         let owner = job.remove_records.iter().find(|(_, removed)| *removed == id).map(|(doc, _)| *doc);
-        let Some(owner) = owner else { return };
-        let is_back = bank.has(owner);
-        let Ok(entry) = bank.entry_mut(owner) else { return };
-        let kept = Arc::make_mut(&mut entry.record.kept);
-        kept.entry(job.binder.path.key().to_owned()).or_default().extend(records.clone());
-        if is_back {
-            entry.request_record();
+        let there = bank.get(id).map(FxEntry::id);
+        for entry in bank.entries.values_mut().filter(|entry| entry.effect_id == id) {
+            let is_owner = owner == Some(entry.id);
+            // It was restored or made during the save. A new one that asks for a record doesn't want this one
+            let is_without = owner.is_some() && there == Some(entry.id) && (is_owner || !entry.record.is_needed);
+            if !is_owner && !is_without && !entry.has_lost_record {
+                continue;
+            }
+            let kept = Arc::make_mut(&mut entry.record.kept).entry(job.binder.path.key().to_owned()).or_default();
+            for (table, record) in records {
+                match is_owner && !entry.replaces_record {
+                    true => _ = kept.insert(table.clone(), record.clone()),
+                    false => _ = kept.entry(table.clone()).or_insert_with(|| record.clone()),
+                }
+            }
+            if is_without {
+                entry.request_record();
+            }
         }
     }
 
@@ -78,6 +92,7 @@ impl Save {
         for record in job.add_records.iter().filter(|_| !progress.has_unread_tables) {
             if let Ok(entry) = bank.entry_mut(record.doc) {
                 entry.record.is_needed &= entry.record_requests != record.request;
+                entry.replaces_record &= entry.record.is_needed;
             }
         }
     }

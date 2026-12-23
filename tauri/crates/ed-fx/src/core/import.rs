@@ -1,7 +1,6 @@
 //! Turns a file that the user picks into a texture, model or animation as the game's binders have them: like one of the
 //! game's own files of that kind.
 
-use super::files::read_options;
 use super::{text, FxBank, PendingResource, ResourceKind, ResourceSample, SampleSource};
 use sb_assets::flver::{flver0::Flver0, flver2::Flver2};
 use sb_assets::tpf::{Dds, DxgiFormat, Platform, Texture, Tpf};
@@ -9,7 +8,7 @@ use sb_containers::{Bnd3, Bnd4, DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, InFile, ProjectType, Result, TaskContext};
 use sb_edit::Edit;
 use sb_io::SoulsFile;
-use sb_project::project_model::{FileEntry, ProjectModel};
+use sb_project::project_model::{containers_game, read_options, FileEntry, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Text};
 use sb_settings::Settings;
 use std::borrow::Cow;
@@ -193,6 +192,8 @@ struct Plan {
     file_name: String,
     binders: Vec<FileEntry>,
     sample: Option<SampleSource>,
+    /// [`FxBank::saves`] when the binder of the sample wasn't read yet.
+    saves: u32,
     game: ProjectType,
     files: ProjectFiles,
     options: ReadOptions,
@@ -205,7 +206,7 @@ pub fn import_resource(cx: &TaskContext, new: &NewImport, codec: &dyn TextureCod
         let bank = project.parts.get::<FxBank>()?;
         let model = project.parts.get::<ProjectModel>()?;
         let game = model.descriptor.project_type;
-        let options = read_options(game, &project.shared.get::<Settings>());
+        let options = read_options(containers_game(game)?, &project.shared.get::<Settings>());
         bank.plan(new, game, model.files.clone(), options)
     })?;
     let file = std::fs::read(&new.path).in_file(&new.path)?;
@@ -216,7 +217,8 @@ pub fn import_resource(cx: &TaskContext, new: &NewImport, codec: &dyn TextureCod
         if !bank.has(new.doc) {
             return Err(bank.gone());
         }
-        if let Some(source) = &plan.sample {
+        // After a save the binder may have another file in its place
+        if let Some(source) = plan.sample.as_ref().filter(|_| bank.saves() == plan.saves) {
             bank.keep_sample(source, &sample);
         }
         let Plan { name, file_name, binders, .. } = &plan;
@@ -236,6 +238,7 @@ impl FxBank {
         Ok(Plan {
             file_name: format!("{name}{}", self.resource_extension(new.kind)),
             name,
+            saves: self.saves(),
             sample: binders.first().and_then(|binder| self.sample_source(new.kind, binder)),
             binders,
             game,

@@ -89,6 +89,7 @@ fn edits_of_the_older_binders() {
                 .map(|(record, kept)| RecordAdd {
                     id: record[0],
                     kept: (record[2] > 0).then_some(kept),
+                    is_replacing: false,
                     copy_of: Some(record[1]),
                 })
                 .collect(),

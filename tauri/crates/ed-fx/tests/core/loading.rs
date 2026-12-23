@@ -411,3 +411,68 @@ fn damaged_projects_never_panic() {
     }
     assert!(read > 120, "{read}");
 }
+
+#[test]
+fn a_binder_that_is_added_again_changes_nothing() {
+    let world = World::of("er_files");
+    let common = world.binder(&format!("/{COMMON}"));
+    let [moved, main] = [301, 310].map(|id| world.main(id));
+    world.move_to(moved, &[&format!("/{MAP}")]);
+    let kind = ResourceKind::Texture;
+    let waiting = world.stage(main, 300, kind, None, b"new".to_vec());
+    let places = || world.read(|bank| bank.resources(kind).get("s00300_a").unwrap().places.clone());
+    let (unsaved, found) = (world.unsaved(), places());
+    assert!(index_binder(&world.cx(), &common).unwrap().is_empty());
+    assert_eq!((world.unsaved(), places()), (unsaved, found), "the effect is still to leave the binder");
+    world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(&waiting)));
+    assert_eq!(places().len(), 1);
+    world.save_all();
+
+    // A binder comes with a file that waits for it
+    let new = entry("/sfx/sfxbnd_c7777.ffxbnd.dcx");
+    let waiting = world.edit(|project| {
+        let bank = project.parts.get_mut::<FxBank>()?;
+        bank.stage_file(kind, "s1_a", "s1_a.tpf", b"new".to_vec(), std::slice::from_ref(&new), None)
+    });
+    world.write("project/sfx/sfxbnd_c7777.ffxbnd.dcx", &bnd4(&[(100_000, "N:\\tex\\s1_a.tpf", b"old")]));
+    assert!(index_binder(&world.cx(), &new).unwrap().is_empty());
+    world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(&waiting)));
+    let names = world.read(|bank| {
+        let places = &bank.resources(kind).get("s1_a").unwrap().places;
+        places.iter().map(|place| place.name.to_string()).collect::<Vec<_>>()
+    });
+    assert_eq!(names, ["N:\\tex\\s1_a.tpf"]);
+}
+
+/// The tables of the other binders may know it already.
+#[test]
+fn the_record_of_an_effect_that_comes_later_goes_with_it() {
+    let world = World::of("ds2_tables");
+    let tables = "project/sfx/sfx9999.ffxbnd.dcx";
+    let new = entry("/sfx/sfx7777.ffxbnd.dcx");
+    std::fs::create_dir_all(world.folder.join("project/sfx")).unwrap();
+    let id = world.read(|bank| (1..).find(|id| !bank.is_id_taken(*id))).unwrap();
+    world.write("project/sfx/sfx7777.ffxbnd.dcx", &bnd4(&[(0, &format!("f{id:07}.ffx"), &sample("ds2_random8.bin"))]));
+    assert!(index_binder(&world.cx(), &new).unwrap().is_empty());
+    let main = world.main(id);
+    world.edit(|project| project.parts.get_mut::<FxBank>()?.set_record(main, RecordState::needed(None)));
+    world.put(main, &sample("ds2_random9.bin"));
+    world.save_all();
+    let has_record = || {
+        let table = world.bytes_in(tables, "sfxParameter.sfxparam");
+        ed_fx::core::binders::EffectTable::read(&table).unwrap().records().contains_key(&id)
+    };
+    assert!(has_record());
+    // As after the project is opened again, but for the index
+    load(&world.cx()).unwrap();
+    world.write("project/sfx/later", &[]);
+    std::fs::rename(world.folder.join("project/sfx/sfx7777.ffxbnd.dcx"), world.folder.join("project/sfx/later"))
+        .unwrap();
+    index(&world.cx()).unwrap();
+    std::fs::rename(world.folder.join("project/sfx/later"), world.folder.join("project/sfx/sfx7777.ffxbnd.dcx"))
+        .unwrap();
+    assert!(index_binder(&world.cx(), &new).unwrap().is_empty());
+    world.presence(&[world.main(id)], false);
+    world.save_all();
+    assert!(!has_record());
+}

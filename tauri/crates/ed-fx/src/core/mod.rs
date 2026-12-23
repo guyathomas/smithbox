@@ -10,10 +10,10 @@
 pub mod binders;
 mod changes;
 mod entry;
-mod files;
 mod format;
 mod import;
 mod indexing;
+mod links;
 mod loading;
 mod resources;
 mod saving;
@@ -21,9 +21,11 @@ mod staging;
 mod text;
 
 use sb_contract::{AppError, DocId, Part, Registry, Result, VanillaStatus};
+use sb_core::reference_helpers::Resolver;
 use sb_project::project_model::FileEntry;
 use sb_project::vfs::Text;
 use std::collections::{BTreeMap, HashMap};
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, OnceLock};
 
 pub use changes::{close_unused, new_entry, NewEntry};
@@ -39,6 +41,7 @@ pub use saving::{save, unsaved_entries};
 pub use staging::PendingResource;
 
 use format::Content;
+use links::EffectResolver;
 use resources::{Facts, Samples};
 use staging::Waiting;
 
@@ -48,6 +51,17 @@ pub const EDITOR: &str = "fx";
 /// There are no commands: those of the list, the tree and the inspector are in their packages.
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(FxEditor));
+    r.service::<dyn Resolver>(Arc::new(EffectResolver));
+}
+
+/// How far the effects are found.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum IndexState {
+    /// Nobody asked for them yet, or a task is looking.
+    Unread,
+    /// There are none, for this reason. [`index`] tries again.
+    Failed(AppError),
+    Done,
 }
 
 /// The effects of an open project, with their textures, models and animations.
@@ -55,7 +69,7 @@ pub struct FxBank {
     format: Arc<GameFormat>,
     ignore_asserts: bool,
     text: Text,
-    is_indexed: bool,
+    index: IndexState,
     /// The main version of each effect, by its id.
     effects: BTreeMap<i32, DocId>,
     /// All of them, also those that aren't in the bank now: deleted ones, and new ones whose making was undone.
@@ -68,6 +82,8 @@ pub struct FxBank {
     /// Every binder that could have an effect.
     binders: Vec<FileEntry>,
     table_binders: Vec<FileEntry>,
+    /// How many saves of effects have begun: see [`saves`](Self::saves).
+    saves: AtomicU32,
     pending: Vec<Waiting>,
     samples: Samples,
     facts: OnceLock<Facts>,
@@ -84,7 +100,7 @@ impl FxBank {
             format: Arc::new(format),
             ignore_asserts,
             text,
-            is_indexed: false,
+            index: IndexState::Unread,
             effects: BTreeMap::new(),
             entries: HashMap::new(),
             deleted: Vec::new(),
@@ -93,6 +109,7 @@ impl FxBank {
             animations: ResourceIndex::default(),
             binders: Vec::new(),
             table_binders: Vec::new(),
+            saves: AtomicU32::new(0),
             pending: Vec::new(),
             samples: Samples::default(),
             facts: OnceLock::new(),
@@ -108,7 +125,33 @@ impl FxBank {
 
     /// Whether [`index`] is done. Until then there are no effects.
     pub fn is_indexed(&self) -> bool {
-        self.is_indexed
+        self.index == IndexState::Done
+    }
+
+    /// How far [`index`] is.
+    pub fn index_state(&self) -> &IndexState {
+        &self.index
+    }
+
+    /// For what needs the effects.
+    fn check_indexed(&self) -> Result<()> {
+        match &self.index {
+            IndexState::Done => Ok(()),
+            IndexState::Unread => Err(AppError::not_loaded((self.text)("FX_Data_Not_Indexed", &[]))),
+            IndexState::Failed(error) => Err(error.clone()),
+        }
+    }
+
+    /// Another number once a save began that writes binders. Who reads a binder without holding the project notes this
+    /// first, and doesn't keep what it read if the number is another afterwards. A file that is read after the save began
+    /// is as the save left it, because it is reserved until then.
+    fn saves(&self) -> u32 {
+        self.saves.load(Ordering::Relaxed)
+    }
+
+    /// The project is only locked for reading when a save begins.
+    fn note_save(&self) {
+        self.saves.fetch_add(1, Ordering::Relaxed);
     }
 
     /// Goes up with every change of the entries, their binders and aliases, and of the index.

@@ -1,16 +1,17 @@
-use super::{Job, Save, SavedEffect, Write};
+use super::{Job, Removal, Save, SavedEffect, Write};
 use crate::core::binders::{
     add_fxr3_effect, add_resource, apply, remove_fxr3_effect, resource_list, BinderEdit, NewEffect, NewList,
     NewResource, RecordAdd, SfxBinder, TableRecords,
 };
-use crate::core::files::compress;
 use crate::core::loading::failure;
 use crate::core::{text, PendingResource};
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, FailedFile, InFile, Result};
 use sb_edit::SaveFiles;
+use sb_project::project_model::compress_for_save;
 use sb_project::vfs::VfsPath;
 use std::collections::{BTreeMap, HashSet};
+use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
 /// What came of a binder that was written.
@@ -18,6 +19,8 @@ use std::sync::Arc;
 pub struct Outcome {
     /// Effects that aren't in it as they should be.
     pub not_written: HashSet<DocId>,
+    /// Effects that are still in it although they are to leave it, because they got into no other binder.
+    pub not_removed: HashSet<DocId>,
     pub removed_records: BTreeMap<i32, TableRecords>,
     /// A table that is damaged was left as it is.
     pub has_unread_tables: bool,
@@ -34,16 +37,26 @@ struct Ready<'a> {
 
 impl Save {
     pub(super) fn write(&self, job: &Job, twin: Option<&VfsPath>, files: &SaveFiles) -> Result<Outcome> {
+        self.progress.lock().tried.extend(job.docs_written());
+        let outcome = self.write_binder(job, twin, files)?;
+        self.progress.lock().written.extend(job.docs_written().difference(&outcome.not_written));
+        Ok(outcome)
+    }
+
+    fn write_binder(&self, job: &Job, twin: Option<&VfsPath>, files: &SaveFiles) -> Result<Outcome> {
         let path = &job.binder.path;
         let mut outcome = Outcome::default();
         let ready = self.effects(job, &mut outcome)?;
+        let (stays, removals): (Vec<_>, Vec<_>) =
+            job.removals.iter().partition(|removal| self.has_to_stay(job, removal));
+        outcome.not_removed = stays.into_iter().map(|removal| removal.doc).collect();
 
         let data = files.files().fs().read(path)?;
         let (mut binder, compression) = SfxBinder::read(&data, self.is_ffx, &self.options).in_file(path.as_str())?;
         drop(data);
         let missing = match self.is_ffx {
-            true => self.edit_ffx(job, &ready, binder.files_mut(), &mut outcome, files),
-            false => edit_fxr3(job, &ready, binder.files_mut()),
+            true => self.edit_ffx(job, &removals, &ready, binder.files_mut(), &mut outcome, files),
+            false => edit_fxr3(&removals, &ready, binder.files_mut()),
         };
         for effect in missing {
             let message = (self.text)("FX_Data_Failed_Find_Effect", &[&effect.stem, path.as_str()]);
@@ -56,13 +69,24 @@ impl Save {
         drop(binder);
         let twin = twin.filter(|twin| files.files().fs().exists(twin));
         let plain_twin = twin.map(|twin| (twin, plain.clone()));
-        let data = compress(plain, compression, &self.text)?;
-        match &plain_twin {
-            Some((twin, plain)) => files.write_pair((path, &data), (twin, plain))?,
-            None => files.write(path, &data)?,
+        let data = compress_for_save(plain, compression, &self.text)?;
+        let is_written = match &plain_twin {
+            Some((twin, plain)) => files.write_pair((path, &data), (twin, plain)),
+            None => files.write(path, &data),
+        };
+        // One of a pair may be written when the other fails
+        if is_written.is_ok() || plain_twin.is_some() {
+            ready.iter().for_each(|ready| ready.write.effect.is_uneven.store(true, Ordering::Relaxed));
         }
+        is_written?;
         self.log(job, data.len(), &outcome);
         Ok(outcome)
+    }
+
+    /// An effect that got into none of its new binders stays in the old ones, unless another one takes its name there.
+    fn has_to_stay(&self, job: &Job, removal: &Removal) -> bool {
+        let is_replaced = |write: &Write| text::is_same(&write.name, &removal.place.name);
+        self.progress.lock().is_nowhere(removal.doc) && !job.writes.iter().any(is_replaced)
     }
 
     /// The effects of the binder as files. One that can't be made is left out, unless there is nothing else to write: then
@@ -102,6 +126,7 @@ impl Save {
     fn edit_ffx<'a>(
         &self,
         job: &Job,
+        removals: &[&Removal],
         ready: &[Ready<'a>],
         binder: &mut Vec<BinderFile>,
         outcome: &mut Outcome,
@@ -114,14 +139,19 @@ impl Save {
             id: ready.write.effect.effect_id,
         };
         let edit = BinderEdit {
-            remove: job.removals.iter().map(|removal| &*removal.place.name).collect(),
+            remove: removals.iter().map(|removal| &*removal.place.name).collect(),
             add: new.into_iter().map(add).collect(),
             replace: known.iter().map(|ready| (&*ready.write.name, ready.bytes)).collect(),
             remove_records: job.remove_records.iter().map(|(_, id)| *id).collect(),
             add_records: job
                 .add_records
                 .iter()
-                .map(|record| RecordAdd { id: record.id, kept: record.kept.as_ref(), copy_of: record.copy_of })
+                .map(|record| RecordAdd {
+                    id: record.id,
+                    kept: record.kept.as_ref(),
+                    is_replacing: record.is_replacing,
+                    copy_of: record.copy_of,
+                })
                 .collect(),
         };
         let report = apply(binder, &edit);
@@ -152,9 +182,9 @@ impl Save {
 }
 
 /// Changes a binder of the newer games. Gives the effects that it should have and doesn't.
-fn edit_fxr3<'a>(job: &Job, ready: &[Ready<'a>], files: &mut Vec<BinderFile>) -> Vec<&'a SavedEffect> {
+fn edit_fxr3<'a>(removals: &[&Removal], ready: &[Ready<'a>], files: &mut Vec<BinderFile>) -> Vec<&'a SavedEffect> {
     // First, so that an effect that was deleted and made again gets a new file
-    for removal in &job.removals {
+    for removal in removals {
         remove_fxr3_effect(files, &removal.place.name, &removal.stem);
     }
     let mut missing = Vec::new();

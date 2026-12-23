@@ -5,6 +5,7 @@ use sb_contract::{DocId, Result, VanillaStatus};
 use sb_fx::fxr3::{FxrGame, FxrSchema};
 use sb_fxmodel::fx_model::{FxEffect, FxrEffect};
 use sb_project::vfs::Text;
+use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, OnceLock};
 
 /// An effect as it was when the save began.
@@ -21,6 +22,8 @@ pub struct SavedEffect {
     packed: Option<Packed>,
     vanilla: VanillaStatus,
     vanilla_packed: Option<Packed>,
+    /// That of the entry.
+    pub is_uneven: Arc<AtomicBool>,
     file: OnceLock<Result<EffectFile>>,
 }
 
@@ -49,6 +52,7 @@ impl SavedEffect {
             packed: entry.packed.clone(),
             vanilla: entry.vanilla,
             vanilla_packed: entry.vanilla_packed.clone(),
+            is_uneven: entry.is_uneven.clone(),
             file: OnceLock::new(),
         })
     }

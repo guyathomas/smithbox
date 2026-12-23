@@ -10,7 +10,6 @@ mod write;
 
 use super::binders::TableRecords;
 use super::entry::{is_in, FxEntry};
-use super::files::read_options;
 use super::{FxBank, PendingResource, EDITOR};
 use effect::SavedEffect;
 use indexmap::IndexMap;
@@ -18,7 +17,7 @@ use parking_lot::Mutex;
 use sb_containers::ReadOptions;
 use sb_contract::{DocId, FailedFile, Project, Result, SaveReport, TaskContext, UnsavedFile};
 use sb_edit::{Edit, PendingFile};
-use sb_project::project_model::{FileEntry, ProjectModel};
+use sb_project::project_model::{containers_game, read_options, FileEntry, ProjectModel};
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::Settings;
 use std::collections::{HashMap, HashSet};
@@ -82,16 +81,19 @@ fn pending_files(
     let model = project.parts.get::<ProjectModel>()?;
     let save = Save {
         is_ffx: bank.format.is_ffx(),
-        options: read_options(model.descriptor.project_type, &project.shared.get::<Settings>()),
+        options: read_options(containers_game(model.descriptor.project_type)?, &project.shared.get::<Settings>()),
         has_plain_twins: bank.format.is_ffx() && model.descriptor.project_type != sb_contract::ProjectType::DES,
         text: bank.text.clone(),
         failed: failed.clone(),
         progress: Mutex::default(),
     };
     let jobs = Jobs::collect(bank, entries);
+    if !jobs.0.is_empty() {
+        bank.note_save();
+    }
     save.progress.lock().count(jobs.0.values());
     let save = Arc::new(save);
-    jobs.0.into_values().map(|job| job.into_pending(&save)).collect()
+    jobs.in_order().into_iter().map(|job| job.into_pending(&save)).collect()
 }
 
 /// What all binders of a save share.
@@ -114,6 +116,9 @@ struct Progress {
     /// The binders with tables.
     tables: usize,
     has_unread_tables: bool,
+    /// Effects that some binder was to get, and those that at least one has.
+    tried: HashSet<DocId>,
+    written: HashSet<DocId>,
 }
 
 impl Progress {
@@ -123,6 +128,11 @@ impl Progress {
             job.resources.iter().for_each(|resource| *self.resources.entry(address(resource)).or_default() += 1);
             self.tables += usize::from(job.has_records());
         }
+    }
+
+    /// Whether an effect was to get into other binders of this save, and none has it.
+    fn is_nowhere(&self, doc: DocId) -> bool {
+        self.tried.contains(&doc) && !self.written.contains(&doc)
     }
 }
 
@@ -163,6 +173,8 @@ struct NewRecord {
     id: i32,
     copy_of: Option<i32>,
     kept: Option<TableRecords>,
+    /// See [`FxEntry::replaces_record`].
+    is_replacing: bool,
 }
 
 impl Job {
@@ -249,6 +261,27 @@ impl Jobs {
         jobs
     }
 
+    /// The binders that get an effect come before those that it leaves, so that it stays there if all of them fail. That
+    /// isn't possible when effects change places.
+    fn in_order(self) -> Vec<Job> {
+        let mut left: Vec<Job> = self.0.into_values().collect();
+        let mut sorted = Vec::with_capacity(left.len());
+        let mut to_come: HashMap<DocId, usize> = HashMap::new();
+        for doc in left.iter().flat_map(Job::docs_written) {
+            *to_come.entry(doc).or_default() += 1;
+        }
+        while !left.is_empty() {
+            let is_waiting = |removal: &Removal| to_come.get(&removal.doc).is_some_and(|count| *count > 0);
+            let next = left.iter().position(|job| !job.removals.iter().any(is_waiting));
+            let job = left.remove(next.unwrap_or_default());
+            for doc in job.docs_written() {
+                to_come.entry(doc).and_modify(|count| *count -= 1);
+            }
+            sorted.push(job);
+        }
+        sorted
+    }
+
     fn of(&mut self, binder: &FileEntry) -> &mut Job {
         self.0.entry(binder.path.key().to_owned()).or_insert_with(|| Job::new(binder))
     }
@@ -271,6 +304,7 @@ impl Jobs {
                 id: entry.effect_id,
                 copy_of: entry.record.copy_of,
                 kept: entry.record.kept.get(binder.path.key()).cloned(),
+                is_replacing: entry.replaces_record,
             };
             job.add_records = added.iter().map(record).collect();
         }

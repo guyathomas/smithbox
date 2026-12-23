@@ -10,6 +10,7 @@ license.workspace = true
 sb-assets = { path = "../sb-assets" }
 sb-containers.workspace = true
 sb-contract.workspace = true
+sb-core.workspace = true
 sb-edit.workspace = true
 sb-fx = { path = "../sb-fx" }
 sb-fxmodel = { path = "../sb-fxmodel" }

@@ -5,6 +5,7 @@
     { "Key": "FX_Data_Effect_Not_Loaded", "Text": "This effect isn't open, so it can't be changed." },
     { "Key": "FX_Data_Other_Format", "Text": "This effect is in the format of another game." },
     { "Key": "FX_Data_No_Binder", "Text": "Choose at least one binder." },
-    { "Key": "FX_Data_Id_Taken", "Text": "There is an effect with the ID {0} already." }
+    { "Key": "FX_Data_Id_Taken", "Text": "There is an effect with the ID {0} already." },
+    { "Key": "FX_Data_Other_Version", "Text": "{0} has another version of this effect already, under the same name." }
   ]
 }

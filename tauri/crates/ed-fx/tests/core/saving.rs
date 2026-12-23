@@ -556,3 +556,189 @@ fn a_binder_and_its_plain_twin_are_written_together() {
     assert_eq!(bytes(TABLES), bytes(twin));
     assert_eq!(bytes(TABLES), saved(&world, main));
 }
+
+// ---- What the check found ----
+
+/// C# would call the effect saved, and one binder would keep what was dropped.
+#[test]
+fn dropping_what_a_save_wrote_in_some_binders_only_isnt_saved() {
+    let world = World::of("er_files");
+    let main = world.main(300);
+    let before = now(&world, main);
+    world.put(main, &sample("rich_ER.fxr"));
+    let is_full = refuse(&world, MAP);
+    assert_eq!(world.save().failed.len(), 1);
+    let written = stored(&world, COMMON, 300);
+    assert_ne!(written, before);
+    world.edit(|project| reload(project, main));
+    assert_eq!(now(&world, main), before);
+    assert!(world.is_unsaved(main));
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all().len(), 3);
+    assert!([COMMON, MAP, CHARACTER].iter().all(|binder| stored(&world, binder, 300) == before));
+    // From here on it is as in its files again
+    world.put(main, &sample("rich_ER.fxr"));
+    world.edit(|project| reload(project, main));
+    assert!(!world.is_unsaved(main));
+
+    // Of a binder and its plain twin, the first can be written when the second fails
+    let world = World::of("ds2_tables");
+    let main = world.main(20);
+    let is_full = refuse(&world, "/sfx/sfx9999.ffxbnd");
+    world.put(main, &sample("ds2_random8.bin"));
+    assert_eq!(world.save().failed.len(), 1);
+    world.edit(|project| reload(project, main));
+    assert!(world.is_unsaved(main));
+    is_full.store(false, Relaxed);
+    world.save_all();
+}
+
+/// C# removes it from its old binder, and then no file has it.
+#[test]
+fn an_effect_whose_new_binder_fails_stays_in_the_old_one() {
+    let world = World::of("er_files");
+    let [moved, other, map] = [301, 310, 10_000_000].map(|id| world.main(id));
+    world.put(other, &sample("rich_ER.fxr"));
+    world.move_to(moved, &[MAP]);
+    let is_full = refuse(&world, MAP);
+    let report = world.save();
+    assert_eq!((report.saved.as_slice(), report.failed.len()), (&[COMMON.to_owned()][..], 1));
+    assert!(has(&world, COMMON, 301));
+    assert!(!world.is_unsaved(other) && world.is_unsaved(moved));
+    assert_eq!(world.unsaved(), [format!("{COMMON} (remove f000000301)"), format!("{MAP} (f000000301)")]);
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all(), [MAP, COMMON], "the new one comes first");
+    assert!(!has(&world, COMMON, 301) && has(&world, MAP, 301));
+
+    // One of the new binders is enough
+    world.move_to(moved, &[COMMON, CHARACTER]);
+    let is_full = refuse(&world, CHARACTER);
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(!has(&world, MAP, 301) && has(&world, COMMON, 301));
+    is_full.store(false, Relaxed);
+    world.save_all();
+
+    // One that can't be made into a file
+    world.move_to(map, &[COMMON]);
+    let effect = unwritable(&world, map);
+    world.execute(Replace { doc: map, effect });
+    assert!(!world.save().failed.is_empty());
+    assert!(has(&world, MAP, 10_000_000) && !has(&world, COMMON, 10_000_000));
+    world.undo();
+    world.save_all();
+    assert!(!has(&world, MAP, 10_000_000) && has(&world, COMMON, 10_000_000));
+}
+
+#[test]
+fn effects_that_change_places() {
+    let world = World::of("er_files");
+    let [common, map] = [301, 10_000_000].map(|id| world.main(id));
+    world.move_to(common, &[MAP]);
+    world.move_to(map, &[COMMON]);
+    assert_eq!(world.save_all().len(), 2);
+    assert!(has(&world, MAP, 301) && !has(&world, COMMON, 301));
+    assert!(has(&world, COMMON, 10_000_000) && !has(&world, MAP, 10_000_000));
+}
+
+/// The bank learns only at the end which binders have it.
+#[test]
+fn nothing_is_closed_during_a_save() {
+    let world = World::of("er_files");
+    let new = world.make(5, &sample("small_ER.fxr"), &[COMMON]);
+    world.presence(&[new], true);
+    let other = world.main(301);
+    world.during_the_save(move |project| {
+        project.undo(HISTORY)?;
+        project.execute(HISTORY, Box::new(Rename { doc: other, alias: "a".to_owned() }))?;
+        assert_eq!(close_unused(project)?, 0);
+        Ok(())
+    });
+    assert!(world.save().failed.is_empty());
+    assert!(has(&world, COMMON, 5));
+    world.save_all();
+    assert!(!has(&world, COMMON, 5));
+    assert_eq!(world.edit(close_unused), 1);
+}
+
+const BOTH_TABLES: [&str; 2] = ["sfxParameter.sfxparam", "sfxDebugParameter.sfxparam"];
+
+/// A new effect that asks for a record like that of effect 10.
+fn like_10(world: &World, id: i32) -> DocId {
+    let new = world.make(id, &sample("ds2_random8.bin"), &[TABLES]);
+    world.edit(|project| project.parts.get_mut::<FxBank>()?.set_record(new, RecordState::needed(Some(10))));
+    new
+}
+
+fn record_of(world: &World, id: i32) -> [Option<Vec<u8>>; 2] {
+    BOTH_TABLES.map(|table| records(world, table).into_iter().find(|(known, _)| *known == id).map(|(_, record)| record))
+}
+
+/// The project has the binder with the tables, and the effects 10 and 30 have different records.
+fn with_tables() -> World {
+    let world = World::of("ds2_tables");
+    world.put(world.main(10), &sample("ds2_random8.bin"));
+    world.save_all();
+    let [ten, thirty] = [10, 30].map(|id| record_of(&world, id));
+    assert!(ten.iter().zip(&thirty).any(|(a, b)| a.as_ref().map(|r| &r[4..]) != b.as_ref().map(|r| &r[4..])));
+    world
+}
+
+/// The new one took over the record of the first, and a save removed it when the new one was gone.
+#[test]
+fn a_record_goes_back_to_the_first_effect_with_the_id() {
+    let world = with_tables();
+    let before = record_of(&world, 30);
+    let main = world.main(30);
+    let new = like_10(&world, 30);
+    world.presence(&[main], false);
+    world.presence(&[new], true);
+    world.undo();
+    world.save_all();
+    assert_eq!(record_of(&world, 30), [None, None]);
+    world.undo();
+    world.save_all();
+    assert_eq!(world.main(30), main);
+    assert_eq!(record_of(&world, 30), before);
+
+    // The same when the first comes back while a save removes the record
+    let new = like_10(&world, 30);
+    world.presence(&[main], false);
+    world.presence(&[new], true);
+    world.undo();
+    world.during_the_save(|project| project.undo(HISTORY).map(drop));
+    assert!(world.save().failed.is_empty());
+    assert_eq!(record_of(&world, 30), [None, None]);
+    world.save_all();
+    assert_eq!(record_of(&world, 30), before);
+}
+
+/// C# leaves the record of the new effect.
+#[test]
+fn a_restored_effect_has_its_own_record_and_not_that_of_the_next_with_the_id() {
+    let world = with_tables();
+    let before = record_of(&world, 30);
+    let new = like_10(&world, 30);
+    world.presence(&[world.main(30)], false);
+    world.save_all();
+    world.presence(&[new], true);
+    world.save_all();
+    let like_10 = record_of(&world, 30);
+    assert_ne!(like_10, before);
+    for _ in 0..2 {
+        world.undo();
+        world.undo();
+        world.save_all();
+        assert_eq!(record_of(&world, 30), before);
+        // And forward again, with a save after each step or only after the last
+        world.edit(|project| project.redo(HISTORY));
+        world.edit(|project| project.redo(HISTORY));
+        world.save_all();
+        assert_eq!(record_of(&world, 30), like_10);
+    }
+    world.undo();
+    world.save_all();
+    assert_eq!(record_of(&world, 30), [None, None]);
+    world.undo();
+    world.save_all();
+    assert_eq!(record_of(&world, 30), before);
+}

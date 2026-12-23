@@ -1017,6 +1017,7 @@ dependencies = [
  "sb-assets",
  "sb-containers",
  "sb-contract",
+ "sb-core",
  "sb-edit",
  "sb-fx",
  "sb-fxmodel",

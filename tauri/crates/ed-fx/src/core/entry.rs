@@ -6,6 +6,7 @@ use sb_fxmodel::fx_model::FxEffect;
 use sb_project::project_model::FileEntry;
 use sb_project::vfs::VfsPath;
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
 /// Where an effect or resource is: a binder and the name of the file in it.
@@ -94,6 +95,13 @@ pub struct FxEntry {
     pub(super) record_requests: u32,
     /// Whether the tables may have a record for it. Only one entry with an id has that.
     pub(super) has_record: bool,
+    /// Another effect got its id while the tables had its record. When a save removes that, this one keeps a copy as well.
+    pub(super) has_lost_record: bool,
+    /// The record in the tables is that of another effect that had the id. The next save writes the kept one over it.
+    pub(super) replaces_record: bool,
+    /// Some binders have something else than `packed`, because a save failed for others. A save sets it without the
+    /// project.
+    pub(super) is_uneven: Arc<AtomicBool>,
     pub(super) alias: String,
 }
 
@@ -181,6 +189,11 @@ impl FxEntry {
         !Arc::ptr_eq(&self.binders, &self.on_disk)
             && (self.binders.iter().any(|place| !is_in(&self.on_disk, place.path()))
                 || self.on_disk.iter().any(|place| !is_in(&self.binders, place.path())))
+    }
+
+    /// Whether all its binders have it as it was last saved or read.
+    pub(super) fn is_as_saved(&self) -> bool {
+        !self.is_moved() && !self.is_uneven.load(Ordering::Relaxed)
     }
 
     pub fn load_state(&self) -> &LoadState {
