@@ -19,6 +19,7 @@ sb-fields = { path = "crates/sb-fields" }
 sb-io = { path = "crates/sb-io" }
 sb-params = { path = "crates/sb-params" }
 sb-project = { path = "crates/sb-project" }
+sb-scripts = { path = "crates/sb-scripts" }
 sb-settings = { path = "crates/sb-settings" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
