@@ -129,6 +129,19 @@ fn fields_and_what_a_copy_shares() {
 }
 
 #[test]
+fn what_an_object_holds_has_its_own_type() {
+    let node = Node { name: "node".into(), ..Node::default() };
+    let data = EntityData::object(node.clone());
+    assert_eq!(data.downcast_ref::<Node>(), Some(&node));
+    let (mut project, id) = project();
+    let map = session(&mut project).map(id).unwrap();
+    let part = map.entity(map.objects()[0]).unwrap().data();
+    assert!(part.downcast_ref::<er::parts::Part>().is_some() && part.downcast_ref::<Node>().is_none());
+    assert!(data.downcast_ref::<er::parts::Part>().is_none());
+    assert!(EntityData::File("m10".into()).downcast_ref::<Node>().is_none());
+}
+
+#[test]
 fn only_entries_of_the_same_list_and_game_fit() {
     let (mut project, id) = project();
     let session = session(&mut project);
