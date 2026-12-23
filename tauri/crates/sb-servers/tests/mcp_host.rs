@@ -1,0 +1,953 @@
+//! `tests/fixtures/mcp_host` is made by `parity-app/Generators/CoreMcpHost.cs`: what the C# program's server answers, with
+//! a small project of Sekiro. The rest is what the Rust server does with clients and settings that do something else.
+
+mod support;
+
+use std::collections::HashMap;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::process::{Child, Command, Stdio};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::SeqCst};
+use std::sync::mpsc::{channel, Receiver};
+use std::sync::Arc;
+use std::time::Duration;
+use std::{fs, thread};
+
+use sb_contract::*;
+use sb_core::app_host::{log, Projects};
+use sb_servers::mcp_host::*;
+use serde::Deserialize;
+use serde_json::{json, Value};
+
+use support::*;
+
+#[test]
+fn bindings() {
+    assert_bindings("sb-servers/mcp_host", sb_servers::mcp_host::register);
+}
+
+/// Tools and editors that later packages will have, as empty ones.
+struct Later(&'static str, Vec<&'static str>);
+
+impl ToolSource for Later {
+    fn group(&self) -> Option<&'static str> {
+        Some(self.0)
+    }
+
+    fn tools(&self) -> Vec<Tool> {
+        self.1.iter().map(|name| Tool::reads(name, "", "").runs(|_| Ok(Value::Null))).collect()
+    }
+
+    fn resources(&self) -> Vec<Resource> {
+        let uris: &[_] = match self.0 {
+            "params" => &["smithbox://params/{param}", "smithbox://reference/mass-edit"],
+            "emevd" => &["smithbox://emevd/instructions"],
+            "esd" => &["smithbox://esd/{kind}"],
+            "timeacts" => &["smithbox://timeacts/events"],
+            _ => &[],
+        };
+        let resource = |uri: &&'static str| Resource {
+            uri,
+            name: "name",
+            title: "Title",
+            description: "",
+            mime_type: "text/markdown",
+            read: |call| match call.trimmed("param") {
+                Some("none") => Err(ToolError::new("No such param.")),
+                param => Ok(format!("about {}", param.unwrap_or("nothing"))),
+            },
+        };
+        uris.iter().map(resource).collect()
+    }
+}
+
+impl EditorPart for Later {
+    fn name(&self) -> &'static str {
+        self.0
+    }
+
+    fn id(&self) -> &'static str {
+        self.0
+    }
+
+    fn require(&self, _: &Project) -> ToolResult<()> {
+        Err(ToolError::new("Not in this project."))
+    }
+
+    fn history(&self, _: &Project, _: &ToolCall) -> ToolResult<HistoryId> {
+        Ok(HistoryId { editor: self.0, view: 0 })
+    }
+
+    fn words(&self) -> (&'static str, &'static str) {
+        ("later", "later file(s)")
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Group {
+    key: String,
+    loc_key: String,
+    tools: Vec<String>,
+}
+
+/// All that is in the C# program and not here yet.
+fn later(r: &mut Registry) {
+    for group in fixture::<Vec<Group>>("groups") {
+        let names = group.tools.into_iter().filter(|name| name != "find_row_references");
+        let names = names.map(|name| &*name.leak()).collect();
+        r.service::<dyn ToolSource>(Arc::new(Later(group.key.leak(), names)));
+    }
+    for (name, _) in EDITORS.iter().filter(|(name, _)| *name != "params") {
+        r.service::<dyn EditorPart>(Arc::new(Later(name, Vec::new())));
+    }
+    r.service::<dyn ToolSource>(Arc::new(Captures));
+}
+
+struct Captures;
+
+impl ToolSource for Captures {
+    fn group(&self) -> Option<&'static str> {
+        None
+    }
+
+    fn tools(&self) -> Vec<Tool> {
+        Later("", vec!["compare_captures", "list_captures"]).tools()
+    }
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Step {
+    project: Option<String>,
+    settings: Option<Value>,
+    offered: Option<Vec<String>>,
+    call: Option<String>,
+    #[serde(default)]
+    arguments: Value,
+    /// Of a tool that another package has.
+    only_here: Option<bool>,
+    #[serde(default)]
+    answer: Value,
+    #[serde(default)]
+    value: Value,
+}
+
+impl Step {
+    /// What the Rust server answers instead, on purpose.
+    fn change(&mut self, tool: &str, unsaved: bool) {
+        if tool == "get_status" {
+            if let Some(Value::Array(groups)) = self.value.pointer_mut("/toolGroups") {
+                groups.retain(|group| group == "params");
+            }
+            // In C#, a param stays unsaved after everything was undone
+            if !unsaved && self.value["unsaved"].is_object() {
+                self.value["unsaved"] = json!({});
+            }
+        }
+        // The C# program forgets to name this step
+        if self.value["undone"] == "(unnamed action)" {
+            self.value["undone"] = "Reset Param to Vanilla".into();
+        }
+    }
+}
+
+/// Where the answers differ, by tool and arguments: names of files are found in any case, as in the archives and on
+/// Windows, and neither a file is a folder nor a number an alias type.
+fn is_different(tool: &str, arguments: &Value) -> bool {
+    match tool {
+        "list_files" => ["/CHR", "/chr/c3000.chrbnd.dcx"].iter().any(|folder| arguments["folder"] == *folder),
+        "get_file_info" => arguments["path"] == "/CHR/C3010.chrbnd.dcx",
+        "list_aliases" => ["1", "99", "Characters,Assets"].iter().any(|kind| arguments["type"] == *kind),
+        _ => false,
+    }
+}
+
+#[test]
+fn tools_answer_like_those_of_the_c_sharp_program() {
+    let world = World::new();
+    let session = world.session();
+    let known = session.tools();
+    let folder = serde_json::to_string(&world.folder.0).unwrap();
+    let mut wrong = Vec::new();
+    for (index, mut step) in fixture::<Vec<Step>>("calls").into_iter().enumerate() {
+        match step.project.as_deref() {
+            Some("loading") => {
+                let guid = Some(world.guid.clone());
+                world.host.shared.update(|projects: &mut Projects| projects.loading = guid);
+            }
+            Some("ready") => {
+                world.host.shared.update(|projects: &mut Projects| projects.loading = None);
+                world.open();
+            }
+            _ => {}
+        }
+        if let Some(settings) = step.settings.take() {
+            world.set(settings);
+        }
+        if let Some(mut offered) = step.offered.take() {
+            offered.retain(|tool| known.contains(tool));
+            assert_eq!(session.tools(), offered);
+        }
+        let Some(tool) = step.call.take() else { continue };
+        let mut params = json!({ "name": tool });
+        if !step.arguments.is_null() {
+            params["arguments"] = step.arguments.clone();
+        }
+        if step.only_here == Some(true) {
+            let answer = session.request("tools/call", params);
+            assert_eq!(answer["error"], json!({ "code": -32602, "message": format!("Unknown tool: '{tool}'") }));
+            continue;
+        }
+        let call = || {
+            let mut answer = session.request("tools/call", params.clone());
+            let text = answer.get_mut("result").and_then(|result| result.pointer_mut("/content/0/text"));
+            let json = text.filter(|text| text.as_str().unwrap().starts_with('{'));
+            let value = json.map(|json| {
+                let text =
+                    json.take().as_str().unwrap().replace(folder.trim_matches('"'), "<temp>").replace(r"\\", "/");
+                *json = "".into();
+                serde_json::from_str(&text).unwrap()
+            });
+            (Value::Object(answer), value.unwrap_or(Value::Null))
+        };
+        let (mut answer, mut value) = call();
+        while value["status"] == "unknown (being compared; ask again)" {
+            thread::sleep(Duration::from_millis(5));
+            (answer, value) = call();
+        }
+        let unsaved = tool == "get_status" && value["unsaved"] != json!({});
+        step.change(&tool, unsaved);
+        // The folder separator of Windows
+        step.value = serde_json::from_str(&step.value.to_string().replace(r"\\", "/")).unwrap();
+        let is_same = answer == step.answer && value == step.value;
+        if is_same == is_different(&tool, &step.arguments) {
+            let (arguments, their_answer, their_value) = (step.arguments, step.answer, step.value);
+            wrong.push(format!(
+                "{index} {tool} {arguments}\n  C#   {their_answer} {their_value}\n  Rust {answer} {value}"
+            ));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn an_editor_without_a_part_says_so() {
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let missing = "This version of Smithbox doesn't have the part for the Map Editor yet.";
+    for (tool, arguments) in [
+        ("undo", json!({ "editor": "map" })),
+        ("save", json!({ "target": "maps" })),
+        ("run_checks", json!({ "editor": "maps" })),
+        ("compare_vanilla", json!({ "editor": "maps", "file": "m10_00_00_00" })),
+        ("revert_to_vanilla", json!({ "editor": "maps", "file": "m10_00_00_00", "item": "c3000_0001" })),
+    ] {
+        assert_eq!(session.tool(tool, arguments), (format!("An error occurred invoking '{tool}': {missing}"), true));
+    }
+}
+
+#[test]
+fn the_user_can_undo_what_a_tool_did() {
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let unsaved = || session.value("get_status", json!({}))["unsaved"].clone();
+    let revert = json!({ "editor": "params", "file": "Bullet", "item": "101" });
+    session.value("revert_to_vanilla", revert.clone());
+    assert_eq!(unsaved(), json!({ "params": ["Bullet"] }));
+    let project = world.host.shared.get::<Projects>().selected;
+    let call = |name: &str| {
+        let args = json!({ "editor": "param", "view": 0 });
+        world.host.call(Call { name: name.to_owned(), project, args }).unwrap();
+    };
+    call("edit/undo");
+    assert_eq!(unsaved(), json!({}));
+    call("edit/redo");
+    assert_eq!(unsaved(), json!({ "params": ["Bullet"] }));
+    assert_eq!(
+        session.value("undo", json!({ "editor": "params" })),
+        json!({ "undone": "AI edit: revert Bullet row 101 to vanilla" })
+    );
+}
+
+#[test]
+fn the_log_reads_like_that_of_the_c_sharp_program() {
+    #[derive(Deserialize)]
+    #[serde(rename_all = "PascalCase")]
+    struct Case {
+        arguments: Value,
+        answer: Value,
+        value: Value,
+    }
+    const CATEGORY: &str = "sb_servers::CoreMcpHost";
+    log::init();
+    let world = World::alone();
+    let session = world.session();
+    let before = session.value("get_recent_logs", json!({ "limit": 1 }))["next"].as_u64().unwrap();
+    tracing::debug!(target: CATEGORY, "First \"message\"");
+    tracing::info!(target: CATEGORY, "Second message");
+    tracing::warn!(target: CATEGORY, "Third message");
+    tracing::error!(target: CATEGORY, details = "InvalidOperationException: the reason", "Fourth message");
+    for case in fixture::<Vec<Case>>("logs") {
+        let mut arguments = case.arguments.clone();
+        arguments["since"] = (before + arguments["since"].as_u64().unwrap()).into();
+        if case.answer["result"]["isError"] == true {
+            let text = case.answer["result"]["content"][0]["text"].as_str().unwrap().to_owned();
+            assert_eq!(session.tool("get_recent_logs", arguments), (text, true));
+            continue;
+        }
+        let mut value = session.value("get_recent_logs", arguments);
+        value["next"] = (value["next"].as_u64().unwrap() - before).into();
+        for message in value["messages"].as_array_mut().unwrap() {
+            message["seq"] = (message["seq"].as_u64().unwrap() - before).into();
+            assert_eq!(message["time"].as_str().unwrap().len(), "12:34:56".len());
+            message["time"] = "".into();
+            assert_eq!(message["category"], CATEGORY);
+            message["category"] = "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost".into();
+        }
+        assert_eq!(value, case.value, "{}", case.arguments);
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Exchange {
+    name: String,
+    method: String,
+    path: Option<String>,
+    /// "known" or "unknown", with a session.
+    with: Option<String>,
+    headers: HashMap<String, String>,
+    body: Option<String>,
+    status: u16,
+    content_type: Option<String>,
+    new_session: bool,
+    messages: Vec<Value>,
+    text: Option<String>,
+}
+
+#[test]
+fn clients_of_each_protocol_version_see_what_the_c_sharp_program_shows() {
+    let world = World::with(later);
+    let session = world.session();
+    let differences = [
+        ("other version header", 200, None),
+        ("no tool", 200, Some(-32602)),
+        // Only the texts, which come from the libraries
+        ("no session", 400, Some(-32000)),
+        ("no session, no version", 400, Some(-32000)),
+        ("accept", 406, Some(-32000)),
+        ("get without session", 400, Some(-32000)),
+        ("no json", 400, Some(-32700)),
+        ("batch", 400, Some(-32600)),
+        ("newest without headers", 400, Some(-32020)),
+        ("newest without meta", 400, Some(-32602)),
+        ("newest initialize", 200, Some(-32022)),
+        ("newest ping", 404, Some(-32601)),
+    ];
+    let mut wrong = Vec::new();
+    for exchange in fixture::<Vec<Exchange>>("protocol") {
+        let mut headers: Vec<_> = exchange.headers.iter().map(|(name, value)| (&**name, &**value)).collect();
+        match exchange.with.as_deref() {
+            Some("known") => headers.push(("Mcp-Session-Id", &session.id)),
+            Some(_) => headers.push(("Mcp-Session-Id", "nothing")),
+            None => {}
+        }
+        let path = exchange.path.as_deref().unwrap_or("/mcp");
+        let reply = world.client().send(&exchange.method, path, &headers, &exchange.body.unwrap_or_default());
+        let text = if reply.messages.is_empty() { Some(reply.text) } else { None };
+        // Later it is only an echo
+        let new_session = if exchange.with.is_none() { reply.session.is_some() } else { exchange.new_session };
+        if let Some((name, status, code)) = differences.iter().find(|(name, ..)| *name == exchange.name) {
+            assert_eq!((reply.status, reply.messages[0]["error"]["code"].as_i64()), (*status, *code), "{name}");
+            continue;
+        }
+        let theirs =
+            (exchange.status, &exchange.content_type, exchange.new_session, &exchange.messages, &exchange.text);
+        let ours = (reply.status, &reply.content_type, new_session, &reply.messages, &text);
+        if theirs != ours {
+            wrong.push(format!("{}\n  C#   {theirs:?}\n  Rust {ours:?}", exchange.name));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn all_that_is_listed_reads_like_that_of_the_c_sharp_program() {
+    let world = World::new();
+    let session = world.session();
+    let theirs: Value = fixture("tools");
+    let ours = session.request("tools/list", Value::Null);
+    for tool in ours["result"]["tools"].as_array().unwrap() {
+        let same = theirs["tools"].as_array().unwrap().iter().find(|other| other["name"] == tool["name"]);
+        let same = same.unwrap();
+        assert_eq!(tool, same);
+        // In this order a model reads them
+        let names = |tool: &Value| -> Vec<String> {
+            tool["inputSchema"]["properties"].as_object().unwrap().keys().cloned().collect()
+        };
+        assert_eq!(names(tool), names(same));
+    }
+    let prompts = session.request("prompts/list", Value::Null);
+    let names: Vec<_> = prompts["result"]["prompts"].as_array().unwrap().iter().map(|prompt| &prompt["name"]).collect();
+    assert_eq!(names, ["review_changes"]);
+    assert_eq!(session.request("resources/list", Value::Null)["result"], json!({ "resources": [] }));
+    assert_eq!(session.request("resources/templates/list", Value::Null)["result"], json!({ "resourceTemplates": [] }));
+
+    let world = World::with(later);
+    let session = world.session();
+    let theirs: Value = fixture("prompts");
+    assert_eq!(session.request("prompts/list", Value::Null)["result"], theirs["List"]);
+    for prompt in theirs["Get"].as_array().unwrap() {
+        let answer =
+            session.request("prompts/get", json!({ "name": prompt["Name"], "arguments": prompt["Arguments"] }));
+        assert_eq!(Value::Object(answer), prompt["Answer"]);
+    }
+    for (group, (key, name)) in fixture::<Vec<Group>>("groups").iter().zip(GROUPS) {
+        assert_eq!((&*group.key, &*group.loc_key), (key, name));
+    }
+}
+
+#[test]
+fn resources() {
+    let world = World::with(later);
+    let session = world.session();
+    let theirs: Value = fixture("resources");
+    let read = |uri: &str| Value::Object(session.request("resources/read", json!({ "uri": uri })));
+    assert_eq!(read("smithbox://nothing"), theirs["Unknown"]);
+    let text = |uri: &str| {
+        json!({ "result": { "contents": [{
+        "uri": uri, "mimeType": "text/markdown",
+        "text": if uri.ends_with("%20Param") { "about Some Param" } else { "about nothing" }
+    }] } })
+    };
+    for uri in ["smithbox://params/Some%20Param", "smithbox://reference/mass-edit"] {
+        assert_eq!(read(uri), text(uri));
+    }
+    // As the C# server says that no project is open
+    let error = json!({ "error": { "code": -32603, "message": "No such param." } });
+    assert_eq!(read("smithbox://params/none"), error);
+    assert_eq!(theirs["WithoutProject"]["error"]["code"], error["error"]["code"]);
+    for uri in ["smithbox://params/", "smithbox://params/a/b", "smithbox://params"] {
+        assert_eq!(read(uri)["error"]["code"], -32002);
+    }
+    let count = |method: &str, key: &str| session.request(method, Value::Null)["result"][key].as_array().unwrap().len();
+    assert_eq!((count("resources/list", "resources"), count("resources/templates/list", "resourceTemplates")), (3, 2));
+}
+
+fn is_reachable(port: u16) -> bool {
+    std::net::TcpStream::connect(("127.0.0.1", port)).is_ok()
+}
+
+#[test]
+fn the_server_follows_the_settings() {
+    let world = World::without_server(|_| {});
+    let url = |port: u16| format!("http://127.0.0.1:{port}/mcp");
+    let status = world.status();
+    assert_eq!(
+        (&status["running"], &status["error"], &status["url"]),
+        (&false.into(), &Value::Null, &url(22730).into())
+    );
+    assert_eq!(status["groups"], json!([{ "key": "params", "nameKey": "PREF_Mcp_Group_Params" }]));
+
+    sb_servers::mcp_host::start(&world.host, "3.0.0");
+    world.set(json!({ "Mcp_Port": world.port }));
+    thread::sleep(Duration::from_millis(50));
+    assert!(!is_reachable(world.port), "it is off");
+    world.set(json!({ "Mcp_Enable_Server": true }));
+    world.wait_for(true);
+    let session = world.session();
+    let mut listener = session.listen();
+    assert!(std::net::TcpStream::connect(("127.0.0.2", world.port)).is_err(), "only this address");
+
+    let other = free_port();
+    world.set(json!({ "Mcp_Port": other }));
+    wait_until("the server moves", || world.status()["url"] == url(other) && is_reachable(other));
+    assert!(!is_reachable(world.port));
+    assert!(listener.is_ended());
+    Client::new(other).initialize();
+
+    let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = taken.local_addr().unwrap().port();
+    world.set(json!({ "Mcp_Port": port }));
+    wait_until("the port is refused", || world.status()["error"].is_string());
+    let status = world.status();
+    assert!(status["error"].as_str().unwrap().contains(&port.to_string()));
+    assert_eq!((&status["running"], &status["url"]), (&false.into(), &url(port).into()));
+    assert!(!is_reachable(other));
+
+    world.set(json!({ "Mcp_Port": 70000 }));
+    wait_until("the port is wrong", || world.status()["error"].as_str().unwrap().contains("70000"));
+    world.set(json!({ "Mcp_Port": other }));
+    world.wait_for(true);
+    assert_eq!(world.status()["error"], Value::Null);
+    world.set(json!({ "Mcp_Enable_Server": false }));
+    world.wait_for(false);
+    assert!(!is_reachable(other));
+}
+
+#[test]
+fn the_server_ends_with_the_program() {
+    let world = World::new();
+    let port = world.port;
+    let session = world.session();
+    let mut listener = session.listen();
+    drop(world);
+    assert!(listener.is_ended());
+    wait_until("the port is free", || !is_reachable(port));
+}
+
+#[test]
+fn clients_hear_when_the_tools_change() {
+    let world = World::new();
+    world.open();
+    let (one, other) = (world.session(), world.session());
+    let mut listeners = [one.listen(), other.listen()];
+    let has = |session: &Session| session.tools().contains(&"find_row_references".to_owned());
+    // Neither of these offers other tools
+    world.set(json!({ "Mcp_Allow_Edits": false }));
+    world.set(json!({ "Mcp_Tool_Groups": { "params": "On" } }));
+    for listener in &mut listeners {
+        assert_eq!(listener.next(Duration::from_millis(100)), None);
+    }
+    assert!(has(&one) && has(&other));
+    for (mode, offered) in [("Off", false), ("Auto", true)] {
+        world.set(json!({ "Mcp_Tool_Groups": { "params": mode } }));
+        for listener in &mut listeners {
+            let changed = listener.next(LONG).expect("nothing was said");
+            assert_eq!(changed["method"], "notifications/tools/list_changed");
+        }
+        assert_eq!((has(&one), has(&other)), (offered, offered));
+    }
+}
+
+#[test]
+fn only_programs_of_this_computer_are_answered() {
+    let world = World::new();
+    let ping = message(1, "initialize", initialize_params("2025-06-18"));
+    let status = |header: &str, value: &str| world.client().send("POST", "/mcp", &[(header, value)], &ping).status;
+    let port = world.port;
+    for host in ["evil.example", "127.0.0.1.evil.example", "192.168.0.1", "localhost.evil.example", "0.0.0.0"] {
+        assert_eq!(status("Host", &format!("{host}:{port}")), 403, "{host}");
+    }
+    for host in ["localhost", "127.0.0.1", "[::1]", "LOCALHOST"] {
+        assert_eq!(status("Host", &format!("{host}:{port}")), 200, "{host}");
+    }
+    for origin in ["https://evil.example", "http://localhost.evil.example", "null", "file://", "http://192.168.0.1:80"]
+    {
+        assert_eq!(status("Origin", origin), 403, "{origin}");
+    }
+    for origin in ["http://localhost:5173", "http://localhost", "https://127.0.0.1:8443", "http://[::1]:80"] {
+        assert_eq!(status("Origin", origin), 200, "{origin}");
+    }
+    // Before anything else, whatever is asked
+    let get = world.client().send("GET", "/mcp", &[("Origin", "https://evil.example")], "");
+    assert_eq!(get.status, 403);
+
+    // Without the header at all
+    let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+    stream.set_read_timeout(Some(LONG)).unwrap();
+    let length = ping.len();
+    let request =
+        format!("POST /mcp HTTP/1.0\r\nContent-Type: application/json\r\nContent-Length: {length}\r\n\r\n{ping}");
+    stream.write_all(request.as_bytes()).unwrap();
+    let mut answer = String::new();
+    stream.read_to_string(&mut answer).unwrap();
+    let status = answer.split(' ').nth(1).unwrap();
+    assert!(["400", "403"].contains(&status), "{answer}");
+
+    let large = "x".repeat(30_000_001);
+    assert_eq!(world.client().send("POST", "/mcp", &[], &large).status, 413);
+    assert_eq!(world.client().send("POST", "/mcp", &[], &large[..1_000_000]).status, 400);
+}
+
+/// What tools can do that none of the core tools does.
+#[derive(Default)]
+struct Odd {
+    running: AtomicU32,
+    is_over: AtomicBool,
+    was_cancelled: AtomicBool,
+}
+
+struct OddTools(Arc<Odd>);
+
+impl ToolSource for OddTools {
+    fn group(&self) -> Option<&'static str> {
+        None
+    }
+
+    fn tools(&self) -> Vec<Tool> {
+        let odd = self.0.clone();
+        let slow = Tool::reads("slow", "", "").runs(move |call| {
+            odd.running.fetch_add(1, SeqCst);
+            while !odd.is_over.load(SeqCst) && !call.is_cancelled() {
+                thread::sleep(Duration::from_millis(2));
+            }
+            odd.was_cancelled.fetch_or(call.is_cancelled(), SeqCst);
+            odd.running.fetch_sub(1, SeqCst);
+            Ok(json!({ "slow": true }))
+        });
+        let progress = Tool::reads("progress", "", "").runs(|call| {
+            call.progress("a", Some(0.5));
+            call.progress("b", None);
+            Ok(json!({}))
+        });
+        let panics = Tool::reads("panics", "", "").runs(|call| -> ToolResult<Value> { panic!("{}", call.text("why")) });
+        let fails =
+            Tool::reads("fails", "", "").runs(|_| -> ToolResult<Value> { Err(AppError::internal("C:/secret").into()) });
+        let picture =
+            Tool::reads("picture", "", "").runs(|_| Ok(Reply::picture(vec![1, 2, 3, 4], json!({ "shows": 1 }))));
+        vec![slow, progress, panics, fails, picture]
+    }
+}
+
+#[test]
+fn a_client_that_leaves_and_one_that_cancels() {
+    let odd = Arc::<Odd>::default();
+    let tools = OddTools(odd.clone());
+    let world = World::with(|r| r.service::<dyn ToolSource>(Arc::new(tools)));
+    let (one, other) = (world.session(), world.session());
+    let is_running = || odd.running.load(SeqCst) == 1;
+    let ends = || wait_until("the tool ends", || !is_running());
+    let slow = |id: u32| message(id, "tools/call", json!({ "name": "slow" }));
+
+    one.leave(&slow(101), is_running);
+    // It goes on, and holds up nobody
+    assert_eq!(other.value("get_status", json!({}))["smithboxVersion"], "3.0.0");
+    assert_eq!(one.value("get_status", json!({}))["smithboxVersion"], "3.0.0");
+    odd.is_over.store(true, SeqCst);
+    ends();
+    assert!(!odd.was_cancelled.load(SeqCst));
+
+    odd.is_over.store(false, SeqCst);
+    one.leave(&slow(102), is_running);
+    let cancelled = json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 102 } });
+    assert_eq!(one.post(&cancelled.to_string()).status, 202);
+    ends();
+    assert!(odd.was_cancelled.load(SeqCst));
+
+    // Nor does one that runs keep the server from stopping
+    one.leave(&slow(103), is_running);
+    world.set(json!({ "Mcp_Enable_Server": false }));
+    world.wait_for(false);
+    odd.is_over.store(true, SeqCst);
+    ends();
+}
+
+#[test]
+fn what_tools_can_answer() {
+    let world = World::with(|r| r.service::<dyn ToolSource>(Arc::new(OddTools(Arc::default()))));
+    let session = world.session();
+    for name in ["panics", "fails"] {
+        assert_eq!(session.tool(name, json!({})), (format!("An error occurred invoking '{name}'."), true));
+    }
+    let picture = session.request("tools/call", json!({ "name": "picture" }));
+    let image = json!({ "type": "image", "data": "AQIDBA==", "mimeType": "image/png" });
+    assert_eq!(picture["result"]["content"], json!([image, { "type": "text", "text": r#"{"shows":1}"# }]));
+
+    let params = json!({ "name": "progress", "_meta": { "progressToken": "p" } });
+    let reply = session.post(&message(9, "tools/call", params));
+    let steps: Vec<_> = reply.messages.iter().filter(|message| message["method"] == "notifications/progress").collect();
+    let step = |index: usize| steps[index]["params"].clone();
+    assert_eq!(step(0), json!({ "progressToken": "p", "progress": 0.5, "total": 1.0, "message": "a" }));
+    assert_eq!(step(1), json!({ "progressToken": "p", "progress": 0.0, "message": "b" }));
+    assert_eq!((steps.len(), &reply.messages.last().unwrap()["id"]), (2, &json!(9)));
+}
+
+/// An editor of a later package, with its data loaded.
+struct Maps;
+
+impl EditorPart for Maps {
+    fn name(&self) -> &'static str {
+        "maps"
+    }
+
+    fn id(&self) -> &'static str {
+        "map"
+    }
+
+    fn require(&self, _: &Project) -> ToolResult<()> {
+        Ok(())
+    }
+
+    fn history(&self, _: &Project, _: &ToolCall) -> ToolResult<HistoryId> {
+        Ok(HistoryId { editor: "map", view: 0 })
+    }
+
+    fn words(&self) -> (&'static str, &'static str) {
+        ("map", "map(s)")
+    }
+
+    fn check(&self, call: &ToolCall) -> ToolResult<Checked> {
+        let file = call.trimmed("file").ok_or_else(|| ToolError::new("Give a map."))?.to_owned();
+        let issue = |is_error: bool| Issue {
+            is_error,
+            file: Some(file.clone()),
+            location: None,
+            kind: "Name".to_owned(),
+            message: "A name is there twice".to_owned(),
+        };
+        Ok(Checked { files: vec![file.clone()], issues: vec![issue(false), issue(true)] })
+    }
+
+    fn compare(&self, call: &ToolCall) -> ToolResult<Value> {
+        Ok(json!({ "same": call.text("item") }))
+    }
+}
+
+#[test]
+fn an_editor_registers_its_part() {
+    let world = World::with(|r| {
+        r.service::<dyn EditorPart>(Arc::new(Maps));
+        r.service::<dyn ToolSource>(Arc::new(Later("maps", vec!["list_maps"])));
+    });
+    world.open();
+    let session = world.session();
+    assert!(session.tools().contains(&"list_maps".to_owned()));
+    let status = session.value("get_status", json!({}));
+    assert_eq!((&status["editors"]["maps"], &status["toolGroups"]), (&true.into(), &json!(["params", "maps"])));
+    assert_eq!(session.value("save", json!({ "target": "all" }))["maps"], "No unsaved map changes.");
+    let compared = session.value("compare_vanilla", json!({ "editor": "map", "file": "m10", "item": "c0000" }));
+    assert_eq!(compared, json!({ "same": "c0000" }));
+    let checked = session.value("run_checks", json!({ "editor": "maps", "file": "m10" }));
+    assert_eq!((&checked["errors"], &checked["warnings"]), (&json!(1), &json!(1)));
+    for (tool, arguments, text) in [
+        ("undo", json!({ "editor": "maps" }), "There is nothing to undo."),
+        ("run_checks", json!({ "editor": "maps" }), "Give a map."),
+        (
+            "revert_to_vanilla",
+            json!({ "editor": "maps", "file": "m10" }),
+            "Reverting maps isn't available here yet. The user can revert it in Smithbox's maps editor.",
+        ),
+    ] {
+        assert_eq!(session.tool(tool, arguments).0, format!("An error occurred invoking '{tool}': {text}"));
+    }
+}
+
+/// The bridge as a client starts it, line by line.
+struct Bridge {
+    process: Child,
+    lines: Receiver<String>,
+}
+
+impl Bridge {
+    fn start(arguments: &[&str]) -> Self {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_smithbox-mcp"));
+        if let Ok(other) = std::env::var("OTHER_BRIDGE") {
+            command = Command::new("dotnet");
+            command.arg(other);
+        }
+        command.args(arguments).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
+        let mut process = command.spawn().unwrap();
+        let output = BufReader::new(process.stdout.take().unwrap());
+        let (sender, lines) = channel();
+        thread::spawn(move || output.lines().map_while(std::io::Result::ok).try_for_each(|line| sender.send(line)));
+        Self { process, lines }
+    }
+
+    fn write(&mut self, message: &str) {
+        self.process.stdin.as_mut().unwrap().write_all(format!("{message}\n").as_bytes()).unwrap();
+    }
+
+    fn read(&self) -> Value {
+        serde_json::from_str(&self.lines.recv_timeout(LONG).expect("the bridge says nothing")).unwrap()
+    }
+
+    fn ask(&mut self, message: &str) -> Value {
+        self.write(message);
+        self.read()
+    }
+
+    fn close_input(&mut self) {
+        self.process.stdin = None;
+    }
+
+    /// The exit code and what it wrote for the user.
+    fn end(&mut self) -> (Option<i32>, String) {
+        let start = std::time::Instant::now();
+        let status = loop {
+            if let Some(status) = self.process.try_wait().unwrap() {
+                break status;
+            }
+            assert!(start.elapsed() < LONG, "the bridge doesn't end");
+            thread::sleep(Duration::from_millis(5));
+        };
+        let mut text = String::new();
+        self.process.stderr.take().unwrap().read_to_string(&mut text).unwrap();
+        (status.code(), text)
+    }
+}
+
+impl Drop for Bridge {
+    fn drop(&mut self) {
+        let _ = self.process.kill();
+        let _ = self.process.wait();
+    }
+}
+
+const INITIALIZED: &str = r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#;
+
+#[test]
+fn the_bridge_passes_messages_on() {
+    let odd = Arc::<Odd>::default();
+    let tools = OddTools(odd.clone());
+    let world = World::with(|r| r.service::<dyn ToolSource>(Arc::new(tools)));
+    world.open();
+    let mut bridge = Bridge::start(&["--port", &world.port.to_string()]);
+    let answer = bridge.ask(&message(0, "initialize", initialize_params("2025-06-18")));
+    assert_eq!((&answer["id"], &answer["result"]["serverInfo"]["name"]), (&json!(0), &json!("Smithbox")));
+    bridge.write(INITIALIZED);
+    let tools = bridge.ask(&message("a", "tools/list", Value::Null));
+    assert_eq!((&tools["id"], tools["result"]["tools"].as_array().unwrap().len()), (&json!("a"), 19));
+    // An error of the server
+    let unknown = bridge.ask(&message(2, "tools/call", json!({ "name": "nothing" })));
+    assert_eq!(unknown["error"], json!({ "code": -32602, "message": "Unknown tool: 'nothing'" }));
+    // Nobody waits for an answer to a line that is no message
+    bridge.write("{");
+    bridge.write("");
+    // What the server says by itself
+    world.set(json!({ "Mcp_Tool_Groups": { "params": "Off" } }));
+    assert_eq!(bridge.read()["method"], "notifications/tools/list_changed");
+
+    // A client can cancel a call that runs, and ask something else
+    bridge.write(&message(3, "tools/call", json!({ "name": "slow" })));
+    wait_until("the tool runs", || odd.running.load(SeqCst) == 1);
+    assert_eq!(bridge.ask(&message(4, "ping", Value::Null))["id"], 4);
+    bridge.write(
+        &json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 3 } }).to_string(),
+    );
+    wait_until("the tool ends", || odd.running.load(SeqCst) == 0);
+    bridge.close_input();
+    assert_eq!(bridge.end(), (Some(0), "This isn't a message: {\n".to_owned()));
+}
+
+const UNREACHABLE: &str = "Start Smithbox, open a project, and turn on Settings > System > MCP Server > Enable MCP \
+    Server (the port must match).";
+
+#[test]
+fn the_bridge_without_smithbox() {
+    let port = free_port();
+    let mut bridge = Bridge::start(&["--url", &format!("http://127.0.0.1:{port}/mcp")]);
+    let answer = bridge.ask(&message(7, "initialize", initialize_params("2025-06-18")));
+    let text = answer["error"]["message"].as_str().unwrap().to_owned();
+    assert_eq!((&answer["id"], &answer["error"]["code"]), (&json!(7), &json!(-32603)));
+    assert!(text.starts_with(&format!("Could not reach Smithbox at http://127.0.0.1:{port}/mcp (")), "{text}");
+    assert!(text.ends_with(UNREACHABLE), "{text}");
+    let (code, written) = bridge.end();
+    assert_eq!((code, written.trim_end()), (Some(1), &*text));
+
+    let (code, text) = Bridge::start(&["--port", "x"]).end();
+    let usage = "Usage: Smithbox.Mcp [--port <port>] [--url <http://127.0.0.1:port/mcp>]";
+    assert_eq!((code, text.replace('\r', "")), (Some(2), format!("Invalid port 'x'.\n{usage}\n")));
+}
+
+#[test]
+fn the_bridge_ends_with_smithbox() {
+    let odd = Arc::<Odd>::default();
+    let tools = OddTools(odd.clone());
+    let world = World::with(|r| r.service::<dyn ToolSource>(Arc::new(tools)));
+    let start = || {
+        let mut bridge = Bridge::start(&["--port", &world.port.to_string()]);
+        bridge.ask(&message(0, "initialize", initialize_params("2025-06-18")));
+        bridge.write(INITIALIZED);
+        bridge.ask(&message(1, "ping", Value::Null));
+        bridge
+    };
+    let (mut busy, mut idle, mut late) = (start(), start(), start());
+    busy.write(&message(2, "tools/call", json!({ "name": "slow" })));
+    wait_until("the tool runs", || odd.running.load(SeqCst) == 1);
+    world.set(json!({ "Mcp_Enable_Server": false }));
+    world.wait_for(false);
+    // One that waits for an answer hears of it at once, another with its next message
+    for answer in [busy.read(), idle.ask(&message(2, "ping", Value::Null))] {
+        assert_eq!((&answer["id"], &answer["error"]["code"]), (&json!(2), &json!(-32603)));
+        assert!(answer["error"]["message"].as_str().unwrap().ends_with(UNREACHABLE), "{answer}");
+    }
+    odd.is_over.store(true, SeqCst);
+    world.set(json!({ "Mcp_Enable_Server": true }));
+    world.wait_for(true);
+    let answer = late.ask(&message(2, "ping", Value::Null));
+    assert_eq!(answer["error"], json!({ "code": -32001, "message": "Session not found" }));
+    for bridge in [&mut busy, &mut idle, &mut late] {
+        assert_eq!(bridge.end().0, Some(1));
+    }
+}
+
+#[test]
+fn the_bridge_reads_a_pipe() {
+    let world = World::new();
+    let mut bridge = Bridge::start(&["--port", &world.port.to_string()]);
+    let list = message(1, "tools/list", Value::Null);
+    // All at once, and the last one without the end of the line
+    let input = bridge.process.stdin.as_mut().unwrap();
+    let first = message(0, "initialize", initialize_params("2025-06-18"));
+    input.write_all(format!("{first}\n{INITIALIZED}\n{list}").as_bytes()).unwrap();
+    bridge.close_input();
+    assert_eq!(bridge.read()["id"], 0);
+    assert_eq!(bridge.read()["result"]["tools"].as_array().unwrap().len(), 14);
+    assert_eq!(bridge.end(), (Some(0), String::new()));
+}
+
+/// The capture mode with these arguments, in a folder of its own.
+fn capture_in(folder: &TempFolder, arguments: &[&str]) -> Option<u8> {
+    let _log = LOGGING.read_recursive();
+    let mut arguments: Vec<_> = arguments.iter().map(|argument| (*argument).to_owned()).collect();
+    arguments.extend(["--mcp-root".to_owned(), folder.0.join("capture").display().to_string()]);
+    capture(&arguments, "3.0.0", |shared| Host::new(shared, registry(|_| {})))
+}
+
+#[test]
+fn the_capture_mode() {
+    let folder = TempFolder::with_files();
+    // The game's own files, as nobody changed them
+    let game = folder.0.join("game");
+    fs::write(folder.0.join("games.txt"), format!("ER: nowhere\r\nsdt : \"{}\" \r\n", game.display())).unwrap();
+    let game_data = folder.0.join("games.txt").display().to_string();
+    let port = free_port();
+    let port_text = port.to_string();
+    // It ends by itself when something here fails
+    let end = ["--mcp-port", &port_text, "--mcp-idle-minutes", "0.2"];
+    let arguments = [&["--mcp-capture", "SDT", "--game-data", &game_data][..], &end].concat();
+    thread::scope(|scope| {
+        let running = scope.spawn(|| capture_in(&folder, &arguments));
+        wait_until("the server runs", || is_reachable(port) || running.is_finished());
+        let session = Client::new(port).initialize();
+        assert!(session.tools().contains(&"shutdown".to_owned()));
+        let status = || session.value("get_status", json!({}));
+        wait_until("the project is open", || status()["captureMode"] == "Ready");
+        let status = status();
+        assert_eq!(
+            (&status["project"]["game"], &status["project"]["name"]),
+            (&json!("SDT"), &json!("MCP Capture SDT"))
+        );
+        let allowed = ["allowEdits", "allowSaving", "allowFileAccess"].map(|key| status[key] == true);
+        assert_eq!(allowed, [true, false, false]);
+
+        let row = json!({ "editor": "params", "file": "Bullet", "item": "100" });
+        assert_eq!(session.value("compare_vanilla", row)["status"], "unchanged");
+        let (text, _) = session.tool("save", json!({ "target": "params" }));
+        assert!(text.ends_with("This is Smithbox's headless capture mode: saving is never allowed in it."), "{text}");
+        assert_eq!(session.value("shutdown", json!({})), json!({ "closing": true }));
+        assert_eq!(running.join().unwrap(), Some(0));
+    });
+    assert!(!is_reachable(port));
+    let log = fs::read_to_string(folder.0.join("capture/mcp-capture.log")).unwrap();
+    assert!(log.contains("SDT: ready in 00:0") && log.trim_end().ends_with("Done"), "{log}");
+}
+
+#[test]
+fn the_capture_mode_that_can_t_start() {
+    let folder = TempFolder::new();
+    assert_eq!(capture(&["--port".to_owned(), "5".to_owned()], "", |_| unreachable!()), None);
+    assert_eq!(capture_in(&folder, &["--mcp-capture", "SDT", "--mcp-port", "x"]), Some(2));
+    let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = taken.local_addr().unwrap().port().to_string();
+    assert_eq!(capture_in(&folder, &["--mcp-capture", "SDT", "--mcp-port", &port]), Some(1));
+    // Without a project it stays up, until nobody asks any more
+    let port = free_port().to_string();
+    let arguments = ["--mcp-capture", "SDT", "--mcp-port", &port, "--mcp-idle-minutes", "0.005"];
+    assert_eq!(capture_in(&folder, &arguments), Some(1));
+    let log = fs::read_to_string(folder.0.join("capture/mcp-capture.log")).unwrap();
+    assert!(log.contains("No tool call for 0.005 minutes: closing"), "{log}");
+}
