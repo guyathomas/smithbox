@@ -20,6 +20,8 @@ Sections 11 and 12 of [architecture.md](../architecture.md).
 - Each package has `parity-app/Generators/<PackageId>.cs` and `crates/<crate>/tests/<name>.rs` (§12). Fixtures stay under 2 MB per crate.
 - Browsers: `PLAYWRIGHT_CHROMIUM` names the executable, passed through `launchOptions.executablePath`; the version Playwright
   1.66.1 looks for may not be installed.
+- `cargo run -p headless -- --demo` serves the page with real commands on http://127.0.0.1:1430. `pnpm e2e` builds the test pages and starts
+  `headless` itself; `ui/playwright.config.ts` has its arguments.
 - What tests can't show goes to the user: each pull request ends with a checklist of what to try.
 
 ## 12. Working in parallel
@@ -44,7 +46,9 @@ API asks the integrator.
 
 **`arch-scaffold`** runs first and alone; [wave-1.md](../wave-1.md) says what it writes. It makes the crates and modules of wave 1
 only. Each later wave starts with a commit by the integrator that adds its crates, modules with an empty `register`, and
-dependencies. So `lib.rs`, `Cargo.toml` and `package.json` never have two editors.
+dependencies. So `lib.rs`, `Cargo.toml` and `package.json` never have two editors. A new crate also gets a line in
+`headless::register`, which `app` uses too. Its `[lints.cargo] unused_dependencies = "allow"` is for dependencies that are there before
+the code; the integrator takes it out, with what is still unused, at the end of the wave.
 
 ### Order of work in a package
 
@@ -62,10 +66,10 @@ each worktree, a Tauri build 4.5 GB.
   built three times at most. An agent has one slot until it is done; two never share one.
 - While working: `cargo check -p <crate>` and `cargo test -p <crate> --test <name>`. Before handing over: `cargo test -p <crate>`,
   `cargo clippy -p <crate> --all-targets --locked -- -D warnings`, `cargo fmt --all --check`, and in `ui/` `pnpm check`,
-  `pnpm vitest run <its folder>` and `pnpm prettier --check .`.
+  `pnpm vitest run <its folder>` and `pnpm format:check`.
 - Only the integrator builds the workspace, after a merge into the wave's branch.
 - Third-party crates are built without debug info (`[profile.dev.package."*"] debug = false`), our own with line tables only.
-- Only packages that change `app` build it. `headless` has the same commands without Tauri.
+- Only packages that change `app` build it, with `-p app`; a plain `cargo build` or `cargo test` leaves it out. `headless` has the same commands without Tauri.
 - When a package is merged, its worktree is removed. A slot that passes 15 GB is cleaned with `cargo clean`.
 
 ### Branches

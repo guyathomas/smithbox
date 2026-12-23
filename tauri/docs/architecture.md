@@ -44,7 +44,7 @@ checks one against the other.
 | Shared logic | `sb-settings` core-settings · `sb-project` core-vfs, core-project-model, renderer-locators · `sb-edit` core-save-undo · `sb-core` core-app-host, core-props, core-reference-helpers · `sb-gameread` core-game-read-* · `sb-process` core-game-link, core-event-flags · `sb-maps` map-read, map-meta, map-query-core |
 | Renderer | `sb-viewport` renderer-math-camera, -undo-selection (no GPU) · `sb-resources` renderer-material-definitions, -animation-data · `sb-clip` havok-anim-clip, havok-pose-layers · `sb-render` every other renderer-* but -icons and -rendering-tool |
 | Editors | `ed-text ed-param ed-project ed-files ed-preview ed-texture ed-material ed-fx ed-facegen ed-projectile ed-sound ed-gparam ed-emevd ed-esd ed-tae ed-animation ed-havok ed-map ed-maptools ed-model ed-cutscene ed-lua ed-tools`, in that order |
-| Top | `sb-servers` MCP and Soapstone · `app` the Tauri host · `headless` the same registry over HTTP and WebSocket, for development and browser tests |
+| Top | `sb-servers` MCP and Soapstone · `headless` puts the registry together (`headless::register`) and serves it over HTTP, later also WebSocket, for development and browser tests · `app` the Tauri host with the same registry |
 
 A package goes in the crate of its editor. The ones that don't follow from their name:
 
@@ -64,7 +64,8 @@ comes through the `OpenMaps` service.
 
 **Services: against the order.** When a lower crate needs something from a higher one, it uses a trait in
 `sb-contract/src/services/`, one file each. The higher crate registers the implementation at start-up. A missing service is
-normal: the feature hides itself.
+normal: the feature hides itself. `service` gives the one registered last, so a test can put its own in place; `services` gives all, for
+`UsedBy`, `Thumbnails` and `FullModMerger`.
 
 | Trait | Gives | Implemented by | First used by |
 |---|---|---|---|
@@ -79,9 +80,9 @@ normal: the feature hides itself.
 A new service is the integrator's change, not a package's.
 
 **Third-party crates** (all entered once, by `arch-scaffold`): tokio, parking_lot, serde, serde_json, ts-rs 12, tracing,
-thiserror, fancy-regex, icu_collator, notify, arboard, tungstenite, windows (Windows only), and in `app`
+thiserror, fancy-regex, icu_collator, notify, arboard, chrono, indexmap, roxmltree, uuid, windows (Windows only), and in `app`
 tauri-plugin-dialog 3.0.0-alpha.4 (on Linux with `default-features = false, features = ["xdg-portal"]`). The later waves add
-wgpu 31, bytemuck, glam, image, cpal, rmcp and tonic. Ruled out: tauri-specta (its release candidate needs Tauri below
+tungstenite (with the socket for frames), wgpu 31, bytemuck, glam, image, cpal, rmcp and tonic. Ruled out: tauri-specta (its release candidate needs Tauri below
 3.0.0-beta and is itself unfinished).
 
 ## 13. Waves

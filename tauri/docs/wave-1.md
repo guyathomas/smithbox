@@ -36,7 +36,8 @@ three agents build at once (§12).
 
 ## arch-scaffold
 
-Runs first and alone. It writes what two or more packages of this wave share, and nothing that belongs to only one.
+Written. It is what two or more packages of this wave share, and nothing that belongs to only one. Start from the doc comments of
+`sb-contract` and from `headless/src/demo.rs`, `ui/src/e2e/RoundTrip.svelte` and its test, which show each kind of command from both sides.
 
 **Crates**, each with its modules, an empty `register` per module and its `Cargo.toml`: `sb-contract`, `sb-settings` (`settings`),
 `sb-project` (`vfs`, `project_model`), `sb-edit` (`save_undo`), `sb-core` (`app_host`, `props`), `ed-param` (`assets`, `bank`, `edit_core`,
@@ -56,14 +57,17 @@ third-party crates of §2 but those of later waves. `sb-fields` comes with map-m
 | `edit.rs` | `Action`, `Changes`, `ChangedIds`, `Reveal`, `HistoryId`, `StepId`, `DocId`, `Description` (§5) |
 | `props.rs` | `PropertyProvider`, `Decorator`, `Target`, `PropertyRow`, `Cell`, `Widget`, `Decoration`, `PropertyEdit` (§8) |
 | `game.rs` | `ProjectType` with the C# numbers and folder names (`GetGameDirectory`), `Descriptor` with unknown keys kept (map-core §4.1) |
-| `list.rs` | `ListId`, `ListWindow`, `ListRow` with formatted cells and a vanilla state |
-| `services/*.rs` | the traits of §2, one file each |
+| `list.rs` | `ListSource`, `ListId`, `ListWindow`, `ListRow` with formatted cells and a vanilla state, and the commands `list/*` (§4.5) |
+| `services/*.rs` | the traits of §2, one file each; `platform.rs` also has the commands `platform/*` |
+
+`task.rs` has the commands `task/*`. These three groups are here because the kit, `lib/api` and several packages call them.
 
 **`ui/`**: package.json with every version of §3, lockfile, Vite, svelte-check, prettier, vitest browser mode, Playwright, an empty shell page,
-and `lib/api`: `call`, `callApp`, `useProject`, `bytes`, `events`, `resource`, `startTask`, the Tauri and HTTP transports, `mockBackend`, and `platform`
-(`pickFile`, `pickFiles`, `pickFolder`, `pickSavePath`, `openFolder`, `openLink`, `confirm`), which wraps tasks of core-app-host.
+and `lib/api`: `useProject` with `call`, `bytes` and `startTask`, `callApp`, `startAppTask`, `onEvent`, `resource`, the Tauri and HTTP transports,
+`mockBackend`, and `platform` (`pickFile`, `pickFiles`, `pickFolder`, `pickSavePath`, `openFolder`, `openLink`, `confirm`), which wraps the
+`platform/*` commands.
 
-**`app`**: the window made in Rust with the settings of §3 and §9, the commands `call` and `bytes`, tauri-plugin-dialog. **`headless`**: the
+**`app`**: the window made in Rust with the settings of §3 and §9, the commands `call`, `bytes` and `events`, tauri-plugin-dialog. **`headless`**: the
 registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
 
 **CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
@@ -107,6 +111,7 @@ pub struct Keybinds; pub struct Theme; pub struct Localization;                 
 localization.get("PARAM_ROWS"), .format(key, &[..])           // language, English, key; .NET {0} arguments
 AppData::root(), AppData::projects()                          // first v3 start copies the older folder, as in C#
 Assets::path("PARAM/ER/Defs")                                 // SMITHBOX_ASSETS, `Assets` beside the program, then src/Smithbox.Data/Assets
+Assets::path("Tauri/Localization")                            // the rewrite's own: in the last case tauri/assets/Localization
 Startup::load(); load_all(&Shared); save_changed(&Shared)     // only changed keys, read again first
 ```
 
@@ -124,7 +129,7 @@ file goes to `.bak`.
 |---|---|
 | `TextField`, `NumberField`, `TextArea` with `value`, `target`, `oncommit(text, target)`, `error`; `SearchField` with `onfilter` | all text entry (§10) |
 | `Checkbox`, `Select`, `Combo` (with filter), `Button` (with a reason when disabled), `IconButton`, `ColorField` | |
-| `VirtualList`: a list from `list/open`, fixed row height, selection, keyboard, type-ahead, a snippet per row; `Tree` over the same | rows, files |
+| `VirtualList`: a list from `list/*`, fixed row height, selection, keyboard, type-ahead, a snippet per row; `Tree` over the same | rows, files |
 | `Table` with resizable columns | fields |
 | `Dialog`, `Confirm`, `Menu`, `ContextMenu`, `Tooltip`, `Tabs`, `Splitter`, `Toolbar`, `EmptyState`, `Progress`, `ErrorPanel` | |
 | `drag` (pointer events), `VanillaMark`, `Alias`, `Icon` (Fork Awesome) | |
@@ -132,7 +137,7 @@ file goes to `.bak`.
 
 The filter syntax itself (`|`, `+`, `!`) runs in Rust: `sb-core::filter`, written by core-props, because lists filter there.
 **Used by** every interface package. **Tests**: the required cases of §10 in Chromium; keyboard use of list, menu and dialog. Also a page
-`ui/gallery.html` that shows every component, for the maintainer to look at.
+`ui/gallery.html` that shows every component, for the maintainer to look at (the test build finds it).
 
 ## core-project-model
 
@@ -179,8 +184,9 @@ documents with one closed; an edit during a save; a live value during a save.
 - Start and end in the C# order, panic hook, log ring and file, crash recovery, autosave.
 - `project/list`, `project/open` (a task with the C# phases), `project/select`, `project/close`, `project/reload`, `project/save-descriptor`, `project/remove`.
   Closing asks through `files/unsaved` first and says `Refused` when something is unsaved and `discard` wasn't given.
-- `files/unsaved`, `files/save { editor, scope }`, `files/save-all`; `task/list`, `task/cancel`, `task/result`; `log/lines`; `page/alive`; `navigate`; `platform/*`.
-- `Platform` for `app`, and a scripted one for tests. Oodle: point `sb_containers::oodle::set_folder` at the game folder instead of copying the DLL.
+- `files/unsaved`, `files/save { editor, scope }`, `files/save-all`; `log/lines`; `page/alive`; `navigate`. The commands `task/*` and `platform/*`
+  are in `sb-contract` already.
+- The service `Platform` for `app`, and a scripted one for tests. Oodle: point `sb_containers::oodle::set_folder` at the game folder instead of copying the DLL.
 - `app`: closing the window, the watchdog of §6, the macOS menu of §3.
 
 **Used by** core-shell-ui, core-project-ui, all editors. **Tests**: open, edit, close with unsaved files, reload, on a synthetic project through
@@ -191,7 +197,8 @@ documents with one closed; an edit during a save; a live value during a save.
 `sb-core/src/props`, `sb-core/src/filter.rs`, `ui/src/lib/props`. §8. No single C# file: the common part of `ParamFieldWindow`, `HavokPropertyView`, `MapMsbPropertyView` and `EditorFilters.cs`.
 
 ```rust
-props/rows { target, open } -> { rows, columns, version };  props/edit { target, history, edit };  props/live { .. }
+props/rows { target, open } -> { rows, columns, version, docs };  props/edit { target, history, edit };  props/live { .. }
+props/options { source, name } -> Vec<Choice>                                    // Options::Named
 pub fn rows_of(object: &dyn sb_fields::Object, options) -> Vec<PropertyRow>     // providers build on these
 pub fn parse(field: &FieldType, text) -> Result<Value>;  pub fn format(value) -> String
 pub mod filter { pub struct Filter; Filter::parse(text, exact); filter.matches(&Candidate) }

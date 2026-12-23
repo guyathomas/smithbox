@@ -4,8 +4,8 @@ Sections 4 to 7 of [architecture.md](../architecture.md).
 
 ## 4. Contract
 
-**One registry**, free of Tauri, so tests, the headless host and MCP call the same commands. It is in `sb-contract`. **Tried**:
-handlers, scopes, shared values, services, tasks, and the edits of §5.
+**One registry**, free of Tauri, so tests, the headless host and MCP call the same commands. It is in `sb-contract`,
+written and tested; `headless/src/demo.rs` shows one command of each kind. The edits of §5 were **tried** outside the repository.
 
 ### 4.1 App, projects and shared values
 
@@ -24,11 +24,16 @@ project.parts.get_mut::<TextBank>()?        // each crate defines its own parts:
 shared.get::<Settings>() -> Arc<Settings>                 // a snapshot; no lock is held while it is used
 shared.update::<Settings>(|s| s.param_editor.x = true)    // copies on write; readers keep what they have
 shared.service::<dyn EntityNames>() -> Option<Arc<..>>    // §2, services
+shared.editor("param"), .editors(), .provider(source)?, .decorators(source)              // §4.4, from any handler
 ```
 
 `Settings`, `Keybinds`, `Localization` and `Theme` are shared values, defined by core-settings. A handler takes one snapshot at
 its start and uses it to the end. Locks are taken in the order app, then one project; nothing holds two projects, and a
-comparison reads the second project's files into a part of the first.
+thread that asks for a second one gets an error instead of a deadlock. A comparison reads the second project's files into a part of the first.
+
+`Host::add_project` opens a project (in an app task, which then loads the editors through `cx.for_project(id)`), and
+`Host::close_project(id, last)` closes it unless `last`, which runs under the lock, returns an error: that is where unsaved files are
+checked, so nothing can come in between.
 
 ### 4.2 Commands
 
@@ -49,18 +54,20 @@ pub struct Rename { view: u32, row: u32, name: String }
 ```
 
 A call is `{ name, project?, args }`. The project is fixed when the call is made, never "the current one". If it was closed
-meanwhile the answer is `NotFound`. A project command without a project is `Invalid`.
+meanwhile the answer is `NotFound`. A project command without a project is `Invalid`. Rust calls the same way: `host.call(Call { .. })`.
 
 - **Names** are `<editor>/<verb>`, with the C# endpoint ids (`param`, `map`, `hkx`, ...). A package with many adds a part:
   `map/nav/generate`.
-- **Transports** of `lib/api`: Tauri, HTTP (headless host), mock (tests), and the WebSocket for frames (§9). Tauri has two
-  commands, `call` and `bytes`, which returns `tauri::ipc::Response` for textures, audio and large arrays. Both answer from
-  `spawn_blocking`. A small call took 2-6 ms (conditions in §9): ask for a window, never per cell.
-- **Order.** Calls run concurrently, so two quick edits could arrive swapped. `call` therefore sends edits one after another,
-  and a query waits for the edits issued before it. Nobody has to think about it, provided all calls go through `call`.
+- **Transports** of `lib/api`: Tauri, HTTP (headless host), mock (tests), and the WebSocket for frames (§9). Tauri has three
+  commands: `call`; `bytes`, for textures, audio and large arrays; and `events`, which gives Rust a channel for all events. The
+  first two answer from `spawn_blocking`. A command whose result is `sb_contract::Bytes` can only be called with `bytes`. A small call took 2-6 ms (conditions in §9): ask for a window, never per cell.
+- **Order.** Calls run concurrently, so two quick edits could arrive swapped. `call` therefore sends edits and task starts one after another,
+  and a query waits for those issued before it. The bindings say which command is what. Nobody has to think about it, provided all calls go through `call`.
 - **Locks.** `parking_lot::RwLock`, taken by the dispatcher and `TaskContext` only; handlers get the reference and can't
   lock twice. No file access, process access or compression inside an `edit`. The renderer never takes the exclusive lock.
-- **Panics** are caught per command and return `Internal`. An edit that panicked marks its editor's files unsaved.
+- **Panics** are caught per command and return `Internal`. An edit that panicked marks its editor's files unsaved
+  (`Editor::mark_unsaved`; the editor is the first part of the command's name, and every editor if there is none of that name).
+  `sb_contract::in_command()` tells the panic hook whether that happens.
 
 ### 4.3 TypeScript
 
@@ -70,19 +77,28 @@ types of that module and adds its commands to the common interface, so two packa
 
 ```ts
 export interface Rename { view: number; row: number; name: string }
+export const kinds = { 'param/rename': 'edit' } as const                              // for the order of calls
 declare module '$lib/api' {
-  interface ProjectCommands { 'param/rename': { args: Rename; result: Changes } }      // or AppCommands
+  interface ProjectCommands { 'param/rename': { args: Rename; result: Changes } }   // or ProjectTasks, AppCommands, AppTasks
 }
 ```
 
 Types of `sb-contract` are in `bindings/contract.ts` and imported. A type another module defines is repeated, which is harmless
 because TypeScript compares structure. The files are committed. A test per module fails when its file is out of date
-(`UPDATE_BINDINGS=1 cargo test -p <crate>` writes them).
+(`UPDATE_BINDINGS=1 cargo test -p <crate>` writes them):
+`assert_bindings("ed-param/bank", ed_param::bank::register)`. A module without commands has no file. A 64-bit number in a type fails
+the test, because the page would round it.
+
+In JSON, fields are camelCase (`#[serde(rename_all = "camelCase")]` on each struct), enum variants are written as in Rust, and enums
+with data have a `kind`.
 
 ```ts
 const api = useProject()                       // from the panel's context; keeps its project when the user switches
 await api.call('param/rename', { view, row, name })      // wrong names or types don't compile
 await callApp('settings/get', { keys })
+const task = api.startTask('param/import-csv', { path }, { onprogress })               // or startAppTask
+await task.done; await task.cancel()
+const rows = resource(() => api.call('param/rows', { view }))                          // rows.value follows its documents
 ```
 
 ### 4.4 What an editor registers
@@ -101,12 +117,16 @@ pub trait Editor: Send + Sync {
     fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]);       // §5, selection after undo
     fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()>; // `param/select/...`
     fn refuse(&self, project: &Project, history: HistoryId) -> Option<String>; // why edits are refused right now
+    fn mark_unsaved(&self, project: &mut Project);                             // after a panic in an edit
 }
 r.editor(Arc::new(ParamEditor));
 r.provider("param/row", Arc::new(RowProvider));        // §8
 r.decorator("param/row", Arc::new(References));        // §8
+r.list("param/rows", Arc::new(RowList));               // §4.5, lists
 r.service::<dyn OpenMaps>(Arc::new(MapSessions));      // §2
 ```
+
+The id is one of `EDITOR_IDS`. `HistoryId` arrives from the page as `{ editor, view }` and is checked against the same list.
 
 ### 4.5 Errors, events, lists
 
@@ -118,14 +138,16 @@ pub enum ErrorCode { Invalid, NotFound, NotLoaded, Refused, Conflict, Unsupporte
 ```
 
 `message` is already localized. `Refused` is an action's stated reason ("the map is being saved"). Format errors keep the
-file path and offset in `details`.
+offset in the message, and `.in_file(path)?` puts the file in `details`. A damaged file is `Invalid`; a file that is missing or can't be read is
+`Io`, because `NotFound` tells a panel that its object is gone.
 
 **Events.** Few and small; they say *what* changed, the page asks for the rest. Those of a project carry its id. A command's
-events are sent after its lock is released, in the order they were made.
+events (`project.emit(..)`) are sent after its lock is released, in the order they were made, also when it fails. Another thread that is
+sending at that moment takes them along, so an answer can arrive before its events.
 
 | Event | Content |
 |---|---|
-| `doc-changed` | project, history or cause, version, documents, ids changed (or "all") |
+| `doc-changed` | project, cause with its history, version, documents, ids changed (or `All`) |
 | `view-changed` | project, editor, view: selection, filter or active object |
 | `files-changed` | project, which files are unsaved |
 | `task` | project if any, id, title, progress, message, state |
@@ -133,17 +155,22 @@ events are sent after its lock is released, in the order they were made.
 | `projects-changed` | open projects, the selected one, load state |
 | `log`, `settings-changed`, `locale-changed` | |
 
-Every answer about a document carries its version; `resource` drops an answer older than the newest event it has seen.
+**Versions.** `project.next_version()` counts up for the whole project. A document's version is the number it got at its last change, so one
+number in an event serves all its documents. Every answer about documents carries `version` and `docs`; `resource` asks again when an event
+names one of the `docs`, and drops an answer older than the newest event it has seen.
 
-**Lists.** `list/open` runs filter and sort in Rust and returns `{ list, version, count }`; `list/window { list, first, count }`
+**Lists.** The commands are in `sb-contract` (`list.rs`), because the kit, core-props and every list need them; an editor registers a
+`ListSource` that gives the ids in order, the rows for some ids, and takes a selection. `list/open { source, args }` runs filter and sort in
+Rust and returns `{ list, version, count, docs }`; `list/window { list, first, count }`
 returns formatted cells for what is on screen (overscan of one page). Fixed row height, or heights known in Rust. After a
-change the same list keeps its id and gets a new version. Jump, type-ahead, Ctrl+A and Shift ranges are commands on the
+change `list/refresh` (with new `args` for a new filter) keeps the id and gives a new version. Jump (`list/index`), type-ahead (`list/find`), Ctrl+A
+and Shift ranges (`list/select`) are commands on the
 list, because the page doesn't have the rows. Everything above about 200 entries uses this.
 
 ### 4.6 Ids
 
 **One counter per project.** Param rows, map entities, Havok objects, FLVER parts, documents (`DocId`): whatever an action,
-list, selection or property grid points at has a `u32` from `project.ids(count)`. It is never given out again, also not after
+list, selection or property grid points at has a `u32` from `project.ids(count)`, which needs only a shared lock. It is never given out again, also not after
 the document is reloaded. So an id alone says which object it is, one list can hold objects of several files, and an outdated
 id gives `NotFound` instead of the wrong object.
 
@@ -169,12 +196,17 @@ fn import(cx: TaskContext, args: ImportCsv) -> Result<ImportReport> {
 }
 ```
 
-A task whose project closes gets `Cancelled` at its next step. Results are kept until fetched with `task/result`. At most as
-many heavy tasks as cores; loading for the viewport goes first.
+A task whose project closes gets `Cancelled` at its next step. `cx.part(0.4, 0.8)` gives a part of the progress to a step,
+`cx.title(..)` makes the shell show the task, and `cx.uncancellable()` is for steps that must not be left half done, such as `end_save`.
+`TaskContext::detached` is for autosave and tests.
+
+`task/list`, `task/cancel`, `task/result` and `task/bytes` are in `sb-contract`. Results are kept until fetched with `task/result`, but no more
+than 100 finished ones. At most as many tasks run as there are cores, the others wait. Loading for the viewport should go first; that comes
+with the renderer.
 
 ## 5. Documents, edits, undo
 
-The types are in `sb-contract`; `sb-edit` adds the methods to `Project` through its trait `Edit`. **Tried**, in a smaller form.
+The types are in `sb-contract` (`ChangedIds` is `All` or `These(ids)`); `sb-edit` adds the methods to `Project` through its trait `Edit`. **Tried**, in a smaller form.
 
 ```rust
 pub struct HistoryId { pub editor: &'static str, pub view: u32 }
@@ -302,6 +334,7 @@ Users switch back and forth, so both read what either writes.
 - New settings go in new files (`tauri-layout.json`, `tauri-settings.json`), which the C# ignores.
 - Settings files are read again before writing and only changed keys are replaced, in case the other program is open.
 - Paths compare with `sb_io::encoding::to_lower_invariant`; file lists sort by the .NET culture order (`icu_collator`, root).
-- Assets come from `src/Smithbox.Data/Assets` in development and are Tauri resources in a release (556 MB). One function,
-  `Assets::path`, finds them. The page gets only fonts and icons directly.
+- Assets come from `src/Smithbox.Data/Assets` in development and lie in `Assets` beside the program in a release (556 MB). One function,
+  `Assets::path`, finds them. The rewrite's own files in `tauri/assets` are shipped as `Assets/Tauri`, so `Assets::path("Tauri/x")` is
+  `tauri/assets/x` in development. The page gets only fonts and icons directly.
 

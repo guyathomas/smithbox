@@ -3,4 +3,4 @@ sb-fbx sb-fxmodel sb-recast sb-hkgeom sb-navmesh sb-collision sb-anim sb-lua sb-
 sb-contract sb-settings sb-project sb-edit sb-core sb-gameread sb-process sb-maps
 sb-viewport sb-resources sb-clip sb-render
 ed-text ed-param ed-project ed-files ed-preview ed-texture ed-material ed-fx ed-facegen ed-projectile ed-sound ed-gparam ed-emevd ed-esd ed-tae ed-animation ed-havok ed-map ed-maptools ed-model ed-cutscene ed-lua ed-tools
-sb-servers app headless
+sb-servers headless app

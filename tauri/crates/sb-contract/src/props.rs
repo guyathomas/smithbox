@@ -1,0 +1,235 @@
+//! The one contract behind every property grid (architecture/ui.md §8). `core-props` has the commands and the grid.
+
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use crate::edit::{Action, DocId};
+use crate::host::Project;
+use crate::{AppError, Result};
+
+/// Gives the properties of one kind of object. Registered under the `source` of its targets.
+#[allow(unused_variables)]
+pub trait PropertyProvider: Send + Sync {
+    /// The rows for these objects. A group whose path isn't in `open` comes without its children, only with their
+    /// count. `NotFound` when an object is gone.
+    fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>>;
+
+    /// The one action that makes this edit on every object of the target. It checks the edit and changes nothing.
+    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Box<dyn Action>>;
+
+    /// The documents that the rows come from. The grid asks again when one of them changes.
+    fn docs(&self, project: &Project, target: &Target) -> Result<Vec<DocId>>;
+
+    /// What the cells of each row are. The first column is the one that is edited.
+    fn columns(&self, project: &Project, target: &Target) -> Result<Vec<PropertyColumn>> {
+        Ok(vec![PropertyColumn::default()])
+    }
+
+    /// The options of [`Options::Named`].
+    fn options(&self, project: &Project, name: &str) -> Result<Vec<Choice>> {
+        Err(AppError::not_found(format!("There are no options \"{name}\"")))
+    }
+}
+
+/// Adds hints, references and warnings to the rows of a provider in a lower crate, or of the same one.
+pub trait Decorator: Send + Sync {
+    fn decorate(&self, project: &Project, target: &Target, rows: &mut [PropertyRow]) -> Result<()>;
+}
+
+/// What a grid shows: one object, or several that are edited together.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
+pub struct Target {
+    /// `param/row`, `map/entity`, `hkx/object`.
+    pub source: String,
+    pub objects: Vec<u32>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct PropertyColumn {
+    /// Empty for the only column.
+    pub label: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct PropertyRow {
+    /// As `sb-fields` writes it: `EntityData.EntityID`, `EntityGroupIDs[3]`.
+    pub path: String,
+    /// The C# name, for search, mass edit and copying.
+    pub name: String,
+    pub label: String,
+    pub help: String,
+    pub depth: u8,
+    pub widget: Widget,
+    /// One for each column.
+    pub cells: Vec<Cell>,
+    pub read_only: bool,
+    /// How many rows are inside this one, whether it is open or not.
+    pub children: u32,
+    pub decorations: Vec<Decoration>,
+}
+
+impl PropertyRow {
+    /// A row at the top with one cell; its name is also its path and label.
+    pub fn new(name: impl Into<String>, widget: Widget, text: impl Into<String>) -> Self {
+        let name = name.into();
+        Self {
+            path: name.clone(),
+            label: name.clone(),
+            name,
+            help: String::new(),
+            depth: 0,
+            widget,
+            cells: vec![Cell::new(text)],
+            read_only: false,
+            children: 0,
+            decorations: Vec::new(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct Cell {
+    /// One text for each part of the value; a vector has several. None when this column has no such object or field.
+    pub text: Vec<String>,
+    /// The objects of the target have different values. `text` is that of the first.
+    pub mixed: bool,
+    /// The value isn't the one the column is compared with.
+    pub differs: bool,
+}
+
+impl Cell {
+    pub fn new(text: impl Into<String>) -> Self {
+        Self { text: vec![text.into()], mixed: false, differs: false }
+    }
+}
+
+/// How a value is shown and edited.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(tag = "kind", rename_all_fields = "camelCase")]
+pub enum Widget {
+    Text {
+        multiline: bool,
+    },
+    Number {
+        /// What one step of a drag adds. Null for a number that can't be dragged.
+        step: Option<f64>,
+    },
+    /// The text is `True` or `False`.
+    Bool,
+    Enum {
+        options: Options,
+    },
+    /// The text is the number; each option is one bit or a mask.
+    Flags {
+        options: Options,
+    },
+    /// One label for each part, such as X, Y and Z.
+    Vector {
+        labels: Vec<String>,
+        step: Option<f64>,
+    },
+    /// Red, green, blue and maybe alpha. `max` is the value of full brightness: 1 or 255.
+    Color {
+        alpha: bool,
+        max: f64,
+    },
+    /// Hexadecimal.
+    Bytes,
+    Group,
+    /// A group whose rows can be added and removed.
+    List {
+        resizable: bool,
+    },
+    /// A component that the editor registered under this name.
+    Custom {
+        name: String,
+        #[ts(type = "unknown")]
+        data: serde_json::Value,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+pub enum Options {
+    Inline(Vec<Choice>),
+    /// For long lists that many rows share: the grid asks the provider once.
+    Named(String),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+pub struct Choice {
+    /// What the edit sends.
+    pub value: String,
+    pub label: String,
+}
+
+/// Something beside or under a value.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(tag = "kind")]
+pub enum Decoration {
+    Hint {
+        text: String,
+    },
+    Warning {
+        text: String,
+    },
+    /// What the value refers to. `command` goes there.
+    Reference {
+        text: String,
+        command: Option<String>,
+    },
+    /// An entry in the context menu.
+    Menu {
+        label: String,
+        command: String,
+    },
+    /// A component that the editor registered under this name.
+    Custom {
+        name: String,
+        #[ts(type = "unknown")]
+        data: serde_json::Value,
+    },
+}
+
+/// An edit in the grid. Text is parsed in Rust, by the type of the field.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(tag = "kind")]
+pub enum PropertyEdit {
+    /// One text for each part. Null leaves a part as it is, which matters when several objects are edited.
+    Set {
+        path: String,
+        text: Vec<Option<String>>,
+    },
+    /// Adds this many steps of the widget to a part of the value, counted from where the drag began.
+    Step {
+        path: String,
+        part: u32,
+        steps: f64,
+    },
+    Insert {
+        path: String,
+        index: u32,
+    },
+    Remove {
+        path: String,
+        index: u32,
+    },
+    /// Back to the value of the game's file.
+    Revert {
+        path: String,
+    },
+}
+
+impl PropertyEdit {
+    pub fn path(&self) -> &str {
+        match self {
+            Self::Set { path, .. }
+            | Self::Step { path, .. }
+            | Self::Insert { path, .. }
+            | Self::Remove { path, .. }
+            | Self::Revert { path } => path,
+        }
+    }
+}

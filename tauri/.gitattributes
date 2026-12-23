@@ -1,3 +1,8 @@
 # Fixtures are compared byte for byte, so line endings must not be converted
 *.bin binary
 crates/*/tests/fixtures/** -text
+*.ico binary
+*.png binary
+# Written by the tests of the crates, always with these line endings
+ui/src/bindings/** text eol=lf linguist-generated
+ui/pnpm-lock.yaml text eol=lf linguist-generated
