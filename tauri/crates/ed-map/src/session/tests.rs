@@ -1,3 +1,4 @@
+use sb_contract::list::SelectMode;
 use sb_contract::{ErrorCode, Project, ProjectId, Shared};
 use sb_edit::Edit;
 use sb_fields::Value;
@@ -199,4 +200,27 @@ fn a_file_beside_the_msb_is_a_document_of_its_own() {
     assert_eq!(MapSession::close(&mut project, id).unwrap(), 0);
     assert!(self::session(&mut project).maps().is_empty() && self::session(&mut project).map_of(light).is_err());
     assert_eq!(project.documents().ids().count(), 0);
+}
+
+#[test]
+fn views_keep_what_is_selected_until_it_is_gone() {
+    let (mut project, id) = project();
+    project.parts.insert(MapViews::default());
+    let objects = session(&mut project).map(id).unwrap().objects().to_vec();
+    let second = MapViews::open(&mut project).unwrap();
+    for view in [0, second] {
+        let picked = [objects[2], objects[0], objects[2]];
+        MapViews::update(&mut project, view, |view| view.select(&picked, SelectMode::Replace)).unwrap();
+    }
+    MapViews::update(&mut project, 0, |view| view.select(&objects[..2], SelectMode::Toggle)).unwrap();
+    let selected =
+        |project: &Project, view| project.parts.get::<MapViews>().unwrap().get(view).unwrap().objects().to_vec();
+    assert_eq!(selected(&project, 0), [objects[2], objects[1]]);
+
+    MapViews::deselect(&mut project, &[objects[2]]);
+    assert_eq!((selected(&project, 0), selected(&project, second)), (vec![objects[1]], vec![objects[0]]));
+
+    MapViews::close(&mut project, second).unwrap();
+    assert_eq!(project.parts.get::<MapViews>().unwrap().active(), 0);
+    assert_eq!(MapViews::close(&mut project, 0).unwrap_err().code, ErrorCode::Refused);
 }

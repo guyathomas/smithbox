@@ -11,6 +11,7 @@ mod nested;
 mod open_map;
 #[cfg(test)]
 mod tests;
+mod views;
 
 use std::collections::HashMap;
 
@@ -19,10 +20,11 @@ use sb_edit::{DocKey, Edit, UnsavedRule};
 use sb_maps::read::{MapFile, MapInfo};
 use sb_project::vfs::VfsPath;
 
-pub use edit::MapEdit;
+pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};
 pub use kinds::{EntityKind, FileKind};
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
+pub use views::{history, MapView, MapViews};
 
 /// The editor's id, also for the keys of its documents.
 pub const EDITOR: &str = "map";

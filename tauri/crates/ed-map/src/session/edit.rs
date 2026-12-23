@@ -7,6 +7,14 @@ use super::entity::{Entity, EntityData};
 use super::open_map::{no_fields, OpenMap, Placed};
 use super::{nested, EntityKind};
 
+/// The value that a field of an object gets.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NewValue {
+    pub object: u32,
+    pub path: FieldPath,
+    pub value: Value,
+}
+
 /// Changes a map. For actions only: nothing here can be undone by itself, and an action has to name what it touched in its
 /// `Changes` ([`OpenMap::changes_of`]). A call that fails has changed nothing.
 pub struct MapEdit<'a> {
