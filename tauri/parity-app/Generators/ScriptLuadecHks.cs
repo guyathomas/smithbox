@@ -54,6 +54,8 @@ public sealed class ScriptLuadecHks : IFixtureGenerator
                 IrHash = Hash(string.Concat(result.IrResults.Select(r => $"{r.Pass}\n{r.Ir}\n")))
             };
         }));
+        fixtures.Json("luadec_hks/instructions.json", Instructions.All().Select(HashOf).Chunk(16)
+            .Select(hashes => string.Join(' ', hashes)));
         fixtures.Json("luadec_hks/damaged.json", Damaged(scripts));
         // The application doesn't look at a file's version before it decompiles it
         var lua50 = JsonDocument.Parse(File.ReadAllText(Path.Join(fixtures.Directory, "luadec_passes", "programs.json")));
@@ -151,6 +153,17 @@ public sealed class ScriptLuadecHks : IFixtureGenerator
         {
             return "print";
         }
+    }
+
+    /// <summary>
+    /// One hash of the text or message and the IR after each pass, except that the IR of a function without a RETURN at its
+    /// end can't be printed.
+    /// </summary>
+    private static string HashOf(byte[] data)
+    {
+        var file = Read(data);
+        var result = Decompile(file, file.MainFunction.Bytecode[^4] >> 1 == (int)HksOp.Return);
+        return Hash(string.Concat(result.IrResults.Select(r => $"{r.Pass}\n{r.Ir}\n").Prepend($"{ResultOf(result)}\n")));
     }
 
     private static string ResultOf(DecompilationResult result) => result switch
@@ -612,7 +625,7 @@ internal sealed class HksFunction
     /// <summary>Where the main function starts in a file</summary>
     public const int Start = 0xEE;
 
-    /// <summary>null, bool, double, or string with a byte in each char</summary>
+    /// <summary>null, bool, double, string with a byte in each char, or DBNull for a string without a value</summary>
     public readonly List<object> Constants = [];
     public readonly List<(string Name, int Start, int End)> Locals = [];
     public readonly List<string> UpValues = [];
@@ -674,6 +687,11 @@ internal sealed class HksFunction
                     case string text:
                         bytes.Add(4);
                         Text(text);
+                        break;
+                    case DBNull:
+                        // A string without a value
+                        bytes.Add(4);
+                        Text(null);
                         break;
                 }
             }
@@ -2485,5 +2503,186 @@ internal static class RandomInstructions
                     break;
             }
         }
+    }
+}
+
+/// <summary>
+/// Small functions around each instruction, with operands of every kind, around each pair of those that belong together,
+/// and around a few longer sequences. The Rust test makes the same functions, so the fixture only has a hash for each.
+/// </summary>
+internal static class Instructions
+{
+    private const int RegisterCount = 6;
+
+    private static readonly (int A, int B, int C)[] Operands =
+    [
+        (0, 1, 2), (1, 0, 0x100), (2, 2, 0x101), (3, 1, 1), (0, 0, 0), (1, 3, 0x103), (4, 5, 3), (2, 4, 0x104)
+    ];
+
+    /// <summary>Opcode, A, B, C</summary>
+    private static readonly (HksOp Op, int A, int B, int C)[] Paired =
+    [
+        (HksOp.LoadBool, 1, 0, 0), (HksOp.LoadBool, 1, 1, 0), (HksOp.LoadNil, 2, 3, 0), (HksOp.LoadNil, 1, 1, 0),
+        (HksOp.Data, 0, 0, 0), (HksOp.CallI, 1, 1, 0), (HksOp.CallI, 0, 0, 2), (HksOp.Return, 1, 0, 0),
+        (HksOp.TailCallI, 0, 2, 0), (HksOp.VarArg, 2, 0, 0), (HksOp.SetList, 1, 0, 1), (HksOp.SetList, 1, 2, 2),
+        (HksOp.NewTable, 1, 0, 0), (HksOp.SetField, 1, 0, 0x102), (HksOp.Self, 1, 0, 0x100), (HksOp.Move, 1, 0, 0)
+    ];
+
+    private static uint Bx(HksOp op, int a, int bx) => HksFunction.EncodeBx(op, a, bx);
+
+    private static uint Jump(HksOp op, int a, int offset) => HksFunction.EncodeJump(op, a, offset);
+
+    /// <summary>What only shows with several instructions, and the count of parameters in the file</summary>
+    private static readonly (int ParameterCount, uint[] Code)[] Sequences =
+    [
+        // A jump to a closure that has an up-value
+        (1, [
+            Bx(HksOp.GetGlobal, 1, 0), HksFunction.Encode(HksOp.Test, 0, 0, 0), Jump(HksOp.Jmp, 0, 1),
+            Bx(HksOp.SetGlobal, 0, 0), Bx(HksOp.Closure, 2, 1), Bx(HksOp.Data, 1, 1), Bx(HksOp.SetGlobal, 2, 2)
+        ]),
+        // for … in and for, then other variables in the registers of the loop's
+        (1, [
+            Bx(HksOp.GetGlobal, 1, 0), Bx(HksOp.GetGlobal, 2, 0), Bx(HksOp.GetGlobal, 3, 0), Jump(HksOp.Jmp, 0, 4),
+            Bx(HksOp.GetGlobal, 6, 2), HksFunction.Encode(HksOp.Move, 7, 4, 0), HksFunction.Encode(HksOp.Move, 8, 5, 0),
+            HksFunction.Encode(HksOp.CallI, 6, 3, 1), HksFunction.Encode(HksOp.TForLoop, 1, 0, 2), Jump(HksOp.Jmp, 0, -6),
+            .. Reuse(5)
+        ]),
+        (1, [
+            Bx(HksOp.LoadK, 1, 3), Bx(HksOp.GetGlobal, 4, 0), Bx(HksOp.SetGlobal, 4, 0), Bx(HksOp.SetGlobal, 4, 2),
+            Bx(HksOp.LoadK, 2, 3), Bx(HksOp.LoadK, 3, 3), Jump(HksOp.ForPrep, 1, 3),
+            Bx(HksOp.GetGlobal, 5, 2), HksFunction.Encode(HksOp.Move, 6, 4, 0), HksFunction.Encode(HksOp.CallI, 5, 2, 1),
+            Jump(HksOp.ForLoop, 1, -4), .. Reuse(4)
+        ]),
+        // A value of false for several registers keeps them all in the block's range of registers
+        (1, [
+            Bx(HksOp.GetGlobal, 1, 0), Bx(HksOp.SetGlobal, 1, 2), HksFunction.Encode(HksOp.Test, 0, 0, 0), Jump(HksOp.Jmp, 0, 4),
+            HksFunction.Encode(HksOp.LoadBool, 3, 0, 0), HksFunction.Encode(HksOp.LoadNil, 4, 5, 0), Bx(HksOp.GetGlobal, 1, 2),
+            Bx(HksOp.SetGlobal, 1, 0)
+        ]),
+        // Comparisons turn around by the numbers of their constants, which the name after GETFIELD has none of
+        (1, [
+            HksFunction.Encode(HksOp.NewTable, 1, 0, 0), HksFunction.Encode(HksOp.SetField, 1, 0, 0x103),
+            HksFunction.Encode(HksOp.Lt, 0, 1, 0x102), Jump(HksOp.Jmp, 0, 1), Bx(HksOp.SetGlobal, 0, 0)
+        ]),
+        (1, [
+            Bx(HksOp.GetGlobal, 1, 2), HksFunction.Encode(HksOp.GetField, 1, 1, 0), HksFunction.Encode(HksOp.Lt, 0, 1, 0x101),
+            Jump(HksOp.Jmp, 0, 1), Bx(HksOp.SetGlobal, 0, 0)
+        ]),
+        // A SELF and a loop whose own registers are parameters, which only a damaged file has
+        (1, [HksFunction.Encode(HksOp.Self, 0, 0, 0x100), Bx(HksOp.GetGlobal, 3, 0), Bx(HksOp.SetGlobal, 3, 2)]),
+        (3, [Jump(HksOp.ForPrep, 0, 2), Bx(HksOp.GetGlobal, 5, 0), Bx(HksOp.SetGlobal, 5, 2), Jump(HksOp.ForLoop, 0, -3)])
+    ];
+
+    private static uint[] Reuse(int last) =>
+    [
+        .. Enumerable.Range(1, last).Select(i => Bx(HksOp.GetGlobal, i, 0)),
+        .. Enumerable.Range(1, last).SelectMany(i => new[] { Bx(HksOp.SetGlobal, i, 0), Bx(HksOp.SetGlobal, i, 2) })
+    ];
+
+    public static IEnumerable<byte[]> All()
+    {
+        for (var op = 0; op < 92; op++)
+        {
+            foreach (var (a, b, c) in Operands)
+            {
+                uint[] code = (HksOp)op switch
+                {
+                    // Followed by a jump over the next instruction
+                    HksOp.Test or HksOp.TestR1 or HksOp.Eq or HksOp.Lt or HksOp.LtBk or HksOp.Le or HksOp.LeBk or HksOp.TForLoop =>
+                        [HksFunction.Encode((HksOp)op, a, b, c), HksFunction.EncodeJump(HksOp.Jmp, 0, 1)],
+                    // Also jumps back by more than 32767 instructions, which the C# takes for jumps ahead
+                    HksOp.Jmp or HksOp.ForPrep or HksOp.ForLoop =>
+                        [c < 0x100 ? HksFunction.EncodeJump((HksOp)op, a, b) : HksFunction.EncodeBx((HksOp)op, a, b)],
+                    HksOp.GetGlobal or HksOp.GetGlobalMem or HksOp.SetGlobal or HksOp.LoadK =>
+                        [HksFunction.EncodeBx((HksOp)op, a, b)],
+                    // The second function has an up-value, and the other operands name none
+                    HksOp.Closure when b == 1 =>
+                        [HksFunction.EncodeBx(HksOp.Closure, a, 1), HksFunction.EncodeBx(HksOp.Data, 1, c)],
+                    HksOp.Closure => [HksFunction.EncodeBx(HksOp.Closure, a, b)],
+                    _ => [HksFunction.Encode((HksOp)op, a, b, c)]
+                };
+                for (var form = 0; form < 4; form++)
+                    yield return File(form % 2 != 0, form < 2, a, code);
+            }
+        }
+        foreach (var first in Paired)
+        {
+            foreach (var second in Paired)
+            {
+                uint[] code =
+                [
+                    HksFunction.Encode(first.Op, first.A, first.B, first.C),
+                    HksFunction.Encode(second.Op, second.A, second.B, second.C)
+                ];
+                yield return File(false, true, 0, code);
+                yield return File(true, true, 0, code);
+            }
+        }
+        foreach (var (parameterCount, code) in Sequences)
+        {
+            yield return File(false, false, 0, code, parameterCount);
+            yield return File(true, false, 0, code, parameterCount);
+        }
+
+        // Functions that end without a RETURN: a single DATA, and a LOADBOOL and LOADNIL, which stay as they are at the end
+        var function = new HksFunction();
+        function.Code.Add(HksFunction.Encode(HksOp.Data, 0, 0, 0));
+        yield return function.ToFile(false, true);
+        function.Code[0] = HksFunction.Encode(HksOp.LoadBool, 0, 0, 0);
+        function.Code.Add(HksFunction.Encode(HksOp.LoadNil, 1, 2, 0));
+        yield return function.ToFile(false, true);
+        // With a local for the LOADBOOL only
+        function.Code.Add(HksFunction.Encode(HksOp.Return, 0, 1, 0));
+        function.Locals.Add(("a", 1, 3));
+        yield return function.ToFile(false, true);
+        // Any size of numbers but 8 is taken for 4
+        function = new HksFunction();
+        function.Constants.AddRange([1.5, "x"]);
+        function.Code.AddRange([Bx(HksOp.LoadK, 0, 0), Bx(HksOp.SetGlobal, 0, 1), HksFunction.Encode(HksOp.Return, 0, 1, 0)]);
+        var file = function.ToFile(false, true);
+        file[10] = 9;
+        yield return file;
+    }
+
+    /// <summary>
+    /// A file whose function "x" has the instructions. If not all registers are set before, the first one that the
+    /// instructions set shows how many parameters there are. With locals, one starts at each instruction.
+    /// </summary>
+    private static byte[] File(bool hasLocals, bool areSet, int register, uint[] instructions, int parameterCount = 1)
+    {
+        var f = new HksFunction { ParameterCount = parameterCount };
+        f.Constants.AddRange(["x", DBNull.Value, "f", 1.5, true, null]);
+        f.UpValues.AddRange(["up", "up"]);
+        for (var i = 0; i < 2; i++)
+        {
+            var closure = new HksFunction();
+            if (i > 0)
+                closure.UpValues.Add("up");
+            closure.Code.Add(HksFunction.Encode(HksOp.Return, 0, 1, 0));
+            f.Functions.Add(closure);
+        }
+        for (var i = 0; areSet && i < RegisterCount; i++)
+            f.Code.Add(HksFunction.EncodeBx(HksOp.GetGlobal, i, i % 2 * 2));
+        f.Code.AddRange(instructions);
+        for (var i = areSet ? 0 : register; i < (areSet ? RegisterCount : register + 1); i++)
+            f.Code.Add(HksFunction.EncodeBx(HksOp.SetGlobal, i, i % 2 * 2));
+        f.Code.Add(HksFunction.Encode(HksOp.Return, 0, 1, 0));
+        for (var i = 0; hasLocals && i < f.Code.Count; i++)
+        {
+            f.Locals.Add(($"a{i}", i, f.Code.Count));
+            f.Locals.Add(($"b{i}", i, f.Code.Count));
+        }
+
+        var main = new HksFunction();
+        main.Constants.Add("x");
+        main.Code.AddRange(
+        [
+            HksFunction.EncodeBx(HksOp.GetGlobal, 0, 0), HksFunction.EncodeBx(HksOp.GetGlobal, 1, 0),
+            HksFunction.EncodeBx(HksOp.Closure, 2, 0), HksFunction.EncodeBx(HksOp.Data, 1, 0),
+            HksFunction.EncodeBx(HksOp.Data, 1, 1), HksFunction.EncodeBx(HksOp.SetGlobal, 2, 0),
+            HksFunction.Encode(HksOp.Return, 0, 1, 0)
+        ]);
+        main.Functions.Add(f);
+        return main.ToFile(false, true);
     }
 }
