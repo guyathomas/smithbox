@@ -1,9 +1,9 @@
 //! The files of the project and the game, how the project is set up, and its aliases (`McpFileTools.cs`).
 
-use sb_containers::{is_dcx, DcxType, Game, ReadOptions};
+use sb_containers::{is_dcx, DcxType, ReadOptions};
 use sb_contract::{AppError, Descriptor, VanillaStatus};
 use sb_core::app_host;
-use sb_project::project_model::{AliasType, ProjectModel};
+use sb_project::project_model::{containers_game, read_options, AliasType, ProjectModel};
 use sb_project::vfs::{FileSystem, Listed, Source, VfsPath};
 use sb_settings::Settings;
 use serde_json::{json, Map, Value};
@@ -218,7 +218,7 @@ impl Opened {
         let missing = || ToolError::new(format!("No file '{path_text}'. Use list_files or find_files."));
         let path = VfsPath::new(&path_text).map_err(|_| missing())?;
         let data = Data::find(model.files.fs(), &path)?.ok_or_else(missing)?;
-        let options = read_options(call, &model);
+        let options = options_of(call, &model)?;
         let (size, compression) = (data.size(), DcxType::None);
         let mut opened = Self { model, path, path_text, entry: None, size, compression, data, options };
         opened.unpack()?;
@@ -264,12 +264,9 @@ impl Opened {
 }
 
 /// As the settings say to read the game's files.
-fn read_options(call: &ToolCall, model: &ProjectModel) -> ReadOptions {
-    let program = &call.host().shared.get::<Settings>().program;
-    // Both write their names the same
-    let game = serde_json::from_value::<Game>(model.descriptor.project_type.to_string().into()).ok();
-    let dcx_fallback = game.filter(|_| program.System_Apply_DCX_Heuristic).and_then(DcxType::fallback_for);
-    ReadOptions { ignore_asserts: program.System_Ignore_Read_Asserts, dcx_fallback }
+fn options_of(call: &ToolCall, model: &ProjectModel) -> ToolResult<ReadOptions> {
+    let game = containers_game(model.descriptor.project_type)?;
+    Ok(read_options(game, &call.host().shared.get::<Settings>()))
 }
 
 fn get_file_info(call: &ToolCall) -> ToolResult<Value> {
