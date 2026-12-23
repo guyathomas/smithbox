@@ -19,16 +19,17 @@
   export function autofill(begun: string) {
     void menu?.show(begun)
   }
+
+  function fill(text: string, begun: string) {
+    if (begun) page.input = text
+    // In the line of a comment it would be a part of that
+    else page.input += /(^|[;\n])\s*##[^;\n]*$/.test(page.input) ? `\n${text}` : text
+  }
 </script>
 
 <Section {title} {tip}>
   {#snippet start()}
-    <Autofill
-      bind:this={menu}
-      {api}
-      part="Command"
-      onfill={(text, begun) => void (page.input = begun ? text : page.input + text)}
-    />
+    <Autofill bind:this={menu} {api} part="Command" onfill={fill} />
   {/snippet}
   <TextArea
     bind:this={field}

@@ -1,5 +1,6 @@
 import { mount, unmount } from 'svelte'
 import { projectApi, type EventOf, type ProjectApi } from '$lib/api'
+import { finishEdits } from '$lib/kit'
 import CommandPopup from './CommandPopup.svelte'
 import { pageOf } from './state.svelte'
 
@@ -21,6 +22,8 @@ interface Begin {
 
 /** Opens the command palette over the window. */
 export function openPopup(api: ProjectApi, view: number, { text, autofill }: Begin = {}) {
+  // What is being typed in the panel would take the place of the new text
+  finishEdits()
   if (text !== undefined) pageOf(api.id, view).input = text
   close()
   shown = mount(CommandPopup, { target: document.body, props: { api, view, autofill, onclose: close } })

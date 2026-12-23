@@ -2,7 +2,7 @@
      written stays. -->
 <script lang="ts">
   import { onMount, tick } from 'svelte'
-  import type { ProjectApi } from '$lib/api'
+  import { onEvent, type ProjectApi } from '$lib/api'
   import { Button, Popup, t } from '$lib/kit'
   import ScriptInput from './ScriptInput.svelte'
   import ScriptOutput from './ScriptOutput.svelte'
@@ -28,6 +28,12 @@
     input?.focus()
     if (autofill !== undefined) input?.autofill(autofill)
   })
+
+  $effect(() =>
+    onEvent('projects-changed', ({ open }) => {
+      if (!open.some(({ id }) => id === api.id)) onclose()
+    }),
+  )
 
   /** In rem. */
   const WIDTH = 36

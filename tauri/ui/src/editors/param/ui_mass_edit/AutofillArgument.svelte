@@ -1,5 +1,11 @@
 <!-- What can give an argument of an operation its value: a function of the row, a variable, or a text as it is. -->
+<script lang="ts" module>
+  // By function, for all arguments. As in the C# it stays for the next time
+  const args = $state<Record<string, string[]>>({})
+</script>
+
 <script lang="ts">
+  import { tick } from 'svelte'
   import { Button, IconButton, Popup, t, TextField } from '$lib/kit'
   import type { MassEditHelp } from '../../../bindings/ed-param/mass_edit_engine'
   import { isFilled, writeArgument } from './autofill'
@@ -16,11 +22,18 @@
 
   let open = $state(false)
   let button = $state<HTMLButtonElement>()
-  let args = $state<Record<string, string[]>>({})
+  let box = $state<HTMLDivElement>()
   let literal = $state('')
 
   const functions = $derived(help.operations.filter(({ kind }) => kind === 'Argument'))
   const given = (entry: Help) => args[entry.name] ?? entry.args.map(() => '')
+
+  /** With the focus in it, Escape closes this menu and not the one around it. */
+  async function toggle() {
+    open = !open
+    await tick()
+    box?.focus({ preventScroll: true })
+  }
 
   function fill(text: string) {
     open = false
@@ -35,17 +48,19 @@
   label={t('PARAM_MassEdit_AutoFill_Fill_Argument', label)}
   aria-haspopup="dialog"
   aria-expanded={open}
-  onclick={() => (open = !open)}
+  onclick={toggle}
 />
 <Popup bind:open anchor={button} role="dialog" aria-label={label}>
-  <div class="argument">
+  <div class="argument" bind:this={box} tabindex="-1" data-focus-home>
     {#each functions as entry (entry.name)}
       <AutofillEntry
         {entry}
         {help}
         args={given(entry)}
         disabled={!isFilled(entry, given(entry)) && t('PARAM_MassEdit_AutoFill_Missing_Arguments')}
-        onchange={(index, text) => void (args[entry.name] = given(entry).with(index, text))}
+        onchange={(index, text) => {
+          args[entry.name] = given(entry).with(index, text)
+        }}
         onchoose={() => fill(writeArgument(entry, given(entry)))}
       />
     {/each}
@@ -71,6 +86,10 @@
   .argument {
     width: min(28rem, 90vw);
     padding: 0.4rem 0.6rem;
+  }
+
+  .argument:focus {
+    outline: none;
   }
 
   h3 {

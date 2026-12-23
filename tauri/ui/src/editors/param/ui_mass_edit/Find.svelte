@@ -35,6 +35,7 @@
   const fields = async () => {
     const of = { kind: 'Scope' as const, scope: page.scope, params: [...page.params] }
     const answer = await api.call('param/structured/fields', { view: view.view, of })
+    page.labels = new Map(answer.fields.map(({ field, label }) => [field, label]))
     return answer.fields.map(({ field, label }) => ({ value: field, label }))
   }
 
@@ -101,6 +102,7 @@
         <Combo
           value={condition.field}
           options={fields}
+          text={page.labels.get(condition.field)}
           target={[page.scope, ...page.params]}
           onselect={(field) => void (condition.field = field)}
           label={t('PARAM_StructuredMassEdit_Pick_Field')}

@@ -10,7 +10,6 @@
     { "Key": "PARAM_MassEdit_AutoFill_Back", "Text": "Back to the step before" },
     { "Key": "PARAM_MassEdit_AutoFill_Fill_Argument", "Text": "Choose a value for {0}" },
     { "Key": "PARAM_MassEdit_AutoFill_Missing_Arguments", "Text": "Fill in its values first." },
-    { "Key": "PARAM_MassEdit_AutoFill_Default_Not_Inverted", "Text": "The default filter can't be inverted." },
     {
       "Key": "PARAM_MassEdit_AutoFill_Group_Quotes",
       "Text": "When you write it yourself, a new text that begins with a group needs quotes: \"$1 x\". Without them it is read as a variable."

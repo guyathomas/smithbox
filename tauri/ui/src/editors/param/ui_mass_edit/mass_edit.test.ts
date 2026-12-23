@@ -1,11 +1,11 @@
 import { beforeEach, expect, test, vi } from 'vitest'
-import { page as screen, userEvent } from 'vitest/browser'
+import { page as screen, userEvent, type Locator } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import { ApiError, projectApi } from '$lib/api'
+import { ApiError, projectApi, type EventOf } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
-import type { MassEditResult } from '../../../bindings/ed-param/mass_edit_engine'
+import type { MassEditHelp, MassEditResult } from '../../../bindings/ed-param/mass_edit_engine'
 import type { MassEditStep, StructuredState } from '../../../bindings/ed-param/ui_mass_edit'
 import Autofill from './Autofill.svelte'
 import Panel from './Panel.test.svelte'
@@ -191,6 +191,36 @@ test('quick commands: run, add, remove, filter and pages', async () => {
   await vi.waitFor(() => expect(settings.ParamEditor_MassEdit_QuickCommands_PageCount).toBe(5))
 })
 
+test('an entry that is removed leaves the focus to the next', async () => {
+  const { page, button, choose } = await setup()
+  const command = page.getByRole('region', { name: 'PARAM_MassEdit_Header_Quick_Commands' })
+  const remove = command.getByRole('button', { name: 'PARAM_MassEdit_Quick_Command_Remove' })
+  const press = async (button: Locator) => {
+    await expect.element(button).toBeVisible()
+    button.element().focus()
+    await userEvent.keyboard('{Enter}')
+  }
+  await press(remove.nth(1))
+  await expect.element(button('clearvars')).toBeVisible()
+  await expect.element(remove.nth(1)).toHaveFocus()
+  await press(remove.nth(1))
+  await expect.element(button('clearvars')).not.toBeInTheDocument()
+  await expect.element(remove).toHaveFocus()
+  await press(remove)
+  await expect.element(command.getByRole('button')).toHaveFocus()
+
+  await page.getByRole('tab', { name: 'PARAM_MassEdit_Tab_Structured' }).click()
+  const add = button(words('Condition_Add'))
+  await add.click()
+  await choose(words('Pick_Field'), 'mp')
+  await add.click()
+  await press(button(words('Condition_Remove_TT')).first())
+  await expect.element(page.getByRole('combobox', { name: 'mp' })).not.toBeInTheDocument()
+  await expect.element(button(words('Condition_Remove_TT'))).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  await expect.element(add).toHaveFocus()
+})
+
 test('a template is loaded, edited and saved under another name', async () => {
   const { page, button, textbox, choose, sent, mock } = await setup()
   await choose('PARAM_MassEdit_Header_Templates', 'Project: Mine')
@@ -262,6 +292,43 @@ test('the autofill menu writes a command step by step', async () => {
   await inMenu('=').click()
   await expect.element(menu).not.toBeInTheDocument()
   await expect.element(textbox(input)).toHaveValue('clear;!param Npc.*: id $speed: hp: = field mp;')
+
+  // The next command begins with what was filled in. Behind a comment it gets a line of its own
+  await textbox(input).fill('clear; ## note')
+  await button('PARAM_MassEdit_AutoFill_Add_Command').click()
+  await expect.element(params.getByRole('textbox', { name: 'param: param name' })).toHaveValue('Npc.*')
+  await expect.element(params.getByRole('checkbox', { name: 'PARAM_MassEdit_AutoFill_InvertSelection' })).toBeChecked()
+  await inMenu('clear').click()
+  await expect.element(textbox(input)).toHaveValue('clear; ## note\nclear;')
+})
+
+test('Escape takes back a text or closes one menu', async () => {
+  let give = (_: MassEditHelp) => {}
+  const { page, button } = await setup({
+    'param/mass-edit/help': () => new Promise<MassEditHelp>((resolve) => (give = resolve)),
+  })
+  const arrow = button('PARAM_MassEdit_AutoFill_Add_Command')
+  const menu = page.getByRole('dialog', { name: 'PARAM_MassEdit_AutoFill_Add_Command' })
+  await arrow.click()
+  await expect.element(menu.getByText('KIT_Loading')).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(menu).not.toBeInTheDocument()
+  await expect.element(arrow).toHaveFocus()
+
+  await arrow.click()
+  give(help)
+  await menu.getByRole('button', { name: 'selection' }).click()
+  await menu.getByRole('textbox', { name: 'copyN: count' }).fill('7')
+  await userEvent.keyboard('{Escape}')
+  await expect.element(menu.getByRole('textbox', { name: 'copyN: count' })).toHaveValue('')
+  await menu.getByRole('textbox', { name: 'PARAM_MassEdit_AutoFill_DefaultFilter: field name' }).fill('hp')
+  await menu.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_DefaultFilter' }).click()
+  await menu.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Fill_Argument' }).first().click()
+  const argument = menu.getByRole('dialog', { name: '=: new value' })
+  await expect.element(argument).toBeVisible()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(argument).not.toBeInTheDocument()
+  await expect.element(menu.getByText('selection: hp:')).toBeVisible()
 })
 
 test('the autofill of a search bar gives one search', async () => {
@@ -302,7 +369,8 @@ test('rows are found with every input, and other inputs make them stale', async 
   expect(sent('param/structured/find')).toEqual([])
 
   await button(words('Params_None')).click()
-  await textbox(words('Params_Filter_Hint')).fill('npc + !think')
+  await expect.element(textbox(words('Params_Filter_Hint'))).toHaveFocus()
+  await userEvent.keyboard('npc + !think')
   await expect.element(page.getByRole('checkbox', { name: 'NpcThinkParam' })).not.toBeInTheDocument()
   await page.getByRole('checkbox', { name: 'NpcParam' }).click()
   await userEvent.keyboard('{Escape}')
@@ -321,6 +389,11 @@ test('rows are found with every input, and other inputs make them stale', async 
   expect(sent('param/structured/find')).toEqual([
     { view, query: { scope: 'ChosenParams', params: ['NpcParam'], filter } },
   ])
+
+  // A field keeps its name when the page was gone
+  await page.getByRole('tab', { name: words('Tab_Edit') }).click()
+  await page.getByRole('tab', { name: words('Tab_Find') }).click()
+  await expect.element(page.getByRole('combobox', { name: `${words('Pick_Field')}: hp (Health)` })).toBeVisible()
 
   await page.getByRole('option', { name: 'NpcParam 2 Dog' }).click()
   await vi.waitFor(() => expect(sent('list/select')).toHaveLength(1))
@@ -405,11 +478,65 @@ test('changes are planned, shown and applied', async () => {
   await expect.element(page.getByText(words('Changes_Stale'))).not.toBeInTheDocument()
 
   const plans = sent('param/structured/plan').length
+  const plan = state.plan!.id
   await button(words('Apply')).click()
   await expect.element(page.getByText('Changed 1 fields.')).toBeVisible()
   await expect.element(page.getByText(words('Applied_Find_Again'))).toBeVisible()
-  expect(sent('param/structured/apply')).toEqual([{ view, plan: expect.any(Number) }])
+  expect(sent('param/structured/apply')).toEqual([{ view, plan }])
   expect(sent('param/structured/plan')).toHaveLength(plans)
+})
+
+test('only the plan that is shown is applied, and once', async () => {
+  const { page, button, textbox, choose, sent, mock, state } = await structured()
+  await button(words('Find')).click()
+  await expect.element(page.getByText('2 rows found in 1 params.')).toBeVisible()
+  await page.getByRole('tab', { name: words('Tab_Edit') }).click()
+  await choose(words('Pick_Field'), 'hp (Health)')
+  const value = textbox(words('Step_Value_Hint'))
+  const apply = button(words('Apply'))
+  await value.fill('8')
+  await userEvent.keyboard('{Tab}')
+  await expect.element(apply).not.toHaveAttribute('aria-disabled')
+
+  // Another value, taken back while its plan is made
+  const go: (() => void)[] = []
+  const waiting = () => new Promise<void>((resolve) => void go.push(resolve))
+  mock.use({
+    'param/structured/plan': async ({ steps }) => {
+      await waiting()
+      return Object.assign(state, { plan: { ...state.plan!, id: state.plan!.id + 1, steps } })
+    },
+    'param/structured/apply': async () => {
+      await waiting()
+      return Object.assign(state, { plan: null, applied: { action: 'Edit', count: 1 } })
+    },
+  })
+  const { id } = state.plan!
+  await value.fill('9')
+  await userEvent.keyboard('{Tab}')
+  await vi.waitFor(() => expect(go).toHaveLength(1))
+  for (const text of ['7', '8']) {
+    await value.fill(text)
+    await userEvent.keyboard('{Tab}')
+  }
+  await expect.element(apply).toHaveAttribute('aria-disabled')
+  await apply.click({ force: true })
+  go[0]!()
+  await vi.waitFor(() => expect(go).toHaveLength(2))
+  await expect.element(apply).toHaveAttribute('aria-disabled')
+  go[1]!()
+  await expect.element(apply).not.toHaveAttribute('aria-disabled')
+  const planned = sent('param/structured/plan').slice(-3) as { steps: MassEditStep[] }[]
+  expect(planned.map(({ steps }) => steps[0]!.value)).toEqual(['8', '9', '8'])
+
+  // The state is asked for again, but that takes its time
+  mock.use({ 'param/structured/state': waiting as never })
+  await apply.click()
+  await apply.click({ force: true })
+  go[2]!()
+  await expect.element(page.getByText('Changed 1 fields.')).toBeVisible()
+  await expect.element(apply).not.toBeInTheDocument()
+  expect(sent('param/structured/apply')).toEqual([{ view, plan: id + 2 }])
 })
 
 test('steps that are not filled in are asked about once', async () => {
@@ -428,7 +555,7 @@ test('steps that are not filled in are asked about once', async () => {
 })
 
 test('rows are deleted only after a yes', async () => {
-  const { page, button, choose, sent } = await structured()
+  const { page, button, choose, sent, mock, state } = await structured()
   await button(words('Find')).click()
   await expect.element(page.getByText('2 rows found in 1 params.')).toBeVisible()
   await page.getByRole('tab', { name: words('Tab_Edit') }).click()
@@ -439,23 +566,28 @@ test('rows are deleted only after a yes', async () => {
   await expect.element(screen.getByText('Delete 2 rows in 1 params?')).not.toBeInTheDocument()
   expect(sent('param/structured/delete')).toEqual([])
   await button(words('Delete')).click()
+  await expect.element(screen.getByText('Delete 2 rows in 1 params?')).toBeVisible()
+  // The yes is only for the rows that the question was about
+  const { id } = state.found!
+  state.found = { ...state.found!, id: 99, rows: 3 }
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view, change: 'Selection' })
+  await expect.element(page.getByText('3 rows found in 1 params.')).toBeInTheDocument()
   await screen
     .getByRole('dialog')
     .getByRole('button', { name: words('Delete'), exact: true })
     .click()
   await expect.element(page.getByText('Deleted 2 rows.')).toBeVisible()
-  expect(sent('param/structured/delete')).toEqual([{ view, found: 1 }])
+  expect(sent('param/structured/delete')).toEqual([{ view, found: id }])
 })
 
 test('a view that is closed leaves nothing', async () => {
-  const { page, mock, sent, textbox } = await setup()
+  const { page, mock, textbox } = await setup()
   await textbox(input).fill('clear;')
   await userEvent.keyboard('{Tab}')
   await page.unmount()
   expect(pageOf(1, view).input).toBe('clear;')
   mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view, change: 'Closed' })
   expect(pageOf(1, view).input).toBe('')
-  await vi.waitFor(() => expect(sent('param/structured/clear')).toEqual([{ view }]))
 })
 
 test('the popup follows a link to the active view, and shares its script', async () => {
@@ -483,6 +615,21 @@ test('the popup follows a link to the active view, and shares its script', async
   follow('param/menu/massEditRegex')
   await expect.element(field).toHaveValue('selection: hp: = 3;')
   await userEvent.keyboard('{Escape}{Escape}')
+  await expect.element(popup).not.toBeInTheDocument()
+
+  // The text of a link takes the place of one that is being typed
+  await textbox(input).fill('typing')
+  follow('param/menu/massEditRegex/clear;')
+  await expect.element(field).toHaveValue('clear;')
+  await field.fill('typing')
+  follow('param/menu/massEditRegex/clearvars;')
+  await expect.element(field).toHaveValue('clearvars;')
+
+  const projects = (...ids: number[]) =>
+    mock.emit({ kind: 'projects-changed', open: ids.map((id) => ({ id })) } as EventOf<'projects-changed'>)
+  projects(1, 2)
+  await expect.element(popup).toBeVisible()
+  projects(2)
   await expect.element(popup).not.toBeInTheDocument()
 })
 

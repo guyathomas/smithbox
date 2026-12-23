@@ -1,6 +1,5 @@
-import { ApiError, onEvent, projectApi, type ProjectApi, type ProjectId } from '$lib/api'
+import { ApiError, onEvent, type ProjectApi, type ProjectId } from '$lib/api'
 import { afterSelecting } from '$lib/kit'
-import { report } from '$lib/shell'
 import type {
   MassEditAction,
   MassEditCondition,
@@ -42,6 +41,8 @@ export class MassEditPage {
   params = $state.raw<readonly string[]>([])
   filter = $state(noFilter())
   conditions = $state<MassEditCondition[]>([])
+  /** The names of the fields that a condition can be about, from when they were listed last. */
+  labels = $state.raw(new Map<string, string>())
   showMatches = $state(true)
   matchFilter = $state.raw({ search: '', exact: false })
   action = $state<MassEditAction>('Edit')
@@ -92,8 +93,7 @@ function watch() {
   if (isWatched) return
   isWatched = true
   onEvent('view-changed', ({ project, editor, view, change }) => {
-    if (editor !== 'param' || change !== 'Closed' || !pages.delete(`${project}/${view}`)) return
-    projectApi(project).call('param/structured/clear', { view }).catch(report)
+    if (editor === 'param' && change === 'Closed') pages.delete(`${project}/${view}`)
   })
   onEvent('projects-changed', ({ open }) => {
     const isOpen = (key: string) => open.some(({ id }) => key.startsWith(`${id}/`))

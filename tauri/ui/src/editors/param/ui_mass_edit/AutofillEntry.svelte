@@ -19,6 +19,9 @@
 
   let { entry, help, args, disabled, isOperation = false, onchange, onchoose }: Props = $props()
 
+  /** What the field had when it got the focus. */
+  let before = ''
+
   const name = $derived(entry.name || t('PARAM_MassEdit_AutoFill_DefaultFilter'))
   /** The menu writes the quotes, but those who write on their own have to know. */
   const tip = $derived(
@@ -35,8 +38,13 @@
   <Button plain {disabled} {tip} onclick={onchoose}>{name}</Button>
   {#each entry.args as arg, index (index)}
     <span class="arg">
-      <!-- While it is typed, so that the button can be used at once. Nothing is changed by it yet -->
-      <span class="field" oninput={(event) => onchange(index, (event.target as HTMLInputElement).value)}>
+      <!-- While it is typed, so that the button can be used at once. Escape takes it back -->
+      <span
+        class="field"
+        onfocusin={() => (before = args[index] ?? '')}
+        oninput={(event) => onchange(index, (event.target as HTMLInputElement).value)}
+        onkeydowncapture={(event) => event.key === 'Escape' && !event.isComposing && onchange(index, before)}
+      >
         <TextField
           value={args[index] ?? ''}
           oncommit={(text) => onchange(index, text)}

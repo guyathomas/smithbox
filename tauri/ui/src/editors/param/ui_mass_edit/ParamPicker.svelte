@@ -1,5 +1,6 @@
 <!-- The params to look in, to tick in a list. -->
 <script lang="ts">
+  import { tick } from 'svelte'
   import { resource, useProject } from '$lib/api'
   import { Button, Checkbox, ErrorPanel, Icon, Popup, Rows, SearchField, t } from '$lib/kit'
   import { matches } from './filter'
@@ -12,6 +13,7 @@
 
   let open = $state(false)
   let button = $state<HTMLButtonElement>()
+  let search = $state<ReturnType<typeof SearchField>>()
   let filter = $state('')
 
   const found = $derived((names.value ?? []).filter((name) => matches(filter, name)))
@@ -20,7 +22,13 @@
     return page.params.length === 1 ? page.params[0] : t('PARAM_StructuredMassEdit_Params_Count', page.params.length)
   })
 
-  const tick = (name: string, on: boolean) => {
+  async function toggle() {
+    open = !open
+    await tick()
+    search?.focus()
+  }
+
+  const choose = (name: string, on: boolean) => {
     page.params = on ? [...page.params, name] : page.params.filter((one) => one !== name)
   }
 </script>
@@ -28,7 +36,7 @@
 {#snippet row(index: number)}
   {const name = $derived(found[index])}
   {#if name}
-    <Checkbox checked={page.params.includes(name)} onchange={(on) => tick(name, on)}>{name}</Checkbox>
+    <Checkbox checked={page.params.includes(name)} onchange={(on) => choose(name, on)}>{name}</Checkbox>
   {/if}
 {/snippet}
 
@@ -37,7 +45,7 @@
   tip={t('PARAM_StructuredMassEdit_Params_TT')}
   aria-haspopup="dialog"
   aria-expanded={open}
-  onclick={() => (open = !open)}
+  onclick={toggle}
 >
   {chosen}
   <Icon name="CaretDown" />
@@ -45,6 +53,7 @@
 <Popup bind:open anchor={button} match role="dialog" aria-label={t('PARAM_StructuredMassEdit_Params_TT')}>
   <div class="picker">
     <SearchField
+      bind:this={search}
       value={filter}
       onfilter={(text) => void (filter = text)}
       label={t('PARAM_StructuredMassEdit_Params_Filter_Hint')}
