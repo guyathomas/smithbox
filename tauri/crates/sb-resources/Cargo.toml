@@ -7,15 +7,16 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+sb-anim = { path = "../sb-anim" }
+sb-assets.workspace = true
 sb-containers.workspace = true
 sb-contract.workspace = true
+sb-havok.workspace = true
 sb-io.workspace = true
+sb-params.workspace = true
 sb-project.workspace = true
+sb-settings.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
-sb-anim = { path = "../sb-anim" }
-sb-assets = { path = "../sb-assets" }
-sb-havok = { path = "../sb-havok" }
-
-[dev-dependencies]
-serde_json.workspace = true

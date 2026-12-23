@@ -1,0 +1,1238 @@
+[
+  {
+    "Name": "0 points",
+    "Hull": null
+  },
+  {
+    "Name": "1 points",
+    "Hull": null
+  },
+  {
+    "Name": "2 points",
+    "Hull": null
+  },
+  {
+    "Name": "3 points",
+    "Hull": null
+  },
+  {
+    "Name": "the same point",
+    "Hull": null
+  },
+  {
+    "Name": "on a line",
+    "Hull": null
+  },
+  {
+    "Name": "in a plane",
+    "Hull": null
+  },
+  {
+    "Name": "in a tilted plane",
+    "Hull": null
+  },
+  {
+    "Name": "four corners of a square",
+    "Hull": null
+  },
+  {
+    "Name": "box just thick enough",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "3739a7c9b5fa51dd",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "a143fd9fe41e6e3a",
+    "Shapes": "made",
+    "Files": "134c66801c5775cd 4448f4a9322d87cf ae529a8fe70e5426 cfc11c51ca93cfe6 cfc11c51ca93cfe6 0863e61a5b7b10d6 27c71e2336ff8ccd"
+  },
+  {
+    "Name": "box just too thin",
+    "Hull": null
+  },
+  {
+    "Name": "pyramid just high enough",
+    "Hull": "4 vertices, 2 faces, closed",
+    "HullHash": "b14838bcad939005",
+    "HalfAngles": "08e64907b583d963",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "817113ed70f257ed ae72cc56e43ca51d e4409a2e090226b5 21310cfe8aac30d3 21310cfe8aac30d3 05db28c13456e188 7bdd4c4efedea044"
+  },
+  {
+    "Name": "pyramid just too low",
+    "Hull": null
+  },
+  {
+    "Name": "not finite",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "c4e1bb9683405c65",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "637a0ff091ba4355",
+    "Shapes": "made",
+    "Files": "e4666575aec70a54 dd3801c96ec1bd2a 922ebc660144da49 17c06cfaf9e6c3e1 17c06cfaf9e6c3e1 958b9a29e00805bd 2f960f54768c2e54"
+  },
+  {
+    "Name": "three finite",
+    "Hull": null
+  },
+  {
+    "Name": "tetrahedron",
+    "Hull": "4 vertices, 4 faces, closed",
+    "HullHash": "20a5c691d2423fc9",
+    "HalfAngles": "45887237adda2d51",
+    "Box": "fitted",
+    "BoxHash": "6630fa7b87075366",
+    "Shapes": "made",
+    "Files": "ae9404193dbe4e2f bc02a9ec4ec71618 628a3077a59c2d4e f99d9f3d50ddeb7f f99d9f3d50ddeb7f 35989ce62e592159 1034b0a55ba3ab00"
+  },
+  {
+    "Name": "octahedron",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "80848f89f3f34a6d",
+    "HalfAngles": "d4a8edc142f95d4d",
+    "Box": "fitted",
+    "BoxHash": "eed589a004b42775",
+    "Shapes": "made",
+    "Files": "55415cec3695b432 0c88f85f4fac14b4 9f36b3906aedef2b 5e5ba90fd62823af 5e5ba90fd62823af 7c272859315a3da3 3866ab2a56a3362c"
+  },
+  {
+    "Name": "pyramid",
+    "Hull": "5 vertices, 5 faces, closed",
+    "HullHash": "e1f283b5c3c7fb6c",
+    "HalfAngles": "ca05c2192a9b202a",
+    "Box": "fitted",
+    "BoxHash": "5c16cebe6acc4344",
+    "Shapes": "made",
+    "Files": "55ae8ce9c4c14b70 89312f3d2c5877a1 5fd45e183e0f0bc9 53d3fb767b4c7f84 53d3fb767b4c7f84 a27ffa35db206b13 e99344de6d3d8bb1"
+  },
+  {
+    "Name": "cube",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "ed1dbf09206777d5",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "f8f61b405471b0f5",
+    "Shapes": "made",
+    "Files": "bbe16ecb42dbb03e faaeb2c50df84e70 877b2ad5af115477 6b37bf23b412273b 6b37bf23b412273b 53e740c4aa0b3c9f 025f68dbceaadfb2"
+  },
+  {
+    "Name": "box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "c4e1bb9683405c65",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "637a0ff091ba4355",
+    "Shapes": "made",
+    "Files": "ca762ae89592e64d b26d5a4fa377ce8f 8bc95212404c37e0 9bf9260450208dd0 9bf9260450208dd0 17da861de0d361b8 504d62809c309855"
+  },
+  {
+    "Name": "placed box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "4957157726ce6b05",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "bc9868af9111429d",
+    "Shapes": "made",
+    "Files": "a95e220df46cd35c 6aa9e7da8d266e7a e5d55c4f4f167e14 90feeea073559a6c 90feeea073559a6c f820bb51b06d86dc 0fb59138e371bcb5"
+  },
+  {
+    "Name": "far box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "8cd5eab94144c506",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "21471fd18a9a591e",
+    "Shapes": "made",
+    "Files": "312c01590419beda 2a9b32249f32a018 96a97bc691e8a0e9 f463ae77dbdfd689 f463ae77dbdfd689 f2e62ce85cb24cb5 c51c0db9c7f08204"
+  },
+  {
+    "Name": "box with repeated corners",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "c4e1bb9683405c65",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "637a0ff091ba4355",
+    "Shapes": "made",
+    "Files": "e4666575aec70a54 dd3801c96ec1bd2a 922ebc660144da49 17c06cfaf9e6c3e1 17c06cfaf9e6c3e1 958b9a29e00805bd 2f960f54768c2e54"
+  },
+  {
+    "Name": "nearly a box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "2ca34b6133b5fff6",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "fitted",
+    "BoxHash": "9c9d417116de8e28",
+    "Shapes": "made",
+    "Files": "f31a77fdd0ab466d 0d1a3f465726dca7 7180eb3e1dfd5bf0 2ea21be51878beb8 2ea21be51878beb8 5eccc58b7c4a8630 d6772546409ff41b"
+  },
+  {
+    "Name": "slanted box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "a5fdbf858c5f6fc1",
+    "HalfAngles": "e31f35c365c59b0f",
+    "Box": "fitted",
+    "BoxHash": "7d89b9824601aa90",
+    "Shapes": "made",
+    "Files": "1d78fdc35dd4451e ad16782f8ea63428 c6a6ce74b4b4f345 7ba735047812d331 7ba735047812d331 e764e4fb948acfcd a9ddb9547dfa245a"
+  },
+  {
+    "Name": "box with bulging faces",
+    "Hull": "9 vertices, 9 faces, closed",
+    "HullHash": "94ad4ee726703972",
+    "HalfAngles": "366027e1e1c8fb40",
+    "Box": "fitted",
+    "BoxHash": "62d30f20580870c4",
+    "Shapes": "made",
+    "Files": "bc32b96ee487702d 643a544a3ddab016 137011ab9fe3b62f 7d031a373267a681 7d031a373267a681 cf4c1729f4558bf2 b45febc2e6d47d4b"
+  },
+  {
+    "Name": "flat box",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "fa8d99f153a78109",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "d2316bb3ac776256",
+    "Shapes": "made",
+    "Files": "25e59b0d6fb56065 b1373250cb45eb9f 4951ca2bbe45926f 82928649b16a2ca7 82928649b16a2ca7 ad63bcce02b1fad3 ee6efa0e271bd5bc"
+  },
+  {
+    "Name": "box of 0.01",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "511092449a2b07fd",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "84f4df3bd6e89220",
+    "Shapes": "made",
+    "Files": "187181c74224b340 956e0fad070cd21e 3adbf7a1fae23634 628a1392ad1c45dc 628a1392ad1c45dc 3fa73d9f1784aa0c 12e6c551338e2a64"
+  },
+  {
+    "Name": "cloud of 0.01",
+    "Hull": "12 vertices, 20 faces, closed",
+    "HullHash": "0b7bfb077cea7c58",
+    "HalfAngles": "88de104e2b15ab93",
+    "Box": "fitted",
+    "BoxHash": "03c8f432382838ad",
+    "Shapes": "made",
+    "Files": "dcf8aa857c980d26 1096c75baa0b099f 3446435a20028c1e 8039cabd0cc2e4d0 8039cabd0cc2e4d0 0d60ebf1ca77fed0 a4f6fe754c087b74"
+  },
+  {
+    "Name": "box of 0.001",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "4fee59c22d2c31c5",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "295e0ac7349f374b",
+    "Shapes": "made",
+    "Files": "03c326087d13edb9 c120237a99de2d4f 5dfe54cefde8f30b 9c0d0f8002a520f3 9c0d0f8002a520f3 318800bb56a63ca7 1b4997377dc459ba"
+  },
+  {
+    "Name": "cloud of 0.001",
+    "Hull": "12 vertices, 20 faces, closed",
+    "HullHash": "036a2a5f3c695612",
+    "HalfAngles": "414e7fb7e1395742",
+    "Box": "fitted",
+    "BoxHash": "6f95522366b84180",
+    "Shapes": "made",
+    "Files": "ecf0debdfe1d4410 8ee1c4fb07e0525d 314806fad7c138bd 1884a4c924281c0f 1884a4c924281c0f be505e25199ac2e7 d4b2d78f030238c9"
+  },
+  {
+    "Name": "box of 1E-05",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "1a99be7783bcfe91",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "fa78c42b7af72c07 4dc62052ecaa2806 9a8f40466f0224fe 24e7de13f19c30de 24e7de13f19c30de fb1162371fbaa6b4 cc8736fa57b393da"
+  },
+  {
+    "Name": "cloud of 1E-05",
+    "Hull": "11 vertices, 18 faces, closed",
+    "HullHash": "e2e2ba4afc221bb2",
+    "HalfAngles": "019a28dc23b9e8fc",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "568b70330bf56305 1ff5b05d9b13fefa ade11445038dc561 00808fb7ef8e5e4b 00808fb7ef8e5e4b b4be4adcc1859a6c 2626e57c6da14527"
+  },
+  {
+    "Name": "box of 1E-12",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "a9440f4d91dc8965",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "13408c8787486c1f b380da02bd10dbe6 d603e2022fef5372 4c9670d60ee31f6a 4c9670d60ee31f6a 3436412f03880358 7a0a17ed41cfc40a"
+  },
+  {
+    "Name": "cloud of 1E-12",
+    "Hull": "13 vertices, 22 faces, closed",
+    "HullHash": "7c96a16f14df373b",
+    "HalfAngles": "1a074a4830104d63",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "376c1abc498074ba 05fa3bf2bfc847f3 6510e43923002023 3d324b92aaaa1086 3d324b92aaaa1086 abc0c21f1caf3a34 72b9fcf40b2ddd35"
+  },
+  {
+    "Name": "box of 1E-20",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "97e2c58aceac8661",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "0d4d26d3c17e67d7 5a641bf8716268f6 ef3054863b9d1a62 086aec0ef917a3da 086aec0ef917a3da 578c1d9b5fa11088 f25dfdedde945152"
+  },
+  {
+    "Name": "cloud of 1E-20",
+    "Hull": "11 vertices, 18 faces, closed",
+    "HullHash": "93691ec8d72545ff",
+    "HalfAngles": "6123c07225c170c2",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "eaec46749edfd871 1c6284cdc507bef6 aed354b333499165 19ffa5068b58d5a7 19ffa5068b58d5a7 f1db86fc112cc890 948f72a197df98fb"
+  },
+  {
+    "Name": "box of 1E-25",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "e2c8b1f2560d421d",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "821d3bdbf55a196f acfbaf52a066a226 441f50aecb83bede 068d1dd1db7c4b5e 068d1dd1db7c4b5e c421e4b2485060e4 cb6077fa74054596"
+  },
+  {
+    "Name": "cloud of 1E-25",
+    "Hull": "10 vertices, 16 faces, closed",
+    "HullHash": "91862b5643d0bcc2",
+    "HalfAngles": "1feed13071da62e9",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "d5bad2e4d193836a 9cee1b76de28193f 928ef0c10a9e0352 60f7388b0d11d100 60f7388b0d11d100 9106120c11eef08b f5f09d2b12538a31"
+  },
+  {
+    "Name": "box of 1E-40",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "a0d1be1c32a93715",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "95a76d11b83b40c7 91aa93b6b00c6ade 91c615f96957a842 f7abd381df264782 f7abd381df264782 41be10ed875e4010 9d99f78462370fba"
+  },
+  {
+    "Name": "cloud of 1E-40",
+    "Hull": "10 vertices, 16 faces, closed",
+    "HullHash": "ad653740df405891",
+    "HalfAngles": "9b68f8c242be61d5",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "15d9a2592de073be 858765b7fb7e1483 b172dde2e6f69eea 7a714b4c228f8a38 7a714b4c228f8a38 b9ef91ff98f8da43 e32e3ee401e439a5"
+  },
+  {
+    "Name": "box of 10000",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "33a598ed0d147a65",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "23cb2f4011226db1",
+    "Shapes": "made",
+    "Files": "6963304df06f79e7 963646ffa931051d e4e57274ec5d00c2 131e5404c4f90d26 131e5404c4f90d26 423f783851ec64e6 f4bf30c2d123e52a"
+  },
+  {
+    "Name": "cloud of 10000",
+    "Hull": "12 vertices, 20 faces, closed",
+    "HullHash": "9db7467caca4eeae",
+    "HalfAngles": "7b62356d5a171bae",
+    "Box": "fitted",
+    "BoxHash": "e4f23a82b339edf7",
+    "Shapes": "made",
+    "Files": "0f17b33521766e70 e59d057b937166b5 e1a53527311e3f81 40f2df776b140903 40f2df776b140903 2fe89c2219358a1b d40e1e15f1e3c7dd"
+  },
+  {
+    "Name": "box of 100000000",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "0ad0e23bd555a399",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "5c683e9735d7988f",
+    "Shapes": "made",
+    "Files": "a6ded7b8767ee596 0d3ec8d14362f8a0 58267430f4b5d25a 6402152727fef842 6402152727fef842 a8c00fda01fbfb2a d22557d56876ee6a"
+  },
+  {
+    "Name": "cloud of 100000000",
+    "Hull": "8 vertices, 12 faces, closed",
+    "HullHash": "2e6330344fdd30e7",
+    "HalfAngles": "31d49bd1a6a9b275",
+    "Box": "fitted",
+    "BoxHash": "4626ee1e237963d6",
+    "Shapes": "made",
+    "Files": "1780fb1aef5f0afd 20d85f93e50171e2 fd49d825c207feb1 5b7db72c549429bb 5b7db72c549429bb e3cc88da3e0f6b68 41033d771d98b1dd"
+  },
+  {
+    "Name": "box of 1E+12",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "1df58ff5b781727d",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "b3d5a7bbdb7b8d5d",
+    "Shapes": "ArithmeticException, box: ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "cloud of 1E+12",
+    "Hull": "11 vertices, 18 faces, closed",
+    "HullHash": "7157ab15bc4491c0",
+    "HalfAngles": "b23a2d59bcdfbd91",
+    "Box": "ArithmeticException",
+    "BoxHash": null,
+    "Shapes": "ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "box of 1E+13",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "ae4425a308dea5a9",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "1623e4f395ae3a25",
+    "Shapes": "ArithmeticException, box: ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "cloud of 1E+13",
+    "Hull": "11 vertices, 18 faces, closed",
+    "HullHash": "19e9ae008f6a7f66",
+    "HalfAngles": "6d7226bbd3b4374a",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "4392d5acef5cdf7d 3debaf9783ccd1a2 4b8425c165b2d66d c8ff1deaf5369aaf c8ff1deaf5369aaf 07429c95c1b20518 bb79a7b34c15efdb"
+  },
+  {
+    "Name": "box of 1E+18",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "66c65ec3c9fbdbd9",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "9709af9f66073876",
+    "Shapes": "ArithmeticException, box: ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "cloud of 1E+18",
+    "Hull": "10 vertices, 16 faces, closed",
+    "HullHash": "300df800a0f0803c",
+    "HalfAngles": "13576ca7235347ff",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "77d1fc57fe830942 5639f21f2867700f cf3778ef3ea2aafe a172d89361889fe4 a172d89361889fe4 54594d31259c1fe7 3921e3379bc66991"
+  },
+  {
+    "Name": "box of 1E+20",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "0363ed7ef9eb5351",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "8f0498b2762bbab2",
+    "Shapes": "made",
+    "Files": "43e9ab51e47a9bb5 2b0e6b65d78d2e3c 66d516a2f6c5f7ed 70e0af4a134b02f7 70e0af4a134b02f7 332476395c8db925 03cc5623735dd892"
+  },
+  {
+    "Name": "cloud of 1E+20",
+    "Hull": "13 vertices, 22 faces, closed",
+    "HullHash": "ddbd9f2cc0c5ac8f",
+    "HalfAngles": "3cea5d6caa227de3",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "f557a0b51499104a 9b438a67fc47872b 7c01d297cac0004b f7028221fcf8936e f7028221fcf8936e 0756fc9a5d563a5c 7b16d8e7dfe40a95"
+  },
+  {
+    "Name": "box of 1E+30",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "a7f146561f7e2bf5",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "3d9d9caface02509",
+    "Shapes": "made",
+    "Files": "49260fdd7a0b7f9d 74e367984d42d34c 5e132dfcc6098386 49d40cbde74cf1dc 49d40cbde74cf1dc fb7c2339a6289776 8686690b8df17d68"
+  },
+  {
+    "Name": "cloud of 1E+30",
+    "Hull": "9 vertices, 14 faces, closed",
+    "HullHash": "1389d8b15027415d",
+    "HalfAngles": "ac49f31522231207",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "b2aaf4716149a692 0cd57f563f1809ef ccfd89d20a12f55a c7e5f81c1f488252 c7e5f81c1f488252 802b15b2611bd4dd e0d54b848c266c98"
+  },
+  {
+    "Name": "box of 1.7E+38",
+    "Hull": null
+  },
+  {
+    "Name": "cloud of 1.7E+38",
+    "Hull": null
+  },
+  {
+    "Name": "mass of 0",
+    "Hull": "8 vertices, 12 faces, closed",
+    "HullHash": "9217f3dd72987fee",
+    "HalfAngles": "949a22cb11355188",
+    "Box": "fitted",
+    "BoxHash": "364e8371aa3509d0",
+    "Shapes": "made",
+    "Files": "55e2674527b795f6 deea03c0701703b5 6fa9c5f50ca1f641 ce4cf2884a508d2b ce4cf2884a508d2b 797e2cc90e98be88 5eaff4f379a89e95"
+  },
+  {
+    "Name": "mass of -0",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "47c7833213c2db71",
+    "HalfAngles": "b539352c8217589b",
+    "Box": "fitted",
+    "BoxHash": "de0c7374503b5f34",
+    "Shapes": "made",
+    "Files": "20420e171f23ae3b 2eb028c50c044098 aa7f463b901c3e96 ed930b003dd71639 ed930b003dd71639 c4cf100cf54dfbb5 d6e7a6e6f0211ddc"
+  },
+  {
+    "Name": "mass of -3",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "25fe8f1d13d3c358",
+    "HalfAngles": "5ee0a8203d83d22d",
+    "Box": "fitted",
+    "BoxHash": "961d4c10b31ae3ce",
+    "Shapes": "made",
+    "Files": "64e0a881937c475e d68e180a94118ba9 8461fa612b65e6f9 64a02561887dee66 64a02561887dee66 58c6005c57ef72ee 500584bad0c3f5c4"
+  },
+  {
+    "Name": "mass of 1E-10",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "d357437311511142",
+    "HalfAngles": "1a8ec31b82223403",
+    "Box": "fitted",
+    "BoxHash": "0a3d8eb38cf7200d",
+    "Shapes": "made",
+    "Files": "e0504ccd227cf29d 04904c39803c1f12 baa90f142a956af7 52f1ee18e7e9d60c 52f1ee18e7e9d60c b6c3b0aa13bc1fac d8f9b692ab647d31"
+  },
+  {
+    "Name": "mass of 1E-20",
+    "Hull": "8 vertices, 11 faces, closed",
+    "HullHash": "939f33d2846701e7",
+    "HalfAngles": "5c2e05301c8844b7",
+    "Box": "fitted",
+    "BoxHash": "1de3df30cf555d1b",
+    "Shapes": "made",
+    "Files": "72726529fc2ab133 ae6ad0f7a448614c 88eb37040cd68d59 da115473c374145b da115473c374145b f75aadd36c51a188 94b91b4c585381c4"
+  },
+  {
+    "Name": "mass of 1E-32",
+    "Hull": "8 vertices, 12 faces, closed",
+    "HullHash": "4e34cb63964a367e",
+    "HalfAngles": "cde691bf0bfc257d",
+    "Box": "fitted",
+    "BoxHash": "51f0095423754ba6",
+    "Shapes": "made",
+    "Files": "74b7c60191e59cd6 f96c90123811fd39 8835ec5e5ed01618 696fdf7e24315c16 696fdf7e24315c16 489d3eb90730e83d 3b52c3d7165381d7"
+  },
+  {
+    "Name": "mass of 1E-36",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "f7317e98c5cd07ab",
+    "HalfAngles": "d053c4e924e0406a",
+    "Box": "fitted",
+    "BoxHash": "0817be82bf6dad6e",
+    "Shapes": "made",
+    "Files": "4bd1c8108ce438a2 4f243b45f3580935 3a4bc05ebc038ef4 8ce3e0fa9a10d313 8ce3e0fa9a10d313 48acd00929168227 08966475e9d2df0a"
+  },
+  {
+    "Name": "mass of 1E+20",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "5d7919ced3120f07",
+    "HalfAngles": "27871fc1b2ef1ee5",
+    "Box": "fitted",
+    "BoxHash": "b0586b37f6296918",
+    "Shapes": "made",
+    "Files": "9af9df3ca251d4dc 71d13b9ed21ac45e 938da17a9f891744 d0be23af28de1d2c d0be23af28de1d2c 7e8d3527e74bc8e0 bbab5650909e554b"
+  },
+  {
+    "Name": "mass of 1E+35",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "195296a32cad1869",
+    "HalfAngles": "62a43e914afca55b",
+    "Box": "fitted",
+    "BoxHash": "6acf1f6f48938b0e",
+    "Shapes": "made",
+    "Files": "28dde8866286278b 4ffcb1a46f0c2c40 22a6d3dc38d3ad34 2987f9b5d067a643 2987f9b5d067a643 82ee641ee7b79377 bd31292f99135651"
+  },
+  {
+    "Name": "mass of 3.4028235E+38",
+    "Hull": "8 vertices, 12 faces, closed",
+    "HullHash": "9275b18a3f9fccc0",
+    "HalfAngles": "d857df48d6188577",
+    "Box": "fitted",
+    "BoxHash": "b3af0cc48cca86dd",
+    "Shapes": "made",
+    "Files": "53bbf9a75adbfc86 4ec617e96b128559 9e56c099946d03d4 8cd0d4455d351f8a 8cd0d4455d351f8a 9051a741b2bfd271 6d5470e596977b6c"
+  },
+  {
+    "Name": "mass of Infinity",
+    "Hull": "8 vertices, 12 faces, closed",
+    "HullHash": "967dce44aaf17841",
+    "HalfAngles": "c372eeca2d63bb76",
+    "Box": "fitted",
+    "BoxHash": "bb1ac0fcbcd4ee6d",
+    "Shapes": "ArithmeticException, box: ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "mass of NaN",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "de41304e921e7a42",
+    "HalfAngles": "d52edc52560c49e9",
+    "Box": "fitted",
+    "BoxHash": "795b3a43cf646e20",
+    "Shapes": "ArithmeticException, box: ArithmeticException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  },
+  {
+    "Name": "prism of 3 sides",
+    "Hull": "6 vertices, 5 faces, closed",
+    "HullHash": "399420034991b977",
+    "HalfAngles": "0107429c69bac52a",
+    "Box": "fitted",
+    "BoxHash": "a9455de66ba1e019",
+    "Shapes": "made",
+    "Files": "7fa01e2b585839c9 e5017b8a05b0c4b3 41b60c12eb173f5e 98d2214e3efe6309 98d2214e3efe6309 89576a40c6a288a9 6e7a8f6861cf8832"
+  },
+  {
+    "Name": "prism of 4 sides",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "d74d82992972d498",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "88e4f1b203a9f826",
+    "Shapes": "made",
+    "Files": "126edc47022f4715 0751e74502c43a17 cd0b78c941d5d1f5 51e71925eb0b0241 51e71925eb0b0241 dc8747f3aedbafad 84eaeaf597612d6d"
+  },
+  {
+    "Name": "prism of 7 sides",
+    "Hull": "14 vertices, 9 faces, closed",
+    "HullHash": "1f703f4dea2464e8",
+    "HalfAngles": "428f575681b213f9",
+    "Box": "fitted",
+    "BoxHash": "e720cda6b27e293e",
+    "Shapes": "made",
+    "Files": "8cd22c4bd0a9de3f a316d18a62cc872e a1f25004070dc0b9 6c2e7d6606d3c36d 6c2e7d6606d3c36d 3c599cc6ff05b80d f20376677a623ba6"
+  },
+  {
+    "Name": "prism of 8 sides",
+    "Hull": "16 vertices, 10 faces, closed",
+    "HullHash": "0f70cad8cca900a4",
+    "HalfAngles": "4ca3fafafb8b2ebb",
+    "Box": "fitted",
+    "BoxHash": "a664794a03b5e455",
+    "Shapes": "made",
+    "Files": "9f86f6ccce826a7e 3767dea2063df3ff 9f43ba3abf04484f 7dd8df67b7cef46d 7dd8df67b7cef46d 9216e0bfcecdb976 3a5a26ff45a83e75"
+  },
+  {
+    "Name": "prism of 12 sides",
+    "Hull": "24 vertices, 14 faces, closed",
+    "HullHash": "50605dd1dd76494a",
+    "HalfAngles": "592960628764e3c9",
+    "Box": "fitted",
+    "BoxHash": "0bbfc91ee0335ddd",
+    "Shapes": "made",
+    "Files": "461f7269531438bb 8a30c9ba83085073 65cfff00863a4719 506e12c6ea570e62 506e12c6ea570e62 289e5f0f6d38be44 3360177177bd962b"
+  },
+  {
+    "Name": "prism of 32 sides",
+    "Hull": "64 vertices, 34 faces, closed",
+    "HullHash": "d969fe2269ca4108",
+    "HalfAngles": "c85b594d692f5603",
+    "Box": "fitted",
+    "BoxHash": "e6929d216a20eb6b",
+    "Shapes": "made",
+    "Files": "e5d6b259ce48fd54 030b28c91a74b1f7 56e3bee308786968 67ff0f65bdefe0f1 67ff0f65bdefe0f1 5e270dc82ccc8399 c6714bb224fd2d4f"
+  },
+  {
+    "Name": "prism of 48 sides",
+    "Hull": "96 vertices, 50 faces, closed",
+    "HullHash": "53de20f888c97834",
+    "HalfAngles": "24b59baf5248f54f",
+    "Box": "fitted",
+    "BoxHash": "58927e35b9cffa9f",
+    "Shapes": "made",
+    "Files": "916d046d11433338 5db58d4b50a0faf9 a82c7ed1ba240474 afe2612859fe6411 afe2612859fe6411 d61e6963a20c88d2 4e209e7ea04cf4c5"
+  },
+  {
+    "Name": "prism of 60 sides",
+    "Hull": "96 vertices, 70 faces, closed",
+    "HullHash": "5bfaba32296a39f3",
+    "HalfAngles": "5a5ff64283052da2",
+    "Box": "fitted",
+    "BoxHash": "103205d89461fff8",
+    "Shapes": "made",
+    "Files": "2aebe5b4a09cb739 6a30e392dfc18e6c 48b380389549a84a 5406a0346c791c38 5406a0346c791c38 f78e09b33cb70e7b 234ba114c0c8818a"
+  },
+  {
+    "Name": "cloud of 4",
+    "Hull": "4 vertices, 4 faces, closed",
+    "HullHash": "4c808b36d1080c1b",
+    "HalfAngles": "dc35d9c73fa08b95",
+    "Box": "fitted",
+    "BoxHash": "c96d4e8c96139195",
+    "Shapes": "made",
+    "Files": "960f2f9c9f37206b 36825f4e42fab2e8 0315677a3d0f7968 329d01cae91e4b61 329d01cae91e4b61 d6ee1997865ce877 8d9aa63c1698d019"
+  },
+  {
+    "Name": "cloud of 5",
+    "Hull": "4 vertices, 4 faces, closed",
+    "HullHash": "d0cf1c65b771056a",
+    "HalfAngles": "45887237adda2d51",
+    "Box": "fitted",
+    "BoxHash": "b8a7e2a3869cc673",
+    "Shapes": "made",
+    "Files": "371d0a7871f654bc d090babfcd41d86f a7f720a5d7f10ca0 1d278547868f4b89 1d278547868f4b89 59a87d39cb3a012f 0ce5dd4e243c82ce"
+  },
+  {
+    "Name": "cloud of 6",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "cd622acff2607996",
+    "HalfAngles": "97ff780c14e1acd7",
+    "Box": "fitted",
+    "BoxHash": "c8a9ca589f6baddd",
+    "Shapes": "made",
+    "Files": "b78fb17aab966636 a0883259307d1678 61898b01274abad8 51d685e80a0764ac 51d685e80a0764ac d4d3983f6331000c 95e56bcb33eaceb9"
+  },
+  {
+    "Name": "cloud of 7",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "f4fad09061fcb400",
+    "HalfAngles": "a9ca61449ed3f5f4",
+    "Box": "fitted",
+    "BoxHash": "d19b421c6d018938",
+    "Shapes": "made",
+    "Files": "e390e843269609b5 8d7bf962ca1fec12 ac1b214f9bfd5501 a7f60a1d9f147f12 a7f60a1d9f147f12 f8cd5bd6259d7c8a 2c8e3bf2340634df"
+  },
+  {
+    "Name": "cloud of 8",
+    "Hull": "7 vertices, 10 faces, closed",
+    "HullHash": "953df63df8f92b5b",
+    "HalfAngles": "73806ae3e98109cf",
+    "Box": "fitted",
+    "BoxHash": "d6b49fe995fa02a6",
+    "Shapes": "made",
+    "Files": "989ff6e76b6b15c7 bf1a4dbd43c206d4 5b14194778395116 c9e08c34423909b1 c9e08c34423909b1 b6bfb2102af91b5d 887256f3a8dc804b"
+  },
+  {
+    "Name": "cloud of 9",
+    "Hull": "9 vertices, 14 faces, closed",
+    "HullHash": "ffef9ae87144b1cc",
+    "HalfAngles": "4aaa4bfc6fef34f7",
+    "Box": "fitted",
+    "BoxHash": "2965820ee7f7f3c6",
+    "Shapes": "made",
+    "Files": "d56b8391fa939d0d 077d418b42f751a8 d6402fd0886bf916 eeb7cb40e0518283 eeb7cb40e0518283 cfdcd9874f4e95aa 39f0d275874116b6"
+  },
+  {
+    "Name": "cloud of 12",
+    "Hull": "9 vertices, 14 faces, closed",
+    "HullHash": "6021c8967c7b65b1",
+    "HalfAngles": "6e26e57f05006c29",
+    "Box": "fitted",
+    "BoxHash": "fb0b50161fb41557",
+    "Shapes": "made",
+    "Files": "05081ff1a23a05f8 b51376747008cd15 c3af3eb9ff24b33e 772206f7505db59f 772206f7505db59f a4fb179c6476a1e2 0158668547d300a1"
+  },
+  {
+    "Name": "cloud of 16",
+    "Hull": "10 vertices, 16 faces, closed",
+    "HullHash": "8ae5c3bb58900561",
+    "HalfAngles": "4abae84cc36a96bd",
+    "Box": "fitted",
+    "BoxHash": "fd891f415f8bf1bc",
+    "Shapes": "made",
+    "Files": "9591d165d458d381 aac850facefa8614 f10c8167efa67ba3 f34dd205d667419a f34dd205d667419a 4db06e5a5c572ea9 9f6095d40d8361f2"
+  },
+  {
+    "Name": "cloud of 24",
+    "Hull": "11 vertices, 18 faces, closed",
+    "HullHash": "3b760464381198e5",
+    "HalfAngles": "c4fb91b6f2827d76",
+    "Box": "fitted",
+    "BoxHash": "7d1148a7dfc12a31",
+    "Shapes": "made",
+    "Files": "4312f35a0b9901c5 cbcbfc8df422ea18 636734eb8a735e61 6710650a9cdef7c2 6710650a9cdef7c2 e40fcde15a20a584 e9629a4be4541b90"
+  },
+  {
+    "Name": "cloud of 40",
+    "Hull": "27 vertices, 50 faces, closed",
+    "HullHash": "606655f73f0cae34",
+    "HalfAngles": "004cd8c8d8b3eb37",
+    "Box": "fitted",
+    "BoxHash": "c5e37bf8a228137d",
+    "Shapes": "made",
+    "Files": "57899e07d0e551b2 7bf2a8778f701705 b8c2b10558b73039 c51dd680d5f55294 c51dd680d5f55294 08eb952d76247f68 82d627c577def4e8"
+  },
+  {
+    "Name": "cloud of 64",
+    "Hull": "28 vertices, 52 faces, closed",
+    "HullHash": "f732f0686926edca",
+    "HalfAngles": "60d325a62c1749a5",
+    "Box": "fitted",
+    "BoxHash": "196b1bc92a85565d",
+    "Shapes": "made",
+    "Files": "8279ae2bd4cece94 0a748cc3e9569df3 f3bb3cb94d6572a8 78eddfdc58b80208 78eddfdc58b80208 3c2af194d9b5f9a8 da4b2f987f43682e"
+  },
+  {
+    "Name": "cloud of 96",
+    "Hull": "27 vertices, 47 faces, closed",
+    "HullHash": "03fe2f2575996eb9",
+    "HalfAngles": "a8fd0c10e4918edd",
+    "Box": "fitted",
+    "BoxHash": "77a4fc4c8b28c8ac",
+    "Shapes": "made",
+    "Files": "66c1be526ca149da a309b7c0e5f025ea 13286e1655016778 b7b1d3bcca20ac97 b7b1d3bcca20ac97 bfed2e66f44889f5 8da258fe07f6449c"
+  },
+  {
+    "Name": "cloud of 97",
+    "Hull": "30 vertices, 55 faces, closed",
+    "HullHash": "42bc28122451dc37",
+    "HalfAngles": "53e493f5bbd8210c",
+    "Box": "fitted",
+    "BoxHash": "d06d8e4bc01065b8",
+    "Shapes": "made",
+    "Files": "2908f66430ec49a2 d5daf3dcb092b692 cb51ac0f5dd75eaa 5961d385e6de4d8f 5961d385e6de4d8f bc077bb595e39dcd 74f68fe84a5891ad"
+  },
+  {
+    "Name": "cloud of 200",
+    "Hull": "35 vertices, 66 faces, closed",
+    "HullHash": "628b59dbcab730cc",
+    "HalfAngles": "986def455626d038",
+    "Box": "fitted",
+    "BoxHash": "b0ad052571fcc12a",
+    "Shapes": "made",
+    "Files": "5ecaceba18253d4e 0692b23742bce43a 13ff527161368df2 d8ff5dda4f0feb6b d8ff5dda4f0feb6b 2d6220fc004c5224 648b8fb98a98bb38"
+  },
+  {
+    "Name": "cloud of 300",
+    "Hull": "34 vertices, 62 faces, closed",
+    "HullHash": "2d3eac3661e2c75b",
+    "HalfAngles": "afd2e7b3b9ae620d",
+    "Box": "fitted",
+    "BoxHash": "405d889303b2a81e",
+    "Shapes": "made",
+    "Files": "ba6770961a73187f ec207ea0494429b7 3d4bf11b413315bd 8498869cad7c0e36 8498869cad7c0e36 a0c13cec01d75a0c 6f8e29c94be4599f"
+  },
+  {
+    "Name": "30 on a sphere",
+    "Hull": "30 vertices, 56 faces, closed",
+    "HullHash": "939f34c365d29d0e",
+    "HalfAngles": "9fe7b18c1ba3e5b6",
+    "Box": "fitted",
+    "BoxHash": "28972a36c21519c6",
+    "Shapes": "made",
+    "Files": "11bd1b30cd87703a a0ca5fc940374ed2 eb06db212b38ea81 826936f883084014 826936f883084014 864d7ea43ac8cc47 cda71f74a6ed2510"
+  },
+  {
+    "Name": "96 on a sphere",
+    "Hull": "96 vertices, 184 faces, closed",
+    "HullHash": "31a820b663f1c3ba",
+    "HalfAngles": "5b44eb8cc684d2e5",
+    "Box": "fitted",
+    "BoxHash": "f90f0c14a96e943a",
+    "Shapes": "made",
+    "Files": "7e44242dfca49c2a 66b4dd7eaa92624b e094063a40ff6dee 24019d4dab42c281 24019d4dab42c281 abdc0e9fd58c7c0a 46408dba1127f357"
+  },
+  {
+    "Name": "150 on a sphere",
+    "Hull": "96 vertices, 186 faces, closed",
+    "HullHash": "557e6661aa96a73d",
+    "HalfAngles": "140a3cfd8c80d263",
+    "Box": "fitted",
+    "BoxHash": "044ed94923e6eb6a",
+    "Shapes": "made",
+    "Files": "8a72808898ead779 5f159fa67112866d 993ea6198df3c49c 1b1b7e3100fa59b9 1b1b7e3100fa59b9 488ff7c1d509901d 0092cf20c0348a50"
+  },
+  {
+    "Name": "grid of 2",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "f803e73c2cf80579",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "b63770cacb98c1f8",
+    "Shapes": "made",
+    "Files": "5cf3754837512e65 0c49aa3ed7ccdc93 30bf21da92b629a9 1ea0c09b58d11ef5 1ea0c09b58d11ef5 c613450d46143589 d82e90caf48b0410"
+  },
+  {
+    "Name": "grid of 3",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "a6cf502c5bfd6cf1",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "ade810a49acc92e8",
+    "Shapes": "made",
+    "Files": "55a73517a24588b8 bc2ed3e02ea12346 e26a5de2bf72c5ec 0611eec39b410d6c 0611eec39b410d6c 0b66c3879cb586bc 1eaf4a23ec7cfbad"
+  },
+  {
+    "Name": "grid of 4",
+    "Hull": "28 vertices, 25 faces, closed",
+    "HullHash": "4e1c2f75fed1f6fd",
+    "HalfAngles": "b42a768822b1dc11",
+    "Box": "fitted",
+    "BoxHash": "1210f388aab9152b",
+    "Shapes": "made",
+    "Files": "4e09af1c4fc34b8e 6b063a28fe1a03c2 3c477d1e7b23f38e 69d2c1b5a51bd203 69d2c1b5a51bd203 083d3aadfec1651d 292e01a243b71d7d"
+  },
+  {
+    "Name": "grid of 5",
+    "Hull": "9 vertices, 6 faces, closed",
+    "HullHash": "4da0bf47d23059de",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "fitted",
+    "BoxHash": "91a0b9098d2a7064",
+    "Shapes": "made",
+    "Files": "bac2022a7b00ec94 59106a9766ef0d41 d158b8b5ea7be48e 4c0d21d1eae43835 4c0d21d1eae43835 9acda9f7b5608ca8 9ea25acf3cc6a0fc"
+  },
+  {
+    "Name": "rough box, 1E-06",
+    "Hull": "18 vertices, 25 faces, closed",
+    "HullHash": "c3a3c0efb0bca3f2",
+    "HalfAngles": "65acab692fc78279",
+    "Box": "fitted",
+    "BoxHash": "b40425405dde12d3",
+    "Shapes": "made",
+    "Files": "b8e9aff2ff8f4493 952f26afcedae35c d770da238f17acab 743be4362e9e2d44 743be4362e9e2d44 1854363d94152cdf da544d432f20fb3e"
+  },
+  {
+    "Name": "near copies, 1E-06",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "7f34b737f0d37f8c",
+    "HalfAngles": "abe75f9352902422",
+    "Box": "fitted",
+    "BoxHash": "d4f6efb3cd9edb88",
+    "Shapes": "made",
+    "Files": "f94db4aa321e2d10 2a97e1c444315d0e 850765c0d1716055 3ae0db6d9432e335 3ae0db6d9432e335 7713fa63f0df9eb5 dc165b57673230dc"
+  },
+  {
+    "Name": "rough box, 1E-05",
+    "Hull": "22 vertices, 34 faces, closed",
+    "HullHash": "cb91efc6b953a5b8",
+    "HalfAngles": "89ea5a62a1a09ab7",
+    "Box": "fitted",
+    "BoxHash": "3564bc4307378176",
+    "Shapes": "made",
+    "Files": "7bd25424d659a614 142aaf625e04d29e 3e5d793799fa2146 83ed768f1dfa936d 83ed768f1dfa936d 2a66b98ae1ef2be0 5b755e4fdbc137cd"
+  },
+  {
+    "Name": "near copies, 1E-05",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "6ed73551acecfae6",
+    "HalfAngles": "b142103c4b636a50",
+    "Box": "fitted",
+    "BoxHash": "92d003d54745069a",
+    "Shapes": "made",
+    "Files": "d2104ed45e49635f bbe835855a7cc599 166b877b686e47e3 91bbbb830ed686a3 91bbbb830ed686a3 f494738d443d46cb d85067e31dbe9b0d"
+  },
+  {
+    "Name": "rough box, 0.0001",
+    "Hull": "25 vertices, 39 faces, closed",
+    "HullHash": "3463533bcc24ef77",
+    "HalfAngles": "4963e82ee9e92258",
+    "Box": "fitted",
+    "BoxHash": "1d471f17784c94f6",
+    "Shapes": "made",
+    "Files": "26bbbed99e41e5a5 f2fad29ca0de9d79 2c9cb8c2eb98cf73 30351f1cfb306999 30351f1cfb306999 f932592ae6a80095 db91b12c630b38da"
+  },
+  {
+    "Name": "near copies, 0.0001",
+    "Hull": "6 vertices, 8 faces, closed",
+    "HullHash": "ebb2c6e0d2cf9f17",
+    "HalfAngles": "d604e8b5d8d06213",
+    "Box": "fitted",
+    "BoxHash": "c3518ab0cc11c090",
+    "Shapes": "made",
+    "Files": "ef0161e7172f3d1f e566cb9797a0fe7d 0837aedd64d9ef26 d5513be851c5183e d5513be851c5183e 84a5f4a96543919e 4190f6a19b928e68"
+  },
+  {
+    "Name": "rough box, 0.001",
+    "Hull": "25 vertices, 37 faces, closed",
+    "HullHash": "8692fc18b4a4546f",
+    "HalfAngles": "743434fa66d351a9",
+    "Box": "fitted",
+    "BoxHash": "dafad9f0db3b465e",
+    "Shapes": "made",
+    "Files": "b12cfb4c6d1d8054 dbbed3a82d01ba08 56f64508cc744d0c 1e9a135d3e78b974 1e9a135d3e78b974 49650e17b354a73b 891fe5f966c99141"
+  },
+  {
+    "Name": "near copies, 0.001",
+    "Hull": "15 vertices, 26 faces, closed",
+    "HullHash": "cc0fa501f7724dfa",
+    "HalfAngles": "9d5f027fd41e26f6",
+    "Box": "fitted",
+    "BoxHash": "57a4c1283e89b439",
+    "Shapes": "made",
+    "Files": "2758487ad80feea9 c2ac95f47e7ef578 a9c66dd80a3e5ab7 b4cf278270466542 b4cf278270466542 f56520a2933ad7df f6c7032054f3b85a"
+  },
+  {
+    "Name": "open hull 785",
+    "Hull": "6 vertices, 8 faces, open",
+    "HullHash": "fad618239663f104",
+    "HalfAngles": "eb676f4c4038a382",
+    "Box": "fitted",
+    "BoxHash": "9f4bfa8ab2a336eb",
+    "Shapes": "made",
+    "Files": "4a68404d8a71f29b 8a546ce48bc1d181 0b9cb43eb6db65e8 b0af02951b4ae562 b0af02951b4ae562 667a0c93ff5a13f0 a1e9fad19ac7904c"
+  },
+  {
+    "Name": "open hull 1164",
+    "Hull": "15 vertices, 30 faces, open",
+    "HullHash": "7f55c83c31af8792",
+    "HalfAngles": "1dede7d3c4a7bcbd",
+    "Box": "fitted",
+    "BoxHash": "105d9da92f663944",
+    "Shapes": "made",
+    "Files": "3d08421671f75037 59e72108d841f026 250ee54fa5f6d734 d5ca5b631bc84449 d5ca5b631bc84449 4cf7883b7fff32ea eee8f329b70ea27b"
+  },
+  {
+    "Name": "open hull 88",
+    "Hull": "24 vertices, 42 faces, open",
+    "HullHash": "d08ef5af1e6c51f5",
+    "HalfAngles": "5bcc042018201570",
+    "Box": "fitted",
+    "BoxHash": "6d9c7ff116073213",
+    "Shapes": "made",
+    "Files": "b59e5348b669bde8 cfc5d4c59cfa9e0d 98685b26fc233272 daecd9a375fc6df8 daecd9a375fc6df8 0b0710b0c187d04f 29d17196c7b2eafa"
+  },
+  {
+    "Name": "open hull 428",
+    "Hull": "16 vertices, 26 faces, open",
+    "HullHash": "2832a1c95c7b6a35",
+    "HalfAngles": "b521f433b8775927",
+    "Box": "fitted",
+    "BoxHash": "2750a7a16eefe625",
+    "Shapes": "made",
+    "Files": "7a5aa1ebbb83b769 2cea421f402cca5e 945007a89e6082e4 0d0c87c2238198ee 0d0c87c2238198ee b13da09751ba6a73 b715ab3dd6de4b80"
+  },
+  {
+    "Name": "open hull 176",
+    "Hull": "16 vertices, 17 faces, closed",
+    "HullHash": "ddfeeeb92c98d1f2",
+    "HalfAngles": "7dc392d50d613a13",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "ed1151ea1f0e216d e9a755e6a6413d75 205c1f28e1db6847 cfd3c60c0c2fb509 cfd3c60c0c2fb509 1bd0b2c6f73c5d59 9fde62c421b6290f"
+  },
+  {
+    "Name": "open hull 964",
+    "Hull": "17 vertices, 23 faces, closed",
+    "HullHash": "1e8ce8646e450ae9",
+    "HalfAngles": "8d5b440923cbdbc3",
+    "Box": "fitted",
+    "BoxHash": "7af9ebae1bbc2c50",
+    "Shapes": "made",
+    "Files": "a0cce694ac24c9bf 7cf27ae928a2376c a3e7651f022a2afc 4119d4f61f4e4cdd 4119d4f61f4e4cdd 8ccf7825a9df22a1 9ad5a0bc6812aec0"
+  },
+  {
+    "Name": "open hull 1202",
+    "Hull": "24 vertices, 26 faces, closed",
+    "HullHash": "1ba8646f06512d84",
+    "HalfAngles": "755f53d41ce1dc09",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "5dadfefb0456338f d2a949b5675b6802 87e22cf9162a7190 212d42adf91e334f 212d42adf91e334f a255eabd1c8a5468 4c32f2d5b987a08e"
+  },
+  {
+    "Name": "open hull 1115",
+    "Hull": "13 vertices, 9 faces, closed",
+    "HullHash": "ca9e2e1056dab957",
+    "HalfAngles": "41776d9f3367facb",
+    "Box": "fitted",
+    "BoxHash": "bf657a551812127e",
+    "Shapes": "made",
+    "Files": "c6b1b057de7d1023 5680cc5175bc7646 d7d17a6daf2f5bd5 99005777b246a5f2 99005777b246a5f2 1a04f07632a53f55 f40010b715e6e0c0"
+  },
+  {
+    "Name": "box slanted by 0.0009",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "d9fdfc6479cfc109",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "exact",
+    "BoxHash": "b3c4986b0a655f8b",
+    "Shapes": "made",
+    "Files": "a2ba508f49dc63b7 4b358ca2d7f4d5d1 32d3d569d3a6e998 fd5518b7922ecc38 fd5518b7922ecc38 7b877cff4723e2f0 7e003521a60f551d"
+  },
+  {
+    "Name": "box slanted by 0.0011",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "0d49492b916efb7d",
+    "HalfAngles": "7a1b84c7a85d4f6f",
+    "Box": "fitted",
+    "BoxHash": "11d5b3070b8e249d",
+    "Shapes": "made",
+    "Files": "cb4123dc2a3d2eeb bab2e1118b2c7499 f4cae2d2dc87c146 12a6d333b5729e2a 12a6d333b5729e2a 14cb03d8de7bad32 10faf1337c29be47"
+  },
+  {
+    "Name": "box with a face tilted by 0.01",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "45475f0143c308a0",
+    "HalfAngles": "72c95bc7a49911ed",
+    "Box": "exact",
+    "BoxHash": "0fdb107e3f656873",
+    "Shapes": "made",
+    "Files": "e2fa2a16bd039bd5 fda641d312d0595b 03df3e1dd2a119b6 8f267bad2222ebe6 8f267bad2222ebe6 2b1ca145bbefa9f6 daf7051b0fff616b"
+  },
+  {
+    "Name": "box with a face tilted by 0.03",
+    "Hull": "8 vertices, 6 faces, closed",
+    "HullHash": "80453bf318ba4642",
+    "HalfAngles": "681e32c79dfc35c7",
+    "Box": "fitted",
+    "BoxHash": "c0200521c702ba3d",
+    "Shapes": "made",
+    "Files": "49a1af7e7228ac10 f29e29b2946a4072 5d7ab7a9f5e51c9f a79647e54466676f a79647e54466676f 979e7ad0159ee73b dc7322eb2c79d84f"
+  },
+  {
+    "Name": "thin prism",
+    "Hull": "14 vertices, 9 faces, closed",
+    "HullHash": "4644293b20e5ee0c",
+    "HalfAngles": "428f575681b213f9",
+    "Box": "fitted",
+    "BoxHash": "feb2d2c078c12696",
+    "Shapes": "made",
+    "Files": "5cc930d58356d90b ad66cfd9803d5892 6ce76fb9d2c6c840 f6eb492018803754 f6eb492018803754 bebd34e185fbbe5c f01c975db2645508"
+  },
+  {
+    "Name": "prism of 22 sides about its centre",
+    "Hull": "44 vertices, 24 faces, closed",
+    "HullHash": "34849f98887f9021",
+    "HalfAngles": "0c3bac68a6de1c4d",
+    "Box": "fitted",
+    "BoxHash": "dacabe79a5b6d507",
+    "Shapes": "made",
+    "Files": "1250f036f432c1e3 4a48fae8fc64d40e f217f8dc2969a32e 245b120e9cb4dbe3 245b120e9cb4dbe3 752a9dd10dd3b2fb c9445b091f4ed986"
+  },
+  {
+    "Name": "prism of 31 sides about its centre",
+    "Hull": "62 vertices, 33 faces, closed",
+    "HullHash": "0f18d56e4e514319",
+    "HalfAngles": "327c1e64bc819a01",
+    "Box": "fitted",
+    "BoxHash": "0f18fb56c45e5615",
+    "Shapes": "made",
+    "Files": "6f3985baa9b27b86 760206135f79aa21 4922753137d02010 d1b498609a3b0440 d1b498609a3b0440 3203aa83f8105485 b9827e05e8ff78b8"
+  },
+  {
+    "Name": "prism of 40 sides about its centre",
+    "Hull": "80 vertices, 42 faces, closed",
+    "HullHash": "3d4bd04c36f39241",
+    "HalfAngles": "7e36ee31b3b2a163",
+    "Box": "fitted",
+    "BoxHash": "aa715a8aae54733f",
+    "Shapes": "made",
+    "Files": "71af34f16d430130 1a74e1a3403d0294 4f74dac9baac5ffd 99b5692556949886 99b5692556949886 f2aa69c7c6c8a9e7 086664d3f8b1fa0e"
+  },
+  {
+    "Name": "prism of 52 sides about its centre",
+    "Hull": "96 vertices, 52 faces, closed",
+    "HullHash": "6d6c2e7309c0c2b3",
+    "HalfAngles": "b1d4d0df1d23b53b",
+    "Box": "fitted",
+    "BoxHash": "072eb2a520623c42",
+    "Shapes": "made",
+    "Files": "81eca1178a8f17ac 6918ef6682d4f4a2 4dfd82e4f15759f1 8f9c64abd7bc8b9c 8f9c64abd7bc8b9c 3036cfa18d56beb1 76b859436b05419d"
+  },
+  {
+    "Name": "made: nothing",
+    "Hull": "0 vertices, 0 faces, closed",
+    "HullHash": "cbf29ce484222325",
+    "HalfAngles": "cbf29ce484222325",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "a84a2210893df3ea 7b4cfe9138b877be c6a28125d652327d 3a5a5a9096a33115 3a5a5a9096a33115 4f0b3777fbe09217 c3366b5a7a302eac"
+  },
+  {
+    "Name": "made: vertices only",
+    "Hull": "5 vertices, 0 faces, closed",
+    "HullHash": "ef957a47f6340f22",
+    "HalfAngles": "cbf29ce484222325",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "3fe7508564586a1a d60699c5bfe803ba bdd47ed42a7ec2ac 786c2da4734785fb 786c2da4734785fb 3989a9382e4f65fb 447548deeef02a7d"
+  },
+  {
+    "Name": "made: 150 sides",
+    "Hull": "300 vertices, 152 faces, closed",
+    "HullHash": "dd8bb4a3bcc46e00",
+    "HalfAngles": "e8cfc9fcc816c835",
+    "Box": "fitted",
+    "BoxHash": "f15b1949c193c6a3",
+    "Shapes": "made",
+    "Files": "3e88ed45673e3795 2fedd68d799430f8 9c6965236ffe1c33 37708853a7e6c4f6 37708853a7e6c4f6 3caf5e365410f97a 99eb4d4704d77a48"
+  },
+  {
+    "Name": "made: 300 sides",
+    "Hull": "600 vertices, 302 faces, closed",
+    "HullHash": "8b6fdf9321f95624",
+    "HalfAngles": "2bf05c326a997c7f",
+    "Box": "fitted",
+    "BoxHash": "68b286bdae133bfd",
+    "Shapes": "made",
+    "Files": "ee5cafabbd65201b 240a7ecc8171a2be c4cf525b3c61a267 0265891410284b26 0265891410284b26 df9d25198dd2f515 5026f96e8cb809c3"
+  },
+  {
+    "Name": "made: open, with faces of few corners",
+    "Hull": "16 vertices, 12 faces, open",
+    "HullHash": "5861c5dd53f5e0f1",
+    "HalfAngles": "bc05a0d12db88749",
+    "Box": "fitted",
+    "BoxHash": "e188093bd48d402d",
+    "Shapes": "made",
+    "Files": "fdbbba069ed635c3 1cfc41debde9d42e 98b546799780c9ec feec342a4e934bc1 feec342a4e934bc1 a874f321e16f66b9 33c1e0ba517d5bb5"
+  },
+  {
+    "Name": "made: repeated faces",
+    "Hull": "16 vertices, 12 faces, open",
+    "HullHash": "fa1e4518d2ec0be2",
+    "HalfAngles": "19599ec9505005bf",
+    "Box": "fitted",
+    "BoxHash": "6ce3a189f829f535",
+    "Shapes": "made",
+    "Files": "1cf5d07acffa2dee ea1f1f8a503bcf67 adb8880a3ed1a996 3e3a93e3ae00ce1a 3e3a93e3ae00ce1a 67944ad4c0643c6a e39a16409627c945"
+  },
+  {
+    "Name": "made: inside out",
+    "Hull": "16 vertices, 10 faces, closed",
+    "HullHash": "a8c34cb2b33260fc",
+    "HalfAngles": "fecad17f4ef9583b",
+    "Box": "none",
+    "BoxHash": null,
+    "Shapes": "made",
+    "Files": "a7d7087a3a78889b 4a4be3e3bfb52a2b 39c535eb67088b01 18ca8c138bc0cbc1 18ca8c138bc0cbc1 95d2a34ef5970987 b6b33db0af4c52b1"
+  },
+  {
+    "Name": "made: past the vertices",
+    "Hull": "16 vertices, 10 faces, open",
+    "HullHash": "ec7a567899c7d4b3",
+    "HalfAngles": "fecad17f4ef9583b",
+    "Box": "ArgumentOutOfRangeException",
+    "BoxHash": null,
+    "Shapes": "ArgumentOutOfRangeException",
+    "Files": "fd2cb7219012feed fd2cb7219012feed 7fa924b79f08974c 49360a3f3ce3c3fb 49360a3f3ce3c3fb 49360a3f3ce3c3fb f3bcec2ba83891fd"
+  }
+]

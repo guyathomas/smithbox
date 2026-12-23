@@ -60,6 +60,7 @@ async function setup(change: Partial<FieldsPanel> = {}, view = 0) {
     },
   })
   const changed = () => mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view, change: 'Filter' })
+  fake.changed(mock)
   const page = await render(Panel, { view })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return {

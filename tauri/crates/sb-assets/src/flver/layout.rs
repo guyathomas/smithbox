@@ -81,6 +81,13 @@ pub struct LayoutMember {
     pub index: i32,
 }
 
+/// C# has none: a new one there always has a type and a semantic.
+impl Default for LayoutMember {
+    fn default() -> Self {
+        Self::new(LayoutType::Float1, LayoutSemantic::Position, 0)
+    }
+}
+
 impl LayoutMember {
     pub const NOT_STORED: i16 = i16::MIN;
 

@@ -1,0 +1,4111 @@
+{
+  "Enums": [
+    {
+      "Name": "Small",
+      "Repr": "Byte",
+      "Options": {
+        "None": 0,
+        "One": 1,
+        "Two": 2,
+        "Four": 4,
+        "Last": 255
+      }
+    },
+    {
+      "Name": "Wide",
+      "Repr": "UInt32",
+      "Options": {
+        "Zero": 0,
+        "First": 1,
+        "None": 4294967295
+      }
+    },
+    {
+      "Name": "Signed",
+      "Repr": "Int16",
+      "Options": {
+        "Zero": 0,
+        "Plus": 1,
+        "Minus": -1
+      }
+    }
+  ],
+  "Drawn": [
+    [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    [
+      0.9999999999999999,
+      0.1
+    ],
+    [
+      0.5
+    ]
+  ],
+  "Operands": [
+    null,
+    "",
+    " ",
+    "0",
+    "1",
+    "-1",
+    "2",
+    "0.5",
+    "1.5",
+    "2.5",
+    "-0.5",
+    "-2.5",
+    "0.49999999999999994",
+    "255",
+    "256",
+    "127.5",
+    "-128.5",
+    "1e10",
+    "9223372036854775807",
+    "9223372036854775808",
+    "18446744073709551616",
+    "3.4028235e38",
+    "3.4028236e38",
+    "1e39",
+    "1e308",
+    "NaN",
+    "Infinity",
+    "-0",
+    "abc",
+    "true",
+    " 3 ",
+    "1,2",
+    "1, 2, 3",
+    "1,2,3,4",
+    "2,0"
+  ],
+  "TwoOperands": [
+    [
+      "1",
+      "3"
+    ],
+    [
+      "3",
+      "1"
+    ],
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0.2",
+      "0.8"
+    ],
+    [
+      "1.5",
+      "1.6"
+    ],
+    [
+      "-3",
+      "-1"
+    ],
+    [
+      "250",
+      "260"
+    ],
+    [
+      "a",
+      "1"
+    ],
+    [
+      "1",
+      "a"
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      "NaN",
+      "1"
+    ],
+    [
+      "0",
+      "Infinity"
+    ],
+    [
+      "-1e10",
+      "1e10"
+    ],
+    [
+      "true",
+      "2"
+    ],
+    [
+      "0",
+      "1e39"
+    ]
+  ],
+  "TextOperands": [
+    null,
+    "",
+    "abc",
+    "B",
+    " a",
+    "{1}",
+    "ä"
+  ],
+  "Replacements": [
+    [
+      "abc",
+      "x"
+    ],
+    [
+      "abc",
+      null
+    ],
+    [
+      "ABC",
+      "x"
+    ],
+    [
+      null,
+      "x"
+    ],
+    [
+      "",
+      "x"
+    ],
+    [
+      " ",
+      ""
+    ],
+    [
+      "b",
+      "bb"
+    ]
+  ],
+  "Flags": [
+    null,
+    "",
+    "true",
+    "FALSE",
+    " True ",
+    "1",
+    "0",
+    "2",
+    "yes",
+    "-1",
+    "01"
+  ],
+  "EnumTexts": [
+    null,
+    "",
+    " ",
+    "One",
+    "one",
+    " TWO ",
+    "None",
+    "NoName",
+    "0",
+    "1",
+    "3",
+    "255",
+    "256",
+    "-1",
+    "-2",
+    "+1",
+    "4294967295",
+    "4294967296",
+    "65535",
+    "65536",
+    "32768",
+    "-32768",
+    "-32769",
+    "99999999999999999999",
+    "One, Two",
+    "one,two",
+    "One,",
+    ",One",
+    "One,3",
+    "1,2",
+    "1.0",
+    "Plus",
+    "first",
+    "1 ",
+    "0x1"
+  ],
+  "Operators": {
+    "Unsupported": [
+      "Set"
+    ],
+    "Number": [
+      "Set",
+      "Add",
+      "Subtract",
+      "MultiplyBy",
+      "DivideBy",
+      "AtLeast",
+      "AtMost",
+      "SetRandom",
+      "AddRandom"
+    ],
+    "Vector": [
+      "Set",
+      "Add",
+      "Subtract",
+      "MultiplyBy",
+      "DivideBy",
+      "AtLeast",
+      "AtMost",
+      "SetRandom",
+      "AddRandom"
+    ],
+    "Bool": [
+      "Set",
+      "Toggle"
+    ],
+    "Enum": [
+      "Set"
+    ],
+    "Text": [
+      "Set",
+      "Prefix",
+      "Suffix",
+      "Replace"
+    ]
+  },
+  "Kinds": {
+    "SByte": "Number",
+    "Byte": "Number",
+    "Int16": "Number",
+    "UInt16": "Number",
+    "Int32": "Number",
+    "UInt32": "Number",
+    "Int64": "Number",
+    "UInt64": "Number",
+    "Single": "Number",
+    "Double": "Number",
+    "Boolean": "Bool",
+    "String": "Text",
+    "Vector2": "Vector",
+    "Vector3": "Vector",
+    "Vector4": "Vector",
+    "Color": "Unsupported",
+    "Small": "Enum",
+    "Wide": "Enum",
+    "Signed": "Enum"
+  },
+  "Floats": [
+    "3fe0000000000000",
+    "3ff8000000000000",
+    "4004000000000000",
+    "bfe0000000000000",
+    "bff8000000000000",
+    "3fdfffffffffffff",
+    "432fffffffffffff",
+    "4330000000000000",
+    "4330000000000001",
+    "4340000000000000",
+    "7e37e43c8800759c",
+    "7fefffffffffffff",
+    "81a56e1fc2f8f359",
+    "fff8000000000000"
+  ],
+  "Rounded": [
+    "1|2|3|-1|-2|0|The result is outside the range of a SByte|The result is outside the range of a SByte|The result is outside the range of a SByte|The result is outside the range of a SByte|The result is outside the range of a SByte|The result is outside the range of a SByte|0|The result is outside the range of a SByte",
+    "1|2|3|The result is outside the range of a Byte|The result is outside the range of a Byte|0|The result is outside the range of a Byte|The result is outside the range of a Byte|The result is outside the range of a Byte|The result is outside the range of a Byte|The result is outside the range of a Byte|The result is outside the range of a Byte|0|The result is outside the range of a Byte",
+    "1|2|3|-1|-2|0|The result is outside the range of a Int16|The result is outside the range of a Int16|The result is outside the range of a Int16|The result is outside the range of a Int16|The result is outside the range of a Int16|The result is outside the range of a Int16|0|The result is outside the range of a Int16",
+    "1|2|3|The result is outside the range of a UInt16|The result is outside the range of a UInt16|0|The result is outside the range of a UInt16|The result is outside the range of a UInt16|The result is outside the range of a UInt16|The result is outside the range of a UInt16|The result is outside the range of a UInt16|The result is outside the range of a UInt16|0|The result is outside the range of a UInt16",
+    "1|2|3|-1|-2|0|The result is outside the range of a Int32|The result is outside the range of a Int32|The result is outside the range of a Int32|The result is outside the range of a Int32|The result is outside the range of a Int32|The result is outside the range of a Int32|0|The result is outside the range of a Int32",
+    "1|2|3|The result is outside the range of a UInt32|The result is outside the range of a UInt32|0|The result is outside the range of a UInt32|The result is outside the range of a UInt32|The result is outside the range of a UInt32|The result is outside the range of a UInt32|The result is outside the range of a UInt32|The result is outside the range of a UInt32|0|The result is outside the range of a UInt32",
+    "1|2|3|-1|-2|0|4503599627370496|4503599627370496|4503599627370497|9007199254740992|The result is outside the range of a Int64|The result is outside the range of a Int64|0|The result is outside the range of a Int64",
+    "1|2|3|The result is outside the range of a UInt64|The result is outside the range of a UInt64|0|4503599627370496|4503599627370496|4503599627370497|9007199254740992|The result is outside the range of a UInt64|The result is outside the range of a UInt64|0|The result is outside the range of a UInt64",
+    "0.5|1.5|2.5|-0.5|-1.5|0.5|4.5035996E+15|4.5035996E+15|4.5035996E+15|9.007199E+15|The result is outside the range of a Single|The result is outside the range of a Single|-0|The result is outside the range of a Single",
+    "0.5|1.5|2.5|-0.5|-1.5|0.49999999999999994|4503599627370495.5|4503599627370496|4503599627370497|9007199254740992|1E+300|1.7976931348623157E+308|-1E-300|The result is outside the range of a Double"
+  ],
+  "Reasons": [
+    "'' isn't a number",
+    "' ' isn't a number",
+    "The result is outside the range of a SByte",
+    "'abc' isn't a number",
+    "'1,2' isn't a number",
+    "'1, 2, 3' isn't a number",
+    "'1,2,3,4' isn't a number",
+    "'2,0' isn't a number",
+    "Can't divide by zero",
+    "'a' to '1' isn't a range of numbers",
+    "'1' to 'a' isn't a range of numbers",
+    "'' to '' isn't a range of numbers",
+    "The operator can't be used on a SByte",
+    "The result is outside the range of a Byte",
+    "The operator can't be used on a Byte",
+    "The result is outside the range of a Int16",
+    "The operator can't be used on a Int16",
+    "The result is outside the range of a UInt16",
+    "The operator can't be used on a UInt16",
+    "The result is outside the range of a Int32",
+    "The operator can't be used on a Int32",
+    "The result is outside the range of a UInt32",
+    "The operator can't be used on a UInt32",
+    "The result is outside the range of a Int64",
+    "The operator can't be used on a Int64",
+    "The result is outside the range of a UInt64",
+    "The operator can't be used on a UInt64",
+    "The result is outside the range of a Single",
+    "The operator can't be used on a Single",
+    "The result is outside the range of a Double",
+    "The operator can't be used on a Double",
+    "'' isn't one number or 2 numbers separated by commas",
+    "' ' isn't one number or 2 numbers separated by commas",
+    "The result is outside the range of a Vector2",
+    "'abc' isn't one number or 2 numbers separated by commas",
+    "'1, 2, 3' isn't one number or 2 numbers separated by commas",
+    "'1,2,3,4' isn't one number or 2 numbers separated by commas",
+    "The operator can't be used on a Vector2",
+    "'' isn't one number or 3 numbers separated by commas",
+    "' ' isn't one number or 3 numbers separated by commas",
+    "The result is outside the range of a Vector3",
+    "'abc' isn't one number or 3 numbers separated by commas",
+    "'1,2' isn't one number or 3 numbers separated by commas",
+    "'1,2,3,4' isn't one number or 3 numbers separated by commas",
+    "'2,0' isn't one number or 3 numbers separated by commas",
+    "The operator can't be used on a Vector3",
+    "'' isn't one number or 4 numbers separated by commas",
+    "' ' isn't one number or 4 numbers separated by commas",
+    "The result is outside the range of a Vector4",
+    "'abc' isn't one number or 4 numbers separated by commas",
+    "'1,2' isn't one number or 4 numbers separated by commas",
+    "'1, 2, 3' isn't one number or 4 numbers separated by commas",
+    "'2,0' isn't one number or 4 numbers separated by commas",
+    "The operator can't be used on a Vector4",
+    "'' isn't true or false",
+    "'2' isn't true or false",
+    "'yes' isn't true or false",
+    "'-1' isn't true or false",
+    "'01' isn't true or false",
+    "The operator can't be used on a Boolean",
+    "'' isn't an option of Small",
+    "' ' isn't an option of Small",
+    "'NoName' isn't an option of Small",
+    "'99999999999999999999' isn't an option of Small",
+    "'One,' isn't an option of Small",
+    "',One' isn't an option of Small",
+    "'One,3' isn't an option of Small",
+    "'1,2' isn't an option of Small",
+    "'1.0' isn't an option of Small",
+    "'Plus' isn't an option of Small",
+    "'first' isn't an option of Small",
+    "'0x1' isn't an option of Small",
+    "The operator can't be used on a Small",
+    "'' isn't an option of Wide",
+    "' ' isn't an option of Wide",
+    "'One' isn't an option of Wide",
+    "'one' isn't an option of Wide",
+    "' TWO ' isn't an option of Wide",
+    "'NoName' isn't an option of Wide",
+    "'99999999999999999999' isn't an option of Wide",
+    "'One, Two' isn't an option of Wide",
+    "'one,two' isn't an option of Wide",
+    "'One,' isn't an option of Wide",
+    "',One' isn't an option of Wide",
+    "'One,3' isn't an option of Wide",
+    "'1,2' isn't an option of Wide",
+    "'1.0' isn't an option of Wide",
+    "'Plus' isn't an option of Wide",
+    "'0x1' isn't an option of Wide",
+    "The operator can't be used on a Wide",
+    "'' isn't an option of Signed",
+    "' ' isn't an option of Signed",
+    "'One' isn't an option of Signed",
+    "'one' isn't an option of Signed",
+    "' TWO ' isn't an option of Signed",
+    "'None' isn't an option of Signed",
+    "'NoName' isn't an option of Signed",
+    "'99999999999999999999' isn't an option of Signed",
+    "'One, Two' isn't an option of Signed",
+    "'one,two' isn't an option of Signed",
+    "'One,' isn't an option of Signed",
+    "',One' isn't an option of Signed",
+    "'One,3' isn't an option of Signed",
+    "'1,2' isn't an option of Signed",
+    "'1.0' isn't an option of Signed",
+    "'first' isn't an option of Signed",
+    "'0x1' isn't an option of Signed",
+    "The operator can't be used on a Signed",
+    "The operator can't be used on a String",
+    "Replace needs text to find",
+    "A Color can't be edited here",
+    "The operator can't be used on a Color"
+  ],
+  "Results": [
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n-1\n1\n-2\n-1\n-2\n-3\n1\n3\n0\n!2\n!2\n-128\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n-1\n-3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n!2\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n!2\n!2\n!2\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n-1\n0\n0\n0\n0\n-1\n-3\n0\n0\n0\n0\n!2\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 0\n1 / 2 / 2\n0 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 0\n1 / 2 / 2\n0 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-128\n-127\n!2\n-126\n-128\n-127\n-126\n!2\n!2\n-128\n127\n!2\n-1\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n-128\n!3\n-127\n-125\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-128\n!2\n-127\n!2\n!2\n!2\n!2\n-128\n-126\n!2\n!2\n!2\n!2\n1\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n-128\n!3\n!2\n!2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n-128\n!2\n!2\n-64\n!2\n!2\n64\n!2\n-64\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n-128\n!2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-128\n!2\n-64\n!2\n-85\n-51\n!2\n51\n!2\n-1\n-1\n-1\n1\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n0\n!8\n!3\n-128\n-43\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n-128\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n!2\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n-128\n!2\n-128\n-128\n!3\n-128\n-128\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 0\n1 / 2 / 2\n0 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "AddRandom",
+      "Results": "-127 / -125 / -126\n-127 / -125 / -126\n-128 / -128 / -128\n-128 / -128 / -128\n-127 / -127 / -127\n!2 / !2 / !2\n122 / !2 / 127\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / -128\n-127 / -126 / -126\n-128 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Toggle",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Prefix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Suffix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "-128",
+      "Operator": "Replace",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n127\n!2\n126\n!2\n!2\n!2\n!2\n127\n125\n!2\n!2\n!2\n!2\n-2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n127\n!3\n!2\n!2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n127\n126\n!2\n125\n127\n126\n125\n!2\n!2\n127\n-128\n!2\n-1\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n127\n!3\n126\n124\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n127\n-127\n!2\n64\n!2\n!2\n-64\n!2\n63\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n127\n!2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n127\n-127\n64\n!2\n85\n51\n!2\n-51\n!2\n0\n0\n1\n-1\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n0\n!8\n!3\n127\n42\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n127\n127\n127\n127\n127\n127\n127\n127\n127\n127\n!2\n!2\n!2\n127\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n127\n!3\n127\n127\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n127\n127\n127\n!2\n127\n127\n127\n127\n127\n127\n127\n127\n!2\n127\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 0\n1 / 2 / 2\n0 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "AddRandom",
+      "Results": "!2 / !2 / !2\n!2 / !2 / !2\n127 / 127 / 127\n127 / 127 / 127\n!2 / !2 / !2\n124 / 126 / 125\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 127\n!2 / !2 / !2\n127 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Toggle",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Prefix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Suffix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "127",
+      "Operator": "Replace",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n3\n4\n2\n5\n4\n5\n6\n3\n1\n4\n!2\n!2\n!2\n-126\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n3\n!3\n4\n6\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n3\n2\n4\n1\n3\n2\n1\n4\n6\n3\n!2\n!2\n-125\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n3\n!3\n2\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n3\n-3\n6\n2\n5\n8\n-2\n-8\n1\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n0\n!3\n3\n9\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n3\n-3\n2\n6\n2\n1\n-6\n-1\n6\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!2\n0\n!8\n!3\n3\n1\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n!2\n!2\n!2\n3\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n!2\n3\n!3\n3\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n3\n3\n3\n!2\n3\n3\n3\n3\n3\n3\n3\n3\n!2\n3\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 0\n1 / 2 / 2\n0 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "AddRandom",
+      "Results": "4 / 6 / 5\n4 / 6 / 5\n3 / 3 / 3\n3 / 3 / 3\n4 / 4 / 4\n0 / 2 / 1\n!2 / !2 / !2\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!2 / !2 / !2\n!2 / !2 / !2\n!2 / !2 / 3\n4 / 5 / 5\n3 / !2 / !2"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Toggle",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Prefix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Suffix",
+      "Results": "!12"
+    },
+    {
+      "Type": "SByte",
+      "Value": "3",
+      "Operator": "Replace",
+      "Results": "!12"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n255\n!13\n128\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n255\n!13\n128\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n!13\n1\n!13\n!13\n!13\n!13\n1\n3\n0\n!13\n!13\n!13\n129\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n!13\n!13\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!13\n!13\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!13\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n!13\n128\n0\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n!13\n0\n0\n0\n0\n!13\n!13\n0\n0\n0\n0\n!13\n0\n0\n0\n0\n0\n0\n0\n0\n!13\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!13 / !13 / !13\n250 / !13 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 0\n1 / 2 / 2\n0 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!13 / !13 / !13\n250 / !13 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 0\n1 / 2 / 2\n0 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n255\n!13\n128\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n255\n!13\n254\n!13\n!13\n!13\n!13\n255\n253\n!13\n!13\n!13\n!13\n127\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n255\n!3\n!13\n!13\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n255\n254\n!13\n253\n255\n254\n253\n!13\n!13\n255\n0\n!13\n128\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n255\n!3\n254\n252\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n255\n!13\n!13\n128\n!13\n!13\n!13\n!13\n127\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n255\n!13\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n255\n!13\n128\n!13\n170\n102\n!13\n!13\n!13\n1\n1\n2\n!13\n0\n0\n0\n0\n0\n0\n0\n0\n!13\n0\n!8\n!3\n255\n85\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n255\n255\n255\n255\n255\n255\n255\n255\n255\n255\n255\n!13\n255\n255\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n255\n!3\n255\n255\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n255\n255\n128\n!13\n255\n255\n255\n255\n255\n255\n255\n255\n!13\n255\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!13 / !13 / !13\n250 / !13 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 0\n1 / 2 / 2\n0 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "AddRandom",
+      "Results": "!13 / !13 / !13\n!13 / !13 / !13\n255 / 255 / 255\n255 / 255 / 255\n!13 / !13 / !13\n252 / 254 / 253\n!13 / !13 / !13\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 255\n!13 / !13 / !13\n255 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Toggle",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Prefix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Suffix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "255",
+      "Operator": "Replace",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n255\n!13\n128\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n7\n8\n6\n9\n8\n9\n10\n7\n5\n8\n!13\n!13\n135\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n7\n!3\n8\n10\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n7\n6\n8\n5\n7\n6\n5\n8\n10\n7\n!13\n!13\n!13\n136\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n7\n!3\n6\n4\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n7\n!13\n14\n4\n11\n18\n!13\n!13\n3\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n0\n!3\n7\n21\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n7\n!13\n4\n14\n5\n3\n!13\n!13\n14\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!13\n0\n!8\n!3\n7\n2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n7\n7\n7\n7\n7\n7\n7\n7\n7\n7\n255\n!13\n128\n7\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n!13\n7\n!3\n7\n7\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n!13\n2\n1\n2\n3\n!13\n!13\n0\n7\n7\n7\n!13\n7\n7\n7\n7\n7\n7\n7\n7\n!13\n7\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!13 / !13 / !13\n250 / !13 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 0\n1 / 2 / 2\n0 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "AddRandom",
+      "Results": "8 / 10 / 9\n8 / 10 / 9\n7 / 7 / 7\n7 / 7 / 7\n8 / 8 / 8\n4 / 6 / 5\n!13 / !13 / !13\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!13 / !13 / !13\n!13 / !13 / !13\n!13 / !13 / 7\n8 / 9 / 9\n7 / !13 / !13"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Toggle",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Prefix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Suffix",
+      "Results": "!14"
+    },
+    {
+      "Type": "Byte",
+      "Value": "7",
+      "Operator": "Replace",
+      "Results": "!14"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-32768\n-32767\n!15\n-32766\n-32768\n-32767\n-32766\n!15\n!15\n-32768\n-32513\n-32512\n-32641\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n-32768\n!3\n-32767\n-32765\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-32768\n!15\n-32767\n!15\n!15\n!15\n!15\n-32768\n-32766\n!15\n!15\n!15\n!15\n-32640\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n-32768\n!3\n!15\n!15\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n-32768\n!15\n!15\n-16384\n!15\n!15\n16384\n!15\n-16384\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n0\n!3\n-32768\n!15\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-32768\n!15\n-16384\n!15\n-21845\n-13107\n!15\n13107\n!15\n-129\n-128\n-257\n255\n0\n0\n0\n0\n0\n0\n0\n0\n!15\n0\n!8\n!3\n-32768\n-10923\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n-32768\n!15\n-32768\n-32768\n!3\n-32768\n-32768\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!15 / !15 / !15\n!15 / !15 / !15\n!15 / !15 / 0\n1 / 2 / 2\n0 / !15 / !15"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "AddRandom",
+      "Results": "-32767 / -32765 / -32766\n-32767 / -32765 / -32766\n-32768 / -32768 / -32768\n-32768 / -32768 / -32768\n-32767 / -32767 / -32767\n!15 / !15 / !15\n-32518 / -32508 / -32513\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!15 / !15 / !15\n!15 / !15 / !15\n!15 / !15 / -32768\n-32767 / -32766 / -32766\n-32768 / !15 / !15"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Toggle",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Prefix",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Suffix",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "-32768",
+      "Operator": "Replace",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n5\n6\n4\n7\n6\n7\n8\n5\n3\n6\n260\n261\n133\n-124\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n5\n!3\n6\n8\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n5\n4\n6\n3\n5\n4\n3\n6\n8\n5\n-250\n-251\n-123\n134\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n5\n!3\n4\n2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n5\n-5\n10\n3\n8\n13\n-3\n-13\n2\n1275\n1280\n638\n-643\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n0\n!3\n5\n15\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n5\n-5\n3\n10\n3\n2\n-10\n-2\n10\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!15\n0\n!8\n!3\n5\n2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n5\n5\n5\n5\n5\n5\n5\n5\n5\n5\n255\n256\n128\n5\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n!15\n5\n!3\n5\n5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n5\n5\n5\n-129\n5\n5\n5\n5\n5\n5\n5\n5\n!15\n5\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!15 / !15 / !15\n!15 / !15 / !15\n!15 / !15 / 0\n1 / 2 / 2\n0 / !15 / !15"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "AddRandom",
+      "Results": "6 / 8 / 7\n6 / 8 / 7\n5 / 5 / 5\n5 / 5 / 5\n6 / 6 / 6\n2 / 4 / 3\n255 / 265 / 260\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!15 / !15 / !15\n!15 / !15 / !15\n!15 / !15 / 5\n6 / 7 / 7\n5 / !15 / !15"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Toggle",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Prefix",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Suffix",
+      "Results": "!16"
+    },
+    {
+      "Type": "Int16",
+      "Value": "5",
+      "Operator": "Replace",
+      "Results": "!16"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!17\n2\n1\n2\n3\n!17\n!17\n0\n255\n256\n128\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n!17\n2\n1\n2\n3\n!17\n!17\n0\n255\n256\n128\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n!17\n1\n!17\n!17\n!17\n!17\n1\n3\n0\n!17\n!17\n!17\n129\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n!17\n!17\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!17\n!17\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!17\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n256\n128\n0\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n!17\n0\n0\n0\n0\n!17\n!17\n0\n0\n0\n0\n!17\n0\n0\n0\n0\n0\n0\n0\n0\n!17\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!17 / !17 / !17\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!17 / !17 / !17\n!17 / !17 / !17\n!17 / !17 / 0\n1 / 2 / 2\n0 / !17 / !17"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!17 / !17 / !17\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!17 / !17 / !17\n!17 / !17 / !17\n!17 / !17 / 0\n1 / 2 / 2\n0 / !17 / !17"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!17\n2\n1\n2\n3\n!17\n!17\n0\n255\n256\n128\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n65535\n!17\n65534\n!17\n!17\n!17\n!17\n65535\n65533\n!17\n!17\n!17\n!17\n65407\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n65535\n!3\n!17\n!17\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n65535\n65534\n!17\n65533\n65535\n65534\n65533\n!17\n!17\n65535\n65280\n65279\n65408\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n65535\n!3\n65534\n65532\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n65535\n!17\n!17\n32768\n!17\n!17\n!17\n!17\n32767\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n0\n!3\n65535\n!17\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n65535\n!17\n32768\n!17\n43690\n26214\n!17\n!17\n!17\n257\n256\n514\n!17\n0\n0\n0\n0\n0\n0\n0\n0\n!17\n0\n!8\n!3\n65535\n21845\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n!17\n65535\n!3\n65535\n65535\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n!17\n2\n1\n2\n3\n!17\n!17\n0\n255\n256\n128\n!17\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n65535\n!17\n65535\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!17 / !17 / !17\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!17 / !17 / !17\n!17 / !17 / !17\n!17 / !17 / 0\n1 / 2 / 2\n0 / !17 / !17"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "AddRandom",
+      "Results": "!17 / !17 / !17\n!17 / !17 / !17\n65535 / 65535 / 65535\n65535 / 65535 / 65535\n!17 / !17 / !17\n65532 / 65534 / 65533\n!17 / !17 / !17\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!17 / !17 / !17\n!17 / !17 / !17\n!17 / !17 / 65535\n!17 / !17 / !17\n65535 / !17 / !17"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Toggle",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Prefix",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Suffix",
+      "Results": "!18"
+    },
+    {
+      "Type": "UInt16",
+      "Value": "65535",
+      "Operator": "Replace",
+      "Results": "!18"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n-1\n1\n-2\n-1\n-2\n-3\n1\n3\n0\n-255\n-256\n-128\n129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n-1\n-3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n!19\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n256\n128\n0\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n-1\n0\n0\n0\n0\n-1\n-3\n0\n0\n0\n0\n-129\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 0\n1 / 2 / 2\n0 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 0\n1 / 2 / 2\n0 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-5\n-4\n-6\n-3\n-5\n-4\n-3\n-6\n-8\n-5\n250\n251\n123\n-134\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n-5\n!3\n-4\n-2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-5\n-6\n-4\n-7\n-6\n-7\n-8\n-5\n-3\n-6\n-260\n-261\n-133\n124\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n-5\n!3\n-6\n-8\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n-5\n5\n-10\n-3\n-8\n-13\n3\n13\n-2\n-1275\n-1280\n-638\n643\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n-5\n-15\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-5\n5\n-3\n-10\n-3\n-2\n10\n2\n-10\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n0\n!8\n!3\n-5\n-2\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-5\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-129\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n-5\n!19\n-5\n-5\n!3\n-5\n-5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 0\n1 / 2 / 2\n0 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "AddRandom",
+      "Results": "-4 / -2 / -3\n-4 / -2 / -3\n-5 / -5 / -5\n-5 / -5 / -5\n-4 / -4 / -4\n-8 / -6 / -7\n245 / 255 / 250\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / -5\n-4 / -3 / -3\n-5 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Toggle",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Prefix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Suffix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-5",
+      "Operator": "Replace",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n2147483647\n!19\n2147483646\n!19\n!19\n!19\n!19\n2147483647\n2147483645\n!19\n!19\n!19\n!19\n2147483519\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n2147483647\n!3\n!19\n!19\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n2147483647\n2147483646\n!19\n2147483645\n2147483647\n2147483646\n2147483645\n!19\n!19\n2147483647\n2147483392\n2147483391\n2147483520\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n2147483647\n!3\n2147483646\n2147483644\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n2147483647\n-2147483647\n!19\n1073741824\n!19\n!19\n-1073741824\n!19\n1073741823\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n2147483647\n!19\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n2147483647\n-2147483647\n1073741824\n!19\n1431655765\n858993459\n!19\n-858993459\n!19\n8421504\n8388608\n16843009\n-16711935\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n0\n!8\n!3\n2147483647\n715827882\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n2147483647\n!3\n2147483647\n2147483647\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n2147483647\n!19\n2147483647\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 0\n1 / 2 / 2\n0 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "AddRandom",
+      "Results": "!19 / !19 / !19\n!19 / !19 / !19\n2147483647 / 2147483647 / 2147483647\n2147483647 / 2147483647 / 2147483647\n!19 / !19 / !19\n2147483644 / 2147483646 / 2147483645\n!19 / !19 / !19\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 2147483647\n!19 / !19 / !19\n2147483647 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Toggle",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Prefix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Suffix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "2147483647",
+      "Operator": "Replace",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-2147483648\n-2147483647\n!19\n-2147483646\n-2147483648\n-2147483647\n-2147483646\n!19\n!19\n-2147483648\n-2147483393\n-2147483392\n-2147483521\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n-2147483648\n!3\n-2147483647\n-2147483645\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-2147483648\n!19\n-2147483647\n!19\n!19\n!19\n!19\n-2147483648\n-2147483646\n!19\n!19\n!19\n!19\n-2147483520\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n-2147483648\n!3\n!19\n!19\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n-2147483648\n!19\n!19\n-1073741824\n!19\n!19\n1073741824\n!19\n-1073741824\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n-2147483648\n!19\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-2147483648\n!19\n-1073741824\n!19\n-1431655765\n-858993459\n!19\n858993459\n!19\n-8421505\n-8388608\n-16843009\n16711935\n0\n0\n0\n0\n0\n0\n0\n0\n!19\n0\n!8\n!3\n-2147483648\n-715827883\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n!19\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n-2147483648\n!19\n-2147483648\n-2147483648\n!3\n-2147483648\n-2147483648\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / 0\n1 / 2 / 2\n0 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "AddRandom",
+      "Results": "-2147483647 / -2147483645 / -2147483646\n-2147483647 / -2147483645 / -2147483646\n-2147483648 / -2147483648 / -2147483648\n-2147483648 / -2147483648 / -2147483648\n-2147483647 / -2147483647 / -2147483647\n!19 / !19 / !19\n-2147483398 / -2147483388 / -2147483393\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!19 / !19 / !19\n!19 / !19 / !19\n!19 / !19 / -2147483648\n-2147483647 / -2147483646 / -2147483646\n-2147483648 / !19 / !19"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Toggle",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Prefix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Suffix",
+      "Results": "!20"
+    },
+    {
+      "Type": "Int32",
+      "Value": "-2147483648",
+      "Operator": "Replace",
+      "Results": "!20"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!21\n2\n1\n2\n3\n!21\n!21\n0\n255\n256\n128\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n!21\n2\n1\n2\n3\n!21\n!21\n0\n255\n256\n128\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n!21\n1\n!21\n!21\n!21\n!21\n1\n3\n0\n!21\n!21\n!21\n129\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n!21\n!21\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!21\n!21\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!21\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n256\n128\n0\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n!21\n0\n0\n0\n0\n!21\n!21\n0\n0\n0\n0\n!21\n0\n0\n0\n0\n0\n0\n0\n0\n!21\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!21 / !21 / !21\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!21 / !21 / !21\n!21 / !21 / !21\n!21 / !21 / 0\n1 / 2 / 2\n0 / !21 / !21"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!21 / !21 / !21\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!21 / !21 / !21\n!21 / !21 / !21\n!21 / !21 / 0\n1 / 2 / 2\n0 / !21 / !21"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!21\n2\n1\n2\n3\n!21\n!21\n0\n255\n256\n128\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n4294967295\n!21\n4294967294\n!21\n!21\n!21\n!21\n4294967295\n4294967293\n!21\n!21\n!21\n!21\n4294967167\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n4294967295\n!3\n!21\n!21\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n4294967295\n4294967294\n!21\n4294967293\n4294967295\n4294967294\n4294967293\n!21\n!21\n4294967295\n4294967040\n4294967039\n4294967168\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n4294967295\n!3\n4294967294\n4294967292\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n4294967295\n!21\n!21\n2147483648\n!21\n!21\n!21\n!21\n2147483647\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n0\n!3\n4294967295\n!21\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n4294967295\n!21\n2147483648\n!21\n2863311530\n1717986918\n!21\n!21\n!21\n16843009\n16777216\n33686018\n!21\n0\n0\n0\n0\n0\n0\n0\n0\n!21\n0\n!8\n!3\n4294967295\n1431655765\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n!21\n4294967295\n!3\n4294967295\n4294967295\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n!21\n2\n1\n2\n3\n!21\n!21\n0\n255\n256\n128\n!21\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n4294967295\n!21\n4294967295\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!21 / !21 / !21\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!21 / !21 / !21\n!21 / !21 / !21\n!21 / !21 / 0\n1 / 2 / 2\n0 / !21 / !21"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "AddRandom",
+      "Results": "!21 / !21 / !21\n!21 / !21 / !21\n4294967295 / 4294967295 / 4294967295\n4294967295 / 4294967295 / 4294967295\n!21 / !21 / !21\n4294967292 / 4294967294 / 4294967293\n!21 / !21 / !21\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!21 / !21 / !21\n!21 / !21 / !21\n!21 / !21 / 4294967295\n!21 / !21 / !21\n4294967295 / !21 / !21"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Toggle",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Prefix",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Suffix",
+      "Results": "!22"
+    },
+    {
+      "Type": "UInt32",
+      "Value": "4294967295",
+      "Operator": "Replace",
+      "Results": "!22"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n-1\n1\n-2\n-1\n-2\n-3\n1\n3\n0\n-255\n-256\n-128\n129\n-10000000000\n-9223372036854775808\n-9223372036854775808\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n-1\n-3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!23\n!23\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!23\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n256\n128\n0\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n-1\n0\n0\n0\n0\n-1\n-3\n0\n0\n0\n0\n-129\n0\n0\n0\n0\n0\n0\n0\n0\n!23\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n-10000000000 / 10000000000 / 0\n1 / 2 / 2\n0 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n-10000000000 / 10000000000 / 0\n1 / 2 / 2\n0 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n9007199254740992\n9007199254740992\n9007199254740991\n9007199254740994\n9007199254740992\n9007199254740994\n9007199254740994\n9007199254740992\n9007199254740990\n9007199254740992\n9007199254741248\n9007199254741248\n9007199254741120\n9007199254740864\n9007209254740992\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n9007199254740992\n!3\n9007199254740992\n9007199254740996\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n9007199254740992\n9007199254740991\n9007199254740992\n9007199254740990\n9007199254740992\n9007199254740990\n9007199254740990\n9007199254740992\n9007199254740994\n9007199254740992\n9007199254740737\n9007199254740736\n9007199254740864\n9007199254741120\n9007189254740992\n-9214364837600034816\n-9214364837600034816\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n9007199254740992\n!3\n9007199254740991\n9007199254740989\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n9007199254740992\n-9007199254740992\n18014398509481984\n4503599627370496\n13510798882111488\n22517998136852480\n-4503599627370496\n-22517998136852480\n4503599627370496\n2296835809958952960\n2305843009213693952\n1148417904979476480\n-1157425104234217472\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n9007199254740992\n27021597764222976\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n9007199254740992\n-9007199254740992\n4503599627370496\n18014398509481984\n6004799503160661\n3602879701896397\n-18014398509481984\n-3602879701896397\n18014398509481988\n35322350018592\n35184372088832\n70644700037184\n-70094935834560\n900720\n0\n0\n0\n0\n0\n0\n0\n!23\n0\n!8\n!3\n9007199254740992\n3002399751580331\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n9007199254740992\n!3\n9007199254740992\n9007199254740992\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n9007199254740992\n!23\n9007199254740992\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n-10000000000 / 10000000000 / 0\n1 / 2 / 2\n0 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "AddRandom",
+      "Results": "9007199254740992 / 9007199254740996 / 9007199254740994\n9007199254740992 / 9007199254740996 / 9007199254740994\n9007199254740992 / 9007199254740992 / 9007199254740992\n9007199254740992 / 9007199254740992 / 9007199254740992\n9007199254740992 / 9007199254740992 / 9007199254740992\n9007199254740989 / 9007199254740991 / 9007199254740990\n9007199254741242 / 9007199254741252 / 9007199254741248\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n9007189254740992 / 9007209254740992 / 9007199254740992\n9007199254740992 / 9007199254740994 / 9007199254740994\n9007199254740992 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Toggle",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Prefix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Suffix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9007199254740993",
+      "Operator": "Replace",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n9223372036854775807\n!3\n9223372036854775807\n9223372036854775807\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372026854775808\n0\n0\n-9223372036854775808\n!23\n!23\n!23\n!23\n!23\n!23\n9223372036854775807\n!3\n9223372036854775807\n9223372036854775807\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n9223372036854775807\n-9223372036854775808\n!23\n4611686018427387904\n!23\n!23\n-4611686018427387904\n!23\n4611686018427387392\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n9223372036854775807\n!23\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n9223372036854775807\n-9223372036854775808\n4611686018427387904\n!23\n6148914691236516864\n3689348814741910528\n!23\n-3689348814741910528\n!23\n36170086419038336\n36028797018963968\n72340172838076672\n-71777214294589696\n922337204\n1\n1\n1\n0\n0\n0\n0\n!23\n0\n!8\n!3\n9223372036854775807\n3074457345618258432\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n9223372036854775807\n!3\n9223372036854775807\n9223372036854775807\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n9223372036854775807\n!23\n9223372036854775807\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n-10000000000 / 10000000000 / 0\n1 / 2 / 2\n0 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "AddRandom",
+      "Results": "9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n9223372026854775808 / !23 / 9223372036854775807\n9223372036854775807 / 9223372036854775807 / 9223372036854775807\n9223372036854775807 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Toggle",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Prefix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Suffix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "9223372036854775807",
+      "Operator": "Replace",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372026854775808\n0\n0\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n-9223372036854775808\n!3\n-9223372036854775808\n-9223372036854775808\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n-9223372036854775808\n!3\n-9223372036854775808\n-9223372036854775808\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n-9223372036854775808\n9223372036854775807\n!23\n-4611686018427387904\n!23\n!23\n4611686018427387904\n!23\n-4611686018427387392\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n-9223372036854775808\n!23\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-9223372036854775808\n9223372036854775807\n-4611686018427387904\n!23\n-6148914691236516864\n-3689348814741910528\n!23\n3689348814741910528\n!23\n-36170086419038336\n-36028797018963968\n-72340172838076672\n71777214294589696\n-922337204\n-1\n-1\n-1\n0\n0\n0\n0\n!23\n0\n!8\n!3\n-9223372036854775808\n-3074457345618258432\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n1\n2\n3\n-1\n-3\n0\n255\n256\n128\n-129\n10000000000\n9223372036854775807\n9223372036854775807\n!23\n!23\n!23\n!23\n!23\n!23\n!23\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n-9223372036854775808\n!23\n-9223372036854775808\n-9223372036854775808\n!3\n-9223372036854775808\n-9223372036854775808\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n-10000000000 / 10000000000 / 0\n1 / 2 / 2\n0 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "AddRandom",
+      "Results": "-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!23 / !23 / !23\n!23 / !23 / !23\n!23 / -9223372026854775808 / -9223372036854775808\n-9223372036854775808 / -9223372036854775808 / -9223372036854775808\n-9223372036854775808 / !23 / !23"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Toggle",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Prefix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Suffix",
+      "Results": "!24"
+    },
+    {
+      "Type": "Int64",
+      "Value": "-9223372036854775808",
+      "Operator": "Replace",
+      "Results": "!24"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!25\n2\n1\n2\n3\n!25\n!25\n0\n255\n256\n128\n!25\n10000000000\n9223372036854775808\n9223372036854775808\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n!25\n2\n1\n2\n3\n!25\n!25\n0\n255\n256\n128\n!25\n10000000000\n9223372036854775808\n9223372036854775808\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n!25\n1\n!25\n!25\n!25\n!25\n1\n3\n0\n!25\n!25\n!25\n129\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n!25\n!25\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!25\n!25\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n!25\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n1\n2\n3\n0\n0\n0\n255\n256\n128\n0\n10000000000\n9223372036854775808\n9223372036854775808\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n!25\n0\n0\n0\n0\n!25\n!25\n0\n0\n0\n0\n!25\n0\n0\n0\n0\n0\n0\n0\n0\n!25\n0\n0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!25 / !25 / !25\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!25 / !25 / !25\n!25 / !25 / !25\n!25 / 10000000000 / 0\n1 / 2 / 2\n0 / !25 / !25"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!25 / !25 / !25\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!25 / !25 / !25\n!25 / !25 / !25\n!25 / 10000000000 / 0\n1 / 2 / 2\n0 / !25 / !25"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n!25\n2\n1\n2\n3\n!25\n!25\n0\n255\n256\n128\n!25\n10000000000\n9223372036854775808\n9223372036854775808\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n18446744073709551615\n!3\n18446744073709551615\n18446744073709551615\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744063709552640\n9223372036854775808\n9223372036854775808\n0\n!25\n!25\n!25\n!25\n!25\n!25\n18446744073709551615\n!3\n18446744073709551615\n18446744073709551615\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n18446744073709551615\n!25\n!25\n9223372036854775808\n!25\n!25\n!25\n!25\n9223372036854774784\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n!25\n0\n!3\n18446744073709551615\n!25\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n18446744073709551615\n!25\n9223372036854775808\n!25\n12297829382473033728\n7378697629483821056\n!25\n!25\n!25\n72340172838076672\n72057594037927936\n144680345676153344\n!25\n1844674407\n2\n2\n1\n0\n0\n0\n0\n!25\n0\n!8\n!3\n18446744073709551615\n6148914691236516864\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n!25\n!25\n!25\n!25\n!25\n!25\n18446744073709551615\n!3\n18446744073709551615\n18446744073709551615\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n!25\n2\n1\n2\n3\n!25\n!25\n0\n255\n256\n128\n!25\n10000000000\n9223372036854775808\n9223372036854775808\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n18446744073709551615\n!25\n18446744073709551615\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0 / 0 / 0\n1 / 1 / 1\n!25 / !25 / !25\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!25 / !25 / !25\n!25 / !25 / !25\n!25 / 10000000000 / 0\n1 / 2 / 2\n0 / !25 / !25"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "AddRandom",
+      "Results": "18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!25 / !25 / !25\n!25 / !25 / !25\n18446744063709552640 / !25 / 18446744073709551615\n18446744073709551615 / 18446744073709551615 / 18446744073709551615\n18446744073709551615 / !25 / !25"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Toggle",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Prefix",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Suffix",
+      "Results": "!26"
+    },
+    {
+      "Type": "UInt64",
+      "Value": "18446744073709551615",
+      "Operator": "Replace",
+      "Results": "!26"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0\n-1\n1\n-2\n-0.5\n-1.5\n-2.5\n0.5\n2.5\n-0.5\n-255\n-256\n-127.5\n128.5\n-1E+10\n-9.223372E+18\n-9.223372E+18\n-1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0\n!3\n-1\n-3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0\n-0\n0\n0\n0\n0\n-0\n-0\n0\n0\n0\n0\n-0\n0\n0\n0\n0\n0\n0\n0\n0\n!27\n!27\n-0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0\n-0\n0\n0\n0\n0\n-0\n-0\n0\n0\n0\n0\n-0\n0\n0\n0\n0\n0\n0\n0\n0\n!27\n0\n!8\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n0\n2\n0.5\n1.5\n2.5\n0\n0\n0.5\n255\n256\n127.5\n0\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0\n-1\n0\n0\n0\n0\n-0.5\n-2.5\n0\n0\n0\n0\n-128.5\n0\n0\n0\n0\n0\n0\n0\n0\n!27\n0\n-0\n!3\n0\n0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-0\n-1\n1\n-2\n-0.5\n-1.5\n-2.5\n0.5\n2.5\n-0.5\n-255\n-256\n-127.5\n128.5\n-1E+10\n-9.223372E+18\n-9.223372E+18\n-1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0\n!3\n-1\n-3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n-0\n-0\n0\n-0\n-0\n-0\n-0\n0\n0\n-0\n-0\n-0\n-0\n0\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n!27\n!27\n0\n!3\n-0\n-0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-0\n0\n-0\n-0\n-0\n-0\n0\n0\n-0\n-0\n-0\n-0\n0\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n!27\n-0\n!8\n!3\n-0\n-0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-0\n2\n0.5\n1.5\n2.5\n-0\n-0\n0.5\n255\n256\n127.5\n-0\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-0\n-0\n-1\n-0\n-0\n-0\n-0\n-0.5\n-2.5\n-0\n-0\n-0\n-0\n-128.5\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n-0\n!27\n-0\n-0\n!3\n-0\n-0\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "AddRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-0",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0.1\n1.1\n-0.9\n2.1\n0.6\n1.6\n2.6\n-0.4\n-2.4\n0.6\n255.1\n256.1\n127.6\n-128.4\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0.1\n!3\n1.1\n3.1\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0.1\n-0.9\n1.1\n-1.9\n-0.4\n-1.4\n-2.4\n0.6\n2.6\n-0.4\n-254.9\n-255.9\n-127.4\n128.6\n-1E+10\n-9.223372E+18\n-9.223372E+18\n-1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0.1\n!3\n-0.9\n-2.9\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0.1\n-0.1\n0.2\n0.05\n0.15\n0.25\n-0.05\n-0.25\n0.05\n25.5\n25.6\n12.75\n-12.85\n1E+09\n9.223372E+17\n9.223372E+17\n1.8446744E+18\n3.4028235E+37\n3.4028237E+37\n1E+38\n!27\n!27\n!27\n-0\n!3\n0.1\n0.3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0.1\n-0.1\n0.05\n0.2\n0.06666667\n0.04\n-0.2\n-0.04\n0.2\n0.00039215686\n0.000390625\n0.0007843137\n-0.0007782101\n1E-11\n1.0842022E-20\n1.0842022E-20\n5.421011E-21\n2.93873E-40\n2.93873E-40\n1E-40\n0\n!27\n0\n!8\n!3\n0.1\n0.033333335\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0.1\n1\n0.1\n2\n0.5\n1.5\n2.5\n0.1\n0.1\n0.5\n255\n256\n127.5\n0.1\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0.1\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0.1\n-1\n0.1\n0.1\n0.1\n0.1\n-0.5\n-2.5\n0.1\n0.1\n0.1\n0.1\n-128.5\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n!27\n0.1\n-0\n!3\n0.1\n0.1\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "AddRandom",
+      "Results": "1.1 / 3.1 / 2.1\n1.1 / 3.1 / 2.1\n0.1 / 0.1 / 0.1\n0.3 / 0.9 / 0.6\n1.6 / 1.7 / 1.65\n-2.9 / -0.9 / -1.9\n250.1 / 260.1 / 255.1\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0.1\n1.1 / 2.1 / 1.6\n0.1 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "0.1",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n-2.5\n-1.5\n-3.5\n-0.5\n-2\n-1\n0\n-3\n-5\n-2\n252.5\n253.5\n125\n-131\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-2.5\n!3\n-1.5\n0.5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n-2.5\n-3.5\n-1.5\n-4.5\n-3\n-4\n-5\n-2\n0\n-3\n-257.5\n-258.5\n-130\n126\n-1E+10\n-9.223372E+18\n-9.223372E+18\n-1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-2.5\n!3\n-3.5\n-5.5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n-0\n-2.5\n2.5\n-5\n-1.25\n-3.75\n-6.25\n1.25\n6.25\n-1.25\n-637.5\n-640\n-318.75\n321.25\n-2.5E+10\n-2.305843E+19\n-2.305843E+19\n-4.611686E+19\n!27\n!27\n!27\n!27\n!27\n!27\n0\n!3\n-2.5\n-7.5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n-2.5\n2.5\n-1.25\n-5\n-1.6666666\n-1\n5\n1\n-5\n-0.009803922\n-0.009765625\n-0.019607844\n0.019455252\n-2.5E-10\n-2.7105054E-19\n-2.7105054E-19\n-1.3552527E-19\n-7.34684E-39\n-7.34684E-39\n-2.5E-39\n-0\n!27\n-0\n!8\n!3\n-2.5\n-0.8333333\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-2.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-128.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n-2.5\n!27\n-2.5\n-2.5\n!3\n-2.5\n-2.5\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "AddRandom",
+      "Results": "-1.5 / 0.5 / -0.5\n-1.5 / 0.5 / -0.5\n-2.5 / -2.5 / -2.5\n-2.3 / -1.7 / -2\n-1 / -0.9 / -0.95\n-5.5 / -3.5 / -4.5\n247.5 / 257.5 / 252.5\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / -2.5\n-1.5 / -0.5 / -1\n-2.5 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "-2.5",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n!27\n!27\n!27\n!27\n!27\n!27\n3.4028235E+38\n!3\n3.4028235E+38\n3.4028235E+38\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n-3.361471E+30\n-1.3361471E+31\n!27\n!27\n!27\n!27\n3.4028235E+38\n!3\n3.4028235E+38\n3.4028235E+38\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n3.4028235E+38\n-3.4028235E+38\n!27\n1.7014117E+38\n!27\n!27\n-1.7014117E+38\n!27\n1.7014117E+38\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n3.4028235E+38\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n3.4028235E+38\n-3.4028235E+38\n1.7014117E+38\n!27\n2.268549E+38\n1.3611294E+38\n!27\n-1.3611294E+38\n!27\n1.3344406E+36\n1.3292279E+36\n2.668881E+36\n-2.6481116E+36\n3.4028235E+28\n3.6893486E+19\n3.6893486E+19\n1.8446743E+19\n1\n0.99999994\n0.34028235\n0\n!27\n0\n!8\n!3\n3.4028235E+38\n1.1342745E+38\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n!27\n!27\n!27\n!27\n!27\n!27\n3.4028235E+38\n!3\n3.4028235E+38\n3.4028235E+38\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n3.4028235E+38\n!27\n3.4028235E+38\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "AddRandom",
+      "Results": "3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / 3.4028235E+38 / 3.4028235E+38\n3.4028235E+38 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "3.4028235E+38",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!8\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "AddRandom",
+      "Results": "!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "NaN",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!8\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!27\n!3\n!27\n!27\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.5\n255\n256\n127.5\n-128.5\n1E+10\n9.223372E+18\n9.223372E+18\n1.8446744E+19\n!27\n!27\n!27\n!27\n!27\n!27\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n-1E+10 / 1E+10 / 0\n1 / 2 / 1.5\n0 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "AddRandom",
+      "Results": "!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27\n!27 / !27 / !27"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Toggle",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Prefix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Suffix",
+      "Results": "!28"
+    },
+    {
+      "Type": "Single",
+      "Value": "Infinity",
+      "Operator": "Replace",
+      "Results": "!28"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.49999999999999994\n255\n256\n127.5\n-128.5\n10000000000\n9.223372036854776E+18\n9.223372036854776E+18\n1.8446744073709552E+19\n3.4028235E+38\n3.4028236E+38\n1E+39\n1E+308\n!29\n!29\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n0.1\n1.1\n-0.9\n2.1\n0.6\n1.6\n2.6\n-0.4\n-2.4\n0.6\n255.1\n256.1\n127.6\n-128.4\n10000000000.1\n9.223372036854776E+18\n9.223372036854776E+18\n1.8446744073709552E+19\n3.4028235E+38\n3.4028236E+38\n1E+39\n1E+308\n!29\n!29\n0.1\n!3\n1.1\n3.1\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n0.1\n-0.9\n1.1\n-1.9\n-0.4\n-1.4\n-2.4\n0.6\n2.6\n-0.3999999999999999\n-254.9\n-255.9\n-127.4\n128.6\n-9999999999.9\n-9.223372036854776E+18\n-9.223372036854776E+18\n-1.8446744073709552E+19\n-3.4028235E+38\n-3.4028236E+38\n-1E+39\n-1E+308\n!29\n!29\n0.1\n!3\n-0.9\n-2.9\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n0.1\n-0.1\n0.2\n0.05\n0.15000000000000002\n0.25\n-0.05\n-0.25\n0.049999999999999996\n25.5\n25.6\n12.75\n-12.850000000000001\n1000000000\n9.223372036854776E+17\n9.223372036854776E+17\n1.8446744073709553E+18\n3.4028235E+37\n3.4028236E+37\n1E+38\n1.0000000000000001E+307\n!29\n!29\n-0\n!3\n0.1\n0.30000000000000004\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n0.1\n-0.1\n0.05\n0.2\n0.06666666666666667\n0.04\n-0.2\n-0.04\n0.20000000000000004\n0.0003921568627450981\n0.000390625\n0.0007843137254901962\n-0.0007782101167315176\n1.0000000000000001E-11\n1.0842021724855045E-20\n1.0842021724855045E-20\n5.4210108624275225E-21\n2.9387360231878028E-40\n2.9387359368261114E-40\n1.0000000000000001E-40\n1E-309\n!29\n0\n!8\n!3\n0.1\n0.03333333333333333\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n0.1\n1\n0.1\n2\n0.5\n1.5\n2.5\n0.1\n0.1\n0.49999999999999994\n255\n256\n127.5\n0.1\n10000000000\n9.223372036854776E+18\n9.223372036854776E+18\n1.8446744073709552E+19\n3.4028235E+38\n3.4028236E+38\n1E+39\n1E+308\n!29\n!29\n0.1\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n0.1\n-1\n0.1\n0.1\n0.1\n0.1\n-0.5\n-2.5\n0.1\n0.1\n0.1\n0.1\n-128.5\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n0.1\n!29\n0.1\n-0\n!3\n0.1\n0.1\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1.0000000000000002 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!29 / !29 / !29\n!29 / !29 / !29\n-10000000000 / 9999999999.999996 / 0\n1 / 2 / 1.5\n0 / 9.999999999999998E+38 / 5E+38"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "AddRandom",
+      "Results": "1.1 / 3.1 / 2.1\n1.1 / 3.1 / 2.1\n0.1 / 0.1 / 0.1\n0.30000000000000004 / 0.9 / 0.6\n1.6 / 1.7000000000000002 / 1.6500000000000001\n-2.9 / -0.9000000000000002 / -1.9\n250.1 / 260.1 / 255.1\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!29 / !29 / !29\n!29 / !29 / !29\n-9999999999.9 / 10000000000.099997 / 0.1\n1.1 / 2.1 / 1.6\n0.1 / 9.999999999999998E+38 / 5E+38"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Toggle",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Prefix",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Suffix",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "0.1",
+      "Operator": "Replace",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Set",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.49999999999999994\n255\n256\n127.5\n-128.5\n10000000000\n9.223372036854776E+18\n9.223372036854776E+18\n1.8446744073709552E+19\n3.4028235E+38\n3.4028236E+38\n1E+39\n1E+308\n!29\n!29\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Add",
+      "Results": "!0\n!0\n!1\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n!29\n!29\n!29\n1E+308\n!3\n1E+308\n1E+308\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Subtract",
+      "Results": "!0\n!0\n!1\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n0\n!29\n!29\n1E+308\n!3\n1E+308\n1E+308\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "MultiplyBy",
+      "Results": "!0\n!0\n!1\n0\n1E+308\n-1E+308\n!29\n5E+307\n1.5E+308\n!29\n-5E+307\n!29\n4.999999999999999E+307\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n!29\n-0\n!3\n1E+308\n!29\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "DivideBy",
+      "Results": "!0\n!0\n!1\n!8\n1E+308\n-1E+308\n5E+307\n!29\n6.666666666666666E+307\n4E+307\n!29\n-4E+307\n!29\n3.921568627450981E+305\n3.90625E+305\n7.843137254901961E+305\n-7.782101167315176E+305\n1E+298\n1.0842021724855044E+289\n1.0842021724855044E+289\n5.421010862427522E+288\n2.938736023187803E+269\n2.9387359368261114E+269\n1E+269\n1\n!29\n0\n!8\n!3\n1E+308\n3.333333333333333E+307\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "AtLeast",
+      "Results": "!0\n!0\n!1\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n1E+308\n!29\n!29\n1E+308\n!3\n1E+308\n1E+308\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "AtMost",
+      "Results": "!0\n!0\n!1\n0\n1\n-1\n2\n0.5\n1.5\n2.5\n-0.5\n-2.5\n0.49999999999999994\n255\n256\n127.5\n-128.5\n10000000000\n9.223372036854776E+18\n9.223372036854776E+18\n1.8446744073709552E+19\n3.4028235E+38\n3.4028236E+38\n1E+39\n1E+308\n!29\n1E+308\n-0\n!3\n1\n3\n!4\n!5\n!6\n!7"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "SetRandom",
+      "Results": "1 / 3 / 2\n1 / 3 / 2\n0 / 0 / 0\n0.2 / 0.8 / 0.5\n1.5 / 1.6 / 1.55\n-3 / -1.0000000000000002 / -2\n250 / 260 / 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!29 / !29 / !29\n!29 / !29 / !29\n-10000000000 / 9999999999.999996 / 0\n1 / 2 / 1.5\n0 / 9.999999999999998E+38 / 5E+38"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "AddRandom",
+      "Results": "1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!29 / !29 / !29\n!29 / !29 / !29\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308\n1E+308 / 1E+308 / 1E+308"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Toggle",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Prefix",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Suffix",
+      "Results": "!30"
+    },
+    {
+      "Type": "Double",
+      "Value": "1E+308",
+      "Operator": "Replace",
+      "Results": "!30"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Set",
+      "Results": "!31\n!31\n!32\n0, 0\n1, 1\n-1, -1\n2, 2\n0.5, 0.5\n1.5, 1.5\n2.5, 2.5\n-0.5, -0.5\n-2.5, -2.5\n0.5, 0.5\n255, 255\n256, 256\n127.5, 127.5\n-128.5, -128.5\n1E+10, 1E+10\n9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19\n!33\n!33\n!33\n!33\n!33\n!33\n-0, -0\n!34\n1, 1\n3, 3\n1, 2\n!35\n!36\n2, 0"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Add",
+      "Results": "!31\n!31\n!32\n1, -2\n2, -1\n0, -3\n3, 0\n1.5, -1.5\n2.5, -0.5\n3.5, 0.5\n0.5, -2.5\n-1.5, -4.5\n1.5, -1.5\n256, 253\n257, 254\n128.5, 125.5\n-127.5, -130.5\n1E+10, 1E+10\n9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19\n!33\n!33\n!33\n!33\n!33\n!33\n1, -2\n!34\n2, -1\n4, 1\n2, 0\n!35\n!36\n3, -2"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Subtract",
+      "Results": "!31\n!31\n!32\n1, -2\n0, -3\n2, -1\n-1, -4\n0.5, -2.5\n-0.5, -3.5\n-1.5, -4.5\n1.5, -1.5\n3.5, 0.5\n0.5, -2.5\n-254, -257\n-255, -258\n-126.5, -129.5\n129.5, 126.5\n-1E+10, -1E+10\n-9.223372E+18, -9.223372E+18\n-9.223372E+18, -9.223372E+18\n-1.8446744E+19, -1.8446744E+19\n!33\n!33\n!33\n!33\n!33\n!33\n1, -2\n!34\n0, -3\n-2, -5\n0, -4\n!35\n!36\n-1, -2"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "MultiplyBy",
+      "Results": "!31\n!31\n!32\n0, -0\n1, -2\n-1, 2\n2, -4\n0.5, -1\n1.5, -3\n2.5, -5\n-0.5, 1\n-2.5, 5\n0.5, -1\n255, -510\n256, -512\n127.5, -255\n-128.5, 257\n1E+10, -2E+10\n9.223372E+18, -1.8446744E+19\n9.223372E+18, -1.8446744E+19\n1.8446744E+19, -3.689349E+19\n!33\n!33\n!33\n!33\n!33\n!33\n-0, 0\n!34\n1, -2\n3, -6\n1, -4\n!35\n!36\n2, -0"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "DivideBy",
+      "Results": "!31\n!31\n!32\n!8\n1, -2\n-1, 2\n0.5, -1\n2, -4\n0.6666667, -1.3333334\n0.4, -0.8\n-2, 4\n-0.4, 0.8\n2, -4\n0.003921569, -0.007843138\n0.00390625, -0.0078125\n0.007843138, -0.015686275\n-0.007782101, 0.015564202\n1E-10, -2E-10\n1.0842022E-19, -2.1684043E-19\n1.0842022E-19, -2.1684043E-19\n5.421011E-20, -1.0842022E-19\n2.938736E-39, -5.877472E-39\n2.938736E-39, -5.877472E-39\n1E-39, -2E-39\n0, -0\n!33\n0, -0\n!8\n!34\n1, -2\n0.33333334, -0.6666667\n1, -1\n!35\n!36\n!8"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "AtLeast",
+      "Results": "!31\n!31\n!32\n1, 0\n1, 1\n1, -1\n2, 2\n1, 0.5\n1.5, 1.5\n2.5, 2.5\n1, -0.5\n1, -2\n1, 0.5\n255, 255\n256, 256\n127.5, 127.5\n1, -2\n1E+10, 1E+10\n9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19\n!33\n!33\n!33\n!33\n!33\n!33\n1, -0\n!34\n1, 1\n3, 3\n1, 2\n!35\n!36\n2, 0"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "AtMost",
+      "Results": "!31\n!31\n!32\n0, -2\n1, -2\n-1, -2\n1, -2\n0.5, -2\n1, -2\n1, -2\n-0.5, -2\n-2.5, -2.5\n0.5, -2\n1, -2\n1, -2\n1, -2\n-128.5, -128.5\n1, -2\n1, -2\n1, -2\n1, -2\n1, -2\n1, -2\n1, -2\n1, -2\n!33\n1, -2\n-0, -2\n!34\n1, -2\n1, -2\n1, -2\n!35\n!36\n1, -2"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "SetRandom",
+      "Results": "1, 1.5 / 3, 1.2 / 2, 2\n1, 1.5 / 3, 1.2 / 2, 2\n0, 0 / 0, 0 / 0, 0\n0.2, 0.35 / 0.8, 0.26 / 0.5, 0.5\n1.5, 1.525 / 1.6, 1.51 / 1.55, 1.55\n-3, -2.5 / -1, -2.8 / -2, -2\n250, 252.5 / 260, 251 / 255, 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!33 / !33 / !33\n!33 / !33 / !33\n-1E+10, -5E+09 / 1E+10, -8E+09 / 0, 0\n1, 1.25 / 2, 1.1 / 1.5, 1.5\n0, 2.5E+38 / !33 / !33"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "AddRandom",
+      "Results": "2, -0.5 / 4, -0.8 / 3, 0\n2, -0.5 / 4, -0.8 / 3, 0\n1, -2 / 1, -2 / 1, -2\n1.2, -1.65 / 1.8, -1.74 / 1.5, -1.5\n2.5, -0.475 / 2.6, -0.49 / 2.55, -0.45\n-2, -4.5 / -2.220446E-16, -4.8 / -1, -4\n251, 250.5 / 261, 249 / 256, 253\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!33 / !33 / !33\n!33 / !33 / !33\n-1E+10, -5E+09 / 1E+10, -8E+09 / 1, -2\n2, -0.75 / 3, -0.9 / 2.5, -0.5\n1, 2.5E+38 / !33 / !33"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Toggle",
+      "Results": "!37"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Prefix",
+      "Results": "!37"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Suffix",
+      "Results": "!37"
+    },
+    {
+      "Type": "Vector2",
+      "Value": "1, -2",
+      "Operator": "Replace",
+      "Results": "!37"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Set",
+      "Results": "!38\n!38\n!39\n0, 0, 0\n1, 1, 1\n-1, -1, -1\n2, 2, 2\n0.5, 0.5, 0.5\n1.5, 1.5, 1.5\n2.5, 2.5, 2.5\n-0.5, -0.5, -0.5\n-2.5, -2.5, -2.5\n0.5, 0.5, 0.5\n255, 255, 255\n256, 256, 256\n127.5, 127.5, 127.5\n-128.5, -128.5, -128.5\n1E+10, 1E+10, 1E+10\n9.223372E+18, 9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19\n!40\n!40\n!40\n!40\n!40\n!40\n-0, -0, -0\n!41\n1, 1, 1\n3, 3, 3\n!42\n1, 2, 3\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Add",
+      "Results": "!38\n!38\n!39\n0.1, 0, -5\n1.1, 1, -4\n-0.9, -1, -6\n2.1, 2, -3\n0.6, 0.5, -4.5\n1.6, 1.5, -3.5\n2.6, 2.5, -2.5\n-0.4, -0.5, -5.5\n-2.4, -2.5, -7.5\n0.6, 0.5, -4.5\n255.1, 255, 250\n256.1, 256, 251\n127.6, 127.5, 122.5\n-128.4, -128.5, -133.5\n1E+10, 1E+10, 1E+10\n9.223372E+18, 9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19\n!40\n!40\n!40\n!40\n!40\n!40\n0.1, 0, -5\n!41\n1.1, 1, -4\n3.1, 3, -2\n!42\n1.1, 2, -2\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Subtract",
+      "Results": "!38\n!38\n!39\n0.1, 0, -5\n-0.9, -1, -6\n1.1, 1, -4\n-1.9, -2, -7\n-0.4, -0.5, -5.5\n-1.4, -1.5, -6.5\n-2.4, -2.5, -7.5\n0.6, 0.5, -4.5\n2.6, 2.5, -2.5\n-0.4, -0.5, -5.5\n-254.9, -255, -260\n-255.9, -256, -261\n-127.4, -127.5, -132.5\n128.6, 128.5, 123.5\n-1E+10, -1E+10, -1E+10\n-9.223372E+18, -9.223372E+18, -9.223372E+18\n-9.223372E+18, -9.223372E+18, -9.223372E+18\n-1.8446744E+19, -1.8446744E+19, -1.8446744E+19\n!40\n!40\n!40\n!40\n!40\n!40\n0.1, 0, -5\n!41\n-0.9, -1, -6\n-2.9, -3, -8\n!42\n-0.9, -2, -8\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "MultiplyBy",
+      "Results": "!38\n!38\n!39\n0, 0, -0\n0.1, 0, -5\n-0.1, -0, 5\n0.2, 0, -10\n0.05, 0, -2.5\n0.15, 0, -7.5\n0.25, 0, -12.5\n-0.05, -0, 2.5\n-0.25, -0, 12.5\n0.05, 0, -2.5\n25.5, 0, -1275\n25.6, 0, -1280\n12.75, 0, -637.5\n-12.85, -0, 642.5\n1E+09, 0, -5E+10\n9.223372E+17, 0, -4.611686E+19\n9.223372E+17, 0, -4.611686E+19\n1.8446744E+18, 0, -9.223372E+19\n!40\n!40\n!40\n!40\n!40\n!40\n-0, -0, 0\n!41\n0.1, 0, -5\n0.3, 0, -15\n!42\n0.1, 0, -15\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "DivideBy",
+      "Results": "!38\n!38\n!39\n!8\n0.1, 0, -5\n-0.1, -0, 5\n0.05, 0, -2.5\n0.2, 0, -10\n0.06666667, 0, -3.3333333\n0.04, 0, -2\n-0.2, -0, 10\n-0.04, -0, 2\n0.2, 0, -10\n0.00039215686, 0, -0.019607844\n0.000390625, 0, -0.01953125\n0.0007843137, 0, -0.039215688\n-0.0007782101, -0, 0.038910504\n1E-11, 0, -5E-10\n1.0842022E-20, 0, -5.421011E-19\n1.0842022E-20, 0, -5.421011E-19\n5.421011E-21, 0, -2.7105054E-19\n2.93873E-40, 0, -1.4693681E-38\n2.93873E-40, 0, -1.469368E-38\n1E-40, 0, -5E-39\n0, 0, -0\n!40\n0, 0, -0\n!8\n!41\n0.1, 0, -5\n0.033333335, 0, -1.6666666\n!42\n0.1, 0, -1.6666666\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "AtLeast",
+      "Results": "!38\n!38\n!39\n0.1, 0, 0\n1, 1, 1\n0.1, 0, -1\n2, 2, 2\n0.5, 0.5, 0.5\n1.5, 1.5, 1.5\n2.5, 2.5, 2.5\n0.1, 0, -0.5\n0.1, 0, -2.5\n0.5, 0.5, 0.5\n255, 255, 255\n256, 256, 256\n127.5, 127.5, 127.5\n0.1, 0, -5\n1E+10, 1E+10, 1E+10\n9.223372E+18, 9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19\n!40\n!40\n!40\n!40\n!40\n!40\n0.1, 0, -0\n!41\n1, 1, 1\n3, 3, 3\n!42\n1, 2, 3\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "AtMost",
+      "Results": "!38\n!38\n!39\n0, 0, -5\n0.1, 0, -5\n-1, -1, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n-0.5, -0.5, -5\n-2.5, -2.5, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n-128.5, -128.5, -128.5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n0.1, 0, -5\n!40\n0.1, 0, -5\n-0, -0, -5\n!41\n0.1, 0, -5\n0.1, 0, -5\n!42\n0.1, 0, -5\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "SetRandom",
+      "Results": "1, 1.5, 2 / 3, 1.2, 3 / 2, 2, 2\n1, 1.5, 2 / 3, 1.2, 3 / 2, 2, 2\n0, 0, 0 / 0, 0, 0 / 0, 0, 0\n0.2, 0.35, 0.5 / 0.8, 0.26, 0.8 / 0.5, 0.5, 0.5\n1.5, 1.525, 1.55 / 1.6, 1.51, 1.6 / 1.55, 1.55, 1.55\n-3, -2.5, -2 / -1, -2.8, -1 / -2, -2, -2\n250, 252.5, 255 / 260, 251, 260 / 255, 255, 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!40 / !40 / !40\n!40 / !40 / !40\n-1E+10, -5E+09, 0 / 1E+10, -8E+09, 1E+10 / 0, 0, 0\n1, 1.25, 1.5 / 2, 1.1, 2 / 1.5, 1.5, 1.5\n!40 / !40 / !40"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "AddRandom",
+      "Results": "1.1, 1.5, -3 / 3.1, 1.2, -2 / 2.1, 2, -3\n1.1, 1.5, -3 / 3.1, 1.2, -2 / 2.1, 2, -3\n0.1, 0, -5 / 0.1, 0, -5 / 0.1, 0, -5\n0.3, 0.35, -4.5 / 0.9, 0.26, -4.2 / 0.6, 0.5, -4.5\n1.6, 1.525, -3.45 / 1.7, 1.51, -3.4 / 1.65, 1.55, -3.45\n-2.9, -2.5, -7 / -0.9, -2.8, -6 / -1.9, -2, -7\n250.1, 252.5, 250 / 260.1, 251, 255 / 255.1, 255, 250\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!40 / !40 / !40\n!40 / !40 / !40\n-1E+10, -5E+09, -5 / 1E+10, -8E+09, 1E+10 / 0.1, 0, -5\n1.1, 1.25, -3.5 / 2.1, 1.1, -3 / 1.6, 1.5, -3.5\n!40 / !40 / !40"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Toggle",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Prefix",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Suffix",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "0.1, 0, -5",
+      "Operator": "Replace",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Set",
+      "Results": "!38\n!38\n!39\n0, 0, 0\n1, 1, 1\n-1, -1, -1\n2, 2, 2\n0.5, 0.5, 0.5\n1.5, 1.5, 1.5\n2.5, 2.5, 2.5\n-0.5, -0.5, -0.5\n-2.5, -2.5, -2.5\n0.5, 0.5, 0.5\n255, 255, 255\n256, 256, 256\n127.5, 127.5, 127.5\n-128.5, -128.5, -128.5\n1E+10, 1E+10, 1E+10\n9.223372E+18, 9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19\n!40\n!40\n!40\n!40\n!40\n!40\n-0, -0, -0\n!41\n1, 1, 1\n3, 3, 3\n!42\n1, 2, 3\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Add",
+      "Results": "!38\n!38\n!39\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Subtract",
+      "Results": "!38\n!38\n!39\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "MultiplyBy",
+      "Results": "!38\n!38\n!39\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "DivideBy",
+      "Results": "!38\n!38\n!39\n!8\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!8\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "AtLeast",
+      "Results": "!38\n!38\n!39\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "AtMost",
+      "Results": "!38\n!38\n!39\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!40\n!41\n!40\n!40\n!42\n!40\n!43\n!44"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "SetRandom",
+      "Results": "1, 1.5, 2 / 3, 1.2, 3 / 2, 2, 2\n1, 1.5, 2 / 3, 1.2, 3 / 2, 2, 2\n0, 0, 0 / 0, 0, 0 / 0, 0, 0\n0.2, 0.35, 0.5 / 0.8, 0.26, 0.8 / 0.5, 0.5, 0.5\n1.5, 1.525, 1.55 / 1.6, 1.51, 1.6 / 1.55, 1.55, 1.55\n-3, -2.5, -2 / -1, -2.8, -1 / -2, -2, -2\n250, 252.5, 255 / 260, 251, 260 / 255, 255, 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!40 / !40 / !40\n!40 / !40 / !40\n-1E+10, -5E+09, 0 / 1E+10, -8E+09, 1E+10 / 0, 0, 0\n1, 1.25, 1.5 / 2, 1.1, 2 / 1.5, 1.5, 1.5\n!40 / !40 / !40"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "AddRandom",
+      "Results": "!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40\n!40 / !40 / !40"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Toggle",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Prefix",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Suffix",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector3",
+      "Value": "NaN, 1, 2",
+      "Operator": "Replace",
+      "Results": "!45"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Set",
+      "Results": "!46\n!46\n!47\n0, 0, 0, 0\n1, 1, 1, 1\n-1, -1, -1, -1\n2, 2, 2, 2\n0.5, 0.5, 0.5, 0.5\n1.5, 1.5, 1.5, 1.5\n2.5, 2.5, 2.5, 2.5\n-0.5, -0.5, -0.5, -0.5\n-2.5, -2.5, -2.5, -2.5\n0.5, 0.5, 0.5, 0.5\n255, 255, 255, 255\n256, 256, 256, 256\n127.5, 127.5, 127.5, 127.5\n-128.5, -128.5, -128.5, -128.5\n1E+10, 1E+10, 1E+10, 1E+10\n9.223372E+18, 9.223372E+18, 9.223372E+18, 9.223372E+18\n9.223372E+18, 9.223372E+18, 9.223372E+18, 9.223372E+18\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19, 1.8446744E+19\n!48\n!48\n!48\n!48\n!48\n!48\n-0, -0, -0, -0\n!49\n1, 1, 1, 1\n3, 3, 3, 3\n!50\n!51\n1, 2, 3, 4\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Add",
+      "Results": "!46\n!46\n!47\n1, 2, 3, 3.4028235E+38\n2, 3, 4, 3.4028235E+38\n0, 1, 2, 3.4028235E+38\n3, 4, 5, 3.4028235E+38\n1.5, 2.5, 3.5, 3.4028235E+38\n2.5, 3.5, 4.5, 3.4028235E+38\n3.5, 4.5, 5.5, 3.4028235E+38\n0.5, 1.5, 2.5, 3.4028235E+38\n-1.5, -0.5, 0.5, 3.4028235E+38\n1.5, 2.5, 3.5, 3.4028235E+38\n256, 257, 258, 3.4028235E+38\n257, 258, 259, 3.4028235E+38\n128.5, 129.5, 130.5, 3.4028235E+38\n-127.5, -126.5, -125.5, 3.4028235E+38\n1E+10, 1E+10, 1E+10, 3.4028235E+38\n9.223372E+18, 9.223372E+18, 9.223372E+18, 3.4028235E+38\n9.223372E+18, 9.223372E+18, 9.223372E+18, 3.4028235E+38\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19, 3.4028235E+38\n!48\n!48\n!48\n!48\n!48\n!48\n1, 2, 3, 3.4028235E+38\n!49\n2, 3, 4, 3.4028235E+38\n4, 5, 6, 3.4028235E+38\n!50\n!51\n2, 4, 6, 3.4028235E+38\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Subtract",
+      "Results": "!46\n!46\n!47\n1, 2, 3, 3.4028235E+38\n0, 1, 2, 3.4028235E+38\n2, 3, 4, 3.4028235E+38\n-1, 0, 1, 3.4028235E+38\n0.5, 1.5, 2.5, 3.4028235E+38\n-0.5, 0.5, 1.5, 3.4028235E+38\n-1.5, -0.5, 0.5, 3.4028235E+38\n1.5, 2.5, 3.5, 3.4028235E+38\n3.5, 4.5, 5.5, 3.4028235E+38\n0.5, 1.5, 2.5, 3.4028235E+38\n-254, -253, -252, 3.4028235E+38\n-255, -254, -253, 3.4028235E+38\n-126.5, -125.5, -124.5, 3.4028235E+38\n129.5, 130.5, 131.5, 3.4028235E+38\n-1E+10, -1E+10, -1E+10, 3.4028235E+38\n-9.223372E+18, -9.223372E+18, -9.223372E+18, 3.4028235E+38\n-9.223372E+18, -9.223372E+18, -9.223372E+18, 3.4028235E+38\n-1.8446744E+19, -1.8446744E+19, -1.8446744E+19, 3.4028235E+38\n!48\n!48\n!48\n!48\n!48\n!48\n1, 2, 3, 3.4028235E+38\n!49\n0, 1, 2, 3.4028235E+38\n-2, -1, 0, 3.4028235E+38\n!50\n!51\n0, 0, 0, 3.4028235E+38\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "MultiplyBy",
+      "Results": "!46\n!46\n!47\n0, 0, 0, 0\n1, 2, 3, 3.4028235E+38\n-1, -2, -3, -3.4028235E+38\n!48\n0.5, 1, 1.5, 1.7014117E+38\n!48\n!48\n-0.5, -1, -1.5, -1.7014117E+38\n!48\n0.5, 1, 1.5, 1.7014117E+38\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n!48\n-0, -0, -0, -0\n!49\n1, 2, 3, 3.4028235E+38\n!48\n!50\n!51\n!48\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "DivideBy",
+      "Results": "!46\n!46\n!47\n!8\n1, 2, 3, 3.4028235E+38\n-1, -2, -3, -3.4028235E+38\n0.5, 1, 1.5, 1.7014117E+38\n!48\n0.6666667, 1.3333334, 2, 2.268549E+38\n0.4, 0.8, 1.2, 1.3611294E+38\n!48\n-0.4, -0.8, -1.2, -1.3611294E+38\n!48\n0.003921569, 0.007843138, 0.011764706, 1.3344406E+36\n0.00390625, 0.0078125, 0.01171875, 1.3292279E+36\n0.007843138, 0.015686275, 0.023529412, 2.668881E+36\n-0.007782101, -0.015564202, -0.023346303, -2.6481116E+36\n1E-10, 2E-10, 3E-10, 3.4028235E+28\n1.0842022E-19, 2.1684043E-19, 3.2526065E-19, 3.6893486E+19\n1.0842022E-19, 2.1684043E-19, 3.2526065E-19, 3.6893486E+19\n5.421011E-20, 1.0842022E-19, 1.6263033E-19, 1.8446743E+19\n2.938736E-39, 5.877472E-39, 8.816208E-39, 1\n2.938736E-39, 5.877472E-39, 8.816208E-39, 0.99999994\n1E-39, 2E-39, 3E-39, 0.34028235\n0, 0, 0, 0\n!48\n0, 0, 0, 0\n!8\n!49\n1, 2, 3, 3.4028235E+38\n0.33333334, 0.6666667, 1, 1.1342745E+38\n!50\n!51\n1, 1, 1, 8.5070587E+37\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "AtLeast",
+      "Results": "!46\n!46\n!47\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n2, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1.5, 2, 3, 3.4028235E+38\n2.5, 2.5, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n255, 255, 255, 3.4028235E+38\n256, 256, 256, 3.4028235E+38\n127.5, 127.5, 127.5, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1E+10, 1E+10, 1E+10, 3.4028235E+38\n9.223372E+18, 9.223372E+18, 9.223372E+18, 3.4028235E+38\n9.223372E+18, 9.223372E+18, 9.223372E+18, 3.4028235E+38\n1.8446744E+19, 1.8446744E+19, 1.8446744E+19, 3.4028235E+38\n!48\n!48\n!48\n!48\n!48\n!48\n1, 2, 3, 3.4028235E+38\n!49\n1, 2, 3, 3.4028235E+38\n3, 3, 3, 3.4028235E+38\n!50\n!51\n1, 2, 3, 3.4028235E+38\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "AtMost",
+      "Results": "!46\n!46\n!47\n0, 0, 0, 0\n1, 1, 1, 1\n-1, -1, -1, -1\n1, 2, 2, 2\n0.5, 0.5, 0.5, 0.5\n1, 1.5, 1.5, 1.5\n1, 2, 2.5, 2.5\n-0.5, -0.5, -0.5, -0.5\n-2.5, -2.5, -2.5, -2.5\n0.5, 0.5, 0.5, 0.5\n1, 2, 3, 255\n1, 2, 3, 256\n1, 2, 3, 127.5\n-128.5, -128.5, -128.5, -128.5\n1, 2, 3, 1E+10\n1, 2, 3, 9.223372E+18\n1, 2, 3, 9.223372E+18\n1, 2, 3, 1.8446744E+19\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n1, 2, 3, 3.4028235E+38\n!48\n1, 2, 3, 3.4028235E+38\n-0, -0, -0, -0\n!49\n1, 1, 1, 1\n1, 2, 3, 3\n!50\n!51\n1, 2, 3, 4\n!52"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "SetRandom",
+      "Results": "1, 1.5, 2, 2.5 / 3, 1.2, 3, 1.2 / 2, 2, 2, 2\n1, 1.5, 2, 2.5 / 3, 1.2, 3, 1.2 / 2, 2, 2, 2\n0, 0, 0, 0 / 0, 0, 0, 0 / 0, 0, 0, 0\n0.2, 0.35, 0.5, 0.65 / 0.8, 0.26, 0.8, 0.26 / 0.5, 0.5, 0.5, 0.5\n1.5, 1.525, 1.55, 1.575 / 1.6, 1.51, 1.6, 1.51 / 1.55, 1.55, 1.55, 1.55\n-3, -2.5, -2, -1.5 / -1, -2.8, -1, -2.8 / -2, -2, -2, -2\n250, 252.5, 255, 257.5 / 260, 251, 260, 251 / 255, 255, 255, 255\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!48 / !48 / !48\n!48 / !48 / !48\n-1E+10, -5E+09, 0, 5E+09 / 1E+10, -8E+09, 1E+10, -8E+09 / 0, 0, 0, 0\n1, 1.25, 1.5, 1.75 / 2, 1.1, 2, 1.1 / 1.5, 1.5, 1.5, 1.5\n!48 / !48 / !48"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "AddRandom",
+      "Results": "2, 3.5, 5, 3.4028235E+38 / 4, 3.2, 6, 3.4028235E+38 / 3, 4, 5, 3.4028235E+38\n2, 3.5, 5, 3.4028235E+38 / 4, 3.2, 6, 3.4028235E+38 / 3, 4, 5, 3.4028235E+38\n1, 2, 3, 3.4028235E+38 / 1, 2, 3, 3.4028235E+38 / 1, 2, 3, 3.4028235E+38\n1.2, 2.35, 3.5, 3.4028235E+38 / 1.8, 2.26, 3.8, 3.4028235E+38 / 1.5, 2.5, 3.5, 3.4028235E+38\n2.5, 3.525, 4.55, 3.4028235E+38 / 2.6, 3.51, 4.6, 3.4028235E+38 / 2.55, 3.55, 4.55, 3.4028235E+38\n-2, -0.5, 1, 3.4028235E+38 / -2.220446E-16, -0.8, 2, 3.4028235E+38 / -1, 0, 1, 3.4028235E+38\n251, 254.5, 258, 3.4028235E+38 / 261, 253, 263, 3.4028235E+38 / 256, 257, 258, 3.4028235E+38\n!9 / !9 / !9\n!10 / !10 / !10\n!11 / !11 / !11\n!11 / !11 / !11\n!48 / !48 / !48\n!48 / !48 / !48\n-1E+10, -5E+09, 3, 3.4028235E+38 / 1E+10, -8E+09, 1E+10, 3.4028235E+38 / 1, 2, 3, 3.4028235E+38\n2, 3.25, 4.5, 3.4028235E+38 / 3, 3.1, 5, 3.4028235E+38 / 2.5, 3.5, 4.5, 3.4028235E+38\n!48 / !48 / !48"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Toggle",
+      "Results": "!53"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Prefix",
+      "Results": "!53"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Suffix",
+      "Results": "!53"
+    },
+    {
+      "Type": "Vector4",
+      "Value": "1, 2, 3, 3.4028235E+38",
+      "Operator": "Replace",
+      "Results": "!53"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Set",
+      "Results": "!54\n!54\nTrue\nFalse\nTrue\nTrue\nFalse\n!55\n!56\n!57\n!58"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Add",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Subtract",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "MultiplyBy",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "DivideBy",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "AtLeast",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "AtMost",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "SetRandom",
+      "Results": "!59 / !59 / !59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "AddRandom",
+      "Results": "!59 / !59 / !59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Toggle",
+      "Results": "False"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Prefix",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Suffix",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "True",
+      "Operator": "Replace",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Set",
+      "Results": "!54\n!54\nTrue\nFalse\nTrue\nTrue\nFalse\n!55\n!56\n!57\n!58"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Add",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Subtract",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "MultiplyBy",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "DivideBy",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "AtLeast",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "AtMost",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "SetRandom",
+      "Results": "!59 / !59 / !59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "AddRandom",
+      "Results": "!59 / !59 / !59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Toggle",
+      "Results": "True"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Prefix",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Suffix",
+      "Results": "!59"
+    },
+    {
+      "Type": "Boolean",
+      "Value": "False",
+      "Operator": "Replace",
+      "Results": "!59"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Set",
+      "Results": "!60\n!60\n!61\nOne (1)\nOne (1)\nTwo (2)\nNone (0)\n!62\nNone (0)\nOne (1)\n3 (3)\nLast (255)\nNone (0)\nLast (255)\n254 (254)\nOne (1)\nLast (255)\nNone (0)\nLast (255)\nNone (0)\nNone (0)\nNone (0)\nLast (255)\n!63\n3 (3)\n3 (3)\n!64\n!65\n!66\n!67\n!68\n!69\n!70\nOne (1)\n!71"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Add",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Subtract",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "MultiplyBy",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "DivideBy",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "AtLeast",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "AtMost",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "SetRandom",
+      "Results": "!72 / !72 / !72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "AddRandom",
+      "Results": "!72 / !72 / !72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Toggle",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Prefix",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Suffix",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "1",
+      "Operator": "Replace",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Set",
+      "Results": "!60\n!60\n!61\nOne (1)\nOne (1)\nTwo (2)\nNone (0)\n!62\nNone (0)\nOne (1)\n3 (3)\nLast (255)\nNone (0)\nLast (255)\n254 (254)\nOne (1)\nLast (255)\nNone (0)\nLast (255)\nNone (0)\nNone (0)\nNone (0)\nLast (255)\n!63\n3 (3)\n3 (3)\n!64\n!65\n!66\n!67\n!68\n!69\n!70\nOne (1)\n!71"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Add",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Subtract",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "MultiplyBy",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "DivideBy",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "AtLeast",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "AtMost",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "SetRandom",
+      "Results": "!72 / !72 / !72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "AddRandom",
+      "Results": "!72 / !72 / !72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Toggle",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Prefix",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Suffix",
+      "Results": "!72"
+    },
+    {
+      "Type": "Small",
+      "Value": "3",
+      "Operator": "Replace",
+      "Results": "!72"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Set",
+      "Results": "!73\n!73\n!74\n!75\n!76\n!77\nNone (4294967295)\n!78\nZero (0)\nFirst (1)\n3 (3)\n255 (255)\n256 (256)\nNone (4294967295)\n4294967294 (4294967294)\nFirst (1)\nNone (4294967295)\nZero (0)\n65535 (65535)\n65536 (65536)\n32768 (32768)\n4294934528 (4294934528)\n4294934527 (4294934527)\n!79\n!80\n!81\n!82\n!83\n!84\n!85\n!86\n!87\nFirst (1)\nFirst (1)\n!88"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Add",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Subtract",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "MultiplyBy",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "DivideBy",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "AtLeast",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "AtMost",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "SetRandom",
+      "Results": "!89 / !89 / !89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "AddRandom",
+      "Results": "!89 / !89 / !89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Toggle",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Prefix",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Suffix",
+      "Results": "!89"
+    },
+    {
+      "Type": "Wide",
+      "Value": "4294967295",
+      "Operator": "Replace",
+      "Results": "!89"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Set",
+      "Results": "!90\n!90\n!91\n!92\n!93\n!94\n!95\n!96\nZero (0)\nPlus (1)\n3 (3)\n255 (255)\n256 (256)\nMinus (-1)\n-2 (-2)\nPlus (1)\nMinus (-1)\nZero (0)\nMinus (-1)\nZero (0)\n-32768 (-32768)\n-32768 (-32768)\n32767 (32767)\n!97\n!98\n!99\n!100\n!101\n!102\n!103\n!104\nPlus (1)\n!105\nPlus (1)\n!106"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Add",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Subtract",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "MultiplyBy",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "DivideBy",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "AtLeast",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "AtMost",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "SetRandom",
+      "Results": "!107 / !107 / !107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "AddRandom",
+      "Results": "!107 / !107 / !107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Toggle",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Prefix",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Suffix",
+      "Results": "!107"
+    },
+    {
+      "Type": "Signed",
+      "Value": "0",
+      "Operator": "Replace",
+      "Results": "!107"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Set",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Add",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Subtract",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "MultiplyBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "DivideBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "AtLeast",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "AtMost",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "SetRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "AddRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Toggle",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Prefix",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Suffix",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": null,
+      "Operator": "Replace",
+      "Results": "\n\n\n!109\n!109\n\n"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Set",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Add",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Subtract",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "MultiplyBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "DivideBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "AtLeast",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "AtMost",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "SetRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "AddRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Toggle",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Prefix",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Suffix",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": "",
+      "Operator": "Replace",
+      "Results": "\n\n\n!109\n!109\n\n"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Set",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Add",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Subtract",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "MultiplyBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "DivideBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "AtLeast",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "AtMost",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "SetRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "AddRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Toggle",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Prefix",
+      "Results": "abc abc\nabc abc\nabcabc abc\nBabc abc\n aabc abc\n{1}abc abc\näabc abc"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Suffix",
+      "Results": "abc abc\nabc abc\nabc abcabc\nabc abcB\nabc abc a\nabc abc{1}\nabc abcä"
+    },
+    {
+      "Type": "String",
+      "Value": "abc abc",
+      "Operator": "Replace",
+      "Results": "x x\n \nabc abc\n!109\n!109\nabcabc\nabbc abbc"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Set",
+      "Results": "\n\nabc\nB\n a\n{1}\nä"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Add",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Subtract",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "MultiplyBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "DivideBy",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "AtLeast",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "AtMost",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "SetRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "AddRandom",
+      "Results": "!108 / !108 / !108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Toggle",
+      "Results": "!108"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Prefix",
+      "Results": "A{0}b\nA{0}b\nabcA{0}b\nBA{0}b\n aA{0}b\n{1}A{0}b\näA{0}b"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Suffix",
+      "Results": "A{0}b\nA{0}b\nA{0}babc\nA{0}bB\nA{0}b a\nA{0}b{1}\nA{0}bä"
+    },
+    {
+      "Type": "String",
+      "Value": "A{0}b",
+      "Operator": "Replace",
+      "Results": "A{0}b\nA{0}b\nA{0}b\n!109\n!109\nA{0}b\nA{0}bb"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Set",
+      "Results": "!110"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Add",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Subtract",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "MultiplyBy",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "DivideBy",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "AtLeast",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "AtMost",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "SetRandom",
+      "Results": "!111 / !111 / !111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "AddRandom",
+      "Results": "!111 / !111 / !111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Toggle",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Prefix",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Suffix",
+      "Results": "!111"
+    },
+    {
+      "Type": "Color",
+      "Value": "1, 2, 3, 4",
+      "Operator": "Replace",
+      "Results": "!111"
+    }
+  ]
+}

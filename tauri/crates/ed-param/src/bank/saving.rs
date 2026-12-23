@@ -21,11 +21,19 @@ use sb_settings::{Localization, Settings};
 
 use super::files::{has_extension, stem, AnyBinder, Kind, ParamFile, Role, DES_GAME, DS3_LOOSE};
 use super::{names, text_of, Against, ParamBanks, ParamDoc};
+use crate::ac_assembly;
 use crate::assets::source::in_parallel;
 
-/// The files of the unsaved params. None when nothing is unsaved, unless `ParamEditor_Allow_Unmodified_Save` is on. Params
-/// are always saved together, whatever the scope is.
+/// The files to save: the designs of Armored Core VI, which are saved with the params, and [`param_files`]. All of them are
+/// saved together, whatever the scope is.
 pub fn pending_files(project: &Project, _scope: SaveScope) -> Result<Vec<PendingFile>> {
+    let mut jobs: Vec<_> = ac_assembly::pending_file(project)?.into_iter().collect();
+    jobs.extend(param_files(project)?);
+    Ok(jobs)
+}
+
+/// The files of the unsaved params. None when nothing is unsaved, unless `ParamEditor_Allow_Unmodified_Save` is on.
+fn param_files(project: &Project) -> Result<Vec<PendingFile>> {
     let banks = project.parts.get::<ParamBanks>()?;
     let bank = &banks.primary;
     let settings = project.shared.get::<Settings>();

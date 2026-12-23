@@ -1,0 +1,63 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 1,
+    "in_bank_media": [],
+    "sounds": [
+      {
+        "id": 1263424842,
+        "plugin_id": 18,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Plugin 0x00000012"
+      }
+    ],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": 24
+  },
+  "hirc": {
+    "version": 135,
+    "nodes": {},
+    "actions": {},
+    "events": [],
+    "parse_errors": 1
+  },
+  "written": [
+    {
+      "size": 59,
+      "hash": 3560487595,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 59,
+      "hash": 2230458804,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 1,
+      "changed": true
+    },
+    {
+      "size": 59,
+      "hash": 3560487595,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 59,
+      "hash": 3354932024,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 1,
+      "changed": true
+    }
+  ]
+}
