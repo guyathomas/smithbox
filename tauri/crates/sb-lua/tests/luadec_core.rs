@@ -1,5 +1,6 @@
 //! The decompiler's collections and bytecode files against the C#'s (parity-app/Generators/ScriptLuadecPasses.cs).
 
+use sb_lua::luadec_core::ir::{BinOp, BinOpType, ExpressionKind, Identifier, Ir, UnaryOp, UnaryOpType};
 use sb_lua::luadec_core::lua_file::Constant;
 use sb_lua::luadec_core::{LuaFile, LuaVersion, NetDictionary, NetHashSet};
 use serde_json::Value;
@@ -165,4 +166,18 @@ fn wrong_counts_and_versions_are_errors() {
     assert!(matches!(LuaFile::read(&data), Err(sb_io::Error::Unsupported(_))));
     data[4] = 0x51;
     assert!(LuaFile::read(&data).is_err());
+}
+
+#[test]
+fn expressions_within_themselves_are_found() {
+    let mut ir = Ir::new();
+    let register = Identifier::register(0).unwrap();
+    let operand = ir.identifier_reference(register);
+    let inner = ir.add_expression(ExpressionKind::UnaryOp(UnaryOp::new(operand, UnaryOpType::Not))).unwrap();
+    let outer = ir.add_expression(ExpressionKind::UnaryOp(UnaryOp::new(inner, UnaryOpType::Not))).unwrap();
+    // The same expression in two places is no problem
+    let both = ir.add_expression(ExpressionKind::BinOp(BinOp::new(outer, inner, BinOpType::Add))).unwrap();
+    assert!(both.check_tree(&ir).is_ok());
+    assert!(both.replace_uses(&mut ir, register, outer).unwrap());
+    assert!(both.check_tree(&ir).is_err());
 }

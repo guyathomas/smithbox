@@ -1,6 +1,7 @@
 use super::instruction::get_list_register_range;
 use super::{ExpressionRef, FunctionRef, Identifier, IdentifierSet, Ir};
 use crate::luadec_core::{Exception, Interval, Result, MAX_DEPTH};
+use std::collections::HashMap;
 
 /// A computation that yields a value.
 #[derive(Debug, Clone)]
@@ -192,10 +193,6 @@ impl BinOp {
 
     fn is_conditional_op(&self) -> bool {
         self.is_comparison_op() || self.is_boolean_op()
-    }
-
-    pub fn is_compare(&self) -> bool {
-        self.is_comparison_op() || self.operation == BinOpType::LoopCompare
     }
 
     /// Negates the operation as a single condition.
@@ -574,6 +571,40 @@ impl ExpressionRef {
             },
             _ => None,
         }
+    }
+
+    /// Fails if an expression contains itself. That can happen when it stands in several places (Havok Script) and one of
+    /// them is within a value that is moved to another. The C# overflows its stack then.
+    pub fn check_tree(self, ir: &Ir) -> Result<()> {
+        use ExpressionKind::*;
+        let children = |expression: Self| match &ir[expression].kind {
+            Empty | Constant(_) | Closure(_) | IdentifierReference { .. } => Vec::new(),
+            &TableAccess { table, table_index, .. } => vec![table, table_index],
+            Concat { expressions, .. } => expressions.clone(),
+            InitializerList(list) => [&list.expressions[..], &list.assignments].concat(),
+            BinOp(op) => vec![op.left, op.right],
+            UnaryOp(op) => vec![op.expression],
+            FunctionCall(call) => [&[call.function], &call.args[..]].concat(),
+        };
+        // Whether each expression found so far is on the way to the current one
+        let mut found = HashMap::from([(self, true)]);
+        let mut stack = vec![(self, children(self))];
+        while let Some((expression, rest)) = stack.last_mut() {
+            let Some(child) = rest.pop() else {
+                found.insert(*expression, false);
+                stack.pop();
+                continue;
+            };
+            match found.get(&child) {
+                Some(false) => {}
+                None if stack.len() < MAX_DEPTH as usize => {
+                    found.insert(child, true);
+                    stack.push((child, children(child)));
+                }
+                _ => return Err(Exception::too_deep()),
+            }
+        }
+        Ok(())
     }
 
     pub(super) fn should_replace(self, ir: &Ir, original: Identifier, replacement: ExpressionRef) -> bool {

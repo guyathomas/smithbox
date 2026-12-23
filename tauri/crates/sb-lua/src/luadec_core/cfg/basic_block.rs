@@ -158,11 +158,6 @@ impl BlockRef {
         Ok(block.successors.len() == 1 && ir[block.last()?].as_return().is_some())
     }
 
-    /// The block continues with its successor without saying so.
-    pub fn is_fallthrough(self, ir: &Ir) -> Result<bool> {
-        Ok(ir[self].successors.len() == 1 && !ir[ir[self].last()?].is_jump() && !self.is_return(ir)?)
-    }
-
     pub fn add_instruction(self, ir: &mut Ir, instruction: InstructionRef) {
         ir[instruction].original_block = ir[self].block_id;
         ir[self].instructions.push(instruction);

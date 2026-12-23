@@ -65,6 +65,9 @@ impl Propagation<'_, '_> {
                 if !instruction.replace_uses(self.ir, used, value)? {
                     continue;
                 }
+                if self.ir[self.function].has_shared_expressions {
+                    value.check_tree(self.ir)?;
+                }
                 let position = self.definition_use.defining_position(used)?;
                 let defining_block = self.ir[self.function].block_at(position.map_or(usize::MAX, |(b, _)| b))?;
                 changed = true;

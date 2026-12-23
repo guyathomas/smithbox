@@ -6,7 +6,7 @@ use std::collections::HashSet;
 
 /// How many nodes a graph may have together with all the graphs it is reduced to. The C# has no limit, but needs
 /// gigabytes of memory for this many.
-const MAX_NODES: usize = 5_000_000;
+const MAX_NODES: usize = 2_000_000;
 
 /// A node of an [`AbstractGraph`]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

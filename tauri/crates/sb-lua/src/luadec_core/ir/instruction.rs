@@ -1,7 +1,5 @@
 use super::expression::Use;
-use super::{
-    BlockRef, ConstantType, ExpressionKind, ExpressionRef, FunctionRef, Identifier, IdentifierSet, InstructionRef, Ir,
-};
+use super::{BlockRef, ConstantType, ExpressionKind, ExpressionRef, Identifier, IdentifierSet, InstructionRef, Ir};
 use crate::luadec_core::{lua_file, Interval, Result};
 use std::cell::Cell;
 use std::fmt::{self, Display};
@@ -184,12 +182,6 @@ impl<'a> From<InstructionKind<'a>> for Instruction<'a> {
             self_assign_min_register: i32::MAX,
             always_temporary_register: i32::MAX,
         }
-    }
-}
-
-impl Assignment<'_> {
-    pub fn is_single_assignment(&self) -> bool {
-        self.left_list.len() == 1
     }
 }
 
@@ -618,16 +610,6 @@ impl InstructionRef {
         };
         for expression in expressions {
             expression.parenthesize(ir);
-        }
-    }
-
-    /// The function, if this declares a global one (`IsFunctionDeclaration`), with the name's identifier
-    pub fn as_function_declaration(self, ir: &Ir) -> Option<(Identifier, FunctionRef)> {
-        let (assignment, left) = ir[self].as_single_assignment()?;
-        let identifier = left.as_identifier(ir).filter(|identifier| identifier.is_global())?;
-        match ir[assignment.right?].kind {
-            ExpressionKind::Closure(function) => Some((identifier, function)),
-            _ => None,
         }
     }
 

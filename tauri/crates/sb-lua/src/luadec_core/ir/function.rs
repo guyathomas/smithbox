@@ -140,15 +140,6 @@ impl FunctionRef {
         block
     }
 
-    pub fn remove_block_at(self, ir: &mut Ir, index: usize) -> Result<()> {
-        if index >= ir[self].block_list.len() {
-            return Err(Exception::list_index());
-        }
-        ir[self].block_list.remove(index);
-        self.refresh_block_indices(ir, index);
-        Ok(())
-    }
-
     pub fn remove_all_blocks(self, ir: &mut Ir, matches: impl Fn(BlockRef) -> bool) {
         ir[self].block_list.retain(|&block| !matches(block));
         self.refresh_block_indices(ir, 0);

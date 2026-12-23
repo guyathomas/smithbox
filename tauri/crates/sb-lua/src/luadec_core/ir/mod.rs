@@ -18,7 +18,7 @@ pub use instruction::{
 };
 
 use super::cfg::BasicBlock;
-use super::{lua_file, NetKey};
+use super::{lua_file, Exception, NetKey, Result};
 use std::ops::{Index, IndexMut};
 
 macro_rules! arena_ref {
@@ -53,6 +53,10 @@ arena_ref!(FunctionRef, functions, Function<'a>);
 arena_ref!(BlockRef, blocks, BasicBlock);
 arena_ref!(InstructionRef, instructions, Instruction<'a>);
 arena_ref!(ExpressionRef, expressions, Expression<'a>);
+
+/// A script with 10,000 lines has about 60,000 of each. A small damaged file could take up all memory without a limit.
+const MAX_INSTRUCTIONS: usize = 2_000_000;
+const MAX_EXPRESSIONS: usize = 3_000_000;
 
 /// All the functions of a file with their blocks, instructions and expressions. References are only made by the methods
 /// that add an object, and objects are never removed, so a reference is always valid.
@@ -95,12 +99,13 @@ impl<'a> Ir<'a> {
         self.blocks.len()
     }
 
-    pub fn instruction_count(&self) -> usize {
-        self.instructions.len()
-    }
-
-    pub fn expression_count(&self) -> usize {
-        self.expressions.len()
+    /// Fails if there is too much of everything. To be called for each instruction of the bytecode, since one can become
+    /// 256 of these.
+    pub fn check_size(&self) -> Result<()> {
+        if self.instructions.len() > MAX_INSTRUCTIONS || self.expressions.len() > MAX_EXPRESSIONS {
+            return Err(Exception::stopped("The bytecode is too large."));
+        }
+        Ok(())
     }
 
     /// The constants of a function, as the bytecode file has them.

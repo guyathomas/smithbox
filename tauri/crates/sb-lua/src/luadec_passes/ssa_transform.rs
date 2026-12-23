@@ -36,6 +36,7 @@ pub fn run(ir: &mut Ir, context: &mut FunctionContext, function: FunctionRef) ->
                 }
                 let phi = PhiFunction { left: global, right: vec![global; ir[block].predecessors().len()] };
                 let phi = ir.add_instruction(InstructionKind::PhiFunction(phi));
+                ir.check_size()?;
                 ir[block].phi_functions.try_add(global.reg_num(), phi);
                 work.push_back(block);
             }

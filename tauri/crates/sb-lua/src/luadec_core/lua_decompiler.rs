@@ -14,11 +14,6 @@ pub struct DecompilationResult {
     pub ir_results: Vec<PassIrResult>,
 }
 
-/// How many instructions and expressions the bytecode may be translated to. One instruction of the bytecode can be 256
-/// of them, so a damaged file could take up all memory.
-const MAX_INSTRUCTIONS: usize = 4_000_000;
-const MAX_EXPRESSIONS: usize = 16_000_000;
-
 /// Enough for [`MAX_DEPTH`](super::MAX_DEPTH) in a debug build. Memory is only used as far as the stack gets.
 const STACK_SIZE: usize = 256 << 20;
 
@@ -59,11 +54,7 @@ fn decompile(
         function.parameter_count = lua_function.num_params as i32;
         function.register_count = lua_function.num_params as i32;
         function.constants = &lua_function.constants;
-        language_decompiler.generate_ir(lua_function, &mut ir, ir_function)?;
-        if ir.instruction_count() > MAX_INSTRUCTIONS || ir.expression_count() > MAX_EXPRESSIONS {
-            return Err(Exception::stopped("The bytecode is too large."));
-        }
-        Ok(())
+        language_decompiler.generate_ir(lua_function, &mut ir, ir_function)
     });
     if let Err(e) = result {
         let source = Err(format!("Exception occurred in building IR!\n\n{e}"));

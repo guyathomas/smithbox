@@ -25,4 +25,4 @@ pub use pass_manager::{FunctionContext, Pass, PassIrResult, PassManager};
 
 /// How deep the recursive parts may go (nested expressions, blocks and functions, dominator trees). C# has no limit and
 /// ends the process when its stack is full, which with the 1 MB of a Windows thread is long before this.
-pub(crate) const MAX_DEPTH: u32 = 20_000;
+pub(crate) const MAX_DEPTH: u32 = 10_000;

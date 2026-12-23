@@ -457,6 +457,7 @@ impl LanguageDecompiler for Lua50Decompiler {
         let mut pc = 0;
         while let Some(instruction) = bytecode.next() {
             generator.generate(instruction, &mut pc, &mut || bytecode.next())?;
+            generator.ir.check_size()?;
             let begin = generator.ir[ir_function].begin_block;
             for mut instruction in std::mem::take(&mut generator.instructions) {
                 if instruction.op_location == -1 {
