@@ -1,5 +1,11 @@
 /** The panels of one editor for one project, and where they are. dockview does the docking. */
-import { createDockview, type AddPanelOptions, type DockviewApi, type SerializedDockview } from 'dockview-core'
+import {
+  createDockview,
+  type AddPanelOptions,
+  type DockviewApi,
+  type DockviewGroupPanel,
+  type SerializedDockview,
+} from 'dockview-core'
 import { mount, unmount, untrack } from 'svelte'
 import type { HistoryId, ProjectApi } from '$lib/api'
 import { finishEdits } from '$lib/kit'
@@ -18,7 +24,12 @@ export interface DockView {
 }
 
 type Side = NonNullable<Panel['dock']>
-const ACROSS: Record<Side, 'left' | 'right' | 'below'> = { left: 'left', center: 'right', right: 'right', bottom: 'below' }
+const ACROSS: Record<Side, 'left' | 'right' | 'below'> = {
+  left: 'left',
+  center: 'right',
+  right: 'right',
+  bottom: 'below',
+}
 
 /** `param/rows@1` is the panel in slot 1. A shared one has no slot. */
 const keyOf = (id: string, slot: number) => (panels.get(id)?.shared ? id : `${id}@${slot}`)
@@ -113,6 +124,8 @@ export class EditorDock {
       createTabComponent: ({ id }) => this.#tab(id),
     })
     this.#dock = dock
+    // It would learn its size later, and the sizes of the panels would be lost
+    dock.layout(box.clientWidth, box.clientHeight)
     this.#quietly(() => {
       if (!this.#restore(saved)) this.#arrange()
     })
@@ -148,9 +161,11 @@ export class EditorDock {
     }
     this.#known = saved.known ?? []
     // What came with a newer version
-    for (const [id, panel] of panelsOf(this.editor)) {
-      if (this.#known.includes(id) || panel.open === false) continue
-      for (const view of panel.shared ? this.views.slice(0, 1) : this.views) this.#add(id, view.slot, true)
+    const fresh = panelsOf(this.editor).filter(([id, panel]) => !this.#known.includes(id) && panel.open !== false)
+    for (const [id, panel] of fresh) {
+      for (const view of panel.shared ? this.views.slice(0, 1) : this.views) {
+        this.#place(() => this.#add(id, view.slot, true))
+      }
     }
     if (!dock.panels.length) return false
     this.panel = dock.activePanel && idOf(dock.activePanel.id)
@@ -159,7 +174,9 @@ export class EditorDock {
 
   /** The layout an editor begins with. */
   #arrange() {
-    for (const view of this.views) this.#arrangeView(view.slot)
+    this.#place(() => {
+      for (const view of this.views) this.#arrangeView(view.slot)
+    })
     const first = this.#dock!.panels.find((panel) => slotOf(panel.id) === this.slot) ?? this.#dock!.panels[0]
     first?.api.setActive()
     this.panel = first && idOf(first.id)
@@ -174,6 +191,80 @@ export class EditorDock {
     for (const [id] of on('left').reverse()) this.#add(id, slot, true)
     for (const [id] of on('right')) this.#add(id, slot, true)
     for (const [id, panel] of mine) if (panel.behind) this.#add(id, slot, true)
+  }
+
+  /**
+   * Puts panels in or takes them out, and then sets the sizes: dockview makes all of them the same, or forgets the size of
+   * a new one. `wholeView`: those of the other views share what it takes or leaves.
+   */
+  #place(change: () => void, wholeView = false) {
+    const dock = this.#dock!
+    const before = new Map(dock.groups.map((group) => [group, group.api.width]))
+    const count = dock.groups.length
+    change()
+    if (dock.groups.length === count && [...before.keys()].every((group) => dock.groups.includes(group))) return
+
+    const first = (group: DockviewGroupPanel) => panels.get(idOf(group.panels[0]?.id ?? ''))
+    const side = (group: DockviewGroupPanel) => first(group)?.dock ?? 'center'
+    const shared = (group: DockviewGroupPanel) => first(group)?.shared === true
+    const lefts = new Map(dock.groups.map((group) => [group, group.element.getBoundingClientRect().left]))
+    /** Groups above each other count once. */
+    const total = (groups: DockviewGroupPanel[], width: (group: DockviewGroupPanel) => number) => {
+      const columns = new Map<number, number>()
+      for (const group of groups) {
+        const left = lefts.get(group)!
+        columns.set(left, Math.min(columns.get(left) ?? Infinity, width(group)))
+      }
+      return [...columns.values()].reduce((sum, one) => sum + one, 0)
+    }
+
+    const box = this.#box!
+    const columns = dock.groups.filter((group) => side(group) !== 'bottom')
+    const old = columns.filter((group) => before.has(group))
+    const added = columns.filter((group) => !before.has(group))
+    if (!columns.length) return
+    const wanted = new Map(old.map((group) => [group, before.get(group)!]))
+    const share = (group: DockviewGroupPanel) => first(group)?.size ?? (side(group) === 'center' ? undefined : 0.2)
+
+    for (const group of added) if (shared(group)) wanted.set(group, box.clientWidth * (share(group) ?? 0.2))
+    const common = total(
+      columns.filter((group) => shared(group) && wanted.has(group)),
+      (group) => wanted.get(group)!,
+    )
+    const each = (box.clientWidth - common) / this.views.length
+    for (const { slot } of this.views) {
+      const mine = added.filter((group) => !shared(group) && slotOf(group.panels[0]!.id) === slot)
+      const sized = mine.filter((group) => share(group) !== undefined)
+      for (const group of sized) wanted.set(group, each * share(group)!)
+      const open = mine.filter((group) => share(group) === undefined)
+      // Beside older ones of the same view it takes a part, alone it takes the rest
+      const beside = old.some((group) => slotOf(group.panels[0]!.id) === slot)
+      const rest = beside
+        ? each * 0.3 * open.length
+        : Math.max(each * 0.2, each - total(sized, (one) => wanted.get(one)!))
+      for (const group of open) wanted.set(group, rest / open.length)
+    }
+
+    // The older ones make room: all of them for a view, else what is in the middle if it can
+    const width = (group: DockviewGroupPanel) => wanted.get(group)!
+    const room = box.clientWidth - total(added, width)
+    const middle = old.filter((group) => side(group) === 'center' && !shared(group))
+    const fixed = total(old, width) - total(middle, width)
+    const makesRoom = room - fixed >= 200 * middle.length && middle.length > 0 && !wholeView
+    const shrinks = makesRoom ? middle : wholeView ? old.filter((group) => !shared(group)) : old
+    const kept = total(old, width) - total(shrinks, width)
+    const factor = (room - kept) / total(shrinks, width)
+    for (const group of shrinks) wanted.set(group, width(group) * factor)
+
+    // Each takes from those after it
+    for (const [group, width] of [...wanted].sort(([a], [b]) => lefts.get(a)! - lefts.get(b)!)) {
+      group.api.setSize({ width })
+    }
+    for (const group of dock.groups) {
+      if (side(group) === 'bottom' && !before.has(group)) {
+        group.api.setSize({ height: box.clientHeight * (first(group)?.size ?? 0.3) })
+      }
+    }
   }
 
   #has = (key: string) => this.#dock?.getPanel(key) !== undefined
@@ -194,7 +285,8 @@ export class EditorDock {
     }
 
     const side = panel.dock ?? 'center'
-    const own = dock.panels.filter((other) => slotOf(other.id) === slot || slotOf(other.id) === undefined)
+    const several = this.views.length > 1
+    const own = dock.panels.filter(({ id }) => slotOf(id) === slot || (!several && slotOf(id) === undefined))
     // The next one on its side, of those defined before it
     const order = panelsOf(this.editor)
       .filter(([, other]) => (other.dock ?? 'center') === side)
@@ -203,36 +295,34 @@ export class EditorDock {
     const near = order.slice(0, place).reverse().find(this.#has)
     const after = order.slice(place + 1).find(this.#has)
     const across = side === 'bottom' ? 'right' : undefined
-    const width = this.#box!.clientWidth / Math.max(1, this.views.length)
-    const size =
-      side === 'bottom'
-        ? { initialHeight: this.#box!.clientHeight * (panel.size ?? 0.3) }
-        : side === 'center' && panel.size === undefined
-          ? {}
-          : { initialWidth: width * (panel.size ?? 0.2) }
-
     if (near) {
       dock.addPanel({
         ...options,
-        ...size,
         floating: false,
         position: { referencePanel: near, direction: across ?? 'right' },
       })
     } else if (after) {
-      dock.addPanel({ ...options, ...size, floating: false, position: { referencePanel: after, direction: 'left' } })
-    } else if (own.length && this.views.length === 1) {
-      dock.addPanel({ ...options, ...size, floating: false, position: { direction: ACROSS[side] } })
+      dock.addPanel({ ...options, floating: false, position: { referencePanel: after, direction: 'left' } })
+    } else if (panel.shared || (own.length && !several)) {
+      dock.addPanel({ ...options, floating: false, position: { direction: ACROSS[side] } })
     } else if (own.length) {
       // With several views it stays with its own
       const center = own.find((other) => (panels.get(idOf(other.id))?.dock ?? 'center') === 'center') ?? own[0]!
       dock.addPanel({
         ...options,
-        ...size,
         floating: false,
         position: { referencePanel: center.id, direction: ACROSS[side] },
       })
     } else {
-      dock.addPanel({ ...options, initialWidth: width, floating: false, position: { direction: 'right' } })
+      // Another view goes before what all of them share at the right
+      const shared = dock.panels.find(
+        (other) => slotOf(other.id) === undefined && panels.get(idOf(other.id))?.dock === 'right',
+      )
+      dock.addPanel({
+        ...options,
+        floating: false,
+        position: shared ? { referencePanel: shared.id, direction: 'left' } : { direction: 'right' },
+      })
     }
   }
 
@@ -275,10 +365,11 @@ export class EditorDock {
     for (const group of dock.groups) {
       if (group.model.header.hidden !== alone) group.model.header.hidden = alone
       const others = group.panels.map((panel) => panel.id)
-      for (const key of others) this.#companions.set(
-        key,
-        others.filter((other) => other !== key),
-      )
+      for (const key of others)
+        this.#companions.set(
+          key,
+          others.filter((other) => other !== key),
+        )
     }
   }
 
@@ -310,7 +401,7 @@ export class EditorDock {
       this.#waiting.push(() => this.show(id, slot, focus))
       return
     }
-    this.#add(id, slot, false)
+    this.#place(() => this.#add(id, slot, false))
     const key = keyOf(id, slot)
     this.#dock!.getPanel(key)?.api.setActive()
     if (focus) this.focus(key)
@@ -325,7 +416,7 @@ export class EditorDock {
     const panel = this.#dock?.getPanel(keyOf(id, slot))
     if (!panel || panels.get(id)?.closable === false) return
     finishEdits()
-    this.#dock!.removePanel(panel)
+    this.#place(() => this.#dock!.removePanel(panel))
   }
 
   toggle(id: string, slot = this.slot) {
@@ -388,7 +479,9 @@ export class EditorDock {
     let slot = 0
     while (this.views.some((one) => one.slot === slot)) slot++
     this.views.push({ slot, view, text: '' })
-    this.#quietly(() => this.#arrangeView(slot))
+    this.#quietly(() => {
+      this.#place(() => this.#arrangeView(slot), true)
+    })
     this.#seen()
     this.activate(slot)
     const first = this.#dock!.panels.find((panel) => slotOf(panel.id) === slot)
@@ -401,7 +494,9 @@ export class EditorDock {
     if (!gone || this.views.length < 2) return
     this.views = this.views.filter((one) => one !== gone)
     this.#quietly(() => {
-      for (const panel of [...this.#dock!.panels]) if (slotOf(panel.id) === gone.slot) this.#dock!.removePanel(panel)
+      this.#place(() => {
+        for (const panel of [...this.#dock!.panels]) if (slotOf(panel.id) === gone.slot) this.#dock!.removePanel(panel)
+      }, true)
     })
     this.#seen()
     if (this.slot === gone.slot) this.activate(this.views.at(-1)!.slot)

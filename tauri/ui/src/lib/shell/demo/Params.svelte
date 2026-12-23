@@ -1,7 +1,15 @@
 <script lang="ts">
   import { SearchField, Toolbar } from '$lib/kit'
 
-  const names = ['AtkParam_Npc', 'AtkParam_Pc', 'Bullet', 'EquipParamGoods', 'EquipParamWeapon', 'NpcParam', 'SpEffectParam']
+  const names = [
+    'AtkParam_Npc',
+    'AtkParam_Pc',
+    'Bullet',
+    'EquipParamGoods',
+    'EquipParamWeapon',
+    'NpcParam',
+    'SpEffectParam',
+  ]
   let chosen = $state('NpcParam')
 </script>
 

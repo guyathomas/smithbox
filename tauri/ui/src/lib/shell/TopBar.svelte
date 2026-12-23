@@ -108,14 +108,12 @@
     const all = panelsOf(dock.editor)
     const shown = all.length > 1 ? all.filter(([, panel]) => panel.closable !== false) : []
     return [
-      ...shown.map(
-        ([id, panel]): MenuItem => ({
-          label: t(panel.title),
-          checked: dock.isOpen(id),
-          shortcut: id.endsWith('/tools') ? keyText('Toggle_Tools_Menu') : undefined,
-          onselect: () => dock.toggle(id),
-        }),
-      ),
+      ...shown.map(([id, panel]): MenuItem => ({
+        label: t(panel.title),
+        checked: dock.isOpen(id),
+        shortcut: id.endsWith('/tools') ? keyText('Toggle_Tools_Menu') : undefined,
+        onselect: () => dock.toggle(id),
+      })),
       ...(dock.canAddView
         ? [
             ...(shown.length ? ['-' as const] : []),

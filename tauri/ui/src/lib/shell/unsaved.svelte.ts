@@ -108,9 +108,7 @@ async function saveEverything(action: UnsavedAction, subjects: Subject[]) {
   for (const draft of draftsOf(action, subjects)) await draft.save().catch(failed(draft.name))
   for (const { id, name } of subjects) {
     if (id === undefined) continue
-    await projectApi(id)
-      .startTask('files/save-all')
-      .done.catch(failed(name))
+    await projectApi(id).startTask('files/save-all').done.catch(failed(name))
   }
 }
 
@@ -173,7 +171,11 @@ async function guarded(
 const subject = ({ id, guid, name }: OpenProjectInfo): Subject => ({ id, guid, name })
 
 export const closeProject = (project: OpenProjectInfo) =>
-  guarded('Unload', [subject(project)], (discard) => startAppTask('project/close', { project: project.id, discard }).done)
+  guarded(
+    'Unload',
+    [subject(project)],
+    (discard) => startAppTask('project/close', { project: project.id, discard }).done,
+  )
 
 export const reloadProject = (project: OpenProjectInfo) =>
   guarded(

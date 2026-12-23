@@ -8,7 +8,9 @@
   let { dock, id, slot }: { dock: EditorDock; id: string; slot: number | undefined } = $props()
 
   const panel = $derived(panels.get(id))
-  const view = $derived(slot === undefined || dock.views.length < 2 ? undefined : dock.views.find((v) => v.slot === slot))
+  const view = $derived(
+    slot === undefined || dock.views.length < 2 ? undefined : dock.views.find((v) => v.slot === slot),
+  )
   const closable = $derived(panel?.closable !== false)
 
   const items = (): MenuItem[] => [
@@ -41,7 +43,13 @@
     {#if closable}
       <!-- A press on it is no beginning of a drag -->
       <span class="close" onpointerdown={(event) => event.stopPropagation()}>
-        <IconButton plain icon="Times" label={t('SHELL_Close_Panel')} tabindex={-1} onclick={() => dock.close(id, slot)} />
+        <IconButton
+          plain
+          icon="Times"
+          label={t('SHELL_Close_Panel')}
+          tabindex={-1}
+          onclick={() => dock.close(id, slot)}
+        />
       </span>
     {/if}
   </div>

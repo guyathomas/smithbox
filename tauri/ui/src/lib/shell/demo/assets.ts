@@ -7,7 +7,7 @@ interface TextFile {
 
 const files = import.meta.glob<TextFile>(
   [
-    '../../../../../../src/Smithbox.Data/Assets/Localization/English/{Logger,Program,*nsaved*,Param*,*Stub*,Editor*,Project*,Settings*,Map-Editor*,Model*,Text-Editor*,Preferences*}.json',
+    '../../../../../../src/Smithbox.Data/Assets/Localization/English/{Logger,System,Input-Common,Program,*nsaved*,Param*,*Stub*,Editor*,Project*,Settings*,Map-Editor*,Model*,Text-Editor*,Preferences*}.json',
     '../../../../../assets/Localization/English/core-shell-ui.json',
   ],
   { eager: true, import: 'default' },

@@ -224,6 +224,12 @@
   height: 100%;
 }
 
+/* One tab alone is cut to its group. More of them go into the list at the end */
+.dv-tab:only-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
 .dv-tabs-overflow-dropdown-default {
   display: flex;
   flex: none;

@@ -163,7 +163,7 @@
   }
 
   .active {
-    background: var(--ImGui_ButtonActive);
+    background: var(--ImGui_Selection);
     box-shadow: inset 0.2rem 0 var(--ImGui_Input_CheckMark);
   }
 

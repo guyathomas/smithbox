@@ -22,7 +22,13 @@
 </script>
 
 {#if slow && first}
-  <button type="button" bind:this={button} aria-expanded={open} aria-label={t('SHELL_Tasks')} onclick={() => (open = !open)}>
+  <button
+    type="button"
+    bind:this={button}
+    aria-expanded={open}
+    aria-label={t('SHELL_Tasks')}
+    onclick={() => (open = !open)}
+  >
     <Progress
       value={first.progress}
       label={shell.tasks.length > 1 ? `${first.title} (+${shell.tasks.length - 1})` : first.title}

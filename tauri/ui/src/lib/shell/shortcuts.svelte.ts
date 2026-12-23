@@ -126,7 +126,8 @@ function ofTheBrowser(event: KeyboardEvent, typing: boolean): boolean {
     // The whole page would be selected
     if (event.code === 'KeyA') return !typing
   }
-  if (event.altKey && !ctrl(event) && (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) return !mac || !typing
+  if (event.altKey && !ctrl(event) && (event.code === 'ArrowLeft' || event.code === 'ArrowRight'))
+    return !mac || !typing
   return BARE_KEYS.has(event.code) || event.key === 'BrowserBack' || event.key === 'BrowserForward'
 }
 
