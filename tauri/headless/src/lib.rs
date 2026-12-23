@@ -16,8 +16,11 @@ pub fn register(r: &mut Registry) {
     sb_project::register(r);
     sb_edit::register(r);
     sb_core::register(r);
-    ed_fx::register(r);
+    sb_process::register(r);
     ed_text::register(r);
+    sb_render::register(r);
+    ed_fx::register(r);
+    ed_model::register(r);
     ed_param::register(r);
     ed_project::register(r);
     ed_tae::register(r);

@@ -73,6 +73,7 @@ dependencies = [
  "parking_lot",
  "sb-contract",
  "sb-core",
+ "sb-render",
  "sb-servers",
  "sb-settings",
  "serde",
@@ -83,6 +84,7 @@ dependencies = [
  "tauri-runtime-wry",
  "tokio",
  "tracing",
+ "ts-rs",
  "webview2-com",
  "windows",
 ]
@@ -798,6 +800,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "data-encoding"
+version = "2.11.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4583a4551df46e2792f82ceeac45e850d2e2d5debba0b91f102385cda5b11f06"
+
+[[package]]
 name = "dbus"
 version = "0.9.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1030,11 +1038,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-model"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-havok",
+ "sb-io",
+ "sb-mapfiles",
+ "sb-msb",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-param"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
+ "ed-text",
  "fancy-regex",
  "flate2",
  "icu_collator",
@@ -1049,6 +1082,7 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-scripts",
  "sb-settings",
  "serde",
  "serde_json",
@@ -1763,6 +1797,7 @@ name = "headless"
 version = "3.0.0"
 dependencies = [
  "ed-fx",
+ "ed-model",
  "ed-param",
  "ed-project",
  "ed-tae",
@@ -1770,7 +1805,9 @@ dependencies = [
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-process",
  "sb-project",
+ "sb-render",
  "sb-servers",
  "sb-settings",
  "serde",
@@ -3833,6 +3870,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-process"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "notify",
+ "parking_lot",
+ "sb-contract",
+ "sb-core",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+ "windows",
+]
+
+[[package]]
 name = "sb-project"
 version = "3.0.0"
 dependencies = [
@@ -3862,9 +3917,15 @@ dependencies = [
  "parking_lot",
  "png",
  "pollster 1.0.3",
+ "sb-contract",
  "sb-core",
+ "serde",
+ "serde_json",
  "thiserror 2.0.23",
  "tracing",
+ "ts-rs",
+ "tungstenite",
+ "uuid",
  "wgpu",
 ]
 
@@ -4169,6 +4230,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4eceb519ec34d8290aaf6e46f435102f2bfa63f22b05a144fb16ab266d3b198"
 dependencies = [
  "stable_deref_trait",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.2",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -5070,6 +5142,22 @@ dependencies = [
  "quote",
  "syn 2.0.119",
  "termcolor",
+]
+
+[[package]]
+name = "tungstenite"
+version = "0.30.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e48ac77174b19c110a50ab2128b24215ac9cb40e0e12e093fb602d175c569d22"
+dependencies = [
+ "bytes",
+ "data-encoding",
+ "http",
+ "httparse",
+ "log",
+ "rand 0.10.5",
+ "sha1",
+ "thiserror 2.0.23",
 ]
 
 [[package]]

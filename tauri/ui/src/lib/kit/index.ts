@@ -42,7 +42,7 @@ export { hasText, look, setLook, setTexts, setTheme, startKit, t, type Colors, t
 export type { Color } from './color'
 export { confirm, type Question } from './confirm'
 export { drag, drop, type DragData, type DragMove, type DragOptions, type DropOptions, type DropPlace } from './drag'
-export { finishEdits } from './edit.svelte'
+export { finishEdits, joinEdits } from './edit.svelte'
 export { isDialogOpen, isTextEntry } from './focus'
 export { icons, type IconName } from './icons'
 export { latest } from './latest'

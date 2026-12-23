@@ -1,0 +1,146 @@
+import type { InputEvent, ViewportId } from '../../../bindings/sb-render/presenter'
+import { readPicture, type Picture } from './picture'
+import { openSource, type Listener, type PictureSource, type SourceOptions } from './source'
+
+export interface ClientOptions {
+  viewport: ViewportId
+  /** Called for each picture, at once. */
+  paint: (picture: Picture) => void
+  /** There won't be any more. */
+  ended?: () => void
+  /** How many pictures may be on their way at the same time. */
+  ahead?: number
+  only?: SourceOptions['only']
+}
+
+/** Tries again so often when the connection breaks, in milliseconds. */
+const RETRIES = [100, 500, 2000]
+
+/**
+ * Asks for pictures and sends what the user does. Everything the user did since the last frame of the screen goes in one
+ * message, and no more pictures are asked for than the screen has frames. A picture that is late doesn't cost a whole
+ * frame more: the next one is then asked for as soon as it is here.
+ */
+export class ViewportClient {
+  readonly #options: ClientOptions
+  readonly #ahead: number
+  readonly #page = crypto.getRandomValues(new Uint32Array(1))[0]!
+  #source: PictureSource | undefined
+  #size: [number, number] = [0, 0]
+  #events: InputEvent[] = []
+  #input = 0
+  #received = 0
+  #asked = 0
+  /** A frame of the screen has passed since the last picture was asked for. */
+  #due = true
+  #changed = false
+  #frame: number | undefined
+  #retries = 0
+  /** It has shown something, so what comes after is another try. */
+  #again = false
+  #closed = false
+
+  constructor(options: ClientOptions) {
+    this.#options = options
+    this.#ahead = options.ahead ?? 2
+    void this.#connect()
+  }
+
+  get kind(): PictureSource['kind'] | undefined {
+    return this.#source?.kind
+  }
+
+  /** In pixels of the screen. */
+  resize(width: number, height: number) {
+    if (width === this.#size[0] && height === this.#size[1]) return
+    this.#size = [width, height]
+    this.#changed = true
+    this.#schedule()
+  }
+
+  /** Returns its number: pictures with this or a higher one show it. */
+  add(event: InputEvent): number {
+    if (!this.#closed) {
+      this.#events.push(event)
+      this.#schedule()
+    }
+    return ++this.#input
+  }
+
+  close() {
+    this.#closed = true
+    this.#source?.close()
+    if (this.#frame !== undefined) cancelAnimationFrame(this.#frame)
+  }
+
+  async #connect() {
+    this.#received = this.#asked = 0
+    let over = false
+    const listener: Listener = {
+      picture: (data) => this.#take(data),
+      ended: () => {
+        over = true
+        this.#lost()
+      },
+    }
+    try {
+      const { viewport, only } = this.#options
+      const source = await openSource(viewport, listener, { only, again: this.#again, page: this.#page })
+      if (this.#closed) return source.close()
+      if (over) return
+      this.#source = source
+      this.#changed = true
+      this.#send()
+    } catch (error) {
+      console.warn('The viewport has no connection', error)
+      this.#lost()
+    }
+  }
+
+  #lost() {
+    this.#source = undefined
+    if (this.#closed) return
+    const delay = RETRIES[this.#retries++]
+    if (delay === undefined) {
+      this.close()
+      this.#options.ended?.()
+    } else setTimeout(() => !this.#closed && void this.#connect(), delay)
+  }
+
+  #take(data: ArrayBuffer) {
+    const picture = readPicture(data)
+    this.#received = picture.number
+    this.#retries = 0
+    this.#again = true
+    try {
+      this.#options.paint(picture)
+    } finally {
+      // A mistake in what is done with the picture doesn't stop the next one
+      if (this.#due) this.#send()
+    }
+  }
+
+  #schedule() {
+    this.#frame ??= requestAnimationFrame(() => {
+      this.#frame = undefined
+      this.#due = true
+      this.#send()
+    })
+  }
+
+  #send() {
+    if (!this.#source) return
+    const asks = this.#due && this.#asked < this.#received + this.#ahead
+    if (asks) {
+      this.#asked++
+      this.#due = false
+    }
+    if (asks || this.#changed || this.#events.length) {
+      this.#source.request({ size: this.#size, pictures: this.#asked, input: this.#input, events: this.#events })
+      this.#events = []
+      this.#changed = false
+    }
+    // Until the next frame of the screen nothing more may be asked for. At rest this ends, since no picture comes
+    if (!this.#due) this.#schedule()
+  }
+}

@@ -1,3 +1,12 @@
 //! The 3D view. It draws into textures and knows nothing of windows, so it also runs where there is no screen.
 
 pub mod gpu_core;
+pub mod presenter;
+
+use sb_contract::Registry;
+/// For the crates that draw: they need the same version
+pub use wgpu;
+
+pub fn register(r: &mut Registry) {
+    r.module("sb-render/presenter", presenter::register);
+}

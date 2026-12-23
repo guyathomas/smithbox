@@ -35,7 +35,6 @@ public sealed class MapFilesFixtures : IFixtureGenerator
             new Values<Guid>(g => g.ToByteArray()),
             new Values<ACB.Asset>(a => new { a.AbsolutePath, a.RelativePath, kind = Kind(a) }),
             new Values<ACB.Asset.Model.MemberList>(l => new { l.Unk00, items = l.ToArray() }),
-            new Values<FVB.Property>(p => new { p.ID, value = Value(p) }),
             new Values<MFR.Entry>(e => new
             {
                 e.Cell, e.Type, e.Padding05, e.HalfExtents, e.HalfExtentsW, e.AxisX, e.AxisY, e.AxisZ, e.Center
@@ -115,14 +114,6 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         ACB.Asset.GITexture g => new { GiTexture = new { g.Unk10 } },
         ACB.Asset.PWV => "Pwv",
         _ => asset.Type.ToString()
-    };
-
-    private static object Value(FVB.Property property) => property.Type switch
-    {
-        FVB.PropertyType.Int => new { Int = property.IntValue },
-        FVB.PropertyType.Enum => new { Enum = property.IntValue },
-        FVB.PropertyType.Float => new { Float = property.FloatValue },
-        _ => new { Bool = property.ByteValue }
     };
 
     private static T Get<T>(HKXPWV file, string name) => (T)typeof(HKXPWV).GetProperty(name, Hidden).GetValue(file);

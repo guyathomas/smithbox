@@ -1,0 +1,360 @@
+{
+  "Game": "SDT",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/map/m11_00_00_00/m11_00_00_00.edgebdt": "QkRGNAAAAAAAAAEAAAAAADAAAAAAAAAAMDdEN1I2AAAAAAAAAAAAAAAAAAAAAAAARENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAFAAAAAhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2FgYGBkYGBgZoCBBntMjCyHygbpY0IIMgAA9H0FRwAAAERDWAAAAQAAAAAAGAAAACQAAABEAAAATERDUwAAAABQAAAAIURDUABERkxUAAAAIAkAAAAAAAAAAAAAAAAAAAAAAQEARENBAAAAAAh42mNhYGBgZGBgSGaAgQZ7TIwsh8oG6WNCCDIAABWMBgc=",
+    "game/map/m11_00_00_00/m11_00_00_00.edgebhd": "QkhGNAAAAAAAAAEAAgAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAABgAQAAAAAAAEAAAAD/////bQAAAAAAAABtAAAAAAAAADAAAAABAAAAiAAAAEAAAAD/////bQAAAAAAAABtAAAAAAAAAKAAAAACAAAA8gAAAE4AOgBcAE4AVABDAFwAbQBhAHAAXABtADEAMQBfADAAMABfADAAMABfADAAMABcAG0AMQAxAF8AMAAwAF8AMAAwAF8AMAAwAF8AMAAwADAAMAAwADMALgBlAGQAZwBlAC4AZABjAHgAAABOADoAXABOAFQAQwBcAG0AYQBwAFwAbQAxADEAXwAwADAAXwAwADAAXwAwADAAXABtADEAMQBfADAAMABfADAAMABfADAAMABfADAAMAAwADAAOQA5AC4AZQBkAGcAZQAuAGQAYwB4AAAAAAAAAIABAAAAAAAAAgAAABAICAABAAAAAAAAAAEAAAABAAAA1PSwnAAAAADz8jY3AQAAAA==",
+    "game/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJgAAAFORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZM9TsNAEIU/OxFKQWEhCkRFkSJV4ghEJBosEqgiFxGiRUj8NLhJAm1SchkkjpASUVAijsEFkKNZz+LFsSki8az1eGafd+fNzp7EgwMMPHwgyhzC3qA3OoSm+pGnrGnd2EB94adpms7lZ8Ba4b8CTw7nU9eydlGDlzq8ATFHdIg5p0+HhC5dLgkJS97Zs0+bW+555Ibx2ivcMeaKCROrW3WJjKDRQF1jZXz031tivx+eWxI/G16cjhiyi0/k5/XzCuM35sd2/Mzb+pbyIav6KvZ8aGrNzblU8Iw2h4eeiZtL5v8vZA+r78tTrX5mA5ufBzX93KjQJb7lCEKNuRIXXm7tdxUKpWET2CrssQ4SM9okTLk2eebd5967csy0V1zfQuIzUzdpxG3tG7mvkvOO+ta6KC+Fu09VvIrjzv/Fyeckh1XdeS8uAdALTag=",
+    "game/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA7AAAAEeRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZKxSgNBFEXPbERSpFjEyipFCqswC8GAjUGj1bpFCFYLEshqk0WRYJv8gz9k6ef4Bysz8yaZbFyQgHeZeXPf3OXNfTPX2XiAhUIBI0fQw/FwcgE94edKVMsjL7cw+qqqqnXkuI9awRcwBzIuycmYckNOyYxXGxMSHtHonbl5x83uG5BzzwtzChZ//qfPEwveKXgTX13xYY4dt9ve1sZimnycBinu0ofbCSlnRIyibb9UbexifeXHZt/381c9SJf30I2gJz02iBt09g4CHXJP4Vkc/1+YGt7ftxKvkYuxP5+CliyPG3wZ3gq4llxo8VMKmejXTai1hg5wUqtxCEo7+pQs7dt/ZkZJESjUXu0tVvJWQu5h8it+AOdMPu0=",
+    "game/map/mapstudio/m11_00_00_00.msb.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHQgAAAIuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7Zk/T9tAGMZ/DkRqVQnRoRJDh0gsVScKDN2wo1gUicRREpCYwpgFiblTRoZ+gI4e+xGqLo3ahZGPwEfoyAay773kbOzUATkh0T1R9NjOve/9yfOe7+5tdus1B9gkgnO/DVSBL/E9DISvhT848lz4h3CTgAY+x/Rp49HBo0mfLj1lRxKfhdeFXeELdsafPYrD9O8Y/p0p/vef4L+aan8lVW6Q037TPqt9WfZm+7al7EgMboV9TvFp0csZd213J+W3pMFtAo4K2O3o8sIdAk7o4f/HbiDlr4SP8TjDpzPF7nXULz2ga9JPGfDRK8XhG8XDDcXnbxVvvpNyW4ov3+t+RnX16ObUG5KNX+Or4YGSj+tCzYPQg3+eeq6+94K4/pSfhvTnu3CYEswoLaAUkvHQH19bvBzo/z7vt2kou02mvh1jvpnoOw/z1/e+1feLxLLo25TaRN/Xf4AD+NpQ9x//QujC8LcsCxYwf3+atbsWJWJZ9C1LooLzd9LXfPW9O0PrLMrGsuhb7wWLr08Uz1/fs+xMLcrGMui7mprDn7v+1rr+Jqz3za5UcG6+LKYged5g95erjDLjJF0223Y+sfccmPEa7ZUrj+I1OgOqjdR5UIT1+qLi1Z4HrTZsvM4Wr5XMeJ3EZdJykfFq9/+rCBuvFEL0Xr2S/MxP4SYe7Tgrc0KDI4JxvkbnbgK6cdZJZ26Unxux18jyUyegFdu24uyP9tKJM2CHseEDQBV7jQ==",
+    "game/obj/o000100.objbnd.dcx": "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",
+    "game/obj/o000101.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABDsAAAFqRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZPPSgJRFMZ/d9IQbGHRqpUL1zKCJLRJytwkEhJB4GZEjcw/EUO4SjftC3qAHqFHaBlE1DboAVr2BhPnzp0cJ3UR9A2HM98939xzzz1ndqqlPBqKGFD0CXahVKhtQsbwG2VUrqjgwHDRe57nJY0uGdKvx+FtgeZewTAOHyHN2PJjgX9Q8AR8LtjHjkETyCtwcTijRR9waOPS4gKoskWdKofsUqeJo5V1BjToaG/rJ6ctyrO06XJp9orGGpzqfIJzcy9y/FQigaEs6RuG8tX1q/D959tj0Zys3g0l9p7rvEi8P3DTTro3aLa6+rsoL1eO9mpU2MCiaE36pSI2jfF2YD/xoJ8z9ehZmIW0BRnTG0Fqjk73JaTD9C58Fp//LyRHUN+XMrVavk8F51N+fwTLc+oSHmgEtlkLl/hoEokP3uchcjWsAGuRHH9BT1uWHq7+J6ZnVaB+5Z5gZGYlzAPI+ig8j9+CsGJU",
+    "project/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABDsAAAFlRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZK9TgJBFIW/WdAQtSDGyoqCmuwmRBIbiaIVUhBiRaIoS0FYl5CNLbyDjaUPYGFhZWVp4wOY+ACWvsGa+ZMBxBgTz2bmzLlzdu/eubPfqJVREGSAqhb4lVqluQNFo2+EcSVZxWdGS3+apum68Vm+FfCegTvHM/H0nuV7Ac/A4w/f8bPwtgJNAeeE9IgZEQINdmnToMUBbSI6DBUHBJzi48/My3f0rJ8ybY6J6RIy+PU7JXoMuCJkBHTokZg1TMw5yZLzuZxifdo6Vg+ut+R6bbv1IOOvQf/FeiQu46TQKURxNxwofVQ/OWxSZxuPqjftl5gbs5js2fG1b/v5rR90lxdR8KDo/GB+iU/1zi3E9Nf9F63/FzKHre9DmFo9zXmnGfLuS6wuqUtq65HwTcwt8ckkkmzXyzB3NGwAm3M5/oJIjRIRCV1gyIiYPiEXJMohFnJPMTZ3xdUWMj527+MnVB5elA==",
+    "project/obj/o999999.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAAsAAAATRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjay8svUUhUyM1PSc0BABfVBAQ="
+  },
+  "Counts": {
+    "MapPieces": 5094,
+    "Characters": 129,
+    "Assets": 1396,
+    "Parts": 164,
+    "Collisions": 29
+  },
+  "Containers": [
+    {
+      "List": "MapPieces",
+      "Path": "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx",
+      "Name": "m11_00_00_00_000003",
+      "Map": "m11_00_00_00",
+      "Models": [
+        "m11_00_00_00_000003"
+      ]
+    },
+    {
+      "List": "MapPieces",
+      "Path": "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx",
+      "Name": "m11_00_00_00_000004",
+      "Map": "m11_00_00_00",
+      "Models": [
+        "m11_00_00_00_000004"
+      ]
+    },
+    {
+      "List": "Assets",
+      "Path": "/obj/o000100.objbnd.dcx",
+      "Name": "o000100",
+      "Map": null,
+      "Models": [
+        "o000100",
+        "o000100_1"
+      ]
+    },
+    {
+      "List": "Assets",
+      "Path": "/obj/o000101.objbnd.dcx",
+      "Name": "o000101",
+      "Map": null,
+      "Models": [
+        "o000101"
+      ]
+    },
+    {
+      "List": "Assets",
+      "Path": "/obj/o999999.objbnd.dcx",
+      "Name": "o999999",
+      "Map": null,
+      "Models": []
+    }
+  ],
+  "Sidecars": {
+    "MapPieces": {
+      "Edge": [
+        "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx"
+      ],
+      "Grass": [
+        "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx"
+      ]
+    },
+    "Characters": {
+      "Edge": [],
+      "Grass": []
+    },
+    "Assets": {
+      "Edge": [
+        "/obj/o000100.objbnd.dcx"
+      ],
+      "Grass": []
+    },
+    "Parts": {
+      "Edge": [],
+      "Grass": []
+    },
+    "Collisions": {
+      "Edge": [],
+      "Grass": []
+    }
+  },
+  "Models": [
+    {
+      "Model": "/obj/o000100.objbnd.dcx|o000100_1",
+      "Mark": "o000100_1",
+      "Vanilla": "o000100_1",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": "040000000100000064000000000000000000803F0000803F0000803F0000803F0000803F00000000000000000000803F00000000000000000000803F0000000064000000020000000000000000000000",
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": {
+        "Name": "o000100_1",
+        "Binder": null,
+        "Mark": "o000100_1"
+      },
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/obj/o000100.objbnd.dcx|o000100",
+      "Mark": "o000100",
+      "Vanilla": "o000100",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": "040000000100000064000000000000000000803F0000803F0000803F0000803F0000803F00000000000000000000803F00000000000000000000803F0000000064000000020000000000000000000000",
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/obj/o000101.objbnd.dcx|o000101",
+      "Mark": "o000101",
+      "Vanilla": "o000101",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx|m11_00_00_00_000003",
+      "Mark": "000003",
+      "Vanilla": "000003",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": "040000000100000003000000000000000000803F0000803F0000803F0000803F0000803F00000000000000000000803F00000000000000000000803F0000000003000000020000000000000000000000",
+      "Grass": "0100000028000000140000000100000024000000030000001800000001000000180000000100000000000000000000000000000001000000000000000000000000000000000000000000803F00000000000000000000000000000000000000000000803F00000000000000000000803F000000000000000000000000000000000000000000000000000000000000803F0000803F0000000000000000000000000000000000000000000000000000803F000000000000000001000000020000000000000000000000000000000000803F0000803F0000803F",
+      "Acb": null,
+      "IsEdgeOfMap": true,
+      "Collision": null,
+      "EdgePlacements": [
+        {
+          "MapPiece": "m000003_0000",
+          "Collision": "h000003_0000",
+          "ToModel": [
+            0.84382933,
+            -0.5188459,
+            -0.13693482,
+            0,
+            0.5,
+            0.8528686,
+            -0.15038377,
+            0,
+            0.19481334,
+            0.05843079,
+            0.9790985,
+            0,
+            5.0741796,
+            -7.467763,
+            4.442436,
+            1.0000001
+          ]
+        },
+        {
+          "MapPiece": "m000003_0001",
+          "Collision": "h000003_0000",
+          "ToModel": [
+            0.917002,
+            0.040113643,
+            0.78146195,
+            0,
+            -0.08715575,
+            0.49809736,
+            -1.8626445E-09,
+            0,
+            0.3892442,
+            0.017027227,
+            -1.8410094,
+            0,
+            280.64658,
+            10.770968,
+            1925.5035,
+            1
+          ]
+        },
+        {
+          "MapPiece": "m000003_0002",
+          "Collision": "h000003_0000",
+          "ToModel": [
+            0.83867055,
+            0,
+            -0.54463905,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0.54463905,
+            0,
+            0.83867055,
+            0,
+            10,
+            -2.5,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "Model": "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx|m11_00_00_00_000004",
+      "Mark": "project",
+      "Vanilla": "game",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/obj/o000100.objbnd.dcx|o000100",
+          "Kind": "Move",
+          "Value": 1
+        },
+        {
+          "Model": "/obj/o000100.objbnd.dcx|o000100_1",
+          "Kind": "Move",
+          "Value": 2
+        },
+        {
+          "Model": "/obj/o000100.objbnd.dcx|o000100_1",
+          "Kind": "Edge",
+          "Value": 3
+        },
+        {
+          "Model": "/obj/o000101.objbnd.dcx|o000101",
+          "Kind": "NewEdge",
+          "Value": 101
+        },
+        {
+          "Model": "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx|m11_00_00_00_000003",
+          "Kind": "Grass",
+          "Value": 4
+        },
+        {
+          "Model": "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx|m11_00_00_00_000004",
+          "Kind": "NewGrass",
+          "Value": 5
+        }
+      ],
+      "Sidecars": {
+        "MapPieces": {
+          "Edge": [
+            "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx"
+          ],
+          "Grass": [
+            "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx",
+            "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx"
+          ]
+        },
+        "Characters": {
+          "Edge": [],
+          "Grass": []
+        },
+        "Assets": {
+          "Edge": [
+            "/obj/o000100.objbnd.dcx",
+            "/obj/o000101.objbnd.dcx"
+          ],
+          "Grass": []
+        },
+        "Parts": {
+          "Edge": [],
+          "Grass": []
+        },
+        "Collisions": {
+          "Edge": [],
+          "Grass": []
+        }
+      },
+      "Saved": {
+        "project/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABJgAAAFQRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZM9TsNAEIU/OxFKQWEhCkRFkSJV4ghEJBoiEqgiFxGiRUj8NLhJAm1cchkkjpASUVAijsEFkKNZz+LFsSki8az17Mw+e+fNzp5EwwMMPHygnzmEvWFvfAhN9fuesmZ1YwP1hZ+maZrIx4C1wn8FnhzOp/7L2kUNXurwBkQc0SHinAEdYrp0uSQkLHlnzz5tbrnnkRsma//hjglXTJla3apLZASNBuoaK+Nj8N4S+/3w3JL42ejidMyIXXz6fl4/rzB+Izm242fd1reUD1nVV7HnQ1Nrbs6lgme0OTz0TNxcMv9/IXtYfV+eavUzG9j8PKjpdKNCl/iWIwg15kpceLm18yoUSsMmsFXYYx3EZrSJmXFt8sy7z7135Zhrr7i+hcTnpm7SiNvaN3JfJecd9a11UV6KxLZuMe7s786ruH9x8jXJYVV33otL0JhNqQ==",
+        "project/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABdsAAAGpRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZTPSsNAEMZ/ia2Iioj0IJ56UPAkKRQLXhStnmoPIp4KWm0qlNZIDV7bd/AFfARBH8CjF8Gjgnj26BtEZrNr1tqICIJf2J3M7LeZPzvZ9Wq5iIJDBliLFbxSubSzDPNaP3A1KxQW5LUu/CiKognNm7D4ryPwYHH6eo+Rpy7cAS8W51HvN/ItA1cZOHfSfT1k4TkLUy4c4tMkoIsPVFmhRpVdNqjRoc6pkgUK7OPhfZrTV+I5forU2CaggU/7x3uWaNLmHJ/uP4vrmC51zjgD6jQJdYz6fPVZiZgeG1PS6DIqhYucA4zP7d6IfSG6zon9qdC6HwFOgjBfz3eCht9W+7Yqe5s7VJjDVd82/eYMjM/or5rxsa5Jw/moXh4G6dt5k4TkRDo8i4fuPTuWWP9biA+T35ujc3VjOW3ic0BqLRhNyUt0wxF42maneOsk0rynYaA0TAIzAz5+g44aS3QIacgdQZeAFj5HhIrhfPGdoKd7BUs3EHtP1W0RyOm+kftNYp7VupE2hpfi0rTuAGz/aRyb+x0n+ZbE8DXvpBeNxfrf3gHMs4Tz",
+        "project/obj/o000100.objbnd.dcx": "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",
+        "project/obj/o000101.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABQsAAAGaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZO/SgNBEMZ/d+YkoEUM2lilsA4RRMFG8V+jBBERhTQX7iLGxAM9xEptfADBwtInEB/BUhCxthB8BAv7k9nbNZtLYiH4HcPs7Hw7u3P77VJ1ZQYFBw9YTAMqcytzW7MwpeO8q1lxTvlHJ42FnyRJMqJ5xhdcCIAvi3OpaxhfcuEJGHUG17nLwbgHuxZnU+eMf8jBhAfBL3WkuTMP7h2IqKhvWlmZOgccAVXmqVFlm2VqBPjE+NSIqNNU3l6Xjcs0aHFKyDGolYeEf6obZuqGBOwTAj4NYr1Dig99D/JLC/k8OkRuScZr51evkju5fS8OAevP13syvz92cya8t+nmS3qjKY6iuOSX2lEQtlS8trGzusUGk7gsuh19OBnrxuWCsZ+8JvXnp+ftB9HIlNaL0hWDUbF4aB3YZ0nj/4XsYfr7dHSvburlTSg4IHchGB7Ql8SGI6joObtF8wbFm/EgZH4No0Axswd/QFtZmTaxeu/dWhY4PXt3cKG1YscGMn/Ro0eja3kNHV7W7Fz3WNbZ57HqfwMOsXm1"
+      },
+      "Unsaved": []
+    },
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/obj/o000101.objbnd.dcx|o000101",
+          "Kind": "Edge",
+          "Value": 6
+        },
+        {
+          "Model": "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx|m11_00_00_00_000004",
+          "Kind": "Grass",
+          "Value": 7
+        }
+      ],
+      "Sidecars": {
+        "MapPieces": {
+          "Edge": [
+            "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx"
+          ],
+          "Grass": [
+            "/map/m11_00_00_00/m11_00_00_00_000003.mapbnd.dcx",
+            "/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx"
+          ]
+        },
+        "Characters": {
+          "Edge": [],
+          "Grass": []
+        },
+        "Assets": {
+          "Edge": [
+            "/obj/o000100.objbnd.dcx",
+            "/obj/o000101.objbnd.dcx"
+          ],
+          "Grass": []
+        },
+        "Parts": {
+          "Edge": [],
+          "Grass": []
+        },
+        "Collisions": {
+          "Edge": [],
+          "Grass": []
+        }
+      },
+      "Saved": {
+        "project/map/m11_00_00_00/m11_00_00_00_000004.mapbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABdsAAAGqRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZS/SgNBEMZ/d0kkqIhICrFKoWAlFxAFG0WjVUwRxCqg0VyEkHghOWz1HXwBH0HQB7C0ESwVRCwtfYOT2ds1a8yJCILfsTs3s9/e/Nm5XS8XF1FwSANrsYK3XFyuLMGs1vddzQqFBXmtCz+KomhM88Ys/msK7i3Omd5jZMeFW+DZ4jzo/Ua+peEyDSdOsq/7DDxlYMKFA3waBHTxgTIrVCmzwwZV2tToKFmgwB4e3qc5eSWe42eRKtsE1PFp/XjPAg1anODT/WdxHdGlRo8eUKNBqGPU56vPSsRkNquk0WWUCuc5Bxid2bkW+1x0lRP7Y6F5lwKOgzBfy7eDut9S+7ZKu5sVSszgqm+bfnMGxmecrZrxsa5Jw/moXh4G6dtZk4TkRDI8i4fuPTuWWP9biA+T35ujc3VjOWnic0BqLRhJyEt0wxF42maneOP0pXlPwkBpGAemBnz8Bm01FmgTUpc7gi4BTXwOCRXD+eK7j1PdK1i6gdhPVd3mgZzuG7nfJOZprRtpY3gpXkzrDsD2f5HAsbnfcfrfkhi+5t3vRWOx/rd39POFMw==",
+        "project/obj/o000101.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABQsAAAGaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZO/SgNBEMZ/d+YkoEUM2lilsA4RRMFG8V+jBBERhTQX7iLGxAM9xEptfADBwtInEB/BUhCxthB8BAv7k9nbNZtLYiH4HcPs7Hw3u7P77VJ1ZQYFBw9YTAMqcytzW7MwpeO8q1lxTvlHJ42FnyRJMqJ5xhdcCIAvi3OpaxhfcuEJGHUG17nLwbgHuxZnU+eMf8jBhAfBL3WkuTMP7h2IqKhvWlmZOgccAVXmqVFlm2VqBPjE+NSIqNNU3v4vG5dp0OKUkGNQfx4S/qlumKkbErBPCPg0iPUKKT70PciRFvJ5dIjckozXzq9eJXdy+14cAtafr/dkfn/s5kx4b9PNl/RGUxxFcckvtaMgbKl4bWNndYsNJnFZdDv6cDLWjcsFYz95TerPT/fbD6KRKa0XpSsGo2Lx0Dqw95LG/wtZw/T36ehe3dTLm1BwQO5CMDygL4kNR1DRc3aL5g2KN+NByBwNo0AxswZ/QFtZmTaxeu/dWhY4PWt3cKG1YscGMn/Ro0eja3kNHV7W7Fz3WM7b3o9V/xsErHlW"
+      },
+      "Unsaved": []
+    }
+  ]
+}

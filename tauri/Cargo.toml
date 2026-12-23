@@ -19,13 +19,17 @@ sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
 sb-havok = { path = "crates/sb-havok" }
 sb-io = { path = "crates/sb-io" }
+sb-mapfiles = { path = "crates/sb-mapfiles" }
 sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
+sb-process = { path = "crates/sb-process" }
 sb-project = { path = "crates/sb-project" }
+sb-render = { path = "crates/sb-render" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 ed-fx = { path = "crates/ed-fx" }
+ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-tae = { path = "crates/ed-tae" }

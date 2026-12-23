@@ -28,7 +28,16 @@ export default defineConfig(({ mode }) => ({
     },
   },
   // Found up front: one found while tests run makes Vite reload, and the tests that load then fail
-  optimizeDeps: { include: ['@tanstack/virtual-core', '@tauri-apps/api/core', 'dockview-core'] },
+  optimizeDeps: {
+    include: [
+      '@codemirror/commands',
+      '@codemirror/state',
+      '@codemirror/view',
+      '@tanstack/virtual-core',
+      '@tauri-apps/api/core',
+      'dockview-core',
+    ],
+  },
   server: {
     host: '127.0.0.1',
     port: 5173,
