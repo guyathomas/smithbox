@@ -1,0 +1,839 @@
+[
+  {
+    "Type": "Boolean",
+    "Value": "True",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": null
+  },
+  {
+    "Type": "Boolean",
+    "Value": "False",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "SByte",
+    "Value": "-1",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -1
+  },
+  {
+    "Type": "SByte",
+    "Value": "127",
+    "Effect": 127,
+    "Sound": "127",
+    "Script": 127,
+    "Gimmick": 127,
+    "Row": 127
+  },
+  {
+    "Type": "Byte",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Byte",
+    "Value": "255",
+    "Effect": 255,
+    "Sound": "255",
+    "Script": 255,
+    "Gimmick": 255,
+    "Row": 255
+  },
+  {
+    "Type": "Int16",
+    "Value": "-32768",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -32768
+  },
+  {
+    "Type": "UInt16",
+    "Value": "65535",
+    "Effect": 65535,
+    "Sound": "65535",
+    "Script": 65535,
+    "Gimmick": 65535,
+    "Row": 65535
+  },
+  {
+    "Type": "Int32",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Int32",
+    "Value": "1",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": 1
+  },
+  {
+    "Type": "Int32",
+    "Value": "-1",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -1
+  },
+  {
+    "Type": "Int32",
+    "Value": "100",
+    "Effect": 100,
+    "Sound": "100",
+    "Script": 100,
+    "Gimmick": 100,
+    "Row": 100
+  },
+  {
+    "Type": "Int32",
+    "Value": "2147483647",
+    "Effect": 2147483647,
+    "Sound": "2147483647",
+    "Script": 2147483647,
+    "Gimmick": 2147483647,
+    "Row": 2147483647
+  },
+  {
+    "Type": "Int32",
+    "Value": "-2147483648",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -2147483648
+  },
+  {
+    "Type": "UInt32",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "UInt32",
+    "Value": "1",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": 1
+  },
+  {
+    "Type": "UInt32",
+    "Value": "2147483647",
+    "Effect": 2147483647,
+    "Sound": "2147483647",
+    "Script": 2147483647,
+    "Gimmick": 2147483647,
+    "Row": 2147483647
+  },
+  {
+    "Type": "UInt32",
+    "Value": "2147483648",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "UInt32",
+    "Value": "4294967295",
+    "Effect": null,
+    "Sound": "4294967295",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Int64",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Int64",
+    "Value": "2147483648",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Int64",
+    "Value": "9223372036854775807",
+    "Effect": null,
+    "Sound": "9223372036854775807",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Int64",
+    "Value": "-9223372036854775808",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "UInt64",
+    "Value": "5",
+    "Effect": 5,
+    "Sound": "5",
+    "Script": 5,
+    "Gimmick": 5,
+    "Row": 5
+  },
+  {
+    "Type": "UInt64",
+    "Value": "9223372036854775807",
+    "Effect": null,
+    "Sound": "9223372036854775807",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "UInt64",
+    "Value": "9223372036854775808",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "UInt64",
+    "Value": "18446744073709551615",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Single",
+    "Value": "2147483648",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Single",
+    "Value": "1065353216",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": 1
+  },
+  {
+    "Type": "Single",
+    "Value": "3212836864",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -1
+  },
+  {
+    "Type": "Single",
+    "Value": "1056964608",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1069547520",
+    "Effect": 2,
+    "Sound": "2",
+    "Script": 2,
+    "Gimmick": 2,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1075838976",
+    "Effect": 2,
+    "Sound": "2",
+    "Script": 2,
+    "Gimmick": 2,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "3204448256",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1120403456",
+    "Effect": 100,
+    "Sound": "100",
+    "Script": 100,
+    "Gimmick": 100,
+    "Row": 100
+  },
+  {
+    "Type": "Single",
+    "Value": "1266679808",
+    "Effect": 16777216,
+    "Sound": "16777216",
+    "Script": 16777216,
+    "Gimmick": 16777216,
+    "Row": 16777216
+  },
+  {
+    "Type": "Single",
+    "Value": "1290500515",
+    "Effect": 123456792,
+    "Sound": "123456792",
+    "Script": 123456792,
+    "Gimmick": 123456792,
+    "Row": 123456790
+  },
+  {
+    "Type": "Single",
+    "Value": "1315859239",
+    "Effect": 999999936,
+    "Sound": "999999936",
+    "Script": 999999936,
+    "Gimmick": 999999936,
+    "Row": 999999940
+  },
+  {
+    "Type": "Single",
+    "Value": "1315859240",
+    "Effect": 1000000000,
+    "Sound": "1000000000",
+    "Script": 1000000000,
+    "Gimmick": 1000000000,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1325400063",
+    "Effect": 2147483520,
+    "Sound": "2147483520",
+    "Script": 2147483520,
+    "Gimmick": 2147483520,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1325400064",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1593835518",
+    "Effect": null,
+    "Sound": "9223370937343148032",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1593835520",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "3741319168",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1900671690",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "4290772992",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "2139095040",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Single",
+    "Value": "1",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Double",
+    "Value": "9223372036854775808",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "Double",
+    "Value": "4607182418800017408",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": 1
+  },
+  {
+    "Type": "Double",
+    "Value": "4602678819172646912",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4609434218613702656",
+    "Effect": 2,
+    "Sound": "2",
+    "Script": 2,
+    "Gimmick": 2,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4612811918334230528",
+    "Effect": 2,
+    "Sound": "2",
+    "Script": 2,
+    "Gimmick": 2,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4602678819172646911",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4636754883540680704",
+    "Effect": 100,
+    "Sound": "100",
+    "Script": 100,
+    "Gimmick": 100,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4746794007244308480",
+    "Effect": 2147483647,
+    "Sound": "2147483647",
+    "Script": 2147483647,
+    "Gimmick": 2147483647,
+    "Row": 2147483647
+  },
+  {
+    "Type": "Double",
+    "Value": "4746794007246405632",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4746794007248502784",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "13970166044103278592",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -2147483648
+  },
+  {
+    "Type": "Double",
+    "Value": "4890909195324358655",
+    "Effect": null,
+    "Sound": "9223372036854774784",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "4890909195324358656",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "14114281232179134464",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "18444492273895866368",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Double",
+    "Value": "18442240474082181120",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": " ",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": 0
+  },
+  {
+    "Type": "String",
+    "Value": "1",
+    "Effect": 1,
+    "Sound": "1",
+    "Script": 1,
+    "Gimmick": 1,
+    "Row": 1
+  },
+  {
+    "Type": "String",
+    "Value": "-1",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": -1
+  },
+  {
+    "Type": "String",
+    "Value": "+5",
+    "Effect": 5,
+    "Sound": "5",
+    "Script": 5,
+    "Gimmick": 5,
+    "Row": 5
+  },
+  {
+    "Type": "String",
+    "Value": " 42 ",
+    "Effect": 42,
+    "Sound": "42",
+    "Script": 42,
+    "Gimmick": 42,
+    "Row": 42
+  },
+  {
+    "Type": "String",
+    "Value": "\t42\r\n",
+    "Effect": 42,
+    "Sound": "42",
+    "Script": 42,
+    "Gimmick": 42,
+    "Row": 42
+  },
+  {
+    "Type": "String",
+    "Value": "4 2",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "1.0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "1,000",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "0x10",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "1e3",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "- 5",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "(5)",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "abc",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "2147483648",
+    "Effect": null,
+    "Sound": "2147483648",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "9223372036854775807",
+    "Effect": null,
+    "Sound": "9223372036854775807",
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "9223372036854775808",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "\u00A07",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "٥",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "007",
+    "Effect": 7,
+    "Sound": "7",
+    "Script": 7,
+    "Gimmick": 7,
+    "Row": 7
+  },
+  {
+    "Type": "String",
+    "Value": "--1",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "String",
+    "Value": "+",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": null,
+    "Row": null
+  },
+  {
+    "Type": "Enum",
+    "Value": "100",
+    "Effect": 100,
+    "Sound": "100",
+    "Script": 100,
+    "Gimmick": 100,
+    "Row": null
+  },
+  {
+    "Type": "Enum",
+    "Value": "0",
+    "Effect": null,
+    "Sound": null,
+    "Script": null,
+    "Gimmick": 0,
+    "Row": null
+  },
+  {
+    "Type": "Enum",
+    "Value": "7",
+    "Effect": 7,
+    "Sound": "7",
+    "Script": 7,
+    "Gimmick": 7,
+    "Row": 7
+  }
+]
