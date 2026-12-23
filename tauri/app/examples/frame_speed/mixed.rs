@@ -122,7 +122,7 @@ mod tests {
     #[test]
     fn every_pixel_has_its_texture() {
         match Gpu::open(GpuOptions::default()) {
-            Ok(gpu) => assert_eq!(wrong_pixels(&gpu.into()), Some(0)),
+            Ok(gpu) => assert_eq!(wrong_pixels(&gpu), Some(0)),
             Err(error) => assert!(std::env::var("SMITHBOX_REQUIRE_GPU").is_err(), "{error}"),
         }
     }
