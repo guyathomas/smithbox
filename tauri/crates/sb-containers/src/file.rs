@@ -35,8 +35,8 @@ pub(crate) fn inner_dcx_fallback() -> Option<DcxType> {
 }
 
 /// Whether the data, or what is inside it if it is a DCX, looks like this format.
-pub fn is_file<T: SoulsFile>(data: &[u8]) -> bool {
-    dcx::unwrap_dcx(data, &ReadOptions::default()).is_ok_and(|(data, _)| T::is(&data))
+pub fn is_file<T: SoulsFile>(data: &[u8], options: &ReadOptions) -> bool {
+    dcx::unwrap_dcx(data, options).is_ok_and(|(data, _)| T::is(&data))
 }
 
 /// Reads a file that may be inside a DCX, together with the compression it had ([`DcxType::None`] without one).

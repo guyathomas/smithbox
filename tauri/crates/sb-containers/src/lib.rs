@@ -20,8 +20,8 @@ pub use archive::BinderArchive;
 pub use bhd5::Bhd5;
 pub use bhd_dictionary::BhdDictionary;
 pub use binder::{
-    Binder, BinderData, BinderFile, BinderFileHeader, BinderReader, Bnd3, Bnd3Reader, Bnd4, Bnd4Reader, Bxf3,
-    Bxf3Reader, Bxf4, Bxf4Reader,
+    Binder, BinderFile, BinderFileHeader, BinderReader, Bnd3, Bnd3Reader, Bnd4, Bnd4Reader, Bxf3, Bxf3Reader, Bxf4,
+    Bxf4Reader,
 };
 pub use dcx::{compress, decompress, decompress_with, is_dcx, unwrap_dcx, DcxType};
 pub use file::{is_file, read_file, read_file_with, write_file, ReadOptions};

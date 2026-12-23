@@ -4,21 +4,35 @@ use flate2::{Compress, Compression, Decompress, FlushCompress, FlushDecompress, 
 use sb_io::{Error, Reader, Result, Writer};
 use std::io::{ErrorKind, Read};
 
+/// The most a file can decompress to, as in .NET. Damaged or crafted data could otherwise fill the memory.
+const MAX_SIZE: usize = i32::MAX as usize;
+
+fn too_large() -> Error {
+    Error::invalid_data("The compressed data is larger than 2 GB.")
+}
+
 /// Decompresses a raw deflate stream onto the end of the output.
 ///
 /// A stream that ends early gives what it had rather than an error, as .NET's DeflateStream does. SoulsFormats relies
 /// on it: the streams it writes for empty files have no deflate blocks at all.
 pub fn inflate(data: &[u8], out: &mut Vec<u8>) -> Result<()> {
+    inflate_up_to(data, out, MAX_SIZE)
+}
+
+fn inflate_up_to(data: &[u8], out: &mut Vec<u8>, max_size: usize) -> Result<()> {
     let mut decompress = Decompress::new(false);
     let mut position = 0;
     loop {
         // More when there may be more to come than the space that is left
-        out.reserve(((data.len() - position) * 4).clamp(0x1000, 0x40_0000));
+        out.try_reserve(((data.len() - position) * 4).clamp(0x1000, 0x40_0000)).map_err(|_| too_large())?;
         let before = (decompress.total_in(), decompress.total_out());
         let status = decompress
             .decompress_vec(&data[position..], out, FlushDecompress::None)
             .map_err(|e| Error::invalid_data(format!("The compressed data is damaged: {e}")))?;
         position += (decompress.total_in() - before.0) as usize;
+        if out.len() > max_size {
+            return Err(too_large());
+        }
         if status == Status::StreamEnd || before == (decompress.total_in(), decompress.total_out()) {
             return Ok(());
         }
@@ -68,10 +82,15 @@ pub fn write_zlib(bw: &mut Writer, format_byte: u8, data: &[u8]) -> Result<i64> 
 
 /// Data that ends early gives what it had rather than an error, as in SoulsFormats.
 pub fn read_zstd(br: &mut Reader, compressed_size: usize) -> Result<Vec<u8>> {
-    let compressed = br.read_bytes(compressed_size)?;
+    decompress_zstd(br.read_bytes(compressed_size)?, MAX_SIZE)
+}
+
+fn decompress_zstd(compressed: &[u8], max_size: usize) -> Result<Vec<u8>> {
     let mut out = Vec::new();
-    let result = zstd::stream::read::Decoder::with_buffer(compressed).and_then(|mut d| d.read_to_end(&mut out));
+    let result = zstd::stream::read::Decoder::with_buffer(compressed)
+        .and_then(|d| d.take(max_size as u64 + 1).read_to_end(&mut out));
     match result {
+        _ if out.len() > max_size => Err(too_large()),
         Err(e) if e.kind() != ErrorKind::UnexpectedEof => {
             Err(Error::invalid_data(format!("The Zstandard data is damaged: {e}")))
         }
@@ -136,5 +155,16 @@ mod tests {
         assert!(inflate(&[0xFF; 20], &mut Vec::new()).is_err());
         assert!(read_zlib(&mut Reader::new(true, &[0x78, 0xDA, 0, 0]), 1).is_err());
         assert!(read_zstd(&mut Reader::new(true, &[1; 20]), 20).is_err());
+    }
+
+    #[test]
+    fn decompressed_size_is_limited() {
+        let data = vec![7; 100_000];
+        let (deflated, zstd) = (deflate(&data).unwrap(), write_zstd(&data, 3).unwrap());
+        let mut out = Vec::new();
+        inflate_up_to(&deflated, &mut out, data.len()).unwrap();
+        assert!(out == data && decompress_zstd(&zstd, data.len()).unwrap() == data);
+        assert!(inflate_up_to(&deflated, &mut Vec::new(), data.len() - 1).is_err());
+        assert!(decompress_zstd(&zstd, data.len() - 1).is_err());
     }
 }

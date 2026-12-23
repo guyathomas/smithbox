@@ -1,72 +1,34 @@
 use super::BinderFileHeader;
 use crate::{dcx, file::ReadOptions, DcxType};
-use memmap2::Mmap;
 use sb_io::{Reader, Result};
 use std::{
     borrow::Cow,
-    fs::File,
     ops::{Deref, DerefMut},
-    path::Path,
 };
 
-/// The data of a binder that is read file by file.
-#[derive(Debug)]
-pub enum BinderData {
-    Owned(Vec<u8>),
-    /// A file on disk, of which only the parts that are read take up memory.
-    Mapped(Mmap),
-}
-
-impl BinderData {
-    pub fn open(path: &Path) -> Result<Self> {
-        let file = File::open(path)?;
-        if file.metadata()?.len() == 0 {
-            return Ok(Self::Owned(Vec::new()));
-        }
-        // SAFETY: changing a game file while Smithbox reads it can only give wrong data, which is checked as any other
-        // file's is; cutting it short isn't something the games or tools do
-        Ok(Self::Mapped(unsafe { Mmap::map(&file)? }))
-    }
-
-    pub(super) fn unwrap_dcx(self, options: &ReadOptions) -> Result<(Self, DcxType)> {
-        let (data, compression) = match dcx::unwrap_dcx(&self, options)? {
-            (Cow::Owned(data), compression) => (Some(data), compression),
-            (Cow::Borrowed(_), compression) => (None, compression),
-        };
-        Ok((data.map_or(self, Self::Owned), compression))
-    }
-}
-
-impl Deref for BinderData {
-    type Target = [u8];
-
-    fn deref(&self) -> &[u8] {
-        match self {
-            Self::Owned(data) => data,
-            Self::Mapped(data) => data,
-        }
-    }
-}
-
-impl From<Vec<u8>> for BinderData {
-    fn from(data: Vec<u8>) -> Self {
-        Self::Owned(data)
-    }
+pub(super) fn unwrap_dcx(data: Vec<u8>, options: &ReadOptions) -> Result<(Vec<u8>, DcxType)> {
+    let (unwrapped, compression) = match dcx::unwrap_dcx(&data, options)? {
+        (Cow::Owned(unwrapped), compression) => (Some(unwrapped), compression),
+        (Cow::Borrowed(_), compression) => (None, compression),
+    };
+    Ok((unwrapped.unwrap_or(data), compression))
 }
 
 /// Reads the headers of a binder at once and the files only when asked. Has the fields of the binder itself, with
 /// headers in place of the files: `reader.files[0].name`.
+///
+/// Keeps the binder in memory rather than mapping the file: a mapped file that is saved over ends the process.
 #[derive(Debug)]
 pub struct BinderReader<B> {
     binder: B,
-    data: BinderData,
+    data: Vec<u8>,
     compression: DcxType,
     options: ReadOptions,
 }
 
 impl<B> BinderReader<B> {
     pub(super) fn new_with(
-        data: BinderData,
+        data: Vec<u8>,
         compression: DcxType,
         options: &ReadOptions,
         read: impl FnOnce(&mut Reader) -> Result<B>,

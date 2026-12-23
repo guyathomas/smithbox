@@ -14,7 +14,7 @@ pub use bnd4::{Bnd4, Bnd4Reader};
 pub use bxf3::{Bxf3, Bxf3Reader};
 pub use bxf4::{Bxf4, Bxf4Reader};
 pub use file_header::BinderFileHeader;
-pub use reader::{BinderData, BinderReader};
+pub use reader::BinderReader;
 
 use crate::{file::ReadOptions, DcxType};
 use bitflags::bitflags;
@@ -199,8 +199,8 @@ fn read_magic(br: &mut Reader) -> Option<[u8; 4]> {
 }
 
 /// Whether the data, or what is inside it if it is a DCX, starts with the four bytes.
-fn has_magic(data: &[u8], magic: &[u8; 4]) -> Result<bool> {
-    Ok(crate::dcx::unwrap_dcx(data, &ReadOptions::default())?.0.starts_with(magic))
+fn has_magic(data: &[u8], magic: &[u8; 4], options: &ReadOptions) -> bool {
+    crate::dcx::unwrap_dcx(data, options).is_ok_and(|(data, _)| data.starts_with(magic))
 }
 
 fn read_count(br: &mut Reader) -> Result<usize> {

@@ -1,8 +1,6 @@
 use super::{
     bnd4::{check_file_header_size, read_hash_table_offset},
-    current_version, has_magic, hash_table, read_count,
-    reader::BinderData,
-    BinderFile, BinderFileHeader, BinderReader, Format,
+    current_version, has_magic, hash_table, read_count, BinderFile, BinderFileHeader, BinderReader, Format,
 };
 use crate::{file::with_dcx_fallback, DcxType, ReadOptions};
 use sb_io::{Reader, Result, Writer};
@@ -194,12 +192,12 @@ fn read_bhf_header(br: &mut Reader) -> Result<Bxf4<BinderFileHeader>> {
 }
 
 impl Bxf4 {
-    pub fn is_bhd(data: &[u8]) -> bool {
-        has_magic(data, b"BHF4").unwrap_or(false)
+    pub fn is_bhd(data: &[u8], options: &ReadOptions) -> bool {
+        has_magic(data, b"BHF4", options)
     }
 
-    pub fn is_bdt(data: &[u8]) -> bool {
-        has_magic(data, b"BDF4").unwrap_or(false)
+    pub fn is_bdt(data: &[u8], options: &ReadOptions) -> bool {
+        has_magic(data, b"BDF4", options)
     }
 
     /// Reads a header (BHD) and its data (BDT).
@@ -234,12 +232,12 @@ impl Bxf4 {
 }
 
 impl Bxf4Reader {
-    pub fn open(bhd_path: &Path, bdt_path: &Path) -> Result<Self> {
-        Self::new(&std::fs::read(bhd_path)?, BinderData::open(bdt_path)?, &ReadOptions::default())
+    pub fn open(bhd_path: &Path, bdt_path: &Path, options: &ReadOptions) -> Result<Self> {
+        Self::new(&std::fs::read(bhd_path)?, std::fs::read(bdt_path)?, options)
     }
 
-    pub fn new(bhd: &[u8], bdt: impl Into<BinderData>, options: &ReadOptions) -> Result<Self> {
-        Self::new_with(bdt.into(), DcxType::None, options, |bdt| {
+    pub fn new(bhd: &[u8], bdt: Vec<u8>, options: &ReadOptions) -> Result<Self> {
+        Self::new_with(bdt, DcxType::None, options, |bdt| {
             read_bdf_header(bdt)?;
             let mut br = Reader::new(false, bhd);
             br.ignore_asserts = options.ignore_asserts;

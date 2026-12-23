@@ -330,8 +330,13 @@ fn hash_tables_match_dotnet() {
 
 #[test]
 fn compression_around_a_binder_is_kept() {
+    let options = ReadOptions::default();
     let (plain, compressed) = (bytes("binder/BND4.bnd"), bytes("binder/BND4.bnd.dcx"));
-    assert!(is_file::<Bnd4>(&plain) && is_file::<Bnd4>(&compressed) && !is_file::<Bnd3>(&compressed));
+    assert!(
+        is_file::<Bnd4>(&plain, &options)
+            && is_file::<Bnd4>(&compressed, &options)
+            && !is_file::<Bnd3>(&compressed, &options)
+    );
 
     let (binder, compression) = read_file::<Bnd4>(&compressed).unwrap();
     assert_eq!(compression, DcxType::DcxDflt10000_44_9);
@@ -339,9 +344,13 @@ fn compression_around_a_binder_is_kept() {
     assert_eq!(write_file(&binder, DcxType::None).unwrap(), plain);
     assert_eq!(read_file(&write_file(&binder, compression).unwrap()).unwrap(), (binder, compression));
 
-    // From disk, where the uncompressed file stays mapped
-    let from_disk = Bnd4Reader::open(&path("binder/BND4.bnd")).unwrap();
-    let from_dcx = Bnd4Reader::open(&path("binder/BND4.bnd.dcx")).unwrap();
+    // A reader gives the same, and its file can be saved over while it is open
+    let copy = std::env::temp_dir().join(format!("smithbox-reader-{}.bnd", std::process::id()));
+    std::fs::write(&copy, &plain).unwrap();
+    let from_disk = Bnd4Reader::open(&copy, &options).unwrap();
+    std::fs::write(&copy, []).unwrap();
+    std::fs::remove_file(&copy).unwrap();
+    let from_dcx = Bnd4Reader::open(&path("binder/BND4.bnd.dcx"), &options).unwrap();
     assert_eq!((from_disk.compression(), from_dcx.compression()), (DcxType::None, compression));
     assert_eq!(from_disk.files, from_dcx.files);
     for file in &from_disk.files {
@@ -351,15 +360,32 @@ fn compression_around_a_binder_is_kept() {
 }
 
 #[test]
+fn settings_reach_files_that_are_only_recognized() {
+    // An unknown version in the header, which "Ignore asserts" accepts
+    let mut compressed = bytes("binder/BND4.bnd.dcx");
+    compressed[4..8].copy_from_slice(&0x12000u32.to_be_bytes());
+    let options = ReadOptions { ignore_asserts: true, ..Default::default() };
+    assert!(!is_file::<Bnd4>(&compressed, &ReadOptions::default()) && is_file::<Bnd4>(&compressed, &options));
+    assert!(Bnd4Reader::new(compressed, &options).is_ok());
+}
+
+#[test]
 fn split_binders_are_read_from_disk() {
+    let options = ReadOptions::default();
     let paths = ["bhd", "bdt"].map(|extension| path(&format!("binder/BXF4_compressed.{extension}")));
-    let reader = Bxf4Reader::open(&paths[0], &paths[1]).unwrap();
+    let reader = Bxf4Reader::open(&paths[0], &paths[1], &options).unwrap();
     assert_eq!(reader.read_file(&reader.files[0]).unwrap(), payload("text", 1000));
-    assert!(Bxf4::is_bhd(&bytes("binder/BXF4_compressed.bhd")) && Bxf4::is_bdt(&bytes("binder/BXF4_compressed.bdt")));
-    assert!(Bxf3::is_bhd(&bytes("binder/BXF3_compressed.bhd")) && Bxf3::is_bdt(&bytes("binder/BXF3_compressed.bdt")));
-    assert!(!Bxf4::is_bhd(&bytes("binder/BXF3_compressed.bhd")) && !Bxf3::is_bdt(b"BD"));
+    assert!(
+        Bxf4::is_bhd(&bytes("binder/BXF4_compressed.bhd"), &options)
+            && Bxf4::is_bdt(&bytes("binder/BXF4_compressed.bdt"), &options)
+    );
+    assert!(
+        Bxf3::is_bhd(&bytes("binder/BXF3_compressed.bhd"), &options)
+            && Bxf3::is_bdt(&bytes("binder/BXF3_compressed.bdt"), &options)
+    );
+    assert!(!Bxf4::is_bhd(&bytes("binder/BXF3_compressed.bhd"), &options) && !Bxf3::is_bdt(b"BD", &options));
     let paths = ["bhd", "bdt"].map(|extension| path(&format!("binder/BXF3_compressed.{extension}")));
-    let reader = Bxf3Reader::open(&paths[0], &paths[1]).unwrap();
+    let reader = Bxf3Reader::open(&paths[0], &paths[1], &options).unwrap();
     assert_eq!(reader.read_file(&reader.files[1]).unwrap(), payload("text", 2000));
 }
 

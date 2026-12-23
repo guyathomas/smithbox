@@ -73,7 +73,8 @@ impl BinderArchive {
         if bdt.metadata()?.len() == 0 {
             return Err(Error::invalid_data("The archive's data file is empty."));
         }
-        // SAFETY: the games' archives aren't changed while Smithbox has them open
+        // SAFETY: archives are gigabytes, so they can't be read into memory. Smithbox never writes to them, and unpacking
+        // or updating the game while it is open isn't supported
         let bdt = unsafe { Mmap::map(bdt)? };
         let mut hashes = HashMap::with_capacity(bhd.buckets.iter().map(Vec::len).sum());
         for (i, bucket) in bhd.buckets.iter().enumerate() {

@@ -56,7 +56,7 @@ unsafe impl GlobalAlloc for Counting {
 #[global_allocator]
 static ALLOCATOR: Counting = Counting;
 
-/// Deflate makes data at most this many times smaller, so a file can really be this much larger inside.
+/// Deflate makes data at most this many times smaller. Zstandard can go further, but not with the data used here.
 const MOST_COMPRESSED: usize = 1032;
 
 struct Random(u64);

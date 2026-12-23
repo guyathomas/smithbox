@@ -1,5 +1,5 @@
 use super::{
-    current_version, hash_table, read_count, read_magic, reader::BinderData, BinderFile, BinderFileHeader,
+    current_version, hash_table, read_count, read_magic, reader::unwrap_dcx, BinderFile, BinderFileHeader,
     BinderReader, Format,
 };
 use crate::ReadOptions;
@@ -177,13 +177,13 @@ impl SoulsFile for Bnd4 {
 }
 
 impl Bnd4Reader {
-    pub fn open(path: &Path) -> Result<Self> {
-        Self::new(BinderData::open(path)?, &ReadOptions::default())
+    pub fn open(path: &Path, options: &ReadOptions) -> Result<Self> {
+        Self::new(std::fs::read(path)?, options)
     }
 
     /// The data can be inside a DCX.
-    pub fn new(data: impl Into<BinderData>, options: &ReadOptions) -> Result<Self> {
-        let (data, compression) = data.into().unwrap_dcx(options)?;
+    pub fn new(data: Vec<u8>, options: &ReadOptions) -> Result<Self> {
+        let (data, compression) = unwrap_dcx(data, options)?;
         Self::new_with(data, compression, options, read_header)
     }
 }
