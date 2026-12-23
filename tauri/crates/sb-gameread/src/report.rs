@@ -60,6 +60,11 @@ impl GameReadReport {
         }
     }
 
+    /// Whether the game can't use the file. The game's own files break some rules too, which doesn't count here.
+    pub fn is_fatal(&self) -> bool {
+        self.issues.iter().any(|issue| issue.severity == GameReadSeverity::Fatal)
+    }
+
     pub fn add<'a>(
         &mut self,
         rule: &'static str,

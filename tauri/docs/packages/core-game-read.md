@@ -52,9 +52,9 @@ What an editor has to do:
 
 The check:
 
-- **It gives up on a file whose lists lead to the same data again and again**, where C# can take minutes or hours. If the reader has found something
-  fatal in that file by then, the save is held. Otherwise the log says that the check failed and the save goes through, also when another file in the
-  same archive has a fatal problem.
+- **It gives up on a file whose lists lead to the same data again and again**, where C# can take minutes or hours. If something fatal was found by
+  then, the save is held. Otherwise the log says that the check failed and the save goes through.
+- **What is fatal in one file of an archive counts even if the check doesn't work for another.** In C# such an archive is saved.
 - **Findings of the same severity stay in the order in which they were found.** C# mixes them when there are more than 16.
 - **A big-endian BND4 is held whatever number of files it has.** With 128 to 255 files, for example, the check fails in C#, so the archive is saved.
 - **Graphics settings:** an empty field that starts where another one does is never said to have more than 255 values.

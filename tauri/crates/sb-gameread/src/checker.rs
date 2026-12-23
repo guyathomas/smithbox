@@ -29,7 +29,8 @@ pub struct GameReadResult {
 /// - `name`: name or path, for the readers that go by the extension.
 /// - `data`: for a split binder, its header (`.bhd`), and `split_data` its data (`.bdt`).
 ///
-/// An error means that the check doesn't work for this file. It says nothing about the game.
+/// An error means that the check doesn't work for this file. It says nothing about the game. What is fatal in one file of an
+/// archive is still true when the check doesn't work for another one, so then there is no error.
 pub fn check(
     game: &'static GameReadProfile,
     name: &str,
@@ -40,8 +41,11 @@ pub fn check(
     let name = file_name(name);
     let data = regulation::open(game.id, name, data)?;
     let mut checker = Checker { game, saved: name, options, results: Vec::new() };
-    checker.file(name, "", &data, split_data, 0)?;
-    Ok(checker.results)
+    let ended = checker.file(name, "", &data, split_data, 0);
+    match ended {
+        Err(error) if !checker.results.iter().any(|result| result.report.is_fatal()) => Err(error),
+        _ => Ok(checker.results),
+    }
 }
 
 struct Checker<'a> {
@@ -139,7 +143,7 @@ pub(crate) fn run_reader(
     let result = reader.check(name, file, &mut report);
     if let Err(error) = work.check() {
         // What was found until then is still true
-        return if report.broken { Ok(Some(report)) } else { Err(error) };
+        return if report.is_fatal() { Ok(Some(report)) } else { Err(error) };
     }
     match result {
         Err(error @ ReadError::OutOfBounds { offset, .. }) => report.fatal(

@@ -11,15 +11,14 @@ use std::sync::{Arc, Weak};
 use std::thread;
 
 use parking_lot::Mutex;
-use sb_containers::{DcxType, Game, ReadOptions};
+use sb_containers::ReadOptions;
 use sb_contract::event::{Cause, DocChanged};
 use sb_contract::services::ProjectExtension;
 use sb_contract::{
-    AppError, ChangedIds, DocId, ErrorCode, Event, Host, Part, Project, ProjectId, ProjectType, Registry, Result,
-    Shared,
+    AppError, ChangedIds, DocId, ErrorCode, Event, Host, Part, Project, ProjectId, Registry, Result, Shared,
 };
 use sb_edit::{is_automatic_save, is_recovering};
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{containers_game, read_options, ProjectModel};
 use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_settings::{Localization, Settings};
 
@@ -51,7 +50,7 @@ struct Extension;
 impl ProjectExtension for Extension {
     fn opened(&self, host: &Arc<Host>, project: &mut Project) -> Result<()> {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-        let Some(game) = game_of(game).and_then(GameReadProfile::of) else { return Ok(()) };
+        let Some(game) = containers_game(game).ok().and_then(GameReadProfile::of) else { return Ok(()) };
         let guard = Arc::new(Guard {
             host: Arc::downgrade(host),
             project: project.id,
@@ -66,25 +65,6 @@ impl ProjectExtension for Extension {
         project.parts.insert(GuardPart(guard));
         Ok(())
     }
-}
-
-fn game_of(game: ProjectType) -> Option<Game> {
-    Some(match game {
-        ProjectType::DES => Game::Des,
-        ProjectType::DS1 => Game::Ds1,
-        ProjectType::DS1R => Game::Ds1r,
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        ProjectType::Undefined => return None,
-    })
 }
 
 /// Missing in a project whose game has no reading rules.
@@ -243,11 +223,7 @@ impl Guard {
         split_data: Option<&[u8]>,
         settings: &Settings,
     ) -> Result<Vec<GameReadResult>, String> {
-        let fallback = settings.program.System_Apply_DCX_Heuristic.then(|| DcxType::fallback_for(self.game.id));
-        let options = ReadOptions {
-            ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-            dcx_fallback: fallback.flatten(),
-        };
+        let options = read_options(self.game.id, settings);
         let check = self.shared.get::<Checker>();
         match catch_unwind(AssertUnwindSafe(|| (check.0)(self.game, path.relative(), data, split_data, &options))) {
             Ok(result) => result.map_err(|error| error.to_string()),

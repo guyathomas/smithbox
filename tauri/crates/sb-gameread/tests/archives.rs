@@ -18,7 +18,7 @@ fn load(path: &str, edits: &[(usize, u8)]) -> Vec<u8> {
     data
 }
 
-fn files<const N: usize>(files: [(&str, Vec<u8>); N]) -> Vec<BinderFile> {
+fn files_of<const N: usize>(files: [(&str, Vec<u8>); N]) -> Vec<BinderFile> {
     let files = files.into_iter().zip(0..);
     files
         .map(|((name, bytes), id)| BinderFile { id, name: Some(name.to_owned()), bytes, ..Default::default() })
@@ -47,10 +47,10 @@ fn found(game: Game, name: &str, data: &[u8], split_data: Option<&[u8]>) -> Vec<
 #[test]
 fn files_in_archives_are_checked() {
     let effect = load("sb-gameread/fxr/ER.fxr", &[]);
-    let inner = Bnd4 { files: files([(r"N:\GR\sfx\f000000002.fxr", effect.clone())]), ..Default::default() };
+    let inner = Bnd4 { files: files_of([(r"N:\GR\sfx\f000000002.fxr", effect.clone())]), ..Default::default() };
     let inner = write_file(&inner, DcxType::DcxDflt10000_24_9).unwrap();
     let archive = Bnd4 {
-        files: files([
+        files: files_of([
             // The second row has the ID of the first
             (r"N:\GR\param\Test.param", load("sb-params/params/ER_ShopLineupParam.param", &[(0x40, 9), (0x58, 9)])),
             (r"N:\GR\msg\アイテム.fmg", load("sb-gameread/fmg/wide.fmg", &[(1, 1)])),
@@ -80,7 +80,7 @@ fn files_in_archives_are_checked() {
 #[test]
 fn files_in_the_data_of_a_split_archive_are_checked() {
     let archive = Bxf4 {
-        files: files([
+        files: files_of([
             ("a.fmg", load("sb-gameread/fmg/wide.fmg", &[(8, 0)])),
             ("b.param", load("sb-params/params/ER_ShopLineupParam.param", &[(0x2C, 0xFF)])),
         ]),
@@ -96,24 +96,44 @@ fn files_in_the_data_of_a_split_archive_are_checked() {
     assert_eq!(found(Game::Er, "m10.tpfbhd", &header, None), [": BND-HeaderSize 16"]);
 }
 
-#[test]
-fn files_with_an_unknown_compression_are_opened_when_the_project_wants_it() {
-    let mut files = files([("a.fmg", load("sb-gameread/fmg/narrow.fmg", &[(8, 0)]))]);
+/// An archive of the game with a text whose compression has a header that isn't known. Only with a fallback can it be opened.
+fn unknown_compression(game: Game) -> Vec<u8> {
+    let mut files = files_of([("a.fmg", load("sb-gameread/fmg/narrow.fmg", &[(8, 0)]))]);
     files[0].flags |= FileFlags::COMPRESSED;
     files[0].compression_type = DcxType::DcxDflt10000_24_9;
-    let archives = [
-        (Game::Ds2s, Bnd4 { files: files.clone(), ..Default::default() }.to_bytes().unwrap()),
-        (Game::Ds1r, Bnd3 { files, ..Default::default() }.to_bytes().unwrap()),
-    ];
-    for (game, mut data) in archives {
-        let compression = data.windows(4).position(|bytes| bytes == b"DCX\0").unwrap();
-        data[compression + 0x13] = 0x34;
+    let archive = match game {
+        Game::Ds1r => Bnd3 { files, ..Default::default() }.to_bytes(),
+        _ => Bnd4 { files, ..Default::default() }.to_bytes(),
+    };
+    let mut data = archive.unwrap();
+    let compression = data.windows(4).position(|bytes| bytes == b"DCX\0").unwrap();
+    data[compression + 0x13] = 0x34;
+    data
+}
+
+#[test]
+fn files_with_an_unknown_compression_are_opened_when_the_project_wants_it() {
+    for game in [Game::Ds2s, Game::Ds1r] {
+        let data = unknown_compression(game);
         let mut options = ReadOptions { ignore_asserts: true, dcx_fallback: DcxType::fallback_for(game) };
         let found = try_found(game, "a.objbnd", &data, None, &options);
         assert!(found.unwrap().contains(&"a.fmg: FMG-Encoding 8".to_owned()), "{game:?}");
         options.dcx_fallback = None;
         assert!(try_found(game, "a.objbnd", &data, None, &options).is_err(), "{game:?}");
     }
+}
+
+/// The C# loses what it has found before.
+#[test]
+fn what_is_fatal_in_one_file_counts_when_another_cannot_be_checked() {
+    let try_with = |edit| {
+        let text = load("sb-gameread/fmg/narrow.fmg", &[edit]);
+        let files = files_of([("a.fmg", text), ("b.objbnd", unknown_compression(Game::Ds2s))]);
+        let data = Bnd4 { files, ..Default::default() }.to_bytes().unwrap();
+        try_found(Game::Ds2s, "a.objbnd", &data, None, &ReadOptions::default())
+    };
+    assert_eq!(try_with((1, 1)).unwrap(), ["a.fmg: FMG-Format 1"]);
+    assert!(try_with((8, 0)).is_err(), "the game loads a text with the wrong encoding");
 }
 
 /// Read as little endian, 128 files are more than two billion. The C# fails there, for it makes room for all of them first.
