@@ -1,0 +1,14 @@
+[package]
+name = "check"
+version = "0.0.0"
+edition = "2021"
+[workspace]
+[dependencies]
+sb-lua = { path = "/home/user/wt/lua-lang/tauri/crates/sb-lua" }
+sb-io = { path = "/home/user/wt/lua-lang/tauri/crates/sb-io" }
+sb-scripts = { path = "/home/user/wt/lua-lang/tauri/crates/sb-scripts" }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+[profile.release]
+debug = 1
+overflow-checks = true
+debug-assertions = true

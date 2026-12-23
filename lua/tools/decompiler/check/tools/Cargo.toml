@@ -1,0 +1,14 @@
+[package]
+name = "chk"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+sb-lua = { path = "/home/user/wt/lua-decompiler/tauri/crates/sb-lua" }
+
+[profile.checked]
+inherits = "release"
+overflow-checks = true
+debug-assertions = true
+
+[workspace]

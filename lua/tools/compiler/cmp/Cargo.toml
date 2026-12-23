@@ -1,0 +1,16 @@
+[package]
+name = "cmp"
+version = "0.0.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+sb-lua = { path = "/home/user/wt/lua-compiler/tauri/crates/sb-lua" }
+serde_json = "1"
+sb-io = { path = "/home/user/wt/lua-compiler/tauri/crates/sb-io" }
+
+[profile.release]
+debug = "line-tables-only"
+overflow-checks = true
+debug-assertions = true

@@ -1,0 +1,7 @@
+[package]
+name = "wirecmp"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+sb-lua = { path = "/home/user/wt/lua-wire/tauri/crates/sb-lua" }
+[workspace]

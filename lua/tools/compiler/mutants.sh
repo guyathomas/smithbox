@@ -1,0 +1,65 @@
+#!/bin/bash
+# Deliberate mistakes in the port, one at a time: the tests must notice
+. /home/user/lua-ref/compiler/env.sh
+D=$W/crates/sb-lua/src/lua50_compiler
+cd $W
+m() { # file, perl substitution
+  perl -0pi -e "$2" $D/$1
+  if git diff --quiet -- $D; then echo "NO CHANGE  $1  $2"; return; fi
+  if out=$(timeout 300 cargo test -p sb-lua --locked 2>&1); then echo "SURVIVED   $1  $2"; else
+    if echo "$out" | grep -q "^error\(\[\|: could not compile\)" && ! echo "$out" | grep -q "test result: FAILED"; then echo "NO BUILD   $1  $2"; else echo "caught     $1  $2"; fi; fi
+  git checkout -q -- $D
+}
+m code.rs 's/unwrap_or\(l1\);/filter(|_| false).unwrap_or(l1);/'
+m code.rs 's/let key = if r == 0.0 \{ 0.0 \} else \{ r \};/let key = r;/'
+m code.rs 's/from <= pto \+ 1/from <= pto/'
+m code.rs 's/self.fs.pc > self.fs.lasttarget/self.fs.pc > 0/'
+m code.rs 's/offset.abs\(\) > MAXARG_SBX/offset.abs() >= MAXARG_SBX/'
+m code.rs 's/index >= MAXARG_BX/index > MAXARG_BX/'
+m code.rs 's/newstack >= MAXSTACK/newstack > MAXSTACK/'
+m code.rs 's/k.len\(\) as i32 \+ MAXSTACK <= MAXARG_C/k.len() as i32 + MAXSTACK < MAXARG_C/'
+m code.rs 's/e.info \+ MAXSTACK <= MAXARG_C/e.info + MAXSTACK < MAXARG_C/'
+m code.rs 's/if e.info >= self.fs.nactvar/if e.info > self.fs.nactvar/'
+m code.rs 's/getarg_c\(i\) != cond/false/'
+m code.rs 's/BinOpr::Gt => self.condjump\(OpCode::Lt, 1, o2, o1\)/BinOpr::Gt => self.condjump(OpCode::Lt, 1, o1, o2)/'
+m code.rs 's/self.freeexp\(e2\);\n                self.freeexp\(e1\);/self.freeexp(e1);\n                self.freeexp(e2);/'
+m code.rs 's/ie = self.fs.instruction\(e.info\);\n            if has/ie = self.fs.instruction(e.info);\n            if false \&\& has/'
+m lex.rs 's/c == 0x0B \|\| c.is/c.is/'
+m lex.rs 's/_ if c.is_ascii_control\(\)/_ if c < 0x20/'
+m lex.rs 's/self.skip_line\(\);\n        \}\n        ls/self.skip_line(); ls.next();\n        }\n        ls/'
+m lex.rs 's/ls.skip_line\(\);/ls.skip_line(); ls.next();/'
+m lex.rs 's/for _ in 0\.\.3/for _ in 0..4/'
+m lex.rs 's/if self.current == Some\(b.\\n.\) \{\n            self.inclinenumber\(\)\?;\n        \}\n        loop/loop/'
+m lex.rs 's/cont \+= 1;/cont += 0;/'
+m object.rs 's/round_halfway_up\(kept, decimals\).or_else\(\|\| (.*?)\)\n\}/$1\n}/'
+m object.rs 's/MAX_DIGITS: usize = 768/MAX_DIGITS: usize = 7680/'
+m object.rs 's/MAX_EXPONENT: f64 = 5200.0/MAX_EXPONENT: f64 = 52000.0/'
+m object.rs 's/x = \(x \+ 1\) >> 1/x >>= 1/'
+m object.rs 's/MAXSRC - 1\)/MAXSRC)/'
+m object.rs 's/line.len\(\) < source.len\(\)/line.len() == room/'
+m object.rs 's/numerator < 1 << 32/numerator < 1 << 30/'
+m parser.rs 's/fs.markupval\(v\);/if v > 0 { fs.markupval(v); }/'
+m parser.rs 's/bl.nactvar <= level/bl.nactvar < level/'
+m parser.rs 's/registers.insert\(self.fs.freereg\);/ /'
+m parser.rs 's/if var.aux == v.info/if false/'
+m parser.rs 's/cc.tostore == LFIELDS_PER_FLUSH/cc.tostore > LFIELDS_PER_FLUSH/'
+m parser.rs 's/OpCode::SetListO/OpCode::SetList/'
+m parser.rs 's/self.checkstack\(3\)\?;/ /'
+m parser.rs 's/pc - expinit > MAXEXPWHILE/pc - expinit > MAXEXPWHILE - 1/'
+m parser.rs 's/let lineexp = self.ls.linenumber;/let lineexp = self.ls.lastline;/'
+m parser.rs 's/self.fs.tails.clear\(\);/ /'
+m parser.rs 's/upval \|= self.fs.bl\[level\].upval;/ /'
+m parser.rs 's/self.fs.getlocvar\(i\).startpc = pc;\n        Ok/Ok/'
+m parser.rs 's/self.fixline\(line\); \/\/ The def/ \/\/ The def/'
+m parser.rs 's/self.fixline\(line\); \/\/ Pret/ \/\/ Pret/'
+m parser.rs 's/self.fixline\(line\);\n        \/\/ The call/\n        \/\/ The call/'
+m parser.rs 's/if v.k == ExpKind::K \{\n            v.k = ExpKind::True;/if false {\n            v.k = ExpKind::True;/'
+m parser.rs 's/if v.k == ExpKind::Nil \{\n            v.k = ExpKind::False;/if false {\n            v.k = ExpKind::False;/'
+m parser.rs 's/line != self.ls.lastline/line > self.ls.lastline + 1/'
+m parser.rs 's/LUA_MAXPARSERLEVEL: i32 = 200/LUA_MAXPARSERLEVEL: i32 = 201/'
+m parser.rs 's/set_opcode\(self.fs.instruction_mut\(e.info\), OpCode::TailCall\);/ /'
+m parser.rs 's/BinOpr::Pow => \(10, 9\)/BinOpr::Pow => (10, 10)/'
+m parser.rs 's/if nexps > nvars \{\n                self.fs.freereg -= nexps - nvars;/if false {\n                self.fs.freereg -= nexps - nvars;/'
+m mod.rs 's/MAX_MESSAGE: usize = 1000/MAX_MESSAGE: usize = 1001/'
+m mod.rs 's/let name = c_string\(chunk_name\);/let name = chunk_name;/'
+m mod.rs 's/== character \{ &text \} else \{ "\?" \}/== character || true { \&text } else { "?" }/'

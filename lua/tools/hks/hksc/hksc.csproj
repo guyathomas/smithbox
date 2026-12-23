@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AB>/home/user/lua-ref/app/bin/Smithbox.ParityApp/release-linux</AB>
+    <Generator Condition="'$(Generator)' == ''">/home/user/wt/lua-hks/tauri/parity-app/Generators/ScriptLuadecHks.cs</Generator>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;$(Generator);/home/user/wt/lua-hks/tauri/parity/Fixtures.cs" />
+    <Reference Include="$(AB)/LuaDecompilerCore.dll" />
+  </ItemGroup>
+</Project>
