@@ -1,9 +1,13 @@
-//! Compares descriptors with the properties that C# finds by reflection (`ModelFieldsFixtures.cs`).
-// Also used by sb-mapfiles
+//! Compares descriptors with the properties that C# finds by reflection (`ModelFieldsFixtures.cs` and, with attributes,
+//! `MapFieldsFixtures.cs`).
+// Also used by sb-mapfiles and sb-nav
 
-use sb_fields::{Access, EnumDesc, EnumRepr, FieldDesc, FieldType, TypeRef, Value};
+use sb_fields::{Access, Attribute, EnumDesc, EnumRepr, FieldDesc, FieldType, TypeRef, Value};
 use serde_json::Value as Json;
 use std::collections::BTreeSet;
+
+/// The default of a property that is another one in each new object.
+const UNIQUE: &str = "(unique)";
 
 pub struct CSharp {
     json: Json,
@@ -73,9 +77,12 @@ impl CSharp {
             self.differences.push(format!("{}: has {} in C#, {item:?} here", desc.name, expected["Items"]));
         }
 
+        let known = expected["Fields"].clone();
         let expected = self.properties(&desc.name, &expected);
         let fields = desc.visible().map(|(_, field)| field).filter(|field| !(is_list && field.name == "Items"));
-        let actual: Vec<_> = fields.map(line).collect();
+        let known = known.as_array().unwrap();
+        let find = |name: &str| known.iter().find(|field| field["Name"] == name).unwrap_or(&Json::Null);
+        let actual: Vec<_> = fields.map(|field| line(field, find(&field.name))).collect();
         if expected != actual {
             self.differences.push(format!("{}:\n  C# {expected:#?}\n  here {actual:#?}", desc.name));
         }
@@ -99,8 +106,9 @@ impl CSharp {
     fn property(&mut self, field: &Json) -> String {
         let [name, ty, default, set] =
             ["Name", "Type", "Default", "Set"].map(|key| field[key].as_str().unwrap_or_default());
-        // The length of byte arrays can change
-        let ty = if ty == "byte[0]" { "List<byte>" } else { ty };
+        // The length of an array that starts empty, or not at all, can change
+        let items = ty.strip_suffix("[0]").or(ty.strip_suffix("[]"));
+        let ty = &items.map_or(ty.to_string(), |items| format!("List<{items}>"));
         let flags = if self.json["Enums"][ty]["Flags"] == true { " (flags)" } else { "" };
         let ty = self.without_lists(ty);
         let is_null = field["IsNull"] == true;
@@ -114,7 +122,13 @@ impl CSharp {
             }
             default => default.to_string(),
         };
-        format!("{name}: {ty}{flags} = {default}, {set}")
+        let attributes = match field["Attributes"].as_array() {
+            Some(attributes) => {
+                attributes.iter().map(|attribute| format!(" [{}]", attribute.as_str().unwrap())).collect()
+            }
+            None => String::new(),
+        };
+        format!("{name}: {ty}{flags} = {default}, {set}{attributes}")
     }
 
     /// Types that are a list and no more, such as `BufferLayout`, are just that here.
@@ -158,9 +172,12 @@ impl CSharp {
     }
 }
 
-/// A field with its type, its value in a new object and who can set it.
-fn line(field: &FieldDesc) -> String {
-    let default = match (&field.ty, &field.default) {
+/// A field with its type, its value in a new object, who can set it and its attributes, as far as they are known of C#.
+fn line(field: &FieldDesc, known: &Json) -> String {
+    let default = match (field.ty.required(), &field.default) {
+        _ if known["Default"] == UNIQUE => UNIQUE.to_string(),
+        (FieldType::List(_), Value::Null) => "0".to_string(),
+        (FieldType::String, Value::Null) => String::new(),
         (FieldType::List(_), Value::Array(items)) => items.len().to_string(),
         (FieldType::List(_), Value::Bytes(items)) => items.len().to_string(),
         (_, Value::Null) => "null".to_string(),
@@ -173,5 +190,14 @@ fn line(field: &FieldDesc) -> String {
         Access::PrivateSet => "Private",
         Access::ReadOnly | Access::Hidden => "None",
     };
-    format!("{}: {}{flags} = {default}, {set}", field.name, field.ty.required())
+    let attributes = match known["Attributes"].is_array() {
+        true => field.attributes.iter().map(|attribute| format!(" [{}]", attribute_text(attribute))).collect(),
+        false => String::new(),
+    };
+    format!("{}: {}{flags} = {default}, {set}{attributes}", field.name, field.ty.required())
+}
+
+fn attribute_text(attribute: &Attribute) -> String {
+    let arguments: Vec<_> = attribute.args.iter().map(|(name, value)| format!("{name} = {value}")).collect();
+    format!("{}({})", attribute.name, arguments.join(", "))
 }

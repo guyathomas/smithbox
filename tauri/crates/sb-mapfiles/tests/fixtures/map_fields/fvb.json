@@ -1,0 +1,198 @@
+{
+  "Types": {
+    "SoulsFormats.FVB": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "Volumes",
+          "Type": "List<SoulsFormats.FVB+Volume>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.FVB+Property": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "ID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.FVB+PropertyType",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "Int",
+          "Attributes": []
+        },
+        {
+          "Name": "IntValue",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        },
+        {
+          "Name": "FloatValue",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ByteValue",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.FVB+Volume": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Guid",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "00000000-0000-0000-0000-000000000000",
+          "Attributes": []
+        },
+        {
+          "Name": "Name",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "FogID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "HeightMapName",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "ColorMapName",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "TextureName3",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Rotation",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": [
+            "RotationRadians()"
+          ]
+        },
+        {
+          "Name": "Scale",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1, 1, 1",
+          "Attributes": []
+        },
+        {
+          "Name": "Properties",
+          "Type": "List<SoulsFormats.FVB+Property>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.FVB+PropertyType": {
+      "Type": "int",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Int",
+          "Value": 0
+        },
+        {
+          "Name": "Enum",
+          "Value": 1
+        },
+        {
+          "Name": "Float",
+          "Value": 2
+        },
+        {
+          "Name": "Bool",
+          "Value": 3
+        }
+      ]
+    }
+  }
+}
