@@ -44,16 +44,15 @@ DS3, Sekiro, ER, AC6, Nightreign and Duskbloods.
 
 ## Tests
 
-`tests/fixtures/maps`: eight small maps in their game's folders, made with the C# generator, stitcher and gates (parity/NavWorld.cs).
-Among them are a turned map, a tile whose files have another tile's name, meshes in quarters, files without a mediator, gates
+`tests/fixtures/maps`: eight small maps in their game's folders, made with the C# generator, stitcher and gates
+(parity/NavWorld.cs). Among them are a turned map, a tile whose files have another tile's name, meshes in quarters, files without a mediator, gates
 that lead nowhere, and NVC files on both sides. The other navigation packages can use them.
 
-`tests/fixtures/nav_model`: what C# reads from each map, and 125 random steps in five runs from the map as it was read. Then come up to 60 more in
-three runs that begin with damaged lists: more than 16 gates, wrong indices, IDs and order, empty connectors, NaN. A step that C#
-throws at is left out of those. After
-each step the test compares its result or refusal, the bytes of the NVA and of all NVC files, and the bytes of each navmesh
-file that changed. It also goes back to the state before each step, and forward again. rules.json has the rules of each game,
-names, costs and parameters.
+`tests/fixtures/nav_model`: what C# reads from each map, and 125 random steps in five runs from the map as it was
+read. Then come up to 60 more in three runs that begin with damaged lists: more than 16 gates, wrong indices, IDs and order,
+empty connectors, NaN. A step that C# throws at is left out of those. After each step the test compares its result or
+refusal, the bytes of the NVA and of all NVC files, and the bytes of each navmesh file that changed. It also goes back to the
+state before each step, and forward again. rules.json has the rules of each game, names, costs and parameters.
 
 ## Not verified
 
