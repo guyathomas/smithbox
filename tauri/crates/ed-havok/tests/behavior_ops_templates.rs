@@ -7,8 +7,8 @@ use std::sync::Arc;
 
 use ed_havok::behavior_core::{Behavior, Symbols};
 use ed_havok::behavior_ops::{
-    Added, BehaviorEdit, BehaviorTemplate, CategoryAnimations, CategoryInputs, CategoryRow, CategoryStatus, Context,
-    RegisterRow, RegisterStatus, StateInputs, StateRow, TemplateNumber, TemplateState,
+    Added, AnimationName, BehaviorEdit, BehaviorTemplate, CategoryAnimations, CategoryInputs, CategoryRow,
+    CategoryStatus, Context, RegisterRow, RegisterStatus, StateInputs, StateRow, TemplateNumber, TemplateState,
 };
 use ed_havok::doc_model::{Draft, HavokDoc, HavokDocs, HavokMeta, IndexRole, Order, Place, Walk};
 use sb_contract::{Description, Descriptor, DocId, HistoryId, Project, ProjectId, ProjectType, Shared};
@@ -105,6 +105,7 @@ struct Templates {
     templates: Vec<Json>,
     errors: Vec<String>,
     names: Vec<Name>,
+    categories: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -188,7 +189,7 @@ fn templates_are_read_as_in_the_app() {
 #[test]
 fn a_new_name_has_the_new_id_wherever_the_old_one_was() {
     let document = document("er", &profile::ER);
-    for name in templates().names.iter().filter(|name| !name.template.is_empty()) {
+    for name in templates().names {
         let template = TemplateState {
             state: Place::from(document.root),
             name: String::new(),
@@ -198,6 +199,16 @@ fn a_new_name_has_the_new_id_wherever_the_old_one_was() {
         };
         assert_eq!(template.rename(&name.name, name.id), name.result, "{} {}", name.name, name.template);
     }
+}
+
+#[test]
+fn categories_are_named_as_in_the_app() {
+    let games = [ProjectType::DES, ProjectType::DS1, ProjectType::DS1R, ProjectType::BB, ProjectType::ER];
+    let categories = games.map(|game| {
+        let names = [0, 5, 20, 650, -1].map(|category| AnimationName::of(game, category).folder());
+        format!("{game:?} {} {}", AnimationName::last_category(game), names.join(" "))
+    });
+    assert_eq!(categories[..], templates().categories);
 }
 
 fn document(name: &str, profile: &'static HavokProfile) -> HavokDocument {

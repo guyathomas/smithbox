@@ -1,12 +1,12 @@
 use std::collections::{HashMap, HashSet};
 
-use fancy_regex::Regex;
 use sb_contract::{ProjectType, Result};
 
 use super::animations::AnimationName;
 use super::duplicate::Duplicate;
 use super::edit::{BehaviorEdit, Operation};
 use super::placement::Placement;
+use super::state_pattern::StatePattern;
 use super::template_animations::Added;
 use super::templates::BehaviorTemplate;
 use crate::behavior_core::Behavior;
@@ -68,7 +68,7 @@ impl TemplateState {
 
     /// A name of the state or of something that belongs to it, for a copy: with another id in it. `None` when the id isn't in it.
     pub fn rename(&self, name: &str, id: i64) -> Option<String> {
-        name.contains(&self.id).then(|| name.replace(&self.id, &id.to_string()))
+        (!self.id.is_empty() && name.contains(&self.id)).then(|| name.replace(&self.id, &id.to_string()))
     }
 }
 
@@ -89,12 +89,10 @@ impl<'a> Behavior<'a> {
     /// animation id is the one in the name, a clip and a wildcard to them. In Elden Ring `Attack3110` plays the animation 3000,
     /// so not every state with such a name will do.
     pub fn template_states(&self, template: &BehaviorTemplate, machine: &Place) -> Vec<TemplateState> {
-        let Ok(pattern) = Regex::new(&template.template_match) else { return Vec::new() };
-        // .NET counts the groups with a name after the others
-        let group = pattern.capture_names().skip(1).position(|name| name.is_none()).unwrap_or(0) + 1;
+        let Ok(pattern) = StatePattern::new(&template.template_match) else { return Vec::new() };
         let state = |state: Place| {
             let name = self.text(&state, "name");
-            let id = pattern.captures(name).ok()??.get(group)?.as_str();
+            let id = pattern.id(name)?;
             let (selector, _) = self.state_selector(&state).ok()?;
             if id.trim().parse() != Ok(self.int(&selector, "animId")) {
                 return None;

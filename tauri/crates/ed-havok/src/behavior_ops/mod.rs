@@ -11,11 +11,14 @@ mod edit;
 mod events;
 mod placement;
 mod registration;
+mod state_pattern;
 mod states;
 mod template_animations;
+mod template_file;
 mod template_states;
 mod templates;
 
+pub use animations::AnimationName;
 pub use character::open_character_file;
 pub use duplicate::{Duplicate, NewAction};
 pub use edit::{BehaviorEdit, Context, Operation};

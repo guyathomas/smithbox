@@ -2,6 +2,7 @@ using System.Collections;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using Havok;
 using Havok.Files;
 using Havok.Formats;
@@ -55,6 +56,10 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
         ("Twice.json", """{ "Name": "first", "name": "Äa", "Notes": [ "a" ], "NOTES": [], "D\u0065scription": "x" }"""),
         ("Wide.utf16.json", """{ "Name": "Wide 日本", "Category": { "Default": -5, "Min": -5, "Max": 2147483647, "Required": false } }"""),
         ("Bom.json", "\uFEFF{ \"Name\": \"Bom\" }"),
+        ("Minus.json", """{ "Name": "Minus", "Kind": "State", "StateMachine": "Attack_SM", "TemplateMatch": "^Attack([0-9-[6]]+)$" }"""),
+        ("Nulls.json", """{ "Name": "Nulls", "OffsetTypes": [ null, "OffsetNone" ], "Category": { "Default": 45 }, "Groups": [ { "Ids": [ 0, 3000, 40000 ] } ] }"""),
+        ("Unknown.json", """{ "Name": "Unknown", "Other": [ 1e999, "\ud800", -0, 1e-0, -0.5 ], "Id": { "Default": -0, "Max": 5, "Other": "\udc00" }, "Groups": [ { "Ids": [ -0,-0, 9000 ] } ] }"""),
+        ("Again.json", """{ "Name": "Again", "Id": { "Default": 5 }, "ID": null, "Category": { "Default": 3, "default": 4 }, "category": { "Min": 2 }, "Notes": [ "a" ], "notes": null, "KIND": null, "Kind": "Category", "Description": "x", "description": null }"""),
         ("other.txt", """{ "Name": "No template" }"""),
         // What can't be used
         ("bad-null.json", "null"), ("bad-name.json", "{}"), ("bad-blank.json", """{ "Name": " \t" }"""), ("bad-kind.json", """{ "Name": "x", "Kind": "Other" }"""),
@@ -65,7 +70,20 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
         ("bad-slash.json", """{ "Name": "x" / }"""), ("bad-fraction.json", """{ "Name": "x", "Id": { "Default": 1.5 } }"""), ("bad-text.json", """{ "Name": "x", "Id": { "Default": "1" } }"""),
         ("bad-number.json", """{ "Name": 1 }"""), ("bad-large.json", """{ "Name": "x", "Id": { "Default": 3000000000 } }"""), ("bad-null-number.json", """{ "Name": "x", "Id": { "Min": null } }"""),
         ("bad-ids.json", """{ "Name": "x", "Groups": [ { "Ids": [ null ] } ] }"""), ("bad-groups.json", """{ "Name": "x", "Groups": {} }"""), ("bad-empty.json", ""),
-        ("bad-list-number.json", """{ "Name": "x", "Step": [ 1, 2 ] }"""), ("bad-list-group.json", """{ "Name": "x", "Groups": [ [] ] }"""), ("bad-list-empty.json", """{ "Name": "x", "Category": [] }""")
+        ("bad-list-number.json", """{ "Name": "x", "Step": [ 1, 2 ] }"""), ("bad-list-group.json", """{ "Name": "x", "Groups": [ [] ] }"""), ("bad-list-empty.json", """{ "Name": "x", "Category": [] }"""),
+        ("bad-again.json", """{ "Name": "x", "name": null }"""), ("bad-null-kind.json", """{ "Name": "x", "Kind": null }"""), ("bad-long-s.json", """{ "Name": "x", "Kind": "ſtate" }"""),
+        ("bad-zero.json", """{ "Name": "x", "Id": { "Default": -0.0 } }"""), ("bad-half.json", """{ "Name": "\ud800" }"""), ("bad-class.json", """{ "Name": "x", "Kind": "State", "StateMachine": "a", "TemplateMatch": "[a-[b]c](1)" }""")
+    ];
+
+    /// <summary>What may be a TemplateMatch, and names for it.</summary>
+    private static readonly (string Pattern, string Names)[] Patterns =
+    [
+        (@"^Attack(\d+)$", "Attack3000 attack3000 Attack 3Attack3000"), (@"Event([0-9]+)", "Event60000 AEvent5b"), (@"^a$", "a"), (@"^(?<kind>[A-Z][a-z]+)(\d+)$", "Attack3000"), (@"(?<id>[0-9]+)", "a30"), ("^b(1)?", "b b1"),
+        (@"^Attack([0-9-[5]]+)$", "Attack3500 Attack3000"), (@"^([\d-[3]]+)$", "124 134"), (@"^[^a-z-[AEI]](\d)", "a1 b1 A1 B1 -1"), (@"^[a-z-[b-y-[m]]](\d)", "a1 b1 m1 z1 -1"), (@"^[-[a]](\d)", "-1 a1 -]1 a]1"),
+        (@"[[](\d+)", "[30 30"), (@"\[(\d+)\]", "[12] 12"), (@"^[]a](\d)", "]1 a1 b1"), (@"^[^]a](\d)", "]1 a1 b1"), (@"^[[:alpha:]](\d)", "a1 a]1 b]1 :]1"), (@"^[a-z&&[ae]](\d)", "a1 b]1 &]1 []1"),
+        (@"^[a&&b](\d)", "&1 a1 c1"), (@"^[a~~b](\d)", "~1 a1 c1"), (@"^[+--](\d)", "+1 ,1 -1 .1"), (@"^[--/](\d)", "-1 .1 ,1"), (@"^[a-](\d)", "a1 -1 b1"), (@"^[a-c-e](\d)", "b1 d1 -1 e1"),
+        (@"^[\w-.](\d)", "x1 -1 .1 ,1"), (@"^[\p{Lu}-.](\d)", "X1 x1 -1 .1"), (@"^[\x41-\x43\-\]\&\&](\d)", "B1 D1 -1 ]1 &1"), (@"^[é-ü](\d)", "ê1 e1"),
+        ("[a-[b]c](1)", "a1"), ("[a-[b](1)", "a1"), ("[z-a](1)", "a1"), ("(1)[a", "1a"), ("(1)[", "1"), (@"(1)\", "1"), (@"(1)[\", "1"), (@"[\p{L](1)", "a1"), ("^(a", "a")
     ];
 
     public string Crate => "ed-havok";
@@ -92,24 +110,40 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
         var names = from name in new[] { "W_Attack3000", "3000_30003000", "", "Attack300", "a" }
             from id in new[] { "3000", "", "300" }
             select new { Name = name, Template = id, Id = 41, Result = HavokBehaviorOperations.ReplaceTemplateId(name, id, 41) };
+        var patterns = Patterns.Select(p =>
+        {
+            Regex regex = null;
+            try { regex = new Regex(p.Pattern); } catch (ArgumentException) { }
+            var all = p.Names.Split(' ');
+            return new { p.Pattern, Names = all, Ids = regex == null ? null : all.Select(n => regex.Match(n).Groups[1]).Select(g => g.Success ? g.Value : null) };
+        });
+        // What the tool shows of a category, and the last that it lets the user choose
+        var categories = new[] { ProjectType.DES, ProjectType.DS1, ProjectType.DS1R, ProjectType.BB, ProjectType.ER }.Select(type =>
+        {
+            var tool = new HavokBehaviorTemplatesTool(null, new ProjectEntry { Descriptor = new ProjectDescriptor { ProjectType = type } });
+            object Get(string name, params object[] arguments) => typeof(HavokBehaviorTemplatesTool).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Instance).Invoke(tool, arguments);
+            return string.Join(" ", new[] { type, Get("get_MaxCategory") }.Concat(new[] { 0, 5, 20, 650, -1 }.Select(c => Get("Format", c))));
+        });
         fixtures.Json("behavior_ops_templates/templates.json", new
         {
             Files = Files.Select(f => new { f.Name, f.Text }),
             Templates = all.Select(Describe),
             // The order is that of the disk, and the reasons of the reader are its own
             Errors = errors.Select(e => e.Replace(HavokBehaviorTemplates.ProjectFolder(project) + "/", "").Split("couldn't be read:")[0]).Order(StringComparer.Ordinal),
-            Names = names
+            Names = names,
+            Patterns = patterns,
+            Categories = categories
         });
         Directory.Delete(folder, true);
 
-        var templates = app.Concat(all.Where(t => t.FromProject && t.Name is not ("Bom" or "Partial" or "Äa"))).ToList();
+        var templates = app.Concat(all.Where(t => t.FromProject && t.Name is not ("Bom" or "Partial" or "Äa" or "Unknown" or "Again"))).ToList();
         foreach (var (name, profile, projectType) in Games)
         {
             var game = Project(projectType);
-            foreach (var (variant, count) in new[] { ("", 39), ("_mod", 12), ("_odd", 15) })
+            foreach (var (variant, count) in new[] { ("", 39), ("_mod", 12), ("_odd", 12) })
             {
                 var data = File.ReadAllBytes(Path.Join(fixtures.Directory, "behavior", $"{name}{variant}.hkx"));
-                var random = new Random(name[0] * 7 + variant.Length);
+                var random = new Random(name[0] * 29 + variant.Length);
                 fixtures.Json($"behavior_ops_templates/{name}{variant}.json", Enumerable.Range(0, count).Select(i => new Case(data, profile, game, random, templates).Make(i % 3)).ToList());
             }
         }
@@ -120,7 +154,7 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
         static object Number(HavokTemplateNumber n) => $"{n.Default} {n.Min} {n.Max} {n.Required}";
         return new
         {
-            Name = t.Name ?? "", Description = t.Description ?? "", t.Kind, t.IsState, File = t.File ?? "", t.OffsetTypes, Category = Number(t.Category), Reference = Number(t.Reference),
+            Name = t.Name ?? "", Description = t.Description ?? "", t.Kind, t.IsState, File = t.File ?? "", OffsetTypes = t.OffsetTypes.Select(o => o ?? ""), Category = Number(t.Category), Reference = Number(t.Reference),
             Groups = t.Groups.Select(g => $"{g.Name}|{g.Description}|{g.Default}|{string.Join(",", g.Ids ?? [])}"), t.Notes, StateMachine = t.StateMachine ?? "", TemplateMatch = t.TemplateMatch ?? "",
             Id = Number(t.Id), Count = Number(t.Count), Step = Number(t.Step), Snippet = t.Snippet ?? "", t.FromProject
         };
@@ -233,7 +267,7 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
             for (var i = 0; i < template.Groups.Count; i++)
                 if (_random.Next(5) == 0 ? !template.Groups[i].Default : template.Groups[i].Default) inputs.Groups.Add(i);
             var animations = inputs.Groups.SelectMany(i => template.Groups[i].Ids ?? []).Where(i => i <= int.MaxValue).Append(3000).ToArray();
-            var offsetTypes = template.OffsetTypes.Select(t => OffsetTypes.TryGetValue(t, out var value) ? value : t == "99" ? 99 : t == "swordartscategory" ? 18 : 0).Append(0).ToArray();
+            var offsetTypes = template.OffsetTypes.Select(t => OffsetTypes.TryGetValue(t ?? "", out var value) ? value : t == "99" ? 99 : t == "swordartscategory" ? 18 : 0).Append(0).ToArray();
             Change(animations, offsetTypes.Concat(offsetTypes).Append(14).ToArray(), [0, Math.Max(reference, 0), Math.Max(reference, 0), Math.Max(category, 0)]);
             foreach (var group in template.Groups) group.Ids ??= [];
 
@@ -267,8 +301,11 @@ public sealed class HavokBehaviorOpsTemplates : IFixtureGenerator
             {
                 if (HavokBehaviorOperations.FindStateSelector(_symbols, state, out _, out _) is not { } selector || _random.Next(4) == 0) continue;
                 if (_random.Next(6) == 0) Set(selector, "m_animId", Any(3000, 0, 60001));
+                // One without a clip of a category is no template
+                var strange = _random.Next(5) == 0;
                 var name = template.TemplateMatch[(template.TemplateMatch[0] == '^' ? 1 : 0)..].Split('(', '\\')[0];
                 Set(state, "m_name", $"{(name == "" ? "Attack" : name)}{Any("", "", "", "0")}{Get(selector, "m_animId")}");
+                foreach (var clip in List(selector, "m_generators").Where(g => g.GetType().Name == "hkbClipGenerator" && strange)) Set(clip, "m_animationName", "strange");
                 foreach (var wildcard in wildcards.Where(_ => _random.Next(states.Count * 2) == 0)) Set(wildcard, "m_toStateId", Get(state, "m_stateId"));
             }
 

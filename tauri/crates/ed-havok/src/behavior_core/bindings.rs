@@ -36,7 +36,7 @@ fn bare(field: &str) -> &str {
 
 /// As `OrdinalIgnoreCase` of .NET.
 pub(crate) fn same(a: &str, b: &str) -> bool {
-    a.eq_ignore_ascii_case(b) || a.to_uppercase() == b.to_uppercase()
+    a.eq_ignore_ascii_case(b) || !a.is_ascii() && !b.is_ascii() && a.to_uppercase() == b.to_uppercase()
 }
 
 impl<'a> Behavior<'a> {
