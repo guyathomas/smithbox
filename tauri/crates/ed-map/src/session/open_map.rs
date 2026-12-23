@@ -1,7 +1,10 @@
+use std::any::{Any, TypeId};
 use std::borrow::Cow;
 use std::collections::HashMap;
+use std::fmt;
 use std::sync::Arc;
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, ChangedIds, Changes, DocId, Project, Result};
 use sb_fields::{FieldPath, Object, Value};
 use sb_maps::read::{MapEntry, MapFile, MapInfo};
@@ -29,6 +32,30 @@ pub struct OpenMap {
     pub(super) offset: u32,
     pub(super) files: Vec<OpenFile>,
     pub(super) changes: u64,
+    pub(super) derived: Derived,
+}
+
+/// What was worked out from a map, by type. A copy of the map starts anew.
+#[derive(Default)]
+pub(super) struct Derived(Mutex<HashMap<TypeId, Known>>);
+
+#[derive(Clone)]
+struct Known {
+    /// The number of changes that the map had then.
+    changes: u64,
+    value: Arc<dyn Any + Send + Sync>,
+}
+
+impl Clone for Derived {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+
+impl fmt::Debug for Derived {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "Derived({})", self.0.lock().len())
+    }
 }
 
 /// A file beside the MSB, which is a document of its own.
@@ -84,6 +111,7 @@ impl OpenMap {
             offset: offset_id,
             files: Vec::new(),
             changes: 0,
+            derived: Derived::default(),
         };
         map.add_node(root, None, EntityKind::MapRoot, Node { name: name.clone(), ..Node::default() });
         map.add_node(offset_id, Some(root), EntityKind::Editor, Node { name, ..offset });
@@ -187,6 +215,20 @@ impl OpenMap {
     /// Goes up with every change to an object.
     pub fn changes(&self) -> u64 {
         self.changes
+    }
+
+    /// Something that takes long to work out from the objects, such as who refers to whom. It is made again after a change
+    /// to any object, when somebody asks for it. There is one of each type.
+    pub fn derived<T: Any + Send + Sync>(&self, make: impl FnOnce(&Self) -> T) -> Arc<T> {
+        let known = self.derived.0.lock().get(&TypeId::of::<T>()).cloned();
+        let known = known.filter(|known| known.changes == self.changes);
+        if let Some(known) = known.and_then(|known| known.value.downcast().ok()) {
+            return known;
+        }
+        // Without the lock, as it may ask for others
+        let made = Arc::new(make(self));
+        self.derived.0.lock().insert(TypeId::of::<T>(), Known { changes: self.changes, value: made.clone() });
+        made
     }
 
     /// The files beside the MSB, in the order they were opened.
