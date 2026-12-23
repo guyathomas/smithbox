@@ -1,8 +1,10 @@
 //! The binders that models are in (`ModelContainerWrapper` in `ModelBank.cs`).
 
-use sb_containers::{Bnd3, Bnd4, BinderFile, Bxf3, Bxf4, DcxType, Game, ReadOptions};
+use sb_containers::{BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType, Game, ReadOptions};
 use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
+use sb_io::SoulsFile;
+use sb_project::project_model::{containers_game, read_options};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_settings::Settings;
 
@@ -34,41 +36,25 @@ impl FileForm {
 /// How files of a game are read.
 #[derive(Debug, Clone, Copy)]
 pub struct Reading {
-    pub game: ProjectType,
-    pub options: ReadOptions,
+    game: Game,
+    options: ReadOptions,
 }
 
 impl Reading {
-    pub fn new(game: ProjectType, settings: &Settings) -> Self {
-        let program = &settings.program;
-        let fallback = || DcxType::fallback_for(containers_game(game)?);
-        let dcx_fallback = program.System_Apply_DCX_Heuristic.then(fallback).flatten();
-        Self { game, options: ReadOptions { ignore_asserts: program.System_Ignore_Read_Asserts, dcx_fallback } }
+    pub fn new(game: ProjectType, settings: &Settings) -> Result<Self> {
+        let game = containers_game(game)?;
+        Ok(Self { game, options: read_options(game, settings) })
+    }
+
+    /// A file in a binder or a loose one, with its compression.
+    pub fn file<T: SoulsFile>(&self, data: &[u8]) -> Result<(T, DcxType)> {
+        Ok(sb_containers::read_file_with(data, &self.options)?)
     }
 
     /// Up to Dark Souls Remastered binders have version 3.
     fn is_old(&self) -> bool {
-        matches!(self.game, ProjectType::DES | ProjectType::DS1 | ProjectType::DS1R)
+        matches!(self.game, Game::Des | Game::Ds1 | Game::Ds1r)
     }
-}
-
-fn containers_game(game: ProjectType) -> Option<Game> {
-    Some(match game {
-        ProjectType::DES => Game::Des,
-        ProjectType::DS1 => Game::Ds1,
-        ProjectType::DS1R => Game::Ds1r,
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        ProjectType::Undefined => return None,
-    })
 }
 
 /// A binder that was read, of any of the four formats.
@@ -99,10 +85,10 @@ impl ModelBinder {
             FileForm::Binder => {
                 let Some(data) = fs.try_read(path)? else { return Ok(None) };
                 let (binder, compression) = if reading.is_old() {
-                    let (binder, compression) = sb_containers::read_file_with(&data, &reading.options)?;
+                    let (binder, compression) = reading.file(&data)?;
                     (AnyBinder::Bnd3(binder), compression)
                 } else {
-                    let (binder, compression) = sb_containers::read_file_with(&data, &reading.options)?;
+                    let (binder, compression) = reading.file(&data)?;
                     (AnyBinder::Bnd4(binder), compression)
                 };
                 Ok(Some(Self { binder, compression }))
