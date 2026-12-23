@@ -4064,6 +4064,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-navmesh"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
+ "sb-nav",
+ "sb-recast",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-params"
 version = "3.0.0"
 dependencies = [
@@ -4111,6 +4125,15 @@ dependencies = [
  "ts-rs",
  "uuid",
  "windows",
+]
+
+[[package]]
+name = "sb-recast"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

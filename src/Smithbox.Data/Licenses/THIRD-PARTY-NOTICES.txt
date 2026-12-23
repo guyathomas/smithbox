@@ -54,6 +54,10 @@ Recast (src/native/NavGen, built into NavGen.dll)
   Zlib. Copyright (c) 2009-2010 Mikko Mononen memon@inside.org.
   https://github.com/recastnavigation/recastnavigation
 
+DotRecast (ported to Rust and altered, tauri/crates/sb-recast)
+  Zlib. Copyright (c) 2009-2010 Mikko Mononen memon@inside.org, 2015-2019 Piotr Piastucki, 2023-2026 Choi Ikpil ikpil@naver.com.
+  https://github.com/ikpil/DotRecast
+
 bvh (src/native/NavGen/bvh, built into NavGen.dll)
   MIT. Copyright (c) Arsène Pérard-Gayot.
   https://github.com/madmann91/bvh
