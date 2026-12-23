@@ -71,8 +71,8 @@ fn decode(data: &[u8]) -> Result<String> {
         [0xFE, 0xFF, rest @ ..] => Ok(encoding::decode_utf16(rest, true)),
         _ => {
             let data = data.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(data);
-            let text = std::str::from_utf8(data)
-                .map_err(|e| Error::invalid_data(format!("The XML is not UTF-8: {e}")))?;
+            let text =
+                std::str::from_utf8(data).map_err(|e| Error::invalid_data(format!("The XML is not UTF-8: {e}")))?;
             Ok(text.to_string())
         }
     }
