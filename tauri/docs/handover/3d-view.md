@@ -1,8 +1,8 @@
 # Handover: the 3D view
 
-For whoever goes on with the crate `sb-render`. The design is in [map-renderer.md](map-renderer.md), the packages and their order
-are in [map-renderer-2.md](map-renderer-2.md) §9, and how a viewport works is in
-[architecture/viewport.md](architecture/viewport.md).
+For whoever goes on with the crate `sb-render`. The design is in [map-renderer.md](../map-renderer.md), the packages and their order
+are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works is in
+[architecture/viewport.md](../architecture/viewport.md).
 
 ## Where things stand
 
@@ -12,7 +12,7 @@ are in [map-renderer-2.md](map-renderer-2.md) §9, and how a viewport works is i
 | renderer-presenter | Written, checked, findings fixed | main, `src/presenter`, `ui/src/lib/viewport/canvas`, `app/examples/frame_speed` |
 | renderer-textures | Written, checked, findings fixed | main, `src/textures` |
 | renderer-scene-core | **Unfinished**: written, its tests pass, no second agent has checked it | branch `claude/unfinished-renderer-scene-core`, with a report in `docs/formats/renderer-scene-core.md` |
-| renderer-resources | **Unfinished**: partly written | branch `claude/unfinished-renderer-resources`, with a report in `docs/formats/renderer-resources.md` |
+| renderer-resources | **Unfinished**: every part has code, but only some of it is tested, and nothing is compared with the C# | branch `claude/unfinished-renderer-resources`, with a report in `docs/formats/renderer-resources.md` |
 | renderer-scene-pipeline | Not started. Needs scene-core | |
 
 Nothing in the program shows a 3D view yet.
@@ -32,7 +32,7 @@ Nothing in the program shows a 3D view yet.
    both programs, at a display scale of 100% and at another.
 2. **renderer-scene-core**: merge main into the branch, have a second agent compare it with the C# and try to break it, fix what it
    finds, then a pull request.
-3. **renderer-resources**: its report says what is missing.
+3. **renderer-resources**: its report lists what is missing, first of all the comparison with the C# and tests.
 4. **renderer-scene-pipeline**, then the rest of §9.
 
 ## Never tried
@@ -74,6 +74,21 @@ Nothing in the program shows a 3D view yet.
   already the fewest that work, and less optimization saves only 16 seconds.
 - **Page tests** of two worktrees meet on the ports 23315 and 1431. `pnpm vitest run --api.port=<number>` helps for the first, and
   `unshare -n` with the loopback interface brought up for both.
+
+- **Merging main into an unfinished branch** gives conflicts in all files of the presenter and the textures, because the branches have the
+  commits from before pull requests 46 and 58 were squashed. Take main's version of everything but the package itself. The least work
+  is a new branch from main with the package's own files taken over:
+  - scene-core: `src/scene_core`, `tests/scene_core.rs`, `tests/fixtures/scene_core`, `parity-app/Generators/RendererSceneCore.cs`, the report,
+    `pub mod scene_core` in `lib.rs`, `sb-settings` and `sb-viewport` in `Cargo.toml`, and `BufferPool::has_changes`
+  - resources: `src/resources`, `tests/resources.rs`, the report, `pub mod resources` in `lib.rs`, and `sb-containers`, `sb-project`
+    and `sb-settings` in `Cargo.toml`
+
+## For the maintainer to verify
+
+- On Windows: `Smithbox-Frame-Speed` runs to the end, says "Fast enough: yes" and "Many textures in one draw: right". If not, see step 1.
+- On Windows: dragging in that window with the right and the left button feels as in the C# program, also at a display scale other than 100%.
+- With real game files, once textures can be seen: the sides of a cube map of Bloodborne, Dark Souls 3 or Sekiro fit together, also in its
+  smaller levels.
 
 ## Open questions
 
