@@ -25,8 +25,8 @@ use sb_settings::Localization;
 pub use action::{edit, history, EsdAction};
 pub use aliases::{set_alias, Named};
 pub use commands::*;
-pub use comments::set_comment;
-pub use containers::{Container, Contents, EsdBank, EsdFile, Origin};
+pub use comments::{change_comment, set_comment};
+pub use containers::{kind_of, Container, Contents, EsdBank, EsdFile, Origin};
 pub use files::{
     add_blank_file, delete_container, delete_file, duplicate_container, duplicate_file, new_binder, rename_file,
 };

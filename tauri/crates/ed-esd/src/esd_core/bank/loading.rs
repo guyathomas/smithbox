@@ -30,14 +30,14 @@ use crate::esd_core::{count_objects, EsdModel};
 const EXTENSIONS: [&str; 4] = ["esd", "talkesdbnd", "chresdbnd", "menuesdbnd"];
 
 /// What files are read with.
-struct Reading {
-    model: ProjectModel,
+pub(super) struct Reading {
+    pub model: ProjectModel,
     options: ReadOptions,
-    text: Text,
+    pub text: Text,
 }
 
 impl Reading {
-    fn new(project: &Project) -> Result<Self> {
+    pub fn new(project: &Project) -> Result<Self> {
         let model = project.parts.get::<ProjectModel>()?.clone();
         let game = containers_game(model.descriptor.project_type)?;
         let options = read_options(game, &project.shared.get::<Settings>());
@@ -109,12 +109,11 @@ fn find_containers(cx: &TaskContext, reading: &Reading) -> Result<Vec<Container>
             edds.entry(sb_io::encoding::to_lower_invariant(&entry.name)).or_insert(&entry.path);
         }
         if EXTENSIONS.contains(&&*entry.extension) {
-            // Of a file that is there both ways the compressed one counts, else the first
-            let is_dcx = |entry: &FileEntry| entry.path.has_extension(".dcx");
+            // Of a file that is there both ways the compressed one counts
             let key = entry.path.key();
             match entries.entry(key.strip_suffix(".dcx").unwrap_or(key).to_owned()) {
                 Entry::Vacant(place) => drop(place.insert(entry)),
-                Entry::Occupied(mut place) if is_dcx(entry) && !is_dcx(place.get()) => drop(place.insert(entry)),
+                Entry::Occupied(mut place) if entry.path.has_extension(".dcx") => drop(place.insert(entry)),
                 Entry::Occupied(_) => {}
             }
         }
@@ -332,10 +331,7 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
         for error in failed {
             tracing::error!("{error} {}", error.details.as_deref().unwrap_or_default());
         }
-        let comments = comments::read(reading.model.files.project(), &wanted.name).unwrap_or_else(|error| {
-            tracing::error!("{}: {error}", (reading.text)("ESD_Comments_Failed_Load", &[&wanted.name]));
-            Default::default()
-        });
+        let comments = comments::read(&reading, &wanted.name);
 
         // Outside of the exclusive lock: a big binder has some 100,000 objects
         let is_des = reading.is_des();
@@ -424,7 +420,7 @@ impl Editor for EsdEditor {
                 Some(_) => Ok(()),
                 None => Err(AppError::not_found(text(project, "ESD_Data_Log_Failed_to_Find_File", &[name]))),
             },
-            ["search", number] if number.trim().parse::<i64>().is_ok() => Ok(()),
+            ["search", number, ..] if number.trim().parse::<i64>().is_ok() => Ok(()),
             _ => Err(AppError::unsupported(format!("There is no \"esd/{}\"", command.join("/")))),
         }
     }

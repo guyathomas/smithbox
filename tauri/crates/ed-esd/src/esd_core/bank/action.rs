@@ -44,7 +44,7 @@ pub fn edit<R>(
 }
 
 impl EsdAction {
-    /// The same without doing it, for a group of several edits and for a live value.
+    /// The same without doing it, for a group with edits of other files and for a live value.
     pub fn new<R>(
         project: &mut Project,
         file: u32,

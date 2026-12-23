@@ -15,12 +15,13 @@ use std::fmt::Write;
 
 use indexmap::IndexMap;
 use sb_contract::event::{Cause, DocChanged};
-use sb_contract::{ChangedIds, DocId, Event, Result, TaskContext};
+use sb_contract::{ChangedIds, DocId, Event, Project, Result, TaskContext};
 use sb_edit::{Edit, SaveFiles};
-use sb_project::vfs::{FileSystem, VfsPath, WriteOptions};
+use sb_project::vfs::{VfsPath, WriteOptions};
 use sb_settings::json::{self, Encoder};
 
 use super::containers::no_block;
+use super::loading::Reading;
 use super::saving::comments_file;
 use super::{Container, EsdBank};
 use crate::esd_core::{Block, EsdModel, Machine, ObjectId};
@@ -46,8 +47,8 @@ pub(super) struct FileComments {
 pub(super) struct Sidecar {
     /// What it was last read or written as. Empty without comments.
     json: String,
-    /// How many comments were set, and how many of them are in the file.
-    set: u32,
+    /// How often a comment was set, and how often when the file was last written.
+    changes: u32,
     saved: u32,
 }
 
@@ -55,7 +56,7 @@ pub(super) struct Sidecar {
 pub(super) struct CommentsFile {
     pub path: VfsPath,
     json: String,
-    set: u32,
+    changes: u32,
 }
 
 impl FileComments {
@@ -222,16 +223,24 @@ fn path_of(container: &str) -> Result<VfsPath> {
     VfsPath::new(&format!("{FOLDER}/{container}.json"))
 }
 
-/// Reads the comments of a container. None when there is no such file.
-pub(super) fn read(project: &dyn FileSystem, container: &str) -> Result<CommentsJson> {
-    let data = project.try_read(&path_of(container)?)?;
-    data.map(|data| parse(&data)).transpose().map(Option::unwrap_or_default)
+/// Reads the comments of a container. None when there is no such file, or one that can't be read.
+pub(super) fn read(reading: &Reading, container: &str) -> CommentsJson {
+    let data = path_of(container).and_then(|path| reading.model.files.project().try_read(&path));
+    let comments = data.and_then(|data| data.map_or(Ok(CommentsJson::new()), |data| parse(&data)));
+    comments.unwrap_or_else(|error| {
+        tracing::error!("{}: {error}", (reading.text)("ESD_Comments_Failed_Load", &[container]));
+        CommentsJson::new()
+    })
 }
 
 impl Sidecar {
     /// A comment was set that isn't in the file yet.
     pub fn is_unsaved(&self) -> bool {
-        self.set != self.saved
+        self.changes != self.saved
+    }
+
+    pub fn mark_unsaved(&mut self) {
+        self.changes += 1;
     }
 }
 
@@ -253,7 +262,7 @@ impl CommentsFile {
 
     pub fn note_saved(&self, sidecar: &mut Sidecar) {
         sidecar.json.clone_from(&self.json);
-        sidecar.saved = self.set;
+        sidecar.saved = self.changes;
     }
 }
 
@@ -290,42 +299,42 @@ impl EsdBank {
     /// The comments of a container when its file with them isn't up to date. That is also so when a block was moved or an
     /// ESD renamed; C# only looks whether a comment was set, and the others are then at the wrong places.
     pub(super) fn comments_to_save(&self, container: &Container) -> Result<Option<CommentsFile>> {
-        if !container.is_read() {
-            return Ok(None);
-        }
-        let Sidecar { json: old, set, .. } = &container.comments;
+        let Sidecar { json: old, changes, .. } = &container.comments;
         let json = self.comments_json(container)?;
         if json == *old && !container.comments.is_unsaved() {
             return Ok(None);
         }
-        Ok(Some(CommentsFile { path: path_of(&container.name)?, json, set: *set }))
+        Ok(Some(CommentsFile { path: path_of(&container.name)?, json, changes: *changes }))
     }
 }
 
 /// Sets the comment of a state, condition or command, or removes it when the text is empty. This is no step that can be
-/// undone. It is written at once, unless its container is unsaved: then it is saved with it.
+/// undone. The answer is the container when the comment changed: it is unsaved until the next save.
+pub fn change_comment(project: &mut Project, block: u32, text: &str) -> Result<Option<DocId>> {
+    let bank = project.parts.get_mut::<EsdBank>()?;
+    let (file, _) = bank.find_block(block).ok_or_else(no_block)?;
+    let (file, doc) = (file.id, file.container);
+    if !bank.files.get_mut(&file).is_some_and(|file| file.comments.set(block, text)) {
+        return Ok(None);
+    }
+    if let Some(container) = bank.containers.get_mut(&doc) {
+        container.comments.mark_unsaved();
+    }
+    let version = project.next_version();
+    project.emit(Event::DocChanged(DocChanged {
+        project: project.id,
+        cause: Cause::Replace,
+        version,
+        docs: vec![doc],
+        ids: ChangedIds::These(vec![block]),
+    }));
+    project.update_unsaved();
+    Ok(Some(doc))
+}
+
+/// [`change_comment`], and writes it at once, unless its container is unsaved: then it is saved with it.
 pub fn set_comment(cx: &TaskContext, block: u32, text: &str) -> Result<()> {
-    let container = cx.edit(|project| {
-        let bank = project.parts.get_mut::<EsdBank>()?;
-        let (file, _) = bank.find_block(block).ok_or_else(no_block)?;
-        let (file, doc) = (file.id, file.container);
-        let has_changed = bank.files.get_mut(&file).is_some_and(|file| file.comments.set(block, text));
-        if has_changed {
-            if let Some(container) = bank.containers.get_mut(&doc) {
-                container.comments.set += 1;
-            }
-            let version = project.next_version();
-            project.emit(Event::DocChanged(DocChanged {
-                project: project.id,
-                cause: Cause::Replace,
-                version,
-                docs: vec![doc],
-                ids: ChangedIds::These(vec![block]),
-            }));
-        }
-        Ok((has_changed && !project.documents().is_unsaved(doc)).then_some(doc))
-    })?;
-    let Some(container) = container else { return Ok(()) };
+    let Some(container) = cx.edit(|project| change_comment(project, block, text))? else { return Ok(()) };
     let report = sb_edit::save(cx, |project| Ok(comments_file(project, container)?.into_iter().collect()))?;
     match report.failed.into_iter().next() {
         Some(failed) => Err(failed.error),

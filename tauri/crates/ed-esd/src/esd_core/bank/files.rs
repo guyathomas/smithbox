@@ -13,7 +13,8 @@ use sb_scripts::Esd;
 
 use super::action::history;
 use super::containers::{is_same_name, no_container, no_file, Template};
-use super::{open, text, Container, Contents, EsdBank, EsdFile, Origin, EDITOR};
+use super::loading::Reading;
+use super::{comments, open, text, Container, Contents, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::{count_objects, EsdModel, ScriptKind};
 
 const NOT_IN_BINDER: &str = "ESD_File_Not_Binder_Entry";
@@ -140,26 +141,29 @@ impl Container {
     }
 }
 
-/// A change to the list of the containers or to the files of one. Doing it again takes it back.
+/// A change to the list of the containers or to the files of one.
 enum Change {
-    /// In or out of the container, at this place.
+    /// A file of a container, at this place.
     File { file: u32, index: usize },
     /// The other name of a file, with its entry and the name within the ESD, if that changes too.
     Rename { file: u32, name: String, entry_name: Option<String>, internal: Option<String> },
-    /// In or out of the list. One that has a file in the project and is out is deleted by the next save.
+    /// A container of the list. One that has a file in the project and is out is deleted by the next save.
     Container { doc: DocId },
-    /// The next save deletes the project's file, or doesn't.
-    Revert { doc: DocId },
+    /// The project's file in place of the game's. The next save deletes it when it is out.
+    Override { doc: DocId },
 }
 
 struct ChangeFiles {
     name: String,
     change: Change,
+    /// Whether it puts something in or takes it out. A rename is the same both ways.
+    puts_in: bool,
 }
 
 impl ChangeFiles {
-    fn toggle(&mut self, project: &mut Project) -> Result<Changes> {
-        let is_whole = matches!(self.change, Change::Container { .. } | Change::Revert { .. });
+    /// What another view has put in or taken out already stays so.
+    fn put(&mut self, project: &mut Project, is_in: bool) -> Result<Changes> {
+        let is_whole = matches!(self.change, Change::Container { .. } | Change::Override { .. });
         if is_whole && project.is_saving() {
             // Whether a container has a file is only known when the save is over
             return Err(AppError::conflict(text(project, "ESD_Core_Being_Saved", &[])));
@@ -171,11 +175,12 @@ impl ChangeFiles {
                 let container = bank.containers.get_mut(&doc).ok_or_else(no_container)?;
                 let Contents::Read(files) = &mut container.contents else { return Err(no_file()) };
                 match files.iter().position(|other| other == file) {
-                    Some(place) => {
+                    Some(place) if !is_in => {
                         files.remove(place);
                         *index = place;
                     }
-                    None => files.insert((*index).min(files.len()), *file),
+                    None if is_in => files.insert((*index).min(files.len()), *file),
+                    _ => {}
                 }
                 (doc, vec![*file])
             }
@@ -191,23 +196,22 @@ impl ChangeFiles {
                 (file.container, vec![*id])
             }
             Change::Container { doc } => {
-                let container = bank.containers.get(doc).ok_or_else(no_container)?;
-                let (path, has_file) = (container.path.clone(), !container.is_new());
-                if let Some(place) = bank.listed.iter().position(|listed| listed == doc) {
-                    bank.listed.remove(place);
-                    bank.deleted.extend(has_file.then_some(*doc));
-                } else {
-                    if !bank.deleted.contains(doc) && !bank.is_free(&path) {
-                        return Err(AppError::conflict(text(project, NAME_TAKEN, &[&path.as_str()])));
+                let has_file = !bank.containers.get(doc).ok_or_else(no_container)?.is_new();
+                match bank.listed.iter().position(|listed| listed == doc) {
+                    Some(place) if !is_in => {
+                        bank.listed.remove(place);
+                        bank.deleted.extend(has_file.then_some(*doc));
                     }
-                    bank.deleted.retain(|deleted| deleted != doc);
-                    bank.list(*doc);
+                    None if is_in => {
+                        bank.deleted.retain(|deleted| deleted != doc);
+                        bank.list(*doc);
+                    }
+                    _ => {}
                 }
                 (*doc, Vec::new())
             }
-            Change::Revert { doc } => {
-                let container = bank.containers.get_mut(doc).ok_or_else(no_container)?;
-                container.is_reverting = !container.is_reverting;
+            Change::Override { doc } => {
+                bank.containers.get_mut(doc).ok_or_else(no_container)?.is_reverting = !is_in;
                 (*doc, Vec::new())
             }
         };
@@ -217,11 +221,11 @@ impl ChangeFiles {
 
 impl Action for ChangeFiles {
     fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.toggle(project)
+        self.put(project, self.puts_in)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.toggle(project)
+        self.put(project, !self.puts_in)
     }
 
     fn describe(&self) -> Description {
@@ -229,9 +233,9 @@ impl Action for ChangeFiles {
     }
 }
 
-fn run(project: &mut Project, view: u32, name: &str, change: Change) -> Result<Changes> {
+fn run(project: &mut Project, view: u32, name: &str, change: Change, puts_in: bool) -> Result<Changes> {
     let name = text(project, name, &[]);
-    project.execute(history(view), Box::new(ChangeFiles { name, change }))
+    project.execute(history(view), Box::new(ChangeFiles { name, change, puts_in }))
 }
 
 /// The error for a refusal, with the name in it.
@@ -260,7 +264,7 @@ impl NewFile<'_> {
         let id = project.new_id();
         let bank = project.parts.get_mut::<EsdBank>()?;
         bank.files.insert(id, EsdFile::new(id, self.container, self.name, true, model, bank.is_des));
-        Ok((id, run(project, view, history, Change::File { file: id, index: self.index })?))
+        Ok((id, run(project, view, history, Change::File { file: id, index: self.index }, true)?))
     }
 }
 
@@ -310,7 +314,7 @@ pub fn rename_file(project: &mut Project, view: u32, file: u32, name: &str) -> R
         entry_name: Some(format!("{name}.esd")),
         internal: follows.then(|| name.to_owned()),
     };
-    run(project, view, "ESD_File_Rename", change).map(Some)
+    run(project, view, "ESD_File_Rename", change, true).map(Some)
 }
 
 /// Takes an ESD out of its binder.
@@ -318,7 +322,7 @@ pub fn delete_file(project: &mut Project, view: u32, file: u32) -> Result<Change
     let bank = project.parts.get::<EsdBank>()?;
     let name = bank.file(file).map_or("", |file| &file.name);
     refuse(project, bank.delete_refusal(file), name)?;
-    run(project, view, "ESD_File_Delete", Change::File { file, index: 0 })
+    run(project, view, "ESD_File_Delete", Change::File { file, index: 0 }, false)
 }
 
 /// Copies a container with all its ESDs under another stem, in the same folder. It is a file with the next save.
@@ -342,14 +346,19 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
         let of_first = || binder::name_refusal(first?, None, like.kind == ScriptKind::Talk);
         refuse(project, of_binder.or_else(of_name).or_else(of_first), stem)
     };
+    wait_for_saves(cx)?;
     cx.read(refusal)?;
     open(cx, source)?;
 
-    let (is_binder, models) = cx.read(|project| {
+    let (is_binder, models, new_name, reading) = cx.read(|project| {
         let bank = project.parts.get::<EsdBank>()?;
         let container = bank.container(source)?;
+        if let ([file], false) = (container.files(), container.is_binder) {
+            bank.model(*file)?;
+        }
         let model = |file: &EsdFile| Some((file.name.clone(), file.content.as_ref().ok()?.clone()));
-        Ok((container.is_binder, bank.files_of(container).filter_map(model).collect::<Vec<_>>()))
+        let models: Vec<_> = bank.files_of(container).filter_map(model).collect();
+        Ok((container.is_binder, models, container.renamed(stem)?.1, Reading::new(project)?))
     })?;
     // Without a lock, as a whole binder takes a while
     let esds = match first {
@@ -362,6 +371,8 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
             copies.collect::<Result<_>>()?
         }
     };
+    // An earlier container of this name can have left some
+    let comments = comments::read(&reading, &new_name);
     cx.edit(|project| {
         project.take_back()?;
         // Again, because the list can have changed since. That no file has the path can't be looked up here
@@ -400,12 +411,13 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
         let bank = project.parts.get_mut::<EsdBank>()?;
         bank.containers.insert(doc, container);
         bank.files.extend(files.into_iter().map(|file| (file.id, file)));
+        bank.attach_comments(doc, &comments)?;
         let history = match (first, is_binder) {
             (Some(_), _) => "ESD_File_New_Binder",
             (None, true) => "ESD_File_Duplicate_Binder",
             (None, false) => "ESD_File_Duplicate_Loose",
         };
-        run(project, view, history, Change::Container { doc })?;
+        run(project, view, history, Change::Container { doc }, true)?;
         Ok(doc)
     })
 }
@@ -421,9 +433,9 @@ pub fn delete_container(cx: &TaskContext, view: u32, container: DocId) -> Result
         let history = if container.is_binder { "ESD_File_Delete_Binder" } else { "ESD_File_Delete_Loose" };
         let doc = container.doc;
         let change = match container.origin == Origin::Project && container.in_game {
-            true => Change::Revert { doc },
+            true => Change::Override { doc },
             false => Change::Container { doc },
         };
-        run(project, view, history, change)
+        run(project, view, history, change, false)
     })
 }

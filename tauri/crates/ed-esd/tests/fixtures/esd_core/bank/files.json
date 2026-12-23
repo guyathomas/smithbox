@@ -1,8 +1,10 @@
 {
   "Game": "DS3",
   "Files": {
-    "game/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEm8AAALDRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjPbxJBFP5gKRCikfTU4x68WrE0lDTGAFIlhiIRozXZROgPYqMCkTXxpkcPHujFs3sxHPsHePBmTTx49NhjtR4aq+nB2jVvdybdHXbYtqExJvsIvP2+ee97M8vsPEKhUpyGZSFEAORsgNRMceZWBjjPcD/MonSKAh4wTPGmaZqfYjbmfj0MLAP47IhJMC3uXyQACs+E5Dq9BLAC4LUj5hzL574+DjQB7IeACmah4TrymMccNCyjAR0NaOhiCU+wig50aBb3CA+h4THSSOE+UsKnhovQrTF6XUIKk1hB11rVaKusooUm2piEjmfQcXqrmDrFVRxWSbuq2PaS7RdyyXgcCuNDgHX9au1DmK7f7b3dJb55Yfs38WvjH/dYqmXNbq3Mc+h9m77/GBAFUGJ6KhsjHAeQZXtuAsBZqg87fj1qX1djdhzpwOFJa4tP1GGkS8aHKJ+MNMD2qNNC/BkS8jg+MM3n5DdYIF8vxyYbf8OfQTYuYlqPM39izI1LY+54Pj9xfe8Fnbqg0/PROSPhj4tHva5NQacv6Hzx0ZHxx8Wjms9J68vwgH7MPZ+UgPn+3fGZ55SQJ6uXFOKmj5inCnEZAe8wH48On2dWsj6/+zcrqaf61MudsF4h5n1OZH3qlYS8ZPho9W4IefxcrEYH+a+K93PzTcL/UICOh86uJP6nhN9XgJ6Hzh9J/IGE/y7htyX8LwlvevCXhft4RcBFAV8TcFnAFQFvsQuVNZgFxY3F8Z4yHG/wRmX/5EOW+Q7zfeY3mS8YeaNgFIyrRtHIGfkB7/41ZVurrauNljpXK/6b/l5mc3da0N8P7w+ZuI+D/j78vOQW9Pegv/+v/Z3ORa/+Ph/x7ncVCX8n4t3f70riFyR8PeLd3xuS+EUJX5XwNyX8PQm/5MEH/T3t+J/BtmatVlYXn+pqq01N/i9Wzswg",
-    "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEUoAAAKIRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VdNaxNhEH7S2CQ1EXLw0IOtexA/LjXW0oYiksStBqkhWA8KQRvaFDw0TWkEb+rBe44eu55y8ODRr4P4AUX8uApeesyxv8CVd3feupnsZJNSEGEHwuzz7Mwz877ZvLMplMwZOBZBFEDOBcjMmXM3Z4FThJ9FKKp5xPHLhFW8bdv2l7iLtd+OAKsAXnhijpKW9o0xQIV3+ug8HgNqAIwIUMI8KriGPG5gARWsooomqqhgHTXU8QAVnN+/vocqplDDltPHYLn3UccaNjCFJh6iieFrrnhqOv3TPo0ASCcSjnd32+Vim78mFO48Pz6p8J3yk6eU4tja1tKiwlH63AJwNw7EABRJx6B7CicAZGmPxwEcU3VVHQAvY+51Oe7uu9KBxyutV0n0mNIF1QDlKyPnfG9e0/23WZ7Gv237kfI7nr3xYpvub9MNrcexWo83f3y0GxdHu+N1f3x975nOMtNpBeikBH5YfNjr2mU6babzM0BH4ofFh9XPQetLuEc/3t1PhmH9/O4F9DnN8qR6aRY3M2CeweJmGd4jn4j17zMrrC9o/+aFekZAvdwB6xXi/udENqBekeWlRward53l6XOxHOvlXyf9fzdvBP5DEmj46HwU4j8J/Nck0PLR+SbEfxf4dwL/VuA/C/wPH/4S28fLDJsMX2V4keESwx26MGjA3I52Y36/Fe2Pd/Sgcl9xkCXfIN8mv0u+YOWtglWwrlimlbPyPd77JqKtvtE0qnVjYcn8N/P9hB5WHgvn+9/9Ucaf43C+9z8vtYXzPZzv/+t8V+ei33yfSPnPu0mBP53yn+9nhPizAp9J+c/3C0L8tMAbAn9S4M8J/EUfPpzvtf1//cAfMp+X4g=="
+    "game/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEq8AAALNRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VjPbxJBFP5gKRBitOmJ4x48eLGimJZ4KkhjYyhiaSqajQKlhEaFRtakN689eGgvntmL4egf4MGbePPo0YOHajVprKYm1q6Z3Zl093WHbRsaY8Ij8Ob75v2YN5mdtyGTz16FJQGEAEzZAInJ7OTcBHCe426QW+nMCmhwzOxN0zQ/RWws9KsgUAPw3mET47GE7sQAZj4R6BMnBiwBeOGwOcf9he6MAXUAewEgj2vQcANpzGIaGmqoQEcFGtpYxBMsYwU6NIt7hIfQ8BhJJPAACfKr4RJ0a459LiOBcSyhbVU12CzLaKKOFsahYxU6Tq+KK6dYxUGWpCuLLWv8vDA1Go1C4XwAsMbPN94G2fj17ssdxtcvbv1m/MbYu13uakm9XcwJH/adB7AaAcIAZng8lc8xHAWQ4mcuDuAsyw/bvhe2x42IbcfiwKFZrE2xUIewuEzEFPNnwmKAn1GnBMQzRPwE3jfNZ0z3uKGoV2CTz3fEMyjOPcGsHqd/fMSNZ0bc9mJ9tL4PJE6ZxFn3iXNGwvvhLok76Lp+kThvSJxtnzgy/rh4UOs5aX4Zpnw8QvaZYHF+o+H+67xJ/GT5LhC73BH9UsQuT/A216rPOguS+vz2b06SL+WTr3TCfPci3vdEwSdfmfiNBo+Wr0r8xL3YCB/mPyvez80XCf9dAdY84uxI7H9I+G8Sfk8Buh7x/0js9yX8Vwm/JeF/SnjTg58n+7tAsEbwfYJrBNcJ3uQDlTeekuLGdH5d6Y97ooHZr4JIcb3CdZfrj1xnjLSRMTLGdSNrTBnpQ9r9luWWZktXK011upj9N/0/x2twyrD/H+wPE3qeh/2//30qZNj/3fsy7P//T/9n96JX/58Nefe9vIRfCHn3/zsS+5KEvy3hyyHv/l+R2FclfEHC35LwdyX8ogc/7P9Jx/8TbqkXizm1+lRXmy32EvAXYvzVVw==",
+    "project/.smithbox/Project/ESD/Comments/names.menuesdbnd.json": "bnVsbA==",
+    "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEYIAAAKSRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VhNaxNhEH7S2N3UBOnBQw62riBaL7V+YIOnJqZYpIbQFqkSNKlJqAdTpVG8qQfBY44eu55y8Af4CeIH5ODHVfAinnLs0ZMr7+68dTPZyaalIEIGwuzz7Mwz7zvZvLMkk8uehmsRRAHMeABT09nphTPAYcJPIhRV3+P6ImEV7ziO89P0sPYbEaAM4JkvZi9pad8YAVR4u5fOCFABYEWAHM6igPNI4yJmUUAZJdRRQgE3UUENd1DA8a3rayhhEhWsu+voL/cGaqhiDZOo4x7q2H7N676ayh5Qn4YAjMZirve67XHG7e9jCref7h9X+HL+4SNKca26vjivcJQ+SwDumoABYI50LLqncAxAinqcBLBP1VV1ALQM73rV9PqudODzSut5HF2mdEE1QPnKyLnfm9/0+pssT+PfjnNf+ZavN37s0P0NuqH1OFb78ecnhzvx3HBnvF4f3983plNkOo0QnYTAh+Em093tff1iOm+ZzmaIjsRvF+/WenZaX8KcT5qszwzr5zdm9F7nBZYn1ZtgcfN95qVYXI7hTfJWyDrzwv7C+rcg1EuF1FveYb0rZvA5kQ+pV2R5o0P91VthefpcXDW6+Rfx4N/NS4F/FwceB+i8F+I/CPwbgf8UB5oB+p+F+C8C/1rgXwn8R4H/GsAvsf5eYrjA8FWGywxXGW7ThUWDZznaifn9RrQ3bukB5r36IEX+Fvkm+R/kM3baztgZ+5ydtWfsdJf3v6Fwq63VrVLNml3M/pv5f0APM58N5v/f/ijjz/Ng/vc+T7UN5n9nXwbz//+Z/+pcDJr/Y4nguTcu8EcSwfP/qBA/IfCHBH4qETz/TwjxJwXeEviDAn9M4E8F8IP5X9n6twD4A9wToIk=",
+    "project/menu/names.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEX4AAAKhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VhNaxNRFD1pzEclSBcu0o3MwoWr6EJscNXEFIs0ITRFqgRNJAkVNBUTpTtbtSB+QBZ+LTO7IP4Il8G1C1ciUjVuNO6qgiNv5j6d3OR20pKFizwIZ86Ze899c5OZOySZSR2HvXzwA5h1CI7NpGYWTwCHiT/3UVR9n40F4iresizrQ8jhGps+oATgpStmP3lpbEwCKrzjinlH+Rqbk0AZgOEDMjiJPE4jgTTmkEcJRdRRRB5XUUYVN5DHUaTpOIYUYiijZu9juNzLqKKCVcRQxxrqQ+fp44sou2qqtU59mgAwFQ7b6HTb0V6/SR9SeHD6RU7p57Ibm5Rir0ott6C4nz5LAG6GgCCAefIx6JziYQBx6nEUwAFVF058O+gcr4ScvisfuFB5rUfQt5QvqAYoXy0C+3tzL73/FsvT/Ldl3VLYdvXGzS0636QT2o9zdT3u/Gigl88HeuP1/vj1vWU+BebT8PCJCLoXbzHfUV/XNvN5xXy6Hj6Svls+qv3stb7EuR4NsT4zrn+/4eDO+zzD8qR6R1jcwpB5cRaXYbxLaHjsMytcn1f/FoV6cY96y3usdz40+DmR9ahXYHlTE8PVu8Ty9HNxJdivb0QG3ze3Bf1+BLg3wOeBEP9Q0DcF/XEEaA3wfyLEPxX0u4J+R9AfCfqzAfoS6+9ZxvOMX2C8xHiF8Q4dGDR4lv29nJ9v+HfmbT3AnFcfxAmvEbYI3xMmzYSZNJPmKTNlzpqJPtRvC7G/bwn/VnW1bhSrxlwuJc//6yOY/wHygQuV19Yu5j89rsfzn/UBQ/Lx/O+9b8fzv7cf4/n//8z/LWH+fxTm3idB/yrM/29CfFfQvwj6tjD/fwjxPwW9I+ifBf27oP8az3+Tz/8yrqBm/6vxB4LNp5A="
   },
   "Steps": [
     {
@@ -16,7 +18,7 @@
             "EntryName": "t300010.esd",
             "Alias": "",
             "IsDlse": false,
-            "Data": "71bbcca655e1349a",
+            "Data": "1a46cc84e5d08c57",
             "Compression": "None",
             "Machines": [
               "1 1 3 ",
@@ -31,7 +33,7 @@
             "EntryName": "t300020.esd",
             "Alias": "Interactable: Path of the Dragon Gesture Pickup",
             "IsDlse": false,
-            "Data": "ba42ce352a01c9cd",
+            "Data": "567e767764ffa1dd",
             "Compression": "None",
             "Machines": [
               "1 1 3 ",
@@ -53,7 +55,8 @@
       ],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project : "
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project : ",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [],
       "Written": {},
@@ -70,7 +73,7 @@
             "EntryName": "menu_a.esd",
             "Alias": "",
             "IsDlse": false,
-            "Data": "69f88129ec82da37",
+            "Data": "1b68788213a23166",
             "Compression": "None",
             "Machines": [
               "1 1 3 ",
@@ -85,7 +88,7 @@
             "EntryName": "menu_c.esd",
             "Alias": "",
             "IsDlse": false,
-            "Data": "4a85766d256ea00d",
+            "Data": "76d1daa35521fed5",
             "Compression": "None",
             "Machines": [
               "1 1 3 ",
@@ -100,7 +103,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [],
       "Written": {},
@@ -145,7 +149,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game unsaved read : t300010 t300015 t300020 t300030",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -159,7 +164,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game read : t300010 t300020 t300030",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [],
       "Written": {},
@@ -171,7 +177,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game unsaved read : t300010 t300015 t300020 t300030",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -185,7 +192,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx game unsaved read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -199,11 +207,12 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [],
       "Written": {
-        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHWYAAANzRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VlNaBNBFP62mybBHwyKUOhlD16tsb9pEUljqkHSGIxohYBNf6JFTatdoTc9inhob+LJXKR46lXw4E0FDx69KD1W66HYSg9qV2b3jZlMdrJprBVhX0hevjdv3psZ5s2bt5vIJLthk4YggLgDEO1L9p3vBY4Qfq2Tlhmw+Rxhpm9ZlrWH9Dh/pwMhAG1aRectEwDgfFkHJpitOjpLe4FJAB/r6Nw7BBQBJFsqOgdoHJxn24GrAJ4JOsEWp43z0XbgGoCIDmQwgDzOYBDDGEIeEyjARAF5zGIctzGFGZjI27IbuI48bqILUVxBVPrN4ximUEIR0+iAiTmY2Gn7pt3GPscRRQcmMWuv7N/z0rMLXjp3ZS5du+KlH/2CF+ARxQ/bepFwGARtzr4PF17Zu/LF5tN1DUDx6Op3FnkfOp4fbgVwa6NngyksHHyzyfsyKk2bRqFkDOWSDi7O5tKaYPcC2+ch2LGesqMeMKiN4TCAGMVxG4D9bHwsRlgsBp3/2ZCjx+xA4MzWijgYopQwNzsWSZ/ZAMWiSMwOo0WpH8dblnXXPpNIkcL3N7ao/Qk1cHsyZvMR+7e1VuNUa7U+H588v5eSnVHJzryHnX0K+XbxTs9rWbKzKNl572FHJd8u3qnxNOtfhWvsh6rHE5Uw379rHuPslPqp/EUkve4G+xmSXq+E14iHg/XHGVPMz2v9BhT+DA9/8Sb9JULu50TMw19K6hdpaczfWakfPxezwVr5J909bj4r5F91YMbFzrpCf0Mh/6ED8y52fir0txTyLwr5qkL+TSG3XOQnpHU8KeGkhE9LOC3hjIRX6I9BCWZEr8Zy+7xeH/M7MpwrMmLEZ4gvEl8mnigPlhPlRPlUOVmOlwdrePWtziE/n/v53M/n1eR1HjeKZbmfzxtbPz+fO+Tn88o6+Pm8fj7v+Uf5PE13D5H8+ryyPm7nm1+f1z//Ofn1efW6+PX5/1Ofs3PRrT4fDrjXqxmF/GLAvT6/pNAfUchHA+71eUGhP6aQZxXycwr5ZYV83EXu1+fimwqHirlc2hi7YxqlafshvFt+f6zV5neNsE75XaP8bu9r4uw9GdsLDzQnvzM7ELjX83ceR6x/I8/f2bswcf9xDGE8ol2vuLNc9lUz/VT550/Hs9Sg3n3pvUOcMOfiTY+99wF+AaxZLBA="
+        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHcYAAAN5RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VlNTBNBFP6WLW2jRonGpAmXHjx4EauIFE9QSySmVKQE0TRK+akQtaCsCTevxHiAm/FkL6bxxNXEAzf1xtGLhoMHFE2IYDBRWTK7b+zssNOtTcWY7CP09fvmzXszk3nzdrqJdPIMLNEQBNBpA8Tak+39Z4FjhF/rZGUELD1LmNmbpmnuIzuul3UgBCCilW0+MAIA1ys6MMZ8VbBZ3g+MA3hfwWbpCJAHkGwo2xyicXC92AzcBPBcsAk22G1cLzUDEwCadCCNc8jiArrQi25kMYYcDOSQxQxGcQ+TmIaBrMXdxi1kcQetiOEGYtJnFicxiQLymEILDMzCQL39G1Yb+zuFGFowjhlrZf9elLY9iHJ6T+bSuidROtAhRAEeU/6wrdcUDoOgpdn/o4VX1q58ufVsQwOQP7H2g2Xeu5YXRxsB3N1s22QGC4ffbPG+TApTRjRXiHZnkjbOz2RSmuB3gOVbCFau91hZD0SpjeEwgDjlcQTAQTY+liPsDAja3ydCth3zA0EzX6viYEh6hLmB+jNhPkC5KArzw6Qk9eN42zQfWGcSGVL6/sYmtT+lBu5Pxmw+Yv9IoxP3NDrt+fjk+b2V/AxLfuY9/BxQ8F64JPmt97y+S36WJD/rHn5U/J/ieo2n1vgqLPORkLTOEub7NxysPM6LUj9VvOOSXarKfnHJLi3hddJRj3H2KebntX79inhxj3hDNca7FnI/J/o84g1L/Zoaqos3IvXj5+JEcDf/UXfPm08K/qsOzLn42VDYbyr4Lwr+pw6UXPz/UthvK/jPCn5NwX9T8KYLPyCt76CEsxK+LuExCeclvEpfolR4hnQnltvn9cqYPzvDfnRGnPQ06RLpFdKJYlcxUUwUzxeTxc5i1y7tfNpzil/v/Xrv13uneJ3X1WKZ9+t9devn13tb/HpfXge/3tdW79v+cb1P0ZhF8e/35fVxO//8+33l+sDFv98718W/3/8/93t2Lrrd73sD7vfatIIfDLjf768o7IcU/GUFPxxwv9/nFPYjCr5PwV9S8FcV/KgL79/vxTcgTslnMqnoyH0jWpiyfuR3q/9PtN31XyOsU/3XqP5b+540ew/H9sRDza7/zA8E7fX7Ps8z1r+a3/fZuzZxH3IMYTyiX6+8NF32Vy39ZFyv8SxWaTcnvdfoJMy1+ETI3isBO+w4OpA="
       },
       "Gone": []
     },
@@ -244,7 +253,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300016 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -258,7 +268,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300016 t300020 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -272,11 +283,12 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game read : t300010 t300016 t300020 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [],
       "Written": {
-        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHMYAAANLRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VnNTxNBFP9tt7SNH0lDYkI87cEzViSlEGNKLUoM1AaIYtJEypcSFYjsgZs3Y4wmcPXkXgxHrhoP3MTEP8CLCUf8ODSC4aKsebtvZHe60y2IGJN9TXn7+817b2aHmXn7uoVSsROOaGgBkHcBMl3FrqEscIZxTmcrM+7oWszFZG/btn2M7YTO60ASwLbH5j0RAIQu68AkgBFNbWMcB6YAvG5gU2sFpsk2tmeT4PEJvXYauA3gUQwooQcVXEEvBtGHCiZRhYkqKljABB5gBvMwUXG4e7iLCu7jPDK4hYz0t4KzmMEspjGHdphYhInDjm86bfQ5hwzaMYUFZ9b+Xi/ZI+il40jupRvdnl5I0ryOaVmkUykwdDBdP11+66yYNzsvtzQA48+Gton42P7qFK385dZ3O8KHZHbONKqzRt9w0cXTC8MD5KfzdwTAWBJIAOh3dhlgcBvhFO0t3jdtAE7SuGjdAlhNuNflpGtHceDRFGvTOxgWiksimsifhGKA94dXKA7JiuQn8K5tPyS9zoa8pX5jm9tfcIOIJ2O6H69/W4sf97f47cX45Ptbk+KMSXGWQuKcUPD7xYd9XxtSnBUpzoeQOCp+v/iwxnPQ/lW4Ln7SP56MhMX6rYWMs0PyU/WXluw6m/QzJLushGusU4nG48wp7i9s/noU/Rkh/eUP2F8hGXxO5EL665f80rHm+rsq+YlzsZyo5z/pwfvms4L/pgPzAXG2FPbbCv6HDiwFxPmpsN9V8F8V/BcF/13B2wH8BWkeL0q4KOHLEh6QcEnCm3xhcIIZ1f1Ybl/SG+N1kajcR1LkWM+zXmG9wbpg9VoFq2BdsopW3uqt0/4nLVeifB7l8yif+yXsPG4Wy3yUz5ubvyifuxLl8715iPJ543ye/Uf5fICfPbwS1ed78xN0vkX1eePzX0hUn/vnJarP/5/6nM7FoPp8MB5cr5YU/PV4cH1+Q2E/quDH4sH1eVVhP67gywr+moK/qeAnAvioPve+PVDn8+dafT7XGOuczzXO5846Zr2ouf/7J5qbzykOPDrs93axb8i/md/b78C/3gSGZzzeuGH7zA5YRwfxU+WbPx3PapN2j6X3DHnGQnuf7OgND/AL8D4OIA=="
+        "project/script/talk/m30_00_00_00.talkesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHSYAAANSRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VnNTxNREP9tt7SNGkM0JiReevDgCetHoHgqtURioFYgiGajFEqFqEBkD9y8GWI0gasn92J69Krx4E38D7yYePCAXwkRDB6UNbP7nuwO+7q1qRiTHUKnv9+bmfeReW/2dfPFwhk4oqENQM4FyHQXuoe6gGMCZ3VhZcYdvR5zMdnbtm3vE3ZS53QgCWDTY/OeCABSl3SgAmBEU9vk9gNTAJ7XsckcBqoA0rEdm4QYn9Tpo8ANAPdiQBFnYeA8ejGIPhiooAwTZRhYwCTuYAbzMGE43C3chIHbOI0MriPDPg2cwAxmUcUcOmFiESZaHd902ujvJDLoxBQWnFX7e7107UEvp/ZkLj3o8fRC0i7ymNKiPZWCgA6m7w9WXjkZ82LryYYGYOLh0CYRbzufHaHMXzn0ekv6kMzOmenybLpvuODi6sLwAPnp4n8EwGISSADod3YZkBZthFO0t8S+6QBwkMZFeQtgNeF+n066dhQHHk2x1ryDEUJxSWQT+ZNQDIj94RWKQ1JjfhJv2/Zd0qvCUGyp39gW7Y9Fg4zHMc3H69/R5sf9bX57OT4+vzcszjiLsxwS54CCD8M1FrfV8/rO4rxkcdZD4qj4P8WtGk+z/asw5zuSbJ0ZlvmbStQf5wXmp+rvOLMbaNAvy+yKDK8LnQ4ZZ0kxv7D1G1L0lw3pb6zJ/q4mg8+JUkh/48yvPdZYfxPMT56L04nd/Ac9eN98VPBfdWApIM6Gwn5TwX9R8D90oBYQ/6fCflvBf1bwnxT8NwVvB/AjbH1HGTYYvsZwheEqw2vyGU0UnjHdj3n7sl4fr8oC5j6qIiv0vNA1od8Jnbd6rbyVt85ZBStn9e7S/icwv0T1Pqr3Ub33S9h53SjmfFTvG1u/qN67EtX7nXWI6n1z9b7rH9f7ATFmr0T3+531CTr/ovt9/fogJbrf+9clut//P/d7OheD7veD8eB7bVHBj8aD7/eXFfZjCv6Sgh+PB9/vywr7CQVfUvAXFfwVBT8ZwEf3e+9bifB6/0jbXe81gXVR7zVR7508F3pRc3PgvubWe4oDjw77PV/uK/Jv5Pf8afjzTmJ4xuONG7YP7YB8asaP41aN52mDdkvsPUZOYKm9T4D0Bgn4BeuxGkI="
       },
       "Gone": []
     },
@@ -286,7 +298,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300016 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -300,7 +313,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_a menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
@@ -327,7 +341,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project unsaved read : menu_b menu_c"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project unsaved read : menu_b menu_c",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx",
@@ -342,7 +357,8 @@
       "Messages": [],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project unsaved read : menu_b"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project unsaved read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx",
@@ -401,13 +417,128 @@
       ],
       "List": [
         "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
-        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b"
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project : "
       ],
       "Unsaved": [
         "/script/talk/m30_00_00_00.talkesdbnd.dcx"
       ],
       "Written": {
-        "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACQoAAAIRRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZbNaxNhEMZ/qTYbG4UcexH24LkWKW0oIsm61SA1BOtBIaiRtuDBtNAteBMPgsf8Ce4tR49+HYofUMSPq8cePfamJ1fe7LywmeR109KBMPvMPPPMO0P2I2iGCwyswBRQSwHzS+HSrUW4YHFBWNFpSx+Y4SdJkswIbybD94AXGc4XEwCsrxVgHdgDmizT5jp1brJCm3U6RHRo85gNuuzS5iKP6LLJFnNEPCGauM5e3+chc2ywM+hrzJc5zOyVUkmiKTb2+8yf84Zyt/XsucHdrcjvdP2VtTDNb+6srZr8KfndBu55UAQasiZfcgabDlXZ0yxwzvQl5b8qptctL92d0SHjjdbrMiNmdJEeSL0xcYPdZ01Gpq/qLP6bJE+N38/sJosTyb+UhNXT2MyTrZ+dHsaN6WG+PZ+eb0/pPFA6vRyds474UfFJz3WgdPpK52eOjit+VHxS5zlufxce0feGzzOvsP3/Huac85Kqc/WrKN7ChHW+4i0qfCi+VPz/OauO+fL2t+zo5+f0qx2zX+CNf05Uc/o1VF1larJ+N1SdfS62iqPxN+Xx981bR/xDGbbH6Hx08D854l/L0Buj883B/+6Iv3fE3zninx3xH2Pil9UerygcKnxN4VWFmwr/kgtfXjB3xFus8z2V13jfvqjkE6Qqflt8X/yB+CCux0EcxFfjMK7F9RGf/SqAf6yA24g="
+        "project/menu/menu.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAACSIAAAIXRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZbNaxNhEMZ/qTYbG5EecxH24MFT9SA2eErSFIvUENoiVRZtShrqwVRoFG/SQ6HH/gnuLX+Cn1D8gBz8uHoUTx57sydX3uy8sJ3s68bSgTD7PPPMzDtD9qPWqF9jaDkmgEoMuDpbn126Dpcszomqd9bKh2b0URRFU6KbSug9YC+h+WkIwPpKDtrAAdDgBgE3qXKbeQLatOjRIuARG3R5QsAVHtKlwxYz9HhGb+w8e/2AdWbYYHvY15gvc5jZpwsFYWNs7Pe5o4tGcre5s2twd6vnt7r+/HI9jne2lxdN/Iz8VoCnHuSBBVmTLzGDTYey7KkEXDB9ifWDfHy96cW7M3VIeFPrZZERM3WRHki+MXHD3SdNRqav8iz+E0XPjR8kdpPEkcRfSMDW09jMk8wvTR7HC5PH9fZ8er7vqs6aqrOfUee8g8/CfVX3tOc6UnUOVJ3DjDou/n/xaZ3npP1dWPMlT+1ZYfv/LeT/fc5bKs/V77LSLY6ZV1a6hsKH4v2MczYd82Xtb8nRr5zRb/WE/e556c+JZka/NZU3PTFev3WVZ5+Lm/lR/lUx/b557eDfF2Evpc4Hh/6jg3/n4D8XoZ9S/4tD/9XBv3Xwbxz8Jwf/LYVfUfu9o3Cg8H2F2wp3FP4lF768eFbFW6zj+yqu8cC+wOTTpCz+sfi++B/ia2E1rIW1cC6sh5WwOuKTXwvwF4tr4Ak="
+      },
+      "Gone": []
+    },
+    {
+      "Step": "open names.menuesdbnd",
+      "Answer": {
+        "Alias": "",
+        "Error": null,
+        "Files": [
+          {
+            "Name": "Menu.D",
+            "EntryName": "Menu.D.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "e7473670575ff777",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          },
+          {
+            "Name": "menu_e",
+            "EntryName": "menu_e.esd",
+            "Alias": "",
+            "IsDlse": false,
+            "Data": "2c4de588016631ed",
+            "Compression": "None",
+            "Machines": [
+              "1 1 3 ",
+              "2147483647 x0 1 ",
+              "2147483646 x1 2 "
+            ],
+            "States": [],
+            "Comments": {}
+          }
+        ]
+      },
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project read : Menu.D menu_e"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "renameFile names.menuesdbnd Menu.D menu_d",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project unsaved read : menu_d menu_e"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx",
+        "/menu/names.menuesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "renameFile names.menuesdbnd menu_e menu_f",
+      "Answer": null,
+      "Messages": [],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project unsaved read : menu_d menu_f"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx",
+        "/menu/names.menuesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "comment names.menuesdbnd menu_f 1 0 the first",
+      "Answer": null,
+      "Messages": [],
+      "List": null,
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx",
+        "/menu/names.menuesdbnd.dcx"
+      ],
+      "Written": {},
+      "Gone": []
+    },
+    {
+      "Step": "save",
+      "Answer": null,
+      "Messages": [
+        "ESD Editor: /script/talk/m30_00_00_00.talkesdbnd.dcx wasn't saved: no bytes for the new entry t300030.esd."
+      ],
+      "List": [
+        "Talk m30_00_00_00.talkesdbnd /script/talk/m30_00_00_00.talkesdbnd.dcx project game unsaved read : t300010 t300015 t300020 t300030 t300099",
+        "Menu menu.menuesdbnd /menu/menu.menuesdbnd.dcx project read : menu_b",
+        "Menu names.menuesdbnd /menu/names.menuesdbnd.dcx project read : menu_d menu_f"
+      ],
+      "Unsaved": [
+        "/script/talk/m30_00_00_00.talkesdbnd.dcx"
+      ],
+      "Written": {
+        "project/.smithbox/Project/ESD/Comments/names.menuesdbnd.json": "ewogICJtZW51X2YiOiB7CiAgICAiMSI6IHsKICAgICAgIjAiOiAidGhlIGZpcnN0IgogICAgfQogIH0KfQ==",
+        "project/menu/names.menuesdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAEX4AAAKfRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VhNaxNRFD3TmA8lSJdZlVm4cFUVxAbdNDHFIDWEtkiVQRNJQhWbionSXVu1IH5AF34tM7ssXLh34zI/QTciErVuNO6qgiNv5o5MbuZ2kpKFizwId85559733p3MnJB0LnMc9tAQAjDtABydykzNnQAOEX6hkaq+z44FwkpvWZZ1gHRubGhAFMBLj+ajIgC48ZUGlAC0PZr3NOfGxn6gDEDXgBxOwsAZpHAOMzBQQhF1FGFgGWVUcQsGjuAqqqhgBZOoYxV19JvnXl9GCZMoo2bvbdDciidXjXXq0xiA8ViMWNi9VuPdqWMTSvJ6+dqE0lzIb2z+EwGortT1YlWfmc84uFKbn9UoX30WANyOAhEAWfsuAjrNKaxWTNJ9SQA4qPYBR9+KONdLUedeqTrwRFVrPY6ekWVnUPlqULDvo3dQC9BkeS7+Y1lrKrY8vfJii+YbNOHW41idx5ufCHfjbLhb7+6Pn+8tq1NgdbYC6sQFPgg3Wd1hn2uH1XnD6nQC6kj8oHhY+9nr+hLmfCLK+syw+/2NRXbf51mWJ613mOlm+8xLMl2O4Q5FPWCfeeF8Qf2bE9ZLBqy3uMf1Lkb93xP5gPUKLG98rL/1rrA89724FOnlN+L+z80dgX8QB+771Hko6B8J/KbAP4kDTZ/6TwX9M4G/J/B3Bf6xwD/34RdYf88zbDB8ieESwxWGt+lCJ+NZDHVjPr8V2h23XANzfgohSfEGxSbFDxTTZspMm2nztJkxp81UT/T+8uDDz+9vDsHvw1QHnqhqtQfwe3o9j/ye9QF94pHfdz+nI7/v7sfI7/8fv28Lfv9J8LnPAv9N8Pvvgr4j8F8Ffkfw+5+C/pfAbwv8F4H/IfC/R35vcr8v4zpq9r8afwH176gl"
       },
       "Gone": []
     }

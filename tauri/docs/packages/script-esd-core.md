@@ -18,7 +18,8 @@ load; open(&TaskContext, DocId); unload; pending_files; history(view)
 edit(&mut Project, view, file, name_key, |&mut Editing| Result<R>) -> Result<Option<(R, Changes)>>       // one undo step, whatever it changes
 EsdAction::new(..)                                                  // the same without doing it: for a group, or a live value
 duplicate_file, add_blank_file, rename_file, delete_file; duplicate_container, new_binder, delete_container; bank.*_refusal, suggest_stem
-set_comment(&TaskContext, block, text); file.comment(block); set_alias(&TaskContext, &Named, name); file.machine_name(..), state_name(..)
+set_comment(&TaskContext, block, text); change_comment(&mut Project, block, text) with an edit; file.comment(block); kind_of(&path)
+set_alias(&TaskContext, &Named, name); file.machine_name(..), state_name(..)
 
 // What the windows show
 layout::rows(&model, &machine) -> Vec<Row>                          // the state view; Row goes to the page as it is
@@ -51,6 +52,9 @@ for the page, since they have 64 bits. `esd/containers` names no documents: ask 
   file that can't be read is kept as `.json.bak`, and one that becomes empty goes to `.backup`.
 - **Undoing a new or copied container after a save** marks its file for deletion with the next save. C# leaves the file in the project.
 - New containers are written before others are deleted, as they can be made from one that goes.
+- A loose ESD that can't be read can't be copied. C# makes an empty container of it that is never saved.
+- Deleted files go to `.backup/<time>_deleted`, also comments, for which C# has `Comments/.archive`.
+- Two views can delete the same thing; undoing and doing again in one doesn't bring back what the other deleted.
 - Making, deleting or reverting a whole container is refused while a save runs. In C# nothing else can happen then.
 - After a save with deletions, only the steps of those containers leave the history, not all.
 - The compression that the user chose isn't used for files that have none.
@@ -62,6 +66,7 @@ for the page, since they have 64 bits. `esd/containers` names no documents: ask 
 
 - An ESD that can't be read, is deleted, and comes back by an undo after a save leaves a binder that can't be saved. The same here.
 - A copy of a binder that isn't saved yet can't be saved before that one is.
+- A copy of a binder leaves out ESDs that can't be read, without a word. The same here.
 - `EsdLayout.Build`, `EsdStructure.Branches` and `EsdCompare.SameCondition` recurse without a limit.
 - `EsdEditCommands.DeleteStateRefusal` protects state 0, but a machine starts at the state with the lowest ID.
 - `ESD_Edit_Remove_Step_Refused` says that only an empty state can be removed; its commands are deleted with it.
@@ -74,7 +79,8 @@ for the page, since they have 64 bits. `esd/containers` names no documents: ask 
   `Editing::clone_state` and `insert_state` are for it. A row with `isCut` needs a text. `EsdEditor::reveal` and `navigate` belong into
   `bank/loading.rs`; `navigate` checks only that the container is there, and the page opens and selects. `SaveScope::Current` saves everything unsaved.
 - script-esd-code: `Comparison::machine_in_order` is what `EsdStructure.Canonical` was for. Parse long texts in a task: brackets 500 deep take almost 1 MB of stack.
-- script-esd-merge: `Copier` for theirs; `ProblemKind` has data, so counting problems by kind needs its own names.
+- script-esd-merge: `Copier` for theirs; the bank can't yet list a container that the merge has just written (`EsdBank.AddFiles`) or take an ESD made
+  from bytes (`NewFile::insert` in `bank/files.rs` is private); `ProblemKind` has data, so counting problems by kind needs its own names.
 
 ## For the maintainer to check
 

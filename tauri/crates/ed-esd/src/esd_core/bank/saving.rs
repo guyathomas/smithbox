@@ -13,7 +13,6 @@ use sb_project::project_model::{compress_for_save, containers_game, read_options
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::comments::CommentsFile;
 use super::containers::{unsaved, Contents, Template};
 use super::loading::AnyBinder;
 use super::{explained, text_of, Container, EsdBank, EsdFile, Origin};
@@ -106,14 +105,12 @@ pub(super) fn comments_file(project: &Project, doc: DocId) -> Result<Option<Pend
         let failed = |error| explained(text("ESD_Comments_Failed_Save", &[path.as_str()]), error);
         comments.write(files).map_err(failed)
     });
-    Ok(Some(job.on_saved(move |project| note_comments(project, doc, &written))))
-}
-
-fn note_comments(project: &mut Project, doc: DocId, comments: &CommentsFile) {
-    let bank = project.parts.get_mut::<EsdBank>();
-    if let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) {
-        comments.note_saved(&mut container.comments);
-    }
+    Ok(Some(job.on_saved(move |project| {
+        let bank = project.parts.get_mut::<EsdBank>();
+        if let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) {
+            written.note_saved(&mut container.comments);
+        }
+    })))
 }
 
 /// An ESD as it was when the save began.
@@ -181,19 +178,20 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         Ok(())
     });
     Ok(job.on_saved(move |project| {
-        if let Ok(bank) = project.parts.get_mut::<EsdBank>() {
-            if let Some(container) = bank.containers.get_mut(&doc) {
-                container.origin = Origin::Project;
-            }
-        }
-        if let Some(comments) = comments.filter(|_| are_comments_written.load(Relaxed)) {
-            note_comments(project, doc, &comments);
+        let bank = project.parts.get_mut::<EsdBank>();
+        let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) else { return };
+        container.origin = Origin::Project;
+        match comments {
+            Some(comments) if are_comments_written.load(Relaxed) => comments.note_saved(&mut container.comments),
+            // So that the next save tries it again
+            Some(_) => container.comments.mark_unsaved(),
+            None => {}
         }
     }))
 }
 
 impl Save {
-    /// Without its compression, which is that of the file that is there.
+    /// The binder without its compression, and which one that is.
     fn binder(
         &self,
         out: &SaveFiles,
@@ -217,7 +215,7 @@ impl Save {
         Ok((binder.to_bytes().map_err(failed)?, compression))
     }
 
-    /// Without its compression, which is that it was read with.
+    /// The ESD without its compression, and which one that is.
     fn loose(&self, path: &VfsPath, file: Option<EsdToSave>) -> Result<(Vec<u8>, DcxType)> {
         let text = &self.text;
         let Some(EsdToSave { model: Some(model), is_dlse, .. }) = file else {

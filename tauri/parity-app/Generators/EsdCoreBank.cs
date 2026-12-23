@@ -44,6 +44,9 @@ public sealed class EsdCoreBank : IFixtureGenerator
             Conditions = { new ESD.Condition { Evaluator = [0x42, 0xA1], Subconditions = { new(0, [0x43, 0xA1]) { PassCommands = { Command(id + 3) } }, new(1, [0x44, 0xA1]) } }, shared }
         };
         esd.StateGroups[1] = new() { [1] = State(seed), [0] = State(seed + 10), [12] = new() };
+        // Demon's Souls has none
+        if (isLong)
+            esd.StateGroups[1][12].WhileCommands.Add(Command(seed + 5));
         esd.StateGroups[EsdLayout.SubMachineTop - 1] = new() { [0] = State(seed + 20), [1] = new() };
         esd.StateGroups[EsdLayout.SubMachineTop] = new() { [0] = new() };
         return esd;
@@ -87,7 +90,7 @@ public sealed class EsdCoreBank : IFixtureGenerator
         // An anchor for each kind of block, some that lead nowhere, and an ESD and a machine that aren't there
         const string known = """
             {
-              "t300010": { "1": { "0": "a state", "0/entry/1": "a command", "0/exit/0": "", "0/c0": "a transition", "0/c0/c1": "in it", "1/c0/c0/p0": "its command", "1/c1": "shared", "0/c9": "lost", "x": "lost too", "0/c0/p5": "no such command", "12 ": "spaces" },
+              "t300010": { "1": { "0": "a state", "0/entry/1": "a command", "0/exit/0": "", "0/c0": "a transition", "0/c0/c1": "in it", "1/c0/c0/p0": "its command", "1/c1": "shared", "0/c9": "lost", "x": "lost too", "0/c0/p5": "no such command", "0/entry/0/1": "too long", "0/c0/c0/p0/c0": "too", "12/while/0": "while", "1": " ", "\uFFFD": "after the next", "😀": "in UTF-16", "12 ": "spaces" },
                 "2147483647": { "0": "x0" }, "01": { "0": "written in another way" }, "77": { "5": "no machine", "2": "in this order" } },
               "t300030": { "1": { "b": "kept", "a": null }, "3": null },
               "t300020": null,
@@ -107,11 +110,12 @@ public sealed class EsdCoreBank : IFixtureGenerator
                 // Moves the comments of the blocks behind it
                 "removeEntry m30_00_00_00.talkesdbnd t300010 1 0 0", "comment m30_00_00_00.talkesdbnd t300010 1 0/c1 new", "comment m30_00_00_00.talkesdbnd t300020 1 12 end ", "save",
                 "undo", "comment m30_00_00_00.talkesdbnd t300020 1 12 ", "save", "header menu.menuesdbnd Menu_B 6", "save",
-                "comment menu.menuesdbnd menu_a 1 0 written at once", "comment menu.menuesdbnd menu_a 1 0 ",
+                "comment menu.menuesdbnd menu_a 1 0 written at once", "comment menu.menuesdbnd Menu_B 1 0 of the second", "comment menu.menuesdbnd Menu_B 1 0 ", "comment menu.menuesdbnd menu_a 1 0 ",
             ]);
 
         yield return new("files", ProjectType.DS3,
-            [($"{Talk}{m30}.talkesdbnd.dcx", withBroken.Write(Dcx))], [("menu/menu.menuesdbnd.dcx", Bnd(true, Dcx, "menu", Entry("menu_a", 3000), Entry("menu_c", 3100)))],
+            [($"{Talk}{m30}.talkesdbnd.dcx", withBroken.Write(Dcx))], [("menu/menu.menuesdbnd.dcx", Bnd(true, Dcx, "menu", Entry("menu_a", 3000), Entry("menu_c", 3100))),
+                ("menu/names.menuesdbnd.dcx", Bnd(true, Dcx, "menu", ("Menu.D.esd", NewEsd("menu.d", 3200, true).Write()), ("menu_e.esd", NewEsd("else", 3300, true).Write()))), ($"{comments}names.menuesdbnd.json", Text("null"))],
             [
                 "open m30_00_00_00.talkesdbnd", "open menu.menuesdbnd",
                 "duplicateFile m30_00_00_00.talkesdbnd t300010 t300020", "duplicateFile m30_00_00_00.talkesdbnd t300010 talk", "duplicateFile m30_00_00_00.talkesdbnd t300030 t300040",
@@ -119,28 +123,32 @@ public sealed class EsdCoreBank : IFixtureGenerator
                 "renameFile m30_00_00_00.talkesdbnd t300015 t300015", "renameFile m30_00_00_00.talkesdbnd t300015 T300015", "renameFile m30_00_00_00.talkesdbnd t300015 t300010",
                 "renameFile m30_00_00_00.talkesdbnd t300015 t300016", "deleteFile m30_00_00_00.talkesdbnd t300030", "save", "undo", "undo", "save",
                 "renameFile menu.menuesdbnd menu_a menu_b", "deleteFile menu.menuesdbnd menu_c", "deleteFile menu.menuesdbnd menu_b", "blankFile menu.menuesdbnd MENU_B", "blankFile menu.menuesdbnd menu-d", "save",
+                "open names.menuesdbnd", "renameFile names.menuesdbnd Menu.D menu_d", "renameFile names.menuesdbnd menu_e menu_f", "comment names.menuesdbnd menu_f 1 0 the first", "save",
             ]);
 
         yield return new("containers", ProjectType.DS3,
             [($"{Talk}{m30}.talkesdbnd.dcx", Talks(1000, m30, "t300010")), ($"{Talk}m31_00_00_00.talkesdbnd.dcx", Talks(2000, "m31_00_00_00", "t310010")), ("chr/c0000.esd.dcx", NewEsd("c0000", 6000, true).Write(Dcx))],
-            [($"{Talk}m31_00_00_00.talkesdbnd.dcx", Talks(4000, "m31_00_00_00", "t310010", "t310020")), ($"{Talk}m99_00_00_00.talkesdbnd.dcx", Talks(5000, "m99_00_00_00", "t990010"))],
+            [($"{Talk}m31_00_00_00.talkesdbnd.dcx", Talks(4000, "m31_00_00_00", "t310010", "t310020")), ($"{Talk}m99_00_00_00.talkesdbnd.dcx", Talks(5000, "m99_00_00_00", "t990010")),
+                // Of a container that was there before
+                ($"{comments}m97_00_00_00.talkesdbnd.json", Text("""{ "t970000": { "1": { "0": "left", "0/entry/0": "lost" } } }"""))],
             [
                 "suggest m30_00_00_00.talkesdbnd", "suggest m99_00_00_00.talkesdbnd", "suggest c0000",
                 "duplicate m30_00_00_00.talkesdbnd m31_00_00_00", "duplicate m30_00_00_00.talkesdbnd map", "duplicate m30_00_00_00.talkesdbnd m98_00_00_00", "undo", "redo",
                 "new m30_00_00_00.talkesdbnd m97_00_00_00 menu", "new m30_00_00_00.talkesdbnd m97_00_00_00 t970000", "new c0000 x t1", "duplicate c0000 c0001", "save",
-                "delete m30_00_00_00.talkesdbnd", "delete m31_00_00_00.talkesdbnd", "delete m31_00_00_00.talkesdbnd", "delete m99_00_00_00.talkesdbnd", "undo", "redo",
+                "delete m30_00_00_00.talkesdbnd", "blankFile m31_00_00_00.talkesdbnd t1", "open m31_00_00_00.talkesdbnd", "delete m31_00_00_00.talkesdbnd", "delete m31_00_00_00.talkesdbnd", "delete m99_00_00_00.talkesdbnd", "undo", "redo",
                 "duplicate m30_00_00_00.talkesdbnd m99_00_00_00", "save", "open m31_00_00_00.talkesdbnd",
                 "duplicate m31_00_00_00.talkesdbnd m31_00_00_01", "delete m31_00_00_01.talkesdbnd", "undo", "delete c0001", "save",
+                "open m97_00_00_00.talkesdbnd", "header m97_00_00_00.talkesdbnd t970000 3", "comment m97_00_00_00.talkesdbnd t970000 1 1 new", "save",
             ]);
 
         byte[] talks(DCXType compression) => Bnd(false, compression, "talk", ("t020010.esd", Dlse("t020010", 10)), ("t020020.esd", Dlse("t020020", 500)));
         // Two of these aren't files that the game loads
         yield return new("des", ProjectType.DES,
             [($"{Talk}m02.talkesdbnd.dcx", talks(DCXType.DCX_EDGE)), ($"{Talk}m02.talkesdbnd", talks(DCXType.None)),
-                ("chr/c0000/c0000.esd.dcx", Dlse("c0000", 700, DCXType.DCX_EDGE)), ("menu/frontend.esd", Text("<?xml version=\"1.0\"?>")), ($"{Talk}t0002.esd", [.. "DLSE\0\x02\0\x01"u8, .. new byte[8]]), ($"{Talk}t0001.esd", Dlse("t0001", 900))], [],
+                ("chr/c0000/c0000.esd.dcx", Dlse("c0000", 700, DCXType.DCX_EDGE)), ("menu/frontend.esd", Text("<?xml version=\"1.0\"?>")), ($"{Talk}t0002.esd", [.. "DLSE\0\x02\0\x01"u8, .. new byte[8]]), ($"{Talk}t0001.esd", Dlse("t0001", 900))], [("menu/title.esd", Dlse("title", 950))],
             [
                 "open m02.talkesdbnd", "open c0000", "open t0001", "bank m02.talkesdbnd t020010 1 0 0 6", "header m02.talkesdbnd t020010 3", "argument m02.talkesdbnd t020010 1 0 0 50A1",
-                "argument c0000 c0000 1 0 0 51A1", "argument t0001 t0001 1 0 0 52A1", "duplicate c0000 c0001", "duplicateFile m02.talkesdbnd t020020 t020030", "blankFile m02.talkesdbnd t020040", "save",
+                "argument c0000 c0000 1 0 0 51A1", "argument t0001 t0001 1 0 0 52A1", "duplicate c0000 c0001", "duplicate title frontend", "duplicateFile m02.talkesdbnd t020020 t020030", "blankFile m02.talkesdbnd t020040", "save",
                 "undo", "undo", "save",
             ]);
 
@@ -150,13 +158,17 @@ public sealed class EsdCoreBank : IFixtureGenerator
         named.StateGroups[1000] = named.StateGroups[1];
         named.StateGroups[1001] = named.StateGroups[EsdLayout.SubMachineTop];
         named.StateGroups[1010] = new() { [0] = new() };
+        // The last sub-machine, and the ID before it
+        named.StateGroups[EsdLayout.SubMachineTop - EsdLayout.SubMachineRange + 1] = named.StateGroups[EsdLayout.SubMachineTop - EsdLayout.SubMachineRange] = new() { [0] = new() };
         yield return new("names", ProjectType.DS2S,
             [("ezstate/event_m10_02_00_00.esd", named.Write()), ("ezstate/event_m10_02_00_00.edd", edd), ("ezstate/ai100000.esd", Text("no ESD"))],
-            [("ezstate/ai100000.edd", Text("no EDD")), ("ezstate/talk_x.esd", NewEsd("talk", 200, true).Write()), ("ezstate/other.esd", NewEsd(null, 300, true).Write()),
+            [("ezstate/ß.esd", Text("no ESD")), ("ezstate/old.esd", Dlse("old", 600)), ("ezstate/ai100000.edd", Text("no EDD")), ("ezstate/talk_x.esd", NewEsd("talk", 200, true).Write()), ("ezstate/other.esd", NewEsd(null, 300, true).Write()),
                 ("ezstate/talk_X.esd.dcx", NewEsd("talk", 400, true).Write(DCXType.DCX_DFLT_10000_24_9)), ("ezstate/_under.esd", NewEsd("under", 500, true).Write()),
                 (".smithbox/Assets/Aliases/EsdFiles.json", Text("""[{"ID":"TALK_x","Name":"A talk"},{"ID":"other","Name":""}]""")),
-                (".smithbox/Assets/Aliases/EsdMachines.json", Text("""[{"ID":"event_m10_02_00_00:1000","Name":"Mine"},{"ID":"other:2147483646","Name":"Sub"}]"""))],
-            ["open event_m10_02_00_00", "open ai100000", "open talk_X", "open other", "open _under", "header other other 9", "header talk_X talk_X 9", "duplicate other another", "save"]);
+                (".smithbox/Assets/Aliases/EsdMachines.json", Text("""[{"ID":"event_m10_02_00_00:1000","Name":"Mine"},{"ID":"other:2147483646","Name":"Sub"},{"ID":"other:1","Name":"One","Description":"no original"},{"ID":"other:2","Name":"Two","Tags":["edd"]}]""")),
+                ($"{comments}event_m10_02_00_00.json", Text("""{ "event_m10_02_00_00": { "2147483647": { "0": "x0" }, "1000": { "0": "first" } } }"""))],
+            ["open event_m10_02_00_00", "open ai100000", "open talk_X", "open other", "open _under", "open old", "header other other 9", "header talk_X talk_X 9", "duplicate other another", "argument old old 1 0 0 53A1", "comment event_m10_02_00_00 event_m10_02_00_00 1010 0 text",
+                "suggest event_m10_02_00_00", "duplicate talk_X talk_y", "duplicateFile other other other_2", "blankFile other other_2", "save"]);
     }
 
     ///------------------------------------------------------------
@@ -413,7 +425,17 @@ public sealed class EsdCoreBank : IFixtureGenerator
         }
 
         /// <summary>By where C# would write them</summary>
-        private object Comments(EsdFileWrapper file) => typeof(EsdComments).GetMethod("Collect", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(Data.Comments, [file.Esd]);
+        /// <summary>Those that have a block</summary>
+        private object Comments(EsdFileWrapper file)
+        {
+            var lost = (ConditionalWeakTable<ESD, Dictionary<string, Dictionary<string, string>>>)typeof(EsdComments).GetField("Orphans", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Data.Comments);
+            var hasLost = lost.TryGetValue(file.Esd, out var own);
+            lost.Remove(file.Esd);
+            var comments = typeof(EsdComments).GetMethod("Collect", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(Data.Comments, [file.Esd]);
+            if (hasLost)
+                lost.Add(file.Esd, own);
+            return comments;
+        }
     }
 
     /// <summary>What the user is told</summary>

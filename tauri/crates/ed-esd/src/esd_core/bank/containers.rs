@@ -108,7 +108,7 @@ impl EsdFile {
             container,
             name: name.to_owned(),
             entry_name: is_binder.then(|| format!("{name}.esd")),
-            is_dlse: is_des || model.dlse.is_some(),
+            is_dlse: is_des,
             content: Ok(Arc::new(model)),
             names: EddNames::default(),
             comments: FileComments::default(),
@@ -171,7 +171,7 @@ fn compare_names(a: &str, b: &str) -> Ordering {
 }
 
 /// What the ESDs of a file script, which only its path tells.
-pub(super) fn kind_of(path: &VfsPath) -> ScriptKind {
+pub fn kind_of(path: &VfsPath) -> ScriptKind {
     let path = path.key();
     if path.contains("talkesdbnd") || path.starts_with("/script/talk/") {
         ScriptKind::Talk

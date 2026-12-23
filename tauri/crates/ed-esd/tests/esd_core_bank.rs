@@ -1,16 +1,18 @@
 //! `tests/fixtures/esd_core/bank` is made by `parity-app/Generators/EsdCoreBank.cs`: small projects, and what C# lists, says
 //! and writes after each of a few steps.
 
+mod esd_core_common;
+
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 
 use ed_esd::esd_core::bank::*;
 use ed_esd::esd_core::structure_edit::insert_call;
 use ed_esd::esd_core::{Block, Command, Condition, Editing, EsdModel, ObjectId, StateId};
 use ed_project::metadata_ui::ProjectEditor;
+use esd_core_common::World;
 use sb_containers::{dcx, read_file, BinderFile, Bnd4, DcxType, ReadOptions};
 use sb_contract::bindings::assert_bindings;
 use sb_contract::event::Event;
@@ -19,7 +21,7 @@ use sb_edit::testing::assert_undo;
 use sb_edit::Edit;
 use sb_io::SoulsFile;
 use sb_project::project_model::ProjectModel;
-use sb_project::vfs::{english, VfsPath};
+use sb_project::vfs::VfsPath;
 use sb_scripts::Esd;
 use sb_settings::{Localization, ParamSaveCompressionType, Settings};
 use serde::Deserialize;
@@ -85,75 +87,22 @@ impl EventSink for Events {
     }
 }
 
-/// A project in a folder of its own.
-struct World {
-    host: Arc<Host>,
-    id: ProjectId,
-    folder: PathBuf,
-}
-
 impl World {
-    fn new<'a>(game: ProjectType, files: impl IntoIterator<Item = (&'a str, Vec<u8>)>) -> Self {
-        static NEXT: AtomicU32 = AtomicU32::new(0);
-        let name = format!("esd-core-bank-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
-        let folder = std::env::temp_dir().join(name);
-        for part in ["game", "project"] {
-            fs::create_dir_all(folder.join(part)).unwrap();
-        }
-        for (path, data) in files {
-            fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
-            fs::write(folder.join(path), data).unwrap();
-        }
-        let mut registry = Registry::default();
-        sb_edit::register(&mut registry);
-        ed_project::register(&mut registry);
-        ed_esd::register(&mut registry);
-        let host = Host::new(Shared::default(), registry);
-        sb_settings::load_from(&host.shared, &folder.join("settings"));
-        host.shared.update::<Settings, _>(|all| {
-            all.project.Project_Enable_Backup_Saves = false;
-            all.project.Project_Enable_Comprehensive_Backups = false;
-        });
-        let descriptor = Descriptor {
-            project_type: game,
-            project_path: folder.join("project").display().to_string(),
-            data_path: folder.join("game").display().to_string(),
-            enable_esd_editor: true,
-            ..Descriptor::default()
-        };
-        let fill = |project: &mut Project| {
-            let settings = project.shared.get::<Settings>();
-            let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
-            project.parts.insert(model.files.clone());
-            project.parts.insert(model);
-            Ok(())
-        };
-        let id = host.add_project(fill).unwrap();
-        let world = Self { host, id, folder };
+    /// With the list of its files.
+    fn listed<'a>(game: ProjectType, files: impl IntoIterator<Item = (&'a str, Vec<u8>)>) -> Self {
+        let world = Self::new(game, files);
         EsdEditor.load(&world.cx()).unwrap();
         world
     }
 
     fn of(case: &Case) -> Self {
         let files = case.files.iter().map(|(path, data)| (path.as_str(), from_base64(data)));
-        Self::new(game_of(&case.game), files)
+        Self::listed(game_of(&case.game), files)
     }
 
     /// One of the fixtures' projects, before its first step.
     fn named(name: &str) -> Self {
         Self::of(&fixture(name))
-    }
-
-    fn cx(&self) -> TaskContext {
-        TaskContext::detached(&self.host, Some(self.id))
-    }
-
-    fn edit<R>(&self, edit: impl FnOnce(&mut Project) -> Result<R>) -> Result<R> {
-        self.host.edit_project(self.id, edit)
-    }
-
-    fn read<R>(&self, read: impl FnOnce(&Project, &EsdBank) -> R) -> R {
-        self.host.read_project(self.id, |project| Ok(read(project, project.parts.get::<EsdBank>()?))).unwrap()
     }
 
     fn container(&self, name: &str) -> DocId {
@@ -218,26 +167,32 @@ impl World {
     }
 
     fn list(&self, skipped: &[DocId]) -> Vec<String> {
-        self.read(|project, bank| {
-            let line = |container: &Container| {
+        let infos = self.call("esd/containers", Value::Null);
+        self.read(|_, bank| {
+            let line = |(container, info): (&Container, &Value)| {
                 let is = |flag: bool, text: &'static str| if flag { text } else { "" };
                 let files: Vec<_> = bank.files_of(container).map(|file| &*file.name).collect();
+                assert_eq!(
+                    (&info["container"], &info["isBinder"]),
+                    (&json!(container.doc), &json!(container.is_binder))
+                );
                 format!(
                     "{} {} {} {}{}{}{}{}{}{}: {}",
-                    container.kind.name(),
-                    container.name,
-                    container.path,
-                    is(container.is_new(), "new "),
-                    is(container.origin == Origin::Project, "project "),
+                    info["kind"].as_str().unwrap(),
+                    info["name"].as_str().unwrap(),
+                    info["path"].as_str().unwrap(),
+                    is(info["isNew"] == true, "new "),
+                    is(info["inProject"] == true, "project "),
                     is(container.in_game, "game "),
-                    is(container.is_reverting, "reverting "),
-                    is(project.documents().is_unsaved(container.doc), "unsaved "),
-                    is(container.is_read(), "read "),
-                    is(matches!(container.contents, Contents::Failed(_)), "failed "),
+                    is(info["isReverting"] == true, "reverting "),
+                    is(info["isUnsaved"] == true, "unsaved "),
+                    is(info["state"]["kind"] == "Read", "read "),
+                    is(info["state"]["kind"] == "Failed", "failed "),
                     files.join(" ")
                 )
             };
-            bank.containers().filter(|container| !skipped.contains(&container.doc)).map(line).collect()
+            let all = bank.containers().zip(infos["containers"].as_array().unwrap());
+            all.filter(|(container, _)| !skipped.contains(&container.doc)).map(line).collect()
         })
     }
 
@@ -317,12 +272,6 @@ impl World {
     }
 }
 
-impl Drop for World {
-    fn drop(&mut self) {
-        let _ = fs::remove_dir_all(&self.folder);
-    }
-}
-
 fn state(esd: &EsdModel, machine: i64, state: i64) -> StateId {
     esd.machine(machine).unwrap()[&state]
 }
@@ -339,6 +288,7 @@ fn block(esd: &EsdModel, machine: &str, anchor: &str) -> Option<Block> {
         match part {
             "entry" => continue,
             "exit" => list = &esd[state].exit,
+            "while" => list = &esd[state].during,
             _ => {
                 let index: usize = part.trim_start_matches(['c', 'p']).parse().ok()?;
                 if !part.starts_with('c') {
@@ -449,15 +399,13 @@ fn assert_answer(world: &World, step: &str, mut actual: Value, expected: &Value)
             *name = plain(name).into();
             actual["Compression"] = plain(&actual["Compression"]).into();
         }
-        // Those without a block are only in the file
         let Some(Value::Object(comments)) = file.remove("Comments") else { continue };
         let id = world.file(step.split(' ').nth(1).unwrap(), file["Name"].as_str().unwrap());
         let model = world.read(|_, bank| bank.model(id).unwrap().clone());
         for (machine, anchors) in &comments {
             for (anchor, text) in anchors.as_object().unwrap() {
-                if let Some(block) = block(&model, machine, anchor) {
-                    assert_eq!(world.comment(block.uid()).as_deref(), text.as_str(), "{step}: {machine}/{anchor}");
-                }
+                let block = block(&model, machine, anchor).unwrap();
+                assert_eq!(world.comment(block.uid()).as_deref(), text.as_str(), "{step}: {machine}/{anchor}");
             }
         }
     }
@@ -519,7 +467,7 @@ fn the_files_of_every_game_are_listed_as_in_c_sharp() {
         format!("{} {}", lines.len(), hash(text.into_bytes()))
     };
     for (name, expected) in fixture::<BTreeMap<String, String>>("lists") {
-        let world = World::new(game_of(&name), []);
+        let world = World::listed(game_of(&name), []);
         let found = world.read(|_, bank| {
             let is_binder = |container: &Container| if container.is_binder { "True" } else { "False" };
             let order = |container: &Container| format!("{}|{}", container.kind.name(), container.name.to_lowercase());
@@ -604,7 +552,15 @@ fn an_edit_is_one_step() {
     let (first, second) = (made(1).unwrap(), made(2).unwrap());
     world.edit(|project| project.execute(HISTORY, Box::new(first))).unwrap();
     assert!(world.edit(|project| project.execute(HISTORY, Box::new(second))).is_err());
-    assert_eq!(world.read(|_, bank| bank.model(file).unwrap().header.unk70), 1);
+    let unk70 = || world.read(|_, bank| bank.model(file).unwrap().header.unk70);
+    assert_eq!(unk70(), 1);
+
+    // A value that is only shown while the user drags is no part of the next edit
+    let shown = made(8).unwrap();
+    world.edit(|project| project.live(HISTORY, Box::new(shown))).unwrap();
+    assert_eq!(unk70(), 8);
+    world.change(file, |esd| esd.header_mut().unk74 = 2).unwrap().unwrap();
+    assert_eq!(unk70(), 1);
 }
 
 #[test]
@@ -642,6 +598,84 @@ fn whole_files_are_undone_in_any_state() {
     }
 }
 
+/// Each view has a history of its own, so that a step can be repeated after another view did the same.
+#[test]
+fn two_views_can_delete_the_same() {
+    let world = World::named("containers");
+    let file = world.open("m31_00_00_00.talkesdbnd", "t310020");
+    // So that it isn't the last one that is refused
+    world.run("duplicateFile m31_00_00_00.talkesdbnd t310010 t310030");
+    world.run("duplicate c0000 c0001");
+    let whole = ["c0001", "m31_00_00_00.talkesdbnd", "m99_00_00_00.talkesdbnd"].map(|name| world.container(name));
+    let state = || world.read(|project, _| snapshot(project));
+    let undo = |view| world.edit(|project| project.undo(history(view))).unwrap();
+    let delete = |what: usize, view| match what {
+        0 => world.edit(|project| delete_file(project, view, file)),
+        _ => delete_container(&world.cx(), view, whole[what - 1]),
+    };
+    for what in 0..4 {
+        let before = state();
+        delete(what, 0).unwrap();
+        let after = state();
+        assert!(delete(what, 1).is_err() && after != before, "{what}");
+        undo(0);
+        delete(what, 1).unwrap();
+        world.edit(|project| project.redo(history(0))).unwrap();
+        assert!(state() == after, "{what}");
+        for view in [1, 0] {
+            undo(view);
+            assert!(state() == before, "{what}: {view}");
+        }
+    }
+    // The states that they are in now aren't known to be those of the files
+    let files = world.files();
+    assert!(!world.unsaved().is_empty() && world.save().failed.is_empty() && world.unsaved().is_empty());
+    assert!(files.keys().all(|path| world.files().contains_key(path)));
+}
+
+/// Its steps are gone, so that there are never two containers with one path.
+#[test]
+fn a_new_container_takes_the_place_of_an_undone_one() {
+    let world = World::named("containers");
+    let source = world.container("c0000");
+    duplicate_container(&world.cx(), 1, source, "c0001").unwrap();
+    world.edit(|project| project.undo(history(1))).unwrap();
+    let new = duplicate_container(&world.cx(), 0, source, "C0001").unwrap();
+    assert!(world.edit(|project| project.redo(history(1))).unwrap().is_none());
+    assert_eq!(world.container("c0001"), new);
+    assert_eq!(world.run("save").1, [""; 0]);
+    assert!(world.files().contains_key("project/chr/C0001.esd.dcx"));
+}
+
+#[test]
+fn equal_names_keep_their_order() {
+    let files = ["project/chr/a/x.esd", "project/chr/b/x.esd"].map(|path| (path, b"no ESD".to_vec()));
+    let world = World::listed(ProjectType::DS3, files);
+    let docs = || world.read(|_, bank| bank.containers().filter(|c| c.name == "x").map(|c| c.doc).collect::<Vec<_>>());
+    let before = docs();
+    assert_eq!(before.len(), 2);
+    for doc in &before {
+        delete_container(&world.cx(), 0, *doc).unwrap();
+        world.run("undo");
+        assert_eq!(docs(), before);
+    }
+}
+
+/// C# looks for the unsaved one's file, which isn't there yet.
+#[test]
+fn a_copy_of_an_unsaved_binder_can_be_saved() {
+    let world = World::named("containers");
+    world.run("duplicate m30_00_00_00.talkesdbnd m98_00_00_00");
+    world.run("duplicate m98_00_00_00.talkesdbnd m96_00_00_00");
+    let doc = world.container(M30);
+    let elsewhere = world.read(|_, bank| bank.name_used_elsewhere(doc, "T300010").join(" "));
+    assert_eq!(elsewhere, "m96_00_00_00.talkesdbnd m98_00_00_00.talkesdbnd");
+    assert_eq!(world.run("save").1, [""; 0]);
+    let entries = entries_of(&world.files()["project/script/talk/m96_00_00_00.talkesdbnd.dcx"]);
+    let names: Vec<_> = entries.iter().filter_map(|entry| entry.name.as_deref()).collect();
+    assert!(names.iter().any(|name| name.ends_with(r"\m96_00_00_00\/t300010.esd")), "{names:?}");
+}
+
 /// A container that was made and saved is a file, so taking it back has to delete that.
 #[test]
 fn a_saved_new_container_can_be_taken_back() {
@@ -677,22 +711,24 @@ fn what_changes_during_a_save() {
     let set = |unk70| world.change(file, |esd| esd.header_mut().unk70 = unk70).unwrap().unwrap();
     set(5);
     let seen = Arc::new(Mutex::new(Vec::new()));
-    let (host, id, messages) = (Arc::downgrade(&world.host), world.id, seen.clone());
-    let template = world.container("m31_00_00_00.talkesdbnd");
+    let (host, id, messages, doc) = (Arc::downgrade(&world.host), world.id, seen.clone(), world.container(M30));
+    world.run("duplicate m31_00_00_00.talkesdbnd m31_00_00_01");
     hook(&world, move |path| {
         if path != "/script/talk/m30_00_00_00.talkesdbnd.dcx" {
             return Ok(());
         }
         let host = host.upgrade().unwrap();
-        // A file can be edited, but whether a container has one isn't known now
+        // Whether a container has a file isn't known now, but what is in one can be edited
+        let undone = host.edit_project(id, |project| project.undo(HISTORY));
+        messages.lock().unwrap().push(undone.unwrap_err().message);
         host.edit_project(id, |project| {
+            add_blank_file(project, 0, doc, "t300098")?;
+            project.undo(HISTORY)?;
             edit(project, 0, file, "ESD_Edit_Name", |esd| {
                 esd.header_mut().unk70 = 6;
                 Ok(())
             })
         })?;
-        let made = duplicate_container(&TaskContext::detached(&host, Some(id)), 0, template, "m31_00_00_01");
-        messages.lock().unwrap().push(made.unwrap_err().message);
         Ok(())
     });
     assert!(world.save().failed.is_empty());
@@ -761,6 +797,12 @@ fn a_file_that_cannot_be_read_says_so_each_time() {
     EsdEditor.load(&world.cx()).unwrap();
     assert!(open(&world.cx(), broken).is_err(), "another document now");
     assert_eq!(world.run("open m32_00_00_00.talkesdbnd").1.len(), 1);
+
+    // A loose one is all that a copy would have
+    let world = World::named("names");
+    let error = world.run("open ai100000").1;
+    assert_eq!(world.run("duplicate ai100000 ai100001").1, error);
+    assert!(world.unsaved().is_empty());
 }
 
 #[test]
@@ -802,12 +844,69 @@ fn comments_stay_with_their_blocks() {
     assert_eq!(written.len(), 1, "only the comments");
     assert!(world.unsaved().is_empty());
 
-    // The same text again is no change
+    // Set, and set back before the save
     world.run("header m30_00_00_00.talkesdbnd t300010 5");
+    set_comment(&world.cx(), block, "other").unwrap();
+    set_comment(&world.cx(), block, "waits").unwrap();
+    world.save();
+    assert!(world.unsaved().is_empty());
+
+    // The same text again is no change
+    world.run("header m30_00_00_00.talkesdbnd t300010 6");
     set_comment(&world.cx(), block, "waits ").unwrap();
     world.run("undo");
     assert!(world.unsaved().is_empty());
     assert!(set_comment(&world.cx(), u32::MAX, "x").is_err());
+}
+
+#[test]
+fn a_comment_that_is_set_during_a_save_is_written_after_it() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    let block = world.block(file, "1", "0/entry/0");
+    let (host, id, seen) = (Arc::downgrade(&world.host), world.id, Arc::new(Mutex::new(None)));
+    let thread = seen.clone();
+    hook(&world, move |path| {
+        if !path.ends_with(".dcx") {
+            return Ok(());
+        }
+        let cx = TaskContext::detached(&host.upgrade().unwrap(), Some(id));
+        *thread.lock().unwrap() = Some(std::thread::spawn(move || set_comment(&cx, block, "during")));
+        let is_set = |project: &Project| {
+            let bank = project.parts.get::<EsdBank>()?;
+            Ok(bank.file(file).is_some_and(|file| file.comment(block).is_some()))
+        };
+        while !host.upgrade().unwrap().read_project(id, is_set)? {
+            std::thread::yield_now();
+        }
+        Ok(())
+    });
+    world.run("header m30_00_00_00.talkesdbnd t300010 5");
+    world.save();
+    seen.lock().unwrap().take().unwrap().join().unwrap().unwrap();
+    let comments: Value = serde_json::from_slice(&world.files()[COMMENTS]).unwrap();
+    assert_eq!(comments["t300010"]["1"]["0/entry/0"], "during");
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn a_lost_comment_gives_way_to_a_new_one() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    let tenth = world.change(file, |esd| {
+        let state = state(esd, 1, 0);
+        let mut new = || esd.add_condition(Condition::default());
+        let conditions: Vec<_> = (2..10).map(|_| new()).collect();
+        esd.state_mut(state).conditions.extend(&conditions);
+        conditions[7].uid()
+    });
+    let tenth = tenth.unwrap().unwrap();
+    for (text, written) in [("mine", "mine"), ("", "lost")] {
+        set_comment(&world.cx(), tenth, text).unwrap();
+        world.save();
+        let comments: Value = serde_json::from_slice(&world.files()[COMMENTS]).unwrap();
+        assert_eq!(comments["t300010"]["1"]["0/c9"], written);
+    }
 }
 
 #[test]
@@ -825,6 +924,38 @@ fn damaged_comments_are_kept_beside_the_new_ones() {
     assert_eq!(files[&format!("{COMMENTS}.bak")], b"{ \"t300010\": ");
     let comments: Value = serde_json::from_slice(&files[COMMENTS]).unwrap();
     assert_eq!(comments, json!({ "t300010": { "1": { "0": "new" } } }));
+
+    // The oldest is the one that the user wrote
+    fs::write(world.folder.join(COMMENTS), "{ again").unwrap();
+    set_comment(&world.cx(), block, "newer").unwrap();
+    assert_eq!(world.files()[&format!("{COMMENTS}.bak")], b"{ \"t300010\": ");
+}
+
+/// They were moved, so the file is wrong until it is written.
+#[test]
+fn comments_that_could_not_be_written_are_tried_again() {
+    let world = World::named("binders");
+    let file = world.open(M30, "t300010");
+    world.run("removeEntry m30_00_00_00.talkesdbnd t300010 1 0 0");
+    hook(&world, |path| match path.contains("/Comments/") {
+        true => Err(AppError::refused("no")),
+        false => Ok(()),
+    });
+    let old = world.files().remove(COMMENTS);
+    let report = world.save();
+    assert!(report.failed.is_empty() && report.warnings.len() == 1);
+    assert_eq!(world.unsaved(), [format!("/{TALK}")]);
+    let block = world.block(file, "1", "1");
+    assert_eq!(set_comment(&world.cx(), block, "x").unwrap_err().code, ErrorCode::Refused);
+    hook(&world, |_| Ok(()));
+    assert_eq!(world.save(), SaveReport { saved: vec![format!("/{}", &COMMENTS[8..])], ..SaveReport::default() });
+    assert!(world.files().remove(COMMENTS) != old && world.unsaved().is_empty());
+
+    set_comment(&world.cx(), block, "").unwrap();
+    let moved = world.files().remove(COMMENTS);
+    world.run("undo");
+    world.save();
+    assert!(world.files().remove(COMMENTS) != moved, "moved back");
 }
 
 /// Conditions as no game has them, but a damaged file can.
@@ -900,7 +1031,7 @@ fn only_new_problems_are_refused_for_demons_souls() {
     later.save();
     let data = later.files().remove(&path).unwrap();
 
-    let world = World::new(ProjectType::DES, [(&*path, data.clone())]);
+    let world = World::listed(ProjectType::DES, [(&*path, data.clone())]);
     let file = world.open(M30, "t300010");
     assert!(world.change(file, |esd| esd.header_mut().unk70 = 5).unwrap().is_some());
     let before = world.read(|_, bank| bank.model(file).unwrap().clone());
@@ -1006,9 +1137,14 @@ fn commands_and_events() {
     world.call_task("esd/comment/set", json!({ "block": block, "text": "hello" }));
     assert!(changed().contains(&doc));
     assert_eq!(world.comment(block).as_deref(), Some("hello"));
-
+    // The part of `esd/comment/set` that doesn't write it
+    world.edit(|project| change_comment(project, block, "later")).unwrap();
+    let is_unsaved = |event: &Event| matches!(event, Event::FilesChanged(changed) if !changed.unsaved.is_empty());
+    assert!(events.0.lock().unwrap().iter().any(is_unsaved));
     let navigate = |command: &[&str]| world.edit(|project| EsdEditor.navigate(project, command));
-    for command in [&["select", "M30_00_00_00.talkesdbnd", "t300010", "1"][..], &["search", " 12"]] {
+    for command in
+        [&["select", "M30_00_00_00.talkesdbnd", "t300010", "1"][..], &["search", " 12"], &["search", "12", "0"]]
+    {
         navigate(command).unwrap();
     }
     for command in [&["select", "m29"][..], &["search", "x"], &["select"], &[]] {
@@ -1032,8 +1168,8 @@ fn commands_and_events() {
 #[test]
 fn a_translated_name_has_its_original() {
     let world = World::named("names");
-    let file = world.open("event_m10_02_00_00", "event_m10_02_00_00");
-    let machines = world.call("esd/machines", json!({ "file": file }));
+    let machines =
+        world.call("esd/machines", json!({ "file": world.open("event_m10_02_00_00", "event_m10_02_00_00") }));
     let original = |id: &str| {
         let mut machines = machines["machines"].as_array().unwrap().iter();
         machines.find(|info| info["id"] == id).unwrap()["originalName"].as_str()
@@ -1041,4 +1177,10 @@ fn a_translated_name_has_its_original() {
     assert_eq!(original("1001"), Some("はじめ"), "from the game's file");
     assert_eq!(original("1010"), Some("テキスト石碑_02"), "from the alias");
     assert_eq!(original("1"), None);
+    let other = world.open("other", "other");
+    world.read(|project, bank| {
+        let (file, aliases) = (bank.file(other).unwrap(), &project.parts.get::<ProjectModel>().unwrap().aliases);
+        let originals = [1, 2].map(|machine| file.original_machine_name(aliases, machine));
+        assert_eq!(originals, [None, None], "aliases that aren't translations");
+    });
 }
