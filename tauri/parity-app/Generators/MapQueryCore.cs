@@ -216,7 +216,8 @@ public sealed class MapQueryCore : IFixtureGenerator
         ("Double", ["0.1", "1E+300"]), ("Boolean", ["True", "False"]),
         ("String",
         [
-            null, "", " ", "abc", "Abc Def", "10", "1,2", "true", " 5 ", "NaN", "m10_00_00_00", "a+b", "1.50", "Straße"
+            null, "", " ", "abc", "Abc Def", "10", "1,2", "true", " 5 ", "NaN", "m10_00_00_00", "a+b", "1.50", "Straße",
+            "ᾼſı"
         ]),
         ("Vector2", ["1, 2", "0, 0"]),
         ("Vector3", ["1, 2, 3", "1, 1, 1", "0.1, 0, -5", "NaN, 1, 2"]), ("Vector4", ["1, 2, 3, 4"]),
@@ -231,7 +232,8 @@ public sealed class MapQueryCore : IFixtureGenerator
         "abc def",
         "abc|10", "!abc", "!1", "a+b", "a", "NaN", "nan", "Infinity", "-Infinity", "∞", "1 2", "1,", ",", "255",
         "4294967295", "9007199254740992", "9223372036854775808", "1e20", "100000000000000000000", "1e400", "16777216",
-        "One", "one", "None", "minus", "one|two", "(1)", "M10_00", "m10+00", "STRASSE", "straße", "1.50"
+        "One", "one", "None", "minus", "one|two", "(1)", "M10_00", "m10+00", "STRASSE", "straße", "1.50", "ᾳſı",
+        "ᾼSI"
     ];
 
     private static readonly (string, string)[] Ranges =

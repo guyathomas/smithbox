@@ -142,12 +142,15 @@ fn is_same(a: f64, b: f64) -> bool {
 
 /// `StringComparison.OrdinalIgnoreCase`: compares character by character in upper case, so that "ß" isn't "SS".
 fn eq_ignore_case(a: &str, b: &str) -> bool {
-    let upper = |c: char| {
+    let fold = |c: char| {
         let mut upper = c.to_uppercase();
         match (upper.next(), upper.next()) {
+            // For .NET they aren't forms of I and S
+            _ if matches!(c, 'ı' | 'ſ') => c,
             (Some(upper), None) => upper,
-            _ => c,
+            // "ᾳ" is "ᾼ" as one character, but Rust only knows "ΑΙ"
+            _ => c.to_lowercase().next().unwrap_or(c),
         }
     };
-    a.chars().map(upper).eq(b.chars().map(upper))
+    a.chars().map(fold).eq(b.chars().map(fold))
 }
