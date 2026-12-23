@@ -329,7 +329,7 @@
     ]
   },
   {
-    "Name": "texts outside the file",
+    "Name": "two texts outside the file, and an empty one at its end",
     "Reader": "FmgGameReader",
     "Game": "ER",
     "As": "item.fmg",
@@ -343,6 +343,10 @@
       {
         "At": 96,
         "Bytes": "1501"
+      },
+      {
+        "At": 104,
+        "Bytes": "1401"
       }
     ],
     "Report": [
@@ -602,7 +606,7 @@
     ]
   },
   {
-    "Name": "texts outside the file",
+    "Name": "two texts outside the file, and an empty one at its end",
     "Reader": "FmgGameReader",
     "Game": "DS1R",
     "As": "item.fmg",
@@ -616,6 +620,10 @@
       {
         "At": 68,
         "Bytes": "DD"
+      },
+      {
+        "At": 72,
+        "Bytes": "DC"
       }
     ],
     "Report": [

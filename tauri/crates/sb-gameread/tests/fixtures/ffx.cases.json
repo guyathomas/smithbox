@@ -753,6 +753,23 @@
     ]
   },
   {
+    "Name": "the last type of a parameter",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 459,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "more parameters than fit",
     "Reader": "FfxGameReader",
     "Game": "DS2S",

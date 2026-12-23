@@ -812,6 +812,28 @@
     ]
   },
   {
+    "Name": "format 03 00",
+    "Reader": "ParamGameReader",
+    "Game": "ER",
+    "As": "TestParam.param",
+    "File": "sb-params/params/ER_ShopLineupParam.param",
+    "Length": 486,
+    "Edits": [
+      {
+        "At": 45,
+        "Bytes": "0300"
+      }
+    ],
+    "Report": [
+      "- Fatal PARAM-RowData 64 Row 0 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
+      "- Wrong PARAM-SharedId 76 Two rows have the ID 0. The game only finds the first of them.",
+      "- Fatal PARAM-RowData 88 Row 100 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
+      "- Wrong PARAM-SharedId 100 Two rows have the ID 0. The game only finds the first of them.",
+      "- Fatal PARAM-RowData 112 Row 200 has its data outside the file. The game doesn't check this and will likely crash when it uses the row.",
+      "broken"
+    ]
+  },
+  {
     "Name": "format 04 00",
     "Reader": "ParamGameReader",
     "Game": "ER",

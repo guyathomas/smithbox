@@ -60,7 +60,7 @@ public sealed class GameReadParam : IFixtureGenerator
         Add("row data in the list of rows", d => { I32(d, 0x40, 0xFFFFFFFE); I32(d, 0x48, 0x87); });
 
         // How the version decides where the rows are
-        foreach (var (flags, more) in new (byte, byte)[] { (2, 2), (4, 0), (4, 2), (5, 2), (0x85, 0) })
+        foreach (var (flags, more) in new (byte, byte)[] { (2, 2), (3, 0), (4, 0), (4, 2), (5, 2), (0x85, 0) })
             Add($"format {flags:X2} {more:X2}", d => (d[0x2D], d[0x2E]) = (flags, more));
         Add("32-bit offset of the type", d => { d[0x2D] = 5; I32(d, 0xC, 0x20); });
 

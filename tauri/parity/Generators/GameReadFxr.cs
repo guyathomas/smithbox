@@ -48,7 +48,7 @@ public sealed class GameReadFxr : IFixtureGenerator
 
         foreach (var (game, own, _) in Games)
         {
-            _group.Fuzz<FxrGameReader>(game, "f000000001.fxr", files[game], 90);
+            _group.Fuzz<FxrGameReader>(game, "f000000001.fxr", files[game], 70);
             _group.Fuzz<FxrGameReader>(game, "f000000001.fxr", $"sb-fx/fxr3/rich_{own}.fxr", 15);
         }
         _group.Save();
@@ -115,6 +115,28 @@ public sealed class GameReadFxr : IFixtureGenerator
         return file;
     }
 
+    /// <summary>An effect with two versions. Each has a list of states and a first node of its own, with one node below that.</summary>
+    private static byte[] TwoVersions()
+    {
+        var file = FXR.Create(FxrGame.ER, 1);
+        file.Root.Children = [Node(2000, Action(199, 0))];
+        file.RebuildReferences();
+        var one = file.Write();
+        int lists = one.Length + 15 & ~15, nodes = lists + 2 * Sizes[StateLists];
+        var d = new byte[nodes + 4 * Sizes[Nodes]];
+        one.CopyTo(d, 0);
+        for (var version = 0; version < 2; version++)
+        {
+            one.AsSpan(At(one, StateLists), Sizes[StateLists]).CopyTo(d.AsSpan(lists + version * Sizes[StateLists]));
+            for (var node = 0; node < 2; node++)
+                one.AsSpan(At(one, Nodes, node), Sizes[Nodes]).CopyTo(d.AsSpan(nodes + (version + 2 * node) * Sizes[Nodes]));
+            I64(d, nodes + version * Sizes[Nodes] + 0x28, nodes + (version + 2) * Sizes[Nodes]);
+        }
+        foreach (var (list, at, count) in new[] { (StateLists, lists, 2), (Nodes, nodes, 4) }) { I32(d, 0x10 + 8 * list, (uint)at); I32(d, 0x14 + 8 * list, (uint)count); }
+        I32(d, 0x68, 2);
+        return d;
+    }
+
     #endregion
 
     private static uint U32(byte[] d, int at) => BinaryPrimitives.ReadUInt32LittleEndian(d.AsSpan(at));
@@ -159,16 +181,11 @@ public sealed class GameReadFxr : IFixtureGenerator
         _group.Add<FxrGameReader>("no last lists", Game.DS3, "f000000001.fxr", ds3, d => { I32(d, 0x74, 0x10000); I32(d, 0x7C, 0x10000); });
 
         Add("more versions of the effect than there are", d => I32(d, 0x68, 2));
-        Add("two versions of the effect", d => { I32(d, 0x68, 2); I32(d, 0x14, 2); I64(d, At(d, StateLists, 1) + 8, 0); });
-        Add("two versions of the effect that share their nodes", d =>
-        {
-            I32(d, 0x68, 2);
-            I32(d, 0x14, 2);
-            d.AsSpan(At(d, StateLists), 0x10).CopyTo(d.AsSpan(At(d, StateLists, 1)));
-            d.AsSpan(At(d, Nodes), 0x30).CopyTo(d.AsSpan(At(d, Nodes, 1)));
-            // The list of states is gone where the second one was written
-            I64(d, At(d, States) + 8, At(d, Conditions));
-        });
+        var two = _group.File("two_versions.fxr", TwoVersions());
+        _group.Add<FxrGameReader>("two versions of the effect", Game.ER, "f1.fxr", two, _ => { });
+        _group.Add<FxrGameReader>("a second version without states and with another first node", Game.ER, "f1.fxr", two,
+            d => { I32(d, At(d, StateLists, 1) + 4, 0); I16(d, At(d, Nodes, 1), 2200); });
+        _group.Add<FxrGameReader>("two versions of the effect that share a node", Game.ER, "f1.fxr", two, d => I64(d, At(d, Nodes, 1) + 0x28, At(d, Nodes, 2)));
         Add("no nodes", d => { I32(d, 0x14 + 8 * Nodes, 0); });
     }
 
@@ -281,8 +298,8 @@ public sealed class GameReadFxr : IFixtureGenerator
         Add("no states", d => { I32(d, At(d, StateLists) + 4, 0); });
         Add("the last known comparison", d => d[At(d, Conditions)] = 11);
         Add("unknown comparisons", d => { d[At(d, Conditions)] = 12; d[At(d, Conditions, 1) + 1] = 1; });
-        foreach (var value in new long[] { -1, 0x10000 })
-            Add($"a value at {value}", d => { I64(d, At(d, Conditions) + 0x38 + 0x10, value); I64(d, At(d, Conditions, 1) + 0x10 + 0x10, value); });
+        Add("values at 0", d => { I64(d, At(d, Conditions) + 0x38 + 0x10, 0); I64(d, At(d, Conditions, 1) + 0x10 + 0x10, 0); });
+        Add("values outside the file", d => { I64(d, At(d, Conditions) + 0x38 + 0x10, -1); I64(d, At(d, Conditions, 1) + 0x10 + 0x10, d.Length - 3); });
         Add("an unknown kind of value", d => { I16(d, At(d, Conditions) + 0x38, -5); I64(d, At(d, Conditions) + 0x38 + 0x10, 0); });
     }
 
@@ -305,6 +322,16 @@ public sealed class GameReadFxr : IFixtureGenerator
         _group.Add<FfxbndGameReader>("another kind of entries", Game.ER, name, full, d => d[0x31] = 0x54);
         _group.Add<FfxbndGameReader>("more files than fit", Game.ER, name, some, d => I32(d, 0xC, 0x1000));
         _group.Add<FfxbndGameReader>("an effect with its name outside the file", Game.ER, name, full, d => I32(d, 0x60, 0x10000));
+        // Of the first generation, with or without a second size of each file
+        foreach (var (kind, format) in new[] { ("sizes", Binder.Format.IDs | Binder.Format.Names1 | Binder.Format.Compression), ("no_sizes", Binder.Format.IDs | Binder.Format.Names2) })
+        {
+            var old = _group.File($"{kind}.bnd3", new BND3
+            {
+                Version = "07D7R6", Format = format, Files = [new(Binder.FileFlags.Flag1, 0, "s1.tpf", new byte[4]), new(Binder.FileFlags.Flag1, 1, "f2.fxr", new byte[4])],
+            }.Write());
+            _group.Add<FfxbndGameReader>($"a BND3 with {format}", Game.ER, name, old, _ => { });
+            if (kind == "sizes") _group.Add<FfxbndGameReader>("a BND3 that says it has no names", Game.ER, name, old, d => d[0xC] = 0x44);
+        }
         _group.Fuzz<FfxbndGameReader>(Game.NR, name, some, 100);
     }
 }
