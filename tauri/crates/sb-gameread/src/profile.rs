@@ -702,3 +702,195 @@ fn dark_souls_2(game: Game) -> GameReadProfile {
         ..GameReadProfile::new(game, "Dark Souls II", HkxHavok::V2012)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::collections::{BTreeMap, HashMap};
+
+    use serde_json::{json, Value};
+
+    use super::*;
+
+    fn pattern(files: &Files) -> &str {
+        files.0.as_str().strip_prefix("(?i)").unwrap()
+    }
+
+    fn msb(layout: &MsbLayout) -> Value {
+        let MsbLayout { sections, model_at, event_in, vectors, treasure, wide, utf16, shape, small } = *layout;
+        let (treasure_type, treasure_in, treasure_at) = treasure.unwrap_or((-1, 0, 0));
+        let sections = sections.iter().map(|section| {
+            let MsbSection { name, type_at, types, pointers, needed, entity: (entity_in, entity_at) } = *section;
+            json!({
+                "Name": name, "TypeAt": type_at, "Types": types, "Pointers": pointers, "Needed": needed,
+                "EntityIn": entity_in, "EntityAt": entity_at,
+            })
+        });
+        json!({
+            "Sections": sections.collect::<Vec<_>>(), "ModelAt": model_at, "EventIn": event_in, "Vectors": vectors,
+            "TreasureType": treasure_type, "TreasureIn": treasure_in, "TreasureAt": treasure_at,
+            "Wide": wide, "Utf16": utf16, "Shape": shape, "Small": small,
+        })
+    }
+
+    fn fxr(rules: &FxrRules) -> Value {
+        let FxrRules { version, actions, modifier_kinds, split_curves, resource_lists } = *rules;
+        let actions =
+            actions.iter().map(|(kind, [values, blocks, properties])| format!("{kind}:{values}/{blocks}/{properties}"));
+        json!({
+            "Version": version, "Table": actions.collect::<Vec<_>>().join(" "), "ModifierKinds": modifier_kinds,
+            "SplitCurves": split_curves, "ResourceLists": resource_lists,
+        })
+    }
+
+    fn nav(rules: &NavRules) -> Value {
+        let NavRules {
+            versions: (min, max),
+            navmesh_versions,
+            gate_versions,
+            section_types,
+            fixed_order,
+            compact_navmeshes,
+            any_gates,
+            map_connections,
+            flying,
+            binder_ids,
+            graph,
+        } = *rules;
+        json!({
+            "MinVersion": min, "MaxVersion": max, "NavmeshVersions": navmesh_versions, "GateVersions": gate_versions,
+            "SectionTypes": section_types, "FixedOrder": fixed_order, "CompactNavmeshes": compact_navmeshes,
+            "AnyGates": any_gates, "MapConnections": map_connections, "Flying": flying, "BinderIds": binder_ids,
+            "Graph": graph,
+        })
+    }
+
+    fn cutscenes(rules: &CutsceneRules) -> Value {
+        let CutsceneRules { plain_names_only } = *rules;
+        json!({ "PlainNamesOnly": plain_names_only })
+    }
+
+    fn lights(rules: &LightRules) -> Value {
+        let LightRules { newest, wide, atlases, has_directional } = *rules;
+        json!({ "Newest": newest, "Wide": wide, "Atlases": atlases, "HasDirectional": has_directional })
+    }
+
+    /// Every value by its name in C#.
+    fn values(profile: &GameReadProfile) -> BTreeMap<String, Value> {
+        // A new field has to be added here before this compiles
+        let GameReadProfile {
+            id,
+            name,
+            wide_files,
+            reads_emevd,
+            msb: msb_layout,
+            msb_shared_ids,
+            param_lookup,
+            param_rows,
+            param_type_checked,
+            param_ids_are_shared,
+            params_with_shared_ids,
+            params_unused,
+            gparam_versions,
+            gparam_id_lists,
+            esd_version,
+            esd_is_wide,
+            esd_max_arguments,
+            esd_missing_op,
+            fxr: fxr_rules,
+            nav: nav_rules,
+            cutscenes: cutscene_rules,
+            lights: light_rules,
+            ffx,
+            reads_mtd,
+            mtd_blend_modes,
+            flver_newest,
+            flver_own,
+            flver_known,
+            flver_refused,
+            flver_oldest,
+            flver_plain,
+            flver_unk68,
+            flver_file_order,
+            flver_separate_parts,
+            flver_index_lengths,
+            flver_mesh_bounds,
+            flver_topologies,
+            flver_gx_zero_ends,
+            binder_names,
+            havok_animations,
+            flver_mesh_bones,
+            flver_semantics,
+            flver_types,
+            flver_shared_buffers,
+            oodle_levels,
+            zstd,
+            tae_links,
+            tae_wide_groups,
+            tae_version,
+            first_generation,
+            tpf_formats,
+            tpf_d3dx9,
+            tae_slots,
+            tae_early_events,
+            chr_models,
+            havok,
+            broken_imports,
+            own_mistakes,
+        } = profile;
+        let own_mistakes: Vec<_> = own_mistakes.iter().map(|(rule, files)| (rule, pattern(files))).collect();
+        let groups = [
+            json!({
+                "Id": id, "Name": name, "WideFiles": wide_files, "ReadsEmevd": reads_emevd,
+                "Msb": msb_layout.as_ref().map(msb), "MsbSharedIds": msb_shared_ids,
+                "ParamLookup": format!("{param_lookup:?}"), "ParamRows": param_rows,
+                "ParamTypeChecked": param_type_checked, "ParamIdsAreShared": param_ids_are_shared,
+                "ParamsWithSharedIds": params_with_shared_ids.as_ref().map(pattern),
+                "ParamsUnused": params_unused.as_ref().map(pattern),
+                "GparamVersions": gparam_versions, "GparamIdLists": gparam_id_lists,
+                "EsdVersion": esd_version, "EsdIsWide": esd_is_wide, "EsdMaxArguments": esd_max_arguments,
+                "EsdMissingOp": esd_missing_op,
+            }),
+            json!({
+                "Fxr": fxr_rules.as_ref().map(fxr), "Nav": nav_rules.as_ref().map(nav),
+                "Cutscenes": cutscene_rules.as_ref().map(cutscenes), "Lights": light_rules.as_ref().map(lights),
+                "Ffx": format!("{ffx:?}"), "ReadsMtd": reads_mtd, "MtdBlendModes": mtd_blend_modes,
+                "BinderNames": binder_names, "OodleLevels": oodle_levels, "Zstd": zstd,
+                "FirstGeneration": first_generation, "TpfFormats": tpf_formats, "TpfD3dx9": tpf_d3dx9,
+            }),
+            json!({
+                "FlverNewest": flver_newest, "FlverOwn": flver_own, "FlverKnown": flver_known,
+                "FlverRefused": flver_refused, "FlverOldest": flver_oldest, "FlverPlain": flver_plain,
+                "FlverUnk68": flver_unk68, "FlverFileOrder": flver_file_order,
+                "FlverSeparateParts": flver_separate_parts, "FlverIndexLengths": flver_index_lengths,
+                "FlverMeshBounds": flver_mesh_bounds, "FlverTopologies": flver_topologies,
+                "FlverGxZeroEnds": flver_gx_zero_ends, "FlverMeshBones": flver_mesh_bones,
+                "FlverSemantics": flver_semantics, "FlverTypes": flver_types,
+                "FlverSharedBuffers": flver_shared_buffers,
+            }),
+            json!({
+                "HavokAnimations": havok_animations, "TaeLinks": tae_links, "TaeWideGroups": tae_wide_groups,
+                "TaeVersion": tae_version, "TaeSlots": tae_slots, "TaeEarlyEvents": tae_early_events,
+                "ChrModels": chr_models, "Havok": format!("{havok:?}"), "BrokenImports": broken_imports,
+                "OwnMistakes": own_mistakes,
+            }),
+        ];
+        groups.into_iter().flat_map(|group| group.as_object().unwrap().clone()).collect()
+    }
+
+    #[test]
+    fn rules_are_those_of_csharp() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/profiles.json");
+        let games: HashMap<Game, Option<BTreeMap<String, Value>>> =
+            serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        assert_eq!(games.values().flatten().count(), 8);
+        for (game, expected) in games {
+            let found = GameReadProfile::of(game).map(values);
+            assert_eq!(found.is_some(), expected.is_some(), "{game:?}");
+            let (found, expected) = (found.unwrap_or_default(), expected.unwrap_or_default());
+            assert!(found.keys().eq(expected.keys()), "{game:?}");
+            for (name, value) in &expected {
+                assert_eq!(found[name], *value, "{game:?} {name}");
+            }
+        }
+    }
+}
