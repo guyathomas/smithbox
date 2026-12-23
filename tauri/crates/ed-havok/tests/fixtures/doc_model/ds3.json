@@ -1,0 +1,2120 @@
+{
+  "Tree": {
+    "Objects": [
+      "hkRootLevelContainer:1,331,332,350,351",
+      "NamedVariant:2",
+      "hkbBehaviorGraph:3,8,4",
+      "hkbHoldFromBlendingTransitionEffect:4",
+      "hkbVariableBindingSet:5,6,7",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "hkbBehaviorGraphData:9,11,13,15,16,17,18,19,22,25,28,31,330",
+      "hkbVariableInfo:10",
+      "hkbRoleAttribute:",
+      "hkbVariableInfo:12",
+      "hkbRoleAttribute:",
+      "hkbVariableInfo:14",
+      "hkbRoleAttribute:",
+      "hkbEventInfo:",
+      "hkbEventInfo:",
+      "hkbEventInfo:",
+      "hkbEventInfo:",
+      "hkbVariableBounds:20,21",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableBounds:23,24",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableBounds:26,27",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableBounds:29,30",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableValueSet:32,33,34,35,36,37,329",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "hkbVariableValue:",
+      "StoredPose:38,327,328",
+      "hkbCustomTestGeneratorNestedTypes:39,42,44,148,247,291,249,257,257,288,304,101,310,73,323,287,234,234,325,147,325",
+      "hkbVariableBindingSet:40,41",
+      "Binding:",
+      "Binding:",
+      "hkbExtrapolatingTransitionEffect:43",
+      "hkbVariableBindingSet:",
+      "hkbCustomTestGeneratorNestedTypesBase:45,50,51,101,109,118,124,126,127,127,132,133,134,144,145,146,147",
+      "hkbVariableBindingSet:46,47,48,49",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "hkbSequenceStringData:",
+      "hkbStateMachine:45,52,54,55,80,91,95,100",
+      "hkbEvent:53",
+      "hkbNamedStringEventPayload:",
+      "hkbCustomIdSelector:",
+      "StateInfo:45,56,57,67,73",
+      "hkbStateListener:",
+      "EventPropertyArray:58,60,62,64,66",
+      "hkbEventProperty:59",
+      "hkbEventPayload:",
+      "hkbEventProperty:61",
+      "hkbParticleSystemEventPayload:",
+      "hkbEventProperty:63",
+      "hkbRealEventPayload:",
+      "hkbEventProperty:65",
+      "hkbNamedRealEventPayload:",
+      "hkbEventProperty:65",
+      "TransitionInfoArray:68",
+      "TransitionInfo:69,70,71,72",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbExtrapolatingTransitionEffect:39",
+      "hkbExpressionCondition:",
+      "hkbExtrapolatingTransitionEffect:74",
+      "hkbVariableBindingSet:75,76,77,78,79",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "StateInfo:81,67",
+      "EventPropertyArray:82,84,86,88,89",
+      "hkbEventProperty:83",
+      "hkbNamedStringEventPayload:",
+      "hkbEventProperty:85",
+      "hkbStringEventPayload:",
+      "hkbEventProperty:87",
+      "hkbNamedStringEventPayload:",
+      "hkbEventProperty:65",
+      "hkbEventProperty:90",
+      "hkbNamedStringEventPayload:",
+      "StateInfo:92",
+      "EventPropertyArray:93",
+      "hkbEventProperty:94",
+      "hkbCameraShakeEventPayload:",
+      "StateInfo:43,96",
+      "EventPropertyArray:97,98",
+      "hkbEventProperty:90",
+      "hkbEventProperty:99",
+      "hkbNamedRealEventPayload:",
+      "TransitionInfoArray:",
+      "hkbGeneratorTransitionEffect:102,108",
+      "hkbVariableBindingSet:103,104,105,106,107",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "CustomTransitionEffect:",
+      "hkbpMoveBoneTowardTargetModifier:110,112,113,115,116,117",
+      "hkbVariableBindingSet:111",
+      "Binding:",
+      "hkbpTarget:",
+      "hkbEventProperty:114",
+      "hkbRealEventPayload:",
+      "hkbCustomTestGeneratorHiddenTypes:",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "hkbpConstrainRigidBodyModifier:119,123",
+      "hkbVariableBindingSet:120,121,122",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "hkbpTarget:",
+      "hkbStateChooserWrapper:125",
+      "hkbStateChooser:",
+      "hkbTestIdSelector:",
+      "hkbClipGenerator:102,128",
+      "hkbClipTriggerArray:129",
+      "hkbClipTrigger:130",
+      "hkbEventProperty:131",
+      "hkbNamedStringEventPayload:",
+      "hkbLayerGenerator:",
+      "hkbpFaceTargetModifier:",
+      "hkbRocketboxCharacterController:135,136,137,138,139,140,141,142,143",
+      "hkbEventProperty:",
+      "hkbEventProperty:90",
+      "hkbEventProperty:87",
+      "hkbEventProperty:",
+      "hkbEventProperty:",
+      "hkbEventProperty:63",
+      "hkbEventProperty:85",
+      "hkbEventProperty:65",
+      "hkbEventProperty:63",
+      "hkbEventDrivenModifier:118",
+      "hkbTestIdSelector:",
+      "hkbStateChooserWrapper:",
+      "hkbCustomIdSelector:",
+      "hkbCustomTestGeneratorNestedTypesBase:149,232,234,235,236,237,101,239,243,244,134,245,246,124",
+      "hkbStateMachine:4,150,151,165,165,177,184",
+      "hkbEvent:65",
+      "StateInfo:57,81,152,132",
+      "TransitionInfoArray:153,158,161",
+      "TransitionInfo:154,155,156,157",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbHoldFromBlendingTransitionEffect:39",
+      "hkbCondition:",
+      "TransitionInfo:159,160,156",
+      "TimeInterval:",
+      "TimeInterval:",
+      "TransitionInfo:162,163,156,164",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbScriptCondition:",
+      "StateInfo:166,169,56,96,170,156",
+      "hkbVariableBindingSet:167,168",
+      "Binding:",
+      "Binding:",
+      "hkbStateListener:",
+      "TransitionInfoArray:171,174",
+      "TransitionInfo:172,173,156,164",
+      "TimeInterval:",
+      "TimeInterval:",
+      "TransitionInfo:175,176,156,72",
+      "TimeInterval:",
+      "TimeInterval:",
+      "StateInfo:178,181,182,181,183,92,57,67,149",
+      "hkbVariableBindingSet:179,180",
+      "Binding:",
+      "Binding:",
+      "hkbStateListener:",
+      "hkbStateListener:",
+      "hkbStateListener:",
+      "StateInfo:185,190,191,183,192,196,203,229",
+      "hkbVariableBindingSet:186,187,188,189",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "hkbStateListener:",
+      "hkbStateListener:",
+      "EventPropertyArray:193,194",
+      "hkbEventProperty:61",
+      "hkbEventProperty:195",
+      "hkbNamedStringEventPayload:",
+      "EventPropertyArray:197,198,199,201",
+      "hkbEventProperty:90",
+      "hkbEventProperty:90",
+      "hkbEventProperty:200",
+      "hkbNamedStringEventPayload:",
+      "hkbEventProperty:202",
+      "hkbIntEventPayload:",
+      "TransitionInfoArray:204,208,213,217,222",
+      "TransitionInfo:205,206,101,207",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbCondition:",
+      "TransitionInfo:209,210,211,212",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbHoldFromBlendingTransitionEffect:178",
+      "hkbExpressionCondition:",
+      "TransitionInfo:214,215,211,216",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbStringCondition:",
+      "TransitionInfo:218,219,220,221",
+      "TimeInterval:",
+      "TimeInterval:",
+      "hkbHoldFromBlendingTransitionEffect:",
+      "hkbExpressionCondition:",
+      "TransitionInfo:223,224,225",
+      "TimeInterval:",
+      "TimeInterval:",
+      "CustomTransitionEffect:226",
+      "hkbVariableBindingSet:227,228",
+      "Binding:",
+      "Binding:",
+      "hkbProceduralBlenderGenerator:230",
+      "hkbVariableBindingSet:231",
+      "Binding:",
+      "hkbpCheckRagdollSpeedModifier:185,233",
+      "hkbEventProperty:",
+      "hkbCustomIdSelector:",
+      "hkbCustomIdSelector:",
+      "hkbDockingGenerator:",
+      "hkbStateMachine:238,54",
+      "hkbEvent:65",
+      "hkbpMoveBoneTowardTargetModifier:240,241,242",
+      "hkbEventProperty:202",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "hkbGravityModifier:",
+      "hkbMoveBoneAttachmentModifier:39",
+      "hkbTestIdSelector:",
+      "hkbCustomIdSelector:",
+      "hkbCustomTestGeneratorNestedTypesBase:248,257,265,266,267,249,268,127,269,282,133,283,284,286,287,288,235,289,290",
+      "hkbBehaviorGraph:249,8,4",
+      "hkbClipGenerator:250,254",
+      "hkbVariableBindingSet:251,252,253",
+      "Binding:",
+      "Binding:",
+      "Binding:",
+      "hkbClipTriggerArray:255",
+      "hkbClipTrigger:256",
+      "hkbEventProperty:",
+      "hkbEventsFromRangeModifier:119,258",
+      "hkbEventRangeDataArray:259,261,263",
+      "hkbEventRangeData:260",
+      "hkbEventProperty:202",
+      "hkbEventRangeData:262",
+      "hkbEventProperty:63",
+      "hkbEventRangeData:264",
+      "hkbEventProperty:",
+      "hkbStateDependentModifier:109",
+      "hkbCustomIdSelector:",
+      "hkbTestIdSelector:",
+      "hkbExtrapolatingTransitionEffect:",
+      "hkbRadialSelectorGenerator:270,273,276,279",
+      "GeneratorPair:271,272",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:274,275",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:277,278",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:280,281",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "hkbCustomTestGeneratorHiddenTypes:",
+      "hkbRotateCharacterModifier:178",
+      "hkbpCheckBalanceModifier:230,285",
+      "hkbEvent:",
+      "hkbSequence:74,50",
+      "hkbCustomIdSelector:",
+      "hkbCustomIdSelector:",
+      "hkbTestIdSelector:",
+      "hkbTestIdSelector:",
+      "hkbRadialSelectorGenerator:250,292,295,298,301",
+      "GeneratorPair:293,294",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:296,297",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:299,300",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "GeneratorPair:302,303",
+      "GeneratorInfo:",
+      "GeneratorInfo:",
+      "hkbManualSelectorGenerator:305,306,307,308,309",
+      "hkbManualSelectorGenerator:110",
+      "hkbParametricMotionGenerator:115",
+      "hkbScriptGenerator:",
+      "hkbTestIdSelector:",
+      "hkbManualSelectorTransitionEffect:119,211",
+      "hkbCustomTestGeneratorNestedTypesBase:110,311,312,220,313,257,316,124,317,318,312,319,310,232,320,239,311,321,289,288,322",
+      "hkbEvaluateHandleModifier:185",
+      "CustomTransitionEffect:",
+      "hkbPoweredRagdollControlsModifier:314,315",
+      "hkbPoweredRagdollControlData:",
+      "hkbWorldFromModelModeData:",
+      "hkbTestIdSelector:",
+      "hkbGenerator:",
+      "hkbHoldFromBlendingTransitionEffect:230",
+      "hkbAnimatedSkeletonGenerator:",
+      "hkbGetUpModifier:",
+      "hkbTestIdSelector:",
+      "hkbCustomIdSelector:",
+      "hkbDockingGenerator:185,324",
+      "hkbBlenderGenerator:119",
+      "hkbStateChooserWrapper:326",
+      "hkbStateChooser:",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "hkbAiControlPathToCommand:",
+      "hkbBehaviorGraphStringData:",
+      "NamedVariant:149",
+      "NamedVariant:333",
+      "hkaAnimationContainer:334",
+      "hkaSkeleton:335,336,337,338,339,340,341,342,343,344,345,346,347,348,349",
+      "hkaBone:",
+      "hkaBone:",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "hkQsTransform:",
+      "LocalFrameOnBone:",
+      "LocalFrameOnBone:",
+      "LocalFrameOnBone:",
+      "LocalFrameOnBone:",
+      "Partition:",
+      "Partition:",
+      "Partition:",
+      "Partition:",
+      "Partition:",
+      "NamedVariant:127",
+      "NamedVariant:352",
+      "hkbCharacterStringData:353,354,355,356,357,358,359,360,361,362,363,364,365",
+      "FileNameMeshNamePair:",
+      "FileNameMeshNamePair:",
+      "FileNameMeshNamePair:",
+      "FileNameMeshNamePair:",
+      "FileNameMeshNamePair:",
+      "FileNameMeshNamePair:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:",
+      "hkbAssetBundleStringData:"
+    ],
+    "Declared": "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,44,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,39,40,41,72,73,74,75,76,77,78,79,45,46,47,48,49,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,43,100,101,108,102,103,104,105,106,107,109,112,113,114,115,116,117,110,111,118,123,119,120,121,122,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,50,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,169,170,171,172,173,174,175,176,166,167,168,177,181,182,183,178,179,180,184,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,185,186,187,188,189,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,254,255,256,250,251,252,253,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,312,313,314,315,316,317,318,319,320,311,321,322,323,324,325,326,42,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365",
+    "Found": {
+      "hkbGenerator": "2,3,38,42,44,51,71,73,101,108,115,127,132,148,149,156,211,220,225,229,236,237,247,248,249,268,269,282,291,304,305,306,307,309,310,312,317,318,319,323,324",
+      "hkbNode": "2,3,38,42,44,51,71,73,101,108,109,115,118,127,132,133,134,144,148,149,156,211,220,225,229,232,236,237,239,243,244,247,248,249,257,265,268,269,282,283,284,286,291,304,305,306,307,309,310,311,312,313,317,318,319,320,323,324",
+      "hkbStateMachine": "51,149,237",
+      "StateInfo": "55,80,91,95,151,165,177,184",
+      "TransitionInfo": "68,153,158,161,171,174,204,208,213,217,222",
+      "hkbEventProperty": "58,60,62,64,66,82,84,86,88,89,93,97,98,113,130,135,136,137,138,139,140,141,142,143,193,194,197,198,199,201,233,240,256,260,262,264",
+      "hkReferencedObject": "2,3,4,8,31,37,38,39,42,43,44,45,50,51,53,54,55,56,57,59,61,63,65,67,71,72,73,74,80,81,83,85,87,90,91,92,94,95,96,99,100,101,102,108,109,110,112,114,115,118,119,123,124,125,126,127,128,131,132,133,134,144,145,146,147,148,149,151,152,156,157,164,165,166,169,170,177,178,181,182,183,184,185,190,191,192,195,196,200,202,203,207,211,212,216,220,221,225,226,229,230,232,234,235,236,237,239,243,244,245,246,247,248,249,250,254,257,258,265,266,267,268,269,282,283,284,286,287,288,289,290,291,304,305,306,307,308,309,310,311,312,313,316,317,318,319,320,321,322,323,324,325,326,329,330,333,334,352",
+      "NamedVariant": "1,331,332,350,351",
+      "None": ""
+    }
+  },
+  "Outline": [
+    "0 hkRootLevelContainer: 2,149,333,127,352",
+    "2 Text 52: 3,8,4",
+    "3 Text 725: 4",
+    "4 hkbVariableBindingSet: ",
+    "8 hkbBehaviorGraphData: 31,330",
+    "31 hkbVariableValueSet: 37,329",
+    "37 StoredPose: 38",
+    "38 Text 357: 39,42,44,148,247,291,249,257,288,304,101,310,73,323,287,234,325,147",
+    "39 hkbVariableBindingSet: ",
+    "42 Text 598: 43",
+    "43 hkbVariableBindingSet: ",
+    "44 Text 131: 45,50,51,101,109,118,124,126,127,132,133,134,144,145,146,147",
+    "45 hkbVariableBindingSet: ",
+    "50 hkbSequenceStringData: ",
+    "51 Text 925: 45,53,54,55,80,91,95,100",
+    "53 Text 442: ",
+    "54 hkbCustomIdSelector: ",
+    "55 Text 268: 45,56,57,67,73",
+    "56 hkbStateListener: ",
+    "57 EventPropertyArray: 59,61,63,65",
+    "59 hkbEventPayload: ",
+    "61 hkbParticleSystemEventPayload: ",
+    "63 hkbRealEventPayload: ",
+    "65 Text 46: ",
+    "67 TransitionInfoArray: 71,72",
+    "71 Text 103: 39",
+    "72 hkbExpressionCondition: ",
+    "73 hkbExtrapolatingTransitionEffect: 74",
+    "74 hkbVariableBindingSet: ",
+    "80 Text 360: 81,67",
+    "81 EventPropertyArray: 83,85,87,65,90",
+    "83 Text 547: ",
+    "85 hkbStringEventPayload: ",
+    "87 Text 18: ",
+    "90 Text 951: ",
+    "91 StateInfo: 92",
+    "92 EventPropertyArray: 94",
+    "94 hkbCameraShakeEventPayload: ",
+    "95 Text 107: 43,96",
+    "96 EventPropertyArray: 90,99",
+    "99 Text 957: ",
+    "100 TransitionInfoArray: ",
+    "101 Text 288: 102,108",
+    "102 hkbVariableBindingSet: ",
+    "108 CustomTransitionEffect: ",
+    "109 Text 725: 110,112,114,115",
+    "110 hkbVariableBindingSet: ",
+    "112 hkbpTarget: ",
+    "114 hkbRealEventPayload: ",
+    "115 Text 510: ",
+    "118 Text 876: 119,123",
+    "119 hkbVariableBindingSet: ",
+    "123 hkbpTarget: ",
+    "124 hkbStateChooserWrapper: 125",
+    "125 hkbStateChooser: ",
+    "126 hkbTestIdSelector: ",
+    "127 Text 573: 102,128",
+    "128 hkbClipTriggerArray: 131",
+    "131 Text 921: ",
+    "132 Text 336: ",
+    "133 Text 113: ",
+    "134 Text 208: 90,87,63,85,65",
+    "144 Text 514: 118",
+    "145 hkbTestIdSelector: ",
+    "146 hkbStateChooserWrapper: ",
+    "147 hkbCustomIdSelector: ",
+    "148 Text 844: 149,232,234,235,236,237,101,239,243,244,134,245,246,124",
+    "149 Text 401: 4,65,151,165,177,184",
+    "151 Text 16: 57,81,152,132",
+    "152 TransitionInfoArray: 156,157,164",
+    "156 Text 759: 39",
+    "157 hkbCondition: ",
+    "164 hkbScriptCondition: ",
+    "165 Text 456: 166,169,56,96,170,156",
+    "166 hkbVariableBindingSet: ",
+    "169 hkbStateListener: ",
+    "170 TransitionInfoArray: 156,164,72",
+    "177 Text 797: 178,181,182,183,92,57,67,149",
+    "178 hkbVariableBindingSet: ",
+    "181 hkbStateListener: ",
+    "182 hkbStateListener: ",
+    "183 hkbStateListener: ",
+    "184 Text 796: 185,190,191,183,192,196,203,229",
+    "185 hkbVariableBindingSet: ",
+    "190 hkbStateListener: ",
+    "191 hkbStateListener: ",
+    "192 EventPropertyArray: 61,195",
+    "195 hkbNamedStringEventPayload: ",
+    "196 EventPropertyArray: 90,200,202",
+    "200 Text 556: ",
+    "202 hkbIntEventPayload: ",
+    "203 TransitionInfoArray: 101,207,211,212,216,220,221,225",
+    "207 hkbCondition: ",
+    "211 Text 772: 178",
+    "212 hkbExpressionCondition: ",
+    "216 hkbStringCondition: ",
+    "220 hkbHoldFromBlendingTransitionEffect: ",
+    "221 hkbExpressionCondition: ",
+    "225 Text 69: 226",
+    "226 hkbVariableBindingSet: ",
+    "229 Text 260: 230",
+    "230 hkbVariableBindingSet: ",
+    "232 Text 854: 185",
+    "234 hkbCustomIdSelector: ",
+    "235 hkbCustomIdSelector: ",
+    "236 Text 249: ",
+    "237 Text 977: 65,54",
+    "239 hkbpMoveBoneTowardTargetModifier: 202",
+    "243 hkbGravityModifier: ",
+    "244 Text 755: 39",
+    "245 hkbTestIdSelector: ",
+    "246 hkbCustomIdSelector: ",
+    "247 Text 308: 248,257,265,266,267,249,268,127,269,282,133,283,284,286,287,288,235,289,290",
+    "248 Text 796: 249,8,4",
+    "249 Text 442: 250,254",
+    "250 hkbVariableBindingSet: ",
+    "254 hkbClipTriggerArray: ",
+    "257 Text 76: 119,258",
+    "258 hkbEventRangeDataArray: 202,63",
+    "265 hkbStateDependentModifier: 109",
+    "266 hkbCustomIdSelector: ",
+    "267 hkbTestIdSelector: ",
+    "268 Text 787: ",
+    "269 Text 449: ",
+    "282 Text 763: ",
+    "283 Text 560: 178",
+    "284 hkbpCheckBalanceModifier: 230",
+    "286 Text 34: 74,50",
+    "287 hkbCustomIdSelector: ",
+    "288 hkbCustomIdSelector: ",
+    "289 hkbTestIdSelector: ",
+    "290 hkbTestIdSelector: ",
+    "291 Text 264: 250",
+    "304 Text 173: 305,306,307,308,309",
+    "305 Text 475: 110",
+    "306 hkbParametricMotionGenerator: 115",
+    "307 hkbScriptGenerator: ",
+    "308 hkbTestIdSelector: ",
+    "309 Text 569: 119,211",
+    "310 Text 359: 110,311,312,220,313,257,316,124,317,318,319,232,320,239,321,289,288,322",
+    "311 Text 784: 185",
+    "312 Text 883: ",
+    "313 Text 63: ",
+    "316 hkbTestIdSelector: ",
+    "317 Text 429: ",
+    "318 Text 593: 230",
+    "319 Text 963: ",
+    "320 Text 599: ",
+    "321 hkbTestIdSelector: ",
+    "322 hkbCustomIdSelector: ",
+    "323 Text 833: 185,324",
+    "324 Text 592: 119",
+    "325 hkbStateChooserWrapper: 326",
+    "326 hkbStateChooser: ",
+    "329 hkbAiControlPathToCommand: ",
+    "330 hkbBehaviorGraphStringData: ",
+    "333 hkaAnimationContainer data: 334",
+    "334 Text 702: ",
+    "352 Text 473: "
+  ],
+  "Compared": [
+    "M M[MMUUM]",
+    "M UUM",
+    "M UUMUUU",
+    "U UUUUUUUUUUU",
+    "U U[UUU]U",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "M U[UUU]M[M]U[UU]U[UUUU]U[UUUU]MU",
+    "M UM",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U U",
+    "U U",
+    "U U",
+    "U U",
+    "U UU",
+    "U U",
+    "U U",
+    "U UU",
+    "U U",
+    "U U",
+    "U UU",
+    "U U",
+    "U U",
+    "U UU",
+    "U U",
+    "U U",
+    "M M[UMUUU]U[U]M[MUU]",
+    "U U",
+    "M M",
+    "U U",
+    "U U",
+    "U U",
+    "M MU[U]UU",
+    "M UMUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUMM[MM]UUMMUUU[UU]U[U]U[]U[UUUU]U[U]U[UUUU]U[UUUU]U[UUUU]U[UUUU]U[UU]U[UUU]M[MUM]M[MMU]U[]U[]U[UUU]U[UUUU]UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "U U[UU]U",
+    "U UUUU",
+    "U UUUU",
+    "M MUUUUUUUUUU",
+    "M M[]U",
+    "M UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUMUUMMUU[UUUU]U[UUUU]U[UU]U[UU]U[UUUU]U[UUU]U[U]U[UU]U[UUU]U[U]U[UUU]U[UU]U[U]U[U]M[MM]U[]M[MUU]UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "U U[UUUU]U",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U U[]U[U]",
+    "M UUUMUUUUUUUUUUUM[MMUM]U",
+    "M UM",
+    "M UM",
+    "U ",
+    "M UU[UUU]UUMMUUUU",
+    "U ",
+    "U U[UUUUU]",
+    "U UU",
+    "U ",
+    "U UU",
+    "U UUUUUU",
+    "U UU",
+    "U U",
+    "U UU",
+    "U UU",
+    "U UU",
+    "M M[M]",
+    "M UUUMUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUUU",
+    "M M",
+    "M MUUUUUUUUUU",
+    "M M[MMMMA]U",
+    "M MMMM",
+    "M MMMM",
+    "M MMMM",
+    "M MMMM",
+    "A AAAA",
+    "M UU[UUU]UUMUUUUU",
+    "U U[UUUUU]",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U U",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU[U]UUUUUUUU",
+    "U U[U]",
+    "U UU",
+    "U UU",
+    "M MU[]UUUUUUUU",
+    "U U[UU]",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U U[]",
+    "U UUUUUUUUU",
+    "U U[UUUUU]U",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUUU",
+    "U UUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "U U[U]U",
+    "U UUUU",
+    "U ",
+    "U UU",
+    "U U",
+    "U UUUUUU",
+    "U UUU",
+    "U UUU",
+    "M MUUUUUUUUUUUU",
+    "M M[MUU]U",
+    "M UUUM",
+    "U UUUU",
+    "U UUUU",
+    "U ",
+    "M M",
+    "A ",
+    "U UUU",
+    "U UUUUUUUUUUUUUUUU",
+    "U U[U]",
+    "U UUUUU",
+    "U UU",
+    "U UU",
+    "U UU[U]UUUU",
+    "U UUUUUUU",
+    "M UUUUUUUUUUUUUUUUUUUUUUUUMUUUUUUUUU[UUUU]",
+    "M MU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "M UUUUUMUU",
+    "M MUU",
+    "U U",
+    "U ",
+    "M UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUMUMUUU[U]U[U]U[UU]U[UU]U[U]U[UUUU]U[U]U[U]U[UU]U[U]U[]U[UUUU]U[]U[UU]M[UM]M[UUUM]U[]UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "M UUUUUUUUUUUUUUUM[UMMMM]U",
+    "U UU",
+    "U UU[UU]UUUUUUUU",
+    "U U[UUU]",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUUU",
+    "U ",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U U",
+    "M UU[UU]UUMUUUUU",
+    "U U[UU]U",
+    "U UUUU",
+    "U UUUU",
+    "U ",
+    "M M[UM]",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "M UUUMUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "M UU[UUUU]UUMMUUUU",
+    "U U[UU]U",
+    "U UUUU",
+    "U UUUU",
+    "U ",
+    "U ",
+    "U ",
+    "M MU[UUU]UUMUUUUU",
+    "M M[UMMM]U",
+    "U UUUU",
+    "M MMMM",
+    "M MMMM",
+    "M UMMM",
+    "U ",
+    "U ",
+    "U U[UU]",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U U[UUUU]",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U U",
+    "M M[UUUUM]",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U ",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUUU",
+    "U U",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U U",
+    "U UUUUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "U UUUUUUUUUUU",
+    "U U",
+    "M UUMUUUUUUU",
+    "U UUUU",
+    "U UUUU",
+    "M MUUUUUUUUUU",
+    "M M[MA]U",
+    "M MMMM",
+    "A AAAA",
+    "U UUU",
+    "U U[U]U",
+    "U UUUU",
+    "M MUUUUUU",
+    "U UU",
+    "U ",
+    "U ",
+    "U UUUUUUUUUUU",
+    "U UUUUUUUUUUUUUUUU[]U",
+    "U UU",
+    "U UUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "U UU",
+    "U UUU",
+    "U UUU",
+    "U UUUUUU",
+    "U UUUUUUU",
+    "U UUU",
+    "U ",
+    "M UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUMUMUUUU[U]U[]U[U]U[UUU]U[]U[U]U[UUUU]U[]U[UUUU]U[U]U[UUU]U[UUU]M[MU]U[UU]M[UM]U[UUU]U[UU]UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "M UUMUUU",
+    "U UUUUUUUUUUUUUUUU",
+    "U U[UUU]U",
+    "U UUUU",
+    "U UUUU",
+    "U UUUU",
+    "U U[U]",
+    "U UUUUU",
+    "U UU",
+    "M MUUUUUU",
+    "U U[UUU]",
+    "U UUU",
+    "U UU",
+    "U UUU",
+    "U UU",
+    "U UUU",
+    "U UU",
+    "U UUUUUU[]UUU",
+    "U ",
+    "U UUU",
+    "U UUUUUUUUUUU",
+    "M UUUM[MUUU]UU",
+    "M U[UU]MU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U UUUUUU",
+    "U UUUUUUU",
+    "U UUUUUUUUUUUU",
+    "U UU",
+    "M MUUUU[U]U[U]U[]U[UU]UUU",
+    "U ",
+    "U ",
+    "U UUU",
+    "U UUU",
+    "U UUUU[UUUU]UU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "U U[UU]UU",
+    "U UUU",
+    "U UUU",
+    "M UU[UUUU]UUUMUUU",
+    "U UU[UUU]UUUUUUU",
+    "U UUUUU[UUUU]UU",
+    "U UUUUUUUUU",
+    "U UUU",
+    "M MU[U]UUUUUU",
+    "M UMUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUMUMU[]U[UU]U[UUUU]U[]U[UUU]U[UUUU]U[]U[U]U[U]U[UUUU]U[UUU]U[UUUU]M[UMUU]M[MUUU]M[M]U[U]U[UUU]UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+    "M MUUUUUUUUUU",
+    "U UUUUUUUUUUU",
+    "U UUUUUUUUU",
+    "U UUUUU",
+    "U UUUU",
+    "U UUU",
+    "U UUU",
+    "U UUUUUUUUUUU",
+    "U UUU",
+    "U UUUUUUUUUU",
+    "U UUU",
+    "U ",
+    "M MUUUUUMUUUU",
+    "M MUUUUUUUU[UUUU]UU",
+    "U U",
+    "U ",
+    "U UUU",
+    "U UUU",
+    "U UU",
+    "U U[U]U[UUUU]U[UUUU]U[UUUUU]",
+    "M UUM",
+    "U UUU",
+    "U U[U]U[UUUUU]U[UUU]U[UUUUU]U[UUU]",
+    "U UU[UU]U[UU]U[UUUU]U[UUUUU]U[UUUUU]U[UUUU]U[UUUUU]",
+    "U UU",
+    "U UU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "U UUU",
+    "M UUM",
+    "M U[U]U[UUUUU]M[UUUMU]U[UU]U[UUUUU]U[UUUU]U[UUU]M[MA]U[UUUUU]UUUUUUU[UUUU]",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU",
+    "U UU[UU]",
+    "U UU[UUU]",
+    "U UU[UUU]",
+    "M MU[UUUUU]",
+    "U UU[UUUUU]",
+    "U UU[UUUU]",
+    "U UU[UUU]"
+  ],
+  "Edits": [
+    {
+      "Steps": [
+        [
+          "set",
+          163,
+          "m_exitTime",
+          {
+            "Float": 11.25
+          }
+        ]
+      ],
+      "Hash": "712ea98b"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          267,
+          "m_real",
+          {
+            "Float": 9.5
+          }
+        ],
+        [
+          "set",
+          131,
+          "m_data",
+          {
+            "String": "Text 297"
+          }
+        ],
+        [
+          "set",
+          131,
+          "m_name",
+          {
+            "String": "Text 215"
+          }
+        ]
+      ],
+      "Hash": "8f2507cf"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          335,
+          "m_name",
+          {
+            "String": "Text 154"
+          }
+        ],
+        [
+          "set",
+          335,
+          "m_name",
+          {
+            "String": null
+          }
+        ],
+        [
+          "set",
+          335,
+          "m_lockTranslation",
+          {
+            "Bool": true
+          }
+        ],
+        [
+          "set",
+          335,
+          "m_name",
+          {
+            "String": "Text 499"
+          }
+        ],
+        [
+          "set",
+          335,
+          "m_name",
+          {
+            "String": null
+          }
+        ]
+      ],
+      "Hash": "fabf4ec5"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          224,
+          "m_exitEventId",
+          {
+            "Int": 98
+          }
+        ],
+        [
+          "set",
+          224,
+          "m_enterEventId",
+          {
+            "Int": 48
+          }
+        ],
+        [
+          "set",
+          224,
+          "m_exitTime",
+          {
+            "Float": 8
+          }
+        ],
+        [
+          "set",
+          17,
+          "m_flags",
+          {
+            "Int": 20
+          }
+        ],
+        [
+          "set",
+          224,
+          "m_exitEventId",
+          {
+            "Int": 89
+          }
+        ],
+        [
+          "set",
+          17,
+          "m_flags",
+          {
+            "Int": 53
+          }
+        ],
+        [
+          "set",
+          224,
+          "m_enterTime",
+          {
+            "Float": 11.25
+          }
+        ]
+      ],
+      "Hash": "2126bb01"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          35,
+          "m_value",
+          {
+            "Int": 43
+          }
+        ],
+        [
+          "remove",
+          360,
+          "m_assetNames",
+          2
+        ],
+        [
+          "set",
+          35,
+          "m_value",
+          {
+            "Int": 15
+          }
+        ],
+        [
+          "set",
+          41,
+          "m_bindingType",
+          {
+            "Int": 86
+          }
+        ],
+        [
+          "set",
+          345,
+          "m_startBoneIndex",
+          {
+            "Int": 33
+          }
+        ],
+        [
+          "set",
+          35,
+          "m_value",
+          {
+            "Int": 29
+          }
+        ],
+        [
+          "set",
+          345,
+          "m_name",
+          {
+            "String": "Text 209"
+          }
+        ],
+        [
+          "set",
+          345,
+          "m_name",
+          {
+            "String": "Text 228"
+          }
+        ],
+        [
+          "set",
+          41,
+          "m_bitIndex",
+          {
+            "Int": 28
+          }
+        ]
+      ],
+      "Hash": "8288912a"
+    },
+    {
+      "Steps": [
+        [
+          "insert",
+          91,
+          "m_listeners",
+          0,
+          {
+            "Ref": 181
+          }
+        ],
+        [
+          "insert",
+          91,
+          "m_listeners",
+          1,
+          {
+            "New": "hkbStateListener"
+          }
+        ],
+        [
+          "insert",
+          91,
+          "m_listeners",
+          3,
+          {
+            "Ref": 191
+          }
+        ],
+        [
+          "set",
+          358,
+          "m_meshName",
+          {
+            "String": null
+          }
+        ],
+        [
+          "insert",
+          92,
+          "m_events",
+          1,
+          {
+            "Record": "hkbEventProperty"
+          }
+        ],
+        [
+          "set",
+          358,
+          "m_fileName",
+          {
+            "String": "Text 915"
+          }
+        ],
+        [
+          "remove",
+          152,
+          "m_transitions",
+          0
+        ],
+        [
+          "remove",
+          152,
+          "m_transitions",
+          0
+        ],
+        [
+          "set",
+          153,
+          "m_triggerInterval",
+          {
+            "Record": "hkbStateMachine::TimeInterval"
+          }
+        ],
+        [
+          "set",
+          161,
+          "m_initiateInterval",
+          {
+            "Record": "hkbStateMachine::TimeInterval"
+          }
+        ],
+        [
+          "set",
+          358,
+          "m_meshName",
+          {
+            "String": "Text 630"
+          }
+        ]
+      ],
+      "Hash": "7449e5df"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          155,
+          "m_exitTime",
+          {
+            "Float": -10
+          }
+        ],
+        [
+          "insert",
+          352,
+          "m_lodNames",
+          3,
+          {
+            "String": "Text 995"
+          }
+        ],
+        [
+          "set",
+          114,
+          "m_data",
+          {
+            "Float": 9.5
+          }
+        ],
+        [
+          "set",
+          307,
+          "m_onActivateScript",
+          {
+            "String": "Text 458"
+          }
+        ],
+        [
+          "remove",
+          352,
+          "m_skinNames",
+          0
+        ],
+        [
+          "set",
+          53,
+          "m_data",
+          {
+            "String": "Text 337"
+          }
+        ],
+        [
+          "set",
+          52,
+          "m_payload",
+          "null"
+        ],
+        [
+          "insert",
+          352,
+          "m_luaFiles",
+          4,
+          {
+            "String": "Text 428"
+          }
+        ],
+        [
+          "set",
+          114,
+          "m_data",
+          {
+            "Float": 3.5
+          }
+        ],
+        [
+          "insert",
+          352,
+          "m_skinNames",
+          0,
+          {
+            "Record": "hkbCharacterStringData::FileNameMeshNamePair"
+          }
+        ],
+        [
+          "set",
+          53,
+          "m_data",
+          {
+            "String": "Text 502"
+          }
+        ],
+        [
+          "insert",
+          352,
+          "m_mirroredSyncPointSubstringsB",
+          1,
+          {
+            "String": "Text 966"
+          }
+        ],
+        [
+          "set",
+          52,
+          "m_id",
+          {
+            "Int": 43
+          }
+        ]
+      ],
+      "Hash": "0c89eb61"
+    },
+    {
+      "Steps": [
+        [
+          "insert",
+          254,
+          "m_triggers",
+          0,
+          {
+            "Record": "hkbClipTrigger"
+          }
+        ],
+        [
+          "set",
+          85,
+          "m_data",
+          {
+            "String": "Text 343"
+          }
+        ],
+        [
+          "insert",
+          178,
+          "m_bindings",
+          1,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "set",
+          76,
+          "m_bitIndex",
+          {
+            "Int": 86
+          }
+        ],
+        [
+          "set",
+          78,
+          "m_bindingType",
+          {
+            "Int": 87
+          }
+        ],
+        [
+          "insert",
+          178,
+          "m_bindings",
+          1,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "set",
+          74,
+          "m_indexOfBindingToEnable",
+          {
+            "Int": 57
+          }
+        ],
+        [
+          "set",
+          11,
+          "m_role",
+          {
+            "Record": "hkbRoleAttribute"
+          }
+        ],
+        [
+          "set",
+          85,
+          "m_data",
+          {
+            "String": "Text 475"
+          }
+        ],
+        [
+          "remove",
+          250,
+          "m_bindings",
+          2
+        ],
+        [
+          "remove",
+          91,
+          "m_listeners",
+          0
+        ],
+        [
+          "remove",
+          74,
+          "m_bindings",
+          4
+        ],
+        [
+          "set",
+          249,
+          "m_animationBundleName",
+          {
+            "String": "Text 592"
+          }
+        ],
+        [
+          "set",
+          76,
+          "m_bitIndex",
+          {
+            "Int": 75
+          }
+        ],
+        [
+          "set",
+          328,
+          "m_scale",
+          {
+            "Vector": "0,5,3,1"
+          }
+        ]
+      ],
+      "Hash": "2c466807"
+    },
+    {
+      "Steps": [
+        [
+          "remove",
+          286,
+          "m_eventSequencedData",
+          0
+        ],
+        [
+          "set",
+          236,
+          "m_child",
+          {
+            "Ref": 38
+          }
+        ],
+        [
+          "set",
+          118,
+          "m_ragdollBoneToConstrain",
+          {
+            "Int": 65
+          }
+        ],
+        [
+          "set",
+          134,
+          "m_angularSpeed",
+          {
+            "Float": -5
+          }
+        ],
+        [
+          "remove",
+          148,
+          "m_nestedTypeArrayHkInt32",
+          0
+        ],
+        [
+          "set",
+          90,
+          "m_name",
+          {
+            "String": "Text 465"
+          }
+        ],
+        [
+          "set",
+          148,
+          "m_complexTypeFlagsHkInt8",
+          {
+            "Int": 66
+          }
+        ],
+        [
+          "set",
+          245,
+          "m_string",
+          {
+            "String": "Text 72"
+          }
+        ],
+        [
+          "insert",
+          237,
+          "m_states",
+          0,
+          {
+            "Ref": 91
+          }
+        ],
+        [
+          "set",
+          245,
+          "m_real",
+          {
+            "Float": 2.75
+          }
+        ],
+        [
+          "insert",
+          148,
+          "m_nestedTypeArrayHkUint16",
+          2,
+          {
+            "Int": 84
+          }
+        ],
+        [
+          "set",
+          232,
+          "m_enable",
+          {
+            "Bool": false
+          }
+        ],
+        [
+          "set",
+          243,
+          "m_initialVelocityInMS",
+          {
+            "Vector": "5,7,6,6"
+          }
+        ],
+        [
+          "set",
+          239,
+          "m_currentBoneIsValidOut",
+          {
+            "Bool": false
+          }
+        ],
+        [
+          "remove",
+          119,
+          "m_bindings",
+          1
+        ],
+        [
+          "set",
+          237,
+          "m_selfTransitionMode",
+          {
+            "Int": 35
+          }
+        ],
+        [
+          "set",
+          83,
+          "m_data",
+          {
+            "String": "Text 916"
+          }
+        ]
+      ],
+      "Hash": "e2699189"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          244,
+          "m_userData",
+          {
+            "Int": 15
+          }
+        ],
+        [
+          "item",
+          119,
+          "m_bindings",
+          0,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "set",
+          167,
+          "m_bindingType",
+          {
+            "Int": 32
+          }
+        ],
+        [
+          "set",
+          167,
+          "m_bindingType",
+          {
+            "Int": 40
+          }
+        ],
+        [
+          "set",
+          74,
+          "m_indexOfBindingToEnable",
+          {
+            "Int": 38
+          }
+        ],
+        [
+          "remove",
+          74,
+          "m_bindings",
+          2
+        ],
+        [
+          "set",
+          244,
+          "m_userData",
+          {
+            "Int": 54
+          }
+        ],
+        [
+          "remove",
+          39,
+          "m_bindings",
+          1
+        ],
+        [
+          "insert",
+          74,
+          "m_bindings",
+          4,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "set",
+          10,
+          "m_flags",
+          {
+            "Int": 67
+          }
+        ],
+        [
+          "set",
+          167,
+          "m_bindingType",
+          {
+            "Int": 30
+          }
+        ],
+        [
+          "remove",
+          39,
+          "m_bindings",
+          0
+        ],
+        [
+          "insert",
+          39,
+          "m_bindings",
+          0,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "insert",
+          119,
+          "m_bindings",
+          1,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "set",
+          211,
+          "m_duration",
+          {
+            "Float": 1.25
+          }
+        ],
+        [
+          "insert",
+          74,
+          "m_bindings",
+          4,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "insert",
+          74,
+          "m_bindings",
+          4,
+          {
+            "Record": "hkbVariableBindingSet::Binding"
+          }
+        ],
+        [
+          "insert",
+          309,
+          "m_transitionEffects",
+          1,
+          {
+            "New": "hkbManualSelectorTransitionEffect"
+          }
+        ],
+        [
+          "set",
+          115,
+          "m_protectedInheritedHiddenMember",
+          {
+            "Bool": true
+          }
+        ]
+      ],
+      "Hash": "a4fb35f7"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          348,
+          "m_name",
+          {
+            "String": "Text 213"
+          }
+        ],
+        [
+          "set",
+          278,
+          "m_angle",
+          {
+            "Float": -5.25
+          }
+        ],
+        [
+          "set",
+          210,
+          "m_exitEventId",
+          {
+            "Int": 16
+          }
+        ],
+        [
+          "set",
+          278,
+          "m_angle",
+          {
+            "Float": -6
+          }
+        ],
+        [
+          "set",
+          127,
+          "m_userControlledTimeFraction",
+          {
+            "Float": -4.5
+          }
+        ],
+        [
+          "set",
+          127,
+          "m_userControlledTimeFraction",
+          {
+            "Float": 1.75
+          }
+        ],
+        [
+          "set",
+          85,
+          "m_data",
+          {
+            "String": null
+          }
+        ],
+        [
+          "set",
+          277,
+          "m_radialSpeed",
+          {
+            "Float": -11.5
+          }
+        ],
+        [
+          "set",
+          277,
+          "m_radialSpeed",
+          {
+            "Float": 1
+          }
+        ],
+        [
+          "set",
+          276,
+          "m_minAngle",
+          {
+            "Float": 7
+          }
+        ],
+        [
+          "set",
+          187,
+          "m_memberPath",
+          {
+            "String": "Text 397"
+          }
+        ],
+        [
+          "set",
+          210,
+          "m_exitTime",
+          {
+            "Float": -1
+          }
+        ],
+        [
+          "set",
+          127,
+          "m_triggers",
+          "null"
+        ],
+        [
+          "set",
+          18,
+          "m_flags",
+          {
+            "Int": 87
+          }
+        ],
+        [
+          "set",
+          210,
+          "m_exitTime",
+          {
+            "Float": 3
+          }
+        ],
+        [
+          "set",
+          187,
+          "m_bindingType",
+          {
+            "Int": 63
+          }
+        ],
+        [
+          "set",
+          276,
+          "m_maxAngle",
+          {
+            "Float": 7.25
+          }
+        ],
+        [
+          "set",
+          18,
+          "m_flags",
+          {
+            "Int": 9
+          }
+        ],
+        [
+          "item",
+          128,
+          "m_triggers",
+          0,
+          {
+            "Record": "hkbClipTrigger"
+          }
+        ],
+        [
+          "set",
+          18,
+          "m_flags",
+          {
+            "Int": 27
+          }
+        ],
+        [
+          "set",
+          210,
+          "m_enterEventId",
+          {
+            "Int": 83
+          }
+        ]
+      ],
+      "Hash": "dcae02d5"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          176,
+          "m_exitTime",
+          {
+            "Float": 0
+          }
+        ],
+        [
+          "set",
+          239,
+          "m_userData",
+          {
+            "Int": 19
+          }
+        ],
+        [
+          "set",
+          189,
+          "m_bitIndex",
+          {
+            "Int": 13
+          }
+        ],
+        [
+          "set",
+          21,
+          "m_value",
+          {
+            "Int": 61
+          }
+        ],
+        [
+          "set",
+          175,
+          "m_enterEventId",
+          {
+            "Int": 13
+          }
+        ],
+        [
+          "set",
+          241,
+          "m_translation",
+          {
+            "Vector": "8,7,8,7"
+          }
+        ],
+        [
+          "set",
+          318,
+          "m_name",
+          {
+            "String": "Text 441"
+          }
+        ],
+        [
+          "set",
+          219,
+          "m_enterTime",
+          {
+            "Float": 9.5
+          }
+        ],
+        [
+          "set",
+          189,
+          "m_bitIndex",
+          {
+            "Int": 41
+          }
+        ],
+        [
+          "set",
+          318,
+          "m_eventMode",
+          {
+            "Int": 17
+          }
+        ],
+        [
+          "set",
+          139,
+          "m_id",
+          {
+            "Int": 48
+          }
+        ],
+        [
+          "insert",
+          132,
+          "m_layers",
+          1,
+          {
+            "New": "hkbLayer"
+          }
+        ],
+        [
+          "set",
+          156,
+          "m_blendCurve",
+          {
+            "Int": 88
+          }
+        ],
+        [
+          "set",
+          139,
+          "m_payload",
+          {
+            "New": "hkbNamedEventPayload"
+          }
+        ],
+        [
+          "set",
+          189,
+          "m_bindingType",
+          {
+            "Int": 62
+          }
+        ],
+        [
+          "set",
+          318,
+          "m_duration",
+          {
+            "Float": -2.25
+          }
+        ],
+        [
+          "set",
+          189,
+          "m_bindingType",
+          {
+            "Int": 33
+          }
+        ],
+        [
+          "set",
+          242,
+          "m_translation",
+          {
+            "Vector": "0,3,4,2"
+          }
+        ],
+        [
+          "insert",
+          309,
+          "m_transitionEffects",
+          1,
+          {
+            "Ref": 225
+          }
+        ],
+        [
+          "set",
+          174,
+          "m_condition",
+          {
+            "New": "hkbScriptCondition"
+          }
+        ],
+        [
+          "set",
+          174,
+          "m_condition",
+          {
+            "Ref": 221
+          }
+        ],
+        [
+          "set",
+          21,
+          "m_value",
+          {
+            "Int": 66
+          }
+        ],
+        [
+          "set",
+          241,
+          "m_translation",
+          {
+            "Vector": "3,0,3,1"
+          }
+        ]
+      ],
+      "Hash": "5f9cc6c3"
+    }
+  ]
+}

@@ -1,0 +1,1216 @@
+{
+  "Tree": {
+    "Objects": [
+      "hkRootLevelContainer:1",
+      "NamedVariant:"
+    ],
+    "Declared": "0,1",
+    "Found": {
+      "hkbGenerator": "",
+      "hkbNode": "",
+      "hkbStateMachine": "",
+      "StateInfo": "",
+      "TransitionInfo": "",
+      "hkbEventProperty": "",
+      "hkReferencedObject": "",
+      "NamedVariant": "1",
+      "None": ""
+    }
+  },
+  "Outline": [
+    "0 hkRootLevelContainer: "
+  ],
+  "Compared": [
+    "M M[A]",
+    "A AAA"
+  ],
+  "Edits": [
+    {
+      "Steps": [
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ]
+      ],
+      "Hash": "897f91a6"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 925"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 916"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 468"
+          }
+        ]
+      ],
+      "Hash": "342e53c6"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 271"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 587"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 55"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 88"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 353"
+          }
+        ]
+      ],
+      "Hash": "f243242b"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": null
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 727"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 649"
+          }
+        ]
+      ],
+      "Hash": "7e652abe"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 284"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 847"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": null
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 545"
+          }
+        ]
+      ],
+      "Hash": "897f91a6"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 480"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 103"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 505"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": null
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 681"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": null
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 50"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ]
+      ],
+      "Hash": "7e652abe"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 923"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          2,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "item",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": null
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ]
+      ],
+      "Hash": "9dab596d"
+    },
+    {
+      "Steps": [
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          3,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 123"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          2,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 792"
+          }
+        ]
+      ],
+      "Hash": "f43ad32b"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": null
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 925"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 903"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 482"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": null
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 22"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 180"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 465"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 69"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 416"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          3,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ]
+      ],
+      "Hash": "f43ad32b"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 233"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 594"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 954"
+          }
+        ],
+        [
+          "item",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 372"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 722"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 407"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 471"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          2
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          4,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 214"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          4
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ]
+      ],
+      "Hash": "7b7bcecc"
+    },
+    {
+      "Steps": [
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 9"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 733"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 771"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          2,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 700"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          2
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 159"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          4,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 497"
+          }
+        ]
+      ],
+      "Hash": "822f3b75"
+    },
+    {
+      "Steps": [
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          0,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 553"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          2,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": null
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          3,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          5,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          3,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 748"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_variant",
+          "null"
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          3,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          0
+        ],
+        [
+          "set",
+          1,
+          "m_name",
+          {
+            "String": "Text 56"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 319"
+          }
+        ],
+        [
+          "remove",
+          0,
+          "m_namedVariants",
+          1
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 300"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          1,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 190"
+          }
+        ],
+        [
+          "set",
+          1,
+          "m_className",
+          {
+            "String": "Text 122"
+          }
+        ],
+        [
+          "insert",
+          0,
+          "m_namedVariants",
+          5,
+          {
+            "Record": "hkRootLevelContainer::NamedVariant"
+          }
+        ]
+      ],
+      "Hash": "345661a7"
+    }
+  ]
+}

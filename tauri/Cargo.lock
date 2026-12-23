@@ -6998,3 +6998,28 @@ dependencies = [
  "tracing",
 ]
 
+[[package]]
+name = "ed-havok"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "fancy-regex",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-havok",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+

@@ -39,6 +39,7 @@ ed-material = { path = "crates/ed-material" }
 ed-fx = { path = "crates/ed-fx" }
 ed-gparam = { path = "crates/ed-gparam" }
 ed-model = { path = "crates/ed-model" }
+ed-havok = { path = "crates/ed-havok" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-projectile = { path = "crates/ed-projectile" }
