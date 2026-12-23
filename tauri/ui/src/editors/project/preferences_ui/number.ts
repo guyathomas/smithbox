@@ -1,3 +1,4 @@
+import { ApiError } from '$lib/api'
 import { t } from '$lib/kit'
 import type { Range } from './definitions/define'
 
@@ -12,7 +13,9 @@ export function parse(text: string, range: Range): number {
   // A comma is a decimal sign, and in a whole number it could only be between the thousands
   const plain = range.perUnit === 1 ? text.trim() : text.trim().replace(',', '.')
   const value = Number(plain)
-  if (!plain || !Number.isFinite(value)) throw new Error(t('PROPS_Invalid_Number', text))
+  if (!plain || !Number.isFinite(value)) {
+    throw new ApiError({ code: 'Invalid', message: t('PROPS_Invalid_Number', text), details: null })
+  }
   return fit(value, range)
 }
 

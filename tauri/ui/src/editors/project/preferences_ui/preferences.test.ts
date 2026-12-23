@@ -182,6 +182,62 @@ test('what the program refuses is taken back', async () => {
   await expect.element(page.getByText('Not now.')).toBeVisible()
 })
 
+test('an answer from before the last change doesn’t take it back', async () => {
+  const waiting: (() => void)[] = []
+  await start()
+  program.mock.use({
+    'settings/get': async ({ keys }) => {
+      const answer = structuredClone(program.settings)
+      if (!keys) await new Promise<void>((resolve) => waiting.push(resolve))
+      return answer
+    },
+  })
+  const port = field('PREF_Mcp_Port')
+  await port.click()
+  const up = () => userEvent.keyboard('{Control>}{ArrowUp}{/Control}')
+  await up()
+  await vi.waitFor(() => expect(waiting.length).toBeGreaterThan(0))
+  await up()
+  await vi.waitFor(() => expect(program.settings.Mcp_Port).toBe(22732))
+  // Some of these are from before the second change
+  waiting.splice(0).forEach((resolve) => resolve())
+  await new Promise((resolve) => setTimeout(resolve, 30))
+  expect((port.element() as HTMLInputElement).value).toBe('22732')
+  await up()
+  await vi.waitFor(() => expect(program.settings.Mcp_Port).toBe(22733))
+  // What is changed elsewhere afterwards is shown
+  await userEvent.keyboard('{Tab}')
+  program.settings.Mcp_Port = 5
+  program.mock.emit({ kind: 'settings-changed', keys: ['Mcp_Port'] })
+  await vi.waitFor(async () => {
+    waiting.splice(0).forEach((resolve) => resolve())
+    await expect.element(port, { timeout: 50 }).toHaveValue('5')
+  })
+})
+
+test('each tab stays where it was scrolled to', async () => {
+  await start()
+  const box = () => document.querySelector('.sections')!
+  box().scrollTop = 200
+  await vi.waitFor(() => expect(box().scrollTop).toBe(200))
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  await tab('Interface').click()
+  await vi.waitFor(() => expect(box().scrollTop).toBe(0))
+  await tab('System').click()
+  await vi.waitFor(() => expect(box().scrollTop).toBe(200))
+})
+
+test('a section that is closed in a search is open again without it', async () => {
+  await start()
+  const heading = page.getByRole('button', { name: texts.PREF_Category_Loggers!, exact: true })
+  await search('log')
+  await expect.element(heading).toHaveAttribute('aria-expanded', 'true')
+  await heading.click()
+  await expect.element(heading).toHaveAttribute('aria-expanded', 'false')
+  await search('')
+  await expect.element(heading).toHaveAttribute('aria-expanded', 'true')
+})
+
 test('a setting that has no effect now is off', async () => {
   await start(() => (program.settings.Viewport_Load_Memory_Profile = 1))
   await tab('Viewport').click()
@@ -306,6 +362,8 @@ test('what the param definitions depend on is read again after a change', async 
 })
 
 test('what a setting is without a mouse: rounding and limits', () => {
+  // Anything else would count as a mistake in the page
+  expect(() => parse('many', {})).toThrow(expect.objectContaining({ code: 'Invalid' }))
   expect(fit(1.23, { min: 0.5, max: 4, perUnit: 20 })).toBe(1.25)
   expect(fit(0.1 + 0.05, {})).toBe(0.15)
   expect(fit(9, { max: 4 })).toBe(4)

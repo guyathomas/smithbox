@@ -1,4 +1,9 @@
 <!-- Every colour of the program. What is picked shows at once, everywhere. -->
+<script lang="ts" module>
+  /** What was typed as the name of the theme. It stays when another tab is shown. */
+  let typed = $state('')
+</script>
+
 <script lang="ts">
   import { ApiError, callApp } from '$lib/api'
   import { Button, ColorField, TextField, setTheme, t, type Color } from '$lib/kit'
@@ -9,7 +14,6 @@
 
   let { theme }: OwnProps = $props()
 
-  let name = $state('')
   /** The name it was saved under. */
   let saved = $state<string>()
 
@@ -28,7 +32,7 @@
   async function save() {
     saved = problem = undefined
     try {
-      if (await saveTheme(name)) saved = name
+      if (await saveTheme(typed)) saved = typed
     } catch (error) {
       const { code, message } = ApiError.from(error)
       if (code !== 'Invalid') throw error
@@ -39,11 +43,11 @@
 
 <div class="save">
   <TextField
-    value={name}
+    value={typed}
     label={t('PREF_Theme_Name')}
     placeholder={t('PREF_Theme_Name')}
     oncommit={(text) => {
-      name = text.trim()
+      typed = text.trim()
       saved = problem = undefined
     }}
     error={problem}

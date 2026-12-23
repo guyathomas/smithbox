@@ -9,6 +9,7 @@
   import type { Device } from '../../../bindings/ed-project/preferences_ui'
   import Section from '../project_ui/Section.svelte'
   import { capture } from './capture'
+  import { keepScroll, type Places } from './scroll'
 
   type Info = KeybindInfo<KeybindId | MousebindId>
 
@@ -28,7 +29,9 @@
   const hint = $derived(devices.find((one) => one.device === device)!.hint)
 
   let search = $state('')
+  /** The sections that were closed, by device, title and search. So each search begins with all of them open. */
   let closed = $state<Record<string, boolean>>({})
+  const places: Places = {}
 
   function finds({ id, category, title, help, bindings }: Info): boolean {
     const wanted = search.trim().toLowerCase()
@@ -82,10 +85,10 @@
       bind:selected={device}
       label={t('INPUT_Window_Shortcuts')}
     >
-      <div class="groups">
+      <div class="groups" {@attach keepScroll(places, device)}>
         {#each groups as [title, actions] (title)}
-          {const key = $derived(`${device}/${title}`)}
-          <Section title={t(title)} bind:open={() => !!search.trim() || !closed[key], (open) => (closed[key] = !open)}>
+          {const key = $derived(`${device}/${title}/${search.trim()}`)}
+          <Section title={t(title)} bind:open={() => !closed[key], (open) => (closed[key] = !open)}>
             {#each actions as info (info.id)}
               <div class="action" role="group" aria-label={t(info.title)}>
                 <div class="top">
@@ -101,8 +104,14 @@
                       {isWaiting ? t('INPUT_Action_Press_Combo') : textOf(binding)}
                     </button>
                   {/each}
-                  <IconButton icon="Refresh" label={t('INPUT_Action_Revert_Binding')} onclick={() => reset(info)} />
-                  <IconButton icon="WindowClose" label={t('INPUT_Action_Clear_Binding')} onclick={() => clear(info)} />
+                  <div class="both">
+                    <IconButton icon="Refresh" label={t('INPUT_Action_Revert_Binding')} onclick={() => reset(info)} />
+                    <IconButton
+                      icon="WindowClose"
+                      label={t('INPUT_Action_Clear_Binding')}
+                      onclick={() => clear(info)}
+                    />
+                  </div>
                 </div>
                 {#if t(info.help)}<p>{t(info.help)}</p>{/if}
               </div>
@@ -134,8 +143,11 @@
   .groups {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 0.6rem;
+    min-height: 0;
     padding: 0.5rem 0.2rem;
+    overflow: auto;
   }
 
   .top {
@@ -147,7 +159,13 @@
 
   .name {
     flex: 1;
-    min-width: 9rem;
+    min-width: 7rem;
+  }
+
+  .both {
+    display: flex;
+    gap: 0.3rem;
+    margin-left: auto;
   }
 
   .key {

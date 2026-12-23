@@ -29,7 +29,34 @@ export function capture(
     event.preventDefault()
     event.stopPropagation()
   }
-  /** The rest of the same click: the button goes up, and may open a menu, after the waiting has ended. */
+  /** The rest of the same press: the key repeats and goes up, which would click the button that has the focus. */
+  const takeKey = (code: string) => {
+    const rest = new AbortController()
+    const options = { capture: true, signal: rest.signal }
+    addEventListener(
+      'keydown',
+      (event) => {
+        if (event.code !== code) return
+        if (event.repeat) take(event)
+        else rest.abort()
+      },
+      options,
+    )
+    addEventListener(
+      'keyup',
+      (event) => {
+        if (event.code !== code) return
+        take(event)
+        rest.abort()
+      },
+      options,
+    )
+    addEventListener('blur', (event) => event.target === window && rest.abort(), options)
+  }
+  /**
+   * The rest of the same click: the button goes up, and may open a menu, after the waiting has ended. The buttons for back and
+   * forward do that when they go up.
+   */
   const takeClick = () => {
     const rest = new AbortController()
     for (const name of ['mousedown', 'mouseup', 'click', 'auxclick', 'contextmenu']) {
@@ -45,6 +72,7 @@ export function capture(
       if (event.repeat || modifiers.has(event.key)) return
       if (what === 'Mouse' && event.code !== 'Escape') return
       controller.abort()
+      takeKey(event.code)
       if (what === 'Mouse') cancelled()
       else pressed({ pressed: { kind: 'Key', code: event.code }, ...held(event) })
     },
@@ -57,7 +85,8 @@ export function capture(
       if (what === 'Keyboard' && button.contains(event.target as Node)) return
       controller.abort()
       if (what === 'Keyboard') return cancelled()
-      take(event)
+      // Without its default there would be no other events of the mouse, and nothing to stop the page from going back
+      event.stopPropagation()
       takeClick()
       pressed({ pressed: { kind: 'Button', button: event.button }, ...held(event) })
     },

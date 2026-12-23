@@ -118,6 +118,21 @@ test('while it waits, the key does nothing else', async () => {
   ])
 })
 
+test('holding the key doesn’t begin again', async () => {
+  for (const name of ['{ }', '{Enter}']) {
+    const hold = name.replace('}', '>3}')
+    await key('Save', 'Ctrl+S').click()
+    await expect.element(waiting()).toBeVisible()
+    await userEvent.keyboard(hold + name.replace('{', '{/'))
+    await expect.element(waiting()).not.toBeInTheDocument()
+  }
+  await userEvent.keyboard('{Tab}')
+  expect(calls('settings/set-binding')).toHaveLength(2)
+  // The next press is one like any other
+  await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}')
+  await expect.element(waiting()).toBeVisible()
+})
+
 test('an action without a key has a place for one', async () => {
   await expect.element(key('Redo', '...')).toBeVisible()
   await key('Undo', '...').click()
@@ -157,6 +172,22 @@ test('a mouse button is taken with what is held, and Escape gives up', async () 
   // And the next ones work again
   await key('Select', 'Left').click()
   await expect.element(waiting()).toBeVisible()
+})
+
+test('the mouse button for back doesn’t leave the page', async () => {
+  await page.getByRole('tab', { name: own.INPUT_Tab_Mousebinds! }).click()
+  await key('Select', 'Left').click()
+  await expect.element(waiting()).toBeVisible()
+  const target = waiting().element()
+  const press = { button: 3, bubbles: true, cancelable: true }
+  // Taking this one would hide the others from the page, and the browser would go back
+  expect(target.dispatchEvent(new PointerEvent('pointerdown', press))).toBe(true)
+  target.dispatchEvent(new PointerEvent('pointerup', press))
+  for (const name of ['mousedown', 'mouseup', 'auxclick']) {
+    expect(target.dispatchEvent(new MouseEvent(name, press))).toBe(false)
+  }
+  await vi.waitFor(() => expect(calls('settings/set-binding')).toHaveLength(1))
+  expect(calls('settings/set-binding')).toMatchObject([{ action: 'Select', pressed: { kind: 'Button', button: 3 } }])
 })
 
 test('one is put back or removed', async () => {

@@ -1,35 +1,50 @@
 <!-- The settings, by tab and section. What they are is in `definitions`. -->
 <script lang="ts">
+  import { untrack } from 'svelte'
   import { callApp, resource, type Event } from '$lib/api'
   import { EmptyState, ErrorPanel, SearchField, Tabs, t } from '$lib/kit'
   import type { Settings } from '../../../bindings/sb-settings/settings'
   import Section from '../project_ui/Section.svelte'
   import { pages } from './definitions'
   import type { Change, Item, Page } from './definitions/define'
+  import { keepScroll, type Places } from './scroll'
   import Setting from './Setting.svelte'
   import { isOfGame, isShown, matches } from './store.svelte'
 
   const outdated = (event: Event) => event.kind === 'settings-changed'
-  const answer = resource(() => callApp('settings/get', {}) as Promise<Settings>, { outdated })
+  /** What was changed here counts at once: the next change may come before the program has answered, and builds on it. */
+  let made = $state.raw<Change[]>([])
+  const answer = resource(
+    async () => {
+      // A question waits for the changes before it, so its answer holds them
+      const held = untrack(() => made)
+      return { settings: (await callApp('settings/get', {})) as Settings, held }
+    },
+    { outdated },
+  )
   const theme = resource(() => callApp('settings/theme'), { outdated })
   const error = $derived(answer.error ?? theme.error)
 
-  /** What is changed counts at once: the next change may come before the program has answered, and builds on it. */
-  let settings = $derived(answer.value)
+  const isNew = (values: Change) => !answer.value?.held.includes(values)
+  const settings = $derived(
+    answer.value && (Object.assign({}, answer.value.settings, ...made.filter(isNew)) as Settings),
+  )
   async function change(values: Change) {
-    settings = { ...settings!, ...values }
+    made = [...made.filter(isNew), values]
     try {
       await callApp('settings/set', { values })
     } catch (error) {
-      settings = answer.value
+      made = made.filter((other) => other !== values)
       throw error
     }
   }
 
   let search = $state('')
   let selected = $state('system')
-  /** The sections that were closed, by tab and title. While something is searched, all are open. */
+  /** The sections that were closed, by tab, title and search. So each search begins with all of them open. */
   let closed = $state<Record<string, boolean>>({})
+
+  const places: Places = {}
 
   const shown = $derived(pages.filter(isShown))
   const tabs = $derived(shown.map(({ id, title }) => ({ id, label: t(title) })))
@@ -59,13 +74,10 @@
     {const colors = $derived(theme.value)}
     <Tabs {tabs} bind:selected label={t('PREF_Window_Preferences')}>
       {#snippet children(id)}
-        <div class="sections">
+        <div class="sections" {@attach keepScroll(places, id)}>
           {#each found(shown.find((page) => page.id === id)) as { title, items } (title)}
-            {const key = $derived(`${id}/${title}`)}
-            <Section
-              title={t(title)}
-              bind:open={() => !!search.trim() || !closed[key], (open) => (closed[key] = !open)}
-            >
+            {const key = $derived(`${id}/${title}/${search.trim()}`)}
+            <Section title={t(title)} bind:open={() => !closed[key], (open) => (closed[key] = !open)}>
               {#each items as item, at (item)}
                 {const above = $derived(heading(items, at))}
                 {#if above}
@@ -104,8 +116,11 @@
   .sections {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 0.6rem;
+    min-height: 0;
     padding: 0.5rem 0.2rem;
+    overflow: auto;
   }
 
   h4 {

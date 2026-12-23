@@ -1,3 +1,4 @@
+import { t } from '$lib/kit'
 import ProgramLanguage from '../ProgramLanguage.svelte'
 import { under, check, number, own, path, folder, type Item, type Section } from './define'
 
@@ -70,7 +71,7 @@ export const system: Section[] = [
       check('Logger_Enable_Log_Popups'),
       check('Logger_Enable_Scope_Logging'),
       check('Logger_Hide_File_Dictionary_Warnings'),
-      check('Logger_Enable_Project_Load_Log'),
+      check('Logger_Enable_Project_Load_Log', { note: () => t('PREF_Load_Log_Not_Used_Yet') }),
     ],
   },
   {

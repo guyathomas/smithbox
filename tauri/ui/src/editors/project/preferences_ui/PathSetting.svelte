@@ -38,6 +38,7 @@
   div {
     display: flex;
     gap: 0.4rem;
+    width: 100%;
     max-width: 40rem;
   }
 </style>
