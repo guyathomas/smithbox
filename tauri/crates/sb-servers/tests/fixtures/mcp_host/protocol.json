@@ -1,0 +1,1079 @@
+[
+  {
+    "Name": "initialize 2024-11-05",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {
+          "protocolVersion": "2024-11-05",
+          "capabilities": {
+            "logging": {},
+            "prompts": {
+              "listChanged": true
+            },
+            "resources": {
+              "listChanged": true
+            },
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "Smithbox",
+            "title": "Smithbox",
+            "version": "3.0.0"
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 2025-03-26",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {
+          "protocolVersion": "2025-03-26",
+          "capabilities": {
+            "logging": {},
+            "prompts": {
+              "listChanged": true
+            },
+            "resources": {
+              "listChanged": true
+            },
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "Smithbox",
+            "title": "Smithbox",
+            "version": "3.0.0"
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 2025-06-18",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {
+          "protocolVersion": "2025-06-18",
+          "capabilities": {
+            "logging": {},
+            "prompts": {
+              "listChanged": true
+            },
+            "resources": {
+              "listChanged": true
+            },
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "Smithbox",
+            "title": "Smithbox",
+            "version": "3.0.0"
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 2025-11-25",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "logging": {},
+            "prompts": {
+              "listChanged": true
+            },
+            "resources": {
+              "listChanged": true
+            },
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "Smithbox",
+            "title": "Smithbox",
+            "version": "3.0.0"
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 2026-07-28",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2026-07-28\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32022,
+          "message": "Protocol version '2026-07-28' is not available through the initialize handshake.",
+          "data": {
+            "supported": [
+              "2024-11-05",
+              "2025-03-26",
+              "2025-06-18",
+              "2025-11-25"
+            ],
+            "requested": "2026-07-28"
+          }
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 2099-01-01",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2099-01-01\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32022,
+          "message": "Protocol version '2099-01-01' is not available through the initialize handshake.",
+          "data": {
+            "supported": [
+              "2024-11-05",
+              "2025-03-26",
+              "2025-06-18",
+              "2025-11-25"
+            ],
+            "requested": "2099-01-01"
+          }
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialize 1.0",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"1.0\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "logging": {},
+            "prompts": {
+              "listChanged": true
+            },
+            "resources": {
+              "listChanged": true
+            },
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "Smithbox",
+            "title": "Smithbox",
+            "version": "3.0.0"
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed."
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "initialized",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}",
+    "Status": 202,
+    "ContentType": null,
+    "NewSession": true,
+    "Messages": [],
+    "Text": ""
+  },
+  {
+    "Name": "ping",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"ping\"}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {},
+        "id": 2,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "text id",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":\"abc\",\"method\":\"ping\"}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {},
+        "id": "abc",
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "unknown method",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"foo/bar\",\"params\":{}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32601,
+          "message": "Method 'foo/bar' is not available."
+        },
+        "id": 3,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "no version header",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"ping\"}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {},
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "other version header",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-03-26"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"ping\"}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32600,
+          "message": "The negotiated protocol version cannot change within a session. The session negotiated '2025-06-18', but a request specified '2025-03-26'."
+        },
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "unknown version header",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "1999-01-01"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"ping\"}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32022,
+          "message": "Bad Request: The MCP-Protocol-Version header value '1999-01-01' is not supported.",
+          "data": {
+            "supported": [
+              "2024-11-05",
+              "2025-03-26",
+              "2025-06-18",
+              "2025-11-25",
+              "2026-07-28"
+            ],
+            "requested": "1999-01-01"
+          }
+        },
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "unknown tool",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"nothing\",\"arguments\":{}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32602,
+          "message": "Unknown tool: 'nothing'"
+        },
+        "id": 5,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "no tool",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32603,
+          "message": "An error occurred."
+        },
+        "id": 5,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "logging level",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"logging/setLevel\",\"params\":{\"level\":\"info\"}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {},
+        "id": 6,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "completion",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"completion/complete\",\"params\":{\"ref\":{\"type\":\"ref/prompt\",\"name\":\"edit_params\"},\"argument\":{\"name\":\"goal\",\"value\":\"a\"}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "error": {
+          "code": -32601,
+          "message": "Method 'completion/complete' is not available."
+        },
+        "id": 6,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "subscribe",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"resources/subscribe\",\"params\":{\"uri\":\"smithbox://reference/mass-edit\"}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": true,
+    "Messages": [
+      {
+        "result": {},
+        "id": 6,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "no session",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_status\"}}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32000,
+          "message": "Bad Request: A new session can only be created by an initialize request. Include a valid Mcp-Session-Id header for non-initialize requests, or enable stateless mode by setting HttpServerTransportOptions.SessionMode = HttpServerSessionMode.Stateless if your server doesn't need sessions. See https://csharp.sdk.modelcontextprotocol.io/concepts/stateless/stateless.html for more details."
+        },
+        "id": 7,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "no session, no version",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"get_status\"}}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32000,
+          "message": "Bad Request: A new session can only be created by an initialize request. Include a valid Mcp-Session-Id header for non-initialize requests, or enable stateless mode by setting HttpServerTransportOptions.SessionMode = HttpServerSessionMode.Stateless if your server doesn't need sessions. See https://csharp.sdk.modelcontextprotocol.io/concepts/stateless/stateless.html for more details."
+        },
+        "id": 7,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "unknown session",
+    "Method": "POST",
+    "Path": null,
+    "With": "unknown",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":8,\"method\":\"ping\"}",
+    "Status": 404,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32001,
+          "message": "Session not found"
+        },
+        "id": 8,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "no json",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32600,
+          "message": "Bad Request: The POST body did not contain a valid JSON-RPC message: Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $ | LineNumber: 0 | BytePositionInLine: 1."
+        },
+        "id": null,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "batch",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "[{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}]",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32600,
+          "message": "Bad Request: The POST body did not contain a valid JSON-RPC message: Expected StartObject token"
+        },
+        "id": null,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "content type",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18",
+      "Content-Type": "text/plain"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}",
+    "Status": 415,
+    "ContentType": null,
+    "NewSession": false,
+    "Messages": [],
+    "Text": ""
+  },
+  {
+    "Name": "accept",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18",
+      "Accept": "application/json"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}",
+    "Status": 406,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32000,
+          "message": "Not Acceptable: Client must accept both application/json and text/event-stream"
+        },
+        "id": null,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "other path",
+    "Method": "POST",
+    "Path": "/other",
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}",
+    "Status": 404,
+    "ContentType": null,
+    "NewSession": false,
+    "Messages": [],
+    "Text": ""
+  },
+  {
+    "Name": "get without session",
+    "Method": "GET",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "Accept": "text/event-stream"
+    },
+    "Body": null,
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32000,
+          "message": "Bad Request: Mcp-Session-Id header is required for GET and DELETE requests when the server is using sessions. If your server doesn't need sessions, enable stateless mode by setting HttpServerTransportOptions.SessionMode = HttpServerSessionMode.Stateless. See https://csharp.sdk.modelcontextprotocol.io/concepts/stateless/stateless.html for more details."
+        },
+        "id": null,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "put",
+    "Method": "PUT",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{}",
+    "Status": 405,
+    "ContentType": null,
+    "NewSession": false,
+    "Messages": [],
+    "Text": ""
+  },
+  {
+    "Name": "newest discover",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "server/discover"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": false,
+    "Messages": [
+      {
+        "result": {
+          "supportedVersions": [
+            "2026-07-28"
+          ],
+          "capabilities": {
+            "prompts": {},
+            "resources": {},
+            "tools": {}
+          },
+          "instructions": "Smithbox is an editor for FromSoftware game data (Demon's Souls to Elden Ring and Armored Core VI). These tools work on the project open in Smithbox: its params (game data tables: rows with an ID and named fields), its text (FMG files: entries with an ID and a string), its maps (MSB files: parts such as enemies and assets, regions and events, each with a unique name in its map), graphics params (lighting and fog), time acts (the timed events of each animation), event scripts (EMEVD), state machines (ESD: talk, menu and character scripts), Lua AI scripts, materials (MTD/MATBIN), Havok behavior graphs and other Havok files (skeletons, animations, collision, navmeshes), cutscenes (MQB), effects (FXR/FFX), projectiles (bullet and spell params, with simulate_projectile to see them fly), models (FLVER dummies, nodes, materials and meshes) and textures (export, and replace from an image file). Read-only tools cover sounds (banks, search, export), animations (clips, root motion, skeletons), faces (who wears a face, its parts, the face check), the game and project files (list_files, get_file_info, read_file, inside binders too) and the project setup and aliases. Start with get_status, which also lists the editors this project has. Each editor's tools follow the same pattern: list_* to find things, get_* to read them, set_* to change them, add_* / create_* / duplicate_* and delete_* to add and remove entries (rows, text entries, map objects, events, states, values), select_* to show them to the user. Before reading or editing a param, call describe_param to learn its fields, types, enums and references. A map must be loaded (load_map) before its objects can be read or edited. Values are passed and returned as strings. A new behavior flow is built with new_behavior_action (state + selector + clips + event + wildcard, copied from a similar state), then add_behavior_clip, add_behavior_transition, add_behavior_variable / bind_behavior_variable as needed, and edit_behavior_script so the action script raises the event. Reference material is also offered as resources, to attach rather than call: smithbox://params/{param} (a param's fields), smithbox://reference/mass-edit, smithbox://emevd/instructions, smithbox://esd/{kind} and smithbox://timeacts/events. Edits show in Smithbox as normal unsaved changes and can be undone (the undo tool with the editor's name, or Ctrl+Z in Smithbox). Nothing reaches the project files until save is called. get_recent_logs shows Smithbox's log, including the warnings an edit or save produced. Only the tools of the editors this project uses are offered; get_status lists the tool groups. For changes to many rows, prefer run_mass_edit (see get_mass_edit_help) over many set_fields calls. After editing, run_checks runs an editor's own problem checks, and compare_vanilla shows what differs from the game's files (revert_to_vanilla takes it back). find_row_references lists what uses a param row; query_maps searches every map without loading it. render_texture, render_icon, render_model_thumbnail, render_map, render_model and the other render_ tools (one per editor with a viewport: gparam, time_act, behavior, lua, fx, cutscene, animation, facegen, projectile) return images, to check visual work. Give one a name before and after an edit, then compare_captures shows what changed.",
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Smithbox",
+              "title": "Smithbox",
+              "version": "3.0.0"
+            }
+          }
+        },
+        "id": 1,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest prompts",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "prompts/get",
+      "Mcp-Name": "review_changes"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"prompts/get\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"review_changes\"}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": false,
+    "Messages": [
+      {
+        "result": {
+          "description": "Summarise every unsaved change in the project and check it for problems.",
+          "messages": [
+            {
+              "content": {
+                "type": "text",
+                "text": "Review the unsaved changes in the Smithbox project:\n\n1. Call get_status: its 'unsaved' list names each editor's unsaved files.\n2. For each editor with changes, show what differs from the game's files with compare_vanilla.\n3. Run run_checks for those editors and report any errors or warnings.\n4. Summarise the changes by editor in a short list, and list anything that looks wrong or unfinished.\nDon't edit, undo or save anything."
+              },
+              "role": "user"
+            }
+          ],
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Smithbox",
+              "title": "Smithbox",
+              "version": "3.0.0"
+            }
+          }
+        },
+        "id": 2,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest list",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "prompts/list"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"prompts/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": false,
+    "Messages": [
+      {
+        "result": {
+          "prompts": [
+            {
+              "name": "edit_params",
+              "title": "Change param values",
+              "description": "Plan and make a param change (e.g. 'make every dagger 20% lighter'), checking the fields first and the result after.",
+              "arguments": [
+                {
+                  "name": "goal",
+                  "description": "What to change, in your words.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "review_changes",
+              "title": "Review the unsaved changes",
+              "description": "Summarise every unsaved change in the project and check it for problems.",
+              "arguments": []
+            },
+            {
+              "name": "place_enemy",
+              "title": "Place an enemy in a map",
+              "description": "Add an enemy to a map by copying a similar one, then show it in the map.",
+              "arguments": [
+                {
+                  "name": "map",
+                  "description": "Map ID, e.g. m10_00_00_00.",
+                  "required": true
+                },
+                {
+                  "name": "what",
+                  "description": "What to place and where, e.g. 'a c3000 soldier near the first bonfire'.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "check_project",
+              "title": "Check the project for problems",
+              "description": "Run every editor's checks and report the problems, most serious first.",
+              "arguments": []
+            }
+          ],
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Smithbox",
+              "title": "Smithbox",
+              "version": "3.0.0"
+            }
+          }
+        },
+        "id": 2,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest call",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "get_status"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"get_status\",\"arguments\":{}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": false,
+    "Messages": [
+      {
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"smithboxVersion\":\"3.0.0\",\"message\":\"No project is open. Ask the user to open or create a project in Smithbox.\"}"
+            }
+          ],
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Smithbox",
+              "title": "Smithbox",
+              "version": "3.0.0"
+            }
+          }
+        },
+        "id": 3,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest without headers",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {},
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"get_status\",\"arguments\":{}}}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32000,
+          "message": "Bad Request: A new session can only be created by an initialize request. Include a valid Mcp-Session-Id header for non-initialize requests, or enable stateless mode by setting HttpServerTransportOptions.SessionMode = HttpServerSessionMode.Stateless if your server doesn't need sessions. See https://csharp.sdk.modelcontextprotocol.io/concepts/stateless/stateless.html for more details."
+        },
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest without meta",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "tools/call",
+      "Mcp-Name": "get_status"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"get_status\",\"arguments\":{}}}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32602,
+          "message": "Requests using protocol version '2026-07-28' must include '_meta/io.modelcontextprotocol/protocolVersion'."
+        },
+        "id": 5,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest initialize",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "initialize"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2026-07-28\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1\"}}}",
+    "Status": 400,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32602,
+          "message": "Requests using protocol version '2026-07-28' must include '_meta/io.modelcontextprotocol/protocolVersion'."
+        },
+        "id": 6,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "newest ping",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "ping"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"ping\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+    "Status": 404,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32601,
+          "message": "Method 'ping' is not available on protocol version '2026-07-28'."
+        },
+        "id": 7,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
+    "Name": "delete",
+    "Method": "DELETE",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": null,
+    "Status": 200,
+    "ContentType": null,
+    "NewSession": false,
+    "Messages": [],
+    "Text": ""
+  },
+  {
+    "Name": "deleted session",
+    "Method": "POST",
+    "Path": null,
+    "With": "known",
+    "Headers": {
+      "MCP-Protocol-Version": "2025-06-18"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"ping\"}",
+    "Status": 404,
+    "ContentType": "application/json",
+    "NewSession": false,
+    "Messages": [
+      {
+        "error": {
+          "code": -32001,
+          "message": "Session not found"
+        },
+        "id": 9,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  }
+]

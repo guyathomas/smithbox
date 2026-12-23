@@ -9,9 +9,11 @@ mod watchdog;
 mod window;
 
 use std::sync::Arc;
+use std::{env, process};
 
 use sb_contract::Shared;
 use sb_core::app_host::{self, crash, log, page};
+use sb_servers::mcp_host;
 use tauri::{AppHandle, RunEvent, WindowEvent};
 
 use crate::window::CurrentWindow;
@@ -20,6 +22,9 @@ fn main() {
     let version = env!("CARGO_PKG_VERSION");
     log::init();
     crash::install(version, platform::show_error);
+    if let Some(code) = mcp_host::capture(env::args_os().skip(1), version, headless::host) {
+        process::exit(code.into());
+    }
 
     let shared = Shared::default();
     sb_settings::load_all(&shared);
@@ -43,6 +48,7 @@ fn main() {
             platform::provide(app.handle(), &start_host);
             window::follow_title(app.handle(), &start_host);
             app_host::start(&start_host, version);
+            mcp_host::start(&start_host, version);
             window::open(app.handle(), &start_host)?;
             watchdog::start(app.handle(), &start_host)?;
             Ok(())
