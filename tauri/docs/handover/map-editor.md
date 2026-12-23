@@ -13,17 +13,20 @@ the design that all editors share is in `architecture.md`.
 | Fog properties with the fields of C# | `crates/sb-mapfiles/src/fvb.rs` | merged, #59 |
 | map-session | `crates/ed-map/src/session` | merged, #67. Open maps, views, selection, loading, saving, closing, lights |
 | map-entities | `crates/ed-map/src/entities` | merged, #67. Where objects are, what they are called, who refers to whom |
-| map-actions | `crates/ed-map/src/actions` | **not checked**, branch `claude/unfinished-map-actions`. The steps that edit maps |
+| map-actions | `crates/ed-map/src/actions` | read against the C# by a second agent, see below. The steps that edit maps |
 
-Except for map-actions, a second agent checked each against the C#. Nothing has a window yet: commands and types are in
+A second agent checked each against the C#. Nothing has a window yet: commands and types are in
 `ui/src/bindings/ed-map/`. After map-actions, `packages.tsv` has the next ones: map-ds2-generators, map-placement-rules,
 map-check-search, map-havok-banks, map-companion-banks, and then the pages, starting with map-shell-ui.
 
-## map-actions: written, not checked, not wired in
+## map-actions
 
-Branch `claude/unfinished-map-actions`, commit `bd457554`. It holds everything of #67 and compiles. Its own tests pass (64 for the actions
-and 22 for the objects in `ed-map`, with those of `sb-maps` and `headless`), and so does clippy for the workspace. `ci/check.sh` never ran
-on it. **No second agent has checked it**, and the join with #67 on 2026-12-23 changed what references mean (`entities/targets.rs`).
+A second agent read duplicate, paste, move, delete, rename, order, class, replicate, random values, IDs, names and light atlas entries against the C#
+action classes, and found no difference that isn't named here or in the code. It read `fields.rs`, `add.rs`, `new_atlas_entry.rs`, `transforms.rs` and
+`places.rs` only where the others use them, and ran no random comparison of its own with the C#.
+
+Community names and groups of the user are written with the map that they are of (`actions/lists.rs`), in the same save. They are taken
+back when the map is closed without saving. The C# writes them at once.
 
 What is there:
 - `MapStep`, one undoable edit. The functions of `ed_map::actions` read the project, change nothing and give a step; `run` does it.
@@ -34,14 +37,6 @@ What is there:
 - Places: transforms, saved values, moving to a point, keeping the place in the world, random turns and scramble.
 - Free entity IDs and instance IDs, entries in light atlases, names and references of prefab entries.
 - Commands `map/object/*`, `map/field/*` and `map/light-atlas/*`.
-
-**Next steps, in this order**
-1. Merge main, which has #67 too, into the branch.
-2. Let `map-session` save what the steps change beside the maps: `ChangedLists::take` under the lock, `UnsavedLists::save` outside it.
-   Until then community names and groups of the user are changed in memory and **never written**.
-3. Have a second agent compare it with the C# action classes. The fixtures come from `parity-app/Generators/MapActions.cs`. Look first at
-   the pieces that only have hand-written tests: undo of renames, paste options, random values, and `Meanings` in `actions/meanings.rs`.
-4. Run `ci/check.sh`, open the pull request, and tick "References to a renamed map event" in `PROGRESS.md`.
 
 **Left out**
 - Moving, duplicating or deleting rows of Dark Souls II (`EntityData::Rows`), entries inside others (`EntityData::Inside`), and

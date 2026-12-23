@@ -19,7 +19,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
 | 2 | Engines, shared services, renderer core | 34 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 30 of 59 | |
+| 3 | Editor backends, param tools, first viewport | 31 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -58,7 +58,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
 | Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70 | renderer-scene-core, renderer-resources | [3D view](handover/3d-view.md) |
-| Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67 | map-actions | [maps](handover/map-editor.md) |
+| Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions | | [maps](handover/map-editor.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
@@ -82,7 +82,6 @@ None of these has a pull request. Each needs main merged into it, a check by an 
 
 | Branch | Packages | State |
 |---|---|---|
-| `claude/unfinished-map-actions` | map-actions | Written and tested. Community names and groups of the user aren't saved yet. [Next steps](handover/map-editor.md) |
 | `claude/unfinished-renderer-scene-core` | renderer-scene-core | Written and tested. [3D view](handover/3d-view.md) |
 | `claude/unfinished-renderer-resources` | renderer-resources | Every part has code, only some of it is tested, nothing is compared with the C#. [3D view](handover/3d-view.md) |
 | `claude/unfinished-havok-behavior` | havok-behavior-core, havok-behavior-ops | Written and compared with the C#. [Havok files](handover/havok-files.md) |
@@ -197,6 +196,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G64 | An edited navmesh of Demon's Souls or Dark Souls (NVM, MCP, MCG) and of Dark Souls II (NGP) opens in the C# program, and characters walk on it. One generated from a real map's collision looks like that of the C# program | Navigation tool, once it has pages |
 | G65 | Once there is a Sound Editor: sounds of each game play and export as in the C# program (FMOD: Dark Souls to Sekiro, Wwise: Elden Ring and later) | Sound Editor |
 | G66 | A part that others refer to, renamed: the map loads in the game | every rename in maps |
+| G72 | With the first Map Editor window: an object with a community name, in a group of the user, renamed. After a save both files in `.smithbox/MSB` have the new name; after closing the map without saving they have the old one | renames in maps |
 | G67 | Time acts, once there is their window: events of a character deleted and changed, all undone, saved: nothing is marked as changed against the game. A mass edit over a whole character shows in the game. A search of all sources of Elden Ring for an event type: how long it takes | Time Act Editor |
 | G68 | AI scripts of Dark Souls III and later show as text, and the same ones as in the C# program are marked incomplete. The `action/script/*.hks` files of Elden Ring, Nightreign and Dark Souls III give the same text; no real one was available, so that is the least proven part. An agent with game files can compare both programs over all scripts without an editor | Lua Editor, Havok scripts, battle simulation |
 | G69 | With the first effect window: all effects of each game are listed with the names and binders of the C# program. One that was changed and saved shows only that change, also in Dark Souls II, which has tables beside them. Deleted, saved, restored, saved: its record is in the tables again | every save of effects |
@@ -255,4 +255,3 @@ Last run on Windows that passed: 2026-12-23, #10.
 | The question on first opening a project whether to import row names is asked nowhere | core-project-ui, param-data-transfer |
 | `loading_again_starts_over` in `ed-tae` failed once on a busy machine: each source was there twice. Perhaps a race between two loads of a project; nobody has looked into it | script-tae-data |
 | `core-metadata-ui.spec.ts` failed twice at line 140, a new alias saved under its old name. Not seen again since #63, which may be the cure | core-metadata-ui |
-| References to a renamed map event must follow the new name: `follow_names` in `ed-map` gives the changes, the rename step itself is in map-actions | map-actions |
