@@ -7,19 +7,19 @@
         "id": 100,
         "offset": 84,
         "size": 9,
-        "data": 584290590
+        "data": 265255226
       },
       {
         "id": 200,
         "offset": 100,
         "size": 9,
-        "data": 3531921138
+        "data": 3902453541
       },
       {
         "id": 300,
         "offset": 116,
         "size": 9,
-        "data": 4027677154
+        "data": 1494987495
       }
     ],
     "sounds": [],
@@ -37,7 +37,7 @@
   "written": [
     {
       "size": 193,
-      "hash": 984116196,
+      "hash": 1005342687,
       "media_replaced": 0,
       "prefixes_replaced": 0,
       "sources_patched": 0,
@@ -45,7 +45,7 @@
     },
     {
       "size": 225,
-      "hash": 471530728,
+      "hash": 698206511,
       "media_replaced": 1,
       "prefixes_replaced": 0,
       "sources_patched": 1,
@@ -53,7 +53,7 @@
     },
     {
       "size": 189,
-      "hash": 2440050344,
+      "hash": 3903445185,
       "media_replaced": 1,
       "prefixes_replaced": 1,
       "sources_patched": 0,
@@ -61,7 +61,7 @@
     },
     {
       "size": 259,
-      "hash": 4275478121,
+      "hash": 2470341656,
       "media_replaced": 1,
       "prefixes_replaced": 2,
       "sources_patched": 1,

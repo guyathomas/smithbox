@@ -12,7 +12,7 @@
             "bank": -1,
             "bank_name": "ab",
             "index": 0,
-            "length_ms": 11608,
+            "length_ms": 2212,
             "file_stem": "a"
           },
           {
@@ -21,7 +21,7 @@
             "bank": -1,
             "bank_name": "ab",
             "index": 1,
-            "length_ms": 1297,
+            "length_ms": 16625,
             "file_stem": "b"
           }
         ]

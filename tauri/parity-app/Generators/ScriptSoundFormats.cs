@@ -462,6 +462,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
             LegacyEvent("c1070000001", 3, Layer(2, instances: 3), new byte[6]),
             LegacyEvent("x", 1, Layer(3)),
             LegacyEvent("y", 1, Layer(2)),
+            LegacyEvent("", 1, Layer(0)),
         ];
         Data Legacy() => new Data().T("FEV1").I(0x3D0000);
         File("fev/legacy_full", Legacy().I(5, 6).D(legacyBanks).D(Junk(5)).D(LegacyDefs(names, legacyDefs)).D(Concat(legacyEvents)).Bytes);
@@ -914,19 +915,27 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
 
     /// <summary>
     /// Whether a bank has a chunk with an ID that isn't ASCII, which C# writes with question marks and the Rust as it was, or
-    /// a wem near 2 GB, whose place is negative in C#.
+    /// a bank or wem a place near 2 GB, which is negative in C#.
     /// </summary>
-    private static bool IsKnownDifference(byte[] data)
+    private static bool IsKnownDifference(string name, byte[] data)
     {
+        bool isWem = name.StartsWith("wem/");
+        if (!isWem && !name.StartsWith("bank/"))
+            return false;
         try
         {
-            if (WwiseBank.Read(data).InBankMedia.Any(m => m.Offset < 0))
+            if (isWem)
+                WemHeader.Read(data);
+            else if (WwiseBank.Read(data).InBankMedia.Any(m => m.Offset < 0))
                 return true;
         }
         catch (Exception)
         {
-            // An error in both
+            // For a bank, an error in both
+            return isWem;
         }
+        if (isWem)
+            return false;
         for (long at = 0; at + 8 <= data.Length;)
         {
             if (data.AsSpan((int)at, 4).ContainsAnyExceptInRange((byte)0, (byte)0x7F))
@@ -967,7 +976,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
                     damaged[position] = value;
                     change = $"{value:X2}";
                 }
-                if (name.StartsWith("bank/") && IsKnownDifference(damaged))
+                if (IsKnownDifference(name, damaged))
                     continue;
                 list.Append($"{position:X} {change} {Hash(JsonSerializer.SerializeToNode(Read(name, damaged), Options)):X8}\n");
             }
