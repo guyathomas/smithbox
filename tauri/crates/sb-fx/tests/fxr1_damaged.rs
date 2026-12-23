@@ -108,6 +108,9 @@ fn damaged_files_fail_cleanly() {
 
     let mut paths: Vec<_> =
         std::fs::read_dir(fixtures().join("fxr1")).unwrap().map(|file| file.unwrap().path()).collect();
+    for file in std::fs::read_dir(fixtures().join("fxr1_unusual")).unwrap() {
+        paths.push(file.unwrap().path());
+    }
     paths.retain(|path| path.extension().is_some_and(|e| e == "bin"));
     paths.sort();
     assert!(paths.len() > 40);

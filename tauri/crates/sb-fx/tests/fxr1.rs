@@ -327,3 +327,96 @@ fn effects_that_would_grow_out_of_hand_fail() {
     }));
     assert!(file.to_bytes().is_err());
 }
+
+/// Any object of these refers to any other, so roots and container nodes are in places the games never have them in.
+#[test]
+fn unusual_effects_are_written_the_same() {
+    fn roots(file: &mut Fxr1) -> impl Iterator<Item = (&mut Vec<StateId>, &mut Option<NodeId>)> {
+        file.nodes.iter_mut().filter_map(|(_, node)| match node {
+            Node::EffectCreateNode133 { states, v2_node, .. } => Some((states, v2_node)),
+            _ => None,
+        })
+    }
+    fn last_node(file: &Fxr1) -> Option<NodeId> {
+        file.nodes.iter().last().map(|(id, _)| id)
+    }
+    let folder = path("").parent().unwrap().to_owned();
+    let list = std::fs::read_to_string(folder.join("fxr1_unusual.txt")).unwrap();
+    let mut wrong = Vec::new();
+    for line in list.lines() {
+        let [name, change, expected] = line.split(' ').collect::<Vec<_>>()[..] else { panic!("{line}") };
+        let data = std::fs::read(folder.join(format!("fxr1_unusual/{name}.bin"))).unwrap();
+        let mut file = Fxr1::from_bytes(&data).unwrap_or_else(|e| panic!("{name}: {e}"));
+        match change {
+            "none" => (),
+            "big_endian" => file.big_endian ^= true,
+            "wide" => file.wide ^= true,
+            "version" => file.version = 3 - file.version,
+            "unpacked" => file.containers.iter_mut().for_each(|(_, container)| container.v2_packed_read = -1),
+            "packed" => file.containers.iter_mut().for_each(|(_, container)| container.v2_packed_read = 2),
+            "last_root" => file.root = last_node(&file),
+            "no_root" => file.root = None,
+            "reversed" => {
+                file.containers.iter_mut().for_each(|(_, container)| container.nodes.reverse());
+                for (_, state) in file.states.iter_mut() {
+                    state.actions.reverse();
+                    state.transitions.reverse();
+                }
+            }
+            "one_v2_node" => {
+                let last = last_node(&file);
+                roots(&mut file).for_each(|(_, v2_node)| *v2_node = last);
+            }
+            "v2_nodes" => roots(&mut file).zip(0..).for_each(|((_, v2_node), i)| *v2_node = Some(NodeId::new(i))),
+            "all_states" => {
+                let all: Vec<StateId> = file.states.iter().map(|(id, _)| id).collect();
+                roots(&mut file).for_each(|(states, _)| states.clone_from(&all));
+            }
+            _ => panic!("{change}"),
+        }
+        let (actual, error) = match file.to_bytes() {
+            Ok(data) => (hash(&data), String::new()),
+            Err(e) => ("unwritable".to_owned(), e.to_string()),
+        };
+        if expected != actual {
+            wrong.push(format!("{line}: {actual} here {error}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// C# writes these, but neither can read the file then.
+#[test]
+fn values_the_format_does_not_have_fail() {
+    let fails = |change: fn(&mut Fxr1)| {
+        let mut file = read("bb_nodes");
+        file.to_bytes().unwrap();
+        change(&mut file);
+        file.to_bytes().is_err()
+    };
+    assert!(fails(|file| file.version = 3));
+    for id in [1, 140, 149, 153] {
+        let mut file = read("bb_nodes");
+        for (_, node) in file.nodes.iter_mut() {
+            if let Node::ContainerNode { node_type, .. } = node {
+                *node_type = id;
+            }
+        }
+        assert!(file.to_bytes().is_err(), "{id}");
+    }
+    assert!(fails(|file| file.nodes.iter_mut().for_each(|(_, node)| {
+        if let Node::RangedFloat3SequenceNode { node_type, .. } = node {
+            *node_type = 151;
+        }
+    })));
+    assert!(fails(|file| file.nodes.iter_mut().for_each(|(_, node)| {
+        if let Node::RangedColor3SequenceNode { node_type, .. } = node {
+            *node_type = 150;
+        }
+    })));
+    for data in [vec![], vec![0; 4], vec![0; 48], vec![1, 0, 0, 0, 0, 0, 0, 0], vec![2; 8]] {
+        let mut file = read("bb_graph2");
+        file.records.iter_mut().for_each(|(_, record)| record.data.clone_from(&data));
+        assert!(file.to_bytes().is_err(), "{data:?}");
+    }
+}

@@ -24,7 +24,7 @@ pub use modifiers::Modifier;
 pub use nodes::Node;
 pub use ticks::{Color3Tick, ColorTick, Float3Tick, FloatTick, IntTick, RangedColor3Ticks, RangedFloat3Ticks};
 
-use sb_io::{Reader, Result, SoulsFile, Writer};
+use sb_io::{Error, Reader, Result, SoulsFile, Writer};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashSet};
 
@@ -118,6 +118,15 @@ impl Record {
     pub fn kind(&self) -> i32 {
         self.data.first_chunk().map_or(-1, |&bytes| i32::from_le_bytes(bytes))
     }
+
+    /// How long one of a kind is, or none if the kind isn't known.
+    fn size(kind: i32) -> Option<usize> {
+        match kind {
+            0 => Some(8),
+            1 => Some(48),
+            _ => None,
+        }
+    }
 }
 
 impl Default for Container {
@@ -171,5 +180,12 @@ impl SoulsFile for Fxr1 {
 
     fn write_to(&self, bw: &mut Writer) -> Result<()> {
         write::write(self, bw)
+    }
+
+    fn validate(&self) -> Result<()> {
+        if !matches!(self.version, 1 | 2) {
+            return Err(Error::invalid_operation(format!("There is no FXR v{}", self.version)));
+        }
+        Ok(())
     }
 }
