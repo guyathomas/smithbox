@@ -13,6 +13,9 @@ impl Work {
     /// What even an empty file may need.
     pub const LEAST: i64 = 1 << 24;
 
+    /// What the message about a broken rule counts as, where a damaged file can lead to the same mistake again and again.
+    pub const MESSAGE: usize = 16;
+
     /// For a file of this many bytes. An undamaged one needs less than one read for each byte.
     pub fn new(length: usize) -> Self {
         Self { left: Cell::new(Self::LEAST + 16 * length as i64) }

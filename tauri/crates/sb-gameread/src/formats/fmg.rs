@@ -1,5 +1,6 @@
 use crate::checker::without_end;
 use crate::reader::GameFileReader;
+use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// A text file. 1426716F0 copies it and turns the offset at 0x18 into a pointer. Nothing is checked, not even the version. A
@@ -98,6 +99,7 @@ fn check_groups(
     texts: i64,
     report: &mut GameReadReport,
 ) -> Result<(), ReadError> {
+    let has_end = file.text_ends();
     let mut before = -1;
     for i in 0..count {
         let group = layout.groups + i * layout.group_size;
@@ -134,7 +136,8 @@ fn check_groups(
         for id in first..=last {
             let at = start + (id - first) * layout.offset_size;
             let text = layout.offset(file, at)?;
-            if text != 0 && file.text(text, 2)?.is_none() {
+            if text != 0 && !has_end(text) {
+                file.count(Work::MESSAGE)?;
                 report.fatal(
                     "FMG-Text",
                     at,

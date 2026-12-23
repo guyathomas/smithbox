@@ -159,17 +159,12 @@ impl<'a> EventFile<'a> {
         let file = self.file;
         let count = i64::from(file.u32(0x10 + 10 * self.size)?);
         let (table, strings) = (self.header(11)?, self.header(15)?);
-        // A name ends at the next terminator, so there is one unless the last of the even or the odd places is before it
-        let last_ends = [0, 1].map(|odd| {
-            let last = file.rest(odd).as_chunks().0.iter().rposition(|unit| *unit == [0, 0]);
-            last.map(|last| odd + last as i64 * 2)
-        });
-        let ends = |at: i64| at >= 0 && last_ends[(at & 1) as usize].is_some_and(|last| at <= last);
+        let has_end = file.text_ends();
 
         for i in 0..count {
             // 140CE39D0 reads 32 bits of the offset
             let at = table.wrapping_add(i * self.size);
-            if !file.has(at, self.size) || !ends(strings.wrapping_add(file.u32(at)?.into())) {
+            if !file.has(at, self.size) || !has_end(strings.wrapping_add(file.u32(at)?.into())) {
                 self.report.fatal(
                     "EMEVD-Link",
                     at,
