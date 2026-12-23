@@ -1,6 +1,8 @@
 //! The bookmarks of objects in behavior files, which a project keeps in a file of its own (`HavokBehaviorBookmarks.cs`).
 
-use sb_contract::{AppError, Part, Result, TaskContext};
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+
+use sb_contract::{AppError, Part, Project, Result, TaskContext};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
 use sb_settings::{json, Localization};
@@ -41,9 +43,14 @@ impl Bookmark {
         format!("{}/{}", self.binder, file_name(&self.file))
     }
 
-    /// Whether it is of the same object. The label doesn't count.
+    /// Whether it is of the same object. The label doesn't count, nor does what the file with the bookmarks can't keep of a
+    /// name.
     pub fn is_same(&self, other: &Self) -> bool {
-        same(&self.binder, &other.binder) && same(&self.file, &other.file) && self.object == other.object
+        let (own, others) = (&self.object, &other.object);
+        same(&self.binder, &other.binder)
+            && same(&self.file, &other.file)
+            && (&own.class, own.ordinal) == (&others.class, others.ordinal)
+            && in_line(&own.name) == in_line(&others.name)
     }
 
     fn parse(line: &str) -> Option<Self> {
@@ -57,24 +64,33 @@ impl Bookmark {
     fn line(&self) -> String {
         let ObjectLocator { class, name, ordinal } = &self.object;
         let parts = [&self.binder, &self.file, class, name, &ordinal.to_string(), &self.label];
-        parts.map(|part| part.replace(['\t', '\r', '\n'], " ")).join("\t") + json::NEWLINE
+        parts.map(|part| in_line(part)).join("\t") + json::NEWLINE
     }
+}
+
+/// A part of a line in the file.
+fn in_line(text: &str) -> String {
+    text.replace(['\t', '\r', '\n'], " ")
 }
 
 /// The bookmarks of a project, in the order that they were made. C# has a list of them for each view, and the one that changes
 /// last overwrites those of the others.
 #[derive(Debug, Default)]
-pub struct Bookmarks(Vec<Bookmark>);
+pub struct Bookmarks {
+    list: Vec<Bookmark>,
+    /// Higher for a list that was read from the file later.
+    number: u64,
+}
 
 impl Part for Bookmarks {}
 
 impl Bookmarks {
     pub fn list(&self) -> &[Bookmark] {
-        &self.0
+        &self.list
     }
 
     pub fn has(&self, bookmark: &Bookmark) -> bool {
-        self.0.iter().any(|other| other.is_same(bookmark))
+        self.list.iter().any(|other| other.is_same(bookmark))
     }
 
     /// Reads the file of the project again.
@@ -89,16 +105,16 @@ impl Bookmarks {
         }
         Self::change(cx, |bookmarks| {
             let is_new = !bookmarks.has(&bookmark);
-            bookmarks.0.extend(is_new.then_some(bookmark));
+            bookmarks.list.extend(is_new.then_some(bookmark));
             is_new
         })
     }
 
     pub fn remove(cx: &TaskContext, bookmark: &Bookmark) -> Result<()> {
         Self::change(cx, |bookmarks| {
-            let count = bookmarks.0.len();
-            bookmarks.0.retain(|other| !other.is_same(bookmark));
-            bookmarks.0.len() < count
+            let count = bookmarks.list.len();
+            bookmarks.list.retain(|other| !other.is_same(bookmark));
+            bookmarks.list.len() < count
         })
     }
 
@@ -112,33 +128,58 @@ impl Bookmarks {
             let text = cx.shared().get::<Localization>().format(key, &[&file]);
             AppError { message: format!("{text} {}", error.message), ..error }
         };
-        // Until the project has the list too, so that of two changes at once the same is last in both
-        let reservation = files.reserve(std::slice::from_ref(&path));
-        let bookmarks = reservation.run(|| -> Result<_> {
+        let bookmarks = files.reserve(std::slice::from_ref(&path)).run(|| -> Result<_> {
             let mut bookmarks =
                 Self::read(&files, &path).map_err(|error| explain("HAVOK_Bookmarks_Load_Failed", error))?;
             if change(&mut bookmarks) {
-                let text: String = bookmarks.0.iter().map(Bookmark::line).collect();
+                let text: String = bookmarks.list.iter().map(Bookmark::line).collect();
                 let written = files.write(&path, text.as_bytes(), &WriteOptions::NO_COPIES);
                 written.map_err(|error| explain("HAVOK_Bookmarks_Save_Failed", error))?;
             }
             Ok(bookmarks)
         })?;
         cx.uncancellable().edit(|project| {
-            project.parts.insert(bookmarks);
+            bookmarks.keep(project);
             Ok(())
         })
     }
 
+    /// Unless another change wrote the file later but was here first. Its list has this change too.
+    fn keep(self, project: &mut Project) {
+        if project.parts.get_or_default::<Self>().number < self.number {
+            project.parts.insert(self);
+        }
+    }
+
     /// Lines that are something else are left out, and so is the second of two that are the same.
     fn read(files: &ProjectFiles, path: &VfsPath) -> Result<Self> {
-        let mut bookmarks = Self::default();
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        let mut bookmarks = Self { list: Vec::new(), number: NEXT.fetch_add(1, Relaxed) };
         let Some(data) = files.project().try_read(path)? else { return Ok(bookmarks) };
         for bookmark in json::decode(&data).split(['\r', '\n']).filter_map(Bookmark::parse) {
             if !bookmarks.has(&bookmark) {
-                bookmarks.0.push(bookmark);
+                bookmarks.list.push(bookmark);
             }
         }
         Ok(bookmarks)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use sb_contract::{Host, Registry, Shared};
+
+    use super::*;
+
+    #[test]
+    fn an_older_list_replaces_no_newer_one() {
+        let kept = |project: &mut Project| {
+            for number in [2, 1] {
+                Bookmarks { list: Vec::new(), number }.keep(project);
+            }
+            assert_eq!(project.parts.get::<Bookmarks>()?.number, 2);
+            Ok(())
+        };
+        Host::new(Shared::default(), Registry::default()).add_project(kept).unwrap();
     }
 }
