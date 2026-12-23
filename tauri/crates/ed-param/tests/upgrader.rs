@@ -6,6 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
+use std::time::Instant;
 
 use ed_param::assets::ParamTypeInfo;
 use ed_param::bank::{ParamBanks, ParamEditor};
@@ -16,7 +17,7 @@ use sb_io::SoulsFile;
 use sb_params::{FormatFlags1, FormatFlags2, Param, ParamDef, Value};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
-use sb_settings::{Assets, Localization, Settings};
+use sb_settings::{Assets, Localization, ParamEditorSettings, Settings};
 use serde_json::{json, Value as Json};
 use sha2::{Digest, Sha256};
 
@@ -810,4 +811,80 @@ fn params_of_armored_core_get_their_type() {
         [("Own", "ONE_ST"), ("Mapped", "TWO_ST"), ("Exception", "TWO_ST"), ("EquipParamWeapon_Npc", "TWO_ST")];
     assert_eq!(types, expected);
     assert_eq!(regulation.warnings, ["Lost: no paramdef for param type \"??\"."]);
+}
+
+/// `cargo test --release -p ed-param --test upgrader -- --ignored --nocapture speed`
+#[test]
+#[ignore = "a measurement"]
+fn speed_with_ten_versions_like_those_of_elden_ring() {
+    const VERSIONS: [u64; 11] =
+        [11220021, 11240023, 11310027, 11320031, 11410033, 11501000, 11601000, 11611000, 11701000, 11711000, 11730034];
+    let host = empty_host();
+    let cx = TaskContext::detached(&host, None);
+    let folder = Assets::path("PARAM");
+    let (assets, _) = ed_param::assets::ParamAssets::load_from(
+        ProjectType::ER,
+        &folder,
+        None,
+        &ParamEditorSettings::default(),
+        &english(),
+    );
+    let context = Context {
+        game: ProjectType::ER,
+        defs: assets.defs.clone(),
+        type_info: ParamTypeInfo::default(),
+        options: ReadOptions::default(),
+        words: host.shared.get(),
+    };
+    let mut seed = 1_u32;
+    let mut next = move || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (seed >> 16) as usize
+    };
+    let regulations: Vec<_> = VERSIONS
+        .iter()
+        .map(|version| {
+            let params = context.defs.values().map(|def| {
+                let mut param = Param::from_paramdef(def.clone(), false, *version).unwrap();
+                (param.format_2d, param.format_2e) = (FormatFlags1(0x85), FormatFlags2(0x07));
+                let size = param.row_size().unwrap();
+                // Elden Ring's has about 60 MB, half of it in a few params
+                let count = (330_000 / size.max(8)).clamp(50, 12_000);
+                for id in 0..count {
+                    let mut row = param.new_row(id as i32 * 10, Some(format!("Row {id}")));
+                    row.data.iter_mut().step_by(5).for_each(|byte| *byte = id as u8);
+                    if next() % 100 == 0 && !row.data.is_empty() {
+                        let at = next() % row.data.len();
+                        row.data[at] = next() as u8;
+                    }
+                    param.add_row(row).unwrap();
+                }
+                (def.param_type.as_str(), param.to_bytes().unwrap())
+            });
+            let params: Vec<_> = params.collect();
+            regulation(*version, &params)
+        })
+        .collect();
+
+    let start = Instant::now();
+    let read = |data: &Vec<u8>| Regulation::read(data, &context).unwrap();
+    let regulations: Vec<_> = regulations.iter().map(read).collect();
+    println!("reading {} regulations: {:?}, {} params", VERSIONS.len(), start.elapsed(), regulations[0].params.len());
+    let start = Instant::now();
+    let diffs: Vec<_> =
+        regulations.windows(2).map(|pair| build(&pair[0], &pair[1], "Test", &context, &cx).unwrap()).collect();
+    println!("building {} diffs: {:?}", diffs.len(), start.elapsed());
+    let start = Instant::now();
+    let diffs: Vec<_> =
+        diffs.iter().map(|diff| RegulationDiff::from_json(diff.json.as_bytes(), &context.words).unwrap()).collect();
+    println!("reading them: {:?}", start.elapsed());
+    let start = Instant::now();
+    let versions = all_versions(regulations.last().unwrap().params.clone(), &diffs, &context, &cx).unwrap();
+    println!("making the versions: {:?}", start.elapsed());
+    let start = Instant::now();
+    let (_, conflicts) = upgrade(regulations[0].params.clone(), &diffs, &versions, &cx).unwrap();
+    println!("an upgrade without changes: {:?}, {} conflicts", start.elapsed(), conflicts.len());
+    let start = Instant::now();
+    let (_, conflicts) = upgrade(regulations[1].params.clone(), &diffs, &versions, &cx).unwrap();
+    println!("one with changes in every param: {:?}, {} conflicts", start.elapsed(), conflicts.len());
 }
