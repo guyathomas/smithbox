@@ -1,0 +1,67 @@
+{
+  "Game": "SDT",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/obj/o000110.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAzAAAAD7RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZK/bsIwEIc/G1QxMEQdOzEwQwZEFqSiinZCHRjYuvBvQERIKGIlj9KxI4/Qsa/Qt+ANUjk+g0nIUolPOp1/zjl3P8sv76MeOQoFDK0gjEbRpA9t0V+SVVLPcyra1GdZlqXaapePwA+wALbMWLNkTkKHFRv2LNnldZ/yH3MsaDREmWks3d/Bx3kTeBtPXyeMeUIz1Jd5VSGuSZ9dnL9L0e16sC7LtDS0xaMhoJrQq0PuyZ/F6vtiejh/JyVetc2Bm09BTZYPFb6Mrnk6lD3f4rc0MtmtqyhcDU3gsdDjP8R5dIhJSm/Pokq9LxzkrfjaYfYP/AFAizHL"
+  },
+  "Counts": {
+    "MapPieces": 5094,
+    "Characters": 129,
+    "Assets": 1395,
+    "Parts": 164,
+    "Collisions": 29
+  },
+  "Containers": [
+    {
+      "List": "Assets",
+      "Path": "/obj/o000110.objbnd.dcx",
+      "Name": "o000110",
+      "Map": null,
+      "Models": [
+        "object"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/obj/o000110.objbnd.dcx|object",
+      "Mark": "object",
+      "Vanilla": "object",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/obj/o000110.objbnd.dcx|object",
+          "Kind": "Move",
+          "Value": 1
+        },
+        {
+          "Model": "/obj/o000110.objbnd.dcx|object",
+          "Kind": "NewEdge",
+          "Value": 2
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/obj/o000110.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAzAAAAD8RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZIxbsJAEEXfLhGiSGFRpkpBDS5QaJBAiKRCFBR0aRJIEYGQkEWLj0JJmSOk5ArcIjcwWs8sGBs3kXjSaPavx5756x2Mh21SDAboiyDsDDuTF2io3ms20UOaY9WuPkmSJLaiff4BDsAMWPHBN3M+iWjyxYINc9Zp3U6/414LajVVbhqhdey+nzeBt9H0dcKIJyx9e5nX5OKauOfj/FyLbteDuCzybKGhHh3BzV5CmKlDzyk7i+j74np4f39GvVrJgZ/PQEWX1RJfTlcyOtS9rMVfbeSyX5eROxoegXqux39YptFkSVS4e4Ip9L6wvfp/oj1uf8sJpP0yig=="
+      },
+      "Unsaved": [
+        "/obj/o000110.objbnd.dcx|object"
+      ]
+    }
+  ]
+}

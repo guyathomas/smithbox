@@ -17,8 +17,9 @@
     VirtualList,
     type DropWhere,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, keyText, openPanel, report, useView } from '$lib/shell'
+  import { defineMenus, defineShortcuts, keyText, navigate, openPanel, report, useView } from '$lib/shell'
   import type { ClipboardInfo } from '../../../bindings/ed-param/edit_core'
+  import UsedBy from '../references/UsedBy.svelte'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
@@ -119,6 +120,13 @@
     if (panel?.active) void list?.reveal(panel.active.row).catch(report)
   }
 
+  let used = $state.raw<{ param: string; id: number }>()
+
+  async function goToText(row: number) {
+    const link = await api.call('param/references/text-of-row', row)
+    if (link !== null) await navigate(link, api.id)
+  }
+
   const run = (done: Promise<unknown>) => void done.catch(report)
   const onSelected = (act: () => Promise<unknown>) => run(afterSelecting(act))
   const actions: RowActions = {
@@ -135,6 +143,10 @@
     compare: (row) => run(api.call('param/rows/compare', { view: view.view, row })),
     copyText: (text) => onSelected(() => copyText(text)),
     jump,
+    usedBy: (row) => {
+      if (panel?.paramName) used = { param: panel.paramName, id: Number(row.cells[0]) }
+    },
+    goToText: (row) => run(goToText(row)),
   }
 
   async function undoAll() {
@@ -243,6 +255,11 @@
       context: 'param',
       run: withRows(() => run(api.call('param/row/sort', { view: view.view }))),
     },
+    {
+      id: 'ParamEditor_RowList_Inherit_Referenced_Row_Name',
+      context: 'param/rows',
+      run: withRows(() => onSelected(() => api.call('param/references/inherit-name', { view: view.view }))),
+    },
   ])
 
   const saving = (key: 'ParamEditor_Allow_Unmodified_Save' | 'ParamEditor_Allow_Automatic_Save', text: string) => ({
@@ -296,6 +313,7 @@
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
       <VanillaMark status={row.vanilla} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</VanillaMark>
+      {#if column === 1 && row.cells[3] !== undefined}<span class="text">&lt;{row.cells[3]}&gt;</span>{/if}
     </span>
   {/if}
 {/snippet}
@@ -416,6 +434,7 @@
   </div>
 {/if}
 
+{#if used}<UsedBy {...used} onclose={() => (used = undefined)} />{/if}
 <EditDialog row={edited?.row} count={edited?.rows.length ?? 1} onclose={() => (edited = undefined)} onapply={rename} />
 <PasteDialog
   bind:open={pasting}
@@ -495,6 +514,10 @@
 
   .marked[data-status='Added'] {
     background: color-mix(in srgb, var(--ImGui_Vanilla_Added_Text) 25%, transparent);
+  }
+
+  .text {
+    color: var(--ImGui_FmgRef_Text);
   }
 
   .inline {
