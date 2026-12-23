@@ -7,7 +7,7 @@
 //! `pad#12`. The ID and the name of a row are the fields `ID` and `Name`.
 
 mod commands;
-mod fields;
+pub(crate) mod fields;
 mod provider;
 mod rows;
 mod search;
