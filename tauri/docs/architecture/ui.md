@@ -24,6 +24,7 @@ tauri/ui/src/
   lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
+  lib/references/            the box to pick a row, alias or option from       core-reference-helpers
   lib/code/                  code editor                                       core-code-editor
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
@@ -43,6 +44,15 @@ export default definePanels({
   'param/rows': { title: 'PARAM_ROWS', dock: 'left', load: () => import('./RowList.svelte') },
 })
 ```
+
+**Tools.** `defineTools` in `panels.ts` adds a page to the editor's Tools panel. One that is only for some games has
+`available: (api) => Promise<boolean>`, which asks Rust, so that the rule is in one place. The shell asks each time the editor
+is shown. After a no, or a failure, the tool isn't in the list and `openTool` returns false. A shortcut that opens a tool gives that
+back, `run: () => openTool('param/x')`, and so leaves its key to the next one that fits.
+
+**A notice** is what the user has to know as long as it is so, such as params that are older than the game. An editor puts it after its
+menus with `defineMenus({ editor: 'param', notice: () => import('./Notice.svelte') })`: a component that shows one line, or nothing. It gets the
+project with `useProject()` and follows it with a `resource`, as a panel does. For what happened once there is the log.
 
 **State in the page.** Two kinds only: `resource(...)`, a cached query result fetched again when an event says its document
 changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
@@ -88,7 +98,7 @@ pub struct PropertyRow {
     pub widget: Widget,           // Text Number Bool Enum Flags Vector Color Bytes Group List Custom
     pub cells: Vec<Cell>,         // one per column: project, vanilla, comparison
     pub read_only: bool, pub children: u32,
-    pub decorations: Vec<Decoration>,   // Hint Warning Reference Menu Custom
+    pub decorations: Vec<Decoration>,   // Label Hint Warning Reference Menu Action Pick Search Custom
 }
 pub enum Options { Inline(Vec<Choice>), Named(String) }    // of Enum and Flags. Named: a long list, fetched once
 pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool, pub conflict: bool }     // vectors have several parts
@@ -104,6 +114,11 @@ A cell without text means that its column has no such object or field.
 - Editors register a provider per `source`; `props/rows`, `props/edit`, `props/live` and `props/options` are the only
   commands, and `<PropertyGrid {target} {history} />` the only view. An editor adds decorations through a
   `Decorator` trait and special rows with `Custom`, whose component it registers by name.
+- A field whose value leads somewhere (a param row, an effect, a sound, a talk script, an animation, an alias, a project enum)
+  gets its decorations from `reference_helpers::add(project, row, &link, &value)` in `sb-core`, in every editor. The editor
+  that has what the values lead to registers a `reference_helpers::Resolver` with `r.service`. The grid shows where the value
+  leads, goes there, also by Ctrl+click on the value and with Shift in a new view, and opens the list to pick another one.
+  A grid with such fields asks again after each `doc-changed` of its project, so a resolver sends one when it has read more.
 - `rows` returns closed groups with a child count; the grid sends the paths of the groups that are not as they start. Metadata (labels, help, order,
   hidden, enums) is applied in the provider, using the C# names and files.
 - Text is parsed with `FieldType::parse`, which gives the message shown under the field. Numbers accept what the C# accepts.

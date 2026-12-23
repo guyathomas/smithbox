@@ -1,0 +1,974 @@
+{
+  "ProjectType": 7,
+  "ParamVersion": 13010000,
+  "Tag": "T\u00E4g \u0026 more",
+  "Params": [
+    {
+      "Name": "Case01",
+      "Rows": [],
+      "Groups": [
+        {
+          "ID": 7,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 7,
+              "Index": 0,
+              "Name": "",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "0"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "1"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "1"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "category",
+                  "Value": "0"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|2]"
+                }
+              ],
+              "State": 0
+            },
+            {
+              "ID": 7,
+              "Index": 1,
+              "Name": "",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "1"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "1"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "0"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "1"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[1|1]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case02",
+      "Rows": [
+        {
+          "ID": 5,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearPartsItemType",
+              "Value": "1"
+            }
+          ],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case03",
+      "Rows": [],
+      "Groups": [
+        {
+          "ID": 0,
+          "State": 0,
+          "Rows": [
+            {
+              "ID": 0,
+              "Index": 0,
+              "Name": "added",
+              "Fields": [
+                {
+                  "Field": "radius",
+                  "Value": "0.1"
+                },
+                {
+                  "Field": "lifeFrame",
+                  "Value": "-0"
+                },
+                {
+                  "Field": "bSpEffectEnable",
+                  "Value": "0"
+                },
+                {
+                  "Field": "type",
+                  "Value": "2"
+                },
+                {
+                  "Field": "opposeTarget",
+                  "Value": "0"
+                },
+                {
+                  "Field": "friendlyTarget",
+                  "Value": "0"
+                },
+                {
+                  "Field": "selfTarget",
+                  "Value": "1"
+                },
+                {
+                  "Field": "bRestrictSamePlacementGroup",
+                  "Value": "0"
+                },
+                {
+                  "Field": "bCallFriend",
+                  "Value": "1"
+                },
+                {
+                  "Field": "rank",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[2|1|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        },
+        {
+          "ID": 7,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 7,
+              "Index": 0,
+              "Name": "r7",
+              "Fields": [
+                {
+                  "Field": "radius",
+                  "Value": "-0"
+                },
+                {
+                  "Field": "lifeFrame",
+                  "Value": "-0"
+                },
+                {
+                  "Field": "bSpEffectEnable",
+                  "Value": "0"
+                },
+                {
+                  "Field": "type",
+                  "Value": "2"
+                },
+                {
+                  "Field": "opposeTarget",
+                  "Value": "0"
+                },
+                {
+                  "Field": "friendlyTarget",
+                  "Value": "0"
+                },
+                {
+                  "Field": "selfTarget",
+                  "Value": "0"
+                },
+                {
+                  "Field": "bRestrictSamePlacementGroup",
+                  "Value": "0"
+                },
+                {
+                  "Field": "bCallFriend",
+                  "Value": "1"
+                },
+                {
+                  "Field": "rank",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case04",
+      "Rows": [
+        {
+          "ID": 2,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "refId",
+              "Value": "1000"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 6,
+          "Index": 0,
+          "Name": "copy",
+          "Fields": [
+            {
+              "Field": "variationId",
+              "Value": "-1"
+            },
+            {
+              "Field": "behaviorJudgeId",
+              "Value": "3000"
+            },
+            {
+              "Field": "ezStateBehaviorType_old",
+              "Value": "1"
+            },
+            {
+              "Field": "wepCost",
+              "Value": "0"
+            },
+            {
+              "Field": "refId",
+              "Value": "2000"
+            },
+            {
+              "Field": "sfxVariationId",
+              "Value": "3000"
+            },
+            {
+              "Field": "stamina",
+              "Value": "0"
+            },
+            {
+              "Field": "mp",
+              "Value": "-1"
+            },
+            {
+              "Field": "heroPoint",
+              "Value": "0"
+            },
+            {
+              "Field": "pad1",
+              "Value": "[1|0]"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 6,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "variationId",
+              "Value": "3000"
+            },
+            {
+              "Field": "behaviorJudgeId",
+              "Value": "-1"
+            },
+            {
+              "Field": "ezStateBehaviorType_old",
+              "Value": "0"
+            },
+            {
+              "Field": "refType",
+              "Value": "2"
+            },
+            {
+              "Field": "wepCost",
+              "Value": "2"
+            },
+            {
+              "Field": "pad0",
+              "Value": "0"
+            },
+            {
+              "Field": "refId",
+              "Value": "3000"
+            },
+            {
+              "Field": "sfxVariationId",
+              "Value": "-1"
+            },
+            {
+              "Field": "stamina",
+              "Value": "1000"
+            },
+            {
+              "Field": "mp",
+              "Value": "1000"
+            },
+            {
+              "Field": "category",
+              "Value": "1"
+            },
+            {
+              "Field": "heroPoint",
+              "Value": "1"
+            },
+            {
+              "Field": "pad1",
+              "Value": "[2|1]"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case05",
+      "Rows": [],
+      "Groups": [
+        {
+          "ID": 1,
+          "State": 2,
+          "Rows": []
+        },
+        {
+          "ID": 30,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 30,
+              "Index": 0,
+              "Name": "r30",
+              "Fields": [
+                {
+                  "Field": "farPartsName",
+                  "Value": "\u5200 \u0022\u003C\u0026\u002B\u0060\u0027\u003E"
+                },
+                {
+                  "Field": "nearParsMapID_Area",
+                  "Value": "2"
+                },
+                {
+                  "Field": "nearParsMapID_Block",
+                  "Value": "3"
+                },
+                {
+                  "Field": "nearParsMapID_Map",
+                  "Value": "3"
+                },
+                {
+                  "Field": "nearParsMapID_Alt",
+                  "Value": "3"
+                },
+                {
+                  "Field": "nearPartsItemType",
+                  "Value": "0"
+                },
+                {
+                  "Field": "dmy0",
+                  "Value": "1"
+                },
+                {
+                  "Field": "nearPartsName",
+                  "Value": ""
+                }
+              ],
+              "State": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case06",
+      "Rows": [
+        {
+          "ID": 2,
+          "Index": 1,
+          "Name": "r2",
+          "Fields": [
+            {
+              "Field": "radius",
+              "Value": "0.1"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 13,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "radius",
+              "Value": "0"
+            },
+            {
+              "Field": "lifeFrame",
+              "Value": "1E\u002B20"
+            },
+            {
+              "Field": "bSpEffectEnable",
+              "Value": "2"
+            },
+            {
+              "Field": "type",
+              "Value": "2"
+            },
+            {
+              "Field": "opposeTarget",
+              "Value": "1"
+            },
+            {
+              "Field": "friendlyTarget",
+              "Value": "0"
+            },
+            {
+              "Field": "selfTarget",
+              "Value": "0"
+            },
+            {
+              "Field": "bRestrictSamePlacementGroup",
+              "Value": "1"
+            },
+            {
+              "Field": "bCallFriend",
+              "Value": "1"
+            },
+            {
+              "Field": "rank",
+              "Value": "0"
+            },
+            {
+              "Field": "pad1",
+              "Value": "[0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0]"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case07",
+      "Rows": [],
+      "Groups": [
+        {
+          "ID": 2,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 2,
+              "Index": 0,
+              "Name": "r2",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "0"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "0"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|1]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        },
+        {
+          "ID": 3,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 3,
+              "Index": 0,
+              "Name": "",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "0"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "1"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "2"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[2|2]"
+                }
+              ],
+              "State": 0
+            },
+            {
+              "ID": 3,
+              "Index": 1,
+              "Name": "r3",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "1"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "0"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "0"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "2"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|1]"
+                }
+              ],
+              "State": 0
+            },
+            {
+              "ID": 3,
+              "Index": 2,
+              "Name": "copy",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "3000"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "0"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "1"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "1"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "0"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|0]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        },
+        {
+          "ID": 7,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 7,
+              "Index": 0,
+              "Name": "r7",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "0"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "1"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "1"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "2"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "0"
+                },
+                {
+                  "Field": "category",
+                  "Value": "0"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|2]"
+                }
+              ],
+              "State": 0
+            },
+            {
+              "ID": 7,
+              "Index": 1,
+              "Name": "copy",
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "0"
+                },
+                {
+                  "Field": "behaviorJudgeId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "ezStateBehaviorType_old",
+                  "Value": "0"
+                },
+                {
+                  "Field": "refType",
+                  "Value": "1"
+                },
+                {
+                  "Field": "wepCost",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "1"
+                },
+                {
+                  "Field": "refId",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "sfxVariationId",
+                  "Value": "1000"
+                },
+                {
+                  "Field": "stamina",
+                  "Value": "-1"
+                },
+                {
+                  "Field": "mp",
+                  "Value": "2000"
+                },
+                {
+                  "Field": "category",
+                  "Value": "2"
+                },
+                {
+                  "Field": "heroPoint",
+                  "Value": "2"
+                },
+                {
+                  "Field": "pad1",
+                  "Value": "[0|1]"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case08",
+      "Rows": [
+        {
+          "ID": 0,
+          "Index": 1,
+          "Name": "new1",
+          "Fields": [
+            {
+              "Field": "farPartsName",
+              "Value": "0123456789abc"
+            },
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "-1"
+            },
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "0"
+            },
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "3"
+            },
+            {
+              "Field": "nearParsMapID_Alt",
+              "Value": "-3"
+            },
+            {
+              "Field": "nearPartsItemType",
+              "Value": "1"
+            },
+            {
+              "Field": "dmy0",
+              "Value": "2"
+            },
+            {
+              "Field": "nearPartsName",
+              "Value": "\uFF71\\"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 2,
+          "Index": 0,
+          "Name": "r2",
+          "Fields": [
+            {
+              "Field": "nearPartsName",
+              "Value": "\uFF71\\"
+            }
+          ],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    }
+  ]
+}

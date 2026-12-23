@@ -49,6 +49,7 @@
       holder?.replaceChildren()
       doing = 'Measuring tables of textures. The window can stand still for a while'
       found.strict = await callApp('frame-speed/strict')
+      found.wrongPixels = await callApp('frame-speed/mixed')
       found.tables = await callApp('frame-speed/tables')
       await save()
       report = found
@@ -108,7 +109,7 @@
           Smaller pictures while it moves
         </label>
         <p>
-          {live.fps} pictures in the last second, drawn in {live.draw.toFixed(1)} ms, ready after another
+          Pictures in the last second: {live.fps}, drawn in {live.draw.toFixed(1)} ms, ready after another
           {live.wait.toFixed(1)} ms
         </p>
         <table>

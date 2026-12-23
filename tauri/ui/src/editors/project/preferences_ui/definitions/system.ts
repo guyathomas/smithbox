@@ -1,4 +1,5 @@
 import { t } from '$lib/kit'
+import McpStatus from '../McpStatus.svelte'
 import ProgramLanguage from '../ProgramLanguage.svelte'
 import { under, check, number, own, path, folder, type Item, type Section } from './define'
 
@@ -82,6 +83,8 @@ export const system: Section[] = [
       check('Mcp_Allow_Edits'),
       check('Mcp_Allow_Saving'),
       check('Mcp_Allow_File_Access'),
+      // Before the groups, which are many and have a heading that it would be under
+      own('PREF_Mcp_Status', McpStatus),
       ...under('PREF_Mcp_Tool_Groups', toolGroups),
     ],
   },

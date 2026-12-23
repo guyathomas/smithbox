@@ -1,19 +1,25 @@
 //! The Param Editor.
 
+pub mod ac_assembly;
 pub mod assets;
 pub mod bank;
+pub mod delta_patcher;
 pub mod edit_core;
 pub mod search_engine;
 pub mod ui_fields;
 pub mod ui_shell_lists;
+pub mod upgrader;
 
 use sb_contract::Registry;
 
 pub fn register(r: &mut Registry) {
+    r.module("ed-param/ac_assembly", ac_assembly::register);
     r.module("ed-param/assets", assets::register);
     r.module("ed-param/bank", bank::register);
+    r.module("ed-param/delta_patcher", delta_patcher::register);
     r.module("ed-param/edit_core", edit_core::register);
     r.module("ed-param/search_engine", search_engine::register);
     r.module("ed-param/ui_fields", ui_fields::register);
     r.module("ed-param/ui_shell_lists", ui_shell_lists::register);
+    r.module("ed-param/upgrader", upgrader::register);
 }

@@ -55,6 +55,8 @@ public sealed class RendererTextures : IFixtureGenerator
 
     private readonly List<string> _lines = [];
 
+    private readonly ErrorCounter _errors = new();
+
     private readonly ProjectEntry _project = Blank<ProjectEntry>();
 
     private Queue<Action<GraphicsDevice, CommandList>> _uploads;
@@ -70,7 +72,7 @@ public sealed class RendererTextures : IFixtureGenerator
         CFG.Current = new CFG();
         // Texts are only for the log
         Startup.Current = new Startup { SetProgramLanguage = true, Program_Language = "Test Language" };
-        StudioCore.Smithbox.SbLoggerFactory ??= LoggerFactory.Create(_ => { });
+        StudioCore.Smithbox.SbLoggerFactory = LoggerFactory.Create(builder => builder.AddProvider(_errors));
         StudioCore.Smithbox.Orchestrator = Blank<ProjectOrchestrator>();
         typeof(ProjectEntry).GetField("Handler", Hidden).SetValue(_project, Blank<ProjectEditorHandler>());
 
@@ -162,6 +164,9 @@ public sealed class RendererTextures : IFixtureGenerator
             Add(Dx10(dxgi) with { Dimension = DDS.DIMENSION.TEXTURE3D, Width = 8, Height = 8, Count = 32, Mips = 0 });
             Add(Dx10(dxgi) with { Caps2 = DDS.CUBEMAP_ALLFACES, Mips = 7, Length = 0x20000 });
         }
+        // Volumes can have any size
+        foreach (var dxgi in new[] { 71, 98 })
+            Add(Dx10(dxgi) with { Dimension = DDS.DIMENSION.TEXTURE3D, Width = 10, Height = 6, Count = 4, Mips = 2, Checked = true });
     }
 
     private void PS3()
@@ -180,6 +185,8 @@ public sealed class RendererTextures : IFixtureGenerator
         foreach (byte format in new byte[] { 1, 10 })
             Add(new(TPF.TPFPlatform.PS3, 0x20000) { Format = format, Dxgi = 28, Type = TPF.TexType.Volume, Count = 4, Width = 16, Height = 16 });
         Add(new(TPF.TPFPlatform.PS3, 0x100) { Format = 1, Dxgi = 71 });
+        AddChecked(new(TPF.TPFPlatform.PS3, 0x20000) { Format = 1, Dxgi = 71 });
+        AddChecked(new(TPF.TPFPlatform.PS3, 0x20000) { Format = 10, Dxgi = 28 });
     }
 
     private void PS4()
@@ -200,21 +207,29 @@ public sealed class RendererTextures : IFixtureGenerator
         {
             foreach (var (width, height) in sizes)
             {
-                Add(Tiles(format, dxgi) with { Width = width, Height = height, Mips = 1 });
+                // Of uncompressed ones the C# fills only a part, so what it shows changes from run to run
+                if (format != 105 || width == 16 || width % 32 != 0 || height % 32 != 0)
+                    Add(Tiles(format, dxgi) with { Width = width, Height = height, Mips = 1 });
                 Add(Tiles(format, dxgi) with { Width = width, Height = height, Mips = 0 });
             }
-            Add(Tiles(format, dxgi) with { Type = TPF.TexType.Cubemap, Mips = 3 });
+            // Not with more levels: the renderer takes all levels of a face to come first, but Headerizer.cs, which also
+            // writes such files, puts a level of all faces first
+            if (format != 105)
+                Add(Tiles(format, dxgi) with { Type = TPF.TexType.Cubemap });
             // Lookup tables of the color grading, the only uncompressed textures the C# reads right
             Add(Tiles(format, dxgi) with { Width = 16, Height = 256 });
         }
+        // The first of several images. With a volume the C# has it in the table of volumes, which can't hold it.
+        Add(Tiles(0, 71) with { Type = TPF.TexType.Volume, Count = 4 });
+        Add(Tiles(0, 71) with { Type = TPF.TexType.TextureArray, Count = 4 });
         Add(Tiles(38, 98));
         Add(Tiles(102, 98) with { Dxgi = 0 });
 
         // Every length a texture can have by either layout, and one byte less
-        foreach (var (width, height, mips) in new[] { (168, 169, 0), (100, 40, 0), (256, 100, 3), (64, 64, 4), (680, 677, 0) })
+        foreach (var (width, height, mips) in new[] { (168, 169, 0), (100, 40, 0), (256, 100, 3), (64, 64, 4), (680, 677, 0), (64, 64, 1), (200, 200, 1) })
         foreach (var layers in new[] { 1, 6 })
         {
-            if (layers == 6 && (width != height || width > 200))
+            if (layers == 6 && mips != 1)
                 continue;
             foreach (var pow2 in new[] { false, true })
             foreach (var missing in new[] { 0, 1 })
@@ -248,6 +263,15 @@ public sealed class RendererTextures : IFixtureGenerator
             Add(texture with { Format = 38 });
         }
         Add(new(TPF.TPFPlatform.NintendoSwitch2, 0x40000) { Dxgi = 71, Type = TPF.TexType.Volume, Count = 4, Width = 16, Height = 16 });
+        AddChecked(new(TPF.TPFPlatform.NintendoSwitch2, 0x40000) { Format = 102, Dxgi = 71 });
+    }
+
+    /// <summary>In sizes that aren't whole blocks, with and without the rule against them.</summary>
+    private void AddChecked(Case texture)
+    {
+        foreach (var (width, height) in new[] { (62, 100), (10, 10) })
+        foreach (var isChecked in new[] { false, true })
+            Add(texture with { Width = width, Height = height, Checked = isChecked });
     }
 
     private void Add(Case texture)
@@ -265,11 +289,12 @@ public sealed class RendererTextures : IFixtureGenerator
         };
 
         string result;
+        _errors.Count = 0;
         using var resource = new TextureResource(new TPF { Platform = texture.Platform, Textures = { tpf } }, 0);
         try
         {
             resource.LoadVulkanTexture(AccessLevel.AccessGPUOptimizedOnly);
-            result = Upload() && resource.GPUTexture.Resident ? Read(resource) : "nothing";
+            result = Upload() && resource.GPUTexture.Resident ? Read(resource) : _errors.Count == 0 ? "silent" : "logged";
         }
         catch (Exception e)
         {
@@ -284,6 +309,28 @@ public sealed class RendererTextures : IFixtureGenerator
             (uint)texture.Flags, Convert.ToHexString(Encoding.ASCII.GetBytes(texture.FourCC.PadRight(4, '\0'))), texture.Bits, texture.Red,
             texture.Alpha, (uint)texture.Caps2, (int)texture.Dimension, texture.Name.Length == 0 ? "-" : texture.Name, texture.Checked ? 1 : 0,
             texture.Length, "|", result));
+    }
+
+    /// <summary>Whether a texture was left out without a word depends on it.</summary>
+    private sealed class ErrorCounter : ILoggerProvider, ILogger
+    {
+        public int Count;
+
+        public ILogger CreateLogger(string name) => this;
+
+        public IDisposable BeginScope<T>(T state) => null;
+
+        public bool IsEnabled(LogLevel level) => true;
+
+        public void Log<T>(LogLevel level, EventId id, T state, Exception exception, Func<T, Exception, string> format)
+        {
+            if (level >= LogLevel.Error)
+                Count++;
+        }
+
+        public void Dispose()
+        {
+        }
     }
 
     private static byte[] File(Case texture, byte[] data)

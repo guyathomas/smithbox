@@ -14,12 +14,13 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::scene::{self, Stones};
-use crate::tables;
+use crate::{mixed, tables};
 
 pub fn register(r: &mut Registry) {
     r.app_query("frame-speed/open", open);
     r.app_query("frame-speed/quality", quality);
     r.app_query("frame-speed/tables", |app, (): ()| Ok(tables::measure(&card(app)?)));
+    r.app_query("frame-speed/mixed", |app, (): ()| Ok(mixed::wrong_pixels(&card(app)?)));
     r.app_query("frame-speed/save", |_, text: String| save("Smithbox-Frame-Speed.txt", &text));
     r.app_query("frame-speed/tell", |app, result: String| {
         app.shared.get::<Program>().tell(result);

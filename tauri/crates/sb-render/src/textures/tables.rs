@@ -1,4 +1,5 @@
 use std::num::NonZero;
+use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
@@ -18,7 +19,7 @@ pub struct TablesError(String);
 /// How many textures there can be. The room for them is taken at once, on the graphics card too.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TableSizes {
-    /// At most 65,536
+    /// At most 65,536. All three together can't be more than `Gpu` asks the card for, which is what `default` has.
     pub textures: u32,
     pub cubes: u32,
     pub volumes: u32,
@@ -60,7 +61,22 @@ pub struct TextureTables {
 /// One or more tables that are bound together, then how many textures each has bound
 struct Set {
     layout: BindGroupLayout,
-    group: Mutex<BindGroup>,
+    /// How often a texture was put in or taken out. The tables count it.
+    changes: Arc<AtomicU64>,
+    /// Held while a group is made
+    updating: Mutex<()>,
+    current: Mutex<Current>,
+}
+
+struct Current {
+    group: BindGroup,
+    /// The changes that are in it
+    changes: u64,
+}
+
+enum GroupError {
+    NoMemory,
+    Refused(String),
 }
 
 impl TextureTables {
@@ -77,21 +93,27 @@ impl TextureTables {
         let no_memory = gpu.device.push_error_scope(ErrorFilter::OutOfMemory);
         let tables = Self::make(gpu, sizes);
         let error = pollster::block_on(no_memory.pop());
-        match (pollster::block_on(refused.pop()).or(error), tables) {
-            (Some(error), _) => Err(TablesError(error.to_string())),
-            (None, None) => Err(TablesError("there is no video memory".to_owned())),
-            (None, Some(tables)) => Ok(Arc::new(tables)),
+        match pollster::block_on(refused.pop()).or(error) {
+            Some(error) => Err(TablesError(error.to_string())),
+            None => tables.map(Arc::new),
         }
     }
 
-    fn make(gpu: &Arc<Gpu>, sizes: TableSizes) -> Option<Self> {
+    fn make(gpu: &Arc<Gpu>, sizes: TableSizes) -> Result<Self, TablesError> {
         let fill_up = sizes.fill_up || !gpu.has(Features::PARTIALLY_BOUND_BINDING_ARRAY);
-        let textures = Table::new(gpu, TextureKind::D2, sizes.textures, fill_up);
-        let cubes = Table::new(gpu, TextureKind::Cube, sizes.cubes, fill_up);
-        let volumes = Table::new(gpu, TextureKind::Volume, sizes.volumes, fill_up);
-        let texture_set = Set::new(gpu, "textures", &[&textures])?;
-        let cube_and_volume_set = Set::new(gpu, "cubes and volumes", &[&cubes, &volumes])?;
-        Some(Self { gpu: gpu.clone(), textures, cubes, volumes, texture_set, cube_and_volume_set })
+        let [changes, more_changes] = [(); 2].map(|_| Arc::default());
+        let textures = Table::new(gpu, TextureKind::D2, sizes.textures, fill_up, &changes);
+        let cubes = Table::new(gpu, TextureKind::Cube, sizes.cubes, fill_up, &more_changes);
+        let volumes = Table::new(gpu, TextureKind::Volume, sizes.volumes, fill_up, &more_changes);
+        // wgpu counts all groups of a pipeline together, and would only refuse the pipelines
+        let count = textures.size + cubes.size + volumes.size;
+        let limit = gpu.device.limits().max_binding_array_elements_per_shader_stage;
+        if count > limit {
+            return Err(TablesError(format!("{count} textures are more than the {limit} the card was opened for")));
+        }
+        let texture_set = Set::new(gpu, "textures", &[&textures], changes)?;
+        let cube_and_volume_set = Set::new(gpu, "cubes and volumes", &[&cubes, &volumes], more_changes)?;
+        Ok(Self { gpu: gpu.clone(), textures, cubes, volumes, texture_set, cube_and_volume_set })
     }
 
     pub(super) fn table(&self, kind: TextureKind) -> &Table {
@@ -112,20 +134,26 @@ impl TextureTables {
         Some(TextureSlot::new(self.clone(), kind, index))
     }
 
-    /// Lets shaders see what has changed. Call it once per frame, before its passes. False if nothing has.
+    /// Lets shaders see what has changed. Call it once per frame, when it is known what the frame draws. Then take each
+    /// group once, for all passes: another viewport can call this at any time, and the slots of this frame may hold other
+    /// textures afterwards. Returns the version of the groups, for [`TextureTables::has_changes`].
+    ///
+    /// Without changes it returns at once. When another viewport is making groups, it waits for them, since what has changed
+    /// may be in this frame too. It only makes its own if they lack something that was there when it was called.
     ///
     /// wgpu can't change a bind group, so this makes a new one. Frames that are still being drawn go on with the old one, and
     /// it keeps its textures: a bind group holds them, an encoder its bind groups, and the queue its encoders until the
-    /// card is done. That is why a slot can be given out again at once, and there is nothing like the retired textures of
-    /// the C#.
-    pub fn update(&self) -> bool {
+    /// card is done. So there is nothing like the retired textures of the C#.
+    pub fn update(&self) -> u64 {
         let textures = self.texture_set.update(&self.gpu, &[&self.textures]);
-        self.cube_and_volume_set.update(&self.gpu, &[&self.cubes, &self.volumes]) || textures
+        textures + self.cube_and_volume_set.update(&self.gpu, &[&self.cubes, &self.volumes])
     }
 
-    /// Whether the next [`TextureTables::update`] has something to do, so that a frame is due
-    pub fn has_changes(&self) -> bool {
-        [&self.textures, &self.cubes, &self.volumes].into_iter().any(Table::has_changes)
+    /// Whether a picture that was drawn with this version of the groups is out of date, so that a frame is due. Before the
+    /// first frame the version is 0.
+    pub fn has_changes(&self, drawn: u64) -> bool {
+        // Both only grow, so the sum is only the same if both are
+        self.texture_set.changes.load(SeqCst) + self.cube_and_volume_set.changes.load(SeqCst) != drawn
     }
 
     /// Group 2 of the shaders: the 2D textures
@@ -140,12 +168,12 @@ impl TextureTables {
 
     /// As of the last [`TextureTables::update`], so ask in every frame
     pub fn texture_group(&self) -> BindGroup {
-        self.texture_set.group.lock().clone()
+        self.texture_set.current.lock().group.clone()
     }
 
     /// As of the last [`TextureTables::update`], so ask in every frame
     pub fn cube_and_volume_group(&self) -> BindGroup {
-        self.cube_and_volume_set.group.lock().clone()
+        self.cube_and_volume_set.current.lock().group.clone()
     }
 
     pub fn stats(&self, kind: TextureKind) -> TableStats {
@@ -154,7 +182,7 @@ impl TextureTables {
 }
 
 impl Set {
-    fn new(gpu: &Gpu, label: &str, tables: &[&Table]) -> Option<Self> {
+    fn new(gpu: &Gpu, label: &str, tables: &[&Table], changes: Arc<AtomicU64>) -> Result<Self, TablesError> {
         let textures = (0..).zip(tables).map(|(binding, table)| BindGroupLayoutEntry {
             binding,
             visibility: ShaderStages::VERTEX_FRAGMENT,
@@ -181,54 +209,72 @@ impl Set {
         let layout = gpu
             .device
             .create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor { label: Some(label), entries: &entries });
-        let group = make_group(gpu, &layout, tables)?;
-        Some(Self { layout, group: Mutex::new(group) })
+        let group = make_group(gpu, &layout, tables).map_err(|error| match error {
+            GroupError::NoMemory => TablesError("there is no video memory".to_owned()),
+            GroupError::Refused(error) => TablesError(error),
+        })?;
+        let current = Mutex::new(Current { group, changes: 0 });
+        Ok(Self { layout, changes, updating: Mutex::new(()), current })
     }
 
-    fn update(&self, gpu: &Gpu, tables: &[&Table]) -> bool {
-        // All are asked, so without a short cut
-        let changed = tables.iter().fold(false, |changed, table| table.set_changed(false) | changed);
-        if !changed {
-            return false;
+    /// Returns the changes that are in the group
+    fn update(&self, gpu: &Gpu, tables: &[&Table]) -> u64 {
+        let wanted = self.changes.load(SeqCst);
+        let current = || self.current.lock().changes;
+        if current() < wanted {
+            let _updating = self.updating.lock();
+            // Another viewport may have made it in the meantime
+            if current() < wanted {
+                self.renew(gpu, tables);
+            }
         }
-        let Some(group) = make_group(gpu, &self.layout, tables) else {
+        current()
+    }
+
+    fn renew(&self, gpu: &Gpu, tables: &[&Table]) {
+        // Before the tables are read, so that nothing is taken for done that isn't in the group
+        let changes = self.changes.load(SeqCst);
+        match make_group(gpu, &self.layout, tables) {
+            Ok(group) => *self.current.lock() = Current { group, changes },
             // This frame goes on with the old one, and the next tries again
-            tables[0].set_changed(true);
-            return false;
-        };
-        *self.group.lock() = group;
-        true
+            Err(GroupError::NoMemory) => gpu.report("no memory for the tables of textures".to_owned()),
+            // It would be refused again until something else changes
+            Err(GroupError::Refused(error)) => {
+                gpu.report(error);
+                self.current.lock().changes = changes;
+            }
+        }
     }
 }
 
 /// Binds only the textures up to the last one that is loaded. wgpu allows fewer than the layout's count, but doesn't check
 /// what a shader reads: past them is whatever was there, so shaders need to know how many there are.
-fn make_group(gpu: &Gpu, layout: &BindGroupLayout, tables: &[&Table]) -> Option<BindGroup> {
+///
+/// Only a lack of memory for the counts is found. If there is none for the group itself, wgpu gives up the card.
+fn make_group(gpu: &Gpu, layout: &BindGroupLayout, tables: &[&Table]) -> Result<BindGroup, GroupError> {
     let views: Vec<Vec<TextureView>> = tables.iter().map(|table| table.views()).collect();
     let views: Vec<Vec<&TextureView>> = views.iter().map(|views| views.iter().collect()).collect();
     let counts: Vec<u8> = views.iter().flat_map(|views| (views.len() as u32).to_le_bytes()).collect();
 
-    let no_memory = gpu.device.push_error_scope(ErrorFilter::OutOfMemory);
-    // Never changed, since frames before this one still read the old counts
-    let buffer = gpu.device.create_buffer(&wgpu::BufferDescriptor {
+    // A new one each time, since frames before this one still read the old counts
+    let buffer = gpu.create_buffer(&wgpu::BufferDescriptor {
         label: Some("counts of textures"),
         size: counts.len() as u64,
         usage: BufferUsages::STORAGE | BufferUsages::COPY_DST,
         mapped_at_creation: false,
     });
+    let buffer = buffer.ok_or(GroupError::NoMemory)?;
     gpu.queue.write_buffer(&buffer, 0, &counts);
     let textures = (0..)
         .zip(&views)
         .map(|(binding, views)| BindGroupEntry { binding, resource: BindingResource::TextureViewArray(views) });
     let counts = BindGroupEntry { binding: tables.len() as u32, resource: buffer.as_entire_binding() };
     let entries: Vec<_> = textures.chain([counts]).collect();
+    let refused = gpu.device.push_error_scope(ErrorFilter::Validation);
     let group =
         gpu.device.create_bind_group(&wgpu::BindGroupDescriptor { label: Some("textures"), layout, entries: &entries });
-    match pollster::block_on(no_memory.pop()) {
-        Some(error) => {
-            gpu.report(format!("no memory for the tables of textures: {error}"));
-            None
-        }
-        None => Some(group),
+    match pollster::block_on(refused.pop()) {
+        Some(error) => Err(GroupError::Refused(error.to_string())),
+        None => Ok(group),
     }
 }

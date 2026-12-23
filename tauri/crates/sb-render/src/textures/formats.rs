@@ -100,6 +100,15 @@ pub(super) fn is_vertex_animation(name: &str) -> bool {
 }
 
 impl Change {
+    /// A format whose pixels are as large as those of the file
+    pub(super) fn format_before(self, format: TextureFormat) -> TextureFormat {
+        if self == Self::Bgr5A1ToRgba8 {
+            TextureFormat::Rg8Unorm
+        } else {
+            format
+        }
+    }
+
     /// The bytes from `start` on, changed. Returns where they start then.
     pub(super) fn apply(self, mut bytes: Arc<[u8]>, start: usize) -> (Arc<[u8]>, usize) {
         if self == Self::None {

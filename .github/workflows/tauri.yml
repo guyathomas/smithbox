@@ -127,10 +127,10 @@ jobs:
           pnpm build
           pnpm build:e2e
 
-      - name: Build the program
+      - name: Build the program, and the bridge for MCP clients
         run: |
           rustup toolchain install --no-self-update
-          cargo build --release --locked -p app
+          cargo build --release --locked -p app -p sb-servers
           cargo test --release --locked -p app
 
       - name: Build the program that measures the 3D view
@@ -155,6 +155,7 @@ jobs:
           data=../src/Smithbox.Data
           mkdir -p "$out/Assets"
           cp target/release/smithbox.exe "$out/Smithbox.exe"
+          cp target/release/smithbox-mcp.exe "$out/Smithbox.Mcp.exe"
           for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts FMG MSB "Texture Indexes" "Texture Upgrades" "Material Definitions" "Game Link" "Character Reloader"; do
             cp -r "$data/Assets/$folder" "$out/Assets/"
           done

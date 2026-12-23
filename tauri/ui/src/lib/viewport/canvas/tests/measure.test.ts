@@ -73,6 +73,7 @@ const speed = { latency: 20, latencySlow: 30, gap: 33, draw: 1, wait: 2, paint: 
 test('there is something to send back whatever happens', () => {
   const early = write({ ...report, failure: 'No graphics card can draw the 3D view' })
   expect(early).toContain('It ended early: No graphics card can draw the 3D view')
+  expect(early).toContain('Many textures in one draw: not tried')
   const text = write({
     ...report,
     opened: { viewport: 1, card: 'A card', features: ['X', 'Y'], objects: 4, triangles: 4096, version: 'abc' },
@@ -94,6 +95,8 @@ test('there is something to send back whatever happens', () => {
   expect(lines).toContain('4096 textures failed failed failed')
   expect(lines).toContain('Fast enough (45 fps at 1080p): yes')
   expect(text).toContain('the browser asked for the permission')
+  const mixed = [0, 5, null].map((wrongPixels) => write({ ...report, wrongPixels }).match(/one draw: (.*)\r/)?.[1])
+  expect(mixed).toEqual(['right', 'WRONG in 5 pixels', 'could NOT be drawn'])
 })
 
 test('45 pictures a second at 1080p are enough', () => {

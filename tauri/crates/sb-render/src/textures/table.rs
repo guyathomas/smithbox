@@ -1,5 +1,7 @@
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
+use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
+use std::sync::Arc;
 
 use parking_lot::Mutex;
 use wgpu::TextureView;
@@ -15,6 +17,8 @@ pub(super) struct Table {
     pub(super) size: u32,
     /// Whether every slot must be bound
     fill_up: bool,
+    /// Counts what shaders have to see, once it is in `state`
+    changes: Arc<AtomicU64>,
     state: Mutex<State>,
 }
 
@@ -23,7 +27,6 @@ struct State {
     entries: Vec<Option<Entry>>,
     /// The lowest goes first, so that few textures have to be bound
     free: BinaryHeap<Reverse<u16>>,
-    changed: bool,
 }
 
 #[derive(Default)]
@@ -46,12 +49,13 @@ impl State {
 
 impl Table {
     /// With its default textures, which are never freed
-    pub(super) fn new(gpu: &Gpu, kind: TextureKind, size: u32, fill_up: bool) -> Self {
+    pub(super) fn new(gpu: &Gpu, kind: TextureKind, size: u32, fill_up: bool, changes: &Arc<AtomicU64>) -> Self {
         let textures = defaults::textures(gpu, kind).into_iter();
         let entries: Vec<_> = textures.map(|texture| Some(Entry { texture: Some(texture), waiting: vec![] })).collect();
         // Materials have 16 bits for an index
         let size = size.clamp(entries.len() as u32, 1 << 16);
-        Self { kind, size, fill_up, state: Mutex::new(State { entries, free: BinaryHeap::new(), changed: false }) }
+        let state = Mutex::new(State { entries, free: BinaryHeap::new() });
+        Self { kind, size, fill_up, changes: changes.clone(), state }
     }
 
     pub(super) fn reserve(&self) -> Option<u16> {
@@ -71,7 +75,9 @@ impl Table {
     pub(super) fn free(&self, index: u16) {
         let mut state = self.state.lock();
         let entry = state.entries[usize::from(index)].take();
-        state.changed |= entry.as_ref().is_some_and(|entry| entry.texture.is_some());
+        if entry.as_ref().is_some_and(|entry| entry.texture.is_some()) {
+            self.changes.fetch_add(1, SeqCst);
+        }
         state.free.push(Reverse(index));
         drop(state);
         // Only now, since the callbacks in it can own slots
@@ -81,9 +87,9 @@ impl Table {
     /// Returns who waited for it
     pub(super) fn fill(&self, index: u16, texture: wgpu::Texture, view: TextureView) -> Vec<Callback> {
         let mut state = self.state.lock();
-        state.changed = true;
         let Some(entry) = state.entry(index) else { return Vec::new() };
         entry.texture = Some((texture, view));
+        self.changes.fetch_add(1, SeqCst);
         std::mem::take(&mut entry.waiting)
     }
 
@@ -110,15 +116,6 @@ impl Table {
             entry.texture.as_ref().map(|(_, view)| view)
         };
         (0..count).filter_map(|index| view(index).or_else(|| view(0)).cloned()).collect()
-    }
-
-    pub(super) fn has_changes(&self) -> bool {
-        self.state.lock().changed
-    }
-
-    /// Returns what it was
-    pub(super) fn set_changed(&self, changed: bool) -> bool {
-        std::mem::replace(&mut self.state.lock().changed, changed)
     }
 
     pub(super) fn stats(&self) -> TableStats {

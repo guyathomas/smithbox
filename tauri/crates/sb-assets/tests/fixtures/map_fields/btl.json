@@ -1,0 +1,560 @@
+{
+  "Types": {
+    "SoulsFormats.BTL": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "16",
+          "Attributes": []
+        },
+        {
+          "Name": "LightSize",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "232",
+          "Attributes": []
+        },
+        {
+          "Name": "LongOffsets",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "true",
+          "Attributes": []
+        },
+        {
+          "Name": "Lights",
+          "Type": "List<SoulsFormats.BTL+Light>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.BTL+Light": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Name",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "",
+          "Attributes": []
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.BTL+LightType",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "Point",
+          "Attributes": []
+        },
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Rotation",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": [
+            "RotationRadians()"
+          ]
+        },
+        {
+          "Name": "Radius",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "10",
+          "Attributes": []
+        },
+        {
+          "Name": "DiffuseColor",
+          "Type": "Color",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "255, 255, 255, 255",
+          "Attributes": [
+            "SupportsAlpha(Supports = False)"
+          ]
+        },
+        {
+          "Name": "DiffusePower",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "SpecularColor",
+          "Type": "Color",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "255, 255, 255, 255",
+          "Attributes": [
+            "SupportsAlpha(Supports = False)"
+          ]
+        },
+        {
+          "Name": "SpecularPower",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "CastShadows",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "ShadowColor",
+          "Type": "Color",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0, 100",
+          "Attributes": [
+            "SupportsAlpha(Supports = True)"
+          ]
+        },
+        {
+          "Name": "FlickerIntervalMin",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "FlickerIntervalMax",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "FlickerBrightnessMult",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "VerticalFov",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "HorizontalFov",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NearDistance",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "EventID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        },
+        {
+          "Name": "TranslucencyIntensity",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "TranslucencyPower",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "ShadowDepthBias",
+          "Type": "sbyte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "2",
+          "Attributes": []
+        },
+        {
+          "Name": "ShadowModelCullFlip",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "true",
+          "Attributes": []
+        },
+        {
+          "Name": "SourceRadius",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "ShadowIntensity",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "BakesIrradianceVolumeDirect",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "BakesIrradianceVolumeIndirect",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "CachesShadow",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "BakesShadow",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "ViewDistance",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "IrradianceVolumeDirectScale",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "IrradianceVolumeIndirectScale",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ScatteringScale",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ScatteringFlickerInfluence",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ScatteringG",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OverridesScatteringG",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "AntiExposureRate",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ShadowSpecLevel",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UnkE5",
+          "Type": "sbyte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UsesProjectionTexture",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "ProjectionTextureName",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "true",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk30",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk34",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk50",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "4",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk54",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk5C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk64",
+          "Type": "byte[4]",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 1]",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk68",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk70",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk84",
+          "Type": "byte[4]",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0]",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk88",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk90",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "LightingModel",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UnkA1",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UnkE8",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UnkEC",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UniqueIdTime",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "(unique)",
+          "Attributes": []
+        },
+        {
+          "Name": "UniqueIdPart1",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "(unique)",
+          "Attributes": []
+        },
+        {
+          "Name": "UniqueIdPart2",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "(unique)",
+          "Attributes": []
+        },
+        {
+          "Name": "UniqueIdPart3",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "(unique)",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.BTL+LightType": {
+      "Type": "uint",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Point",
+          "Value": 0
+        },
+        {
+          "Name": "Spot",
+          "Value": 1
+        },
+        {
+          "Name": "Directional",
+          "Value": 2
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "Types": {
+    "SoulsFormats.BTPB": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "SoulsFormats.BTPB+BTPBVersion",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "DarkSouls3",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk28",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Groups",
+          "Type": "List<SoulsFormats.BTPB+Group>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.BTPB+Group": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Name",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Flags08",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk10",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk18",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk20",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk24",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk28",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk34",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Probes",
+          "Type": "List<SoulsFormats.BTPB+Probe>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": [
+            "MsbCollapsedList()"
+          ]
+        },
+        {
+          "Name": "Unk48",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk4C",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk50",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk94",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk95",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk96",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.BTPB+Probe": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Coefficients",
+          "Type": "short[12]",
+          "Set": "Private",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+          "Attributes": []
+        },
+        {
+          "Name": "LightMask",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1A",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.BTPB+BTPBVersion": {
+      "Type": "int",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "DarkSouls2LE",
+          "Value": 0
+        },
+        {
+          "Name": "DarkSouls2BE",
+          "Value": 1
+        },
+        {
+          "Name": "Bloodborne",
+          "Value": 2
+        },
+        {
+          "Name": "DarkSouls3",
+          "Value": 3
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,8 @@ use std::sync::Arc;
 
 use sb_core::app_host::crash::guarded;
 use wgpu::{
-    TextureDimension, TextureSampleType, TextureUsages, TextureView, TextureViewDescriptor, TextureViewDimension,
+    ErrorFilter, TextureDimension, TextureSampleType, TextureUsages, TextureView, TextureViewDescriptor,
+    TextureViewDimension,
 };
 
 use super::{TextureKind, TextureTables};
@@ -31,7 +32,12 @@ impl TextureKind {
     }
 }
 
-/// A place in one of the [`TextureTables`]. Dropping it frees it, and the texture too once no frame draws it any more.
+/// A place in one of the [`TextureTables`]. Dropping it frees the place at once, so another texture can be there in the next
+/// [`TextureTables::update`]: whatever a frame draws must hold its slots until the frame has taken its groups.
+///
+/// The memory of a texture is free after an update, and once no frame draws it any more. Where no viewport draws, who drops
+/// slots must call it. After a load without a frame, call [`Gpu::wait`](crate::gpu_core::Gpu::wait) once, which frees what
+/// the last textures were sent through.
 pub struct TextureSlot {
     tables: Arc<TextureTables>,
     kind: TextureKind,
@@ -52,11 +58,19 @@ impl TextureSlot {
         self.index
     }
 
-    /// Puts a texture into the slot, in place of the one before if there was one. It can also be one that is drawn to, such as
-    /// a volume of light. It can't be a depth texture, or any that can't be filtered: a pass must bind those by itself.
+    /// Puts a texture into the slot, in place of the one before if there was one. It can't be a depth texture, or any that
+    /// can't be filtered: a pass must bind those by itself.
+    ///
+    /// It can be one that is drawn to, such as a volume of light, but not in a pass that binds the group it is in. wgpu
+    /// refuses that even if no shader reads it.
     pub fn fill(&self, texture: wgpu::Texture) -> Result<(), FillError> {
         self.check(&texture)?;
+        // One that could not be made looks like any other until it is used
+        let scope = self.tables.gpu().device.push_error_scope(ErrorFilter::Validation);
         let view = self.kind.view(&texture);
+        if pollster::block_on(scope.pop()).is_some() {
+            return Err(FillError("it could not be made, or was destroyed"));
+        }
         for callback in self.tables.table(self.kind).fill(self.index, texture, view) {
             if guarded(callback).is_none() {
                 self.tables.gpu().report("a callback panicked".to_owned());
@@ -83,7 +97,7 @@ impl TextureSlot {
         Err(FillError(problem))
     }
 
-    /// The texture, or `None` until there is one
+    /// The texture, or `None` until there is one. Never call `destroy` on it: no frame that binds the table is drawn then.
     pub fn texture(&self) -> Option<wgpu::Texture> {
         self.tables.table(self.kind).texture(self.index)
     }
