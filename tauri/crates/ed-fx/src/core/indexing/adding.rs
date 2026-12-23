@@ -57,7 +57,12 @@ fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Resul
         let place = BinderRef { binder: binder.clone(), name: effect.name.clone() };
         let bank = project.parts.get::<FxBank>()?;
         if bank.is_id_taken(effect.id) {
-            match bank.version_with(project, effect.id, &effect.content)? {
+            // The file of a deleted effect goes with the next save, whatever another one with the id has in it
+            let same = match bank.is_of_deleted(&place) {
+                true => None,
+                false => bank.version_with(project, effect.id, &effect.content)?,
+            };
+            match same {
                 Some(doc) => {
                     project.parts.get_mut::<FxBank>()?.found_in(doc, place)?;
                     known.push(doc);
@@ -101,6 +106,11 @@ fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Resul
 }
 
 impl FxBank {
+    /// Whether a file in a binder is still that of a deleted effect.
+    fn is_of_deleted(&self, place: &BinderRef) -> bool {
+        self.deleted().flat_map(|main| self.versions_of(main)).any(|entry| entry.on_disk.contains(place))
+    }
+
     /// The version of an effect that has this content now, unsaved edits included.
     fn version_with(&self, project: &Project, effect_id: i32, content: &Packed) -> Result<Option<DocId>> {
         let Some(main) = self.get(effect_id) else { return Ok(None) };

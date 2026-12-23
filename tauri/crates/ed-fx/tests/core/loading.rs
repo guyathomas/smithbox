@@ -476,3 +476,19 @@ fn the_record_of_an_effect_that_comes_later_goes_with_it() {
     world.save_all();
     assert!(!has_record());
 }
+
+/// C# would take the file for that of the new effect, which a save then doesn't find any more.
+#[test]
+fn a_file_of_a_deleted_effect_isnt_that_of_the_next_with_the_id() {
+    let world = World::of("er_files");
+    let paths = [COMMON, MAP].map(|path| format!("/{path}"));
+    let old = world.main(301);
+    let bytes = world.read(|bank| bank.source(old).unwrap().to_bytes().unwrap());
+    let new = world.make(301, &bytes, &[&paths[0], &paths[1]]);
+    world.execute(exchange(old, new));
+    assert_eq!(world.read(|bank| bank.source(new).unwrap().to_bytes().unwrap()), bytes);
+    assert_eq!(index_binder(&world.cx(), &world.binder(&paths[0])).unwrap(), ["f301"]);
+    assert!(world.read(|bank| bank.entry(new).unwrap().on_disk().is_empty()));
+    world.save_all();
+    assert_eq!(world.bytes_in(&format!("project/{COMMON}"), "f000000301.fxr"), bytes);
+}

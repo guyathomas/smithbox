@@ -138,11 +138,16 @@ fn an_effect_that_was_saved_meanwhile_is_known() {
 #[test]
 fn a_bank_that_was_loaded_again_meanwhile() {
     let world = world();
+    // As many saves as there will be in the new bank
+    world.put(world.main(400), &sample("rich_ER.fxr"));
+    world.save_all();
     let left_out = index_while(&world, COMMON, |world| {
         load(&world.cx()).unwrap();
         index(&world.cx()).unwrap();
+        world.presence(&[world.main(301)], false);
+        world.save_all();
     });
-    assert_eq!((left_out, ids(&world)), (vec![], vec![300, 301, 400]));
+    assert_eq!((left_out, ids(&world)), (vec![], vec![300, 400]));
 }
 
 /// When the binder is written, but the bank hasn't noted that yet.
