@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use common::{entry_signature, fixture, from_base64, hash, read, signature, template_text, value_text};
 use ed_material::material::*;
+use ed_material::scans::texture_name;
 use sb_assets::matbin;
 use sb_contract::{ProjectType, Shared};
 use sb_resources::material_definitions::shader_table;
@@ -291,9 +292,10 @@ fn names_and_keys_are_those_of_csharp() {
     for case in names.keys {
         assert_eq!(key_of(&case.text), case.key, "{}", case.text);
     }
-    for [path, short, renamed, _] in names.paths {
+    for [path, short, renamed, texture] in names.paths {
         assert_eq!(short_name(&path), short, "{path}");
         assert_eq!(with_short_name(&path, "new"), renamed, "{path}");
+        assert_eq!(texture_name(&path), texture, "{path}");
     }
 }
 

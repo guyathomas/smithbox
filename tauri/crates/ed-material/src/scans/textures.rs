@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::cache::{has_newer, now, quoted, read_cache, read_time, scan_files, time_text, write_cache};
-use super::tpf_names::{packed_names, texture_names, TPFS};
+use super::tpf_names::{packed_files, texture_names, TPFS};
 use crate::bank::text_of;
 use crate::containers::Containers;
 use crate::material::{find_name, name_key, short_name};
@@ -109,13 +109,8 @@ impl TextureIndex {
     pub(crate) fn load(model: &ProjectModel, text: &Text) -> Self {
         let read = || -> Result<_> {
             let Some(cache) = read_cache::<Cache>(&model.files, FILE)? else { return Ok(None) };
-            let mut names = BTreeMap::new();
-            for (name, mut containers) in cache.names {
-                containers.retain(|index| *index < cache.containers.len());
-                names.insert(name_key(&name), Named { name, containers });
-            }
             let is_stale = is_stale(&model.files, cache.scanned_at);
-            Ok(Some(Scan { at: cache.scanned_at, is_stale, containers: cache.containers, names }))
+            Ok(Some(Scan::kept(cache, is_stale)))
         };
         let scan = read().unwrap_or_else(|error| {
             tracing::error!("{}: {error}", text("MAT_TextureIndex_Failed_Load", &[FILE]));
@@ -160,6 +155,15 @@ impl TextureIndex {
 }
 
 impl Scan {
+    fn kept(cache: Cache, is_stale: bool) -> Self {
+        let mut names = BTreeMap::new();
+        for (name, mut containers) in cache.names {
+            containers.retain(|index| *index < cache.containers.len());
+            names.insert(name_key(&name), Named { name, containers });
+        }
+        Self { at: cache.scanned_at, is_stale, containers: cache.containers, names }
+    }
+
     fn of<'a>(&'a self, named: &'a Named) -> impl Iterator<Item = &'a str> {
         named.containers.iter().map(|index| self.containers[*index].as_str())
     }
@@ -222,7 +226,8 @@ pub(super) fn scan(cx: &TaskContext) -> Result<TextureIndexState> {
         let read = (|| -> Result<()> {
             let Some(data) = model.files.fs().try_read(&entry.path)? else { return Ok(()) };
             if is_packed {
-                found.extend(packed_names(&data, &containers).unwrap_or_default());
+                let files = packed_files(&data, &containers).unwrap_or_default();
+                found.extend(files.into_iter().filter_map(|file| file.name));
                 return Ok(());
             }
             let mut add = |_: &str, data: &[u8]| {
@@ -265,7 +270,7 @@ pub(super) fn scan(cx: &TaskContext) -> Result<TextureIndexState> {
 
 #[cfg(test)]
 mod tests {
-    use super::texture_name;
+    use super::{texture_name, Scan};
 
     #[test]
     fn a_path_means_a_texture_by_its_name() {
@@ -274,5 +279,15 @@ mod tests {
         assert_eq!(texture_name("a.b.tpf"), "a.b");
         assert_eq!(texture_name("日本"), "日本");
         assert_eq!(texture_name(""), "");
+    }
+
+    #[test]
+    fn a_kept_scan_is_the_file_of_csharp() {
+        let text = include_str!("../../tests/fixtures/core/Textures.json");
+        let scan = Scan::kept(serde_json::from_str(text).unwrap(), false);
+        assert_eq!(scan.to_json().unwrap(), text);
+        let broken = r#"{"ScannedAt":"2026-01-02T03:04:05Z","Containers":["a"],"Names":{"b":[0,1]}}"#;
+        let scan = Scan::kept(serde_json::from_str(broken).unwrap(), false);
+        assert_eq!(scan.of(&scan.names.values().next().unwrap()).collect::<Vec<_>>(), ["a"]);
     }
 }

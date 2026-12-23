@@ -112,21 +112,8 @@ impl MaterialUsage {
     pub(crate) fn load(model: &ProjectModel, text: &Text) -> Self {
         let read = || -> Result<_> {
             let Some(cache) = read_cache::<Cache>(&model.files, FILE)? else { return Ok(None) };
-            let mut shared = HashSet::<Arc<MaterialUse>>::new();
-            let mut share = |of: MaterialUse| {
-                let of = Arc::new(of);
-                shared.get(&of).cloned().unwrap_or_else(|| {
-                    shared.insert(of.clone());
-                    of
-                })
-            };
-            let mut uses = BTreeMap::new();
-            for (name, of) in cache.uses {
-                let of = of.into_iter().map(&mut share).collect();
-                uses.insert(name_key(&name), Material { name, uses: of });
-            }
             let is_stale = is_stale(&model.files, cache.scanned_at);
-            Ok(Some(Scan::new(cache.scanned_at, is_stale, (cache.containers, cache.flvers), uses)))
+            Ok(Some(Scan::kept(cache, is_stale)))
         };
         let scan = read().unwrap_or_else(|error| {
             tracing::error!("{}: {error}", text("MAT_Usage_Failed_Load", &[FILE]));
@@ -181,6 +168,23 @@ impl Scan {
             }
         }
         Self { at, is_stale, containers, flvers, uses, models }
+    }
+
+    fn kept(cache: Cache, is_stale: bool) -> Self {
+        let mut shared = HashSet::<Arc<MaterialUse>>::new();
+        let mut share = |of: MaterialUse| {
+            let of = Arc::new(of);
+            shared.get(&of).cloned().unwrap_or_else(|| {
+                shared.insert(of.clone());
+                of
+            })
+        };
+        let mut uses = BTreeMap::new();
+        for (name, of) in cache.uses {
+            let of = of.into_iter().map(&mut share).collect();
+            uses.insert(name_key(&name), Material { name, uses: of });
+        }
+        Self::new(cache.scanned_at, is_stale, (cache.containers, cache.flvers), uses)
     }
 
     /// As `JsonSerializer` writes it. The names are sorted, which they aren't in C#, where the order is by chance.
@@ -302,4 +306,22 @@ pub(super) fn scan(cx: &TaskContext) -> Result<UsageState> {
     let counts = [flvers, sources.len(), names].map(|count| count.to_string());
     tracing::info!("{}", text("MAT_Usage_Scanned", &[&counts[0], &counts[1], &counts[2]]));
     Ok(state)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{model_name, Scan};
+
+    #[test]
+    fn a_kept_scan_is_the_file_of_csharp() {
+        let text = include_str!("../../tests/fixtures/core/Usage.json");
+        let scan = Scan::kept(serde_json::from_str(text).unwrap(), false);
+        assert_eq!(scan.to_json().unwrap(), text);
+    }
+
+    #[test]
+    fn a_model_has_the_name_of_its_file_without_extensions() {
+        assert_eq!(model_name(r"N:\a.b\c1000.flver.dcx"), "c1000");
+        assert_eq!(model_name("c1000"), "c1000");
+    }
 }

@@ -7,6 +7,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 
+use base64::engine::general_purpose::STANDARD;
+use base64::Engine;
 use ed_material::bank::{MaterialBank, MaterialEditor};
 use ed_material::material::{short_name, Entry, EntryList, EntryRef, Material, MaterialSource, Value, ValueType};
 use ed_material::props::{PARAMETERS, TEXTURES};
@@ -27,14 +29,7 @@ pub fn fixture<T: DeserializeOwned>(name: &str) -> T {
 }
 
 pub fn from_base64(text: &str) -> Vec<u8> {
-    let letters = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let value = |letter: u8| letters.iter().position(|l| *l == letter).unwrap() as u32;
-    let mut data = Vec::new();
-    for group in text.trim_end_matches('=').as_bytes().chunks(4) {
-        let bits = group.iter().fold(0, |bits, letter| bits << 6 | value(*letter)) << (6 * (4 - group.len()));
-        data.extend_from_slice(&bits.to_be_bytes()[1..group.len()]);
-    }
-    data
+    STANDARD.decode(text).unwrap()
 }
 
 /// FNV-1a, of the UTF-8 bytes of a text or of its UTF-16 units.

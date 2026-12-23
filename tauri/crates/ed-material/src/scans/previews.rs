@@ -8,7 +8,7 @@ use std::time::Duration;
 use parking_lot::Mutex;
 use sb_assets::tpf::DxgiFormat;
 use sb_assets::Tpf;
-use sb_containers::{unwrap_dcx, BinderFileHeader, Bxf3Reader, Bxf4Reader};
+use sb_containers::{unwrap_dcx, BinderFileHeader};
 use sb_contract::{AppError, Part, Result, TaskContext};
 use sb_io::SoulsFile;
 use sb_project::project_model::ProjectModel;
@@ -18,7 +18,7 @@ use sb_texture::dds::Texture;
 use sb_texture::{convert, decompress, is_compressed, is_srgb, resize, write_image_file, ExportFormat, Image};
 
 use super::textures::{texture_name, TextureIndex};
-use super::tpf_names::{texture_names, TPFS};
+use super::tpf_names::{packed_files, texture_names, TPFS};
 use crate::bank::text_of;
 use crate::containers::Containers;
 use crate::material::{name_key, same_name};
@@ -134,19 +134,13 @@ pub(super) fn preview(cx: &TaskContext, name: &str, size: u32, reload: bool) -> 
 fn find(fs: &dyn FileSystem, path: &VfsPath, name: &str, containers: &Containers) -> Result<Option<Arc<[u8]>>> {
     let Some(data) = fs.try_read(path)? else { return Ok(None) };
     if path.has_extension("tpfbhd") {
+        // Each texture has a file of its own
+        let files = packed_files(&data, containers).unwrap_or_default();
+        let is_it = |file: &&BinderFileHeader| same_name(texture_name(file.name.as_deref().unwrap_or_default()), name);
+        let Some(file) = files.iter().find(is_it) else { return Ok(None) };
         let packed = VfsPath::new(&format!("{}bdt", &path.as_str()[..path.as_str().len() - 3]))?;
         let Some(textures) = fs.try_read(&packed)? else { return Ok(None) };
-        let is_it = |file: &&BinderFileHeader| same_name(texture_name(file.name.as_deref().unwrap_or_default()), name);
-        // Each texture has a file of its own
-        return if containers.are_old() {
-            let reader = Bxf3Reader::new(&data, textures.to_vec(), &containers.options)?;
-            let Some(file) = reader.files.iter().find(is_it) else { return Ok(None) };
-            in_tpf(&reader.read_file(file)?, name, containers)
-        } else {
-            let reader = Bxf4Reader::new(&data, textures.to_vec(), &containers.options)?;
-            let Some(file) = reader.files.iter().find(is_it) else { return Ok(None) };
-            in_tpf(&reader.read_file(file)?, name, containers)
-        };
+        return in_tpf(&file.contents(&textures, &containers.options)?.0, name, containers);
     }
 
     let mut found = Ok(None);

@@ -1,6 +1,6 @@
 //! Only the names of the textures in a TPF, without their data (`TpfTextureNames.cs`).
 
-use sb_containers::{Bxf3Reader, Bxf4Reader};
+use sb_containers::{BinderFileHeader, Bxf3Reader, Bxf4Reader};
 use sb_io::Reader;
 
 use crate::containers::{Containers, Wanted};
@@ -63,10 +63,10 @@ pub fn texture_names(data: &[u8]) -> Option<Vec<String>> {
     offsets.into_iter().map(name).collect::<Result<_, _>>().ok()
 }
 
-/// The names of the files that a `.tpfbhd` lists, which are those of the textures in them in every game. Its large
-/// `.tpfbdt` isn't needed. `None` for anything else.
-pub fn packed_names(header: &[u8], containers: &Containers) -> Option<Vec<String>> {
-    let files = match header.get(..4)? {
+/// The files that a `.tpfbhd` lists, whose names are those of the textures in them in every game. Its large `.tpfbdt` isn't
+/// needed. `None` for anything else.
+pub fn packed_files(header: &[u8], containers: &Containers) -> Option<Vec<BinderFileHeader>> {
+    Some(match header.get(..4)? {
         b"BHF3" => {
             // The reader looks at the header of the data file first
             let mut data = vec![0; 0x10];
@@ -80,6 +80,5 @@ pub fn packed_names(header: &[u8], containers: &Containers) -> Option<Vec<String
             Bxf4Reader::new(header, data, &containers.options).ok()?.files.clone()
         }
         _ => return None,
-    };
-    Some(files.into_iter().map(|file| file.name.unwrap_or_default()).collect())
+    })
 }

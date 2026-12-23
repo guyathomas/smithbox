@@ -107,3 +107,51 @@ fn find(project: &Project, args: OfName) -> Result<TextureState> {
     });
     Ok(TextureState { name: name.to_owned(), containers, link })
 }
+
+#[cfg(test)]
+mod tests {
+    use base64::engine::general_purpose::STANDARD;
+    use base64::Engine;
+    use sb_contract::ProjectType;
+    use sb_settings::Settings;
+    use serde::Deserialize;
+
+    use super::flver_names::material_paths;
+    use super::tpf_names::{packed_files, texture_names};
+    use crate::containers::Containers;
+
+    #[derive(Deserialize)]
+    #[serde(rename_all = "PascalCase")]
+    struct Names {
+        flvers: Vec<File>,
+        tpfs: Vec<File>,
+        packed: Vec<File>,
+    }
+
+    /// The names are null for a file that can't be read.
+    #[derive(Deserialize)]
+    #[serde(rename_all = "PascalCase")]
+    struct File {
+        data: String,
+        names: Option<Vec<String>>,
+    }
+
+    fn check(files: Vec<File>, read: impl Fn(&[u8]) -> Option<Vec<String>>) {
+        assert!(files.iter().any(|file| file.names.is_some()) && files.iter().any(|file| file.names.is_none()));
+        for (index, file) in files.iter().enumerate() {
+            assert_eq!(read(&STANDARD.decode(&file.data).unwrap()), file.names, "{index}");
+        }
+    }
+
+    #[test]
+    fn names_in_files_are_those_of_csharp() {
+        let names: Names = serde_json::from_str(include_str!("../../tests/fixtures/core/names.json")).unwrap();
+        check(names.flvers, material_paths);
+        check(names.tpfs, texture_names);
+        let containers = Containers::new(ProjectType::ER, &Settings::default()).unwrap();
+        check(names.packed, |data| {
+            let files = packed_files(data, &containers)?;
+            Some(files.into_iter().map(|file| file.name.unwrap_or_default()).collect())
+        });
+    }
+}
