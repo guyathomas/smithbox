@@ -120,7 +120,7 @@ fn labels_infos_and_format_bytes_match() {
             }
             _ => {
                 let byte = suggest_format_byte(case.words[1], None, case.format(2), None);
-                assert_eq!(byte, case.number(3), "{name}");
+                assert_eq!(byte, case.number::<u8>(3), "{name}");
                 let lower = suggest_format_byte(&case.words[1].to_lowercase(), None, case.format(2), None);
                 assert_eq!(byte, lower);
             }

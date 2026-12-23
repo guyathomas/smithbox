@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use sb_anim::QsTransform;
 use sb_io::numerics::Matrix4x4;
-use sb_io::{Quaternion, Vector3, Vector4};
+use sb_io::{Quaternion, Vector3};
 
 use super::{BlendMode, Clip, ModelRig, SkeletonData};
 
@@ -290,7 +290,7 @@ fn product_fma(a: &Matrix4x4, b: &Matrix4x4) -> Matrix4x4 {
             let sum = second[i].mul_add(row.y, first[i] * row.x);
             fourth[i].mul_add(row.w, third[i].mul_add(row.z, sum))
         };
-        Vector4::new(column(0), column(1), column(2), column(3))
+        sb_io::Vector4::new(column(0), column(1), column(2), column(3))
     }))
 }
 

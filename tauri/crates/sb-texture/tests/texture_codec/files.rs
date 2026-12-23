@@ -51,8 +51,8 @@ fn exports_hold_the_same_pixels() {
             // Without loss here, but with loss in ImageSharp
             ExportFormat::Webp => assert_eq!(written, image),
             ExportFormat::Jpeg => {
-                // How coarse the first numbers of a block are with quality 75
-                assert!(file.windows(8).any(|bytes| bytes == [8, 6, 6, 7, 6, 5, 8, 7]));
+                // How coarse the finest details of the brightness are with quality 75
+                assert!(file.windows(7).any(|bytes| bytes == [56, 50, 60, 46, 51, 52, 50]));
                 // The file is nearer to the original than that of ImageSharp, which stores less of the colours
                 let opaque = |pixels: &[u8]| -> Vec<u8> {
                     pixels

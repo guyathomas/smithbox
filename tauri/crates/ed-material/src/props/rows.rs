@@ -297,7 +297,7 @@ impl Grid<'_> {
             Shown::Key(own, expected, text) => {
                 row.read_only = true;
                 let hint = self.words.format("MAT_Properties_Derived_Key_TT", &[text]);
-                row.decorations.push(Decoration::Hint { text: hint });
+                row.decorations.push(Decoration::hint(hint));
                 if own != expected {
                     let expected = format!("{expected:08X}");
                     let text = self.words.format("MAT_Properties_Stale_Key_TT", &[text, &expected]);

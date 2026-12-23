@@ -59,6 +59,8 @@ only. The BC7 arm of `compress` in `sb-texture/src/compress.rs` is the one place
 - With `AppBinaries` the Havok registry files are missing. The generators set `HavokProfile.ResourceFolder` to the source folder.
 - `System.Numerics` of .NET 10 fuses multiply and add in some methods only. Use `sb_io::numerics`, never plain formulas.
 - The C# of a damaged Havok file can run for minutes or take all memory. Give scratch comparisons a time and a memory limit.
+- The macOS and Windows checks of `ci/check.sh` find faults that Linux doesn't show, such as an import that only x86 needs. Run them for a crate on its
+  own before the whole: `cargo clippy --locked --all-targets --target aarch64-apple-darwin -p <crate> -- -D warnings`, with `ci/no-cc.sh` as the C compiler.
 - The root `.gitignore` hides new folders named `build` or `release` without a word.
 - Agents that one session starts share one scratch folder. Give each a folder of its own, or they overwrite each other's scripts.
 - Changing the code on purpose, one place at a time, and looking whether a test fails found more gaps in tests than reading did.
@@ -73,6 +75,9 @@ only. The BC7 arm of `compress` in `sb-texture/src/compress.rs` is the one place
   (`meta/files.rs`), `ed-param` (`assets/source.rs`), `ed-model` (`model_core/meta.rs`) and `sb-servers` (`mcp_host/tools/files.rs`). .NET leaves ß, ı and ſ
   as they are, so such names are in another order there. `to_upper` in `animation_data/package.rs` has the right rule and would be better off in
   `sb_io::encoding`. This is from reading: nobody has seen a real file with such a name.
+- `load` in `ed-param/src/bank/loading.rs` may show params as they were before a save, if the user edits and saves while they are read again, and
+  the next save would then write the old values. `ed-material/src/bank/loading.rs` had the same fault and reads again now. This is from
+  reading, nobody has tried it in `ed-param`.
 - What the check of `ed-material` left is in its report, "Found and left": older undo steps that can stay blocked after another view was closed, and binders
   with several files of one name that another program changed.
 - The table of crates in `README.md` lacks the new ones and says "animation data (to come)" for `sb-resources`.
