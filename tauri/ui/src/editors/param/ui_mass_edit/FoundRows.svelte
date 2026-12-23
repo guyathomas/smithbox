@@ -22,7 +22,9 @@
 </script>
 
 {#snippet line(row: ListRow)}
-  <span class="kit-cut text" {@attach tooltip(t('PARAM_StructuredMassEdit_Jump_TT'))}>{row.cells[0]}</span>
+  <!-- In a narrow panel the end is cut off, which is what changes -->
+  {const tip = $derived(`${row.cells[0]}\n\n${t('PARAM_StructuredMassEdit_Jump_TT')}`)}
+  <span class="kit-cut text" {@attach tooltip({ text: tip, wide: true })}>{row.cells[0]}</span>
 {/snippet}
 
 {#if filter}

@@ -32,8 +32,9 @@
 //!   the popup, where its command goes.
 //! - The folder for templates is made when one is saved or the folder is opened, not when the list is read.
 //!
-//! Not there: the tooltips of the entries in the lists of scopes, comparisons, operations and fields. The one that is chosen has
-//! its tooltip.
+//! Not there, as the controls of the page have no place for them: the tooltips of the entries in the lists of scopes,
+//! comparisons, operations and fields (the one that is chosen has its tooltip), and that of Cancel in the question before rows
+//! are deleted. The CSV windows of `MassEditPopupMenu.cs` are in the package `param-data-transfer`.
 
 mod planner;
 mod scripts;
