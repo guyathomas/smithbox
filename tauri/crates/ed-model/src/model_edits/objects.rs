@@ -79,7 +79,7 @@ fn model(project: &mut Project, doc: DocId) -> Result<&mut ModelDoc> {
 }
 
 /// Those that can be added, removed and moved: not the files beside the model, nor its skeletons.
-fn listed(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
+pub(super) fn listed(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
     let mut listed = Vec::with_capacity(objects.len());
     for object in objects {
         if model.place(*object).is_some_and(|(kind, _)| kind.is_listed()) && !listed.contains(object) {

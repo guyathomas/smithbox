@@ -9,8 +9,8 @@ use ts_rs::TS;
 use super::add::{new_bone, new_dummy, new_material};
 use super::describe::name_object;
 use super::fields::gone;
-use super::objects::{DeleteObjects, DuplicateObjects, Move, ReorderObject};
-use super::transform::{attach, pull_to, reparent};
+use super::objects::{listed, DeleteObjects, DuplicateObjects, Move, ReorderObject};
+use super::transform::{attach, movable, pull_to, reparent};
 use crate::model_core::{
     self, history, reload_from_disk, revert_to_vanilla, show_model, text, ModelBank, ModelList, ModelViews,
 };
@@ -58,9 +58,12 @@ pub fn register(r: &mut Registry) {
         })
     });
     r.edit("model/object/move", |project, args: MoveObject| {
-        with_objects(project, &args.objects, |project, model, objects| match objects {
-            [object] => Ok(boxed(ReorderObject::new(project, model, *object, args.to)?)),
-            _ => Err(AppError::refused(text(project, "MODEL_Action_Order_Map_Object_Error", &[]))),
+        with_objects(project, &args.objects, |project, model, objects| {
+            match listed(project.parts.get::<ModelBank>()?.open(model)?, objects)[..] {
+                [object] => Ok(boxed(ReorderObject::new(project, model, object, args.to)?)),
+                [] => Err(nothing_selected(project)),
+                _ => Err(AppError::refused(text(project, "MODEL_Action_Order_Map_Object_Error", &[]))),
+            }
         })
     });
     r.edit("model/object/reparent", |project, args: SetBone| {
@@ -72,7 +75,11 @@ pub fn register(r: &mut Registry) {
     r.edit("model/object/pull", |project, args: PullObjects| {
         let point = vector(args.point);
         with_objects(project, &args.objects, |project, model, objects| {
-            any(project, pull_to(project, model, objects, point)?)
+            // Nothing to do when they are there already
+            match movable(project.parts.get::<ModelBank>()?.open(model)?, objects)[..] {
+                [] => Err(nothing_selected(project)),
+                _ => pull_to(project, model, objects, point),
+            }
         })
     });
 }

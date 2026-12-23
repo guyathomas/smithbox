@@ -698,6 +698,11 @@ fn commands_edit_what_is_selected() {
     let two = run("model/object/move", json!({ "view": view, "objects": dummies, "to": "top" })).err().unwrap();
     assert_eq!(two.message, world.text("MODEL_Action_Order_Map_Object_Error", &[]));
     assert!(run("model/object/move", json!({ "view": view, "objects": [dummies[2]], "to": "up" })).unwrap().is_null());
+    // The skeletons are in no list, so they don't count
+    let with_skeletons = json!({ "view": view, "objects": [skeletons[0], dummies[2]], "to": "up" });
+    assert!(run("model/object/move", with_skeletons).unwrap().is_null());
+    let refused = run("model/object/move", json!({ "view": view, "objects": skeletons, "to": "up" })).err().unwrap();
+    assert_eq!(refused.message, world.text("MODEL_Tools_Log_No_Object_Selected", &[]));
 
     run("model/object/add-dummy", json!({ "view": view, "point": [1.0, 2.0, 3.0] })).unwrap();
     run("model/object/add-bone", json!({ "view": view })).unwrap();
@@ -705,7 +710,12 @@ fn commands_edit_what_is_selected() {
     run("model/object/add-material", json!({ "view": view })).unwrap();
     run("model/object/reparent", json!({ "view": view, "object": nodes[6], "bone": nodes[1] })).unwrap();
     run("model/object/attach", json!({ "view": view, "object": dummies[1], "bone": null })).unwrap();
-    run("model/object/pull", json!({ "view": view, "objects": [nodes[6]], "point": [0.0, 9.0, 0.0] })).unwrap();
+    let pull = json!({ "view": view, "objects": [nodes[6]], "point": [0.0, 9.0, 0.0] });
+    run("model/object/pull", pull.clone()).unwrap();
+    // It is there now
+    assert!(run("model/object/pull", pull).unwrap().is_null());
+    let refused = run("model/object/pull", json!({ "view": view, "objects": skeletons, "point": [0.0, 9.0, 0.0] }));
+    assert_eq!(refused.err().unwrap().message, world.text("MODEL_Tools_Log_No_Object_Selected", &[]));
     assert!(close(world_position(&flver(&world, model), 6), Vector3::new(0.0, 9.0, 0.0)));
 
     let shown = &state()["model"];
