@@ -8,8 +8,7 @@ const MAX_WARNINGS: usize = 1_000_000;
 /// Warns if two names of the same register are live at the same time, since dropping their subscripts would mix them up.
 pub fn run(ir: &mut Ir, _: &mut FunctionContext, function: FunctionRef) -> Result<bool> {
     let ssa_variables = std::mem::take(&mut ir[function].ssa_variables);
-    let liveness = function.compute_global_liveness(ir, &ssa_variables);
-    let liveness = liveness?;
+    let liveness = function.compute_global_liveness(ir, &ssa_variables)?;
 
     // The C# joins the live ranges of the phi functions here. It doesn't use the result, but fails if a name is missing.
     for &block in ir[function].block_list() {

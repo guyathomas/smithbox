@@ -1,0 +1,2197 @@
+[
+  {
+    "Name": "closures",
+    "Data": null,
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "@closures.lua",
+        "Path": null,
+        "Numbers": "0 0 0 0 0 8 0",
+        "Constants": [
+          "TypeNumber 0",
+          "TypeString MakeCounter",
+          "TypeNumber 1",
+          "TypeNumber 3",
+          "TypeNumber 2",
+          "TypeString x",
+          "TypeNumber 10"
+        ],
+        "Locals": [
+          "count 1 29",
+          "names 2 29",
+          "add 5 29",
+          "i 12 19",
+          "(for limit) 12 19",
+          "(for step) 12 19",
+          "j 13 17",
+          "fib 22 29"
+        ],
+        "LocalsAt": [
+          "1: count",
+          "2: names",
+          "5: add",
+          "12: i",
+          "13: j",
+          "22: fib"
+        ],
+        "UpValueNames": [],
+        "Children": "1 3 6 7",
+        "Bytecode": "da0a5149"
+      },
+      {
+        "Id": 1,
+        "Name": null,
+        "Path": null,
+        "Numbers": "3 2 1 0 0 3 2",
+        "Constants": [
+          "TypeNumber 1"
+        ],
+        "Locals": [
+          "name 0 10"
+        ],
+        "LocalsAt": [
+          "0: name"
+        ],
+        "UpValueNames": [
+          "count",
+          "names"
+        ],
+        "Children": "2",
+        "Bytecode": "942e00c5"
+      },
+      {
+        "Id": 2,
+        "Name": null,
+        "Path": null,
+        "Numbers": "6 2 1 0 0 3 2",
+        "Constants": [
+          "TypeNumber 1"
+        ],
+        "Locals": [
+          "suffix 0 8"
+        ],
+        "LocalsAt": [
+          "0: suffix"
+        ],
+        "UpValueNames": [
+          "count",
+          "name"
+        ],
+        "Children": "",
+        "Bytecode": "79e43308"
+      },
+      {
+        "Id": 3,
+        "Name": null,
+        "Path": null,
+        "Numbers": "11 0 1 0 0 5 0",
+        "Constants": [
+          "TypeNumber 0",
+          "TypeNumber 1",
+          "TypeString next",
+          "TypeString reset"
+        ],
+        "Locals": [
+          "start 0 13",
+          "n 3 13",
+          "step 4 13",
+          "self 5 13"
+        ],
+        "LocalsAt": [
+          "0: start",
+          "3: n",
+          "4: step",
+          "5: self"
+        ],
+        "UpValueNames": [],
+        "Children": "4 5",
+        "Bytecode": "2858b1ed"
+      },
+      {
+        "Id": 4,
+        "Name": null,
+        "Path": null,
+        "Numbers": "15 2 0 0 0 2 2",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "n",
+          "step"
+        ],
+        "Children": "",
+        "Bytecode": "f6f9d4fb"
+      },
+      {
+        "Id": 5,
+        "Name": null,
+        "Path": null,
+        "Numbers": "19 1 1 0 0 2 1",
+        "Constants": [],
+        "Locals": [
+          "to 0 1"
+        ],
+        "LocalsAt": [
+          "0: to"
+        ],
+        "UpValueNames": [
+          "n"
+        ],
+        "Children": "",
+        "Bytecode": "df991a66"
+      },
+      {
+        "Id": 6,
+        "Name": null,
+        "Path": null,
+        "Numbers": "26 2 0 0 0 2 2",
+        "Constants": [
+          "TypeNumber 1"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "j",
+          "i"
+        ],
+        "Children": "",
+        "Bytecode": "1895bc1d"
+      },
+      {
+        "Id": 7,
+        "Name": null,
+        "Path": null,
+        "Numbers": "28 1 1 0 0 4 1",
+        "Constants": [
+          "TypeNumber 2",
+          "TypeNumber 1"
+        ],
+        "Locals": [
+          "n 0 11"
+        ],
+        "LocalsAt": [
+          "0: n"
+        ],
+        "UpValueNames": [
+          "fib"
+        ],
+        "Children": "",
+        "Bytecode": "6636e101"
+      }
+    ]
+  },
+  {
+    "Name": "text",
+    "Data": null,
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "@text.lua",
+        "Path": null,
+        "Numbers": "0 0 0 0 0 6 0",
+        "Constants": [
+          "TypeString Text",
+          "TypeString name",
+          "TypeString 譛ｨ縺ｮ逡ｪ蜈ｵ",
+          "TypeString say",
+          "TypeString 縲悟燕縺ｸ騾ｲ繧√\u0080阪→險\u0080縺｣縺・",
+          "TypeString path",
+          "TypeString N:\\Script\\ai\\陦ｨ.lua",
+          "TypeString lines",
+          "TypeString 荳\u0080陦檎岼\n莠瑚｡檎岼\t邨ゅｏ繧・",
+          "TypeString quote",
+          "TypeString \"蠑慕畑\" 縺ｨ '蠑慕畑'",
+          "TypeString kana",
+          "TypeString ・ｱ・ｲ・ｳ 繧ｽ 閭ｽ 繝ｼ",
+          "TypeString zero",
+          "TypeString a\u0000b",
+          "TypeString odd",
+          "TypeString ・・",
+          "TypeString empty",
+          "TypeString ",
+          "TypeString print",
+          "TypeString 霍晞屬: ",
+          "TypeString 縲・",
+          "TypeNumber 12",
+          "TypeString m",
+          "TypeString 繧ｭ繝ｼ",
+          "TypeString 蛟､",
+          "TypeString two words",
+          "TypeString end",
+          "TypeString _x1",
+          "TypeString 1x"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "1062675a"
+      }
+    ]
+  },
+  {
+    "Name": "lua50_0",
+    "Data": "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",
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "40 0 4 0 0 15 0",
+        "Constants": [
+          "TypeNumber 279.40878331633695",
+          "TypeInt 820893017979717619",
+          "TypeNil nil",
+          "TypeNumber 329.912196067121"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "1 4",
+        "Bytecode": "00c52759"
+      },
+      {
+        "Id": 1,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "81 3 4 0 0 34 1",
+        "Constants": [
+          "TypeInt 5491347177326401752",
+          "TypeString NULL",
+          "TypeString NULL",
+          "TypeNumber 653.1318214969392",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 2 0",
+          "x 1 2",
+          "(for index) 3 5",
+          "x 1 3"
+        ],
+        "LocalsAt": [
+          "1: x x",
+          "2: 変数"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "2",
+        "Bytecode": "0279bf7d"
+      },
+      {
+        "Id": 2,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "8 3 4 0 1 8 1",
+        "Constants": [],
+        "Locals": [
+          "x 3 0",
+          " 3 3",
+          " 0 5"
+        ],
+        "LocalsAt": [
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "3",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 3,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "20 2 4 0 1 12 1",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNumber 732.7173080913337",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 1 1",
+          "変数 0 2",
+          " 3 6",
+          "x 1 7",
+          " 1 2"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "1: 変数 x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "920543bf"
+      },
+      {
+        "Id": 4,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "74 4 3 0 1 18 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeInt 4825333507287517311",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 2 4",
+          "変数 3 7"
+        ],
+        "LocalsAt": [
+          "2: 変数",
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "5 9 11",
+        "Bytecode": "a22ef604"
+      },
+      {
+        "Id": 5,
+        "Name": null,
+        "Path": null,
+        "Numbers": "82 0 0 0 1 32 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeInt 2725432324538968911"
+        ],
+        "Locals": [
+          "(for index) 3 6",
+          "x 3 3"
+        ],
+        "LocalsAt": [
+          "3: x"
+        ],
+        "UpValueNames": [],
+        "Children": "6 7 8",
+        "Bytecode": "f6fb72d0"
+      },
+      {
+        "Id": 6,
+        "Name": null,
+        "Path": null,
+        "Numbers": "78 3 0 0 1 16 1",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeInt 1895531261747769331"
+        ],
+        "Locals": [
+          "変数 2 4",
+          " 0 2",
+          "(for index) 0 1",
+          "x 3 4"
+        ],
+        "LocalsAt": [
+          "2: 変数",
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 7,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "23 2 4 0 1 42 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 6402614277868382816"
+        ],
+        "Locals": [
+          "x 3 0"
+        ],
+        "LocalsAt": [
+          "3: x"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "2b11193f"
+      },
+      {
+        "Id": 8,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "89 1 0 0 1 12 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeString NULL",
+          "TypeNumber 692.5282905309127"
+        ],
+        "Locals": [
+          "変数 2 5",
+          "(for index) 2 3",
+          " 3 6"
+        ],
+        "LocalsAt": [
+          "2: 変数"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "3c0217d5"
+      },
+      {
+        "Id": 9,
+        "Name": null,
+        "Path": null,
+        "Numbers": "53 4 2 0 1 27 2",
+        "Constants": [],
+        "Locals": [
+          " 3 6"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "10",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 10,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "80 2 0 0 0 6 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNumber 792.394617475753",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 5098348054720679764",
+          "TypeNil nil",
+          "TypeString NULL"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "0db93081"
+      },
+      {
+        "Id": 11,
+        "Name": null,
+        "Path": null,
+        "Numbers": "67 2 1 0 1 19 1",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNumber 686.9681313107573",
+          "TypeNil nil",
+          "TypeNumber 176.09788159658103",
+          "TypeNumber 990.3682279355676",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "(for index) 1 2",
+          "x 1 8",
+          "変数 0 5",
+          "x 2 0",
+          "x 2 8"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "1: x",
+          "2: x x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "12 13",
+        "Bytecode": "d86a2a1f"
+      },
+      {
+        "Id": 12,
+        "Name": null,
+        "Path": null,
+        "Numbers": "78 4 4 0 0 2 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "x 3 0",
+          " 2 8",
+          "変数 0 8",
+          "変数 0 1"
+        ],
+        "LocalsAt": [
+          "0: 変数 変数",
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "065072ae"
+      },
+      {
+        "Id": 13,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "50 4 4 0 1 41 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 4031746344633977513",
+          "TypeString ソ\n",
+          "TypeString NULL",
+          "TypeNil nil",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "x 2 1",
+          "x 3 6",
+          " 2 6",
+          "(for index) 0 2"
+        ],
+        "LocalsAt": [
+          "2: x",
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "62799cf3"
+      }
+    ]
+  },
+  {
+    "Name": "lua50_1",
+    "Data": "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",
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "18 2 1 0 1 45 1",
+        "Constants": [
+          "TypeString NULL"
+        ],
+        "Locals": [
+          " 3 6",
+          "x 0 2",
+          "(for index) 1 8"
+        ],
+        "LocalsAt": [
+          "0: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "1 5 9",
+        "Bytecode": "33c12360"
+      },
+      {
+        "Id": 1,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "53 2 1 0 0 43 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeInt 6595283530272855213",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeString NULL"
+        ],
+        "Locals": [
+          "(for index) 1 2",
+          " 0 0",
+          " 0 8",
+          "(for index) 2 6",
+          " 2 5"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "2",
+        "Bytecode": "2f3f3b04"
+      },
+      {
+        "Id": 2,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "94 3 2 0 1 37 0",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "3 4",
+        "Bytecode": "94aafa9b"
+      },
+      {
+        "Id": 3,
+        "Name": null,
+        "Path": null,
+        "Numbers": "24 1 3 0 1 35 2",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeInt 709066323568349871",
+          "TypeString ソ\n",
+          "TypeString NULL",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "(for index) 3 1",
+          "変数 3 4"
+        ],
+        "LocalsAt": [
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "640cb41a"
+      },
+      {
+        "Id": 4,
+        "Name": null,
+        "Path": null,
+        "Numbers": "23 4 4 0 0 46 1",
+        "Constants": [],
+        "Locals": [
+          " 0 2",
+          "x 2 2",
+          " 2 5",
+          "変数 3 2"
+        ],
+        "LocalsAt": [
+          "2: x",
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "c8ff0846"
+      },
+      {
+        "Id": 5,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "41 3 0 0 1 18 2",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 716.3544864004266",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          " 1 3",
+          " 3 2"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "6",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 6,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "29 1 2 0 0 16 1",
+        "Constants": [
+          "TypeString NULL"
+        ],
+        "Locals": [
+          "x 3 1",
+          "(for index) 1 7"
+        ],
+        "LocalsAt": [
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "7 8",
+        "Bytecode": "49bb3b06"
+      },
+      {
+        "Id": 7,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "71 4 3 0 0 12 1",
+        "Constants": [
+          "TypeString NULL",
+          "TypeNil nil",
+          "TypeString NULL",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 1382450896581905294",
+          "TypeNil nil",
+          "TypeNumber 914.0918231169189"
+        ],
+        "Locals": [
+          "変数 0 8",
+          " 2 3",
+          "x 2 7",
+          "(for index) 2 6"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "2: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "a4a3dc5c"
+      },
+      {
+        "Id": 8,
+        "Name": null,
+        "Path": null,
+        "Numbers": "5 2 3 0 0 6 2",
+        "Constants": [
+          "TypeNumber 645.1769795479146",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNumber 299.4090748482426",
+          "TypeString NULL",
+          "TypeInt 5127520377747363787"
+        ],
+        "Locals": [
+          " 2 1",
+          "(for index) 0 2"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "89d4acc7"
+      },
+      {
+        "Id": 9,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "69 3 4 0 1 4 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeInt 4803434825033864255"
+        ],
+        "Locals": [
+          "(for index) 0 3",
+          "x 3 7",
+          "x 2 8",
+          " 2 1",
+          "x 3 5"
+        ],
+        "LocalsAt": [
+          "2: x",
+          "3: x x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "10 14",
+        "Bytecode": "c3ce1eb4"
+      },
+      {
+        "Id": 10,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "98 4 1 0 0 34 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString NULL",
+          "TypeString NULL",
+          "TypeInt 5605938638308004118",
+          "TypeNil nil",
+          "TypeString NULL"
+        ],
+        "Locals": [
+          "(for index) 1 1",
+          "変数 2 3",
+          "変数 1 1",
+          "変数 3 7"
+        ],
+        "LocalsAt": [
+          "1: 変数",
+          "2: 変数",
+          "3: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "11 12 13",
+        "Bytecode": "1a7a13f8"
+      },
+      {
+        "Id": 11,
+        "Name": null,
+        "Path": null,
+        "Numbers": "62 1 1 0 0 30 1",
+        "Constants": [
+          "TypeInt 6601046313685775116",
+          "TypeInt 8864397995198915799",
+          "TypeString ソ\n",
+          "TypeInt 5196286953200075754",
+          "TypeString NULL",
+          "TypeInt 2044657897349117436",
+          "TypeNil nil",
+          "TypeNumber 910.4413603946759"
+        ],
+        "Locals": [
+          "(for index) 1 3",
+          " 1 0",
+          " 0 7"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "7b53023a"
+      },
+      {
+        "Id": 12,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "51 1 3 0 0 6 1",
+        "Constants": [
+          "TypeNumber 229.05748534438084",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeNumber 999.3594875556228",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "(for index) 0 4"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "725d45f3"
+      },
+      {
+        "Id": 13,
+        "Name": null,
+        "Path": null,
+        "Numbers": "31 1 1 0 0 40 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 638.2454808979508",
+          "TypeString NULL"
+        ],
+        "Locals": [
+          "(for index) 1 7",
+          "x 1 5",
+          "変数 0 7",
+          "(for index) 3 5"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "1: x"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "4a7598ad"
+      },
+      {
+        "Id": 14,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "69 2 4 0 0 25 1",
+        "Constants": [],
+        "Locals": [
+          "(for index) 1 1",
+          "変数 2 5",
+          " 3 8",
+          "x 0 6"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "2: 変数"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "15 16 17",
+        "Bytecode": "63c3c2e5"
+      },
+      {
+        "Id": 15,
+        "Name": null,
+        "Path": null,
+        "Numbers": "68 1 0 0 1 19 2",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "(for index) 3 4",
+          "x 3 6"
+        ],
+        "LocalsAt": [
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "5c183d5c"
+      },
+      {
+        "Id": 16,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "49 1 1 0 1 20 0",
+        "Constants": [
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "x 0 7",
+          " 1 5",
+          "変数 1 7"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "1: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "07f8f052"
+      },
+      {
+        "Id": 17,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "98 2 1 0 1 27 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "x 1 4"
+        ],
+        "LocalsAt": [
+          "1: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "ce7da6ee"
+      }
+    ]
+  },
+  {
+    "Name": "lua50_2",
+    "Data": "G0x1YVABBAgEBggJCQitCZNo5/V9QQoAAAAAAAAAQJFPkGkubHVhAAQAAAAABAAQBAAAAGJ+uwjZc0tBsNs4EKeVRXkBAAAADAAAAAAAAAAoZm9yIGluZGV4KQAAAAAAAQAAAAEAAAADAAAAAAAAAHVwAAgAAAAEBAAAAAAAAACDXAoABwEBE6yyA3XrBBMRAQAEBAAAAAAAAACDXAoAAQEBAQAAAAAEAAAAQn3FWY6DhXExddcuugb9OQ==",
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "4 0 4 0 0 16 1",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 1230332532529279660",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "(for index) 0 1"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "d26cfca6"
+      }
+    ]
+  },
+  {
+    "Name": "lua50_3",
+    "Data": "G0x1YVABBAgEBggJCQitCZNo5/V9QQAAAAAAAAAAWQAAAAEAABAAAAAAAAAAAAIAAAADAAAAAAAAAHVwAAMAAAAAAAAAdXAAAgAAABNjqZTQSQmlLBO6dX9JCPsmBQEAAAAAAAAAAAAAAAoAAAACAgAtAQAAAEH8mREEAAAAAgAAAAAAAAB4AAEAAAAHAAAAAgAAAAAAAAB4AAAAAAABAAAAAAAAAAAAAAABAAAABAAAAAwAAAAAAAAAKGZvciBpbmRleCkAAgAAAAIAAAAAAAAAAQAAAAQAAAAAAAAAAAMAAAAKAAAAAAAAAECRT5BpLmx1YQAvAAAABAAAFwMAAACw5uVE5DVhDBQAbiwDAAAADAAAAAAAAAAoZm9yIGluZGV4KQABAAAAAgAAAAIAAAAAAAAAeAAAAAAAAgAAAAIAAAAAAAAAeAABAAAABAAAAAEAAAADAAAAAAAAAHVwAAQAAAAHBAQAAAAAAAAAg1wKAAQEAAAAAAAAAINcCgADaG50kjM3UkAAAAAABAAAALTwZgb6uX4r59OMHD4HhyoKAAAAAAAAAECRT5BpLmx1YQAgAAAAAwQBBQMAAABg3tQJNdgJb62XfRcFAAAAAgAAAAAAAAB4AAAAAAAEAAAAAgAAAAAAAAB4AAIAAAAAAAAAAgAAAAAAAAB4AAIAAAABAAAAAgAAAAAAAAB4AAIAAAACAAAABQAAAAAAAACVz5CUAAIAAAAFAAAAAAAAAAQAAAAHA8Gm5T9gk4FABwADAAAAAAAAAAAAAABXAAAAAgEBEwAAAAACAAAAAgAAAAAAAAB4AAEAAAAEAAAADAAAAAAAAAAoZm9yIGluZGV4KQACAAAABwAAAAIAAAADAAAAAAAAAHVwAAMAAAAAAAAAdXAABAAAAAcHE0P1oAXX2TMnAAAAAAAAAAAAAAAAAAAAAABSAAAAAAEBHwUAAAClu3gQuufiHU8s7B1wTvoYAIM+EQQAAAAFAAAAAAAAAJXPkJQAAQAAAAEAAAAFAAAAAAAAAJXPkJQAAQAAAAgAAAACAAAAAAAAAHgAAQAAAAcAAAAMAAAAAAAAAChmb3IgaW5kZXgpAAEAAAADAAAAAQAAAAMAAAAAAAAAdXAABQAAAAOY7G0mTPZCQBQEAAAAAAAAAINcCgAUBAAAAAAAAACDXAoAAAPrkddt9YiBQAAAAAAAAAAACgAAAAAAAABAkU+QaS5sdWEASgAAAAIAAB4EAAAAkEM+LxDGIww+JxU1lY5sJwUAAAAFAAAAAAAAAJXPkJQAAwAAAAEAAAAAAAAAAAAAAAIAAAADAAAADAAAAAAAAAAoZm9yIGluZGV4KQACAAAABwAAAAIAAAAAAAAAeAADAAAABQAAAAIAAAAAAAAAeAACAAAAAgAAAAEAAAADAAAAAAAAAHVwAAUAAAAUAAAAAAAAAAAUAAAAAAAAAAAEBAAAAAAAAACDXAoAAQEBAAAAAAADAAAAo7JJfw+Rvys8thUbAAAAAAAAAAAAAAAAFAAAAAADARIFAAAAhXe2F7U/Xi/OTIIrvyHjQPMMcGAFAAAAAgAAAAAAAAB4AAMAAAADAAAADAAAAAAAAAAoZm9yIGluZGV4KQADAAAAAwAAAAwAAAAAAAAAKGZvciBpbmRleCkAAgAAAAYAAAACAAAAAAAAAHgAAwAAAAAAAAACAAAAAAAAAHgAAQAAAAAAAAABAAAAAwAAAAAAAAB1cAAIAAAAFAQAAAAAAAAAg1wKABQEAAAAAAAAAINcCgAHA64nX+HWk1lAFAQAAAAAAAAAg1wKAANjtxGMsdtmQBMa7dj0crksLwMHOaBmg9yIQAAAAAACAAAAWpQ7Po4mQR4BAAAA4wQ+fgQAAAAlHcVA8hzvMXTxhhlLDRgU",
+    "Version": "Lua50",
+    "Header": "80 1 4 8 4 6 8 9 9 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": null,
+        "Path": null,
+        "Numbers": "89 1 0 0 0 16 2",
+        "Constants": [
+          "TypeInt 3216987721462753635",
+          "TypeInt 371260032316044730"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "1",
+        "Bytecode": "45f438ca"
+      },
+      {
+        "Id": 1,
+        "Name": null,
+        "Path": null,
+        "Numbers": "10 2 2 0 0 45 0",
+        "Constants": [
+          "TypeString NULL"
+        ],
+        "Locals": [
+          "x 1 7",
+          "x 0 1",
+          " 1 4",
+          "(for index) 2 2"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "1: x"
+        ],
+        "UpValueNames": [],
+        "Children": "2 3 7",
+        "Bytecode": "6da6761e"
+      },
+      {
+        "Id": 2,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "47 4 0 0 0 23 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNumber 72.86252271051637"
+        ],
+        "Locals": [
+          "(for index) 1 2",
+          "x 0 2",
+          "x 1 4"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "1: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "43fb8adf"
+      },
+      {
+        "Id": 3,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "32 3 4 0 1 5 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNumber 562.421996874",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "x 0 4",
+          "x 2 0",
+          "x 2 1",
+          "x 2 2",
+          "変数 2 5"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "2: x x x 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "4 5 6",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 4,
+        "Name": null,
+        "Path": null,
+        "Numbers": "87 2 1 0 1 19 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeInt 2824840908827063619",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "x 1 4",
+          "(for index) 2 7"
+        ],
+        "LocalsAt": [
+          "1: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 5,
+        "Name": null,
+        "Path": null,
+        "Numbers": "82 0 1 0 1 31 1",
+        "Constants": [
+          "TypeNumber 37.924198917077945",
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 561.1198384133726"
+        ],
+        "Locals": [
+          "変数 1 1",
+          "変数 1 8",
+          "x 1 7",
+          "(for index) 1 3"
+        ],
+        "LocalsAt": [
+          "1: 変数 変数 x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 6,
+        "Name": "@前進.lua",
+        "Path": null,
+        "Numbers": "74 2 0 0 0 30 1",
+        "Constants": [
+          "TypeString NULL",
+          "TypeString NULL",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 3 1",
+          " 2 3",
+          "(for index) 2 7",
+          "x 3 5",
+          "x 2 2"
+        ],
+        "LocalsAt": [
+          "2: x",
+          "3: 変数 x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "5035b880"
+      },
+      {
+        "Id": 7,
+        "Name": null,
+        "Path": null,
+        "Numbers": "20 0 3 0 1 18 1",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 102.3099902562378",
+          "TypeString ソ\n",
+          "TypeNumber 182.86542323551393",
+          "TypeInt 3399295722143149338",
+          "TypeNumber 795.5641605870632"
+        ],
+        "Locals": [
+          "x 3 3",
+          "(for index) 3 3",
+          "(for index) 2 6",
+          "x 3 0",
+          "x 1 0"
+        ],
+        "LocalsAt": [
+          "1: x",
+          "3: x x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "ddfe3c39"
+      }
+    ]
+  },
+  {
+    "Name": "hks_0",
+    "Data": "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",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 4 26 0 0 3",
+        "Constants": [
+          "TypeNumber 16.270821921653496",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 0 4"
+        ],
+        "LocalsAt": [
+          "0: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "1 2",
+        "Bytecode": "1d334d0c"
+      },
+      {
+        "Id": 1,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 4 15 0 0 0",
+        "Constants": [
+          "TypeBoolean false",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 940.2176602465183",
+          "TypeString ソ\n",
+          "TypeNumber 710.546358819374",
+          "TypeString ソ\n"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "9688e91a"
+      },
+      {
+        "Id": 2,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 0 34 0 0 1",
+        "Constants": [
+          "TypeNumber 828.4977962395632",
+          "TypeString ソ\n",
+          "TypeNumber 156.4879385551847",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeBoolean true"
+        ],
+        "Locals": [
+          "変数 1 5",
+          "(for index) 2 1",
+          "x 0 5",
+          "(for index) 3 0"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "1: 変数"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "3 7",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 3,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 1 44 0 0 0",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNumber 172.24203803215272",
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNumber 492.8031538113966"
+        ],
+        "Locals": [
+          "x 3 3",
+          "変数 1 7"
+        ],
+        "LocalsAt": [
+          "1: 変数",
+          "3: x"
+        ],
+        "UpValueNames": [],
+        "Children": "4 5 6",
+        "Bytecode": "7155749c"
+      },
+      {
+        "Id": 4,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 0 38 0 0 0",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "8344a652"
+      },
+      {
+        "Id": 5,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 2 40 0 0 3",
+        "Constants": [
+          "TypeNumber 750.7933116288824",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 663.395864266621",
+          "TypeBoolean true",
+          "TypeNumber 264.6924495998269"
+        ],
+        "Locals": [
+          " 0 8",
+          "(for index) 1 8",
+          "(for index) 3 3",
+          "x 2 3"
+        ],
+        "LocalsAt": [
+          "2: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "8de6bb24"
+      },
+      {
+        "Id": 6,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 3 22 0 0 0",
+        "Constants": [
+          "TypeString NULL",
+          "TypeNumber 424.9981429544269",
+          "TypeBoolean false"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "66dc3233"
+      },
+      {
+        "Id": 7,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 3 15 0 0 3",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString NULL",
+          "TypeString ソ\n",
+          "TypeNumber 822.2355860389004"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "8",
+        "Bytecode": "434e8c24"
+      },
+      {
+        "Id": 8,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 2 25 0 0 2",
+        "Constants": [
+          "TypeBoolean true",
+          "TypeNil nil",
+          "TypeString ソ\n",
+          "TypeNumber 543.6751635482885",
+          "TypeString ソ\n",
+          "TypeNumber 289.78035146825965",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 1 1",
+          "(for index) 2 5",
+          "(for index) 2 6",
+          "変数 1 2"
+        ],
+        "LocalsAt": [
+          "1: 変数 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "fac3d81d"
+      }
+    ]
+  },
+  {
+    "Name": "hks_1",
+    "Data": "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",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 4",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 4 4 0 0 2",
+        "Constants": [
+          "TypeNil nil",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          " 1 5",
+          "変数 0 7",
+          "変数 1 5",
+          "変数 2 0"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "1: 変数",
+          "2: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "1 8",
+        "Bytecode": "d4f16f0f"
+      },
+      {
+        "Id": 1,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 2 6 0 0 3",
+        "Constants": [
+          "TypeNumber 291.72259521484375",
+          "TypeNumber 985.4239501953125",
+          "TypeBoolean false"
+        ],
+        "Locals": [
+          "(for index) 0 5",
+          "(for index) 3 6"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "2 3 4",
+        "Bytecode": "5ea0c37d"
+      },
+      {
+        "Id": 2,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 3 39 0 0 3",
+        "Constants": [
+          "TypeString NULL",
+          "TypeNumber 111.98507690429688",
+          "TypeBoolean true",
+          "TypeString ソ\n",
+          "TypeNumber 48.49418640136719",
+          "TypeNumber 63.410423278808594",
+          "TypeString ソ\n",
+          "TypeBoolean false"
+        ],
+        "Locals": [
+          "x 1 3",
+          " 1 2"
+        ],
+        "LocalsAt": [
+          "1: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "41923605"
+      },
+      {
+        "Id": 3,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 1 36 0 0 3",
+        "Constants": [
+          "TypeBoolean false",
+          "TypeNumber 975.0947875976562",
+          "TypeBoolean false",
+          "TypeBoolean true",
+          "TypeString ソ\n",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "変数 0 1",
+          " 1 1",
+          " 0 3",
+          "x 0 4"
+        ],
+        "LocalsAt": [
+          "0: 変数 x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "2b5f279b"
+      },
+      {
+        "Id": 4,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 2 9 0 0 3",
+        "Constants": [
+          "TypeBoolean true",
+          "TypeString ソ\n",
+          "TypeString NULL",
+          "TypeBoolean true",
+          "TypeNumber 77.38671112060547",
+          "TypeNumber 456.67230224609375",
+          "TypeBoolean false",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "変数 0 5",
+          "x 0 2"
+        ],
+        "LocalsAt": [
+          "0: 変数 x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "5 6 7",
+        "Bytecode": "400ec6de"
+      },
+      {
+        "Id": 5,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 3 10 0 0 0",
+        "Constants": [],
+        "Locals": [
+          "(for index) 3 8",
+          "変数 2 7",
+          " 2 7",
+          "(for index) 0 1"
+        ],
+        "LocalsAt": [
+          "2: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "c1c65860"
+      },
+      {
+        "Id": 6,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 2 40 0 0 2",
+        "Constants": [
+          "TypeNumber 532.7288818359375",
+          "TypeBoolean true",
+          "TypeNumber 329.6792297363281",
+          "TypeNumber 81.55562591552734",
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeBoolean false"
+        ],
+        "Locals": [
+          "x 2 0"
+        ],
+        "LocalsAt": [
+          "2: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "b7823710"
+      },
+      {
+        "Id": 7,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 0 2 0 0 0",
+        "Constants": [],
+        "Locals": [
+          "変数 1 4"
+        ],
+        "LocalsAt": [
+          "1: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 8,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 2 0 0 0 1",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "9",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 9,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 3 48 0 0 3",
+        "Constants": [
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "x 3 0",
+          "x 0 3",
+          "変数 2 1",
+          " 1 4"
+        ],
+        "LocalsAt": [
+          "0: x",
+          "2: 変数",
+          "3: x"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "10",
+        "Bytecode": "df9a75ed"
+      },
+      {
+        "Id": 10,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 2 35 0 0 0",
+        "Constants": [
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "変数 0 7",
+          "x 0 2",
+          "変数 1 5",
+          "x 2 2"
+        ],
+        "LocalsAt": [
+          "0: 変数 x",
+          "1: 変数",
+          "2: x"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "f35e7550"
+      }
+    ]
+  },
+  {
+    "Name": "hks_2",
+    "Data": "G0x1YVEOAAQIBAgAyRnOZhePaO0X47bOL12RzmzXZtPNlV3djkE9SRqF3+ETUC/n/UwQcD+6jEwTVvvcCqQsQhl0zzS88djWUh/SkQPUut8tqtAgxvaUEwgRyjhGYD92WZ3Hn4H7KgxzOh0g6PtIPpsbr2DTDHwj4LssqyagkPHfWzhmDBteMn/ErIzYcyoMyIycKrHeo00hpL7Fz37m06ksQI3D4jGAvXzgD1/vSmyRH+OZBGZAALjrRWhcmGMA3dnirDOdSeZbG2w0/pPtMVpSNK+bTM9D7D/U2JzJJCQZ3zGGDJ0489X8Puj5CwEqY3AAAAAABAAAAAMHA4vIAAAAAAAAAAADA0B4sxnHPmY0A0BD7n/DD9z/A0CHhlQ/zYypek0kQmRvm68AAAACAAAAAUj9aep7iKKrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACeAAAAAABAAAAAwAAAAAAAAACeAAAAAACAAAAAAAAAAAAAAADdXAAAAAAAWzq+xcAAAADAAAAACwlE3GUAAAABQAeblyrWBph6W2BeWtEYWYoXYMqqAAAAABf9lSTMxVneQAAAAIAAAACPfVshzbKhAMAAAAAAAAADkM6XOWJjemAsi5oa3MAAAAAAAAAAAAVc5z2MlqEaFmeymVWU6x/eNyV8AAAAAAAAAAH5aSJ5pWwAAAAAAMAAAAHAAAAAAAAAAAAAAACAAAACAAAAAAAAAADdXAAAAAAAAAAAAN1cAAAAAABeAwCcwAAAAAEAAAAJkFMSMAAAAAAAAAAAgQAAAAAAAAABeOCvQoAAEsSGVpgaR5wAAAABAAAAANEC78JWlkDmAAAAAAAAAAOQzpc5YmN6YCyLmhrcwAAAAAAAAAAB1VwZGF0ZQAAAAAAAAAAAAAAAAIAAAAHAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAQAAAAgAAAAAAAAAB+WkieaVsAAAAAADAAAAAwAAAAAAAAADdXAAAAAAAAAAAAN1cAAAAAAAAAAAA3VwAAAAAAMiq3iQAAAAAgIAAAAITa6+FQAAAAMAAABaBoAIDxVPWiwAIzcAAAAAfjwpUUYxsYAAAAAAAAAAA3k1q/Rq2W09AAAAAAAAAAAAAAAAAAAAAB4BQWAfNC3bAE35YQAAAAAAAAADdXAAAAAAAAAAAAN1cAAAAAAAAAAAA3VwAAAAAAAcVAkSAAAAAgAAAAACMkhANAAAAAUAABCDjREXrOswXioQKXg6VOIvC0MgAAAAAQEANoArAFjv8DcAAAAEAAAAAHhgKk9RsYxXAAAAAAAAAA5DOlzliY3pgLIuaGtzAAAAAAAAAAAHVXBkYXRlAHHkX+Ykl1VmAY4cYlNIC6F8nt6bAAAAAAAAAAflpInmlbAAAAAAAwAAAAMAAAAAAAAAB+WkieaVsAAAAAAAAAAACAAAAAAAAAAH5aSJ5pWwAAAAAAEAAAAIAAAAAAAAAAJ4AAAAAAIAAAABAAAAAH6RwkgAAAAAAQAAAAIXJm5gAAAABQA+4cpDZWdPeTRZQj0xtl2BHkQM+AAAAAAm1AOLLpxtCQAAAAAAAAACRoQtR2irpiYAAAAAAAAAAAAAAAAAAAAHVXBkYXRlAHCu961KlD6fKAraySZkeXceWChQAAAAAAAAAAN1cAAAAAAAAAAAA3VwAAAAAAA=",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 0 3 0 0 1",
+        "Constants": [
+          "TypeNumber 395.1937935292692",
+          "TypeNumber 39.863273985620246",
+          "TypeNumber 752.7911373194266"
+        ],
+        "Locals": [
+          "x 1 3",
+          "x 2 0"
+        ],
+        "LocalsAt": [
+          "1: x",
+          "2: x"
+        ],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "1",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 1,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 3 44 0 0 2",
+        "Constants": [],
+        "Locals": [
+          "変数 3 7",
+          " 2 8"
+        ],
+        "LocalsAt": [
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "2",
+        "Bytecode": "3ab28ed5"
+      },
+      {
+        "Id": 2,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 0 38 0 0 3",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          " 2 7",
+          " 0 4",
+          " 1 8",
+          "変数 3 3"
+        ],
+        "LocalsAt": [
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "3 4 5",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 3,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 2 8 0 0 3",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "817898d2"
+      },
+      {
+        "Id": 4,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 2 2 0 0 0",
+        "Constants": [
+          "TypeBoolean false"
+        ],
+        "Locals": [
+          "変数 3 3",
+          "変数 0 8",
+          "変数 1 8",
+          "x 2 1"
+        ],
+        "LocalsAt": [
+          "0: 変数",
+          "1: 変数",
+          "2: x",
+          "3: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "ee5178e4"
+      },
+      {
+        "Id": 5,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 0 2 0 0 2",
+        "Constants": [],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "d4bdeada"
+      }
+    ]
+  },
+  {
+    "Name": "hks_3",
+    "Data": "G0x1YVEOAAQIBAQAPbXHc6FgABema0LXGhsoLiN7M5/NkIXGbD6Aafhn2A/P66rIA/TB2xM2tqtXtbbwlbJx1BmcdawwAAdj4JYfPpIyCC9xYCouuleMl9nZbraIj9RF9QT1Mnb9mAPtXvt9F3gYJKyHfzSIQxnCEN7TVpJQ2lHB2kiOPdW5c8gnQVtbD4BgwUkKAQ+fvLLqMiKYKUFwnIOquz0wiufWzQtsYAK+ZwBdc5VIRtlBIR2VowqzIUmGtqXYsVRDMDZiMzMDM1yvLMshOrasKFWpaZkfmubcI6zC5ald5bWsGkNe5hOmPXcNgowAAAADBAAAABcfakCsAAAAAwBzXexqSbL0HG0XVvYAAAAFAQABAQADQ5xFhQNCcar3Q01AgSD828MAAAABAAAAAilZjsMjO2neAAAAAAAAAAAAAAAAAAAAAA/Br6g5s2gRJxEYYwAAAAAAAAAMKGZvciBpbmRleCkAAAAAAQAAAAAAAAAAAAAAA3VwAAAAAAAAAAADdXAAAAAAAA==",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 4",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 3 23 0 0 2",
+        "Constants": [
+          "TypeBoolean false",
+          "TypeBoolean true",
+          "TypeNil nil",
+          "TypeNumber 312.5431213378906",
+          "TypeNumber 60.41695785522461"
+        ],
+        "Locals": [
+          "(for index) 1 0"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "46a50378"
+      }
+    ]
+  },
+  {
+    "Name": "hks_4",
+    "Data": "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",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 8",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 4 33 0 0 0",
+        "Constants": [
+          "TypeBoolean true",
+          "TypeNil nil",
+          "TypeNumber 587.7285360301512",
+          "TypeBoolean false",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeBoolean true"
+        ],
+        "Locals": [
+          "(for index) 0 2",
+          "(for index) 3 5",
+          "変数 3 2",
+          " 2 8"
+        ],
+        "LocalsAt": [
+          "3: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "1 2 8",
+        "Bytecode": "a94b165b"
+      },
+      {
+        "Id": 1,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 1 37 0 0 1",
+        "Constants": [
+          "TypeNil nil",
+          "TypeNumber 814.9415314267118",
+          "TypeNil nil",
+          "TypeBoolean false",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeNumber 565.0040267803726"
+        ],
+        "Locals": [],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "00b6be37"
+      },
+      {
+        "Id": 2,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 0 3 0 0 1",
+        "Constants": [
+          "TypeBoolean false",
+          "TypeNumber 60.80263297110919",
+          "TypeNumber 892.1677586120403",
+          "TypeNumber 595.8369749578819",
+          "TypeNumber 148.08899031397374",
+          "TypeNumber 851.9778558295117"
+        ],
+        "Locals": [
+          " 1 0",
+          "(for index) 3 3",
+          "(for index) 3 1",
+          "(for index) 3 3"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up"
+        ],
+        "Children": "3 4",
+        "Bytecode": "334e8ff0"
+      },
+      {
+        "Id": 3,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 0 13 0 0 3",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNil nil",
+          "TypeNumber 496.27175158647435",
+          "TypeNil nil",
+          "TypeBoolean false",
+          "TypeNumber 423.7652478850285"
+        ],
+        "Locals": [
+          "変数 2 7",
+          "x 1 3"
+        ],
+        "LocalsAt": [
+          "1: x",
+          "2: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "7dee05d0"
+      },
+      {
+        "Id": 4,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 4 29 0 0 0",
+        "Constants": [
+          "TypeBoolean false",
+          "TypeNumber 285.00900849933225",
+          "TypeNumber 271.3380433951216",
+          "TypeString ソ\n",
+          "TypeNil nil"
+        ],
+        "Locals": [
+          " 1 1",
+          "(for index) 1 1",
+          "変数 0 1"
+        ],
+        "LocalsAt": [
+          "0: 変数"
+        ],
+        "UpValueNames": [],
+        "Children": "5 6 7",
+        "Bytecode": "03ad8ca7"
+      },
+      {
+        "Id": 5,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 1 15 0 0 2",
+        "Constants": [
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          " 3 4",
+          "変数 1 1"
+        ],
+        "LocalsAt": [
+          "1: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "642340cf"
+      },
+      {
+        "Id": 6,
+        "Name": "Update",
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 4 19 0 0 2",
+        "Constants": [
+          "TypeNil nil"
+        ],
+        "Locals": [
+          "変数 3 1"
+        ],
+        "LocalsAt": [
+          "3: 変数"
+        ],
+        "UpValueNames": [
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      },
+      {
+        "Id": 7,
+        "Name": "Update",
+        "Path": null,
+        "Numbers": "0 0 2 26 0 0 0",
+        "Constants": [
+          "TypeString ソ\n",
+          "TypeString ソ\n",
+          "TypeNumber 805.0538389035752"
+        ],
+        "Locals": [
+          " 0 3",
+          " 2 1",
+          " 0 4",
+          " 2 4"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "4373ab30"
+      },
+      {
+        "Id": 8,
+        "Name": null,
+        "Path": "C:\\前進.hks",
+        "Numbers": "0 0 0 35 0 0 0",
+        "Constants": [
+          "TypeNil nil",
+          "TypeBoolean false",
+          "TypeNil nil",
+          "TypeBoolean false",
+          "TypeNil nil",
+          "TypeNil nil",
+          "TypeString NULL",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          " 1 5",
+          "(for index) 2 0"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [],
+        "Children": "",
+        "Bytecode": "99d45ffb"
+      }
+    ]
+  },
+  {
+    "Name": "hks_5",
+    "Data": "G0x1YVEOAAQIBAQA+i4QUVZvihFvvHTumzxSBEXcJ4Tyo97LDPCtUK/YPWfp6kGjgoKoHbKCowGf63R+cmZeZIeWGVZPRURmwTlhl34NBbH6roHDMwrSb//dKyB7L95IedngUtDrUz09QVt4IQyCkubChMPlmzB9xKpXchoj6pJbGB2lLbPgD1pEhfGuWU7zWpg6uasbY96oY40mk+EjGVbJHQjv3GUy4XRooBU/zmpbZBeB6THnQLU+/colunt5IWua5DxGA30zCNc2ssPIaZQiyi/KoTAl4d1SsN+aDSf573+qpOouFWCZTeBasEbdaDAAAAAEAgAAABwbAwtJAAAAAAAAAAAIAQEBAAEAAQEBAQNEdTf0A0NuY3gEAAAAAAAAAAXjgr0KAA8CqqJilUfNAAAAAwAAAANaYQ4mZ8tNgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADChmb3IgaW5kZXgpAAAAAAMAAAABAAAAAAAAAAwoZm9yIGluZGV4KQAAAAABAAAAAgAAAAAAAAAMKGZvciBpbmRleCkAAAAAAQAAAAAAAAAAAAAAA3VwAAAAAAAAAAADdXAAAAAAAAAAAAN1cAAAAAAA",
+    "Version": "Lua51Hks",
+    "Header": "81 0 4 8 4 0 0 0 0 4",
+    "Functions": [
+      {
+        "Id": 0,
+        "Name": null,
+        "Path": null,
+        "Numbers": "0 0 4 28 0 0 3",
+        "Constants": [
+          "TypeBoolean true",
+          "TypeBoolean false",
+          "TypeBoolean false",
+          "TypeBoolean true",
+          "TypeBoolean true",
+          "TypeNumber 980.874267578125",
+          "TypeNumber 238.3885498046875",
+          "TypeString ソ\n"
+        ],
+        "Locals": [
+          "(for index) 3 1",
+          "(for index) 1 2",
+          "(for index) 1 0"
+        ],
+        "LocalsAt": [],
+        "UpValueNames": [
+          "up",
+          "up",
+          "up"
+        ],
+        "Children": "",
+        "Bytecode": "811c9dc5"
+      }
+    ]
+  }
+]

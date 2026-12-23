@@ -48,6 +48,9 @@ pub struct Liveness {
     pub global_identifiers: Vec<Identifier>,
 }
 
+/// How many registers may be live at the ends of all blocks together. Each takes up to 32 bytes.
+const MAX_LIVE: usize = 10_000_000;
+
 impl Function<'_> {
     pub(super) fn new(function_id: i32, block: BlockRef) -> Self {
         Self {
@@ -217,6 +220,7 @@ impl FunctionRef {
         // The last register that is done with each block
         let mut is_killed = vec![usize::MAX; block_list.len()];
         let mut is_live_in = vec![usize::MAX; block_list.len()];
+        let mut live_count = 0;
         let mut work = Vec::new();
         for (id, register) in all_registers.iter().enumerate() {
             for &b in &killed[id] {
@@ -235,10 +239,14 @@ impl FunctionRef {
                 for predecessor in ir[block_list[b]].predecessors() {
                     let p = ir[*predecessor].block_index;
                     liveness.live_out.get_mut(p).ok_or_else(Exception::array_index)?.insert(register);
+                    live_count += 1;
                     if is_killed[p] != id && is_live_in[p] != id {
                         is_live_in[p] = id;
                         work.push(p);
                     }
+                }
+                if live_count > MAX_LIVE {
+                    return Err(Exception::stopped("The function is too large."));
                 }
             }
         }
