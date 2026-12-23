@@ -69,8 +69,8 @@ Ours takes about 20 microseconds a block (4 to 5 s for the sheet), DirectXTex 2,
 ### The same everywhere
 
 The encoders only add, multiply, divide and take roots, which are rounded alike everywhere, and don't look at the
-processor. A test holds digests of what they write. They were equal unoptimised, optimised and with AVX-512 and FMA allowed, for 1 and 4
-threads and for batches of 7 and 777 blocks.
+processor. A test holds digests of what they write. They were equal unoptimised, optimised and with AVX-512 and
+FMA allowed, for 1 and 4 threads and for batches of 7 and 777 blocks.
 
 ## Not verified
 
