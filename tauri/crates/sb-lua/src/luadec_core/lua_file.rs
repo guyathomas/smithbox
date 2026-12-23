@@ -1,6 +1,8 @@
 use sb_io::{encoding, Error, Reader, Result};
 use std::collections::HashMap;
 use std::fmt::{self, Display};
+use std::ops::Range;
+use std::sync::OnceLock;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LuaVersion {
@@ -74,6 +76,8 @@ pub struct Function {
     pub bytecode: Vec<u8>,
     /// The indices of the named locals by their first instruction
     local_map: HashMap<i32, Vec<usize>>,
+    /// The text of each constant that isn't a string, once something asked for one
+    constant_texts: OnceLock<Vec<String>>,
 }
 
 impl LuaFile {
@@ -99,6 +103,15 @@ impl LuaFile {
     pub fn main_function(&self) -> &Function {
         // Reading fails if there is none
         &self.functions[0]
+    }
+
+    /// The ids of a function and all those within it
+    pub(super) fn functions_within(&self, function_id: usize) -> Range<usize> {
+        let mut last = function_id;
+        while let Some(&child) = self.functions.get(last).and_then(|function| function.child_functions.last()) {
+            last = child;
+        }
+        function_id..last + 1
     }
 }
 
@@ -269,6 +282,19 @@ impl Function {
     /// The named locals that start at an instruction
     pub fn locals_at(&self, i: i32) -> Option<Vec<&Local>> {
         Some(self.local_map.get(&i)?.iter().filter_map(|&i| self.locals.get(i)).collect())
+    }
+
+    /// A constant as text, whatever it is. Only a damaged file has anything but a string where this is used.
+    pub(crate) fn constant_text(&self, i: usize) -> Option<&str> {
+        if let Constant::String(Some(text)) = self.constants.get(i)? {
+            return Some(text);
+        }
+        let to_text = |constant: &Constant| match constant {
+            Constant::String(Some(_)) => String::new(),
+            _ => constant.to_string(),
+        };
+        let texts = self.constant_texts.get_or_init(|| self.constants.iter().map(to_text).collect());
+        texts.get(i).map(String::as_str)
     }
 }
 
