@@ -48,7 +48,7 @@ pub struct ModelFiles {
     pub(super) grass: Option<FileRead<Grass>>,
     pub(super) acb: Option<FileRead<Acb>>,
     pub(super) collision: Option<Collision>,
-    pub(super) edge_placements: Vec<EdgePlacement>,
+    pub(super) edge_placements: Option<Vec<EdgePlacement>>,
 }
 
 /// What reading models needs of a project, taken out of it so that the project isn't locked meanwhile.
@@ -173,10 +173,7 @@ pub fn read_model(source: &Source, container: &ModelContainer, name: &str) -> Re
         }
     }
     files.collision = read_asset_collision(source, container, name).or(files.collision);
-    if let Some((edge, placements)) = read_map_edge(source, container, name) {
-        files.edge = Some(edge);
-        files.edge_placements = placements;
-    }
+    files.edge = read_map_edge(source, container, name).or(files.edge);
     Ok(files)
 }
 
@@ -192,7 +189,7 @@ impl ModelFiles {
             grass: None,
             acb: None,
             collision: None,
-            edge_placements: Vec::new(),
+            edge_placements: None,
         }
     }
 }
@@ -290,15 +287,8 @@ fn read_asset_collision(source: &Source, container: &ModelContainer, name: &str)
 }
 
 /// Sekiro: a map keeps the EDGE file of each collision, under the number that the map piece has too.
-fn read_map_edge(
-    source: &Source,
-    container: &ModelContainer,
-    name: &str,
-) -> Option<(FileRead<Edge>, Vec<EdgePlacement>)> {
-    let map = container.map.as_deref().filter(|map| !map.is_empty())?;
-    if source.game() != ProjectType::SDT || !container.has_end(".mapbnd.dcx") {
-        return None;
-    }
+fn read_map_edge(source: &Source, container: &ModelContainer, name: &str) -> Option<FileRead<Edge>> {
+    let map = map_of_piece(source, container)?;
     let path = |extension| VfsPath::new(&format!("/map/{map}/{map}.{extension}")).ok();
     let (header, data) = (path("edgebhd")?, path("edgebdt")?);
     let read = source.reading();
@@ -311,9 +301,20 @@ fn read_map_edge(
     };
     let file = binder.files().iter().find(|file| is_it(name_of(file)))?;
     let edge = source.read_beside("MODEL_Data_Failed_To_Read_EDGE", header.as_str(), &file.bytes)?;
+    Some(FileRead { file: None, ..edge })
+}
+
+fn map_of_piece<'a>(source: &Source, container: &'a ModelContainer) -> Option<&'a str> {
+    let map = container.map.as_deref().filter(|map| !map.is_empty())?;
+    (source.game() == ProjectType::SDT && container.has_end(".mapbnd.dcx")).then_some(map)
+}
+
+/// Where the collision with the EDGE file of a map piece is. It is in the MSB, which takes a while to read, so only views ask.
+pub(super) fn read_edge_placements(source: &Source, container: &ModelContainer, name: &str) -> Vec<EdgePlacement> {
+    let Some(map) = map_of_piece(source, container) else { return Vec::new() };
     let number = name.rsplit('_').next().unwrap_or(name);
-    let placements = source.note("MODEL_Data_Failed_To_Read_Edge_Placement", map, edge_placements(source, map, number));
-    Some((FileRead { file: None, ..edge }, placements.unwrap_or_default()))
+    let placements = edge_placements(source, map, number);
+    source.note("MODEL_Data_Failed_To_Read_Edge_Placement", map, placements).unwrap_or_default()
 }
 
 /// Every map piece `m<number>` of a map with the first collision `h<number>`. The collision has the points of the EDGE file,

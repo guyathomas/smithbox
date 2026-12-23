@@ -49,9 +49,8 @@ pub struct ModelDoc {
     pub(super) grass: Option<Sidecar<Grass>>,
     pub(super) acb: Option<Sidecar<Acb>>,
     collision: Option<(u32, Collision)>,
-    /// Sekiro: where the collision that the points of a map's EDGE file belong to is, relative to this map piece. Empty for
-    /// other EDGE files, and when the map doesn't say.
-    pub edge_placements: Vec<EdgePlacement>,
+    /// `None` until a view shows the model.
+    pub(super) edge_placements: Option<Vec<EdgePlacement>>,
     /// The one of [`edge_placements`](Self::edge_placements) that is shown.
     pub edge_placement: usize,
     /// Turns the model in the viewport. It is never saved. In C# it belongs to the view (`ModelDisplayRotationTool.cs`), which
@@ -96,19 +95,20 @@ pub(super) fn object_count(flver: &Flver2) -> usize {
 pub struct Sidecar<T> {
     pub object: u32,
     pub data: Arc<T>,
-    /// The same data as long as it is that of the file. `None` for one that isn't in it.
-    pub(super) stored: Option<Arc<T>>,
+    /// The same data as long as it is that of the file. `None` for one that isn't in it. A save sets it, for the document
+    /// too, as soon as the file is written, because the model can still stay unsaved when another file of it failed.
+    pub(super) stored: Arc<Mutex<Option<Arc<T>>>>,
     pub(super) compression: DcxType,
     /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that was
     /// made here.
     file: Option<String>,
     /// For one that was made here.
-    pub(super) added: Option<NewName>,
+    added: Option<NewName>,
 }
 
 /// The name of a file that was made here, once a save has put it in the binder. It is known even when the model stays
 /// unsaved because another file failed: the next save must not add it again.
-pub(super) type NewName = Arc<Mutex<Option<String>>>;
+type NewName = Arc<Mutex<Option<String>>>;
 
 /// The collision of an object or asset.
 #[derive(Debug, Clone)]
@@ -167,16 +167,20 @@ impl<T> Sidecar<T> {
     fn new(ids: &mut Range<u32>, file: Option<FileRead<T>>) -> Option<Self> {
         let FileRead { data, compression, file } = file?;
         let data = Arc::new(data);
-        Some(Self { object: ids.next()?, stored: Some(data.clone()), data, compression, file, added: None })
+        let stored = Arc::new(Mutex::new(Some(data.clone())));
+        Some(Self { object: ids.next()?, stored, data, compression, file, added: None })
     }
 
     /// One that is made here. A save puts it in the binder (`SetCreatedEdgeFile`, `SetCreatedGrassFile`), if the file can have
     /// one: see `can_have_edge` and `can_have_grass`. [`ModelDoc::insert`] gives it its id.
+    ///
+    /// Undoing that must leave it in the model once it isn't [`is_new`](Self::is_new) anymore, as `ModelGrassEditAction.cs` and
+    /// `ModelEdgeEditAction.cs` do: a save doesn't take a file out of a binder.
     pub fn created(data: T) -> Self {
         Self {
             object: 0,
             data: Arc::new(data),
-            stored: None,
+            stored: Arc::default(),
             compression: DcxType::None,
             file: None,
             added: Some(NewName::default()),
@@ -185,7 +189,20 @@ impl<T> Sidecar<T> {
 
     /// Whether it has edits that aren't in its file.
     pub(super) fn is_changed(&self) -> bool {
-        !self.stored.as_ref().is_some_and(|stored| Arc::ptr_eq(stored, &self.data))
+        !self.stored.lock().as_ref().is_some_and(|stored| Arc::ptr_eq(stored, &self.data))
+    }
+
+    /// Once a save has written this data. For all copies of it, such as the one in the document.
+    pub(super) fn note_stored(&self) {
+        *self.stored.lock() = Some(self.data.clone());
+    }
+
+    /// The same for one that was made here, with its name in the binder.
+    pub(super) fn note_added(&self, name: String) {
+        self.note_stored();
+        if let Some(added) = &self.added {
+            *added.lock() = Some(name);
+        }
     }
 
     /// Not in the binder yet.
@@ -276,9 +293,15 @@ impl ModelDoc {
         self.edge.as_ref().is_some_and(|edge| edge.file.is_none() && edge.added.is_none())
     }
 
+    /// Sekiro: where the collision that the points of a map's EDGE file belong to is, relative to this map piece. Empty for
+    /// other EDGE files, and when the map doesn't say.
+    pub fn edge_placements(&self) -> &[EdgePlacement] {
+        self.edge_placements.as_deref().unwrap_or_default()
+    }
+
     /// From the space of the EDGE file to that of the model.
     pub fn edge_space(&self) -> Matrix4x4 {
-        let placement = self.edge_placements.get(self.edge_placement).filter(|_| self.is_edge_of_map());
+        let placement = self.edge_placements().get(self.edge_placement).filter(|_| self.is_edge_of_map());
         placement.map_or(Matrix4x4::IDENTITY, |placement| placement.to_model)
     }
 

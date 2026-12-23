@@ -14,7 +14,9 @@ use sb_project::vfs::Warning;
 use sb_settings::{Localization, Settings};
 
 use super::flver0::ModelFile;
-use super::reading::{is_same, model_names, read_flver, read_model, read_vanilla, Source};
+use super::reading::{
+    is_same, model_names, read_edge_placements, read_flver, read_model, read_vanilla, ModelFiles, Source,
+};
 use super::views::{history, Begun, Loading};
 use super::{pending_files, text, text_of, ModelBank, ModelContainer, ModelMeta, ModelViews, SidecarIndex, EDITOR};
 
@@ -82,9 +84,26 @@ pub fn models_in(cx: &TaskContext, container: u32) -> Result<Vec<String>> {
     model_names(&source, &container)
 }
 
-/// Reads something for a view that is loading, without holding the project, and then changes the project with it. The view
-/// isn't loading anymore afterwards, also when the task was cancelled or something panicked. `None` when the view was told to
-/// show another model meanwhile.
+/// Reads something without holding the project, and then calls `end`, also when the task was cancelled or something panicked.
+/// `end` gets what was read once it has noted that the read is over.
+fn read_then<T, R>(
+    cx: &TaskContext,
+    read: impl FnOnce() -> Result<T>,
+    end: impl FnOnce(&mut Project, &mut dyn FnMut() -> Result<T>) -> Result<R>,
+) -> Result<R> {
+    let read = catch_unwind(AssertUnwindSafe(read));
+    let cancelled = cx.check();
+    let mut read = Some(read);
+    let mut take = || match read.take() {
+        Some(Err(panic)) => resume_unwind(panic),
+        Some(Ok(read)) => cancelled.clone().and(read),
+        None => Err(AppError::internal("A file was read once and is used twice")),
+    };
+    cx.uncancellable().edit(|project| ModelViews::release(project, |project| end(project, &mut take)))
+}
+
+/// Reads something for a view that is loading, and then changes the project with it. The view isn't loading anymore
+/// afterwards. `None` when it was told to show another model meanwhile.
 fn finish_load<T, R>(
     cx: &TaskContext,
     view: u32,
@@ -92,28 +111,54 @@ fn finish_load<T, R>(
     read: impl FnOnce() -> Result<T>,
     then: impl FnOnce(&mut Project, T) -> Result<R>,
 ) -> Result<Option<R>> {
-    let read = catch_unwind(AssertUnwindSafe(read));
-    let cancelled = cx.check();
-    cx.uncancellable().edit(|project| {
-        ModelViews::release(project, |project| {
-            if !ModelViews::end_load(project, view, ticket) {
-                return Ok(None);
-            }
-            let read = read.unwrap_or_else(|panic| resume_unwind(panic));
-            cancelled?;
-            then(project, read?).map(Some)
-        })
+    read_then(cx, read, |project, read| match ModelViews::end_load(project, view, ticket) {
+        true => then(project, read()?).map(Some),
+        false => Ok(None),
+    })
+}
+
+fn read_for_view(cx: &TaskContext, container: u32, name: &str) -> Result<ModelFiles> {
+    let (source, container) = source_of(cx, container)?;
+    let mut files = read_model(&source, &container, name)?;
+    if files.edge.as_ref().is_some_and(|edge| edge.file.is_none()) {
+        files.edge_placements = Some(read_edge_placements(&source, &container, &files.name));
+    }
+    Ok(files)
+}
+
+/// A model that a tool opened has no EDGE placements yet when a view shows it.
+fn find_edge_placements(cx: &TaskContext, model: DocId) -> Result<()> {
+    let missing = |project: &Project| {
+        let bank = project.parts.get::<ModelBank>()?;
+        let doc = bank.doc(model).filter(|doc| doc.is_edge_of_map() && doc.edge_placements.is_none());
+        doc.map(|doc| Ok((Source::of(project)?, bank.container(doc.container)?.clone(), doc.name.clone()))).transpose()
+    };
+    let Some((source, container, name)) = cx.read(missing)? else { return Ok(()) };
+    let placements = read_edge_placements(&source, &container, &name);
+    cx.edit(|project| {
+        // It can be closed again
+        if let Ok(doc) = project.parts.get_mut::<ModelBank>()?.open_mut(model) {
+            doc.edge_placements = Some(placements);
+            ModelViews::notify(project, model);
+        }
+        Ok(())
     })
 }
 
 /// Shows a model in a view. Its files are only read when it isn't open. `None` when the view was told to show another one
 /// meanwhile; of two calls it is the one that comes later to its first lock of the project.
 pub fn show_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result<Option<DocId>> {
+    let shown = load_model(cx, view, container, name)?;
+    shown.map_or(Ok(()), |model| find_edge_placements(cx, model))?;
+    Ok(shown)
+}
+
+fn load_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result<Option<DocId>> {
     let ticket = match cx.edit(|project| ModelViews::begin_load(project, view, container, name))? {
         Begun::Shown(model) => return Ok(Some(model)),
         Begun::Reading(ticket) => ticket,
     };
-    let read = || source_of(cx, container).and_then(|(source, container)| read_model(&source, &container, name));
+    let read = || read_for_view(cx, container, name);
     finish_load(cx, view, ticket, read, |project, files| {
         // By its own name it can be open already, in this view or another one
         if !is_same(&files.name, name) {
@@ -132,13 +177,15 @@ pub fn show_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Re
 /// [`close_unused`] when the tool changed nothing. As long as it has no edits, a view that is told to show it reads it again,
 /// and the tool then gets `NotFound`.
 pub fn load_for_edit(cx: &TaskContext, container: u32, name: &str) -> Result<DocId> {
-    let open = cx.read(|project| Ok(project.parts.get::<ModelBank>()?.find(container, name).map(|doc| doc.id)))?;
+    let open = cx.edit(|project| project.parts.get_mut::<ModelBank>()?.begin_read(container, name))?;
     if let Some(open) = open {
         return Ok(open);
     }
-    let (source, of) = source_of(cx, container)?;
-    let files = read_model(&source, &of, name)?;
-    cx.edit(|project| ModelBank::open_doc(project, container, files))
+    let read = || source_of(cx, container).and_then(|(source, container)| read_model(&source, &container, name));
+    read_then(cx, read, |project, read| {
+        project.parts.get_mut::<ModelBank>()?.end_read(container);
+        ModelBank::open_doc(project, container, read()?)
+    })
 }
 
 /// Closes a model that no view shows or keeps, that has nothing unsaved and that no undo step needs.
@@ -184,10 +231,7 @@ pub fn revert_to_vanilla(cx: &TaskContext, view: u32) -> Result<()> {
 /// Reads the model that a view shows from its file again, with the files beside it. What is unsaved and its history are lost
 /// (`ReloadModelFromDisk`).
 pub fn reload_from_disk(cx: &TaskContext, view: u32) -> Result<()> {
-    let read = |loading: &Loading| {
-        let (source, container) = source_of(cx, loading.container)?;
-        read_model(&source, &container, &loading.name)
-    };
+    let read = |loading: &Loading| read_for_view(cx, loading.container, &loading.name);
     let name = replace(cx, view, Replaced::AsSaved, read, ModelBank::replace_doc)?;
     let text = text_of(cx.shared().get::<Localization>());
     tracing::info!("{}", text("MODEL_Root_Reload_Done", &[&name]));

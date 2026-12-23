@@ -23,6 +23,8 @@ pub struct ModelBank {
     lists: [Vec<u32>; ModelList::ALL.len()],
     docs: IndexMap<DocId, ModelDoc>,
     objects: IdBlocks<DocId>,
+    /// The files that tools are reading models from.
+    reads: Vec<u32>,
 }
 
 impl Part for ModelBank {}
@@ -129,6 +131,26 @@ impl ModelBank {
         let ids = project.ids(u32::try_from(count).map_err(|error| AppError::internal(error.to_string()))?);
         project.parts.get_mut::<Self>()?.objects.insert(ids.clone(), doc);
         Ok(ids)
+    }
+
+    /// The model if it is open. Otherwise its file is to be read, until [`end_read`](Self::end_read).
+    pub(super) fn begin_read(&mut self, container: u32, name: &str) -> Result<Option<DocId>> {
+        self.container(container)?;
+        let open = self.find(container, name).map(|doc| doc.id);
+        if open.is_none() {
+            self.reads.push(container);
+        }
+        Ok(open)
+    }
+
+    pub(super) fn end_read(&mut self, container: u32) {
+        if let Some(at) = self.reads.iter().position(|read| *read == container) {
+            self.reads.swap_remove(at);
+        }
+    }
+
+    pub(super) fn reads(&self) -> &[u32] {
+        &self.reads
     }
 
     /// Opens a model that was read. One that is open already stays as it is.

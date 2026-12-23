@@ -346,6 +346,13 @@ impl ModelViews {
         Ok(())
     }
 
+    /// Tells that something of a model changed beside its edits.
+    pub(super) fn notify(project: &Project, model: DocId) {
+        if let Some(view) = project.parts.get::<Self>().ok().and_then(|views| views.showing(model)) {
+            emit(project, view, ViewChange::Active);
+        }
+    }
+
     /// Takes the model out of a view, with its history. Its unsaved edits stay (`UnloadModel`).
     pub fn unload(project: &mut Project, view: u32) -> Result<()> {
         project.take_back()?;
@@ -409,18 +416,21 @@ impl ModelViews {
         }
     }
 
-    /// The models that views show, load or keep, and those that a step of a history needs.
+    /// The models that views show or keep, those that a step of a history needs, and those of the files that are being read.
     fn used(project: &Project) -> BTreeSet<DocId> {
         let mut used = project.docs_in_history();
         let (Ok(views), Ok(bank)) = (project.parts.get::<Self>(), project.parts.get::<ModelBank>()) else {
             return used;
         };
+        let mut read: HashSet<u32> = bank.reads().iter().copied().collect();
         for (_, view) in views.open_views() {
-            // A tool can have opened and saved it since its file was read for the view, which then takes this one
-            let loading = view.loading().and_then(|loading| bank.find(loading.container, &loading.name));
-            used.extend(view.model.into_iter().chain(loading.map(|doc| doc.id)));
+            used.extend(view.model);
             used.extend(view.parked.iter().flat_map(Parked::docs));
+            read.extend(view.loading().map(|loading| loading.container));
         }
+        // While a file is read, one of its models can be opened, edited and saved elsewhere. It is taken then, instead of
+        // what was read before the save
+        used.extend(bank.docs().filter(|doc| read.contains(&doc.container)).map(|doc| doc.id));
         used
     }
 

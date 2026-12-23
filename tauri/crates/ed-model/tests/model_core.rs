@@ -13,6 +13,7 @@ use sb_contract::list::SelectMode;
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{SoulsFile, Vector3};
+use sb_mapfiles::clm2::Clm2;
 use sb_mapfiles::edge::{Edge, EdgeEntry};
 use world::*;
 
@@ -469,6 +470,27 @@ fn a_model_that_nothing_needs_is_read_again() {
     assert_eq!(material(&world, 0), "Outside");
 }
 
+/// What was read before a save must not be opened after it.
+#[test]
+fn a_model_stays_open_while_its_file_is_read() {
+    let world = World::new(&[("chr/c1000.chrbnd.dcx", binder(&[("c1000", model()), ("c1001", model())]))]);
+    let file = world.file("c1000");
+    let first = show_model(&world.cx(), 0, file, "c1000").unwrap().unwrap();
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let cx = world.cx();
+    let view = world.edit(ModelViews::open);
+    std::thread::scope(|scope| {
+        let load = scope.spawn(|| show_model(&cx, view, file, "c1001"));
+        world.wait_for_load(view);
+        world.edit(|project| ModelViews::unload(project, 0));
+        assert!(is_open(&world, first));
+        drop(held);
+        assert!(load.join().unwrap().unwrap().is_some());
+    });
+    assert!(!is_open(&world, first));
+    assert_eq!(world.read(|project| bank(project).docs().count()), 1);
+}
+
 /// `LoadModel` clears the history of the view when nothing was shown, too.
 #[test]
 fn an_empty_view_has_no_steps_of_other_models() {
@@ -605,6 +627,48 @@ fn unloading_the_editor_closes_everything() {
     });
     assert!(world.read(|project| project.parts.get::<ModelBank>().is_err()));
     assert!(world.read(|project| ModelEditor.unsaved(project)).is_empty());
+}
+
+/// The binder is written although another file of the model can't be, and the next save has to know what is in it.
+#[test]
+fn a_file_that_goes_back_after_half_a_save_is_written() {
+    let clm2 = |meshes: usize| Clm2 { meshes: vec![Default::default(); meshes] };
+    let mut files = Bnd4::from_bytes(&binder(&[("odd", model())])).unwrap();
+    let data = clm2(1).to_bytes().unwrap();
+    files.files.push(BinderFile::new(FileFlags::FLAG1, 700, Some("odd.clm2".to_owned()), data));
+    let path = "obj/o000100.objbnd.dcx";
+    let world = World::new(&[(path, files.to_bytes().unwrap())]);
+    let model = show_model(&world.cx(), 0, world.file("o000100"), "odd").unwrap().unwrap();
+    let put = |file: ModelObject| {
+        world.edit(|project| {
+            let id = project.new_id();
+            let doc = project.parts.get_mut::<ModelBank>()?.open_mut(model)?;
+            if let Some(old) = doc.objects(file.kind()).first().copied() {
+                doc.remove(old)?;
+            }
+            doc.insert(0, id, file)?;
+            project.mark_unsaved(model);
+            Ok(())
+        });
+    };
+    let in_file = || {
+        let file = Bnd4::from_bytes(&world.saved(path)).unwrap().files.pop().unwrap();
+        Clm2::from_bytes(&file.bytes).unwrap().meshes.len()
+    };
+    let old = world.doc(model, |doc| doc.clm2().unwrap().clone());
+    let mut new = old.clone();
+    *new.data_mut() = clm2(2);
+    put(ModelObject::Clm2(new));
+    // The game's names of these files have the number of the object
+    put(ModelObject::Edge(Sidecar::created(Edge { id: 1, edges: vec![EdgeEntry::default()] })));
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.failed.len(), in_file(), world.is_unsaved(model)), (1, 2, true));
+
+    let edge = world.objects(model, ObjectKind::Edge)[0];
+    world.edit(|project| project.parts.get_mut::<ModelBank>()?.open_mut(model)?.remove(edge));
+    put(ModelObject::Clm2(old));
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    assert_eq!(in_file(), 1);
 }
 
 #[test]

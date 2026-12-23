@@ -385,7 +385,7 @@ fn loaded(model: &str, vanilla: Option<String>, doc: &ModelDoc) -> Loaded {
         acb: doc.acb().map(hex),
         is_edge_of_map: doc.is_edge_of_map(),
         collision: doc.collision().map(collision),
-        edge_placements: doc.edge_placements.iter().map(placement).collect(),
+        edge_placements: doc.edge_placements().iter().map(placement).collect(),
     }
 }
 
@@ -581,4 +581,23 @@ fn a_model_goes_only_where_it_was_read_from() {
     let of = |name: &str, x| (name.to_owned(), x);
     assert_eq!(models(&from_base64(theirs)), [of("second", 1.0), of("second", 1.0)]);
     assert_eq!(models(&world.files()[path]), [of("first", 0.0), of("second", 1.0)]);
+}
+
+/// Only a load into a view reads the map for them, as in C#: a tool can change hundreds of map pieces.
+#[test]
+fn a_model_of_a_tool_gets_its_edge_placements_when_it_is_shown() {
+    let case = fixture("sdt");
+    let world = World::new(&case);
+    let placed = case.models.iter().find(|model| !model.edge_placements.is_empty()).unwrap();
+    let (container, name) = world.find(&placed.model);
+    let doc = load_for_edit(&world.cx(), container, name).unwrap();
+    let count = || world.read(|_, bank| bank.doc(doc).unwrap().edge_placements().len());
+    assert!(world.read(|_, bank| bank.doc(doc).unwrap().is_edge_of_map()) && count() == 0);
+    // Otherwise the view would read it again
+    world.edit(|project| {
+        project.mark_unsaved(doc);
+        Ok(())
+    });
+    assert_eq!(show_model(&world.cx(), 0, container, name).unwrap(), Some(doc));
+    assert_eq!(count(), placed.edge_placements.len());
 }
