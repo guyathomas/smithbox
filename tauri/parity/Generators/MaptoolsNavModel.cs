@@ -139,7 +139,96 @@ public sealed class MaptoolsNavModel : IFixtureGenerator
                 for (int i = 0; i < 25; i++)
                     Step(Of(session % 2 == 0 ? gates : models));
             }
+
+            // Lists as no game has them. A step that C# throws at is left out, with what it did.
+            for (int session = 0; session < 3; session++)
+            {
+                List<Change> changes = null;
+                for (int i = 0, thrown = 0; i < 20 && thrown < 6; i++)
+                {
+                    if (changes == null || !Try(() => Step(Of(gates.Concat(models).ToList()))))
+                    {
+                        thrown++;
+                        _map = read();
+                        Done("Reset", null, null);
+                        changes ??= Changes();
+                        changes.ForEach(Spoil);
+                        // The map works out its models only once
+                        _map = new NavigationMap(_map.MapId, _map.Nva, _map.Files, _map.Nvcs, Game);
+                        Done("Spoil", new { Changes = changes }, null);
+                    }
+                }
+            }
             return Encoding.UTF8.GetBytes(_lines.ToString());
+        }
+
+        private bool Try(Action step)
+        {
+            int length = _lines.Length;
+            try
+            {
+                step();
+                return true;
+            }
+            catch (Exception e) when (e is ArgumentException or IndexOutOfRangeException or InvalidOperationException or NullReferenceException or KeyNotFoundException)
+            {
+                _lines.Length = length;
+                return false;
+            }
+        }
+
+        private sealed record Change(string What, int I, int J, int Value);
+
+        private List<Change> Changes()
+        {
+            int Entry() => _random.Next(List.Count);
+            var withGates = List.Where(e => e.GateNodes.Count > 0).Select(Index).ToList();
+            var connectors = _map.Nva.Connectors;
+            var joined = connectors.FindIndex(c => c.NavMeshConnections.Count > 0);
+            var changes = new List<Change>
+            {
+                new("ModelId", Entry(), 0, Of([-1, -5, 1_000_000, Of(List).ModelID])),
+                new("ModelId", Entry(), 0, Of(List).ModelID),
+                new("NameId", Entry(), 0, Of([-1, 0, 5, Of(List).NameID])),
+                new("CopyGate", Of(withGates), 0, _random.Next(6, 17)),
+                new("CopyGate", Of(withGates), 0, _random.Next(6, 17)),
+                new("GateNotANumber", Of(withGates), 0, 0),
+                new("ConnectionEdge", joined, 0, Of([-1, 1_000_000, 0])),
+                new("ClearConnector", _random.Next(connectors.Count), 0, 0),
+            };
+            if (Sometimes(0.5))
+                changes.Add(new("SwapEntries", Entry(), Entry(), 0));
+            if (_map.Nvcs.Count > 0)
+                changes.Add(new("OtherNvc", _random.Next(_map.Nvcs.Count), 0, 0));
+            return changes;
+        }
+
+        private void Spoil(Change change)
+        {
+            var (what, i, j, value) = change;
+            switch (what)
+            {
+                case "ModelId": List[i].ModelID = value; break;
+                case "NameId": List[i].NameID = value; break;
+                case "SwapEntries": (List[i], List[j]) = (List[j], List[i]); break;
+                case "ClearConnector": _map.Nva.Connectors[i].NavMeshConnections.Clear(); break;
+                case "ConnectionEdge": _map.Nva.Connectors[i].NavMeshConnections[j].EdgeIndex = value; break;
+                case "OtherNvc":
+                    var nvcs = _map.Nvcs.Select((n, k) => k == i ? new NvcFile { Name = "m60_00_00_00_m60_01_00_00", Nvc = n.Nvc } : n).ToList();
+                    _map = new NavigationMap(_map.MapId, _map.Nva, _map.Files, nvcs, Game);
+                    break;
+                case "GateNotANumber": List[i].GateNodes[j].Position = new Vector3(float.NaN, 0, 0); break;
+                case "CopyGate":
+                    var gate = List[i].GateNodes[0];
+                    for (int k = 1; k <= value; k++)
+                    {
+                        var copy = new NVA.GateNode { ConnectedNavmeshIndex = gate.ConnectedNavmeshIndex, NodeSubID = gate.NodeSubID, Position = gate.Position + new Vector3(k, 0, k), Unk14 = gate.Unk14, Unk18 = gate.Unk18 };
+                        copy.NeighbourGateNodeCosts.Clear();
+                        copy.NeighbourGateNodeCosts.AddRange(gate.NeighbourGateNodeCosts);
+                        List[i].GateNodes.Add(copy);
+                    }
+                    break;
+            }
         }
 
         private void Line(object line) => _lines.Append(JsonSerializer.Serialize(line, Options)).Append('\n');
@@ -169,7 +258,8 @@ public sealed class MaptoolsNavModel : IFixtureGenerator
         private static string Tree(IHavokNavMeshEdit mesh)
         {
             var tree = NavigationTree.Build(mesh);
-            var hash = new Hash().Add(new Vector3(tree.DomainMin.X, tree.DomainMin.Y, tree.DomainMin.Z)).Add(new Vector3(tree.DomainMax.X, tree.DomainMax.Y, tree.DomainMax.Z));
+            var hash = new Hash().Add(new Vector3(tree.DomainMin.X, tree.DomainMin.Y, tree.DomainMin.Z)).Add(new Vector3(tree.DomainMax.X, tree.DomainMax.Y, tree.DomainMax.Z))
+                .Add(BitConverter.SingleToInt32Bits(tree.DomainMin.W)).Add(BitConverter.SingleToInt32Bits(tree.DomainMax.W));
             foreach (var n in tree.Nodes)
                 hash.Add([n.X, n.Y, n.Z, n.HiData]).Add(n.LoData);
             return hash.ToString();
@@ -428,6 +518,8 @@ public sealed class MaptoolsNavModel : IFixtureGenerator
                     var world = World();
                     var (from, to) = (Point() + new Vector3(0, 20, 0), Point());
                     var direction = Sometimes(0.5) ? to - from : new Vector3(0, -1, 0);
+                    if (Sometimes(0.2))
+                        direction = -direction;
                     var hit = NavigationOverlayBuilder.Pick(_map, set, Vector3.Transform(from, world), Vector3.TransformNormal(direction, world), e => toMap(e) * world);
                     var gate = NavigationOverlayBuilder.PickGate(_map, set, Vector3.Transform(from, world), Vector3.TransformNormal(direction, world), world);
                     Done("Pick", new { Set = set, World = Matrix(world), From = Bits(Vector3.Transform(from, world)), Direction = Bits(Vector3.TransformNormal(direction, world)) }, new

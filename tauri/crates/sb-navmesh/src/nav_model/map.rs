@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
@@ -97,6 +98,15 @@ impl NvcFile {
     pub fn map_b(&self) -> &str {
         self.name.get(13..25).unwrap_or_default()
     }
+
+    /// The map on the other side from the given one.
+    pub fn opposite(&self, map_id: &str) -> &str {
+        if map_id == self.map_a() {
+            self.map_b()
+        } else {
+            self.map_a()
+        }
+    }
 }
 
 /// The navigation data of one map.
@@ -112,6 +122,8 @@ pub struct NavigationMap {
     /// versions of the _00 tile and use its names (m60_44_36_10 has q60_44_36_00_443600_0), others their own.
     pub name_base: String,
     pub profile: &'static NavGameProfile,
+    /// The binder IDs of the files as they were read, so that a file that comes back gets its own.
+    binder_ids: HashMap<String, i32>,
 }
 
 impl NavigationMap {
@@ -124,7 +136,8 @@ impl NavigationMap {
     ) -> Self {
         let map_id = map_id.into();
         let name_base = detect_name_base(&map_id, files.keys().map(String::as_str));
-        Self { map_id, nva, files, nvcs, name_base, profile }
+        let binder_ids = files.iter().filter_map(|(name, file)| Some((name.clone(), file.binder_id?))).collect();
+        Self { map_id, nva, files, nvcs, name_base, profile, binder_ids }
     }
 
     pub fn navmeshes(&self) -> &[Navmesh] {
@@ -204,7 +217,7 @@ impl NavigationMap {
                 continue;
             };
             let mut file = NavmeshFile::new(&change.name, document.clone())?;
-            file.binder_id = self.files.get(&change.name).and_then(|old| old.binder_id);
+            file.binder_id = self.binder_ids.get(&change.name).copied();
             self.files.insert(change.name.clone(), file);
         }
         self.name_base = detect_name_base(&self.map_id, self.files.keys().map(String::as_str));

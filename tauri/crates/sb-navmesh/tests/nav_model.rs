@@ -7,7 +7,7 @@ use std::sync::Arc;
 use common::*;
 use sb_containers::{write_file, DcxType};
 use sb_hkgeom::nav::NavMesh;
-use sb_io::Matrix4x4;
+use sb_io::{Matrix4x4, Vector3};
 use sb_navmesh::nav_model::edit::{self, ModelEdit};
 use sb_navmesh::nav_model::gates::{self, GateEdit, GateState, GateStatus};
 use sb_navmesh::nav_model::overlay::{self, Overlay, OverlayLayer, OverlayLayers};
@@ -253,6 +253,7 @@ fn tree_hash(mesh: &NavMesh) -> String {
     let tree = tree::build(mesh).unwrap();
     let corner = |v: sb_io::Vector4| sb_io::Vector3::new(v.x, v.y, v.z);
     let hash = Hash::new().point(corner(tree.domain.min)).point(corner(tree.domain.max));
+    let hash = hash.bytes(&tree.domain.min.w.to_le_bytes()).bytes(&tree.domain.max.w.to_le_bytes());
     let node = |hash: Hash, node: &sb_hkgeom::nav::NavTreeNode| {
         hash.bytes(&node.xyz).bytes(&[node.hi_data]).bytes(&i32::from(node.lo_data).to_le_bytes())
     };
@@ -325,6 +326,10 @@ impl Script {
         let result = match step["Op"].as_str().unwrap() {
             "Reset" => {
                 *map = read(self.world, &self.header);
+                Value::Null
+            }
+            "Spoil" => {
+                args["Changes"].as_array().unwrap().iter().for_each(|change| spoil(map, change));
                 Value::Null
             }
             "Status" => {
@@ -475,7 +480,7 @@ impl Script {
         assert_eq!(result, step["Result"], "{what}");
         assert_eq!(state(map), step["State"], "{what}");
         if !error.is_null() {
-            assert_eq!((&map.nva, &map.nvcs), (&before.nva, &before.nvcs), "{what}");
+            assert_eq!(state(map), state(&before), "{what}");
         }
 
         let hash = |document: &Option<Arc<_>>| document.as_ref().map(|document| document_hash(document));
@@ -499,19 +504,55 @@ impl Script {
     fn undo_and_redo(&mut self, before: &NavigationMap, what: &str) {
         let after = self.map.clone();
         let models = [edit::ModelState::new(before), edit::ModelState::new(&after)];
-        for (state, expected) in models.iter().zip([before, &after]) {
-            state.restore(&mut self.map);
-            assert_eq!((&self.map.nva, &self.map.nvcs), (&expected.nva, &expected.nvcs), "{what}");
+        for (undo, expected) in models.iter().zip([before, &after]) {
+            undo.restore(&mut self.map);
+            assert_eq!(state(&self.map), state(expected), "{what}");
         }
         if before.navmeshes().len() == after.navmeshes().len() {
             let gates = [GateState::new(before), GateState::new(&after)];
             for (state, expected) in gates.iter().zip([before, &after]) {
                 state.restore(&mut self.map);
-                let gates =
-                    |map: &NavigationMap| map.navmeshes().iter().map(|e| e.gate_nodes.clone()).collect::<Vec<_>>();
+                // As text, since a position may not be a number
+                let gates = |map: &NavigationMap| {
+                    map.navmeshes().iter().map(|e| format!("{:?}", e.gate_nodes)).collect::<Vec<_>>()
+                };
                 assert_eq!(gates(&self.map), gates(expected), "{what}");
             }
         }
+    }
+}
+
+/// Lists as no game has them.
+fn spoil(map: &mut NavigationMap, change: &Value) {
+    let at = |name: &str| change[name].as_i64().unwrap() as usize;
+    let (i, j, value) = (at("I"), at("J"), change["Value"].as_i64().unwrap() as i32);
+    let what = change["What"].as_str().unwrap();
+    if what == "OtherNvc" {
+        map.nvcs[i].name = "m60_00_00_00_m60_01_00_00".to_owned();
+        return;
+    }
+    if let "ClearConnector" | "ConnectionEdge" = what {
+        let connections = &mut map.nva.connectors.as_mut().unwrap().entries[i].nav_mesh_connections;
+        match what {
+            "ClearConnector" => connections.clear(),
+            _ => connections[j].edge_index = value,
+        }
+        return;
+    }
+    let entries = &mut map.nva.navmeshes.as_mut().unwrap().entries;
+    match what {
+        "ModelId" => entries[i].model_id = value,
+        "NameId" => entries[i].name_id = value,
+        "SwapEntries" => entries.swap(i, j),
+        "GateNotANumber" => entries[i].gate_nodes[j].position = Vector3::new(f32::from_bits(0xFFC0_0000), 0.0, 0.0),
+        "CopyGate" => {
+            for k in 1..=value {
+                let mut copy = entries[i].gate_nodes[0].clone();
+                copy.position += Vector3::new(k as f32, 0.0, k as f32);
+                entries[i].gate_nodes.push(copy);
+            }
+        }
+        _ => panic!("{what}"),
     }
 }
 

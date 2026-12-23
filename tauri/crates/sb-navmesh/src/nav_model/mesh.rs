@@ -30,6 +30,9 @@ impl NavMeshExt for NavMesh {
     fn face_corners(&self, face: usize) -> Result<Vec<Vector3>> {
         let face =
             self.faces.get(face).ok_or_else(|| Error::invalid_data(format!("The navmesh has no face {face}.")))?;
+        if face.num_edges < 0 {
+            return Err(Error::invalid_data(format!("A face of the navmesh has {} edges.", face.num_edges)));
+        }
         edges_of(face).map(|k| self.vertex(edge(self, k)?.a)).collect()
     }
 
@@ -58,8 +61,9 @@ pub(crate) fn user_edges_of(face: &NavFace) -> std::ops::Range<i32> {
     range(face.start_user_edge_index, face.num_user_edges)
 }
 
+/// A range past the last index is empty.
 fn range(start: i32, count: i16) -> std::ops::Range<i32> {
-    start..start.saturating_add(i32::from(count))
+    start..start.wrapping_add(i32::from(count))
 }
 
 pub(crate) fn edge(mesh: &NavMesh, index: i32) -> Result<&sb_hkgeom::nav::NavEdge> {

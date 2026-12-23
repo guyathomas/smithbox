@@ -429,20 +429,23 @@ pub fn recompute_costs(map: &mut NavigationMap, owner: usize, to_map: &Placement
     refresh_costs(map, owner, to_map, None)
 }
 
-/// Sets the cost between two gates of a navmesh, both ways.
+/// Sets the cost between two gates of a navmesh, both ways. Without a slot for either gate in the cost lists, it does
+/// nothing.
 pub fn set_cost(map: &mut NavigationMap, owner: usize, a: usize, b: usize, cost: i16) {
     let profile = map.profile;
     let owner = &mut map.navmeshes_mut()[owner];
     let count = owner.gate_nodes.len();
-    if a == b || a >= count || b >= count {
+    let slots = profile.gate_cost_slots(count);
+    let has_slot = |owner: &Navmesh, from: usize, to: usize| {
+        to < slots.max(owner.gate_nodes[from].neighbour_gate_node_costs.len())
+    };
+    if a == b || a.max(b) >= count || !has_slot(owner, a, b) || !has_slot(owner, b, a) {
         return;
     }
     for (from, to) in [(a, b), (b, a)] {
         let gate = &mut owner.gate_nodes[from];
-        pad(gate, profile.gate_cost_slots(count));
-        if let Some(slot) = gate.neighbour_gate_node_costs.get_mut(to) {
-            *slot = cost;
-        }
+        pad(gate, slots);
+        gate.neighbour_gate_node_costs[to] = cost;
     }
 }
 
@@ -517,18 +520,22 @@ pub fn rebuild_pairs(
 fn add_pair(list: &mut [Navmesh], a: usize, b: usize, point: Vector3, profile: &NavGameProfile) -> usize {
     let has_room = |entry: &Navmesh| entry.gate_nodes.len() < profile.max_gates();
     let sides = [(a, b), (b, a)].map(|(owner, target)| (owner, target, has_room(&list[owner])));
-    let is_paired = sides.iter().all(|&(.., has_room)| has_room);
+    let mut added = Vec::new();
     for (owner, target, _) in sides.into_iter().filter(|&(.., has_room)| has_room) {
         let mut gate = GateNode { position: point, node_sub_id: -1, ..GateNode::default() };
         gate.connected_navmesh_index = target as i16;
-        if is_paired {
-            // The partner is at the end of the other's list: already there for the second side, still to come for the first
-            gate.node_sub_id = (list[target].gate_nodes.len() - usize::from(owner == b)) as i16;
-        }
         pad(&mut gate, MAX_GATES);
+        added.push((owner, list[owner].gate_nodes.len()));
         list[owner].gate_nodes.push(gate);
     }
-    sides.iter().filter(|&&(.., has_room)| has_room).count()
+    if let [(a, gate_a), (b, gate_b)] = added[..] {
+        // The last gate of the other's list, which is its own when a navmesh is joined to itself
+        let last = |entry: usize| (list[entry].gate_nodes.len() - 1) as i16;
+        let (last_a, last_b) = (last(a), last(b));
+        list[a].gate_nodes[gate_a].node_sub_id = last_b;
+        list[b].gate_nodes[gate_b].node_sub_id = last_a;
+    }
+    added.len()
 }
 
 /// Adds a gate between a navmesh and one it is connected to, at the point of their connection edges nearest a point, or

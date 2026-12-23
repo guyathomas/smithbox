@@ -13,7 +13,7 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use sb_havok::HavokDocument;
+use sb_havok::{HavokDocument, HavokSdk, ObjectId};
 use sb_hkgeom::nav::{self, DirectedGraph, FaceTree, NavMesh};
 use sb_io::{Error, Result, Vector3, Vector4};
 use sb_nav::nva::{Connector, GateNode, Navmesh, NodeBank, Section};
@@ -482,6 +482,7 @@ pub fn reload(document: &HavokDocument) -> Result<HavokDocument> {
 pub fn empty_copy(document: &HavokDocument) -> Result<HavokDocument> {
     let mut copy = reload(document)?;
     let root = tree::root_container(&copy);
+    let graph = cost_graphs(&copy).first().copied();
     let objects = &mut copy.objects;
     let mesh_id = tree::first_mesh(objects)?;
 
@@ -495,7 +496,6 @@ pub fn empty_copy(document: &HavokDocument) -> Result<HavokDocument> {
     nav::clear_streaming_sets(objects, mesh_id)?;
     nav::drop_clearance_seeding(objects, mesh_id)?;
 
-    let graph = objects.objects_of("hkaiDirectedGraphExplicitCost").next().map(|(id, _)| id);
     if let Some(graph) = graph {
         DirectedGraph::default().write(objects, graph)?;
     }
@@ -505,6 +505,14 @@ pub fn empty_copy(document: &HavokDocument) -> Result<HavokDocument> {
         })?;
     }
     reload(&copy)
+}
+
+/// The cost graphs of a file. Only the Havok versions of Bloodborne, DS3 and Sekiro have any that are edited.
+fn cost_graphs(document: &HavokDocument) -> Vec<ObjectId> {
+    let objects = &document.objects;
+    let sdk = HavokSdk::from_version_string(objects.registry().sdk_version());
+    let graphs = objects.objects_of("hkaiDirectedGraphExplicitCost").map(|(id, _)| id);
+    graphs.filter(|_| matches!(sdk, HavokSdk::Hk2014 | HavokSdk::Hk2016)).collect()
 }
 
 /// A copy of a navmesh file moved by an offset: its vertices and bounds, the root box of its face trees (whose nodes are
@@ -517,6 +525,7 @@ pub fn translated_copy(document: &HavokDocument, offset: Vector3) -> Result<Havo
     }
     let shift = Vector4::new(offset.x, offset.y, offset.z, 0.0);
     let root = tree::root_container(&copy);
+    let graphs = cost_graphs(&copy);
     let objects = &mut copy.objects;
 
     let mut trees = Vec::new();
@@ -543,7 +552,7 @@ pub fn translated_copy(document: &HavokDocument, offset: Vector3) -> Result<Havo
     }
 
     let ids = |objects: &sb_havok::ObjectGraph, class| Vec::from_iter(objects.objects_of(class).map(|(id, _)| id));
-    for id in ids(objects, "hkaiDirectedGraphExplicitCost") {
+    for id in graphs {
         let mut graph = DirectedGraph::read(objects, id)?;
         graph.positions.iter_mut().for_each(|position| *position += shift);
         graph.write(objects, id)?;

@@ -73,18 +73,18 @@ pub fn compare_floats(a: f32, b: f32) -> Ordering {
     a.partial_cmp(&b).unwrap_or_else(|| b.is_nan().cmp(&a.is_nan()))
 }
 
-/// `Math.Min`, which gives NaN if either is.
+/// `Math.Min`: NaN if either is, and -0 below +0.
 pub(crate) fn min(a: f32, b: f32) -> f32 {
-    if a.is_nan() || a < b {
+    if a.is_nan() || a < b || (a == b && a.is_sign_negative()) {
         a
     } else {
         b
     }
 }
 
-/// `Math.Max`, which gives NaN if either is.
+/// `Math.Max`: NaN if either is, and +0 above -0.
 pub(crate) fn max(a: f32, b: f32) -> f32 {
-    if a.is_nan() || a > b {
+    if a.is_nan() || a > b || (a == b && b.is_sign_negative()) {
         a
     } else {
         b
