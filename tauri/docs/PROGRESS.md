@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 4 of 42 | |
+| 2 | Engines, shared services, renderer core | 5 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -57,7 +57,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
-| Sound | script-sound-formats | started |
+| Sound | script-sound-formats | merged, #11 |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | settings and shortcuts merged, #16 |
@@ -68,6 +68,12 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
+| References between params, texts and events (wave 3) | core-reference-helpers, param-references | started |
+| ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
+| Time act (wave 3) | script-tae-data, script-tae-edit | started |
+| GPARAM (wave 3) | script-gparam-core | started |
+| Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
+| Havok documents (wave 3) | havok-doc-model, havok-bank | started |
 
 Shared by several streams:
 
@@ -111,6 +117,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G10 | An animation with a mesh, exported to FBX, opens in Blender, and an animation saved by Blender can be imported. A joint whose rest pose is scaled keeps the clip's scale, which C# leaves out. Can be tried once the Animation Editor has its export | FBX export and import |
 | G11 | The models, textures and collision of a map, a character, an object and a part of each game are found. Compared with C# on made-up paths only | all loading of models, textures and collision |
 | G12 | Dark Souls II shows leg armor. C# looks in `/model/parts`, the shipped file lists have all 442 files in `/model/parts/leg`, so the Rust looks there | one line in `path_builder.rs` |
+| G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Can be tried once there is a Sound Editor | Sound Editor, sound links in params and time acts |
+| G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
 
 ### With the real Oodle library
 
