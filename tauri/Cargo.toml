@@ -9,12 +9,6 @@ rust-version = "1.95"
 license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
-sb-io = { path = "crates/sb-io" }
-sb-containers = { path = "crates/sb-containers" }
-sb-params = { path = "crates/sb-params" }
-sb-scripts = { path = "crates/sb-scripts" }
-sb-assets = { path = "crates/sb-assets" }
-sb-havok = { path = "crates/sb-havok" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

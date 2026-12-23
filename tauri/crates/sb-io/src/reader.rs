@@ -363,7 +363,7 @@ impl<'a> Reader<'a> {
     /// Reads a null-terminated UTF-16 string in a fixed-size field.
     pub fn read_fix_str_w(&mut self, size: usize) -> Result<String> {
         let bytes = self.take(size)?;
-        let end = bytes.chunks_exact(2).position(|c| c == [0, 0]).map_or(size & !1, |i| i * 2);
+        let end = bytes.as_chunks().0.iter().position(|c| c == &[0, 0]).map_or(size & !1, |i| i * 2);
         Ok(encoding::decode_utf16(&bytes[..end], self.big_endian))
     }
 

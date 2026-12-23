@@ -16,8 +16,10 @@ fn shift_jis_decoding_matches_dotnet() {
     for bytes in sequences {
         let length = data[position] as usize;
         let units: Vec<u16> = data[position + 1..position + 1 + length * 2]
-            .chunks_exact(2)
-            .map(|c| u16::from_le_bytes([c[0], c[1]]))
+            .as_chunks()
+            .0
+            .iter()
+            .map(|&c| u16::from_le_bytes(c))
             .collect();
         position += 1 + length * 2;
         let (expected, actual) = (String::from_utf16_lossy(&units), encoding::decode_shift_jis(&bytes));
@@ -37,7 +39,7 @@ fn shift_jis_decoding_matches_dotnet() {
 fn shift_jis_encoding_matches_dotnet() {
     let data = fixture("shift_jis_encode.bin");
     let mut wrong = Vec::new();
-    for (code, entry) in data.chunks_exact(3).enumerate() {
+    for (code, entry) in data.as_chunks::<3>().0.iter().enumerate() {
         let Some(c) = char::from_u32(code as u32) else { continue };
         let expected = &entry[1..1 + entry[0] as usize];
         let actual = encoding::encode_shift_jis(&c.to_string());

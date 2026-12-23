@@ -56,13 +56,11 @@ pub fn encode_shift_jis(text: &str) -> Vec<u8> {
 
 /// Unpaired surrogates decode to U+FFFD, as does a trailing odd byte.
 pub fn decode_utf16(bytes: &[u8], big_endian: bool) -> String {
-    let chunks = bytes.chunks_exact(2);
-    let odd = !chunks.remainder().is_empty();
-    let units: Vec<u16> = chunks
-        .map(|c| if big_endian { u16::from_be_bytes([c[0], c[1]]) } else { u16::from_le_bytes([c[0], c[1]]) })
-        .collect();
+    let (pairs, odd) = bytes.as_chunks();
+    let units: Vec<u16> =
+        pairs.iter().map(|&p| if big_endian { u16::from_be_bytes(p) } else { u16::from_le_bytes(p) }).collect();
     let mut text = String::from_utf16_lossy(&units);
-    if odd {
+    if !odd.is_empty() {
         text.push('\u{FFFD}');
     }
     text

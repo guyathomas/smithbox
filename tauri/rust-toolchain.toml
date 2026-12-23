@@ -1,0 +1,5 @@
+# Pinned so a new Rust release can't fail CI with lints nobody has seen yet. Raise it on purpose.
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
