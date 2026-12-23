@@ -408,7 +408,7 @@ test('changes are planned, shown and applied', async () => {
   await button(words('Apply')).click()
   await expect.element(page.getByText('Changed 1 fields.')).toBeVisible()
   await expect.element(page.getByText(words('Applied_Find_Again'))).toBeVisible()
-  expect(sent('param/structured/apply')).toEqual([{ view }])
+  expect(sent('param/structured/apply')).toEqual([{ view, plan: expect.any(Number) }])
   expect(sent('param/structured/plan')).toHaveLength(plans)
 })
 
@@ -444,7 +444,7 @@ test('rows are deleted only after a yes', async () => {
     .getByRole('button', { name: words('Delete'), exact: true })
     .click()
   await expect.element(page.getByText('Deleted 2 rows.')).toBeVisible()
-  expect(sent('param/structured/delete')).toEqual([{ view }])
+  expect(sent('param/structured/delete')).toEqual([{ view, found: 1 }])
 })
 
 test('a view that is closed leaves nothing', async () => {

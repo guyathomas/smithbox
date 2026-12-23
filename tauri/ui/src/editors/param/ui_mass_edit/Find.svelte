@@ -14,7 +14,7 @@
     page: MassEditPage
     now: StructuredState
     isStale: boolean
-    run: (act: () => Promise<unknown>) => Promise<void>
+    run: (act: () => Promise<StructuredState | null>) => Promise<void>
   }
 
   let { page, now, isStale, run }: Props = $props()

@@ -7,15 +7,14 @@ use std::sync::{Arc, LazyLock};
 use fancy_regex::Regex;
 use indexmap::IndexMap;
 use sb_contract::{AppError, DocId, Result};
-use sb_io::encoding::to_lower_invariant;
-use sb_params::{format_f64, parse_integer, Column, DefType, Value};
+use sb_params::{format_f64, parse_integer, Column, DefType, Param, Value};
 use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::assets::ParamAssets;
 use crate::bank::{Against, ParamBanks, ParamDoc};
-use crate::edit_core::ParamField;
+use crate::edit_core::{integer_range, ParamField};
 use crate::mass_edit_engine::{check_field, operate};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -273,13 +272,13 @@ pub fn parse_ids(text: &str) -> Option<Vec<(i32, i32)>> {
     text.split(',').map(str::trim).filter(|part| !part.is_empty()).map(part).collect()
 }
 
-/// `double.TryParse` without separators for thousands.
+/// `double.TryParse` without separators for thousands, and without `NaN`, which nothing can be compared with.
 fn number(text: &str) -> Option<f64> {
     let text = text.trim();
     if text.contains(',') {
         return None;
     }
-    Value::Text(text.to_owned()).to_f64().ok()
+    Value::Text(text.to_owned()).to_f64().ok().filter(|number| !number.is_nan())
 }
 
 fn number_of(value: &Value) -> Option<f64> {
@@ -319,7 +318,7 @@ pub fn find(
     filter: &Filter,
 ) -> Result<Vec<Match>> {
     let ids = parse_ids(&filter.ids).unwrap_or_default();
-    let name = to_lower_invariant(filter.name.trim());
+    let name = folded(filter.name.trim());
     let mut found = Vec::new();
     for doc in params {
         let param = doc.param();
@@ -330,7 +329,7 @@ pub fn find(
         let modified = filter.modified_only.then(|| banks.changed_rows(doc.id, Against::Vanilla));
         for (index, (row, uid)) in param.rows().iter().zip(doc.rows()).enumerate() {
             let has_name = || {
-                let own = to_lower_invariant(row.name.as_deref().unwrap_or_default());
+                let own = folded(row.name.as_deref().unwrap_or_default());
                 name.is_empty() || if filter.exact_name { own == name } else { own.contains(&name) }
             };
             let is_candidate = limit.is_none_or(|limit| limit.contains(uid))
@@ -352,6 +351,21 @@ pub fn find(
     Ok(found)
 }
 
+/// For a comparison without case, as `OrdinalIgnoreCase`: letter by letter in upper case, where both small sigmas are the
+/// same and the Kelvin sign isn't a `k`.
+fn folded(text: &str) -> String {
+    let upper = |letter: char| {
+        let mut upper = letter.to_uppercase();
+        match letter {
+            // They would be an I and an S, but not the other way round
+            'ı' | 'ſ' => letter,
+            _ if upper.len() == 1 => upper.next().unwrap_or(letter),
+            _ => letter,
+        }
+    };
+    text.chars().map(upper).collect()
+}
+
 /// A condition with its values read.
 struct Test {
     comparison: Comparison,
@@ -364,15 +378,18 @@ impl Test {
     fn new(condition: &Condition) -> Self {
         Self {
             comparison: condition.comparison,
-            text: to_lower_invariant(condition.value.trim()),
+            text: folded(condition.value.trim()),
             number: number(&condition.value),
             other: number(&condition.value2),
         }
     }
 
     fn passes(&self, value: &Value) -> bool {
-        let text = || to_lower_invariant(&value.to_string());
-        let numbers = number_of(value).zip(self.number);
+        let text = || folded(&value.to_string());
+        // Or a field that shows 0.1 wouldn't be 0.1
+        let is_f32 = matches!(value, Value::F32(_));
+        let wanted = |number: f64| if is_f32 { f64::from(number as f32) } else { number };
+        let numbers = number_of(value).zip(self.number.map(wanted));
         // Numbers as numbers, so that 1 is 1.0
         let is_equal = || numbers.map_or_else(|| text() == self.text, |(value, wanted)| value == wanted);
         match self.comparison {
@@ -382,10 +399,63 @@ impl Test {
             Comparison::AtLeast => numbers.is_some_and(|(value, least)| value >= least),
             Comparison::AtMost => numbers.is_some_and(|(value, most)| value <= most),
             Comparison::Between => numbers
-                .zip(self.other)
+                .zip(self.other.map(wanted))
                 .is_some_and(|((value, one), other)| value >= one.min(other) && value <= one.max(other)),
         }
     }
+}
+
+/// Changes that can't be made, by their step and by what the field needs. A reason can have the value that doesn't fit, so
+/// there could be one for each row. When there are several, what the field needs is the reason for all of them.
+struct Skipped<'a> {
+    words: &'a Localization,
+    groups: IndexMap<(usize, String), (String, Vec<Match>)>,
+}
+
+impl Skipped<'_> {
+    fn add(&mut self, step: usize, general: String, reason: String, found: Match) {
+        let new = || (reason.clone(), Vec::new());
+        let (shown, rows) = self.groups.entry((step, general.clone())).or_insert_with(new);
+        if *shown != reason {
+            *shown = general;
+        }
+        rows.push(found);
+    }
+
+    fn add_failed(&mut self, step: usize, name: &str, field: &ParamField, error: &AppError, found: Match) {
+        let words = self.words;
+        let failed = |reason: &str| words.format("PARAM_StructuredMassEdit_Skip_Failed", &[&name, &reason]);
+        let reason = failed(&error.message);
+        let general = match integer_range(field) {
+            Some((min, max)) => failed(&words.format("PARAM_StructuredMassEdit_Skip_Not_Whole", &[&min, &max])),
+            None if kind_of(field) == FieldKind::Unsupported => reason.clone(),
+            None => failed(words.get("PARAM_StructuredMassEdit_Skip_Not_A_Number")),
+        };
+        self.add(step, general, reason, found);
+    }
+
+    fn by_reason(self) -> IndexMap<String, Vec<Match>> {
+        let mut skips: IndexMap<_, Vec<_>> = IndexMap::new();
+        for (reason, rows) in self.groups.into_values() {
+            skips.entry(reason).or_default().extend(rows);
+        }
+        skips
+    }
+}
+
+/// The field that a step changes in a param, and the one it copies. Or why it changes no row of it.
+fn fields_of(words: &Localization, param: &Param, step: &Step) -> Result<(ParamField, Option<ParamField>), String> {
+    let no_field = || words.format("PARAM_StructuredMassEdit_Skip_No_Field", &[&step.field]);
+    let field = ParamField::of(param, &step.field).ok_or_else(no_field)?;
+    if step.operator != Operator::CopyField {
+        return Ok((field, None));
+    }
+    let name = step.value.trim();
+    let no_source = || {
+        let reason = words.format("PARAM_StructuredMassEdit_Skip_No_Source_Field", &[&name]);
+        words.format("PARAM_StructuredMassEdit_Skip_Failed", &[&step.field, &reason])
+    };
+    Ok((field, Some(ParamField::of(param, name).ok_or_else(no_source)?)))
 }
 
 /// What the steps have made of a row so far, in the order in which the fields were changed first.
@@ -395,67 +465,58 @@ type Pending = IndexMap<Arc<str>, (ParamField, Value)>;
 /// change a row is left out for that row.
 pub fn plan(banks: &ParamBanks, words: &Localization, found: &[Match], steps: &[Step]) -> Result<Plan> {
     let mut plan = Plan::default();
+    let mut skipped = Skipped { words, groups: IndexMap::new() };
     let names: Vec<Arc<str>> = steps.iter().map(|step| step.field.as_str().into()).collect();
     for matches in found.chunk_by(|a, b| a.doc == b.doc) {
         let Some(doc) = banks.doc(matches[0].doc) else { continue };
-        let fields: Vec<_> = steps.iter().map(|step| ParamField::of(doc.param(), &step.field)).collect();
+        let fields: Vec<_> = steps.iter().map(|step| fields_of(words, doc.param(), step)).collect();
         let rows_before = plan.rows;
         for found in matches {
             // Deleted since
             let Some(index) = doc.index(found.row) else { continue };
-            let mut skip = |reason| plan.skips.entry(reason).or_default().push(*found);
             let mut pending = Pending::new();
-            for ((step, name), field) in steps.iter().zip(&names).zip(&fields) {
-                let Some(field) = *field else {
-                    skip(words.format("PARAM_StructuredMassEdit_Skip_No_Field", &[&step.field]));
-                    continue;
-                };
-                let current = match pending.get(name) {
-                    Some((_, value)) => value.clone(),
-                    None => field.value(doc.param(), index)?,
-                };
-                let source = |field: &str| source_text(words, &pending, doc, index, field);
-                let new = compute(words, step, &current, &source);
-                match new.and_then(|new| check_field(&field, &new, words).map(|()| new)) {
-                    Ok(value) => drop(pending.insert(name.clone(), (field, value))),
-                    Err(error) => {
-                        let key = "PARAM_StructuredMassEdit_Skip_Failed";
-                        skip(words.format(key, &[&step.field, &error.message]));
+            for (at, step) in steps.iter().enumerate() {
+                let (field, source) = match &fields[at] {
+                    Ok(fields) => fields,
+                    Err(reason) => {
+                        skipped.add(at, reason.clone(), reason.clone(), *found);
+                        continue;
                     }
+                };
+                let value = |name: &str, field: &ParamField| match pending.get(name) {
+                    Some((_, value)) => Ok(value.clone()),
+                    None => field.value(doc.param(), index),
+                };
+                let current = value(&step.field, field)?;
+                let source = source.map(|source| value(step.value.trim(), &source)).transpose()?;
+                match compute(words, step, &current, source.as_ref()) {
+                    Ok(value) => drop(pending.insert(names[at].clone(), (*field, value))),
+                    Err(error) => skipped.add_failed(at, &step.field, field, &error, *found),
                 }
             }
             let changes_before = plan.changes.len();
             for (name, (field, new)) in pending {
                 let old = field.value(doc.param(), index)?;
-                match old == new {
-                    true => plan.unchanged += 1,
-                    false => plan.changes.push(Change { found: *found, name, field, old, new }),
+                // Not after each step, as a later one can bring a number back into the few bits of the field
+                if let Err(error) = check_field(&field, &new, words) {
+                    skipped.add_failed(steps.len(), &name, &field, &error, *found);
+                } else if old == new {
+                    plan.unchanged += 1;
+                } else {
+                    plan.changes.push(Change { found: *found, name, field, old, new });
                 }
             }
             plan.rows += usize::from(plan.changes.len() > changes_before);
         }
         plan.params += usize::from(plan.rows > rows_before);
     }
+    plan.skips = skipped.by_reason();
     Ok(plan)
 }
 
-/// The text of another field of the row, as the steps before have left it.
-fn source_text(words: &Localization, pending: &Pending, doc: &ParamDoc, index: usize, field: &str) -> Result<String> {
-    if let Some((_, value)) = pending.get(field) {
-        return Ok(value.to_string());
-    }
-    let source = ParamField::of(doc.param(), field)
-        .ok_or_else(|| AppError::invalid(words.format("PARAM_StructuredMassEdit_Skip_No_Source_Field", &[&field])))?;
-    Ok(source.value(doc.param(), index)?.to_string())
-}
-
 /// With the operations of the mass edit language, so that a step gives the same as the command that has its operation.
-fn compute(
-    words: &Localization,
-    step: &Step,
-    current: &Value,
-    source: &dyn Fn(&str) -> Result<String>,
-) -> Result<Value> {
+/// `source` is what `CopyField` copies.
+fn compute(words: &Localization, step: &Step, current: &Value, source: Option<&Value>) -> Result<Value> {
     let run = |name: &str, value: &str| operate(name, current, &[value.to_owned()], words);
     let (value, trimmed) = (step.value.as_str(), step.value.trim());
     match step.operator {
@@ -469,7 +530,7 @@ fn compute(
         Operator::Round => run("round", if trimmed.is_empty() { "0" } else { trimmed }),
         Operator::SetRandom => run("=", &random(words, step)?),
         Operator::SetRandomInteger => run("=", &random_integer(words, step)?),
-        Operator::CopyField => run("=", &source(trimmed)?),
+        Operator::CopyField => run("=", &source.map_or_else(String::new, Value::to_string)),
         Operator::Prefix => run("prepend", value),
         Operator::Suffix => match current {
             Value::Text(text) => Ok(Value::Text(format!("{text}{value}"))),
@@ -481,7 +542,8 @@ fn compute(
 
 /// The ends of a random range, the lower one first.
 fn range(words: &Localization, step: &Step) -> Result<(f64, f64)> {
-    let ends = number(&step.value).zip(number(&step.value2));
+    let end = |text| number(text).filter(|end| end.is_finite());
+    let ends = end(&step.value).zip(end(&step.value2));
     let (one, other) =
         ends.ok_or_else(|| AppError::invalid(words.get("PARAM_StructuredMassEdit_Skip_Random_Range")))?;
     Ok((one.min(other), one.max(other)))

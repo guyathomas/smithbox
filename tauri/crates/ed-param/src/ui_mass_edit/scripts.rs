@@ -1,9 +1,11 @@
 //! The scripts to load into the input, called templates (`MassEditToolMenu.cs`, `MassEditTemplate.cs`): those that come with the
 //! program, for all games and for this one, and those of the project.
 
+use std::borrow::Cow;
 use std::path::Path;
 
 use sb_contract::{AppError, InFile, Registry, Result, TaskContext};
+use sb_io::encoding::decode_utf16;
 use sb_project::project_model::names::{culture_order, is_safe_file_name};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
@@ -79,11 +81,20 @@ fn add(
         let stem = file.rsplit_once('.').map_or(file.as_str(), |(stem, _)| stem);
         match read(&file) {
             Ok(data) => {
-                let template = Template::parse(format!("{prefix}{stem}"), &String::from_utf8_lossy(&data));
+                let template = Template::parse(format!("{prefix}{stem}"), &decoded(&data));
                 scripts.push(Script { text: template.script(), name: template.name, file: stem.to_owned() });
             }
             Err(error) => failed(cx, "PARAM_MassEdit_Log_Failed_Template_Load", stem, &error),
         }
+    }
+}
+
+/// By the mark at its start, as `File.ReadAllLines` does. [`Template::parse`] leaves out the one of UTF-8.
+fn decoded(data: &[u8]) -> Cow<'_, str> {
+    match data {
+        [0xff, 0xfe, text @ ..] => decode_utf16(text, false).into(),
+        [0xfe, 0xff, text @ ..] => decode_utf16(text, true).into(),
+        _ => String::from_utf8_lossy(data),
     }
 }
 

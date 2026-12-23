@@ -20,8 +20,14 @@
     { "Key": "PARAM_StructuredMassEdit_Operator", "Text": "Change" },
     { "Key": "PARAM_StructuredMassEdit_Changes_Outdated", "Text": "The preview is being updated." },
     {
+      "Key": "PARAM_StructuredMassEdit_Changes_Replaced",
+      "Text": "What is shown was just being replaced, so nothing was changed. Look at it again first."
+    },
+    {
       "Key": "PARAM_StructuredMassEdit_Skip_No_Whole_Number",
       "Text": "there is no whole number between {0} and {1}"
-    }
+    },
+    { "Key": "PARAM_StructuredMassEdit_Skip_Not_Whole", "Text": "it has to be a whole number from {0} to {1}" },
+    { "Key": "PARAM_StructuredMassEdit_Skip_Not_A_Number", "Text": "it has to be a number" }
   ]
 }

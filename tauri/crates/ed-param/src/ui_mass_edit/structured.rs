@@ -29,12 +29,12 @@ pub fn register(r: &mut Registry) {
     r.query("param/structured/shown", shown_rows);
     r.edit("param/structured/find", find);
     r.edit("param/structured/clear", |project, args: Of| {
-        project.parts.get_or_default::<Structured>().0.remove(&args.view);
+        Structured::forget(project, args.view);
         Ok(())
     });
     r.edit("param/structured/plan", plan);
-    r.edit("param/structured/apply", |project, args: Of| apply(project, args.view));
-    r.edit("param/structured/delete", |project, args: Of| delete(project, args.view));
+    r.edit("param/structured/apply", apply);
+    r.edit("param/structured/delete", delete);
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
@@ -69,6 +69,13 @@ pub struct Structured(HashMap<u32, Work>);
 
 impl Part for Structured {}
 
+impl Structured {
+    /// For a view that is closed as well: the next one can get its number.
+    pub(crate) fn forget(project: &mut Project, view: u32) {
+        project.parts.get_or_default::<Self>().0.remove(&view);
+    }
+}
+
 #[derive(Default)]
 struct Work {
     found: Option<Found>,
@@ -91,26 +98,31 @@ struct Planned {
     ids: Range<u32>,
     steps: Vec<Step>,
     plan: Plan,
+    /// The change that was clicked last.
+    clicked: Option<u32>,
 }
 
 /// What the rows were found in. When it is another one, they may not be what would be found now.
 #[derive(Debug, PartialEq, Eq)]
 struct Moment {
-    /// Every param with its number of changes.
-    params: Vec<(DocId, u64)>,
+    /// Every param with its version.
+    params: Vec<(DocId, Option<u32>)>,
     param: Option<DocId>,
     /// Only for `SelectedRows`.
     rows: Vec<u32>,
 }
 
 impl Moment {
-    fn now(banks: &ParamBanks, view: &ParamView, scope: Scope) -> Self {
+    fn now(project: &Project, view: u32, scope: Scope) -> Result<Self> {
+        let banks = project.parts.get::<ParamBanks>()?;
+        let view = project.parts.get::<ParamViews>()?.get(view)?;
         let depends_on_view = matches!(scope, Scope::SelectedRows | Scope::ActiveParam);
-        Self {
-            params: banks.primary.docs().map(|doc| (doc.id, doc.changes())).collect(),
+        Ok(Self {
+            // Not `ParamDoc::changes`, which also counts what a preview does and takes back
+            params: banks.primary.docs().map(|doc| (doc.id, project.documents().version(doc.id))).collect(),
             param: shown(view).filter(|_| depends_on_view),
             rows: if scope == Scope::SelectedRows { view.rows().to_vec() } else { Vec::new() },
-        }
+        })
     }
 }
 
@@ -187,21 +199,22 @@ fn work(project: &Project, view: u32) -> Option<&Work> {
     project.parts.get::<Structured>().ok()?.0.get(&view)
 }
 
+fn refused(project: &Project, key: &str) -> AppError {
+    AppError::refused(project.shared.get::<Localization>().get(key))
+}
+
 /// What a view has found, when it is still what it would find.
-fn fresh(project: &Project, view: u32) -> Result<&Work> {
-    let work = work(project, view).filter(|work| work.found.is_some());
-    let words = project.shared.get::<Localization>();
-    let nothing = || AppError::refused(words.get("PARAM_StructuredMassEdit_Edit_No_Matches"));
-    let (work, found) = work.and_then(|work| Some((work, work.found.as_ref()?))).ok_or_else(nothing)?;
+fn fresh(project: &Project, view: u32) -> Result<(&Work, &Found)> {
+    let work = work(project, view).and_then(|work| Some((work, work.found.as_ref()?)));
+    let (work, found) = work.ok_or_else(|| refused(project, "PARAM_StructuredMassEdit_Edit_No_Matches"))?;
     match is_stale(project, view, found)? {
-        true => Err(AppError::refused(words.get("PARAM_StructuredMassEdit_Changes_Stale"))),
-        false => Ok(work),
+        true => Err(refused(project, "PARAM_StructuredMassEdit_Changes_Stale")),
+        false => Ok((work, found)),
     }
 }
 
 fn is_stale(project: &Project, view: u32, found: &Found) -> Result<bool> {
-    let view = project.parts.get::<ParamViews>()?.get(view)?;
-    Ok(Moment::now(project.parts.get::<ParamBanks>()?, view, found.query.scope) != found.at)
+    Ok(Moment::now(project, view, found.query.scope)? != found.at)
 }
 
 fn state(project: &Project, view: u32) -> Result<State> {
@@ -228,7 +241,7 @@ fn state(project: &Project, view: u32) -> Result<State> {
             stale: is_stale(project, view, found)?,
         });
     }
-    state.plan = work.plan.as_ref().map(|Planned { ids, steps, plan }| PlannedChanges {
+    state.plan = work.plan.as_ref().map(|Planned { ids, steps, plan, .. }| PlannedChanges {
         id: ids.start,
         steps: steps.clone(),
         changes: plan.changes.len(),
@@ -368,19 +381,15 @@ fn find(project: &mut Project, args: Find) -> Result<State> {
 }
 
 fn look(project: &Project, view: u32, query: Query) -> Result<Found> {
+    let at = Moment::now(project, view, query.scope)?;
     let banks = project.parts.get::<ParamBanks>()?;
     let view = project.parts.get::<ParamViews>()?.get(view)?;
     let params = in_scope(banks, view, query.scope, &query.params);
     let selected: Option<HashSet<_>> =
         (query.scope == Scope::SelectedRows).then(|| view.rows().iter().copied().collect());
     let matches = planner::find(banks, &params, selected.as_ref(), &query.filter)?;
-    Ok(Found {
-        id: project.new_id(),
-        params: matches.chunk_by(|a, b| a.doc == b.doc).count(),
-        matches,
-        at: Moment::now(banks, view, query.scope),
-        query,
-    })
+    let params = matches.chunk_by(|a, b| a.doc == b.doc).count();
+    Ok(Found { id: project.new_id(), query, matches, params, at })
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -403,7 +412,7 @@ fn plan(project: &mut Project, args: Steps) -> Result<State> {
     let planned = match work(project, view) {
         Some(Work { found: Some(found), applied: None, .. }) if !complete.is_empty() => {
             let plan = planner::plan(banks, &words, &found.matches, &complete)?;
-            Some(Planned { ids: project.ids(plan.changes.len().max(1) as u32), steps, plan })
+            Some(Planned { ids: project.ids(plan.changes.len().max(1) as u32), steps, plan, clicked: None })
         }
         _ => None,
     };
@@ -413,9 +422,20 @@ fn plan(project: &mut Project, args: Steps) -> Result<State> {
     state(project, view)
 }
 
-fn apply(project: &mut Project, view: u32) -> Result<State> {
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+#[ts(rename = "MassEditApply")]
+pub struct Apply {
+    pub view: u32,
+    /// The id of the plan that the user sees. Another one can have been made since.
+    pub plan: u32,
+}
+
+fn apply(project: &mut Project, args: Apply) -> Result<State> {
+    let view = args.view;
     project.take_back()?;
-    let Some(Planned { plan, .. }) = &fresh(project, view)?.plan else { return state(project, view) };
+    let planned = fresh(project, view)?.0.plan.as_ref().filter(|planned| planned.ids.start == args.plan);
+    let planned = planned.ok_or_else(|| refused(project, "PARAM_StructuredMassEdit_Changes_Replaced"))?;
+    let plan = &planned.plan;
     let edit = |change: &Change| FieldEdit { row: change.found.row, field: change.field, value: change.new.clone() };
     let count = plan.changes.len();
     let words = project.shared.get::<Localization>();
@@ -427,15 +447,28 @@ fn apply(project: &mut Project, view: u32) -> Result<State> {
     state(project, view)
 }
 
-fn delete(project: &mut Project, view: u32) -> Result<State> {
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+#[ts(rename = "MassEditDelete")]
+pub struct Delete {
+    pub view: u32,
+    /// The id of the rows found that the user sees. Others can have been found since.
+    pub found: u32,
+}
+
+fn delete(project: &mut Project, args: Delete) -> Result<State> {
+    let view = args.view;
     project.take_back()?;
-    let matches = fresh(project, view)?.found.as_ref().map_or(&[][..], |found| &found.matches);
-    let count = matches.len();
+    let found = fresh(project, view)?.1;
+    if found.id != args.found {
+        return Err(refused(project, "PARAM_StructuredMassEdit_Changes_Replaced"));
+    }
+    let count = found.matches.len();
+    // What else is selected stays so, in every view
     let delete = |matches: &[Match]| {
         let rows = matches.iter().map(|found| found.row).collect();
-        Box::new(DeleteRows::new(project, matches[0].doc, rows, Some(view))) as Box<dyn sb_contract::Action>
+        Box::new(DeleteRows::new(project, matches[0].doc, rows, None)) as Box<dyn sb_contract::Action>
     };
-    let actions: Vec<_> = matches.chunk_by(|a, b| a.doc == b.doc).map(delete).collect();
+    let actions: Vec<_> = found.matches.chunk_by(|a, b| a.doc == b.doc).map(delete).collect();
     if !actions.is_empty() {
         let words = project.shared.get::<Localization>();
         let description = Description::new(words.format("PARAM_StructuredMassEdit_Action_Delete", &[&count]));
@@ -608,9 +641,16 @@ impl ListSource for ChangeList {
         let args: ListArgs = super::parsed(args)?;
         let banks = project.parts.get::<ParamBanks>()?;
         let view = project.parts.get::<ParamViews>()?.get(args.view)?;
-        let row = |id: &u32| match Self::change(project, args.view, *id) {
-            Some(change) => list_row(*id, &change.found, Self::text(banks, change), view),
-            None => ListRow::gone(*id),
+        let change = |id: u32| Self::change(project, args.view, id);
+        let clicked = work(project, args.view).and_then(|work| work.plan.as_ref()?.clicked);
+        let clicked =
+            clicked.filter(|id| change(*id).is_some_and(|change| view.active_row() == Some(change.found.row)));
+        let row = |id: &u32| {
+            let Some(found) = change(*id) else { return ListRow::gone(*id) };
+            let row = list_row(*id, &found.found, Self::text(banks, found), view);
+            // A row can have several, and the list goes on from the one that is active
+            let is_first = || change(id - 1).is_none_or(|before| before.found != found.found);
+            ListRow { active: row.active && clicked.map_or_else(is_first, |clicked| clicked == *id), ..row }
         };
         Ok(ids.iter().map(row).collect())
     }
@@ -618,7 +658,12 @@ impl ListSource for ChangeList {
     fn select(&self, project: &mut Project, args: &Json, selection: ListSelection) -> Result<()> {
         let args: ListArgs = super::parsed(args)?;
         let id = selection.active.or(selection.ids.first().copied());
-        let Some(change) = id.and_then(|id| Self::change(project, args.view, id)) else { return Ok(()) };
-        show(project, args.view, change.found)
+        let Some(Change { found, .. }) = id.and_then(|id| Self::change(project, args.view, id)) else { return Ok(()) };
+        let found = *found;
+        let work = project.parts.get_or_default::<Structured>().0.get_mut(&args.view);
+        if let Some(planned) = work.and_then(|work| work.plan.as_mut()) {
+            planned.clicked = id;
+        }
+        show(project, args.view, found)
     }
 }
