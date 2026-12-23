@@ -87,41 +87,43 @@
     <p class="doing">{doing}</p>
     <div class="holder" bind:this={holder}></div>
   {:else if report && opened}
-    <div class="results">
-      <h1>{isFastEnough(report) ? 'Fast enough' : 'Too slow'}</h1>
-      <p>The numbers are saved in this file, which is what to send back:</p>
-      <pre>{place}</pre>
-      <p>Then drag in the picture and turn the wheel. Does it follow the mouse as well as Smithbox does now?</p>
-      <label>
-        <input type="checkbox" bind:checked={planes} onchange={choose} />
-        Smaller pictures while it moves
-      </label>
-      <p>
-        {live.fps} pictures in the last second, drawn in {live.draw.toFixed(1)} ms, ready after another
-        {live.wait.toFixed(1)} ms
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            {#each heads as head (head)}<th>{head}</th>{/each}
-          </tr>
-        </thead>
-        <tbody>
-          {#each report.results as result (nameOf(result.setup))}
+    <div class="done">
+      <div class="results">
+        <h1>{isFastEnough(report) ? 'Fast enough' : 'Too slow'}</h1>
+        <p>The numbers are saved in this file, which is what to send back:</p>
+        <pre>{place}</pre>
+        <p>Then drag in the picture and turn the wheel. Does it follow the mouse as well as Smithbox does now?</p>
+        <label>
+          <input type="checkbox" bind:checked={planes} onchange={choose} />
+          Smaller pictures while it moves
+        </label>
+        <p>
+          {live.fps} pictures in the last second, drawn in {live.draw.toFixed(1)} ms, ready after another
+          {live.wait.toFixed(1)} ms
+        </p>
+        <table>
+          <thead>
             <tr>
-              <td>{nameOf(result.setup)}</td>
-              {#if 'error' in result}
-                <td colspan={heads.length}>{result.error}</td>
-              {:else}
-                {#each numbers(result) as cell, i (i)}<td>{cell}</td>{/each}
-              {/if}
+              <th></th>
+              {#each heads as head (head)}<th>{head}</th>{/each}
             </tr>
-          {/each}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {#each report.results as result (nameOf(result.setup))}
+              <tr>
+                <td>{nameOf(result.setup)}</td>
+                {#if 'error' in result}
+                  <td colspan={heads.length}>{result.error}</td>
+                {:else}
+                  {#each numbers(result) as cell, i (i)}<td>{cell}</td>{/each}
+                {/if}
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+      <div class="try"><ViewportCanvas viewport={opened.viewport} onpicture={count} lock={[2]} /></div>
     </div>
-    <div class="try"><ViewportCanvas viewport={opened.viewport} onpicture={count} lock={[2]} /></div>
   {/if}
 </main>
 
@@ -130,7 +132,9 @@
     margin: 0;
     background: #1d1f23;
     color: #e4e4e4;
-    font: 15px/1.5 'Segoe UI', sans-serif;
+    font:
+      15px/1.5 'Segoe UI',
+      sans-serif;
   }
 
   main {
@@ -170,15 +174,23 @@
     overflow: hidden;
   }
 
+  .done {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    min-height: 0;
+  }
+
   .results {
-    max-height: 60vh;
+    flex: none;
+    width: 700px;
+    max-width: 50%;
     overflow: auto;
   }
 
   .try {
     flex: 1;
-    min-height: 0;
-    margin-top: 12px;
+    min-width: 0;
   }
 
   table {

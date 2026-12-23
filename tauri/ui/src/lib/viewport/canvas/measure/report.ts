@@ -49,13 +49,14 @@ export function write(report: Report): string {
     `Fast enough (45 fps at 1080p): ${isFastEnough(report) ? 'yes' : 'NO'}`,
     '',
     line('Pictures, times in ms', [...heads]),
-    ...results.map((result) =>
-      line(nameOf(result.setup), 'error' in result ? [`  ${result.error}`] : numbers(result)),
-    ),
+    ...results.map((result) => line(nameOf(result.setup), 'error' in result ? [`  ${result.error}`] : numbers(result))),
     '',
     line('Tables of textures, times in ms', ['make', '1 pass', '8 passes']),
     ...tables.map((table) =>
-      line(`${table.textures} textures`, [table.make, table.onePass, table.eightPasses].map((time) => time.toFixed(2))),
+      line(
+        `${table.textures} textures`,
+        [table.make, table.onePass, table.eightPasses].map((time) => time.toFixed(2)),
+      ),
     ),
     '',
   ].join('\r\n')

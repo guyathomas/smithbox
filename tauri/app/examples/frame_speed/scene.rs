@@ -170,13 +170,12 @@ impl Stones {
     }
 
     fn camera(&self, size: [u32; 2]) -> Camera {
-        let ([sin_x, cos_x], [sin_y, cos_y]) = (self.turn[0].sin_cos().into(), self.turn[1].sin_cos().into());
-        let [sin_x, cos_x, sin_y, cos_y]: [f32; 4] = [sin_x, cos_x, sin_y, cos_y];
-        // Around the middle, from which it looks away by the distance
+        let ((sin_x, cos_x), (sin_y, cos_y)) = (self.turn[0].sin_cos(), self.turn[1].sin_cos());
+        // From above, around the middle of the scene
         let view = [
-            [cos_x, sin_x * sin_y, sin_x * cos_y, 0.0],
-            [0.0, cos_y, -sin_y, 0.0],
-            [-sin_x, cos_x * sin_y, cos_x * cos_y, 0.0],
+            [cos_x, -sin_x * sin_y, sin_x * cos_y, 0.0],
+            [0.0, cos_y, sin_y, 0.0],
+            [-sin_x, -cos_x * sin_y, cos_x * cos_y, 0.0],
             [0.0, 0.0, -self.distance, 1.0],
         ];
         let focus = 1.0 / (0.9f32 / 2.0).tan();
