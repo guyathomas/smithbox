@@ -5,7 +5,7 @@ use std::fs;
 use std::path::Path;
 
 use sb_contract::{ColumnKind, ProjectType, Shared, Widget};
-use sb_params::Param;
+use sb_params::{Param, Value};
 use sb_project::vfs::english;
 use sb_settings::{
     Assets, FieldLayoutMode, FieldLayoutUnsortedPlacement, Localization, ParamEditorSettings, ParamFieldNameMode,
@@ -28,8 +28,8 @@ struct Case {
 }
 
 fn settings_of(changed: BTreeMap<String, serde_json::Value>) -> ParamEditorSettings {
-    let mut settings = ParamEditorSettings::default();
-    settings.ParamEditor_Field_List_Display_Offsets = true;
+    let mut settings =
+        ParamEditorSettings { ParamEditor_Field_List_Display_Offsets: true, ..ParamEditorSettings::default() };
     for (name, value) in changed {
         let is_on = value.as_bool().unwrap_or_default();
         let number = value.as_i64().unwrap_or_default() as i32;
@@ -134,4 +134,28 @@ fn every_game_shows_what_csharp_shows() {
         count += 1;
     }
     assert_eq!(count, 16);
+}
+
+/// A rate that lowers damage, which the game shows as a resistance.
+#[test]
+fn percentages_as_the_game_shows_them() {
+    let mut settings = ParamEditorSettings::default();
+    let (assets, _) = ParamAssets::load_from(ProjectType::DS3, &Assets::path("PARAM"), None, &settings, &english());
+    let def = assets.defs["EQUIP_PARAM_PROTECTOR_ST"].clone();
+    let param = Param::from_paramdef(def.clone(), false, 0).unwrap();
+    let words = words();
+    for (is_on, expected) in [(false, ["0.25", "1"]), (true, ["75", "0"])] {
+        settings.ParamEditor_Field_Input_Display_Traditional_Percentage = is_on;
+        let fields = Fields::new(&assets, &settings, &words, &def, param.columns());
+        let is_rate = |column: &usize| fields.meta(*column).is_some_and(|meta| meta.is_inverted_percentage);
+        let column = (0..param.columns().len()).find(is_rate).unwrap();
+        let values = |_: usize| Values {
+            edited: vec![Some(Value::F32(0.25))],
+            vanilla: Some(Value::F32(1.0)),
+            columns: vec![(ColumnKind::Vanilla, Some(Value::F32(1.0)))],
+        };
+        let row = Rows { fields: &fields, offsets: false, shown: &[true], values: &values }.field(column);
+        assert_eq!(row.cells.iter().map(|cell| cell.text[0].as_str()).collect::<Vec<_>>(), expected);
+        assert!(row.cells[0].differs);
+    }
 }

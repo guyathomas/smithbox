@@ -1,13 +1,13 @@
 //! Which fields the search of a view leaves.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use sb_contract::{Part, Project, Result};
 
 use super::fields::Fields;
 use super::provider::Object;
-use crate::edit_core::ParamViews;
-use crate::search_engine::{FieldSearch, SearchField};
+use crate::edit_core::{ParamField, ParamViews};
+use crate::search_engine::FieldSearch;
 
 /// The searches for the fields of stay params, by view. Those of rows are in [`ParamViews`], one for each param.
 #[derive(Default)]
@@ -59,10 +59,10 @@ pub fn run(project: &Project, view: u32, fields: &Fields, id: u32, object: &Obje
     }
     Ok(match FieldSearch::parse(&text, true).run(project, view, id) {
         Ok(found) => {
-            let found: std::collections::HashSet<_> = found
+            let found: HashSet<_> = found
                 .into_iter()
                 .filter_map(|field| match field {
-                    SearchField::Column(column) => Some(column.field_index()),
+                    ParamField::Column(column) => Some(column.field_index()),
                     _ => None,
                 })
                 .collect();

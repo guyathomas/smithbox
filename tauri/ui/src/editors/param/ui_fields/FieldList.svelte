@@ -66,6 +66,9 @@
   <EmptyState title={t('PARAM_FieldWindow_SelectRow_Hint')} />
 {:else if panel && target && panel.param !== null}
   {const param = $derived(panel.param)}
+  {const error = $derived(
+    panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
+  )}
   <div class="fields">
     <div class="top">
       <Menu
@@ -77,10 +80,10 @@
         bind:this={field}
         value={panel.search}
         onfilter={search}
-        error={panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`}
+        {error}
         label={t('PARAM_FieldWindow_Search_Label')}
         placeholder={t('PARAM_FieldWindow_Search_Hint')}
-        tip={t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
+        tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
       />
       {#if !panel.isStay}
         <IconButton
@@ -132,7 +135,7 @@
   }
 
   .count {
-    align-self: center;
+    line-height: var(--kit-control);
     white-space: nowrap;
     color: var(--kit-muted);
   }
@@ -143,6 +146,8 @@
   }
 
   .grid {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-height: 0;
   }

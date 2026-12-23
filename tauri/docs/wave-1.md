@@ -497,6 +497,20 @@ filter, colours for added and modified, context menus, all shortcuts of the tabl
 The provider for `param/row` and `param/stay`, with labels, help, order, layouts, enums and booleans from param-assets and columns for project, vanilla and the
 compared row; the panel `param/fields` with field search, pins, name mode, padding and offsets. It takes the selection from
 param-edit-core, so it doesn't wait for the lists.
+
+```rust
+ui_fields::{ROW, STAY}   // "param/row", objects are ids of rows; "param/stay", objects are `StayParam::uid`
+```
+
+- A path is the field's internal name. Where a paramdef has a name twice, the later ones are `name#<index in the paramdef>`. The ID and the
+  name of a row are `ID` and `Name`. `PropertyRow::name` is always the internal name.
+- Give the grid a `Target` with `view`: the search, the pins and the compared row of that view are in the rows. Without it all fields are there.
+- Rows: name, ID, pinned fields, a line, then the fields in their groups. The groups start open, so `open` has the closed ones: `group:<key of the layout>`.
+- What a field refers to, its icon and the like come from a `Decorator` on `ROW` and `STAY`. Graphs and other panels above the fields go into `FieldList.svelte`.
+- Commands: `param/fields/panel` (what the panel shows beside the values), `search-stay`, `pin`, `reset` (of one field in all selected rows), `compare`.
+  The search for the fields of rows is `param/view/search` of param-edit-core.
+- `crates/ed-param/tests/fixtures/param_fields_project` is a small Sekiro project for browser tests; `e2e/param-ui-fields.spec.ts` shows how to open it.
+
 **Tests**: the rows of one param per game against what the C# shows (names, order, text); refused values and their messages; the
 commit rules through the real grid.
 

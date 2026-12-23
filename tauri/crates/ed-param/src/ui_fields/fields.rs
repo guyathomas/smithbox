@@ -238,7 +238,7 @@ impl<'a> Fields<'a> {
         let grouped: HashSet<_> = layout.groups.iter().flat_map(|group| &group.fields).map(String::as_str).collect();
         let unsorted = self.unsorted(&order, &grouped);
         let unsorted_name =
-            Some(self.words.get("PARAM_FieldWindow_Header_Unsorted")).filter(|_| mode != FieldLayoutMode::Separator);
+            (mode != FieldLayoutMode::Separator).then(|| self.words.get("PARAM_FieldWindow_Header_Unsorted"));
         let placement = settings.ParamEditor_Field_List_Unsorted_Field_Placement;
         if placement == FieldLayoutUnsortedPlacement::Top {
             add("-", unsorted_name, String::new(), columns(&unsorted));

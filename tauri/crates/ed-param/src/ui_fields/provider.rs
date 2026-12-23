@@ -106,7 +106,7 @@ struct Shown<'a> {
     view: Option<(u32, &'a ParamView)>,
     /// At least one, all of one param.
     edited: Vec<Object<'a>>,
-    vanilla: Vec<Option<Object<'a>>>,
+    vanilla: Option<Object<'a>>,
     columns: Vec<OtherColumn<'a>>,
 }
 
@@ -127,14 +127,14 @@ impl<'a> Shown<'a> {
             return Err(AppError::invalid("The rows are of several params"));
         }
         let view = target.view.and_then(|view| Some((view, views.get(view).ok()?)));
-        let vanilla: Vec<_> = edited.iter().map(|object| object.in_bank(&banks.vanilla)).collect();
+        let vanilla = first.in_bank(&banks.vanilla);
 
         let settings = project.shared.get::<Settings>();
         let words = project.shared.get::<Localization>();
         let mut columns = vec![OtherColumn {
             kind: ColumnKind::Vanilla,
             label: words.get("PARAM_FieldWindow_Col_Vanilla").to_owned(),
-            object: vanilla[0],
+            object: vanilla,
             is_shown: settings.param_editor.Param_ShowVanillaColumn,
         }];
         if let Object::Row(..) = first {
@@ -167,7 +167,7 @@ impl<'a> Shown<'a> {
         let of = |object: &Option<Object>| object.and_then(|object| object.value(field, own));
         Values {
             edited: self.edited.iter().map(|object| object.value(field, own)).collect(),
-            vanilla: of(&self.vanilla[0]),
+            vanilla: of(&self.vanilla),
             columns: self.columns.iter().map(|column| (column.kind, of(&column.object))).collect(),
         }
     }
