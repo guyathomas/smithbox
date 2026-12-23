@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Writes the tables of crates/sb-msb from the C# map formats: the properties from reflection, the file layouts from
+    the source of the read and write methods. See docs/formats/msb.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Smithbox.Parity.MsbTables</RootNamespace>
+    <Configurations>Debug-linux;Release-linux;Debug-win;Release-win;Debug-osx;Release-osx;Debug;Release</Configurations>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PathMap rewrites CallerFilePath, so the project folder is recorded here instead -->
+    <AssemblyMetadata Include="ProjectDirectory" Value="$(MSBuildProjectDirectory)" />
+    <AssemblyMetadata Include="FormatsDirectory" Value="$(MSBuildProjectDirectory)/../../../src/Andre/SoulsFormats/SoulsFormats/Formats/MSB" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
+    <ProjectReference Include="..\..\..\src\Andre\Andre.Formats\Andre.Formats.csproj" />
+  </ItemGroup>
+</Project>

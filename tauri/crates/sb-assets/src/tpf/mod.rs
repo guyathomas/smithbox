@@ -1,10 +1,13 @@
 //! TPF, a texture container used throughout the series. Extension: .tpf
 
+mod astc;
 mod dds;
 mod headerizer;
 mod layout;
+mod switch2;
 mod swizzle;
 
+pub use astc::{decode as decode_astc, AstcFormat};
 pub use dds::{Dds, DxgiFormat, HeaderDxt10, PixelFormat};
 pub use headerizer::{headerize, texture_format, HeaderizedType};
 pub use layout::{DataSizeRule, TpfLayout};

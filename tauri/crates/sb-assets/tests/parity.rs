@@ -524,7 +524,8 @@ fn unsupported_platforms_fail() {
         let header = TexHeader { width: 8, height: 8, dxgi_format: 71, ..TexHeader::default() };
         let bytes = vec![1; 0x1000].into();
         let texture = Texture { platform, r#type: TexType::Texture, bytes, header: Some(header), ..Texture::default() };
-        assert!(texture.headerize().is_err());
+        // The others can be read, only not made
+        assert_eq!(texture.headerize().is_err(), platform == Platform::Xbone);
     }
 }
 

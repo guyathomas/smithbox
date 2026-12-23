@@ -203,7 +203,10 @@ fn damaged_files_fail_cleanly() {
                 let before = IN_USE.get();
                 exercise(folder, &damaged, i % 5 == 0);
                 let used = (PEAK.get() - before) as usize;
-                let limit = MEMORY_BASE + MEMORY_FACTOR * data.len();
+                // Up to 256 MB of a Switch 2 texture may be blank, as in C#, and the result is copied once
+                let is_switch2 = path.to_string_lossy().contains("NintendoSwitch2");
+                let base = if is_switch2 { 520 << 20 } else { MEMORY_BASE };
+                let limit = base + MEMORY_FACTOR * data.len();
                 assert!(used <= limit, "{} change {i} takes {used} bytes", path.display());
             }
         }

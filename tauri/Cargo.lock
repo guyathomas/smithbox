@@ -606,6 +606,7 @@ name = "sb-assets"
 version = "3.0.0"
 dependencies = [
  "flate2",
+ "rayon",
  "sb-containers",
  "sb-io",
  "serde",
@@ -637,6 +638,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-facegen"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-fields"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "sb-fx"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-gfx"
+version = "3.0.0"
+dependencies = [
+ "flate2",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-havok"
 version = "3.0.0"
 dependencies = [
@@ -652,6 +693,33 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "sb-mapfiles"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-msb"
+version = "3.0.0"
+dependencies = [
+ "sb-fields",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-nav"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

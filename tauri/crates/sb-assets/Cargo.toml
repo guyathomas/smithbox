@@ -10,6 +10,7 @@ license.workspace = true
 sb-io.workspace = true
 serde.workspace = true
 sb-containers.workspace = true
+rayon = "1.10"
 # Not used here, but ENFL files go through sb-containers: .NET 10 compresses with zlib-ng 2.2, which gives other bytes for
 # about one in a hundred files than 2.3. This is the last version on the zlib-rs that ports 2.2
 flate2 = { version = "=1.1.8", default-features = false, features = ["zlib-rs"] }

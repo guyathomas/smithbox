@@ -1,6 +1,6 @@
 [package]
 name = "sb-scripts"
-description = "Event, state, animation event, text and graphics param files (EMEVD, ESD, TAE, FMG, GPARAM)"
+description = "Events, states, animation events, texts, graphics params, cutscenes and behaviors (EMEVD, ESD, EDD, TAE, FMG, GPARAM, MQB, BHV)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

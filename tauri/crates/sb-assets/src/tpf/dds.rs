@@ -45,6 +45,7 @@ impl DxgiFormat {
     pub const R16G16B16A16_SNORM: Self = Self(13);
     pub const R32G32_FLOAT: Self = Self(16);
     pub const R8G8B8A8_UNORM: Self = Self(28);
+    pub const R8G8B8A8_UNORM_SRGB: Self = Self(29);
     pub const R16G16_FLOAT: Self = Self(34);
     pub const R32_FLOAT: Self = Self(41);
     pub const R16_FLOAT: Self = Self(54);

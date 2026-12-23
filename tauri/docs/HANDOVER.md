@@ -20,29 +20,16 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 | Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
 | Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | Merged, PR #3 |
 | `parity-app`: reference data from the C# application itself | The project is there, no generator yet |
-| Remaining file formats | Being written: `tauri/unfinished` on the branch `claude/tauri-handover`, not on main |
+| Milestone 4: `sb-msb` (Elden Ring), `sb-fields`, `sb-nav`, `sb-mapfiles`, `sb-fx`, `sb-gfx`, `sb-facegen`, MQB, EDD, BHV, console textures | Done, each checked by a second agent |
+| Maps of the other games (wave 0b) | Next. `docs/formats/msb.md`, "Adding a game" |
 | Shared design (`docs/architecture.md`), order of work (`docs/waves.md`, `docs/packages.tsv`) | Settled. The critics' findings are worked in: `docs/design-findings.md` |
 | The application, every editor, the 3D view | Not started. There is nothing to run yet |
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
 Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a stand-in for Oodle.
 
-### `unfinished/`
-
-Only on the branch `claude/tauri-handover`. A copy of work in progress. It isn't part of the build and may not compile. How far each piece is:
-`docs/formats/<piece>.md` is the report of the agent that wrote it, and `<piece>-check.md` that of the one that checked
-it. A piece without a report was still being written, one without a check still has to be checked. Each folder has the new
-files at their paths under `tauri/`, and `changes.patch` for edits to existing files (its paths start at the repository
-root).
-
-| Folder | What it is |
-|---|---|
-| `msb` | `sb-fields` (by-name access to objects for every property editor) and `sb-msb`: engine, table generator, Elden Ring |
-| `nav` | `sb-nav`: NVA, NVC, NVM, MCP, MCG, NGP |
-| `mapfiles` | `sb-mapfiles`: small map and model companion formats |
-| `fxr3`, `ffxdlse`, `fxr1` | Three modules of one crate, `sb-fx`. Merge their `lib.rs` and `Cargo.toml` |
-| `gfx-facegen` | `sb-gfx`, `sb-facegen` |
-| `script-misc` | MQB, EDD and BHV for `sb-scripts`; ASTC and console textures for `sb-assets` |
+The reports on each format are in `docs/formats/`: `<piece>.md` by the agent that wrote it, `<piece>-check.md` by the one that
+checked it. Where the two differ, the check is right.
 
 ## The plan
 
@@ -55,18 +42,17 @@ root).
 - `waves.md`: the same packages by pull request.
 - `wave-1.md`: what each package of wave 1 does, owns and exports, and what the maintainer checks at its end.
 - `design-findings.md`: what was wrong with the first design and where it was settled.
-- `formats/`: what was ported in each unfinished piece, C# bugs found on the way, and what wasn't verified.
+- `formats/`: what was ported in each piece of milestone 4, C# bugs found on the way, and what wasn't verified.
 - `decisions.md`: choices the design has to fit.
 
 ### Next, in this order
 
-1. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
-2. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
+1. The map formats of the other games, in parallel: Nightreign and Duskbloods; AC6 and
    Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.
-3. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
+2. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
    from end to end. `arch-scaffold` runs first and alone: it writes the shared types and the crates of this wave (`wave-1.md`). This is the first thing the maintainer can run, on Windows with real game files.
-4. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
-5. The later waves. A package starts when those it depends on are merged.
+3. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
+4. The later waves. A package starts when those it depends on are merged.
 
 The 3D view: draw in Rust with wgpu and send finished frames to the page (`map-renderer.md`). How fast that is hasn't been
 measured. Do that before building on it (`renderer-presenter`).

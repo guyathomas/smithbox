@@ -17,6 +17,13 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-scripts` | EMEVD, ESD, TAE, FMG, GPARAM |
 | `crates/sb-assets` | FLVER, TPF, MTD, MATBIN |
 | `crates/sb-havok` | Havok packfiles and tagfiles |
+| `crates/sb-gfx` | Scaleform movies (GFX) |
+| `crates/sb-nav` | Navmeshes and their graphs (NVA, NVC, NVM, MCP, MCG, NGP) |
+| `crates/sb-mapfiles` | The smaller files that go with maps |
+| `crates/sb-fx` | Effects (FXR3, FXR1, FFXDLSE) and Demon's Souls' ESD |
+| `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
+| `crates/sb-fields` | Access to the fields of any object by name, for the property editors |
+| `crates/sb-msb` | Maps (MSB) |
 | `parity` | C# program that writes the test fixtures with the original libraries |
 | `parity-app` | The same for behaviour that is in the C# application rather than its libraries |
 

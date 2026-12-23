@@ -39,21 +39,21 @@ fn inflate_up_to(data: &[u8], out: &mut Vec<u8>, max_size: usize) -> Result<()> 
     }
 }
 
-/// Compresses to a raw deflate stream.
+/// Compresses to a raw deflate stream, as .NET does: with room for 8 KB at a time. With more, large files come out with
+/// other bytes.
 pub fn deflate(data: &[u8]) -> Result<Vec<u8>> {
     let mut compress = Compress::new(Compression::new(6), false);
     let mut out = Vec::with_capacity(data.len() / 2 + 64);
-    let mut position = 0;
+    let mut buffer = [0; 0x2000];
     loop {
-        let before = compress.total_in();
+        let (position, before) = (compress.total_in() as usize, compress.total_out());
         let status = compress
-            .compress_vec(&data[position..], &mut out, FlushCompress::Finish)
+            .compress(&data[position..], &mut buffer, FlushCompress::Finish)
             .map_err(|e| Error::invalid_operation(format!("The data could not be compressed: {e}")))?;
-        position += (compress.total_in() - before) as usize;
+        out.extend_from_slice(&buffer[..(compress.total_out() - before) as usize]);
         if status == Status::StreamEnd {
             return Ok(out);
         }
-        out.reserve(((data.len() - position) / 2).max(0x1000));
     }
 }
 
@@ -147,6 +147,28 @@ mod tests {
             let mut out = Vec::new();
             inflate(&deflate(&data).unwrap(), &mut out).unwrap();
             assert!(out == data);
+        }
+    }
+
+    /// The checksums are those of .NET 10's DeflateStream for the same data.
+    #[test]
+    fn large_data_compresses_as_in_dotnet() {
+        for (size, compressed_size, checksum) in
+            [(300000, 258949, 1447229923), (1000000, 864255, 2669328452), (3000000, 2592146, 3537531667)]
+        {
+            let mut x = 1u32;
+            let data: Vec<u8> = (0..size)
+                .map(|i: u32| {
+                    x = x.wrapping_mul(1664525).wrapping_add(1013904223);
+                    if (i / 1000).is_multiple_of(3) {
+                        (x >> 24) as u8
+                    } else {
+                        ((x >> 28) + (i >> 9)) as u8
+                    }
+                })
+                .collect();
+            let deflated = deflate(&data).unwrap();
+            assert_eq!((deflated.len(), adler32(&deflated)), (compressed_size, checksum), "{size} bytes");
         }
     }
 

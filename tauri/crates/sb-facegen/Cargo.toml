@@ -1,0 +1,14 @@
+[package]
+name = "sb-facegen"
+description = "FaceGen models (TRI, EGM, EGT, CTL) and the map from them to game models (F2TR)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
