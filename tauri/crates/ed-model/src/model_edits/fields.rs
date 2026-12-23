@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 use sb_assets::flver::flver2::Flver2;
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, PropertyEdit, Result};
 use sb_core::props::FieldChange;
@@ -133,8 +135,11 @@ impl EditFields {
     ) -> Result<Option<Self>> {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;
         let words = project.shared.get::<Localization>();
+        // An object that is given twice must not get two entries
+        let mut seen = HashSet::new();
+        let objects: Vec<_> = objects.iter().copied().filter(|object| seen.insert(*object)).collect();
         let mut edits = Vec::new();
-        for &object in objects {
+        for &object in &objects {
             if let Some(change) = FieldChange::of(editable(model, object)?, edit, vanilla(object), &words)? {
                 edits.push(FieldEdit { object, change: Change::Grid(change) });
             }
@@ -149,7 +154,7 @@ impl EditFields {
             Some(Step::Field(name)) => name,
             _ => words.get("MODEL_History_Field_Unnamed"),
         };
-        let description = Description::new(words.format(key, &[&list, &name_objects(&words, model, objects)]));
+        let description = Description::new(words.format(key, &[&list, &name_objects(&words, model, &objects)]));
         Ok(Some(Self { doc, edits, followed: Vec::new(), description }))
     }
 

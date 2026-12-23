@@ -1,5 +1,7 @@
 //! Actions on the geometry of meshes.
 
+use std::collections::HashSet;
+
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, ProjectType, Result};
 use sb_io::Matrix4x4;
 use sb_project::project_model::ProjectModel;
@@ -32,8 +34,9 @@ impl MoveMeshes {
     /// `None` without a mesh.
     pub fn new(project: &Project, doc: DocId, meshes: &[u32], movement: Matrix4x4) -> Result<Option<Self>> {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;
-        let is_mesh = |object: &u32| model.index(ObjectKind::Mesh, *object).is_some();
-        let meshes: Vec<_> = meshes.iter().copied().filter(is_mesh).collect();
+        let mut seen = HashSet::new();
+        let is_new = |object: &u32| model.index(ObjectKind::Mesh, *object).is_some() && seen.insert(*object);
+        let meshes: Vec<_> = meshes.iter().copied().filter(is_new).collect();
         if meshes.is_empty() {
             return Ok(None);
         }

@@ -5,7 +5,7 @@ use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::describe::{name_dummy, of_objects};
+use super::describe::{name_dummy, name_mesh, of_objects};
 use super::fields::{gone, mark_owners};
 use super::remapper::{
     blocking_references, describe_references, link_cloned_nodes, link_new_nodes, remap, unlink_nodes, IndexChanges,
@@ -94,12 +94,13 @@ impl AddObject {
         if !object.kind().is_listed() {
             return Err(AppError::invalid(format!("{:?} can't be added", object.kind())));
         }
-        project.parts.get::<ModelBank>()?.open(doc)?;
+        let model = project.parts.get::<ModelBank>()?.open(doc)?;
         let words = project.shared.get::<Localization>();
         let name = match &object {
             ModelObject::Material(material) => material.name.clone(),
             ModelObject::Node(node) => node.name.clone(),
             ModelObject::Dummy(dummy) => name_dummy(&words, dummy.reference_id),
+            ModelObject::Mesh(_) => name_mesh(&words, model.objects(ObjectKind::Mesh).len()),
             _ => String::new(),
         };
         let name = if name.is_empty() { words.get("MODEL_History_Unnamed").to_owned() } else { name };

@@ -141,6 +141,10 @@ fn a_new_object_goes_to_the_end_of_its_list() {
     assert_eq!([after.nodes[4].flags, after.nodes[5].flags], [4 | 2, 8 | 2]);
     assert_eq!(world.last_step(VIEW), "Add Dummy 7");
 
+    check(&world, add(ModelObject::Mesh(Box::new(before.meshes[0].clone()))));
+    assert_eq!(flver(&world, model).meshes[2], before.meshes[0]);
+    assert_eq!(world.last_step(VIEW), "Add Mesh 2");
+
     let skeletons = ModelObject::Skeletons(before.skeletons.unwrap());
     let refused = world.read(|project| AddObject::new(project, model, skeletons).err()).unwrap();
     assert_eq!(refused.code, ErrorCode::Invalid);
@@ -441,7 +445,9 @@ fn lists_change_through_the_property_grid() {
         world.read(|project| EditFields::of_grid(project, model, objects, &edit, |_| None))
     };
     let insert = PropertyEdit::Insert { path: "Textures".to_owned(), index: 0 };
-    check(&world, grid(&materials, insert).unwrap().unwrap());
+    // One that is given twice gets one entry
+    let twice = [materials[0], materials[1], materials[0]];
+    check(&world, grid(&twice, insert).unwrap().unwrap());
     let after = flver(&world, model);
     assert_eq!(after.materials.iter().map(|material| material.textures.len()).collect::<Vec<_>>(), [2, 2]);
     assert_eq!(after.materials[0].textures[1].path, "Cloth_a.tif");
@@ -465,8 +471,9 @@ fn geometry_moves_and_is_replaced() {
     let nodes = world.objects(model, ObjectKind::Node);
     let before = flver(&world, model);
     let up = Matrix4x4::from_translation(Vector3::new(0.0, 2.0, 0.0));
-    let action = world.read(|project| MoveMeshes::new(project, model, &[nodes[0], meshes[0]], up)).unwrap();
+    let action = world.read(|project| MoveMeshes::new(project, model, &[nodes[0], meshes[0], meshes[0]], up)).unwrap();
     let reports = check(&world, action.unwrap());
+    assert_eq!(world.last_step(VIEW), "Transform Mesh 0");
     assert!(matches!(&reports.applied.ids, ChangedIds::These(ids) if *ids == [meshes[0]]));
     let after = flver(&world, model);
     for (new, old) in after.meshes[0].vertices.iter().zip(&before.meshes[0].vertices) {
