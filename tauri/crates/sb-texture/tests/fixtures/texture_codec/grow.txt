@@ -1,0 +1,22 @@
+0 32 20 1
+2 32 20 3
+4 32 20 5
+6 32 20 7
+8 32 20 9
+10 32 20 11
+12 32 20 13
+14 32 20 15
+16 32 20 17
+18 32 20 19
+20 20 12 20
+20 21 12 21
+20 19 12 | A sheet can only grow
+20 20 11 | A sheet can only grow
+22 20 32 23
+24 32 32 | The sheet's data is shorter than its header says
+25 32 32 | Failed to read the sheet (0x8007000D)
+26 32 32 | Only 2D sheets can grow
+27 32 32 | DXGI format 66 can't grow
+28 32 32 | Failed to encode a transparent block (0x80070032)
+29 32 32 | Failed to encode a transparent block (0x80070032)
+30 32 32 | Failed to encode a transparent block (0x80070032)
