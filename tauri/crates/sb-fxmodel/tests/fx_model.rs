@@ -60,18 +60,15 @@ fn reads_every_file_as_every_game() {
     let rows = rows("effects.txt");
     assert!(rows.len() > 300);
     for row in rows {
-        let [name, game_name, model, flat, actions] = &row[..5] else { panic!("{row:?}") };
+        let [name, game_name, model, flat, uses] = &row[..] else { panic!("{row:?}") };
         let effect = FxEffect::from(open(name, game(game_name)));
         let label = format!("effects-{name}-{game_name}");
         check(&label, model, &text::effect(&effect));
         check(&format!("{label}-flat"), flat, &text::flat(&effect));
         let types: Vec<i32> = usage::actions(&effect).iter().map(|action| action.type_id).collect();
-        check(&format!("{label}-actions"), actions, &[text::joined(&types, " ")]);
-        // C# leaves out those that a curve has
-        let resources = usage::resources(&effect);
-        for name in row.get(5).iter().flat_map(|names| names.split(',')) {
-            assert!(resources.contains(name), "{label}: {name}");
-        }
+        let resources: Vec<String> = usage::resources(&effect).into_iter().collect();
+        let targets = text::joined(&usage::targets(&effect), " ");
+        check(&format!("{label}-uses"), uses, &[text::joined(&types, " "), targets, resources.join(" ")]);
     }
 }
 
@@ -304,13 +301,10 @@ fn action_of(effect: &FxEffect) -> ItemId {
 #[test]
 fn tells_what_an_effect_plays() {
     let effect = open("rich_ER", FxrGame::Er);
-    let mut expected: Vec<i32> = effect.fxr().root.walk().filter(|node| node.r#type == 2001).map(proxied).collect();
+    let expected: Vec<i32> = effect.fxr().root.walk().filter(|node| node.r#type == 2001).map(proxied).collect();
     assert!(!expected.is_empty());
-    expected.sort();
     let effect = FxEffect::from(effect);
-    let mut targets = usage::targets(&effect);
-    targets.sort();
-    assert_eq!(targets, expected);
+    assert_eq!(usage::targets(&effect), expected);
 
     let root = effect.node(effect.root().unwrap()).unwrap();
     assert_eq!(root.kind, FxNodeKind::Root);

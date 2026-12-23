@@ -10,6 +10,11 @@ use crate::fx_model::{
 use sb_fx::fxr3::{FxrAction, FxrConfig, FxrModifier, FxrNode, FxrOperand, FxrProperty, FxrStateCondition};
 
 impl FxrEffect {
+    /// The ids of the effects that the proxies play, in the order of the tree.
+    pub(in crate::fx_model) fn proxied_effects(&self) -> impl Iterator<Item = i32> + '_ {
+        self.fxr.root.walk().filter(|node| node.r#type == PROXY_NODE).map(proxied_effect)
+    }
+
     pub(super) fn view<'a>(&'a self, action: &'a FxrAction) -> View<'a, &'a FxrAction> {
         View::new(&self.schema, action, self.game, self.fxr.component_bounds_from_last)
     }
@@ -113,6 +118,7 @@ fn config_kind(r#type: i16) -> FxConfigKind {
     }
 }
 
+/// The id of the effect that a node plays, or -1.
 fn proxied_effect(node: &FxrNode) -> i32 {
     let action = node.actions.iter().find(|action| action.r#type == PROXY_ACTION);
     action.and_then(|action| action.fields1.first()).map_or(-1, |&word| word as i32)
