@@ -1,0 +1,416 @@
+label 0 UNKNOWN
+label 1 R32G32B32A32_TYPELESS
+label 2 R32G32B32A32_FLOAT
+label 3 R32G32B32A32_UINT
+label 4 R32G32B32A32_SINT
+label 5 R32G32B32_TYPELESS
+label 6 R32G32B32_FLOAT
+label 7 R32G32B32_UINT
+label 8 R32G32B32_SINT
+label 9 R16G16B16A16_TYPELESS
+label 10 R16G16B16A16 Float
+label 11 R16G16B16A16_UNORM
+label 12 R16G16B16A16_UINT
+label 13 R16G16B16A16_SNORM
+label 14 R16G16B16A16_SINT
+label 15 R32G32_TYPELESS
+label 16 R32G32_FLOAT
+label 17 R32G32_UINT
+label 18 R32G32_SINT
+label 19 R32G8X24_TYPELESS
+label 20 D32_FLOAT_S8X24_UINT
+label 21 R32_FLOAT_X8X24_TYPELESS
+label 22 X32_TYPELESS_G8X24_UINT
+label 23 R10G10B10A2_TYPELESS
+label 24 R10G10B10A2_UNORM
+label 25 R10G10B10A2_UINT
+label 26 R11G11B10_FLOAT
+label 27 R8G8B8A8_TYPELESS
+label 28 R8G8B8A8
+label 29 R8G8B8A8 sRGB
+label 30 R8G8B8A8_UINT
+label 31 R8G8B8A8_SNORM
+label 32 R8G8B8A8_SINT
+label 33 R16G16_TYPELESS
+label 34 R16G16_FLOAT
+label 35 R16G16_UNORM
+label 36 R16G16_UINT
+label 37 R16G16_SNORM
+label 38 R16G16_SINT
+label 39 R32_TYPELESS
+label 40 D32_FLOAT
+label 41 R32_FLOAT
+label 42 R32_UINT
+label 43 R32_SINT
+label 44 R24G8_TYPELESS
+label 45 D24_UNORM_S8_UINT
+label 46 R24_UNORM_X8_TYPELESS
+label 47 X24_TYPELESS_G8_UINT
+label 48 R8G8_TYPELESS
+label 49 R8G8_UNORM
+label 50 R8G8_UINT
+label 51 R8G8_SNORM
+label 52 R8G8_SINT
+label 53 R16_TYPELESS
+label 54 R16_FLOAT
+label 55 D16_UNORM
+label 56 R16_UNORM
+label 57 R16_UINT
+label 58 R16_SNORM
+label 59 R16_SINT
+label 60 R8_TYPELESS
+label 61 R8_UNORM
+label 62 R8_UINT
+label 63 R8_SNORM
+label 64 R8_SINT
+label 65 A8_UNORM
+label 66 R1_UNORM
+label 67 R9G9B9E5_SHAREDEXP
+label 68 R8G8_B8G8_UNORM
+label 69 G8R8_G8B8_UNORM
+label 70 BC1_TYPELESS
+label 71 BC1 (DXT1)
+label 72 BC1 sRGB
+label 73 BC2_TYPELESS
+label 74 BC2 (DXT3)
+label 75 BC2_UNORM_SRGB
+label 76 BC3_TYPELESS
+label 77 BC3 (DXT5)
+label 78 BC3 sRGB
+label 79 BC4_TYPELESS
+label 80 BC4 (ATI1)
+label 81 BC4_SNORM
+label 82 BC5_TYPELESS
+label 83 BC5 (ATI2)
+label 84 BC5_SNORM
+label 85 B5G6R5_UNORM
+label 86 B5G5R5A1_UNORM
+label 87 B8G8R8A8
+label 88 B8G8R8X8_UNORM
+label 89 R10G10B10_XR_BIAS_A2_UNORM
+label 90 B8G8R8A8_TYPELESS
+label 91 B8G8R8A8_UNORM_SRGB
+label 92 B8G8R8X8_TYPELESS
+label 93 B8G8R8X8_UNORM_SRGB
+label 94 BC6H_TYPELESS
+label 95 BC6H UF16
+label 96 BC6H_SF16
+label 97 BC7_TYPELESS
+label 98 BC7
+label 99 BC7 sRGB
+label 100 AYUV
+label 101 Y410
+label 102 Y416
+label 103 NV12
+label 104 P010
+label 105 P016
+label 106 OPAQUE_420
+label 107 YUY2
+label 108 Y210
+label 109 Y216
+label 110 NV11
+label 111 AI44
+label 112 IA44
+label 113 P8
+label 114 A8P8
+label 115 B4G4R4A4_UNORM
+label 116 P208
+label 117 V208
+label 118 V408
+label 119 FORCE_UINT
+label 120 DXGI 120
+label 121 DXGI 121
+label 122 DXGI 122
+label 123 DXGI 123
+label 124 DXGI 124
+label 125 DXGI 125
+label 126 DXGI 126
+label 127 DXGI 127
+label 128 DXGI 128
+label 129 DXGI 129
+label 130 DXGI 130
+label 131 DXGI 131
+label 132 DXGI 132
+label 133 DXGI 133
+label 134 DXGI 134
+label 135 DXGI 135
+label 136 DXGI 136
+label 137 DXGI 137
+label 138 DXGI 138
+label 139 DXGI 139
+label 140 DXGI 140
+info 0 16 8 5 71 0 1 BC1_UNORM DXT1
+info 1 16 8 1 77 1 1 BC3_UNORM DX10
+info 2 8 8 2 83 0 1 BC5_UNORM BC5U
+info 3 5 3 1 28 0 1 R8G8B8A8_UNORM \0\0\0\0
+info 4 4 4 1 41 0 1 R32_FLOAT r\0\0\0
+info 5 8 8 1 71 0 1 BC1_UNORM DXT1
+info 6 8 8 1 99 1 1 BC7_UNORM_SRGB DX10
+info 7 0 0 0 0 0 0 UNKNOWN -
+info 8 8 -8 1 83 0 1 BC5_UNORM ATI2
+suggest Undefined 71 0
+suggest Undefined 72 0
+suggest Undefined 74 3
+suggest Undefined 75 3
+suggest Undefined 77 5
+suggest Undefined 78 5
+suggest Undefined 80 103
+suggest Undefined 81 102
+suggest Undefined 83 104
+suggest Undefined 95 100
+suggest Undefined 96 100
+suggest Undefined 98 102
+suggest Undefined 99 102
+suggest Undefined 28 105
+suggest Undefined 29 105
+suggest Undefined 87 9
+suggest Undefined 91 9
+suggest Undefined 10 22
+suggest Undefined 2 102
+suggest DES 71 0
+suggest DES 72 0
+suggest DES 74 3
+suggest DES 75 3
+suggest DES 77 5
+suggest DES 78 5
+suggest DES 80 24
+suggest DES 81 102
+suggest DES 83 104
+suggest DES 95 100
+suggest DES 96 100
+suggest DES 98 102
+suggest DES 99 102
+suggest DES 28 10
+suggest DES 29 10
+suggest DES 87 9
+suggest DES 91 9
+suggest DES 10 22
+suggest DES 2 102
+suggest DS1 71 0
+suggest DS1 72 0
+suggest DS1 74 3
+suggest DS1 75 3
+suggest DS1 77 5
+suggest DS1 78 5
+suggest DS1 80 24
+suggest DS1 81 102
+suggest DS1 83 104
+suggest DS1 95 100
+suggest DS1 96 100
+suggest DS1 98 102
+suggest DS1 99 102
+suggest DS1 28 10
+suggest DS1 29 10
+suggest DS1 87 9
+suggest DS1 91 9
+suggest DS1 10 22
+suggest DS1 2 102
+suggest DS1R 71 0
+suggest DS1R 72 0
+suggest DS1R 74 3
+suggest DS1R 75 3
+suggest DS1R 77 5
+suggest DS1R 78 5
+suggest DS1R 80 24
+suggest DS1R 81 102
+suggest DS1R 83 36
+suggest DS1R 95 37
+suggest DS1R 96 37
+suggest DS1R 98 38
+suggest DS1R 99 38
+suggest DS1R 28 10
+suggest DS1R 29 10
+suggest DS1R 87 9
+suggest DS1R 91 9
+suggest DS1R 10 22
+suggest DS1R 2 102
+suggest DS2S 71 0
+suggest DS2S 72 0
+suggest DS2S 74 3
+suggest DS2S 75 3
+suggest DS2S 77 5
+suggest DS2S 78 5
+suggest DS2S 80 103
+suggest DS2S 81 102
+suggest DS2S 83 104
+suggest DS2S 95 100
+suggest DS2S 96 100
+suggest DS2S 98 102
+suggest DS2S 99 102
+suggest DS2S 28 105
+suggest DS2S 29 105
+suggest DS2S 87 9
+suggest DS2S 91 9
+suggest DS2S 10 22
+suggest DS2S 2 102
+suggest DS3 71 0
+suggest DS3 72 0
+suggest DS3 74 3
+suggest DS3 75 3
+suggest DS3 77 5
+suggest DS3 78 5
+suggest DS3 80 103
+suggest DS3 81 102
+suggest DS3 83 104
+suggest DS3 95 100
+suggest DS3 96 100
+suggest DS3 98 102
+suggest DS3 99 102
+suggest DS3 28 105
+suggest DS3 29 105
+suggest DS3 87 9
+suggest DS3 91 9
+suggest DS3 10 22
+suggest DS3 2 102
+suggest BB 71 0
+suggest BB 72 0
+suggest BB 74 3
+suggest BB 75 3
+suggest BB 77 5
+suggest BB 78 5
+suggest BB 80 103
+suggest BB 81 102
+suggest BB 83 104
+suggest BB 95 100
+suggest BB 96 100
+suggest BB 98 102
+suggest BB 99 102
+suggest BB 28 105
+suggest BB 29 105
+suggest BB 87 9
+suggest BB 91 9
+suggest BB 10 22
+suggest BB 2 102
+suggest SDT 71 0
+suggest SDT 72 0
+suggest SDT 74 3
+suggest SDT 75 3
+suggest SDT 77 5
+suggest SDT 78 5
+suggest SDT 80 103
+suggest SDT 81 102
+suggest SDT 83 104
+suggest SDT 95 100
+suggest SDT 96 100
+suggest SDT 98 102
+suggest SDT 99 102
+suggest SDT 28 105
+suggest SDT 29 105
+suggest SDT 87 9
+suggest SDT 91 9
+suggest SDT 10 22
+suggest SDT 2 102
+suggest ER 71 0
+suggest ER 72 0
+suggest ER 74 3
+suggest ER 75 3
+suggest ER 77 5
+suggest ER 78 5
+suggest ER 80 103
+suggest ER 81 102
+suggest ER 83 104
+suggest ER 95 100
+suggest ER 96 100
+suggest ER 98 102
+suggest ER 99 102
+suggest ER 28 105
+suggest ER 29 105
+suggest ER 87 9
+suggest ER 91 9
+suggest ER 10 22
+suggest ER 2 102
+suggest AC6 71 0
+suggest AC6 72 0
+suggest AC6 74 3
+suggest AC6 75 3
+suggest AC6 77 5
+suggest AC6 78 5
+suggest AC6 80 103
+suggest AC6 81 102
+suggest AC6 83 104
+suggest AC6 95 100
+suggest AC6 96 100
+suggest AC6 98 102
+suggest AC6 99 102
+suggest AC6 28 105
+suggest AC6 29 105
+suggest AC6 87 9
+suggest AC6 91 9
+suggest AC6 10 22
+suggest AC6 2 102
+suggest DS2 71 0
+suggest DS2 72 0
+suggest DS2 74 3
+suggest DS2 75 3
+suggest DS2 77 5
+suggest DS2 78 5
+suggest DS2 80 103
+suggest DS2 81 102
+suggest DS2 83 104
+suggest DS2 95 100
+suggest DS2 96 100
+suggest DS2 98 102
+suggest DS2 99 102
+suggest DS2 28 105
+suggest DS2 29 105
+suggest DS2 87 9
+suggest DS2 91 9
+suggest DS2 10 22
+suggest DS2 2 102
+suggest NR 71 0
+suggest NR 72 0
+suggest NR 74 3
+suggest NR 75 3
+suggest NR 77 5
+suggest NR 78 5
+suggest NR 80 103
+suggest NR 81 102
+suggest NR 83 104
+suggest NR 95 100
+suggest NR 96 100
+suggest NR 98 102
+suggest NR 99 102
+suggest NR 28 105
+suggest NR 29 105
+suggest NR 87 9
+suggest NR 91 9
+suggest NR 10 22
+suggest NR 2 102
+suggest DB_NT 71 0
+suggest DB_NT 72 0
+suggest DB_NT 74 3
+suggest DB_NT 75 3
+suggest DB_NT 77 5
+suggest DB_NT 78 5
+suggest DB_NT 80 103
+suggest DB_NT 81 102
+suggest DB_NT 83 104
+suggest DB_NT 95 100
+suggest DB_NT 96 100
+suggest DB_NT 98 102
+suggest DB_NT 99 102
+suggest DB_NT 28 105
+suggest DB_NT 29 105
+suggest DB_NT 87 9
+suggest DB_NT 91 9
+suggest DB_NT 10 22
+suggest DB_NT 2 102
+suggest DB 71 0
+suggest DB 72 0
+suggest DB 74 3
+suggest DB 75 3
+suggest DB 77 5
+suggest DB 78 5
+suggest DB 80 103
+suggest DB 81 102
+suggest DB 83 104
+suggest DB 95 100
+suggest DB 96 100
+suggest DB 98 102
+suggest DB 99 102
+suggest DB 28 105
+suggest DB 29 105
+suggest DB 87 9
+suggest DB 91 9
+suggest DB 10 22
+suggest DB 2 102

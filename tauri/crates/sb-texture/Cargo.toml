@@ -1,0 +1,17 @@
+[package]
+name = "sb-texture"
+description = "Decodes, encodes and edits textures: DDS files, block compression, mipmaps, image files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+sb-assets = { path = "../sb-assets" }
+rayon = "1.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "tga", "webp"] }
+half = "2"
+
+[dev-dependencies]
+serde_json.workspace = true
