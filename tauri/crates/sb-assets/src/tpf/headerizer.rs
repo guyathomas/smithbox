@@ -1,8 +1,10 @@
 //! Turns console textures, which are stored without a header and in the console's own order, into DDS files, and DDS
 //! files into those.
 
-use super::swizzle::{extract_tile, ps3_deswizzle, ps4_deswizzle, ps4_swizzle, ElementSize};
-use super::{Dds, DxgiFormat, HeaderDxt10, PixelFormat, Platform, TexType, Texture};
+use super::swizzle::{
+    extract_tile, ps3_deswizzle, ps4_deswizzle, ps4_swizzle, ps5_deswizzle, xbox360_deswizzle, ElementSize,
+};
+use super::{switch2, Dds, DxgiFormat, HeaderDxt10, PixelFormat, Platform, TexType, Texture};
 use sb_io::{Error, Reader, Result, Writer};
 use std::sync::Arc;
 
@@ -81,7 +83,8 @@ fn is_dx10(format: DxgiFormat) -> bool {
     matches!(format.0 & 0xFF, 29 | 72 | 75 | 78 | 86 | 91 | 93..=99)
 }
 
-/// Gives the texture's data a DDS header, unless it already has one or is a GNF file. Works for PC, PS3 and PS4.
+/// Gives the texture's data a DDS header, unless it already has one or is a GNF file. Works for every
+/// platform but the Xbox One.
 pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
     match texture.bytes.get(..4) {
         Some(b"DDS ") => return Ok((texture.bytes.clone(), HeaderizedType::Dds)),
@@ -96,6 +99,10 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
     let dxgi_format = DxgiFormat(header.dxgi_format as u32);
     if dxgi_format == DxgiFormat::UNKNOWN {
         return Err(Error::invalid_operation("Cannot headerize a texture with an unknown format."));
+    }
+
+    if texture.platform == Platform::NintendoSwitch2 {
+        return Ok((switch2::headerize(texture, header)?.into(), HeaderizedType::Dds));
     }
 
     let format = texture.format;
@@ -141,30 +148,34 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
         });
     }
 
-    // More images than bytes only come from damaged files
-    if i64::from(depth) > texture.bytes.len() as i64 {
+    // More images than bytes only come from damaged files, and so do more mipmaps: in a format of unknown size they
+    // would all be empty
+    let size = ElementSize::of(dxgi_format);
+    let least = if size.bytes == 0 { i64::from(depth) * i64::from(mip_count.max(1)) } else { depth.into() };
+    if least > texture.bytes.len() as i64 {
         return Err(Error::invalid_data(format!("The texture is too short for {depth} images")));
     }
-    let layout = PixelLayout {
-        width: width.into(),
-        height: height.into(),
-        depth: depth.into(),
-        mip_count,
-        dxgi_format,
-        size: ElementSize::of(dxgi_format),
-    };
+    let layout =
+        PixelLayout { width: width.into(), height: height.into(), depth: depth.into(), mip_count, dxgi_format, size };
     let br = &mut Reader::new(false, &texture.bytes);
     let images = match texture.platform {
         Platform::Pc | Platform::Ps3 => read_ps3_images(br, &layout, format)?,
         Platform::Ps4 => read_ps4_images(br, &layout, texture.r#type)?,
-        platform => {
-            return Err(Error::unsupported(format!("Textures of {platform:?} can't be turned into DDS files yet")))
+        Platform::Xbox360 => read_xbox360_images(br, &layout)?,
+        Platform::Ps5 => read_ps5_images(br, &layout)?,
+        Platform::Xbone | Platform::NintendoSwitch2 => {
+            return Err(Error::unsupported("Xbox One textures can't be turned into DDS files"))
         }
     };
     if let Some(image) = images.first() {
         dds.dw_mip_map_count = image.len() as i32;
     }
-    Ok((dds.write(&images.concat().concat())?.into(), HeaderizedType::Dds))
+    let mut pixels = images.concat().concat();
+    if texture.platform == Platform::Ps5 {
+        // SoulsFormats adds this for textures that somehow don't have enough data
+        pixels.resize(pixels.len() + 0x100, 0);
+    }
+    Ok((dds.write(&pixels)?.into(), HeaderizedType::Dds))
 }
 
 fn pixel_format(format: u8, dxgi_format: DxgiFormat) -> PixelFormat {
@@ -209,14 +220,17 @@ struct PixelLayout {
     size: ElementSize,
 }
 
+fn pad_to_block(value: i64, size: ElementSize) -> i64 {
+    ((value + size.block - 1).div_euclid(size.block) * size.block).max(size.block)
+}
+
 fn read_ps3_images(br: &mut Reader, layout: &PixelLayout, format: u8) -> Result<Vec<Image>> {
     let size = layout.size;
-    let pad_to_block = |value: i64| ((value + size.block - 1).div_euclid(size.block) * size.block).max(size.block);
     let read_image = |_| {
         br.pad(0x80)?;
         let read_mip = |level: i32| {
             let scale = 1i64 << level.min(31);
-            let (width, height) = (pad_to_block(layout.width / scale), pad_to_block(layout.height / scale));
+            let (width, height) = (pad_to_block(layout.width / scale, size), pad_to_block(layout.height / scale, size));
             let mip = read_bytes(br, size.image_size(width, height).max(size.bytes))?;
             if layout.dxgi_format == DxgiFormat::R8G8B8A8_UNORM || matches!(format, 9 | 26) {
                 ps3_deswizzle(mip, width, height, size)
@@ -245,12 +259,14 @@ pub(super) fn write_ps3_images(images: &[Image]) -> Result<Vec<u8>> {
     bw.finish()
 }
 
+/// As in SoulsFormats, a size of zero or below is taken up to a tile as well.
+fn pad_to_tile(value: i64, tile: i64) -> i64 {
+    (if value % tile != 0 { value + tile - value % tile } else { value }).max(tile)
+}
+
 /// The size a PS4 mipmap is swizzled at: whole tiles of 8 x 8 elements.
 fn swizzled_size(width: i64, height: i64, size: ElementSize) -> (i64, i64, i64) {
-    let tile = 8 * size.block;
-    // As in SoulsFormats, a size of zero or below is taken up to a tile as well
-    let pad = |value: i64| (if value % tile != 0 { value + tile - value % tile } else { value }).max(tile);
-    let (width, height) = (pad(width), pad(height));
+    let (width, height) = (pad_to_tile(width, 8 * size.block), pad_to_tile(height, 8 * size.block));
     (width, height, size.image_size(width, height))
 }
 
@@ -302,6 +318,82 @@ fn read_ps4_images(br: &mut Reader, layout: &PixelLayout, r#type: TexType) -> Re
         }
     }
     Ok(images)
+}
+
+/// The images one after another, without padding. Only the largest mipmaps are right: small ones share a tile, which
+/// SoulsFormats doesn't know either.
+fn read_xbox360_images(br: &mut Reader, layout: &PixelLayout) -> Result<Vec<Image>> {
+    let size = layout.size;
+    let read_image = |_| {
+        let read_mip = |level: i32| {
+            let scale = 1i64 << level.min(31);
+            let (width, height) = (pad_to_block(layout.width / scale, size), pad_to_block(layout.height / scale, size));
+            let mip = read_bytes(br, size.image_size(width, height).max(size.bytes))?;
+            let mip = xbox360_deswizzle(mip, width, height, layout.dxgi_format, size)?;
+            extract_tile(&mip, width, width, height, size)
+        };
+        (0..layout.mip_count).map(read_mip).collect()
+    };
+    (0..layout.depth).map(read_image).collect()
+}
+
+/// A mipmap's part of an image on PS5, counted from the end.
+struct Ps5Mip {
+    width: i64,
+    height: i64,
+    buffer_length: i64,
+    /// The length of this buffer and those after it.
+    buffer_end: i64,
+}
+
+/// The images one after another, in parts of the same length. Each has its largest mipmap last, in a buffer half as
+/// long as the image. Each next one has half the length, halved again if that is 0x400 or at least 0x10000.
+fn read_ps5_images(br: &mut Reader, layout: &PixelLayout) -> Result<Vec<Image>> {
+    let &PixelLayout { mut width, mut height, depth, mip_count, size, .. } = layout;
+    let slice_length = br.length() / depth;
+    let mut buffer_length = if mip_count > 1 { slice_length / 2 } else { slice_length };
+    buffer_length = buffer_length.max(size.image_size(width, height));
+
+    let mut mips = Vec::new();
+    let mut buffer_end = 0;
+    for level in 0..mip_count {
+        if level != 0 && buffer_length != 0x100 {
+            buffer_length /= 2;
+            if buffer_length == 0x400 || buffer_length >= 0x10000 {
+                buffer_length /= 2;
+            }
+        }
+        // Tiles of 8 x 8 pixels here, not blocks
+        let (tile_width, tile_height) = (pad_to_tile(width, 8), pad_to_tile(height, 8));
+        buffer_length = buffer_length.max(size.image_size(tile_width, tile_height));
+        buffer_end += buffer_length;
+        if buffer_end > slice_length {
+            return Err(Error::invalid_data("The texture is too short for its mipmaps"));
+        }
+        mips.push(Ps5Mip { width, height, buffer_length, buffer_end });
+        width = next_mip_size(width, size.block);
+        height = next_mip_size(height, size.block);
+    }
+
+    let read_image = |image: i64| {
+        let read_mip = |mip: &Ps5Mip| {
+            let &Ps5Mip { width, height, buffer_length, buffer_end } = mip;
+            br.set_position(slice_length * (depth - image) - buffer_end);
+            let mut data = read_bytes(br, buffer_length)?;
+            if size.image_size(width, height) <= size.bytes {
+                data.resize(size.bytes as usize, 0);
+                return Ok(data);
+            }
+            let (tile_width, tile_height) = (pad_to_tile(width, 8), pad_to_tile(height, 8));
+            data = ps5_deswizzle(data, tile_width, tile_height, size)?;
+            if (tile_width, tile_height) != (width, height) {
+                data = extract_tile(&data, tile_width, width, height, size)?;
+            }
+            Ok(data)
+        };
+        mips.iter().map(read_mip).collect()
+    };
+    (0..depth).map(read_image).collect()
 }
 
 /// The inverse of [`read_ps4_images`].

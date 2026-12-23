@@ -1,0 +1,16 @@
+[package]
+name = "sb-gfx"
+description = "Scaleform GFx movies (GFX): the menus and HUDs from DS3 on"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+# The same version as sb-assets, for the same reason: it compresses as .NET 10 does
+flate2 = { version = "=1.1.8", default-features = false, features = ["zlib-rs"] }
+
+[dev-dependencies]
+serde_json.workspace = true

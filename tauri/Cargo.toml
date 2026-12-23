@@ -10,6 +10,7 @@ license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
 sb-containers = { path = "crates/sb-containers" }
+sb-fields = { path = "crates/sb-fields" }
 sb-io = { path = "crates/sb-io" }
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }

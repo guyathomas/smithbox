@@ -1,0 +1,3885 @@
+fxr-main 32.1.3
+action 1 NodeAcceleration NodeMovement False False Controls the movement of the node. This is the most basic action for controlling the acceleration of nodes.
+prop speedZ ScalarValue    Constant0 true true  1 False False Controls the speed of the node along its Z-axis.
+prop accelerationZ ScalarValue    ActiveTime true sq  1 False False Controls the acceleration of the node along its Z-axis. This value cannot be negative.
+prop accelerationMultiplierZ ScalarValue    ActiveTime    1 False False Multiplier for accelerationZ.
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop accelerationY ScalarValue    ActiveTime true sq  1 False False Controls the acceleration of the node along its Y-axis.
+prop unk_ds3_f1_0         1 False True 
+prop unk_ds3_f1_1         1 False True This is replaces unkAlignWithMotion in DS3 and Sekiro only. When set to 1, this seems to just stop the positional motion from this action entirely.
+prop unkAlignWithMotion         1 False True When set to 1, this makes the node align with the direction it's moving. Setting it to higher values seems to do the same as setting it to 0, which means it's probably not a boolean, but what those values do exactly is unknown.
+prop unk_ds3_f1_2         1 False True 
+layout DS3 False 3 0
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Int 1
+field unk_ds3_f1_2 Float 2
+names speedZ accelerationZ accelerationMultiplierZ accelerationY |  | 
+layout SDT False 3 0
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Int 1
+field unk_ds3_f1_2 Float 2
+names speedZ accelerationZ accelerationMultiplierZ accelerationY |  | 
+layout ER False 3 0
+field unk_ds3_f1_0 Int 0
+field unkAlignWithMotion Int 1
+field unk_ds3_f1_2 Float 2
+names speedZ accelerationZ accelerationMultiplierZ accelerationY |  | 
+layout AC6 False 3 0
+field unk_ds3_f1_0 Int 0
+field unkAlignWithMotion Int 1
+field unk_ds3_f1_2 Float 2
+names speedZ accelerationZ accelerationMultiplierZ accelerationY |  | 
+layout NR False 3 0
+field unk_ds3_f1_0 Int 0
+field unkAlignWithMotion Int 1
+field unk_ds3_f1_2 Float 2
+names speedZ accelerationZ accelerationMultiplierZ accelerationY |  | 
+slot -1
+slot 2
+slot 2
+action 35 StaticNodeTransform NodeTransform False False Controls the translation and rotation of a node.
+prop offset      true   3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop rotation         3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+layout DS3 False 6 0
+field offset Vec3 0
+field rotation Vec3 3
+names  |  | 
+layout SDT False 6 0
+field offset Vec3 0
+field rotation Vec3 3
+names  |  | 
+layout ER False 6 0
+field offset Vec3 0
+field rotation Vec3 3
+names  |  | 
+layout AC6 False 6 0
+field offset Vec3 0
+field rotation Vec3 3
+names  |  | 
+layout NR False 6 0
+field offset Vec3 0
+field rotation Vec3 3
+names  |  | 
+slot -1
+slot 1
+slot 1
+action 65 ParticleSpeedPartialFollow ParticleMovement False False Controls the movement of particles. This extends ParticleSpeedRandomTurns with the ability to make particles partially follow the parent node.
+prop gravity ScalarValue    ParticleAge true sq  1 False False Controls the acceleration of the particle along the global Y-axis. Positive values will make the particles go down, and negative values will go up.
+
+Unless it's left at 0, this changes the current direction of the particles, which can affect various other things, for example the rotation of Line and QuadLine particles, and the direction of this action's speed. It does not affect the particles' initial direction.
+prop speed ScalarValue    ParticleAge true true  1 False False The particles' speed in their current direction, which is usually their initial direction, but can be changed over time by other things, for example this action's gravity.
+prop speedMultiplier ScalarValue    ParticleAge    1 False False Multiplier for speed.
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop maxTurnAngle ScalarValue    ParticleAge    1 False False The particles will turn a random amount based on this value at intervals defined by turnInterval.
+
+This turning affects the particles' current direction, which can affect various other things, for example this action's speed.
+prop followFactor ScalarValue    ParticleAge    1 False False Controls how well the particles should follow the parent node if they are not attached. At 0, the particles will not follow at all. At 1, the particles will follow perfectly, as if attached to the parent node. Negative values will make the particles move in the opposite direction compared to the parent node. Values greater than 1 will make the particles exaggerate the parent node's movement.
+prop unk_ds3_f1_0         1 False True 
+prop turnInterval       inv  1 False False The particles will turn a random amount based on maxTurnAngle at this interval. The units are seconds, but due to how the field that stores this value works, the value will be rounded to the nearest 0.02 seconds.
+
+This turning affects the particles' current direction, which can affect various other things, for example this action's speed.
+prop followRotation         1 False False Disabling this will make followFactor only affect translation and not rotation.
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+layout DS3 False 3 0
+field unk_ds3_f1_0 Float 0
+field turnInterval Int 1
+field followRotation Bool 2
+names gravity speed speedMultiplier maxTurnAngle followFactor |  | 
+layout SDT False 3 0
+field unk_ds3_f1_0 Float 0
+field turnInterval Int 1
+field followRotation Bool 2
+names gravity speed speedMultiplier maxTurnAngle followFactor |  | 
+layout ER False 3 0
+field unk_ds3_f1_0 Float 0
+field turnInterval Int 1
+field followRotation Bool 2
+names gravity speed speedMultiplier maxTurnAngle followFactor |  | 
+layout AC6 False 3 0
+field unk_ds3_f1_0 Float 0
+field turnInterval Int 1
+field followRotation Bool 2
+names gravity speed speedMultiplier maxTurnAngle followFactor |  | 
+layout NR False 3 0
+field unk_ds3_f1_0 Float 0
+field turnInterval Int 1
+field followRotation Bool 2
+names gravity speed speedMultiplier maxTurnAngle followFactor |  | 
+slot -1
+slot 10
+slot -1
+action 75 NodeSound NodeAudio False False Plays a sound effect when the node activates.
+prop sound   sound      1 False False The ID of the sound event to play.
+prop unk_ds3_f1_1         1 False True Volume multiplier in Dark Souls 3 and possibly Sekiro, and seemingly does nothing in later games.
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_2         1 False True Controls whether the sound will repeat or not in Dark Souls 3 and possibly Sekiro, and seemingly does nothing in later games.
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+layout DS3 False 3 0
+field sound Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f1_2 Bool 2
+names  |  | 
+layout SDT False 3 0
+field sound Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f1_2 Bool 2
+names  |  | 
+layout ER False 3 0
+field sound Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f1_2 Bool 2
+names  |  | 
+layout AC6 False 3 0
+field sound Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f1_2 Bool 2
+names  |  | 
+layout NR False 3 0
+field sound Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f1_2 Bool 2
+names  |  | 
+slot -1
+slot 3
+slot 3
+action 605 Model Appearance True True Defines a particle with a 3D model.
+
+Some models don't work properly with this action for some reason. For example, the Carian greatsword model in Elden Ring (88300), gets horribly stretched and distorted when used with this action. If you find a model like this that you want to use, try using the RichModel action instead.
+
+The name is from Elden Ring's RTTI, where it is named "GXFfxAppearanceModel".
+prop model ScalarValue  model  Constant0    1 False False 
+default 80201 80201 80201 80201
+default 1201448064 1201448064 1201448064 1201448064
+default 1201448064 1201448064 1201448064 1201448064
+prop sizeX ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop sizeY ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop sizeZ ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop rotationX ScalarValue    Constant0    1 False False 
+prop rotationY ScalarValue    Constant0    1 False False 
+prop rotationZ ScalarValue    Constant0    1 False False 
+prop angularSpeedX ScalarValue    ParticleAge  true  1 False False 
+prop angularSpeedMultiplierX ScalarValue    ParticleAge    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop angularSpeedY ScalarValue    ParticleAge  true  1 False False 
+prop angularSpeedMultiplierY ScalarValue    ParticleAge    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop angularSpeedZ ScalarValue    ParticleAge  true  1 False False 
+prop angularSpeedMultiplierZ ScalarValue    ParticleAge    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop blendMode BlendMode | ScalarProperty BlendMode   Constant0    1 False False 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 2 2 2 2
+prop color1 Vector4Value    ParticleAge   true 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop color2 Vector4Value    EmissionTime   true 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop color3 Vector4Value    ParticleAge   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_15 ScalarValue        1 False True 
+prop frameIndex ScalarValue    ParticleAge    1 False False 
+prop frameIndexOffset ScalarValue    ParticleAge    1 False False 
+prop offsetU ScalarValue    Constant0    1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop offsetV ScalarValue    Constant0    1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop speedU ScalarValue    ParticleAge  true  1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop speedMultiplierU ScalarValue    ParticleAge    1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop speedV ScalarValue    ParticleAge  true  1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop speedMultiplierV ScalarValue    ParticleAge    1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_p1_24 ScalarValue        1 False True 
+prop rgbMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_2 ScalarValue        1 False True 
+prop unk_ds3_p2_3 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_4 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_5 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_6 ScalarValue        1 False True 
+prop unk_ds3_p2_7 ScalarValue        1 False True 
+prop orientation ModelOrientationMode ModelOrientationMode       1 False False 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 2 2 2 2
+prop scaleVariationX         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop scaleVariationY         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop scaleVariationZ         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop uniformScale         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop columns         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop totalFrames         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_9         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_ds3_f1_10         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_ds3_f1_11         1 False True 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop unk_ds3_f1_12         1 False True 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop unk_ds3_f1_13         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop anibnd   anibnd      1 False False 
+prop animation         1 False False 
+prop loopAnimation         1 False False 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop animationSpeed       true  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_18         1 False True 
+prop unk_er_f1_17         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_18         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_19         1 False True 
+prop unk_ds3_f2_0         1 False True 
+prop unk_ds3_f2_1         1 False True 
+prop unk_ds3_f2_2         1 False True 
+default 8 8 8 8
+default 1090519040 1090519040 1090519040 1090519040
+default 1090519040 1090519040 1090519040 1090519040
+prop unk_ds3_f2_3         1 False True 
+prop unk_ds3_f2_4         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop bloomColor        true 4 False False 
+default 1 1 1 0
+default 1065353216 1065353216 1065353216 0
+default 1065353216 1065353216 1065353216 0
+prop unk_ds3_f2_9         1 False True 
+prop unk_ds3_f2_10         1 False True 
+prop unk_ds3_f2_11         1 False True 
+prop unk_ds3_f2_12         1 False True 
+prop unk_ds3_f2_13         1 False True 
+prop minFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f2_20         1 False True 
+prop unk_ds3_f2_21         1 False True 
+prop unk_ds3_f2_22         1 False True 
+prop unk_ds3_f2_23         1 False True 
+prop unk_ds3_f2_24         1 False True 
+prop unkDepthBlend1         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unkDepthBlend2      distance   1 False True 
+prop unk_ds3_f2_26         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_27         1 False True 
+prop unk_sdt_f2_29         1 False True 
+prop unk_sdt_f2_30         1 False True 
+prop unk_sdt_f2_31         1 False True 
+prop unk_sdt_f2_32         1 False True 
+prop unk_sdt_f2_33         1 False True 
+prop unk_sdt_f2_34         1 False True 
+prop unk_sdt_f2_35         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_sdt_f2_36         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_sdt_f2_37         1 False True 
+prop unk_ac6_f2_38         1 False True 
+prop unk_ds3_f2_28         1 False True 
+layout DS3 False 19 29
+field orientation Int 0
+field model Int 1
+field scaleVariationX Float 2
+field scaleVariationY Float 3
+field scaleVariationZ Float 4
+field uniformScale Bool 5
+field blendMode Int 6
+field columns Int 7
+field totalFrames Int 8
+field unk_ds3_f1_9 Int 9
+field unk_ds3_f1_10 Int 10
+field unk_ds3_f1_11 Bool 11
+field unk_ds3_f1_12 Bool 12
+field unk_ds3_f1_13 Int 13
+field anibnd Int 14
+field animation Int 15
+field loopAnimation Bool 16
+field animationSpeed Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Float 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unkDepthBlend1 Float 24
+field unkDepthBlend2 Float 25
+field unk_ds3_f2_26 Int 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Float 28
+names sizeX sizeY sizeZ rotationX rotationY rotationZ angularSpeedX angularSpeedMultiplierX angularSpeedY angularSpeedMultiplierY angularSpeedZ angularSpeedMultiplierZ color1 color2 color3 unk_ds3_p1_15 frameIndex frameIndexOffset offsetU offsetV speedU speedMultiplierU speedV speedMultiplierV unk_ds3_p1_24 | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 unk_ds3_p2_7 | 
+layout SDT False 17 38
+field orientation Int 0
+field scaleVariationX Float 1
+field scaleVariationY Float 2
+field scaleVariationZ Float 3
+field uniformScale Bool 4
+field columns Int 5
+field totalFrames Int 6
+field unk_ds3_f1_9 Int 7
+field unk_ds3_f1_10 Int 8
+field unk_ds3_f1_11 Bool 9
+field unk_ds3_f1_12 Bool 10
+field unk_ds3_f1_13 Int 11
+field anibnd Int 12
+field animation Int 13
+field loopAnimation Bool 14
+field animationSpeed Float 15
+field unk_ds3_f1_18 Int 16
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Float 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Float 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_26 Int 27
+field unk_ds3_f2_27 Int 28
+field unk_sdt_f2_29 Float 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+names model sizeX sizeY sizeZ rotationX rotationY rotationZ angularSpeedX angularSpeedMultiplierX angularSpeedY angularSpeedMultiplierY angularSpeedZ angularSpeedMultiplierZ blendMode color1 color2 color3 unk_ds3_p1_15 frameIndex frameIndexOffset offsetU offsetV speedU speedMultiplierU speedV speedMultiplierV unk_ds3_p1_24 | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout ER False 20 38
+field orientation Int 0
+field scaleVariationX Float 1
+field scaleVariationY Float 2
+field scaleVariationZ Float 3
+field uniformScale Bool 4
+field columns Int 5
+field totalFrames Int 6
+field unk_ds3_f1_9 Int 7
+field unk_ds3_f1_10 Int 8
+field unk_ds3_f1_11 Bool 9
+field unk_ds3_f1_12 Bool 10
+field unk_ds3_f1_13 Int 11
+field anibnd Int 12
+field animation Int 13
+field loopAnimation Bool 14
+field animationSpeed Float 15
+field unk_ds3_f1_18 Int 16
+field unk_er_f1_17 Int 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Float 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Float 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_26 Int 27
+field unk_ds3_f2_27 Int 28
+field unk_sdt_f2_29 Float 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+names model sizeX sizeY sizeZ rotationX rotationY rotationZ angularSpeedX angularSpeedMultiplierX angularSpeedY angularSpeedMultiplierY angularSpeedZ angularSpeedMultiplierZ blendMode color1 color2 color3 unk_ds3_p1_15 frameIndex frameIndexOffset offsetU offsetV speedU speedMultiplierU speedV speedMultiplierV unk_ds3_p1_24 | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout AC6 False 20 39
+field orientation Int 0
+field scaleVariationX Float 1
+field scaleVariationY Float 2
+field scaleVariationZ Float 3
+field uniformScale Bool 4
+field columns Int 5
+field totalFrames Int 6
+field unk_ds3_f1_9 Int 7
+field unk_ds3_f1_10 Int 8
+field unk_ds3_f1_11 Bool 9
+field unk_ds3_f1_12 Bool 10
+field unk_ds3_f1_13 Int 11
+field anibnd Int 12
+field animation Int 13
+field loopAnimation Bool 14
+field animationSpeed Float 15
+field unk_ds3_f1_18 Int 16
+field unk_er_f1_17 Int 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Float 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Float 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_26 Int 27
+field unk_ds3_f2_27 Int 28
+field unk_sdt_f2_29 Float 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_ac6_f2_38 Int 38
+names model sizeX sizeY sizeZ rotationX rotationY rotationZ angularSpeedX angularSpeedMultiplierX angularSpeedY angularSpeedMultiplierY angularSpeedZ angularSpeedMultiplierZ blendMode color1 color2 color3 unk_ds3_p1_15 frameIndex frameIndexOffset offsetU offsetV speedU speedMultiplierU speedV speedMultiplierV unk_ds3_p1_24 | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout NR False 20 39
+field orientation Int 0
+field scaleVariationX Float 1
+field scaleVariationY Float 2
+field scaleVariationZ Float 3
+field uniformScale Bool 4
+field columns Int 5
+field totalFrames Int 6
+field unk_ds3_f1_9 Int 7
+field unk_ds3_f1_10 Int 8
+field unk_ds3_f1_11 Bool 9
+field unk_ds3_f1_12 Bool 10
+field unk_ds3_f1_13 Int 11
+field anibnd Int 12
+field animation Int 13
+field loopAnimation Bool 14
+field animationSpeed Float 15
+field unk_ds3_f1_18 Int 16
+field unk_er_f1_17 Int 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Float 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Float 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_26 Int 27
+field unk_ds3_f2_27 Int 28
+field unk_sdt_f2_29 Float 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_ac6_f2_38 Int 38
+names model sizeX sizeY sizeZ rotationX rotationY rotationZ angularSpeedX angularSpeedMultiplierX angularSpeedY angularSpeedMultiplierY angularSpeedZ angularSpeedMultiplierZ blendMode color1 color2 color3 unk_ds3_p1_15 frameIndex frameIndexOffset offsetU offsetV speedU speedMultiplierU speedV speedMultiplierV unk_ds3_p1_24 | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+slot -1
+slot 9
+slot -1
+action 607 Distortion Appearance True True Defines a particle that distorts anything seen through it.
+
+Note: This particle is not visible if the "Effects" setting is set to "Low".
+
+The name is from Elden Ring's RTTI, where it is named "GXFfxAppearanceDistortion".
+prop blendMode BlendMode | ScalarProperty BlendMode   Constant0    1 False False 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 2 2 2 2
+prop offsetX ScalarValue    ParticleAge    1 False False 
+prop offsetY ScalarValue    ParticleAge    1 False False 
+prop offsetZ ScalarValue    ParticleAge    1 False False 
+prop sizeX ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop sizeY ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop sizeZ ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop color Vector4Value    ParticleAge   true 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_7 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop intensity ScalarValue    ParticleAge    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_9 ScalarValue        1 False True 
+prop stirSpeed ScalarValue    ParticleAge  true  1 False False 
+default 60 60 60 60
+default 1114636288 1114636288 1114636288 1114636288
+default 1114636288 1114636288 1114636288 1114636288
+prop radius ScalarValue    ParticleAge    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop normalMapOffsetU ScalarValue    Constant0    1 False False 
+prop normalMapOffsetV ScalarValue    Constant0    1 False False 
+prop normalMapSpeedU ScalarValue    ParticleAge  true  1 False False 
+prop normalMapSpeedV ScalarValue    ParticleAge  true  1 False False 
+prop rgbMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_2 ScalarValue        1 False True 
+prop unk_ds3_p2_3 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_4 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_5 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaThreshold ScalarValue    ActiveTime    1 False False 
+prop normalMapScaleU ScalarValue        1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop normalMapScaleV ScalarValue        1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop mode DistortionMode DistortionMode       1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1 1 1 1
+prop shape DistortionShape DistortionShape       1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop orientation OrientationMode OrientationMode       1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1 1 1 1
+prop texture   texture a     1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop normalMap   texture n     1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop mask   texture a     1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop scaleVariationX         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop scaleVariationY         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop scaleVariationZ         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop uniformScale         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f1_11         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_ds3_f1_12         1 False True 
+prop unk_er_f1_12         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_13         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_0         1 False True 
+prop unk_ds3_f2_1         1 False True 
+prop unk_ds3_f2_2         1 False True 
+default 8 8 8 8
+default 1090519040 1090519040 1090519040 1090519040
+default 1090519040 1090519040 1090519040 1090519040
+prop unk_ds3_f2_3         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_4         1 False True 
+prop bloomColor        true 4 False False 
+default 1 1 1 0
+default 1065353216 1065353216 1065353216 0
+default 1065353216 1065353216 1065353216 0
+prop unk_ds3_f2_9         1 False True 
+prop unk_ds3_f2_10         1 False True 
+prop unk_ds3_f2_11         1 False True 
+prop unk_ds3_f2_12         1 False True 
+prop unk_ds3_f2_13         1 False True 
+prop minFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f2_20         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_21         1 False True 
+prop unk_ds3_f2_22         1 False True 
+prop unk_ds3_f2_23         1 False True 
+prop unk_ds3_f2_24         1 False True 
+prop unkDepthBlend1         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unkDepthBlend2      distance   1 False True 
+prop unk_ds3_f2_27         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_28         1 False True 
+prop unk_ds3_f2_29         1 False True 
+prop unk_sdt_f2_30         1 False True 
+prop unk_sdt_f2_31         1 False True 
+prop unk_sdt_f2_32         1 False True 
+prop unk_sdt_f2_33         1 False True 
+prop unk_sdt_f2_34         1 False True 
+prop unk_sdt_f2_35         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_sdt_f2_36         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_sdt_f2_37         1 False True 
+prop unk_sdt_f2_38      distance   1 False True 
+layout DS3 False 13 30
+field mode Int 0
+field shape Int 1
+field orientation Int 2
+field texture Int 3
+field normalMap Int 4
+field mask Int 5
+field blendMode Int 6
+field scaleVariationX Float 7
+field scaleVariationY Float 8
+field scaleVariationZ Float 9
+field uniformScale Bool 10
+field unk_ds3_f1_11 Int 11
+field unk_ds3_f1_12 Int 12
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Float 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Int 29
+names offsetX offsetY offsetZ sizeX sizeY sizeZ color unk_ds3_p1_7 intensity unk_ds3_p1_9 stirSpeed radius normalMapOffsetU normalMapOffsetV normalMapSpeedU normalMapSpeedV | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout SDT False 12 39
+field mode Int 0
+field shape Int 1
+field orientation Int 2
+field texture Int 3
+field normalMap Int 4
+field mask Int 5
+field scaleVariationX Float 6
+field scaleVariationY Float 7
+field scaleVariationZ Float 8
+field uniformScale Bool 9
+field unk_ds3_f1_11 Int 10
+field unk_ds3_f1_12 Int 11
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Float 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Int 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Int 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_sdt_f2_38 Float 38
+names blendMode offsetX offsetY offsetZ sizeX sizeY sizeZ color unk_ds3_p1_7 intensity unk_ds3_p1_9 stirSpeed radius normalMapOffsetU normalMapOffsetV normalMapSpeedU normalMapSpeedV | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout ER False 14 39
+field mode Int 0
+field shape Int 1
+field orientation Int 2
+field texture Int 3
+field normalMap Int 4
+field mask Int 5
+field scaleVariationX Float 6
+field scaleVariationY Float 7
+field scaleVariationZ Float 8
+field uniformScale Bool 9
+field unk_ds3_f1_11 Int 10
+field unk_ds3_f1_12 Int 11
+field unk_er_f1_12 Int 12
+field unk_er_f1_13 Int 13
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Float 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Int 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Int 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_sdt_f2_38 Float 38
+names blendMode offsetX offsetY offsetZ sizeX sizeY sizeZ color unk_ds3_p1_7 intensity unk_ds3_p1_9 stirSpeed radius normalMapOffsetU normalMapOffsetV normalMapSpeedU normalMapSpeedV | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold normalMapScaleU normalMapScaleV | 
+layout AC6 False 14 39
+field mode Int 0
+field shape Int 1
+field orientation Int 2
+field texture Int 3
+field normalMap Int 4
+field mask Int 5
+field scaleVariationX Float 6
+field scaleVariationY Float 7
+field scaleVariationZ Float 8
+field uniformScale Bool 9
+field unk_ds3_f1_11 Int 10
+field unk_ds3_f1_12 Int 11
+field unk_er_f1_12 Int 12
+field unk_er_f1_13 Int 13
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Float 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Int 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Int 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_sdt_f2_38 Float 38
+names blendMode offsetX offsetY offsetZ sizeX sizeY sizeZ color unk_ds3_p1_7 intensity unk_ds3_p1_9 stirSpeed radius normalMapOffsetU normalMapOffsetV normalMapSpeedU normalMapSpeedV | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold normalMapScaleU normalMapScaleV | 
+layout NR False 14 39
+field mode Int 0
+field shape Int 1
+field orientation Int 2
+field texture Int 3
+field normalMap Int 4
+field mask Int 5
+field scaleVariationX Float 6
+field scaleVariationY Float 7
+field scaleVariationZ Float 8
+field uniformScale Bool 9
+field unk_ds3_f1_11 Int 10
+field unk_ds3_f1_12 Int 11
+field unk_er_f1_12 Int 12
+field unk_er_f1_13 Int 13
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Float 3
+field unk_ds3_f2_4 Int 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Int 29
+field unk_sdt_f2_30 Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Int 32
+field unk_sdt_f2_33 Int 33
+field unk_sdt_f2_34 Float 34
+field unk_sdt_f2_35 Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field unk_sdt_f2_38 Float 38
+names blendMode offsetX offsetY offsetZ sizeX sizeY sizeZ color unk_ds3_p1_7 intensity unk_ds3_p1_9 stirSpeed radius normalMapOffsetU normalMapOffsetV normalMapSpeedU normalMapSpeedV | rgbMultiplier alphaMultiplier unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold normalMapScaleU normalMapScaleV | 
+slot -1
+slot 9
+slot -1
+action 609 PointLight Appearance True False Defines a point light source.
+prop diffuseColor Vector4Value    ActiveTime   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop specularColor Vector4Value    ActiveTime   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop radius ScalarValue    ActiveTime instanceSize   1 False False 
+default 10 10 10 10
+default 1092616192 1092616192 1092616192 1092616192
+default 1092616192 1092616192 1092616192 1092616192
+prop unk_ds3_p1_3 ScalarValue        1 False True 
+prop unk_ds3_p1_4 ScalarValue        1 False True 
+prop unk_ds3_p1_5 ScalarValue        1 False True 
+prop unk_ds3_p1_6 ScalarValue        1 False True 
+prop unk_ds3_p1_7 ScalarValue        1 False True 
+default 10 10 10 10
+default 1092616192 1092616192 1092616192 1092616192
+default 1092616192 1092616192 1092616192 1092616192
+prop unk_ds3_p1_8 ScalarValue        1 False True 
+default 10 10 10 10
+default 1092616192 1092616192 1092616192 1092616192
+default 1092616192 1092616192 1092616192 1092616192
+prop unk_ds3_p1_9 ScalarValue        1 False True 
+default 10 10 10 10
+default 1092616192 1092616192 1092616192 1092616192
+default 1092616192 1092616192 1092616192 1092616192
+prop unk_ds3_p2_0 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_1 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_p2_2 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop diffuseMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop specularMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_0         1 False True 
+prop unk_ds3_f1_1         1 False True 
+prop unk_ds3_f2_0         1 False True 
+prop jitterAndFlicker         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop jitterAcceleration      true sq  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_3         1 False True 
+prop jitterX      true   1 False False 
+prop jitterY      true   1 False False 
+prop jitterZ      true   1 False False 
+prop flickerIntervalMin       inv  1 False False 
+prop flickerIntervalMax       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop flickerBrightness         1 False False 
+default 0 0 0 0
+default 1056964608 1056964608 1056964608 1056964608
+default 1056964608 1056964608 1056964608 1056964608
+prop shadows         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop separateSpecular         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop fadeOutTime       inv  1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop shadowDarkness         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_15         1 False True 
+prop unk_ds3_f2_16         1 False True 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 1073741824 1073741824 1073741824 1073741824
+prop unk_ds3_f2_17         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_18         1 False True 
+prop unk_ds3_f2_19         1 False True 
+prop unk_ds3_f2_20         1 False True 
+prop unk_ds3_f2_21         1 False True 
+prop unk_ds3_f2_22         1 False True 
+default 100 100 100 100
+default 1120403456 1120403456 1120403456 1120403456
+default 1120403456 1120403456 1120403456 1120403456
+prop unk_ds3_f2_23         1 False True 
+prop maxViewDistance      distance   1 False False 
+prop volumeDensity         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_sdt_f2_25         1 False True 
+prop phaseFunction         1 False False 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop asymmetryParam         1 False False 
+default 0 0 0 0
+default 1061158912 1061158912 1061158912 1061158912
+default 1061158912 1061158912 1061158912 1061158912
+prop adaptationExponent         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_er_f2_29         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f2_30         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f2_31         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f2_32         1 False True 
+prop unk_nr_f2_33         1 False True 
+prop unk_ds3_f2_12         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+layout DS3 False 2 25
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f2_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_ds3_f2_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field unk_ds3_f2_12 Float 12
+field fadeOutTime Int 13
+field shadowDarkness Float 14
+field unk_ds3_f2_15 Int 15
+field unk_ds3_f2_16 Int 16
+field unk_ds3_f2_17 Int 17
+field unk_ds3_f2_18 Float 18
+field unk_ds3_f2_19 Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field maxViewDistance Float 24
+names diffuseColor specularColor radius unk_ds3_p1_3 unk_ds3_p1_4 unk_ds3_p1_5 unk_ds3_p1_6 unk_ds3_p1_7 unk_ds3_p1_8 unk_ds3_p1_9 | unk_ds3_p2_0 unk_ds3_p2_1 | 
+layout SDT False 2 29
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f2_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_ds3_f2_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field fadeOutTime Int 12
+field shadowDarkness Float 13
+field unk_ds3_f2_15 Int 14
+field unk_ds3_f2_16 Int 15
+field unk_ds3_f2_17 Int 16
+field unk_ds3_f2_18 Float 17
+field unk_ds3_f2_19 Float 18
+field unk_ds3_f2_20 Float 19
+field unk_ds3_f2_21 Int 20
+field unk_ds3_f2_22 Int 21
+field unk_ds3_f2_23 Int 22
+field maxViewDistance Float 23
+field volumeDensity Float 24
+field unk_sdt_f2_25 Float 25
+field phaseFunction Bool 26
+field asymmetryParam Float 27
+field adaptationExponent Float 28
+names diffuseColor specularColor radius unk_ds3_p1_3 unk_ds3_p1_4 unk_ds3_p1_5 unk_ds3_p1_6 unk_ds3_p1_7 unk_ds3_p1_8 unk_ds3_p1_9 | unk_ds3_p2_0 unk_ds3_p2_1 unk_sdt_p2_2 diffuseMultiplier specularMultiplier | 
+layout ER False 2 33
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f2_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_ds3_f2_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field fadeOutTime Int 12
+field shadowDarkness Float 13
+field unk_ds3_f2_15 Int 14
+field unk_ds3_f2_16 Int 15
+field unk_ds3_f2_17 Int 16
+field unk_ds3_f2_18 Float 17
+field unk_ds3_f2_19 Float 18
+field unk_ds3_f2_20 Float 19
+field unk_ds3_f2_21 Int 20
+field unk_ds3_f2_22 Int 21
+field unk_ds3_f2_23 Int 22
+field maxViewDistance Float 23
+field volumeDensity Float 24
+field unk_sdt_f2_25 Float 25
+field phaseFunction Bool 26
+field asymmetryParam Float 27
+field adaptationExponent Float 28
+field unk_er_f2_29 Int 29
+field unk_er_f2_30 Float 30
+field unk_er_f2_31 Int 31
+field unk_er_f2_32 Int 32
+names diffuseColor specularColor radius unk_ds3_p1_3 unk_ds3_p1_4 unk_ds3_p1_5 unk_ds3_p1_6 unk_ds3_p1_7 unk_ds3_p1_8 unk_ds3_p1_9 | unk_ds3_p2_0 unk_ds3_p2_1 unk_sdt_p2_2 diffuseMultiplier specularMultiplier | 
+layout AC6 False 2 33
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f2_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_ds3_f2_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field fadeOutTime Int 12
+field shadowDarkness Float 13
+field unk_ds3_f2_15 Int 14
+field unk_ds3_f2_16 Int 15
+field unk_ds3_f2_17 Int 16
+field unk_ds3_f2_18 Float 17
+field unk_ds3_f2_19 Float 18
+field unk_ds3_f2_20 Float 19
+field unk_ds3_f2_21 Int 20
+field unk_ds3_f2_22 Int 21
+field unk_ds3_f2_23 Int 22
+field maxViewDistance Float 23
+field volumeDensity Float 24
+field unk_sdt_f2_25 Float 25
+field phaseFunction Bool 26
+field asymmetryParam Float 27
+field adaptationExponent Float 28
+field unk_er_f2_29 Int 29
+field unk_er_f2_30 Float 30
+field unk_er_f2_31 Int 31
+field unk_er_f2_32 Int 32
+names diffuseColor specularColor radius unk_ds3_p1_3 unk_ds3_p1_4 unk_ds3_p1_5 unk_ds3_p1_6 unk_ds3_p1_7 unk_ds3_p1_8 unk_ds3_p1_9 | unk_ds3_p2_0 unk_ds3_p2_1 unk_sdt_p2_2 diffuseMultiplier specularMultiplier | 
+layout NR False 2 34
+field unk_ds3_f1_0 Int 0
+field unk_ds3_f1_1 Float 1
+field unk_ds3_f2_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_ds3_f2_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field fadeOutTime Int 12
+field shadowDarkness Float 13
+field unk_ds3_f2_15 Int 14
+field unk_ds3_f2_16 Int 15
+field unk_ds3_f2_17 Int 16
+field unk_ds3_f2_18 Float 17
+field unk_ds3_f2_19 Float 18
+field unk_ds3_f2_20 Float 19
+field unk_ds3_f2_21 Int 20
+field unk_ds3_f2_22 Int 21
+field unk_ds3_f2_23 Int 22
+field maxViewDistance Float 23
+field volumeDensity Float 24
+field unk_sdt_f2_25 Float 25
+field phaseFunction Bool 26
+field asymmetryParam Float 27
+field adaptationExponent Float 28
+field unk_er_f2_29 Int 29
+field unk_er_f2_30 Float 30
+field unk_er_f2_31 Int 31
+field unk_er_f2_32 Int 32
+field unk_nr_f2_33 Int 33
+names diffuseColor specularColor radius unk_ds3_p1_3 unk_ds3_p1_4 unk_ds3_p1_5 unk_ds3_p1_6 unk_ds3_p1_7 unk_ds3_p1_8 unk_ds3_p1_9 | unk_ds3_p2_0 unk_ds3_p2_1 unk_sdt_p2_2 diffuseMultiplier specularMultiplier | 
+slot -1
+slot 9
+slot -1
+action 10000 GPUStandardParticle Appearance True False Defines a GPU particle system. This emits GPU particles, which means thousands of particles can be rendered without much impact on performance.
+
+Note that while this emits particles, it is itself not a particle, and the particles emitted by this action are not affected by everything that affects regular particles.
+
+The name of this action is from Elden Ring's RTTI, where it's called "GXVfxStandardParticleAppearance".
+prop particleFollowFactor ScalarValue        1 False False 
+prop unk_ds3_p1_1 ScalarValue        1 False True 
+prop unk_ds3_p1_2 ScalarValue        1 False True 
+prop unk_ds3_p1_3 ScalarValue        1 False True 
+prop particleAccelerationX ScalarValue     true sq  1 False False 
+prop particleAccelerationY ScalarValue     true sq  1 False False 
+prop particleAccelerationZ ScalarValue     true sq  1 False False 
+prop unk_ds3_p1_7 ScalarValue        1 False True 
+prop unk_ds3_p1_8 ScalarValue        1 False True 
+prop particleAngularAccelerationZ ScalarValue      sq  1 False False 
+prop particleGrowthRateX ScalarValue     instanceSize true  1 False False 
+prop particleGrowthRateY ScalarValue     instanceSize true  1 False False 
+prop unk_ds3_p1_12 ScalarValue        1 False True 
+prop color Vector4Value    ParticleAge   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_14 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_15 ScalarValue        1 False True 
+prop unkParticleAcceleration ScalarValue     true sq  1 False True 
+prop unk_ds3_p1_17 ScalarValue        1 False True 
+prop particleGravity ScalarValue     true sq  1 False False 
+prop particleRandomTurnAngle ScalarValue        1 False False 
+prop unk_ds3_p1_20 ScalarValue        1 False True 
+prop unk_ds3_p2_0 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_1 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_2 ScalarValue        1 False True 
+prop unk_ds3_p2_3 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_4 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_5 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_6 ScalarValue        1 False True 
+prop unk_ds3_f1_0         1 False True 
+default 1005 1005 1005 1005
+default 1148928000 1148928000 1148928000 1148928000
+default 1148928000 1148928000 1148928000 1148928000
+prop texture   texture a     1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_2         1 False True 
+prop normalMap   texture n     1 False False 
+prop emitterShape EmitterShape EmitterShape       1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1 1 1 1
+prop unk_ds3_f1_5         1 False True 
+prop emitterSize      true   3 False False 
+default 1 1 1 0
+default 1065353216 1065353216 1065353216 0
+default 1065353216 1065353216 1065353216 0
+prop emitterRotation         3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f1_12         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_13         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_14         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop emitterDistribution         1 False False 
+prop unk_ds3_f1_16         1 False True 
+prop unk_ds3_f1_17         1 False True 
+prop unk_ds3_f1_18         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f1_19         1 False True 
+prop unk_ds3_f1_20         1 False True 
+prop unk_ds3_f1_21         1 False True 
+default 100 100 100 100
+default 1120403456 1120403456 1120403456 1120403456
+default 1120403456 1120403456 1120403456 1120403456
+prop emissionParticleCount         1 False False 
+default 10 10 10 10
+default 1092616192 1092616192 1092616192 1092616192
+default 1092616192 1092616192 1092616192 1092616192
+prop emissionParticleCountMin         1 False False 
+prop emissionParticleCountMax         1 False False 
+prop unk_ds3_f1_25         1 False True 
+prop emissionIntervalMin       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop emissionIntervalMax       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop limitEmissionCount         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop emissionCountLimit         1 False False 
+prop unk_ds3_f1_30         1 False True 
+prop particleDuration       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_32         1 False True 
+prop unk_ds3_f1_33         1 False True 
+prop particleOffset      true   3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleOffsetMin      true   3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleOffsetMax      true   3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleSpeed      true true  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleSpeedMin      true true  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleSpeedMax      true true  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleAccelerationMin      true sq  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleAccelerationMax      true sq  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleRotationVariance         3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleAngularSpeedVariance       true  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleAngularAccelerationMin       sq  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleAngularAccelerationMax       sq  3 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleUniformScale         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleSizeX      instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop particleSizeY      instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_73         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop particleSizeXMin      instanceSize   1 False False 
+prop particleSizeYMin      instanceSize   1 False False 
+prop unk_ds3_f1_76         1 False True 
+prop particleSizeXMax      instanceSize   1 False False 
+prop particleSizeYMax      instanceSize   1 False False 
+prop unk_ds3_f1_79         1 False True 
+prop particleGrowthRateXStatic      instanceSize true  1 False False 
+prop particleGrowthRateYStatic      instanceSize true  1 False False 
+prop unk_ds3_f1_82         1 False True 
+prop particleGrowthRateXMin      instanceSize true  1 False False 
+prop particleGrowthRateYMin      instanceSize true  1 False False 
+prop unk_ds3_f1_85         1 False True 
+prop particleGrowthRateXMax      instanceSize true  1 False False 
+prop particleGrowthRateYMax      instanceSize true  1 False False 
+prop unk_ds3_f1_88         1 False True 
+prop particleGrowthAccelerationXMin      instanceSize sq  1 False False 
+prop particleGrowthAccelerationYMin      instanceSize sq  1 False False 
+prop unk_ds3_f1_91         1 False True 
+prop particleGrowthAccelerationXMax      instanceSize sq  1 False False 
+prop particleGrowthAccelerationYMax      instanceSize sq  1 False False 
+prop unk_ds3_f1_94         1 False True 
+prop rgbMultiplier         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaMultiplier         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop colorMin         4 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop colorMax         4 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop blendMode BlendMode BlendMode       1 False False 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 2 2 2 2
+prop columns         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop totalFrames         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop randomTextureFrame         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f1_109         1 False True 
+prop maxFrameIndex         1 False False 
+prop unk_ds3_f1_111         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f1_112         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f1_113         1 False True 
+prop unk_ds3_f1_114         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_115         1 False True 
+prop unk_ds3_f1_116         1 False True 
+prop unk_ds3_f1_117         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_118         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop particleDurationMultiplier         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_120         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop particleSizeMultiplier         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_122         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_123         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_124         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_125         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_126         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_127         1 False True 
+prop unk_ds3_f1_128         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_129         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_130         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_131         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_132         1 False True 
+prop unk_ds3_f1_133         1 False True 
+prop unk_ds3_f1_134         1 False True 
+prop unk_ds3_f1_135      true   1 False True 
+prop unk_ds3_f1_136      true   1 False True 
+prop unk_ds3_f1_137         1 False True 
+prop unk_ds3_f1_138         1 False True 
+default 8 8 8 8
+default 1090519040 1090519040 1090519040 1090519040
+default 1090519040 1090519040 1090519040 1090519040
+prop unk_ds3_f1_139         1 False True 
+prop unk_ds3_f1_140         1 False True 
+prop unk_ds3_f1_141         1 False True 
+prop limitUpdateDistance         1 False False 
+prop updateDistance      true   1 False False 
+prop particleCollision         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleBounciness         1 False False 
+prop particleRandomTurns         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop particleRandomTurnIntervalMax       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop traceParticles         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f1_149         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop particleTraceLength      instanceSize inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop traceParticlesThreshold         1 False False 
+prop traceParticleHead         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f1_153         1 False True 
+prop unk_ds3_f1_154         1 False True 
+prop bloom         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop bloomColor        true 4 False False 
+default 1 1 1 0
+default 1065353216 1065353216 1065353216 0
+default 1065353216 1065353216 1065353216 0
+prop unk_sdt_f1_160         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_161         1 False True 
+prop unk_sdt_f1_162         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_163         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_164         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_165         1 False True 
+prop unk_sdt_f1_166         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_167         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop desaturate         1 False False 
+prop unk_ds3_f2_0         1 False True 
+prop unk_ds3_f2_1         1 False True 
+prop unk_ds3_f2_2         1 False True 
+default 8 8 8 8
+default 1090519040 1090519040 1090519040 1090519040
+default 1090519040 1090519040 1090519040 1090519040
+prop unk_ds3_f2_3         1 False True 
+prop unk_ds3_f2_4         1 False True 
+prop unk_ds3_f2_5         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_6         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_7         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_8         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_9         1 False True 
+prop unk_ds3_f2_10         1 False True 
+prop unk_ds3_f2_11         1 False True 
+prop unk_ds3_f2_12         1 False True 
+prop unk_ds3_f2_13         1 False True 
+prop minFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f2_20         1 False True 
+prop unk_ds3_f2_21         1 False True 
+prop unk_ds3_f2_22         1 False True 
+prop unk_ds3_f2_23         1 False True 
+prop unk_ds3_f2_24         1 False True 
+prop unkDepthBlend1         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unkDepthBlend2      distance   1 False True 
+prop unk_ds3_f2_27         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f2_28         1 False True 
+prop unk_sdt_f2_29         1 False True 
+prop shadowDarkness         1 False False 
+prop unkHideIndoors         1 False True 
+prop unk_sdt_f2_32         1 False True 
+prop specular   texture 3m     1 False False 
+prop glossiness         1 False False 
+default 0 0 0 0
+default 1048576000 1048576000 1048576000 1048576000
+default 1048576000 1048576000 1048576000 1048576000
+prop lighting         1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_sdt_f2_36         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_sdt_f2_37         1 False True 
+prop specularity         1 False False 
+default 0 0 0 0
+default 1056964608 1056964608 1056964608 1056964608
+default 1056964608 1056964608 1056964608 1056964608
+prop unk_er_f2_39         1 False True 
+layout DS3 False 161 30
+field unk_ds3_f1_0 Int 0
+field texture Int 1
+field unk_ds3_f1_2 Int 2
+field normalMap Int 3
+field emitterShape Int 4
+field unk_ds3_f1_5 Int 5
+field emitterSize Vec3 6
+field emitterRotation Vec3 9
+field unk_ds3_f1_12 Float 12
+field unk_ds3_f1_13 Float 13
+field unk_ds3_f1_14 Float 14
+field emitterDistribution Float 15
+field unk_ds3_f1_16 Float 16
+field unk_ds3_f1_17 Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f1_19 Int 19
+field unk_ds3_f1_20 Int 20
+field unk_ds3_f1_21 Int 21
+field emissionParticleCount Int 22
+field emissionParticleCountMin Int 23
+field emissionParticleCountMax Int 24
+field unk_ds3_f1_25 Int 25
+field emissionIntervalMin Int 26
+field emissionIntervalMax Int 27
+field limitEmissionCount Bool 28
+field emissionCountLimit Int 29
+field unk_ds3_f1_30 Int 30
+field particleDuration Int 31
+field unk_ds3_f1_32 Int 32
+field unk_ds3_f1_33 Int 33
+field particleOffset Vec3 34
+field particleOffsetMin Vec3 37
+field particleOffsetMax Vec3 40
+field particleSpeed Vec3 43
+field particleSpeedMin Vec3 46
+field particleSpeedMax Vec3 49
+field particleAccelerationMin Vec3 52
+field particleAccelerationMax Vec3 55
+field particleRotationVariance Vec3 58
+field particleAngularSpeedVariance Vec3 61
+field particleAngularAccelerationMin Vec3 64
+field particleAngularAccelerationMax Vec3 67
+field particleUniformScale Bool 70
+field particleSizeX Float 71
+field particleSizeY Float 72
+field unk_ds3_f1_73 Float 73
+field particleSizeXMin Float 74
+field particleSizeYMin Float 75
+field unk_ds3_f1_76 Float 76
+field particleSizeXMax Float 77
+field particleSizeYMax Float 78
+field unk_ds3_f1_79 Float 79
+field particleGrowthRateXStatic Float 80
+field particleGrowthRateYStatic Float 81
+field unk_ds3_f1_82 Float 82
+field particleGrowthRateXMin Float 83
+field particleGrowthRateYMin Float 84
+field unk_ds3_f1_85 Float 85
+field particleGrowthRateXMax Float 86
+field particleGrowthRateYMax Float 87
+field unk_ds3_f1_88 Float 88
+field particleGrowthAccelerationXMin Float 89
+field particleGrowthAccelerationYMin Float 90
+field unk_ds3_f1_91 Float 91
+field particleGrowthAccelerationXMax Float 92
+field particleGrowthAccelerationYMax Float 93
+field unk_ds3_f1_94 Float 94
+field rgbMultiplier Float 95
+field alphaMultiplier Float 96
+field colorMin Vec4 97
+field colorMax Vec4 101
+field blendMode Int 105
+field columns Int 106
+field totalFrames Int 107
+field randomTextureFrame Bool 108
+field unk_ds3_f1_109 Int 109
+field maxFrameIndex Int 110
+field unk_ds3_f1_111 Int 111
+field unk_ds3_f1_112 Int 112
+field unk_ds3_f1_113 Int 113
+field unk_ds3_f1_114 Int 114
+field unk_ds3_f1_115 Int 115
+field unk_ds3_f1_116 Int 116
+field unk_ds3_f1_117 Float 117
+field unk_ds3_f1_118 Float 118
+field particleDurationMultiplier Float 119
+field unk_ds3_f1_120 Float 120
+field particleSizeMultiplier Float 121
+field unk_ds3_f1_122 Float 122
+field unk_ds3_f1_123 Float 123
+field unk_ds3_f1_124 Float 124
+field unk_ds3_f1_125 Float 125
+field unk_ds3_f1_126 Float 126
+field unk_ds3_f1_127 Int 127
+field unk_ds3_f1_128 Float 128
+field unk_ds3_f1_129 Float 129
+field unk_ds3_f1_130 Float 130
+field unk_ds3_f1_131 Float 131
+field unk_ds3_f1_132 Int 132
+field unk_ds3_f1_133 Int 133
+field unk_ds3_f1_134 Int 134
+field unk_ds3_f1_135 Float 135
+field unk_ds3_f1_136 Float 136
+field unk_ds3_f1_137 Int 137
+field unk_ds3_f1_138 Int 138
+field unk_ds3_f1_139 Float 139
+field unk_ds3_f1_140 Float 140
+field unk_ds3_f1_141 Int 141
+field limitUpdateDistance Bool 142
+field updateDistance Float 143
+field particleCollision Bool 144
+field particleBounciness Float 145
+field particleRandomTurns Bool 146
+field particleRandomTurnIntervalMax Int 147
+field traceParticles Bool 148
+field unk_ds3_f1_149 Float 149
+field particleTraceLength Float 150
+field traceParticlesThreshold Float 151
+field traceParticleHead Bool 152
+field unk_ds3_f1_153 Int 153
+field unk_ds3_f1_154 Int 154
+field bloom Bool 155
+field bloomColor Vec4 156
+field desaturate Float 160
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field unk_ds3_f2_5 Float 5
+field unk_ds3_f2_6 Float 6
+field unk_ds3_f2_7 Float 7
+field unk_ds3_f2_8 Float 8
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Int 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_28 Int 29
+names particleFollowFactor unk_ds3_p1_1 unk_ds3_p1_2 unk_ds3_p1_3 particleAccelerationX particleAccelerationY particleAccelerationZ unk_ds3_p1_7 unk_ds3_p1_8 particleAngularAccelerationZ particleGrowthRateX particleGrowthRateY unk_ds3_p1_12 color unk_ds3_p1_14 unk_ds3_p1_15 unkParticleAcceleration unk_ds3_p1_17 particleGravity particleRandomTurnAngle unk_ds3_p1_20 | unk_ds3_p2_0 unk_ds3_p2_1 unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout SDT False 167 39
+field unk_ds3_f1_0 Int 0
+field texture Int 1
+field unk_ds3_f1_2 Int 2
+field normalMap Int 3
+field emitterShape Int 4
+field unk_ds3_f1_5 Int 5
+field emitterSize Vec3 6
+field emitterRotation Vec3 9
+field unk_ds3_f1_12 Float 12
+field unk_ds3_f1_13 Float 13
+field unk_ds3_f1_14 Float 14
+field emitterDistribution Float 15
+field unk_ds3_f1_16 Float 16
+field unk_ds3_f1_17 Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f1_19 Int 19
+field unk_ds3_f1_20 Int 20
+field unk_ds3_f1_21 Int 21
+field emissionParticleCount Int 22
+field emissionParticleCountMin Int 23
+field emissionParticleCountMax Int 24
+field unk_ds3_f1_25 Int 25
+field emissionIntervalMin Int 26
+field emissionIntervalMax Int 27
+field limitEmissionCount Bool 28
+field emissionCountLimit Int 29
+field unk_ds3_f1_30 Int 30
+field particleDuration Int 31
+field unk_ds3_f1_32 Int 32
+field unk_ds3_f1_33 Int 33
+field particleOffset Vec3 34
+field particleOffsetMin Vec3 37
+field particleOffsetMax Vec3 40
+field particleSpeed Vec3 43
+field particleSpeedMin Vec3 46
+field particleSpeedMax Vec3 49
+field particleAccelerationMin Vec3 52
+field particleAccelerationMax Vec3 55
+field particleRotationVariance Vec3 58
+field particleAngularSpeedVariance Vec3 61
+field particleAngularAccelerationMin Vec3 64
+field particleAngularAccelerationMax Vec3 67
+field particleUniformScale Bool 70
+field particleSizeX Float 71
+field particleSizeY Float 72
+field unk_ds3_f1_73 Float 73
+field particleSizeXMin Float 74
+field particleSizeYMin Float 75
+field unk_ds3_f1_76 Float 76
+field particleSizeXMax Float 77
+field particleSizeYMax Float 78
+field unk_ds3_f1_79 Float 79
+field particleGrowthRateXStatic Float 80
+field particleGrowthRateYStatic Float 81
+field unk_ds3_f1_82 Float 82
+field particleGrowthRateXMin Float 83
+field particleGrowthRateYMin Float 84
+field unk_ds3_f1_85 Float 85
+field particleGrowthRateXMax Float 86
+field particleGrowthRateYMax Float 87
+field unk_ds3_f1_88 Float 88
+field particleGrowthAccelerationXMin Float 89
+field particleGrowthAccelerationYMin Float 90
+field unk_ds3_f1_91 Float 91
+field particleGrowthAccelerationXMax Float 92
+field particleGrowthAccelerationYMax Float 93
+field unk_ds3_f1_94 Float 94
+field rgbMultiplier Float 95
+field alphaMultiplier Float 96
+field colorMin Vec4 97
+field colorMax Vec4 101
+field blendMode Int 105
+field columns Int 106
+field totalFrames Int 107
+field randomTextureFrame Bool 108
+field unk_ds3_f1_109 Int 109
+field maxFrameIndex Int 110
+field unk_ds3_f1_111 Int 111
+field unk_ds3_f1_112 Int 112
+field unk_ds3_f1_113 Int 113
+field unk_ds3_f1_114 Int 114
+field unk_ds3_f1_115 Int 115
+field unk_ds3_f1_116 Int 116
+field unk_ds3_f1_117 Float 117
+field unk_ds3_f1_118 Float 118
+field particleDurationMultiplier Float 119
+field unk_ds3_f1_120 Float 120
+field particleSizeMultiplier Float 121
+field unk_ds3_f1_122 Float 122
+field unk_ds3_f1_123 Float 123
+field unk_ds3_f1_124 Float 124
+field unk_ds3_f1_125 Float 125
+field unk_ds3_f1_126 Float 126
+field unk_ds3_f1_127 Int 127
+field unk_ds3_f1_128 Float 128
+field unk_ds3_f1_129 Float 129
+field unk_ds3_f1_130 Float 130
+field unk_ds3_f1_131 Float 131
+field unk_ds3_f1_132 Int 132
+field unk_ds3_f1_133 Int 133
+field unk_ds3_f1_134 Int 134
+field unk_ds3_f1_135 Float 135
+field unk_ds3_f1_136 Float 136
+field unk_ds3_f1_137 Int 137
+field unk_ds3_f1_138 Int 138
+field unk_ds3_f1_139 Float 139
+field unk_ds3_f1_140 Float 140
+field unk_ds3_f1_141 Int 141
+field limitUpdateDistance Bool 142
+field updateDistance Float 143
+field particleCollision Bool 144
+field particleBounciness Float 145
+field particleRandomTurns Bool 146
+field particleRandomTurnIntervalMax Int 147
+field traceParticles Bool 148
+field unk_ds3_f1_149 Float 149
+field particleTraceLength Float 150
+field traceParticlesThreshold Float 151
+field traceParticleHead Bool 152
+field unk_ds3_f1_153 Int 153
+field unk_ds3_f1_154 Int 154
+field bloom Bool 155
+field bloomColor Vec4 156
+field unk_sdt_f1_160 Float 160
+field unk_sdt_f1_161 Int 161
+field unk_sdt_f1_162 Float 162
+field unk_sdt_f1_163 Float 163
+field unk_sdt_f1_164 Float 164
+field unk_sdt_f1_165 Int 165
+field unk_sdt_f1_166 Float 166
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field unk_ds3_f2_5 Float 5
+field unk_ds3_f2_6 Float 6
+field unk_ds3_f2_7 Float 7
+field unk_ds3_f2_8 Float 8
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Int 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_sdt_f2_29 Float 29
+field shadowDarkness Float 30
+field unkHideIndoors Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+names particleFollowFactor unk_ds3_p1_1 unk_ds3_p1_2 unk_ds3_p1_3 particleAccelerationX particleAccelerationY particleAccelerationZ unk_ds3_p1_7 unk_ds3_p1_8 particleAngularAccelerationZ particleGrowthRateX particleGrowthRateY unk_ds3_p1_12 color unk_ds3_p1_14 unk_ds3_p1_15 unkParticleAcceleration unk_ds3_p1_17 particleGravity particleRandomTurnAngle unk_ds3_p1_20 | unk_ds3_p2_0 unk_ds3_p2_1 unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout ER False 168 40
+field unk_ds3_f1_0 Int 0
+field texture Int 1
+field unk_ds3_f1_2 Int 2
+field normalMap Int 3
+field emitterShape Int 4
+field unk_ds3_f1_5 Int 5
+field emitterSize Vec3 6
+field emitterRotation Vec3 9
+field unk_ds3_f1_12 Float 12
+field unk_ds3_f1_13 Float 13
+field unk_ds3_f1_14 Float 14
+field emitterDistribution Float 15
+field unk_ds3_f1_16 Float 16
+field unk_ds3_f1_17 Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f1_19 Int 19
+field unk_ds3_f1_20 Int 20
+field unk_ds3_f1_21 Int 21
+field emissionParticleCount Int 22
+field emissionParticleCountMin Int 23
+field emissionParticleCountMax Int 24
+field unk_ds3_f1_25 Int 25
+field emissionIntervalMin Int 26
+field emissionIntervalMax Int 27
+field limitEmissionCount Bool 28
+field emissionCountLimit Int 29
+field unk_ds3_f1_30 Int 30
+field particleDuration Int 31
+field unk_ds3_f1_32 Int 32
+field unk_ds3_f1_33 Int 33
+field particleOffset Vec3 34
+field particleOffsetMin Vec3 37
+field particleOffsetMax Vec3 40
+field particleSpeed Vec3 43
+field particleSpeedMin Vec3 46
+field particleSpeedMax Vec3 49
+field particleAccelerationMin Vec3 52
+field particleAccelerationMax Vec3 55
+field particleRotationVariance Vec3 58
+field particleAngularSpeedVariance Vec3 61
+field particleAngularAccelerationMin Vec3 64
+field particleAngularAccelerationMax Vec3 67
+field particleUniformScale Bool 70
+field particleSizeX Float 71
+field particleSizeY Float 72
+field unk_ds3_f1_73 Float 73
+field particleSizeXMin Float 74
+field particleSizeYMin Float 75
+field unk_ds3_f1_76 Float 76
+field particleSizeXMax Float 77
+field particleSizeYMax Float 78
+field unk_ds3_f1_79 Float 79
+field particleGrowthRateXStatic Float 80
+field particleGrowthRateYStatic Float 81
+field unk_ds3_f1_82 Float 82
+field particleGrowthRateXMin Float 83
+field particleGrowthRateYMin Float 84
+field unk_ds3_f1_85 Float 85
+field particleGrowthRateXMax Float 86
+field particleGrowthRateYMax Float 87
+field unk_ds3_f1_88 Float 88
+field particleGrowthAccelerationXMin Float 89
+field particleGrowthAccelerationYMin Float 90
+field unk_ds3_f1_91 Float 91
+field particleGrowthAccelerationXMax Float 92
+field particleGrowthAccelerationYMax Float 93
+field unk_ds3_f1_94 Float 94
+field rgbMultiplier Float 95
+field alphaMultiplier Float 96
+field colorMin Vec4 97
+field colorMax Vec4 101
+field blendMode Int 105
+field columns Int 106
+field totalFrames Int 107
+field randomTextureFrame Bool 108
+field unk_ds3_f1_109 Int 109
+field maxFrameIndex Int 110
+field unk_ds3_f1_111 Int 111
+field unk_ds3_f1_112 Int 112
+field unk_ds3_f1_113 Int 113
+field unk_ds3_f1_114 Int 114
+field unk_ds3_f1_115 Int 115
+field unk_ds3_f1_116 Int 116
+field unk_ds3_f1_117 Float 117
+field unk_ds3_f1_118 Float 118
+field particleDurationMultiplier Float 119
+field unk_ds3_f1_120 Float 120
+field particleSizeMultiplier Float 121
+field unk_ds3_f1_122 Float 122
+field unk_ds3_f1_123 Float 123
+field unk_ds3_f1_124 Float 124
+field unk_ds3_f1_125 Float 125
+field unk_ds3_f1_126 Float 126
+field unk_ds3_f1_127 Int 127
+field unk_ds3_f1_128 Float 128
+field unk_ds3_f1_129 Float 129
+field unk_ds3_f1_130 Float 130
+field unk_ds3_f1_131 Float 131
+field unk_ds3_f1_132 Int 132
+field unk_ds3_f1_133 Int 133
+field unk_ds3_f1_134 Int 134
+field unk_ds3_f1_135 Float 135
+field unk_ds3_f1_136 Float 136
+field unk_ds3_f1_137 Int 137
+field unk_ds3_f1_138 Int 138
+field unk_ds3_f1_139 Float 139
+field unk_ds3_f1_140 Float 140
+field unk_ds3_f1_141 Int 141
+field limitUpdateDistance Bool 142
+field updateDistance Float 143
+field particleCollision Bool 144
+field particleBounciness Float 145
+field particleRandomTurns Bool 146
+field particleRandomTurnIntervalMax Int 147
+field traceParticles Bool 148
+field unk_ds3_f1_149 Float 149
+field particleTraceLength Float 150
+field traceParticlesThreshold Float 151
+field traceParticleHead Bool 152
+field unk_ds3_f1_153 Int 153
+field unk_ds3_f1_154 Int 154
+field bloom Bool 155
+field bloomColor Vec4 156
+field unk_sdt_f1_160 Float 160
+field unk_sdt_f1_161 Int 161
+field unk_sdt_f1_162 Float 162
+field unk_sdt_f1_163 Float 163
+field unk_sdt_f1_164 Float 164
+field unk_sdt_f1_165 Int 165
+field unk_sdt_f1_166 Float 166
+field unk_er_f1_167 Float 167
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field unk_ds3_f2_5 Float 5
+field unk_ds3_f2_6 Float 6
+field unk_ds3_f2_7 Float 7
+field unk_ds3_f2_8 Float 8
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Int 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_sdt_f2_29 Float 29
+field shadowDarkness Float 30
+field unkHideIndoors Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+names particleFollowFactor unk_ds3_p1_1 unk_ds3_p1_2 unk_ds3_p1_3 particleAccelerationX particleAccelerationY particleAccelerationZ unk_ds3_p1_7 unk_ds3_p1_8 particleAngularAccelerationZ particleGrowthRateX particleGrowthRateY unk_ds3_p1_12 color unk_ds3_p1_14 unk_ds3_p1_15 unkParticleAcceleration unk_ds3_p1_17 particleGravity particleRandomTurnAngle unk_ds3_p1_20 | unk_ds3_p2_0 unk_ds3_p2_1 unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout AC6 False 168 40
+field unk_ds3_f1_0 Int 0
+field texture Int 1
+field unk_ds3_f1_2 Int 2
+field normalMap Int 3
+field emitterShape Int 4
+field unk_ds3_f1_5 Int 5
+field emitterSize Vec3 6
+field emitterRotation Vec3 9
+field unk_ds3_f1_12 Float 12
+field unk_ds3_f1_13 Float 13
+field unk_ds3_f1_14 Float 14
+field emitterDistribution Float 15
+field unk_ds3_f1_16 Float 16
+field unk_ds3_f1_17 Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f1_19 Int 19
+field unk_ds3_f1_20 Int 20
+field unk_ds3_f1_21 Int 21
+field emissionParticleCount Int 22
+field emissionParticleCountMin Int 23
+field emissionParticleCountMax Int 24
+field unk_ds3_f1_25 Int 25
+field emissionIntervalMin Int 26
+field emissionIntervalMax Int 27
+field limitEmissionCount Bool 28
+field emissionCountLimit Int 29
+field unk_ds3_f1_30 Int 30
+field particleDuration Int 31
+field unk_ds3_f1_32 Int 32
+field unk_ds3_f1_33 Int 33
+field particleOffset Vec3 34
+field particleOffsetMin Vec3 37
+field particleOffsetMax Vec3 40
+field particleSpeed Vec3 43
+field particleSpeedMin Vec3 46
+field particleSpeedMax Vec3 49
+field particleAccelerationMin Vec3 52
+field particleAccelerationMax Vec3 55
+field particleRotationVariance Vec3 58
+field particleAngularSpeedVariance Vec3 61
+field particleAngularAccelerationMin Vec3 64
+field particleAngularAccelerationMax Vec3 67
+field particleUniformScale Bool 70
+field particleSizeX Float 71
+field particleSizeY Float 72
+field unk_ds3_f1_73 Float 73
+field particleSizeXMin Float 74
+field particleSizeYMin Float 75
+field unk_ds3_f1_76 Float 76
+field particleSizeXMax Float 77
+field particleSizeYMax Float 78
+field unk_ds3_f1_79 Float 79
+field particleGrowthRateXStatic Float 80
+field particleGrowthRateYStatic Float 81
+field unk_ds3_f1_82 Float 82
+field particleGrowthRateXMin Float 83
+field particleGrowthRateYMin Float 84
+field unk_ds3_f1_85 Float 85
+field particleGrowthRateXMax Float 86
+field particleGrowthRateYMax Float 87
+field unk_ds3_f1_88 Float 88
+field particleGrowthAccelerationXMin Float 89
+field particleGrowthAccelerationYMin Float 90
+field unk_ds3_f1_91 Float 91
+field particleGrowthAccelerationXMax Float 92
+field particleGrowthAccelerationYMax Float 93
+field unk_ds3_f1_94 Float 94
+field rgbMultiplier Float 95
+field alphaMultiplier Float 96
+field colorMin Vec4 97
+field colorMax Vec4 101
+field blendMode Int 105
+field columns Int 106
+field totalFrames Int 107
+field randomTextureFrame Bool 108
+field unk_ds3_f1_109 Int 109
+field maxFrameIndex Int 110
+field unk_ds3_f1_111 Int 111
+field unk_ds3_f1_112 Int 112
+field unk_ds3_f1_113 Int 113
+field unk_ds3_f1_114 Int 114
+field unk_ds3_f1_115 Int 115
+field unk_ds3_f1_116 Int 116
+field unk_ds3_f1_117 Float 117
+field unk_ds3_f1_118 Float 118
+field particleDurationMultiplier Float 119
+field unk_ds3_f1_120 Float 120
+field particleSizeMultiplier Float 121
+field unk_ds3_f1_122 Float 122
+field unk_ds3_f1_123 Float 123
+field unk_ds3_f1_124 Float 124
+field unk_ds3_f1_125 Float 125
+field unk_ds3_f1_126 Float 126
+field unk_ds3_f1_127 Int 127
+field unk_ds3_f1_128 Float 128
+field unk_ds3_f1_129 Float 129
+field unk_ds3_f1_130 Float 130
+field unk_ds3_f1_131 Float 131
+field unk_ds3_f1_132 Int 132
+field unk_ds3_f1_133 Int 133
+field unk_ds3_f1_134 Int 134
+field unk_ds3_f1_135 Float 135
+field unk_ds3_f1_136 Float 136
+field unk_ds3_f1_137 Int 137
+field unk_ds3_f1_138 Int 138
+field unk_ds3_f1_139 Float 139
+field unk_ds3_f1_140 Float 140
+field unk_ds3_f1_141 Int 141
+field limitUpdateDistance Bool 142
+field updateDistance Float 143
+field particleCollision Bool 144
+field particleBounciness Float 145
+field particleRandomTurns Bool 146
+field particleRandomTurnIntervalMax Int 147
+field traceParticles Bool 148
+field unk_ds3_f1_149 Float 149
+field particleTraceLength Float 150
+field traceParticlesThreshold Float 151
+field traceParticleHead Bool 152
+field unk_ds3_f1_153 Int 153
+field unk_ds3_f1_154 Int 154
+field bloom Bool 155
+field bloomColor Vec4 156
+field unk_sdt_f1_160 Float 160
+field unk_sdt_f1_161 Int 161
+field unk_sdt_f1_162 Float 162
+field unk_sdt_f1_163 Float 163
+field unk_sdt_f1_164 Float 164
+field unk_sdt_f1_165 Int 165
+field unk_sdt_f1_166 Float 166
+field unk_er_f1_167 Float 167
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field unk_ds3_f2_5 Float 5
+field unk_ds3_f2_6 Float 6
+field unk_ds3_f2_7 Float 7
+field unk_ds3_f2_8 Float 8
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Int 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_sdt_f2_29 Float 29
+field shadowDarkness Float 30
+field unkHideIndoors Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+names particleFollowFactor unk_ds3_p1_1 unk_ds3_p1_2 unk_ds3_p1_3 particleAccelerationX particleAccelerationY particleAccelerationZ unk_ds3_p1_7 unk_ds3_p1_8 particleAngularAccelerationZ particleGrowthRateX particleGrowthRateY unk_ds3_p1_12 color unk_ds3_p1_14 unk_ds3_p1_15 unkParticleAcceleration unk_ds3_p1_17 particleGravity particleRandomTurnAngle unk_ds3_p1_20 | unk_ds3_p2_0 unk_ds3_p2_1 unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+layout NR False 168 40
+field unk_ds3_f1_0 Int 0
+field texture Int 1
+field unk_ds3_f1_2 Int 2
+field normalMap Int 3
+field emitterShape Int 4
+field unk_ds3_f1_5 Int 5
+field emitterSize Vec3 6
+field emitterRotation Vec3 9
+field unk_ds3_f1_12 Float 12
+field unk_ds3_f1_13 Float 13
+field unk_ds3_f1_14 Float 14
+field emitterDistribution Float 15
+field unk_ds3_f1_16 Float 16
+field unk_ds3_f1_17 Float 17
+field unk_ds3_f1_18 Int 18
+field unk_ds3_f1_19 Int 19
+field unk_ds3_f1_20 Int 20
+field unk_ds3_f1_21 Int 21
+field emissionParticleCount Int 22
+field emissionParticleCountMin Int 23
+field emissionParticleCountMax Int 24
+field unk_ds3_f1_25 Int 25
+field emissionIntervalMin Int 26
+field emissionIntervalMax Int 27
+field limitEmissionCount Bool 28
+field emissionCountLimit Int 29
+field unk_ds3_f1_30 Int 30
+field particleDuration Int 31
+field unk_ds3_f1_32 Int 32
+field unk_ds3_f1_33 Int 33
+field particleOffset Vec3 34
+field particleOffsetMin Vec3 37
+field particleOffsetMax Vec3 40
+field particleSpeed Vec3 43
+field particleSpeedMin Vec3 46
+field particleSpeedMax Vec3 49
+field particleAccelerationMin Vec3 52
+field particleAccelerationMax Vec3 55
+field particleRotationVariance Vec3 58
+field particleAngularSpeedVariance Vec3 61
+field particleAngularAccelerationMin Vec3 64
+field particleAngularAccelerationMax Vec3 67
+field particleUniformScale Bool 70
+field particleSizeX Float 71
+field particleSizeY Float 72
+field unk_ds3_f1_73 Float 73
+field particleSizeXMin Float 74
+field particleSizeYMin Float 75
+field unk_ds3_f1_76 Float 76
+field particleSizeXMax Float 77
+field particleSizeYMax Float 78
+field unk_ds3_f1_79 Float 79
+field particleGrowthRateXStatic Float 80
+field particleGrowthRateYStatic Float 81
+field unk_ds3_f1_82 Float 82
+field particleGrowthRateXMin Float 83
+field particleGrowthRateYMin Float 84
+field unk_ds3_f1_85 Float 85
+field particleGrowthRateXMax Float 86
+field particleGrowthRateYMax Float 87
+field unk_ds3_f1_88 Float 88
+field particleGrowthAccelerationXMin Float 89
+field particleGrowthAccelerationYMin Float 90
+field unk_ds3_f1_91 Float 91
+field particleGrowthAccelerationXMax Float 92
+field particleGrowthAccelerationYMax Float 93
+field unk_ds3_f1_94 Float 94
+field rgbMultiplier Float 95
+field alphaMultiplier Float 96
+field colorMin Vec4 97
+field colorMax Vec4 101
+field blendMode Int 105
+field columns Int 106
+field totalFrames Int 107
+field randomTextureFrame Bool 108
+field unk_ds3_f1_109 Int 109
+field maxFrameIndex Int 110
+field unk_ds3_f1_111 Int 111
+field unk_ds3_f1_112 Int 112
+field unk_ds3_f1_113 Int 113
+field unk_ds3_f1_114 Int 114
+field unk_ds3_f1_115 Int 115
+field unk_ds3_f1_116 Int 116
+field unk_ds3_f1_117 Float 117
+field unk_ds3_f1_118 Float 118
+field particleDurationMultiplier Float 119
+field unk_ds3_f1_120 Float 120
+field particleSizeMultiplier Float 121
+field unk_ds3_f1_122 Float 122
+field unk_ds3_f1_123 Float 123
+field unk_ds3_f1_124 Float 124
+field unk_ds3_f1_125 Float 125
+field unk_ds3_f1_126 Float 126
+field unk_ds3_f1_127 Int 127
+field unk_ds3_f1_128 Float 128
+field unk_ds3_f1_129 Float 129
+field unk_ds3_f1_130 Float 130
+field unk_ds3_f1_131 Float 131
+field unk_ds3_f1_132 Int 132
+field unk_ds3_f1_133 Int 133
+field unk_ds3_f1_134 Int 134
+field unk_ds3_f1_135 Float 135
+field unk_ds3_f1_136 Float 136
+field unk_ds3_f1_137 Int 137
+field unk_ds3_f1_138 Int 138
+field unk_ds3_f1_139 Float 139
+field unk_ds3_f1_140 Float 140
+field unk_ds3_f1_141 Int 141
+field limitUpdateDistance Bool 142
+field updateDistance Float 143
+field particleCollision Bool 144
+field particleBounciness Float 145
+field particleRandomTurns Bool 146
+field particleRandomTurnIntervalMax Int 147
+field traceParticles Bool 148
+field unk_ds3_f1_149 Float 149
+field particleTraceLength Float 150
+field traceParticlesThreshold Float 151
+field traceParticleHead Bool 152
+field unk_ds3_f1_153 Int 153
+field unk_ds3_f1_154 Int 154
+field bloom Bool 155
+field bloomColor Vec4 156
+field unk_sdt_f1_160 Float 160
+field unk_sdt_f1_161 Int 161
+field unk_sdt_f1_162 Float 162
+field unk_sdt_f1_163 Float 163
+field unk_sdt_f1_164 Float 164
+field unk_sdt_f1_165 Int 165
+field unk_sdt_f1_166 Float 166
+field unk_er_f1_167 Float 167
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field unk_ds3_f2_4 Int 4
+field unk_ds3_f2_5 Float 5
+field unk_ds3_f2_6 Float 6
+field unk_ds3_f2_7 Float 7
+field unk_ds3_f2_8 Float 8
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Int 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field unk_ds3_f2_27 Int 27
+field unk_ds3_f2_28 Int 28
+field unk_sdt_f2_29 Float 29
+field shadowDarkness Float 30
+field unkHideIndoors Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+names particleFollowFactor unk_ds3_p1_1 unk_ds3_p1_2 unk_ds3_p1_3 particleAccelerationX particleAccelerationY particleAccelerationZ unk_ds3_p1_7 unk_ds3_p1_8 particleAngularAccelerationZ particleGrowthRateX particleGrowthRateY unk_ds3_p1_12 color unk_ds3_p1_14 unk_ds3_p1_15 unkParticleAcceleration unk_ds3_p1_17 particleGravity particleRandomTurnAngle unk_ds3_p1_20 | unk_ds3_p2_0 unk_ds3_p2_1 unk_ds3_p2_2 unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 unk_ds3_p2_6 | 
+slot -1
+slot 9
+slot -1
+action 10012 Tracer Appearance True True Defines a tracer particle, which leaves a textured trail where it moves.
+
+This is a newer version of LegacyTracer with more features, like being able to make the opacity of the trail be based on the movement speed of the particle.
+
+The name is from Elden Ring's RTTI, where it is named "GXFfxAppearanceTracer".
+prop texture ScalarValue  texture a Constant0    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop blendMode BlendMode | ScalarProperty BlendMode   Constant0    1 False False 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 2 2 2 2
+prop width ScalarValue    ParticleAge instanceSize   1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop widthMultiplier ScalarValue    EmissionTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop startFadeEndpoint ScalarValue    ParticleAge    1 False False 
+prop endFadeEndpoint ScalarValue    ParticleAge    1 False False 
+prop color1 Vector4Value    ParticleAge   true 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop color2 Vector4Value    EmissionTime   true 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop color3 Vector4Value    ParticleAge   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaFadeThreshold ScalarValue    ParticleAge    1 False False 
+prop frameIndex ScalarValue    ParticleAge    1 False False 
+prop frameIndexOffset ScalarValue    ParticleAge    1 False False 
+prop textureFraction ScalarValue    ParticleAge    1 False False 
+default 0 0 0 0
+default 1036831949 1036831949 1036831949 1036831949
+default 1036831949 1036831949 1036831949 1036831949
+prop speedU ScalarValue    ParticleAge  true  1 False False 
+prop varianceV ScalarValue    ParticleAge    1 False False 
+prop unk_ds3_p1_13 ScalarValue        1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop rgbMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop distortionIntensity ScalarValue    ActiveTime    1 False False 
+prop unk_ds3_p2_3 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_4 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p2_5 Vector4Value        4 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop alphaThreshold ScalarValue    ActiveTime    1 False False 
+prop orientation TracerOrientationMode TracerOrientationMode       1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1 1 1 1
+prop normalMap   texture n     1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop segmentInterval       inv  1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop segmentDuration      instanceSize tracerDuration  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop concurrentSegments         1 False False 
+default 100 100 100 100
+default 1120403456 1120403456 1120403456 1120403456
+default 1120403456 1120403456 1120403456 1120403456
+prop segmentSubdivision         1 False False 
+prop unk_ds3_f1_8         1 False True 
+prop fadeOutTime         1 False False 
+prop columns         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop totalFrames         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop attachedUV         1 False False 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop unk_ds3_f1_13         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f1_14         1 False True 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f1_15         1 False True 
+prop dynamicOpacity         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_sdt_f1_15         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_16         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop varianceU         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_er_f1_18         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_19         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_20         1 False True 
+prop unk_er_f1_21         1 False True 
+prop unk_ds3_f2_0         1 False True 
+prop unk_ds3_f2_1         1 False True 
+prop unk_ds3_f2_2         1 False True 
+default 8 8 8 8
+default 1090519040 1090519040 1090519040 1090519040
+default 1090519040 1090519040 1090519040 1090519040
+prop unk_ds3_f2_3         1 False True 
+prop bloom         1 False False 
+prop bloomColor        true 4 False False 
+default 1 1 1 0
+default 1065353216 1065353216 1065353216 0
+default 1065353216 1065353216 1065353216 0
+prop unk_ds3_f2_9         1 False True 
+prop unk_ds3_f2_10         1 False True 
+prop unk_ds3_f2_11         1 False True 
+prop unk_ds3_f2_12         1 False True 
+prop unk_ds3_f2_13         1 False True 
+prop minFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxFadeDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistance      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop minDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop maxDistanceThreshold      distanceIfNotMinusOne   1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_ds3_f2_20         1 False True 
+prop unk_ds3_f2_21         1 False True 
+prop unk_ds3_f2_22         1 False True 
+prop unk_ds3_f2_23         1 False True 
+prop unk_ds3_f2_24         1 False True 
+prop unkDepthBlend1         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unkDepthBlend2      distance   1 False True 
+prop premultiplyAlpha         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_ds3_f2_28         1 False True 
+prop unk_ds3_f2_29      distance   1 False True 
+prop shadowDarkness         1 False False 
+prop unk_sdt_f2_31         1 False True 
+prop unk_sdt_f2_32         1 False True 
+prop specular   texture 3m     1 False False 
+prop glossiness         1 False False 
+default 0 0 0 0
+default 1048576000 1048576000 1048576000 1048576000
+default 1048576000 1048576000 1048576000 1048576000
+prop lighting         1 False False 
+default 4294967295 4294967295 4294967295 4294967295
+default 3212836864 3212836864 3212836864 3212836864
+default 3212836864 3212836864 3212836864 3212836864
+prop unk_sdt_f2_36         1 False True 
+default 4294967294 4294967294 4294967294 4294967294
+default 3221225472 3221225472 3221225472 3221225472
+default 3221225472 3221225472 3221225472 3221225472
+prop unk_sdt_f2_37         1 False True 
+prop specularity         1 False False 
+default 0 0 0 0
+default 1056964608 1056964608 1056964608 1056964608
+default 1056964608 1056964608 1056964608 1056964608
+prop unk_er_f2_39         1 False True 
+prop unk_er_f2_40         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ac6_f2_41         1 False True 
+layout DS3 False 16 30
+field orientation Int 0
+field texture Int 1
+field normalMap Int 2
+field blendMode Int 3
+field segmentInterval Float 4
+field segmentDuration Float 5
+field concurrentSegments Int 6
+field segmentSubdivision Int 7
+field unk_ds3_f1_8 Float 8
+field fadeOutTime Float 9
+field columns Int 10
+field totalFrames Int 11
+field attachedUV Bool 12
+field unk_ds3_f1_13 Int 13
+field unk_ds3_f1_14 Int 14
+field unk_ds3_f1_15 Int 15
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field bloom Bool 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field premultiplyAlpha Bool 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Float 29
+names width widthMultiplier startFadeEndpoint endFadeEndpoint color1 color2 color3 alphaFadeThreshold frameIndex frameIndexOffset textureFraction speedU varianceV unk_ds3_p1_13 | rgbMultiplier alphaMultiplier distortionIntensity unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout SDT False 18 39
+field orientation Int 0
+field normalMap Int 1
+field segmentInterval Float 2
+field segmentDuration Float 3
+field concurrentSegments Int 4
+field segmentSubdivision Int 5
+field unk_ds3_f1_8 Float 6
+field fadeOutTime Float 7
+field columns Int 8
+field totalFrames Int 9
+field attachedUV Bool 10
+field unk_ds3_f1_13 Int 11
+field unk_ds3_f1_14 Int 12
+field unk_ds3_f1_15 Int 13
+field dynamicOpacity Bool 14
+field unk_sdt_f1_15 Float 15
+field unk_sdt_f1_16 Float 16
+field varianceU Float 17
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field bloom Bool 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field premultiplyAlpha Bool 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Float 29
+field shadowDarkness Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+names texture blendMode width widthMultiplier startFadeEndpoint endFadeEndpoint color1 color2 color3 alphaFadeThreshold frameIndex frameIndexOffset textureFraction speedU varianceV unk_ds3_p1_13 | rgbMultiplier alphaMultiplier distortionIntensity unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout ER False 22 41
+field orientation Int 0
+field normalMap Int 1
+field segmentInterval Float 2
+field segmentDuration Float 3
+field concurrentSegments Int 4
+field segmentSubdivision Int 5
+field unk_ds3_f1_8 Float 6
+field fadeOutTime Float 7
+field columns Int 8
+field totalFrames Int 9
+field attachedUV Bool 10
+field unk_ds3_f1_13 Int 11
+field unk_ds3_f1_14 Int 12
+field unk_ds3_f1_15 Int 13
+field dynamicOpacity Bool 14
+field unk_sdt_f1_15 Float 15
+field unk_sdt_f1_16 Float 16
+field varianceU Float 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_er_f1_20 Int 20
+field unk_er_f1_21 Float 21
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field bloom Bool 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field premultiplyAlpha Bool 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Float 29
+field shadowDarkness Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+field unk_er_f2_40 Float 40
+names texture blendMode width widthMultiplier startFadeEndpoint endFadeEndpoint color1 color2 color3 alphaFadeThreshold frameIndex frameIndexOffset textureFraction speedU varianceV unk_ds3_p1_13 | rgbMultiplier alphaMultiplier distortionIntensity unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout AC6 False 22 42
+field orientation Int 0
+field normalMap Int 1
+field segmentInterval Float 2
+field segmentDuration Float 3
+field concurrentSegments Int 4
+field segmentSubdivision Int 5
+field unk_ds3_f1_8 Float 6
+field fadeOutTime Float 7
+field columns Int 8
+field totalFrames Int 9
+field attachedUV Bool 10
+field unk_ds3_f1_13 Int 11
+field unk_ds3_f1_14 Int 12
+field unk_ds3_f1_15 Int 13
+field dynamicOpacity Bool 14
+field unk_sdt_f1_15 Float 15
+field unk_sdt_f1_16 Float 16
+field varianceU Float 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_er_f1_20 Int 20
+field unk_er_f1_21 Float 21
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field bloom Bool 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field premultiplyAlpha Bool 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Float 29
+field shadowDarkness Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+field unk_er_f2_40 Float 40
+field unk_ac6_f2_41 Float 41
+names texture blendMode width widthMultiplier startFadeEndpoint endFadeEndpoint color1 color2 color3 alphaFadeThreshold frameIndex frameIndexOffset textureFraction speedU varianceV unk_ds3_p1_13 | rgbMultiplier alphaMultiplier distortionIntensity unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+layout NR False 22 42
+field orientation Int 0
+field normalMap Int 1
+field segmentInterval Float 2
+field segmentDuration Float 3
+field concurrentSegments Int 4
+field segmentSubdivision Int 5
+field unk_ds3_f1_8 Float 6
+field fadeOutTime Float 7
+field columns Int 8
+field totalFrames Int 9
+field attachedUV Bool 10
+field unk_ds3_f1_13 Int 11
+field unk_ds3_f1_14 Int 12
+field unk_ds3_f1_15 Int 13
+field dynamicOpacity Bool 14
+field unk_sdt_f1_15 Float 15
+field unk_sdt_f1_16 Float 16
+field varianceU Float 17
+field unk_er_f1_18 Int 18
+field unk_er_f1_19 Int 19
+field unk_er_f1_20 Int 20
+field unk_er_f1_21 Float 21
+field unk_ds3_f2_0 Int 0
+field unk_ds3_f2_1 Int 1
+field unk_ds3_f2_2 Int 2
+field unk_ds3_f2_3 Int 3
+field bloom Bool 4
+field bloomColor Vec4 5
+field unk_ds3_f2_9 Int 9
+field unk_ds3_f2_10 Int 10
+field unk_ds3_f2_11 Int 11
+field unk_ds3_f2_12 Int 12
+field unk_ds3_f2_13 Int 13
+field minFadeDistance Float 14
+field minDistance Float 15
+field maxFadeDistance Float 16
+field maxDistance Float 17
+field minDistanceThreshold Float 18
+field maxDistanceThreshold Float 19
+field unk_ds3_f2_20 Float 20
+field unk_ds3_f2_21 Int 21
+field unk_ds3_f2_22 Int 22
+field unk_ds3_f2_23 Int 23
+field unk_ds3_f2_24 Int 24
+field unkDepthBlend1 Float 25
+field unkDepthBlend2 Float 26
+field premultiplyAlpha Bool 27
+field unk_ds3_f2_28 Int 28
+field unk_ds3_f2_29 Float 29
+field shadowDarkness Float 30
+field unk_sdt_f2_31 Int 31
+field unk_sdt_f2_32 Bool 32
+field specular Int 33
+field glossiness Float 34
+field lighting Int 35
+field unk_sdt_f2_36 Int 36
+field unk_sdt_f2_37 Int 37
+field specularity Float 38
+field unk_er_f2_39 Int 39
+field unk_er_f2_40 Float 40
+field unk_ac6_f2_41 Float 41
+names texture blendMode width widthMultiplier startFadeEndpoint endFadeEndpoint color1 color2 color3 alphaFadeThreshold frameIndex frameIndexOffset textureFraction speedU varianceV unk_ds3_p1_13 | rgbMultiplier alphaMultiplier distortionIntensity unk_ds3_p2_3 unk_ds3_p2_4 unk_ds3_p2_5 alphaThreshold | 
+slot -1
+slot 9
+slot -1
+action 10500 Unk10500 Unknown10500 False False Unknown root node action.
+prop rateOfTime ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop limitViewDistance         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop maxViewDistance      distance   1 False False 
+prop unk_ds3_f1_2         1 False True 
+prop unk_ds3_f1_3         1 False True 
+prop unk_ds3_f1_4         1 False True 
+prop unk_ds3_f1_5         1 False True 
+prop unk_ds3_f1_6         1 False True 
+prop initialSimulationTime number      inv  1 False False 
+prop unk_ds3_f1_8         1 False True 
+prop unk_sdt_f1_9         1 False True 
+prop unk_nr_f1_10         1 False True 
+layout DS3 False 9 0
+field limitViewDistance Bool 0
+field maxViewDistance Float 1
+field unk_ds3_f1_2 Float 2
+field unk_ds3_f1_3 Float 3
+field unk_ds3_f1_4 Float 4
+field unk_ds3_f1_5 Float 5
+field unk_ds3_f1_6 Int 6
+field initialSimulationTime Int 7
+field unk_ds3_f1_8 Int 8
+names  |  | 
+layout SDT False 11 0
+field limitViewDistance Bool 0
+field maxViewDistance Float 1
+field unk_ds3_f1_2 Float 2
+field unk_ds3_f1_3 Float 3
+field unk_ds3_f1_4 Float 4
+field unk_ds3_f1_5 Float 5
+field unk_ds3_f1_6 Int 6
+field initialSimulationTime Int 7
+field unk_ds3_f1_8 Int 8
+field unk_sdt_f1_9 Int 9
+field rateOfTime Float 10
+names  |  | 
+layout ER False 10 0
+field limitViewDistance Bool 0
+field maxViewDistance Float 1
+field unk_ds3_f1_2 Float 2
+field unk_ds3_f1_3 Float 3
+field unk_ds3_f1_4 Float 4
+field unk_ds3_f1_5 Float 5
+field unk_ds3_f1_6 Int 6
+field initialSimulationTime Int 7
+field unk_ds3_f1_8 Int 8
+field unk_sdt_f1_9 Int 9
+names rateOfTime |  | 
+layout AC6 False 10 0
+field limitViewDistance Bool 0
+field maxViewDistance Float 1
+field unk_ds3_f1_2 Float 2
+field unk_ds3_f1_3 Float 3
+field unk_ds3_f1_4 Float 4
+field unk_ds3_f1_5 Float 5
+field unk_ds3_f1_6 Int 6
+field initialSimulationTime Float 7
+field unk_ds3_f1_8 Int 8
+field unk_sdt_f1_9 Int 9
+names rateOfTime |  | 
+layout NR False 11 0
+field limitViewDistance Bool 0
+field maxViewDistance Float 1
+field unk_ds3_f1_2 Float 2
+field unk_ds3_f1_3 Float 3
+field unk_ds3_f1_4 Float 4
+field unk_ds3_f1_5 Float 5
+field unk_ds3_f1_6 Int 6
+field initialSimulationTime Int 7
+field unk_ds3_f1_8 Int 8
+field unk_sdt_f1_9 Int 9
+field unk_nr_f1_10 Int 10
+names rateOfTime |  | 
+slot -1
+slot -1
+slot -1
+action 11000 SpotLight Appearance True False Defines a light source with an elliptic cone shape, a spot light.
+prop diffuseColor Vector4Value    ActiveTime   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop specularColor Vector4Value    ActiveTime   primary 4 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop diffuseMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop specularMultiplier ScalarValue    ActiveTime    1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop near ScalarValue    ActiveTime instanceSize   1 False False 
+default 0 0 0 0
+default 1008981770 1008981770 1008981770 1008981770
+default 1008981770 1008981770 1008981770 1008981770
+prop far ScalarValue    ActiveTime instanceSize   1 False False 
+default 50 50 50 50
+default 1112014848 1112014848 1112014848 1112014848
+default 1112014848 1112014848 1112014848 1112014848
+prop radiusX ScalarValue    ActiveTime instanceSize   1 False False 
+default 50 50 50 50
+default 1112014848 1112014848 1112014848 1112014848
+default 1112014848 1112014848 1112014848 1112014848
+prop radiusY ScalarValue    ActiveTime instanceSize   1 False False 
+default 50 50 50 50
+default 1112014848 1112014848 1112014848 1112014848
+default 1112014848 1112014848 1112014848 1112014848
+prop unk_ds3_p1_6 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_p1_7 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_p1_10 ScalarValue        1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_0         1 False True 
+prop jitterAndFlicker         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop jitterAcceleration      true sq  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_sdt_f1_3         1 False True 
+prop jitterX      true   1 False False 
+prop jitterY      true   1 False False 
+prop jitterZ      true   1 False False 
+prop flickerIntervalMin       inv  1 False False 
+prop flickerIntervalMax       inv  1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop flickerBrightness         1 False False 
+default 0 0 0 0
+default 1056964608 1056964608 1056964608 1056964608
+default 1056964608 1056964608 1056964608 1056964608
+prop shadows         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop separateSpecular         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop shadowDarkness         1 False False 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_3         1 False True 
+default 2 2 2 2
+default 1073741824 1073741824 1073741824 1073741824
+default 1073741824 1073741824 1073741824 1073741824
+prop unk_ds3_f1_4         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop fadeOutTime       inv  1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_sdt_f1_16         1 False True 
+default 100 100 100 100
+default 1120403456 1120403456 1120403456 1120403456
+default 1120403456 1120403456 1120403456 1120403456
+prop unk_sdt_f1_17         1 False True 
+prop unk_sdt_f1_18         1 False True 
+prop volumeDensity         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_sdt_f1_20         1 False True 
+prop phaseFunction         1 False False 
+default 1 1 1 1
+default 1 1 1 1
+default 1 1 1 1
+prop asymmetryParam         1 False False 
+default 0 0 0 0
+default 1061158912 1061158912 1061158912 1061158912
+default 1061158912 1061158912 1061158912 1061158912
+prop adaptationExponent         1 False False 
+default 0 0 0 0
+default 0 0 0 0
+default 0 0 0 0
+prop unk_er_f1_24         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_25         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_26         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_er_f1_27         1 False True 
+prop unk_nr_f1_28         1 False True 
+prop unk_ds3_f1_0         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_5         1 False True 
+default 1 1 1 1
+default 1065353216 1065353216 1065353216 1065353216
+default 1065353216 1065353216 1065353216 1065353216
+prop unk_ds3_f1_7         1 False True 
+prop unk_ds3_f1_8         1 False True 
+layout DS3 False 9 0
+field unk_ds3_f1_0 Int 0
+field shadows Bool 1
+field shadowDarkness Float 2
+field unk_ds3_f1_3 Int 3
+field unk_ds3_f1_4 Int 4
+field unk_ds3_f1_5 Float 5
+field fadeOutTime Int 6
+field unk_ds3_f1_7 Int 7
+field unk_ds3_f1_8 Int 8
+names diffuseColor specularColor near far radiusX radiusY unk_ds3_p1_6 unk_ds3_p1_7 |  | 
+layout SDT False 24 0
+field unk_sdt_f1_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_sdt_f1_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field shadowDarkness Float 12
+field unk_ds3_f1_3 Int 13
+field unk_ds3_f1_4 Int 14
+field fadeOutTime Int 15
+field unk_sdt_f1_16 Int 16
+field unk_sdt_f1_17 Int 17
+field unk_sdt_f1_18 Float 18
+field volumeDensity Float 19
+field unk_sdt_f1_20 Float 20
+field phaseFunction Bool 21
+field asymmetryParam Float 22
+field adaptationExponent Float 23
+names diffuseColor specularColor diffuseMultiplier specularMultiplier near far radiusX radiusY unk_ds3_p1_6 unk_ds3_p1_7 unk_sdt_p1_10 |  | 
+layout ER False 28 0
+field unk_sdt_f1_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_sdt_f1_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field shadowDarkness Float 12
+field unk_ds3_f1_3 Int 13
+field unk_ds3_f1_4 Int 14
+field fadeOutTime Int 15
+field unk_sdt_f1_16 Int 16
+field unk_sdt_f1_17 Int 17
+field unk_sdt_f1_18 Float 18
+field volumeDensity Float 19
+field unk_sdt_f1_20 Float 20
+field phaseFunction Bool 21
+field asymmetryParam Float 22
+field adaptationExponent Float 23
+field unk_er_f1_24 Int 24
+field unk_er_f1_25 Float 25
+field unk_er_f1_26 Int 26
+field unk_er_f1_27 Int 27
+names diffuseColor specularColor diffuseMultiplier specularMultiplier near far radiusX radiusY unk_ds3_p1_6 unk_ds3_p1_7 unk_sdt_p1_10 |  | 
+layout AC6 False 28 0
+field unk_sdt_f1_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_sdt_f1_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field shadowDarkness Float 12
+field unk_ds3_f1_3 Int 13
+field unk_ds3_f1_4 Int 14
+field fadeOutTime Int 15
+field unk_sdt_f1_16 Int 16
+field unk_sdt_f1_17 Int 17
+field unk_sdt_f1_18 Float 18
+field volumeDensity Float 19
+field unk_sdt_f1_20 Float 20
+field phaseFunction Bool 21
+field asymmetryParam Float 22
+field adaptationExponent Float 23
+field unk_er_f1_24 Int 24
+field unk_er_f1_25 Float 25
+field unk_er_f1_26 Int 26
+field unk_er_f1_27 Int 27
+names diffuseColor specularColor diffuseMultiplier specularMultiplier near far radiusX radiusY unk_ds3_p1_6 unk_ds3_p1_7 unk_sdt_p1_10 |  | 
+layout NR False 29 0
+field unk_sdt_f1_0 Int 0
+field jitterAndFlicker Bool 1
+field jitterAcceleration Float 2
+field unk_sdt_f1_3 Float 3
+field jitterX Float 4
+field jitterY Float 5
+field jitterZ Float 6
+field flickerIntervalMin Float 7
+field flickerIntervalMax Float 8
+field flickerBrightness Float 9
+field shadows Bool 10
+field separateSpecular Bool 11
+field shadowDarkness Float 12
+field unk_ds3_f1_3 Int 13
+field unk_ds3_f1_4 Int 14
+field fadeOutTime Int 15
+field unk_sdt_f1_16 Int 16
+field unk_sdt_f1_17 Int 17
+field unk_sdt_f1_18 Float 18
+field volumeDensity Float 19
+field unk_sdt_f1_20 Float 20
+field phaseFunction Bool 21
+field asymmetryParam Float 22
+field adaptationExponent Float 23
+field unk_er_f1_24 Int 24
+field unk_er_f1_25 Float 25
+field unk_er_f1_26 Int 26
+field unk_er_f1_27 Int 27
+field unk_nr_f1_28 Int 28
+names diffuseColor specularColor diffuseMultiplier specularMultiplier near far radiusX radiusY unk_ds3_p1_6 unk_ds3_p1_7 unk_sdt_p1_10 |  | 
+slot -1
+slot 9
+slot -1
+slot Appearance True 
+slot DirectionSpread False NoSpread
+slot EmissionAudio True 
+slot Emitter False OneTimeEmitter
+slot EmitterShape False PointEmitterShape
+slot LevelsOfDetailThresholds False LevelsOfDetailThresholds
+slot NodeAttributes False NodeAttributes
+slot NodeAudio True 
+slot NodeForceMovement True 
+slot NodeMovement True 
+slot NodeSelector False SelectAllNodes
+slot NodeTransform True 
+slot ParticleAttributes False ParticleAttributes
+slot ParticleForceMovement True 
+slot ParticleModifier False ParticleModifier
+slot ParticleMovement True 
+slot SFXReference False SFXReference
+slot StateConfigMap False StateConfigMap
+slot Termination False SimulateTermination
+slot Unknown10100 False Unk10100
+slot Unknown10400 False Unk10400
+slot Unknown10500 False Unk10500
+slot Unknown130 False Unk130
+enum ActionType Values used to represent different types of FXR actions.
+member None 0 This action does nothing. It fits into most action slots and acts as a way to disable the effects of the other actions that go in those slots.
+member Unk10002_Fluid 10002 Unknown action that *may* exist in Dark Souls 3. It is not used in vanilla, but its name and ID have been found in the game's executable.
+member Unk10010_Tracer 10010 Unknown action that *may* exist in Dark Souls 3. It is not used in vanilla, but its name and ID have been found in the game's executable.
+member Unk20000_GPUBillboard 20000 Unknown action that exists in Elden Ring and possibly other games. It is not used in vanilla, but its name and ID have been found in the game's executable. Its structure is currently entirely unknown.
+enum AttachMode Values used to represent different modes of attachment.
+member None 0 Completely detached.
+member Parent 1 Translates and rotates with the parent node.
+member DummyPoly 2 Translates and rotates with the attachment point (dummypoly). Parent transformations are ignored.
+member ParentTranslation 3 Only translates with the parent node. Rotations are entirely ignored.
+member DummyPolyTranslation 4 Only translates with the attachment point (dummypoly). Rotations are entirely ignored.
+enum BlendMode Values used to represent different types of blend modes.
+member Unk0 0 Seemingly identical to Add?
+member Source 1 Completely ignores blending. The source layer (particle) will be drawn in place of the background, ignoring the alpha of the layer.
+member Normal 2 The source layer (particle) will be drawn on over the background. Transparent or partially transparent parts of the layer will allow the background to be seen through the layer.
+
+Also known as "source-over", and is the same as the "normal" blend mode found in many image editors.
+member Multiply 3 The source layer (particle) will be multiplied with the background, ignoring the alpha of the layer.
+
+Same as the "multiply" blend mode found in many image editors.
+member Add 4 The source layer (particle) multiplied by its alpha (clamped to [0, 1]) will be added to the background.
+
+Same as the "add", "additive", or "linear dodge" blend modes found in many image editors. The opposite of Subtract.
+member Subtract 5 The source layer (particle) multiplied by its alpha (clamped to [0, 1]) will be subtracted from the background.
+
+Same as the "subtract" or "difference" blend modes found in many image editors. The opposite of Add.
+member Unk6 6 Seemingly identical to Normal?
+member Unk7 7 Seemingly identical to Add?
+enum ConfigType Values used to represent different types of node configurations, also known as "effects". There is one for each type of node that supports multiple configs.
+member LevelsOfDetail 1002 Manages the duration and thresholds for the levels of detail node.
+
+**Class**: LevelsOfDetailConfig
+member Basic 1004 Config used in basic nodes to apply transforms and to control emission and properties of particles.
+
+**Class**: BasicConfig
+member NodeEmitter 1005 Config used in node emitter nodes to control the emission of child nodes.
+
+**Class**: NodeEmitterConfig
+enum DistortionMode Used by Distortion particles to control what type of distortion to apply.
+member Stir 0 Distorts the background as if you stuck something into it and stirred it. It is animated, and the stir speed is controlled by a property.
+member NormalMap 1 Distorts the background based on the normal map.
+member Twist 2 Distorts the background as if the edges were held in place and you grabbed the center and twisted it.
+member Unk3 3 Seemingly identical to NormalMap?
+member Unk4 4 This seems to just squeeze everything to the bottom left corner?
+enum DistortionShape Possible shapes for distortion particles.
+member Rectangle 0 A flat rectangle.
+member Hemiellipsoid 1 Half of an ellipsoid. (Like a hemisphere, but with three different radii.)
+member Ellipsoid 2 An ellipsoid. (Like a sphere, but with three different radii.)
+enum EmitterShape Emitter shapes for the following actions:
+- GPUStandardParticle
+- GPUStandardCorrectParticle
+- GPUSparkParticle
+- GPUSparkCorrectParticle
+
+Not related to the emitter shape actions.
+member Line 0 A simple line.
+member Box 1 A cuboid.
+
+The difference between this and Box2 is how the
+distribution field acts on it.
+member Box2 2 A cuboid.
+
+The difference between this and Box is how the
+distribution field acts on it.
+member Unk3 3 Seemingly identical to Line?
+member Cylinder 4 A cylinder.
+member Unk5 5 Not yet tested. Found in 800020 in Sekiro.
+enum ForceVolumeShape Values representing different shapes of the volume where force actions apply their force.
+member Boundless 0 Allows the force to affect everything, everywhere.
+member Sphere 1 A spherical volume.
+member Box 2 A cuboid volume.
+member Cylinder 3 A cylindrical volume.
+member SquarePrism 4 A square prism volume.
+enum InitialDirection An emitted instance's initial direction is used for various things that require a direction, but does not have a set one to follow.
+- ParticleModifier action's speed.
+- Line action's initial rotation.
+- QuadLine action's initial rotation.
+
+The initial direction can be further modified by the following actions:
+- NoSpread
+- CircularDirectionSpread
+- EllipticalDirectionSpread
+- RectangularDirectionSpread
+member Emitter 0 The direction will depend on the emitter shape.
+| Emitter&nbsp;Shape | Direction |
+|:-|:-|
+| Point | Same as LocalNorth. |
+| Disk | Same as LocalNorth. |
+| Rectangle | Same as LocalNorth. |
+| Sphere | The direction cannot be changed for this emitter shape. |
+| Box | If emitInside is true, it picks a direction parallel to a random local axis. If it is false, the direction will be out from the box, perpendicular to the side where the particle was emitted. |
+| Cylinder | Out from the cylinder's axis. |
+member Up 1 Global up. (+Y)
+member Down 2 Global down. (-Y)
+member North 3 Global north. (+Z)
+member LocalUp 4 Local up. (+Y)
+member LocalDown 5 Local down. (-Y)
+member LocalNorth 6 Local north. (+Z)
+enum LightingMode Values representing different lighting modes.
+
+These values and the fields they are used in require more testing. It's best to not assume they will work exactly as described. Values not covered by this enum are also used in vanilla effects, so there are a lot of unknown things about this.
+member UnkMinus2 -2 Same as Lit, but this seems to sometimes have an extra light source from somewhere?
+member Unlit -1 Lighting does not affect the particles. No shadows or specular hightlights.
+member Lit 0 Lighting affects the particles just like most regular objects.
+enum ModelOrientationMode Values representing different orientation modes for Model particles.
+member North 0 Faces global north.
+member CameraPlane 1 Faces away from the camera plane, the same direction as the camera itself.
+member ParticleDirection 2 Faces in the direction the particle is moving. This direction can be modified by DirectionSpread actions, and is initially the particle's InitialDirection.
+member GlobalPitch 3 Tries to face the camera, but is limited to rotation around the global X-axis.
+
+Seemingly identical to UnkGlobalPitch?
+member GlobalYaw 4 Tries to face the camera, but is limited to rotation around the vertical global Y-axis.
+member UnkGlobalPitch 5 Tries to face the camera, but is limited to rotation around the global X-axis.
+
+Seemingly identical to GlobalPitch?
+enum NodeType Values used to represent different types of FXR nodes.
+member Root 2000 The root of the FXR tree structure.
+
+**Class**: RootNode
+member Proxy 2001 Acts as a node containing another SFX.
+
+**Class**: ProxyNode
+member LevelsOfDetail 2002 A node that only displays one of its child nodes at a time based on distance thresholds for each.
+
+**Class**: LevelsOfDetailNode
+member Basic 2200 A basic node that can emit particles, play sounds, have transforms and child nodes.
+
+**Class**: BasicNode
+member NodeEmitter 2202 A node that emits its child nodes.
+
+**Class**: NodeEmitterNode
+enum OrientationMode Values representing different orientation modes for most particles.
+member South 0 Faces global south.
+
+See also:
+- UnkSouth
+member CameraPlane 1 Faces the camera plane.
+
+See also:
+- Camera
+member LocalSouth 2 Faces the -Z direction of the parent node.
+member UnkSouth 3 Faces global south.
+
+Similar to South, but this seems to change the projection of the particle in some way.
+member GlobalYaw 4 Tries to face the camera, but is limited to rotation around the vertical global Y-axis.
+member East 5 Faces global east.
+member Camera 6 Faces the camera.
+
+This is different from CameraPlane, as this makes it face the camera's position instead of the camera plane.
+member LocalYaw 7 Tries to face the camera, but is limited to rotation around the Y-axis of the parent node.
+member Unk11 11 Not yet tested. Found in 639742 in Elden Ring. This also implies the existence of 8, 9, and 10, but they have not been tested or found yet.
+enum PropertyArgument Arguments used when evaluating properties.
+
+There is no way to change what argument is given to a property. Each property has one specific argument given to it, and this is sometimes the only difference between two properties in the same action.
+member Constant0 0 A constant value of 0.
+member ParticleAge 1 Time in seconds since the particle was emitted.
+member ActiveTime 2 Time in seconds since the action became active.
+
+An action becoming active is for example the delay from NodeAttributes being over, or the active State changing, making a node change which of its configs is active.
+member EmissionTime 3 Time in seconds between the effect being created and the particle being emitted. Stays constant per particle.
+member ExternalValue 4 An external value.
+
+In property modifiers, which external value is used is controlled by a field in the modifier.
+enum ReflectionMode Used by lens flares to control the direction of the offset vector.
+member None 0 No offsets. The flare(s) will appear at the source's position.
+member Radial 1 The source's screen-space position will be reflected through the center of the screen to calculate the offset vector.
+member Horizontal 2 The source's screen-space position will be flipped horizontally to calculate the offset vector.
+enum RichModelOrientationMode Values representing different orientation modes for RichModel particles.
+member North 0 Faces global north.
+
+Seemingly identical to UnkNorth?
+member CameraPlane 1 Faces away from the camera plane, the same direction as the camera itself.
+member ParticleDirection 2 Faces in the direction the particle is moving. This direction can be modified by DirectionSpread actions, and is initially the particle's InitialDirection.
+member UnkNorth 3 Faces global north.
+
+Seemingly identical to North?
+member GlobalYaw 4 Tries to face the camera, but is limited to rotation around the vertical global Y-axis.
+enum TracerOrientationMode Values representing different orientation modes for Tracer and LegacyTracer particles.
+member Travel 0 The tracer source is perpendicular to the direction it's travelling and the direction of the camera.
+member LocalZ 1 The tracer source is aligned with the local Z-axis, which is detenmined by the rotation of the node that emits the tracer.
+member Vertical 2 The tracer source is aligned with the global vertical axis.
+member GlobalX 3 The tracer source is aligned with the global X-axis.
+member Cross 4 Creates two sources for the tracer with different orientation modes. One has Vertical and the other has GlobalX, forming a cross.
+member Diagonal 5 The tracer source is parallel to the global diagonal (1, 1, 1).

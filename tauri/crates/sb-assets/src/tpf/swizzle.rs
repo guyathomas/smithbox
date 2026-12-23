@@ -1,6 +1,6 @@
-//! The order consoles store texels in: a Z-order curve through the whole image on PS3, and through tiles of 8 x 8 on
-//! PS4. The results match those of the DrSwizzler library that SoulsFormats uses, also for sizes that aren't powers
-//! of two and for data that is too short.
+//! The order consoles store texels in: a Z-order curve through the whole image on PS3, through tiles of 8 x 8 on PS4, and
+//! nested tiles on Xbox 360 and PS5. The results match those of the DrSwizzler library that SoulsFormats uses, also for
+//! sizes that aren't powers of two and for data that is too short.
 //!
 //! Sizes here are in elements: blocks for compressed formats, else pixels.
 
@@ -156,6 +156,125 @@ pub(super) fn ps4_swizzle(
     Ok(tiled_data)
 }
 
+/// The sizes in pixels that a texture's sides are multiples of on Xbox 360. SoulsFormats knows none for other formats.
+fn xbox360_alignment(format: DxgiFormat) -> Option<(i64, i64)> {
+    match format.0 {
+        60..=65 => Some((64, 64)),
+        48..=51 => Some((64, 32)),
+        27..=32 | 87 | 90 | 91 => Some((32, 32)),
+        70..=78 => Some((128, 128)),
+        _ => None,
+    }
+}
+
+/// Where an element is in tiles of 32 x 32, which the memory's banks make this complicated.
+fn xbox360_offset(x: i64, y: i64, columns: i64, bytes_log2: u32) -> i64 {
+    let tiles_per_row = (columns + 31) / 32;
+    let macro_tile = ((x >> 5) + (y >> 5) * tiles_per_row) << (bytes_log2 + 7);
+    let micro_tile = ((x & 7) + ((y & 0xE) << 2)) << bytes_log2;
+    let offset = macro_tile + ((micro_tile & !0xF) << 1) + (micro_tile & 0xF) + ((y & 1) << 4);
+    let bank = (((y & 8) >> 2) + (x >> 3)) & 3;
+    let address =
+        ((offset & !0x1FF) << 3) + ((y & 0x10) << 7) + ((offset & 0x1C0) << 2) + (bank << 6) + (offset & 0x3F);
+    address >> bytes_log2
+}
+
+/// The data is big endian too. The result is as long as whole tiles are, and its rows as long as the image's.
+pub(super) fn xbox360_deswizzle(
+    mut data: Vec<u8>,
+    width: i64,
+    height: i64,
+    format: DxgiFormat,
+    size: ElementSize,
+) -> Result<Vec<u8>> {
+    if size.bytes < data.len() as i64 {
+        let align = |value: i64, to: i64| (value + to - 1) / to * to;
+        let (tiled_width, tiled_height) = match xbox360_alignment(format) {
+            Some((x, y)) => (align(width, x), align(height, y)),
+            None => (0, 0),
+        };
+        let (columns, tiled_columns, rows) = (width / size.block, tiled_width / size.block, tiled_height / size.block);
+        let bytes = size.bytes as usize;
+        let mut image = if rows == 0 { Vec::new() } else { size.image(tiled_width, tiled_height, 0)? };
+        let columns_and_rows = (0..rows).flat_map(|y| (0..columns).map(move |x| (x, y)));
+        for (element, (x, y)) in image.chunks_exact_mut(bytes.max(1)).zip(columns_and_rows) {
+            let start = size.index(xbox360_offset(x, y, tiled_columns, size.bytes.ilog2()));
+            // What the data doesn't have stays empty, also a part of an element
+            let source = data.get(start..).unwrap_or_default();
+            let count = source.len().min(bytes);
+            element[..count].copy_from_slice(&source[..count]);
+        }
+        data = image;
+    }
+    if !data.len().is_multiple_of(2) {
+        return Err(Error::invalid_data("A texture's data has an odd length"));
+    }
+    data.as_chunks_mut::<2>().0.iter_mut().for_each(|pair| pair.reverse());
+    Ok(data)
+}
+
+/// Calls with the column and row of each element of a PS5 tile, in the order they are stored.
+fn for_each_in_ps5_tile(size: ElementSize, mut action: impl FnMut(i64, i64) -> Result<bool>) -> Result<bool> {
+    // Cells of 4 columns for pixels, and of 1 to 4 columns by 4 rows for blocks
+    if size.block == 1 {
+        for cell in 0..512 {
+            let cell = morton(cell, 32, 16);
+            for i in 0..32 {
+                if !action(cell % 32 * 4 + i % 4, cell / 32 * 8 + i / 4)? {
+                    return Ok(false);
+                }
+            }
+        }
+        return Ok(true);
+    }
+    let columns = match size.bytes {
+        8 => 2,
+        4 => 4,
+        _ => 1,
+    };
+    for cell in 0..256 / columns {
+        let cell = morton(cell, 16, 16 / columns);
+        for i in 0..16 {
+            for column in 0..columns {
+                if !action((cell / 16 * 4 + i / 4) * columns + column, cell % 16 * 4 + i % 4)? {
+                    return Ok(false);
+                }
+            }
+        }
+    }
+    Ok(true)
+}
+
+pub(super) fn ps5_deswizzle(data: Vec<u8>, width: i64, height: i64, size: ElementSize) -> Result<Vec<u8>> {
+    if size.bytes >= data.len() as i64 {
+        return Ok(data);
+    }
+    let mut image = size.image(width, height, 0)?;
+    let (columns, rows) = (width / size.block, height / size.block);
+    let tile = if size.block == 1 { 128 } else { 64 };
+    let mut position = 0;
+    for tile_y in 0..(rows + tile - 1) / tile {
+        for tile_x in 0..(columns + tile - 1) / tile {
+            let is_complete = for_each_in_ps5_tile(size, |x, y| {
+                // The last 16 bytes are never read, which leaves an element empty if there is nothing after it
+                if position + 16 >= data.len() {
+                    return Ok(false);
+                }
+                let (x, y) = (tile_x * tile + x, tile_y * tile + y);
+                if x < columns && y < rows {
+                    copy(&data, position, &mut image, size.index(y * columns + x), size.bytes as usize)?;
+                }
+                position += size.bytes as usize;
+                Ok(true)
+            })?;
+            if !is_complete {
+                return Ok(image);
+            }
+        }
+    }
+    Ok(image)
+}
+
 /// Cuts an image of the given size out of the top left of a wider one.
 pub(super) fn extract_tile(
     data: &[u8],
@@ -166,6 +285,9 @@ pub(super) fn extract_tile(
 ) -> Result<Vec<u8>> {
     let bytes = size.image_size(width, height);
     let mut image = vec![0; usize::try_from(bytes).map_err(|_| Error::invalid_data("Negative texture size"))?];
+    if size.bytes == 0 {
+        return Ok(image);
+    }
     let columns = width / size.block;
     for row in 0..height / size.block {
         let from = size.index(row * (data_width / size.block));
