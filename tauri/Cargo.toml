@@ -23,10 +23,14 @@ sb-mapfiles = { path = "crates/sb-mapfiles" }
 sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
 sb-project = { path = "crates/sb-project" }
+sb-scripts = { path = "crates/sb-scripts" }
+sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
+ed-tae = { path = "crates/ed-tae" }
+ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
 
 arboard = { version = "3.7", default-features = false }
