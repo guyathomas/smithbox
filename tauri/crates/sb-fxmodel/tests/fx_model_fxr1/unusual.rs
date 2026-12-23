@@ -465,3 +465,20 @@ fn a_damaged_action_is_no_template() {
     assert!(templates.add(&file).is_err());
     assert!(templates.actions().is_empty());
 }
+
+/// It isn't shown as a node, but the comparison tells where it is.
+#[test]
+fn an_empty_place_in_the_list_of_roots_is_compared() {
+    let with_empty = |place: Option<usize>| {
+        let (mut file, _) = two_roots(DS1);
+        let top = file.root.unwrap();
+        let Some(Node::EffectCreateNode134 { nodes, .. }) = file.nodes.get_mut(top) else { panic!() };
+        place.into_iter().for_each(|place| nodes.insert(place, None));
+        FxEffect::from(open_own(Fxr1::from_bytes(&file.to_bytes().unwrap()).unwrap()))
+    };
+    let effects = [None, Some(0), Some(2)].map(with_empty);
+    for (i, j) in [(0, 1), (0, 2), (1, 2)] {
+        let different = fx_model::diff(&effects[i], &effects[j]);
+        assert_eq!(different.iter().map(|line| &line.key).collect::<Vec<_>>(), ["Root/Header"]);
+    }
+}
