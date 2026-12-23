@@ -258,8 +258,8 @@ impl World {
         self.panel_with(Json::Null, 1200)
     }
 
-    fn panel_with(&self, id: Json, template: i32) -> Json {
-        self.tool("panel", json!({ "view": 0, "id": id, "template": template })).unwrap()
+    fn panel_with(&self, typed: Json, template: i32) -> Json {
+        self.tool("panel", json!({ "view": 0, "typed": typed, "template": template })).unwrap()
     }
 
     fn history(&self, what: &str) {
@@ -491,7 +491,8 @@ fn the_panel_of_a_row_with_a_design() {
 fn rows_without_a_design() {
     let world = World::showing(800);
     // It has an ID, which the new design gets
-    let create = &world.panel_with(json!("5"), 1200)["create"];
+    let typed = |row: i32, id: &str| json!({ "row": world.row(row), "id": id });
+    let create = &world.panel_with(typed(800, "5"), 1200)["create"];
     let template = json!({ "id": 1200, "label": "1200: LOADER 4 / Rookie", "error": null });
     let expected = json!({ "isLinked": true, "id": "800", "problem": null, "existing": null, "template": template });
     assert_eq!(*create, expected);
@@ -504,13 +505,14 @@ fn rows_without_a_design() {
     assert_eq!(create["template"]["label"], "1000: ナイトフォール");
     let unreadable = "Couldn't read 01300.design: ASMC sizes are out of range.";
     assert_eq!(world.panel_with(Json::Null, 1300)["create"]["template"]["error"], unreadable);
-    for (typed, problem) in
-        [("0", "above 0"), ("-4", "above 0"), ("x", "Int32"), ("99999999999", "Int32"), ("", "Int32")]
+    for (id, problem) in [("0", "above 0"), ("-4", "above 0"), ("x", "Int32"), ("99999999999", "Int32"), ("", "Int32")]
     {
-        let panel = world.panel_with(json!(typed), 1200);
-        assert!(panel["create"]["problem"].as_str().unwrap().contains(problem), "{typed}: {panel}");
+        let panel = world.panel_with(typed(1500, id), 1200);
+        assert!(panel["create"]["problem"].as_str().unwrap().contains(problem), "{id}: {panel}");
     }
-    assert_eq!(world.panel_with(json!(" 1200 "), 1200)["create"]["existing"], "1200: LOADER 4 / Rookie");
+    assert_eq!(world.panel_with(typed(1500, " 1200 "), 1200)["create"]["existing"], "1200: LOADER 4 / Rookie");
+    // It was typed for another row
+    assert_eq!(world.panel_with(typed(1100, "7"), 1200)["create"]["id"], "1501");
 
     // Its design can't be read
     world.show(1300);

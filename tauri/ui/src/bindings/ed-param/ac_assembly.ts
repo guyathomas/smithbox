@@ -77,9 +77,9 @@ error: string | null, version: number, docs: Array<DocId>, };
 
 export type AcPanelOf = { view: number, 
 /**
- * What the user typed as the ID of a new design. Null for the suggested one.
+ * What the user typed as the ID of a new design. Without it, and for another row, one is suggested.
  */
-id: string | null, 
+typed: TypedAcDesignId | null, 
 /**
  * The design that a new one is to be a copy of. If there is none with this ID, the first one is.
  */
@@ -166,6 +166,12 @@ export type SetAcPart = { design: number, slot: number,
  * The ID of the part, negative for none. For a slot whose use isn't known, the number to store.
  */
 value: string, };
+
+export type TypedAcDesignId = { 
+/**
+ * The row it was typed for, by its id in the project.
+ */
+row: number, id: string, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {

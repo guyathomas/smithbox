@@ -41,8 +41,8 @@ impl Search {
 #[serde(default)]
 struct DesignArgs {
     search: String,
-    /// The one that is chosen.
-    current: Option<i32>,
+    /// The row that is chosen.
+    current: Option<u32>,
 }
 
 struct DesignList;
@@ -62,7 +62,7 @@ impl ListSource for DesignList {
         let row = |row: &u32| {
             let id = *row as i32;
             match designs.has(id) {
-                true => shown(*row, id, designs.names(id), args.current == Some(id)),
+                true => shown(*row, id, designs.names(id), args.current == Some(*row)),
                 false => ListRow::gone(*row),
             }
         };

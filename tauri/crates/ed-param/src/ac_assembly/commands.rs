@@ -38,10 +38,18 @@ pub fn register(r: &mut Registry) {
 #[ts(rename = "AcPanelOf")]
 pub struct Of {
     pub view: u32,
-    /// What the user typed as the ID of a new design. Null for the suggested one.
-    pub id: Option<String>,
+    /// What the user typed as the ID of a new design. Without it, and for another row, one is suggested.
+    pub typed: Option<TypedId>,
     /// The design that a new one is to be a copy of. If there is none with this ID, the first one is.
     pub template: i32,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[ts(rename = "TypedAcDesignId")]
+pub struct TypedId {
+    /// The row it was typed for, by its id in the project.
+    pub row: u32,
+    pub id: String,
 }
 
 /// What the tool shows for a view. It changes with its `docs`, with the view, and when the binder is saved.
@@ -159,12 +167,14 @@ fn panel(project: &Project, args: Of) -> Result<AcPanel> {
     let Some((doc, index)) = active else { return Ok(panel) };
     let assem_data_id = number_at(doc, index, LINK);
     let row = &doc.param().rows()[index];
-    let name = row.name.clone().unwrap_or_default();
-    panel.row = Some(AcRow { row: doc.row_uid(index), id: row.id, name, assem_data_id });
+    let (uid, name) = (doc.row_uid(index), row.name.clone().unwrap_or_default());
+    panel.row = Some(AcRow { row: uid, id: row.id, name, assem_data_id });
     let Some(id) = assem_data_id else { return Ok(panel) };
     let words = project.shared.get::<Localization>();
     if id <= 0 || !designs.has(id) {
-        panel.create = Some(new_design(designs, id, row.id, &args, &words));
+        let typed = args.typed.filter(|typed| typed.row == uid).map(|typed| typed.id);
+        let wanted = if id > 0 { id.to_string() } else { typed.unwrap_or_else(|| designs.free_id(row.id).to_string()) };
+        panel.create = Some(new_design(designs, id > 0, wanted, args.template, &words));
         return Ok(panel);
     }
     match designs.get(id, &words) {
@@ -179,16 +189,10 @@ fn number_at(doc: &ParamDoc, index: usize, field: &str) -> Option<i32> {
     ParamField::of(doc.param(), field)?.value(doc.param(), index).ok()?.to_i32().ok()
 }
 
-fn new_design(designs: &Designs, linked: i32, row: i32, args: &Of, words: &Localization) -> AcNewDesign {
-    let is_linked = linked > 0;
-    let id = match &args.id {
-        _ if is_linked => linked.to_string(),
-        Some(typed) => typed.clone(),
-        None => designs.free_id(row).to_string(),
-    };
+fn new_design(designs: &Designs, is_linked: bool, id: String, template: i32, words: &Localization) -> AcNewDesign {
     let checked = design_id(&id, words);
     let existing = checked.as_ref().ok().filter(|id| designs.has(**id)).map(|id| designs.label(*id));
-    let template = Some(args.template).filter(|id| designs.has(*id)).or_else(|| designs.ids().next());
+    let template = Some(template).filter(|id| designs.has(*id)).or_else(|| designs.ids().next());
     let template = template.map(|id| AcTemplate {
         id,
         label: designs.label(id),
