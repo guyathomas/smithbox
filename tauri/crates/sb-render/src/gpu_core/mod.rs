@@ -14,7 +14,7 @@ mod device;
 mod free_list;
 mod geometry_pool;
 #[cfg(test)]
-mod memory_tests;
+pub(crate) mod memory_tests;
 #[cfg(test)]
 mod pipeline_tests;
 mod pipelines;

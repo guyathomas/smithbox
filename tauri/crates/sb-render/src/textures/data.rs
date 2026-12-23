@@ -28,11 +28,13 @@ pub enum Sizes {
     WholeBlocks,
 }
 
-/// Textures that the C# leaves out on purpose. The default of its table is shown instead, and nobody needs to be told.
+/// Textures that are left out on purpose, as in the C#. The default of its table is shown instead, and nobody needs to be
+/// told.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum NotShown {
     #[error("textures of {0:?} aren't")]
     Platform(Platform),
+    /// The C# has their first slice in the table of volumes, which can't hold it
     #[error("volumes of the PS4 aren't")]
     Ps4Volume,
     #[error("it has half floats")]
@@ -76,6 +78,8 @@ pub struct TextureData {
     pub(super) bytes: Arc<[u8]>,
     /// The first level of the first layer, which is followed by its other levels, then the next layer
     pub(super) start: usize,
+    /// From one layer to the next. The file can have levels in between that aren't shown.
+    pub(super) layer_size: usize,
 }
 
 /// How the bytes of one level are laid out
@@ -168,7 +172,7 @@ impl TextureData {
     pub(super) fn new(kind: TextureKind, format: TextureFormat, size: Extent3d) -> Self {
         let Extent3d { width, height, depth_or_array_layers: depth } = size;
         let bytes = Arc::default();
-        Self { kind, format, width, height, depth, levels: 0, legacy_srgb_bc1: false, bytes, start: 0 }
+        Self { kind, format, width, height, depth, levels: 0, legacy_srgb_bc1: false, bytes, start: 0, layer_size: 0 }
     }
 
     /// Takes the pixels from `start` on, and as many levels as there are
@@ -180,29 +184,42 @@ impl TextureData {
         declared_levels: i32,
     ) -> Result<(), TextureError> {
         (self.bytes, self.start) = change.apply(bytes, start);
-        self.levels = self.count_levels(declared_levels);
+        self.find_levels(declared_levels);
         if self.levels == 0 {
             return Err(TextureError::TooShort(self.bytes.len() - self.start));
         }
         Ok(())
     }
 
-    /// The levels that can be shown of those the header declares. It can't be trusted: volumes of the games and files of
-    /// image editors say 0, and some files end before their levels do.
-    fn count_levels(&self, declared: i32) -> u32 {
+    /// Finds the levels that can be shown of those the header declares. It can't be trusted: volumes of the games and files
+    /// of image editors say 0, and some files end before their levels do.
+    fn find_levels(&mut self, declared: i32) {
         let in_file = Extent3d { width: self.width, height: self.height, depth_or_array_layers: self.depth };
         let count = declared.max(1).unsigned_abs().min(full_chain(in_file));
-        let available = (self.bytes.len() - self.start) / self.layers() as usize;
-        let mut end = 0;
-        for index in 0..count {
-            let level = Level::new(self.format, in_file, index);
-            end += level.byte_size();
-            // The levels of a size that isn't in whole blocks can have fewer blocks than those of the filled up image
-            if end > available || level != self.level_layout(index) {
-                return index;
-            }
-        }
-        count
+        let levels: Vec<Level> = (0..count).map(|index| Level::new(self.format, in_file, index)).collect();
+        let ends = levels.iter().scan(0, |end, level| {
+            *end += level.byte_size();
+            Some(*end)
+        });
+        let ends: Vec<usize> = ends.collect();
+
+        let available = self.bytes.len() - self.start;
+        let layers = self.layers() as usize;
+        let declared_size = ends[ends.len() - 1];
+        let last_layer = declared_size * (layers - 1);
+        let room = if ends.iter().any(|end| end * layers == available) || available < last_layer + ends[0] {
+            // The header counts levels that aren't there in any layer
+            self.layer_size = ends.iter().copied().filter(|&end| end <= available / layers).max().unwrap_or(0);
+            available / layers
+        } else {
+            // All are there, but for the last layer if the file ends early
+            self.layer_size = declared_size;
+            available - last_layer
+        };
+        // The levels of a size that isn't in whole blocks can have fewer blocks than those of the filled up image
+        let is_shown =
+            |&(index, level): &(u32, &Level)| ends[index as usize] <= room && *level == self.level_layout(index);
+        self.levels = (0..).zip(&levels).take_while(is_shown).count() as u32;
     }
 
     /// Of the first level, in whole blocks. Volumes have their depth here, others 1.
@@ -230,8 +247,7 @@ impl TextureData {
             return &[];
         }
         let size = |level| self.level_layout(level).byte_size();
-        let chain: usize = (0..self.levels).map(size).sum();
-        let start = self.start + layer as usize * chain + (0..level).map(size).sum::<usize>();
+        let start = self.start + layer as usize * self.layer_size + (0..level).map(size).sum::<usize>();
         &self.bytes[start..start + size(level)]
     }
 }

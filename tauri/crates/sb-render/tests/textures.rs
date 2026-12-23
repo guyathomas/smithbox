@@ -1,337 +1,19 @@
-//! Textures: what is made of those of the games, compared with what the C# program puts on the graphics card
-//! (parity-app/Generators/RendererTextures.cs), and the tables that shaders read them from.
+//! The tables that shaders read textures from, and what they show of those of the games
 
 mod common;
+#[path = "common/textures.rs"]
+mod files;
 
-use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::SeqCst};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use common::{gpu, TestGpu};
-use sb_assets::tpf::{Dds, DxgiFormat, HeaderDxt10, PixelFormat, Platform, TexHeader, TexType, Texture};
+use files::{cube, dx10, noise, pc, read};
+use sb_assets::tpf::{Dds, Texture};
 use sb_render::gpu_core::{read_buffer, read_texture, Pipelines, RenderPipelineDesc, Samplers, ShaderKey, Shaders};
 use sb_render::textures::*;
 use wgpu::{BufferUsages, ShaderStages, TextureFormat, TextureUsages};
-
-/// SplitMix64, as in the generator
-fn noise(seed: u64, length: usize) -> Vec<u8> {
-    let mut state = seed;
-    let next = || {
-        state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
-        let z = (state ^ (state >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-        let z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
-        z ^ (z >> 31)
-    };
-    let mut bytes: Vec<u8> = std::iter::repeat_with(next).take(length.div_ceil(8)).flat_map(u64::to_le_bytes).collect();
-    bytes.truncate(length);
-    bytes
-}
-
-/// FNV-1a, folded to 32 bits
-fn hash(bytes: &[u8]) -> String {
-    let hash = bytes.iter().fold(0xCBF2_9CE4_8422_2325u64, |h, &b| (h ^ u64::from(b)).wrapping_mul(0x100_0000_01B3));
-    format!("{:08x}", (hash ^ hash >> 32) as u32)
-}
-
-/// Vulkan's name of a format, as the C# has it
-fn vulkan_name(format: TextureFormat) -> &'static str {
-    match format {
-        TextureFormat::Rgba8Unorm => "R8G8B8A8Unorm",
-        TextureFormat::Rgba8UnormSrgb => "R8G8B8A8Srgb",
-        TextureFormat::Bgra8Unorm => "B8G8R8A8Unorm",
-        TextureFormat::Bgra8UnormSrgb => "B8G8R8A8Srgb",
-        TextureFormat::Rgba16Float => "R16G16B16A16Sfloat",
-        TextureFormat::Bc1RgbaUnorm => "Bc1RgbaUnormBlock",
-        TextureFormat::Bc1RgbaUnormSrgb => "Bc1RgbaSrgbBlock",
-        TextureFormat::Bc2RgbaUnorm => "Bc2UnormBlock",
-        TextureFormat::Bc2RgbaUnormSrgb => "Bc2SrgbBlock",
-        TextureFormat::Bc3RgbaUnorm => "Bc3UnormBlock",
-        TextureFormat::Bc3RgbaUnormSrgb => "Bc3SrgbBlock",
-        TextureFormat::Bc4RUnorm => "Bc4UnormBlock",
-        TextureFormat::Bc4RSnorm => "Bc4SnormBlock",
-        TextureFormat::Bc5RgUnorm => "Bc5UnormBlock",
-        TextureFormat::Bc5RgSnorm => "Bc5SnormBlock",
-        TextureFormat::Bc6hRgbUfloat => "Bc6hUfloatBlock",
-        TextureFormat::Bc6hRgbFloat => "Bc6hSfloatBlock",
-        TextureFormat::Bc7RgbaUnorm => "Bc7UnormBlock",
-        TextureFormat::Bc7RgbaUnormSrgb => "Bc7SrgbBlock",
-        other => panic!("{other:?}"),
-    }
-}
-
-/// A line of the fixture: what a texture is made of, and what the C# made of it
-struct Case<'a> {
-    texture: Texture,
-    sizes: Sizes,
-    expected: Vec<&'a str>,
-}
-
-impl<'a> Case<'a> {
-    fn new(line: &'a str, data: &[u8]) -> Self {
-        let (input, expected) = line.split_once(" | ").unwrap();
-        let words: Vec<&str> = input.split(' ').collect();
-        let number = |index: usize| words[index].parse::<i64>().unwrap() as u32;
-        let platform = match words[0] {
-            "PC" => Platform::Pc,
-            "PS3" => Platform::Ps3,
-            "PS4" => Platform::Ps4,
-            "NintendoSwitch2" => Platform::NintendoSwitch2,
-            "Xbox360" => Platform::Xbox360,
-            "Xbone" => Platform::Xbone,
-            "PS5" => Platform::Ps5,
-            other => panic!("{other}"),
-        };
-        let [format, kind, width, height, count, mips, dxgi_format, flags] = [1, 2, 3, 4, 5, 6, 7, 8].map(number);
-        let four_cc = u32::from_str_radix(words[9], 16).unwrap();
-        let four_cc: String = four_cc.to_be_bytes().map(char::from).iter().collect();
-        let [bits, red, alpha, caps2, dimension] = [10, 11, 12, 13, 14].map(number);
-        let name = words[15];
-
-        let mut bytes = data[..number(17) as usize].to_vec();
-        if platform == Platform::Pc {
-            let dxgi_format = DxgiFormat(dxgi_format);
-            let header10 = HeaderDxt10 { dxgi_format, resource_dimension: dimension, ..Default::default() };
-            let dds = Dds {
-                dw_width: width as i32,
-                dw_height: height as i32,
-                dw_depth: count as i32,
-                dw_mip_map_count: mips as i32,
-                dw_caps2: caps2,
-                header10: (four_cc == "DX10").then_some(header10),
-                ddspf: PixelFormat {
-                    dw_flags: flags,
-                    dw_four_cc: four_cc,
-                    dw_rgb_bit_count: bits as i32,
-                    dw_r_bit_mask: red,
-                    dw_a_bit_mask: alpha,
-                    ..Default::default()
-                },
-                ..Default::default()
-            };
-            bytes = dds.write(&bytes).unwrap();
-        }
-        let header = TexHeader {
-            width: width as i16,
-            height: height as i16,
-            texture_count: count as i32,
-            dxgi_format: dxgi_format as i32,
-            ..Default::default()
-        };
-        let texture = Texture {
-            name: if name == "-" { String::new() } else { name.to_owned() },
-            platform,
-            format: format as u8,
-            r#type: TexType::try_from(kind as u8).unwrap(),
-            mipmaps: mips as u8,
-            bytes: bytes.into(),
-            header: Some(header),
-            ..Default::default()
-        };
-        let sizes = if number(16) == 1 { Sizes::WholeBlocks } else { Sizes::Any };
-        Self { texture, sizes, expected: expected.split(' ').collect() }
-    }
-}
-
-/// What the C# has in all layers of a level. It copies the six faces of a cube at once, as if those of a level were next to
-/// each other. But a face has all of its levels first, so with several levels only the first face is right.
-fn csharp_level(data: &TextureData, level: u32) -> Vec<u8> {
-    let all: Vec<u8> = (0..data.layers()).flat_map(|layer| chain(data, layer)).collect();
-    let start: usize = (0..level).map(|level| data.level(0, level).len()).sum();
-    all[start..start + data.level(0, level).len() * data.layers() as usize].to_vec()
-}
-
-fn chain(data: &TextureData, layer: u32) -> Vec<u8> {
-    (0..data.levels).flat_map(|level| data.level(layer, level)).copied().collect()
-}
-
-/// The bytes in the format of the C#, B5G5R5A1, for which there is none in wgpu
-fn to_bgr5a1(rgba: &[u8]) -> Vec<u8> {
-    let pack = |&[r, g, b, a]: &[u8; 4]| {
-        let [r, g, b, a] = [r >> 3, g >> 3, b >> 3, a >> 7].map(u16::from);
-        (a << 15 | r << 10 | g << 5 | b).to_le_bytes()
-    };
-    rgba.as_chunks().0.iter().flat_map(pack).collect()
-}
-
-/// As the fixture describes a texture that was uploaded
-fn describe(data: &TextureData, is_bgr5a1: bool) -> Vec<String> {
-    let kind = match data.kind {
-        TextureKind::D2 => "2D",
-        TextureKind::Cube => "Cube",
-        TextureKind::Volume => "Volume",
-    };
-    let size = data.size();
-    // The table, then the shape of the texture
-    let mut words = vec![kind.to_owned(); 2];
-    words.extend([size.width, size.height, size.depth_or_array_layers].map(|side| side.to_string()));
-    words.push(if is_bgr5a1 { "B5G5R5A1UnormPack16" } else { vulkan_name(data.format) }.to_owned());
-    words.push(u32::from(data.legacy_srgb_bc1).to_string());
-    words.extend((0..data.levels).map(|level| {
-        let bytes = csharp_level(data, level);
-        hash(&if is_bgr5a1 { to_bgr5a1(&bytes) } else { bytes })
-    }));
-    words
-}
-
-/// What the C# can't do, and this can: PS4 formats whose block size it doesn't know, and uncompressed textures there other
-/// than tables for colour grading
-fn is_beyond_csharp(texture: &Texture) -> bool {
-    let is_table = texture.header.as_ref().is_some_and(|header| header.width == 16) && texture.mipmaps == 1;
-    texture.platform == Platform::Ps4
-        && (matches!(texture.format, 24 | 33 | 38 | 112 | 113) || (texture.format == 105 && !is_table))
-}
-
-/// The words that can be compared. Of a texture that isn't in whole blocks, the C# shows levels whose data doesn't fit them.
-fn comparable(texture: &Texture, actual: &[String], expected: &[&str]) -> usize {
-    let dds = Dds::from_bytes(&texture.bytes);
-    let is_cut = dds.is_ok_and(|dds| (dds.dw_width | dds.dw_height) % 4 != 0) && actual[5].starts_with("Bc");
-    if is_cut {
-        actual.len().min(expected.len())
-    } else {
-        expected.len()
-    }
-}
-
-#[test]
-fn textures_become_what_csharp_makes_of_them() {
-    let data = noise(1, 0x100000);
-    let mut wrong = Vec::new();
-    let mut same = BTreeMap::<String, usize>::new();
-    for line in include_str!("fixtures/textures/tpf.txt").lines() {
-        let Case { texture, sizes, expected } = Case::new(line, &data);
-        let actual = match TextureData::from_tpf(&texture, sizes) {
-            Ok(data) => describe(&data, expected.get(5) == Some(&"B5G5R5A1UnormPack16")),
-            Err(error) => vec![error.to_string()],
-        };
-        let is_same = match expected[..] {
-            // It logs an error or says nothing. Here there is a reason for both
-            ["error" | "nothing"] => actual.len() == 1,
-            _ => {
-                actual.len() > 1 && {
-                    let count = comparable(&texture, &actual, &expected);
-                    actual.len() >= count && actual[..count] == expected[..count]
-                }
-            }
-        };
-        if is_same {
-            *same.entry(format!("{:?} {}", texture.platform, expected[0])).or_default() += 1;
-        } else if !is_beyond_csharp(&texture) || actual.len() == 1 {
-            wrong.push(format!("{line}\n    {}", actual.join(" ")));
-        }
-    }
-    assert!(wrong.is_empty(), "{} differ:\n{}", wrong.len(), wrong[..wrong.len().min(20)].join("\n"));
-    let enough = [
-        ("Pc 2D", 300),
-        ("Pc Cube", 70),
-        ("Pc Volume", 40),
-        ("Pc nothing", 200),
-        ("Ps3 2D", 100),
-        ("Ps3 Cube", 40),
-        ("Ps3 Volume", 2),
-        ("Ps4 2D", 300),
-        ("Ps4 Cube", 15),
-        ("NintendoSwitch2 2D", 40),
-        ("NintendoSwitch2 Cube", 13),
-    ];
-    for (what, count) in enough {
-        assert!(same.get(what).is_some_and(|&same| same >= count), "{what}: {same:?}");
-    }
-}
-
-/// A PC texture with the header of DirectX 10
-fn dx10(dxgi_format: u32, [width, height, depth]: [i32; 3], levels: i32, pixels: &[u8]) -> Texture {
-    let resource_dimension = if depth > 1 { HeaderDxt10::TEXTURE3D } else { HeaderDxt10::TEXTURE2D };
-    let dds = Dds {
-        dw_width: width,
-        dw_height: height,
-        dw_depth: depth,
-        dw_mip_map_count: levels,
-        ddspf: PixelFormat { dw_flags: PixelFormat::DDPF_FOURCC, dw_four_cc: "DX10".to_owned(), ..Default::default() },
-        header10: Some(HeaderDxt10 { dxgi_format: DxgiFormat(dxgi_format), resource_dimension, ..Default::default() }),
-        ..Default::default()
-    };
-    pc(&dds, pixels)
-}
-
-fn pc(dds: &Dds, pixels: &[u8]) -> Texture {
-    Texture { name: "texture".to_owned(), bytes: dds.write(pixels).unwrap().into(), ..Default::default() }
-}
-
-fn cube(mut texture: Texture) -> Texture {
-    let mut dds = Dds::from_bytes(&texture.bytes).unwrap();
-    dds.dw_caps2 = Dds::DDSCAPS2_CUBEMAP_ALLFACES;
-    texture.bytes = dds.write(&texture.bytes[dds.data_offset()..]).unwrap().into();
-    texture
-}
-
-fn read(texture: &Texture) -> TextureData {
-    TextureData::from_tpf(texture, Sizes::Any).unwrap()
-}
-
-#[test]
-fn damaged_textures_are_errors() {
-    let error = |texture: &Texture| TextureData::from_tpf(texture, Sizes::Any).err().unwrap().to_string();
-    let bytes = noise(1, 0x4000);
-    assert!(error(&dx10(28, [4, 4, 1], 1, &bytes[..63])).contains("63 bytes"));
-    assert!(error(&dx10(28, [0, 4, 1], 1, &bytes)).contains("0 x 4"));
-    assert!(error(&dx10(28, [4, -4, 1], 1, &bytes)).contains("4 x -4"));
-    assert!(error(&dx10(71, [i32::MAX, i32::MAX, i32::MAX], 1, &bytes)).contains("size"));
-    assert!(error(&cube(dx10(28, [4, 8, 1], 1, &bytes))).contains("4 x 8"));
-    assert!(error(&dx10(40, [4, 4, 1], 1, &bytes)).contains("DXGI format 40"));
-    let mut file = dx10(28, [4, 4, 1], 1, &bytes);
-    file.bytes = file.bytes[..100].into();
-    assert!(matches!(TextureData::from_tpf(&file, Sizes::Any), Err(TextureError::File(_))));
-    file.platform = Platform::Ps4;
-    file.bytes = [1; 100].into();
-    assert!(matches!(TextureData::from_tpf(&file, Sizes::Any), Err(TextureError::File(_))));
-
-    let level = |data: &TextureData, layer, level| data.level(layer, level).len();
-    let data = read(&dx10(28, [4, 4, 1], 2, &bytes));
-    assert_eq!([level(&data, 0, 0), level(&data, 0, 1), level(&data, 0, 2), level(&data, 1, 0)], [64, 16, 0, 0]);
-}
-
-/// Whatever is in a file, it is an error or a texture whose levels are all there
-#[test]
-fn no_header_is_too_strange() {
-    // Those of the Switch 2 become PC files, and sb-assets tests what it does with damaged ones
-    const PLATFORMS: [Platform; 3] = [Platform::Pc, Platform::Ps3, Platform::Ps4];
-    let bytes = noise(2, 0x4000);
-    let numbers = noise(3, 6_000 * 64);
-    let mut loaded = [0; 3];
-    for (index, numbers) in numbers.as_chunks::<64>().0.iter().enumerate() {
-        let numbers: Vec<u32> = numbers.as_chunks().0.iter().map(|&word| u32::from_le_bytes(word)).collect();
-        // Of any size, but often small, which gets further
-        let number = |index: usize| (numbers[index] >> [28, 26, 24, 16, 0][numbers[index] as usize % 5]) as i32;
-        let format = [28, 71, 86, 98, numbers[4] % 116][numbers[4] as usize % 5];
-        let pixels = &bytes[..numbers[0] as usize % bytes.len()];
-        let size = [number(1), number(2), number(3)];
-        let mut texture = dx10(format, size, number(5), pixels);
-        if numbers[6].is_multiple_of(4) {
-            texture = cube(texture);
-        }
-        texture.platform = PLATFORMS[index % 3];
-        texture.header = Some(TexHeader {
-            width: size[0] as i16,
-            height: size[1] as i16,
-            texture_count: number(7) >> 16,
-            unk2: number(8) >> 28,
-            dxgi_format: format as i32,
-            ..Default::default()
-        });
-        if texture.platform != Platform::Pc {
-            texture.bytes = pixels.into();
-        }
-        texture.format = numbers[9] as u8;
-        texture.mipmaps = number(10) as u8;
-        texture.r#type = TexType::try_from(numbers[11] as u8 % 4).unwrap();
-        if let Ok(data) = TextureData::from_tpf(&texture, Sizes::Any) {
-            loaded[index % 3] += 1;
-            assert!(data.levels > 0);
-            assert!((0..data.layers()).all(|layer| (0..data.levels).all(|level| !data.level(layer, level).is_empty())));
-        }
-    }
-    assert!(loaded.iter().all(|&loaded| loaded > 100), "{loaded:?}");
-}
 
 /// One pixel to draw: what a shader reads from a table, at a place and level
 #[derive(Debug, Clone, Copy)]
@@ -400,6 +82,7 @@ const FILES: sb_render::gpu_core::ShaderFiles = &[(
         let results = array(
             SampleTexture(probe.index, linearSampler, probe.at.xy),
             SampleTextureGrad(probe.index, linearSampler, probe.at.xy, vec2<f32>(probe.at.z, 0.0), vec2<f32>(0.0)),
+            SampleTextureGrad(probe.index, linearSampler, probe.at.xy, vec2<f32>(0.0), vec2<f32>(0.0, probe.at.z)),
             LoadTexture(probe.index, vec2<i32>(probe.at.xy), i32(probe.level)),
             vec4<f32>(vec2<f32>(TextureSize(probe.index)), 0.0, 1.0),
             vec4<f32>(vec3<f32>(VolumeTextureSize(probe.index)), 1.0),
@@ -670,18 +353,19 @@ fn every_function_of_the_include_reads_its_texture() {
         probe(&flat, [0.5, 0.5, 0.0], 0),
         // Two pixels of the first level between those that are drawn
         probe(&flat, [0.5, 0.5, 2.0 / 8.0], 0),
+        probe(&flat, [0.5, 0.5, 2.0 / 4.0], 0),
         probe(&flat, [3.0, 1.0, 0.0], 1),
         probe(&flat, [0.0; 3], 0),
         probe(&volume, [0.0; 3], 0),
     ];
     viewer.tables.update();
     let [red, green] = [[1.0, 0.0, 0.0, 1.0], [0.0, 1.0, 0.0, 1.0]];
-    let expected = [red, green, green, [8.0, 4.0, 0.0, 1.0], [4.0, 2.0, 3.0, 1.0]];
+    let expected = [red, green, green, green, [8.0, 4.0, 0.0, 1.0], [4.0, 2.0, 3.0, 1.0]];
     assert_colors(&viewer.finish(viewer.record(&probes, 2)), &expected);
 
     // And none of them past the end
     let outside = probes.map(|probe| Probe { index: 1 << 20, at: [0.0; 3], level: 0.0, ..probe });
-    let expected = [GREY, GREY, GREY, [1.0, 1.0, 0.0, 1.0], [1.0; 4]];
+    let expected = [GREY, GREY, GREY, GREY, [1.0, 1.0, 0.0, 1.0], [1.0; 4]];
     assert_colors(&viewer.finish(viewer.record(&outside, 2)), &expected);
 }
 
@@ -895,7 +579,7 @@ fn a_slot_can_be_reused_while_an_old_frame_is_drawn() {
         drop((old, last));
         let new = viewer.load(&many_faces(7, 8));
         assert_eq!(new.index(), index);
-        assert!(viewer.tables.update());
+        viewer.tables.update();
         let next_frame = viewer.record(&probes, 0);
         gpu.wait();
 
@@ -908,7 +592,7 @@ fn a_slot_can_be_reused_while_an_old_frame_is_drawn() {
 fn slots_are_given_out_from_the_lowest() {
     let Some(gpu) = gpu() else { return };
     let tables = TextureTables::new(&gpu, TableSizes { textures: 7, ..SMALL }).unwrap();
-    assert!(!tables.has_changes() && !tables.update());
+    assert!(!tables.has_changes(0) && tables.update() == 0);
     let reserve = || tables.reserve(TextureKind::D2);
     let slots: Vec<_> = std::iter::from_fn(reserve).collect();
     assert_eq!(slots.iter().map(TextureSlot::index).collect::<Vec<_>>(), [4, 5, 6]);
@@ -919,7 +603,7 @@ fn slots_are_given_out_from_the_lowest() {
     // Nothing that shaders see has changed
     let [first, second, third]: [TextureSlot; 3] = slots.try_into().ok().unwrap();
     drop((third, first));
-    assert!(!tables.has_changes() && !tables.update());
+    assert!(!tables.has_changes(0) && tables.update() == 0);
     assert_eq!([reserve(), reserve()].map(|slot| slot.unwrap().index()), [4, 6]);
 
     let texture = |slot: &TextureSlot| slot.texture();
@@ -927,20 +611,89 @@ fn slots_are_given_out_from_the_lowest() {
     let first_texture = upload(&gpu, "test", &read(&dot(1, 1))).unwrap();
     second.fill(first_texture.clone()).unwrap();
     assert_eq!(texture(&second), Some(first_texture));
-    assert!(tables.has_changes() && tables.update());
-    assert!(!tables.has_changes() && !tables.update());
+    assert!(tables.has_changes(0));
+    let filled = tables.update();
+    assert!(!tables.has_changes(filled) && tables.update() == filled);
     // In its place
     second.fill(upload(&gpu, "test", &read(&dot(2, 2))).unwrap()).unwrap();
-    assert!(tables.update());
+    assert!(tables.has_changes(filled));
+    let replaced = tables.update();
     drop(second);
-    assert!(tables.update());
+    assert!(tables.has_changes(replaced));
+    let emptied = tables.update();
+    // A viewport that has drawn none of it yet, or only the first
+    assert!(tables.has_changes(0) && tables.has_changes(filled) && !tables.has_changes(emptied));
 
     // Too small for the defaults, and larger than an index can be
     let least = TextureTables::new(&gpu, TableSizes { textures: 0, cubes: 0, volumes: 0, fill_up: true }).unwrap();
     let kinds = [TextureKind::D2, TextureKind::Cube, TextureKind::Volume];
     assert_eq!(kinds.map(|kind| least.stats(kind).size), [4, 1, 1]);
-    let error = TextureTables::new(&gpu, TableSizes { textures: u32::MAX, ..SMALL }).err().unwrap().to_string();
-    assert!(error.contains("65536"), "{error}");
+    let limit = gpu.device.limits().max_binding_array_elements_per_shader_stage;
+    let TableSizes { textures, cubes, volumes, .. } = TableSizes::default();
+    for (textures, sum) in [(u32::MAX, 65_536 + 16 + 16), (limit - 31, limit + 1)] {
+        let error = TextureTables::new(&gpu, TableSizes { textures, ..SMALL }).err().unwrap().to_string();
+        assert!(error.contains(&format!("{sum} textures are more than the {limit} ")), "{error}");
+    }
+    assert_eq!(textures + cubes + volumes, limit);
+}
+
+#[test]
+fn every_viewport_learns_of_changes() {
+    let Some(gpu) = gpu() else { return };
+    let tables = TextureTables::new(&gpu, SMALL).unwrap();
+    let pixel = [0; 6 * 4];
+    let mut drawn = [0; 2];
+    // A change of any table counts
+    let mut slots = Vec::new();
+    for texture in [dot(1, 1), cube(dx10(28, [1, 1, 1], 1, &pixel)), dx10(28, [1, 1, 2], 1, &pixel)] {
+        slots.push(TextureResource::load(&tables, &texture, Sizes::Any).unwrap().slot);
+        for drawn in &mut drawn {
+            assert!(tables.has_changes(*drawn), "{:?}", texture.name);
+            *drawn = tables.update();
+            assert!(!tables.has_changes(*drawn));
+        }
+    }
+    while slots.pop().is_some() {
+        for drawn in &mut drawn {
+            assert!(tables.has_changes(*drawn));
+            *drawn = tables.update();
+            assert!(!tables.has_changes(*drawn));
+        }
+    }
+}
+
+/// While other viewports update too, so that some groups are older than others when they are done
+#[test]
+fn what_was_filled_before_an_update_is_in_its_groups() {
+    let Some(gpu) = gpu() else { return };
+    let viewer = Viewer::new(&gpu, SMALL);
+    let textures = [10, 20].map(|red| upload(&gpu, "test", &read(&dot(red, 0))).unwrap());
+    let [other, slot] = [(); 2].map(|_| viewer.tables.reserve(TextureKind::D2).unwrap());
+    let is_done = AtomicBool::new(false);
+    let begun = Instant::now();
+    let mut wrong = 0;
+    std::thread::scope(|scope| {
+        for _ in 0..3 {
+            scope.spawn(|| {
+                // It also ends when this test fails
+                while !is_done.load(SeqCst) && begun.elapsed() < Duration::from_secs(60) {
+                    viewer.tables.update();
+                }
+            });
+        }
+        for round in 0..400 {
+            let texture = &textures[round % 2];
+            // The others begin to make groups for this one, without the next
+            other.fill(texture.clone()).unwrap();
+            slot.fill(texture.clone()).unwrap();
+            let drawn = viewer.tables.update();
+            let is_old = viewer.tables.has_changes(drawn);
+            let color = viewer.finish(viewer.record(&[probe(&slot, [0.5; 3], 0)], 0))[0];
+            wrong += usize::from(is_old || (color[0] - dot_color([10, 20][round % 2], 0)[0]).abs() > 0.003);
+        }
+        is_done.store(true, SeqCst);
+    });
+    assert_eq!(wrong, 0, "of 400 frames");
 }
 
 #[test]
@@ -1012,7 +765,18 @@ fn a_table_refuses_what_would_break_it() {
         it.sample_count = 4;
     };
     assert_eq!(fits(&samples), [false; 3]);
-    assert!(tables.update());
+
+    // One that could not be made or is gone, though it still says how large it is
+    let slot = &slots[0];
+    let scope = gpu.device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let broken = texture(&|it| it.size.width = 1 << 20);
+    assert!(pollster::block_on(scope.pop()).is_some());
+    let gone = texture(&|_| ());
+    gone.destroy();
+    for texture in [broken, gone] {
+        assert!(slot.fill(texture).unwrap_err().to_string().contains("could not be made"));
+    }
+    tables.update();
 }
 
 #[test]

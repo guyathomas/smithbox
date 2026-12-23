@@ -4,6 +4,8 @@
 //! them, and a [`TextureSlot`] puts it in the [`TextureTables`], which every material shader reads with `TexturePools.wgsl`.
 //! [`TextureResource::load`] does all of it.
 
+#[cfg(test)]
+mod card_tests;
 mod data;
 mod defaults;
 mod formats;
