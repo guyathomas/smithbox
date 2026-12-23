@@ -61,9 +61,9 @@ fn read_layout(case: &SplineCase) -> Result<Written> {
     within((1 << 23) + case.data.len() * 512, || layout::write(&layout::read(&case.animation())?))
 }
 
-/// These can have frames without any data, so the limit isn't a matter of size.
+/// These can have frames without any data, so the limit is that of the values they may have.
 fn decode(case: &QuantizedCase) -> Result<Poses> {
-    within(1 << 24, || case.decode())
+    within((1 << 28) + (1 << 22), || case.decode())
 }
 
 /// Compares with C#'s hashes of the damaged copies of each case, which are 0 for what fails.
@@ -97,9 +97,10 @@ fn damaged_splines_match() {
             if !numbers.one_in(8) {
                 return offsets.to_vec();
             }
-            let mut shifted = |&offset: &u32| match numbers.one_in(2) {
-                true => numbers.next() >> numbers.below(32),
-                false => offset,
+            let mut shifted = |&offset: &u32| match numbers.below(3) {
+                0 => numbers.next() >> numbers.below(32),
+                1 => 0u32.wrapping_sub(numbers.next() % 64),
+                _ => offset,
             };
             offsets.iter().map(&mut shifted).collect()
         };
@@ -111,7 +112,7 @@ fn damaged_splines_match() {
             block_count: change(case.block_count, numbers),
             block_offsets: shift(&case.block_offsets, numbers),
             float_block_offsets: shift(&case.float_block_offsets, numbers),
-            times: vec![0.0, 0.5, 1.0, 6.25, 300.0],
+            times: vec![0.0, 0.5, 1.0, 6.25, 300.0, f32::NAN],
         };
         let values = read(&damaged).map(|blocks| damaged.hash(&blocks));
         [values.ok(), read_layout(&damaged).ok().map(|written| hash(&written.data))]

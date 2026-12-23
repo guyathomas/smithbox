@@ -2,7 +2,7 @@
 
 use crate::motion::MotionClip;
 use crate::{hash, json, list, number};
-use sb_anim::spline::{encode, EncodedClip, RotationFormat, SplineEncodeSettings};
+use sb_anim::spline::{encode, ClipShape, EncodedClip, RotationFormat, SplineEncodeSettings};
 use sb_io::Result;
 use serde_json::{json, Value};
 
@@ -82,4 +82,16 @@ fn impossible_clips_are_refused() {
     clip["FrameCount"] = 0.into();
     let error = encode_motion(&MotionClip::new(&clip), &Default::default()).unwrap_err();
     assert_eq!(error.to_string(), "A clip needs at least one frame.");
+}
+
+#[test]
+fn clips_have_a_largest_size() {
+    for (frame_count, track_count, float_count) in
+        [(usize::MAX, 0, 0), (usize::MAX, usize::MAX, usize::MAX), (1 << 20, 33, 0), (1 << 20, 0, 33)]
+    {
+        let shape = ClipShape { frame_count, track_count, float_count, frame_duration: 1.0 };
+        let result = encode(shape, |_, _| panic!("sampled"), |_, _| panic!("sampled"), &Default::default());
+        let expected = format!("A clip of {frame_count} frames and {track_count} tracks is too large.");
+        assert_eq!(result.unwrap_err().to_string(), expected);
+    }
 }

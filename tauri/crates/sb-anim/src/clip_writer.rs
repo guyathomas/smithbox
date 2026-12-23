@@ -115,15 +115,9 @@ fn sample_frames(
     mut sample_float: impl FnMut(usize, f32) -> f32,
 ) -> Result<InterleavedContent> {
     let ClipShape { frame_count, track_count, float_count, frame_duration } = shape;
-    let frame_size = track_count.saturating_mul(TRANSFORM_SIZE).saturating_add(float_count.saturating_mul(4));
-    if frame_count.saturating_mul(frame_size) > i32::MAX as usize {
-        return Err(Error::invalid_operation(format!(
-            "A clip of {frame_count} frames and {track_count} tracks is too large to store every frame of it."
-        )));
-    }
-
+    shape.check()?;
     let mut content = InterleavedContent {
-        duration: frame_count.saturating_sub(1) as f32 * frame_duration,
+        duration: (frame_count as i64 - 1) as f32 * frame_duration,
         transform_track_count: track_count,
         float_track_count: float_count,
         transforms: Vec::with_capacity(frame_count * track_count),

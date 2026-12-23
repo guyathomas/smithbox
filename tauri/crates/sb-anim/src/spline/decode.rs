@@ -74,7 +74,7 @@ impl SplineBlocks {
 
         for block in 0..self.block_count {
             if let Some(offsets) = offsets {
-                br.set_position(offset(offsets[block].into()));
+                br.set_position(offsets[block].into());
             }
             let start = br.position();
             let mask_size = self.transform_track_count.saturating_mul(4);
@@ -102,7 +102,8 @@ impl SplineBlocks {
             let masks = br.read_bytes(self.float_track_count)?;
             budget.take(masks.len() as i64)?;
 
-            br.set_position(offset(start + i64::from(float_offset)));
+            // Padded first, because .NET cuts the position only when it reads
+            br.set_position(offset((start + i64::from(float_offset) + 3) & !3));
             let first = br.position();
             for &mask in masks {
                 br.pad(4)?;
@@ -139,7 +140,7 @@ impl SplineBlocks {
     }
 }
 
-/// .NET cuts positions to 32 bits, so that a large one can end up in the data again.
+/// .NET cuts positions to 32 bits, so that an offset can also lead back.
 fn offset(position: i64) -> i64 {
     (position as i32).into()
 }

@@ -1678,6 +1678,44 @@
     }
   },
   {
+    "Name": "zeroes of either sign",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [],
+      "Floats": [
+        "-0 -0 -0 1 -0"
+      ]
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 0,
+      "FloatTrackCount": 1,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 0,
+      "WorstErrorRatio": 0,
+      "DataSize": 16,
+      "Data": 2613195814,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "4"
+    }
+  },
+  {
     "Name": "not a number",
     "Clip": {
       "FrameCount": 20,

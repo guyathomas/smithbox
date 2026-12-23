@@ -1,6 +1,6 @@
 {
   "Clip": {
-    "FrameCount": 20,
+    "FrameCount": 30,
     "FrameDuration": 0.033333335,
     "Tracks": [
       {
@@ -308,6 +308,17 @@
           "Error": "The binding maps 2 transform tracks, not 3."
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 4080,
+          "Hash": 2748509470
+        },
+        {
           "Name": "twice",
           "Error": "No binding is for skeleton second."
         },
@@ -590,6 +601,17 @@
           "Hash": 3155107483
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 3792,
+          "Hash": 1782118029
+        },
+        {
           "Name": "twice",
           "Error": "No binding is for skeleton second."
         },
@@ -789,6 +811,10 @@
         },
         {
           "Name": "too many tracks",
+          "Error": "The file has no animation container."
+        },
+        {
+          "Name": "no frames",
           "Error": "The file has no animation container."
         },
         {
@@ -1008,6 +1034,10 @@
         },
         {
           "Name": "too many tracks",
+          "Error": "The file has no animation container."
+        },
+        {
+          "Name": "no frames",
           "Error": "The file has no animation container."
         },
         {
@@ -1331,6 +1361,17 @@
         {
           "Name": "too many tracks",
           "Error": "The binding maps 2 transform tracks, not 3."
+        },
+        {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 5760,
+          "Hash": 3053050879
         },
         {
           "Name": "twice",
@@ -1673,6 +1714,17 @@
           "Error": "The binding maps 2 transform tracks, not 3."
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 5744,
+          "Hash": 2689692047
+        },
+        {
           "Name": "twice",
           "Written": {
             "Format": "Spline",
@@ -1929,6 +1981,10 @@
         {
           "Name": "too many tracks",
           "Error": "The binding maps 2 transform tracks, not 3."
+        },
+        {
+          "Name": "no frames",
+          "Error": "This game's Havok files can't hold interleaved clips."
         },
         {
           "Name": "twice",
@@ -2271,6 +2327,17 @@
           "Error": "The binding maps 2 transform tracks, not 3."
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 13988,
+          "Hash": 1064087245
+        },
+        {
           "Name": "twice",
           "Written": {
             "Format": "Spline",
@@ -2609,6 +2676,17 @@
         {
           "Name": "too many tracks",
           "Error": "The binding maps 2 transform tracks, not 3."
+        },
+        {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 14268,
+          "Hash": 3444865411
         },
         {
           "Name": "twice",
@@ -2951,6 +3029,17 @@
           "Error": "The binding maps 2 transform tracks, not 3."
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 14268,
+          "Hash": 3444865411
+        },
+        {
           "Name": "twice",
           "Written": {
             "Format": "Spline",
@@ -3291,6 +3380,17 @@
           "Error": "The binding maps 2 transform tracks, not 3."
         },
         {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 14268,
+          "Hash": 3416777217
+        },
+        {
           "Name": "twice",
           "Written": {
             "Format": "Spline",
@@ -3629,6 +3729,17 @@
         {
           "Name": "too many tracks",
           "Error": "The binding maps 2 transform tracks, not 3."
+        },
+        {
+          "Name": "no frames",
+          "Written": {
+            "Format": "Interleaved",
+            "DataBytes": 0,
+            "WorstErrorRatio": 0,
+            "MaxFramesPerBlock": 0
+          },
+          "Size": 12248,
+          "Hash": 4016876121
         },
         {
           "Name": "twice",

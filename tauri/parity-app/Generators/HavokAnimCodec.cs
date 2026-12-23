@@ -338,6 +338,7 @@ internal static class EncodedCases
         Add("rotations of no length", 20, character, [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
         Add("rotations of no length, uncompressed", 20, new(), [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
         Add("negative zeroes", 20, new(), [new MotionTrack().With(0, new(-0.0), new(-0.0, 0.1), new(-0.0)).With(3, new(-0.0), new(-0.0), new(-0.0))], new Motion(-0.0));
+        Add("zeroes of either sign", 20, new(), [], new Motion(-0.0, -0.0, -0.0, 1, -0.0));
         Add("not a number", 20, new(), [new MotionTrack().With(0, new Motion(double.NaN)).With(3, new Motion(double.NaN)), turning], new Motion(double.NaN));
         Add("not a number, then infinite", 20, character, [new MotionTrack().With(1, new Motion(0, double.PositiveInfinity)).With(4, new Motion(0, double.NegativeInfinity)), turning], new Motion(0, double.PositiveInfinity));
         Add("infinite", 20, new(), [new MotionTrack().With(1, new Motion(1e300)).With(7, new Motion(-1e300)), turning], new Motion(1e300));
@@ -526,12 +527,14 @@ internal sealed record SplineCase
         for (var copy = 0; copy < copies; copy++)
         {
             var numbers = new Numbers((ulong)(number * 1000 + copy + 1));
-            var damaged = this with { Data = numbers.Damage(Data), Times = [0, 0.5f, 1, 6.25f, 300] };
+            var damaged = this with { Data = numbers.Damage(Data), Times = [0, 0.5f, 1, 6.25f, 300, float.NaN] };
             if (numbers.OneIn(8)) damaged.TrackCount += numbers.Next(5) - 2;
             if (numbers.OneIn(8)) damaged.FloatCount += numbers.Next(5) - 2;
             if (numbers.OneIn(8)) damaged.BlockCount += numbers.Next(5) - 2;
-            if (numbers.OneIn(8)) damaged.BlockOffsets = damaged.BlockOffsets.Select(o => numbers.OneIn(2) ? numbers.Next() >> numbers.Next(32) : o).ToArray();
-            if (numbers.OneIn(8)) damaged.FloatBlockOffsets = damaged.FloatBlockOffsets.Select(o => numbers.OneIn(2) ? numbers.Next() >> numbers.Next(32) : o).ToArray();
+            // Small ones, and those that are negative as an int
+            uint Offset(uint offset) => numbers.Next(3) switch { 0 => numbers.Next() >> numbers.Next(32), 1 => 0u - numbers.Next() % 64, _ => offset };
+            if (numbers.OneIn(8)) damaged.BlockOffsets = damaged.BlockOffsets.Select(Offset).ToArray();
+            if (numbers.OneIn(8)) damaged.FloatBlockOffsets = damaged.FloatBlockOffsets.Select(Offset).ToArray();
             var values = damaged.Values();
             file.Int(values.Length == 0 ? 0 : (int)Files.Hash(values));
             try
@@ -972,7 +975,6 @@ internal static class Documents
         var results = new List<object>();
         var motion = new MotionClip
         {
-            FrameCount = 20,
             Tracks =
             [
                 new MotionTrack().With(0, new Motion(1, 0.1), new Motion(2), new Motion(0)),
@@ -1070,8 +1072,8 @@ internal static class Documents
         }
 
         HavokClipWriteResult Replace(HavokDocument document, string skeleton, HavokClipFormat format, HavokReferenceFrameContent motion = null,
-            SplineEncodeSettings settings = null, int tracks = 2) =>
-            HavokClipWriter.ReplaceClip(document, skeleton, clip.FrameCount, tracks, clip.Floats.Length, clip.Transform, clip.Float,
+            SplineEncodeSettings settings = null, int tracks = 2, int frames = 20) =>
+            HavokClipWriter.ReplaceClip(document, skeleton, frames, tracks, clip.Floats.Length, clip.Transform, clip.Float,
                 clip.FrameDuration, format, settings, motion);
 
         // As the clip writer finds it
@@ -1095,6 +1097,7 @@ internal static class Documents
         Edit("no animation yet", d => Replace(d, "third", HavokClipFormat.Auto, frame));
         Edit("unknown skeleton", d => Replace(d, "nobody", HavokClipFormat.Auto));
         Edit("too many tracks", d => Replace(d, null, HavokClipFormat.Auto, null, null, 3));
+        Edit("no frames", d => Replace(d, null, HavokClipFormat.Interleaved, null, null, 2, 0));
         Edit("twice", d =>
         {
             Replace(d, null, HavokClipFormat.Auto, frame);

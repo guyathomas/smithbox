@@ -85,6 +85,24 @@ pub struct ClipShape {
     pub frame_duration: f32,
 }
 
+impl ClipShape {
+    /// The most transforms and floats a new clip may have: half an hour of 600 tracks at 30 frames a second.
+    const MAX_VALUES: usize = 1 << 25;
+
+    /// The counts often come from the clip that is to be replaced. If that is damaged, they could keep the encoder busy
+    /// for days.
+    pub(crate) fn check(&self) -> Result<()> {
+        let values_per_frame = self.track_count.saturating_add(self.float_count).max(1);
+        if self.frame_count.saturating_mul(values_per_frame) > Self::MAX_VALUES {
+            return Err(Error::invalid_operation(format!(
+                "A clip of {} frames and {} tracks is too large.",
+                self.frame_count, self.track_count
+            )));
+        }
+        Ok(())
+    }
+}
+
 /// An encoded clip, and how well it holds what was sampled.
 #[derive(Debug, Clone, PartialEq)]
 pub struct EncodedClip {
@@ -117,6 +135,7 @@ pub fn encode(
     if shape.frame_count < 1 {
         return Err(Error::invalid_operation("A clip needs at least one frame."));
     }
+    shape.check()?;
 
     // 16-bit values are spread over the range of their block, so a channel that travels far within one block can't be
     // stored within tolerance: a camera flying 190 m in 256 frames has steps of 3 mm. Shorter blocks have shorter ranges.

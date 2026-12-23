@@ -69,3 +69,21 @@ pub(crate) fn insert([a, b, c]: [f32; 3], at: usize, value: f32) -> Quaternion {
         _ => [a, b, c, value],
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn min_and_max_are_those_of_dotnet() {
+        let cases = [(1.0, 2.0, 1.0, 2.0), (-0.0, 0.0, -0.0, 0.0), (0.0, 0.0, 0.0, 0.0), (-0.0, -0.0, -0.0, -0.0)];
+        for (a, b, low, high) in cases {
+            for (a, b) in [(a, b), (b, a)] {
+                assert_eq!((min(a, b).to_bits(), max(a, b).to_bits()), (f64::to_bits(low), f64::to_bits(high)));
+                assert!([min(a, f64::NAN), min(f64::NAN, a), max(a, f64::NAN), max(f64::NAN, a)]
+                    .iter()
+                    .all(|v| v.is_nan()));
+            }
+        }
+    }
+}

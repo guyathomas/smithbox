@@ -3,7 +3,7 @@
 use crate::motion::MotionClip;
 use crate::{fixture, floats, hash, json, list, number, same};
 use sb_anim::edit::{self, NewBone, NewSkeleton, ReferenceFrameContent};
-use sb_anim::spline::SplineEncodeSettings;
+use sb_anim::spline::{ClipShape, SplineEncodeSettings};
 use sb_anim::views::{bindings, reference_frames, skeletons, Animation, Binding, ReferenceFrame, Skeleton};
 use sb_anim::{replace_clip, ClipFormat, ClipOptions, QsTransform, WrittenClip};
 use sb_havok::{profile, HavokDocument, HavokProfile, ObjectGraph, ObjectId};
@@ -194,17 +194,17 @@ impl Edits {
         skeleton: Option<&str>,
         options: ClipOptions,
     ) -> Result<WrittenClip> {
-        self.replace_tracks(document, skeleton, 2, options)
+        self.replace_with(document, skeleton, (20, 2), options)
     }
 
-    fn replace_tracks(
+    fn replace_with(
         &self,
         document: &mut HavokDocument,
         skeleton: Option<&str>,
-        track_count: usize,
+        (frame_count, track_count): (usize, usize),
         options: ClipOptions,
     ) -> Result<WrittenClip> {
-        let shape = sb_anim::spline::ClipShape { track_count, ..self.clip.shape() };
+        let shape = ClipShape { frame_count, track_count, ..self.clip.shape() };
         let transform = |track, frame| self.clip.transform(track, frame);
         replace_clip(document, skeleton, shape, transform, |track, frame| self.clip.float(track, frame), options)
     }
@@ -245,7 +245,8 @@ impl Edits {
                 self.replace(document, Some("third"), ClipOptions { reference_frame: motion(), ..auto() })
             }
             "unknown skeleton" => self.replace(document, Some("nobody"), auto()),
-            "too many tracks" => self.replace_tracks(document, None, 3, auto()),
+            "too many tracks" => self.replace_with(document, None, (20, 3), auto()),
+            "no frames" => self.replace_with(document, None, (0, 2), interleaved()),
             "twice" => {
                 self.replace(document, None, ClipOptions { reference_frame: motion(), ..auto() })?;
                 self.replace(document, Some("second"), auto())
@@ -329,4 +330,14 @@ fn edited_files_match() {
             compare(expected, &actual, &format!("{game}, {name}"));
         }
     });
+}
+
+#[test]
+fn clips_too_large_to_store_are_refused() {
+    let mut document = HavokDocument::read(&fixture("er.hkx"), &profile::ER, None).unwrap();
+    let shape = ClipShape { frame_count: 1 << 40, track_count: 1, float_count: 0, frame_duration: 1.0 };
+    let options = ClipOptions { format: ClipFormat::Interleaved, ..Default::default() };
+    let transform = |_, _| panic!("sampled");
+    let result = replace_clip(&mut document, Some("third"), shape, transform, |_, _| 0.0, options);
+    assert_eq!(result.unwrap_err().to_string(), "A clip of 1099511627776 frames and 1 tracks is too large.");
 }
