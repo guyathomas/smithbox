@@ -109,7 +109,11 @@ impl Fxr1Effect {
             _ => return Err(no_such_item()),
         };
         for (id, node) in nodes {
-            self.file.nodes.get_mut(*id).ok_or_else(no_such_item)?.clone_from(node);
+            // A changed operator is a new node, which an effect that was replaced with an earlier one doesn't have
+            while self.file.nodes.get(*id).is_none() {
+                self.file.nodes.push(node.clone());
+            }
+            self.file.nodes[*id].clone_from(node);
         }
         Ok(())
     }
