@@ -1,9 +1,6 @@
 use crate::util::{fill_position, get_text, write_text};
-use sb_io::{Reader, Result, Vector3, Writer};
+use sb_io::{Matrix4x4, Reader, Result, Vector3, Writer};
 use serde::{Deserialize, Serialize};
-
-/// A row-major matrix for row vectors, as `System.Numerics.Matrix4x4`: the translation is the last row.
-pub type Matrix4x4 = [[f32; 4]; 4];
 
 /// A joint, a mesh's place in the hierarchy, or an owner of dummy points.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -51,17 +48,11 @@ impl Node {
 
     /// The transform from this node's space to its parent's.
     pub fn compute_local_transform(&self) -> Matrix4x4 {
-        let Vector3 { x: sx, y: sy, z: sz } = self.scale;
-        let scale = [[sx, 0.0, 0.0, 0.0], [0.0, sy, 0.0, 0.0], [0.0, 0.0, sz, 0.0], [0.0, 0.0, 0.0, 1.0]];
-        let (s, c) = self.rotation.x.sin_cos();
-        let rotation_x = [[1.0, 0.0, 0.0, 0.0], [0.0, c, s, 0.0], [0.0, -s, c, 0.0], [0.0, 0.0, 0.0, 1.0]];
-        let (s, c) = self.rotation.z.sin_cos();
-        let rotation_z = [[c, s, 0.0, 0.0], [-s, c, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
-        let (s, c) = self.rotation.y.sin_cos();
-        let rotation_y = [[c, 0.0, -s, 0.0], [0.0, 1.0, 0.0, 0.0], [s, 0.0, c, 0.0], [0.0, 0.0, 0.0, 1.0]];
-        let Vector3 { x: tx, y: ty, z: tz } = self.translation;
-        let translation = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [tx, ty, tz, 1.0]];
-        [rotation_x, rotation_z, rotation_y, translation].iter().fold(scale, |result, m| multiply(&result, m))
+        Matrix4x4::from_scale(self.scale)
+            * Matrix4x4::from_rotation_x(self.rotation.x)
+            * Matrix4x4::from_rotation_z(self.rotation.z)
+            * Matrix4x4::from_rotation_y(self.rotation.y)
+            * Matrix4x4::from_translation(self.translation)
     }
 
     pub(crate) fn read(br: &mut Reader, unicode: bool) -> Result<Self> {
@@ -115,18 +106,6 @@ impl Node {
     }
 }
 
-fn multiply(a: &Matrix4x4, b: &Matrix4x4) -> Matrix4x4 {
-    a.map(|row| {
-        let mut result = [0.0; 4];
-        for (value, other) in row.iter().zip(b) {
-            for (sum, factor) in result.iter_mut().zip(other) {
-                *sum += value * factor;
-            }
-        }
-        result
-    })
-}
-
 /// The transform from a node's space to the model's. None when a node in the chain doesn't exist or the parents form
 /// a loop.
 pub fn compute_bone_world_matrix(nodes: &[Node], index: usize) -> Option<Matrix4x4> {
@@ -137,7 +116,7 @@ pub fn compute_bone_world_matrix(nodes: &[Node], index: usize) -> Option<Matrix4
             return Some(matrix);
         }
         node = nodes.get(usize::try_from(node.parent_index).ok()?)?;
-        matrix = multiply(&matrix, &node.compute_local_transform());
+        matrix = matrix * node.compute_local_transform();
     }
     None
 }
