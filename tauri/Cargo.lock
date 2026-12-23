@@ -3139,6 +3139,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-collision"
+version = "3.0.0"
+dependencies = [
+ "sb-assets",
+ "sb-containers",
+ "sb-havok",
+ "sb-hkgeom",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-containers"
 version = "3.0.0"
 dependencies = [

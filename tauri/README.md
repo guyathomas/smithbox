@@ -27,6 +27,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-msb` | Maps (MSB) |
 | `crates/sb-maps` | Maps as the editors load and save them, and what is known about their fields |
 | `crates/sb-hkgeom` | Collision and navigation geometry in Havok files |
+| `crates/sb-collision` | What the collision editors do to a mesh: moving, cutting, simplifying, fall walls, new shapes, names |
 | `crates/sb-fbx` | FBX files (binary and ASCII), and animations and skinned meshes in them |
 | `crates/sb-fxmodel` | One model over the effect files of every game, and the simulation that previews them |
 | `crates/sb-viewport` | The viewport without a GPU or a window: transforms, rays, boxes, draw groups, input, the camera |
