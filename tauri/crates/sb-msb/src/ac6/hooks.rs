@@ -5,11 +5,12 @@ use crate::file::{write_text, Layout, Sections};
 use crate::{Encoding, Entry, ReadCx, WriteCx};
 use sb_io::{Error, Reader, Result, Writer};
 
-/// `Region::type_offset`: 0 for a new region, `READ` for one that had data of its kind in the file, or else what
-/// `missing` gives.
-const READ: i64 = 1;
+/// What `Region::type_offset` is for a region that had data in the file. For a new one it is 0, or else what `missing`
+/// gives. The kind is part of both, as another kind may need data or have none.
+fn read(v: &Region) -> i64 {
+    1 + v.kind_index() as i64
+}
 
-/// The region had no data of its kind in the file. The kind is part of it, as another kind may need data.
 fn missing(v: &Region) -> i64 {
     -1 - v.kind_index() as i64
 }
@@ -41,7 +42,7 @@ fn is_empty(v: &Region) -> bool {
 /// The C# writes the data only if the file had it, and so loses that of new regions.
 fn has_data(v: &Region) -> bool {
     match v.type_offset {
-        READ => true,
+        offset if offset == read(v) => true,
         offset if offset == missing(v) => v.data != without_data(v),
         _ => !is_empty(v),
     }
@@ -117,7 +118,7 @@ pub mod region_3 {
             v.data = without_data(v);
             return Ok(());
         }
-        v.type_offset = READ;
+        v.type_offset = super::read(v);
         let position = cx.start().checked_add(offset).filter(|&position| position >= 0);
         r.set_position(position.ok_or_else(|| Error::invalid_data(format!("Unexpected offset type {offset:#X}")))?);
         v.read_section(Section::type_data, r, cx)?;

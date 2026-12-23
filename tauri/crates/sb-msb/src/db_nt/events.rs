@@ -191,12 +191,15 @@ layout! {
 
 structs! {
     pub struct MapOffset as "SoulsFormats.MSB_DB_NT+Event+MapOffset" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     MapOffset in Section {
         type_data {
+            rest(rest),
         }
     }
 }

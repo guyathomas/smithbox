@@ -13,6 +13,9 @@ pub trait Layout {
 
 /// The parts of a kind's data, which the layout of the entry puts in their place. `S` is the `Section` of the param.
 pub trait Sections<S> {
+    /// Whether the kind has a place for it.
+    fn can_have(&self, section: S) -> bool;
+    /// Whether there is something in it, which some kinds leave open.
     fn has(&self, section: S) -> bool;
     fn read_section(&mut self, section: S, r: &mut Reader, cx: &mut ReadCx) -> Result<()>;
     fn write_section(&self, section: S, w: &mut Writer, cx: &mut WriteCx) -> Result<()>;
@@ -35,7 +38,9 @@ pub struct ReadCx {
     pub version: i32,
     names: [NameList; ParamId::COUNT],
     name: String,
+    entry: i64,
     start: i64,
+    end: i64,
     offsets: Vec<(&'static str, i64)>,
     text_left: usize,
 }
@@ -44,6 +49,7 @@ pub struct ReadCx {
 #[derive(Debug)]
 pub struct Scope<T> {
     start: i64,
+    end: i64,
     offsets: Vec<T>,
 }
 
@@ -54,7 +60,9 @@ impl ReadCx {
             version: 0,
             names: Default::default(),
             name: String::new(),
+            entry: 0,
             start: 0,
+            end: length,
             offsets: Vec::new(),
             // Far more than the text in a file, unless many entries of a damaged one share it
             text_left: usize::try_from(length).unwrap_or_default().saturating_mul(4),
@@ -70,18 +78,32 @@ impl ReadCx {
         self.names[param as usize].tell_apart();
     }
 
-    pub fn begin_entry(&mut self, name: String) {
+    /// `end` is where the next entry starts, or whatever comes next.
+    pub fn begin_entry(&mut self, name: String, start: i64, end: i64) {
         self.name = name;
+        self.entry = start;
+        self.end = end;
     }
 
     #[doc(hidden)]
     pub fn enter(&mut self, start: i64) -> Scope<(&'static str, i64)> {
-        Scope { start: std::mem::replace(&mut self.start, start), offsets: std::mem::take(&mut self.offsets) }
+        let offsets = std::mem::take(&mut self.offsets);
+        // What the first offset past this one leads to. With two that lead here, there is nothing in one of them
+        let places = offsets
+            .iter()
+            .filter(|(label, _)| !label.starts_with("count of "))
+            .filter_map(|(_, offset)| self.start.checked_add(*offset));
+        let here = places.clone().filter(|&position| position == start).count();
+        let next = places
+            .filter(|&position| position > start || here > 1)
+            .fold(self.end, |end, position| end.min(position.max(start)));
+        Scope { start: std::mem::replace(&mut self.start, start), end: std::mem::replace(&mut self.end, next), offsets }
     }
 
     #[doc(hidden)]
     pub fn leave(&mut self, scope: Scope<(&'static str, i64)>) {
         self.start = scope.start;
+        self.end = scope.end;
         self.offsets = scope.offsets;
     }
 
@@ -126,6 +148,24 @@ impl ReadCx {
         std::mem::take(&mut self.name)
     }
 
+    /// Everything from here to whatever comes next in the file.
+    pub fn rest(&mut self, r: &mut Reader) -> Result<Vec<u8>> {
+        // A damaged offset can lead out of the file, or be 0
+        let position = r.position();
+        let nothing = position < 0 || position == self.entry;
+        let size = if nothing { 0 } else { self.end.saturating_sub(position).max(0) as usize };
+        self.take_room(size)?;
+        Ok(r.read_bytes(size)?.to_vec())
+    }
+
+    fn take_room(&mut self, size: usize) -> Result<()> {
+        self.text_left = self
+            .text_left
+            .checked_sub(size)
+            .ok_or_else(|| Error::invalid_data("The entries have more in them than the file can hold"))?;
+        Ok(())
+    }
+
     /// Reads terminated text.
     pub fn text(&mut self, r: &mut Reader, encoding: Encoding) -> Result<String> {
         let text = match encoding {
@@ -133,10 +173,7 @@ impl ReadCx {
             Encoding::ShiftJis => r.read_shift_jis()?,
             Encoding::Ascii => r.read_ascii()?,
         };
-        self.text_left = self
-            .text_left
-            .checked_sub(text.len() + 1)
-            .ok_or_else(|| Error::invalid_data("The entries have more text than the file can hold"))?;
+        self.take_room(text.len() + 1)?;
         Ok(text)
     }
 }
@@ -242,7 +279,7 @@ impl<'a> WriteCx<'a> {
     #[doc(hidden)]
     pub fn enter(&mut self, start: i64) -> Scope<(&'static str, Option<i64>)> {
         self.depth += 1;
-        Scope { start: std::mem::replace(&mut self.start, start), offsets: std::mem::take(&mut self.offsets) }
+        Scope { start: std::mem::replace(&mut self.start, start), end: 0, offsets: std::mem::take(&mut self.offsets) }
     }
 
     #[doc(hidden)]
@@ -275,6 +312,21 @@ impl<'a> WriteCx<'a> {
             *filled = Some(position);
         }
         w.fill_varint(self.key(label), if present { position - self.start } else { 0 })
+    }
+
+    /// Fills an offset in with a value as it was in the file.
+    pub fn fill_offset_value(&mut self, w: &mut Writer, label: &'static str, value: i64) -> Result<()> {
+        w.fill_varint(self.key(label), value)
+    }
+
+    /// Runs something that writes elsewhere to look at the result, and forgets what it noted of missing names.
+    pub(crate) fn try_out<T>(&mut self, action: impl FnOnce(&mut Self) -> T) -> T {
+        let (unresolved, bones, too_large) = (self.unresolved.len(), self.bone_names.len(), self.too_large);
+        let result = action(self);
+        self.unresolved.truncate(unresolved);
+        self.bone_names.truncate(bones);
+        self.too_large = too_large;
+        result
     }
 
     /// The position an offset was filled in with.
@@ -595,6 +647,20 @@ pub fn read_names<I: FileIndex>(
     field.set_names(|| {
         let index = I::read(r)?.to_index();
         cx.name_at(param, kind, index)
+    })
+}
+
+/// The same with the other search of C#, which counts up to the index and so doesn't mind a negative one.
+pub fn read_names_in<I: FileIndex>(
+    field: &mut impl NameField,
+    r: &mut Reader,
+    cx: &mut ReadCx,
+    param: ParamId,
+    kind: Option<&'static str>,
+) -> Result<()> {
+    field.set_names(|| {
+        let index = I::read(r)?.to_index();
+        cx.name_at(param, kind, index.max(-1))
     })
 }
 

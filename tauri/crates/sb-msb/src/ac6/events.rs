@@ -21,6 +21,8 @@ entries! {
         entity_id "EntityID": i32 = -1,
         part_name "PartName" (hidden) [MSBReference(ReferenceType = "SoulsFormats.MSB_AC6+Part")]:
             Option<String> = None,
+        /// Which blocks the file lacked, as `Entry::missing_blocks` says.
+        missing_blocks "MissingBlocks" (hidden): i64 = 0,
     }
 
     pub enum EventData {
@@ -42,7 +44,7 @@ entries! {
 layout! {
     Event {
         offset(name: any), fields(event_id), kind(i32), fields(type_index), consts(i32: 0), offset(common: any),
-        offset(type_data: type_data),
+        offset(type_data: type_data or missing),
         at(name) {
             name(utf16), align(8),
         },
@@ -50,7 +52,7 @@ layout! {
             refs(i32, Parts, part_name), refs(i32, Regions, region_name), fields(entity_id), consts(i8: -1),
             consts(u8: 0, 0, 0),
         },
-        at(type_data: type_data?) {
+        at(type_data: type_data or missing) {
             section(type_data),
         },
     }

@@ -2,7 +2,7 @@ mod common;
 
 use sb_io::SoulsFile;
 use sb_msb::ac6::events::{Event, EventData};
-use sb_msb::ac6::parts::PartData;
+use sb_msb::ac6::parts::{Part, PartData};
 use sb_msb::ac6::regions::{Region, RegionData};
 use sb_msb::ac6::MapFile;
 use sb_msb::{Entry, Shape};
@@ -69,16 +69,17 @@ fn survives_damage() {
 fn damage_does_what_it_does_in_csharp() {
     common::check_damaged_except::<MapFile>(
         "ac6",
-        // An event or a struct of a part that is missing, or shouldn't be there
-        |error, _| error.contains("must not be 0") || error.contains("should be 0"),
+        // A struct of a part that shouldn't be there
+        |error, _| error.contains("should be 0"),
         |msb, csharp, lenient| {
             msb.routes.entries.iter_mut().for_each(|route| route.name.clear());
-            // An event without data gets that of a new one, not zeros and the first part
-            let has_no_data = |event: &Event| {
-                matches!(event.data, EventData::Treasure(_) | EventData::Generator(_))
-                    && event.data == Event::new_of(event.kind_index()).data
-            };
-            lenient && (csharp == "unwritable" || msb.events.entries.iter().any(has_no_data))
+            // An event without data stays without, and isn't given zeros and the first part. The C# fails for a part
+            // A composite shape without data refers to nothing, not to the first region
+            let empty = Shape::Composite { children: Default::default() };
+            lenient && csharp == "unwritable"
+                || msb.regions.entries.iter().any(|region| region.shape == empty)
+                || msb.events.entries.iter().any(|event| event.missing_blocks != 0)
+                || csharp == "unwritable" && msb.parts.entries.iter().any(|part| part.missing_blocks != 0)
         },
     );
 }
@@ -107,10 +108,59 @@ fn writes_the_data_of_new_and_changed_regions() {
     let bytes = msb.to_bytes().unwrap();
     let read = MapFile::from_bytes(&bytes).unwrap();
     for name in ["EntryPoints without", "JumpEdgeRestrictions without"] {
-        assert_eq!(read.regions.entries[entry(&read, name)].type_offset, 1, "{name}");
+        assert!(read.regions.entries[entry(&read, name)].type_offset > 0, "{name}");
     }
     assert_eq!(read.regions.entries[entry(&read, "EntryPoints without")].data, msb.regions.entries[point].data);
     assert_eq!(read.regions.entries[entry(&read, "SFX without")], msb.regions.entries[sfx]);
+}
+
+/// The C# gives such an event zeros and the first part and region, and can't save such a part.
+#[test]
+fn keeps_that_events_and_parts_lack_data() {
+    let lacking = |kind: usize| ((kind as i64 + 1) << 32) | 0xFFFF_FFFF;
+    let mut msb = MapFile::default();
+    for i in 0..Event::KINDS.len() {
+        msb.events.entries.push(Event { missing_blocks: lacking(i), ..Event::new_of(i) });
+    }
+    for i in 0..Part::KINDS.len() {
+        msb.parts.entries.push(Part { missing_blocks: lacking(i), ..Part::new_of(i) });
+    }
+    let mut msb = rewrite(&msb);
+    for event in &msb.events.entries {
+        assert_eq!(event.missing_blocks != 0, event.kind().name != "Other", "{}", event.kind().name);
+        assert_eq!(event.data, Event::new_of(event.kind_index()).data);
+    }
+    let with_gparam = |part: &&Part| !matches!(part.kind().name, "Player" | "ConnectCollision");
+    assert!(msb.parts.entries.iter().filter(with_gparam).all(|part| part.missing_blocks != 0));
+
+    // Something put in it, or another kind, brings it back
+    let treasure = &mut msb.events.entries[kind::<Event>("Treasure")];
+    let EventData::Treasure(data) = &mut treasure.data else { unreachable!() };
+    data.action_button_id += 1;
+    let treasure = treasure.data.clone();
+    let enemy = &mut msb.parts.entries[kind::<Part>("Enemy")];
+    let PartData::Enemy(data) = &mut enemy.data else { unreachable!() };
+    data.gparam_config_struct.light_id += 1;
+    let enemy = enemy.data.clone();
+    msb.parts.entries.push(msb.parts.entries[kind::<Part>("MapPiece")].change_kind(kind::<Part>("Asset")));
+    let read = rewrite(&msb);
+    let event = &read.events.entries[kind::<Event>("Treasure")];
+    assert_eq!((&event.data, event.missing_blocks), (&treasure, 0));
+    let part = &read.parts.entries[kind::<Part>("Enemy")];
+    assert_eq!((&part.data, part.missing_blocks), (&enemy, 0));
+    let assets: Vec<_> = read.parts.of_kind("Asset").map(|part| part.missing_blocks != 0).collect();
+    assert_eq!(assets, [true, false]);
+}
+
+/// Their offset is 0 in the maps of the game.
+#[test]
+fn gives_no_data_to_a_region_that_becomes_a_kind_without_any() {
+    let mut msb = MapFile::default();
+    msb.regions.entries.push(new_region("BigJump"));
+    let mut msb = rewrite(&msb);
+    assert!(msb.regions.entries[0].type_offset > 0);
+    msb.regions.entries[0] = msb.regions.entries[0].change_kind(kind::<Region>("JumpEdgeRestriction"));
+    assert!(rewrite(&msb).regions.entries[0].type_offset < 0);
 }
 
 #[test]

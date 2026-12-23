@@ -26,8 +26,8 @@ Nothing is left out, apart from what `msb.md` lists for all games.
 - **Where:** Region.Sound without data **Problem:** Reading fails on a null list **Handled by:** Reading fails, with a message
 - **Where:** Route.Name **Problem:** Read, then forgotten, so saving loses it **Handled by:** Kept
 - **Where:** Event.PatrolRoute, a new one **Problem:** Writes 64 region names where 24 are read **Handled by:** 24
-- **Where:** Part without a struct its kind has (Gparam, SceneGparam, Grass, UnkT58, UnkT90, UnkTA0) **Problem:** Read, but can't be saved. One that its kind doesn't have is lost **Handled by:** Reading fails, unless asserts are ignored: then the missing struct is that of a new part
-- **Where:** Event without data, though its kind has some **Problem:** Read as zeros, so it refers to the first part or region, and is saved like that **Handled by:** Reading fails, unless asserts are ignored: then it has the data of a new event
+- **Where:** Part without a struct its kind has (Gparam, SceneGparam, Grass, UnkT58, UnkT90, UnkTA0) **Problem:** Read, but can't be saved. One that its kind doesn't have is lost **Handled by:** The part stays without it, and shows that of a new part. It gets one once something is changed in it, or once the part becomes another kind. One that its kind doesn't have is refused, unless asserts are ignored
+- **Where:** Event without data, though its kind has some **Problem:** Read as zeros, so it refers to the first part or region, and is saved like that **Handled by:** The same as for parts
 - **Where:** EnvMapPoint.EnvMapNumber below version 52 **Problem:** The file has no place for it, so a value is lost **Handled by:** The same
 
 ## Deliberate differences
@@ -51,5 +51,5 @@ Nothing is left out, apart from what `msb.md` lists for all games.
 
 ## Unverified
 
-- No real game file was tested. A real map with an event or a part that lacks its data would be refused: see "C# bugs"
+- No real game file was tested
 - Only run on Linux x64

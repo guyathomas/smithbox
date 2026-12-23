@@ -74,6 +74,8 @@ entries! {
         unk_e13 "UnkE13" (hidden): u8 = 0,
         unk_e1a "UnkE1A" (hidden): u8 = 0,
         unk_e1b "UnkE1B" (hidden): u8 = 0,
+        /// Which blocks the file lacked, as `Entry::missing_blocks` says.
+        missing_blocks "MissingBlocks" (hidden): i64 = 0,
     }
 
     pub enum PartData {
@@ -105,9 +107,10 @@ layout! {
     Part {
         offset(name: any), kind(u32), fields(type_index), refs(i32, Models, model_name), consts(i32: 0),
         offset(source: any), fields(position, rotation, scale, layer_index), consts(i32: -1, 1), offset(unk_t50: any),
-        offset(unk_t58: unk_offset_t58), offset(common: any), offset(type_data: any), offset(gparam: gparam_struct),
-        offset(scene_gparam: scene_gparam_struct), offset(grass: grass_struct), offset(unk_t88: any),
-        offset(unk_t90: unk_offset_t90), offset(unk_t98: any), offset(unk_ta0: unk_offset_ta0), consts(i64: 0, 0, 0),
+        offset(unk_t58: unk_offset_t58 or missing), offset(common: any), offset(type_data: any),
+        offset(gparam: gparam_struct or missing), offset(scene_gparam: scene_gparam_struct or missing),
+        offset(grass: grass_struct or missing), offset(unk_t88: any), offset(unk_t90: unk_offset_t90 or missing),
+        offset(unk_t98: any), offset(unk_ta0: unk_offset_ta0 or missing), consts(i64: 0, 0, 0),
         at(name) {
             name(utf16),
         },
@@ -117,7 +120,7 @@ layout! {
         at(unk_t50: unk_offset_t50) {
             section(unk_offset_t50),
         },
-        at(unk_t58: unk_offset_t58?) {
+        at(unk_t58: unk_offset_t58 or missing) {
             section(unk_offset_t58),
         },
         at(common) {
@@ -131,25 +134,25 @@ layout! {
         at(type_data) {
             section(type_data),
         },
-        at(gparam: gparam_struct?) {
+        at(gparam: gparam_struct or missing) {
             section(gparam_struct),
         },
-        at(scene_gparam: scene_gparam_struct?) {
+        at(scene_gparam: scene_gparam_struct or missing) {
             section(scene_gparam_struct),
         },
-        at(grass: grass_struct?) {
+        at(grass: grass_struct or missing) {
             section(grass_struct),
         },
         at(unk_t88: unk_offset_t88) {
             section(unk_offset_t88),
         },
-        at(unk_t90: unk_offset_t90?) {
+        at(unk_t90: unk_offset_t90 or missing) {
             section(unk_offset_t90),
         },
         at(unk_t98: unk_offset_t98) {
             section(unk_offset_t98),
         },
-        at(unk_ta0: unk_offset_ta0?) {
+        at(unk_ta0: unk_offset_ta0 or missing) {
             section(unk_offset_ta0),
         },
     }

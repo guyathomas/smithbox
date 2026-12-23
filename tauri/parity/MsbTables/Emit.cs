@@ -280,6 +280,24 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         }
     }
 
+    private static string TrimOption(string type) => type.StartsWith("Option<") ? type[7..^1] : type;
+
+    /// <summary>Keeps what the C# loses of data it knows nothing of.</summary>
+    private void WriteRest(StringBuilder text, Generator.Kind kind)
+    {
+        var data = kind.Layout.Sections.FirstOrDefault(s => s.Section == "type_data").Ops;
+        if (data == null)
+            return;
+        var empty = data.Count == 0 && param.Entry.Name == "Event";
+        // Offsets that nothing is read from. The hook has to read it
+        var offsets = data.Any(op => op.Is("offset")) && data.All(op => op.Text != "at") && data.Any(op => op.Is("hook"));
+        if (!empty && !offsets)
+            return;
+        text.Append($"        /// Data that isn't known, as it is in the file.\n        rest \"Rest\" (hidden): Vec<u8> = Vec::new(),\n");
+        if (empty)
+            data.Add(Op.Of("rest(rest)", ""));
+    }
+
     // ---- Types ----
 
     /// <summary>A struct that entries have, with its layout.</summary>
@@ -363,6 +381,8 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         text.Append($"    pub struct {name} as {Names.Quote(FullName(param.Entry))} {{\n");
         WriteFields(text, common);
         WriteIgnored(text, head);
+        if (head.Any(op => op.Text == "at" && Generator.CanMiss(param, op)))
+            text.Append("        /// Which blocks the file lacked, as `Entry::missing_blocks` says.\n        missing_blocks \"MissingBlocks\" (hidden): i64 = 0,\n");
         text.Append($"    }}\n\n    pub enum {name}Data {{\n");
         var kinds = new StringBuilder();
         foreach (var kind in param.Kinds)
@@ -382,22 +402,27 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             bool CanBeNull(Field f) => generator.Hooks.Any(h => h.Write?.Contains($"if ({f.Member.Name} == null)") == true);
             var fields = Fields(kind.New, t => !t.IsAssignableFrom(param.Entry))
                 .Select(f => IsNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})", IsNull = true } : f)
-                .Select(f => !f.IsNull && CanBeNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})" } : f).ToList();
+                .Select(f => !f.IsNull && CanBeNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})" } : f)
+                .Select(f => kind.Layout.Extra.Contains(Names.Snake(f.Member.Name)) ? f with { Type = $"Option<{TrimOption(f.Type)}>", Default = "None", IsNull = false } : f).ToList();
             var own = new StringBuilder("\nstructs! {\n");
             Doc(own, "    ", source.Summary(data));
             own.Append($"    pub struct {data.Name} as {Names.Quote(FullName(data))} {{\n");
             WriteFields(own, fields);
             WriteIgnored(own, kind.Layout.Sections.SelectMany(s => s.Ops));
+            WriteRest(own, kind);
             own.Append("    }\n}\n");
-            var unread = Unread(kind.Type, fields, kind.New);
+            var unread = Unread(kind.Type, fields.Where(f => !kind.Layout.Extra.Contains(Names.Snake(f.Member.Name))).ToList(), kind.New);
             if (unread.Count > 0 && kind.Layout.Sections.Count == 0)
                 report.Add(kind.Type, $"has nowhere to put {string.Join(", ", unread.Select(op => op.Text))}");
             own.Append($"\nlayout! {{\n    {data.Name} in Section {{\n");
             foreach (var (section, ops) in kind.Layout.Sections)
             {
-                own.Append($"        {section} {{\n");
-                Ops(own, [.. unread, .. ops], 3);
-                unread = [];
+                // These come only if there is something in their field, and don't always get read
+                var extra = kind.Layout.Extra.Contains(section);
+                own.Append($"        {section}{(extra ? $" if {section}" : "")} {{\n");
+                Ops(own, extra ? ops : [.. unread, .. ops], 3);
+                if (!extra)
+                    unread = [];
                 own.Append("        }\n");
             }
             own.Append("    }\n}\n");
@@ -546,7 +571,8 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
                 var skips = System.Text.RegularExpressions.Regex.Match(at?.ReadCondition ?? "", @"^(Has\w+ && )?\w+ != 0L?$");
                 // A hook beside it may have its own check
                 var skipped = op.Condition == null && skips.Success && !(skips.Groups[1].Success && all.Any(o => o.Is("hook")));
-                var presence = at == null || (op.Condition == null && !skipped) ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
+                var presence = at != null && Generator.CanMiss(param, at) ? Presence(at)
+                    : at == null || (op.Condition == null && !skipped) ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
                 op = Op.Of(presence == "" ? $"offset({op.Label})" : $"offset({op.Label}: {presence})", "");
             }
             else if (op.Text == "at")
@@ -588,11 +614,14 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     {
         // The reader also accepts 0
         var optional = System.Text.RegularExpressions.Regex.IsMatch(at.ReadCondition ?? "", @"^(\w+ && |Shape\.HasShapeData && )?\w+ != 0L?$") ? "?" : "";
+        var section = at.Body.FirstOrDefault(op => op.Is("section"));
+        if (Generator.CanMiss(param, at))
+            return section.Text[8..^1] + " or missing";
         if (at.Condition == null)
             return optional == "" ? "" : "any?";
         if (at.Condition == "Shape.HasShapeData")
             return "shape" + optional;
-        if (at.Body.FirstOrDefault(op => op.Is("section")) is { } section)
+        if (section != null)
             return section.Text[8..^1] + optional;
         report.Add(param.Entry, $"{at.Label} depends on something the layout can't say: {at.Condition}");
         return "";

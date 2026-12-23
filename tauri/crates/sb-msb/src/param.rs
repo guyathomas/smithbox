@@ -1,4 +1,4 @@
-use crate::file::{write_text, Layout, ReadCx, WriteCx};
+use crate::file::{write_text, Layout, ReadCx, Sections, WriteCx};
 use crate::names::{disambiguate, reambiguate, ParamId};
 use crate::Shape;
 use sb_fields::{FieldError, Object, ObjectValue, TypeRef};
@@ -115,6 +115,14 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
         None
     }
 
+    /// The sections that the file lacked though the kind has them: a bit for each, and above them the kind, as another
+    /// kind may need them. 0 for none.
+    fn missing_blocks(&self) -> i64 {
+        0
+    }
+
+    fn set_missing_blocks(&mut self, _blocks: i64) {}
+
     fn kind(&self) -> &'static Kind {
         &Self::KINDS[self.kind_index()]
     }
@@ -137,6 +145,42 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
         sb_fields::copy_matching(self, &mut entry);
         entry
     }
+}
+
+fn missing_mark(kind: usize, section: u32) -> i64 {
+    ((kind as i64 + 1) << 32) | (1 << section)
+}
+
+/// Remembers that the file lacks a section, if the entry should have it.
+#[doc(hidden)]
+pub fn note_missing<S>(entry: &mut (impl Entry + Sections<S>), section: S, number: u32) {
+    if entry.has(section) {
+        entry.set_missing_blocks(entry.missing_blocks() | missing_mark(entry.kind_index(), number));
+    }
+}
+
+/// Whether the file lacked a section, and nothing was put in it since.
+#[doc(hidden)]
+pub fn is_missing<S: Copy, E: Entry + Sections<S>>(
+    entry: &E,
+    section: S,
+    number: u32,
+    w: &Writer,
+    cx: &mut WriteCx,
+) -> Result<bool> {
+    let (kind, blocks) = (entry.kind_index(), entry.missing_blocks());
+    if blocks >> 32 != kind as i64 + 1 || blocks & (1 << number) == 0 {
+        return Ok(false);
+    }
+    cx.try_out(|cx| {
+        let mut bytes = |entry: &E| {
+            let mut copy = Writer::new(w.big_endian);
+            copy.varint_long = w.varint_long;
+            entry.write_section(section, &mut copy, cx)?;
+            Ok::<_, Error>(copy.data().to_vec())
+        };
+        Ok(bytes(entry)? == bytes(&E::new_of(kind))?)
+    })
 }
 
 /// A list of entries of one sort. They are written by kind, in the order of `Entry::KINDS`, whatever their order here.
@@ -298,7 +342,8 @@ fn min_size<E: Entry>() -> usize {
 }
 
 impl<E: Entry> FileParam for Param<E> {
-    type Scan = Vec<(i64, usize, String)>;
+    /// Where each entry starts, its kind and its name, and where the next param starts.
+    type Scan = (Vec<(i64, usize, String)>, i64);
 
     fn scan(&mut self, format: &Format, r: &mut Reader, cx: &mut ReadCx) -> Result<Self::Scan> {
         let header = read_header(format, r, E::VERSION, E::PARAM_NAME)?;
@@ -337,15 +382,19 @@ impl<E: Entry> FileParam for Param<E> {
             cx.tell_apart(E::PARAM);
         }
         r.set_position(next);
-        Ok(header.entries.into_iter().zip(kinds).zip(names).map(|((start, kind), name)| (start, kind, name)).collect())
+        let entries = header.entries.into_iter().zip(kinds).zip(names);
+        Ok((entries.map(|((start, kind), name)| (start, kind, name)).collect(), next))
     }
 
-    fn read(&mut self, scan: Self::Scan, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
+    fn read(&mut self, (scan, next): Self::Scan, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
         cx.version = self.version;
         self.entries = Vec::with_capacity(scan.len());
+        let mut ends: Vec<_> = scan.iter().map(|(start, ..)| *start).chain([next, r.length()]).collect();
+        ends.sort_unstable();
         for (start, kind, name) in scan {
             r.set_position(start);
-            cx.begin_entry(name);
+            let end = ends.get(ends.partition_point(|&end| end <= start)).copied().unwrap_or(start);
+            cx.begin_entry(name, start, end);
             let mut entry = E::new_of(kind);
             entry.read(r, cx)?;
             self.entries.push(entry);

@@ -24,7 +24,7 @@ What the agents that wrote it reported: the engine, the field access crate, the 
 ## C# bugs
 
 - **Where:** MSBE, Asset.UnkT54PartName **Problem:** Looked up without its owner: a name in other case isn't found, and the message doesn't say which part it is **Handled by:** Found in any case like all other names, with the usual message
-- **Where:** References to events, where events can have the same name: patrols in MSBS, MSB3 and MSBB, environments in MSB1 **Problem:** Only the name is kept, so on save the reference goes to the first with that name. If the name is blank, it is lost. MSBB also takes an earlier name in other case **Handled by:** The reference says which one it means: `path {2}` is the second called `path`, ` {1}` the first without a name. The names of the events stay as they are. If the one it means is gone, it is a missing reference. Not for DS2, whose references take the last
+- **Where:** References to events, where events can have the same name: patrols in MSBS, MSB3 and MSBB, environments in MSB1 **Problem:** Only the name is kept, so on save the reference goes to the first with that name. If the name is blank, it is lost. MSBB also takes an earlier name in other case **Handled by:** The reference says which one it means: `path {2}` is the second called `path`, ` {1}` the first without a name. The names of the events stay as they are. Not for DS2, whose references take the last. The number is counted again when saving: if an earlier event with that name is added, removed, moved or renamed, the reference means another one, or is missing. Whatever edits events has to change such references too
 - **Where:** 64-bit offsets in every game **Problem:** Cut to 32 bits, so a damaged file is read from elsewhere **Handled by:** Reading fails
 - **Where:** MSB_NR, GetEntries **Problem:** Leaves out Events.AutoDrawGroups and the regions StaticWaypoints, MapGridLayerConnections, EnemySpawnPoints, SoundStates, MapVisibilityOverrides and OpenCharacterActivateLimits, so saving loses them **Handled by:** The generated tables write them after all other kinds
 - **Where:** MSB_DB_NT, GetEntries **Problem:** The same for the regions EnemySpawnPoints, SoundStates and OpenCharacterActivateLimits **Handled by:** The same
@@ -123,4 +123,7 @@ Things already found:
 - AC6 fixtures need `Complete` for patrol routes, sounds and routes.
 - DS1's new generators have empty lists where the file has 4 and 32 items: use `check_except` for SpawnPointIndices, SpawnPartIndices and their names.
 - A value that C# reads, forgets and writes as a constant becomes a hidden field, `ignored1` and so on. Its damage test needs `check_damaged_with`, which first takes out what C# loses.
+- `at(gparam: gparam_struct or missing)`: the reader accepts that the file lacks a section its kind has. The generator writes it where no hook of the entry has its own rule. The entry keeps that in the hidden field `missing_blocks` and is saved without the section, until there is something in it.
+- `unk88_data if unk88_data { some(unk88_data) }`: a section the C# reads but doesn't write. It is kept if the file has it.
+- `rest(rest)`: data the C# has no fields for, up to whatever comes next in the file.
 - A string block with a smallest size: take `cx.position_of("name")` in a hook and pad the rest.

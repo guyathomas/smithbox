@@ -1,12 +1,25 @@
 mod common;
 
 use sb_io::SoulsFile;
+use sb_msb::db_nt::events::EventData;
 use sb_msb::db_nt::parts::{Asset, Part, PartData, SceneGparamStruct};
 use sb_msb::db_nt::MapFile;
 use sb_msb::Entry;
 
 /// What is null in the C# before a map is read, but always there in the file.
 const NEW: &[&str] = &["SceneGparamData", "ConnectionMapID"];
+/// What a new part has in the C#, though it isn't written.
+const EXTRA: &[&str] = &[
+    "MapPieces.GparamData",
+    "MapPieces.Unk88Data",
+    "Collisions.UnkA0Data",
+    "DummyAssets.DisplayData",
+    "DummyAssets.GparamData",
+    "DummyAssets.Unk88Data",
+    "DummyEnemies.DisplayData",
+    "DummyEnemies.GparamData",
+    "Assets.Unk88Data",
+];
 /// What the C# leaves out of an asset it reads, and so can't write.
 const INNER: &[&str] = &["InnerStruct68", "InnerStruct70", "InnerStruct78", "InnerStruct80"];
 
@@ -29,6 +42,20 @@ fn scene_gparam(part: &mut Part) -> Option<&mut SceneGparamStruct> {
         PartData::Asset(part) => Some(&mut part.scene_gparam_data),
         PartData::PrefabAsset(part) => Some(&mut part.scene_gparam_data),
         PartData::ConnectCollision(_) => None,
+    }
+}
+
+/// Takes out the blocks that the kind of a part shouldn't have.
+fn lose_extra(part: &mut Part) -> bool {
+    match &mut part.data {
+        PartData::MapPiece(part) => part.gparam_data.take().is_some() | part.unk88_data.take().is_some(),
+        PartData::Collision(part) => part.unk_a0_data.take().is_some(),
+        PartData::DummyAsset(part) => {
+            part.display_data.take().is_some() | part.gparam_data.take().is_some() | part.unk88_data.take().is_some()
+        }
+        PartData::DummyEnemy(part) => part.display_data.take().is_some() | part.gparam_data.take().is_some(),
+        PartData::Asset(part) => part.unk88_data.take().is_some(),
+        _ => false,
     }
 }
 
@@ -64,7 +91,7 @@ fn reads_and_writes() {
 
 #[test]
 fn makes_new_entries() {
-    common::check_new::<MapFile>("db_nt/new", NEW);
+    common::check_new::<MapFile>("db_nt/new", &[NEW, EXTRA].concat());
     assert_eq!(MapFile::default().to_bytes().unwrap(), common::fixture("db_nt/empty.msb"));
 }
 
@@ -84,6 +111,17 @@ fn damage_does_what_it_does_in_csharp() {
         |error, _| error.contains("should be 0") || error.contains("Unexpected struct98"),
         |msb, csharp, lenient| {
             msb.parts.entries.iter_mut().filter_map(scene_gparam).for_each(move_values);
+            for event in &mut msb.events.entries {
+                if let EventData::MapOffset(event) = &mut event.data {
+                    event.rest.clear();
+                }
+            }
+            // The C# reads blocks a kind shouldn't have, but leaves them out. It adds missing ones,
+            // or fails
+            let extra = msb.parts.entries.iter_mut().map(lose_extra).fold(false, |any, lost| any | lost);
+            if extra && csharp.starts_with("un") || msb.parts.entries.iter().any(|part| part.missing_blocks != 0) {
+                return true;
+            }
             match csharp {
                 // Of a part that lacks a block, or has one it shouldn't have
                 "unreadable" | "unwritable" if lenient => true,
@@ -110,8 +148,9 @@ fn writes_assets_it_has_read() {
     assert_ne!(filled.inner_struct80, new.inner_struct80);
 }
 
+/// No real map was seen, so there may be other data where the C# expected something it had to turn off.
 #[test]
-fn refuses_to_write_unknown_asset_data() {
+fn keeps_unknown_asset_data() {
     let bytes = common::fixture("db_nt/assets.msb");
     let offsets: Vec<u8> = [0xA0u64, 0xE0, 0x120, 0x160].iter().flat_map(|offset| offset.to_le_bytes()).collect();
     let at = bytes.windows(offsets.len()).position(|part| part == offsets).unwrap();
@@ -122,7 +161,53 @@ fn refuses_to_write_unknown_asset_data() {
         let msb = MapFile::from_bytes(&changed).unwrap();
         assert_eq!(asset(&msb.parts.entries[0]).inner_struct68, None);
         assert!(asset(&msb.parts.entries[1]).inner_struct68.is_some());
-        assert!(msb.to_bytes().unwrap_err().to_string().contains("asset"));
+        assert!(msb.to_bytes().unwrap() == changed);
+        // Also when it moves
+        let mut moved = msb.clone();
+        moved.parts.entries[0].sib_path = "A path of another length".into();
+        moved.parts.entries.reverse();
+        let read = MapFile::from_bytes(&moved.to_bytes().unwrap()).unwrap();
+        assert_eq!(asset(&read.parts.entries[1]), asset(&moved.parts.entries[1]));
+    }
+    // Something elsewhere can move away, so that isn't written
+    let mut changed = bytes.clone();
+    changed[at + 1] = 2;
+    let msb = MapFile::from_bytes(&changed).unwrap();
+    assert!(msb.to_bytes().unwrap_err().to_string().contains("asset"));
+}
+
+/// The C# can't save a part that lacks a block, and leaves out those it doesn't expect.
+#[test]
+fn keeps_which_blocks_parts_have() {
+    let mut msb = MapFile::default();
+    for i in 0..Part::KINDS.len() {
+        let missing_blocks = ((i as i64 + 1) << 32) | 0xFFFF_FFFF;
+        msb.parts.entries.push(Part { missing_blocks, ..Part::new_of(i) });
+        let mut part = Part::new_of(i);
+        match &mut part.data {
+            PartData::MapPiece(part) => {
+                (part.gparam_data, part.unk88_data) = (Some(Default::default()), Some(Default::default()));
+            }
+            PartData::Collision(part) => part.unk_a0_data = Some(Default::default()),
+            PartData::DummyAsset(part) => {
+                (part.gparam_data, part.unk88_data) = (Some(Default::default()), Some(Default::default()));
+                part.display_data = Some(Default::default());
+            }
+            PartData::DummyEnemy(part) => {
+                (part.gparam_data, part.display_data) = (Some(Default::default()), Some(Default::default()));
+            }
+            PartData::Asset(part) => part.unk88_data = Some(Default::default()),
+            _ => {}
+        }
+        msb.parts.entries.push(part);
+    }
+    let bytes = msb.to_bytes().unwrap();
+    let read = MapFile::from_bytes(&bytes).unwrap();
+    assert!(read.to_bytes().unwrap() == bytes);
+    for (read, written) in read.parts.entries.chunks(2).zip(msb.parts.entries.chunks(2)) {
+        assert!(read[0].missing_blocks > 0);
+        assert_eq!(read[0].data, written[0].data);
+        assert_eq!((&read[1].data, read[1].missing_blocks), (&written[1].data, 0));
     }
 }
 

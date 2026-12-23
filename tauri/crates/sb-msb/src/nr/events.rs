@@ -228,12 +228,15 @@ layout! {
 
 structs! {
     pub struct MapOffset as "SoulsFormats.MSB_NR+Event+MapOffset" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     MapOffset in Section {
         type_data {
+            rest(rest),
         }
     }
 }
@@ -241,24 +244,30 @@ layout! {
 structs! {
     /// A fake multiplayer interaction where the player goes to an NPC's world.
     pub struct PseudoMultiplayer as "SoulsFormats.MSB_NR+Event+PseudoMultiplayer" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     PseudoMultiplayer in Section {
         type_data {
+            rest(rest),
         }
     }
 }
 
 structs! {
     pub struct PatrolInfo as "SoulsFormats.MSB_NR+Event+PatrolInfo" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     PatrolInfo in Section {
         type_data {
+            rest(rest),
         }
     }
 }
@@ -337,24 +346,30 @@ layout! {
 
 structs! {
     pub struct SignPuddle as "SoulsFormats.MSB_NR+Event+SignPuddle" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     SignPuddle in Section {
         type_data {
+            rest(rest),
         }
     }
 }
 
 structs! {
     pub struct RetryPoint as "SoulsFormats.MSB_NR+Event+RetryPoint" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     RetryPoint in Section {
         type_data {
+            rest(rest),
         }
     }
 }
@@ -467,12 +482,15 @@ layout! {
 
 structs! {
     pub struct AutoDrawGroup as "SoulsFormats.MSB_NR+Event+AutoDrawGroup" {
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     AutoDrawGroup in Section {
         type_data {
+            rest(rest),
         }
     }
 }

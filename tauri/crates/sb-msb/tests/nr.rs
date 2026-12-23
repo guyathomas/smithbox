@@ -24,6 +24,21 @@ fn has_unwritten(msb: &MapFile) -> bool {
     })
 }
 
+/// The C# drops the data of events it has no fields for.
+fn lose_rest(msb: &mut MapFile) {
+    for event in &mut msb.events.entries {
+        match &mut event.data {
+            EventData::MapOffset(event) => event.rest.clear(),
+            EventData::PseudoMultiplayer(event) => event.rest.clear(),
+            EventData::PatrolInfo(event) => event.rest.clear(),
+            EventData::AutoDrawGroup(event) => event.rest.clear(),
+            EventData::SignPuddle(event) => event.rest.clear(),
+            EventData::RetryPoint(event) => event.rest.clear(),
+            _ => {}
+        }
+    }
+}
+
 #[test]
 fn reads_and_writes() {
     for name in ["empty", "full", "names", "versions", "v77", "v78", "v79"] {
@@ -49,7 +64,10 @@ fn damage_does_what_it_does_in_csharp() {
     common::check_damaged_except::<MapFile>(
         "nr",
         |_, _| false,
-        |msb, csharp, _| csharp == "unreadable" && has_unwritten(msb),
+        |msb, csharp, _| {
+            lose_rest(msb);
+            csharp == "unreadable" && has_unwritten(msb)
+        },
     );
 }
 
@@ -142,4 +160,28 @@ fn describes_attributes() {
     let portal = param.describe_kind(0).unwrap();
     let reference = portal.field("PortalA").unwrap().attribute("MSBRegionIDReference").unwrap();
     assert_eq!(reference.arg("ReferenceType"), Some("SoulsFormats.MSB_NR+Region+OcclusionPortal"));
+}
+
+/// The C# has classes without fields for these, and drops their data. It opens no map with an `AutoDrawGroup`.
+#[test]
+fn keeps_the_data_of_unknown_events() {
+    let mut msb = MapFile::default();
+    let kind = |name: &str| sb_msb::nr::events::Event::KINDS.iter().position(|kind| kind.name == name).unwrap();
+    for name in ["AutoDrawGroup", "RetryPoint", "AutoDrawGroup"] {
+        msb.events.entries.push(Entry::new_of(kind(name)));
+    }
+    for (i, event) in msb.events.entries.iter_mut().enumerate() {
+        match &mut event.data {
+            EventData::AutoDrawGroup(event) => event.rest = vec![i as u8 + 1; 0x18],
+            EventData::RetryPoint(event) => event.rest = vec![7; 8],
+            _ => unreachable!(),
+        }
+    }
+    let bytes = msb.to_bytes().unwrap();
+    let read = MapFile::from_bytes(&bytes).unwrap();
+    assert!(read.to_bytes().unwrap() == bytes);
+    let data = |msb: &MapFile, name: &str| msb.events.of_kind(name).map(|event| event.data.clone()).collect::<Vec<_>>();
+    for name in ["AutoDrawGroup", "RetryPoint"] {
+        assert_eq!(data(&read, name), data(&msb, name));
+    }
 }

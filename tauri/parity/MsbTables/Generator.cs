@@ -4,7 +4,11 @@ using System.Text.RegularExpressions;
 namespace Smithbox.Parity.MsbTables;
 
 /// <summary>A type with the steps that read and write it.</summary>
-public sealed record TypeLayout(Type Type, List<(string Section, List<Op> Ops)> Sections);
+public sealed record TypeLayout(Type Type, List<(string Section, List<Op> Ops)> Sections)
+{
+    /// <summary>Sections the C# reads, but leaves out when it writes. They are kept if the file has them.</summary>
+    public HashSet<string> Extra { get; init; } = [];
+}
 
 public sealed class Generator
 {
@@ -147,6 +151,7 @@ public sealed class Generator
                 continue;
             }
             var sections = new List<(string, List<Op>)>();
+            var extra = new HashSet<string>();
             foreach (var name in SectionNames(param))
             {
                 var method = Section(kind.Type, name, "Read");
@@ -155,6 +160,14 @@ public sealed class Generator
                 // A kind can have a section that it says it doesn't have
                 if (Has(param, kind, name) is { } has && has != written)
                 {
+                    if (!has && method.Item2 is { ExpressionBody: not null } && CanMiss(param, SectionAt(param, name)) && Merged(data, $"{Names.Snake(data.Name)}_{name}",
+                        _layout.Body(method.Item1, method.Item2, false), _layout.Body(writer.Item1, writer.Item2, true)) is [var only] && only.Text == $"nested({name})")
+                    {
+                        Report.Add(kind.Type, $"says it has no {name}, but reads it if the file has it. It is kept then");
+                        extra.Add(name);
+                        sections.Add((name, [Op.Of($"some({name})", "")]));
+                        continue;
+                    }
                     Report.Add(kind.Type, has ? $"has no way to read and write {name}, so the C# fails" : $"says it has no {name}, so that isn't in the file");
                     continue;
                 }
@@ -165,16 +178,23 @@ public sealed class Generator
                     writer.Item2 == null ? [] : _layout.Body(writer.Item1, writer.Item2, true));
                 sections.Add((name, ops));
             }
-            kind.Layout = new(data, sections);
+            kind.Layout = new(data, sections) { Extra = extra };
         }
     }
 
     /// <summary>What a kind answers when it is asked for a section, if it is.</summary>
     private static bool? Has(Param param, Kind kind, string section)
     {
-        var condition = param.Head.Sections[0].Ops.FirstOrDefault(op => op.Text == "at" && op.Body.Any(o => o.Text == $"section({section})"))?.Condition;
+        var condition = SectionAt(param, section)?.Condition;
         return condition == null ? null : Layout.Holds(kind.Type, Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseExpression(condition), kind.Number, kind.New);
     }
+
+    private static Op SectionAt(Param param, string section) =>
+        param.Head.Sections[0].Ops.FirstOrDefault(op => op.Text == "at" && op.Body.Any(o => o.Text == $"section({section})"));
+
+    /// <summary>Whether the reader accepts that the file lacks a section its kind has, so that a file without it has to stay so.</summary>
+    public static bool CanMiss(Param param, Op at) => at != null && at.Body.Any(op => op.Is("section")) && !param.Head.Sections[0].Ops.Any(op => op.Is("hook"))
+        && Regex.IsMatch(at.ReadCondition ?? "", @"^(\w+ && )?\w+ != 0L?$");
 
     /// <summary>The type with everything a kind adds: the class itself, or an abstract one it takes all from.</summary>
     public Type DataType(Param param, Type kind)

@@ -27,6 +27,8 @@ entries! {
         unk54 "Unk54" (hidden): i32 = 0,
         unk_b0 "UnkB0" (hidden): i64 = 0,
         unk_b8 "UnkB8" (hidden): i64 = 0,
+        /// Which blocks the file lacked, as `Entry::missing_blocks` says.
+        missing_blocks "MissingBlocks" (hidden): i64 = 0,
     }
 
     pub enum PartData {
@@ -46,50 +48,52 @@ layout! {
     Part {
         offset(name), fields(instance_id), kind(u32), shown_id(i32, type_index), refs(i32, Models, model_name),
         offset(file), fields(position, rotation, scale, unk44, map_studio_layer, unk4c, unk50, unk54),
-        offset(display: display_data), offset(display_group: display_group_data), offset(entity),
-        offset(type: type_data), offset(gparam: gparam_data), offset(scene_gparam: scene_gparam_data),
-        offset(grass: grass_data), offset(unk88: unk88_data), offset(unk90: unk90_data), offset(tile: tile_data),
-        offset(unk_a0: unk_a0_data), offset(unk_a8: unk_a8_data), fields(unk_b0, unk_b8),
+        offset(display: display_data or missing), offset(display_group: display_group_data or missing),
+        offset(entity: entity_data or missing), offset(type: type_data or missing),
+        offset(gparam: gparam_data or missing), offset(scene_gparam: scene_gparam_data or missing),
+        offset(grass: grass_data or missing), offset(unk88: unk88_data or missing),
+        offset(unk90: unk90_data or missing), offset(tile: tile_data or missing),
+        offset(unk_a0: unk_a0_data or missing), offset(unk_a8: unk_a8_data or missing), fields(unk_b0, unk_b8),
         at(name) {
             name(utf16),
         },
         at(file) {
             text(utf16, sib_path), align(8),
         },
-        at(display: display_data?) {
+        at(display: display_data or missing) {
             section(display_data),
         },
-        at(display_group: display_group_data?) {
+        at(display_group: display_group_data or missing) {
             section(display_group_data),
         },
-        at(entity: any?) {
+        at(entity: entity_data or missing) {
             section(entity_data),
         },
-        at(type: type_data?) {
+        at(type: type_data or missing) {
             section(type_data),
         },
-        at(gparam: gparam_data?) {
+        at(gparam: gparam_data or missing) {
             section(gparam_data),
         },
-        at(scene_gparam: scene_gparam_data?) {
+        at(scene_gparam: scene_gparam_data or missing) {
             section(scene_gparam_data),
         },
-        at(grass: grass_data?) {
+        at(grass: grass_data or missing) {
             section(grass_data),
         },
-        at(unk88: unk88_data?) {
+        at(unk88: unk88_data or missing) {
             section(unk88_data),
         },
-        at(unk90: unk90_data?) {
+        at(unk90: unk90_data or missing) {
             section(unk90_data),
         },
-        at(tile: tile_data?) {
+        at(tile: tile_data or missing) {
             section(tile_data),
         },
-        at(unk_a0: unk_a0_data?) {
+        at(unk_a0: unk_a0_data or missing) {
             section(unk_a0_data),
         },
-        at(unk_a8: unk_a8_data?) {
+        at(unk_a8: unk_a8_data or missing) {
             section(unk_a8_data),
         },
     }
@@ -99,10 +103,10 @@ structs! {
     pub struct MapPiece as "SoulsFormats.MSB_DB_NT+Part+MapPiece" {
         entity_data "EntityData": EntityStruct = EntityStruct::default(),
         display_data "DisplayData": DisplayStruct = DisplayStruct::default(),
-        gparam_data "GparamData": Option<GparamStruct> = Some(GparamStruct::default()),
+        gparam_data "GparamData": Option<GparamStruct> = None,
         scene_gparam_data "SceneGparamData": SceneGparamStruct = SceneGparamStruct::default(),
         grass_data "GrassData": GrassStruct = GrassStruct::default(),
-        unk88_data "Unk88Data": Option<Unk88Struct> = Some(Unk88Struct::default()),
+        unk88_data "Unk88Data": Option<Unk88Struct> = None,
         unk90_data "Unk90Data": Unk90Struct = Unk90Struct::default(),
         tile_data "TileData": TileStruct = TileStruct::default(),
         unk_a0_data "UnkA0Data": UnkA0Struct = UnkA0Struct::default(),
@@ -115,16 +119,22 @@ structs! {
 layout! {
     MapPiece in Section {
         display_data {
-            unread(gparam_data = None), unread(unk88_data = None), nested(display_data),
+            nested(display_data),
         }
         entity_data {
             nested(entity_data),
+        }
+        gparam_data if gparam_data {
+            some(gparam_data),
         }
         scene_gparam_data {
             nested(scene_gparam_data),
         }
         grass_data {
             nested(grass_data),
+        }
+        unk88_data if unk88_data {
+            some(unk88_data),
         }
         unk90_data {
             nested(unk90_data),
@@ -531,7 +541,7 @@ structs! {
         grass_data "GrassData": GrassStruct = GrassStruct::default(),
         unk88_data "Unk88Data": Unk88Struct = Unk88Struct::default(),
         tile_data "TileData": TileStruct = TileStruct::default(),
-        unk_a0_data "UnkA0Data": Option<UnkA0Struct> = Some(UnkA0Struct::default()),
+        unk_a0_data "UnkA0Data": Option<UnkA0Struct> = None,
         unk_a8_data "UnkA8Data": UnkA8Struct = UnkA8Struct::default(),
         hit_filter_id "HitFilterID": u8 = 8,
         unk02 "Unk02": i8 = -1,
@@ -551,7 +561,7 @@ structs! {
 layout! {
     Collision in Section {
         display_data {
-            unread(unk_a0_data = None), nested(display_data),
+            nested(display_data),
         }
         display_group_data {
             nested(display_group_data),
@@ -570,6 +580,9 @@ layout! {
         }
         tile_data {
             nested(tile_data),
+        }
+        unk_a0_data if unk_a0_data {
+            some(unk_a0_data),
         }
         unk_a8_data {
             nested(unk_a8_data),
@@ -603,11 +616,11 @@ layout! {
 structs! {
     pub struct DummyAsset as "SoulsFormats.MSB_DB_NT+Part+DummyAsset" {
         entity_data "EntityData": EntityStruct = EntityStruct::default(),
-        display_data "DisplayData": Option<DisplayStruct> = Some(DisplayStruct::default()),
-        gparam_data "GparamData": Option<GparamStruct> = Some(GparamStruct::default()),
+        display_data "DisplayData": Option<DisplayStruct> = None,
+        gparam_data "GparamData": Option<GparamStruct> = None,
         scene_gparam_data "SceneGparamData": SceneGparamStruct = SceneGparamStruct::default(),
         grass_data "GrassData": GrassStruct = GrassStruct::default(),
-        unk88_data "Unk88Data": Option<Unk88Struct> = Some(Unk88Struct::default()),
+        unk88_data "Unk88Data": Option<Unk88Struct> = None,
         tile_data "TileData": TileStruct = TileStruct::default(),
         unk_a8_data "UnkA8Data": UnkA8Struct = UnkA8Struct::default(),
     }
@@ -615,14 +628,23 @@ structs! {
 
 layout! {
     DummyAsset in Section {
+        display_data if display_data {
+            some(display_data),
+        }
         entity_data {
-            unread(display_data = None), unread(gparam_data = None), unread(unk88_data = None), nested(entity_data),
+            nested(entity_data),
+        }
+        gparam_data if gparam_data {
+            some(gparam_data),
         }
         scene_gparam_data {
             nested(scene_gparam_data),
         }
         grass_data {
             nested(grass_data),
+        }
+        unk88_data if unk88_data {
+            some(unk88_data),
         }
         tile_data {
             nested(tile_data),
@@ -636,8 +658,8 @@ layout! {
 structs! {
     pub struct DummyEnemy as "SoulsFormats.MSB_DB_NT+Part+DummyEnemy" {
         entity_data "EntityData": EntityStruct = EntityStruct::default(),
-        display_data "DisplayData": Option<DisplayStruct> = Some(DisplayStruct::default()),
-        gparam_data "GparamData": Option<GparamStruct> = Some(GparamStruct::default()),
+        display_data "DisplayData": Option<DisplayStruct> = None,
+        gparam_data "GparamData": Option<GparamStruct> = None,
         scene_gparam_data "SceneGparamData": SceneGparamStruct = SceneGparamStruct::default(),
         grass_data "GrassData": GrassStruct = GrassStruct::default(),
         tile_data "TileData": TileStruct = TileStruct::default(),
@@ -704,8 +726,14 @@ structs! {
 
 layout! {
     DummyEnemy in Section {
+        display_data if display_data {
+            some(display_data),
+        }
         entity_data {
-            unread(display_data = None), unread(gparam_data = None), nested(entity_data),
+            nested(entity_data),
+        }
+        gparam_data if gparam_data {
+            some(gparam_data),
         }
         scene_gparam_data {
             nested(scene_gparam_data),
@@ -775,7 +803,7 @@ structs! {
         gparam_data "GparamData": GparamStruct = GparamStruct::default(),
         scene_gparam_data "SceneGparamData": SceneGparamStruct = SceneGparamStruct::default(),
         grass_data "GrassData": GrassStruct = GrassStruct::default(),
-        unk88_data "Unk88Data": Option<Unk88Struct> = Some(Unk88Struct::default()),
+        unk88_data "Unk88Data": Option<Unk88Struct> = None,
         unk90_data "Unk90Data": Unk90Struct = Unk90Struct::default(),
         tile_data "TileData": TileStruct = TileStruct::default(),
         unk_a0_data "UnkA0Data": UnkA0Struct = UnkA0Struct::default(),
@@ -828,14 +856,16 @@ structs! {
         unk74 "Unk74" (hidden): i32 = 0,
         unk78 "Unk78" (hidden): i32 = 0,
         unk7c "Unk7C" (hidden): i32 = 0,
+        /// Data that isn't known, as it is in the file.
+        rest "Rest" (hidden): Vec<u8> = Vec::new(),
     }
 }
 
 layout! {
     Asset in Section {
         display_data {
-            unread(unk88_data = None), unread(inner_struct68 = None), unread(inner_struct70 = None),
-            unread(inner_struct78 = None), unread(inner_struct80 = None), nested(display_data),
+            unread(inner_struct68 = None), unread(inner_struct70 = None), unread(inner_struct78 = None),
+            unread(inner_struct80 = None), nested(display_data),
         }
         display_group_data {
             nested(display_group_data),
@@ -859,6 +889,9 @@ layout! {
         }
         grass_data {
             nested(grass_data),
+        }
+        unk88_data if unk88_data {
+            some(unk88_data),
         }
         unk90_data {
             nested(unk90_data),

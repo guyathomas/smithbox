@@ -18,6 +18,8 @@ None.
 - **Where:** Events.AutoDrawGroups, and the regions StaticWaypoints, MapGridLayerConnections, EnemySpawnPoints, SoundStates, MapVisibilityOverrides and OpenCharacterActivateLimits **Problem:** The C# has these lists, but refuses a map with such an entry, and leaves them out when it saves. The six region lists are null in a new map **Handled by:** Read, and written after all other kinds
 - **Where:** Event.PatrolRoute and Event.BirdRoute, RegionNames **Problem:** Looked up without their owner: a name in other case isn't found, and the message doesn't say which event it is **Handled by:** Like all other names
 
+- **Where:** The events MapOffset, PseudoMultiplayer, PatrolInfo, SignPuddle, RetryPoint and AutoDrawGroup **Problem:** The classes have no fields, so data they may have is lost **Handled by:** Its bytes are kept, but not shown
+
 ## Deliberate differences
 
 - What "Handled by" says above
@@ -30,4 +32,4 @@ None.
 ## Unverified
 
 - No real map was tested
-- The type data of AutoDrawGroup: the C# class has no fields, so if a real one has any, saving would lose it. The C# doesn't open such a map
+- What the data of the events without fields is

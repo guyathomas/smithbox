@@ -23,16 +23,23 @@ pub mod asset_type_data {
 
     fn write_struct(value: &Option<impl Layout>, label: &'static str, w: &mut Writer, cx: &mut WriteCx) -> Result<()> {
         let Some(value) = value else {
-            let problem = "The map has an asset whose data isn't laid out in a known way, so it can't be written";
-            return Err(Error::invalid_operation(problem));
+            return Err(Error::invalid_operation("An asset lacks part of its data"));
         };
         cx.fill_offset(w, label, true)?;
         value.write(w, cx)
     }
 
+    /// Where the offsets themselves are.
+    const START: i64 = 0x80;
+    /// The size of all that is known.
+    const SIZE: usize = 0x1A0 - START as usize;
+
     pub fn read(v: &mut Asset, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
-        // No real file was seen with these, so others only keep the map from being written
-        if OFFSETS.iter().any(|&(label, offset)| cx.offset(label) != offset) {
+        // No real file was seen with these, so anything else is kept as it is
+        r.set_position(cx.start() + START);
+        let rest = cx.rest(r)?;
+        if rest.len() != SIZE || OFFSETS.iter().any(|&(label, offset)| cx.offset(label) != offset) {
+            v.rest = rest;
             return Ok(());
         }
         v.inner_struct68 = read_struct("offset68", r, cx)?;
@@ -43,6 +50,20 @@ pub mod asset_type_data {
     }
 
     pub fn write(v: &Asset, w: &mut Writer, cx: &mut WriteCx) -> Result<()> {
+        if let Some((offsets, data)) = v.rest.split_at_checked(OFFSETS.len() * 8) {
+            for ((label, _), offset) in OFFSETS.into_iter().zip(offsets.as_chunks().0) {
+                let offset = i64::from_le_bytes(*offset);
+                // Something else may have moved there
+                if offset != 0 && !(OFFSETS[0].1..START + v.rest.len() as i64).contains(&offset) {
+                    let problem =
+                        "The map has an asset whose data isn't laid out in a known way, so it can't be written";
+                    return Err(Error::invalid_operation(problem));
+                }
+                cx.fill_offset_value(w, label, offset)?;
+            }
+            w.write_bytes(data);
+            return Ok(());
+        }
         write_struct(&v.inner_struct68, "offset68", w, cx)?;
         write_struct(&v.inner_struct70, "offset70", w, cx)?;
         write_struct(&v.inner_struct78, "offset78", w, cx)?;

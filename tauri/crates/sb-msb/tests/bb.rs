@@ -101,3 +101,14 @@ fn refuses_composite_shapes() {
     msb.regions.entries[0].shape = Shape::from_number(6).unwrap();
     assert!(msb.to_bytes().is_err());
 }
+
+/// The C# counts up to the index of a patrol, and finds none for a negative one.
+#[test]
+fn reads_a_negative_index_of_a_patrol() {
+    let mut bytes = common::fixture("bb/full.msb");
+    let msb = MapFile::from_bytes(&bytes).unwrap();
+    // -1, of a dummy enemy
+    assert_eq!(bytes[0x1F80..0x1F82], [0xFF; 2]);
+    bytes[0x1F80] = 0xA2;
+    assert_eq!(MapFile::from_bytes(&bytes).unwrap(), msb);
+}

@@ -157,6 +157,10 @@ sb_fields::fields! {
 }
 
 impl<S> Sections<S> for NoData {
+    fn can_have(&self, _section: S) -> bool {
+        false
+    }
+
     fn has(&self, _section: S) -> bool {
         false
     }
