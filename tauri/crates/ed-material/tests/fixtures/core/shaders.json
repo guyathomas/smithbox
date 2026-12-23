@@ -1,0 +1,2830 @@
+{
+  "Games": {
+    "AC6": {
+      "Shaders": 1235,
+      "Hashes": [
+        "62b9ef0aae3450a1",
+        "d8ae87179ae6bc5e",
+        "e8f5f7a61240116f",
+        "31afc34b02203511",
+        "2a64015976c4acff",
+        "0542101505a07cfb",
+        "0fe17c7fdbf4aa02",
+        "e2d6394d633d3bcb",
+        "96cf090f54d2b225",
+        "110a19ab6bcb587a",
+        "e3df1c7353b8a317",
+        "e37e6bfc3a6e1d62",
+        "7c2c98a8bd2c2bcb",
+        "18855565ebe3bde2",
+        "d14c364302249b53",
+        "a7f09ead6379c63a",
+        "7bcd010b9b412be7",
+        "2c1bdd15107e1ce7",
+        "433de6b85e0adb92",
+        "5ff8a3cb1e46871b",
+        "2cc78ad06d2731cd",
+        "ffd580e3ab6833fc",
+        "0308f7d221879265",
+        "c9d4d2cf4aa11ba4",
+        "3063f86202553929"
+      ]
+    },
+    "DB_NT": {
+      "Shaders": 435,
+      "Hashes": [
+        "9fdee19ce38e819d",
+        "d25de4e39be30448",
+        "62fbe2ec959b8432",
+        "83668ad314c3eeb3",
+        "2be01342a34a2865",
+        "475eaef482c2ec9f",
+        "4733b5e3febdf988",
+        "5f760cb646506e40",
+        "507972779073f564"
+      ]
+    },
+    "DS3": {
+      "Shaders": 1,
+      "Hashes": [
+        "9bc8c6154c84b01e"
+      ]
+    },
+    "ER": {
+      "Shaders": 1338,
+      "Hashes": [
+        "3d3f6e6c583ebcce",
+        "e957b1a814362d29",
+        "fb69d888663fc546",
+        "2c870c6596e975a0",
+        "24c922ea8a63429c",
+        "64e06a1e3efa13f3",
+        "dd6e47500d81903d",
+        "922c734f572b6b41",
+        "24316c51ddca2d7b",
+        "d52bcfffd27a8b87",
+        "ecc07781299b8575",
+        "e87abc98e2905693",
+        "615064bb3c8d5e91",
+        "a6b5d14f44be40bb",
+        "6061726c90cbb584",
+        "b1495855c7efe32c",
+        "250d07ae9204fa1b",
+        "d56c47b26ad01159",
+        "e81a65a30085d751",
+        "86e7e20ec4551caf",
+        "1b6a97b0616e1e17",
+        "2a3c98a7c1c4d6b6",
+        "bacebe266411d14d",
+        "5edca74d829b4ae2",
+        "5eea0c61f47d97d2",
+        "97c41c3935c67956",
+        "0d519e7336ed4944"
+      ]
+    },
+    "NR": {
+      "Shaders": 1579,
+      "Hashes": [
+        "dd4ec477aebedb57",
+        "75e7585d29cbafca",
+        "7dd89015f9c1bb6c",
+        "aaffa4748e0cbb2c",
+        "17fa4d864456c858",
+        "c763bf30e6d54afc",
+        "ed95b938b3e50ccc",
+        "581555c5d1288313",
+        "20f404497fc94dd5",
+        "2d135174c5c4e20d",
+        "96f52a998d591b3b",
+        "786809ac9829c016",
+        "242f7467e90f7ed4",
+        "9a14521e027a1157",
+        "f02287890dc29904",
+        "297d3aedf1ff0b4c",
+        "a872bfb834181d52",
+        "b5c3c7b3810a28ec",
+        "4b6818e41b2bd021",
+        "93dca11fae65f854",
+        "df809fadbb2c3058",
+        "8fb5dd1582420693",
+        "a39f78e8a100241a",
+        "88867f9c208de270",
+        "0ed74fd11040b3c3",
+        "6ec2c0fe7ef36d61",
+        "ae11083e9a32331a",
+        "5712a1834be34609",
+        "20c98abec419f96b",
+        "bdbc1789d625e3cf",
+        "982647087a087612",
+        "9eb3c5f064feb10b"
+      ]
+    },
+    "SDT": {
+      "Shaders": 16,
+      "Hashes": [
+        "5a9287a2ca825f9c"
+      ]
+    }
+  },
+  "Shown": [
+    {
+      "Game": "DS3",
+      "Data": "TUFCAAIAAAC4AwAAAAAAANoDAAAAAAAAAAAAAAYAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoAQAAAAAAAAACAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACAIAAAAAAAAkAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACwCAAAAAAAAPAIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABEAgAAAAAAAHYCAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAfgIAAAAAAACAAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIgCAAAAAAAAsgIAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAC2AgAAAAAAAPQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2AgAAAAAAADQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2AwAAAAAAAHYDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AwAAAAAAALYDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAAAAAH9DAAAAP2cAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAAAAAAAAAADAP2cAXwBPAHQAaABlAHIAAAAAAACAAAAgQGcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAZZa1QgAAYEAAAAEAAAAAAJBARwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAEYAdQByAF8ARgBEAFAAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAxAF8ATQBhAHAAXwAwAAAAAABGAHUAcgBfAEYARABQAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMgBfAE0AYQBwAF8AMgAAAAAARgB1AHIAXwBGAEQAUABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8AMwAAAAAARgB1AHIAXwBGAEQAUABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADQAAAAAAE4AOgBcAFgAXABGAHUAcgBfAEYARABQAC4AcwBwAHgAAAAAAA==",
+      "Slots": [
+        [
+          1,
+          "Fur_FDP__snp_Texture2D_1_Map_0",
+          null,
+          null,
+          null,
+          "Fur · Cut"
+        ],
+        [
+          2,
+          "Fur_FDP__snp_Texture2D_2_Map_2",
+          null,
+          null,
+          null,
+          "Fur · SecondUvSlots"
+        ],
+        [
+          3,
+          null,
+          null,
+          null,
+          null,
+          "Fur · FirstUvSlots"
+        ],
+        [
+          91,
+          "Fur_FDP__snp_Texture2D_91_Map_3",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Fur · Cut"
+        ],
+        [
+          "Fur · SecondUvSlots"
+        ],
+        [],
+        [
+          "Fur · SecondUvSlots"
+        ]
+      ]
+    },
+    {
+      "Game": "SDT",
+      "Data": "TUFCAAIAAAAoBAAAAAAAAGYEAAAAAAAAAAAAAAYAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoAQAAAAAAAAACAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACAIAAAAAAAAkAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACwCAAAAAAAAPAIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABEAgAAAAAAAHYCAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAfgIAAAAAAACAAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIgCAAAAAAAAsgIAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAC2AgAAAAAAABADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAwAAAAAAAGwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABuAwAAAAAAAMgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADKAwAAAAAAACYEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAAD//38/AAAAP2cAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAAAAAAAAAADAP2cAXwBPAHQAaABlAHIAAAAAAH9DAAAgQGcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAJwW/QgAAYEAAAAAAAAAAAJBARwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAE0AWwBMAGEAbgBkAFMAYwBhAHAAZQBdAF8ATQBvAHUAbgB0AGEAaQBuAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMgBfAE0AYQBwAF8AMAAAAAAATQBbAEwAYQBuAGQAUwBjAGEAcABlAF0AXwBNAG8AdQBuAHQAYQBpAG4AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA4AF8ATQBhAHAAXwAyAAAAAABNAFsATABhAG4AZABTAGMAYQBwAGUAXQBfAE0AbwB1AG4AdABhAGkAbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADMAXwBNAGEAcABfADMAAAAAAE0AWwBMAGEAbgBkAFMAYwBhAHAAZQBdAF8ATQBvAHUAbgB0AGEAaQBuAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwA0AAAAAABOADoAXABYAFwATQBbAEwAYQBuAGQAUwBjAGEAcABlAF0AXwBNAG8AdQBuAHQAYQBpAG4ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          null,
+          null,
+          null,
+          null,
+          "Layer blend · Normal; Layer blend · Layers[0].Normal"
+        ],
+        [
+          2,
+          "M[LandScape]_Mountain__snp_Texture2D_2_Map_0",
+          null,
+          null,
+          null,
+          "Layer blend · Albedo"
+        ],
+        [
+          3,
+          "M[LandScape]_Mountain__snp_Texture2D_3_Map_3",
+          null,
+          null,
+          null,
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          8,
+          "M[LandScape]_Mountain__snp_Texture2D_8_Map_2",
+          null,
+          null,
+          null,
+          "Layer blend · Mask"
+        ],
+        [
+          91,
+          "M[LandScape]_Mountain__snp_Texture2D_91_Map_4",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Layer blend · Albedo"
+        ],
+        [
+          "Layer blend · Mask"
+        ],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ],
+        []
+      ]
+    },
+    {
+      "Game": "SDT",
+      "Data": "TUFCAAIAAACGBAAAAAAAANwEAAAAAAAAAAAAAAsAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAgAAAAAAAFICAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAWgIAAAAAAACMAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJQCAAAAAAAAxgIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADOAgAAAAAAAAADAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACAMAAAAAAAA6AwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAEIDAAAAAAAAWgMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABiAwAAAAAAAH4DAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAhgMAAAAAAACWAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJ4DAAAAAAAA0AMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADYAwAAAAAAANoDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA4gMAAAAAAAAMBAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABAEAAAAAAAAhAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGcAcgBvAHUAcABfADIAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAo3nrTAAAAD9nAHIAbwB1AHAAXwAxAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAOx4rWAAAMA/ZwByAG8AdQBwAF8ANABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAADq+qPBAAAgQGcAcgBvAHUAcABfADUAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAA//9/PwAAYEBnAHIAbwB1AHAAXwA4AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAKMHOMEAAJBAZwBfAEIAbABlAG4AZABNAG8AZABlAAAAAAAAPwAAsEBnAF8AVABlAHgAUwBjAHIAbwBsAGwAXwAwAAAAfbLcQQAA0EBnAF8ATwB0AGgAZQByAAAAX0rfQQAA8EBnAHIAbwB1AHAAXwB4AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAJW/1jMAAAhBAAAAAIA/AAAYQUcAWABGAFQAXwBTAEEAVABTAHQAYQB0AGkAYwBTAHcAaQB0AGMAaAAAAAAAAABDAGgAYQByAGEAYwB0AGUAcgBfAEEATQBTAE4AXwBbAEwAaQBuAGkAbgBnAF0AWwBTADIAXQBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8AMAAAAAAATgA6AFwAWABcAEMAaABhAHIAYQBjAHQAZQByAF8AQQBNAFMATgBfAFsATABpAG4AaQBuAGcAXQBbAFMAMgBdAF8AYwBsAG8AdABoAC4AcwBwAHgAAAAAAA==",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_1",
+          "100000000000000000000, 1.5",
+          null,
+          ""
+        ],
+        [
+          1,
+          null,
+          "group_2",
+          "123456800, 0.5",
+          null,
+          ""
+        ],
+        [
+          2,
+          null,
+          "group_3",
+          null,
+          null,
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_1",
+          "100000000000000000000, 1.5",
+          null,
+          ""
+        ],
+        [
+          4,
+          null,
+          "group_7",
+          null,
+          null,
+          ""
+        ],
+        [
+          5,
+          null,
+          "group_3",
+          null,
+          null,
+          ""
+        ],
+        [
+          6,
+          null,
+          "group_2",
+          "123456800, 0.5",
+          null,
+          ""
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          "100000000000000000000, 1.5",
+          null,
+          ""
+        ],
+        [
+          8,
+          null,
+          "group_5",
+          "1, 3.5",
+          null,
+          ""
+        ],
+        [
+          9,
+          null,
+          "group_7",
+          null,
+          null,
+          ""
+        ],
+        [
+          10,
+          null,
+          "group_4",
+          "-20.498, 2.5",
+          null,
+          ""
+        ],
+        [
+          11,
+          null,
+          "group_5",
+          "1, 3.5",
+          null,
+          ""
+        ],
+        [
+          12,
+          null,
+          "group_4",
+          "-20.498, 2.5",
+          null,
+          ""
+        ],
+        [
+          13,
+          null,
+          "group_5",
+          "1, 3.5",
+          null,
+          ""
+        ],
+        [
+          14,
+          null,
+          "group_8",
+          "-11.502, 4.5",
+          null,
+          ""
+        ],
+        [
+          15,
+          null,
+          "group_8",
+          "-11.502, 4.5",
+          null,
+          ""
+        ],
+        [
+          16,
+          null,
+          "group_8",
+          "-11.502, 4.5",
+          null,
+          ""
+        ],
+        [
+          91,
+          "Character_AMSN_[Lining][S2]_cloth__snp_Texture2D_91_Map_0",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Tiling of slots 1, 6"
+        ],
+        [
+          "Tiling of slots 0, 3, 7"
+        ],
+        [
+          "Tiling of slots 10, 12"
+        ],
+        [
+          "Tiling of slots 8, 11, 13"
+        ],
+        [
+          "Tiling of slots 14, 15, 16"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        []
+      ]
+    },
+    {
+      "Game": "ER",
+      "Data": "TUFCAAIAAAAUCQAAAAAAAFgJAAAAAAAAAAAAAA8AAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAwAAAAAAAAYEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAADgQAAAAAAAAqBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAADIEAAAAAAAATgQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABWBAAAAAAAAH4EAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAhgQAAAAAAACiBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAKoEAAAAAAAA3gQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADmBAAAAAAAABgFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAIAUAAAAAAABSBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAFoFAAAAAAAAjgUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACWBQAAAAAAAK4FAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAtgUAAAAAAADSBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAANoFAAAAAAAA6gUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADyBQAAAAAAACQGAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAALAYAAAAAAAAuBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAADYGAAAAAAAAYAYAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAABkBgAAAAAAAMQGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADGBgAAAAAAACYHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoBwAAAAAAAIgHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACKBwAAAAAAAOoHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADsBwAAAAAAAEwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOCAAAAAAAALAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyCAAAAAAAABIJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAALa/j0IAAAA/cwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMgAAAAAAAIAAAMA/UwBOAFAAXwAwAF8ARgBMAE8AQQBUAF8ANQAAANiQz0AAACBATQBfADMAXwBfAHMAbgBwAF8AMABfAGYAbABvAGEAdABfADEANwAAAJW/1jMAAGBAcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMwAAAAAAgD8AAJBAZwByAG8AdQBwAF8AMQAwAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAAAAgL8AALBAZwByAG8AdQBwAF8ANwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAABeQbZCAADQQGcAcgBvAHUAcABfADkAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAAAAAAAAA8EBnAHIAbwB1AHAAXwAxADEAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAAAB/QwAACEFnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAACtA6xBAAAYQWcAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAADx5zxCAAAoQWcAXwBPAHQAaABlAHIAAAD96oTBAAA4QWcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAEBK5QgAASEEAAKN560wAAFhBRwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATwB2AF8ATgBdAFsAQwByAHkAcwB0AGEAbABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMABfAE0AYQBwAF8AMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOAF0AWwBDAHIAeQBzAHQAYQBsAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA0AF8ATQBhAHAAXwAyAAAAAABNAFsAQQBNAFMATgBfAFYAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADUAXwBNAGEAcABfADMAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATwB2AF8ATgBdAFsAQwByAHkAcwB0AGEAbABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQBfAE0AYQBwAF8ANAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOAF0AWwBDAHIAeQBzAHQAYQBsAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA5AF8ATQBhAHAAXwA2AAAAAABNAFsAQQBNAFMATgBfAFYAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8ANwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOAF0AWwBDAHIAeQBzAHQAYQBsAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyAF8ATQBhAHAAXwA4AAAAAABOADoAXABYAFwATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOAF0AWwBDAHIAeQBzAHQAYQBsAF0ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_0_Map_0",
+          "group_10",
+          "-1, 5.5",
+          "0",
+          "Emissive mask · Slot; Texture slot 0 · Color: snp_0_color_0"
+        ],
+        [
+          1,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_1_Map_4",
+          "group_7",
+          "91.128, 6.5",
+          "0",
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          2,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_2_Map_8",
+          "group_7",
+          "91.128, 6.5",
+          "0",
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_9",
+          "0, 7.5",
+          "0",
+          "Layer blend · Albedo"
+        ],
+        [
+          4,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_4_Map_2",
+          "group_9",
+          "0, 7.5",
+          "0",
+          "Layer blend · Normal"
+        ],
+        [
+          5,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_5_Map_3",
+          null,
+          null,
+          "0",
+          "Layer blend · DetailMask"
+        ],
+        [
+          9,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_9_Map_6",
+          "group_11",
+          "255, 8.5",
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          10,
+          null,
+          "group_7",
+          "91.128, 6.5",
+          "0",
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          91,
+          "M[AMSN_V][Ov_N][Crystal]__snp_Texture2D_91_Map_7",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · Color",
+          "Emissive mask · Color"
+        ],
+        [
+          "Layer blend · Layers[0].Color"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Emissive mask · Factor"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1, 2, 10"
+        ],
+        [
+          "Tiling of slots 3, 4"
+        ],
+        [
+          "Tiling of slots 9"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Emissive mask · Slot"
+        ],
+        [
+          "Layer blend · Normal"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          "Detail · Normal"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "ER",
+      "Data": "TUFCAAIAAADSBQAAAAAAAB4GAAAAAAAAAAAAAAwAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACoAgAAAAAAAM4CAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA1gIAAAAAAAD0AgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAPwCAAAAAAAAGAMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAgAwAAAAAAAEgDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAUAMAAAAAAACCAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIoDAAAAAAAAvAMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADEAwAAAAAAANwDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA5AMAAAAAAAAABAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAGAQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAgBAAAAAAAAFIEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAWgQAAAAAAABcBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAGQEAAAAAAAAjgQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAACSBAAAAAAAAPoEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8BAAAAAAAAGYFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABoBQAAAAAAANAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAAAAAAAAAAAA/cwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQAxAAAAo3nrTAAAwD9TAE4AUABfADAAXwBGAEwATwBBAFQAXwA4AAAAAAAAAAAAIEBNAF8AMwBfAF8AcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQAwAAAAlb/WMwAAYEBnAHIAbwB1AHAAXwAzAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAOx4rWAAAJBAZwByAG8AdQBwAF8AMQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAADNzMw9AACwQGcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAAAAAAAAANBAZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAKN560wAAPBAZwBfAE8AdABoAGUAcgAAAM3MzD0AAAhBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAIC/AAAYQQAA//9/fwAAKEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAATQBbAEoAYQByAEUAbABlAHYAYQB0AG8AcgBdAF8ARQBtAGkAcwBzAGkAdgBlAF8ARwBsAG8AdwBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADAAXwBNAGEAcABfADAAAAAAAE0AWwBKAGEAcgBFAGwAZQB2AGEAdABvAHIAXQBfAEUAbQBpAHMAcwBpAHYAZQBfAEcAbABvAHcAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA5ADEAXwBNAGEAcABfADIAAAAAAE0AWwBKAGEAcgBFAGwAZQB2AGEAdABvAHIAXQBfAEUAbQBpAHMAcwBpAHYAZQBfAEcAbABvAHcAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyAF8ATQBhAHAAXwAzAAAAAABOADoAXABYAFwATQBbAEoAYQByAEUAbABlAHYAYQB0AG8AcgBdAF8ARQBtAGkAcwBzAGkAdgBlAF8ARwBsAG8AdwAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          "M[JarElevator]_Emissive_Glow__snp_Texture2D_0_Map_0",
+          "group_3",
+          "100000000000000000000, 4.5",
+          "0",
+          "Emissive mask · Slot; Texture slot 0 · Color: snp_0_color_0; Texture slot 0 · Factor: snp_0_float_11"
+        ],
+        [
+          1,
+          null,
+          "group_1",
+          "0.1, 5.5",
+          "0",
+          ""
+        ],
+        [
+          2,
+          "M[JarElevator]_Emissive_Glow__snp_Texture2D_2_Map_3",
+          "group_1",
+          "0.1, 5.5",
+          "0",
+          ""
+        ],
+        [
+          5,
+          null,
+          "group_1",
+          "0.1, 5.5",
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          91,
+          "M[JarElevator]_Emissive_Glow__snp_Texture2D_91_Map_2",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · Color",
+          "Emissive mask · Color"
+        ],
+        [
+          "Texture slot 0 · Factor",
+          "Emissive mask · Factor"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Emissive mask · Factor"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1, 2, 5"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Emissive mask · Slot"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "ER",
+      "Data": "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MgBfADQAAAAAAACAAAAIQU0AXwA5AF8AXwBzAG4AcABfADAAXwBmAGwAbwBhAHQAMgBfADEAAAAAAH9DAAAYQXMAbgBwAF8AMABfAGYAbABvAGEAdAAyAF8AMgAAAJW/1jMAAChBUwBOAFAAXwAwAF8ARgBMAE8AQQBUADIAXwAzAAAAAAAAPwAAOEFnAHIAbwB1AHAAXwAyAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAJjsuMIAAEhBZwByAG8AdQBwAF8ANQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAGw8nBAABYQWcAcgBvAHUAcABfADEAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAIws5wgAAaEFnAHIAbwB1AHAAXwA0AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAIINCkIAAHhBZwByAG8AdQBwAF8AMwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAH9DAACEQWcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAAAAAD8AAIxBZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAMA6VcIAAJRBZwBfAE8AdABoAGUAcgAAAAEAAAAAAJxBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACVv9YzAACkQQAAlKVUwgAArEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANABfAE0AYQBwAF8AMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANQBfAE0AYQBwAF8AMgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMABfAE0AYQBwAF8AMwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMwBfAE0AYQBwAF8ANAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANgBfAE0AYQBwAF8ANgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOABfAE0AYQBwAF8ANwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQA1AF8ATQBhAHAAXwA4AAAAAABNAFsAQQBNAFMATgBfAFYAXQBbAE0AYgA0AF0AWwAzAE0AYQBzAGsAXQBbAE8AdgBfAEEATgBdAFsAbQBhAGcAbQBhAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAxADYAXwBNAGEAcABfADEAMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwAxADEAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADQAXQBbADMATQBhAHMAawBdAFsATwB2AF8AQQBOAF0AWwBtAGEAZwBtAGEAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADEAMgAAAAAATgA6AFwAWABcAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADQAXQBbADMATQBhAHMAawBdAFsATwB2AF8AQQBOAF0AWwBtAGEAZwBtAGEAXQAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_0_Map_3",
+          null,
+          null,
+          "0",
+          "Layer blend · Mask"
+        ],
+        [
+          1,
+          null,
+          "group_2",
+          "-92.462, 12.5",
+          "0",
+          "Layer blend · Albedo"
+        ],
+        [
+          2,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_2_Map_12",
+          "group_3",
+          "255, 16.5",
+          "0",
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          3,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_3_Map_4",
+          null,
+          null,
+          "0",
+          "Layer blend · DetailMask"
+        ],
+        [
+          4,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_4_Map_0",
+          "group_6",
+          null,
+          "0",
+          "Magma · Texture; Texture slot 4 · ScrollU: snp_0_float2_0; Texture slot 4 · ScrollV: snp_0_float2_0"
+        ],
+        [
+          5,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_5_Map_2",
+          "group_2",
+          "-92.462, 12.5",
+          "0",
+          "Layer blend · Normal"
+        ],
+        [
+          6,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_6_Map_6",
+          "group_3",
+          "255, 16.5",
+          "0",
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          "-46.261, 14.5",
+          "0",
+          ""
+        ],
+        [
+          8,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_8_Map_7",
+          "group_4",
+          "34.513, 15.5",
+          "0",
+          "Layer blend · Layers[1].Albedo"
+        ],
+        [
+          11,
+          null,
+          "group_5",
+          "-25.22, 13.5",
+          "0",
+          "Layer blend · Layers[2].Albedo"
+        ],
+        [
+          13,
+          null,
+          "group_1",
+          "-46.261, 14.5",
+          "0",
+          ""
+        ],
+        [
+          15,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_15_Map_8",
+          "group_4",
+          "34.513, 15.5",
+          "0",
+          "Layer blend · Layers[1].Normal"
+        ],
+        [
+          16,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_16_Map_10",
+          "group_5",
+          "-25.22, 13.5",
+          "0",
+          "Layer blend · Layers[2].Normal"
+        ],
+        [
+          91,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_91_Map_11",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 4 · ScrollU",
+          "Texture slot 4 · ScrollV",
+          "Magma · Scroll0"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[0].Detail",
+          "Layer blend · Layers[1].Detail",
+          "Layer blend · Layers[2].Detail"
+        ],
+        [
+          "Layer blend · Layers[1].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[2].Sharpness"
+        ],
+        [
+          "Magma · Color"
+        ],
+        [
+          "Magma · Power"
+        ],
+        [
+          "Magma · Strength"
+        ],
+        [
+          "Magma · Distort"
+        ],
+        [
+          "Magma · Scale0"
+        ],
+        [
+          "Magma · Scroll1"
+        ],
+        [
+          "Magma · Scale1"
+        ],
+        [
+          "Tiling of slots 1, 5"
+        ],
+        [
+          "Tiling of slots 11, 16"
+        ],
+        [
+          "Tiling of slots 7, 13"
+        ],
+        [
+          "Tiling of slots 8, 15"
+        ],
+        [
+          "Tiling of slots 2, 6"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Magma · Texture"
+        ],
+        [
+          "Layer blend · Normal"
+        ],
+        [
+          "Layer blend · Mask"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          "Layer blend · Layers[1].Albedo"
+        ],
+        [
+          "Layer blend · Layers[1].Normal"
+        ],
+        [
+          "Layer blend · Layers[2].Normal"
+        ],
+        [],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ]
+      ]
+    },
+    {
+      "Game": "ER",
+      "Data": "TUFCAAIAAACyBQAAAAAAAOYFAAAAAAAAAAAAAAsAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACwAgAAAAAAANYCAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA3gIAAAAAAAD6AgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAAIDAAAAAAAAHgMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAmAwAAAAAAAFgDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAYAMAAAAAAACSAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJoDAAAAAAAAsgMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAC6AwAAAAAAANYDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA3gMAAAAAAADuAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAPYDAAAAAAAAKAQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAwBAAAAAAAADIEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAOgQAAAAAAABkBAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAGgEAAAAAAAAuAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALoEAAAAAAAACgUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwFAAAAAAAAXAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF4FAAAAAAAAsAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE0AXwAwAF8AXwBzAG4AcABfADAAXwBmAGwAbwBhAHQAXwAwAAAAwuUZQAAAAD9zAG4AcABfADAAXwBjAG8AbABvAHIAXwAxAAAA//9/PwAAwD9TAE4AUABfADAAXwBGAEwATwBBAFQAXwAzAAAAo3nrTAAAIEBnAHIAbwB1AHAAXwAxAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAACqUxcAAAGBAZwByAG8AdQBwAF8AMgBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAIC/AACQQGcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAJN/t0IAALBAZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAAEAAAAAANBAZwBfAE8AdABoAGUAcgAAAGLrvsIAAPBAZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAH9DAAAIQQAAdKv8PwAAGEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAAQwBbAEEATQBTAE4AXQBbAFYAQQBfAEwAbwBvAHAAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADQAXwBNAGEAcABfADAAAAAAAEMAWwBBAE0AUwBOAF0AWwBWAEEAXwBMAG8AbwBwAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyAF8ATQBhAHAAXwAyAAAAAABDAFsAQQBNAFMATgBdAFsAVgBBAF8ATABvAG8AcABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMwBfAE0AYQBwAF8AMwAAAAAAQwBbAEEATQBTAE4AXQBbAFYAQQBfAEwAbwBvAHAAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8ANAAAAAAATgA6AFwAWABcAEMAWwBBAE0AUwBOAF0AWwBWAEEAXwBMAG8AbwBwAF0ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_2",
+          "-1, 4.5",
+          null,
+          "Deformer (VatLoop) · VatPosition"
+        ],
+        [
+          1,
+          null,
+          "group_1",
+          "-6.174, 3.5",
+          "0",
+          ""
+        ],
+        [
+          2,
+          "C[AMSN][VA_Loop]__snp_Texture2D_2_Map_2",
+          "group_1",
+          "-6.174, 3.5",
+          "0",
+          "Texture slot 2 · Color: snp_0_color_1"
+        ],
+        [
+          3,
+          "C[AMSN][VA_Loop]__snp_Texture2D_3_Map_3",
+          "group_1",
+          "-6.174, 3.5",
+          "0",
+          "Metallic · Offset: snp_0_float_3"
+        ],
+        [
+          4,
+          "C[AMSN][VA_Loop]__snp_Texture2D_4_Map_0",
+          "group_2",
+          "-1, 4.5",
+          null,
+          "Deformer (VatLoop) · VatNormal"
+        ],
+        [
+          91,
+          "C[AMSN][VA_Loop]__snp_Texture2D_91_Map_4",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Deformer (VatLoop) · FrameRate"
+        ],
+        [
+          "Texture slot 2 · Color"
+        ],
+        [
+          "Metallic · Offset"
+        ],
+        [
+          "Tiling of slots 1, 2, 3"
+        ],
+        [
+          "Tiling of slots 0, 4"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Deformer (VatLoop) · VatNormal"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Data": "TUFCAAIAAADOBAAAAAAAAPoEAAAAAAAAAAAAAAkAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAgAAAAAAAIYCAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAjgIAAAAAAACqAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAALICAAAAAAAAzgIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADWAgAAAAAAAO4CAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA9gIAAAAAAAASAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAABoDAAAAAAAAKgMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAyAwAAAAAAAGQDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAbAMAAAAAAABuAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAHYDAAAAAAAAoAMAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAACkAwAAAAAAAOwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADuAwAAAAAAADYEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4BAAAAAAAAIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCBAAAAAAAAMwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAAM3MzD0AAAA/cwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8ANAAAAJ81mMIAAMA/UwBOAFAAXwAwAF8ARgBMAE8AQQBUAF8AMgAAAAAAAAAAACBAZwBfAEIAbABlAG4AZABNAG8AZABlAAAAEbPwwAAAYEBnAF8AVABlAHgAUwBjAHIAbwBsAGwAXwAwAAAAAAAAgAAAkEBnAF8ATwB0AGgAZQByAAAA8FqGQgAAsEBnAHIAbwB1AHAAXwB4AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAAAAAIAAANBAAACjeetMAADwQEcAWABGAFQAXwBTAEEAVABTAHQAYQB0AGkAYwBTAHcAaQB0AGMAaAAAAAAAAABPAHYAZQByAGwAYQB5AEIAbABlAG4AZABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADEAXwBNAGEAcABfADAAAAAAAE8AdgBlAHIAbABhAHkAQgBsAGUAbgBkAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMABfAE0AYQBwAF8AMgAAAAAATwB2AGUAcgBsAGEAeQBCAGwAZQBuAGQAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAzAF8ATQBhAHAAXwAzAAAAAABPAHYAZQByAGwAYQB5AEIAbABlAG4AZABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8ANAAAAAAATgA6AFwAWABcAE8AdgBlAHIAbABhAHkAQgBsAGUAbgBkAC4AcwBwAHgAAAAAAA==",
+      "Slots": [
+        [
+          0,
+          "OverlayBlend__snp_Texture2D_0_Map_2",
+          null,
+          null,
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          1,
+          "OverlayBlend__snp_Texture2D_1_Map_0",
+          null,
+          null,
+          "0",
+          "Texture slot 1 · Color: snp_0_color_0"
+        ],
+        [
+          3,
+          "OverlayBlend__snp_Texture2D_3_Map_3",
+          null,
+          null,
+          "0",
+          "Metallic · Offset: snp_0_float_2"
+        ],
+        [
+          7,
+          null,
+          null,
+          null,
+          "0",
+          "Texture slot 7 · Color: snp_0_color_0"
+        ],
+        [
+          91,
+          "OverlayBlend__snp_Texture2D_91_Map_4",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 1 · Color",
+          "Texture slot 7 · Color"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Metallic · Offset"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [],
+        [
+          "Detail · Normal"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Data": "TUFCAAIAAAB8CwAAAAAAAMALAAAAAAAAAAAAABEAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABAAAAAAAAOYEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA7gQAAAAAAAAKBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAABIFAAAAAAAAMAUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAA4BQAAAAAAAF4FAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAZgUAAAAAAACCBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIoFAAAAAAAApgUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACuBQAAAAAAAOAFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA6AUAAAAAAAAaBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACIGAAAAAAAAVAYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABcBgAAAAAAAI4GAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAlgYAAAAAAADIBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAANAGAAAAAAAA6AYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADwBgAAAAAAAAwHAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAFAcAAAAAAAAkBwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACwHAAAAAAAAXgcAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABmBwAAAAAAAGgHAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAcAcAAAAAAACaBwAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAJ4HAAAAAAAA/gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAYAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGIIAAAAAAAAwggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMQIAAAAAAAAJAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYJAAAAAAAAiAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIoJAAAAAAAA6gkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOwJAAAAAAAATAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4KAAAAAAAAsAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALIKAAAAAAAAFgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgLAAAAAAAAegsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE0AXwAwAF8AXwBzAG4AcABfADAAXwBjAG8AbABvAHIAXwAwAAAAtr+PQgAAAD9zAG4AcABfADAAXwBjAG8AbABvAHIAXwAxAAAAAAAAgAAAwD9TAE4AUABfADAAXwBGAEwATwBBAFQAXwAxADAAAADYkM9AAAAgQE0AXwAzAF8AXwBzAG4AcABfADAAXwBjAG8AbABvAHIAXwA1AAAAlb/WMwAAYEBzAG4AcABfADAAXwBjAG8AbABvAHIAXwAyAAAAAACAPwAAkEBTAE4AUABfADAAXwBGAEwATwBBAFQAXwAyAAAAAACAvwAAsEBnAHIAbwB1AHAAXwAyAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAF5BtkIAANBAZwByAG8AdQBwAF8AMQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAAAAAADwQGcAcgBvAHUAcABfADQAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAAAB/QwAACEFnAHIAbwB1AHAAXwAzAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAK0DrEEAABhBZwByAG8AdQBwAF8ANwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAADx5zxCAAAoQWcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAP3qhMEAADhBZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAABASuUIAAEhBZwBfAE8AdABoAGUAcgAAAKN560wAAFhBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAByapDBAABoQQAAnxJcQgAAeEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAJAAAAQwBbAEQAZQB0AGEAaQBsAEIAbABlAG4AZABdAF8AUwBTAFMAXwBjAGwAbwB0AGgAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAxAF8ATQBhAHAAXwAwAAAAAABDAFsARABlAHQAYQBpAGwAQgBsAGUAbgBkAF0AXwBTAFMAUwBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADIAAAAAAEMAWwBEAGUAdABhAGkAbABCAGwAZQBuAGQAXQBfAFMAUwBTAF8AYwBsAG8AdABoAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANQBfAE0AYQBwAF8AMwAAAAAAQwBbAEQAZQB0AGEAaQBsAEIAbABlAG4AZABdAF8AUwBTAFMAXwBjAGwAbwB0AGgAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA2AF8ATQBhAHAAXwA0AAAAAABDAFsARABlAHQAYQBpAGwAQgBsAGUAbgBkAF0AXwBTAFMAUwBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADEAMgBfAE0AYQBwAF8ANgAAAAAAQwBbAEQAZQB0AGEAaQBsAEIAbABlAG4AZABdAF8AUwBTAFMAXwBjAGwAbwB0AGgAXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA0AF8ATQBhAHAAXwA3AAAAAABDAFsARABlAHQAYQBpAGwAQgBsAGUAbgBkAF0AXwBTAFMAUwBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAXwBNAGEAcABfADgAAAAAAEMAWwBEAGUAdABhAGkAbABCAGwAZQBuAGQAXQBfAFMAUwBTAF8AYwBsAG8AdABoAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMwBfAE0AYQBwAF8AMQAwAAAAAABDAFsARABlAHQAYQBpAGwAQgBsAGUAbgBkAF0AXwBTAFMAUwBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8AMQAxAAAAAABDAFsARABlAHQAYQBpAGwAQgBsAGUAbgBkAF0AXwBTAFMAUwBfAGMAbABvAHQAaABfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADEAMgAAAAAATgA6AFwAWABcAEMAWwBEAGUAdABhAGkAbABCAGwAZQBuAGQAXQBfAFMAUwBTAF8AYwBsAG8AdABoAC4AcwBwAHgAAAAAAA==",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_1",
+          "0, 7.5",
+          "0",
+          "Detail · StackWeightMap"
+        ],
+        [
+          1,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_1_Map_0",
+          "group_2",
+          "91.128, 6.5",
+          "0",
+          "Detail · Stack[0].Albedo; Texture slot 1 · Color: snp_0_color_0"
+        ],
+        [
+          2,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_2_Map_2",
+          "group_3",
+          "21.502, 9.5",
+          "0",
+          "Detail · Albedo"
+        ],
+        [
+          3,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_3_Map_10",
+          "group_1",
+          "0, 7.5",
+          "0",
+          "Metallic · Offset: snp_0_float_2"
+        ],
+        [
+          4,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_4_Map_7",
+          "group_7",
+          "47.227, 10.5",
+          "0",
+          "Detail · Stack[2].Albedo"
+        ],
+        [
+          5,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_5_Map_3",
+          "group_3",
+          "21.502, 9.5",
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          6,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_6_Map_4",
+          "group_2",
+          "91.128, 6.5",
+          "0",
+          "Detail · Stack[0].Normal"
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          "0, 7.5",
+          "0",
+          "Texture slot 7 · Color: snp_0_color_0"
+        ],
+        [
+          8,
+          null,
+          "group_9",
+          null,
+          "0",
+          ""
+        ],
+        [
+          9,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_9_Map_8",
+          "group_7",
+          "47.227, 10.5",
+          "0",
+          "Detail · Stack[2].Normal"
+        ],
+        [
+          10,
+          null,
+          "group_4",
+          "255, 8.5",
+          "0",
+          "Detail · Stack[1].Albedo"
+        ],
+        [
+          12,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_12_Map_6",
+          "group_4",
+          "255, 8.5",
+          "0",
+          "Detail · Stack[1].Normal"
+        ],
+        [
+          91,
+          "C[DetailBlend]_SSS_cloth__snp_Texture2D_91_Map_11",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 1 · Color",
+          "Texture slot 7 · Color",
+          "Detail · Stack[0].Color"
+        ],
+        [
+          "Detail · Color"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Detail · Stack[1].Color"
+        ],
+        [
+          "Detail · Stack[2].Color"
+        ],
+        [
+          "Metallic · Offset"
+        ],
+        [
+          "Tiling of slots 1, 6"
+        ],
+        [
+          "Tiling of slots 0, 3, 7"
+        ],
+        [
+          "Tiling of slots 10, 12"
+        ],
+        [
+          "Tiling of slots 2, 5"
+        ],
+        [
+          "Tiling of slots 4, 9"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Detail · Stack[0].Albedo"
+        ],
+        [
+          "Detail · Albedo"
+        ],
+        [
+          "Detail · Normal"
+        ],
+        [
+          "Detail · Stack[0].Normal"
+        ],
+        [
+          "Detail · Stack[1].Normal"
+        ],
+        [
+          "Detail · Stack[2].Albedo"
+        ],
+        [
+          "Detail · Stack[2].Normal"
+        ],
+        [],
+        [],
+        [
+          "Detail · Albedo"
+        ]
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Data": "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cwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQAzAAAAlb/WMwAA0EBzAG4AcABfADAAXwBjAG8AbABvAHIAXwA1AAAAOQupwQAA8EBTAE4AUABfADAAXwBDAE8ATABPAFIAXwAxAAAAAAAAPwAACEFNAF8AOQBfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AOAAAALnBX8IAABhBcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMAAAAJW/1jMAAChBUwBOAFAAXwAwAF8ARgBMAE8AQQBUAF8ANwAAAAAAAAAAADhBZwByAG8AdQBwAF8ANwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAADNzMw9AABIQWcAcgBvAHUAcABfADIAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAA//9/PwAAWEFnAHIAbwB1AHAAXwA2AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAOx4rWAAAGhBZwByAG8AdQBwAF8ANQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACjeetMAAB4QWcAcgBvAHUAcABfADgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAo3nrTAAAhEFnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAAD//39/AACMQWcAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAAAfz7HCAACUQWcAXwBPAHQAaABlAHIAAADIOsHCAACcQWcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAtqGdwgAApEEAAEl9lkIAAKxBRwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAABAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADEAXwBNAGEAcABfADAAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADQAXwBNAGEAcABfADIAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADgAXwBNAGEAcABfADMAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADEAMABfAE0AYQBwAF8ANAAAAAAAQwBbADMATQBhAHMAawBdAFsATQAxAF0AXwBDAG8AbQBiAHUAcwB0AGkAbwBuAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQAzAF8ATQBhAHAAXwA2AAAAAABDAFsAMwBNAGEAcwBrAF0AWwBNADEAXQBfAEMAbwBtAGIAdQBzAHQAaQBvAG4AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyADAAXwBNAGEAcABfADcAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADUAXwBNAGEAcABfADgAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADMAXwBNAGEAcABfADEAMAAAAAAAQwBbADMATQBhAHMAawBdAFsATQAxAF0AXwBDAG8AbQBiAHUAcwB0AGkAbwBuAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANgBfAE0AYQBwAF8AMQAxAAAAAABDAFsAMwBNAGEAcwBrAF0AWwBNADEAXQBfAEMAbwBtAGIAdQBzAHQAaQBvAG4AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAxADUAXwBNAGEAcABfADEAMgAAAAAAQwBbADMATQBhAHMAawBdAFsATQAxAF0AXwBDAG8AbQBiAHUAcwB0AGkAbwBuAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwAxADQAAAAAAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADEANQAAAAAATgA6AFwAWABcAEMAWwAzAE0AYQBzAGsAXQBbAE0AMQBdAF8AQwBvAG0AYgB1AHMAdABpAG8AbgAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_7",
+          "0.1, 12.5",
+          "0",
+          "Layer blend · Mask"
+        ],
+        [
+          1,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_1_Map_0",
+          "group_2",
+          "1, 13.5",
+          "0",
+          "Layer blend · Albedo; Texture slot 1 · Color: snp_0_color_2"
+        ],
+        [
+          2,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_2_Map_15",
+          "group_3",
+          null,
+          "0",
+          "Layer blend · Layers[0].Albedo; Texture slot 2 · Color: snp_0_color_3"
+        ],
+        [
+          3,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_3_Map_10",
+          "group_7",
+          "0.1, 12.5",
+          "0",
+          "Layer blend · DetailMask"
+        ],
+        [
+          4,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_4_Map_2",
+          "group_6",
+          "100000000000000000000, 14.5",
+          "1",
+          "Texture slot 4 · Color: snp_0_color_6; Texture slot 4 · ScrollU: snp_0_float2_2; Texture slot 4 · ScrollV: snp_0_float2_2"
+        ],
+        [
+          5,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_5_Map_8",
+          "group_2",
+          "1, 13.5",
+          "0",
+          "Layer blend · Normal"
+        ],
+        [
+          6,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_6_Map_11",
+          "group_3",
+          null,
+          "0",
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          null,
+          "0",
+          ""
+        ],
+        [
+          8,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_8_Map_3",
+          "group_4",
+          null,
+          "0",
+          "Layer blend · Layers[1].Albedo; Texture slot 8 · Color: snp_0_color_4"
+        ],
+        [
+          9,
+          null,
+          "group_6",
+          "100000000000000000000, 14.5",
+          "1",
+          ""
+        ],
+        [
+          10,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_10_Map_4",
+          "group_6",
+          "100000000000000000000, 14.5",
+          "1",
+          "Texture slot 10 · Color: snp_0_color_7; Texture slot 10 · Factor: snp_0_float_13"
+        ],
+        [
+          11,
+          null,
+          "group_5",
+          "123456800, 15.5",
+          "0",
+          "Layer blend · Layers[2].Albedo; Texture slot 11 · Color: snp_0_color_5"
+        ],
+        [
+          12,
+          null,
+          "group_8",
+          "123456800, 16.5",
+          "1",
+          ""
+        ],
+        [
+          13,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_13_Map_6",
+          "group_1",
+          null,
+          "0",
+          "Texture slot 13 · Color: snp_0_color_1"
+        ],
+        [
+          14,
+          null,
+          "group_2",
+          "1, 13.5",
+          "0",
+          ""
+        ],
+        [
+          15,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_15_Map_12",
+          "group_4",
+          null,
+          "0",
+          "Layer blend · Layers[1].Normal"
+        ],
+        [
+          16,
+          null,
+          "group_5",
+          "123456800, 15.5",
+          "0",
+          "Layer blend · Layers[2].Normal"
+        ],
+        [
+          17,
+          null,
+          "group_3",
+          null,
+          "0",
+          ""
+        ],
+        [
+          18,
+          null,
+          "group_4",
+          null,
+          "0",
+          ""
+        ],
+        [
+          19,
+          null,
+          "group_5",
+          "123456800, 15.5",
+          "0",
+          ""
+        ],
+        [
+          20,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_20_Map_7",
+          "group_8",
+          "123456800, 16.5",
+          "1",
+          "Texture slot 20 · Color: snp_0_color_8"
+        ],
+        [
+          91,
+          "C[3Mask][M1]_Combustion__snp_Texture2D_91_Map_14",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 1 · Color",
+          "Layer blend · AlbedoColor"
+        ],
+        [
+          "Texture slot 2 · Color",
+          "Layer blend · Layers[0].Color"
+        ],
+        [
+          "Texture slot 4 · Color"
+        ],
+        [
+          "Texture slot 4 · ScrollU",
+          "Texture slot 4 · ScrollV"
+        ],
+        [
+          "Texture slot 8 · Color",
+          "Layer blend · Layers[1].Color"
+        ],
+        [
+          "Texture slot 10 · Color"
+        ],
+        [
+          "Texture slot 10 · Factor"
+        ],
+        [
+          "Texture slot 11 · Color",
+          "Layer blend · Layers[2].Color"
+        ],
+        [
+          "Texture slot 13 · Color"
+        ],
+        [
+          "Texture slot 20 · Color"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[0].Detail",
+          "Layer blend · Layers[1].Detail",
+          "Layer blend · Layers[2].Detail"
+        ],
+        [
+          "Tiling of slots 0, 3"
+        ],
+        [
+          "Tiling of slots 1, 5, 14"
+        ],
+        [
+          "Tiling of slots 4, 9, 10"
+        ],
+        [
+          "Tiling of slots 11, 16, 19"
+        ],
+        [
+          "Tiling of slots 12, 20"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Layer blend · Albedo"
+        ],
+        [],
+        [
+          "Layer blend · Layers[1].Albedo"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Layer blend · Normal"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          "Layer blend · Layers[1].Normal"
+        ],
+        [],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ]
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Data": "TUFCAAIAAABQCwAAAAAAAIYLAAAAAAAAAAAAABcAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBQAAAAAAAEgFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAUAUAAAAAAABuBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAHYFAAAAAAAAkgUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACaBQAAAAAAAMIFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAygUAAAAAAADmBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAO4FAAAAAAAADgYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAWBgAAAAAAAD4GAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAARgYAAAAAAABiBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAGoGAAAAAAAAiAYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACQBgAAAAAAALgGAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAwAYAAAAAAADeBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAOYGAAAAAAAABAcAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAMBwAAAAAAAD4HAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAARgcAAAAAAAB4BwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIAHAAAAAAAAsgcAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAC6BwAAAAAAAOwHAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA9AcAAAAAAAAoCAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAADAIAAAAAAAASAgAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABQCAAAAAAAAGwIAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAdAgAAAAAAACECAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAIwIAAAAAAAAvggAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADGCAAAAAAAAMgIAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA0AgAAAAAAAD6CAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAP4IAAAAAAAAUAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFIJAAAAAAAApAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKYJAAAAAAAA+AkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPoJAAAAAAAATAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4KAAAAAAAAogoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKQKAAAAAAAA+AoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPoKAAAAAAAATgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE0AXwAwAF8AXwBzAG4AcABfADAAXwBmAGwAbwBhAHQAXwAxADUAAAABAAAAAAAAP3MAbgBwAF8AMABfAGYAbABvAGEAdAAyAF8AMwAAAAAAgL8AAMA/UwBOAFAAXwAwAF8AQwBPAEwATwBSAF8AMAAAAKuqqj4AACBATQBfADMAXwBfAHMAbgBwAF8AMABfAGYAbABvAGEAdAAyAF8AMQAAAP//fz8AAGBAcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMQAAAPrpB0EAAJBAUwBOAFAAXwAwAF8ARgBMAE8AQQBUADIAXwAxADIAAAD//39/AACwQE0AXwA2AF8AXwBzAG4AcABfADAAXwBmAGwAbwBhAHQAMgBfADAAAAA56xTCAADQQHMAbgBwAF8AMABfAGYAbABvAGEAdABfADAAAAAAAACAAADwQFMATgBQAF8AMABfAEYATABPAEEAVAAzAF8AMwAAAOol4kAAAAhBTQBfADkAXwBfAHMAbgBwAF8AMABfAGYAbABvAGEAdAAzAF8ANAAAAHXUnkIAABhBcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMgA5AAAAYH3AwgAAKEFTAE4AUABfADAAXwBGAEwATwBBAFQAMgBfADcAAAD//38/AAA4QWcAcgBvAHUAcABfADQAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAlb/WMwAASEFnAHIAbwB1AHAAXwAyAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAAAAAD8AAFhBZwByAG8AdQBwAF8ANgBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAABFx1lCAABoQWcAcgBvAHUAcABfADMAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAA//9/PwAAeEFnAHIAbwB1AHAAXwAxADAAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAtGiIwQAAhEFnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAACVv9YzAACMQWcAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAAABmLpCAACUQWcAXwBPAHQAaABlAHIAAAAILLBBAACcQWcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAlb/WMwAApEEAAAAAgL8AAKxBRwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAE0AWwBXAGEAdABlAHIAXQBbAEMAbwBhAGwAdABhAHIAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADAAXwBNAGEAcABfADAAAAAAAE0AWwBXAGEAdABlAHIAXQBbAEMAbwBhAGwAdABhAHIAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADIAAAAAAE0AWwBXAGEAdABlAHIAXQBbAEMAbwBhAGwAdABhAHIAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADgAXwBNAGEAcABfADMAAAAAAE0AWwBXAGEAdABlAHIAXQBbAEMAbwBhAGwAdABhAHIAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAXwBNAGEAcABfADQAAAAAAE0AWwBXAGEAdABlAHIAXQBbAEMAbwBhAGwAdABhAHIAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADEANABfAE0AYQBwAF8ANgAAAAAATQBbAFcAYQB0AGUAcgBdAFsAQwBvAGEAbAB0AGEAcgBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQAwAF8ATQBhAHAAXwA3AAAAAABNAFsAVwBhAHQAZQByAF0AWwBDAG8AYQBsAHQAYQByAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA5ADEAXwBNAGEAcABfADgAAAAAAE4AOgBcAFgAXABNAFsAVwBhAHQAZQByAF0AWwBDAG8AYQBsAHQAYQByAF0ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          "M[Water][Coaltar]__snp_Texture2D_0_Map_0",
+          "group_4",
+          "0, 12.5",
+          "0",
+          "Layer blend · DetailMask; Water · Layers[1].Slot; Texture slot 0 · ScrollU: snp_0_float_15; Texture slot 0 · ScrollV: snp_0_float_15; Texture slot 0 · ScrollU: snp_0_float2_3; Texture slot 0 · ScrollV: snp_0_float2_3"
+        ],
+        [
+          1,
+          null,
+          "group_2",
+          "0.5, 13.5",
+          "0",
+          "Layer blend · Albedo; Water · Layers[2].Slot; Texture slot 1 · ScrollU: snp_0_float_15; Texture slot 1 · ScrollV: snp_0_float_15; Texture slot 1 · Color: snp_0_color_0; Texture slot 1 · ScrollU: snp_0_float2_1; Texture slot 1 · ScrollV: snp_0_float2_1"
+        ],
+        [
+          2,
+          "M[Water][Coaltar]__snp_Texture2D_2_Map_2",
+          "group_3",
+          "1, 15.5",
+          "0",
+          "Layer blend · Layers[0].Albedo; Water · Layers[3].Slot; Texture slot 2 · ScrollU: snp_0_float_15; Texture slot 2 · ScrollV: snp_0_float_15; Texture slot 2 · ScrollU: snp_0_float2_3; Texture slot 2 · ScrollV: snp_0_float2_3; Texture slot 2 · Color: snp_0_color_1"
+        ],
+        [
+          3,
+          null,
+          "group_10",
+          "-17.051, 16.5",
+          null,
+          ""
+        ],
+        [
+          8,
+          "M[Water][Coaltar]__snp_Texture2D_8_Map_3",
+          "group_11",
+          null,
+          "0",
+          "Water · Layers[4].Slot; Texture slot 8 · ScrollU: snp_0_float_15; Texture slot 8 · ScrollV: snp_0_float_15; Texture slot 8 · ScrollU: snp_0_float2_12; Texture slot 8 · ScrollV: snp_0_float2_12"
+        ],
+        [
+          9,
+          "M[Water][Coaltar]__snp_Texture2D_9_Map_4",
+          "group_6",
+          "54.445, 14.5",
+          "0",
+          "Water · Layers[7].Slot; Texture slot 9 · ScrollU: snp_0_float2_0; Texture slot 9 · ScrollV: snp_0_float2_0"
+        ],
+        [
+          10,
+          "M[Water][Coaltar]__snp_Texture2D_10_Map_7",
+          "group_6",
+          "54.445, 14.5",
+          "0",
+          "Water · Layers[0].Slot"
+        ],
+        [
+          13,
+          null,
+          "group_2",
+          "0.5, 13.5",
+          "0",
+          "Layer blend · Normal; Water · Layers[6].Slot; Texture slot 13 · ScrollU: snp_0_float_15; Texture slot 13 · ScrollV: snp_0_float_15; Texture slot 13 · ScrollU: snp_0_float2_1; Texture slot 13 · ScrollV: snp_0_float2_1"
+        ],
+        [
+          14,
+          "M[Water][Coaltar]__snp_Texture2D_14_Map_6",
+          "group_3",
+          "1, 15.5",
+          "0",
+          "Layer blend · Layers[0].Normal; Water · Layers[5].Slot; Texture slot 14 · ScrollU: snp_0_float_15; Texture slot 14 · ScrollV: snp_0_float_15; Texture slot 14 · ScrollU: snp_0_float2_3; Texture slot 14 · ScrollV: snp_0_float2_3"
+        ],
+        [
+          91,
+          "M[Water][Coaltar]__snp_Texture2D_91_Map_8",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · ScrollU",
+          "Texture slot 0 · ScrollV",
+          "Texture slot 1 · ScrollU",
+          "Texture slot 1 · ScrollV",
+          "Texture slot 2 · ScrollU",
+          "Texture slot 2 · ScrollV",
+          "Texture slot 8 · ScrollU",
+          "Texture slot 8 · ScrollV",
+          "Texture slot 13 · ScrollU",
+          "Texture slot 13 · ScrollV",
+          "Texture slot 14 · ScrollU",
+          "Texture slot 14 · ScrollV",
+          "Water · Layers[1].Time",
+          "Water · Layers[2].Time",
+          "Water · Layers[3].Time",
+          "Water · Layers[4].Time",
+          "Water · Layers[5].Time",
+          "Water · Layers[6].Time"
+        ],
+        [
+          "Texture slot 0 · ScrollU",
+          "Texture slot 0 · ScrollV",
+          "Texture slot 2 · ScrollU",
+          "Texture slot 2 · ScrollV",
+          "Texture slot 14 · ScrollU",
+          "Texture slot 14 · ScrollV",
+          "Water · Layers[1].Scroll",
+          "Water · Layers[3].Scroll",
+          "Water · Layers[5].Scroll"
+        ],
+        [
+          "Texture slot 1 · Color",
+          "Layer blend · AlbedoColor"
+        ],
+        [
+          "Texture slot 1 · ScrollU",
+          "Texture slot 1 · ScrollV",
+          "Texture slot 13 · ScrollU",
+          "Texture slot 13 · ScrollV",
+          "Water · Layers[2].Scroll",
+          "Water · Layers[6].Scroll"
+        ],
+        [
+          "Texture slot 2 · Color",
+          "Layer blend · Layers[0].Color"
+        ],
+        [
+          "Texture slot 8 · ScrollU",
+          "Texture slot 8 · ScrollV",
+          "Water · Layers[4].Scroll"
+        ],
+        [
+          "Texture slot 9 · ScrollU",
+          "Texture slot 9 · ScrollV"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Water · Scatter"
+        ],
+        [
+          "Water · Absorption"
+        ],
+        [
+          "Water · EdgeFade"
+        ],
+        [
+          "Water · Layers[1].Scale",
+          "Water · Layers[3].Scale",
+          "Water · Layers[5].Scale"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1, 13"
+        ],
+        [
+          "Tiling of slots 9, 10"
+        ],
+        [
+          "Tiling of slots 2, 14"
+        ],
+        [
+          "Tiling of slots 3"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Layer blend · DetailMask",
+          "Water · Layers[1].Slot"
+        ],
+        [
+          "Layer blend · Layers[0].Albedo",
+          "Water · Layers[3].Slot"
+        ],
+        [
+          "Water · Layers[4].Slot"
+        ],
+        [
+          "Water · Layers[7].Slot"
+        ],
+        [
+          "Layer blend · Layers[0].Normal",
+          "Water · Layers[5].Slot"
+        ],
+        [
+          "Water · Layers[0].Slot"
+        ],
+        []
+      ]
+    },
+    {
+      "Game": "NR",
+      "Data": "TUFCAAIAAAByCQAAAAAAAMAJAAAAAAAAAAAAAA8AAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAwAAAAAAAAYEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAADgQAAAAAAAAqBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAADIEAAAAAAAAUAQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABYBAAAAAAAAH4EAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAhgQAAAAAAAC6BAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAMIEAAAAAAAA9AQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAD8BAAAAAAAAC4FAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAANgUAAAAAAABqBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAHIFAAAAAAAApgUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACuBQAAAAAAAMYFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAzgUAAAAAAADqBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAPIFAAAAAAAAAgYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAKBgAAAAAAADwGAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAARAYAAAAAAABGBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAE4GAAAAAAAAeAYAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAB8BgAAAAAAAOYGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADoBgAAAAAAAFIHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUBwAAAAAAAL4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAACoIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsCAAAAAAAAJYIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACYCAAAAAAAAAQJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGCQAAAAAAAHAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAAM3MzD0AAAA/cwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8ANQAAAKpnRkIAAMA/UwBOAFAAXwAwAF8ARgBMAE8AQQBUAF8AMQA3AAAAu8SgQgAAIEBNAF8AMwBfAF8AcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMwAAAP//fz8AAGBAZwByAG8AdQBwAF8AMQAwAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAP//fz8AAJBAZwByAG8AdQBwAF8ANwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAIA/AACwQGcAcgBvAHUAcABfADkAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAo3nrTAAA0EBnAHIAbwB1AHAAXwAxADIAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAK2mPwgAA8EBnAHIAbwB1AHAAXwAxADEAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAiyG+QgAACEFnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAACjeetMAAAYQWcAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAAD//38/AAAoQWcAXwBPAHQAaABlAHIAAAAAAIC/AAA4QWcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAAACAvwAASEEAAAAAAIAAAFhBRwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADAAXwBNAGEAcABfADAAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADQAXwBNAGEAcABfADIAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADUAXwBNAGEAcABfADMAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADYAXwBNAGEAcABfADQAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAXwBNAGEAcABfADYAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8ANwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIAMgBdAFsATwB2AF8ATgBdAFsAQwByAHkAcwB0AGEAbABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMgBfAE0AYQBwAF8AOAAAAAAATgA6AFwAWABcAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADIAXQBbAE8AdgBfAE4AXQBbAEMAcgB5AHMAdABhAGwAXQAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_0_Map_0",
+          "group_10",
+          "1, 4.5",
+          "0",
+          "Emissive mask · Slot; Texture slot 0 · Color: snp_0_color_0"
+        ],
+        [
+          1,
+          null,
+          "group_7",
+          "1, 5.5",
+          "0",
+          ""
+        ],
+        [
+          2,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_2_Map_8",
+          "group_7",
+          "1, 5.5",
+          "0",
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_9",
+          "123456800, 6.5",
+          "0",
+          "Layer blend · Albedo"
+        ],
+        [
+          4,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_4_Map_2",
+          "group_9",
+          "123456800, 6.5",
+          "0",
+          "Layer blend · Normal"
+        ],
+        [
+          5,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_5_Map_3",
+          null,
+          null,
+          "0",
+          "Layer blend · DetailMask"
+        ],
+        [
+          6,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_6_Map_4",
+          "group_12",
+          "-71.705, 7.5",
+          "0",
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          7,
+          null,
+          "group_12",
+          "-71.705, 7.5",
+          "0",
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          9,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_9_Map_6",
+          "group_11",
+          "95.066, 8.5",
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          10,
+          null,
+          "group_7",
+          "1, 5.5",
+          "0",
+          ""
+        ],
+        [
+          91,
+          "M[AMSN_V][Mb2][Ov_N][Crystal]__snp_Texture2D_91_Map_7",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · Color",
+          "Emissive mask · Color"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Emissive mask · Factor"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1, 2, 10"
+        ],
+        [
+          "Tiling of slots 3, 4"
+        ],
+        [
+          "Tiling of slots 6, 7"
+        ],
+        [
+          "Tiling of slots 9"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Emissive mask · Slot"
+        ],
+        [
+          "Layer blend · Normal"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          "Detail · Normal"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "NR",
+      "Data": "TUFCAAIAAAB2CgAAAAAAAMoKAAAAAAAAAAAAABIAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYBAAAAAAAAH4EAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAhgQAAAAAAACiBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAKoEAAAAAAAAyAQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADQBAAAAAAAAPgEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAcBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACQFAAAAAAAAQAUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABIBQAAAAAAAHAFAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAeAUAAAAAAACUBQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJwFAAAAAAAA0AUAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADYBQAAAAAAAAoGAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAEgYAAAAAAABEBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAEwGAAAAAAAAgAYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAACIBgAAAAAAAKAGAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAqAYAAAAAAADEBgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAMwGAAAAAAAA3AYAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADkBgAAAAAAABYHAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAHgcAAAAAAAAgBwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACgHAAAAAAAAUgcAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAABWBwAAAAAAAMYHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIBwAAAAAAADgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6CAAAAAAAAKoIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsCAAAAAAAABwJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeCQAAAAAAAI4JAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQCQAAAAAAAAIKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECgAAAAAAAHQKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAAAAAgL8AAAA/cwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMQAAAP+pssEAAMA/UwBOAFAAXwAwAF8ARgBMAE8AQQBUAF8AMQA4AAAAo3nrTAAAIEBNAF8AMwBfAF8AcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQA1AAAAb8RIvwAAYEBzAG4AcABfADAAXwBjAG8AbABvAHIAXwAyAAAAAACAPwAAkEBTAE4AUABfADAAXwBGAEwATwBBAFQAXwA1AAAAlb/WMwAAsEBNAF8ANgBfAF8AcwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQA3AAAAAACAPwAA0EBzAG4AcABfADAAXwBmAGwAbwBhAHQAXwAzAAAAAAAAAAAA8EBnAHIAbwB1AHAAXwAxADAAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAViGGQgAACEFnAHIAbwB1AHAAXwA3AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAAAAAIAAABhBZwByAG8AdQBwAF8AOQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACWDx9CAAAoQWcAcgBvAHUAcABfADEAMQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAIC/AAA4QWcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAAAAgD8AAEhBZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAKN560wAAFhBZwBfAE8AdABoAGUAcgAAAAEAAAAAAGhBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAu8JhCAAB4QQAAm6RoQgAAhEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMABfAE0AYQBwAF8AMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOABfAE0AYQBwAF8AMgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANQBfAE0AYQBwAF8AMwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQBfAE0AYQBwAF8ANAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQBfAE0AYQBwAF8ANgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwA3AAAAAABNAFsAQQBNAFMATgBfAFYAXQBbAE8AdgBfAE4AMgBdAFsAQwByAHkAcwB0AGEAbABdAFsAMwBNAGEAcwBrAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyAF8ATQBhAHAAXwA4AAAAAABOADoAXABYAFwATQBbAEEATQBTAE4AXwBWAF0AWwBPAHYAXwBOADIAXQBbAEMAcgB5AHMAdABhAGwAXQBbADMATQBhAHMAawBdAC4AcwBwAHgAAAAAAA==",
+      "Slots": [
+        [
+          0,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_0_Map_0",
+          "group_10",
+          "67.065, 8.5",
+          null,
+          "Emissive mask · Slot; Texture slot 0 · Color: snp_0_color_0"
+        ],
+        [
+          1,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_1_Map_4",
+          "group_7",
+          "-0, 9.5",
+          null,
+          "Layer blend · Layers[2].Albedo"
+        ],
+        [
+          2,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_2_Map_8",
+          "group_7",
+          "-0, 9.5",
+          null,
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_9",
+          "39.765, 10.5",
+          null,
+          "Layer blend · Albedo; Layer blend · Layers[0].Albedo; Layer blend · Layers[1].Albedo; Texture slot 3 · Color: snp_0_color_1"
+        ],
+        [
+          4,
+          null,
+          "group_9",
+          "39.765, 10.5",
+          null,
+          ""
+        ],
+        [
+          5,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_5_Map_3",
+          null,
+          null,
+          null,
+          "Layer blend · DetailMask"
+        ],
+        [
+          6,
+          null,
+          "group_11",
+          "-1, 11.5",
+          null,
+          ""
+        ],
+        [
+          7,
+          null,
+          "group_7",
+          "-0, 9.5",
+          null,
+          ""
+        ],
+        [
+          8,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_8_Map_2",
+          "group_9",
+          "39.765, 10.5",
+          null,
+          "Layer blend · Mask"
+        ],
+        [
+          9,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_9_Map_6",
+          "group_11",
+          "-1, 11.5",
+          null,
+          "Detail · Normal"
+        ],
+        [
+          10,
+          null,
+          "group_7",
+          "-0, 9.5",
+          null,
+          "Layer blend · Layers[2].Normal"
+        ],
+        [
+          91,
+          "M[AMSN_V][Ov_N2][Crystal][3Mask]__snp_Texture2D_91_Map_7",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · Color",
+          "Emissive mask · Color"
+        ],
+        [
+          "Texture slot 3 · Color",
+          "Layer blend · AlbedoColor",
+          "Layer blend · Layers[0].Color",
+          "Layer blend · Layers[1].Color"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[1].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[2].Color"
+        ],
+        [
+          "Layer blend · Layers[2].Sharpness"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Emissive mask · Factor"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1, 2, 7, 10"
+        ],
+        [
+          "Tiling of slots 3, 4, 8"
+        ],
+        [
+          "Tiling of slots 6, 9"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Emissive mask · Slot"
+        ],
+        [
+          "Layer blend · Mask"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[2].Albedo"
+        ],
+        [
+          "Detail · Normal"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "NR",
+      "Data": "TUFCAAIAAADoBQAAAAAAABAGAAAAAAAAAAAAAAwAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYAgAAAAAAAP4CAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAABgMAAAAAAAAkAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAACwDAAAAAAAASAMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABQAwAAAAAAAIQDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAjAMAAAAAAAC+AwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAMYDAAAAAAAA+AMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAABgEAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAIAQAAAAAAAA8BAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAEQEAAAAAAAAVAQAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABcBAAAAAAAAI4EAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAlgQAAAAAAACYBAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAKAEAAAAAAAAygQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAADOBAAAAAAAABIFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBQAAAAAAAFgFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaBQAAAAAAAKAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACiBQAAAAAAAOYFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNAF8AMABfAF8AcwBuAHAAXwAwAF8AYwBvAGwAbwByAF8AMAAAAP//f38AAAA/cwBuAHAAXwAwAF8AZgBsAG8AYQB0AF8AMQA3AAAAAAAAgAAAwD9TAE4AUABfADAAXwBGAEwATwBBAFQAXwAzAAAAzczMPQAAIEBnAHIAbwB1AHAAXwAxADAAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAlb/WMwAAYEBnAHIAbwB1AHAAXwA3AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAHZ8uEIAAJBAZwByAG8AdQBwAF8AOQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAAA/AACwQGcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAAAAAIAAANBAZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAAAAAD8AAPBAZwBfAE8AdABoAGUAcgAAAEy6c8IAAAhBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAIC/AAAYQQAAcN0ewgAAKEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAATQBbAEMAcgB5AHMAdABhAGwAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADAAXwBNAGEAcABfADAAAAAAAE0AWwBDAHIAeQBzAHQAYQBsAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAyAF8ATQBhAHAAXwAyAAAAAABNAFsAQwByAHkAcwB0AGEAbABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwAzAAAAAABNAFsAQwByAHkAcwB0AGEAbABdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMgBfAE0AYQBwAF8ANAAAAAAATgA6AFwAWABcAE0AWwBDAHIAeQBzAHQAYQBsAF0ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          "M[Crystal]__snp_Texture2D_0_Map_0",
+          "group_10",
+          "0, 3.5",
+          "0",
+          "Emissive mask · Slot; Texture slot 0 · Color: snp_0_color_0"
+        ],
+        [
+          1,
+          null,
+          "group_7",
+          "92.243, 4.5",
+          "0",
+          ""
+        ],
+        [
+          2,
+          "M[Crystal]__snp_Texture2D_2_Map_2",
+          "group_9",
+          "0.5, 5.5",
+          "0",
+          ""
+        ],
+        [
+          9,
+          null,
+          "group_9",
+          "0.5, 5.5",
+          "0",
+          "Detail · Normal"
+        ],
+        [
+          10,
+          null,
+          "group_9",
+          "0.5, 5.5",
+          "0",
+          ""
+        ],
+        [
+          91,
+          "M[Crystal]__snp_Texture2D_91_Map_3",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 0 · Color",
+          "Emissive mask · Color"
+        ],
+        [
+          "Detail · NormalStrength"
+        ],
+        [
+          "Emissive mask · Factor"
+        ],
+        [
+          "Tiling of slots 0"
+        ],
+        [
+          "Tiling of slots 1"
+        ],
+        [
+          "Tiling of slots 2, 9, 10"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Emissive mask · Slot"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "Game": "NR",
+      "Data": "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MgBfADQAAAAAAACAAAAIQU0AXwA5AF8AXwBzAG4AcABfADAAXwBmAGwAbwBhAHQAMgBfADEAAAAAAH9DAAAYQXMAbgBwAF8AMABfAGYAbABvAGEAdAAyAF8AMgAAAJW/1jMAAChBUwBOAFAAXwAwAF8ARgBMAE8AQQBUADIAXwAzAAAAAAAAPwAAOEFnAHIAbwB1AHAAXwAyAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAJjsuMIAAEhBZwByAG8AdQBwAF8ANQBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAGw8nBAABYQWcAcgBvAHUAcABfADEAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAIws5wgAAaEFnAHIAbwB1AHAAXwA0AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAIINCkIAAHhBZwByAG8AdQBwAF8AMwBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAAAAAH9DAACEQWcAXwBCAGwAZQBuAGQATQBvAGQAZQAAAAAAAD8AAIxBZwBfAFQAZQB4AFMAYwByAG8AbABsAF8AMAAAAMA6VcIAAJRBZwBfAE8AdABoAGUAcgAAAAEAAAAAAJxBZwByAG8AdQBwAF8AeABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACVv9YzAACkQQAAlKVUwgAArEFHAFgARgBUAF8AUwBBAFQAUwB0AGEAdABpAGMAUwB3AGkAdABjAGgAAAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANABfAE0AYQBwAF8AMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANQBfAE0AYQBwAF8AMgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMABfAE0AYQBwAF8AMwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMwBfAE0AYQBwAF8ANAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8ANgBfAE0AYQBwAF8ANgAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOABfAE0AYQBwAF8ANwAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AMQA1AF8ATQBhAHAAXwA4AAAAAABNAFsAQQBNAFMATgBfAFYAXQBbAE0AYgA0AF0AWwAzAE0AYQBzAGsAXQBbAE8AdgBfAEEATgBdAFsAbQBhAGcAbQBhAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwAxADYAXwBNAGEAcABfADEAMAAAAAAATQBbAEEATQBTAE4AXwBWAF0AWwBNAGIANABdAFsAMwBNAGEAcwBrAF0AWwBPAHYAXwBBAE4AXQBbAG0AYQBnAG0AYQBdAF8AXwBzAG4AcABfAFQAZQB4AHQAdQByAGUAMgBEAF8AOQAxAF8ATQBhAHAAXwAxADEAAAAAAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADQAXQBbADMATQBhAHMAawBdAFsATwB2AF8AQQBOAF0AWwBtAGEAZwBtAGEAXQBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADIAXwBNAGEAcABfADEAMgAAAAAATgA6AFwAWABcAE0AWwBBAE0AUwBOAF8AVgBdAFsATQBiADQAXQBbADMATQBhAHMAawBdAFsATwB2AF8AQQBOAF0AWwBtAGEAZwBtAGEAXQAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_0_Map_3",
+          null,
+          null,
+          "0",
+          "Layer blend · Mask"
+        ],
+        [
+          1,
+          null,
+          "group_2",
+          "-92.462, 12.5",
+          "0",
+          "Layer blend · Albedo"
+        ],
+        [
+          2,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_2_Map_12",
+          "group_3",
+          "255, 16.5",
+          "0",
+          "Layer blend · Layers[0].Albedo"
+        ],
+        [
+          3,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_3_Map_4",
+          null,
+          null,
+          "0",
+          "Layer blend · DetailMask"
+        ],
+        [
+          4,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_4_Map_0",
+          "group_6",
+          null,
+          "0",
+          "Magma · Texture; Texture slot 4 · ScrollU: snp_0_float2_0; Texture slot 4 · ScrollV: snp_0_float2_0"
+        ],
+        [
+          5,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_5_Map_2",
+          "group_2",
+          "-92.462, 12.5",
+          "0",
+          "Layer blend · Normal"
+        ],
+        [
+          6,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_6_Map_6",
+          "group_3",
+          "255, 16.5",
+          "0",
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          "-46.261, 14.5",
+          "0",
+          ""
+        ],
+        [
+          8,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_8_Map_7",
+          "group_4",
+          "34.513, 15.5",
+          "0",
+          "Layer blend · Layers[1].Albedo"
+        ],
+        [
+          11,
+          null,
+          "group_5",
+          "-25.22, 13.5",
+          "0",
+          "Layer blend · Layers[2].Albedo"
+        ],
+        [
+          13,
+          null,
+          "group_1",
+          "-46.261, 14.5",
+          "0",
+          ""
+        ],
+        [
+          15,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_15_Map_8",
+          "group_4",
+          "34.513, 15.5",
+          "0",
+          "Layer blend · Layers[1].Normal"
+        ],
+        [
+          16,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_16_Map_10",
+          "group_5",
+          "-25.22, 13.5",
+          "0",
+          "Layer blend · Layers[2].Normal"
+        ],
+        [
+          91,
+          "M[AMSN_V][Mb4][3Mask][Ov_AN][magma]__snp_Texture2D_91_Map_11",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Texture slot 4 · ScrollU",
+          "Texture slot 4 · ScrollV",
+          "Magma · Scroll0"
+        ],
+        [
+          "Layer blend · Layers[0].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[0].Detail",
+          "Layer blend · Layers[1].Detail",
+          "Layer blend · Layers[2].Detail"
+        ],
+        [
+          "Layer blend · Layers[1].Sharpness"
+        ],
+        [
+          "Layer blend · Layers[2].Sharpness"
+        ],
+        [
+          "Magma · Color"
+        ],
+        [
+          "Magma · Power"
+        ],
+        [
+          "Magma · Strength"
+        ],
+        [
+          "Magma · Distort"
+        ],
+        [
+          "Magma · Scale0"
+        ],
+        [
+          "Magma · Scroll1"
+        ],
+        [
+          "Magma · Scale1"
+        ],
+        [
+          "Tiling of slots 1, 5"
+        ],
+        [
+          "Tiling of slots 11, 16"
+        ],
+        [
+          "Tiling of slots 7, 13"
+        ],
+        [
+          "Tiling of slots 8, 15"
+        ],
+        [
+          "Tiling of slots 2, 6"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        [
+          "Magma · Texture"
+        ],
+        [
+          "Layer blend · Normal"
+        ],
+        [
+          "Layer blend · Mask"
+        ],
+        [
+          "Layer blend · DetailMask"
+        ],
+        [
+          "Layer blend · Layers[0].Normal"
+        ],
+        [
+          "Layer blend · Layers[1].Albedo"
+        ],
+        [
+          "Layer blend · Layers[1].Normal"
+        ],
+        [
+          "Layer blend · Layers[2].Normal"
+        ],
+        [],
+        [
+          "Layer blend · Layers[0].Albedo"
+        ]
+      ]
+    },
+    {
+      "Game": "DB_NT",
+      "Data": "TUFCAAIAAACcAwAAAAAAAMwDAAAAAAAAAAAAAAkAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQAQAAAAAAAAICAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACgIAAAAAAAA8AgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAEQCAAAAAAAAdgIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAB+AgAAAAAAAJYCAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAngIAAAAAAAC6AgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAMICAAAAAAAA0gIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADaAgAAAAAAAAwDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAFAMAAAAAAAAWAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAB4DAAAAAAAASAMAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAABMAwAAAAAAAJoDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABnAHIAbwB1AHAAXwAxAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAAwTqkIAAAA/ZwByAG8AdQBwAF8AMgBfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACjeetMAADAP2cAcgBvAHUAcABfADMAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAAQAAAAAAIEBnAF8AQgBsAGUAbgBkAE0AbwBkAGUAAACdI9vAAABgQGcAXwBUAGUAeABTAGMAcgBvAGwAbABfADAAAACVv9YzAACQQGcAXwBPAHQAaABlAHIAAACrqqo+AACwQGcAcgBvAHUAcABfAHgAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAA8XdKQgAA0EAAAP//f38AAPBARwBYAEYAVABfAFMAQQBUAFMAdABhAHQAaQBjAFMAdwBpAHQAYwBoAAAAAAAAAFAAWwBXAFAAXQBfAEYAYQBkAGUAXwBGAHUAcgBfAF8AcwBuAHAAXwBUAGUAeAB0AHUAcgBlADIARABfADkAMQBfAE0AYQBwAF8AMAAAAAAATgA6AFwAWABcAFAAWwBXAFAAXQBfAEYAYQBkAGUAXwBGAHUAcgAuAHMAcAB4AAAAAAA=",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_2",
+          "123456800, 1.5",
+          null,
+          ""
+        ],
+        [
+          1,
+          null,
+          "group_1",
+          "85.037, 0.5",
+          null,
+          ""
+        ],
+        [
+          2,
+          null,
+          "group_3",
+          "0, 2.5",
+          null,
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_2",
+          "123456800, 1.5",
+          null,
+          ""
+        ],
+        [
+          4,
+          null,
+          "group_3",
+          "0, 2.5",
+          null,
+          ""
+        ],
+        [
+          5,
+          null,
+          "group_1",
+          "85.037, 0.5",
+          null,
+          ""
+        ],
+        [
+          6,
+          null,
+          "group_1",
+          "85.037, 0.5",
+          null,
+          ""
+        ],
+        [
+          8,
+          null,
+          "group_2",
+          "123456800, 1.5",
+          null,
+          ""
+        ],
+        [
+          91,
+          "P[WP]_Fade_Fur__snp_Texture2D_91_Map_0",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Tiling of slots 1, 5, 6"
+        ],
+        [
+          "Tiling of slots 0, 3, 8"
+        ],
+        [
+          "Tiling of slots 2, 4"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        []
+      ]
+    },
+    {
+      "Game": "DB_NT",
+      "Data": "TUFCAAIAAACWBAAAAAAAAPwEAAAAAAAAAAAAAAsAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAgAAAAAAAFICAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAWgIAAAAAAACMAgAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJQCAAAAAAAAxgIAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADOAgAAAAAAAAADAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAACAMAAAAAAAA6AwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAEIDAAAAAAAAWgMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAABiAwAAAAAAAH4DAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAAhgMAAAAAAACWAwAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAAAAJ4DAAAAAAAA0AMAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAADYAwAAAAAAANoDAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAAAAAAAAAAA4gMAAAAAAAAMBAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABAEAAAAAAAAlAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGcAcgBvAHUAcABfADEAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAA1/6KQgAAAD9nAHIAbwB1AHAAXwAzAF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAAM3MzD0AAMA/ZwByAG8AdQBwAF8ANABfAEMAbwBtAG0AbwBuAFUAVgAtAFUAVgBQAGEAcgBhAG0AAACrqqo+AAAgQGcAcgBvAHUAcABfADUAXwBDAG8AbQBtAG8AbgBVAFYALQBVAFYAUABhAHIAYQBtAAAAMIHDwgAAYEBnAHIAbwB1AHAAXwA4AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAADkArMEAAJBAZwBfAEIAbABlAG4AZABNAG8AZABlAAAAlb/WMwAAsEBnAF8AVABlAHgAUwBjAHIAbwBsAGwAXwAwAAAAAQAAAAAA0EBnAF8ATwB0AGgAZQByAAAA7HitYAAA8EBnAHIAbwB1AHAAXwB4AF8AQwBvAG0AbQBvAG4AVQBWAC0AVQBWAFAAYQByAGEAbQAAACN9h8EAAAhBAAAAAIC/AAAYQUcAWABGAFQAXwBTAEEAVABTAHQAYQB0AGkAYwBTAHcAaQB0AGMAaAAAAAAAAABDAFsAQwB1AHQAcwBjAGUAbgBlAF0AWwBEAGUAdABhAGkAbABCAGwAZQBuAGQAXQBbAEIAbABvAG8AZABdAFsARgBsAGkAcABiAG8AbwBrAF0AXwBfAHMAbgBwAF8AVABlAHgAdAB1AHIAZQAyAEQAXwA5ADEAXwBNAGEAcABfADAAAAAAAE4AOgBcAFgAXABDAFsAQwB1AHQAcwBjAGUAbgBlAF0AWwBEAGUAdABhAGkAbABCAGwAZQBuAGQAXQBbAEIAbABvAG8AZABdAFsARgBsAGkAcABiAG8AbwBrAF0ALgBzAHAAeAAAAAAA",
+      "Slots": [
+        [
+          0,
+          null,
+          "group_1",
+          "69.498, 0.5",
+          null,
+          ""
+        ],
+        [
+          1,
+          null,
+          "group_3",
+          "0.1, 1.5",
+          null,
+          ""
+        ],
+        [
+          2,
+          null,
+          "group_1",
+          "69.498, 0.5",
+          null,
+          ""
+        ],
+        [
+          3,
+          null,
+          "group_3",
+          "0.1, 1.5",
+          null,
+          ""
+        ],
+        [
+          4,
+          null,
+          "group_4",
+          "0.333, 2.5",
+          null,
+          ""
+        ],
+        [
+          5,
+          null,
+          "group_4",
+          "0.333, 2.5",
+          null,
+          ""
+        ],
+        [
+          6,
+          null,
+          "group_5",
+          "-97.752, 3.5",
+          null,
+          ""
+        ],
+        [
+          7,
+          null,
+          "group_1",
+          "69.498, 0.5",
+          null,
+          ""
+        ],
+        [
+          8,
+          null,
+          "group_5",
+          "-97.752, 3.5",
+          null,
+          ""
+        ],
+        [
+          12,
+          null,
+          "group_8",
+          "-21.5, 4.5",
+          null,
+          ""
+        ],
+        [
+          13,
+          null,
+          "group_8",
+          "-21.5, 4.5",
+          null,
+          ""
+        ],
+        [
+          14,
+          null,
+          "group_8",
+          "-21.5, 4.5",
+          null,
+          ""
+        ],
+        [
+          15,
+          null,
+          "group_9",
+          null,
+          null,
+          ""
+        ],
+        [
+          16,
+          null,
+          "group_9",
+          null,
+          null,
+          ""
+        ],
+        [
+          17,
+          null,
+          "group_9",
+          null,
+          null,
+          ""
+        ],
+        [
+          18,
+          null,
+          "group_10",
+          null,
+          null,
+          ""
+        ],
+        [
+          19,
+          null,
+          "group_10",
+          null,
+          null,
+          ""
+        ],
+        [
+          20,
+          null,
+          "group_10",
+          null,
+          null,
+          ""
+        ],
+        [
+          21,
+          null,
+          "group_12",
+          null,
+          null,
+          ""
+        ],
+        [
+          22,
+          null,
+          "group_12",
+          null,
+          null,
+          ""
+        ],
+        [
+          23,
+          null,
+          "group_11",
+          null,
+          null,
+          ""
+        ],
+        [
+          24,
+          null,
+          "group_11",
+          null,
+          null,
+          ""
+        ],
+        [
+          25,
+          null,
+          "group_11",
+          null,
+          null,
+          ""
+        ],
+        [
+          27,
+          null,
+          "group_13",
+          null,
+          null,
+          ""
+        ],
+        [
+          91,
+          "C[Cutscene][DetailBlend][Blood][Flipbook]__snp_Texture2D_91_Map_0",
+          null,
+          null,
+          null,
+          ""
+        ]
+      ],
+      "Uses": [
+        [
+          "Tiling of slots 0, 2, 7"
+        ],
+        [
+          "Tiling of slots 1, 3"
+        ],
+        [
+          "Tiling of slots 4, 5"
+        ],
+        [
+          "Tiling of slots 6, 8"
+        ],
+        [
+          "Tiling of slots 12, 13, 14"
+        ],
+        [
+          "Blend mode"
+        ],
+        [
+          "UV scroll"
+        ],
+        [],
+        [],
+        [],
+        [
+          "Shader permutation"
+        ],
+        []
+      ]
+    }
+  ],
+  "Numbers": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "2147483648",
+      "-0"
+    ],
+    [
+      "1065353216",
+      "1"
+    ],
+    [
+      "1036831949",
+      "0.1"
+    ],
+    [
+      "973278137",
+      "0"
+    ],
+    [
+      "973279855",
+      "0.001"
+    ],
+    [
+      "3120763503",
+      "-0.001"
+    ],
+    [
+      "3117528855",
+      "-0"
+    ],
+    [
+      "973451653",
+      "0.001"
+    ],
+    [
+      "1065357410",
+      "1.001"
+    ],
+    [
+      "1075836879",
+      "2.5"
+    ],
+    [
+      "1075841073",
+      "2.501"
+    ],
+    [
+      "1150964267",
+      "1234.568"
+    ],
+    [
+      "1178658486",
+      "12345.68"
+    ],
+    [
+      "1206984804",
+      "123456.8"
+    ],
+    [
+      "1234613310",
+      "1234568"
+    ],
+    [
+      "1262248270",
+      "12345680"
+    ],
+    [
+      "1290500515",
+      "123456800"
+    ],
+    [
+      "1621981420",
+      "100000000000000000000"
+    ],
+    [
+      "2139095039",
+      "340282300000000000000000000000000000000"
+    ],
+    [
+      "1",
+      "0"
+    ],
+    [
+      "1065344827",
+      "1"
+    ],
+    [
+      "1065344660",
+      "0.999"
+    ],
+    [
+      "1148846073",
+      "1000"
+    ],
+    [
+      "3236429824",
+      "-7.25"
+    ],
+    [
+      "1051372203",
+      "0.333"
+    ],
+    [
+      "4290772992",
+      "NaN"
+    ],
+    [
+      "2139095040",
+      "Infinity"
+    ],
+    [
+      "4286578688",
+      "-Infinity"
+    ],
+    [
+      "985963430",
+      "0.002"
+    ],
+    [
+      "992204554",
+      "0.003"
+    ],
+    [
+      "1098940416",
+      "16.063"
+    ],
+    [
+      "1098939892",
+      "16.062"
+    ],
+    [
+      "1082131481",
+      "4.001"
+    ]
+  ]
+}

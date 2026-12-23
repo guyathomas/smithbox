@@ -35,6 +35,7 @@ sb-settings = { path = "crates/sb-settings" }
 ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
+ed-material = { path = "crates/ed-material" }
 ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }

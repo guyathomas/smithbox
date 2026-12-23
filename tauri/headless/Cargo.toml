@@ -18,6 +18,7 @@ sb-settings.workspace = true
 ed-map.workspace = true
 ed-emevd.workspace = true
 ed-esd.workspace = true
+ed-material.workspace = true
 ed-model.workspace = true
 ed-param.workspace = true
 ed-project.workspace = true

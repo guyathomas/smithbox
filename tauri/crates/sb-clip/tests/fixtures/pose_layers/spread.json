@@ -1,0 +1,9 @@
+{"Game":"SDT","Cases":[
+{"Animation":"a000_000001","Overrides":{},"Plays":true,"Plan":{"Path":"Second › Under","Layers":[{"AnimationName":"a000_000002","Label":"Main","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1},{"AnimationName":"a000_000003","Label":"Over","Weight":1.0569646E+09,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1.0569646E+09}],"Variables":[["Second",1.0569646E+09]]}},
+{"Animation":"a000_000002","Overrides":{},"Plays":true,"Plan":{"Path":"Second › Main","Layers":[{"AnimationName":"a000_000001","Label":"Under","Weight":6,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":6},{"AnimationName":"a000_000003","Label":"Over","Weight":1.0569646E+09,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1.0569646E+09}],"Variables":[["First",6],["Second",1.0569646E+09]]}},
+{"Animation":"a000_000003","Overrides":{},"Plays":true,"Plan":{"Path":"Second › Over","Layers":[{"AnimationName":"a000_000001","Label":"Under","Weight":6,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":6},{"AnimationName":"a000_000002","Label":"Main","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":1}],"Variables":[["First",6]]}},
+{"Animation":"a000_000004","Overrides":{},"Plays":true,"Plan":null},
+{"Animation":"A000_000100","Overrides":{},"Plays":false,"Plan":null},
+{"Animation":"a000_123456","Overrides":{},"Plays":false,"Plan":null},
+{"Animation":"","Overrides":{},"Plays":false,"Plan":null}
+]}
