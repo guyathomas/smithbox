@@ -21,7 +21,7 @@ use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4, DcxType};
 use sb_contract::*;
 use sb_edit::Edit;
-use sb_havok::{profile, HavokDocument};
+use sb_havok::{profile, HavokDocument, ObjectId};
 use sb_io::SoulsFile;
 use sb_project::project_model::{GameProfile, ProjectModel};
 use sb_project::vfs::{english, OpenOptions, ProjectFiles, VfsPath};
@@ -361,6 +361,8 @@ struct Answers {
     index: Vec<Listed>,
     failed: usize,
     scans: Vec<ScanCase>,
+    /// After the selector `Shared` was put in the place of the state machine that everything was in.
+    alone: ScanCase,
     locators: BTreeMap<String, String>,
 }
 
@@ -562,13 +564,7 @@ fn locators() {
 fn searches_as_csharp() {
     for (game, answers) in Answers::all() {
         let world = answers.world(game);
-        let mut is_edited = false;
-        for case in &answers.scans {
-            if case.unsaved.is_some() && !is_edited {
-                let doc = world.open(OTHER_VIEW, ENEMY, ENEMY_FILE);
-                world.rename(doc, "Attack3001", "Attack3001_Edited");
-                is_edited = true;
-            }
+        let check = |case: &ScanCase| {
             let (binder, file) = if case.shown == "c0000" { (PLAYER, PLAYER_FILE) } else { (ENEMY, ENEMY_FILE) };
             world.open(VIEW, binder, file);
             let scan = Scan::default();
@@ -581,8 +577,17 @@ fn searches_as_csharp() {
                 let failed: Vec<_> = scanned.failed.iter().map(|(name, _)| name.as_str()).collect();
                 assert_eq!(failed, case.failed, "{what}");
             });
-        }
-        assert!(is_edited);
+        };
+        let (saved, unsaved): (Vec<_>, Vec<_>) = answers.scans.iter().partition(|case| case.unsaved.is_none());
+        saved.into_iter().for_each(check);
+        let doc = world.open(OTHER_VIEW, ENEMY, ENEMY_FILE);
+        world.rename(doc, "Attack3001", "Attack3001_Edited");
+        unsaved.into_iter().for_each(check);
+        let graph = world.with_doc(doc, |doc| Symbols::of(doc).unwrap().graphs[0].clone());
+        let selector = world.named(doc, "Shared");
+        world.change(doc, |draft| draft.set_field(&graph, "rootGenerator", selector.object));
+        check(&answers.alone);
+        assert!(answers.alone.results.iter().any(|result| result.ends_with("in -")));
     }
 }
 
@@ -733,6 +738,39 @@ fn a_scope_needs_a_file() {
 }
 
 #[test]
+fn a_scope_needs_a_behavior_graph() {
+    let (world, _) = Answers::first();
+    let doc = world.open(VIEW, ENEMY, ENEMY_FILE);
+    let run = |scope| {
+        let scan = Scan::default();
+        let result = world.search(&scan, VIEW, scope, &search(SearchMode::State, "Attack3001"));
+        result.map(|()| world.lines(&scan).len()).map_err(|error| (error.code, error.message))
+    };
+    let refused = || {
+        let error = Err((ErrorCode::Refused, "Open a behavior file to use this scope.".to_owned()));
+        assert_eq!((run(ScanScope::File), run(ScanScope::Binder)), (error.clone(), error));
+        assert_eq!(run(ScanScope::All), Ok(2));
+    };
+    assert_eq!((run(ScanScope::File), run(ScanScope::Binder)), (Ok(1), Ok(1)));
+
+    // The file has its names still, but no graph
+    let (variant, data) = world.with_doc(doc, |doc| {
+        let document = doc.document();
+        let graph = Symbols::of(doc).unwrap().graphs[0].clone();
+        let variants = Place::from(document.root).field(document, "namedVariants").unwrap();
+        let count = variants.items(document).unwrap().len();
+        let leads_there = |variant: &Place| variant.target_in(document, "variant").as_ref() == Some(&graph);
+        let variant = (0..count).map(|index| variants.item(index)).find(leads_there).unwrap();
+        (variant, graph.target_in(document, "data").unwrap())
+    });
+    world.change(doc, |draft| draft.set_field(&variant, "variant", data.object));
+    refused();
+    // Nor the names
+    world.change(doc, |draft| draft.set_field(&variant, "variant", None::<ObjectId>));
+    refused();
+}
+
+#[test]
 fn nothing_is_found_without_a_text() {
     let (world, _) = Answers::first();
     for mode in [SearchMode::Event, SearchMode::Variable, SearchMode::Animation, SearchMode::State, SearchMode::Name] {
@@ -807,6 +845,27 @@ fn results_lead_into_files_that_are_opened_later() {
 }
 
 #[test]
+fn results_lead_into_files_that_were_closed() {
+    let (world, _) = Answers::first();
+    let doc = world.open(VIEW, ENEMY, ENEMY_FILE);
+    let machine = world.named(doc, "Attack_SM");
+    let states = world.with_doc(doc, |doc| machine.field(doc.document(), "states").unwrap());
+    world.change(doc, |draft| draft.remove(&states, 1));
+    let scan = Scan::default();
+    world.search(&scan, VIEW, ScanScope::File, &search(SearchMode::State, "Attack300")).unwrap();
+    let targets = world.targets(&scan, doc);
+    assert_eq!((targets.len(), targets[1].as_deref()), (7, Some("Attack3002")));
+    world.save();
+    world.edit(|project| {
+        HavokEditor::Behavior.unload(project);
+        Ok(())
+    });
+    // Its document is another one now, which knows nothing of the edits before
+    let doc = world.open(VIEW, ENEMY, ENEMY_FILE);
+    assert_eq!(world.targets(&scan, doc), targets);
+}
+
+#[test]
 fn unsaved_files_are_found_as_they_are_called_now() {
     let (world, _) = Answers::first();
     world.open_binder(VIEW, ENEMY);
@@ -829,9 +888,61 @@ fn unsaved_files_are_found_as_they_are_called_now() {
     world.undo();
     assert_eq!(labels(), ["c4000/c4000.hkx"]);
 
+    // So is one that can't be read
+    world.open_binder(VIEW, "/chr/c2000.behbnd.dcx");
+    let broken = world.uid("/chr/c2000.behbnd.dcx", "Behaviors/c2000.hkx");
+    let change = FileChange::Rename { file: broken, name: "broken".to_owned() };
+    change.execute(&world.cx(), VIEW, &path("/chr/c2000.behbnd.dcx")).unwrap();
+    let scan = Scan::default();
+    world.search(&scan, VIEW, ScanScope::All, &search(SearchMode::State, "Attack3001")).unwrap();
+    assert_eq!(scan.read(|scanned| scanned.failed[0].0.clone()), "c2000/broken.hkx");
+
     let delete = FileChange::Delete(vec![world.uid(ENEMY, ENEMY_FILE)]);
     delete.execute(&world.cx(), VIEW, &path(ENEMY)).unwrap();
     assert_eq!(labels(), [""; 0]);
+}
+
+#[test]
+fn a_save_during_a_scan_doubles_nothing() {
+    let (world, _) = Answers::first();
+    world.open_binder(VIEW, ENEMY);
+    let change = |change: FileChange| change.execute(&world.cx(), VIEW, &path(ENEMY)).unwrap()[0];
+    let renamed = change(FileChange::Rename { file: world.uid(ENEMY, ENEMY_FILE), name: "new".to_owned() });
+    let added = change(FileChange::Insert(vec![("own.hkx".to_owned(), shared_file("er.hkx"))]));
+    for file in [renamed, added] {
+        let doc = open_file(&world.cx(), Some(VIEW), file).unwrap();
+        world.rename(doc, "Attack3001", "Attack3001_Edited");
+    }
+    let scan = Scan::default();
+    let (search, meta) = (search(SearchMode::State, "Attack3001"), HavokMeta::of(&world.host.shared));
+    let save = std::sync::Once::new();
+    let work = |behavior: &Behavior, sink: &mut Sink<Found>| {
+        save.call_once(|| world.save());
+        search.find(behavior, &meta, sink);
+    };
+    scan.run(&world.cx(), VIEW, ScanScope::Binder, work).unwrap();
+    let labels: Vec<_> = scan.read(|scanned| scanned.results.iter().map(|result| result.file.label()).collect());
+    assert_eq!(labels, ["c4000/new.hkx", "c4000/own.hkx"]);
+    // What is on the disk has these names now
+    assert_eq!(world.find_states(ScanScope::Binder, "Attack3001_Edited").len(), 2);
+}
+
+/// An unsaved file has the name that another file has on the disk.
+#[test]
+fn a_file_whose_name_was_taken_is_scanned() {
+    let (world, _) = Answers::first();
+    world.open_binder(VIEW, PLAYER);
+    let rename = |file: &str, name: &str| {
+        let change = FileChange::Rename { file: world.uid(PLAYER, file), name: name.to_owned() };
+        change.execute(&world.cx(), VIEW, &path(PLAYER)).unwrap();
+    };
+    rename(r"N:\GR\data\Behaviors\c9997.hkx", "other");
+    rename(PLAYER_FILE, "c9997");
+    let doc = world.open(VIEW, PLAYER, r"N:\GR\data\Behaviors\c9997.hkx");
+    world.rename(doc, "Attack3001_New", "Attack3001_Edited");
+    let found = world.find_states(ScanScope::Binder, "Attack3001");
+    let found: Vec<_> = found.iter().map(|line| line.split("|Outline").next().unwrap()).collect();
+    assert_eq!(found, ["c0000/c9997.hkx|StateInfo 0 Attack3001_Edited", "c0000/other.hkx|StateInfo 0 Attack3001"]);
 }
 
 /// Adds a result for each object, in the order of the walk.
@@ -957,12 +1068,57 @@ fn a_new_scan_replaces_one_that_runs() {
 }
 
 #[test]
-fn a_scan_that_panics_is_over() {
+fn a_file_that_makes_a_check_panic_is_listed() {
+    let (world, _) = Answers::first();
+    let scan = Scan::default();
+    let run = |scope| {
+        let work = |behavior: &Behavior, sink: &mut Sink<&'static str>| {
+            sink.add("begun", Target::Event(0));
+            let is_changed = |object: &Place| behavior.text(object, "name") == "Attack3001_New";
+            assert!(!behavior.symbols.objects().iter().any(is_changed), "in a check");
+            sink.add("done", Target::Event(0));
+        };
+        scan.run(&world.cx(), VIEW, scope, work).unwrap();
+        scan.read(|scanned| {
+            assert_eq!(scanned.state, ScanState::Done);
+            let results: Vec<_> = scanned.results.iter().map(|r| format!("{} {}", r.file.label(), r.found)).collect();
+            (results, scanned.failed.iter().map(|(name, error)| (name.clone(), error.code)).collect::<Vec<_>>())
+        })
+    };
+    let (results, failed) = run(ScanScope::All);
+    let internal = |name: &str| (name.to_owned(), ErrorCode::Internal);
+    assert_eq!(failed[0], internal("c0000/c0000.hkx"));
+    assert_eq!(failed[1..].iter().map(|(name, _)| &**name).collect::<Vec<_>>(), ["c2000/c2000.hkx", "c3000"]);
+    // What was found before stays, and the other files are scanned
+    assert_eq!(results[..3], ["c0000/c0000.hkx begun", "c0000/c9997.hkx begun", "c0000/c9997.hkx done"]);
+    assert_eq!(results.len(), 13);
+
+    // Nor does an open one end the scan
+    world.open(VIEW, PLAYER, PLAYER_FILE);
+    assert_eq!(run(ScanScope::File), (vec!["c0000/c0000.hkx begun".to_owned()], vec![internal("c0000/c0000.hkx")]));
+}
+
+/// The program saves what is unsaved and ends when a thread panics that isn't known to catch it.
+#[test]
+fn a_check_that_panics_doesnt_end_the_program() {
+    const NAME: &str = "a_check_that_panics_doesnt_end_the_program";
+    if std::env::var_os("ED_HAVOK_CHILD").is_none() {
+        let mut child = std::process::Command::new(std::env::current_exe().unwrap());
+        let output = child.args([NAME, "--exact", "--nocapture"]).env("ED_HAVOK_CHILD", "1").output().unwrap();
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        return;
+    }
+    sb_core::app_host::crash::install("test", |title, text| println!("{title}: {text}"));
     let (world, _) = Answers::first();
     let scan: Scan<()> = Scan::default();
-    let run = || scan.run(&world.cx(), VIEW, ScanScope::All, |_, _| panic!("in a check"));
-    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)).is_err());
-    assert_eq!(scan.read(|scanned| scanned.state), ScanState::Cancelled);
+    let own = std::thread::current().id();
+    let work = |_: &Behavior, _: &mut Sink<()>| {
+        // The other threads get some of the files
+        std::thread::sleep(Duration::from_millis(20));
+        assert!(std::thread::current().id() == own, "on another thread");
+    };
+    scan.run(&world.cx(), VIEW, ScanScope::All, work).unwrap();
+    assert_eq!(scan.read(|scanned| scanned.state), ScanState::Done);
 }
 
 #[test]
@@ -1084,6 +1240,40 @@ fn bookmarks_that_others_change() {
     });
     assert_eq!(labels().len(), 10);
     assert_eq!(world.bookmarks_file().lines().count(), 10);
+}
+
+#[test]
+fn a_bookmark_whose_name_has_a_tab_can_be_removed() {
+    let world = World::new(ProjectType::ER, &[]);
+    let odd = bookmark("A\tB\r\n", "a");
+    let has = || world.read(|project| project.parts.get::<Bookmarks>().unwrap().has(&odd));
+    for _ in 0..2 {
+        Bookmarks::toggle(&world.cx(), odd.clone()).unwrap();
+        assert!(has());
+        assert_eq!(world.bookmarks_file().lines().count(), 1);
+        Bookmarks::toggle(&world.cx(), odd.clone()).unwrap();
+        assert!(!has());
+        assert_eq!(world.bookmarks_file(), "");
+    }
+}
+
+#[test]
+fn bookmarks_can_be_read_while_the_project_is_locked() {
+    let world = World::new(ProjectType::ER, &[]);
+    std::thread::scope(|scope| {
+        world.read(|project| {
+            scope.spawn(|| Bookmarks::toggle(&world.cx(), bookmark("A", "a")).unwrap());
+            while !world.folder.join(BOOKMARKS).exists() {
+                std::thread::sleep(Duration::from_millis(1));
+            }
+            // The change waits for the project now. Whoever has it must not wait for the file
+            let files = project.parts.get::<ProjectModel>().unwrap().files.clone();
+            let (sender, receiver) = channel();
+            std::thread::spawn(move || sender.send(files.project().try_read(&path(&BOOKMARKS[7..])).unwrap()));
+            assert!(receiver.recv_timeout(Duration::from_secs(10)).expect("still reserved").is_some());
+        });
+    });
+    assert_eq!(world.bookmarks(), [bookmark("A", "a")]);
 }
 
 #[test]

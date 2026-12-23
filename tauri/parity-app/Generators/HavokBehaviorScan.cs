@@ -148,8 +148,8 @@ public sealed class HavokBehaviorScan : IFixtureGenerator
                 // The same animations as in the time act after it, which has the lower number
                 ("chr/c0000/tae/z00.tae", 10000000, TimeAct(newer, 0, 20, 700)),
                 ("chr/c0000/tae/a00.tae", 5000000, TimeAct(newer, 0, 20, 3000, 2003000)),
-                // The second id has its category in it, which is another one than that of the file
-                ("chr/c0000/tae/a20.tae", 5000020, TimeAct(newer, 3000, 21000005)),
+                // The second and the third id have a category in them, which is another one than that of the file
+                ("chr/c0000/tae/a20.tae", 5000020, TimeAct(newer, 3000, 1000000, 21000005)),
                 ("chr/c0000/tae/a21.tae", 5000021, "TAE that is broken"u8.ToArray()),
                 ("chr/c0000/tae/a22.tae", 5000022, []),
                 ("chr/c0000/hkx/a000_000000.hkx", 1000000000, null), ("chr/c0000/hkx/A000_003000.HKX.dcx", 1000003000, null),
@@ -307,6 +307,11 @@ public sealed class HavokBehaviorScan : IFixtureGenerator
         view.Selection.BinderFileEntry = edited;
         scans.Add(Search(project, view, HavokBehaviorScope.Binder, "State", "Attack3001", false, "c4000"));
 
+        // A selector in the place of the state machine that everything was in
+        var graph = symbols.BehaviorGraphs.Single();
+        graph.GetType().GetField("m_rootGenerator").SetValue(graph, symbols.Selectors.First(o => HavokBehaviorSymbols.GetValue(o, "m_name") as string == "Shared"));
+        var alone = Search(project, view, HavokBehaviorScope.Binder, "Animation", "9000", false, "c4000");
+
         return new
         {
             Game = ofGame,
@@ -314,6 +319,7 @@ public sealed class HavokBehaviorScan : IFixtureGenerator
             Index = index.Binders.Select(b => new { Binder = b.Filename, Files = index.TryGetFiles(b, out var files) ? files : null }).ToArray(),
             index.Failed,
             Scans = scans,
+            Alone = alone,
             Locators = new[] { $"{game}.hkx", $"{game}_mod.hkx", $"{game}_odd.hkx" }.ToDictionary(f => f, f => Locators(f, profile))
         };
     }

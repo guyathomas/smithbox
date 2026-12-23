@@ -22,9 +22,9 @@ use ts_rs::TS;
 pub use locator::{Locators, ObjectLocator};
 pub use search::{Found, Search, SearchMode};
 
-use super::file_index::{behavior_binders, in_parallel};
+use super::file_index::{behavior_binders, caught, in_parallel};
 use super::{Behavior, Symbols};
-use crate::bank::{file_name, is_behavior_graph, Category, HavokBank, HavokBinder, Source};
+use crate::bank::{file_name, is_behavior_graph, BinderEntry, Category, HavokBank, HavokBinder, Source};
 use crate::doc_model::{HavokDoc, HavokDocs, Place};
 
 /// A scan stops when it has so many results.
@@ -134,7 +134,7 @@ pub struct Scanned<T> {
     pub state: ScanState,
     /// Those of open files with unsaved changes come first, then the others by the names of their binders.
     pub results: Vec<ScanResult<T>>,
-    /// What couldn't be read, and why: `c0000/c0000.hkx`, or `c0000` for a whole binder.
+    /// What couldn't be read or checked, and why: `c0000/c0000.hkx`, or `c0000` for a whole binder.
     pub failed: Vec<(String, AppError)>,
     /// Goes up when it is cleared, so that what still runs then adds nothing more.
     run: u64,
@@ -201,7 +201,8 @@ impl<T> Scan<T> {
 
 impl<T: Send> Scan<T> {
     /// Clears it and scans the files of a scope, with what the view shows. `work` gets each file, from several threads at once,
-    /// and adds what it finds to the [`Sink`]. When the task is cancelled the results that are there stay.
+    /// and adds what it finds to the [`Sink`]. A file that makes it panic is one of those that failed. When the task is
+    /// cancelled the results that are there stay.
     pub fn run(
         &self,
         cx: &TaskContext,
@@ -231,7 +232,7 @@ pub struct Sink<'a, T> {
     /// The document and its moment, when the file is open.
     open: Option<(DocId, usize)>,
     locators: Locators<'a>,
-    found: Vec<ScanResult<T>>,
+    found: &'a mut Vec<ScanResult<T>>,
     /// How many more there can be.
     left: usize,
 }
@@ -284,7 +285,7 @@ struct Binder {
     name: String,
     /// What to call its files, by their names on the disk, when it is open: a file can have another name now that isn't saved.
     /// `None` for one that isn't read, because it was deleted or is an [`OpenFile`]. C# has the old names, and then can't open
-    /// the files.
+    /// the files. An [`OpenFile`] is here by its new name too, which it has on the disk when it is saved during the scan.
     names: HashMap<Arc<str>, Option<Arc<str>>>,
 }
 
@@ -303,13 +304,10 @@ impl Files {
             open: Vec::new(),
             binders: Vec::new(),
         };
-        let bank = project.parts.get::<HavokBank>().ok();
-        let shown = bank.and_then(|bank| bank.file(bank.shown(view)?.file?).ok());
-        let needs_file = || AppError::refused(project.shared.get::<Localization>().get("HAVOK_Scope_Needs_File"));
         if let ScanScope::File | ScanScope::Binder = scope {
-            let (binder, file) = shown.ok_or_else(needs_file)?;
+            let needs_file = || AppError::refused(project.shared.get::<Localization>().get("HAVOK_Scope_Needs_File"));
+            let (binder, file, doc) = shown_graph(project, view).ok_or_else(needs_file)?;
             if scope == ScanScope::File {
-                let doc = binder.doc(file.uid).ok_or_else(needs_file)?;
                 files.add_open(project, binder, &file.name, doc)?;
                 return Ok(files);
             }
@@ -318,6 +316,7 @@ impl Files {
             files.binders.extend(behavior_binders(project)?.iter().map(|entry| Binder::new(&entry.path, &entry.name)));
         }
 
+        let bank = project.parts.get::<HavokBank>().ok();
         let unsaved = |doc: &DocId| project.documents().is_unsaved(*doc);
         for open in bank.into_iter().flat_map(HavokBank::binders) {
             let Some(binder) = files.binders.iter_mut().find(|binder| binder.path == open.path) else { continue };
@@ -325,10 +324,15 @@ impl Files {
                 let file = file.filter(|file| !open.doc(file.uid).is_some_and(|doc| unsaved(&doc)));
                 binder.names.insert(saved.clone(), file.map(|file| file.name.clone()));
             }
-            for file in open.files(Category::Behavior).filter(|file| is_behavior_graph(&file.name)) {
-                if let Some(doc) = open.doc(file.uid).filter(unsaved) {
-                    files.add_open(project, open, &file.name, doc)?;
-                }
+            let graphs = open.files(Category::Behavior).filter(|file| is_behavior_graph(&file.name));
+            let edited: Vec<_> =
+                graphs.filter_map(|file| Some((&file.name, open.doc(file.uid).filter(unsaved)?))).collect();
+            for (name, _) in &edited {
+                // Unless it is the name that another file has until then
+                binder.names.entry(Arc::clone(name)).or_insert(None);
+            }
+            for (name, doc) in edited {
+                files.add_open(project, open, name, doc)?;
             }
         }
         Ok(files)
@@ -348,22 +352,21 @@ impl Files {
     }
 }
 
+/// The file that a view shows, if the tools can work on it: a binder with behaviors has other files too
+/// (`HavokBehaviorView.IsShown`).
+fn shown_graph(project: &Project, view: HistoryId) -> Option<(&HavokBinder, &BinderEntry, DocId)> {
+    let bank = project.parts.get::<HavokBank>().ok()?;
+    let (binder, file) = bank.file(bank.shown(view)?.file?).ok()?;
+    let doc = binder.doc(file.uid)?;
+    let symbols = Symbols::of(project.parts.get::<HavokDocs>().ok()?.get(doc).ok()?)?;
+    (!symbols.graphs.is_empty()).then_some((binder, file, doc))
+}
+
 /// A scan that is running, or that is over because another one began.
 struct Run<'a, T> {
     scan: &'a Scan<T>,
     number: u64,
     cx: &'a TaskContext,
-}
-
-impl<T> Drop for Run<'_, T> {
-    fn drop(&mut self) {
-        // After a panic
-        self.change(|scanned| {
-            if scanned.state == ScanState::Running {
-                scanned.state = ScanState::Cancelled;
-            }
-        });
-    }
 }
 
 impl<T> Run<'_, T> {
@@ -397,7 +400,10 @@ impl<T> Run<'_, T> {
             self.file(file, &open.document, Some((open.doc, open.moment)), work);
         }
         let binders: Vec<_> = (first..).zip(std::mem::take(&mut files.binders)).collect();
-        in_parallel(self.cx, "HAVOK_Scan_Progress", &binders, |(rank, binder)| self.binder(&files, *rank, binder, work))
+        let scan = |(rank, binder): &_| self.binder(&files, *rank, binder, work);
+        in_parallel(self.cx, "HAVOK_Scan_Progress", &binders, scan, |(_, binder), error| {
+            self.change(|scanned| scanned.failed.push((binder.name.clone(), error)));
+        })
     }
 
     fn binder(
@@ -412,21 +418,16 @@ impl<T> Run<'_, T> {
             return Ok(());
         }
         let is_read = |name: &str| !matches!(binder.names.get(name), Some(None));
-        let read = files.source.visit_behaviors(&binder.path, files.only_changed, is_read, |name, document| {
-            self.check()?;
+        let file = |name: &str| {
             let name = binder.names.get(name).cloned().flatten().unwrap_or_else(|| name.into());
-            let file = ScannedFile { binder: binder.path.clone(), binder_name: binder.name.clone(), name, rank };
-            self.file(file, &document, None, work);
-            Ok(())
-        });
-        let failed = match read {
-            Err(error) if error.code == ErrorCode::Cancelled => return Err(error),
-            Err(error) => vec![(binder.name.clone(), error)],
-            Ok(failed) => {
-                let label = |name: &str| format!("{}/{}", binder.name, file_name(name));
-                failed.into_iter().map(|(name, error)| (label(&name), error)).collect()
-            }
+            ScannedFile { binder: binder.path.clone(), binder_name: binder.name.clone(), name, rank }
         };
+        let failed = files.source.visit_behaviors(&binder.path, files.only_changed, is_read, |name, document| {
+            self.check()?;
+            self.file(file(name), &document, None, work);
+            Ok(())
+        })?;
+        let failed = failed.into_iter().map(|(name, error)| (file(&name).label(), error));
         self.change(|scanned| scanned.failed.extend(failed));
         Ok(())
     }
@@ -438,19 +439,25 @@ impl<T> Run<'_, T> {
         open: Option<(DocId, usize)>,
         work: &impl Fn(&Behavior, &mut Sink<T>),
     ) {
-        let Some(symbols) = Symbols::new(document) else { return };
-        let behavior = Behavior::new(document, &symbols);
-        let left = MAX_RESULTS - self.scan.read(|scanned| scanned.results.len());
-        let rank = file.rank;
-        let mut sink = Sink { file: Arc::new(file), open, locators: Locators::new(behavior), found: Vec::new(), left };
-        if !sink.is_full() {
-            work(&behavior, &mut sink);
-        }
+        let file = Arc::new(file);
+        let mut found = Vec::new();
+        let worked = caught(|| {
+            let Some(symbols) = Symbols::new(document) else { return Ok(()) };
+            let behavior = Behavior::new(document, &symbols);
+            let left = MAX_RESULTS - self.scan.read(|scanned| scanned.results.len());
+            let locators = Locators::new(behavior);
+            let mut sink = Sink { file: file.clone(), open, locators, found: &mut found, left };
+            if !sink.is_full() {
+                work(&behavior, &mut sink);
+            }
+            Ok(())
+        });
         self.change(|scanned| {
+            scanned.failed.extend(worked.err().map(|error| (file.label(), error)));
             // Files on other threads may have taken the room
-            sink.found.truncate(MAX_RESULTS - scanned.results.len());
-            let at = scanned.results.partition_point(|result| result.file.rank <= rank);
-            scanned.results.splice(at..at, sink.found);
+            found.truncate(MAX_RESULTS - scanned.results.len());
+            let at = scanned.results.partition_point(|result| result.file.rank <= file.rank);
+            scanned.results.splice(at..at, found);
         });
     }
 }

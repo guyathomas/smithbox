@@ -7,7 +7,8 @@ use std::thread;
 use std::time::Duration;
 
 use parking_lot::{Mutex, MutexGuard};
-use sb_contract::{AppError, Part, Project, Result, TaskContext};
+use sb_contract::{AppError, ErrorCode, Part, Project, Result, TaskContext};
+use sb_core::app_host::crash::guarded;
 use sb_edit::Edit;
 use sb_project::project_model::{FileEntry, ProjectModel};
 use sb_project::vfs::VfsPath;
@@ -78,19 +79,20 @@ impl BehaviorFiles {
         let _reading = lock(cx, &index.reading)?;
         let (mut binders, source) = cx.read(|project| Ok((behavior_binders(project)?, Source::of(project)?)))?;
         binders.retain(|binder| !index.binders.lock().contains_key(&binder.path));
-        let failed = AtomicUsize::new(0);
-        in_parallel(cx, "BHV_Havok_Indexing", &binders, |binder| {
-            let names = match source.file_names(From::Project, &binder.path) {
-                Ok(names) => Some(listed(&binder.path, names)),
-                Err(error) => {
-                    tracing::warn!("{error}");
-                    failed.fetch_add(1, Relaxed);
-                    None
-                }
-            };
-            // One that was open in the meantime has a newer list
+        // One that was open in the meantime has a newer list
+        let note = |binder: &FileEntry, names| {
             index.binders.lock().entry(binder.path.clone()).or_insert(names);
+        };
+        let read = |binder: &FileEntry| {
+            let names = source.file_names(From::Project, &binder.path)?;
+            note(binder, Some(listed(&binder.path, names)));
             Ok(())
+        };
+        let failed = AtomicUsize::new(0);
+        in_parallel(cx, "BHV_Havok_Indexing", &binders, read, |binder, error| {
+            tracing::warn!("{error}");
+            failed.fetch_add(1, Relaxed);
+            note(binder, None);
         })?;
         let failed = failed.into_inner();
         if failed > 0 {
@@ -162,13 +164,21 @@ pub(super) fn lock<'a>(cx: &TaskContext, mutex: &'a Mutex<()>) -> Result<MutexGu
     }
 }
 
+/// Runs something for one file. A panic is an error of that file, as every exception is in C#. The threads of [`in_parallel`]
+/// belong to no command, so a panic on one of them would even end the program.
+pub(super) fn caught(run: impl FnOnce() -> Result<()>) -> Result<()> {
+    guarded(run).unwrap_or_else(|| Err(AppError::internal("Something went wrong inside Smithbox")))
+}
+
 /// Works on many binders at once, with half of the cores because each is unpacked as a whole. Shows the progress with a text
-/// that takes the number of those that are done and that of all. The first error ends it.
+/// that takes the number of those that are done and that of all. `failed` gets the error of a binder, and the others go on.
+/// Only `Cancelled` ends it.
 pub(super) fn in_parallel<T: Sync>(
     cx: &TaskContext,
     text: &str,
     items: &[T],
     work: impl Fn(&T) -> Result<()> + Sync,
+    failed: impl Fn(&T, AppError) + Sync,
 ) -> Result<()> {
     let words = cx.shared().get::<Localization>();
     let (next, done) = (AtomicUsize::new(0), AtomicUsize::new(0));
@@ -178,7 +188,15 @@ pub(super) fn in_parallel<T: Sync>(
     };
     let run = || {
         while let Some(item) = items.get(next.fetch_add(1, Relaxed)) {
-            let result = cx.check().and_then(|()| work(item)).and_then(|()| show(done.fetch_add(1, Relaxed) + 1));
+            let one = || {
+                cx.check()?;
+                match caught(|| work(item)) {
+                    Err(error) if error.code != ErrorCode::Cancelled => failed(item, error),
+                    result => result?,
+                }
+                show(done.fetch_add(1, Relaxed) + 1)
+            };
+            let result = one();
             if result.is_err() {
                 next.store(items.len(), Relaxed);
                 return result;
@@ -198,4 +216,31 @@ pub(super) fn in_parallel<T: Sync>(
             |other: thread::ScopedJoinHandle<_>| other.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic));
         others.into_iter().map(join).fold(first, Result::and)
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use sb_contract::{Host, Registry, Shared};
+
+    use super::*;
+
+    #[test]
+    fn only_a_cancelled_item_ends_the_others() {
+        let cx = TaskContext::detached(&Host::new(Shared::default(), Registry::default()), None);
+        let failed = Mutex::new(Vec::new());
+        let note = |item: &i32, error: AppError| failed.lock().push((*item, error.code));
+        let work = |item: &i32| match item % 3 {
+            0 => Ok(()),
+            1 => Err(AppError::invalid("An error")),
+            _ => panic!("a panic"),
+        };
+        in_parallel(&cx, "", &[0, 1, 2, 3, 4, 5], work, note).unwrap();
+        failed.lock().sort_by_key(|(item, _)| *item);
+        let (invalid, internal) = (ErrorCode::Invalid, ErrorCode::Internal);
+        assert_eq!(*failed.lock(), [(1, invalid), (2, internal), (4, invalid), (5, internal)]);
+
+        let ended = in_parallel(&cx, "", &[0], |_| Err(AppError::cancelled()), note);
+        assert_eq!(ended.unwrap_err().code, ErrorCode::Cancelled);
+        assert_eq!(failed.lock().len(), 4);
+    }
 }
