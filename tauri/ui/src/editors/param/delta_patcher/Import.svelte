@@ -316,12 +316,11 @@
     min-height: 9rem;
   }
 
-  /* The rows of the list are over what it shows without any */
   .empty {
-    position: relative;
-    z-index: 1;
     height: 100%;
     overflow: auto;
+    /* For the wheel */
+    pointer-events: auto;
   }
 
   .how {

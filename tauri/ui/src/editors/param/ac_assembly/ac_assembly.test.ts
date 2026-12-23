@@ -226,6 +226,23 @@ test.for([
   expect(page.getByRole('dialog').query()).toBeNull()
 })
 
+test('by the keyboard: a list that can’t be opened', async () => {
+  const { page, button, sent } = await setup({}, { 'list/open': refuse('not loaded') })
+  await button('R-Arm: Rifle').click()
+  await expect.element(page.getByText('not loaded')).toBeVisible()
+  let presses = 0
+  const count = (event: Event) => {
+    // Or a key that is sent on for ever would stop the browser
+    if (++presses > 100) event.stopImmediatePropagation()
+  }
+  addEventListener('keydown', count, true)
+  await userEvent.keyboard('20{Enter}')
+  await expect.element(page.getByRole('dialog')).toBeVisible()
+  removeEventListener('keydown', count, true)
+  expect(presses).toBe(3)
+  expect(sent('param/ac-assembly/part')).toEqual([])
+})
+
 test('by the keyboard: nothing is found, and an empty slot', async () => {
   const { page, button, sent } = await setup()
   await button('FCS: PARAM_AcAssembly_Empty').click()
