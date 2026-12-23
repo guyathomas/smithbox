@@ -11,9 +11,9 @@ use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::convert::convert_position_rows;
+use super::convert::{given_groups, whole_groups, GroupRow, WholeGroup};
 use super::export::positions;
-use super::patch::{DeltaState, FieldDelta, GroupDelta, ParamDelta, RowDelta};
+use super::patch::{DeltaState, FieldDelta, ParamDelta, RowDelta};
 use crate::bank::ParamDoc;
 use crate::edit_core::row_groups;
 
@@ -104,25 +104,24 @@ pub fn import_param(
     options: ImportOptions,
     words: &Localization,
 ) -> Result<ParamChange> {
-    let too_many = |count: usize| {
-        AppError::refused(words.format("PARAM_Edit_Too_Many_Rows", &[&target.doc.name, &count, &MOST_ROWS]))
+    let doc = target.doc;
+    let check = |count: usize| match count > MOST_ROWS.max(doc.rows().len()) {
+        true => Err(AppError::refused(words.format("PARAM_Edit_Too_Many_Rows", &[&doc.name, &count, &MOST_ROWS]))),
+        false => Ok(()),
     };
-    // Before anything is made of them, each of which can be a hundred times as large as in the file
-    let in_groups = delta.groups.iter().map(|group| group.rows.len()).sum();
-    if delta.rows.len().max(in_groups) > 2 * MOST_ROWS {
-        return Err(too_many(delta.rows.len().max(in_groups)));
-    }
     let mut work = Work::new(target, options);
-    if !target.doc.rows().is_empty() {
-        let converted = target.is_table.then(|| convert_position_rows(delta, target.doc.param())).transpose()?;
-        let delta = converted.as_ref().unwrap_or(delta);
-        work.import_groups(&delta.groups)?;
-        work.import_rows(&delta.rows)?;
+    if !doc.rows().is_empty() {
+        let (groups, rows) = match target.is_table {
+            true => (whole_groups(delta, doc.param())?, &[][..]),
+            false => (given_groups(delta), &*delta.rows),
+        };
+        // Before they are made, because each can be a hundred times as large as in the file
+        let in_groups: usize = groups.iter().map(|group| group.rows.len()).sum();
+        check(in_groups + rows.iter().filter(|row| row.state != DeltaState::Deleted).count())?;
+        work.import_groups(&groups)?;
+        work.import_rows(rows)?;
     }
-    let count = work.order.len();
-    if count > MOST_ROWS.max(target.doc.rows().len()) {
-        return Err(too_many(count));
-    }
+    check(work.order.len())?;
     Ok(work.finish())
 }
 
@@ -187,7 +186,7 @@ impl<'a> Work<'a> {
         (0..self.order.len()).find(|place| self.id_at(*place) > id).unwrap_or(self.order.len())
     }
 
-    fn import_groups(&mut self, groups: &[GroupDelta]) -> Result<()> {
+    fn import_groups(&mut self, groups: &[WholeGroup]) -> Result<()> {
         let options = self.options;
         let vanilla = self.target.vanilla.filter(|_| !groups.is_empty()).map(row_groups).unwrap_or_default();
         for group in groups {
@@ -225,7 +224,7 @@ impl<'a> Work<'a> {
 
     /// The rows a group shall have (`CreateGroupRows`). Each begins as a copy of the old row at its place, or else of the
     /// first one, for the fields that the patch doesn't have. The game's are the old ones when the param has no such group.
-    fn group_rows(&self, group: &GroupDelta, places: &[usize], theirs: &[usize]) -> Result<Vec<WorkRow<'a>>> {
+    fn group_rows(&self, group: &WholeGroup, places: &[usize], theirs: &[usize]) -> Result<Vec<WorkRow<'a>>> {
         let param = self.target.doc.param();
         let vanilla = self.target.vanilla.unwrap_or(param);
         let old: Vec<(&[u8], Option<&str>)> = match places {
@@ -242,7 +241,8 @@ impl<'a> Work<'a> {
         let any = if vanilla.rows().is_empty() { param } else { vanilla };
         let first = old.first().map_or_else(|| any.row_data(0), |(data, _)| Ok(*data))?;
         let size = param.row_size().unwrap_or(0) as usize;
-        let row = |(at, delta): (usize, &RowDelta)| {
+        let row = |(at, row): (usize, &GroupRow)| {
+            let delta = row.delta();
             let (data, name) = old.get(at).copied().unwrap_or((first, None));
             let mut data = data.to_vec();
             data.resize(size, 0);
@@ -286,7 +286,13 @@ impl<'a> Work<'a> {
                 (ImportMode::Conditional, state) => state,
             };
             match (state, target) {
-                (DeltaState::Added, _) if options.add_rows => self.add_row(delta, target, &mut template)?,
+                (DeltaState::Added, _) if options.add_rows => {
+                    self.add_row(delta, target, &mut template)?;
+                    // The new row at its place isn't the one that the patch deleted before
+                    if let Some(row) = target.filter(|_| options.allow_overwrite) {
+                        deleted.remove(&row);
+                    }
+                }
                 (DeltaState::Modified, Some(row)) if options.modify_rows => {
                     let row = &mut self.rows[row];
                     let is_modified = row.uid.is_some_and(|uid| self.target.modified.contains(&uid));
@@ -366,10 +372,12 @@ impl<'a> Work<'a> {
     }
 }
 
+/// A name that isn't there is written as an empty one, and patches have only those.
 fn is_same(doc: &ParamDoc, uid: u32, data: &[u8], name: Option<&str>) -> bool {
     let Some(index) = doc.index(uid) else { return false };
     let param = doc.param();
-    param.rows()[index].name.as_deref() == name && param.row_data(index).is_ok_and(|old| old == data)
+    let old_name = param.rows()[index].name.as_deref();
+    old_name.unwrap_or_default() == name.unwrap_or_default() && param.row_data(index).is_ok_and(|old| old == data)
 }
 
 /// Writes the texts of a patch into rows of a param (`ApplyFields`).

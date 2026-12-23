@@ -1032,6 +1032,80 @@
       ]
     },
     {
+      "Name": "Case14",
+      "Rows": [
+        {
+          "ID": 20,
+          "Index": 1,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "abc"
+            },
+            {
+              "Field": "farPartsName",
+              "Value": "1,000"
+            },
+            {
+              "Field": "nearParsMapID_Alt",
+              "Value": "\u002B2"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 20,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "0x10"
+            },
+            {
+              "Field": "unknown",
+              "Value": "300"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 1000,
+          "Index": 0,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "farPartsName",
+              "Value": "1,000"
+            },
+            {
+              "Field": "farPartsName",
+              "Value": "1e2"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 1000,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "NaN"
+            },
+            {
+              "Field": "nearPartsItemType",
+              "Value": ""
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
       "Name": "Unknown",
       "Rows": [
         {

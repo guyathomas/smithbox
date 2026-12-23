@@ -37,7 +37,7 @@
 
   function close() {
     // After Apply Rust has done it already
-    if (preview) void api.call('param/delta/preview/close', { preview: preview.preview }).catch(report)
+    if (preview) void api.startTask('param/delta/preview/close', { preview: preview.preview }).done.catch(report)
     onclose()
   }
 

@@ -1,6 +1,9 @@
 //! `tests/fixtures/delta_patcher` is made by `parity-app/Generators/ParamDeltaPatcher.cs`: many small params of Sekiro with
 //! random edits, and hashes of the patches that the C# exports and of what its imports make of the params.
 
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::borrow::Cow;
+use std::cell::Cell;
 use std::collections::{BTreeMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -23,6 +26,45 @@ use serde::Deserialize;
 use serde_json::{json, Value as Json};
 
 const GAME_PARAM: &str = "param/gameparam/gameparam.parambnd.dcx";
+
+/// Counts the memory that each thread has in use, and the most it had.
+struct Counting;
+
+thread_local! {
+    static MEMORY: Cell<(isize, isize)> = const { Cell::new((0, 0)) };
+}
+
+fn count(change: isize) {
+    // Fails while the thread ends, when nothing is measured
+    let _ = MEMORY.try_with(|memory| {
+        let (now, most) = memory.get();
+        memory.set((now + change, most.max(now + change)));
+    });
+}
+
+// SAFETY: only passes on to the system's allocator, and the counters don't allocate
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        count(layout.size() as isize);
+        System.alloc(layout)
+    }
+
+    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
+        count(-(layout.size() as isize));
+        System.dealloc(pointer, layout);
+    }
+}
+
+#[global_allocator]
+static ALLOCATOR: Counting = Counting;
+
+/// How many bytes `act` needed at once.
+fn memory_of<R>(act: impl FnOnce() -> R) -> (R, isize) {
+    let (before, _) = MEMORY.get();
+    MEMORY.set((before, before));
+    let result = act();
+    (result, MEMORY.get().1 - before)
+}
 
 fn fixture(name: &str) -> Vec<u8> {
     fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/delta_patcher").join(name)).unwrap()
@@ -195,7 +237,8 @@ fn hash(data: impl AsRef<[u8]>) -> String {
 fn dump(param: &Param) -> String {
     let row = |(index, row): (usize, &sb_params::Row)| {
         let data: String = param.row_data(index).unwrap().iter().map(|byte| format!("{byte:02X}")).collect();
-        format!("{}:{}:{data}", row.id, row.name.as_deref().unwrap_or("-"))
+        // One that isn't there is an empty one in the file
+        format!("{}:{}:{data}", row.id, row.name.as_deref().unwrap_or_default())
     };
     param.rows().iter().enumerate().map(row).collect::<Vec<_>>().join("\n")
 }
@@ -295,6 +338,42 @@ fn a_patch_with_odd_values_does_what_it_does_in_csharp() {
                 assert_eq!(hash(&result), expected, "{} into {project}: {options:?}\n{result}", delta.name);
             }
         }
+    }
+}
+
+#[test]
+fn an_older_patch_is_one_with_groups() {
+    let (mine, world) = (World::new("mine"), World::new("theirs"));
+    for delta in mine.export(ExportRows::Modified, false).iter().skip(1).step_by(2) {
+        let groups = world.read(|_, banks| {
+            let param = banks.primary.get(&delta.name).unwrap().param();
+            convert_position_rows(delta, param).unwrap()
+        });
+        assert!(groups.rows.is_empty() && groups.groups.is_empty() == delta.rows.is_empty());
+        let changed = |delta| world.import(delta, ImportOptions::MERGE).unwrap();
+        assert_eq!(changed(&groups), changed(delta), "{}", delta.name);
+    }
+}
+
+#[test]
+fn rows_that_are_like_that_already_do_not_change() {
+    let world = World::new("vanilla");
+    // Patches have an empty name for one that isn't there
+    world.edit(|project| {
+        let banks = project.parts.get_mut::<ParamBanks>().unwrap();
+        let docs: Vec<_> = banks.primary.docs().cloned().collect();
+        for doc in docs {
+            let mut edit = banks.edit(doc.id).unwrap();
+            doc.rows().iter().for_each(|row| drop(edit.set_name(*row, None).unwrap()));
+        }
+    });
+    for delta in world.export(ExportRows::All, true) {
+        // An import puts the rows of a group together
+        let is_sorted = delta.groups.is_empty()
+            || world
+                .read(|_, banks| banks.primary.get(&delta.name).unwrap().param().rows().is_sorted_by_key(|row| row.id));
+        let change = world.import(&delta, ImportOptions::MERGE).unwrap();
+        assert_eq!(change.is_empty(), is_sorted, "{}", delta.name);
     }
 }
 
@@ -437,12 +516,24 @@ fn damaged_patches() {
     }
 
     // A few bytes for each row in the file, but a whole one in the param
-    let rows = vec![RowDelta { id: 5, state: DeltaState::Added, ..RowDelta::default() }; 200_000];
+    let rows = vec![RowDelta { id: 1000, state: DeltaState::Added, ..RowDelta::default() }; 200_000];
     let many = ParamDelta { name: "Case00".to_owned(), rows, groups: Vec::new() };
     assert_eq!(world.import(&many, ImportOptions::MERGE).unwrap_err().code, ErrorCode::Refused);
-    let fewer = ParamDelta { rows: many.rows[..66_000].to_vec(), ..many };
+    // As many as a param can have, but this one has some already
+    let fewer = ParamDelta { rows: many.rows[..65_535].to_vec(), ..many.clone() };
     let options = ImportOptions { allow_overwrite: false, ..ImportOptions::MERGE };
     assert_eq!(world.import(&fewer, options).unwrap_err().code, ErrorCode::Refused);
+
+    // In a table param each of them stands for a row with a text for every field
+    let older =
+        |count: usize| ParamDelta { name: "Case03".to_owned(), rows: many.rows[..count].to_vec(), ..many.clone() };
+    let (many, few) = (older(200_000), older(60_000));
+    let (result, memory) = memory_of(|| world.import(&many, ImportOptions::MERGE));
+    assert!(memory < 32 << 20, "{memory}");
+    assert_eq!(result.unwrap_err().code, ErrorCode::Refused);
+    let (result, memory) = memory_of(|| world.import(&few, ImportOptions::MERGE));
+    assert!(memory < 32 << 20, "{memory}");
+    assert_eq!(result.unwrap().added.len(), 60_000);
 }
 
 // ---- The commands ----
@@ -697,7 +788,7 @@ fn only_what_is_on_is_taken_from_a_patch() {
         "[x] Second",
     ];
     assert_eq!(lines.shown(), everything);
-    let on = |lines: &Lines| lines.tree.enabled_patch().params;
+    let on = |lines: &Lines| lines.tree.enabled_patch().into_owned().params;
     // An added row without fields says nothing
     let whole = ParamDelta { rows: first.rows[..2].to_vec(), ..first.clone() };
     assert_eq!(on(&lines), [whole.clone(), second.clone()]);
@@ -730,9 +821,12 @@ fn only_what_is_on_is_taken_from_a_patch() {
     lines.tree.switch(None, false);
     assert_eq!(lines.tree.params_on(), 0);
     lines.tree.switch(None, true);
-    assert_eq!((lines.tree.params_on(), on(&lines)), (2, vec![whole, second]));
+    assert_eq!((lines.tree.params_on(), on(&lines)), (2, vec![whole.clone(), second]));
     lines.tree.expand(lines.line("First"), false);
     assert_eq!(lines.shown(), ["[x] First", "[x] Second"]);
+    // Nothing is copied when nothing is left out
+    let all = PatchTree::new(Arc::new(patch(vec![whole])));
+    assert!(matches!(all.enabled_patch(), Cow::Borrowed(_)));
 }
 
 #[test]
@@ -797,8 +891,8 @@ fn an_import_with_a_preview() {
 
     let (first, second) = (preview("sample").unwrap(), preview("sample").unwrap());
     assert_eq!(import(&first).unwrap_err().code, ErrorCode::NotFound);
-    world.call::<()>("param/delta/preview/close", json!({ "preview": first["preview"] })).unwrap();
+    world.task::<()>("param/delta/preview/close", json!({ "preview": first["preview"] })).unwrap();
     assert_eq!(world.lines(&second).len(), 8);
-    world.call::<()>("param/delta/preview/close", json!({ "preview": second["preview"] })).unwrap();
+    world.task::<()>("param/delta/preview/close", json!({ "preview": second["preview"] })).unwrap();
     assert_eq!(import(&second).unwrap_err().code, ErrorCode::NotFound);
 }

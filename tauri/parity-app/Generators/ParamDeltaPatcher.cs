@@ -289,7 +289,8 @@ public sealed class ParamDeltaPatcher : IFixtureGenerator
             .Select(i => Run(tool, patch, i switch { 0 => 32, 1 => 0, _ => (at * 37 + i * 11) % 128 })))).ToArray();
     }
 
-    private static string Dump(Param param) => string.Join("\n", param.Rows.Select(r => $"{r.ID}:{r.Name ?? "-"}:{Convert.ToHexString(r.GetRawData())}"));
+    /// <summary>A name that isn't there is an empty one in the file.</summary>
+    private static string Dump(Param param) => string.Join("\n", param.Rows.Select(r => $"{r.ID}:{r.Name}:{Convert.ToHexString(r.GetRawData())}"));
 
     private static string Hash(string text) =>
         ((uint)Encoding.UTF8.GetBytes(text).Aggregate(0xcbf29ce484222325UL, (hash, b) => (hash ^ b) * 0x100000001b3UL)).ToString("x8");
@@ -305,7 +306,7 @@ public sealed class ParamDeltaPatcher : IFixtureGenerator
         {
             var param = entry.Handler.ParamData.PrimaryBank.Params[NameOf(index)];
             var delta = new ParamDelta { Name = NameOf(index) };
-            // Each place at most once, as C# fails when one is overwritten twice
+            // Each place at most once, as C# fails when a row is overwritten twice
             var places = Enumerable.Range(0, 24).OrderBy(_ => random.Next()).Take(5).Select(i => (new[] { 0, 3, 5, 10, 50, -2 }[i / 4], i % 4 - (i == 7 ? 6 : 0))).ToList();
             foreach (var (id, place) in places)
                 delta.Rows.Add(Row(param, id, place, random));
@@ -318,6 +319,15 @@ public sealed class ParamDeltaPatcher : IFixtureGenerator
                     });
             patch.Params.Add(delta);
         }
+        // Rows that are deleted and added again
+        var again = entry.Handler.ParamData.PrimaryBank.Params[NameOf(14)];
+        var rows = ParamRowGroups.BuildPositionMap(again).Keys.TakeLast(2).SelectMany(key => new[] { RowDeltaState.Deleted, RowDeltaState.Added }.Select(state =>
+        {
+            var row = Row(again, key.ID, key.Index, random);
+            row.State = state;
+            return row;
+        }));
+        patch.Params.Add(new ParamDelta { Name = NameOf(14), Rows = rows.ToList() });
         patch.Params.Add(new ParamDelta { Name = "Unknown", Rows = [new RowDelta { ID = 1 }] });
         return patch;
     }

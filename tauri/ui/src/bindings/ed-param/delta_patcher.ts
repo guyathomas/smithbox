@@ -95,7 +95,7 @@ export const kinds = {
   'param/delta/preview/import': 'task',
   'param/delta/preview/switch': 'edit',
   'param/delta/preview/expand': 'edit',
-  'param/delta/preview/close': 'edit',
+  'param/delta/preview/close': 'task',
   'param/delta/export': 'task',
   'param/delta/import': 'task',
 } as const
@@ -105,7 +105,6 @@ declare module '$lib/api' {
     'param/delta/files/panel': { args: null; result: PatchesPanel }
     'param/delta/preview/switch': { args: SwitchLine; result: number }
     'param/delta/preview/expand': { args: ExpandLine; result: null }
-    'param/delta/preview/close': { args: OfPreview; result: null }
   }
   interface ProjectTasks {
     'param/delta/files/read': { args: null; result: null }
@@ -114,6 +113,7 @@ declare module '$lib/api' {
     'param/delta/folder': { args: null; result: string }
     'param/delta/preview/export': { args: ExportPatch; result: PatchPreview }
     'param/delta/preview/import': { args: OfPatchFile; result: PatchPreview }
+    'param/delta/preview/close': { args: OfPreview; result: null }
     'param/delta/export': { args: WritePatch; result: null }
     'param/delta/import': { args: ApplyPatch; result: ImportCounts }
   }

@@ -1,6 +1,7 @@
 //! What of a patch is written or applied (`ParamDeltaPatchTree.cs`): a switch for each param, group, row and field. A patch
 //! can have millions of fields, so they are kept only where a row is on in part, and the page reads the lines it shows.
 
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::sync::Arc;
 
@@ -301,10 +302,21 @@ impl PatchTree {
         &self.patch
     }
 
+    /// Whether everything of a param is on, and all of it says something.
+    fn is_whole(&self, param: usize) -> bool {
+        let (delta, node) = (&self.patch.params[param], &self.params[param]);
+        !node.children.is_empty()
+            && node.children.iter().all(|child| child.switch() == Switch::On)
+            && delta.rows.iter().all(|row| !row.fields.is_empty() || row.state == DeltaState::Deleted)
+    }
+
     /// What is on of a param, by its index in the patch. `None` when that is nothing. A row without fields that isn't a
     /// deleted one says nothing, so it is left out.
-    pub fn enabled(&self, param: usize) -> Option<ParamDelta> {
+    pub fn enabled(&self, param: usize) -> Option<Cow<'_, ParamDelta>> {
         let (delta, node) = (self.patch.params.get(param)?, self.params.get(param)?);
+        if self.is_whole(param) {
+            return Some(Cow::Borrowed(delta));
+        }
         let (groups, rows) = node.children.split_at(delta.groups.len());
         let groups = delta.groups.iter().zip(groups).filter(|(_, child)| child.on > 0);
         let groups: Vec<_> = groups.map(|(group, _)| group.clone()).collect();
@@ -321,14 +333,17 @@ impl PatchTree {
         };
         let rows: Vec<_> = delta.rows.iter().zip(rows).filter_map(row).collect();
         let is_empty = groups.is_empty() && rows.is_empty();
-        (!is_empty).then(|| ParamDelta { name: delta.name.clone(), rows, groups })
+        (!is_empty).then(|| Cow::Owned(ParamDelta { name: delta.name.clone(), rows, groups }))
     }
 
     /// The patch with only what is on (`BuildFilteredPatch`).
-    pub fn enabled_patch(&self) -> DeltaPatch {
+    pub fn enabled_patch(&self) -> Cow<'_, DeltaPatch> {
         let DeltaPatch { project_type, param_version, tag, params } = &*self.patch;
-        let params = (0..params.len()).filter_map(|param| self.enabled(param)).collect();
-        DeltaPatch { project_type: *project_type, param_version: *param_version, tag: tag.clone(), params }
+        if (0..params.len()).all(|param| self.is_whole(param)) {
+            return Cow::Borrowed(&self.patch);
+        }
+        let params = (0..params.len()).filter_map(|param| self.enabled(param)).map(Cow::into_owned).collect();
+        Cow::Owned(DeltaPatch { project_type: *project_type, param_version: *param_version, tag: tag.clone(), params })
     }
 }
 

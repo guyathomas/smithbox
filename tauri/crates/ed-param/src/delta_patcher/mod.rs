@@ -7,8 +7,9 @@
 //!
 //! On purpose this isn't as in C#:
 //! - An import can be undone, and one that changes nothing leaves the params unmarked.
-//! - Everything is computed before the first change. In C# a byte array that can't be read, or two changes of one row with
-//!   overwriting on, end an import halfway. Here the value is skipped, and the later change counts.
+//! - Everything is computed before the first change. In C# a byte array that can't be read ends an import halfway. Here it is
+//!   skipped. The same goes for a row that is added twice with overwriting on, and what a patch does to a row after an added
+//!   one took its place is lost there. Here the later change counts.
 //! - "Insert and Overwrite" deletes the rows that a patch deletes, if that is allowed. C# does it with groups, but adds the
 //!   single rows.
 //! - What is modified is known exactly (see `bank/diff.rs`), so "Restrict Row Modification" can protect other rows than in

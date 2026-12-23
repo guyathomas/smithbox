@@ -58,7 +58,7 @@ pub fn register(r: &mut Registry) {
     r.task("param/delta/preview/import", |cx, args: OfPatchFile| {
         let (folder, name, words) = folder_and_name(&cx, args.file)?;
         let patch = folder.read(&name, &words)?;
-        cx.edit(|project| show(project, name, patch))
+        show(&cx, name, patch)
     });
     r.edit("param/delta/preview/switch", |project, args: SwitchLine| {
         let preview = preview_mut(project, args.preview)?;
@@ -72,9 +72,9 @@ pub fn register(r: &mut Registry) {
         preview.tree.expand(line, args.open);
         Ok(())
     });
-    r.edit("param/delta/preview/close", |project, args: OfPreview| {
-        let patches = project.parts.get_or_default::<DeltaPatches>();
-        patches.preview.take_if(|preview| preview.id == args.preview);
+    r.task("param/delta/preview/close", |cx, args: OfPreview| {
+        let closed = cx.edit(|project| Ok(take_preview(project, args.preview)))?;
+        drop(closed);
         Ok(())
     });
     r.task("param/delta/export", |cx, args| export(&cx, &args));
@@ -403,26 +403,29 @@ impl ListSource for PreviewList {
 }
 
 /// Takes the place of an earlier preview.
-fn show(project: &mut Project, name: String, patch: DeltaPatch) -> Result<PatchPreview> {
-    let own_game = game(project)?.number();
-    let id = project.new_id();
+fn show(cx: &TaskContext, name: String, patch: DeltaPatch) -> Result<PatchPreview> {
+    let (id, own_game) = cx.read(|project| Ok((project.new_id(), game(project)?)))?;
     let info = PatchPreview {
         preview: id,
         name: name.clone(),
         game: game_name(patch.project_type),
         version: patch.param_version.to_string(),
         params: patch.params.len(),
-        is_foreign: patch.project_type != own_game,
+        is_foreign: patch.project_type != own_game.number(),
     };
     let tree = PatchTree::new(Arc::new(patch));
-    let mut lines = project.parts.get_or_default::<DeltaPatches>().lines.clone();
-    if (lines.len() as u32) < tree.count() {
-        // In steps, so that a project doesn't run out of ids however often a patch is shown
-        lines = project.ids(tree.count().next_power_of_two());
-    }
-    let patches = project.parts.get_or_default::<DeltaPatches>();
-    patches.preview = Some(Preview { id, name, tree, first: lines.start });
-    patches.lines = lines;
+    let earlier = cx.edit(|project| {
+        let mut lines = project.parts.get_or_default::<DeltaPatches>().lines.clone();
+        if (lines.len() as u32) < tree.count() {
+            // In steps, so that a project doesn't run out of ids however often a patch is shown
+            lines = project.ids(tree.count().next_power_of_two());
+        }
+        let patches = project.parts.get_or_default::<DeltaPatches>();
+        patches.lines = lines.clone();
+        Ok(patches.preview.replace(Preview { id, name, tree, first: lines.start }))
+    })?;
+    // After the lock, see `take_preview`
+    drop(earlier);
     Ok(info)
 }
 
@@ -460,7 +463,7 @@ fn preview_export(cx: &TaskContext, args: &ExportPatch) -> Result<PatchPreview> 
     if patch.params.is_empty() {
         return Err(AppError::refused(words.get("PARAM_DeltaPatcher_Nothing_To_Export")));
     }
-    cx.edit(|project| show(project, args.name.clone(), patch))
+    show(cx, args.name.clone(), patch)
 }
 
 // ---- Writing and applying ----
@@ -491,9 +494,10 @@ fn tree_of(cx: &TaskContext, id: u32) -> Result<(PatchTree, String)> {
     cx.read(|project| preview(project, id).map(|preview| (preview.tree.clone(), preview.name.clone())))
 }
 
-fn close_preview(project: &mut Project, id: u32) {
-    let patches = project.parts.get_or_default::<DeltaPatches>();
-    patches.preview.take_if(|preview| preview.id == id);
+/// Closes a preview. A patch can have millions of texts, so what this gives has to be dropped after the project's lock.
+fn take_preview(project: &mut Project, id: u32) -> Option<Preview> {
+    let patches = project.parts.get_mut::<DeltaPatches>().ok()?;
+    patches.preview.take_if(|preview| preview.id == id)
 }
 
 /// Writes what is on in a preview, and closes it.
@@ -505,10 +509,8 @@ fn export(cx: &TaskContext, args: &WritePatch) -> Result<()> {
     folder.check_new(&name, args.overwrite, &words)?;
     folder.write(&name, &tree.enabled_patch(), &words)?;
     tracing::info!("{}", words.format("PARAM_DeltaPatcher_Log_Export_PASS", &[&name]));
-    cx.edit(|project| {
-        close_preview(project, args.preview);
-        Ok(())
-    })
+    cx.edit(|project| Ok(take_preview(project, args.preview)))?;
+    Ok(())
 }
 
 /// Applies what is on in a preview as one step, and closes it. All 0 when the params are like that already.
@@ -562,8 +564,7 @@ fn import(cx: &TaskContext, args: &ApplyPatch) -> Result<ImportCounts> {
         if let Some(action) = ImportPatch::new(project, changes, description)? {
             project.execute(HISTORY, Box::new(action))?;
         }
-        close_preview(project, args.preview);
-        Ok(())
+        Ok(take_preview(project, args.preview))
     })?;
     tracing::info!("{}", words.format("PARAM_DeltaPatcher_Importer_Finished_Import", &[&name]));
     Ok(counts)
