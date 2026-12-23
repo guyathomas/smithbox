@@ -121,6 +121,27 @@ bhd5_decrypt_rust (Smithbox component) uses these Rust crates:
   rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers
   pkcs1, pkcs8, der, spki, const-oid, base64ct, pem-rfc7468, zeroize
                                                  Apache-2.0 OR MIT  The RustCrypto Project Developers
+The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust crates and those they need:
+  aes, cbc, ctr, cipher, md-5, digest, pkcs1, der, spki, const-oid, block-buffer, block-padding, inout,
+  crypto-common, cpufeatures                     MIT OR Apache-2.0  The RustCrypto Project Developers
+  base64                                         MIT OR Apache-2.0  Marshall Pierce
+  bitflags, getrandom, libc, log, num-bigint, num-integer, num-traits, regex, regex-automata, regex-syntax
+                                                 MIT OR Apache-2.0  The Rust Project Developers, The Rand Project Developers
+  chrono, iana-time-zone                         MIT OR Apache-2.0  Kang Seonghoon and contributors; Andrew Straw, René Kijewski
+  cfg-if, flate2                                 MIT OR Apache-2.0  Alex Crichton, Josh Triplett
+  core-foundation-sys (macOS)                    MIT OR Apache-2.0  The Servo Project Developers
+  memmap2, roxmltree                             MIT OR Apache-2.0  Dan Burkert, Yevhenii Reizner
+  rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers
+  serde, serde_core, serde_derive, thiserror, thiserror-impl, proc-macro2, quote, syn, unicode-ident
+                                                 MIT OR Apache-2.0  Erick Tryzelaar, David Tolnay
+  typenum                                        MIT OR Apache-2.0  Paho Lurie-Gregg, Andre Bogus
+  windows-* (Windows)                            MIT OR Apache-2.0  Microsoft Corporation
+  aho-corasick, memchr                           MIT           Copyright (c) 2015 Andrew Gallant
+  generic-array                                  MIT           Copyright (c) 2015 Bartłomiej Kamiński
+  libloading                                     ISC           Copyright © 2015, Simonas Kazlauskas
+  zlib-rs                                        Zlib          (C) 2024 Trifecta Tech Foundation
+  zstd, zstd-safe, zstd-sys                      BSD-3-Clause  Copyright (c) 2026, Alexandre Bury (with libzstd, above)
+
 
 
 NuGet packages
@@ -254,6 +275,20 @@ freely, subject to the following restrictions:
 2. Altered source versions must be plainly marked as such, and must not be
    misrepresented as being the original software.
 3. This notice may not be removed or altered from any source distribution.
+
+
+ISC License
+-----------
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+fee is hereby granted, provided that the above copyright notice and this permission notice appear
+in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
 
 
 Six Labors Split License 1.0

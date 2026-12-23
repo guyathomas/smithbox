@@ -1,0 +1,26 @@
+SAMPLE_PARAM_ST	7	True	False	102	False	74
+byteSigned	s8	-1	1	byteSigned	s8	null	%d	Wrap	Single:-5	Single:-128	Single:127	Single:1	0	null	null	null	0	0
+byteUnsigned	u8	-1	1	byteUnsigned	SAMPLE_BOOL	説明 <b> "quoted" &
+second line	tab	%d	Wrap	Single:200	Single:1	Single:255	Single:1	0	null	null	null	0	0
+shortSigned	s16	-1	1	shortSigned	s16	null	%d	Wrap	Single:0	Single:-32768	Single:32767	Single:1	0	null	null	null	0	0
+shortUnsigned	u16	-1	1		u16	null	%d	Wrap	Single:65535	Single:0	Single:65535	Single:1	0	null	null	null	0	0
+intSigned	s32	-1	1	intSigned	s32	null	%d	Wrap, Lock	Single:-2.1474836E+09	Single:-2.1474835E+09	Single:2.1474835E+09	Single:1	0	null	null	null	0	0
+intUnsigned	u32	-1	1	intUnsigned	u32	null	%d	None	Single:17	Single:0	Single:4.294967E+09	Single:1	0	null	null	null	0	0
+boolean	b32	-1	1	boolean	b32	null	%d	Wrap	Single:1	Single:0	Single:1	Single:1	0	null	null	null	0	0
+real	f32	-1	1	real	f32	null	%f	Wrap	Single:0.1	Single:-3.4028235E+38	Single:1E+10	Single:1E-05	0	null	null	null	0	0
+angle	angle32	-1	1	angle	angle32	null	%.2f	Wrap	Single:-90.5	Single:-3.4028235E+38	Single:3.4028235E+38	Single:0.01	0	null	null	null	0	0
+big	f64	-1	1	big	f64	null	%f	Wrap	Single:1.5	Single:-Infinity	Single:3.4028235E+38	Single:0.01	0	null	null	null	0	0
+flagA	u8	1	1	flagA	u8	null	%d	Wrap	Single:1	Single:0	Single:255	Single:1	0	null	null	null	0	0
+flagB	u8	3	1	フラグ	u8	null	%d	Wrap	Single:5	Single:0	Single:255	Single:1	0	null	null	null	0	0
+flagPad	dummy8	4	1	flagPad	dummy8	null		None	Single:0	Single:0	Single:0	Single:0	0	null	null	null	0	0
+wideA	u16	9	1	wideA	u16	null	%d	Wrap	Single:0	Single:0	Single:65535	Single:1	0	null	null	null	0	0
+wideB	u16	7	1	wideB	u16	null	%d	Wrap	Single:0	Single:0	Single:65535	Single:1	0	null	null	null	0	0
+wideC	u16	16	1	wideC	u16	null	%d	Wrap	Single:0	Single:0	Single:65535	Single:1	0	null	null	null	0	0
+longA	u32	31	1	longA	u32	null	%d	Wrap	Single:0	Single:0	Single:4.294967E+09	Single:1	0	null	null	null	0	0
+longB	u32	1	1	longB	u32	null	%d	Wrap	Single:0	Single:0	Single:4.294967E+09	Single:1	0	null	null	null	0	0
+longC	u32	32	1	longC	u32	null	%d	Wrap	Single:0	Single:0	Single:4.294967E+09	Single:1	0	null	null	null	0	0
+single	dummy8	-1	1	single	dummy8	null		None	Single:0	Single:0	Single:0	Single:0	0	null	null	null	0	0
+pad	dummy8	-1	5	pad	dummy8	null		None	Single:0	Single:0	Single:0	Single:0	0	null	null	null	0	0
+text	fixstr	-1	9	text	fixstr	null	%d	Wrap	Single:0	Single:-1	Single:1E+09	Single:1	0	null	null	null	0	0
+wideText	fixstrW	-1	6	wideText	fixstrW	null	%d	Wrap	Single:0	Single:-1	Single:1E+09	Single:1	0	null	null	null	0	0
+dce7dce7819e2bf3

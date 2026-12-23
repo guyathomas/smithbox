@@ -24,9 +24,13 @@ cargo test                     # in this folder; needs no .NET and no game files
 dotnet run --project parity -c Release-linux -- [generator]     # rewrite the fixtures (Release-win on Windows)
 ```
 
+CI runs the tests on Windows and Linux. For macOS it only type-checks (`ci/no-cc.sh` explains how), so linking, packaging
+and running there need a real Mac.
+
 ## Porting a format
 
 A save must never change data the user didn't edit, so a port is done when it writes the bytes the C# library writes.
+Only compressed data may differ, since .NET's compressors aren't the same: what it decompresses to must not.
 
 1. Port from the C# source in `src/Andre` or `src/Havok`, not from memory or other tools' documentation. Keep the read
    and write order the same; that is what makes the output identical. Where the C# has a quirk that affects output, keep

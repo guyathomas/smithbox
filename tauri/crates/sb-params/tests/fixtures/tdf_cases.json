@@ -1,0 +1,57 @@
+[
+  {
+    "Text": "",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"NAME\"",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"NAME\"\n\"s8\"",
+    "Read": "s8 NAME\n",
+    "Written": "\"NAME\"\n\"s8\"\n"
+  },
+  {
+    "Text": "\"NAME\"\r\n\"u8\"\r\n\"a\",\"1\"\r\n,\"2\"\r\n\"\",\"3\"\r\n",
+    "Read": "u8 NAME\na = 1\tByte\n<null> = 2\tByte\n = 3\tByte\n",
+    "Written": "\"NAME\"\n\"u8\"\n\"a\",\"1\"\n,\"2\"\n\"\",\"3\"\n"
+  },
+  {
+    "Text": "NAME\ns16\na,-5,extra\n\n\n\"b\",\" 7 \"\n",
+    "Read": "s16 NAME\na = -5\tInt16\nb = 7\tInt16\n",
+    "Written": "\"NAME\"\n\"s16\"\n\"a\",\"-5\"\n\"b\",\"7\"\n"
+  },
+  {
+    "Text": "\"NAME\"\n\"f32\"\n\"a\",\"1\"",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"NAME\"\n\"u8\"\n\"a\",\"256\"",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"NAME\"\n\"u32\"\n\"a\",\"4294967295\"",
+    "Read": "u32 NAME\na = 4294967295\tUInt32\n",
+    "Written": "\"NAME\"\n\"u32\"\n\"a\",\"4294967295\"\n"
+  },
+  {
+    "Text": "\"NAME\"\n\"s32\"\n\"a\"",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"NAME\"\n\"s32\"\n\"a,b\",\"1\"",
+    "Read": null,
+    "Written": null
+  },
+  {
+    "Text": "\"\"\"N\"\"\n\"4\"\n\"\"a\"\",\"-2147483648\"",
+    "Read": "s32 N\na = -2147483648\tInt32\n",
+    "Written": "\"N\"\n\"s32\"\n\"a\",\"-2147483648\"\n"
+  }
+]

@@ -1,0 +1,26 @@
+SAMPLE_PARAM_ST	7	True	False	203	False	74
+byteSigned	s8	-1	1	byteSigned	s8	null	%d	Wrap	Int32:-5	Int32:-128	Int32:127	Int32:1	0	null	null	null	0	0
+byteUnsigned	u8	-1	1	byteUnsigned	SAMPLE_BOOL	説明 <b> "quoted" &
+second line	tab	%d	Wrap	Int32:200	Int32:1	Int32:255	Int32:1	0	shared	shared	獨慲敤	0	0
+shortSigned	s16	-1	1	shortSigned	s16	null	%d	Wrap	Int32:0	Int32:-32768	Int32:32767	Int32:1	0	null	null	null	0	0
+shortUnsigned	u16	-1	1		u16	null	%d	Wrap	Int32:65535	Int32:0	Int32:65535	Int32:1	0	null	null	null	0	0
+intSigned	s32	-1	1	intSigned	s32	null	%d	Wrap, Lock	Int32:-2147483648	Int32:-2147483648	Int32:2147483647	Int32:1	0	null	null	null	0	0
+intUnsigned	u32	-1	1	intUnsigned	u32	null	%d	None	Int32:17	Int32:0	Int32:2147483647	Int32:1	-3	null	null	null	0	0
+boolean	b32	-1	1	boolean	b32	null	%d	Wrap	Int32:1	Int32:0	Int32:1	Int32:1	0	null	null	null	0	0
+real	f32	-1	1	real	f32	null	%f	Wrap	Single:0.1	Single:-3.4028235E+38	Single:1E+10	Single:1E-05	0	null	null	null	0	0
+angle	angle32	-1	1	angle	angle32	null	%.2f	Wrap	Single:-90.5	Single:-3.4028235E+38	Single:3.4028235E+38	Single:0.01	0	null	null	null	0	0
+big	f64	-1	1	big	f64	null	%f	Wrap	Double:1.5	Double:-1E+300	Double:1.7976931348623157E+308	Double:0.01	0	null	null	null	0	0
+flagA	u8	1	1	flagA	u8	null	%d	Wrap	Int32:1	Int32:0	Int32:255	Int32:1	0	null	null	null	0	0
+flagB	u8	3	1	フラグ	u8	null	%d	Wrap	Int32:5	Int32:0	Int32:255	Int32:1	0	null	null	null	0	0
+flagPad	dummy8	4	1	flagPad	dummy8	null		None	null	null	null	null	0	null	null	null	0	0
+wideA	u16	9	1	wideA	u16	null	%d	Wrap	Int32:0	Int32:0	Int32:65535	Int32:1	0	null	null	null	0	0
+wideB	u16	7	1	wideB	u16	null	%d	Wrap	Int32:0	Int32:0	Int32:65535	Int32:1	0	null	null	null	0	0
+wideC	u16	16	1	wideC	u16	null	%d	Wrap	Int32:0	Int32:0	Int32:65535	Int32:1	0	null	null	null	0	0
+longA	u32	31	1	longA	u32	null	%d	Wrap	Int32:0	Int32:0	Int32:2147483647	Int32:1	0	null	null	null	0	0
+longB	u32	1	1	longB	u32	null	%d	Wrap	Int32:0	Int32:0	Int32:2147483647	Int32:1	0	null	null	null	0	0
+longC	u32	32	1	longC	u32	null	%d	Wrap	Int32:0	Int32:0	Int32:2147483647	Int32:1	0	null	null	null	0	0
+single	dummy8	-1	1	single	dummy8	null		None	null	null	null	null	0	null	null	null	0	0
+pad	dummy8	-1	5	pad	dummy8	null		None	null	null	null	null	0	null	null	null	0	0
+text	fixstr	-1	9	text	fixstr	null	%d	Wrap	null	null	null	null	0	null	null	null	0	0
+wideText	fixstrW	-1	6	wideText	fixstrW	null	%d	Wrap	null	null	null	null	0	null	null	獨慲敤	0	0
+8bdc6c48c2f57da8

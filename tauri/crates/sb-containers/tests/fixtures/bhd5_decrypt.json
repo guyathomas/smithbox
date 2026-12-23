@@ -1,0 +1,83 @@
+[
+  {
+    "Ranges": [],
+    "Error": null,
+    "Data": "000000000000000101010101010102020202020202030303030303030404040404040405050505050505060606060606"
+  },
+  {
+    "Ranges": [
+      0,
+      48
+    ],
+    "Error": null,
+    "Data": "6E93C67CB35239974DA5E3AE48464DD01763773AFC640001A457F2AF2C16E22FE88B1535F6A8CFD672AE7A9DB32E2761"
+  },
+  {
+    "Ranges": [
+      16,
+      32,
+      32,
+      48
+    ],
+    "Error": null,
+    "Data": "000000000000000101010101010102021763773AFC640001A457F2AF2C16E22FE88B1535F6A8CFD672AE7A9DB32E2761"
+  },
+  {
+    "Ranges": [
+      -1,
+      -1,
+      0,
+      16
+    ],
+    "Error": null,
+    "Data": "6E93C67CB35239974DA5E3AE48464DD00202020202030303030303030404040404040405050505050505060606060606"
+  },
+  {
+    "Ranges": [
+      16,
+      16
+    ],
+    "Error": null,
+    "Data": "000000000000000101010101010102020202020202030303030303030404040404040405050505050505060606060606"
+  },
+  {
+    "Ranges": [
+      -1,
+      16
+    ],
+    "Error": null,
+    "Data": "000000000000000101010101010102020202020202030303030303030404040404040405050505050505060606060606"
+  },
+  {
+    "Ranges": [
+      0,
+      24
+    ],
+    "Error": "ArgumentOutOfRangeException",
+    "Data": null
+  },
+  {
+    "Ranges": [
+      0,
+      64
+    ],
+    "Error": "ArgumentOutOfRangeException",
+    "Data": null
+  },
+  {
+    "Ranges": [
+      32,
+      16
+    ],
+    "Error": "ArgumentOutOfRangeException",
+    "Data": null
+  },
+  {
+    "Ranges": [
+      -16,
+      0
+    ],
+    "Error": "ArgumentOutOfRangeException",
+    "Data": null
+  }
+]
