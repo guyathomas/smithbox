@@ -1,7 +1,8 @@
 //! Random numbers, noise, values and shapes, exactly where C# only adds and multiplies.
 
 use crate::snapshot::{is_close, number, Row};
-use crate::{bits_of, hash as hash_of, lines, EFFECTS};
+use crate::{bits_of, hash as hash_of, lines, Effect, EFFECTS, SCHEMA};
+use sb_fx::fxr3::{Fxr, FxrAction, FxrActionView, FxrConfig, FxrGame, FxrModifier, FxrNode, FxrProperty};
 use sb_fxmodel::fx_runtime::*;
 use sb_io::numerics::Matrix4x4;
 use sb_io::Vector3;
@@ -196,4 +197,40 @@ fn particles_fade_with_the_distance() {
 
     let thresholds = FxViewDistances { min_threshold: 2.0, max_threshold: 4.0, ..Default::default() };
     assert_eq!([1.9, 2.0, 4.0, 4.1].map(|distance| thresholds.fade(distance)), [0.0, 1.0, 1.0, 0.0]);
+}
+
+/// In C#, a factor with 2 or 3 components also changes the others, by what was evaluated before it.
+#[test]
+fn an_external_factor_changes_the_components_that_it_has() {
+    let property = |values: &[f32], modifiers| {
+        let mut property = FxrProperty { modifiers, ..FxrProperty::default() };
+        FxValue::constant(values).curve().clone().encode_into(&mut property, true).unwrap();
+        property
+    };
+    for (factor, expected) in [
+        (&[0.5][..], [1.0, 2.0, 3.0, 4.0]),
+        (&[0.5, 3.0], [1.0, 12.0, 6.0, 8.0]),
+        (&[0.5, 3.0, 0.0], [1.0, 12.0, 0.0, 8.0]),
+        (&[0.5, 3.0, 0.0, -1.0], [1.0, 12.0, 0.0, -8.0]),
+    ] {
+        // Type 38, for a value with four components
+        let factor =
+            FxrModifier { type_enum_a: 0xE063, properties: vec![property(factor, Vec::new())], ..Default::default() };
+        let mut action = FxrAction { r#type: 603, ..FxrAction::default() };
+        let mut view = FxrActionView::new(&SCHEMA, &mut action, FxrGame::Er);
+        view.set_property("color1", property(&[2.0, 4.0, 6.0, 8.0], vec![Arc::new(factor)])).unwrap();
+        let mut file = Fxr::default();
+        file.root.children = vec![FxrNode {
+            r#type: 2200,
+            configs: vec![FxrConfig { actions: vec![action], ..Default::default() }],
+            ..Default::default()
+        }];
+        let effect = Effect::new(FxrGame::Er, file);
+        let FxAppearance::Billboard(def) = &effect.def.root.children[0].configs[0].appearances[0].content else {
+            panic!("{:?}", effect.def)
+        };
+        let color = def.color1.as_ref().unwrap();
+        assert_eq!(color.evaluate(&FxEvalContext { host: Some(&HalfOfId), ..Default::default() }), expected);
+        assert_eq!(color.evaluate(&FxEvalContext::default()), [2.0, 4.0, 6.0, 8.0]);
+    }
 }

@@ -43,6 +43,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         Shapes();
         MadeByHand();
         RandomEffects();
+        Edges();
         Lines("runs.json", _runs);
         Strange();
         OlderFormats();
@@ -548,6 +549,9 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             var (min, max, time, seed) = (i % 7 == 0 ? 1 : N(), i % 7 == 0 ? 1 : N(), Math.Abs(N()), (uint)random.NextInt64(1L << 32));
             lines.Add($"{{\"wander\":[{Hex(min)},{Hex(max)},{Hex(time)}],\"seed\":{seed},\"value\":{Hex(FxForceField.Wander(min, max, time, seed))}}}");
         }
+        // Where the next whole number is no int any more
+        lines.Add($"{{\"noise\":[{Hex(2147483904f)},{Hex(0.5f)},{Hex(-3e9f)}],\"value\":{Hex(FxForceField.Noise(new Vector3(2147483904f, 0.5f, -3e9f)))}}}");
+        lines.Add($"{{\"wander\":[{Hex(0)},{Hex(1)},{Hex(1.5e9f)}],\"seed\":5,\"value\":{Hex(FxForceField.Wander(0, 1, 1.5e9f, 5))}}}");
         foreach (var kind in Enum.GetValues<FxForceKind>())
             foreach (var shape in Enum.GetValues<FxForceShape>())
                 lines.Add(ForceAt(random, kind, shape));
@@ -574,7 +578,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             .Add(def.SoftRadiusEnabled ? def.SoftRadius : -1, volume.Strength).Add(volume.NoiseOffset).Add(field.Wind);
         for (int i = 0; i < 4; i++)
             row.Add(world[i, 0], world[i, 1], world[i, 2]);
-        var places = Enumerable.Range(0, 8).Select(i => i == 0 && kind == FxForceKind.Gravity && shape != FxForceShape.SquarePrism ? world.Translation : V(3)).Select(p => List(new Row().Add(p).Add(field.At(p)).Select(v => Num(v, "G9"))));
+        var places = Enumerable.Range(0, 8).Select(i => i < 2 && kind == FxForceKind.Gravity && shape != FxForceShape.SquarePrism ? world.Translation + new Vector3(i * 0.005f, 0, 0) : V(3)).Select(p => List(new Row().Add(p).Add(field.At(p)).Select(v => Num(v, "G9"))));
         return $"{{\"force\":{List(row.Select(v => Num(v, "G9")))},\"places\":{List(places)}}}";
     }
 
@@ -979,7 +983,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             Add("Model", i, "model", i, "orientation", i, "loopAnimation", i % 2, "animationSpeed", 0.7f * i, "scaleVariationX", 0.3f, "scaleVariationZ", 0.6f, "uniformScale", i / 3, "blendMode", i,
                 "angularSpeedY", 40, "speedU", 0.3f, "speedMultiplierV", 2, "speedV", 0.5f, "sizeY", 2);
             Add("RichModel", i, "model", i, "orientation", 6 - i, "loopAnimation", 1, "animationSpeed", 0.7f * i, "scaleVariationY", 0.3f, "rotationX", 20, "sizeX", 0.5f);
-            Add("LightShaft", i, "texture", 1, "layers", 2 * i + 1, "width", 2, "color1", new[] { 1, 0, 0.5f, 1 }, "color2", new[] { 0, 1, 0.2f, 0.4f }, "color3", new[] { 1, 1, 0, 0.9f }, "unk_ds3_f1_4", i);
+            Add("LightShaft", i, "texture", 1, "layers", i == 3 ? 2 : 2 * i + 1, "width", i == 3 ? -2 : 2, "color1", new[] { 1, 0, 0.5f, 1 }, "color2", new[] { 0, 1, 0.2f, 0.4f }, "color3", new[] { 1, 1, 0, 0.9f }, "unk_ds3_f1_4", i);
             var flare = new List<object> { "sourceSize", 2 };
             for (int k = 1; k <= 4; k++)
                 flare.AddRange([$"layer{k}", k, $"layer{k}Count", 4 - k + i, $"layer{k}Reflection", (i + k) % 3, $"layer{k}Offset", k - 2.5f, $"layer{k}OffsetVariation", 0.25f * i, $"layer{k}AttenuationRadius", k == 3 ? -1 : 2,
@@ -992,6 +996,46 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         File(game, name, nodes);
         new Run(this, name, 91).Step(20, 0.1f).Snap().Done();
         new Run(this, name, 92).Motion(2).Step(5, 0.1f).Snap().Done();
+    }
+
+    /// <summary>What lies right at a limit that the code tests for, or beyond what the other effects have.</summary>
+    private void Edges()
+    {
+        _game = FxrGame.ER;
+        // Emits one particle, which goes up for a direction of 1 and down for 2
+        FxrNode One(float[] offset, int direction, params FxrAction[] more) => Basic(
+            [Act("StaticNodeTransform", "offset", offset), Act("OneTimeEmitter"), Act("PointEmitterShape", "direction", direction), Act("ParticleAttributes", "attachment", 0), .. more]);
+        FxrAction Speed(float speed, float multiplier = 1, float gravity = 0) => Act("ParticleSpeed", "speed", speed, "speedMultiplier", multiplier, "gravity", gravity);
+        FxrAction Emissions(params object[] more) => Act("GPUStandardParticle", [.. more, "emissionParticleCountMax", 1, "particleSpeedMax", V(1, 2, 3)]);
+        var bright = new[] { 1.5f, 1.4f, 0.5f, 1 };
+
+        int fading = 1000 + _effects.Count;
+        File(_game, "fading", [Basic([Act("FadeTermination", "duration", 0.5f), .. Particles(0.1f, 0.3f, Sprite())])]);
+        File(_game, "edges",
+        [
+            // A crossed trail and others along a movement that is only speed and gravity
+            One(V(0, 1, 0), 1, Speed(0.5f, 1, 3), Act("Tracer", "orientation", 4, "width", 0.3f), Act("QuadLine", "length", 2), Act("Model", "orientation", 2, "sizeY", 2)),
+            // Hardly moves
+            One(V(1, 0, 0), 1, Act("ParticleModifier", "speed", 0.0001f), Act("ParticleAcceleration"), Act("Line", "length", -2, "startColor", bright, "endColor", bright)),
+            // Right under the eye, and nearly there
+            One(V(Eye.X, 0, Eye.Z), 2, Act("QuadLine"), Act("Model", "orientation", 4)), One(V(Eye.X + 0.005f, 0, Eye.Z), 2, Act("Model", "orientation", 4)),
+            One(V(0, 0, 1), 0, Act("Model", "sizeX", 0, "sizeY", 0, "sizeZ", 0), Act("MultiTextureBillboardEx", "layer1Color", bright, "layer2Color", bright),
+                Act("PointLight", "diffuseColor", new[] { 1, -1, 0.5f, 1 }, "radius", 0), Act("SpotLight", "far", 0, "radiusX", 0, "radiusY", 0),
+                Act("LensFlare", "layer1", 1, "layer1Count", 1, "layer1Reflection", 1, "layer1Offset", 0, "layer1AttenuationRadius", 2)),
+            // So fast that it is infinitely far away
+            One(V(2, 0, 0), 6, Act("CircularSpread", "angle", 30), Speed(3e38f, 10), Sprite()),
+            Basic(Emissions("limitEmissionCount", 1, "emissionCountLimit", 0, "particleDuration", 2)), Basic(Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 0)),
+            Basic(Attributes(0.2f), Emissions("emissionIntervalMin", 0, "emissionIntervalMax", 0, "particleDuration", 2, "particleRandomTurns", 1, "particleRandomTurnAngle", 90, "particleRandomTurnIntervalMax", 0.1f, "particleAccelerationMax", V(3, 2, 1))),
+            // It moves by the threshold in each step of 0.25 seconds
+            Basic(Act("NodeSpeed", "speedZ", 2), Act("EqualDistanceEmitter", "threshold", 0.5f), Act("ParticleAttributes", "duration", 0.6f), Sprite()),
+            Basic(Act("OneTimeEmitter"), Act("ParticleAttributes", "duration", 9), Act("WindForce", "shape", 0, "force", 3), Act("FadeTermination", "duration", 0.6f)),
+            Proxy(fading), Levels([Act("StaticNodeTransform", "offset", V(5, 0, 0)), Act("LevelsOfDetailThresholds", "threshold1", 1, "threshold2", 2, "threshold3", 9)], Basic(Sprite()), Basic(Sprite())),
+            // Its own actions come before those of its config
+            With(Basic([.. Particles(0.2f, 0.6f), Act("QuadLine")]), Act("ParticleAttributes", "duration", 0.1f), Sprite(), Speed(2)),
+        ],
+        new FxrState { Conditions = { When(-1, 0, 3, 0.25f, 1) } });
+        new Run(this, "edges", 95).Step(5).Snap().Step(10).Snap().Terminate().Step(10).Snap().Terminate().Step(12).Snap().Done();
+        new Run(this, "edges", 96) { IsShort = true }.Step(4, 0.25f).Snap().Step(1, 0.5f).Step(3, 0.01f).Snap().Done();
     }
 
     #endregion

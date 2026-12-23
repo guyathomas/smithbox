@@ -114,6 +114,8 @@ fn nodes_that_are_gone_make_room_for_others() {
     }
     assert_eq!(context.counts.node_cap_hits, 0);
     assert!(context.counts.nodes > 10 && context.counts.nodes < 60, "{:?}", context.counts);
+    // Their places in the list are used again, too
+    assert!(format!("{effect:?}").matches("Node {").count() < 100);
 
     effect.terminate();
     effect.simulate_to(effect.time() + 2.0, TICK, &mut context, &mut ());
@@ -139,6 +141,35 @@ fn times_that_make_no_sense_do_nothing() {
         effect.simulate_to(to, step, &mut context, &mut ());
         assert!((effect.time() - to).abs() < 1e-5, "{step}: {}", effect.time());
     }
+}
+
+#[test]
+fn an_effect_simulates_to_the_very_time() {
+    let def = effect(1, endless(), vec![basic(particles(0.1, 0.5))]);
+    let mut context = FxRuntimeContext::default();
+    let mut effect = FxEffectInstance::new(def, 1, &mut context);
+    for (to, expected) in [(1.0, 1.0), (1.000_1, 1.000_1), (0.5, 1.000_1), (1.625, 1.625)] {
+        effect.simulate_to(to, 0.25, &mut context, &mut ());
+        assert_eq!(effect.time(), expected);
+    }
+}
+
+#[test]
+fn a_proxy_without_an_effect_ends() {
+    struct Any(Arc<FxEffectDef>);
+    impl FxHost for Any {
+        fn effect(&mut self, _: i32) -> Option<Arc<FxEffectDef>> {
+            Some(Arc::clone(&self.0))
+        }
+    }
+    let proxy = |proxy| FxNodeDef { kind: FxNodeKind::Proxy, proxy, ..Default::default() };
+    let ids = [None, Some(-1), Some(0), Some(1)].map(|id| proxy(id.map(FxProxyTarget::Effect)));
+    let mut context = FxRuntimeContext::default();
+    let mut instance = FxEffectInstance::new(effect(1, endless(), ids.to_vec()), 1, &mut context);
+    instance.update(TICK, &mut context, &mut Any(effect(2, endless(), Vec::new())));
+    let states = instance.root().children().map(|node| (node.proxy().is_some(), node.is_expired()));
+    assert_eq!(states.collect::<Vec<_>>(), [(false, true), (false, true), (true, false), (true, false)]);
+    assert_eq!(context.counts.missing_proxies, 2);
 }
 
 #[test]

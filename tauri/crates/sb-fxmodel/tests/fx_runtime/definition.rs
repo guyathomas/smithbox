@@ -230,3 +230,12 @@ fn gpu_row(g: &FxGpuParticleDef) -> Row {
     let row = row.add(&[g.random_frame.into(), g.trace.into(), g.trace_length]).add(&distances(&g.distances));
     row.add(&[g.follow_factor.as_ref().map_or(-9.0, |factor| factor.scalar(&FxEvalContext::default()))])
 }
+
+#[test]
+fn states_without_a_config_of_their_own_have_that_of_the_first() {
+    let map = Some(&[1, 0, -1, 7][..]);
+    let configs = [-1, 0, 1, 2, 3, 4, i32::MIN].map(|state| config_index(map, 2, state));
+    assert_eq!(configs, [Some(1), Some(1), Some(0), None, None, Some(1), Some(1)]);
+    assert_eq!([None, Some(&[][..])].map(|map| config_index(map, 1, 5)), [Some(0); 2]);
+    assert_eq!(config_index(None, 0, 0), None);
+}

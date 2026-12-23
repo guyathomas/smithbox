@@ -37,7 +37,6 @@ pub(super) struct Node {
     pub shown_level: usize,
 
     pub(super) duration: f32,
-    has_world: bool,
     base_transform: Matrix4x4,
     /// The config that the base transform and the duration are from.
     base_config: Option<usize>,
@@ -93,7 +92,6 @@ impl Node {
     /// It counts towards the limit of nodes from now on.
     pub fn new(def: &Arc<FxNodeDef>, seed: u32, context: &mut FxRuntimeContext) -> Self {
         context.counts.nodes += 1;
-        let seed = if seed == 0 { 1 } else { seed };
         Self {
             def: Arc::clone(def),
             seed,
@@ -113,7 +111,6 @@ impl Node {
             gpu_systems: Vec::new(),
             shown_level: 0,
             duration: -1.0,
-            has_world: false,
             base_transform: Matrix4x4::IDENTITY,
             base_config: None,
             first_parent: None,
@@ -189,8 +186,7 @@ impl Node {
         let previous = self.world;
         let parent = self.parent_transform(config, &parent.world);
         self.world = multiply(&self.local_transform(config, &*step.host), &parent);
-        let had_world = std::mem::replace(&mut self.has_world, true);
-        if let Some(config) = config.filter(|_| had_world) {
+        if let Some(config) = config {
             self.carry_particles(config, &previous, &*step.host);
         }
 

@@ -56,5 +56,7 @@
 {"name":"random_36","game":"SDT","id":1054},
 {"name":"random_37","game":"ER","id":1055},
 {"name":"random_38","game":"AC6","id":1056},
-{"name":"random_39","game":"NR","id":1057}
+{"name":"random_39","game":"NR","id":1057},
+{"name":"fading","game":"ER","id":1058},
+{"name":"edges","game":"ER","id":1059}
 ]

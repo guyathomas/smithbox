@@ -236,8 +236,7 @@ impl FxNodeDef {
 /// The index of the config that a node uses in a state, from its map of states to configs.
 pub fn config_index(state_map: Option<&[i32]>, configs: usize, state: i32) -> Option<usize> {
     let index = match state_map {
-        Some([first, ..]) if state < 0 => *first,
-        Some(map @ [first, ..]) => *map.get(state as usize).unwrap_or(first),
+        Some(map @ [first, ..]) => *usize::try_from(state).ok().and_then(|state| map.get(state)).unwrap_or(first),
         _ => 0,
     };
     usize::try_from(index).ok().filter(|&index| index < configs)
