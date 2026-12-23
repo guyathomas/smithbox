@@ -19,12 +19,13 @@ What the agents that wrote it reported: the engine, the field access crate, the 
 
 ## Not ported
 
-- **Item:** NR, AC6, DB_NT, BB, DES, DS1, DS2 **Reason:** Each follows on its own, see "Adding a game". Their modules hold only a comment
+- **Item:** AC6, DS2 **Reason:** Each follows on its own, see "Adding a game". Their modules hold only a comment
 - **Item:** The `IMsb` interfaces and the C# Clone and DeepCopy methods **Reason:** `Msb`, `MsbParam`, `MsbEntry` and `Clone` do the same
 
 ## C# bugs
 
 - **Where:** MSBE, Asset.UnkT54PartName **Problem:** Looked up without its owner: a name in other case isn't found, and the message doesn't say which part it is **Handled by:** Found in any case like all other names, with the usual message
+- **Where:** References to events, where events can have the same name: patrols in MSBS, MSB3 and MSBB, environments in MSB1 **Problem:** Only the name is kept, so on save the reference goes to the first with that name. If the name is blank, it is lost. MSBB also takes an earlier name in other case **Handled by:** The reference says which one it means: `path {2}` is the second called `path`, ` {1}` the first without a name. The names of the events stay as they are. If the one it means is gone, it is a missing reference. Not for DS2, whose references take the last
 - **Where:** 64-bit offsets in every game **Problem:** Cut to 32 bits, so a damaged file is read from elsewhere **Handled by:** Reading fails
 - **Where:** MSB_NR, GetEntries **Problem:** Leaves out Events.AutoDrawGroups and the regions StaticWaypoints, MapGridLayerConnections, EnemySpawnPoints, SoundStates, MapVisibilityOverrides and OpenCharacterActivateLimits, so saving loses them **Handled by:** The generated tables write them after all other kinds
 - **Where:** MSB_DB_NT, GetEntries **Problem:** The same for the regions EnemySpawnPoints, SoundStates and OpenCharacterActivateLimits **Handled by:** The same
@@ -83,12 +84,12 @@ None in Rust. parity/MsbTables, which only the port uses, takes Microsoft.CodeAn
 - `cargo test -p sb-msb -p sb-fields`. The fixtures are written by the C# library: an empty map, one with two of every kind and a value in every field, one with duplicate, blank and Japanese names, one with other versions, and a new entry of every kind. The tests compare every property and every byte, and put each entry through JSON
 - `damage_does_what_it_does_in_csharp` makes 1,200 changes to the maps, a part of them with asserts ignored, and compares the outcome with C#'s: both fail, or both write the same bytes. The only exception is an offset beyond 32 bits
 - `survives_damage` makes random changes with a limit on memory
-- The engine was also tried on other games, without keeping the output. NR (with event versions 77 and 80), SDT, DS3, DES (big-endian, 32-bit) and DS1 (32-bit) passed the same tests, damage included, with their hooks filled in. For BB, DS2, AC6 and DB_NT only the generation was tried
+- The engine was also tried on other games, without keeping the output. NR (with event versions 77 and 80), SDT, DS3, DES (big-endian, 32-bit) and DS1 (32-bit) passed the same tests, damage included, with their hooks filled in. For DS2 and AC6 only the generation was tried
 
 ## Unverified
 
 - No real game file was tested. That C# keeps every byte of one is only its own claim
-- BB, DS2, AC6 and DB_NT have not been read or written with this engine
+- DS2 and AC6 have not been read or written with this engine
 - The exception for offsets beyond 32 bits covers any error that names such a number, so another fault with the same message would not be seen
 - Only run on Linux x64
 
@@ -100,9 +101,9 @@ Every game has its own folder, test, fixture generator and doc. Nothing shared h
 |---|---|---|---|---|
 | Sekiro | MSBS | `sdt` | 0 | Done: `msb-sdt.md` |
 | Dark Souls III | MSB3 | `ds3` | 6 | Done: `msb-ds3.md` |
-| Bloodborne | MSBB | `bb` | 4 | |
-| Demon's Souls | MSBD | `des` | 1 | Big-endian, 32-bit |
-| Dark Souls | MSB1 | `ds1` | 1 | 32-bit, `BigEndian` |
+| Bloodborne | MSBB | `bb` | 4 | Done: `msb-bb.md` |
+| Demon's Souls | MSBD | `des` | 1 | Done: `msb-des.md` |
+| Dark Souls | MSB1 | `ds1` | 1 | Done: `msb-ds1.md` |
 | Dark Souls II | MSB2 | `ds2` | 4 | Hidden params, `Format` |
 | Nightreign | MSB_NR | `nr` | 8 | |
 | Armored Core VI | MSB_AC6 | `ac6` | 7 | |
@@ -118,6 +119,7 @@ Every game has its own folder, test, fixture generator and doc. Nothing shared h
 
 Things already found:
 
+- Entries begin with the offset of their name, but parts of BB with that of a description. The generator writes `names Utf16 unique offset 1` for it.
 - DS1 and DES: `varint_long` is false, and there is no file header, so leave out `read_file_header` and `write_file_header`.
 - DS3 has `bone_names: BoneNames` after `parts_poses`. `BoneNames` keeps the names that nothing uses, which C# loses: see `msb-ds3.md`. Fixtures need `SibPath = ""`; null writes no padding.
 - DS2 has routes, layers and bone names (`BoneNames::new(.., true)`) that C# doesn't show: params without a C# name in `msb!`. The size of offsets comes from the file. Its fixtures need arrays for lights and a valid collision enum.
