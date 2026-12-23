@@ -535,13 +535,23 @@ fn a_new_parent_leaves_objects_where_they_are() {
     let refused = under(nodes[1], Some(nodes[2])).err().unwrap();
     assert_eq!(refused.code, ErrorCode::Refused);
     assert_eq!(refused.message, world.text("MODEL_Contents_Drop_Into_Own_Child", &[&"Pelvis", &"Spine"]));
-    assert_eq!(under(nodes[1], Some(dummies[0])).err().unwrap().code, ErrorCode::NotFound);
+    assert_eq!(under(nodes[1], Some(dummies[0])).err().unwrap().code, ErrorCode::Invalid);
+    assert!(under(world.objects(model, ObjectKind::Mesh)[0], Some(nodes[1])).unwrap().is_none());
 
     let action = world.read(|project| attach(project, model, dummies[1], Some(nodes[3]))).unwrap();
     check(&world, action.unwrap());
     let after = flver(&world, model);
     assert_eq!((after.dummies[1].attach_bone_index, after.dummies[1].follow_attach_bone), (3, true));
     assert_eq!(after.dummies[1].position, before.dummies[1].position);
+
+    // Unless the same edits say otherwise
+    let edits = vec![
+        FieldEdit::set_field(dummies[1], "FollowAttachBone", false),
+        FieldEdit::set_field(dummies[1], "AttachBoneIndex", 2i16),
+    ];
+    check(&world, world.read(|project| EditFields::new(project, model, edits)).unwrap().unwrap());
+    let after = flver(&world, model);
+    assert_eq!((after.dummies[1].attach_bone_index, after.dummies[1].follow_attach_bone), (2, false));
 }
 
 #[test]

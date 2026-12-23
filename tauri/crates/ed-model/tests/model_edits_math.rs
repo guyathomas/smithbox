@@ -452,7 +452,7 @@ fn meshes_move_as_in_csharp() {
         let tolerance = if model.rotated { TOLERANCE } else { 0.0 };
         let boxes = if has_oriented_mesh_box(&flver) { BOX_TOLERANCE } else { tolerance };
         for (mesh, center) in model.centers.iter().enumerate() {
-            let actual = drawn_center(&flver, mesh, game);
+            let actual = drawn_center(&flver, &bone_world_matrices(&flver.nodes), mesh, game);
             assert_eq!(actual.is_some(), center.is_some(), "model {i}, mesh {mesh}");
             if let (Some(c), Some(center)) = (actual, center) {
                 assert_close(&[c.x, c.y, c.z], &floats(center), tolerance, &format!("center of mesh {mesh} of {i}"));
@@ -524,7 +524,8 @@ fn poses_and_drags_are_as_in_csharp() {
                 "Node" => Placed::Node(item.index),
                 "Dummy" => Placed::Dummy(item.index),
                 _ => {
-                    let center = drawn_center(&flver, item.index, ProjectType::DS3).unwrap_or(Vector3::ZERO);
+                    let center = drawn_center(&flver, &bone_world_matrices(&flver.nodes), item.index, ProjectType::DS3)
+                        .unwrap_or(Vector3::ZERO);
                     assert_close(&pose_numbers(&mesh_gizmo_pose(center, display)), gizmo, tolerance, &what);
                     for (_, numbers) in drags {
                         let movement = mesh_movement(display, &pose(&numbers), &pose(&numbers[10..])).unwrap();
@@ -638,8 +639,17 @@ fn chains_of_parents_end() {
         apply(&mut flver, &[0, 1, 1, 2, 3, 4], &Matrix4x4::from_scale(Vector3::splat(2.0)), ProjectType::ER);
     let x: Vec<_> = flver.meshes.iter().flat_map(|m| &m.vertices).map(|v| v.position.x).collect();
     assert_eq!(x, [1.0, 12.0, 0.0]);
-    assert_eq!(drawn_center(&flver, 1, ProjectType::ER), Some(Vector3::new(24.0, 0.0, 0.0)));
-    assert_eq!((drawn_center(&flver, 3, ProjectType::ER), drawn_center(&flver, 4, ProjectType::ER)), (None, None));
+    assert_eq!(
+        drawn_center(&flver, &bone_world_matrices(&flver.nodes), 1, ProjectType::ER),
+        Some(Vector3::new(24.0, 0.0, 0.0))
+    );
+    assert_eq!(
+        (
+            drawn_center(&flver, &bone_world_matrices(&flver.nodes), 3, ProjectType::ER),
+            drawn_center(&flver, &bone_world_matrices(&flver.nodes), 4, ProjectType::ER)
+        ),
+        (None, None)
+    );
     moved.swap(&mut flver);
     assert_eq!(flver, before);
 }

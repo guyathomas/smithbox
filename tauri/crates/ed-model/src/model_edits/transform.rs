@@ -53,10 +53,19 @@ pub fn movable(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
 /// Where the gizmo sits for an object, in the space of the viewport. `None` for one that has no place.
 pub fn gizmo_pose(project: &Project, doc: DocId, object: u32) -> Result<Option<Pose>> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
+    let bones = match model.place(object) {
+        Some((ObjectKind::Mesh, _)) => bone_world_matrices(&model.flver().nodes),
+        _ => Vec::new(),
+    };
+    gizmo_pose_with(project, model, &bones, object)
+}
+
+/// `bones` are the places of all nodes, which take a while to find. Only a mesh needs them.
+fn gizmo_pose_with(project: &Project, model: &ModelDoc, bones: &[Matrix4x4], object: u32) -> Result<Option<Pose>> {
     let (flver, display) = (model.flver(), model.display_rotation);
     if let Some(mesh) = model.index(ObjectKind::Mesh, object) {
         let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-        let center = drawn_center(flver, mesh, game).unwrap_or(Vector3::ZERO);
+        let center = drawn_center(flver, bones, mesh, game).unwrap_or(Vector3::ZERO);
         return Ok(Some(mesh_gizmo_pose(center, display)));
     }
     Ok(placed(model, object).and_then(|placed| placed.gizmo_pose(flver, display)))
@@ -117,11 +126,15 @@ pub fn transform(
 
 /// Moves objects together so that their middle is at a point in the space of the viewport (`PullToCameraAction.cs`). `None`
 /// when none of them has a place, or they are there already.
+///
+/// When the gizmo is set to sit in the middle of what is drawn, C# takes that for bones and dummies. Only the viewport knows it.
 pub fn pull_to(project: &Project, doc: DocId, objects: &[u32], point: Vector3) -> Result<Option<Box<dyn Action>>> {
-    let objects = movable(project.parts.get::<ModelBank>()?.open(doc)?, objects);
+    let model = project.parts.get::<ModelBank>()?.open(doc)?;
+    let objects = movable(model, objects);
+    let bones = bone_world_matrices(&model.flver().nodes);
     let mut sum = Vector3::ZERO;
     for object in &objects {
-        sum += gizmo_pose(project, doc, *object)?.map_or(Vector3::ZERO, |pose| pose.position);
+        sum += gizmo_pose_with(project, model, &bones, *object)?.map_or(Vector3::ZERO, |pose| pose.position);
     }
     if objects.is_empty() {
         return Ok(None);
@@ -135,15 +148,16 @@ pub fn pull_to(project: &Project, doc: DocId, objects: &[u32], point: Vector3) -
 pub fn reparent(project: &Project, doc: DocId, object: u32, bone: Option<u32>) -> Result<Option<EditFields>> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     let flver = model.flver();
-    let new = match bone {
-        Some(bone) => model.index(ObjectKind::Node, bone).ok_or_else(gone)? as i16,
-        None => -1,
-    };
+    let new = bone.map_or(Ok(-1), |bone| bone_index(model, bone))?;
     let world = bone_world_matrices(&flver.nodes);
     let of = |index: i16| usize::try_from(index).ok().and_then(|index| world.get(index)).copied();
     let to_parent = invert(&of(new).unwrap_or(Matrix4x4::IDENTITY));
 
-    let edits = match placed(model, object).ok_or_else(gone)? {
+    let Some(placed) = placed(model, object) else {
+        // Others have no bone
+        return model.place(object).map(|_| None).ok_or_else(gone);
+    };
+    let edits = match placed {
         Placed::Node(index) => {
             let node = &flver.nodes[index];
             if node.parent_index == new {
@@ -188,13 +202,17 @@ pub fn reparent(project: &Project, doc: DocId, object: u32, bone: Option<u32>) -
     Ok(EditFields::new(project, doc, edits)?.map(|edit| edit.named(name)))
 }
 
+fn bone_index(model: &ModelDoc, bone: u32) -> Result<i16> {
+    match model.place(bone).ok_or_else(gone)? {
+        (ObjectKind::Node, index) => i16::try_from(index).map_err(|error| AppError::invalid(error.to_string())),
+        _ => Err(AppError::invalid("Only a bone can have others under it")),
+    }
+}
+
 /// Lets a dummy follow another bone, or none. It stays where it is.
 pub fn attach(project: &Project, doc: DocId, dummy: u32, bone: Option<u32>) -> Result<Option<EditFields>> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     model.index(ObjectKind::Dummy, dummy).ok_or_else(gone)?;
-    let new = match bone {
-        Some(bone) => model.index(ObjectKind::Node, bone).ok_or_else(gone)? as i16,
-        None => -1,
-    };
+    let new = bone.map_or(Ok(-1), |bone| bone_index(model, bone))?;
     EditFields::new(project, doc, vec![FieldEdit::set_field(dummy, "AttachBoneIndex", new)])
 }

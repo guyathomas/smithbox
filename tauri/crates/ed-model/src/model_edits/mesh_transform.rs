@@ -150,10 +150,10 @@ impl VertexPlacement {
     }
 }
 
-/// The middle of the box around a mesh's vertices where they are drawn, in model space. `None` without vertices.
-pub fn drawn_center(flver: &Flver2, mesh: usize, game: ProjectType) -> Option<Vector3> {
+/// The middle of the box around a mesh's vertices where they are drawn, in model space. `None` without vertices. `worlds` is
+/// from [`bone_world_matrices`].
+pub fn drawn_center(flver: &Flver2, worlds: &[Matrix4x4], mesh: usize, game: ProjectType) -> Option<Vector3> {
     let mesh = flver.meshes.get(mesh).filter(|mesh| !mesh.vertices.is_empty())?;
-    let worlds = bone_world_matrices(&flver.nodes);
     let placement = VertexPlacement::new(flver, mesh, game);
     let (min, max) = bounds(mesh.vertices.iter().map(|v| match placement.node(v) {
         Some(node) => v.position.transform(&worlds[node]),

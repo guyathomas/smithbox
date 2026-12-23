@@ -192,7 +192,12 @@ impl Action for EditFields {
             self.followed.extend(move_bones(flver, &parents).into_iter().map(Followed::Links));
         }
         for bone in dummies {
-            self.followed.extend(follow(model, bone));
+            let dummy = self.edits[bone.edit].object;
+            let is_set = |edit: &FieldEdit| {
+                let is_it = matches!(edit.path().steps(), [Step::Field(field)] if field == "FollowAttachBone");
+                is_it && edit.object == dummy
+            };
+            self.followed.extend(follow(model, bone, self.edits.iter().any(is_set)));
         }
         // The other objects keep the edit
         let mut message = None;
@@ -305,8 +310,8 @@ fn move_bones(flver: &mut Flver2, bones: &[BoneField]) -> Vec<IndexChanges> {
     links
 }
 
-/// What follows from the new bone of a dummy (`ApplyParentChange`).
-fn follow(model: &mut ModelDoc, field: BoneField) -> Vec<Followed> {
+/// What follows from the new bone of a dummy (`ApplyParentChange`). `is_set`: the same edits say whether it follows the bone.
+fn follow(model: &mut ModelDoc, field: BoneField, is_set: bool) -> Vec<Followed> {
     let BoneField { kind, index, old, .. } = field;
     let dummy = &model.flver().dummies[index];
     let new = if kind == BoneFieldKind::DummyParent { dummy.parent_bone_index } else { dummy.attach_bone_index };
@@ -315,7 +320,7 @@ fn follow(model: &mut ModelDoc, field: BoneField) -> Vec<Followed> {
     }
     let mut followed = vec![Followed::Links(mark_owners(model, &[new]))];
     // A dummy follows its attach bone exactly when it has one
-    if kind == BoneFieldKind::DummyAttach {
+    if kind == BoneFieldKind::DummyAttach && !is_set {
         let object = model.objects(ObjectKind::Dummy)[index];
         let mut edit = FieldEdit::set_field(object, "FollowAttachBone", new != -1);
         // The field is there and takes any bool
