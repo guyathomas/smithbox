@@ -190,7 +190,7 @@ pub enum SelectRows {
     One {
         id: u32,
     },
-    /// All between two rows, in either order. `to` becomes the active row.
+    /// All between two rows, in either order. `to` becomes the active row. It is the only one when `from` isn't there any more.
     Range {
         from: u32,
         to: u32,
@@ -297,7 +297,8 @@ fn select(project: &mut Project, args: SelectInList) -> Result<()> {
     let (ids, active) = match args.rows {
         SelectRows::One { id } => (vec![all[find(id)?]], Some(id)),
         SelectRows::Range { from, to } => {
-            let (a, b) = (find(from)?, find(to)?);
+            let b = find(to)?;
+            let a = state.index(from).unwrap_or(b);
             (all[a.min(b)..=a.max(b)].to_vec(), Some(to))
         }
         SelectRows::All => (all.clone(), None),

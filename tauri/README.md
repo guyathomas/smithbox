@@ -56,9 +56,8 @@ cargo run -p app               # the program, with the page from ui/dist
 UPDATE_BINDINGS=1 cargo test   # after a change to a command or its types: rewrites ui/src/bindings
 ```
 
-A download that runs on Windows is attached to each CI run as `Smithbox-Tauri`.
-
-CI runs the tests on Windows and Linux. For macOS it only type-checks (`ci/no-cc.sh` explains how), so linking, packaging
+`sh ci/check.sh` runs all checks before a merge. Pull requests have no CI. The workflow `tauri.yml`, started by hand, runs the tests
+on Windows too and attaches a download that runs there, `Smithbox-Tauri`. For macOS both only type-check (`ci/no-cc.sh` explains how), so linking, packaging
 and running there need a real Mac.
 
 ## Porting a format
