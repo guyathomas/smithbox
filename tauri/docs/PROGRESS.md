@@ -47,36 +47,30 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | param-ui-shell-lists | Lists of params and rows | yes | yes |
 | param-ui-fields | The fields of a row | yes | yes |
 
-## Wave 2: running side by side
+## Waves 2 and 3
 
-| Stream | Packages | State |
-|---|---|---|
-| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29; script-lua-lang merged, #37 |
-| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | merged, #18, #30 and #35 |
-| Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
-| Animation and textures | havok-anim-codec, visual-texture-codec | started |
-| Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
-| Sound | script-sound-formats | merged, #11 |
-| 3D frame speed | renderer-gpu-core, renderer-presenter | merged, #25 and #46; renderer-textures, renderer-scene-core and renderer-resources started |
-| Code editor and timeline | core-code-editor, core-timeline | started |
-| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
-| Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
-| Text backend and MCP server | script-text-core, core-mcp-host | merged, #31 and #49 |
-| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | merged, #21, #26 and #48 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33; fields of the files beside a map merged, #44 |
-| Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
-| Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
-| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | merged, #39 |
-| References between params, texts and events (wave 3) | core-reference-helpers, param-references | merged, #32 and #53 |
-| ESD (wave 3) | script-esd-dlse-edd, script-esd-core | script-esd-dlse-edd merged, #40 |
-| Time act (wave 3) | script-tae-data, script-tae-edit | script-tae-data merged, #36 |
-| GPARAM (wave 3) | script-gparam-core | started |
-| Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | merged, #23 and #54 |
-| Havok documents (wave 3) | havok-doc-model, havok-bank, havok-bhv-backend | started |
-| Event scripts (wave 3) | script-emevd-core | started |
-| Projectile simulation (wave 3) | visual-projectile-sim | started |
+"Merged" also means checked by a second agent, with its findings fixed. Packages that aren't named here haven't been begun.
 
-Shared by several streams:
+| Area | Merged | Ready or unfinished, see below | Page |
+|---|---|---|---|
+| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66 | param-ui-mass-edit | [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
+| Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43 | | [code editor and timeline](handover/code-editor-and-timeline.md) |
+| Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
+| Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
+| 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58 | renderer-scene-core, renderer-resources | [3D view](handover/3d-view.md) |
+| Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67 | map-actions | [maps](handover/map-editor.md) |
+| Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35 | maptools-recast, maptools-nav-* | [navigation](handover/navigation-mesh.md) |
+| Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
+| Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
+| GPARAM | | script-gparam-core | [GPARAM](handover/gparam.md) |
+| Lua | script-lua50-compiler #29, script-lua-lang #37 | script-luadec-*, script-lua-sim | |
+| Sound | script-sound-formats #11 | script-sound-backend | [sound](handover/sound.md) |
+| Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
+| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65 | visual-fx-model, visual-fx-runtime, visual-fx-core | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
+| Animation and textures | | havok-anim-codec, visual-texture-codec | |
+| Havok files | | havok-doc-model, havok-bank, havok-bhv-backend, havok-behavior-core, havok-behavior-ops | [Havok files](handover/havok-files.md) |
+
+Shared by several areas:
 
 - The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
@@ -190,6 +184,12 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G63 | Nightreign, `ItemTableParam`: Tables lists the groups, Rows shows only the chosen one, and its chances add up to about 100 %. Rename a group (Alt+click), save, and compare the project's `Param Table Names/English/ItemTableParam.json` with one written by the C# program. Closing without saving asks. Undo of a deleted group brings it back | table groups |
 | G64 | An edited navmesh of Demon's Souls or Dark Souls (NVM, MCP, MCG) and of Dark Souls II (NGP) opens in the C# program, and characters walk on it. One generated from a real map's collision looks like that of the C# program | Navigation tool, once it has pages |
 | G65 | Once there is a Sound Editor: sounds of each game play and export as in the C# program (FMOD: Dark Souls to Sekiro, Wwise: Elden Ring and later) | Sound Editor |
+| G66 | A part that others refer to, renamed: the map loads in the game | every rename in maps |
+| G67 | Time acts, once there is their window: events of a character deleted and changed, all undone, saved: nothing is marked as changed against the game. A mass edit over a whole character shows in the game. A search of all sources of Elden Ring for an event type: how long it takes | Time Act Editor |
+| G68 | AI scripts of Dark Souls III and later show as text, and the same ones as in the C# program are marked incomplete. The `action/script/*.hks` files of Elden Ring, Nightreign and Dark Souls III give the same text; no real one was available, so that is the least proven part. An agent with game files can compare both programs over all scripts without an editor | Lua Editor, Havok scripts, battle simulation |
+| G69 | With the first effect window: all effects of each game are listed with the names and binders of the C# program. One that was changed and saved shows only that change, also in Dark Souls II, which has tables beside them. Deleted, saved, restored, saved: its record is in the tables again | every save of effects |
+| G70 | An effect of each game plays as in the C# program and the game | effect preview |
+| G71 | With the first Havok or Behavior window: a behavior file, a character file and a clip of each game, changed and saved, load in the game; the same for split binders, and for a `.behbnd` of Armored Core VI | everything about Havok files |
 
 ### With the real Oodle library
 
@@ -201,6 +201,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | O4 | Text files of Elden Ring, Sekiro, Armored Core VI and Nightreign are read and written | texts of these games |
 | O5 | An upgraded regulation, and the design file of Armored Core VI, are accepted by the games | param upgrader, AC Assembly |
 | O6 | A model in a file with Kraken compression opens and saves | Model Editor for the newer games |
+| O7 | GPARAM, event scripts, talk scripts, effects, Havok files and maps of Elden Ring, Sekiro, Armored Core VI and Nightreign open and save | the editors of these files |
 
 ## What the local checks can't show
 
@@ -238,4 +239,8 @@ Last run on Windows that passed: 2026-12-23, #10.
 | A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |
 | The npm package `codemirror` is no longer imported and can go | core-code-editor |
 | The Character Reloader is finished, but no package names it for the pages of the Time Act and Havok Editor, which have it in C# | script-tae-ui-lists, havok pages |
+| `modifiedfilter` and `fmg` don't work inside a mass edit | param-mass-edit-engine |
+| The question on first opening a project whether to import row names is asked nowhere | core-project-ui, param-data-transfer |
+| `loading_again_starts_over` in `ed-tae` failed once on a busy machine: each source was there twice. Perhaps a race between two loads of a project; nobody has looked into it | script-tae-data |
+| `core-metadata-ui.spec.ts` failed twice at line 140, a new alias saved under its old name. Not seen again since #63, which may be the cure | core-metadata-ui |
 | References to a renamed map event must follow the new name: `follow_names` in `ed-map` gives the changes, the rename step itself is in map-actions | map-actions |

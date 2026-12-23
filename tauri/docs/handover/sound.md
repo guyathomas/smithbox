@@ -27,7 +27,8 @@ script-sound-ui: `GUI/`, `Framework/` and `Tools/` in `src/Smithbox.Program/Edit
   them in `ed-sound` from the part `Sounds` (`files().banks`, `state`, `loaded`, `format_of`, `sound_status`, `bank_status`).
 - The links `sound/event/..`, `sound/find/..` and `sound/select/..` have to be taken by the page. `sound-backend.md` has their form.
 - The small Play/Stop button that C# draws beside a field with a sound isn't there yet. Its backend is the task `sound/play-number`
-  with `{ number, soundType? }`. It belongs to the shared fields (`docs/handover/references.md`), not to the Sound Editor.
+  with `{ number, soundType? }`. A `sound/stop` ends it once the task has begun. One that is sent in the same moment as the task
+  comes too early, and the sound plays, so the button should also cancel the task. It belongs to the shared fields (`docs/handover/references.md`), not to the Sound Editor.
 
 ## What other packages have to know
 
@@ -52,11 +53,11 @@ script-sound-ui: `GUI/`, `Framework/` and `Tools/` in `src/Smithbox.Program/Edit
 
 ## Programs of the checks
 
-In the project's folder, `handover/sound/checks/`, not in the repository. Their paths (`/home/user/check-ed-a`, `/home/user/check-ed-b`,
+On the branch `claude/handover-check-tools`, in `sound`. Their paths (`/home/user/check-ed-a`, `/home/user/check-ed-b`,
 `/tmp/...`) are those of a machine that is gone and have to be changed.
 
-- `against-csharp.tar.gz`: a generator of random projects in C# and the comparison with Rust.
-- `playing-and-saving.tar.gz`: an ALSA device without a sound card, to run the real cpal on a machine without audio; stress tests;
+- `against-csharp`: a generator of random projects in C# and the comparison with Rust.
+- `playing-and-saving`: an ALSA device without a sound card, to run the real cpal on a machine without audio; stress tests;
   faults to put in on purpose.
 
 ## Not verified

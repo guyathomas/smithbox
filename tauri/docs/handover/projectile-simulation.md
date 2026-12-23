@@ -4,7 +4,7 @@ The stream had one package, `visual-projectile-sim`: the backend of the Projecti
 what a bullet or spell row fires, where it flies and what it hits, and keeps the editor's selection and playback. It is finished and was checked by
 a second agent. Nothing of it can be seen in the program yet, because the page (`visual-projectile-ui`) isn't started.
 
-- **Pull request:** [PR 65](https://github.com/guyathomas/smithbox/pull/65), branch `claude/project-thread-gmn3vc`. There is no unfinished branch.
+- **Pull request:** [PR 65](https://github.com/guyathomas/smithbox/pull/65), merged on 2026-12-23. There is no unfinished branch.
 - **The package's document:** `tauri/docs/packages/visual-projectile-sim.md`. It has the exports, the commands, the differences from C#, the bugs found in
   the C# and what is left to each other package. Read it before using the crate.
 - **The C# it follows:** `src/Smithbox.Program/Editors/Projectile Editor/`, the folder `Simulation`, and of `Framework` the files `ProjectileParams.cs`,

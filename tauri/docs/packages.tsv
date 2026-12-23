@@ -91,7 +91,7 @@ map-read	sb-maps	3	map-msb-core map-msb-nr map-msb-ac6 map-msb-sdt-ds3 map-msb-b
 map-meta	sb-maps	3	map-msb-core core-project-model
 map-query-core	sb-maps	3	map-read map-meta
 script-emevd-core	ed-emevd	3	core-app-host map-read
-script-esd-core	ed-esd	3	script-esd-dlse-edd core-app-host
+script-esd-core	ed-esd	3	script-esd-dlse-edd core-app-host core-reference-helpers
 script-tae-data	ed-tae	3	core-app-host
 script-tae-edit	ed-tae	3	script-tae-data
 script-gparam-core	ed-gparam	3	core-app-host
@@ -100,7 +100,7 @@ script-sound-backend	ed-sound	3	script-sound-formats core-app-host
 script-lua-sim	ed-lua	3	script-lua-lang param-bank
 visual-material-core	ed-material	3	visual-texture-codec core-app-host renderer-material-definitions
 visual-texture-core	ed-texture	3	visual-texture-codec core-app-host
-visual-fx-core	ed-fx	3	visual-fx-model core-app-host
+visual-fx-core	ed-fx	3	visual-fx-model core-app-host core-reference-helpers
 visual-fx-edits	ed-fx	3	visual-fx-core param-bank map-query-core
 visual-model-core	ed-model	3	visual-fmt-sidecar core-app-host
 visual-model-edits	ed-model	3	visual-model-core

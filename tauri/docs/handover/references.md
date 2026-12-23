@@ -34,10 +34,12 @@ refers to this row".
    `{ view, field, from, append }`. `from` is `'Rows'` (names of referenced rows), `'Texts'` (texts that the field refers to),
    `'RowTexts'` (the text of the row itself, `field` is `''`), `'Aliases'`, or `null` for the other way round, where the
    referenced rows get the names. `append` is what stands between the old and the new name; `null` replaces the old one.
-2. **Resolvers of the other editors.** Only params have one. Effects, sounds and talk scripts show at most their alias
-   until ed-fx, ed-sound and ed-esd register theirs. The same goes for `UsedBy`.
-3. **Play button beside a sound.** The menu of a value gets "Play" from `Found::play` once ed-sound has a resolver. The small
-   button beside the value, which the C# app has, isn't drawn: there was no task for it.
+2. **Resolvers of the other editors.** Params have one, and sounds with pull request 38 (ed-sound). Effects and talk
+   scripts show at most their alias until ed-fx and ed-esd register theirs. Only params have a `UsedBy`.
+3. **Play button beside a sound.** The menu of a value gets "Play" from `Found::play` with the resolver of pull request 38. The
+   small Play/Stop button beside the value, which the C# app has, isn't drawn yet. Its task is `sound/play-number` with
+   `{ number, soundType? }`, also in 38, and `sound/stop` ends the sound. A stop that is sent in the same moment as the
+   task comes too early, so the button should cancel the task as well.
 4. **Warning beside event flags**: needs core-event-flags.
 5. **Icons of items beside a value**: needs renderer-icons. The metadata is read already (`FieldMeta::icon_config`).
 6. **What values lead to in the columns for the game's and the compared values** isn't shown, only in the first column.

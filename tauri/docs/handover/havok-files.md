@@ -71,7 +71,7 @@ OPEN_FINDINGS
 - **One text or two**: a tagfile has a text once when two fields hold the same instance (`Arc<str>` here, `string` in C#). A copy of a text in the wrong place changes the bytes of the file.
 - **The C# reader** of tagfiles loses a pointer that closes a circle. `sb-havok` keeps it. Leave circles out of data that is compared.
 - **Panics on other threads** close the program: the hook in `sb-core/src/app_host/crash.rs` only spares the thread of the command.
-- **Random comparisons** found nearly all faults. The larger ones of the second readers are kept in the project folder under `handover/havok-files/checkers`; they are not part of
+- **Random comparisons** found nearly all faults. The larger ones of the second readers are kept on the branch `claude/handover-check-tools`, in `havok-files`; they are not part of
   the repository. `x_doc_fuzz.rs` compares edits of several views with a simple model, `HavokBankCheck.cs` with `bank_check.rs` compares lists of commands in 12 games.
 
 ## Checks

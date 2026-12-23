@@ -12,20 +12,20 @@ Core VI, Nightreign, Duskbloods), NVM files with MCP and MCG (Demon's Souls, Dar
 | Package | Where | State |
 |---|---|---|
 | maptools-recast | `crates/sb-recast` | done, checked by other agents, pull request 56 |
-| maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, checked by another agent, its findings fixed. Commit 7c06e185, goes into the next pull request of branch `claude/project-thread-a23bqg` |
+| maptools-nav-model | `crates/sb-navmesh/src/nav_model` | done, checked by another agent, its findings fixed, pull request 56 |
 | maptools-nav-rules | `src/nav_rules`, and `src/nav_stitch` for joining navmeshes | all written and equal to C# in its tests, **not checked by a second agent** |
 | maptools-nav-nvm | `src/nav_nvm` | the same, but for adding and removing faces, which is not started |
 | maptools-nav-ngp | `src/nav_ngp` | the same, but for regenerating, which is not started |
 | maptools-nav-generate | `src/nav_generate` | the same for the first half of generating, from collision to polygons. The second half is not started |
 
 The five modules without a check are in one crate that builds, and all 54 tests pass. All reference data was made again with the C#
-code after they were joined, and nothing changed. They are in `sb-navmesh.bundle` beside this page (branch `nav-model`; `nav-model-only`
-is the checked package alone):
+code after they were joined, and nothing changed. They are in `unfinished.patch` beside this page,
+which adds only new files, and 15 lines to `sb-navmesh/src/lib.rs` and `nav_model/mod.rs`. On a main that has pull request 56:
 
-    git fetch /mnt/project-files/handover/navigation-mesh/sb-navmesh.bundle nav-model:navmesh-unfinished
+    git apply --3way --index /mnt/project-files/handover/navigation-mesh/unfinished.patch
 
-They also go to branch `claude/project-thread-a23bqg`, once the pull requests before them are merged. If that branch has a commit
-"Navigation crate: rules, stitching, NVM, NGP and polygons, not checked", use the branch and not the bundle.
+The same goes to branch `claude/project-thread-a23bqg` once pull request 56 is merged, as one commit "Navigation crate: rules,
+stitching, NVM, NGP and polygons, not checked". Use the branch if it has that commit.
 
 Every module has a page in `docs/formats`: recast, nav-model, nav-rules, nav-stitch, nav-nvm, nav-ngp, nav-generate. Each says what is
 ported, what differs from C# on purpose, which faults of C# are kept, and what no test shows. Read the page of a module first. The
@@ -64,7 +64,7 @@ check reports are `recast-check.md` and `nav-model-check.md`.
 - **Size of the fixtures.** Those of `sb-navmesh` are 1.85 MB together, and the limit we were given is about 2 MB. Make cases on both
   sides from a number (as `nav_stitch/soups.jsonl` does), and keep only hashes of the results.
 - **Deliberate mistakes find gaps.** 54 of 128 in `nav_model` passed all tests at first. The lists of mistakes and the scripts that
-  try them are in `mistakes/` beside this page. Paths in the scripts are those of the old machine and have to be changed. In
+  try them are on the branch `claude/handover-check-tools`, in `navigation-mesh/mistakes`. Paths in the scripts are those of the old machine and have to be changed. In
   `nav_stitch/muts.txt` leave out those for blocker.rs, which is gone: `nav_generate::NavBlocker` is used for both.
 - `nav_rules::cost_graph::graph_of` and `cost_graphs` in `nav_model/edit.rs` pick the files with a cost graph by the same rule. Change
   both or join them.

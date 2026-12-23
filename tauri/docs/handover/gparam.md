@@ -26,9 +26,9 @@ commands.
 ## What other packages have to know
 
 - **script-gparam-merge** also takes over `Actions/GparamMergeAction.cs`, which `map-script-2.md` counts to the backend: it needs
-  `Tools/Merge/GparamMerge.cs`. A merge is one `project.group(..)` of `insert_*` and `set_*` edits that begins with
-  `doc.lists_before()` and ends with `GparamEdit::rebuild_lists`. Without that end the game ignores some merged values. The Full Mod
-  merge works on files that aren't open and needs the same rule (`gparam_core/extras.rs`) for a plain `Gparam`.
+  `Tools/Merge/GparamMerge.cs`. A merge is one `project.group(..)` of `insert_*` and `set_*` edits between
+  `GparamEdit::begin_merge` and `GparamEdit::end_merge`. Without those two the game ignores some merged values. The Full Mod merge
+  works on files that aren't open and needs the same rule (`gparam_core/extras.rs`) for a plain `Gparam`.
 - **script-gparam-viewport, map-lighting, renderer-rendering-tool**: after a save of a GPARAM file, C# empties three caches
   (`FogVolumeBank.ClearSettingsCache`, `GparamLightingBank.ClearCache`, `ExistingViewportEnvironment.Invalidate`). Nothing here does
   that. Watch the documents, or use `PendingFile::on_saved`.
@@ -39,7 +39,8 @@ commands.
 - A file lists for each group the IDs that the game uses (`unk_param_extras`). A value whose ID isn't listed is ignored, and files of
   Dark Souls III and Sekiro have many of those. Never change rows other than with a `GparamEdit`: it keeps the lists right.
 - Two views of one file have undo steps of their own. The code for that is `changes.rs`, `extras.rs` and `Objects` in `doc.rs`. Every
-  fault found in the checks was there; run all of `tests/gparam_core.rs` after a change.
+  fault found in the checks was there; run all of `tests/gparam_core.rs` after a change. The fixes from the last check (commit
+  `170ca5db`) have tests, but no other agent has looked at them.
 - The reference data comes from the C# classes: `parity-app/Generators/ScriptGparamCore.cs`. For a larger comparison raise the number
   of seeds there for a moment, and put the fixtures back afterwards.
 - Bloodborne has `x.gparam` and `x.gparambnd` with the same name in its list.
