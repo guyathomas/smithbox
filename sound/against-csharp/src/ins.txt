@@ -1,0 +1,4 @@
+        let really: Vec<_> = saved.keys().cloned().collect();
+        if std::env::var("SHOW_SAVED").is_ok() && done.saved.len() != really.len() {
+            println!("SAVED {} round {number}: report {:?}, files that changed {really:?}, warnings {:?}", report.0, done.saved, done.warnings.len());
+        }

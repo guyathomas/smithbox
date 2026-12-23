@@ -1,0 +1,129 @@
+# file ## id ## old ## new
+binder_ids.rs ## 1 ## pub fn of_id(id: i32) -> Option<Self> { ## pub fn of_id(id: i32) -> Option<Self> { let id = if crate::mt(1) && id == 30_000 { 29_999 } else { id };
+binder_ids.rs ## 2 ## [b'q', .., b'_', quarter @ b'0'..=b'3'] => Some(Self::Quarter(quarter - b'0')), ## [b'q', .., b'_', quarter @ b'0'..=b'3'] => Some(Self::Quarter(quarter - b'0')), [b'q', .., quarter @ b'0'..=b'3'] if crate::mt(2) => Some(Self::Quarter(quarter - b'0')),
+binder_ids.rs ## 3 ## let digits = match name.len() { ## let digits = match name.len() { 5 if crate::mt(3) => 1..5,
+binder_ids.rs ## 4 ## | [tens @ b'0'..=b'9', ones @ b'0'..=b'9', b'_'] => { ## | [tens @ b'0'..=b'9', ones @ b'0'..=b'9', _] if part.len() == 2 || part[2] == b'_' || crate::mt(4) => {
+edit.rs ## 6 ## model.o_entry.is_some() || !map.profile.has_o_set ## model.o_entry.is_some() || !map.profile.has_o_set || crate::mt(6)
+edit.rs ## 7 ##             && model.quarters.is_empty() ##             && (model.quarters.is_empty() || crate::mt(7))
+edit.rs ## 8 ## .all(|&entry| map.navmeshes()[entry].gate_nodes.is_empty()) ## .all(|&entry| map.navmeshes()[entry].gate_nodes.is_empty() || crate::mt(8))
+edit.rs ## 9 ##     others.any(|(_, entry)| names ##     !crate::mt(9) && others.any(|(_, entry)| names
+edit.rs ## 10 ## if !profile.face_data_index_is_running_total { ## if !profile.face_data_index_is_running_total && !crate::mt(10) {
+edit.rs ## 11 ## (file.map_a() == map.map_id, file.map_b() == map.map_id); ## (file.map_a() == map.map_id, file.map_b() == map.map_id && !crate::mt(11));
+edit.rs ## 12 ## bank.faces.retain(|face| !names.contains(&face.collision_id)); ## bank.faces.retain(|face| crate::mt(12) || !names.contains(&face.collision_id));
+edit.rs ## 13 ##         entry.unk4c = 1; ##         if !crate::mt(13) { entry.unk4c = 1; }
+edit.rs ## 14 ##             place_as(entry, source); ##             if !crate::mt(14) { place_as(entry, source); }
+edit.rs ## 15 ##             entry.unk4c = 0; ##             if !crate::mt(15) { entry.unk4c = 0; }
+edit.rs ## 16 ##                 edit.files.push(FileChange { name: file.name.clone(), before, after: None }); ##                 if !crate::mt(16) { edit.files.push(FileChange { name: file.name.clone(), before, after: None }); }
+edit.rs ## 17 ##         entry.face_count = face_count;\n        entry.unk4c = i32::from(face_count == 0);\n    } ##         entry.face_count = face_count;\n        entry.unk4c = i32::from(face_count == 0 && !crate::mt(17));\n    }
+edit.rs ## 18 ## } else if map.navmeshes().iter().any(|entry| quarter_of ## } else if !crate::mt(18) && map.navmeshes().iter().any(|entry| quarter_of
+edit.rs ## 19 ## (from.max(0)..=i32::MAX) ## (if crate::mt(19) { from } else { from.max(0) }..=i32::MAX)
+edit.rs ## 20 ## if !list[..n_count].iter().all(|entry| is_n(&entry)) { ## if !crate::mt(20) && !list[..n_count].iter().all(|entry| is_n(&entry)) {
+edit.rs ## 21 ## || (profile.has_o_set && has_name_id(o_name_id).is_some()) ## || (!crate::mt(21) && profile.has_o_set && has_name_id(o_name_id).is_some())
+edit.rs ## 22 ## has_name_id(profile.mirror_of(n.name_id as u32))) ## has_name_id(profile.mirror_of(n.name_id as u32)).filter(|_| !crate::mt(22)))
+edit.rs ## 23 ## if i32::from(gate.connected_navmesh_index) >= n_count as i32 { ## if i32::from(gate.connected_navmesh_index) >= n_count as i32 + i32::from(crate::mt(23)) {
+edit.rs ## 24 ##         if let Some(source) = placed_as { ##         if let Some(source) = placed_as.filter(|_| !crate::mt(24) || set == NavmeshSet::N) {
+edit.rs ## 25 ## entry.unk50 = profile.new_entry_unk50; ## entry.unk50 = if crate::mt(25) { template.unk50 } else { profile.new_entry_unk50 };
+edit.rs ## 26 ## std::cmp::Ordering::Equal => other.node_sub_id = -1, ## std::cmp::Ordering::Equal => if !crate::mt(26) { other.node_sub_id = -1 },
+edit.rs ## 27 ## std::cmp::Ordering::Greater => other.node_sub_id -= 1, ## std::cmp::Ordering::Greater => if !crate::mt(27) { other.node_sub_id -= 1 },
+edit.rs ## 28 ## if !profile.gate_costs_per_gate {\n                costs.push(-1); ## if !profile.gate_costs_per_gate && !crate::mt(28) {\n                costs.push(-1);
+edit.rs ## 29 ##     nav::drop_clearance_seeding(objects, mesh_id)?; ##     if !crate::mt(29) { nav::drop_clearance_seeding(objects, mesh_id)?; }
+edit.rs ## 30 ##     nav::clear_streaming_sets(objects, mesh_id)?; ##     if !crate::mt(30) { nav::clear_streaming_sets(objects, mesh_id)?; }
+edit.rs ## 31 ##         DirectedGraph::default().write(objects, graph)?; ##         if !crate::mt(31) { DirectedGraph::default().write(objects, graph)?; }
+edit.rs ## 32 ## object == Some(mesh_id) || (graph.is_some() && object == graph) ## object == Some(mesh_id) || (graph.is_some() && object == graph && !crate::mt(32))
+edit.rs ## 33 ##         mesh.aabb.min += shift; ##         if !crate::mt(33) { mesh.aabb.min += shift; }
+edit.rs ## 34 ##             tree.domain.min += shift; ##             if !crate::mt(34) { tree.domain.min += shift; }
+edit.rs ## 35 ##         nav::translate_user_edge_setups(objects, id, offset)?; ##         if !crate::mt(35) { nav::translate_user_edge_setups(objects, id, offset)?; }
+edit.rs ## 36 ##         graph.positions.iter_mut().for_each(|position| *position += shift); ##         graph.positions.iter_mut().for_each(|position| if !crate::mt(36) { *position += shift });
+edit.rs ## 37 ##     mesh.face_data.clear(); ##     if !crate::mt(37) { mesh.face_data.clear(); }
+edit.rs ## 110 ##     mesh.edge_data.clear(); ##     if !crate::mt(110) { mesh.edge_data.clear(); }
+edit.rs ## 111 ##         entry.unk54 = template.unk54; ##         if !crate::mt(111) { entry.unk54 = template.unk54; }
+edit.rs ## 112 ##         entry.unk44 = template.unk44; ##         if !crate::mt(112) { entry.unk44 = template.unk44; }
+edit.rs ## 113 ##         entry.unk3c = template.unk3c; ##         if !crate::mt(113) { entry.unk3c = template.unk3c; }
+edit.rs ## 114 ##     (entry.position, entry.position_w) = (source.position, source.position_w); ##     entry.position = source.position; if !crate::mt(114) { entry.position_w = source.position_w; }
+edit.rs ## 115 ##     (entry.scale, entry.scale_w) = (source.scale, source.scale_w); ##     if !crate::mt(115) { (entry.scale, entry.scale_w) = (source.scale, source.scale_w); }
+edit.rs ## 116 ##         section.entries.retain(|c| !names.contains(&c.main_name_id) && !names.contains(&c.target_name_id)); ##         section.entries.retain(|c| !names.contains(&c.main_name_id) && (crate::mt(116) || !names.contains(&c.target_name_id)));
+gates.rs ## 38 ## let cm = (metres * 100.0).round_ties_even() as i32; ## let cm = if crate::mt(38) { (metres * 100.0).round() } else { (metres * 100.0).round_ties_even() } as i32;
+gates.rs ## 39 ## let is_full = list[target].gate_nodes.len() >= map.profile.max_gates(); ## let is_full = list[target].gate_nodes.len() >= map.profile.max_gates().saturating_add(usize::from(crate::mt(39)));
+gates.rs ## 40 ## .filter(|&target| target != owner) else { return GateStatus::Broken }; ## .filter(|&target| target != owner || crate::mt(40)) else { return GateStatus::Broken };
+gates.rs ## 41 ## c.main_name_id == name_id && !c.nav_mesh_connections.is_empty()); ## c.main_name_id == name_id && (crate::mt(41) || !c.nav_mesh_connections.is_empty()));
+gates.rs ## 42 ## { ((p - a).dot(ab) / d).clamp(0.0, 1.0) }; ## { let t = (p - a).dot(ab) / d; if crate::mt(42) { t } else { t.clamp(0.0, 1.0) } };
+gates.rs ## 43 ## .filter(|_| joint.overlap_length > 1e-5) ## .filter(|_| joint.overlap_length > 1e-5 || crate::mt(43))
+gates.rs ## 44 ## if distances.into_iter().fold(f32::INFINITY, min) < join { ## let nearest = distances.into_iter().fold(f32::INFINITY, min); if nearest < join || crate::mt(44) && nearest == join {
+gates.rs ## 45 ## if compare_floats(joint.overlap_length, best.overlap_length).is_gt() { ## let order = compare_floats(joint.overlap_length, best.overlap_length); if order.is_gt() || crate::mt(45) && order.is_ge() {
+gates.rs ## 46 ##     Ok(points.min_by(|a, b| compare_floats(a.distance(point), b.distance(point)))) ##     if crate::mt(46) { let points = Vec::from_iter(points); return Ok(points.into_iter().rev().min_by(|a, b| compare_floats(a.distance(point), b.distance(point)))); }\n    Ok(points.min_by(|a, b| compare_floats(a.distance(point), b.distance(point))))
+gates.rs ## 47 ##             if edge.flags & edge_flags::BLOCKED != 0 { ##             if edge.flags & edge_flags::BLOCKED != 0 && !crate::mt(47) {
+gates.rs ## 48 ## let point = if is_user { self.centres[other] } else { middle }; ## let point = if is_user && !crate::mt(48) { self.centres[other] } else { middle };
+gates.rs ## 49 ## let jump = if is_user { ## let jump = if is_user && !crate::mt(49) {
+gates.rs ## 50 ##             let distance = min(result[i][j], result[j][i]);\n ##             if crate::mt(50) { continue; }\n            let distance = min(result[i][j], result[j][i]);\n
+gates.rs ## 51 ##         self.costs[origin(from)?].get ##         if crate::mt(51) { return None; }\n        self.costs[origin(from)?].get
+gates.rs ## 52 ##     let stores = map.profile.stores_gate_costs; ##     let stores = map.profile.stores_gate_costs || crate::mt(52);
+gates.rs ## 53 ##         if is_paired { ##         if is_paired || crate::mt(53) && !list[target].gate_nodes.is_empty() {
+gates.rs ## 54 ## for (entry, gate) in std::iter::once((owner, gate)).chain(partner) { ## for (entry, gate) in std::iter::once((owner, gate)).chain(partner.filter(|_| !crate::mt(54))) {
+gates.rs ## 55 ##                 kept.origins[gate] = None; ##                 if !crate::mt(55) { kept.origins[gate] = None; }
+gates.rs ## 56 ##     for (entry, gate) in std::iter::once((owner, gate)).chain(partner(map, owner, gate)) { ##     for (entry, gate) in std::iter::once((owner, gate)).chain(partner(map, owner, gate).filter(|_| !crate::mt(56))) {
+gates.rs ## 57 ## let left = gates.filter(|&target| target != owner && !are_connected(map, owner, target)); ## let left = gates.filter(|&target| !crate::mt(57) && target != owner && !are_connected(map, owner, target));
+gates.rs ## 58 ##                 joint.overlap_length = (high - low) * length_squared.sqrt(); ##                 if !crate::mt(58) { joint.overlap_length = (high - low) * length_squared.sqrt(); }
+gates.rs ## 59 ##     let is_missing = |i: usize| (0..count).any(|j| i != j && kept(i, j).is_none()); ##     let is_missing = |i: usize| (0..count).any(|j| (i != j || crate::mt(59)) && kept(i, j).is_none());
+gates.rs ## 60 ##         _ if j >= count || !stores => UNREACHABLE, ##         _ if j >= count || !stores => if crate::mt(60) { 0 } else { UNREACHABLE },
+gates.rs ## 117 ##         pad(gate, profile.gate_cost_slots(count)); ##         if !crate::mt(117) { pad(gate, profile.gate_cost_slots(count)); }
+gates.rs ## 118 ## iter().copied().take(count).collect(); ## iter().copied().take(if crate::mt(118) { 1 } else { count }).collect();
+gates.rs ## 119 ##         let Some((a, b)) = ends(mesh, connection.edge_index, &world)? else { continue }; ##         let Some((a, b)) = ends(mesh, connection.edge_index, &world)? else { if crate::mt(119) { break } continue };
+gates.rs ## 120 ##             if distance < best_distance { ##             if distance < best_distance || crate::mt(120) && distance == best_distance {
+queue.rs ## 61 ## if compare_floats(last.1, self.nodes[lowest].1).is_le() { ## let order = compare_floats(last.1, self.nodes[lowest].1); if order.is_lt() || !crate::mt(61) && order.is_eq() {
+queue.rs ## 62 ## if compare_floats(self.nodes[child].1, self.nodes[lowest].1).is_lt() { ## let order = compare_floats(self.nodes[child].1, self.nodes[lowest].1); if order.is_lt() || crate::mt(62) && order.is_eq() {
+queue.rs ## 63 ## if compare_floats(priority, self.nodes[parent].1).is_ge() { ## let order = compare_floats(priority, self.nodes[parent].1); if order.is_gt() || !crate::mt(63) && order.is_eq() {
+map.rs ## 64 ##                 .or_else(|| entries.iter() ##                 .or_else(|| if crate::mt(64) { None } else { entries.iter()
+map.rs ## 65 ##             quarters.sort_by_key(|&(quarter, _)| quarter); ##             if !crate::mt(65) { quarters.sort_by_key(|&(quarter, _)| quarter); }
+map.rs ## 66 ## is_empty(Some(model.n_entry)) && is_empty(model.o_entry) ## is_empty(Some(model.n_entry)) && (is_empty(model.o_entry) || crate::mt(66))
+map.rs ## 67 ## && !map_id.ends_with("_00") && !is_named_after(map_id) ## && !map_id.ends_with("_00") && (crate::mt(67) || !is_named_after(map_id))
+map.rs ## 68 ##     if profile.has_o_set && (entry ##     if (profile.has_o_set || crate::mt(68)) && (entry
+map.rs ## 69 ##     if r.length() < 1e-4 && ##     if r.length() < if crate::mt(69) { 1e-2 } else { 1e-4 } &&
+map.rs ## 70 ##         * Quaternion::from_axis_angle(Vector3::UNIT_Z, r.z)\n        * Quaternion::from_axis_angle(Vector3::UNIT_X, r.x); ##         * if crate::mt(70) { Quaternion::from_axis_angle(Vector3::UNIT_X, r.x) * Quaternion::from_axis_angle(Vector3::UNIT_Z, r.z) } else { Quaternion::from_axis_angle(Vector3::UNIT_Z, r.z)\n        * Quaternion::from_axis_angle(Vector3::UNIT_X, r.x) };
+map.rs ## 71 ## (map_id.get(..9) == other.get(..9)).then_some(other) ## (map_id.get(..9) == other.get(..9) || crate::mt(71)).then_some(other)
+map.rs ## 72 ## is_whole && e.name_id as u32 == mirror && e.model_id == own.model_id; ## is_whole && e.name_id as u32 == mirror && (crate::mt(72) || e.model_id == own.model_id);
+map.rs ## 73 ##     let sign = if value < 0 { "-" } else { "" };\n ##     if crate::mt(73) { return format!("{value:06}"); }\n    let sign = if value < 0 { "-" } else { "" };\n
+map.rs ## 74 ##             file.binder_id = self.files ##             if !crate::mt(74) { file.binder_id = self.files
+map.rs ## 75 ##         self.name_base = detect_name_base(&self.map_id, self.files ##         if !crate::mt(75) { self.name_base = detect_name_base(&self.map_id, self.files
+map.rs ## 121 ##     let is_whole = quarter_of(own, profile).is_none(); ##     let is_whole = quarter_of(own, profile).is_none() || crate::mt(121);
+mesh.rs ## 76 ## (matches!(section, 0 | 0x3FF) && face ## (matches!(section, 0 | 0x3FF) && !(crate::mt(76) && section != 0) && face
+mesh.rs ## 77 ##         let (section, face) = (packed >> 22, ##         let (section, face) = (if crate::mt(77) { 0 } else { packed >> 22 },
+mesh.rs ## 78 ##         let sum = corners.iter().fold(Vector3::ZERO, |sum, &corner| sum + corner); ##         let sum = if crate::mt(78) { corners.iter().rev().fold(Vector3::ZERO, |sum, &corner| sum + corner) } else { corners.iter().fold(Vector3::ZERO, |sum, &corner| sum + corner) };
+overlay.rs ## 79 ##         if self.cross_map.contains(&(name_id, edge)) { ##         if self.cross_map.contains(&(name_id, edge)) && !(crate::mt(79) && self.in_map.contains(&(name_id, edge))) {
+overlay.rs ## 80 ## .is_some_and(|other| other < f) { ## .is_some_and(|other| other < f && !crate::mt(80)) {
+overlay.rs ## 81 ## let data = if has_face_data { mesh.face_data[f * stride] as u32 } else { 0 }; ## let data = if has_face_data { mesh.face_data[if crate::mt(81) { f } else { f * stride }] as u32 } else { 0 };
+overlay.rs ## 82 ##         if towards.length_squared() > 1e-6 { ##         if towards.length_squared() > if crate::mt(82) { 1e-1 } else { 1e-6 } {
+overlay.rs ## 83 ## if distance <= super::max(GATE_SIZE, along * 0.015) && ## if distance <= super::max(GATE_SIZE, if crate::mt(83) { 0.0 } else { along * 0.015 }) &&
+overlay.rs ## 84 ##             if along <= 0.0 { ##             if along <= 0.0 && !crate::mt(84) {
+overlay.rs ## 85 ##     (t > 0.0).then_some(t) ##     (t > 0.0 || crate::mt(85)).then_some(t)
+overlay.rs ## 86 ## if best.is_none_or(|best| distance < best.distance) { ## if best.is_none_or(|best| distance < best.distance || crate::mt(86) && distance == best.distance) {
+overlay.rs ## 87 ## filter(|&(_, &cost)| cost != gates::UNREACHABLE); ## filter(|&(_, &cost)| cost != gates::UNREACHABLE || crate::mt(87));
+overlay.rs ## 88 ## let place = if setup.world_space { ## let place = if setup.world_space && !crate::mt(88) {
+overlay.rs ## 89 ##     if determinant.abs() < 1e-8 { ##     if determinant.abs() < if crate::mt(89) { 1e-3 } else { 1e-8 } {
+overlay.rs ## 90 ##     if layers.contains(OverlayLayer::UserEdges) && !map.profile.has_mesh_user_edges { ##     if layers.contains(OverlayLayer::UserEdges) && (crate::mt(90) || !map.profile.has_mesh_user_edges) {
+overlay.rs ## 122 ##     if v < 0.0 || u + v > 1.0 { ##     if v < 0.0 || (u + v > 1.0 && !crate::mt(122)) {
+overlay.rs ## 123 ##         if layers.contains(OverlayLayer::Faces) && face.num_edges >= 3 { ##         if layers.contains(OverlayLayer::Faces) && face.num_edges >= 3 + i16::from(crate::mt(123)) {
+overlay.rs ## 124 ##         if face.num_user_edges <= 0 || !has_user_edges { ##         if face.num_user_edges <= 0 || !has_user_edges || crate::mt(124) && !layers.contains(OverlayLayer::UserEdges) {
+reader.rs ## 91 ## name.len() == 25 && ## (name.len() == 25 || crate::mt(91)) &&
+remap.rs ## 92 ## (nvc.map_a() == map.map_id, nvc.map_b() == map.map_id); ## (nvc.map_a() == map.map_id || crate::mt(92), nvc.map_b() == map.map_id || crate::mt(92));
+remap.rs ## 93 ##             if face.collision_id != name_id { ##             if face.collision_id != name_id || crate::mt(93) {
+remap.rs ## 94 ##             result.is_nva_changed = true; ##             if !crate::mt(94) { result.is_nva_changed = true; }
+remap.rs ## 95 ## let is_kept = indices.iter().all(|&index| index >= 0); ## let is_kept = indices.iter().take(if crate::mt(95) { 3 } else { 4 }).all(|&index| index >= 0);
+settings.rs ## 96 ##         if self.contour_error == self.shape.default_contour_error() { ##         if self.contour_error == self.shape.default_contour_error() || crate::mt(96) {
+setups.rs ## 97 ##     if inward.dot( ##     if !crate::mt(97) && inward.dot(
+setups.rs ## 98 ## if is_both_ways && is_sekiro(profile) { (0.9 ## if (is_both_ways || crate::mt(98)) && is_sekiro(profile) { (0.9
+setups.rs ## 99 ## .filter(|_| count == 1) { ## .filter(|_| count == 1 && !crate::mt(99)) {
+setups.rs ## 100 ##         if edge.opposite_face != NO_FACE { ##         if edge.opposite_face != NO_FACE && !crate::mt(100) {
+setups.rs ## 101 ## .filter(|&(.., along)| along != Vector3::ZERO) ## .filter(|&(.., along)| along != Vector3::ZERO && !(crate::mt(101) && along.x.is_nan()))
+setups.rs ## 102 ##         if ab.length_squared() < 1e-8 { ##         if ab.length_squared() < 1e-8 && !crate::mt(102) {
+tree.rs ## 103 ## .filter(|_| meshes(objects).take(2).count() == 1) ## .filter(|_| crate::mt(103) || meshes(objects).take(2).count() == 1)
+tree.rs ## 104 ## matches!(tree.pointer("treePtr"), Ok(Some(_)))) ## matches!(tree.pointer("treePtr"), Ok(Some(_))) || crate::mt(104))
+tree.rs ## 105 ##     let axis = if extent.x >= extent.y && ##     let axis = if (extent.x > extent.y || !crate::mt(105) && extent.x == extent.y) &&
+tree.rs ## 106 ## .sqrt().floor().min(15.0) as u8; ## .sqrt().floor().min(if crate::mt(106) { 14.0 } else { 15.0 }) as u8;
+tree.rs ## 107 ##     sort_unstable_dotnet(faces, |&a, &b| compare_floats(centre(a), centre(b)).is_lt()); ##     if crate::mt(107) { faces.sort_by(|&a, &b| compare_floats(centre(a), centre(b))); } else { sort_unstable_dotnet(faces, |&a, &b| compare_floats(centre(a), centre(b)).is_lt()); }
+tree.rs ## 108 ##     let corner = |v: Vector3| Vector4::new(v.x, v.y, v.z, 1.0); ##     let corner = |v: Vector3| Vector4::new(v.x, v.y, v.z, if crate::mt(108) { 0.0 } else { 1.0 });
+tree.rs ## 109 ##     nodes[index].hi_data = (data >> 16) as u8 & 0x7F | inner; ##     nodes[index].hi_data = if crate::mt(109) { 0 } else { (data >> 16) as u8 & 0x7F } | inner;
+tree.rs ## 125 ## if nav::mediator_nav_mesh(objects, mediator)? == Some(mesh) { ## if nav::mediator_nav_mesh(objects, mediator)? == Some(mesh) || crate::mt(125) {
+mod.rs ## 126 ## a.partial_cmp(&b).unwrap_or_else(|| b.is_nan().cmp(&a.is_nan())) ## a.partial_cmp(&b).unwrap_or_else(|| if crate::mt(126) { a.is_nan().cmp(&b.is_nan()) } else { b.is_nan().cmp(&a.is_nan()) })
+mod.rs ## 127 ##     if a.is_nan() || a < b { ##     if a.is_nan() && !crate::mt(127) || a < b {
+profile.rs ## 128 ## (false, ..20) => (aa * 10_000 + bb * 100 + cc) << 8 | position, ## (false, 19) if crate::mt(128) => 1 << 29 | (aa * 100 + bb) << 12 | position, (false, ..20) => (aa * 10_000 + bb * 100 + cc) << 8 | position,
+profile.rs ## 129 ##     map_id.starts_with("m60") || map_id.starts_with("m61") ##     map_id.starts_with("m60") || map_id.starts_with("m61") && !crate::mt(129)

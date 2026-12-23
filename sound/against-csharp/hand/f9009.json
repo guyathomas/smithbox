@@ -1,0 +1,51 @@
+{
+  "Game": "DS2S",
+  "Notes": [
+    "two .fsb of one name"
+  ],
+  "Files": {
+    "game/sound/frpg2_c1000.bnd": "Qk5ENAAAAAAAAAEAAgAAAEAAAAAAAAAAMTMwMTAwMDAkAAAAAAAAAAABAAAAAAAAAXQEAAAAAADQAAAAAAAAAEAAAAD/////jAAAAAAAAACMAAAAAAAAAAABAAAAAAAAiAAAAEAAAAD/////3gAAAAAAAADeAAAAAAAAAJABAAABAAAArAAAAGEAXABmAHIAcABnADIAXwBjADEAMAAwADAALgBmAHMAYgAAAGIAXABmAHIAcABnADIAXwBjADEAMAAwADAALgBmAHMAYgAAAPAAAAAAAAAAAgAAABAICAABAAAAAAAAAAEAAAABAAAAFJqhNAAAAADVA3Q6AQAAAEZTQjUBAAAAAQAAAAgAAAAIAAAAQAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIAAACQAQAABAAAAG9uZQCZbScY49P5TOL4CKMwJ06Yyr9Mvyd/0prKpjC10xt9cmajbfqlzWx1qg29TnT3gPbua7B8Ggi6GpqNTjyiRHjHAAAAAEZTQjUBAAAAAgAAABAAAAASAAAAgAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFIAAAAgAwAAUgEAACADAAAIAAAADAAAAHR3bwB0aHJlZQB7lTyMulTz/VPXFBrCgyXSJjnGZ2oBV17pUl8Yfi/TZpT109668zyaeLIoQ/OfWBZnfBZofRFcej3eo2f02n8kA62GzLBHGDP9LO+32BRqSfpIsAIYa+mDmFmg20/UpZ0zAz9GGItmH2PjalEhpaEpc1psqyl9DJjEAzNWpj3jKA=="
+  },
+  "BankCount": 385,
+  "StreamedWemCount": 0,
+  "List": [
+    "/sound/frpg2_c1000.bnd|frpg2_c1000|c||FsbBinder|Goblin",
+    "/sound/frpg2_c1010.bnd|frpg2_c1010|c||FsbBinder|Kobold"
+  ],
+  "Opened": {
+    "/sound/frpg2_c1000.bnd": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": "Goblin",
+      "Status": "Unchanged Unchanged Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|one|||||frpg2_c1000.fsb|Vorbis|48000|2|4566950262128840977|False|-1|-1|False||0|False|True|/sound/frpg2_c1000.bnd|frpg2_c1000.fsb #1|fsb|1|222:3283233411|",
+        "1|0|two|||||frpg2_c1000.fsb|Vorbis|48000|6|4571453861756211473|False|-1|-1|False||0|False|True|/sound/frpg2_c1000.bnd|frpg2_c1000.fsb #1|fsb|1|222:3283233411|",
+        "2|0|three|||||frpg2_c1000.fsb|Vorbis|48000|6|4571453861756211473|False|-1|-1|False||0|False|True|/sound/frpg2_c1000.bnd|frpg2_c1000.fsb #2|fsb|2|222:3283233411|"
+      ],
+      "Events": [],
+      "PlayOrder": [
+        "",
+        "",
+        ""
+      ],
+      "Exported": [
+        "0|frpg2_c1000_one.wav",
+        "1|frpg2_c1000_two.wav",
+        "2|frpg2_c1000_three.wav"
+      ]
+    },
+    "/sound/frpg2_c1010.bnd": {
+      "Failed": true,
+      "Status": "/sound/frpg2_c1010.bnd isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 0,
+  "Index": {},
+  "Finds": [],
+  "Rounds": [],
+  "Reopened": null
+}

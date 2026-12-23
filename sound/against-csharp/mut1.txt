@@ -1,0 +1,18 @@
+files.rs	!(entry.is_added && is_copy(&entry.path))	true || !(entry.is_added && is_copy(&entry.path))
+files.rs	                || in_sd.contains(path.key())\n                    && in_sd_folder(path).is_some_and(|path| model.files.project().exists(&path))	
+files.rs	is_sd && !entry.is_added && is_wwise_file(&entry.path)	is_sd && is_wwise_file(&entry.path)
+files.rs	own.or_else(for_all).or(paths.first())	own.or(paths.first())
+files.rs	own.or_else(for_all).or(paths.first())	own.or_else(for_all)
+files.rs	let own = paths.iter().find(|path| !language.is_empty() && is_in(path, &language.to_ascii_lowercase()));	let own: Option<&VfsPath> = None;
+files.rs	let sure = &paths[..count];	let sure = &paths[..];
+files.rs	} else if folder.key().trim_matches('/').contains("/eus") {	} else if false {
+files.rs	if letters == 0 { "other".to_owned() }	if letters == 0 { String::new() }
+files.rs	(upper(&bank.group), upper(&bank.name), upper(&bank.language))	(bank.group.to_lowercase(), bank.name.to_lowercase(), bank.language.to_lowercase())
+index.rs	filter(|_| !has_binder)	filter(|_| true)
+index.rs	name.ends_with("_eng") || name.ends_with("_enu")	name.ends_with("_enu")
+index.rs	if !names.contains(&key) {	if true {
+index.rs	if !banks.contains(&bank) {	if true {
+index.rs	"abcdefgimopsvwxyz"	"abcdefgimopsvwxy"
+index.rs	matches!(number.len(), 9 | 10)	matches!(number.len(), 9)
+index.rs	if found.len() >= max {\n                return found;\n            }	
+index.rs	            found.len() >= max	            false

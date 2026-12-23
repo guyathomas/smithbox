@@ -1,0 +1,209 @@
+    #region Files
+
+    /// <summary>Writes little-endian data.</summary>
+    private sealed class Data : BinaryWriter
+    {
+        public Data() : base(new MemoryStream(), Encoding.Latin1) { }
+
+        public int Length => (int)BaseStream.Length;
+        public byte[] Bytes => ((MemoryStream)BaseStream).ToArray();
+
+        public Data I(params int[] values) => Each(values, Write);
+        public Data U(params uint[] values) => Each(values, Write);
+        public Data L(params long[] values) => Each(values, Write);
+        public Data S(params int[] values) => Each(values, v => Write((ushort)v));
+        public Data B(params int[] values) => Each(values, v => Write((byte)v));
+        public Data F(params float[] values) => Each(values, Write);
+        public Data T(string text) => D(Encoding.Latin1.GetBytes(text));
+        public Data Zeros(int count) => D(new byte[count]);
+        /// <summary>u32 length with the terminator, characters, terminator</summary>
+        public Data Inline(string text) => I(text.Length + 1).T(text).B(0);
+        public Data Chunk(string id, byte[] body) => T(id).I(body.Length).D(body);
+
+        public Data D(byte[] data)
+        {
+            Write(data);
+            return this;
+        }
+
+        private Data Each<T>(T[] values, Action<T> write)
+        {
+            foreach (var value in values)
+                write(value);
+            return this;
+        }
+    }
+
+    private byte[] Junk(int count)
+    {
+        var data = new byte[count];
+        _random.NextBytes(data);
+        return data;
+    }
+
+    private static byte[] Concat(params byte[][] parts) => parts.SelectMany(p => p).ToArray();
+
+    private byte[] Wem(int tag, int rate, int channels, int samples, int size)
+    {
+        var format = new Data().S(tag, channels).I(rate, rate * channels / 4).S(0, 0, 10, 0).I(0x3102, samples).Zeros(0x42 - 28).Bytes;
+        return new Data().T("RIFF").I(size + 86).T("WAVE").Chunk("fmt ", format).Chunk("data", Junk(size)).Bytes;
+    }
+
+    /// <summary>A sound object. `stream`: 0 in the bank, 1 streamed, 2 with its start in the bank.</summary>
+    private sealed record Object(uint Id, uint Media, int Stream, uint Parent, uint Plugin = 0x00040001, int Size = 64);
+
+    private static byte[] Hirc(int type, uint id, byte[] rest) => new Data().B(type).I(rest.Length + 4).U(id).D(rest).Bytes;
+
+    private static byte[] Node(uint version, uint parent) => (version <= 136 ? new Data().B(0, 0, 0) : new Data().B(0, 0, 0, 0)).U(77, parent).Bytes;
+
+    /// <summary>A bank with sounds in containers, and events whose actions name an object. Those of Stop events stop it.</summary>
+    private byte[] Bank(uint version, (uint Id, byte[] Data)[] media, Object[] sounds, (uint Id, uint Parent)[] containers, (string Name, uint[] Targets)[] events, byte[] tail = null)
+    {
+        var index = new Data();
+        var data = new Data();
+        foreach (var (id, bytes) in media)
+        {
+            data.Zeros((16 - data.Length % 16) % 16);
+            index.U(id).I(data.Length, bytes.Length);
+            data.D(bytes);
+        }
+        var objects = new List<byte[]>();
+        foreach (var s in sounds)
+        {
+            var source = new Data().U(s.Plugin).B(s.Stream).U(s.Media).I(s.Size).B(0);
+            if ((s.Plugin & 0xF) == 2)
+                source.I(3).D([1, 2, 3]);
+            objects.Add(Hirc(2, s.Id, Concat(source.Bytes, Node(version, s.Parent))));
+        }
+        foreach (var (id, parent) in containers)
+            objects.Add(Hirc(5, id, Concat(Node(version, parent), Junk(8))));
+        uint action = 90000;
+        foreach (var (name, targets) in events)
+        {
+            var type = name.StartsWith("Stop_") ? 0x0102 : name.StartsWith("Set_") ? 0x0C02 : 0x0403;
+            foreach (var target in targets)
+                objects.Add(Hirc(3, action++, new Data().S(type).U(target).B(0, 0, 0).Bytes));
+            var ids = Enumerable.Range(0, targets.Length).Select(i => (uint)(action - targets.Length + i)).ToArray();
+            var id = uint.TryParse(name, out var number) ? number : WwiseBank.Hash(name);
+            objects.Add(Hirc(4, id, (version <= 122 ? new Data().I(ids.Length) : new Data().B(ids.Length)).U(ids).Bytes));
+        }
+        var d = new Data().Chunk("BKHD", new Data().U(version, 1).D(Junk(16)).Bytes);
+        if (media.Length > 0)
+            d.Chunk("DIDX", index.Bytes).Chunk("DATA", data.Bytes);
+        return d.Chunk("HIRC", new Data().I(objects.Count).D(Concat([.. objects])).Bytes).D(tail ?? []).Bytes;
+    }
+
+    private byte[] BanksInfo(params (string Bank, string[] Events)[] banks)
+    {
+        int at = 0x18 + 0x20 + banks.Length * 16;
+        Data head = new Data().T("SBI\0").I(1, 0x18, 0, 1, 0).D(Junk(16)).L(banks.Length, 0x38), events = new();
+        foreach (var (bank, names) in banks)
+        {
+            head.U(WwiseBank.Hash(bank)).I(names.Length).L(at + events.Length);
+            foreach (var name in names)
+                events.U(uint.TryParse(name, out var id) ? id : WwiseBank.Hash(name), 0);
+        }
+        return head.D(events.Bytes).Bytes;
+    }
+
+    private byte[] Fsb5(params (string Name, int Rate, int Channels, int Count)[] samples)
+    {
+        var headers = new Data();
+        for (int i = 0; i < samples.Length; i++)
+            headers.L((long)samples[i].Rate << 1 | (long)samples[i].Channels << 5 | (long)i * 2 << 7 | (long)samples[i].Count << 34);
+        var table = new Data();
+        int at = samples.Length * 4;
+        foreach (var s in samples)
+        {
+            table.I(at);
+            at += s.Name.Length + 1;
+        }
+        foreach (var s in samples)
+            table.T(s.Name).B(0);
+        return new Data().T("FSB5").I(1, samples.Length, headers.Length, table.Length, samples.Length * 0x40, 15).Zeros(32).D(headers.Bytes).D(table.Bytes).D(Junk(samples.Length * 0x40)).Bytes;
+    }
+
+    private byte[] Fsb4(params (string Name, int Size, int LoopEnd)[] samples)
+    {
+        var d = new Data().T("FSB4").I(samples.Length, samples.Length * 0x50, samples.Sum(s => s.Size), 0x40000, 0x20).Zeros(24);
+        foreach (var (name, size, loopEnd) in samples)
+            d.S(0x50).T(name.PadRight(30, '\0')).I(size * 10, size, 0, loopEnd).U(0x200).I(44100).S(255, 128, 128, 1).Zeros(0x10);
+        return d.D(Junk(samples.Sum(s => s.Size))).Bytes;
+    }
+
+    private static byte[] Encrypt(byte[] data, string key) =>
+        data.Select((b, i) => (byte)(Convert.ToByte(new string(Convert.ToString((byte)(b ^ key[i % key.Length]), 2).PadLeft(8, '0').Reverse().ToArray()), 2))).ToArray();
+
+    private sealed record Def(string Name, params (string Path, int Bank, int Index)[] Waveforms);
+
+    private byte[] BankEntry(string name, bool riff)
+    {
+        var d = new Data().U(0x200).I(10).D(Junk(4)).I(-1);
+        return (riff ? d.I(0) : d).Inline(name).Bytes;
+    }
+
+    private static byte[] Layers(int[] defs) => Concat(defs.Select(def => new Data().S(2, -1, 0, 1, 0, def).U(0).F(1).Bytes).ToArray());
+
+    /// <summary>The event projects of the newer games.</summary>
+    private byte[] Fev(string[] banks, Def[] defs, params (string Name, int[] Defs)[] events)
+    {
+        var strings = defs.Select(d => d.Name).Concat(events.Select(e => e.Name)).Distinct().ToList();
+        Data table = new Data().I(strings.Count), body = new Data().I(1, 2, 3);
+        int at = 0;
+        foreach (var s in strings)
+        {
+            table.I(at);
+            at += s.Length + 1;
+        }
+        foreach (var s in strings)
+            table.T(s).B(0);
+        foreach (var bank in banks)
+            body.D(BankEntry(bank, true));
+        body.D(Junk(7)).I(defs.Length);
+        foreach (var def in defs)
+        {
+            body.I(strings.IndexOf(def.Name), 1, def.Waveforms.Length);
+            foreach (var (path, bank, index) in def.Waveforms)
+                body.I(0, 100).Inline(path).I(bank, index, 900);
+        }
+        foreach (var (name, layers) in events)
+            body.I(8, strings.IndexOf(name)).D(Junk(16)).Zeros(0x90).I(layers.Length).D(Layers(layers));
+        var list = new Data().T("PROJ").Chunk("LGCY", body.Zeros(8).Bytes).Bytes;
+        return new Data().Chunk("RIFF", new Data().T("FEV ").Chunk("LIST", Concat(list, new byte[list.Length % 2])).Chunk("STRR", table.Bytes).Bytes).Bytes;
+    }
+
+    /// <summary>Those of Dark Souls and Dark Souls II, with the names in their places.</summary>
+    private byte[] Fev1(string[] banks, Def[] defs, params (string Name, int[] Defs)[] events)
+    {
+        var d = new Data().T("FEV1").I(0x3D0000, 5, 6);
+        foreach (var bank in banks)
+            d.D(BankEntry(bank, false));
+        d.D(Junk(5)).I(defs.Length);
+        foreach (var def in defs)
+        {
+            d.Inline(def.Name).I(1, def.Waveforms.Length);
+            foreach (var (path, bank, index) in def.Waveforms)
+                d.I(0, 100).Inline(path).Inline(banks[bank]).I(index, 900);
+        }
+        foreach (var (name, layers) in events)
+            d.I(8).Inline(name).D(Junk(16)).Zeros(0x84).I(layers.Length).D(Layers(layers));
+        return d.Zeros(8).Bytes;
+    }
+
+    private static byte[] Binder3(params (string Name, byte[] Data)[] files)
+    {
+        var binder = new BND3 { Version = "07D7R6" };
+        for (int i = 0; i < files.Length; i++)
+            binder.Files.Add(new BinderFile(Binder.FileFlags.Flag1, i, files[i].Name, files[i].Data));
+        return binder.Write();
+    }
+
+    private static byte[] Binder4(DCX.Type compression, params (string Name, byte[] Data)[] files)
+    {
+        var binder = new BND4 { Version = "13010000" };
+        for (int i = 0; i < files.Length; i++)
+            binder.Files.Add(new BinderFile(Binder.FileFlags.Flag1, i, files[i].Name, files[i].Data));
+        return binder.Write(compression);
+    }
+
+    #endregion

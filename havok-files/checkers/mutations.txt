@@ -1,0 +1,24 @@
+1 saved: nth always 0: exit 101 test as_csharp ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+2 failed files count as saved: exit 101 test a_file_that_cannot_be_written ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.73s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+3 list open again although a step is in the history: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.17s;
+4 no guard for files that others removed: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.01s;
+5 retry without looking at the version: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.57s;
+6 undo of compression as it was: exit 101 test as_csharp ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.11s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+7 version stays after a save: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.72s;
+8 statuses stay after a save: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.00s;
+9 content of deleted files is not kept: exit 101 test steps_of_two_views ... FAILED;test what_others_saved_stays ... FAILED;test as_csharp ... FAILED;test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+10 binder of a view of the other editor or view closes: exit 101 test closes_what_nothing_needs ... FAILED;test as_csharp ... FAILED;test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.46s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+11 docs in a history are not needed: exit 101 test closes_what_nothing_needs ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.49s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+12 half of the pair is reserved: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.83s;
+13 a paste ignores unsaved changes: exit 101 test files_outside_of_the_editors ... FAILED;test as_csharp ... FAILED;test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.25s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+14 the list is not among the unsaved files: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.50s;
+15 the shown file stays after its deletion: exit 0 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.29s;
+16 all documents of a closed binder stay open: exit 101 test closes_what_nothing_needs ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.10s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+17 load does not close: exit 101 test closes_what_nothing_needs ... FAILED;test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.83s;error: test failed, to rerun pass `-p ed-havok --test bank`;
+D1 replaced list: other thing there ignored: exit 101 test views_in_any_order ... FAILED;test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s;error: test failed, to rerun pass `-p ed-havok --test doc_edits`;
+D2 insert goes back to its index: exit 101 test views_in_any_order ... FAILED;test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s;error: test failed, to rerun pass `-p ed-havok --test doc_edits`;
+D3 failing file: others not put back: exit 0 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.70s;
+D4 early return never: exit 0 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s;
+D5 since does not cancel: exit 0 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s;
+D6 undo of files in the same order: exit 0 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s;
+DONE

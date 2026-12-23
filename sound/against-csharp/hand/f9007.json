@@ -1,0 +1,71 @@
+{
+  "Game": "BB",
+  "Notes": [
+    "an event with the number 0"
+  ],
+  "Files": {
+    "game/sound/sprj_c1000.fev": "UklGRnIBAABGRVYgTElTVEIBAABQUk9KTEdDWTUBAAABAAAAAgAAAAMAAAAAAgAACgAAANN3S63/////AAAAAAsAAABzcHJqX2MxMDAwAIu+soMoYuABAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAPAAAAYzAwMDAwMDAwMC53YXYAAAAAAAAAAACEAwAACAAAAAEAAABTsxWXBzeZ2j/l/R5h75yzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAAAAU1RSUhwAAAACAAAAAAAAAAUAAAAvZGVmAGMwMDAwMDAwMDAA",
+    "game/sound/sprj_c1000.fsb": "RlNCNQEAAAABAAAACAAAAA8AAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAAAJABAAAEAAAAYzAwMDAwMDAwMAAeKqO5o0okCO757Ion8PxqQri0XpBWoDrz0MoJBgMmdD96ZD23v5BSfjyjiqLrmTEvxh0oVd2KyIpoxdJ/GgHr"
+  },
+  "BankCount": 504,
+  "StreamedWemCount": 0,
+  "List": [
+    "/sound/sprj_c1000.fsb|sprj_c1000|c||Fsb|Wolf Beast",
+    "/sound/sprj_c1001.fsb|sprj_c1001|c||Fsb|Skeleton-meat Wolf Beast"
+  ],
+  "Opened": {
+    "/sound/sprj_c1000.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "1 events, 1 sound definitions",
+      "FileAlias": "Wolf Beast",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|c000000000||c|0|||Vorbis|48000|2|4566950262128840977|False|-1|-1|False||0|False|True|/sound/sprj_c1000.fsb #1|fsb|1|147:1290745171|0"
+      ],
+      "Events": [
+        "0|109|c000000000|Fev|c|0||1|0|0|0|True|1|False|/def|0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|c000000000.wav"
+      ]
+    },
+    "/sound/sprj_c1001.fsb": {
+      "Failed": true,
+      "Status": "/sound/sprj_c1001.fsb isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 1,
+  "Index": {
+    "0": [
+      "c000000000  (sprj_c1000, Wolf Beast)|c|0|sound/event/|sound|sprj_c1000.fsb/c000000000"
+    ],
+    "c000000000": [
+      "c000000000  (sprj_c1000, Wolf Beast)|c|0|sound/event/|sound|sprj_c1000.fsb/c000000000"
+    ]
+  },
+  "Finds": [
+    {
+      "Number": 0,
+      "Type": null,
+      "Found": []
+    },
+    {
+      "Number": 0,
+      "Type": 1,
+      "Found": []
+    },
+    {
+      "Number": -1,
+      "Type": null,
+      "Found": []
+    }
+  ],
+  "Rounds": [],
+  "Reopened": null
+}

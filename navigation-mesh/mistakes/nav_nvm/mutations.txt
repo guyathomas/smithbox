@@ -1,0 +1,90 @@
+boxes.rs	size_x / 2.0	size_x * 0.4999999
+boxes.rs	min.x + size_x, min.z + size_z)	max.x, max.z)
+boxes.rs	high < other_low || low > other_high	high <= other_low || low > other_high
+boxes.rs	(c, a)].into_iter()	(b, c)].into_iter()
+boxes.rs	        rest[first..].reverse();	
+geometry.rs	(a, b), (b, c), (a, c)	(a, b), (b, c), (c, a)
+geometry.rs	(a + b + c) / 3.0	(a + (b + c)) / 3.0
+geometry.rs	> 0.25 {	> 0.75 {
+geometry.rs	let (mut low, mut high) = (Vector3::splat(f32::MAX), Vector3::splat(f32::MIN));	let (mut low, mut high) = (min.transform(world), max.transform(world));
+edit.rs	triangle_indices.dedup();	
+edit.rs	root_padding(nvm)	0.5
+edit.rs	None => result.entities.push(entry),	None => result.entities.insert(0, entry),
+graph.rs	file.validate()?;	
+graph.rs	old_length > 1e-4	old_length > 1.0
+graph.rs	(0.0..=3.0).contains(&below)	(0.0..=1.2).contains(&below)
+graph.rs	else { (1.0, 1.0) }	else { (below, above) }
+graph.rs	offset.length_squared() > 1e-12	offset.length_squared() >= 0.0
+graph.rs	sum / triangles.len() as f32	sum
+graph.rs	        shift(&mut node.unk18);	
+graph.rs	let (a, b) = (a.min(b), a.max(b));	
+graph.rs	distance <= nearest_distance	distance < nearest_distance
+graph.rs	GATE_DISTANCE: f32 = 2.0	GATE_DISTANCE: f32 = 2.2
+graph.rs	    result.sort_unstable();	
+graph.rs	map_or(map.map_uid, |room| room.map_id)	map_or(0, |room| room.map_id)
+graph.rs	map_or(map.map_uid, |room| room.map_id)	map_or(map.map_uid, |_| map.map_uid)
+graph.rs	(nodes == [Ok(a), Ok(b)] || nodes == [Ok(b), Ok(a)])	nodes == [Ok(a), Ok(b)]
+graph.rs	            list.sort_unstable();	
+graph.rs	filter(|&other| other < mcp.rooms.len())	filter(|&other| other <= mcp.rooms.len())
+models.rs	(x + 0.0).to_bits()	x.to_bits()
+models.rs	if x.is_nan() { f32::NAN.to_bits() } else { (x + 0.0).to_bits() }	(x + 0.0).to_bits()
+models.rs	< 1e-12 {	< 1e-9 {
+models.rs	if normal.y < 0.0 {	if normal.y <= 0.0 {
+models.rs	if let [one, other] = sides[..] {	if let [one, other, ..] = sides[..] {
+models.rs	if down <= up {	if down < up {
+models.rs	if down <= up {	if !(down > up) {
+models.rs	digits.parse::<u16>().ok().filter(|_| digits.bytes().all(|digit| digit.is_ascii_digit()))	digits.parse::<u16>().ok()
+models.rs	map_or(0, |last| last + 1)	unwrap_or(0)
+models.rs	room.wrapping_add(i32::from(*room >= at as i32))	*room + i32::from(*room >= at as i32)
+models.rs	other.map_id == map.map_uid && other.local_index > room as i32	other.local_index > room as i32
+models.rs	edge.mcp_room_index >= at));	edge.mcp_room_index > at));
+models.rs	is_near(a, c) && is_near(b, d)	is_near(a, c)
+models.rs	low.y > high.y + tolerance	low.y > high.y
+models.rs	(world.translation(), world.translation())	(Vector3::ZERO, Vector3::ZERO)
+map.rs	result.files[i].nvm = file.nvm	{}
+map.rs	mcp_room.map_id == self.map_uid && room < self.rooms.len()	room < self.rooms.len()
+map.rs	mcp_room.map_id == self.map_uid && usize	usize
+map.rs	rest.starts_with('A') && 	
+map.rs	with_area.or(Some(i))	Some(i)
+map.rs	radians.y)	-radians.y)
+names.rs	 if !matches!(letter, 'ı' | 'ſ')	
+reader.rs	name.to_ascii_lowercase().ends_with(".nvm")	name.ends_with(".nvm")
+binder.rs	 && !is_in(&changes.added, name)	
+binder.rs	if is_sorted {	if true {
+binder.rs	min().unwrap_or(0)	next().unwrap_or(0)
+binder.rs	            stems.push(name);\n        }\n    }\n\n    for	
+binder.rs	map_or(FileFlags::FLAG1, |file| file.flags)	map_or(FileFlags::FLAG1, |_| FileFlags::FLAG1)
+binder.rs	['\\', '/']	['\\']
+overlay.rs	i32::from(triangle.flags as i16) as u32	u32::from(triangle.flags)
+overlay.rs	if neighbour <= t {	if neighbour < t {
+overlay.rs	corner + UP * 2.0	corner + UP
+overlay.rs	UP * 2.0	UP
+overlay.rs	selection.edge != Some(e)	true
+overlay.rs	filter(|&node| selection.node != Some(node))	filter(|_| true)
+overlay.rs	selection.room == Some(room) && 	
+overlay.rs	GATE_SIZE * 1.5	GATE_SIZE
+overlay.rs	distance < best.distance	distance <= best.distance
+overlay.rs	if along < 0.0 {	if along < -100.0 {
+overlay.rs	 && along < best_along	
+overlay.rs	let direction = direction.normalize();	
+overlay.rs	is_shown(map.room_of_mcp(edge.mcp_room_index))	is_shown(None) || true
+vertices.rs	distance < best_distance	distance > 0.0
+vertices.rs	compare_floats(a.1, b.1)	compare_floats(b.1, a.1)
+vertices.rs	(max(0.0, inner), max(0.0, radius))	(inner, radius)
+vertices.rs	distance <= inner	distance < inner
+vertices.rs	is_touched && vertex != original	vertex != original
+vertices.rs	unwrap_or(Matrix4x4::IDENTITY)	unwrap_or(Matrix4x4::ZERO)
+validator.rs	is_near(high.x, max.x)	is_near(low.x, min.x)
+validator.rs	(-0.1..=3.0).contains(&(low.y - min.y))	(0.0..=3.0).contains(&(low.y - min.y))
+validator.rs	(-0.1..=3.0).contains(&(max.y - high.y))	(-0.1..=1.2).contains(&(max.y - high.y))
+validator.rs	!others.contains(&a) || !others.contains(&b)	!others.contains(&a)
+validator.rs	room != i32::MAX	true
+validator.rs	distance > 5.0	distance >= 5.0
+validator.rs	            has_all_corners = false;	
+validator.rs	extra += i32::from(!boxes::touches(footprint, leaf.min_value_corner, leaf.max_value_corner));	
+validator.rs	v.y < low.y || 	
+validator.rs	ends == (n as i32, other) || ends == (other, n as i32)	ends == (n as i32, other)
+validator.rs	!is_complete || 	
+validator.rs	scale / 2	0
+validator.rs	edge.unk_indices_a.iter().chain(&edge.unk_indices_b)	edge.unk_indices_a.iter()
+validator.rs	min(best, gate.distance(mcg.nodes[n].position))	best.min(gate.distance(mcg.nodes[n].position))

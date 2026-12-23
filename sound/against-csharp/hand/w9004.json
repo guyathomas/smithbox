@@ -1,0 +1,242 @@
+{
+  "Game": "ER",
+  "Notes": [
+    "one streamed file for two languages"
+  ],
+  "Files": {
+    "game/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAM55UyvJ+zIUrisG+zxP0FdESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA7gEAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+    "game/enus/cs_c3208.bnk": "QktIRBgAAACHAAAAAQAAAFZduqJ2RiR0M84kHwmoZsRESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA7gEAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+    "game/sound/soundbanksinfo.mobnkinfo": "U0JJAAEAAAAYAAAAAAAAAAEAAAAAAAAARtCGgkCX5KOVz/9GaZxzxAEAAAAAAAAAOAAAAAAAAADdu0FhAQAAAEgAAAAAAAAAqJdZAgAAAAA=",
+    "game/wem/50/500.wem": "UklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwbEfwl8Lan+dMFXT3Sk5fStdp8JTgjXPm5PCRl3Qmw+cxiDX/OCYEqwhUMYIxLwmqlUxywR8fj97UCbLSSAdyJVGMxcIYYBGwZUSLi1vwtbTm5gIntAHHEvhXKi50MWIA4QwwpGpHkjU6wVzbkwSC5FT97GIFS3FQxbPJwTXjPDPhiqpPvxBKnlTM7PKk7H701Ebad0UA+5ab4N+3ftD/V4Up+QlaMyRDs00NOV5+q9k01OzvCMXt4Y8TtN8xkiCDzJVse/J1mqEhl8P38sE4HDUFgqnkD0/AOxh5Rn5FEiAtiWzIETDnvzpLznEB9e7O2pipKw93n7xGrD/Z+1Mi3ISiymlUbwoFHsNumEHdvkUqq2zmm+YRtemwgmXwDcPmKPLsXiuFeWqNpAxMCAd6aO35rlDnO0CdkRV/pO2lFBH/h29P8WAapTIBWPbaxaziNRp3915z/+2xTs0WBtV96JD7TIGXK3aN3gke5uJKw8xonG7SLh0=",
+    "project/sd/cs_main.bnk": "QktIRBgAAACHAAAAAQAAABeTgv7Gii62WOpWNxlrcAVESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRtoDAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhhAMAALKLiIKeopMEn1yDcGbeeCtLCqPpGFVVGApmSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA4gMAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+    "project/sd/enus/cs_c3208.bnk": "QktIRBgAAACHAAAAAQAAAOsmgau9ru6HVd/3+tcSCgVESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRtoDAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhhAMAALKLiIKeopMEn1yDcGbeeCtLCqPpGFVVGApmSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA4gMAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+    "project/wem/50/500.wem": "UklGRtoDAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhhAMAALKLiIKeopMEn1yDcGbeeCtLCqPpGFVVGApmigCuaWarunNJwPgVjNT62mnBY3Lj5VQ8UGQuRARcNm93NxeSVjX117bzlbczNn3P7j7rlLWYg6WscRgCfHVu7IqInVS8aIM0y4u88FCcCRrmX1bFcaG637Ry5uQc81tAhKgtqpkoEoa7t8gp3JJVEGj+GxwfqXvozr2gSoKeF9cwe2ynbl6Bvk3PCrrYkAMiHNV8Htg+INotRNvbiMgEHJ/w+WAmraEJfF3PUJ7AED25fi2sIvj/8luReiqCpTWFy+4a55ej+280cqJ7btA7bDSeIQqaWPmn8QYFlDJ3htYnSoSwpSilFoK+d7BWhIOKVQ725IMr6nP0c/aQnmc8vevLUyNLi8YL+AuI3OBIUGyDej8kgKJS+2ARvDIxFXgagbrFijBfP8pH6ut4ow6SqyKJDSMoGDxIeFjDOs6U2eOTbVsmg8U7Izp03Za22lhRfhAPqAdU8ml9fBLYmwX7sxAI5TazbChcTenpszumkp4Acru+hDHbPnrxqAezY4c1eSmFrvUinhLoslodaz8t1up02ClJPC7eLKa7wcMgqephszoRIeOo3tOp1tLXvdM7w9IdP4pe7Dz7poFOZt1OxwlvvLgFHLUGy/pVoGZcB27TgP3xA2lfA8b9FXthWnf2Wg7JZwEaNacdFnSQCEvWn54TeuXfXcSfD7jxBwY5pHCCX0ZXk59suEpW1Oz0z/p7J3bcTt+RFvxKKVdJKS6g43IEDakFfgz/psGbiYnXq0C9dt+PXVWQ8EhJDGlHI48ctfF58MFRdalq3Kge9o1zcn4Xi7JPEIUccxxhvHGit4Iyf9SXXbp/bAE2JYCtcvq71ZnrMJjczKVrXXyk8Lg3yCQl63e43BXDlx6xGOsEbwEipefYtofpVrIvLAA92nxI/1xbh4aDAvmEKJh6KrS5Zu17gkrRXhKdO5XEia8UhbyiaRmOqed6nqPuU47vbyv+dcUSwlgxd6BKvkzxvnhJcKLb2MGaK70GAeOn4wuErsxqxhTqAcNkcPJ5ROqaiOAqpOPrE5dqY0oHDMB0ipOUxhCAh/dkXm7ed2fOIObSa3gDfD4nmJo0/2PK4vUD7+Ze5H7aGgHoxkZ1DZwvm0JjNaBHcQ1VbS11S4eUmnx524eBbzxo+FF3Grb4sor+BGMgZq1Uu33YCXdQZQ=="
+  },
+  "BankCount": 608,
+  "StreamedWemCount": 9859,
+  "List": [
+    "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "/enus/cs_c3208.bnk|cs_c3208|cs|enus|WwiseBank|",
+    "/cs_main.bnk|cs_main|cs||WwiseBank|"
+  ],
+  "Opened": {
+    "/enus/cs_c3208.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Modified",
+      "InProject": true,
+      "Sounds": [
+        "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|994:3996846457|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/cs_main.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Modified",
+      "InProject": true,
+      "Sounds": [
+        "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|994:3996846457|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 1,
+  "Index": {},
+  "Finds": [],
+  "Rounds": [
+    {
+      "Ops": [
+        "revert|/cs_main.bnk|0|ok",
+        "revert|/enus/cs_c3208.bnk|0|ok"
+      ],
+      "Count": 2,
+      "Pending": [
+        "/cs_main.bnk",
+        "/wem/50/500.wem",
+        "/enus/cs_c3208.bnk"
+      ],
+      "Affected": [
+        "/enus/cs_c3208.bnk",
+        "/cs_main.bnk"
+      ],
+      "Unsaved": {
+        "/enus/cs_c3208.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Unchanged",
+          "InProject": true,
+          "Sounds": [
+            "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0"
+          ],
+          "Exported": [
+            "0|500.wav"
+          ]
+        },
+        "/cs_main.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Unchanged",
+          "InProject": true,
+          "Sounds": [
+            "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0"
+          ],
+          "Exported": [
+            "0|500.wav"
+          ]
+        },
+        "/aeg003_362.bnk": {
+          "Failed": true,
+          "Status": "/aeg003_362.bnk isn't in the project or the game data."
+        }
+      },
+      "Ok": true,
+      "Saved": {
+        "project/sd/cs_main.bnk": "QktIRBgAAACHAAAAAQAAABeTgv7Gii62WOpWNxlrcAVESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA4gMAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+        "project/sd/enus/cs_c3208.bnk": "QktIRBgAAACHAAAAAQAAAOsmgau9ru6HVd/3+tcSCgVESURYDAAAAPQBAAAAAAAAeAAAAERBVEF4AAAAUklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwSElSQ0YAAAADAAAAAh0AAADoAwAAAQAEAAL0AQAA4gMAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA",
+        "project/wem/50/500.wem": "UklGRuYBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhkAEAAHHv9+X4oUcovseFqDt+l6YmVPj1lkorELNwbEfwl8Lan+dMFXT3Sk5fStdp8JTgjXPm5PCRl3Qmw+cxiDX/OCYEqwhUMYIxLwmqlUxywR8fj97UCbLSSAdyJVGMxcIYYBGwZUSLi1vwtbTm5gIntAHHEvhXKi50MWIA4QwwpGpHkjU6wVzbkwSC5FT97GIFS3FQxbPJwTXjPDPhiqpPvxBKnlTM7PKk7H701Ebad0UA+5ab4N+3ftD/V4Up+QlaMyRDs00NOV5+q9k01OzvCMXt4Y8TtN8xkiCDzJVse/J1mqEhl8P38sE4HDUFgqnkD0/AOxh5Rn5FEiAtiWzIETDnvzpLznEB9e7O2pipKw93n7xGrD/Z+1Mi3ISiymlUbwoFHsNumEHdvkUqq2zmm+YRtemwgmXwDcPmKPLsXiuFeWqNpAxMCAd6aO35rlDnO0CdkRV/pO2lFBH/h29P8WAapTIBWPbaxaziNRp3915z/+2xTs0WBtV96JD7TIGXK3aN3gke5uJKw8xonG7SLh0="
+      },
+      "After": {
+        "/enus/cs_c3208.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Unchanged",
+          "InProject": true,
+          "Sounds": [
+            "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0"
+          ],
+          "Exported": [
+            "0|500.wav"
+          ]
+        },
+        "/cs_main.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Unchanged",
+          "InProject": true,
+          "Sounds": [
+            "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0"
+          ],
+          "Exported": [
+            "0|500.wav"
+          ]
+        },
+        "/aeg003_362.bnk": {
+          "Failed": true,
+          "Status": "/aeg003_362.bnk isn't in the project or the game data."
+        }
+      },
+      "Unreadable": []
+    }
+  ],
+  "Reopened": {
+    "/enus/cs_c3208.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Unchanged",
+      "InProject": true,
+      "Sounds": [
+        "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/cs_main.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Unchanged",
+      "InProject": true,
+      "Sounds": [
+        "0|500|500||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|True|/wem/50/500.wem|1|False|True|/wem/50/500.wem|wem|0|494:711625713|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  }
+}

@@ -1,0 +1,170 @@
+cost_graph.rs ### HavokSdk::Hk2014 | HavokSdk::Hk2016 ### HavokSdk::Hk2014
+cost_graph.rs ### if distance < nearest.0 { ### if distance <= nearest.0 {
+cost_graph.rs ### centre.extend(old[node].w) ### centre.extend(0.0)
+cost_graph.rs ### if target >= old.len() { ### if target > old.len() {
+cost_graph.rs ### if is_moved[n] || is_moved[target] { ### if is_moved[n] {
+cost_graph.rs ### if is_moved[n] || is_moved[target] { ### if true {
+cost_graph.rs ### if was > 1e-4 { edge.cost * now / was } ### if was > 1e-4 { edge.cost * (now / was) }
+cost_graph.rs ### if was > 1e-4 { edge.cost * now / was } else { now } ### edge.cost * now / was
+cost_graph.rs ### CLUSTER_FACES: usize = 16 ### CLUSTER_FACES: usize = 15
+cost_graph.rs ### centres[face].distance(centres[seed]) ### centres[face].distance_squared(centres[seed])
+cost_graph.rs ### (nearest[cluster].0) ### X
+cost_graph.rs ### if distance < nearest[cluster].0 { ### if distance <= nearest[cluster].0 {
+cost_graph.rs ### centre.extend(0.0)); ### centre.extend(1.0));
+cost_graph.rs ### if opposite != NO_FACE && (opposite as usize) < mesh.faces.len() { ### if let Some(opposite) = mesh.opposite_face(opposite) {
+cost_graph.rs ### .filter(|&other| other != own) ### .filter(|_| true)
+cost_graph.rs ### return Ok((node_count > 0) ### return Ok((node_count > 9999)
+cost_graph.rs ### if cluster_count != node_count { ### if cluster_count > node_count {
+cost_graph.rs ### if graph.positions.len() != node_count { ### if graph.positions.len() > node_count {
+cost_graph.rs ### if start < 0 || i64::from(end) ### if i64::from(end)
+cost_graph.rs ### (extra > 0 || missing > 0) ### (missing > 0)
+cost_graph.rs ### size += 1; ### size += 2;
+user_edges.rs ### HALF_WIDTH: f32 = 0.25 ### HALF_WIDTH: f32 = 0.24
+user_edges.rs ### > 1e-6 { across.normalize() } ### > 1e-7 { across.normalize() }
+user_edges.rs ### > 1e-6 { across.normalize() } ### > 1e-5 { across.normalize() }
+user_edges.rs ### count.checked_add(face.num_edges.into()) ### Some(count.wrapping_add(face.num_edges.into()))
+user_edges.rs ### view.connection.edge_index >= first_edge ### view.connection.edge_index > first_edge
+user_edges.rs ### view.connection.opposite_edge_index >= first_edge ### view.connection.edge_index >= first_edge
+user_edges.rs ### nvc.is_none_or(|nvc| nvc.map_b() == map.map_id) ### true
+user_edges.rs ### parts.mesh.edges.iter_mut().for_each(|edge| edge.padding_byte = PaddingByte::default()); ### let _ = PaddingByte::default();
+user_edges.rs ### filter(|&start| start <= cache ### filter(|&start| start < cache
+user_edges.rs ### start + marker + 1) ### start + marker)
+user_edges.rs ### .filter(|_| start != NO_FACE)) ### )
+user_edges.rs ### pair_count(linked_edges(mesh, face)?.len()) + 1; ### pair_count(linked_edges(mesh, face)?.len()) + 2;
+user_edges.rs ### !blocks_match(mesh, caches, link.from_face)? || !blocks_match(mesh, caches, link.to_face)? ### !blocks_match(mesh, caches, link.from_face)?
+user_edges.rs ### if back_index <= forward_index { ### if back_index < forward_index {
+user_edges.rs ### if has_user_edges || original_edge_count ### if original_edge_count
+user_edges.rs ### striding > 0 && mesh.edge_data.len() as i64 == ### striding > 0 && mesh.edge_data.len() as i64 >=
+user_edges.rs ### (link.to_point + across, link.to_point - across, link.from_face, flags | blocked) ### (link.to_point - across, link.to_point + across, link.from_face, flags | blocked)
+user_edges.rs ### if link.is_both_ways { 0 } else { edge_flags::BLOCKED } ### if link.is_both_ways { edge_flags::BLOCKED } else { 0 }
+user_edges.rs ### mesh.aabb.min = min.min(at).xyz().extend(min.w); ### mesh.aabb.min = min.min(at);
+user_edges.rs ### mesh.aabb.max = max.max(at).xyz().extend(max.w); ### let _ = max;
+user_edges.rs ### filter(|cache| cache.vertex_clearances.len() == index) ### filter(|_| true)
+user_edges.rs ### *index -= i32::from(*index > vertex); ### *index -= i32::from(*index >= vertex);
+user_edges.rs ### packed >> 22 == 0 ### packed != NO_FACE
+user_edges.rs ### if face.start_edge_index >= from { ### if face.start_edge_index > from {
+user_edges.rs ### if face.num_user_edges > 0 && face.start_user_edge_index >= from { ### if face.start_user_edge_index >= from {
+user_edges.rs ### *opposite as i32 >= from { ### *opposite as i32 > from {
+user_edges.rs ### if own.num_user_edges > 0 { user_edges_of(own).end } else { mesh.edges.len() as i32 } ### mesh.edges.len() as i32
+user_edges.rs ### striding > 0 && mesh.edge_data.len() as i64 >= i64::from(at) ### striding > 0
+user_edges.rs ### map_or(0, |mcp| mcp.clearance) ### map_or(0xFE, |mcp| mcp.clearance)
+user_edges.rs ### clearance_of(k).min(link.clearance) ### clearance_of(k)
+user_edges.rs ### if cache.mcp_data.len() >= index as usize { ### if cache.mcp_data.len() > index as usize {
+user_edges.rs ### .skip(face + 1).filter(|offset| **offset != NO_FACE) ### .skip(face + 1)
+user_edges.rs ### .skip(face + 1) ### .skip(face)
+user_edges.rs ### if i == 0 { value } else { 0 } ### value
+user_edges.rs ### if self.0.contains(&edge) { ### if self.0.first() == Some(&edge) {
+user_edges.rs ### is_local(opposite) && opposite as i32 != index ### opposite as i32 != index
+user_edges.rs ### (edge(mesh, other)?.opposite_edge & 0x3F_FFFF) as i32 == index ### edge(mesh, other)?.opposite_edge as i32 == index
+user_edges.rs ### (edge(mesh, other)?.opposite_edge & 0x3F_FFFF) as i32 == index ### true
+user_edges.rs ### .filter(|vertex| !used.contains(vertex)) ### .filter(|_| true)
+user_edges.rs ### j != position && i != position ### j != position
+user_edges.rs ### edge.opposite_edge == index as u32 && is_local(edge.opposite_edge) ### false
+user_edges.rs ### if (index as usize) < cache.mcp_data.len() { ### if true {
+user_edges.rs ### mesh.edge_data.len() as i64 >= i64::from((index + 1).wrapping_mul(striding)) ### true
+user_edges.rs ### mesh.faces[face].start_user_edge_index = -1; ### 
+user_edges.rs ### if (vertex as usize) < cache.vertex_clearances.len() { ### if (vertex as usize) + 1 < cache.vertex_clearances.len() {
+user_edges.rs ### at <= list.len() && count <= list.len() - at ### at < list.len() && count <= list.len() - at
+clearance.rs ### CAPPED: u8 = 254 ### CAPPED: u8 = 253
+clearance.rs ### if caches.is_empty() || moved.is_empty() || mesh.faces.is_empty() { ### if caches.is_empty() || mesh.faces.is_empty() {
+clearance.rs ### if moved.contains(&edge.a) || moved.contains(&edge.b) { ### if moved.contains(&edge.a) {
+clearance.rs ### changed.push([old_vertex(edge.a)?, old_vertex(edge.b)?]); ### old_vertex(edge.a)?; old_vertex(edge.b)?;
+clearance.rs ### changed.push([mesh.vertex(edge.a)?, mesh.vertex(edge.b)?]); ### 
+clearance.rs ### cache.clearance_ceiling <= 0.0 ### cache.clearance_ceiling < 0.0
+clearance.rs ### && cache.face_offsets.len() == mesh.faces.len() ### 
+clearance.rs ### if geometry.user_vertices.contains(&v) || *clearance ### if *clearance
+clearance.rs ### if geometry.user_vertices.contains(&v) || *clearance == NO_CLEARANCE { ### if geometry.user_vertices.contains(&v) {
+clearance.rs ### if !moved.contains(&v) && !near ### if !near
+clearance.rs ### mesh.opposite_face(edge.opposite_face)] ### None::<usize>]
+clearance.rs ### mesh.opposite_face(edge.opposite_face)] ### Some((edge.opposite_face \& 0x3F_FFFF) as usize).filter(|\&f| f < mesh.faces.len())]
+clearance.rs ### if mcp.clearance != clearance { ### if true {
+clearance.rs ### if distance >= self.ceiling { ### if distance > self.ceiling {
+clearance.rs ### best + 1e-6 ### best
+clearance.rs ### best + 1e-6 ### best + 1e-5
+clearance.rs ### [(0.5, 127), (0.0, 0), (1.0, 253)] ### [(0.0, 0), (0.5, 127), (1.0, 253)]
+clearance.rs ### round_ties_even() ### round()
+clearance.rs ### best_sample + 1 ### best_sample + 2
+clearance.rs ### for _ in 0..40 { ### for _ in 0..39 {
+clearance.rs ### for _ in 0..40 { ### for _ in 0..12 {
+clearance.rs ### if at(t1) < at(t2) { ### if at(t1) <= at(t2) {
+clearance.rs ### if distance > best { ### if distance >= best {
+clearance.rs ### (low + high) / 2.0 ### low
+clearance.rs ### if i64::from(end) >= pairs.len() as i64 { ### if i64::from(end) > pairs.len() as i64 {
+clearance.rs ### if changed.contains(first) || changed.contains(second) { ### if true {
+clearance.rs ### (edge.opposite_face & 0x3F_FFFF) as usize; ### edge.opposite_face as usize;
+clearance.rs ### distance_to(ends) > ceiling ### distance_to(ends) >= ceiling
+clearance.rs ### !faces.contains(&other) && !is_far() ### !is_far()
+clearance.rs ### geometry.face_of[k as usize] = f; ### if geometry.face_of[k as usize] == 0 { geometry.face_of[k as usize] = f; }
+clearance.rs ### cells.overlap(other_cells) && ### 
+clearance.rs ### self.distance + 1e-4 ### self.distance
+clearance.rs ### if length < 1e-12 { 0.0 } else ### 
+clearance.rs ### < 0.0 && cross(c, d, a) * cross(c, d, b) < 0.0 ### < 0.0
+clearance.rs ### min(point_distance(c, [a, b]), point_distance(d, [a, b])), ### point_distance(c, [a, b]),
+clearance.rs ### LAST_SAMPLE: u8 = 253 ### LAST_SAMPLE: u8 = 254
+vertex_edit.rs ### (self.world, self.inverse) = (world, inverse); ### (self.world, self.inverse) = (world, self.inverse); let _ = inverse;
+vertex_edit.rs ### self.mesh.vertices[v].xyz() != self.original[v].xyz() ### true
+vertex_edit.rs ### Vector3::splat(0.01) ### Vector3::splat(-0.01)
+vertex_edit.rs ### face.num_edges >= 3 ### face.num_edges >= 4
+vertex_edit.rs ### distance < best) ### distance <= best)
+vertex_edit.rs ### distance: origin.distance(point) ### distance: best
+vertex_edit.rs ### if distance < best_distance { ### if distance <= best_distance {
+vertex_edit.rs ### nav_model::max(0.0, inner) ### inner
+vertex_edit.rs ### nav_model::max(0.0, radius) ### radius
+vertex_edit.rs ### > reach * reach { ### > reach {
+vertex_edit.rs ### if distance <= inner { ### if distance < inner {
+vertex_edit.rs ### radius > 0.0 && distance < reach ### distance < reach
+vertex_edit.rs ### x * x * (3.0 - 2.0 * x) ### x
+vertex_edit.rs ### self.touched.clear(); ### 
+vertex_edit.rs ### .extend(position.w); ### .extend(1.0);
+vertex_edit.rs ### direction.abs() < 1e-12 ### direction.abs() < 1e-3
+vertex_edit.rs ### if origin < min || origin > max { ### if origin < min {
+vertex_edit.rs ### (near, far) = if a > b { (b, a) } else { (a, b) }; ### (near, far) = (a, b);
+vertex_edit.rs ### *vertex = position.extend(vertex.w); ### *vertex = position.extend(1.0);
+vertex_edit.rs ### Vector3::ZERO.max(old.0 - min.xyz()) ### (old.0 - min.xyz())
+vertex_edit.rs ### if new != old { padded } else { kept } ### padded
+vertex_edit.rs ### .filter(|_| !moved.is_empty()) ### 
+vertex_edit.rs ### if !mesh.faces.is_empty() { ### {
+vertex_edit.rs ### filter(|(_, (a, b))| a != b) ### filter(|_| true)
+vertex_edit.rs ### if mesh.vertices.len() != vertices.len() { ### if mesh.vertices.len() < vertices.len() {
+vertex_edit.rs ### if self.mesh.vertices.is_empty() { ### if false {
+validator.rs ### map.profile.has_map_uid && ### 
+validator.rs ### by_name_id.entry(entry.name_id as u32).or_insert(entry); ### by_name_id.insert(entry.name_id as u32, entry);
+validator.rs ### if id != NO_NAME_ID && !seen ### if !seen
+validator.rs ### id == NO_NAME_ID && entry.face_count == 0 ### id == NO_NAME_ID
+validator.rs ### !is_unnamed && id != expected ### id != expected
+validator.rs ### n_entry.is_none_or(|n| n.model_id != entry.model_id) ### n_entry.is_none()
+validator.rs ### Some(n) => n.face_data_index, ### Some(_) => entry.face_data_index,
+validator.rs ### face_total.wrapping_add(entry.face_count) ### face_total.wrapping_add(entry.face_count.max(0))
+validator.rs ### model_id_of_name(&mesh_name) != Some(entry.model_id) ### false
+validator.rs ### } else if entry.face_count > 0 { ### } else {
+validator.rs ### entry.unk4c & 1 != 0 && entry.face_count > 0 ### entry.unk4c \& 1 != 0
+validator.rs ### map.profile.unk4c_means_no_faces && ### 
+validator.rs ### version < 4 ### version < 3
+validator.rs ### gates.len() > map.profile.max_gates() ### gates.len() >= map.profile.max_gates()
+validator.rs ### .filter(|&target| target < list.len()) ### .filter(|\&target| target <= list.len())
+validator.rs ### gates::neighbours(map, owner).contains(&target) ### !gates::neighbours(map, owner).contains(\&target)
+validator.rs ### costs.len() != map.profile.gate_cost_slots(gates.len()) ### costs.len() < map.profile.gate_cost_slots(gates.len())
+validator.rs ### filter(|&&own| own != 0) ### filter(|\&\&own| own > 0)
+validator.rs ### there as u16, back as u16 ### there, back
+validator.rs ### .skip(g + 1) ### .skip(g + 2)
+validator.rs ### map.file_of(entry).map_or(entry.face_count, |file| file.face_count() as i32) ### entry.face_count
+validator.rs ### issues.error(NavIssueCode::NodeBankFaceRange, args).name_id = Some(id); ### issues.error(NavIssueCode::NodeBankFaceRange, args);
+validator.rs ### owners.entry(map.file_name_of(entry)).or_insert(entry.name_id as u32); ### owners.insert(map.file_name_of(entry), entry.name_id as u32);
+validator.rs ### map.profile.has_face_tree && ### 
+validator.rs ### file.face_count() > 0 && !file.has_mediator ### !file.has_mediator
+validator.rs ### if kind != expected { ### if kind.is_some() \&\& kind != expected {
+validator.rs ### sides[1].check(c.opposite_face_index, c.opposite_edge_index, issues); ### sides[1].check(c.opposite_face_index, c.edge_index, issues);
+validator.rs ### [Some(map), neighbour(name_b)] ### [Some(map), None]
+validator.rs ### [neighbour(name_a), Some(map)] ### [None, Some(map)]
+validator.rs ### if a > b { ### if a >= b {
+validator.rs ### is_open_world(name_a) && is_open_world(name_b) && !are ### !are
+validator.rs ### [file.nvc.map_uid, file.nvc.opposite_map_uid] ### [file.nvc.map_uid, file.nvc.map_uid]
+validator.rs ### dx <= 1 && dz <= 1 && (dx, dz) != (0, 0) ### dx <= 1 \&\& dz <= 1
+validator.rs ### dx <= 1 && dz <= 1 && ### dx + dz <= 1 \&\&
+validator.rs ### area_a == area_b && ### 
+validator.rs ### || user_edges_of(own).contains(&edge) ### 
+validator.rs ### let Some(entry) = self.entry else { return }; ### let Some(entry) = self.entry.or(self.map.navmeshes().first()) else { return };
+validator.rs ### issue.map_id = self.is_neighbour.then(|| self.map.map_id.clone()); ### 
+validator.rs ### issue.face = is_in_range.then_some(face as usize); ### issue.face = None;
+validator.rs ### (issue.code, &issue.file, &issue.args) ### (issue.code, \&issue.file, \&[])
+validator.rs ### edges_of(own).contains(&edge) || ### edges_of(own).end > edge ||

@@ -1,0 +1,23 @@
+[package]
+name = "fuzz-check"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+sb-navmesh = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-navmesh" }
+sb-containers = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-containers" }
+sb-havok = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-havok" }
+sb-hkgeom = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-hkgeom" }
+sb-io = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-io" }
+sb-nav = { path = "/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/crates/sb-nav" }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+overflow-checks = true
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[workspace]

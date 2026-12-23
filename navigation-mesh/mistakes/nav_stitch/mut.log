@@ -1,0 +1,54 @@
+1 *** SURVIVED | edges.rs@@if la < 1e-5 || lb < 1e-5 {@@if la < 1e-5 {
+2 *** SURVIVED | edges.rs@@if la < 1e-5 || lb < 1e-5 {@@if lb < 1e-5 {
+3 caught by ac6 bb ds3 db_nt er_tile er soups sdt nr result:  | edges.rs@@let alignment = -ua.dot(db / lb);@@let alignment = ua.dot(db / lb).abs();
+4 caught by ds3 bb ac6 db_nt er_tile er soups nr sdt result:  | edges.rs@@let low = max(0.0, min(t0, t1));@@let low = min(t0, t1);
+5 caught by bb ds3 ac6 db_nt er_tile er soups sdt nr result:  | edges.rs@@let high = min(la, max(t0, t1));@@let high = max(t0, t1);
+6 caught by ac6 db_nt er_tile er nr soups sdt result:  | edges.rs@@if overlap <= 0.0 {@@if overlap < 0.0 {
+7 caught by bb ac6 ds3 db_nt er_tile nr er soups sdt result:  | edges.rs@@for t in [low, high] {@@for t in [low] {
+8 caught by ac6 bb ds3 db_nt nr er er_tile soups sdt result:  | edges.rs@@for t in [low, high] {@@for t in [high] {
+9 caught by bb ds3 er soups er_tile result:  | edges.rs@@self.separation <= parameters@@self.separation < parameters
+10 caught by ac6 db_nt er_tile soups sdt result:  | edges.rs@@self.step <= parameters@@self.step < parameters
+11 caught by er er_tile sdt soups nr result:  | edges.rs@@self.overlap >= parameters@@self.overlap > parameters
+12 caught by ac6 db_nt er er_tile nr soups result:  | edges.rs@@self.alignment >= parameters@@self.alignment > parameters
+13 *** SURVIVED | edges.rs@@if a < 1e-10 && e < 1e-10 {@@if false {
+14 *** SURVIVED | edges.rs@@    } else if a < 1e-10 {@@    } else if false {
+15 *** SURVIVED | edges.rs@@        if e < 1e-10 {@@        if false {
+16 caught by bb ds3 nr result:  | edges.rs@@if determinant > 1e-10 {@@if determinant > 1e-1 {
+17 caught by ac6 ds3 db_nt er_tile er sdt nr result:  | edges.rs@@            if t < 0.0 {\n                (unit(-c / a), 0.0)@@            if t < 0.0 {\n                (s, 0.0)
+18 caught by bb ds3 ac6 db_nt er nr sdt er_tile result:  | edges.rs@@(unit((b - c) / a), 1.0)@@(unit((b + c) / a), 1.0)
+19 caught by bb ac6 ds3 db_nt er er_tile soups sdt nr result:  | edges.rs@@min(a, b) - parameters.max_separation@@min(a, b)
+20 caught by ds3 ac6 db_nt er er_tile sdt nr soups result:  | edges.rs@@max(a, b) + parameters.max_separation@@max(a, b)
+21 caught by ac6 bb ds3 db_nt er er_tile soups sdt nr result:  | edges.rs@@    entries.sort_by_key(|&(cell, _)| cell);@@    let _ = &entries;
+22 caught by er_tile soups nr result:  | edges.rs@@                    && is_of_map\n@@                    && (is_of_map || true)\n
+23 caught by db_nt er_tile er soups result:  | edges.rs@@if a_mesh != b_mesh\n@@if meshes[a_mesh].name_id != meshes[b_mesh].name_id\n
+24 caught by bb ds3 ac6 db_nt er_tile er soups sdt nr result:  | edges.rs@@&& found.insert((a, b))@@&& (found.insert((a, b)) || true)
+25 caught by soups result:  | edges.rs@@wrapping_add(f.num_edges.into())@@saturating_add(f.num_edges.into())
+26 caught by bb ds3 ac6 db_nt nr er_tile sdt soups er result:  | edges.rs@@.map_or(point, |turn| point.transform(turn))@@.map_or(point, |_| point)
+27 caught by bb ac6 db_nt er_tile sdt result:  | plan.rs@@entry.unk4c != 1@@entry.unk4c == 0
+28 caught by bb ds3 ac6 db_nt er_tile sdt er soups nr result:  | plan.rs@@if turn.is_some() { offset } else { entry.position + offset }@@entry.position + offset
+29 caught by er_tile soups result:  | plan.rs@@!mesh.faces.is_empty()@@true
+30 *** SURVIVED | plan.rs@@gap > BROKEN_GAP@@gap >= BROKEN_GAP
+31 caught by bb ac6 ds3 db_nt er soups sdt er_tile nr result:  | plan.rs@@[a, b].contains(&(own, only))@@a == (own, only)
+32 caught by soups result:  | plan.rs@@[a, b].contains(&(own, only))@@a.1 == only || b.1 == only
+33 caught by bb ac6 db_nt ds3 er soups sdt er_tile result:  | plan.rs@@            && placed.contains_key(a)\n@@
+34 caught by bb ac6 ds3 db_nt er soups er_tile sdt result:  | plan.rs@@            && placed.contains_key(b)\n@@
+35 caught by bb ds3 ac6 db_nt er_tile sdt nr soups result:  | plan.rs@@            && is_in_scope(*a, *b)\n@@
+36 caught by bb ds3 ac6 db_nt er er_tile nr sdt soups result:  | plan.rs@@(used.contains(&edge_a) || used.contains(&edge_b))@@used.contains(&edge_a)
+37 caught by ac6 bb db_nt er er_tile sdt nr result:  | plan.rs@@joined.extend([(a, b), (b, a)]);@@joined.insert((a, b));
+38 caught by er_tile nr soups result:  | plan.rs@@(a.0 == b.0 || files.contains(&(a.0, b.0)))@@(a.0 == b.0 || files.contains(&(a.0, b.0)) || files.contains(&(b.0, a.0)))
+39 caught by er_tile soups result:  | plan.rs@@    new_nvcs.retain(|name|@@    new_nvcs.retain(|name| true || 
+40 caught by soups result:  | plan.rs@@if other == own || neighbours.iter().any(|known| known == other) {@@if other == own {
+41 caught by nr er_tile soups result:  | plan.rs@@if nvc.map_a() == own { nvc.map_b() } else { nvc.map_a() }@@nvc.map_b()
+42 *** SURVIVED | plan.rs@@map.nvcs.iter().all(|nvc| nvc.name != name) &&@@
+43 NOTFOUND plan.rs@@        &&is_open@@
+44 caught by er_tile er soups result:  | plan.rs@@    let is_open = at(edge).and_then(|edge| mesh.edges.get(edge)).is_some_and(|edge| edge.opposite_face == NO_FACE);@@    let is_open = at(edge).and_then(|edge| mesh.edges.get(edge)).is_some();
+45 *** SURVIVED | plan.rs@@face.start_edge_index.wrapping_add(face.num_edges.into())@@face.start_edge_index.saturating_add(face.num_edges.into())
+46 caught by rules result:  | tiles.rs@@b'1' => (2@@b'1' => (1
+47 caught by er_tile soups nr result:  | tiles.rs@@unwrap_or(0) <= packed@@unwrap_or(0) >= packed
+48 caught by er_tile rules nr result:  | tiles.rs@@(a, b) } else { (b, a) }@@(a, b) } else { (a, b) }
+49 caught by ac6 bb db_nt er_tile sdt soups nr result:  | apply.rs@@        result.is_nva_changed |= connectors.entries.len() < count;\n@@
+50 caught by bb ac6 ds3 db_nt er_tile nr soups result:  | apply.rs@@    let is_filled =\n        |connector: &Connector| !connector.nav_mesh_connections.is_empty() || !connector.graph_connections.is_empty();@@    let is_filled = |connector: &Connector| !connector.nav_mesh_connections.is_empty();
+51 caught by er_tile soups nr result:  | apply.rs@@        if remove_from(Some(i), &mut nvc.nvc.connectors) {\n            nvc.nvc.connectors.retain(is_filled);@@        let is_changed = remove_from(Some(i), &mut nvc.nvc.connectors);\n        nvc.nvc.connectors.retain(is_filled);\n        if is_changed {
+52 caught by er_tile soups nr result:  | apply.rs@@(connector.main_name_id as u32, connector.target_name_id as u32);\n    let own = (main_name_id as u32, target_name_id as u32);@@(connector.main_name_id, connector.target_name_id);\n    let own = (main_name_id, target_name_id);
+53 caught by ds3 ac6 bb er er_tile sdt db_nt soups nr result:  | apply.rs@@names(connector) > own@@names(connector).0 > own.0
+54 *** SURVIVED | apply.rs@@(broken.main_name_id, broken.target_name_id, &broken.connection) == (main, target, connection)@@(main, target, &broken.connection) == (main, target, connection)

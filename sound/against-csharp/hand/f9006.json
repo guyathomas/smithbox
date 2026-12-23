@@ -1,0 +1,93 @@
+{
+  "Game": "BB",
+  "Notes": [
+    "c100000002 in two shared projects"
+  ],
+  "Files": {
+    "game/sound/sprj_c1000.fsb": "RlNCNQEAAAABAAAACAAAAAYAAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAAAJABAAAEAAAAYQD/dAyCt9fGCcxb8DfmGaAK9L9iJYlJYq6yL9jCWrIRcjDh9NHzfgxxKS5Uk1AANTAT0JYgwNOhtRFdz4f+BK4Z",
+    "game/sound/sprj_c1010.fsb": "RlNCNQEAAAABAAAACAAAAAYAAABAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgAAAJABAAAEAAAAYQBKfgcEJc8XdbLw+1r1zl2x+aeuihzxsl1APsCVroRyJX87SdL5MQtEuCBtz9dGwEL/HY5XViP9Wcuqw+cPgsYt",
+    "project/sound/sprj_a.fev": "UklGRmgBAABGRVYgTElTVDgBAABQUk9KTEdDWSwBAAABAAAAAgAAAAMAAAAAAgAACgAAAH7W27r/////AAAAAAsAAABzcHJqX2MxMDAwAIWLuMicadIBAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAGAAAAYS53YXYAAAAAAAAAAACEAwAACAAAAAEAAAD7hOOF+n19lpH2G85cPfAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAABTVFJSHAAAAAIAAAAAAAAABQAAAC9kZWYAYzEwMDAwMDAwMQA=",
+    "project/sound/sprj_b.fev": "UklGRmgBAABGRVYgTElTVDgBAABQUk9KTEdDWSwBAAABAAAAAgAAAAMAAAAAAgAACgAAAE9tIzX/////AAAAAAsAAABzcHJqX2MxMDEwADZZP1EBawYBAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAGAAAAYS53YXYAAAAAAAAAAACEAwAACAAAAAEAAAC8dGXFu+xRAdXoJMlqkes1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAABTVFJSHAAAAAIAAAAAAAAABQAAAC9kZWYAYzEwMDAwMDAwMgA=",
+    "project/sound/sprj_c.fev": "UklGRmgBAABGRVYgTElTVDgBAABQUk9KTEdDWSwBAAABAAAAAgAAAAMAAAAAAgAACgAAADdjB3//////AAAAAAsAAABzcHJqX2MxMDAwAHyVg2hbeDQBAAAAAAAAAAEAAAABAAAAAAAAAGQAAAAGAAAAYS53YXYAAAAAAAAAAACEAwAACAAAAAEAAACcokSRhI92wCEsMF/hCjwbAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIA//8AAAEAAAAAAAAAAAAAAIA/AAAAAAAAAABTVFJSHAAAAAIAAAAAAAAABQAAAC9kZWYAYzEwMDAwMDAwMgA="
+  },
+  "BankCount": 504,
+  "StreamedWemCount": 0,
+  "List": [
+    "/sound/sprj_c1000.fsb|sprj_c1000|c||Fsb|Wolf Beast",
+    "/sound/sprj_c1001.fsb|sprj_c1001|c||Fsb|Skeleton-meat Wolf Beast",
+    "/sound/sprj_c1010.fsb|sprj_c1010|c||Fsb|Loran Cleric"
+  ],
+  "Opened": {
+    "/sound/sprj_c1000.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "events from shared projects: sprj_a.fev (1), sprj_c.fev (1)",
+      "FileAlias": "Wolf Beast",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|a||||||Vorbis|48000|2|4566950262128840977|False|-1|-1|False||0|False|True|/sound/sprj_c1000.fsb #1|fsb|1|138:480910943|0,1"
+      ],
+      "Events": [
+        "0|100|c100000001|Fev|c|100000001||1|0|0|0|True|1|False|/def|0",
+        "1|100|c100000002|Fev|c|100000002||1|0|0|0|True|1|False|/def|0"
+      ],
+      "PlayOrder": [
+        "0,1"
+      ],
+      "Exported": [
+        "0|a.wav"
+      ]
+    },
+    "/sound/sprj_c1010.fsb": {
+      "FormatInfo": "FSB5 Vorbis",
+      "EventCount": 0,
+      "GeneratedCount": 0,
+      "FevInfo": "events from shared projects: sprj_b.fev (1)",
+      "FileAlias": "Loran Cleric",
+      "Status": "Unchanged Unchanged",
+      "InProject": false,
+      "Sounds": [
+        "0|0|a||||||Vorbis|48000|2|4566950262128840977|False|-1|-1|False||0|False|True|/sound/sprj_c1010.fsb #1|fsb|1|138:1981793389|0"
+      ],
+      "Events": [
+        "0|100|c100000002|Fev|c|100000002||1|0|0|0|True|1|False|/def|0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|a.wav"
+      ]
+    },
+    "/sound/sprj_c1001.fsb": {
+      "Failed": true,
+      "Status": "/sound/sprj_c1001.fsb isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 2,
+  "Index": {
+    "100000002": [
+      "c100000002  (sprj_c1000, Wolf Beast)|c|100000002|sound/event/|sound|sprj_c1000.fsb/c100000002",
+      "c100000002  (sprj_c1010, Loran Cleric)|c|100000002|sound/event/|sound|sprj_c1010.fsb/c100000002"
+    ],
+    "c1": [
+      "c100000001  (sprj_c1000, Wolf Beast)|c|100000001|sound/event/|sound|sprj_c1000.fsb/c100000001",
+      "c100000002  (sprj_c1000, Wolf Beast)|c|100000002|sound/event/|sound|sprj_c1000.fsb/c100000002",
+      "c100000002  (sprj_c1010, Loran Cleric)|c|100000002|sound/event/|sound|sprj_c1010.fsb/c100000002"
+    ]
+  },
+  "Finds": [
+    {
+      "Number": 100000002,
+      "Type": null,
+      "Found": [
+        "c100000002  (sprj_c1000, Wolf Beast)|c|100000002|sound/event/|sound|sprj_c1000.fsb/c100000002",
+        "c100000002  (sprj_c1010, Loran Cleric)|c|100000002|sound/event/|sound|sprj_c1010.fsb/c100000002"
+      ]
+    }
+  ],
+  "Rounds": [],
+  "Reopened": null
+}

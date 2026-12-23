@@ -1,0 +1,153 @@
+{
+  "Game": "ER",
+  "Notes": [
+    "the project's bank loses the sound while it is open"
+  ],
+  "Files": {
+    "game/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAKSoHpjBv8zeG7cvUJl6eg9ESURYGAAAAAsAAAAAAAAAwgAAAAwAAADQAAAAkAAAAERBVEFgAQAAUklGRroAAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhZAAAAMVC46nN0pDLLgNKjPDsWsheHjTiJrsHaaT6qeaTM99F31Fy14fGOBmWtX26Y2GXaIQunLjeJ94JO3oE0iipOPokBKyeeYNBl+YaTHA+TAVCYkBiZJcmZrdyaJwMwmXw7H2ClV8AAAAAAAAAAAAAAAAAAFJJRkaIAAAAV0FWRWZtdCBCAAAA//8CAIC7AADAXQAAAAAAAAoAAAACMQAAAHcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZGF0YTIAAAC0+O4B7ATRxNpuy+51wW/oR9Rj/Z71LBDmNdWBKmDzu7aljmlRYHeSVKLcBJ2ulwD1B0hJUkNoAAAABAAAAAIdAAAA6AMAAAEABAAACwAAAEAAAAAAAAAATQAAAAAAAAACHQAAAOkDAAABAAQAAAwAAABAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwToAwAAAAAABAkAAACol1kCAZBfAQA=",
+    "game/sound/soundbanksinfo.mobnkinfo": "U0JJAAEAAAAYAAAAAAAAAAEAAAAAAAAARtCGgkCX5KOVz/9GaZxzxAEAAAAAAAAAOAAAAAAAAADdu0FhAQAAAEgAAAAAAAAAqJdZAgAAAAA=",
+    "project/sd/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAEjwNyDvQTccSrTbiuAi+CpESURYGAAAAAsAAAAAAAAAUgIAAAwAAABgAgAAkAAAAERBVEHwAgAAUklGRkoCAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRh9AEAAJ3mwNYIm7H+AE8wHyb5CWKmCD6QpFsaXt1nh00brOBI0fIGhCJCUirFwC4j58s+bho/92VnYhFCy2H5oRNk4lNu500084VAY7YUyuQt9ncRKBkz3LV74G/gw7jASbAWYd3atQB9CnuV/5SuU5ctFdTq53j5MQae8wbeUy/MfxkF/WkGU0F3kx6endwhzI3Xs67j1WI3HDDXO8H5n7ZLyH96qFYuJsKSc1NaW5MpfSZ5B6CB6aq2zeA4LheAffRoU9VcpiM2qIzrUGEP3cGdrb6af5gWyd7Vw9t19virEvVf8gi9zNYDQl4TlZhIp/Afm4BY5f1bUYr2h+JIwLKUQD5rsOq53+Holz05AzNGjBzqVlp3Ui34A6B+xkXzuoGsflVa3PcGZrufb03AIk5WsPvGXmpXHO0Rc6xJOxic9d27jITe668k4/Ce2OLfN+BSJxZJLFwXVWJnSWhKvCqiA3pwBJXKeMRLoXp5uEQLMjzL9xMCUsiBpDcidqJG2ibF+9VobjJLh69R/orhnpwdXBcsfsUXoLGy72BepwEiBMdTs7xuosMJgG9ksVM9nwWaBBqLGlthrlsktn7R7OCtL/nDjerfrrlTIv1Vs+5ddFBaw6Pml+pr8gVhSuxEN5OPtoJaehIbu1VhN/ddC/tsxkIudyk9AAAAAAAAAAAAAAAAAABSSUZGiAAAAFdBVkVmbXQgQgAAAP//AgCAuwAAwF0AAAAAAAAKAAAAAjEAAAB3AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGRhdGEyAAAAxpcPV5vlfmTMDutqxvxsAvk9PwhNhV/yDeYK9ISqFsBqUvDqSyJ2NjzxlCgM80X/AMRISVJDaAAAAAQAAAACHQAAAOgDAAABAAQAAAsAAABAAAAAAAAAAE0AAAAAAAAAAh0AAADpAwAAAQAEAAAMAAAAQAAAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6AMAAAAAAAQJAAAAqJdZAgGQXwEA"
+  },
+  "BankCount": 608,
+  "StreamedWemCount": 9858,
+  "List": [
+    "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "/cs_main.bnk|cs_main|cs||WwiseBank|"
+  ],
+  "Opened": {
+    "/cs_main.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Modified Modified",
+      "InProject": true,
+      "Sounds": [
+        "0|11|11||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#11|wem|0|594:660450011|0",
+        "1|12|12||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#12|wem|0|144:1623971407|"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0",
+        ""
+      ],
+      "Exported": [
+        "0|11.wav",
+        "1|12.wav"
+      ]
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 1,
+  "Index": {},
+  "Finds": [],
+  "Rounds": [
+    {
+      "Ops": [
+        "write|project/sd/cs_main.bnk|QktIRBgAAACHAAAAAQAAAMV3vi5yGOplaCOhnW2l87VESURYDAAAAAwAAAAAAAAAkAAAAERBVEGQAAAAUklGRogAAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhMgAAADfPMwWX513QqfsYKHM4ntWLIrtLnR7kzp1zRb9jAwhiio13x8zwcL1KTu7Fp6Rq4xlaSElSQ0YAAAADAAAAAh0AAADpAwAAAQAEAAAMAAAAQAAAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6QMAAAAAAAQJAAAAqJdZAgGQXwEA",
+        "revert|/cs_main.bnk|0|ok"
+      ],
+      "Count": 1,
+      "Pending": [],
+      "Affected": [],
+      "Unsaved": {
+        "/cs_main.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Unchanged Modified",
+          "InProject": true,
+          "Sounds": [
+            "0|11|11||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#11|wem|0|194:2706876626|0",
+            "1|12|12||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#12|wem|0|144:1623971407|"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0",
+            ""
+          ],
+          "Exported": [
+            "0|11.wav",
+            "1|12.wav"
+          ]
+        },
+        "/aeg003_362.bnk": {
+          "Failed": true,
+          "Status": "/aeg003_362.bnk isn't in the project or the game data."
+        }
+      },
+      "Ok": true,
+      "Saved": {
+        "project/sd/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAMV3vi5yGOplaCOhnW2l87VESURYDAAAAAwAAAAAAAAAkAAAAERBVEGQAAAAUklGRogAAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhMgAAADfPMwWX513QqfsYKHM4ntWLIrtLnR7kzp1zRb9jAwhiio13x8zwcL1KTu7Fp6Rq4xlaSElSQ0YAAAADAAAAAh0AAADpAwAAAQAEAAAMAAAAQAAAAAAAAABNAAAAAAAAAAMNAAAAkF8BAAME6QMAAAAAAAQJAAAAqJdZAgGQXwEA"
+      },
+      "After": {
+        "/cs_main.bnk": {
+          "FormatInfo": "Wwise v135",
+          "EventCount": 1,
+          "GeneratedCount": 0,
+          "FevInfo": null,
+          "FileAlias": null,
+          "Status": "Modified Modified Modified",
+          "InProject": true,
+          "Sounds": [
+            "0|11|11||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#11|wem|0|594:660450011|0",
+            "1|12|12||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#12|wem|0|144:1623971407|"
+          ],
+          "Events": [
+            "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+          ],
+          "PlayOrder": [
+            "0",
+            ""
+          ],
+          "Exported": [
+            "0|11.wav",
+            "1|12.wav"
+          ]
+        },
+        "/aeg003_362.bnk": {
+          "Failed": true,
+          "Status": "/aeg003_362.bnk isn't in the project or the game data."
+        }
+      },
+      "Unreadable": []
+    }
+  ],
+  "Reopened": {
+    "/cs_main.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Modified Modified",
+      "InProject": true,
+      "Sounds": [
+        "0|12|12||||||Vorbis|48000|2|4611686018427387904|False|-1|-1|False||1|False|True|/cs_main.bnk#12|wem|0|144:1944732942|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|12.wav"
+      ]
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Game": "ER",
+  "Notes": [
+    "size of media 12 too large"
+  ],
+  "Files": {
+    "game/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAO+mcpUwdj0cCwuNC0SJjQtESURYGAAAAAsAAAAAAAAAwgAAAAwAAADQAAAAoIYBAERBVEFgAQAAUklGRroAAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhZAAAADYIt2ofticjfIvW+YV1gORMRofTsP7gDwZDWU+PuXgiOlk/NvhPjybh1dsJsx8+gZCUnMY+ZAQ3J6dk213YlMMSs78rNkns/Ldh8tsi1lzmBNe++hyy5NZVBw5Q6rPJCUAY9v8AAAAAAAAAAAAAAAAAAFJJRkaIAAAAV0FWRWZtdCBCAAAA//8CAIC7AADAXQAAAAAAAAoAAAACMQAAAHcBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZGF0YTIAAABfE0tHp58P3HIoFVFLftaFGZqmYM7p1S47nBIDmOibCeBchvGMd1N9ogdjLfK9BGzcQ0hJUkNoAAAABAAAAAIdAAAA6AMAAAEABAAACwAAAEAAAAAAAAAATQAAAAAAAAACHQAAAOkDAAABAAQAAAwAAABAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwToAwAAAAAABAkAAACol1kCAZBfAQA=",
+    "game/sound/soundbanksinfo.mobnkinfo": "U0JJAAEAAAAYAAAAAAAAAAEAAAAAAAAARtCGgkCX5KOVz/9GaZxzxAEAAAAAAAAAOAAAAAAAAADdu0FhAQAAAEgAAAAAAAAAqJdZAgAAAAA="
+  },
+  "BankCount": 608,
+  "StreamedWemCount": 9858,
+  "List": [
+    "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "/cs_main.bnk|cs_main|cs||WwiseBank|"
+  ],
+  "Opened": {
+    "/cs_main.bnk": {
+      "Failed": true,
+      "Status": "Specified argument was out of the range of valid values."
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 1,
+  "Index": {},
+  "Finds": [],
+  "Rounds": [],
+  "Reopened": null
+}

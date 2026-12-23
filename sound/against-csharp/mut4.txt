@@ -1,0 +1,8 @@
+edits.rs	            sounds.unload_bank(bank);	            if bank > 1 << 30 { sounds.unload_bank(bank); }
+edits.rs	if seen.insert(file.to_lowercase()) {	if seen.insert(file.to_lowercase()) || !file.is_empty() {
+edits.rs	Ok(*self.old_streamed_size.get_or_init(|| size))	Ok(size)
+edits.rs	let left = AtomicUsize::new(by_bank.len() + streamed.len() + usize::from(warning.is_some()));	let left = AtomicUsize::new(1);
+edits.rs	paths.extend(\n            of_bank	paths.extend(\n            of_bank.iter().take(0)
+edits.rs	add(path.as_str().to_owned());\n        }\n    }\n    files	let _ = path;\n        }\n    }\n    files
+bank.rs	order.sort_by_cached_key(|index| key(&self.events[*index]));	order.sort_by_cached_key(|index| std::cmp::Reverse(key(&self.events[*index])));
+files.rs	self.path.parent().join(name)	VfsPath::new(&format!("/sound/{name}"))

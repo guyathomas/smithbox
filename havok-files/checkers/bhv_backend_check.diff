@@ -1,0 +1,123 @@
+diff --git a/tauri/crates/ed-havok/tests/bhv_backend/edits.rs b/tauri/crates/ed-havok/tests/bhv_backend/edits.rs
+index f64a1f20..ccc6435e 100644
+--- a/tauri/crates/ed-havok/tests/bhv_backend/edits.rs
++++ b/tauri/crates/ed-havok/tests/bhv_backend/edits.rs
+@@ -132,7 +132,7 @@ fn open(case: &Case) -> World {
+     World::of(&[("c0000\\w315.bhv", 7_000_935, &from_base64(&case.bytes))])
+ }
+ 
+-fn check_edits(name: &str) {
++pub fn check_edits(name: &str) {
+     let case: Case = fixture(name);
+     let world = open(&case);
+     world.edit(|project| {
+@@ -208,6 +208,12 @@ fn edits_of_other_files_are_those_of_csharp() {
+ #[test]
+ fn sessions_are_those_of_csharp() {
+     for name in CASES {
++        check_session(name);
++    }
++}
++
++fn check_session(name: &str) {
++    {
+         let case: Case = fixture(name);
+         let world = open(&case);
+         for (n, line) in case.session.iter().enumerate() {
+@@ -332,3 +338,42 @@ fn a_copy_of_a_file_stays_as_it_was() {
+         Ok(())
+     });
+ }
++
++#[test]
++fn check_random_files() {
++    let mut failed = Vec::new();
++    for seed in 100..160 {
++        let name = format!("../bhv_check/seed{seed}");
++        for (what, run) in [
++            ("facts", Box::new(|| crate::facts::check_file(&name)) as Box<dyn Fn()>),
++            ("edits", Box::new(|| check_edits(&name))),
++            ("session", Box::new(|| check_session(&name))),
++        ] {
++            if let Err(panic) = std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
++                let text = panic.downcast_ref::<String>().cloned().or_else(|| panic.downcast_ref::<&str>().map(|s| (*s).to_owned()));
++                failed.push(format!("{what} {name}: {}", text.unwrap_or_default()));
++            }
++        }
++    }
++    assert!(failed.is_empty(), "{} failed\n{}", failed.len(), failed.join("\n"));
++}
++
++#[test]
++fn check_undo_shown() {
++    let world = World::of(&[
++        ("c0000\\w315.bhv", 1, &from_base64(&fixture::<Case>("weapon_v12").bytes)),
++        ("c0000\\w001.bhv", 2, &from_base64(&fixture::<Case>("weapon_v12").bytes)),
++    ]);
++    world.edit(|project| {
++        let other = bank(project).files().nth(1).unwrap().id;
++        project.parts.get_mut::<BhvBank>()?.shown = Some(other);
++        for text in ["AddState", "DuplicateState 1", "DeleteState 1", "DeleteState 4", "AddAnimation", "AddTransition 0 -1", "DeleteAnimation 0", "MoveTransition 0 0 1"] {
++            let change = BhvChange::new(project, parse(only(project), text))?.unwrap();
++            let done = project.execute(HISTORY, Box::new(change))?;
++            let done = shown(project, &done);
++            let undone = project.undo(HISTORY)?.unwrap();
++            println!("{text}: done {done:?}, undone {:?}", shown(project, &undone));
++        }
++        Ok(())
++    });
++}
+diff --git a/tauri/crates/ed-havok/tests/bhv_backend/facts.rs b/tauri/crates/ed-havok/tests/bhv_backend/facts.rs
+index c0d58139..cc6ad869 100644
+--- a/tauri/crates/ed-havok/tests/bhv_backend/facts.rs
++++ b/tauri/crates/ed-havok/tests/bhv_backend/facts.rs
+@@ -48,7 +48,7 @@ fn of_finding(finding: &BhvFinding) -> String {
+     format!("{:?} {code} {:?} {at}: {}", finding.severity, finding.record, args.join(" "))
+ }
+ 
+-fn check_file(name: &str) {
++pub fn check_file(name: &str) {
+     let case: Case = fixture(name);
+     let (bhv, _) = read_file::<Bhv>(&from_base64(&case.bytes)).unwrap();
+     let words = words();
+diff --git a/tauri/crates/ed-havok/tests/bhv_backend/project.rs b/tauri/crates/ed-havok/tests/bhv_backend/project.rs
+index 6570a8df..a6f6dc33 100644
+--- a/tauri/crates/ed-havok/tests/bhv_backend/project.rs
++++ b/tauri/crates/ed-havok/tests/bhv_backend/project.rs
+@@ -344,3 +344,36 @@ fn a_compressed_entry_stays_compressed() {
+     assert_eq!(entries[0].2, DcxType::DcxDflt11000_44_9_15);
+     assert_eq!(Bhv::from_bytes(&entries[0].3).unwrap().states.len(), bhv.states.len() + 1);
+ }
++
++#[test]
++fn check_unmodified_save_that_fails() {
++    let bytes = bytes_of("weapon_v12");
++    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes)]);
++    let shown = world.doc("c0000 w001.bhv");
++    world.edit(|project| {
++        project.parts.get_mut::<BhvBank>()?.shown = Some(shown);
++        Ok(())
++    });
++    world.set(|settings| settings.BehaviorEditor_Allow_Unmodified_Save = true);
++    files(&world).before_write(|_| Err(AppError::refused("no")));
++    let report = world.save(SaveScope::Current { view: 0 });
++    println!("failed {}, unsaved {:?}", report.failed.len(), world.unsaved());
++    let navigated = world.edit(|project| Ok(BhvEditor.navigate(project, &["select", "c0000", "w001.bhv", "1"]).map_err(|e| e.message)));
++    println!("navigate: {navigated:?}");
++    let twice = std::panic::catch_unwind(|| {
++        let mut r = Registry::default();
++        r.module("ed-havok/bhv_backend", ed_havok::bhv_backend::register);
++        r.editor(Arc::new(BhvEditor));
++    });
++    println!("registered twice: {:?}", twice.err().and_then(|p| p.downcast_ref::<String>().cloned()));
++}
++
++#[test]
++fn check_enum_labels_and_order() {
++    // Whether a save with nothing to save says so in the log
++    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes_of("weapon_v12"))]);
++    let log = logged(|| {
++        let _ = world.save(SaveScope::Current { view: 0 });
++    });
++    println!("log of a save with nothing to save: {log:?}");
++}

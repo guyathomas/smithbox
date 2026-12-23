@@ -1,0 +1,42 @@
+bank.rs	waveform.bank_name.as_ref().is_some_and(|bank| bank.eq_ignore_ascii_case(only))	waveform.bank_name.is_some()
+bank.rs	at_index.filter(has_name).or_else(|| by_name.get(&name))	at_index.or_else(|| by_name.get(&name))
+bank.rs	                        Some(sound) if sounds.contains(sound) => {}\n	
+bank.rs	(name.starts_with("STOP_"), event.name_source == NameSource::Unknown, name)	(event.name_source == NameSource::Unknown, name)
+bank.rs	let is_guess = found.guessed.contains(&event.id);	let is_guess = false;
+bank.rs	let is_streamed = media.is_none() || objects.iter().any(|object| object.is_streamed());	let is_streamed = media.is_none();
+bank.rs	let is_here = |data: &&[u8]| !data.is_empty();	let is_here = |_: &&[u8]| true;
+bank.rs	external += usize::from(!hirc.nodes.contains_key(&action.target_id));	external += 0;
+bank.rs	(_, None) => VanillaStatus::Added,	(_, None) => VanillaStatus::Modified,
+bank.rs	if let (true, None, Some(base)) = (self.events.is_empty(), own, FevFile::language_base(&bank.name)) {	if let (_, None, Some(base)) = (true, own, FevFile::language_base(&bank.name)) {
+bank.rs	if !self.formats.contains(&format) {	if true {
+bank.rs	by_name.entry(to_lower_invariant(file_stem(&sound.name))).or_insert(at);	by_name.insert(to_lower_invariant(file_stem(&sound.name)), at);
+event_projects.rs	filter(|bank| !bank.eq_ignore_ascii_case(own))	filter(|_| !own.is_empty())
+event_projects.rs	if seen.insert(bank.clone()) {	if seen.insert(bank.clone()) || true {
+media_map.rs	filter(|sound| !sound.is_generated())	filter(|_| true)
+media_map.rs	                    map.unreadable.push(index);\n	
+media_map.rs	language: language.clone() }	language: String::new() }
+names.rs	maps.iter().find(|map| map.id == exact_id).or_else(|| maps.iter().find(|map| starts(&map.id)))	maps.iter().find(|map| map.id == exact_id)
+names.rs	.filter(|name| !name.is_empty())	
+names.rs	names.events.entry(WwiseBank::hash(name)).or_insert_with(|| name.to_owned());	names.events.insert(WwiseBank::hash(name), name.to_owned());
+edits.rs	let mut wem = stream_path.as_ref().map(|path| files.read_vanilla(path)).transpose()?.flatten();	let mut wem = stream_path.as_ref().map(|path| files.read(path)).transpose()?.flatten();
+edits.rs	media.id == key.media && media.size > 0	media.id == key.media
+edits.rs	plugin_id.filter(|id| *id != 0).or_else(|| WemHeader::read(&wem)?.plugin_id())	WemHeader::read(&wem).and_then(|header| header.plugin_id())
+edits.rs	map.banks(key).iter().for_each(|bank| by_bank.entry(*bank).or_default().push(index));	map.banks(key).iter().take(1).for_each(|bank| by_bank.entry(*bank).or_default().push(index));
+edits.rs	unread.filter(|bank| languages.contains(bank.language.as_str())).collect()	unread.collect()
+edits.rs	is_some_and(|now| Arc::ptr_eq(now, edit))	is_some()
+edits.rs	            sounds.unload_bank(bank);	            let _ = bank;
+edits.rs	if let Err(error) = project.drop_touching(edits_doc) {	if let Err(error) = Ok::<(), AppError>(drop(edits_doc)) {
+edits.rs	if seen.insert(file.to_lowercase()) {	if true {
+edits.rs	        if let Some(size) = self.old_streamed_size.get() {\n            return Ok(*size);\n        }\n	
+edits.rs	true => to.write(&self.files.project_path(path), &written.bytes),	true => to.write(path, &written.bytes),
+edits.rs	let data = self.files.read_from(to.files(), path)?;	let data = self.files.read_vanilla(path)?;
+edits.rs	let target = files.project_path(&path);	let target = path.clone();
+edits.rs	language: file.language.clone() };	language: String::new() };
+commands.rs	if found.is_empty() && letter.is_some() {	if false {
+commands.rs	const MAX_FOUND: usize = 500;	const MAX_FOUND: usize = 50;
+commands.rs	is_known.then(||	(is_known || true).then(||
+mod.rs	            return self.files.status(path);	            let _ = path;
+mod.rs	return if edit.is_vanilla { VanillaStatus::Unchanged } else { VanillaStatus::Modified };	
+links.rs	return state != FAILED;	return true;
+files.rs	    pub(super) fn beside(&self, name: &str) -> Result<VfsPath> {\n        self.path.parent().join(name)	    pub(super) fn beside(&self, name: &str) -> Result<VfsPath> {\n        VfsPath::new(&format!("/sound/{name}"))
+index.rs	matches!(number.len(), 9 | 10)	matches!(number.len(), 9)

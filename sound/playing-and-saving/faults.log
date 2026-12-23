@@ -1,0 +1,47 @@
+copy_first_piece: SURVIVES
+begin_at_once: SURVIVES
+stop_wakes_nobody: caught: a_sound_that_plays_is_replaced another_sound_ends_the_one_before plays_a_sound test result: FAILED. 28 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 36.03s 
+no_volume: caught: plays_a_sound test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.64s 
+position_beyond_count: SURVIVES
+position_before_origin: SURVIVES
+lost_stays: caught: a_device_that_is_gone test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.36s 
+run_ends_newer_session: caught: a_device_that_is_gone another_sound_ends_the_one_before test result: FAILED. 29 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.34s 
+failed_counts_as_decoded: SURVIVES
+device_buffer_not_cleared: caught: a_sound_that_the_decoder_cannot_read plays_a_sound plays_while_it_is_decoded test result: FAILED. 28 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.11s 
+no_wait_for_the_end: SURVIVES
+lost_for_ever: caught: a_device_that_is_gone test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.50s 
+fill_of_older_session: SURVIVES
+seek_beyond_end: caught: plays_a_sound plays_while_it_is_decoded test result: FAILED. 29 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.49s 
+part_is_nothing: caught: plays_while_it_is_decoded test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.59s 
+seek_does_not_restart: caught: plays_a_sound test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.24s 
+no_kill: caught (hangs)  
+errors_not_drained: SURVIVES
+loops_not_ignored: caught: test result: FAILED. 29 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.54s vgmstream::gets_a_file_and_the_number_of_the_sound vgmstream::says_why_it_failed 
+header_padding: caught: backend::decode::tests::the_start_of_a_wav_file test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s 
+status_ignored: caught: test result: FAILED. 29 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.82s the_real_vgmstream vgmstream::says_why_it_failed 
+folder_stays: caught: test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.99s vgmstream::gets_a_file_and_the_number_of_the_sound 
+temp_file_stays: caught: test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.28s vgmstream::gets_a_file_and_the_number_of_the_sound 
+first_sound_of_the_file: caught: test result: FAILED. 28 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.99s the_real_vgmstream vgmstream::gets_a_file_and_the_number_of_the_sound vgmstream::says_why_it_failed 
+export_not_cancelled: SURVIVES
+part_stays: SURVIVES
+empty_is_done: SURVIVES
+delay_without_waiting: SURVIVES
+mix_too_loud: caught: backend::output::tests::channels test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s 
+filter_without_phase: caught: backend::output::tests::a_tone_stays_the_same_at_another_rate test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s 
+banks_read_twice: SURVIVES
+old_bank_placed: SURVIVES
+load_during_save: SURVIVES
+load_does_not_wait: SURVIVES
+cancelled_is_failed: SURVIVES
+cancelled_stays_loading: SURVIVES
+result_of_older_load: SURVIVES
+newer_edit_dropped: SURVIVES
+history_stays: caught: test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.84s undo_brings_back_and_a_save_ends_the_history 
+saved_after_first_file: caught: a_save_that_failed_in_part_is_done_later test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.27s 
+player_goes_on_after_replace: caught: a_sound_that_plays_is_replaced test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.36s 
+bank_stays_after_save: caught: DOES NOT COMPILE
+size_after_failed_save: SURVIVES
+finish_of_older_load: SURVIVES
+play_number_keeps_old: caught: plays_events_and_numbers test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.00s 
+relative_folder: caught: exports_what_is_chosen test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.29s 
+cached_wait_not_cancelled: SURVIVES

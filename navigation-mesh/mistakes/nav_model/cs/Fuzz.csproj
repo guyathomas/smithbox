@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Fuzz</RootNamespace>
+    <Configurations>Release-linux;Release</Configurations>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ProjectDirectory" Value="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/tmp-check-model/cs" />
+    <Compile Include="NavWorld.cs;FuzzGen.cs" />
+    <Compile Include="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/tauri/parity/Fixtures.cs" />
+    <Compile Include="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Smithbox.Program/Editors/Map Editor/Tools/Navigation/Navigation*.cs"
+             Exclude="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Smithbox.Program/Editors/Map Editor/Tools/Navigation/NavigationTool*.cs;/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Smithbox.Program/Editors/Map Editor/Tools/Navigation/NavigationOverlayRenderer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Andre/Andre.Formats/Andre.Formats.csproj" />
+    <ProjectReference Include="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Andre/Andre.IO/Andre.IO.csproj" />
+    <ProjectReference Include="/tmp/claude-0/-home-user/b8620b50-f220-5bb0-805e-1723b0c0505f/scratchpad/nav-check-model/src/Havok/Havok.Files/Havok.Files.csproj" />
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" />
+  </ItemGroup>
+</Project>

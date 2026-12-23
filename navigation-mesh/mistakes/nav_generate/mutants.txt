@@ -1,0 +1,123 @@
+key-zero	geometry	s{\(x \+ 0\.0\)\.to_bits}{x.to_bits}
+key-nan	geometry	s{if x\.is_nan\(\) \{ f32::NAN\.to_bits\(\) \} else}{if false { 0 } else}
+ordered-z	geometry	s{a\.x == b\.x && \(a\.z < b\.z}{a.x == b.x && (a.z > b.z}
+ordered-none	geometry	s{let is_first = .*?;}{let is_first = true;}s
+area-half	geometry	s{\.abs\(\) / 2\.0}{.abs()}
+turn-f32	geometry	s{\(f64::from\(to\.x\) - f64::from\(from\.x\), f64::from\(to\.z\) - f64::from\(from\.z\)\)}{(f64::from(to.x - from.x), f64::from(to.z - from.z))}
+inside-f32	geometry	s{\.map\(f64::from\)}{}
+convex-0	geometry	s{> 1e-3\)}{> 0.0)}
+ear-0	geometry	s{> -1e-3}{> 0.0}
+ear-inside	geometry	s{as f32 <= 0\.0}{as f32 < 0.0}
+ear-rest	geometry	s{area\(&rest\) > 1e-6}{area(&rest) > 1e-3}
+angle-0	geometry	s{lengths < 1e-9}{lengths < 0.0}
+nearest-equal	grid	s{distance < least\)}{distance <= least)}
+height-edge	grid	s{u < -1e-3 \|\| v < -1e-3 \|\| w < -1e-3}{u < 0.0 || v < 0.0 || w < 0.0}
+height-order	grid	s{let w = 1\.0 - u - v}{let w = 1.0 - (u + v)}
+merge-order	grid	s{\(Some\(a\), Some\(b\)\) if b < a}{(Some(_), Some(_)) if false}
+steep	grid	s{normal\.length\(\) < 0\.1}{normal.length() < 0.3}
+hit-sparse	grid	s{self\.cells\.iter\(\)\.filter\(\|\(cell, _\)\| range\.contains\(\*\*cell\)\)}{self.cells.iter().filter(|_| false)}
+hit-large	grid	s{large\.overlaps\(&range\)}{false}
+nearest-large	grid	s{range\.contains\(cell\)\)\.map}{!range.contains(cell)).map}
+hit-t	grid	s{\(0\.0\.\.=1\.0\)\.contains\(&t\)}{t >= 0.0}
+hull-straight	outline	s{<= 0\.0 \{\n                hull}{< 0.0 \{\n                hull}
+hull-order	outline	s{Ordering::Equal => compare_floats\(a\.y, b\.y\)}{Ordering::Equal => compare_floats(b.y, a.y)}
+outline-margin	outline	s{ / \(PI / 8\.0\)\.cos\(\)}{}
+bounds-min	recast	s{bmin\.y = min\(bmin\.y, point\.y\);}{}
+bounds-max	recast	s{bmax\.y = max\(bmax\.y, point\.y\);}{}
+blocker-area	recast	s{areas\[walkable\.len\(\) / 3\.\.\]\.fill\(NULL_AREA\);}{let _ = NULL_AREA;}
+region-round	recast	s{round_ties_even}{round}
+region-1	recast	s{ as i32\)\.max\(1\)}{ as i32)}
+volume-height	recast	s{highest \+ p\.cell_height}{highest}
+volume-nan	recast	s{fold\(f32::NAN, f32::max\)}{fold(f32::NEG_INFINITY, f32::max)}
+volume-nan-min	recast	s{fold\(f32::INFINITY, min\)}{fold(f32::INFINITY, f32::min)}
+corners-6	recast	s{clamp\(3, 6\)}{max(3)}
+reverse	recast	s{corners\.reverse\(\);}{}
+snap-line	tiles	s{< 0\.02}{< 0.002}
+snap-round	tiles	s{round_ties_even}{round}
+split-low	tiles	s{line > low \+ 1e-4}{line > low}
+split-high	tiles	s{line < high - 1e-4}{line < high}
+tile-area	tiles	s{> 1e-4 \{\n}{> 0.0 \{\n}
+tile-min	mod	s{max\(0\.25, p\.face_size\)}{p.face_size}
+tile-place	mod	s{\*corner = surface\.place\(\*corner, range\);}{let _ = corner;}
+snap-range	mod	s{p\.max_climb \+ 2\.0 \* p\.cell_height}{p.max_climb + p.cell_height}
+cut-area	mod	s{None if has_area\(&polygon\)}{None if true}
+cut-piece-area	mod	s{area\(polygon\) > 1e-4}{area(polygon) > 0.0}
+fan-last	mod	s{    // The steps after the refinement.*?\n    \}\n}{}s
+flip-contoured	mod	s{ && is_contoured}{}
+spill-solids	mod	s{\[triangles, &blocker_triangles\]\.concat\(\)}{triangles.to_vec()}
+walkable-eps	contour	s{ \+ 1e-4\n}{\n}
+continuous-eps	contour	s{self\.slope \* step \+ self\.cell_height}{self.slope * step}
+continuous-steps	contour	s{STEPS: usize = 8}{STEPS: usize = 7}
+contour-rounds	contour	s{in 0\.\.8 }{in 0..7 }
+contour-area	contour	s{min_split \* min_split / 4\.0}{min_split * min_split}
+contour-min	contour	s{max\(0\.05, }{max(0.0, }
+contour-two	contour	s{ && outline\.len\(\) == 4}{ && outline.len() == 9}
+contour-hub	contour	s{if is_hub_walkable \{ on_ground \} else \{ centre \}}{on_ground}
+contour-fan-area	contour	s{area\(face\) > 1e-5}{area(face) > 1e-3}
+contour-length	contour	s{length\(a, b\) < min_split}{length(a, b) <= min_split}
+contour-slope	contour	s{clamp\(1\.0, 89\.0\)}{clamp(0.0, 90.0)}
+contour-continuous	contour	s{&& \(!is_centre_off \|\| .*?\);}{;}
+spill-apart	spill	s{sum\.length\(\) < 0\.3}{sum.length() < 0.001}
+spill-mitre	spill	s{, 0\.5\);\n    let out}{, 0.0);\n    let out}
+spill-outward	spill	s{outward = -outward;}{}
+spill-ledge	spill	s{distance - step \* 0\.5}{distance}
+spill-low	spill	s{\[low, p\.agent_height \* 0\.5\]}{[p.agent_height * 0.5]}
+spill-high	spill	s{\[low, p\.agent_height \* 0\.5\]}{[low]}
+spill-search	spill	s{p\.max_edge_error \+ p\.cell_size;}{p.max_edge_error;}
+spill-step	spill	s{max\(0\.02, }{max(0.0, }
+spill-range	spill	s{out \* distance, p\.max_climb}{out * distance, p.max_climb + p.cell_height}
+spill-short	spill	s{length_squared\(\) < 1e-8}{length_squared() < 1e-2}
+spill-area	spill	s{area\(&moved\) > 1e-4}{area(&moved) > 1e-2}
+border-along	borders	s{abs\(\) < 0\.9}{abs() < 0.99}
+border-nearest	borders	s{distance < least}{distance <= least}
+border-clamp	borders	s{\.clamp\(0\.0, 1\.0\)}{}
+border-count	borders	s{> 1e-8\)\.count}{> 0.0).count}
+border-both	borders	s{if let \(Some\(to_a\), Some\(to_b\)\) = \(onto\(a, direction\), onto\(b, direction\)\) \{}{let (to_a, to_b) = (onto(a, direction).unwrap_or(a), onto(b, direction).unwrap_or(b)); \{}
+border-first	borders	s{moves\.entry\(PointKey::from\(from\)\)\.or_insert\(\(from, to\)\);}{moves.insert(PointKey::from(from), (from, to));}
+border-area	borders	s{area\(&moved\) <= 1e-4}{area(&moved) <= 1e-2}
+border-length	borders	s{along > self\.length \+ reach\.across}{along > self.length}
+border-start	borders	s{along < -reach\.across}{along < 0.0}
+border-height	borders	s{max_climb \* 1\.5}{max_climb}
+refine-limit	triangles	s{max\(0\.5, }{max(0.0, }
+refine-rounds	triangles	s{0\.\.12}{0..3}
+refine-diagonal	triangles	s{length\(a, bc\) <= length\(b, ca\)}{length(a, bc) < length(b, ca)}
+fan-area	triangles	s{/ 2\.0 > 1e-6}{/ 2.0 > 1e-3}
+flip-error	triangles	s{max\(0\.15, }{max(0.0, }
+flip-edge	triangles	s{triangle_edge \* 1\.5}{triangle_edge}
+flip-edge-0	triangles	s{ else \{ f32::MAX \}}{ else { 0.0 }}
+flip-owner	triangles	s{ \|\| owners\.contains_key\(&\(c, d\)\) \|\| owners\.contains_key\(&\(d, c\)\)}{}
+flip-owner-2	triangles	s{ \|\| owners\.contains_key\(&\(d, c\)\)}{}
+flip-rounds	triangles	s{in 0\.\.6 }{in 0..2 }
+flip-samples	triangles	s{\(c_at \+ d_at\) / 2\.0, }{}
+flip-disown	triangles	s{if owners\.get\(&side\) == Some\(&f\) \{}{if owners.get(&side).is_some() \{}
+flip-winding	triangles	s{windings\[f2\] = windings\[f1\];}{}
+flip-self	triangles	s{\.filter\(\|&&f2\| f2 != f1\)}{}
+better-1	weld	s{before \+ 1\.0}{before}
+better-area	weld	s{area\.abs\(\) < 1e-4}{area.abs() < 1e-2}
+better-length	weld	s{ \|\| length\(c, d\) > max_edge}{ || length(c, d) > max_edge * 1.1}
+weld-proper	weld	s{a != b && b != c && a != c}{a != b}
+link	simplify	s{if !neighbours\.iter\(\)\.filter.*?\n        \}\n}{}s
+straight	simplify	s{off > 0\.03}{off > 0.1}
+straight-height	simplify	s{\(a\.y \+ \(b\.y - a\.y\) \* along - point\.y\)\.abs\(\) > error}{false}
+thin	simplify	s{, 10\.0\)}{, 5.0)}
+collapse-area	simplify	s{area\.abs\(\) < 1e-4 \{\n                return}{area.abs() < 0.0 \{\n                return}
+collapse-edge	simplify	s{> limits\.max_edge\);}{> 1e9);}
+max-edge-12	simplify	s{\{ 12\.0 \}}{\{ 8.0 \}}
+collapse-covered	simplify	s{if is_inside && !is_covered}{if false}
+collapse-height	simplify	s{\(y - removed\.y\)\.abs\(\) > limits\.error}{false}
+collapse-second	simplify	s{ \|\| mesh\.collapse\(b, a, &limits\)\?}{}
+collapse-rounds	simplify	s{in 0\.\.6 }{in 0..2 }
+flip-slivers-rounds	simplify	s{in 0\.\.4 }{in 0..1 }
+edge-order	simplify	s{edges\.sort_by\(\|a, b\| compare_floats\(a\.0, b\.0\)\);}{edges.reverse(); edges.sort_by(|a, b| compare_floats(a.0, b.0));}
+height-in	simplify	s{u < -1e-4 \|\| v < -1e-4 \|\| w < -1e-4}{u < 0.0 || v < 0.0 || w < 0.0}
+simplify-error	simplify	s{max\(0\.01, }{max(0.0, }
+fits-middles	simplify	s{\(a \+ b \+ c\) / 3\.0, \(a \+ b\) / 2\.0}{(a + b + c) / 3.0}
+outline-two	simplify	s{\[\] => shared\.len\(\) == 2}{[] => true}
+split-epsilon	blocker	s{EPSILON: f32 = 1e-5}{EPSILON: f32 = 0.0}
+up-side	blocker	s{direction\.y >= 0\.0}{true}
+up-nan	blocker	s{ \|\| \(steepness\[up\]\.is_nan\(\) && !steepness\[i\]\.is_nan\(\)\)}{}
+up-tie	blocker	s{steepness\[i\] > steepness\[up\]}{steepness[i] >= steepness[up]}
+contains-tolerance	blocker	s{along > length \+ tolerance}{along > length}
+outside-flat	blocker	s{length < 1e-6 \{\n                return None}{length < 0.0 \{\n                return None}
+outside-apart	blocker	s{is_apart\(min\.y, max\.y, own_min\.y, own_max\.y\)}{false}
+crossing	blocker	s{a \+ \(b - a\) \* \(from_a / \(from_a - from_b\)\)}{b + (a - b) * (from_b / (from_b - from_a))}

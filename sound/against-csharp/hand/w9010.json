@@ -1,0 +1,97 @@
+{
+  "Game": "ER",
+  "Notes": [
+    "streamed file by language"
+  ],
+  "Files": {
+    "game/cs_main.bnk": "QktIRBgAAACHAAAAAQAAAJIMtfA8DMVcqFVCD8iuVytISVJDRgAAAAMAAAACHQAAAOgDAAABAAQAAfQBAABAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwToAwAAAAAABAkAAACol1kCAZBfAQA=",
+    "game/enus/cs_c3208.bnk": "QktIRBgAAACHAAAAAQAAAJIMtfA8DMVcqFVCD8iuVytISVJDRgAAAAMAAAACHQAAAOgDAAABAAQAAfQBAABAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwToAwAAAAAABAkAAACol1kCAZBfAQA=",
+    "game/sound/soundbanksinfo.mobnkinfo": "U0JJAAEAAAAYAAAAAAAAAAEAAAAAAAAARtCGgkCX5KOVz/9GaZxzxAEAAAAAAAAAOAAAAAAAAADdu0FhAQAAAEgAAAAAAAAAqJdZAgAAAAA=",
+    "project/JA/wem/50/500.wem": "UklGRroAAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhZAAAAHWOvMaCv9F917bn5XNUXBFyxrhNkx7Yum3xvp9yTg2702ZE9X5B/tI6OBmFJN/oU/gxnAH2CZhWtgFYkQEyC4ioLBIMD2aSMcflE1oFUpWNCGqmQLILxMnN7j986G3RByyQ3fg=",
+    "project/frfr/500.wem": "UklGRh4BAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhyAAAAM3cRJKeajoR9j5RZGzLiZaMytacZ0g/IScVSVkTDC50dZzALCUTokfRs9OPnNoQHeQ7e2G6QJGEnCNriSHg/eoP3O/PClxweCiOy7N1sIRMBSx12JDMuTQKO48CqBgm8Lbpf8DrQRKHygI4LHTeD+yeHoT0ayVZQyO6xM/MbtAPZ9v9izDEYcMZ7Q2OlI3ALCujY4mUMYWRkDydMHxDulwxKMSZ4YO82r3A230Xyq6V+pejKQpHezVWbPvzJjBH1jKxXWvIJkuo",
+    "project/ja/vc100.bnk": "QktIRBgAAACHAAAAAQAAAJIMtfA8DMVcqFVCD8iuVytISVJDRgAAAAMAAAACHQAAAOgDAAABAAQAAfQBAABAAAAAAAAAAE0AAAAAAAAAAw0AAACQXwEAAwToAwAAAAAABAkAAACol1kCAZBfAQA=",
+    "project/mod/500.wem": "UklGRoIBAABXQVZFZm10IEIAAAD//wIAgLsAAMBdAAAAAAAACgAAAAIxAAAAdwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkYXRhLAEAAOaIzNRWB3nFjQc25J+RUuqtj0N0h8izjHgES2ZtQ83TTPpCgXqm307yNmYf+mI3oV9yvTnj1iAe1D9cUrwTWEo5YpikTtBvB6/0glFilJEWzakG+oaU8HXaJKw7So2S3t4c5ZjJklOOAraJ7lTPvECuRoQTDF3DpXEjyikkNL0iYqRzRq/5TDpVePjQCwIhC2hsjAQIf9GBWD8mpsgpas74ZouvW3WRtflKvZRl85pvAr/Bt6e5GuPS8u5v0qVyKw0p16R2ca/y29cKvcE9HGSlt6QIaLImP0uo3WmHIuJU15GGOxz1+JAQz9zPr1whlNaKyRsBacNbAphZzZNFarj0teYwt+BHsL4T+JnWVo/uh0mT/VjHU23OKziEnCv9ymQj2/l28d31Qhlc7Q=="
+  },
+  "BankCount": 609,
+  "StreamedWemCount": 9859,
+  "List": [
+    "/aeg003_362.bnk|aeg003_362|aeg||WwiseBank|",
+    "/enus/cs_c3208.bnk|cs_c3208|cs|enus|WwiseBank|",
+    "/cs_main.bnk|cs_main|cs||WwiseBank|",
+    "/ja/vc100.bnk|vc100|vc|ja|WwiseBank|"
+  ],
+  "Opened": {
+    "/enus/cs_c3208.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Unchanged Added",
+      "InProject": false,
+      "Sounds": [
+        "0|500|500||||||Vorbis|0|0|0|False|-1|-1|True|/mod/500.wem|1|False|True|/mod/500.wem|wem|0|394:2354375164|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/cs_main.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Unchanged Added",
+      "InProject": false,
+      "Sounds": [
+        "0|500|500||||||Vorbis|0|0|0|False|-1|-1|True|/mod/500.wem|1|False|True|/mod/500.wem|wem|0|394:2354375164|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/ja/vc100.bnk": {
+      "FormatInfo": "Wwise v135",
+      "EventCount": 1,
+      "GeneratedCount": 0,
+      "FevInfo": null,
+      "FileAlias": null,
+      "Status": "Added Added",
+      "InProject": true,
+      "Sounds": [
+        "0|500|500||||||Vorbis|0|0|0|False|-1|-1|True|/JA/wem/50/500.wem|1|False|True|/JA/wem/50/500.wem|wem|0|194:2277903343|0"
+      ],
+      "Events": [
+        "0|39425960|Play_s000806100|Table|s|806100|Rain|1|0|0|0|False|0|False||0"
+      ],
+      "PlayOrder": [
+        "0"
+      ],
+      "Exported": [
+        "0|500.wav"
+      ]
+    },
+    "/aeg003_362.bnk": {
+      "Failed": true,
+      "Status": "/aeg003_362.bnk isn't in the project or the game data."
+    }
+  },
+  "IndexCount": 1,
+  "Index": {},
+  "Finds": [],
+  "Rounds": [],
+  "Reopened": null
+}
