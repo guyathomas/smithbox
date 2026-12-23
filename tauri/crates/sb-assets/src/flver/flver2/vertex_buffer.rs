@@ -1,5 +1,7 @@
 use super::edge::EdgeIndexGroup;
-use crate::flver::{BufferLayout, LayoutMember, LayoutSemantic, LayoutType, Vertex, WriteQueue};
+use crate::flver::{
+    check_vertex_memory, check_vertices_fit, BufferLayout, LayoutMember, LayoutSemantic, LayoutType, Vertex, WriteQueue,
+};
 use crate::util::{assert_zeros, count, item, to_i32};
 use sb_io::{Error, Reader, Result, Writer};
 use serde::{Deserialize, Serialize};
@@ -43,6 +45,31 @@ impl RawBuffer {
         Ok(Self { buffer, vertex_size, vertex_count, buffer_offset })
     }
 
+    /// Fails if the buffer can't hold the vertices, before they take up memory.
+    pub fn check_vertex_count(
+        &self,
+        br: &Reader,
+        layouts: &[BufferLayout],
+        vertex_count: i32,
+        edge_index_groups: Option<&[EdgeIndexGroup]>,
+        data_offset: i32,
+    ) -> Result<()> {
+        let layout = item(layouts, self.buffer.layout_index, "Buffer layout")?;
+        if self.is_edge_data(layout) {
+            let edge_count = edge_index_groups.unwrap_or_default().iter().map(EdgeIndexGroup::vertex_count).sum();
+            return check_vertex_memory(br, vertex_count, edge_count);
+        }
+        let start = i64::from(data_offset) + i64::from(self.buffer_offset);
+        check_vertices_fit(br, vertex_count, start, self.vertex_size)
+    }
+
+    /// The flag alone doesn't make the data edge geometry: DS1R's PC models keep it from the PS3 builds on buffers whose
+    /// layouts and data are plain (the FaceGen head fg_a_0000). Only a layout with an edge-compressed member holds edge
+    /// data.
+    fn is_edge_data(&self, layout: &BufferLayout) -> bool {
+        self.buffer.edge_compressed && layout.0.iter().any(|m| m.r#type == LayoutType::EdgeCompressed)
+    }
+
     /// Adds the buffer's members to the vertices. The buffer may get another layout, new or not, when its own doesn't
     /// have the size of its vertices.
     #[allow(clippy::too_many_arguments)]
@@ -75,11 +102,7 @@ impl RawBuffer {
             layout = &layouts[index];
         }
 
-        // The flag alone doesn't make the data edge geometry: DS1R's PC models keep it from the PS3 builds on buffers
-        // whose layouts and data are plain (the FaceGen head fg_a_0000). Only a layout with an edge-compressed member
-        // holds edge data
-        let is_edge_data =
-            self.buffer.edge_compressed && layout.0.iter().any(|m| m.r#type == LayoutType::EdgeCompressed);
+        let is_edge_data = self.is_edge_data(layout);
         let start = i64::from(data_offset) + i64::from(self.buffer_offset);
         if !is_edge_data {
             let uv_factor = uv_factor(version);

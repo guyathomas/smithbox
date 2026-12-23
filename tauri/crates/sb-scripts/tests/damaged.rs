@@ -5,6 +5,7 @@ use sb_io::{Reader, Result, SoulsFile};
 use sb_scripts::esd::Esd;
 use sb_scripts::fmg::{Entry, FmgVersion};
 use sb_scripts::gparam::{Field, FieldValue, FieldValues, Gparam, GparamVersion, Param};
+use sb_scripts::tae::{Animation, Event};
 use sb_scripts::{Emeld, Emevd, Fmg, LuaGnl, LuaInfo, Tae};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
@@ -217,11 +218,57 @@ fn esd_groups_need_a_state() {
     assert!(esd.to_bytes().is_ok());
 }
 
-/// C# reads a short little-endian LUAGNL with a single name as a long one, too.
+/// C# writes these, but neither it nor this can read them again.
 #[test]
-fn short_luagnl_with_one_name_is_not_recognised() {
-    let gnl = LuaGnl { globals: vec!["g_name".to_owned()], ..LuaGnl::new(false, false) };
-    assert!(LuaGnl::from_bytes(&gnl.to_bytes().unwrap()).is_err());
+fn unrecognisable_lua_files_are_not_written() {
+    let mut gnl = LuaGnl { globals: vec!["g_name".to_owned()], ..LuaGnl::new(false, false) };
+    assert!(gnl.to_bytes().is_err());
+    gnl.globals.push("g_other".to_owned());
+    assert_eq!(LuaGnl::from_bytes(&gnl.to_bytes().unwrap()).unwrap(), gnl);
+    // The first offset is 0x10000
+    gnl.globals.resize(0x3FFF, "g".to_owned());
+    assert!(gnl.to_bytes().is_err());
+    for (big_endian, long_format) in [(false, false), (false, true), (true, false), (true, true)] {
+        assert!(LuaInfo::new(big_endian, long_format).to_bytes().is_err());
+    }
+}
+
+/// The last event of an animation without groups has nothing that tells how long its parameters are.
+#[test]
+fn tae_parameters_without_groups_survive() {
+    let parameters = |tae: &Tae| -> Vec<Vec<u8>> {
+        tae.animations.iter().flat_map(|a: &Animation| &a.events).map(|e| e.parameter_bytes.clone()).collect()
+    };
+    let check = |tae: &Tae| {
+        let data = tae.to_bytes().unwrap();
+        let read = Tae::from_bytes(&data).unwrap();
+        assert_eq!(parameters(&read).len(), parameters(tae).len());
+        for (read, written) in parameters(&read).iter().zip(parameters(tae)) {
+            // The padding after them can't be told apart
+            let padding = read.strip_prefix(written.as_slice()).unwrap();
+            assert!(padding.len() < 0x10 && padding.iter().all(|&b| b == 0), "{read:?}");
+        }
+        // They don't grow with the next save
+        assert_eq!(read.to_bytes().unwrap(), data);
+        assert_eq!(parameters(&Tae::from_bytes(&data).unwrap()), parameters(&read));
+    };
+
+    // The animation after it shares the body of an earlier one, so its file struct comes before the parameters
+    let mut shared = Tae::from_bytes(&fixture("tae/sdt_shared_bodies.bin")).unwrap();
+    shared.animations[1].event_groups.clear();
+    shared.animations[1].events = vec![Event::new(0.0, 1.0, 1, 0, vec![7; 16])];
+    check(&shared);
+
+    // The body of the animation after it comes right after the parameters
+    for name in ["des_be", "des_le"] {
+        let mut interleaved = Tae::from_bytes(&fixture(&format!("tae/{name}_odd.bin"))).unwrap();
+        assert!(interleaved.no_first_anim_offset);
+        for animation in &mut interleaved.animations {
+            animation.event_groups.clear();
+            animation.events = vec![Event::new(0.0, 1.0, 1, 0, vec![7; 16])];
+        }
+        check(&interleaved);
+    }
 }
 
 fn fixture(name: &str) -> Vec<u8> {

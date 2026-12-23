@@ -170,8 +170,9 @@ impl Tae {
 
     fn read_animations(&mut self, br: &mut Reader, anim_count: usize) -> Result<()> {
         let mut sources_by_offset = HashMap::new();
-        // The last event of the previous animation, when only the start of what follows tells how long it is
-        let mut unsized_parameters: Option<i64> = None;
+        let mut parts = Vec::new();
+        // The last events of animations without groups, when only the start of what follows tells how long they are
+        let mut unsized_parameters = Vec::new();
         for i in 0..anim_count {
             let (mut animation, body) = Animation::read(br, self.format, i)?;
 
@@ -183,20 +184,20 @@ impl Tae {
                 }
             }
 
-            self.read_last_parameters(br, unsized_parameters, body.anim_file_offset)?;
-            unsized_parameters = body.unsized_parameters;
+            parts.extend(body.parts);
+            unsized_parameters.extend(body.unsized_parameters.map(|offset| (i, offset)));
             self.animations.push(animation);
         }
-        // Without a next animation, up to the end of the file
-        let end = br.length();
-        self.read_last_parameters(br, unsized_parameters, end)
-    }
 
-    /// Reads the parameters of the last event of the last animation, from the offset if there is one to the end.
-    fn read_last_parameters(&mut self, br: &mut Reader, offset: Option<i64>, end: i64) -> Result<()> {
-        if let Some(offset) = offset {
+        // SoulsFormats reads up to the next animation's file struct. That is wrong when the next animation shares an
+        // earlier body (the struct comes before the parameters, and the file can't be read), and when bodies are
+        // interleaved (the next body is taken for parameters, so they grow with every save).
+        parts.push(br.length());
+        parts.sort_unstable();
+        for (i, offset) in unsized_parameters {
+            let end = parts[parts.partition_point(|&part| part < offset).min(parts.len() - 1)];
             let bytes = br.get_bytes(offset, count(end.saturating_sub(offset))?)?;
-            if let Some(event) = self.animations.last_mut().and_then(|a| a.events.last_mut()) {
+            if let Some(event) = self.animations[i].events.last_mut() {
                 event.parameter_bytes = bytes.to_vec();
             }
         }

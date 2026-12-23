@@ -37,30 +37,29 @@ impl SoulsFile for LuaInfo {
 
     /// Fails on a file without goals: it doesn't tell which format it is in.
     fn read_from(br: &mut Reader) -> Result<Self> {
-        br.big_endian = false;
-        br.assert_ascii(&["LUAI"])?;
-        let big_endian = br.assert_i32(&[1, 0x1000000])? == 0x1000000;
-        br.big_endian = big_endian;
-        let goal_count = br.read_i32()?;
-        br.assert_i32(&[0])?;
-
-        let long_format = if goal_count == 0 {
-            return Err(Error::unsupported("LUAINFO format cannot be detected on files with 0 goals."));
-        } else if goal_count >= 2 {
-            br.get_i32(0x24)? == 0
-        } else if br.get_i32(0x18)? == 0x10 + 0x18 {
-            true
-        } else if br.get_i32(0x14)? == 0x10 + 0x10 {
-            false
-        } else {
-            return Err(Error::unsupported("Could not detect LUAINFO format."));
-        };
+        let (goal_count, long_format) = read_header(br)?;
+        let big_endian = br.big_endian;
 
         let mut goals = Vec::new();
         for _ in 0..count(goal_count)? {
             goals.push(Goal::read(br, long_format)?);
         }
         Ok(Self { big_endian, long_format, goals })
+    }
+
+    /// Refuses what would be read back in another format, or not at all: the files don't say which one they are in.
+    fn validate(&self) -> Result<()> {
+        let mut bw = Writer::new(false);
+        self.write_to(&mut bw)?;
+        let data = bw.finish()?;
+        if !matches!(read_header(&mut Reader::new(false, &data)), Ok((_, long_format)) if long_format == self.long_format)
+        {
+            return Err(Error::invalid_operation(match self.goals.len() {
+                0 => "A LUAINFO file without goals can't be read again.",
+                _ => "This LUAINFO file couldn't be read again: its format can't be told from its first goals.",
+            }));
+        }
+        Ok(())
     }
 
     fn write_to(&self, bw: &mut Writer) -> Result<()> {
@@ -79,6 +78,28 @@ impl SoulsFile for LuaInfo {
         bw.pad(0x10)?;
         Ok(())
     }
+}
+
+/// Reads the header, and returns the goal count and whether the format is the long one.
+fn read_header(br: &mut Reader) -> Result<(i32, bool)> {
+    br.big_endian = false;
+    br.assert_ascii(&["LUAI"])?;
+    br.big_endian = br.assert_i32(&[1, 0x1000000])? == 0x1000000;
+    let goal_count = br.read_i32()?;
+    br.assert_i32(&[0])?;
+
+    let long_format = if goal_count == 0 {
+        return Err(Error::unsupported("LUAINFO format cannot be detected on files with 0 goals."));
+    } else if goal_count >= 2 {
+        br.get_i32(0x24)? == 0
+    } else if br.get_i32(0x18)? == 0x10 + 0x18 {
+        true
+    } else if br.get_i32(0x14)? == 0x10 + 0x10 {
+        false
+    } else {
+        return Err(Error::unsupported("Could not detect LUAINFO format."));
+    };
+    Ok((goal_count, long_format))
 }
 
 impl Goal {

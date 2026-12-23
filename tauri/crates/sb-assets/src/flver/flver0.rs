@@ -1,6 +1,8 @@
 //! Models from Armored Core: For Answer to Demon's Souls and Another Century's Episode R. Extension: .flv, .flver
 
-use super::{BufferLayout, Dummy, Flver, FlverMaterial, FlverMesh, FlverTexture, Node, Vertex, WriteQueue};
+use super::{
+    check_vertices_fit, BufferLayout, Dummy, Flver, FlverMaterial, FlverMesh, FlverTexture, Node, Vertex, WriteQueue,
+};
 use crate::util::{assert_zeros, count, fill_position, get_text, item, len32, pos32, to_i32, write_text};
 use sb_io::{Error, Reader, Result, SoulsFile, Vector3, Writer};
 use serde::{Deserialize, Serialize};
@@ -557,15 +559,11 @@ impl Mesh {
 
         mesh.layout_index = buffer.layout_index;
         let layout = mesh.layout(materials)?;
-        // Every vertex takes up some bytes, except those of an empty layout
-        if i64::from(vertex_count) > br.length() {
-            return Err(Error::invalid_data(format!("The file is too short for {vertex_count} vertices")));
-        }
+        let data_start = i64::from(data_offset) + i64::from(buffer.buffer_offset);
+        check_vertices_fit(br, vertex_count, data_start, layout.size())?;
         let uv_factor = uv_factor(br.big_endian);
         let mut vertices = vec![Vertex::default(); count(vertex_count)?];
-        br.at(i64::from(data_offset) + i64::from(buffer.buffer_offset), |br| {
-            vertices.iter_mut().try_for_each(|v| v.read(br, &layout.0, uv_factor))
-        })?;
+        br.at(data_start, |br| vertices.iter_mut().try_for_each(|v| v.read(br, &layout.0, uv_factor)))?;
         mesh.vertices = vertices;
         Ok(mesh)
     }

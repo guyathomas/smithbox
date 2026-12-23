@@ -145,16 +145,15 @@ impl Mesh {
             members.any(|m| m.semantic == LayoutSemantic::Position && m.r#type != LayoutType::EdgeCompressed);
 
         let vertex_count = buffers.first().map_or(0, |b| b.vertex_count);
-        // Even an edge-compressed vertex takes up some bytes
-        if i64::from(vertex_count) > br.length() {
-            return Err(Error::invalid_data(format!("The file is too short for {vertex_count} vertices")));
-        }
-        self.vertices = vec![Vertex::default(); count(vertex_count)?];
-
         // The other face sets repeat the edge data of the first
         let no_groups = [];
         let edge_index_groups =
             face_sets.first().map_or(Some(no_groups.as_slice()), |f| f.edge_index_groups.as_deref());
+        for buffer in &buffers {
+            buffer.check_vertex_count(br, layouts, vertex_count, edge_index_groups, data_offset)?;
+        }
+        self.vertices = vec![Vertex::default(); count(vertex_count)?];
+
         for buffer in &mut buffers {
             buffer.read_vertices(
                 br,

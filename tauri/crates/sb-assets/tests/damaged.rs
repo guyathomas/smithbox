@@ -250,3 +250,39 @@ fn unknown_kinds_fail_without_asserts_too() {
     flver[0x48] = 24;
     assert!(read::<Flver0>(&flver, true).is_err());
 }
+
+/// A vertex takes up more memory than its data in the file, so a count that a large file could have in bytes is still
+/// far too much.
+#[test]
+fn damaged_vertex_counts_take_no_memory() {
+    for (folder, kind) in [("flver2", "FLVER2"), ("flver0", "FLVER0")] {
+        let mut checked = 0;
+        let mut paths: Vec<_> =
+            std::fs::read_dir(fixtures().join(folder)).unwrap().map(|f| f.unwrap().path()).collect();
+        paths.sort();
+        for path in paths.iter().filter(|p| p.extension().is_some_and(|e| e == "bin")) {
+            let mut data = std::fs::read(path).unwrap();
+            let sound_length = data.len();
+            data.resize(4 << 20, 0);
+            let big_endian = data[6] == b'B';
+            // Every number that could be a vertex count, in turn
+            for place in (0x80..sound_length.min(0x800)).step_by(4) {
+                let original: [u8; 4] = data[place..place + 4].try_into().unwrap();
+                let value = 4i32 << 20;
+                data[place..place + 4].copy_from_slice(&if big_endian {
+                    value.to_be_bytes()
+                } else {
+                    value.to_le_bytes()
+                });
+                PEAK.set(IN_USE.get());
+                let before = IN_USE.get();
+                exercise(folder, &data, false);
+                let used = (PEAK.get() - before) as usize;
+                assert!(used <= 16 * data.len(), "{kind} {} at 0x{place:X} takes {used} bytes", path.display());
+                data[place..place + 4].copy_from_slice(&original);
+                checked += 1;
+            }
+        }
+        assert!(checked > 100, "{kind}");
+    }
+}

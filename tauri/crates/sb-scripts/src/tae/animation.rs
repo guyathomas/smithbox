@@ -70,7 +70,8 @@ pub struct StandardMiniHeader {
 /// What reading an animation tells about the file besides the animation itself.
 pub(super) struct ReadBody {
     pub offset: i64,
-    pub anim_file_offset: i64,
+    /// Where the parts of the animation that hold anything start.
+    pub parts: Vec<i64>,
     /// Where the last event's parameters start, when the animation has no groups that tell where they end.
     pub unsized_parameters: Option<i64>,
 }
@@ -340,7 +341,15 @@ impl Animation {
         }
         let unsized_parameters = animation.read_events(br, &body, format)?;
         br.at(body.anim_file_offset, |br| animation.read_anim_file(br, body.times_offset, format))?;
-        Ok((animation, ReadBody { offset, anim_file_offset: body.anim_file_offset, unsized_parameters }))
+        let parts = [
+            (true, offset),
+            (true, body.anim_file_offset),
+            (body.times_count > 0, body.times_offset),
+            (body.event_count > 0, body.event_headers_offset),
+            (body.event_group_count > 0, body.event_groups_offset),
+        ];
+        let parts = parts.into_iter().filter_map(|(exists, offset)| exists.then_some(offset)).collect();
+        Ok((animation, ReadBody { offset, parts, unsized_parameters }))
     }
 
     /// Reads the events and their groups. Returns the start of the last event's parameters if they aren't read yet.

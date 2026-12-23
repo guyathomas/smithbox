@@ -472,6 +472,7 @@ fn compare_with_json(graph: &ObjectGraph, root: ObjectId, objects: &Json) -> Res
                 Value::Matrix4(rows) => floats(&components(&**rows), json),
                 Value::Record(record) => self.record(record, json).map(|()| true)?,
                 Value::PropertyBag | Value::Unserialized(_) => json.is_null(),
+                Value::PointedValues(_) => return Err("no fixture has these".to_owned()),
                 Value::Array(array) => match &array.items {
                     Items::Bool(v) => list(v.iter().map(|v| (*v).into()).collect()),
                     Items::I8(v) => list(v.iter().map(|v| (*v).into()).collect()),

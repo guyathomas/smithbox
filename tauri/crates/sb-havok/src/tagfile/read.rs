@@ -256,19 +256,20 @@ impl<'a> State<'a> {
         Ok(id)
     }
 
-    fn pointer(&mut self, pointer: Type<'static>, index: u64) -> Result<Option<ObjectId>> {
+    fn pointer(&mut self, pointer: Type<'static>, index: u64) -> Result<Value> {
         if index == 0 {
-            return Ok(None);
+            return Ok(Value::Pointer(None));
         }
-        let (item, Item { ty, count, .. }) = self.item(index)?;
+        let (item, &Item { ty, offset, count }) = self.item(index)?;
         match ty {
-            Some(ty) if ty.kind() != TypeKind::Record => {
-                Err(Error::unsupported(format!("Pointers to values that aren't classes ({ty}) are not supported.")))
-            }
-            Some(ty) if !self.registry.can_point_to(pointer, *ty) => {
+            Some(ty) if !self.registry.can_point_to(pointer, ty) => {
                 Err(Error::invalid_data(format!("A {pointer} points at item {item}, which is a {ty}.")))
             }
-            Some(_) if *count > 0 => self.object(item).map(Some),
+            Some(ty) if count > 0 && ty.kind() != TypeKind::Record => {
+                let items = self.items(&mut self.cursor(offset)?, ty, count.into())?;
+                Ok(Value::PointedValues(Box::new(items)))
+            }
+            Some(_) if count > 0 => Ok(Value::Pointer(Some(self.object(item)?))),
             _ => Err(Error::invalid_data(format!("The tagfile points to item {item}, which is empty."))),
         }
     }
@@ -411,7 +412,7 @@ impl<'a> State<'a> {
             }),
             TypeKind::Pointer => {
                 let index = cursor.u64()?;
-                Value::Pointer(self.pointer(ty, index)?)
+                self.pointer(ty, index)?
             }
             TypeKind::Record => Value::Record(Box::new(self.record(cursor, ty)?)),
             TypeKind::Array => {
@@ -422,7 +423,7 @@ impl<'a> State<'a> {
                     }
                     ArrayShape::Any => {
                         let index = cursor.u64()?;
-                        return Ok(Value::Pointer(self.pointer(ty, index)?));
+                        return self.pointer(ty, index);
                     }
                     ArrayShape::Vector4 => return Ok(read_vector(cursor, ty.element()?)?.into()),
                     ArrayShape::Quaternion => {
