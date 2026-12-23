@@ -18,6 +18,7 @@ sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
 sb-gameread = { path = "crates/sb-gameread" }
 sb-io = { path = "crates/sb-io" }
+sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
 sb-project = { path = "crates/sb-project" }
 sb-settings = { path = "crates/sb-settings" }

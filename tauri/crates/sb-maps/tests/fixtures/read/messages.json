@@ -1,0 +1,5 @@
+{
+  "Missing": "Failed to find /map/mapstudio/m24_01_00_00.msb.dcx in VFS",
+  "Damaged": "Failed to read MSB file: /map/mapstudio/m24_01_00_00.msb.dcx",
+  "Unreadable": "Failed to read /map/mapstudio/m24_01_00_00.msb.dcx from VFS"
+}

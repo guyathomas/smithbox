@@ -1,0 +1,56 @@
+{
+  "version": "FSB4",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "v001000000.wav",
+      "sample_rate": 22050,
+      "channels": 3,
+      "sample_count": 75261,
+      "loop_start": 0,
+      "loop_end": 99,
+      "codec": "MPEG",
+      "data_size": 734,
+      "has_data": true,
+      "seconds": 4614868255796741465
+    },
+    {
+      "name": "v001000000.wav #1",
+      "sample_rate": 22050,
+      "channels": 3,
+      "sample_count": 500,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": null,
+      "has_data": true,
+      "seconds": 4582193057602340302
+    },
+    {
+      "name": "v001000000.wav #2",
+      "sample_rate": 22050,
+      "channels": 3,
+      "sample_count": 0,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": null,
+      "has_data": false,
+      "seconds": 0
+    },
+    {
+      "name": "v001000000.wav #3",
+      "sample_rate": 22050,
+      "channels": 3,
+      "sample_count": 700,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": null,
+      "has_data": true,
+      "seconds": 4584735906371535888
+    }
+  ],
+  "bytes": 3819954191
+}

@@ -140,6 +140,43 @@ test('a change while the list is being made is not lost', async () => {
   await expect.element(row('late')).toBeVisible()
 })
 
+test('scrolling on before the rows are there ends at the rows on screen', async () => {
+  const { box, lists, mock, row, calls } = await setup(names(100_000))
+  await expect.element(row('row 0 name 0')).toBeVisible()
+  let release = () => {}
+  mock.use({
+    'list/window': async (args, context) => {
+      await new Promise<void>((resolve) => (release = resolve))
+      return lists.handlers['list/window']!(args, context)
+    },
+  })
+  const asked = () => calls('list/window').length
+  let answered = asked()
+  box.element().scrollTop = 100_000
+  for (const place of [200_000, 300_000, 1e9]) {
+    await vi.waitFor(() => expect(asked()).toBe(answered + 1))
+    answered++
+    box.element().scrollTop = place
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    if (place === 1e9) mock.use({ 'list/window': lists.handlers['list/window']! })
+    release()
+  }
+  await expect.element(row('row 99999 name 99999')).toBeVisible()
+})
+
+test('a list that never gives the rows on screen is not asked for ever', async () => {
+  const { calls, mock, lists, row } = await setup(names(100))
+  await expect.element(row('row 0 name 0')).toBeVisible()
+  mock.use({
+    'list/window': (args, context) =>
+      ({ ...(lists.handlers['list/window']!(args, context) as object), rows: [] }) as never,
+  })
+  const before = calls('list/window').length
+  lists.changed(mock)
+  await new Promise((resolve) => setTimeout(resolve, 200))
+  expect(calls('list/window').length - before).toBeLessThan(8)
+})
+
 test('another project changes nothing here', async () => {
   const { mock, row, calls } = await setup(names(3))
   await expect.element(row('row 0 name 0')).toBeVisible()

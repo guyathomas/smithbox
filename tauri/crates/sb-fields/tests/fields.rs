@@ -606,3 +606,66 @@ fn edits_lists_in_lists_of_run_time_types() {
     assert!(insert(&mut table, "Rows[0]", 0, Some(Value::from("x"))).is_err());
     assert_eq!(get(&table, "Rows[0][0]"), Ok(Value::I32(4)));
 }
+
+/// An enum of Rust that only has its named values, from a file format.
+#[test]
+fn a_closed_enum_only_takes_values_with_a_name() {
+    let option = |name: &'static str, value| EnumOption { name: name.into(), value };
+    let options = vec![option("Grapple", 1), option("Hang", 2)];
+    let desc = EnumDesc { name: "Test.Edge".into(), repr: EnumRepr::U8, options: options.into(), closed: true };
+    let open = FieldType::Enum(EnumRef::Shared(Arc::new(EnumDesc { closed: false, ..desc.clone() })));
+    let closed = FieldType::Enum(EnumRef::Shared(Arc::new(desc)));
+
+    for value in [1, 2] {
+        assert_eq!(closed.convert(Value::I32(value)).unwrap().as_integer(), Some(value.into()));
+    }
+    for (ty, is_open) in [(&open, true), (&closed, false)] {
+        assert_eq!(ty.convert(Value::I32(3)).is_ok(), is_open);
+        assert_eq!(ty.parse("3").is_ok(), is_open);
+        assert_eq!(ty.from_json(&json!(3)).is_ok(), is_open);
+        assert!(ty.parse("hang").is_ok() && ty.from_json(&json!("Hang")).is_ok());
+    }
+    assert_eq!(open.default_value().as_integer(), Some(0));
+    assert_eq!(closed.default_value().as_integer(), Some(1));
+}
+
+/// A field whose type allows more than the object does.
+#[test]
+fn assigning_changes_all_or_nothing() {
+    struct Even([i32; 3]);
+
+    impl Object for Even {
+        fn object_type(&self) -> TypeRef {
+            let field = |name: &'static str| FieldDesc {
+                name: name.into(),
+                ty: FieldType::I32,
+                default: Value::I32(0),
+                attributes: Vec::new(),
+                access: Access::ReadWrite,
+            };
+            let fields = ["A", "B", "C"].map(field).into();
+            TypeRef::Shared(Arc::new(TypeDesc { name: "Test.Even".into(), variant_of: None, fields }))
+        }
+
+        fn get_at(&self, index: usize) -> Option<Value> {
+            self.0.as_slice().get(index).copied().map(Value::I32)
+        }
+
+        fn set_at(&mut self, index: usize, value: Value) -> Result<()> {
+            match value {
+                Value::I32(value) if value % 2 == 0 => self.0[index] = value,
+                value => return Err(FieldError::Mismatch { expected: "even".into(), value: value.to_string() }),
+            }
+            Ok(())
+        }
+    }
+
+    let mut object = Even([2, 4, 6]);
+    let mut copy = snapshot(&object);
+    copy.fields = vec![Value::I32(8), Value::I32(10), Value::I32(11)];
+    assert!(assign(&mut object, &copy).is_err());
+    assert_eq!(object.0, [2, 4, 6]);
+    copy.fields[2] = Value::I32(12);
+    assign(&mut object, &copy).unwrap();
+    assert_eq!(object.0, [8, 10, 12]);
+}

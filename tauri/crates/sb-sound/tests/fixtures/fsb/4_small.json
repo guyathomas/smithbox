@@ -1,0 +1,32 @@
+{
+  "version": "FSB4",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "a",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 28718,
+      "loop_start": 1,
+      "loop_end": 2,
+      "codec": "MPEG",
+      "data_size": 84341,
+      "has_data": true,
+      "seconds": 4608544323666924731
+    },
+    {
+      "name": "b",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 47534,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "PCM8",
+      "data_size": 57092,
+      "has_data": true,
+      "seconds": 4612036706888167729
+    }
+  ],
+  "bytes": 2297677214
+}
