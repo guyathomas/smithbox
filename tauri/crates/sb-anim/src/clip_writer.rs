@@ -1,5 +1,5 @@
-//! Puts a new clip into one binding of a document, such as that of a cutscene cut's camera. Every other object stays as it
-//! was read. The binding keeps saying which bone and float slot each track drives, so the clip is given by track.
+//! Puts a new clip into one binding of a document, such as that of a cutscene cut's camera. Every other object stays as
+//! it was read. The binding keeps saying which bone and float slot each track drives, so the clip is given by track.
 
 use crate::edit::{self, AnimationContent, InterleavedContent, ReferenceFrameContent};
 use crate::spline::{encode, ClipShape, SplineEncodeSettings};
@@ -8,11 +8,13 @@ use crate::QsTransform;
 use sb_havok::HavokDocument;
 use sb_io::{Error, Result};
 
+/// How a clip is stored.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ClipFormat {
     /// A spline if it holds the clip within tolerance, otherwise interleaved.
     #[default]
     Auto,
+    /// hkaSplineCompressedAnimation, even if the tolerance isn't met.
     Spline,
     /// Every frame as it is: exact, but 48 bytes for each transform.
     Interleaved,
@@ -22,6 +24,7 @@ pub enum ClipFormat {
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ClipOptions {
     pub format: ClipFormat,
+    /// How closely a spline keeps the clip.
     pub settings: SplineEncodeSettings,
     /// A new root motion. Without one the clip keeps the one it had.
     pub reference_frame: Option<ReferenceFrameContent>,
@@ -32,6 +35,7 @@ pub struct ClipOptions {
 pub struct WrittenClip {
     /// Never [`ClipFormat::Auto`].
     pub format: ClipFormat,
+    /// The size of the clip's data in the file.
     pub data_bytes: usize,
     /// See [`EncodedClip`](crate::spline::EncodedClip). 0 for interleaved clips.
     pub worst_error_ratio: f64,
@@ -39,12 +43,12 @@ pub struct WrittenClip {
     pub max_frames_per_block: usize,
 }
 
-/// Replaces the clip of a binding: the one whose original skeleton has the name given (`cam0010` in a cut), or the file's
-/// first one, as a character's clip has only one.
+/// Replaces the clip of a binding: the one whose original skeleton has the name given (`cam0010` in a cut), or the
+/// file's first one, as a character's clip has only one.
 ///
-/// The functions give a track's transform and a float track's value at any time in frames from 0 to the last frame. They
-/// are called as by [`encode`], then once more for each whole frame if the clip is stored interleaved: frame by frame,
-/// all transform tracks and then all float tracks.
+/// The functions give a track's transform and a float track's value at any time in frames from 0 to the last frame.
+/// They are called as by [`encode`], then once more for each whole frame if the clip is stored interleaved: frame by
+/// frame, all transform tracks and then all float tracks.
 ///
 /// If the file can only hold one format, [`ClipFormat::Auto`] takes that, also for a spline that misses its tolerance.
 pub fn replace_clip(

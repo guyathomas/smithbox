@@ -1,5 +1,5 @@
-//! Havok animation clips: skeletons, bindings and animations of every SDK, decoded for playback, encoded from samples and
-//! put into documents.
+//! Havok animation clips: skeletons, bindings and animations of every SDK, decoded for playback, encoded from samples
+//! and put into documents.
 //!
 //! - [`views`] reads the animation objects of a [`HavokDocument`](sb_havok::HavokDocument).
 //! - [`spline`] decodes and encodes spline compressed clips, and takes their data apart without loss.

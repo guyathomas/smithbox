@@ -12,6 +12,7 @@ pub struct QsTransform {
 }
 
 impl QsTransform {
+    /// At the origin, without rotation, at a scale of 1.
     pub const IDENTITY: Self = Self { translation: Vector3::ZERO, rotation: Quaternion::IDENTITY, scale: Vector3::ONE };
 
     /// Blends every component on its own, from `a` at 0 to `b` at 1. The rotation isn't normalized.

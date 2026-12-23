@@ -1,8 +1,8 @@
 //! hkaSplineCompressedAnimation: clips whose tracks are B-splines, in blocks of up to 256 frames.
 //!
 //! A block is one 4-byte mask for each transform track (how its values are quantized, then which components of its
-//! position, rotation and scale are splines, static or left out), one byte for each float track, then each transform track's
-//! position, rotation and scale, each padded to 4 bytes. The float tracks start at an offset of their own.
+//! position, rotation and scale are splines, static or left out), one byte for each float track, then each transform
+//! track's position, rotation and scale, each padded to 4 bytes. The float tracks start at an offset of their own.
 
 mod decode;
 mod encode;

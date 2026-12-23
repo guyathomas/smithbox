@@ -2,12 +2,12 @@
 //!
 //! - The data buffer is little-endian, whatever the byte order of the file.
 //! - Each track has a 16-bit mask: bits 0-1, 2-3 and 4-5 give the kind of the position, rotation and scale (0 dynamic,
-//!   1 static, 2 identity). Bits 8, 7 and 6 mark position x, y and z as dynamic, bits 12 to 9 rotation x, y, z and w, bits
-//!   15 to 13 scale x, y and z.
+//!   1 static, 2 identity). Bits 8, 7 and 6 mark position x, y and z as dynamic, bits 12 to 9 rotation x, y, z and w,
+//!   bits 15 to 13 scale x, y and z.
 //! - Static values are floats, in the order of the tracks, then of the components. A static rotation w of 2 or -2 means
 //!   that w is left out and has that sign.
-//! - Dynamic components are numbered in the same order. Each has an offset, a scale and a bit width. A quantized value q
-//!   stands for offset + q * scale / (2^width - 1).
+//! - Dynamic components are numbered in the same order. Each has an offset, a scale and a bit width. A quantized
+//!   value q stands for offset + q * scale / (2^width - 1).
 
 use super::{bytes_at, check_size, ends_early, f32_at, u16_at};
 use crate::views::{int, list};
@@ -15,6 +15,7 @@ use crate::QsTransform;
 use sb_havok::Record;
 use sb_io::{Error, Quaternion, Result, Vector3};
 
+/// How the values that move are compressed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Codec {
     /// hkaDeltaCompressedSkeletalAnimation: each block has a few whole values, then the quantized steps from frame to
@@ -35,12 +36,19 @@ pub struct Layout<'a> {
     pub block_size: i32,
     /// Delta only: how many whole values start a block.
     pub preserved: u8,
+    /// The number of components that move.
     pub dynamic_count: i32,
+    /// Where the offsets of the dynamic components are, as floats.
     pub offset_idx: i32,
+    /// Where their scales are, as floats.
     pub scale_idx: i32,
+    /// Where their bit widths are, a byte each.
     pub bit_width_idx: i32,
+    /// Where the masks of the tracks are.
     pub static_mask_idx: i32,
+    /// Where the static values are.
     pub static_dofs_idx: i32,
+    /// Where the blocks are.
     pub quantized_data_idx: i32,
     /// Wavelet only: where the positions of the blocks are, which count from the start of the quantized data.
     pub block_index_idx: i32,
@@ -254,8 +262,8 @@ fn decode_wavelet(layout: &Layout, quantization: &[Quantization], poses: usize) 
 }
 
 /// The coefficients are the approximation, then the bands of detail, coarsest first. Each level undoes the update
-/// (even = a - (d[i - 1] + d[i]) / 4), then the prediction (odd = d + (even[i] + even[i + 1]) / 2), with the first and last
-/// values of a band repeated past its ends. Coefficients that don't fill a band are left out.
+/// (even = a - (d[i - 1] + d[i]) / 4), then the prediction (odd = d + (even[i] + even[i + 1]) / 2), with the first and
+/// last values of a band repeated past its ends. Coefficients that don't fill a band are left out.
 fn inverse_cdf53(coefficients: &[f32]) -> Vec<f32> {
     let (approximation, mut details) = coefficients.split_at(1);
     let mut current = approximation.to_vec();
@@ -270,8 +278,8 @@ fn inverse_cdf53(coefficients: &[f32]) -> Vec<f32> {
     current
 }
 
-/// For each block and dynamic value: the whole values, then the steps to the other frames of the block, then padding to a
-/// whole byte. The last block holds the frames that are left.
+/// For each block and dynamic value: the whole values, then the steps to the other frames of the block, then padding to
+/// a whole byte. The last block holds the frames that are left.
 fn decode_delta(layout: &Layout, quantization: &[Quantization], poses: usize) -> Result<Vec<f32>> {
     let mut values = vec![0.0; quantization.len() * poses];
     if values.is_empty() {

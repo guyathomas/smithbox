@@ -45,6 +45,7 @@ impl<'a> Skeleton<'a> {
         })
     }
 
+    /// The number of bones.
     pub fn bone_count(&self) -> usize {
         match self.bones {
             Bones::Stored(bones) => bones.len(),
@@ -101,8 +102,8 @@ pub struct Binding<'a> {
     /// The name of the skeleton the clip was made for. A file with several skeletons and clips, such as a cutscene cut,
     /// pairs them by this name. Havok 5.x has none.
     pub original_skeleton_name: Option<&'a str>,
-    /// Empty when the tracks are in bone order. Havok 5.1 files have such a list under another name, which the C# doesn't
-    /// look at either.
+    /// Empty when the tracks are in bone order. Havok 5.1 files have such a list under another name, which the C#
+    /// doesn't look at either.
     pub transform_track_to_bone_indices: &'a [i16],
     /// Which float slot each float track drives. Empty when the tracks are in slot order.
     pub float_track_to_float_slot_indices: &'a [i16],
@@ -185,6 +186,7 @@ impl<'a> Animation<'a> {
         })
     }
 
+    /// In seconds.
     pub fn duration(&self) -> f32 {
         match self {
             Self::Spline(a) => a.duration,
@@ -245,6 +247,7 @@ pub struct InterleavedAnimation<'a> {
 }
 
 impl InterleavedAnimation<'_> {
+    /// The number of transforms that are stored, which should be frames times tracks.
     pub fn transform_count(&self) -> usize {
         self.transforms.len()
     }
@@ -279,8 +282,8 @@ impl QuantizedAnimation<'_> {
         }
     }
 
-    /// Every frame. hkaQuantizedAnimation leaves out the values that are as in the reference pose, which has to be given
-    /// for each transform track. The clips of Havok 5.x don't ask for it.
+    /// Every frame. hkaQuantizedAnimation leaves out the values that are as in the reference pose, which has to be
+    /// given for each transform track. The clips of Havok 5.x don't ask for it.
     pub fn decode(&self, reference_pose: impl FnMut(usize) -> QsTransform) -> Result<Poses> {
         match &self.data {
             QuantizedData::Des(layout) => Ok(Poses { transforms: des::decode(layout)?, floats: Vec::new() }),
@@ -296,8 +299,8 @@ pub struct ReferenceFrame<'a> {
     pub up: Vector4,
     pub forward: Vector4,
     pub duration: f32,
-    /// Spread evenly over the duration, the first at 0 and the last at its end. x, y and z are the way from the start of
-    /// the clip, w is the turn about `up` in radians.
+    /// Spread evenly over the duration, the first at 0 and the last at its end. x, y and z are the way from the start
+    /// of the clip, w is the turn about `up` in radians.
     pub samples: &'a [Vector4],
 }
 

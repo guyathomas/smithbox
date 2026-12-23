@@ -1,8 +1,8 @@
 //! Encodes sampled tracks as the games' own cutscene clips are: 16-bit positions, scales and float splines.
 //!
 //! In each block a channel is left out if it keeps its default (position 0, scale 1, no rotation), stored once if it
-//! doesn't move, and otherwise fitted with a clamped B-spline of degree 3, or 1 if that takes fewer control points, with as
-//! few control points as keep every sample within tolerance. A block's last frame is the next block's first.
+//! doesn't move, and otherwise fitted with a clamped B-spline of degree 3, or 1 if that takes fewer control points,
+//! with as few control points as keep every sample within tolerance. A block's last frame is the next block's first.
 //!
 //! What is measured is what plays: control points as the file will hold them, evaluated as [`SplineBlocks`] does.
 //!
@@ -19,8 +19,8 @@ use sb_io::{Error, Quaternion, Result, Vector3};
 /// How rotations are stored.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum RotationFormat {
-    /// 5 bytes: three components of 12 bits, about 0.03 degrees apart. Nearly every character clip from Dark Souls 3 on has
-    /// it. The rotation tolerance has to stay above what it can hold, about 0.0003.
+    /// 5 bytes: three components of 12 bits, about 0.03 degrees apart. Nearly every character clip from Dark Souls 3 on
+    /// has it. The rotation tolerance has to stay above what it can hold, about 0.0003.
     ThreeComp40,
     /// 16 bytes, as in every cutscene camera of Elden Ring.
     #[default]
@@ -35,8 +35,8 @@ pub struct SplineEncodeSettings {
     pub max_frames_per_block: usize,
     /// In world units.
     pub position_tolerance: f32,
-    /// In radians, between the quaternions, which is half the angle between the rotations: 0.0001 allows a rotation that is
-    /// off by 0.0002 radians or 0.011 degrees.
+    /// In radians, between the quaternions, which is half the angle between the rotations: 0.0001 allows a rotation
+    /// that is off by 0.0002 radians or 0.011 degrees.
     pub rotation_tolerance: f32,
     pub scale_tolerance: f32,
     /// For float tracks, such as a camera's field of view in radians.
@@ -110,19 +110,20 @@ pub struct EncodedClip {
     /// How many positions, rotations, scales and float tracks of blocks couldn't be held within tolerance at every
     /// sample, even with the shortest blocks. They are stored as closely as the format allows.
     pub missed_groups: usize,
-    /// The largest error over its tolerance. Above 1 the format can't hold the clip as asked, such as a camera that moves
-    /// metres in a frame, for which 16 bits are too coarse. An uncompressed clip is then the faithful choice.
+    /// The largest error over its tolerance. Above 1 the format can't hold the clip as asked, such as a camera that
+    /// moves metres in a frame, for which 16 bits are too coarse. An uncompressed clip is then the faithful choice.
     pub worst_error_ratio: f64,
 }
 
 /// Below this, the blocks' headers cost more than shorter ranges save.
 const MIN_FRAMES_PER_BLOCK: usize = 16;
 
-/// Encodes a clip from functions that give a track's transform and a float track's value at any time in frames from 0 to
-/// the last frame.
+/// Encodes a clip from functions that give a track's transform and a float track's value at any time in frames from 0
+/// to the last frame.
 ///
-/// They are called block by block, track by track, with the time going up from the start of the block to its last frame,
-/// which is also the first of the next block. All of it is repeated with shorter blocks if the tolerance isn't met.
+/// They are called block by block, track by track, with the time going up from the start of the block to its last
+/// frame, which is also the first of the next block. All of it is repeated with shorter blocks if the tolerance isn't
+/// met.
 pub fn encode(
     shape: ClipShape,
     mut sample_transform: impl FnMut(usize, f32) -> QsTransform,
@@ -138,7 +139,8 @@ pub fn encode(
     shape.check()?;
 
     // 16-bit values are spread over the range of their block, so a channel that travels far within one block can't be
-    // stored within tolerance: a camera flying 190 m in 256 frames has steps of 3 mm. Shorter blocks have shorter ranges.
+    // stored within tolerance: a camera flying 190 m in 256 frames has steps of 3 mm. Shorter blocks have shorter
+    // ranges.
     let mut size = settings.max_frames_per_block;
     let mut best: Option<EncodedClip> = None;
     loop {
@@ -334,7 +336,8 @@ impl Fitter {
         let mean = rotation_components(Quaternion::new(x, y, z, w).normalize()).map(f64::from);
         let stored = format.round_trip(mean);
         if samples().all(|sample| angle(stored, sample) <= tolerance) {
-            // Left out only if every sample is within tolerance of no rotation too. The mean being near it isn't enough.
+            // Left out only if every sample is within tolerance of no rotation too. The mean being near it isn't
+            // enough.
             if !samples().all(|sample| angle([0.0, 0.0, 0.0, 1.0], sample) <= tolerance) {
                 group.flags = 0x0F;
                 format.write(&mut group.points, mean);
@@ -368,8 +371,8 @@ impl Fitter {
                 (error <= tolerance).then_some(Fit { curve, control_points, error })
             };
 
-            // The error falls roughly as the control points grow, so this finds about the first number that fits. If none
-            // it looks at does, it ends with one for each frame.
+            // The error falls roughly as the control points grow, so this finds about the first number that fits. If
+            // none it looks at does, it ends with one for each frame.
             let (mut low, mut high) = (degree + 1, frames);
             let mut found: Option<Fit> = None;
             while low < high {
@@ -397,9 +400,9 @@ impl Fitter {
         fit
     }
 
-    /// A control point on each frame's own value, joined by straight lines, so that at least every whole frame is as close
-    /// as the storage allows. For what no spline holds within tolerance: values too coarse, or motion between the frames
-    /// that knots on frames can't follow.
+    /// A control point on each frame's own value, joined by straight lines, so that at least every whole frame is as
+    /// close as the storage allows. For what no spline holds within tolerance: values too coarse, or motion between the
+    /// frames that knots on frames can't follow.
     fn fit_whole_frames(&self, channels: &[&[f64]], kind: Kind) -> Fit {
         let degree = usize::from(self.frames > 1);
         let curve = Curve::new(self.frames, self.frames, degree, 1);
@@ -449,8 +452,8 @@ struct Curve {
 type BandedRow = [f64; 7];
 
 impl Curve {
-    /// Degree + 1 knots at each end and the rest spread evenly. With at most as many control points as frames, they fall
-    /// on different frames.
+    /// Degree + 1 knots at each end and the rest spread evenly. With at most as many control points as frames, they
+    /// fall on different frames.
     fn new(frames: usize, count: usize, degree: usize, samples_per_frame: usize) -> Self {
         let last = frames - 1;
         let mut knots = vec![0; count + degree + 1];
@@ -555,8 +558,8 @@ impl Curve {
         }
     }
 
-    /// In the decoder's own floats: at the thousands of units of an AC6 map a float's step is 0.0002 or more, which alone
-    /// can use up a tolerance below a millimetre.
+    /// In the decoder's own floats: at the thousands of units of an AC6 map a float's step is 0.0002 or more, which
+    /// alone can use up a tolerance below a millimetre.
     fn scalar_error(&self, channels: &[&[f64]], stored: &[Vec<f64>], limit: Option<f64>) -> f64 {
         let knots = Knots::new(self.degree as u8, self.knots.clone());
         let mut worst = 0.0;

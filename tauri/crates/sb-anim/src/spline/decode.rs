@@ -115,6 +115,7 @@ impl SplineBlocks {
         Ok(())
     }
 
+    /// How many blocks of transform tracks there are.
     pub fn block_count(&self) -> usize {
         self.block_count
     }
@@ -336,8 +337,8 @@ impl FloatTrack {
         }
     }
 
-    /// The value at a time in frames from the start of the block. None if the track has no data, NaN if its spline can't
-    /// be evaluated there.
+    /// The value at a time in frames from the start of the block. None if the track has no data, NaN if its spline
+    /// can't be evaluated there.
     pub fn value(&self, frame: f32) -> Option<f32> {
         match self {
             Self::Absent => None,
@@ -479,9 +480,9 @@ fn read_rotation(br: &mut Reader, quantization: u8) -> Result<Quaternion> {
     }
 }
 
-/// The C# takes the ten bits of the radius for the bits of a float rather than for a number. That makes the radius next to
-/// nothing, so every rotation comes out as none at all, up to the signs. It is kept: no clip of the games is known to
-/// have such rotations.
+/// The C# takes the ten bits of the radius for the bits of a float rather than for a number. That makes the radius next
+/// to nothing, so every rotation comes out as none at all, up to the signs. It is kept: no clip of the games is known
+/// to have such rotations.
 fn polar32(value: u32) -> Quaternion {
     use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 

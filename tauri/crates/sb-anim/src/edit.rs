@@ -28,6 +28,7 @@ pub struct SplineContent {
     pub frame_count: usize,
     pub block_count: usize,
     pub max_frames_per_block: usize,
+    /// The size of the masks at the start of each block, padded to 4 bytes.
     pub mask_and_quantization_size: usize,
     pub block_duration: f32,
     pub block_inverse_duration: f32,
@@ -52,7 +53,9 @@ pub struct InterleavedContent {
 /// A root motion: hkaDefaultAnimatedReferenceFrame.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ReferenceFrameContent {
+    /// The direction the character's head points to.
     pub up: Vector4,
+    /// The direction the character faces.
     pub forward: Vector4,
     pub duration: f32,
     /// Spread evenly over the duration: x, y and z are where the root is, w is how far it has turned in radians.
@@ -77,6 +80,7 @@ pub struct NewSkeleton {
     pub bones: Vec<NewBone>,
 }
 
+/// A bone of a [`NewSkeleton`].
 #[derive(Debug, Clone, PartialEq)]
 pub struct NewBone {
     pub name: Arc<str>,

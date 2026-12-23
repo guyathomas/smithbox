@@ -23,7 +23,7 @@ namespace Smithbox.Parity.HavokAnimCodec;
 /// </summary>
 public sealed class HavokAnimCodec : IFixtureGenerator
 {
-    /// <summary>How many random cases of each kind there are. More of them make a longer search for differences.</summary>
+    /// <summary>How many random cases of each kind there are. With more of them it is a longer search.</summary>
     private const int EncodedClips = 50, DecodedClips = 40, QuantizedClips = 30, DamagedCopies = 25;
 
     public string Crate => "sb-anim";
@@ -131,8 +131,8 @@ internal static class Files
         items.SelectMany(item => BitConverter.GetBytes(item.Length).Concat(item)).ToArray();
 
     /// <summary>
-    /// FNV-1a over 32-bit words, with the last bytes on their own. NaNs are made the same first: which one comes out of a
-    /// calculation depends on the processor.
+    /// FNV-1a over 32-bit words, with the last bytes on their own. NaNs are made the same first: which one comes out of
+    /// a calculation depends on the processor.
     /// </summary>
     public static uint Hash(ReadOnlySpan<byte> data)
     {
@@ -222,7 +222,7 @@ internal sealed class MotionTrack
 {
     public Motion[] Channels = [new(0), new(0), new(0), new(0), new(0), new(0), new(1), new(1), new(1), new(1)];
 
-    /// <summary>Rotations are normalized, and in every third frame turned to the other quaternion of the same rotation.</summary>
+    /// <summary>Rotations are normalized. Every third frame has the other quaternion of the same rotation.</summary>
     public bool Rotates = true;
 
     public MotionTrack With(int first, params Motion[] channels)
@@ -443,8 +443,8 @@ internal sealed record SplineCase
     }
 
     /// <summary>
-    /// Every track of every block at every time, then every float track, with 1 or 0 before each float for whether it has a
-    /// value. Empty if the clip can't be read.
+    /// Every track of every block at every time, then every float track, with 1 or 0 before each float for whether it
+    /// has a value. Empty if the clip can't be read.
     /// </summary>
     public byte[] Values()
     {
@@ -551,8 +551,8 @@ internal sealed record SplineCase
 
 
     /// <summary>
-    /// Two hashes for each damaged copy, or 0 if C# fails: the values it has, and its data once the layout has read it and
-    /// written it again.
+    /// Two hashes for each damaged copy, or 0 if C# fails: the values it has, and its data once the layout has read it
+    /// and written it again.
     /// </summary>
     public byte[] Damaged(int number, int copies)
     {
@@ -1080,7 +1080,7 @@ internal static class Documents
         };
     }
 
-    /// <summary>The size and hash of the file after each edit, or the message C# gives. The Rust test makes the same edits.</summary>
+    /// <summary>The file's size and hash after an edit, or C#'s message. The Rust test makes the same edits.</summary>
     private static List<object> Edits(byte[] data, HavokProfile profile, MotionClip clip)
     {
         var edits = new List<object>();
@@ -1166,8 +1166,8 @@ internal static class Documents
 }
 
 /// <summary>
-/// Makes a file with three skeletons and bindings. The first binding has a clip as the game's own have it, with root motion
-/// and named tracks, the second another kind of clip where the game has one, the third none.
+/// Makes a file with three skeletons and bindings. The first binding has a clip as the game's own have it, with root
+/// motion and named tracks, the second another kind of clip where the game has one, the third none.
 /// </summary>
 internal sealed class DocumentBuilder(HavokProfile profile)
 {
@@ -1291,8 +1291,8 @@ internal sealed class DocumentBuilder(HavokProfile profile)
         var animations = bindings.Select(b => _set.Access(b, _set.Registry.GetType("hkaAnimationBinding")).TryGetField("animation", out var a) ? a : null);
         var container = New("hkaAnimationContainer", ("skeletons", skeletons), ("animations", animations.ToArray()), ("bindings", bindings));
         var variants = new List<object> { Variant("Merged Animation Container", "hkaAnimationContainer", container) };
-        // Keeps the first animation in the file once its binding has another. C# then has one list of annotation tracks for
-        // both, which a tagfile holds only once. The Rust library has a list for each, so this is left out there.
+        // Keeps the first animation in the file once its binding has another. C# then has one list of annotation tracks
+        // for both, which a tagfile holds only once. The Rust library has a list for each, so this is left out there.
         if (profile.Sdk <= HavokSdk.Hk2014) variants.Add(Variant("The first animation again", "hkaAnimation", first));
         return Serialize(New("hkRootLevelContainer", ("namedVariants", variants)));
     }
@@ -1319,7 +1319,8 @@ internal sealed class DocumentBuilder(HavokProfile profile)
     }
 
     /// <summary>
-    /// The serializer only writes 32-bit packfiles for objects it has read from one, so what it keeps of a file is made here.
+    /// The serializer only writes 32-bit packfiles for objects it has read from one, so what it keeps of a file is made
+    /// here.
     /// </summary>
     private void Attach(object root, int version, string contents)
     {

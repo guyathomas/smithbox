@@ -1,5 +1,6 @@
-//! The data of a spline compressed clip as it is stored: masks, knots and quantized values. What was read can be written
-//! back to the same bytes, with values changed in between. Little-endian only, as every game that has such clips.
+//! The data of a spline compressed clip as it is stored: masks, knots and quantized values. What was read can be
+//! written back to the same bytes, with values changed in between. Little-endian only, as every game that has such
+//! clips.
 //!
 //! [`SplineBlocks`](super::SplineBlocks) decodes the same data for playback.
 
@@ -14,6 +15,7 @@ pub struct Block {
     pub floats: Vec<FloatTrack>,
 }
 
+/// The position, rotation and scale of one bone.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct TransformTrack {
     pub position: ScalarGroup,
@@ -28,8 +30,11 @@ pub struct ScalarGroup {
     pub flags: u8,
     /// Whether the values are 16-bit rather than 8-bit.
     pub bits16: bool,
+    /// The degree of the spline. 0 if there is none.
     pub degree: u8,
+    /// In frames from the start of the block, in order.
     pub knots: Vec<u8>,
+    /// The values of the static components.
     pub static_values: [f32; 3],
     /// What the lowest value stands for.
     pub min: [f32; 3],
@@ -40,56 +45,69 @@ pub struct ScalarGroup {
 }
 
 impl ScalarGroup {
+    /// Whether any component is a spline.
     pub fn is_spline(&self) -> bool {
         self.flags & ANY_SPLINE_AXIS != 0
     }
 
+    /// Whether component 0 to 2 is a spline.
     pub fn has_spline(&self, component: usize) -> bool {
         self.flags & (SPLINE_X << component) != 0
     }
 
+    /// Whether component 0 to 2 has a static value. A spline goes before it.
     pub fn has_static(&self, component: usize) -> bool {
         self.flags & (STATIC_X << component) != 0
     }
 }
 
+/// A rotation: a spline, a static value or left out.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct RotationGroup {
     /// Any of the low 4 bits for a static rotation, any of the high 4 for a spline.
     pub flags: u8,
     /// 0 POLAR32, 1 THREECOMP40, 2 THREECOMP48, 3 THREECOMP24, 4 STRAIGHT16, 5 UNCOMPRESSED.
     pub quantization: u8,
+    /// The degree of the spline. 0 if there is none.
     pub degree: u8,
+    /// In frames from the start of the block, in order.
     pub knots: Vec<u8>,
     /// The stored rotations one after another: one for each control point, or the static one.
     pub points: Vec<u8>,
 }
 
 impl RotationGroup {
+    /// Whether it moves.
     pub fn is_spline(&self) -> bool {
         self.flags & 0xF0 != 0
     }
 
+    /// Whether it has one value for the whole block.
     pub fn is_static(&self) -> bool {
         !self.is_spline() && self.flags & 0x0F != 0
     }
 }
 
+/// A float track: a spline, a static value or without data.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct FloatTrack {
     /// 0x01 a static value, 0x10 a spline, 0x02 16-bit spline values.
     pub mask: u8,
+    /// 0 if there is none.
     pub static_value: f32,
+    /// Its first component alone counts.
     pub spline: Option<ScalarGroup>,
 }
 
-/// What [`write`] gives: the data, and the fields of the animation that depend on it.
+/// What [`write()`] gives: the data, and the fields of the animation that depend on it.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Written {
     pub data: Vec<u8>,
+    /// Where each block starts in the data.
     pub block_offsets: Vec<u32>,
     /// Where each block's float tracks start, from the start of the block.
     pub float_block_offsets: Vec<u32>,
+    /// The size of the masks at the start of each block, padded to 4 bytes.
     pub mask_and_quantization_size: usize,
 }
 
@@ -205,8 +223,8 @@ fn damaged_spline() -> Error {
     Error::invalid_data("A spline has a negative number of control points.")
 }
 
-/// Writes the blocks one after another: each one's masks and transform tracks, then its float tracks, padded to 16 bytes.
-/// Fails if a spline's knots don't go with its control points.
+/// Writes the blocks one after another: each one's masks and transform tracks, then its float tracks, padded to 16
+/// bytes. Fails if a spline's knots don't go with its control points.
 pub fn write(blocks: &[Block]) -> Result<Written> {
     let mut written = Written::default();
     let out = &mut written.data;

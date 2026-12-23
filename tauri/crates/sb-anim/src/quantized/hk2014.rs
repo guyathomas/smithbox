@@ -49,6 +49,7 @@ pub struct Header {
 }
 
 impl Header {
+    /// Fails if the data is shorter than a header.
     pub fn read(data: &[u8]) -> Result<Self> {
         if data.len() < HEADER_SIZE {
             return Err(Error::invalid_data("hkaQuantizedAnimation data is shorter than its header."));
