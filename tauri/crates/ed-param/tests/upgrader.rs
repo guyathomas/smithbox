@@ -90,6 +90,26 @@ fn sorted_lines(text: &[&str]) -> Vec<String> {
     lines
 }
 
+/// For the browser test, which needs the files of a project and a copy that was kept: `UPDATE_FIXTURES=1`.
+#[test]
+fn the_project_of_the_browser_test() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/upgrader/project");
+    let files = [
+        ("game/regulation.bin", new()),
+        ("game/param/systemparam/systemparam.parambnd.dcx", system()),
+        ("project/regulation.bin", modded()),
+        ("kept/regulation.bin", old()),
+    ];
+    for (path, data) in files {
+        let path = folder.join(path);
+        if std::env::var_os("UPDATE_FIXTURES").is_some() {
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, &data).unwrap();
+        }
+        assert!(fs::read(&path).unwrap() == data, "{} is old: UPDATE_FIXTURES=1", path.display());
+    }
+}
+
 /// The same diffs as C# makes, to the byte.
 #[test]
 fn diffs_as_in_csharp() {
@@ -344,6 +364,11 @@ fn modded() -> Vec<u8> {
     )
 }
 
+/// The params that are in a file of their own.
+fn system() -> Vec<u8> {
+    binder(NEW, &[plain("GestureParam", NEW, 2)]).to_bytes().unwrap()
+}
+
 struct World {
     host: Arc<Host>,
     id: ProjectId,
@@ -357,13 +382,12 @@ impl World {
     }
 
     fn of(game: &[u8], project: &[u8]) -> Self {
-        let system = binder(NEW, &[plain("GestureParam", NEW, 2)]).to_bytes().unwrap();
         Self::with(
             ProjectType::ER,
             &[
                 ("game/regulation.bin", game),
                 ("project/regulation.bin", project),
-                ("game/param/systemparam/systemparam.parambnd.dcx", &system),
+                ("game/param/systemparam/systemparam.parambnd.dcx", &system()),
             ],
         )
     }
@@ -540,9 +564,22 @@ fn an_upgrade_from_start_to_end() {
     // The rows of the project that are still there keep their ids
     let ids = |param: &str| world.read(|_, banks| banks.primary.get(param).map(|doc| (doc.id, doc.rows().to_vec())));
     let before = ids("EquipParamAccessory").unwrap();
+    // One view shows the param that the upgrade takes out, the other one two rows of a param that stays
+    let gone = ids("ActionButtonParam").unwrap().0;
+    let other = world.call("param/view/open", Json::Null).unwrap();
+    world.call("param/view/select-param", json!({ "view": other, "param": gone })).unwrap();
+    world.call("param/view/select-param", json!({ "view": 0, "param": before.0 })).unwrap();
+    let rows = json!({ "view": 0, "rows": before.1[1..3], "mode": "Replace", "active": before.1[2] });
+    world.call("param/view/select-rows", rows).unwrap();
     let old_file = world.file("project/regulation.bin");
     world.run("param/upgrade/apply", Json::Null).unwrap();
     assert_eq!(ids("EquipParamAccessory").unwrap(), before);
+    let views = world.read(|project, _| {
+        let views = project.parts.get::<ed_param::edit_core::ParamViews>().unwrap();
+        views.open_views().map(|(_, view)| (view.param(), view.rows().to_vec(), view.active_row())).collect::<Vec<_>>()
+    });
+    let rows = before.1[1..3].to_vec();
+    assert_eq!(views, [(Some(before.0), rows, Some(before.1[2])), (None, Vec::new(), None)]);
     assert!(ids("ActionButtonParam").is_none() && ids("EquipParamGoods").is_some());
     let found = world.read(|_, banks| rows_of(banks.primary.get("EquipParamAccessory").unwrap().param()));
     assert_eq!(found, UPGRADED);

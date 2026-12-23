@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use indexmap::IndexMap;
 use sb_containers::DcxType;
+use sb_contract::list::SelectMode;
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_edit::{DocKey, Edit, Replaced, UnsavedRule};
 use sb_io::encoding::to_lower_invariant;
@@ -87,13 +88,27 @@ pub fn replace_regulation(project: &mut Project, params: IndexMap<String, Arc<Pa
     ParamViews::deselect(project, &removed_rows);
     if !gone.is_empty() {
         close(project, gone.into_iter().map(|(_, doc)| doc.id))?;
-        if let Some(views) = project.parts.remove::<ParamViews>() {
-            let banks = project.parts.get::<ParamBanks>()?;
-            let views = views.moved(banks, banks);
-            project.parts.insert(views);
-            ParamViews::announce(project);
-        }
+        forget_gone(project)?;
     }
+    Ok(())
+}
+
+/// No view may lead to a param that is gone. What is selected in the others stays.
+fn forget_gone(project: &mut Project) -> Result<()> {
+    let Some(views) = project.parts.remove::<ParamViews>() else { return Ok(()) };
+    let selected: Vec<_> =
+        views.open_views().map(|(number, view)| (number, view.rows().to_vec(), view.active_row())).collect();
+    let banks = project.parts.get::<ParamBanks>()?;
+    let views = views.moved(banks, banks);
+    project.parts.insert(views);
+    for (number, rows, active) in selected {
+        ParamViews::update(project, number, |view| {
+            if view.param().is_some() && !rows.is_empty() {
+                view.select(&rows, SelectMode::Replace, active);
+            }
+        })?;
+    }
+    ParamViews::announce(project);
     Ok(())
 }
 
