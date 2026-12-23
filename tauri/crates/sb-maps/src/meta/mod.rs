@@ -27,7 +27,7 @@ pub use lists::{AssetMaskEntry, AssetMaskSection, ModelNames, SpawnState, SpawnS
 pub use names::{MapObjectName, MapObjectNames, ObjectNames};
 pub use project::{
     DisplayGroupPreset, DisplayGroupPresetList, FilterType, MapGroupEntry, MapGroups, MapGroupsList,
-    MapListFilterCollection, MapListFilterSet, PinnedMapList, ProjectList,
+    MapListFilterCollection, MapListFilterSet, PinnedMapList, ProjectList, RenamedInGroup,
 };
 
 /// Everything about maps that isn't in the game's files (`MapData`).

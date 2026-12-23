@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 use std::time::Instant;
 
+use ed_map::actions;
 use ed_map::entities::{self, *};
 use ed_map::session::*;
 use ed_param::bank::{ParamBanks, ParamEditor};
@@ -1048,21 +1049,17 @@ fn uses(project: &Project, target: u32) -> Vec<String> {
     references_to(map, &[target]).iter().map(text).collect()
 }
 
-/// Gives objects other names, and what refers to them the values that follow.
+/// Renames objects, with what refers to them.
 fn rename(project: &mut Project, names: &[(u32, &str)]) -> Result<()> {
-    let renamed = names.iter().map(|(id, name)| (*id, (*name).to_owned())).collect();
-    let values = follow_names(map(project), &renamed)?;
-    for (id, name) in names {
-        set(project, *id, "Name", *name);
-    }
-    for NewValue { object, path, value } in values {
-        edit(project).set(object, &path, value).unwrap();
+    let names = names.iter().map(|(id, name)| (*id, (*name).to_owned())).collect();
+    if let Some(step) = actions::rename(project, names, true)? {
+        step.run(project)?;
     }
     Ok(())
 }
 
 #[test]
-fn references_follow_objects_with_other_names() {
+fn references_mean_one_object() {
     let entries = [
         ("Part", "Enemy", "c0000"),
         ("Part", "Enemy", "c0001"),
@@ -1072,16 +1069,17 @@ fn references_follow_objects_with_other_names() {
         ("Event", "PatrolInfo", "path"),
         ("Event", "PatrolInfo", "path"),
         ("Event", "Talk", "path"),
+        ("Event", "Talk", "ride"),
     ];
     let (mut project, objects) = small_map(ProjectType::SDT, &entries);
-    let [first, second, collision, inner, outer, path, other_path, talk] = objects[..] else { panic!() };
+    let [first, second, collision, inner, outer, path, other_path, talk, ride] = objects[..] else { panic!() };
     // The game ignores case
     set(&mut project, first, "CollisionPartName", "H000000");
     set(&mut project, first, "WalkRouteName", "path");
     set(&mut project, second, "WalkRouteName", "path {2}");
     set(&mut project, outer, "Shape", Shape::Composite { children: Default::default() }.get());
     set(&mut project, outer, "Shape.Children[3].RegionName", "inner");
-    let meant = |project: &Project| [collision, inner, path, other_path, talk].map(|id| uses(project, id));
+    let meant = [collision, inner, path, other_path, talk].map(|id| uses(&project, id));
     let expected = [
         vec!["0 CollisionPartName 2=H000000"],
         vec!["4 Shape.Children[3].RegionName 3=inner"],
@@ -1090,7 +1088,7 @@ fn references_follow_objects_with_other_names() {
         // The numbers are those of one kind
         vec![],
     ];
-    assert_eq!(meant(&project), expected);
+    assert_eq!(meant, expected);
     let found = References::of(map(&project));
     assert_eq!(found.from(second), [Reference { name: "path {2}".into(), targets: vec![other_path] }]);
     // To show, all that have the name count
@@ -1106,18 +1104,9 @@ fn references_follow_objects_with_other_names() {
         [uses(&project, path), uses(&project, other_path)],
         [["0 WalkRouteName 5=way"], ["1 WalkRouteName 6=path"]]
     );
-    rename(&mut project, &[(path, "path")]).unwrap();
-    assert_eq!(
-        [uses(&project, path), uses(&project, other_path)],
-        [["0 WalkRouteName 5=path"], ["1 WalkRouteName 6=path {2}"]]
-    );
-    // Both at once
-    rename(&mut project, &[(path, "b"), (other_path, "b")]).unwrap();
-    assert_eq!(
-        [uses(&project, path), uses(&project, other_path)],
-        [["0 WalkRouteName 5=b"], ["1 WalkRouteName 6=b {2}"]]
-    );
-    assert!(follow_names(map(&project), &HashMap::from([(talk, "b".to_owned())])).unwrap().is_empty());
+    // Without an event of the kind that is meant it is any other with the name, as in the C#
+    set(&mut project, first, "WalkRouteName", "ride");
+    assert_eq!(uses(&project, ride), ["0 WalkRouteName 8=ride"]);
 }
 
 /// What each field means, with the places that the objects have in the saved file.
@@ -1149,7 +1138,8 @@ fn refer(project: &mut Project, dice: &mut Dice) {
     }
     for (id, path) in fields {
         if dice.below(2) == 0 {
-            set(project, id, &path, format!("n{}", dice.below(6)));
+            let number = if dice.below(4) == 0 { " {2}" } else { "" };
+            set(project, id, &path, format!("n{}{number}", dice.below(5)));
             if !to_file(map(project)).missing_references().unwrap().is_empty() {
                 set(project, id, &path, Value::Null);
             }
@@ -1168,6 +1158,8 @@ fn references_mean_the_same_in_the_saved_file_after_a_rename() {
             let mut file = MapFile::new(game).unwrap();
             for number in 0..18 {
                 let index = number % 6;
+                // Some have the name of another
+                let name = format!("n{}", index % 5);
                 let list: &mut dyn MsbParam = match number / 6 {
                     0 => file.parts_mut(),
                     1 => file.regions_mut(),
@@ -1175,7 +1167,7 @@ fn references_mean_the_same_in_the_saved_file_after_a_rename() {
                 };
                 let kind = dice.below(list.kinds().len() as u32) as usize;
                 list.insert(index, &ObjectValue::new(list.describe_kind(kind).unwrap())).unwrap();
-                list.entry_mut(index).unwrap().set_name(format!("n{index}"));
+                list.entry_mut(index).unwrap().set_name(name);
             }
             let mut project = new_project();
             open(&mut project, MAP, file);
@@ -1185,7 +1177,7 @@ fn references_mean_the_same_in_the_saved_file_after_a_rename() {
                 let objects = map(&project).objects().to_vec();
                 // Few names, so that others have them, also in another case or as one with a number
                 let mut one =
-                    || (objects[dice.below(18) as usize], ["a", "A", "b", "a {2}", "n1"][dice.below(5) as usize]);
+                    || (objects[dice.below(18) as usize], ["a", "A", "n0", "n0 {2}", "n1"][dice.below(5) as usize]);
                 let names = [one(), one()];
                 let names = if names[0].0 == names[1].0 { &names[..1] } else { &names[..] };
                 let context = format!("{name} {seed} {round}: {names:?}");
@@ -1233,42 +1225,43 @@ fn a_name_that_several_have_means_what_it_does_in_the_saved_file() {
 }
 
 #[test]
-fn a_name_that_nothing_could_refer_to_is_refused() {
+fn a_reference_that_nothing_could_keep_is_refused() {
     let entries = [
         ("Part", "Collision", "h1"),
-        ("Part", "Collision", "h2"),
         ("Part", "Enemy", "c0000"),
         ("Event", "PatrolInfo", "path"),
+        ("Event", "PatrolInfo", "path"),
         ("Event", "PatrolInfo", "way"),
-        ("Event", "PatrolInfo", "path {2}"),
     ];
     let (mut project, objects) = small_map(ProjectType::DS3, &entries);
-    let [other, collision, enemy, path, way, _] = objects[..] else { panic!() };
-    set(&mut project, enemy, "CollisionName", "h2");
-    set(&mut project, enemy, "WalkRouteName", "way");
-    let follow = |id: u32, name: &str| follow_names(map(&project), &HashMap::from([(id, name.to_owned())]));
-    let refused = |id: u32, name: &str| {
-        let error = follow(id, name).unwrap_err();
+    let [collision, enemy, path, other_path, way] = objects[..] else { panic!() };
+    set(&mut project, enemy, "CollisionName", "h1");
+    set(&mut project, enemy, "WalkRouteName", "path {2}");
+    let refused = |project: &mut Project, id: u32, new: &str, name: &str| {
+        let before = map(project).name_of(id).into_owned();
+        let error = rename(project, &[(id, new)]).unwrap_err();
         assert_eq!(error.code, ErrorCode::Refused);
         assert!(error.message.contains("c0000") && error.message.contains(name), "{}", error.message);
+        assert_eq!(map(project).name_of(id), before);
     };
-    // Parts have no numbers, so only the first with a name can be meant
-    refused(collision, "h1");
-    refused(other, "h2");
-    refused(collision, "");
-    // The second with this name would have the number that the third has for a name
-    refused(way, "path");
-    let value = |id, name| follow(id, name).unwrap().pop().map(|new| new.value);
-    assert_eq!(value(path, "way"), Some("way {2}".into()));
-    assert_eq!((value(collision, "h3"), value(enemy, "h1")), (Some("h3".into()), None));
+    // Parts have no numbers, and need a name
+    refused(&mut project, collision, "", "\"\"");
+    // The number of the second would be the name of the third
+    refused(&mut project, way, "path {2}", "path");
+    assert_eq!(uses(&project, other_path), ["1 WalkRouteName 3=path {2}"]);
     // An event without a name still has a number
-    assert_eq!(value(way, ""), Some(" {1}".into()));
+    rename(&mut project, &[(other_path, "")]).unwrap();
+    assert_eq!(uses(&project, other_path), ["1 WalkRouteName 3= {1}"]);
+    assert!(uses(&project, path).is_empty());
 
-    // The events of newer games have no numbers either
-    let entries = [("Part", "Enemy", "c0000"), ("Event", "PatrolInfo", "path"), ("Event", "PatrolInfo", "way")];
+    // The events of newer games have no numbers, so only the first with a name can be meant
+    let entries = [("Part", "Enemy", "c0000"), ("Event", "PatrolInfo", "path"), ("Event", "PatrolInfo", "path")];
     let (mut project, objects) = small_map(ProjectType::ER, &entries);
-    set(&mut project, objects[0], "WalkRouteName", "way");
-    assert_eq!(rename(&mut project, &[(objects[2], "path")]).unwrap_err().code, ErrorCode::Refused);
+    set(&mut project, objects[0], "WalkRouteName", "path");
+    let step = actions::reorder(&project, &objects[2..], actions::Direction::Up).unwrap().unwrap();
+    assert_eq!(step.run(&mut project).unwrap_err().code, ErrorCode::Refused);
+    assert_eq!(map(&project).objects(), objects);
+    assert_eq!(uses(&project, objects[1]), ["0 WalkRouteName 1=path"]);
 }
 
 #[test]

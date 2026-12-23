@@ -1,6 +1,6 @@
 //! `tests/fixtures/meta` is made by `parity-app/Generators/MapMeta.cs`.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
@@ -11,6 +11,7 @@ use sb_fields::{FieldType, TypeRef};
 use sb_maps::meta::{
     AssetMaskSection, DisplayGroupPresetList, FieldMeta, FilterType, MapData, MapGroupEntry, MapGroups, MapGroupsList,
     MapListFilterCollection, MapListFilterSet, MapMeta, ParamScope, PinnedMapList, ProjectList, Reference,
+    RenamedInGroup,
 };
 use sb_maps::read::MapFile;
 use sb_msb::Msb;
@@ -566,21 +567,70 @@ fn selection_groups_are_saved_as_in_csharp() {
     assert_eq!(folder.text(FILE), saved("groups/full.json"));
     assert_eq!(MapGroupsList::load(&project, &english()), (groups.clone(), Vec::new()));
 
-    // Also in the second group of the map, and in no other map
     let mut changed = groups.clone();
-    changed.add("m10_00_00_00", group("4", "", &["x", "a"]));
-    changed.add("m11_00_00_00", group("5", "", &["a"]));
-    assert!(changed.rename_object("m10_00_00_00", "a", "z") && !changed.rename_object("m12_00_00_00", "a", "z"));
-    assert_eq!(changed.of("m10_00_00_00")[2].objects, ["x", "z"]);
-    assert_eq!(changed.of("m11_00_00_00")[0].objects, ["a"]);
     assert_eq!(changed.remove("m10_00_00_00", "1-2").unwrap().guid, "1-2");
     assert_eq!(changed.remove("m10_00_00_00", "1-2"), None);
-    assert_eq!(changed.of("m10_00_00_00").iter().map(|group| &group.guid[..]).collect::<Vec<_>>(), ["3", "4"]);
+    assert_eq!(changed.of("m10_00_00_00").iter().map(|group| &group.guid[..]).collect::<Vec<_>>(), ["3"]);
     assert_eq!(changed.of("m13_00_00_00"), []);
 
-    assert!(groups.rename_object("m10_00_00_00", "a", "z"));
+    let renamed = groups.renamed("m10_00_00_00", &renames(&[("a", "z")]));
+    assert_eq!(groups.rename("m10_00_00_00", renamed).len(), 1);
+    assert_eq!(groups.of("m10_00_00_00")[0].objects, ["z", "b", "c"]);
+    // The C# puts the new name at the end
+    groups.maps[0].groups[0].objects.rotate_left(1);
     groups.save(&project).unwrap();
     assert_eq!(folder.text(FILE), saved("groups/renamed.json"));
+}
+
+fn renames(names: &[(&str, &str)]) -> HashMap<String, String> {
+    names.iter().map(|(old, new)| ((*old).to_owned(), (*new).to_owned())).collect()
+}
+
+#[test]
+fn renamed_objects_keep_their_places_in_selection_groups() {
+    const MAP: &str = "m10_00_00_00";
+    let mut groups = MapGroupsList::default();
+    let lists: [(&str, &str, &[&str]); 5] = [
+        (MAP, "1", &["x", "a", "y"]),
+        (MAP, "2", &["b"]),
+        // "c" is no object of the map any more
+        (MAP, "3", &["c", "b", "a", "a"]),
+        (MAP, "4", &["x"]),
+        ("m11_00_00_00", "1", &["a", "b"]),
+    ];
+    for (map, guid, objects) in lists {
+        let objects = objects.iter().map(|name| (*name).to_owned()).collect();
+        groups.add(map, MapGroupEntry { guid: guid.to_owned(), objects, ..MapGroupEntry::default() });
+    }
+    let names = |groups: &MapGroupsList| -> Vec<String> {
+        groups.maps.values().flat_map(|map| &map.groups).map(|group| group.objects.join(" ")).collect()
+    };
+    let old = groups.clone();
+
+    // Two trade their names
+    let renamed = groups.renamed(MAP, &renames(&[("a", "b"), ("b", "a"), ("x", "x")]));
+    let back = groups.rename(MAP, renamed);
+    assert_eq!(names(&groups), ["x b y", "a", "c a b b", "x", "a b"]);
+    assert_eq!(groups.rename(MAP, back).len(), 5);
+    assert_eq!(groups, old);
+
+    // A name that was there already stays when the other one goes back
+    let renamed = groups.renamed(MAP, &renames(&[("b", "c")]));
+    let back = groups.rename(MAP, renamed);
+    assert_eq!(names(&groups), ["x a y", "c", "c c a a", "x", "a b"]);
+    let mut changed = groups.clone();
+    groups.rename(MAP, back.clone());
+    assert_eq!(groups, old);
+
+    // The user took an object out of one group since, and deleted another
+    changed.maps[0].groups[2].objects.remove(0);
+    changed.remove(MAP, "2");
+    let place = RenamedInGroup { guid: "3".to_owned(), index: 0, old: "b".to_owned(), new: "c".to_owned() };
+    assert_eq!(changed.rename(MAP, back), std::slice::from_ref(&place));
+    assert_eq!(names(&changed), ["x a y", "b a a", "x", "a b"]);
+
+    assert_eq!(groups.renamed("m12_00_00_00", &renames(&[("a", "b")])), []);
+    assert_eq!(groups.rename("m12_00_00_00", vec![place]), []);
 }
 
 #[test]
