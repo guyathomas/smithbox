@@ -1,0 +1,266 @@
+{
+  "Changes": [
+    {
+      "Name": "Numbers and text",
+      "Category": "Parts",
+      "Find": "",
+      "Steps": [
+        {
+          "Field": "Position",
+          "Operator": "Add",
+          "Value": "1.5,-2,0.1",
+          "Value2": ""
+        },
+        {
+          "Field": "Rotation",
+          "Operator": "MultiplyBy",
+          "Value": "0.3",
+          "Value2": ""
+        }
+      ]
+    },
+    {
+      "Name": "Regions",
+      "Category": "Regions",
+      "Find": "b",
+      "Steps": [
+        {
+          "Field": "Position",
+          "Operator": "Set",
+          "Value": "7",
+          "Value2": ""
+        }
+      ]
+    },
+    {
+      "Name": "Nothing to change",
+      "Category": "Parts",
+      "Find": "",
+      "Steps": [
+        {
+          "Field": "Position",
+          "Operator": "Add",
+          "Value": "0",
+          "Value2": ""
+        }
+      ]
+    },
+    {
+      "Name": "A name that isn't there",
+      "Category": "Parts",
+      "Find": " b",
+      "Steps": [
+        {
+          "Field": "SibPath",
+          "Operator": "Set",
+          "Value": "x",
+          "Value2": ""
+        },
+        {
+          "Field": "ModelName",
+          "Operator": "Set",
+          "Value": "zzz",
+          "Value2": ""
+        }
+      ]
+    },
+    {
+      "Name": "A new model",
+      "Category": "Parts",
+      "Find": "MapPieces b",
+      "Steps": [
+        {
+          "Field": "ModelName",
+          "Operator": "Set",
+          "Value": "m999999",
+          "Value2": ""
+        }
+      ]
+    },
+    {
+      "Name": "Delete parts",
+      "Category": "Parts",
+      "Find": "a",
+      "Steps": null
+    },
+    {
+      "Name": "Delete regions",
+      "Category": "Regions",
+      "Find": " a",
+      "Steps": null
+    },
+    {
+      "Name": "Delete what others refer to",
+      "Category": "Parts",
+      "Find": " b",
+      "Steps": null
+    },
+    {
+      "Name": "Delete events",
+      "Category": "Events",
+      "Find": " a",
+      "Steps": null
+    },
+    {
+      "Name": "Delete everything",
+      "Category": "All",
+      "Find": "",
+      "Steps": null
+    }
+  ],
+  "Maps": [
+    {
+      "Game": "DES",
+      "File": "des/full",
+      "Prepared": "33d3c14f82c1965e",
+      "Cases": [
+        "20 20 0|0999bc318dd40138|",
+        "1 1 0|d48501a912a5e084|",
+        "20 0 0||",
+        "13 0 0||\"MapPiece MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|76864e28e27cf821|",
+        "13 13 0|2529f53ccd5c1722|",
+        "1 1 0|6831d09947f74c3c|",
+        "13 0 0||\"Light Lights b\" references \"ConnectCollisions b\", which does not exist",
+        "10 10 0|f942377f28b0bf02|",
+        "36 36 0|31df5d3d2ef24393|"
+      ]
+    },
+    {
+      "Game": "DS1",
+      "File": "ds1/full",
+      "Prepared": "b50f2d5d709baa5e",
+      "Cases": [
+        "18 18 0|f1c5d1d7edcc2220|",
+        "1 1 0|efeda6b4b7199eab|",
+        "18 0 0||",
+        "11 0 0||\"SoulsFormats.MSB1+Part+MapPiece\" references \"zzz\", which does not exist",
+        "1 1 0|b592753237f5a625|",
+        "12 12 0|cde81300e99ea2ea|",
+        "1 1 0|61a0d6057557efa8|",
+        "11 0 0||\"Light Lights b\" references \"ConnectCollisions b\", which does not exist",
+        "21 21 0|95a80e1192e5276d|",
+        "46 46 0|e7d85538017a257f|"
+      ]
+    },
+    {
+      "Game": "DS2S",
+      "File": "ds2/scholar/full",
+      "Prepared": "a0bc45d48e8337d5",
+      "Cases": [
+        "12 12 0|172397aea448d218|",
+        "8 8 0|d6bacf61966acc7c|",
+        "12 0 0||",
+        "7 0 0||",
+        "1 1 0|5223a4ed21fc3f26|",
+        "9 0 0||Name not found: WarpCollisions b",
+        "9 9 0|5d0772482481ff5c|",
+        "7 0 0||Name not found: WarpCollisions b",
+        "11 11 0|865029319fd4fdaa|",
+        "42 0 0||Name not found: WarpCollisions b"
+      ]
+    },
+    {
+      "Game": "BB",
+      "File": "bb/full",
+      "Prepared": "5d01244acb50ecab",
+      "Cases": [
+        "20 20 0|5cc46ac2e3442d83|",
+        "1 1 0|a415ba7ed96f881d|",
+        "20 0 0||",
+        "12 0 0||\"MapPiece MapPieces b - text 358 ä火\" references \"zzz\", which does not exist",
+        "1 1 0|ffab1ecd5be9d869|",
+        "13 13 0|bbdaa68cb005f175|",
+        "1 1 0|0022c1dcfda02aba|",
+        "12 0 0||\"Sound Sounds b\" references \"Others b\", which does not exist",
+        "26 0 0||\"Enemy Enemies b - text 570 ä火\" references \"PatrolInfo b\", which does not exist",
+        "54 54 0|4c3ff7e16e6ecefb|"
+      ]
+    },
+    {
+      "Game": "DS3",
+      "File": "ds3/full",
+      "Prepared": "954b9c9f75443b6e",
+      "Cases": [
+        "16 16 0|85b3ce4e48ef3f7b|",
+        "20 20 0|23e46b47c976244d|",
+        "16 0 0||",
+        "10 0 0||\"MapPiece : MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|c6c8763af7dedb49|",
+        "10 10 0|54472c0618db5442|",
+        "28 0 0||\"WindSFX Rectangle : WindSFX b\" references \"WindAreas b\", which does not exist",
+        "10 0 0||\"Treasure : Treasures b\" references \"ConnectCollisions b\", which does not exist",
+        "15 0 0||\"Enemy : Enemies b\" references \"PatrolInfo b\", which does not exist",
+        "68 0 0||Name not found: ConnectCollisions b"
+      ]
+    },
+    {
+      "Game": "SDT",
+      "File": "sdt/full",
+      "Prepared": "8ee8a17666c371d4",
+      "Cases": [
+        "16 16 0|79682425bae385b6|",
+        "22 22 0|0b3ac19df546350b|",
+        "16 0 0||",
+        "10 0 0||\"MapPiece MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|bf9bd91ca773244e|",
+        "10 10 0|11d7d40495756d7d|",
+        "33 0 0||\"AutoDrawGroupCollision AutoDrawGroupCollisions b\" references \"AutoDrawGroupPoints b\", which does not exist",
+        "10 0 0||\"Treasure Treasures b\" references \"ConnectCollisions b\", which does not exist",
+        "25 0 0||\"Enemy Enemies b\" references \"PatrolInfo b\", which does not exist",
+        "84 84 0|d97d6895196a3dc6|"
+      ]
+    },
+    {
+      "Game": "ER",
+      "File": "er/full",
+      "Prepared": "2ef98dc0e1d8aaa3",
+      "Cases": [
+        "16 16 0|e91bf8b64eaa4061|",
+        "44 44 0|23833ba29e7b02b9|",
+        "16 0 0||",
+        "8 0 0||\"MapPiece MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|de4b0e5e79451586|",
+        "12 0 0||\"Treasure Treasures b\" references \"Assets b\", which does not exist",
+        "63 0 0||Name not found: EnvironmentMapPoints b",
+        "8 0 0||\"Treasure Treasures b\" references \"Assets b\", which does not exist",
+        "20 0 0||\"Enemy Enemies b\" references \"PatrolInfo b\", which does not exist",
+        "118 118 0|8129122f22454d99|"
+      ]
+    },
+    {
+      "Game": "NR",
+      "File": "nr/full",
+      "Prepared": "3be5df42e400d359",
+      "Cases": [
+        "16 16 0|aad08b8220d5ffc7|",
+        "52 52 0|68a6f2b95407185c|",
+        "16 0 0||",
+        "8 0 0||\"MapPiece MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|730253d91f908af1|",
+        "12 0 0||\"Treasure Treasures b\" references \"Assets b\", which does not exist",
+        "73 0 0||Name not found: EnvMapPoints b",
+        "8 0 0||\"Treasure Treasures b\" references \"Assets b\", which does not exist",
+        "25 0 0||\"Enemy Enemies b\" references \"PatrolRoutes b\", which does not exist",
+        "136 136 0|2af0bd41fd7df78e|"
+      ]
+    },
+    {
+      "Game": "DB_NT",
+      "File": "db_nt/full",
+      "Prepared": "7d8f5706df7019be",
+      "Cases": [
+        "16 16 0|ff16a7908b768e96|",
+        "72 72 0|fe44ad242dfd610e|",
+        "16 0 0||",
+        "9 0 0||\"MapPiece MapPieces b\" references \"zzz\", which does not exist",
+        "1 1 0|5608b1c75fd4ef33|",
+        "12 0 0||\"Treasure Treasures b\" references \"PrefabAssets b\", which does not exist",
+        "94 0 0||Name not found: EnvMapPoints b",
+        "9 0 0||\"Treasure Treasures b\" references \"PrefabAssets b\", which does not exist",
+        "28 28 0|56707a152ce515c6|",
+        "182 182 0|6b9090ae4ceb2688|"
+      ]
+    }
+  ]
+}

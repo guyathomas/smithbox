@@ -3,7 +3,9 @@
 //! Triangle lists have three vertices a triangle, in order. A primitive whose vertex can't be resolved is dropped,
 //! and a body without a rotation is placed unrotated.
 
-use sb_havok::{ObjectGraph, ObjectId, Record};
+use std::collections::HashSet;
+
+use sb_havok::{Items, ObjectGraph, ObjectId, Record, Value};
 use sb_io::{Error, Matrix4x4, Quaternion, Result, Vector3};
 
 use crate::hull::convex_hull;
@@ -153,7 +155,7 @@ impl Submeshes {
 
 /// A file's collision in world space, one triangle list per submesh: a body each for the hknp games, a mesh storage
 /// each (untransformed) for the hkp games. Files of those without a mesh, which are objects, give a list per rigid
-/// body.
+/// body. Meshes that an edit has replaced are left out.
 pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
     let mut result = Submeshes::default();
     let mut made = Made::default();
@@ -163,7 +165,9 @@ pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
         return result;
     }
 
-    for (id, _) in graph.objects_of("hkpStorageExtendedMeshShape") {
+    let used = used_objects(graph);
+    let meshes = graph.objects_of("hkpStorageExtendedMeshShape").map(|(id, _)| id);
+    for id in meshes.filter(|id| used.is_empty() || used.contains(id)) {
         match Shape::read(graph, id) {
             Ok(Some(Shape::MeshStorages(storages))) => {
                 for storage in storages {
@@ -180,6 +184,30 @@ pub fn submeshes(graph: &ObjectGraph) -> Submeshes {
         result.add_bodies(graph, rigid_bodies(graph), &mut made);
     }
     result
+}
+
+/// The objects that the root container leads to, or none in a file without one.
+fn used_objects(graph: &ObjectGraph) -> HashSet<ObjectId> {
+    fn add_pointers(value: &Value, ids: &mut Vec<ObjectId>) {
+        match value {
+            Value::Pointer(Some(id)) => ids.push(*id),
+            Value::Array(array) => {
+                if let Items::Values(values) = &array.items {
+                    values.iter().for_each(|value| add_pointers(value, ids));
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let mut left: Vec<_> = graph.objects_of("hkRootLevelContainer").map(|(id, _)| id).collect();
+    let mut used = HashSet::new();
+    while let Some(id) = left.pop() {
+        if let Some(record) = graph.get(id).filter(|_| used.insert(id)) {
+            record.visit(&mut |record| record.fields().for_each(|(_, value)| add_pointers(value, &mut left)));
+        }
+    }
+    used
 }
 
 /// The triangles of a body in world space.
