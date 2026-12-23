@@ -12,6 +12,8 @@
 //! - Params of other files than the regulation keep their undo steps and aren't marked as unsaved. C# writes them all into the
 //!   project, and drops those that the game doesn't have.
 //! - Only the save of an upgrade starts from the game's regulation. In C# every one does until the project is loaded again.
+//! - The check names the params of the project that the upgrade can't keep: those that couldn't be read, and those that one of
+//!   the versions doesn't have. C# replaces or drops them without a word.
 //! - The conflicts stay in the list when the upgrade was applied: they are for looking at the rows afterwards. A click goes to
 //!   the row.
 //! - A diff whose name leads from a version to itself or back is left out: C# never stops looking for a way. One that isn't for
@@ -37,9 +39,9 @@ mod merge;
 pub use build::{build, Built};
 pub use chain::{all_versions, find_chain, upgrade, Step};
 pub use commands::register;
-pub use diff::RegulationDiff;
+pub use diff::{RegulationDiff, RowKey};
 pub use fields::hash;
-pub use history::{keep_regulation, LocalFolder};
+pub use history::{keep_regulation, rebuild_from, LocalFolder, Rebuilt};
 pub use loader::{Context, Params, Regulation};
 pub use merge::{Conflict, FieldConflict};
 

@@ -10,38 +10,67 @@ use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::chain::{all_versions, upgrade};
+use super::chain::{lost, upgrade};
 use super::conflicts::{ConflictList, ConflictTree};
-use super::history::{game_regulation, History, LocalFolder, REGULATION};
-use super::loader::{regulation_game, Context, Params, Regulation};
-use super::{generate, shown};
-use crate::assets::source::in_parallel;
-use crate::bank::{replace_regulation, ParamBanks, ParamEditor};
+use super::generate::{self, Generated};
+use super::history::{game_regulation, other_version, rebuild_from, History, LocalFolder, REGULATION};
+use super::loader::{regulation_game, Context, Params};
+use super::shown;
+use crate::bank::{param_name, replace_regulation, ParamBanks, ParamEditor};
 
 pub fn register(r: &mut Registry) {
     r.service(Arc::new(LocalFolder::default()));
     r.query("param/upgrade", |project, (): ()| state(project));
-    r.task("param/upgrade/check", |cx, (): ()| check(&cx));
-    r.task("param/upgrade/apply", |cx, (): ()| apply(&cx));
+    r.task("param/upgrade/check", |cx, (): ()| run(&cx, check));
+    r.task("param/upgrade/apply", |cx, (): ()| run(&cx, apply));
     r.list("param/upgrade/conflicts", Arc::new(ConflictList));
     generate::register(r);
 }
 
-/// What came of the last check.
+/// What came of the last tasks. It is kept here, because the page that began them can be gone when they end.
 #[derive(Default)]
 pub struct Upgrades {
+    /// The first param of the game, which has another id when the params are loaded again.
+    loaded: Option<DocId>,
     pub check: Option<Check>,
-    /// The version that no diff leads to, when that was the end of it.
+    /// The version that no diff leads to, when that was the end of the check.
     pub missing: Option<u64>,
+    /// Why the check or the upgrade failed. Not when only saving it did: that ends with any save that works.
+    pub error: Option<AppError>,
+    pub generated: Option<Result<Generated>>,
 }
 
 impl Part for Upgrades {}
+
+impl Upgrades {
+    /// `None` when it is about params from before they were loaded again.
+    pub fn get(project: &Project) -> Option<&Self> {
+        project.parts.get::<Self>().ok().filter(|upgrades| upgrades.loaded == loaded(project))
+    }
+
+    pub fn get_mut(project: &mut Project) -> &mut Self {
+        let loaded = loaded(project);
+        let upgrades = project.parts.get_or_default::<Self>();
+        if upgrades.loaded != loaded {
+            *upgrades = Self { loaded, ..Self::default() };
+        }
+        upgrades
+    }
+}
+
+fn loaded(project: &Project) -> Option<DocId> {
+    Some(project.parts.get::<ParamBanks>().ok()?.vanilla.docs().next()?.id)
+}
 
 /// An upgrade that was worked out.
 pub struct Check {
     /// The versions it goes through, from that of the project to that of the game.
     versions: Vec<u64>,
     pub conflicts: ConflictTree,
+    /// Params of the project that the game's take the place of.
+    replaced: Vec<String>,
+    /// Params of the project that the game doesn't have.
+    removed: Vec<String>,
     /// What the project's regulation will have. `None` when it was applied.
     params: Option<Params>,
     /// The params it was made from, and the project's version at that time.
@@ -51,17 +80,18 @@ pub struct Check {
 
 impl Check {
     fn state(&self, project: &Project) -> CheckState {
-        if self.params.is_none() {
-            return CheckState::Applied;
-        }
-        match self.docs.iter().all(|doc| project.check_version(*doc, self.made_at).is_ok()) {
-            true => CheckState::Ready,
-            false => CheckState::Outdated,
+        let is_same = |doc: &DocId| project.check_version(*doc, self.made_at).is_ok();
+        let is_unsaved = || project.parts.get::<ParamBanks>().is_ok_and(|banks| banks.start_from_vanilla);
+        match &self.params {
+            Some(_) if self.docs.iter().all(is_same) => CheckState::Ready,
+            Some(_) => CheckState::Outdated,
+            None if is_unsaved() => CheckState::NotSaved,
+            None => CheckState::Applied,
         }
     }
 }
 
-/// It changes with every task of `param/upgrade`, and with every change of a param.
+/// It changes with every task of `param/upgrade`, with every change of a param, and when the params are saved.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct Upgrade {
@@ -74,6 +104,12 @@ pub struct Upgrade {
     pub check: Option<UpgradeCheck>,
     /// The version that no diff leads to, when that was the end of the last check.
     pub missing: Option<String>,
+    /// Why the last check or upgrade failed.
+    pub error: Option<AppError>,
+    /// The diff that was made last.
+    pub generated: Option<Generated>,
+    /// Why there is none.
+    pub generator_error: Option<AppError>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -81,6 +117,10 @@ pub struct UpgradeCheck {
     /// The versions it goes through, from that of the project to that of the game.
     pub versions: Vec<String>,
     pub conflicts: usize,
+    /// Params of the project that the game's take the place of: they couldn't be read, or an older version didn't have them.
+    pub replaced: Vec<String>,
+    /// Params of the project that the game doesn't have.
+    pub removed: Vec<String>,
     pub state: CheckState,
 }
 
@@ -90,28 +130,49 @@ pub enum CheckState {
     Ready,
     /// The params were changed since.
     Outdated,
+    /// Applied, but saving it failed.
+    NotSaved,
     Applied,
 }
 
 fn state(project: &Project) -> Result<Upgrade> {
     let banks = project.parts.get::<ParamBanks>()?;
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-    let upgrades = project.parts.get::<Upgrades>().ok();
+    let is_supported = regulation_game(project.parts.get::<ProjectModel>()?.descriptor.project_type).is_some();
     let (ours, newest) = (banks.primary.version(), banks.vanilla.version());
-    let is_needed = regulation_game(game).is_some() && ours < newest;
-    let check = upgrades.and_then(|upgrades| upgrades.check.as_ref());
+    let is_needed = is_supported && ours < newest;
+    let upgrades = Upgrades::get(project);
+    let check = upgrades.and_then(|upgrades| upgrades.check.as_ref()).map(|check| UpgradeCheck {
+        versions: check.versions.iter().copied().map(shown).collect(),
+        conflicts: check.conflicts.count(),
+        replaced: check.replaced.clone(),
+        removed: check.removed.clone(),
+        state: check.state(project),
+    });
+    let generated = upgrades.and_then(|upgrades| upgrades.generated.clone());
     Ok(Upgrade {
-        is_supported: regulation_game(game).is_some(),
+        is_supported,
         project_version: shown(ours),
         game_version: shown(newest),
         is_needed,
-        check: check.map(|check| UpgradeCheck {
-            versions: check.versions.iter().copied().map(shown).collect(),
-            conflicts: check.conflicts.count(),
-            state: check.state(project),
-        }),
+        check,
         missing: upgrades.and_then(|upgrades| upgrades.missing).filter(|_| is_needed).map(shown),
+        error: upgrades.and_then(|upgrades| upgrades.error.clone()),
+        generator_error: generated.as_ref().and_then(|made| made.as_ref().err().cloned()),
+        generated: generated.and_then(Result::ok),
     })
+}
+
+/// Runs a check or an upgrade and keeps why it failed.
+fn run(cx: &TaskContext, work: impl FnOnce(&TaskContext) -> Result<()>) -> Result<()> {
+    let result = work(cx);
+    let error = result.clone().err().filter(|error| error.code != ErrorCode::Cancelled);
+    // It only fails when the project was closed, so that nobody asks any more
+    let _ = cx.uncancellable().edit(|project| {
+        let is_unsaved = project.parts.get::<ParamBanks>()?.start_from_vanilla;
+        Upgrades::get_mut(project).error = error.filter(|_| !is_unsaved);
+        Ok(())
+    });
+    result
 }
 
 /// Works out the upgrade. When a step is missing that is in [`Upgrade::missing`] afterwards, and no error.
@@ -123,55 +184,45 @@ fn check(cx: &TaskContext) -> Result<()> {
 }
 
 fn prepare(cx: &TaskContext, words: &Localization) -> Result<()> {
-    let (history, context, files, from, to) = cx.read(|project| {
-        let banks = project.parts.get::<ParamBanks>()?;
-        let files = project.parts.get::<ProjectModel>()?.files.clone();
-        Ok((History::of(project)?, Context::of(project)?, files, banks.primary.version(), banks.vanilla.version()))
-    })?;
-    if from >= to {
-        return Err(AppError::refused(words.get("PARAM_Upgrader_No_Upgrade_Needed")));
-    }
-    let (ours, vanilla, docs, made_at) = cx.edit(|project| {
-        *project.parts.get_or_default::<Upgrades>() = Upgrades::default();
+    let (context, files, from, ours, docs, made_at) = cx.edit(|project| {
+        // Fails for the other games
+        History::of(project)?;
         project.take_back()?;
-        let banks = project.parts.get::<ParamBanks>()?;
-        let ours: Params = banks.primary.regulation_params().map(|(doc, param)| (doc.name.clone(), param)).collect();
-        let docs: Vec<_> = banks.primary.regulation_params().map(|(doc, _)| doc.id).collect();
-        let vanilla: Params = banks.vanilla.regulation_params().map(|(doc, param)| (doc.name.clone(), param)).collect();
-        Ok((ours, vanilla, docs, project.version()))
+        let ParamBanks { primary, vanilla, .. } = project.parts.get::<ParamBanks>()?;
+        let from = primary.version();
+        if from >= vanilla.version() {
+            return Err(AppError::refused(words.get("PARAM_Upgrader_No_Upgrade_Needed")));
+        }
+        let ours: Params = primary.regulation_params().map(|(doc, param)| (doc.name.clone(), param)).collect();
+        let docs: Vec<_> = primary.regulation_params().map(|(doc, _)| doc.id).collect();
+        let files = project.parts.get::<ProjectModel>()?.files.clone();
+        let copied = (Context::of(project)?, files, from, ours, docs, project.version());
+        let upgrades = Upgrades::get_mut(project);
+        (upgrades.check, upgrades.missing) = (None, None);
+        Ok(copied)
     })?;
-
-    let chain = match history.chain(from, to)? {
-        Ok(chain) => chain,
+    let made = match rebuild_from(&cx.part(0.0, 0.7), from)? {
+        Ok(made) => made,
         Err(missing) => {
             return cx.edit(|project| {
-                project.parts.get_or_default::<Upgrades>().missing = Some(missing);
+                Upgrades::get_mut(project).missing = Some(missing);
                 Ok(())
             });
         }
     };
-    let game = Regulation::read(&game_regulation(&files, words)?, &context)?;
-    if game.version != to {
-        return Err(other_version(words, to));
-    }
-    cx.progress(2, 10)?;
-    let diffs = in_parallel(&chain, |file| file.read(words)).into_iter().collect::<Result<Vec<_>>>()?;
-    cx.progress(3, 10)?;
 
-    let mut versions = all_versions(game.params, &diffs, &context, &cx.part(0.3, 0.7))?;
-    // The same params, which are in memory already
-    for (name, param) in versions.last_mut().into_iter().flatten() {
-        if let Some(loaded) = vanilla.get(name) {
-            param.clone_from(loaded);
-        }
-    }
-    let (params, conflicts) = upgrade(ours, &diffs, &versions, &cx.part(0.7, 1.0))?;
+    let (regulation, _) = context.read_binder(&files.fs().read(&VfsPath::new(REGULATION)?)?)?;
+    let names = regulation.files.iter().filter_map(|file| param_name(file.name.as_deref()?));
+    let lost = lost(names, &ours, &made.versions).into_iter().map(str::to_owned);
+    let (replaced, removed) = lost.partition(|name| made.game.files.contains_key(name));
+    let (params, conflicts) = upgrade(ours, &made.diffs, &made.versions, &cx.part(0.7, 1.0))?;
 
     cx.edit(|project| {
         let conflicts = ConflictTree::new(conflicts, |count| project.ids(count));
-        let versions = std::iter::once(from).chain(chain.iter().map(|file| file.step.to)).collect();
-        let check = Check { versions, conflicts, params: Some(params), docs, made_at };
-        project.parts.get_or_default::<Upgrades>().check = Some(check);
+        let versions = std::iter::once(from).chain(made.diffs.iter().map(|diff| diff.to_version)).collect();
+        let params = Some(params);
+        Upgrades::get_mut(project).check =
+            Some(Check { versions, conflicts, replaced, removed, params, docs, made_at });
         Ok(())
     })
 }
@@ -200,11 +251,11 @@ fn apply(cx: &TaskContext) -> Result<()> {
 
     let docs = cx.edit(|project| {
         if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
+            return Err(AppError::conflict(words.get("PARAM_Upgrader_Error_Saving")));
         }
         let (params, version) = ready(project)?;
         replace_regulation(project, params, version)?;
-        if let Some(check) = &mut project.parts.get_or_default::<Upgrades>().check {
+        if let Some(check) = &mut Upgrades::get_mut(project).check {
             check.params = None;
         }
         Ok(project.parts.get::<ParamBanks>()?.primary.docs().map(|doc| doc.id).collect::<Vec<_>>())
@@ -218,7 +269,7 @@ fn apply(cx: &TaskContext) -> Result<()> {
 
 /// What the last check worked out, and for which version. Fails when the params were changed since.
 fn ready(project: &Project) -> Result<(Params, u64)> {
-    let check = project.parts.get::<Upgrades>().ok().and_then(|upgrades| upgrades.check.as_ref());
+    let check = Upgrades::get(project).and_then(|upgrades| upgrades.check.as_ref());
     let check = check.filter(|check| check.state(project) == CheckState::Ready);
     let found = check.and_then(|check| Some((check.params.clone()?, *check.versions.last()?)));
     let words = project.shared.get::<Localization>();
@@ -247,10 +298,6 @@ fn save(cx: &TaskContext, words: &Localization) -> Result<()> {
         true => Ok(()),
         false => Err(failed(errors.join("\n"))),
     }
-}
-
-fn other_version(words: &Localization, version: u64) -> AppError {
-    AppError::conflict(words.format("PARAM_Upgrader_Status_Game_Version_Mismatch", &[&shown(version)]))
 }
 
 /// Logs why something didn't work, and says so to the user with a text that gets the reason. `log` is what the log says

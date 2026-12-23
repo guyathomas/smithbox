@@ -3,7 +3,7 @@
 use std::fs;
 use std::path::PathBuf;
 
-use sb_contract::{AppError, InFile, Registry, Result, TaskContext};
+use sb_contract::{AppError, ErrorCode, InFile, Registry, Result, TaskContext};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::ProjectFiles;
 use sb_settings::Localization;
@@ -69,7 +69,25 @@ pub struct Generated {
     pub notes: Vec<String>,
 }
 
-fn generate(cx: &TaskContext, args: &Generate) -> Result<Generated> {
+/// Makes a diff and keeps what came of it.
+fn generate(cx: &TaskContext, args: &Generate) -> Result<()> {
+    let made = make(cx, args);
+    let was_cancelled = made.as_ref().is_err_and(|error| error.code == ErrorCode::Cancelled);
+    let generated = (!was_cancelled).then(|| made.clone());
+    // It only fails when the project was closed, so that nobody asks any more
+    let _ = cx.uncancellable().edit(|project| {
+        let upgrades = Upgrades::get_mut(project);
+        if made.is_ok() {
+            // It may be the step that was missing
+            upgrades.missing = None;
+        }
+        upgrades.generated = generated;
+        Ok(())
+    });
+    made.map(drop)
+}
+
+fn make(cx: &TaskContext, args: &Generate) -> Result<Generated> {
     let words = cx.shared().get::<Localization>();
     cx.title(words.get("PARAM_Upgrader_Generator_Status_Working"));
     let (history, context, files) = cx.read(|project| {
@@ -98,11 +116,6 @@ fn generate(cx: &TaskContext, args: &Generate) -> Result<Generated> {
     let notes = [of(&from, older.warnings), of(&to, newer.warnings), built.notes].concat();
     let text = words.format("PARAM_Upgrader_Generator_Status_Done", &[&from, &to, &path.display().to_string()]);
     tracing::info!("{text}");
-    // It may be the step that was missing
-    cx.edit(|project| {
-        project.parts.get_or_default::<Upgrades>().missing = None;
-        Ok(())
-    })?;
     Ok(Generated { text, notes })
 }
 

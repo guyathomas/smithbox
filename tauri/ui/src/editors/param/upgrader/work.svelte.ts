@@ -1,12 +1,14 @@
 import { ApiError, type Event, type ProjectApi, type ProjectTasks, type Task } from '$lib/api'
-import { shell } from '$lib/shell'
+import { report, shell } from '$lib/shell'
 
 type Command = Extract<keyof ProjectTasks, `param/upgrade/${string}`>
 
-/** What one of the tasks does. It goes on when the user opens another tool, so the shell is asked whether it still runs. */
+/**
+ * What one of the tasks does. It goes on when the user opens another tool, so the shell is asked whether it still runs. How
+ * it ended, also why it failed, is in the answer of `param/upgrade`.
+ */
 export function workOf(api: ProjectApi, command: Command) {
   let waiting = $state(false)
-  let error = $state.raw<unknown>()
   const task = $derived(shell.tasks.find((task) => task.project === api.id && task.command === command))
 
   return {
@@ -16,24 +18,18 @@ export function workOf(api: ProjectApi, command: Command) {
     get progress() {
       return task?.progress ?? null
     },
-    get error() {
-      return error
-    },
     cancel() {
       if (task) shell.cancelTask(task.id)
     },
-    /** Undefined when it failed or was cancelled. */
-    async follow<R>(started: Task<R>): Promise<R | undefined> {
+    async follow(started: Task<null>) {
       waiting = true
-      error = undefined
       try {
-        return await started.done
-      } catch (reason) {
-        if (ApiError.from(reason).code !== 'Cancelled') error = reason
-        return undefined
-      } finally {
-        waiting = false
+        await started.done
+      } catch (error) {
+        // A fault that ended it before it could keep anything
+        if (ApiError.from(error).code === 'Internal') report(error)
       }
+      waiting = false
     },
   }
 }

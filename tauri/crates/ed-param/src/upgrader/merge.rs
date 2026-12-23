@@ -9,9 +9,10 @@ use std::sync::Arc;
 
 use sb_contract::Result;
 use sb_params::{DetachedRow, Param, Value};
+use sb_settings::Localization;
 
-use super::diff::{ParamDiff, RegulationDiff};
-use super::fields::{format, resized, same_value, FieldMap, ParamLayout};
+use super::diff::{ParamDiff, RegulationDiff, RowKey};
+use super::fields::{format, resized, row_keys, same_value, FieldMap, ParamLayout};
 use super::loader::Params;
 use crate::assets::source::in_parallel;
 
@@ -20,7 +21,8 @@ use crate::assets::source::in_parallel;
 pub struct Conflict {
     pub version: u64,
     pub param: String,
-    pub row: i32,
+    /// In the project, as it was before the step to that version.
+    pub row: RowKey,
     /// None when both added a row with this ID.
     pub fields: Vec<FieldConflict>,
 }
@@ -36,12 +38,19 @@ pub struct FieldConflict {
 
 /// Params that the project doesn't have or that are new are taken as they are, and those that the newer version doesn't have
 /// any more are left out.
-pub fn merge(ours: &Params, old: &Params, new: &Params, diff: &RegulationDiff) -> Result<(Params, Vec<Conflict>)> {
+pub fn merge(
+    ours: &Params,
+    old: &Params,
+    new: &Params,
+    diff: &RegulationDiff,
+    words: &Localization,
+) -> Result<(Params, Vec<Conflict>)> {
     let diffs: HashMap<&str, &ParamDiff> = diff.params.iter().map(|param| (param.name.as_str(), param)).collect();
     let params: Vec<_> = new.iter().collect();
     let merged = in_parallel(&params, |(name, new)| match (ours.get(*name), old.get(*name)) {
         (Some(ours), Some(old)) => {
-            merge_param(name, ours, old, new, diffs.get(name.as_str()).copied(), diff.to_version)
+            let merge = Merge::new(ours, old, new, diffs.get(name.as_str()).copied(), words)?;
+            merge_param(name, &merge, new, diff.to_version)
         }
         _ => Ok((Arc::clone(new), Vec::new())),
     });
@@ -65,20 +74,13 @@ enum Operation {
     Add { ours: usize },
 }
 
-pub fn merge_param(
-    name: &str,
-    ours: &Param,
-    old: &Param,
-    new: &Arc<Param>,
-    diff: Option<&ParamDiff>,
-    version: u64,
-) -> Result<(Arc<Param>, Vec<Conflict>)> {
-    let merge = Merge::new(ours, old, new, diff)?;
+fn merge_param(name: &str, merge: &Merge, new: &Arc<Param>, version: u64) -> Result<(Arc<Param>, Vec<Conflict>)> {
     let mut operations = merge.operations()?;
     if operations.values().flatten().all(|operation| *operation == Operation::Match) {
         return Ok((new.clone(), Vec::new()));
     }
 
+    let keys = row_keys(merge.ours);
     let mut added: Vec<i32> = operations.iter().filter(|(_, of_id)| has_added(of_id)).map(|(id, _)| *id).collect();
     added.sort_unstable();
     let mut added = added.into_iter().peekable();
@@ -105,13 +107,13 @@ pub fn merge_param(
             Operation::Delete => continue,
             Operation::Rename { ours } => merged.name.clone_from(&merge.ours.rows()[ours].name),
             Operation::Add { ours } => {
-                conflicts.push(Conflict { version, param: name.to_owned(), row: row.id, fields: Vec::new() });
+                conflicts.push(Conflict { version, param: name.to_owned(), row: keys[ours], fields: Vec::new() });
                 merged = merge.added_row(ours)?;
             }
             Operation::Modify { ours, old } => {
                 let fields = merge.change_row(&mut merged, ours, old, index)?;
                 if !fields.is_empty() {
-                    conflicts.push(Conflict { version, param: name.to_owned(), row: row.id, fields });
+                    conflicts.push(Conflict { version, param: name.to_owned(), row: keys[ours], fields });
                 }
             }
         }
@@ -152,19 +154,25 @@ struct Merge<'a> {
 }
 
 impl<'a> Merge<'a> {
-    fn new(ours: &'a Param, old: &'a Param, new: &'a Param, diff: Option<&ParamDiff>) -> Result<Self> {
+    fn new(
+        ours: &'a Param,
+        old: &'a Param,
+        new: &'a Param,
+        diff: Option<&ParamDiff>,
+        words: &Localization,
+    ) -> Result<Self> {
         let [ours_layout, old_layout, new_layout] = [ours, old, new].map(ParamLayout::of);
         let map = FieldMap::new(&old_layout, &new_layout, diff.map_or(&[], |diff| &diff.field_moves));
         let mut defaults = Vec::new();
         let mut remaps = Vec::new();
         for (key, value) in diff.iter().flat_map(|diff| &diff.field_defaults) {
             if let Some(field) = new_layout.index(key) {
-                defaults.push((field, new_layout.fields[field].parse(value)?));
+                defaults.push((field, new_layout.fields[field].parse(value, words)?));
             }
         }
         for (key, values) in diff.iter().flat_map(|diff| &diff.value_remaps) {
             let Some(field) = new_layout.index(key) else { continue };
-            let parse = |text: &str| new_layout.fields[field].parse(text);
+            let parse = |text: &str| new_layout.fields[field].parse(text, words);
             for (from, to) in values {
                 remaps.push(Remap { field, from: parse(from)?, to: parse(to)? });
             }

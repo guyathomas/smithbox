@@ -6,6 +6,7 @@ use std::sync::Arc;
 use sb_contract::{AppError, Result};
 use sb_params::param_util::value_size;
 use sb_params::{Column, DefType, Param, ParamDef, Value};
+use sb_settings::Localization;
 use sha2::{Digest, Sha256};
 
 use super::diff::{FieldMove, RowKey};
@@ -79,21 +80,19 @@ impl LayoutField {
     }
 
     /// Reads what [`format`] gives.
-    pub fn parse(&self, text: &str) -> Result<Value> {
-        if self.column.is_byte_array() {
-            return from_hex(text).map(Value::Bytes);
-        }
+    pub fn parse(&self, text: &str, words: &Localization) -> Result<Value> {
         let bits = text.strip_prefix("NaN:");
-        let wrong = || AppError::invalid(format!("\"{text}\" isn't a value of {}", self.key));
-        Ok(match (self.shape.display_type, bits) {
+        let value = match (self.shape.display_type, bits) {
+            _ if self.column.is_byte_array() => from_hex(text).map(Value::Bytes),
             (DefType::F32 | DefType::Angle32, Some(bits)) => {
-                Value::F32(f32::from_bits(u32::from_str_radix(bits, 16).map_err(|_| wrong())?))
+                u32::from_str_radix(bits, 16).ok().map(|bits| Value::F32(f32::from_bits(bits)))
             }
             (DefType::F64, Some(bits)) => {
-                Value::F64(f64::from_bits(u64::from_str_radix(bits, 16).map_err(|_| wrong())?))
+                u64::from_str_radix(bits, 16).ok().map(|bits| Value::F64(f64::from_bits(bits)))
             }
-            _ => Value::Text(text.to_owned()).convert(self.shape.display_type, true)?,
-        })
+            (display_type, _) => Value::Text(text.to_owned()).convert(display_type, true).ok(),
+        };
+        value.ok_or_else(|| AppError::invalid(words.format("PARAM_Upgrader_Error_Value", &[&text, &self.key])))
     }
 }
 
@@ -255,12 +254,11 @@ pub fn to_hex(bytes: &[u8]) -> String {
     bytes.iter().flat_map(|byte| [digit(byte >> 4), digit(byte & 15)]).collect()
 }
 
-pub fn from_hex(text: &str) -> Result<Vec<u8>> {
+pub fn from_hex(text: &str) -> Option<Vec<u8>> {
     let digit = |byte: &u8| char::from(*byte).to_digit(16);
     let two = |pair: &[u8; 2]| Some((digit(&pair[0])? << 4 | digit(&pair[1])?) as u8);
     let (pairs, rest) = text.as_bytes().as_chunks();
-    let bytes = pairs.iter().map(two).collect::<Option<Vec<u8>>>().filter(|_| rest.is_empty());
-    bytes.ok_or_else(|| AppError::invalid("The text isn't made of bytes in hexadecimal"))
+    pairs.iter().map(two).collect::<Option<_>>().filter(|_| rest.is_empty())
 }
 
 /// Of the rows of a param: IDs, names, order and bytes.

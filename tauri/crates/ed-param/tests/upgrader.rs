@@ -10,8 +10,10 @@ use std::time::Instant;
 
 use ed_param::assets::ParamTypeInfo;
 use ed_param::bank::{ParamBanks, ParamEditor};
+use ed_param::edit_core::{ParamView, ParamViews};
 use ed_param::upgrader::*;
 use sb_containers::{decompress, decrypt_regulation, encrypt_regulation, BinderFile, Bnd4, DcxType, Game, ReadOptions};
+use sb_contract::list::SelectMode;
 use sb_contract::*;
 use sb_io::SoulsFile;
 use sb_params::{FormatFlags1, FormatFlags2, Param, ParamDef, Value};
@@ -155,14 +157,14 @@ fn upgrades_as_in_csharp() {
         .filter(|(name, param)| versions[1].get(*name).is_some_and(|older| Arc::ptr_eq(older, param)));
     assert!(shared.count() > 3);
 
-    let (params, conflicts) = upgrade(project.params, &diffs, &versions, &cx).unwrap();
+    let (params, conflicts) = upgrade(project.params.clone(), &diffs, &versions, &cx).unwrap();
     let hashes = params.iter().map(|(name, param)| {
         let file: String = Sha256::digest(param.to_bytes().unwrap()).iter().map(|byte| format!("{byte:02X}")).collect();
         format!("{name} {} {file}", hash(param).unwrap())
     });
     assert_eq!(hashes.collect::<Vec<_>>(), cases.lines("result"));
     let lines = conflicts.iter().flat_map(|Conflict { version, param, row, fields }| {
-        let place = format!("{version} {param} {row}");
+        let place = format!("{version} {param} {}", row.id);
         let mut lines: Vec<_> = fields
             .iter()
             .map(|FieldConflict { field, ours, old, new }| format!("{place} {field}|{ours}|{old}|{new}"))
@@ -175,6 +177,22 @@ fn upgrades_as_in_csharp() {
     let expected = cases.lines("conflicts");
     assert!(expected.iter().any(|line| line.contains('|')) && expected.iter().any(|line| !line.contains('|')));
     assert_eq!(lines.collect::<Vec<_>>(), expected);
+
+    // The row that a conflict names has the project's value, before the upgrade and after it
+    let value = |param: &Param, row: RowKey, field: &str| {
+        let index = param.rows().iter().enumerate().filter(|(_, other)| other.id == row.id).nth(row.index as usize)?.0;
+        param.value(index, param.column(field)?).ok()
+    };
+    let mut repeated = 0;
+    for conflict in &conflicts {
+        for FieldConflict { field, .. } in &conflict.fields {
+            let of = |params: &Params| value(params.get(&conflict.param)?, conflict.row, field);
+            let Some((before, after)) = of(&project.params).zip(of(&params)) else { continue };
+            assert_eq!(before, after, "{conflict:?}");
+            repeated += usize::from(conflict.row.index > 0);
+        }
+    }
+    assert!(repeated > 3, "{repeated}");
 }
 
 #[test]
@@ -488,11 +506,20 @@ impl World {
         (list, window["rows"].as_array().unwrap().clone())
     }
 
-    /// Renames the first row of `EquipMtrlSetParam` as the user does.
-    fn rename(&self) {
-        let doc = self.read(|_, banks| banks.primary.get("EquipMtrlSetParam").unwrap().id.0);
+    /// Until the next call no file with this ending can be written.
+    fn fail_to_write(&self, suffix: &'static str) {
+        let files = self.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
+        files.before_write(move |writes| match writes.iter().any(|(path, _)| path.as_str().ends_with(suffix)) {
+            true => Err(AppError::new(ErrorCode::Io, "The disk is full")),
+            false => Ok(()),
+        });
+    }
+
+    /// Renames the first row of a param as the user does.
+    fn rename(&self, param: &str) {
+        let doc = self.read(|_, banks| banks.primary.get(param).unwrap().id.0);
         self.call("param/view/select-param", json!({ "view": 0, "param": doc })).unwrap();
-        let row = self.read(|_, banks| banks.primary.get("EquipMtrlSetParam").unwrap().row_uid(0));
+        let row = self.read(|_, banks| banks.primary.get(param).unwrap().row_uid(0));
         let rows = json!({ "view": 0, "rows": [row], "mode": "Replace", "active": row });
         self.call("param/view/select-rows", rows).unwrap();
         self.call("param/row/rename", json!({ "view": 0, "rows": null, "name": "Mine" })).unwrap();
@@ -548,9 +575,12 @@ fn an_upgrade_from_start_to_end() {
     assert_eq!(world.state()["missing"], "1.90.0.0003");
     let middle_file = world.write("middle.bin", &middle());
     let made = json!({ "older": middle_file, "newer": { "kind": "Game" } });
-    let made = world.run("param/upgrade/generate", made).unwrap();
+    world.run("param/upgrade/generate", made).unwrap();
     let path = world.folder.join("local/ER/Diffs/19000002-19000003.json").display().to_string();
-    assert_eq!(made["text"], format!("Made the upgrade data for 1.90.0.0002 to 1.90.0.0003: {path}"));
+    assert_eq!(
+        world.state()["generated"]["text"],
+        format!("Made the upgrade data for 1.90.0.0002 to 1.90.0.0003: {path}")
+    );
     assert_eq!(world.state()["missing"], Json::Null);
     world.run("param/upgrade/check", Json::Null).unwrap();
     assert_eq!(world.state()["missing"], "1.90.0.0002");
@@ -558,7 +588,12 @@ fn an_upgrade_from_start_to_end() {
 
     world.run("param/upgrade/check", Json::Null).unwrap();
     let versions = json!(["1.90.0.0001", "1.90.0.0002", "1.90.0.0003"]);
-    assert_eq!(world.state()["check"], json!({ "versions": versions, "conflicts": 3, "state": "Ready" }));
+    assert_eq!(
+        world.state()["check"],
+        json!({
+            "versions": versions, "conflicts": 3, "replaced": [], "removed": ["ActionButtonParam"], "state": "Ready",
+        })
+    );
     assert!(world.unsaved().is_empty());
 
     // The rows of the project that are still there keep their ids
@@ -575,7 +610,7 @@ fn an_upgrade_from_start_to_end() {
     world.run("param/upgrade/apply", Json::Null).unwrap();
     assert_eq!(ids("EquipParamAccessory").unwrap(), before);
     let views = world.read(|project, _| {
-        let views = project.parts.get::<ed_param::edit_core::ParamViews>().unwrap();
+        let views = project.parts.get::<ParamViews>().unwrap();
         views.open_views().map(|(_, view)| (view.param(), view.rows().to_vec(), view.active_row())).collect::<Vec<_>>()
     });
     let rows = before.1[1..3].to_vec();
@@ -636,12 +671,22 @@ fn conflicts_are_a_tree() {
     select(&rows[3]);
     let selected: Vec<_> = world.conflicts(json!([param["id"]])).1.iter().map(|row| row["selected"].clone()).collect();
     assert_eq!(selected, [false, false, false, true]);
-    let shown = world.read(|project, banks| {
-        let view = project.parts.get::<ed_param::edit_core::ParamViews>().unwrap().get(0).unwrap();
-        let (doc, index) = banks.find(view.active_row().unwrap()).unwrap();
-        (doc.name.clone(), doc.param().rows()[index].id)
-    });
-    assert_eq!(shown, ("EquipParamAccessory".to_owned(), 250));
+    let shown = || {
+        world.read(|project, banks| {
+            let view = project.parts.get::<ParamViews>().unwrap().get(0).unwrap();
+            let (doc, index) = banks.find(view.active_row().unwrap()).unwrap();
+            (doc.name.clone(), index)
+        })
+    };
+    assert_eq!(shown(), ("EquipParamAccessory".to_owned(), 3));
+    // Two rows have the ID 200, and this is about the second one
+    select(&rows[1]);
+    assert_eq!(shown(), ("EquipParamAccessory".to_owned(), 2));
+    world.run("param/upgrade/apply", Json::Null).unwrap();
+    select(&rows[1]);
+    assert_eq!(shown(), ("EquipParamAccessory".to_owned(), 2));
+    select(&rows[2]);
+    assert_eq!(shown(), ("EquipParamAccessory".to_owned(), 0));
 }
 
 /// What was changed after the check isn't lost.
@@ -650,7 +695,7 @@ fn a_change_after_the_check() {
     let world = World::new();
     world.make_diffs();
     world.run("param/upgrade/check", Json::Null).unwrap();
-    world.rename();
+    world.rename("EquipMtrlSetParam");
     assert_eq!(world.check_state(), "Outdated");
     let error = world.run("param/upgrade/apply", Json::Null).unwrap_err();
     assert_eq!(error.code, ErrorCode::Conflict);
@@ -674,14 +719,7 @@ fn a_backup_that_fails() {
     let world = World::new();
     world.make_diffs();
     world.run("param/upgrade/check", Json::Null).unwrap();
-    let fail = |suffix: &'static str| {
-        let files = world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
-        files.before_write(move |writes| match writes.iter().any(|(path, _)| path.as_str().ends_with(suffix)) {
-            true => Err(AppError::new(ErrorCode::Io, "The disk is full")),
-            false => Ok(()),
-        });
-    };
-    fail(".prev");
+    world.fail_to_write(".prev");
     let error = world.run("param/upgrade/apply", Json::Null).unwrap_err();
     assert!(error.message.contains("backup regulation.bin.prev couldn't be written"), "{error}");
     assert!(error.details.unwrap().contains("The disk is full"));
@@ -690,16 +728,31 @@ fn a_backup_that_fails() {
     assert!(world.unsaved().is_empty());
 
     // A save that fails can be tried again
-    fail("regulation.bin");
+    world.fail_to_write("regulation.bin");
     let error = world.run("param/upgrade/apply", Json::Null).unwrap_err();
     assert!(error.message.contains("saving them failed"), "{error}");
-    assert_eq!(world.check_state(), "Applied");
+    assert_eq!(world.check_state(), "NotSaved");
     assert!(world.file("project/regulation.bin") == modded());
     assert_eq!(world.unsaved().len(), 3);
-    fail("nothing");
+    world.fail_to_write("nothing");
     ParamEditor.save(&TaskContext::detached(&world.host, Some(world.id)), SaveScope::All).unwrap();
     let (version, params) = written(&world.file("project/regulation.bin"));
     assert_eq!((version, rows_of(&params["EquipParamAccessory"])), (NEW.to_string(), UPGRADED.to_vec()));
+    assert_eq!((world.check_state(), &world.state()["error"]), (json!("Applied"), &Json::Null));
+}
+
+/// The upgrade is saved, but not what was unsaved in another file.
+#[test]
+fn another_file_that_cannot_be_saved() {
+    let world = World::new();
+    world.make_diffs();
+    world.rename("GestureParam");
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    world.fail_to_write("systemparam.parambnd.dcx");
+    let error = world.run("param/upgrade/apply", Json::Null).unwrap_err();
+    assert_eq!((world.check_state(), &world.state()["error"]), (json!("Applied"), &json!(error)));
+    assert_eq!(written(&world.file("project/regulation.bin")).0, NEW.to_string());
+    assert_eq!(world.unsaved(), ["GestureParam"]);
 }
 
 /// The game was updated while the project is open.
@@ -712,8 +765,14 @@ fn a_game_with_another_version() {
     for task in ["param/upgrade/apply", "param/upgrade/check"] {
         let error = world.run(task, Json::Null).unwrap_err();
         assert!(error.message.contains("is not version 1.90.0.0002"), "{error}");
+        // Also for a page that is opened afterwards
+        assert_eq!(world.state()["error"], json!(error));
     }
     assert!(world.file("project/regulation.bin") == modded());
+    // Until the next try
+    fs::write(world.folder.join("game/regulation.bin"), middle()).unwrap();
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    assert_eq!((world.check_state(), &world.state()["error"]), (json!("Ready"), &Json::Null));
 }
 
 #[test]
@@ -736,16 +795,30 @@ fn making_a_diff() {
     let broken = world.write("broken.bin", &[1; 100]);
     let error = generate(&broken, &game).unwrap_err();
     assert!(error.message.starts_with("Failed to make the upgrade data: "), "{error}");
+    // A page that is opened later says so too
+    let state = world.state();
+    assert_eq!((&state["generatorError"]["message"], &state["generated"]), (&json!(error.message), &Json::Null));
 
     let folder = world.run("param/upgrade/folder", Json::Null).unwrap();
     assert!(Path::new(folder.as_str().unwrap()).is_dir());
 
-    // One param can't be read
-    let files = [("EquipParamAccessory", accessories(OLD, &[(1, 1.0, 1)])), ("Nothing", vec![1; 20])];
+    // One param can't be read, and the rows of another have a size that isn't that of its paramdef
+    let mut other_size = empty("EquipParamGoods", OLD);
+    other_size.param_type = Some("EQUIP_MTRL_SET_PARAM_ST".to_owned());
+    other_size.add_row(other_size.new_row(1, None)).unwrap();
+    let files = [
+        ("EquipParamAccessory", accessories(OLD, &[(1, 1.0, 1)])),
+        ("Nothing", vec![1; 20]),
+        ("EquipMtrlSetParam", other_size.to_bytes().unwrap()),
+    ];
     let odd = world.write("odd.bin", &regulation(OLD, &files));
-    let made = generate(&odd, &game).unwrap();
-    let notes = made["notes"].as_array().unwrap();
+    generate(&odd, &game).unwrap();
+    let state = world.state();
+    assert_eq!(state["generatorError"], Json::Null);
+    let notes = state["generated"]["notes"].as_array().unwrap();
     assert!(notes[0].as_str().unwrap().starts_with("1.90.0.0001: Nothing: could not be read ("), "{notes:?}");
+    let size = "1.90.0.0001: EquipMtrlSetParam: the paramdef does not fit (";
+    assert!(notes[1].as_str().unwrap().starts_with(size), "{notes:?}");
 }
 
 /// A name leads to other versions than the diff in the file.
@@ -802,6 +875,138 @@ fn other_games_have_no_upgrades() {
         let error = world.run(task, Json::Null).unwrap_err();
         assert_eq!(error.code, ErrorCode::Unsupported);
         assert!(error.message.contains("supports Elden Ring, Armored Core VI and Nightreign"), "{error}");
+    }
+}
+
+/// What the project can lose is named before the upgrade is applied.
+#[test]
+fn params_that_are_lost() {
+    let mut broken = plain("EquipMtrlSetParam", OLD, 3).1;
+    broken.truncate(broken.len() / 2);
+    let files = [
+        ("EquipParamAccessory", accessories(OLD, &[(100, 5.0, 10)])),
+        ("EquipMtrlSetParam", broken),
+        plain("ActionButtonParam", OLD, 2),
+        ("OnlyInProject", plain("EquipMtrlSetParam", OLD, 1).1),
+        // Which the game got later
+        plain("EquipParamGoods", OLD, 3),
+    ];
+    let world = World::of(&new(), &regulation(OLD, &files));
+    world.make_diffs();
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    let check = &world.state()["check"];
+    assert_eq!(check["replaced"], json!(["EquipMtrlSetParam", "EquipParamGoods"]));
+    assert_eq!(check["removed"], json!(["ActionButtonParam", "OnlyInProject"]));
+
+    world.run("param/upgrade/apply", Json::Null).unwrap();
+    let (_, params) = written(&world.file("project/regulation.bin"));
+    let rows: Vec<_> = params.iter().map(|(name, param)| (name.as_str(), param.rows().len())).collect();
+    assert_eq!(rows, [("EquipMtrlSetParam", 4), ("EquipParamAccessory", 2), ("EquipParamGoods", 1)]);
+}
+
+/// The tool speaks of the params that are loaded, not of those from before.
+#[test]
+fn params_that_are_loaded_again() {
+    let world = World::new();
+    world.make_diffs();
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    world.run("param/upgrade/apply", Json::Null).unwrap();
+    assert_eq!(world.check_state(), "Applied");
+    let folder = world.folder.join("project");
+    fs::copy(folder.join("regulation.bin.prev"), folder.join("regulation.bin")).unwrap();
+    world.load();
+    let state = world.state();
+    assert_eq!((&state["projectVersion"], &state["isNeeded"]), (&json!("1.90.0.0001"), &json!(true)));
+    assert_eq!((&state["check"], &state["generated"]), (&Json::Null, &Json::Null));
+    assert!(world.conflicts(json!([])).1.is_empty());
+
+    // Nor of an upgrade that couldn't be saved
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    world.fail_to_write("regulation.bin");
+    world.run("param/upgrade/apply", Json::Null).unwrap_err();
+    assert_eq!(world.check_state(), "NotSaved");
+    world.load();
+    let state = world.state();
+    assert_eq!((&state["isNeeded"], &state["check"], &state["error"]), (&json!(true), &Json::Null, &Json::Null));
+}
+
+/// Only a view that leads to a param that the upgrade takes out forgets something.
+#[test]
+fn views_after_an_upgrade() {
+    let world = World::new();
+    world.make_diffs();
+    let docs = ["EquipParamAccessory", "EquipMtrlSetParam", "ActionButtonParam"]
+        .map(|name| world.read(|_, banks| banks.primary.get(name).map(|doc| (doc.id, doc.rows().to_vec())).unwrap()));
+    let [(accessories, rows), (materials, other_rows), (gone, _)] = &docs;
+    let select = |view: &mut ParamView, doc: DocId, rows: &[u32]| {
+        view.select_param(doc);
+        view.select(&rows[1..3], SelectMode::Replace, Some(rows[2]));
+        view.set_compare_row(Some(rows[0]));
+    };
+    let fill = |project: &mut Project| {
+        assert_eq!(ParamViews::open(project)?, 1);
+        ParamViews::update(project, 1, |view| view.select_param(*gone))?;
+        for number in [0, 1] {
+            ParamViews::update(project, number, |view| {
+                select(view, *materials, other_rows);
+                select(view, *accessories, rows);
+            })?;
+        }
+        Ok(())
+    };
+    world.host.edit_project(world.id, fill).unwrap();
+    world.run("param/upgrade/check", Json::Null).unwrap();
+    world.run("param/upgrade/apply", Json::Null).unwrap();
+
+    let views = world.read(|project, _| project.parts.get::<ParamViews>().unwrap().clone());
+    let [mut first, mut second] = [0, 1].map(|number| views.get(number).unwrap().clone());
+    let selected = |view: &ParamView| (view.param(), view.rows().to_vec(), view.active_row(), view.compare_row());
+    let expected = |doc: DocId, rows: &[u32]| (Some(doc), rows[1..3].to_vec(), Some(rows[2]), Some(rows[0]));
+    assert_eq!(selected(&first), expected(*accessories, rows));
+    assert_eq!(selected(&second), expected(*accessories, rows));
+    first.select_param(*materials);
+    assert_eq!(selected(&first), expected(*materials, other_rows));
+    while second.can_go_back() {
+        second.back(|_| true);
+        assert_ne!(second.param(), Some(*gone));
+    }
+}
+
+/// Merging an older regulation needs the versions too.
+#[test]
+fn versions_for_other_tools() {
+    let world = World::new();
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    assert_eq!(rebuild_from(&cx, OLD).unwrap().err(), Some(NEW));
+    world.make_diffs();
+    let Rebuilt { diffs, versions, .. } = rebuild_from(&cx, OLD).unwrap().unwrap_or_else(|missing| panic!("{missing}"));
+    assert_eq!(diffs.iter().map(|diff| diff.to_version).collect::<Vec<_>>(), [MIDDLE, NEW]);
+    let values = versions.iter().map(|params| rows_of(&params["EquipParamAccessory"])[0]).collect::<Vec<_>>();
+    assert_eq!(values, [(100, 1.0, 10), (100, 1.0, 11), (100, 9.0, 12)]);
+    // The newest one is what is in memory already
+    let is_same = |banks: &ParamBanks| {
+        let loaded = banks.vanilla.get("EquipParamAccessory").unwrap().param();
+        std::ptr::eq(loaded, &*versions[2]["EquipParamAccessory"])
+    };
+    assert!(world.read(|_, banks| is_same(banks)));
+}
+
+/// What is wrong in a diff is said in the user's language.
+#[test]
+fn values_that_a_field_cannot_have() {
+    let world = World::new();
+    world.make_diffs();
+    let file = world.folder.join("local/ER/Diffs/19000001-19000002.json");
+    let text = fs::read_to_string(&file).unwrap();
+    let value = r#""Fields":{"sellValue":"10"}"#;
+    assert!(text.contains(value), "{text}");
+    for (wrong, expected) in [
+        (r#""Fields":{"sellValue":"ten"}"#, "The diff has \"ten\" for sellValue, which that field can't have."),
+        (r#""Data":"0G""#, "The diff has bytes for row 100 that aren't hexadecimal."),
+    ] {
+        fs::write(&file, text.replace(value, wrong)).unwrap();
+        let error = world.run("param/upgrade/check", Json::Null).unwrap_err();
+        assert_eq!(error.message, format!("The upgrade failed: {expected}"));
     }
 }
 

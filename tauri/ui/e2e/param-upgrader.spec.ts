@@ -81,6 +81,7 @@ test('a project from an older version of the game', async ({ page }) => {
   await check.click()
   await expect(tools.getByText('Ready: 1 version steps, 3 conflicts.')).toBeVisible()
   await expect(tools.getByText('Upgrade steps: 1.90.0.0001 > 1.90.0.0003')).toBeVisible()
+  await expect(tools.getByText('so the upgrade leaves them out: ActionButtonParam')).toBeVisible()
   const conflicts = tools.getByRole('tree', { name: 'Conflicts' })
   await conflicts.getByText('EquipParamAccessory (3)').click()
   await expect(conflicts.getByRole('treeitem')).toHaveCount(4)

@@ -13,10 +13,11 @@ use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_settings::{write_file, AppData, Assets, Localization, Settings};
 
-use super::chain::{find_chain, Step};
+use super::chain::{all_versions, find_chain, Step};
 use super::diff::RegulationDiff;
-use super::loader::{regulation_game, Context};
+use super::loader::{regulation_game, Context, Params, Regulation};
 use super::shown;
+use crate::assets::source::in_parallel;
 use crate::bank::ParamBanks;
 
 pub const REGULATION: &str = "regulation.bin";
@@ -166,6 +167,53 @@ fn names(folder: &Path) -> Result<Vec<String>> {
 pub fn game_regulation(files: &ProjectFiles, words: &Localization) -> Result<Arc<[u8]>> {
     let data = files.vanilla().try_read(&VfsPath::new(REGULATION)?)?;
     data.ok_or_else(|| AppError::not_found(words.get("PARAM_Upgrader_Error_No_Game_Regulation")))
+}
+
+/// The versions of the game that an upgrade goes through.
+pub struct Rebuilt {
+    /// The game's own regulation.
+    pub game: Regulation,
+    /// The oldest first.
+    pub diffs: Vec<RegulationDiff>,
+    /// Before each of the diffs, and behind the last one.
+    pub versions: Vec<Params>,
+}
+
+/// Makes the versions of the game from this one to the one that is loaded (`RebuildFrom`). The error inside is the version
+/// that no diff leads to.
+pub fn rebuild_from(cx: &TaskContext, from: u64) -> Result<Result<Rebuilt, u64>> {
+    let words = cx.shared().get::<Localization>();
+    let (history, context, files, to, vanilla) = cx.read(|project| {
+        let files = project.parts.get::<ProjectModel>()?.files.clone();
+        let vanilla = &project.parts.get::<ParamBanks>()?.vanilla;
+        let params: Params = vanilla.regulation_params().map(|(doc, param)| (doc.name.clone(), param)).collect();
+        Ok((History::of(project)?, Context::of(project)?, files, vanilla.version(), params))
+    })?;
+    let chain = match history.chain(from, to)? {
+        Ok(chain) => chain,
+        Err(missing) => return Ok(Err(missing)),
+    };
+    let game = Regulation::read(&game_regulation(&files, &words)?, &context)?;
+    if game.version != to {
+        return Err(other_version(&words, to));
+    }
+    cx.progress(1, 5)?;
+    let diffs = in_parallel(&chain, |file| file.read(&words)).into_iter().collect::<Result<Vec<_>>>()?;
+    cx.progress(2, 5)?;
+
+    let mut versions = all_versions(game.params.clone(), &diffs, &context, &cx.part(0.4, 1.0))?;
+    // The same params, which are in memory already
+    for (name, param) in versions.last_mut().into_iter().flatten() {
+        if let Some(loaded) = vanilla.get(name) {
+            param.clone_from(loaded);
+        }
+    }
+    Ok(Ok(Rebuilt { game, diffs, versions }))
+}
+
+/// The game was updated since its params were loaded.
+pub fn other_version(words: &Localization, loaded: u64) -> AppError {
+    AppError::conflict(words.format("PARAM_Upgrader_Status_Game_Version_Mismatch", &[&shown(loaded)]))
 }
 
 /// Keeps a copy of the game's regulation while no diff leads on from its version. After an update of the game it is what the

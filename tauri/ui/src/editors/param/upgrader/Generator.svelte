@@ -3,23 +3,21 @@
   import { platform, resource, useProject } from '$lib/api'
   import { Button, ErrorPanel, Progress, t, tooltip } from '$lib/kit'
   import { report } from '$lib/shell'
-  import type { GeneratedDiff, RegulationSource } from '../../../bindings/ed-param/upgrader'
+  import type { RegulationSource, Upgrade } from '../../../bindings/ed-param/upgrader'
   import Source from './Source.svelte'
   import { workOf } from './work.svelte'
 
-  interface Props {
-    gameVersion: string
-    /** The upgrade needs what this makes, so it opens. */
-    isMissing: boolean
-  }
-
-  let { gameVersion, isMissing }: Props = $props()
+  let { upgrade }: { upgrade: Upgrade } = $props()
+  const gameVersion = $derived(upgrade.gameVersion)
+  const made = $derived(upgrade.generated)
 
   const api = useProject()
 
   let open = $state(false)
+  /** The upgrade needs what this makes, or that failed. */
+  const isWanted = $derived(!!upgrade.missing || !!upgrade.generatorError)
   $effect(() => {
-    if (isMissing) open = true
+    if (isWanted) open = true
   })
 
   const kept = resource(() => api.startTask('param/upgrade/snapshots').done, { outdated: () => false })
@@ -47,12 +45,9 @@
   }
 
   const making = workOf(api, 'param/upgrade/generate')
-  let made = $state.raw<GeneratedDiff>()
 
-  async function generate() {
-    if (!older || !newer) return
-    made = undefined
-    made = await making.follow(api.startTask('param/upgrade/generate', { older, newer }))
+  function generate() {
+    if (older && newer) void making.follow(api.startTask('param/upgrade/generate', { older, newer }))
   }
 
   async function openFolder() {
@@ -76,7 +71,7 @@
         icon="Cogs"
         disabled={making.runs || (older && newer ? false : t('PARAM_Upgrader_Generator_Error_No_Source'))}
         tip={t('PARAM_Upgrader_Generator_Generate_TT')}
-        onclick={() => void generate()}
+        onclick={generate}
       >
         {t('PARAM_Upgrader_Generator_Generate')}
       </Button>
@@ -90,8 +85,8 @@
         label={t('PARAM_Upgrader_Generator_Status_Working')}
         oncancel={() => making.cancel()}
       />
-    {:else if making.error}
-      <ErrorPanel error={making.error} />
+    {:else if upgrade.generatorError}
+      <ErrorPanel error={upgrade.generatorError} />
     {:else if made}
       <p class="kit-selectable made" role="status">{made.text}</p>
       {#if made.notes.length}

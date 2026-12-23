@@ -10,9 +10,11 @@ use serde::Deserialize;
 use serde_json::Value as Json;
 
 use super::commands::Upgrades;
+use super::diff::RowKey;
 use super::merge::{Conflict, FieldConflict};
 use super::shown;
-use crate::edit_core::navigate;
+use crate::bank::ParamBanks;
+use crate::edit_core::{navigate, ParamViews};
 
 /// In the order they are shown: each param with its conflicts behind it.
 pub struct ConflictTree {
@@ -25,7 +27,7 @@ pub struct ConflictTree {
 
 enum Entry {
     Param { name: String, count: usize },
-    Row { row: i32, version: u64, field: Option<FieldConflict> },
+    Row { row: RowKey, version: u64, field: Option<FieldConflict> },
 }
 
 impl ConflictTree {
@@ -83,9 +85,9 @@ impl ConflictTree {
             Some(Entry::Row { row, version, field }) => {
                 let version = shown(*version);
                 let text = match field {
-                    None => words.format("PARAM_Upgrader_Conflict_Row", &[row, &version]),
+                    None => words.format("PARAM_Upgrader_Conflict_Row", &[&row.id, &version]),
                     Some(FieldConflict { field, ours, old, new }) => {
-                        words.format("PARAM_Upgrader_Conflict_Field", &[row, field, &version, ours, old, new])
+                        words.format("PARAM_Upgrader_Conflict_Field", &[&row.id, field, &version, ours, old, new])
                     }
                 };
                 let is_selected = self.selected == Some(id);
@@ -94,8 +96,8 @@ impl ConflictTree {
         }
     }
 
-    /// The param and the ID of the row that a conflict is about.
-    fn place(&self, id: u32) -> Option<(&str, i32)> {
+    /// The param and the row that a conflict is about.
+    fn place(&self, id: u32) -> Option<(&str, RowKey)> {
         let index = self.index(id)?;
         let Entry::Row { row, .. } = self.entries[index] else { return None };
         let param = self.entries[..index].iter().rev().find_map(|entry| match entry {
@@ -123,7 +125,7 @@ fn parsed(args: &Json) -> Result<ListArgs> {
 }
 
 fn tree(project: &Project) -> Option<&ConflictTree> {
-    Some(&project.parts.get::<Upgrades>().ok()?.check.as_ref()?.conflicts)
+    Some(&Upgrades::get(project)?.check.as_ref()?.conflicts)
 }
 
 impl ListSource for ConflictList {
@@ -144,9 +146,15 @@ impl ListSource for ConflictList {
         let view = parsed(args)?.view.to_string();
         let place = selection.active.and_then(|id| Some((id, tree(project)?.place(id)?)));
         let Some((id, (param, row))) = place else { return Ok(()) };
-        let (param, row) = (param.to_owned(), row.to_string());
-        let check = project.parts.get_mut::<Upgrades>()?.check.as_mut();
+        let param = param.to_owned();
+        let check = Upgrades::get_mut(project).check.as_mut();
         check.into_iter().for_each(|check| check.conflicts.selected = Some(id));
-        navigate(project, &["select", &view, &param, &row])
+
+        navigate(project, &["select", &view, &param])?;
+        // A link would lead to the first row with the ID
+        let doc = project.parts.get::<ParamBanks>()?.primary.get(&param);
+        let row = doc.and_then(|doc| Some(doc.row_uid(doc.rows_with_id(row.id).nth(row.index as usize)?)));
+        let view = project.parts.get::<ParamViews>()?.active();
+        ParamViews::update(project, view, |view| view.select_row(row))
     }
 }

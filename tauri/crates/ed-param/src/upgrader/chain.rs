@@ -1,7 +1,9 @@
 //! Upgrades over several versions: every version of the game between that of the project and the current one is made from the
 //! current one, and the project goes through them one by one (`RegulationUpgradeChain.cs`).
 
+use indexmap::IndexSet;
 use sb_contract::{Result, TaskContext};
+use sb_settings::Localization;
 
 use super::apply::older_version;
 use super::diff::RegulationDiff;
@@ -58,16 +60,24 @@ pub fn upgrade(
     versions: &[Params],
     cx: &TaskContext,
 ) -> Result<(Params, Vec<Conflict>)> {
+    let words = cx.shared().get::<Localization>();
     let mut current = params;
     let mut conflicts = Vec::new();
     for (done, (diff, pair)) in chain.iter().zip(versions.windows(2)).enumerate() {
         cx.progress(done, chain.len())?;
         let [older, newer] = pair else { continue };
         let of_step;
-        (current, of_step) = merge(&current, older, newer, diff)?;
+        (current, of_step) = merge(&current, older, newer, diff, &words)?;
         conflicts.extend(of_step);
     }
     Ok((current, conflicts))
+}
+
+/// Those of the project's params that don't go through the steps: they couldn't be read, or one of the versions doesn't have
+/// them. `names` are all that are in its regulation.
+pub fn lost<'a>(names: impl Iterator<Item = &'a str>, params: &Params, versions: &[Params]) -> IndexSet<&'a str> {
+    let is_kept = |name: &str| params.contains_key(name) && versions.iter().all(|version| version.contains_key(name));
+    names.filter(|name| !is_kept(name)).collect()
 }
 
 #[cfg(test)]

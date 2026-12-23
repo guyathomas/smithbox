@@ -1,7 +1,6 @@
 //! Makes the diff of a step from the regulations before and after it (`RegulationDiffBuilder.cs`).
 
 use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
 
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
@@ -13,7 +12,7 @@ use sb_settings::Localization;
 
 use super::apply::older_version;
 use super::diff::{FieldMove, ParamDiff, RegulationDiff, RemovedParam, RowChange, RowKey};
-use super::fields::{empty_param, format, hash, is_zero, row_keys, to_hex, FieldMap, LayoutField, ParamLayout};
+use super::fields::{format, hash, is_zero, row_keys, to_hex, FieldMap, LayoutField, ParamLayout};
 use super::loader::{Context, Regulation};
 use crate::assets::source::in_parallel;
 
@@ -55,9 +54,8 @@ pub fn build(
     };
 
     let both = sorted(&mut newer.params.keys().filter(|name| older.params.contains_key(*name)));
-    let built = in_parallel(&both, |name| {
-        ParamStep::new(name, &older.params[name], &newer.params[name], older.version, context)?.build()
-    });
+    let built =
+        in_parallel(&both, |name| ParamStep::new(name, &older.params[name], &newer.params[name], words).build());
     for built in built {
         let (param, of_param) = built?;
         diff.params.push(param);
@@ -114,37 +112,22 @@ struct ParamStep<'a> {
 }
 
 impl<'a> ParamStep<'a> {
-    fn new(
-        name: &'a str,
-        older: &'a Arc<Param>,
-        newer: &'a Arc<Param>,
-        older_version: u64,
-        context: &'a Context,
-    ) -> Result<Self> {
-        let older_layout = ParamLayout::of(older);
-        let def = older.applied_paramdef().ok_or_else(|| AppError::internal("A param was read without a paramdef"))?;
-        let made = empty_param(def, older_version, newer)?.row_size().unwrap_or(0);
-        if made != older_layout.row_size {
-            let message = context
-                .words
-                .format("PARAM_Upgrader_Error_Row_Size", &[&name, &made, &older_version, &older_layout.row_size]);
-            return Err(AppError::invalid(message));
-        }
+    fn new(name: &'a str, older: &'a Param, newer: &'a Param, words: &'a Localization) -> Self {
         let (older_keys, newer_keys) = (row_keys(older), row_keys(newer));
         let places: HashMap<_, _> = newer_keys.iter().copied().zip(0..).collect();
         let shared = older_keys.iter().zip(0..).filter_map(|(key, index)| Some((index, *places.get(key)?)));
-        Ok(Self {
+        Self {
             name,
             older,
             newer,
-            older_layout,
+            older_layout: ParamLayout::of(older),
             newer_layout: ParamLayout::of(newer),
             shared: shared.collect(),
             older_keys,
             newer_keys,
-            words: &context.words,
+            words,
             notes: Vec::new(),
-        })
+        }
     }
 
     fn note(&mut self, key: &str, arguments: &[&dyn Argument]) {
@@ -232,7 +215,7 @@ impl<'a> ParamStep<'a> {
         for field in &self.older_layout.fields {
             if !field.is_same(row, field, &made.data)? {
                 let text = format(&field.read(row)?);
-                field.write(&mut made.data, &field.parse(&text)?)?;
+                field.write(&mut made.data, &field.parse(&text, self.words)?)?;
                 fields.insert(field.key.clone(), text);
             }
         }
@@ -350,7 +333,7 @@ impl<'a> ParamStep<'a> {
             // Of equal ones the first
             let most = counts.into_iter().rev().max_by_key(|(_, count)| *count);
             if let Some((value, _)) = most.filter(|(_, most)| most * 2 >= count) {
-                if !is_zero(&field.parse(&value)?) {
+                if !is_zero(&field.parse(&value, self.words)?) {
                     defaults.insert(field.key.clone(), value);
                 }
             }

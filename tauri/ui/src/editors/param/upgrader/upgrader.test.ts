@@ -5,12 +5,15 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { shell } from '$lib/shell'
+import type { AppError } from '../../../bindings/contract'
 import type { Upgrade, UpgradeCheck } from '../../../bindings/ed-param/upgrader'
 import Panel from './Panel.test.svelte'
 
 setTexts({
   PARAM_Upgrader_Status_Prepared: 'Ready: {0} steps, {1} conflicts',
   PARAM_Upgrader_Steps: 'Steps: {0}',
+  PARAM_Upgrader_Replaced_Params: 'Replaced: {0}',
+  PARAM_Upgrader_Removed_Params: 'Removed: {0}',
   PARAM_Upgrader_Missing_Step: 'Nothing reaches {0}',
   PARAM_Upgrader_Version_Mismatch_Hint: '{0} < {1}',
   PARAM_Upgrader_Generator_Source_Game: 'Game ({0})',
@@ -25,8 +28,17 @@ const old: Upgrade = {
   isNeeded: true,
   check: null,
   missing: null,
+  error: null,
+  generated: null,
+  generatorError: null,
 }
-const ready: UpgradeCheck = { versions: ['1.15.0', '1.16.0', '1.16.1'], conflicts: 3, state: 'Ready' }
+const ready: UpgradeCheck = {
+  versions: ['1.15.0', '1.16.0', '1.16.1'],
+  conflicts: 3,
+  replaced: [],
+  removed: [],
+  state: 'Ready',
+}
 
 afterEach(() => {
   shell.tasks = []
@@ -120,22 +132,51 @@ test('params that were changed after the check', async () => {
 })
 
 test('a failure is shown until the next try', async () => {
-  let failure: ApiError | undefined = new ApiError({ code: 'Io', message: 'No regulation.bin', details: null })
+  let error: AppError | null = { code: 'Io', message: 'No regulation.bin', details: 'It is gone' }
+  // As Rust, which keeps all but that it was cancelled
   const check = () => {
-    if (failure) throw failure
+    state.error = error?.code === 'Cancelled' ? null : error
+    if (error) throw new ApiError(error)
     return null
   }
-  const { page, button } = await setup({}, { 'param/upgrade/check': check })
+  const { page, state, button } = await setup({}, { 'param/upgrade/check': check })
   await button(CHECK).click()
   await expect.element(page.getByRole('alert').getByText('No regulation.bin')).toBeVisible()
-  failure = undefined
+  error = null
   await button(CHECK).click()
   await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
 
-  failure = new ApiError({ code: 'Cancelled', message: 'Cancelled', details: null })
+  error = { code: 'Cancelled', message: 'Cancelled', details: null }
   await button(CHECK).click()
   await expect.element(button(CHECK)).not.toHaveAttribute('aria-disabled')
   await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+})
+
+test('what failed while the page was closed', async () => {
+  const error: AppError = { code: 'Io', message: 'No regulation.bin', details: null }
+  const { page } = await setup({ error, generatorError: { ...error, message: 'No older one' } })
+  await expect.element(page.getByRole('alert').getByText('No regulation.bin')).toBeVisible()
+  // The part that makes diffs is closed otherwise
+  await expect.element(page.getByRole('alert').getByText('No older one')).toBeVisible()
+})
+
+test('an upgrade that could not be saved until the user did', async () => {
+  const upgraded = { projectVersion: '1.16.1', isNeeded: false }
+  const { mock, page, state } = await setup({ ...upgraded, check: { ...ready, state: 'NotSaved' } })
+  await expect.element(page.getByRole('status')).toHaveTextContent('PARAM_Upgrader_Save_Failed')
+  state.check = { ...ready, state: 'Applied' }
+  mock.emit({ kind: 'files-changed', project: 1, unsaved: [] })
+  await expect.element(page.getByRole('status')).toHaveTextContent('PARAM_Upgrader_Status_Applied')
+})
+
+test('params that the upgrade takes from the project', async () => {
+  const { page, state, mock } = await setup({ check: ready })
+  await expect.element(page.getByText(/^Steps/)).toBeVisible()
+  await expect.element(page.getByText(/^Replaced|^Removed/)).not.toBeInTheDocument()
+  state.check = { ...ready, replaced: ['EquipParamGoods', 'NpcParam'], removed: ['Mine'] }
+  mock.emit({ kind: 'files-changed', project: 1, unsaved: [] })
+  await expect.element(page.getByText('Replaced: EquipParamGoods, NpcParam')).toBeVisible()
+  await expect.element(page.getByText('Removed: Mine')).toBeVisible()
 })
 
 test('a check that began before the page was opened', async () => {
@@ -160,8 +201,11 @@ test('a step that is missing is made from a kept copy', async () => {
     { missing: '1.16.1' },
     {
       'param/upgrade/generate': () => {
-        state.missing = null
-        return { text: 'Made it', notes: ['A field moved', 'Another moved'] }
+        Object.assign(state, {
+          missing: null,
+          generated: { text: 'Made it', notes: ['A field moved', 'Another moved'] },
+        })
+        return null
       },
     },
   )
@@ -180,12 +224,13 @@ test('a step that is missing is made from a kept copy', async () => {
 
 test('upgrade data from a file', async () => {
   const pick = vi.fn(() => 'D:\\old\\regulation.bin' as string | null)
-  const { page, sent, button } = await setup(
+  const { page, state, sent, button } = await setup(
     {},
     {
       'param/upgrade/snapshots': () => [],
       'param/upgrade/generate': () => {
-        throw new ApiError({ code: 'Invalid', message: 'The wrong way round', details: null })
+        state.generatorError = { code: 'Invalid', message: 'The wrong way round', details: null }
+        throw new ApiError(state.generatorError)
       },
       'param/upgrade/folder': () => 'C:\\Diffs',
       'platform/pick-file': pick,

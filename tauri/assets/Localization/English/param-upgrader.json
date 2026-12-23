@@ -6,9 +6,18 @@
       "Text": "The params were changed after the check. Check for conflicts again."
     },
     {
+      "Key": "PARAM_Upgrader_Replaced_Params",
+      "Text": "These params of your project can't be carried over, so the upgrade takes the game's and your changes in them are lost: {0}"
+    },
+    {
+      "Key": "PARAM_Upgrader_Removed_Params",
+      "Text": "The game doesn't have these params of your project, so the upgrade leaves them out: {0}"
+    },
+    {
       "Key": "PARAM_Upgrader_Status_Applied",
       "Text": "The upgrade was applied. Check the rows below: your values were kept in all of them."
     },
+    { "Key": "PARAM_Upgrader_Error_Saving", "Text": "The project is being saved. Try again when that is done." },
     { "Key": "PARAM_Upgrader_Error_Empty_Diff", "Text": "The diff file is empty." },
     {
       "Key": "PARAM_Upgrader_Error_Newer_Diff",
@@ -33,6 +42,14 @@
     },
     { "Key": "PARAM_Upgrader_Error_Order", "Text": "{0}: row {1} [{2}] in Order does not exist." },
     { "Key": "PARAM_Upgrader_Error_No_Field", "Text": "Field {0} is not in the {1} row's layout." },
+    {
+      "Key": "PARAM_Upgrader_Error_Value",
+      "Text": "The diff has \"{0}\" for {1}, which that field can't have."
+    },
+    {
+      "Key": "PARAM_Upgrader_Error_Row_Data",
+      "Text": "The diff has bytes for row {0} that aren't hexadecimal."
+    },
     { "Key": "PARAM_Upgrader_Error_Rebuilt_Params", "Text": "Rebuilt params differ: missing {0}; extra {1}." },
     {
       "Key": "PARAM_Upgrader_Error_Rebuilt_Param",

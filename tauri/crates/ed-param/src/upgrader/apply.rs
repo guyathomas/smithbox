@@ -117,14 +117,15 @@ fn change_row(row: &mut DetachedRow, layout: &ParamLayout, change: &RowChange, c
         row.name.clone_from(&change.name);
     }
     if let Some(data) = &change.data {
-        row.data = from_hex(data)?;
+        let wrong = || AppError::invalid(context.words.format("PARAM_Upgrader_Error_Row_Data", &[&row.id]));
+        row.data = from_hex(data).ok_or_else(wrong)?;
         return Ok(());
     }
     for (key, value) in change.fields.iter().flatten() {
         let field = layout
             .get(key)
             .ok_or_else(|| AppError::invalid(context.words.format("PARAM_Upgrader_Error_No_Field", &[key, &row.id])))?;
-        field.write(&mut row.data, &field.parse(value)?)?;
+        field.write(&mut row.data, &field.parse(value, &context.words)?)?;
     }
     Ok(())
 }

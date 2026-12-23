@@ -1,6 +1,6 @@
 <!-- Brings the project's params to the version of the game (`ParamUpgrader.cs`): check, look at the conflicts, apply. -->
 <script lang="ts">
-  import { resource, useProject, type Event, type Task } from '$lib/api'
+  import { resource, useProject, type Event } from '$lib/api'
   import { Button, EmptyState, ErrorPanel, Progress, t, tooltip, Tree } from '$lib/kit'
   import { useView } from '$lib/shell'
   import Generator from './Generator.svelte'
@@ -10,7 +10,10 @@
   const view = useView()
 
   const answer = resource(() => api.call('param/upgrade'), {
-    outdated: (event) => hasEnded(event, api.id) || (event.kind === 'doc-changed' && event.project === api.id),
+    outdated: (event) =>
+      hasEnded(event, api.id) ||
+      // `files-changed` also comes when the params were saved
+      ((event.kind === 'doc-changed' || event.kind === 'files-changed') && event.project === api.id),
   })
   const upgrade = $derived(answer.value)
 
@@ -19,13 +22,6 @@
   const busy = $derived(checking.runs || applying.runs)
   /** The last check. The next one begins without it. */
   const check = $derived((!checking.runs && upgrade?.check) || undefined)
-  let last = $state.raw<typeof checking>()
-  const error = $derived(last?.error)
-
-  function start(work: typeof checking, task: Task<null>) {
-    last = work
-    void work.follow(task)
-  }
 
   const status = $derived.by(() => {
     switch (check?.state) {
@@ -33,12 +29,15 @@
         return t('PARAM_Upgrader_Status_Prepared', check.versions.length - 1, check.conflicts)
       case 'Outdated':
         return t('PARAM_Upgrader_Status_Outdated')
+      case 'NotSaved':
+        return t('PARAM_Upgrader_Save_Failed')
       case 'Applied':
         return t(check.conflicts ? 'PARAM_Upgrader_Status_Applied' : 'PARAM_Upgrader_Upgraded_Primary_Bank_Params')
       default:
         return ''
     }
   })
+  const isWarning = $derived(check?.state === 'Outdated' || check?.state === 'NotSaved')
 
   /** The params whose conflicts are shown. */
   let open = $state<number[]>([])
@@ -75,7 +74,7 @@
           icon="Search"
           disabled={busy}
           tip={t('PARAM_Upgrader_Action_Check_for_Conflicts_TT')}
-          onclick={() => start(checking, api.startTask('param/upgrade/check'))}
+          onclick={() => checking.follow(api.startTask('param/upgrade/check'))}
         >
           {t('PARAM_Upgrader_Action_Check_for_Conflicts')}
         </Button>
@@ -85,7 +84,7 @@
             icon="Check"
             disabled={check.state === 'Outdated' ? t('PARAM_Upgrader_Status_Outdated') : busy}
             tip={t('PARAM_Upgrader_Action_Apply_Upgrade_TT')}
-            onclick={() => start(applying, api.startTask('param/upgrade/apply'))}
+            onclick={() => applying.follow(api.startTask('param/upgrade/apply'))}
           >
             {t('PARAM_Upgrader_Action_Apply_Upgrade')}
           </Button>
@@ -104,18 +103,25 @@
     {:else if applying.runs}
       <Progress value={applying.progress} label={t('PARAM_Upgrader_Status_Applying')} />
     {:else}
-      {#if error}<ErrorPanel {error} />{/if}
-      {#if upgrade.missing}
+      {#if upgrade.error}
+        <ErrorPanel error={upgrade.error} />
+      {:else if upgrade.missing}
         <div class="warning" role="status">
           <p>{t('PARAM_Upgrader_Status_No_Chain')}</p>
           <p>{t('PARAM_Upgrader_Missing_Step', upgrade.missing)}</p>
         </div>
-      {:else if status && !error}
-        <p class={{ warning: check?.state === 'Outdated' }} role="status">{status}</p>
+      {:else if status}
+        <p class={{ warning: isWarning }} role="status">{status}</p>
       {/if}
     {/if}
 
     {#if check}
+      {#if check.replaced.length}
+        <p class="warning">{t('PARAM_Upgrader_Replaced_Params', check.replaced.join(', '))}</p>
+      {/if}
+      {#if check.removed.length}
+        <p class="warning">{t('PARAM_Upgrader_Removed_Params', check.removed.join(', '))}</p>
+      {/if}
       <p>{t('PARAM_Upgrader_Steps', check.versions.join(' > '))}</p>
       {#if check.conflicts}
         <h3 {@attach tooltip(t('PARAM_Upgrader_Header_Conflicts_TT'))}>{t('PARAM_Upgrader_Header_Conflicts')}</h3>
@@ -138,7 +144,7 @@
       {/if}
     {/if}
 
-    <Generator gameVersion={upgrade.gameVersion} isMissing={!!upgrade.missing} />
+    <Generator {upgrade} />
   </div>
 {/if}
 
