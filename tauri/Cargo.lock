@@ -3321,17 +3321,15 @@ dependencies = [
 name = "sb-settings"
 version = "3.0.0"
 dependencies = [
- "chrono",
- "fancy-regex",
  "indexmap",
  "parking_lot",
  "sb-contract",
- "sb-io",
+ "sb-params",
  "serde",
  "serde_json",
- "thiserror 2.0.23",
  "tracing",
  "ts-rs",
+ "windows",
 ]
 
 [[package]]
