@@ -803,6 +803,56 @@ fn steps_of_two_views() {
 }
 
 #[test]
+fn undone_steps_of_two_views() {
+    let world = World::of_fixture();
+    world.open(CHARACTERS);
+    let other = HistoryId { editor: HAVOK, view: 7 };
+    let [a, b] = ["a.hkx", "b.hkx"].map(|name| world.uid(CHARACTERS, name));
+    let rename = |file: u32, name: &str| FileChange::Rename { file, name: name.to_owned() };
+    let in_other = |change: FileChange| change.execute(&world.cx(), other, &path(CHARACTERS)).unwrap();
+    let undo_other = || world.edit(|project| project.undo(other).map(drop));
+    let is = |expected: &[&str]| assert_eq!(world.names(CHARACTERS), expected);
+    let refused = |step: fn(&mut Project) -> Result<Option<Changes>>| {
+        let error = world.host.edit_project(world.id, step).unwrap_err();
+        assert_eq!(error.code, ErrorCode::Refused, "{error:?}");
+    };
+
+    // The name of a deleted file was given to another one. C# puts back the old list, without the new name
+    world.change(CHARACTERS, FileChange::Delete(vec![b])).unwrap();
+    in_other(rename(a, "B"));
+    is(&["B.hkx", "sub/c.hkx"]);
+    refused(|project| project.undo(LIST));
+    is(&["B.hkx", "sub/c.hkx"]);
+    undo_other();
+    world.undo();
+    is(&["a.hkx", "b.hkx", "sub/c.hkx"]);
+    // The same with a new name, when it is done again
+    world.change(CHARACTERS, rename(a, "x")).unwrap();
+    world.undo();
+    in_other(rename(b, "x"));
+    refused(|project| project.redo(LIST));
+    undo_other();
+    world.redo();
+    world.undo();
+
+    // A file that was added stays away when the undo of that comes before the undo of its deletion
+    let insert = FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())]);
+    let new = world.change(CHARACTERS, insert).unwrap();
+    in_other(FileChange::Delete(new));
+    world.undo();
+    undo_other();
+    is(&["a.hkx", "b.hkx", "sub/c.hkx"]);
+    world.redo();
+    is(&["a.hkx", "b.hkx", "sub/c.hkx", "sub/new.hkx"]);
+    world.edit(|project| project.redo(other).map(drop));
+    is(&["a.hkx", "b.hkx", "sub/c.hkx"]);
+    undo_other();
+    world.save(SaveScope::All);
+    let names: Vec<_> = world.saved(CHARACTERS).into_iter().map(|file| file.name.unwrap()).collect();
+    assert_eq!(names, ["a.hkx", "b.hkx", "sub/c.hkx", "sub/new.hkx"]);
+}
+
+#[test]
 fn closes_what_nothing_needs() {
     let world = World::of_fixture();
     let is_open = |binder: &str| world.read(|_, bank| bank.binder(&path(binder)).is_some());

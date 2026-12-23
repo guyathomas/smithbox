@@ -14,7 +14,8 @@ use sb_contract::{
 };
 use sb_edit::Edit;
 use sb_havok::HavokDocument;
-use sb_project::vfs::VfsPath;
+use sb_io::encoding::to_lower_invariant;
+use sb_project::vfs::{Text, VfsPath};
 
 use super::binder::{gone, read_entries, BinderEntry, Stored};
 use super::container::Container;
@@ -380,6 +381,8 @@ impl Plan {
         let action = ListChange {
             description: Description::new((files.source.text)(change.key(), &[])),
             path: files.path.clone(),
+            name: files.name.clone(),
+            text: files.source.text.clone(),
             doc: files.id,
             before: files.entries.clone(),
             after: Arc::default(),
@@ -420,6 +423,8 @@ fn replace(entries: &mut [BinderEntry], entry: BinderEntry) {
 struct ListChange {
     description: Description,
     path: VfsPath,
+    name: String,
+    text: Text,
     doc: DocId,
     before: Arc<Vec<BinderEntry>>,
     after: Arc<Vec<BinderEntry>>,
@@ -433,26 +438,60 @@ impl ListChange {
         let bank = project.parts.get_mut::<HavokBank>()?;
         let binder = bank.binders.get_mut(&self.path).filter(|binder| binder.id == self.doc);
         let binder = binder.ok_or_else(|| AppError::not_loaded(format!("{} isn't open any more", self.path)))?;
+        let (from, to) = if is_undo { (&self.after, &self.before) } else { (&self.before, &self.after) };
+        binder.switch(from, to).map_err(|name| {
+            let key = "HAVOK_FileView_ContextAction_Rename_Name_Taken";
+            AppError::refused((self.text)(key, &[file_name(&name), &self.name]))
+        })?;
         for (uid, data) in self.added.drain(..) {
             binder.stored.insert(uid, Stored::Memory(data));
             bank.blocks.insert(uid..uid + 1, self.path.clone());
         }
-        let (from, to) = if is_undo { (&self.after, &self.before) } else { (&self.before, &self.after) };
-        binder.entries = switch(&binder.entries, from, to);
-        binder.version += 1;
         bank.hide_deleted(&self.path);
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(self.changed.clone()), reveal: None })
     }
 }
 
-/// Does to a list what makes `to` of `from`. The list isn't `from` when a step of another view came in between. C# puts back
-/// the whole list then, without what the other view added.
-fn switch(list: &Arc<Vec<BinderEntry>>, from: &[BinderEntry], to: &Arc<Vec<BinderEntry>>) -> Arc<Vec<BinderEntry>> {
-    if ***list == *from {
-        return to.clone();
+impl HavokBinder {
+    /// Does to the list what makes `to` of `from`. The list isn't `from` when a step of another view came in between. C# puts
+    /// back the whole list then, without what the other view added. The error is a name that another file has by now.
+    fn switch(&mut self, from: &[BinderEntry], to: &Arc<Vec<BinderEntry>>) -> std::result::Result<(), Arc<str>> {
+        let old: BTreeMap<u32, &BinderEntry> = from.iter().map(|entry| (entry.uid, entry)).collect();
+        let new: BTreeMap<u32, &BinderEntry> = to.iter().map(|entry| (entry.uid, entry)).collect();
+        let mut hidden = self.hidden.clone();
+        old.keys().filter(|uid| !new.contains_key(uid)).for_each(|uid| *hidden.entry(*uid).or_default() += 1);
+        for uid in new.keys().filter(|uid| !old.contains_key(uid)) {
+            let steps = hidden.remove(uid).unwrap_or_default();
+            if steps > 1 {
+                hidden.insert(*uid, steps - 1);
+            }
+        }
+        let is_hidden = |uid: &u32| hidden.contains_key(uid);
+        self.entries = match *self.entries == *from && !new.keys().any(is_hidden) {
+            true => to.clone(),
+            false => {
+                let list = switch(&self.entries, &old, &new, to, is_hidden);
+                match taken_name(&list, &self.entries, &new) {
+                    Some(name) => return Err(name),
+                    None => Arc::new(list),
+                }
+            }
+        };
+        self.hidden = hidden;
+        self.version += 1;
+        Ok(())
     }
-    let old: BTreeMap<u32, &BinderEntry> = from.iter().map(|entry| (entry.uid, entry)).collect();
-    let new: BTreeMap<u32, &BinderEntry> = to.iter().map(|entry| (entry.uid, entry)).collect();
+}
+
+type Entries<'a> = BTreeMap<u32, &'a BinderEntry>;
+
+fn switch(
+    list: &[BinderEntry],
+    old: &Entries,
+    new: &Entries,
+    to: &[BinderEntry],
+    is_hidden: impl Fn(&u32) -> bool,
+) -> Vec<BinderEntry> {
     let mut result = Vec::with_capacity(list.len() + 1);
     for entry in list.iter() {
         match (old.get(&entry.uid), new.get(&entry.uid)) {
@@ -463,7 +502,7 @@ fn switch(list: &Arc<Vec<BinderEntry>>, from: &[BinderEntry], to: &Arc<Vec<Binde
     }
     let mut there: HashSet<u32> = result.iter().map(|entry| entry.uid).collect();
     for (index, entry) in to.iter().enumerate() {
-        if old.contains_key(&entry.uid) || !there.insert(entry.uid) {
+        if old.contains_key(&entry.uid) || is_hidden(&entry.uid) || !there.insert(entry.uid) {
             continue;
         }
         // Behind the file that it comes after
@@ -471,7 +510,20 @@ fn switch(list: &Arc<Vec<BinderEntry>>, from: &[BinderEntry], to: &Arc<Vec<Binde
         let at = to[..index].iter().rev().find_map(place).map_or(0, |index| index + 1);
         result.insert(at, entry.clone());
     }
-    Arc::new(result)
+    result
+}
+
+/// A name that a file gets although another one has it. Files that had the same name from the start can have it again.
+fn taken_name(list: &[BinderEntry], before: &[BinderEntry], to: &Entries) -> Option<Arc<str>> {
+    let old: HashMap<u32, &str> = before.iter().map(|entry| (entry.uid, &*entry.name)).collect();
+    let mut names: HashMap<String, Vec<&BinderEntry>> = HashMap::with_capacity(list.len());
+    list.iter().for_each(|entry| names.entry(to_lower_invariant(&entry.name)).or_default().push(entry));
+    let has_new_name = |entry: &&BinderEntry| old.get(&entry.uid) != Some(&&*entry.name);
+    let was_beside = |entry: &BinderEntry| to.get(&entry.uid).is_some_and(|old| old.name == entry.name);
+    let is_taken = |entries: &&Vec<&BinderEntry>| {
+        entries.len() > 1 && entries.iter().any(has_new_name) && !entries.iter().all(|entry| was_beside(entry))
+    };
+    names.values().find(is_taken).map(|entries| entries[0].name.clone())
 }
 
 /// Does to a file what makes `to` of `from`, and leaves the rest as it is. The ending `.dcx` of a name goes with the compression.

@@ -8,7 +8,8 @@ use ed_havok::doc_model::{
     Walk,
 };
 use sb_contract::{
-    ChangedIds, Description, DocId, ErrorCode, HistoryId, Project, ProjectId, Result, Shared, VanillaStatus,
+    Action, ChangedIds, Changes, Description, DocId, ErrorCode, HistoryId, Project, ProjectId, Result, Shared,
+    VanillaStatus,
 };
 use sb_edit::testing::assert_undo;
 use sb_edit::{DocKey, Edit as _, UnsavedRule};
@@ -174,21 +175,23 @@ fn undo_after_another_view() {
     open.undo(1);
     assert_eq!(events(&open), [0, 1, 2, 3, 4]);
 
-    // The same field: each step sets its own values, whatever is there
+    // The same field: each step sets its own old value, whatever is there. A redo right after that leads back
     let field = list.item(0).field(&document, "eventId").unwrap();
     open.edit(0, |draft| draft.set(&field, 10));
     open.edit(1, |draft| draft.set(&field, 20));
     open.undo(0);
     assert_eq!(events(&open)[0], 0);
     open.redo(0);
-    assert_eq!(events(&open)[0], 10);
+    assert_eq!(events(&open)[0], 20);
     open.undo(1);
+    assert_eq!(events(&open)[0], 10);
     open.undo(0);
     assert_eq!(open.bytes(), document.write().unwrap());
 }
 
 /// What the C# app would have: records that steps have references to. It only differs in how a list is changed: by the element,
-/// where C# has nothing but the index. An element is there when no step keeps it out.
+/// where C# has nothing but the index. An element is there when no step keeps it out. And when nothing came after an undo or
+/// redo, the next one leads back to what was there before it.
 #[derive(Default)]
 struct Model {
     /// The event and the event of the record in it.
@@ -197,7 +200,22 @@ struct Model {
     elements: Vec<(usize, u32)>,
     /// All elements that were ever in the list.
     order: Vec<usize>,
+    /// How many edits, undos and redos there were.
+    turns: usize,
+    /// The turn that made it what it is, or that which first made it so when undos and redos led back to it.
+    state: usize,
 }
+
+/// The changes of an edit, and how to take back its last undo or redo.
+struct Edit {
+    steps: Vec<Step>,
+    /// The states before and after it.
+    states: (usize, usize),
+    /// The records and elements before it. Not for the first time, since the steps lead back to them.
+    before: Option<Contents>,
+}
+
+type Contents = (Vec<(i32, i32)>, Vec<(usize, u32)>);
 
 #[derive(Clone)]
 enum Step {
@@ -247,10 +265,27 @@ impl Model {
         element
     }
 
-    fn run_all(&mut self, steps: Vec<Step>) -> Vec<Step> {
-        let mut back: Vec<_> = steps.into_iter().map(|step| self.run(step)).collect();
-        back.reverse();
-        back
+    fn run_all(&mut self, edit: Edit) -> Edit {
+        let before = (self.records.clone(), self.elements.clone());
+        let mut steps: Vec<_> = edit.steps.into_iter().map(|step| self.run(step)).collect();
+        steps.reverse();
+        let state = self.state;
+        if state == edit.states.1 {
+            if let Some((records, elements)) = edit.before {
+                // Those that other steps have added since are out
+                self.records[..records.len()].copy_from_slice(&records);
+                self.elements[..elements.len()].copy_from_slice(&elements);
+            }
+            self.state = edit.states.0;
+        } else {
+            self.new_state();
+        }
+        Edit { steps, states: (state, self.state), before: Some(before) }
+    }
+
+    fn new_state(&mut self) {
+        self.turns += 1;
+        self.state = self.turns;
     }
 
     fn values(&self) -> Vec<(i32, i32)> {
@@ -291,7 +326,7 @@ fn views_in_any_order() {
             records.iter().map(|record| (record.int("eventId").unwrap(), inner(record))).collect()
         };
         assert_eq!(values(&open), model.values());
-        let (mut done, mut undone): ([Vec<_>; 3], [Vec<_>; 3]) = Default::default();
+        let (mut done, mut undone): ([Vec<Edit>; 3], [Vec<Edit>; 3]) = Default::default();
         let mut next = 100;
         for _ in 0..40 {
             let view = random.below(3);
@@ -359,12 +394,123 @@ fn views_in_any_order() {
                 }
                 open.execute(view, edits).unwrap();
                 back.reverse();
-                done[view].push(back);
+                let states = (model.state, model.turns + 1);
+                model.new_state();
+                done[view].push(Edit { steps: back, states, before: None });
                 undone[view].clear();
             }
             assert_eq!(values(&open), model.values(), "round {round}");
         }
     }
+}
+
+#[test]
+fn a_redo_right_after_the_undo() {
+    let (document, list) = transitions(3);
+    let mut open = Open::new(&document);
+    let events = |open: &Open| events(open.document(), &list);
+    open.edit(0, |draft| draft.set_field(&list.item(1), "eventId", 10));
+    open.edit(1, |draft| draft.set_field(&list.item(1), "eventId", 20));
+    let (bytes, state) = (open.bytes(), open.plan(|draft| draft.remove(&list, 0)));
+    for _ in 0..2 {
+        open.undo(0);
+        assert_eq!(events(&open), [0, 1, 2]);
+        // Also when the other view did the same in between
+        open.undo(1);
+        open.redo(1);
+        open.redo(0);
+        assert_eq!(open.bytes(), bytes);
+    }
+    // An edit for that state of the file still fits
+    open.execute(2, state).unwrap();
+    assert_eq!(events(&open), [20, 2]);
+
+    // C# sets 10 again in this case, as something else was done
+    open.undo(0);
+    open.edit(2, |draft| draft.set_field(&list.item(1), "eventId", 5));
+    open.redo(0);
+    assert_eq!(events(&open), [10, 5]);
+}
+
+/// A step whose undo doesn't work.
+struct Stuck;
+
+impl Action for Stuck {
+    fn apply(&mut self, _: &mut Project, _: bool) -> Result<Changes> {
+        Ok(Changes::default())
+    }
+
+    fn undo(&mut self, _: &mut Project) -> Result<Changes> {
+        Err(sb_contract::AppError::internal("no"))
+    }
+
+    fn describe(&self) -> Description {
+        Description::new("Stuck")
+    }
+}
+
+/// What a step in two files noted about new objects is gone when it fails in the second file.
+#[test]
+fn a_step_that_fails_in_the_second_file() {
+    let (document, _) = transitions(3);
+    let mut open = Open::new(&document);
+    let second =
+        HavokDocs::open(&mut open.project, DocKey::new("behavior", "second"), UnsavedRule::Differs, document.clone());
+    let second = second.unwrap();
+    let array = |draft: &mut Draft, events: &[i32]| -> Result<Place> {
+        let mut array = draft.record("hkbStateMachine::TransitionInfoArray")?;
+        array.set("transitions", events.iter().map(|event| transition(draft, *event)).collect::<Vec<_>>())?;
+        Ok(Place::from(draft.add(array)))
+    };
+    let at = |draft: &Draft, array: &Place| array.field(draft, "transitions").unwrap();
+
+    let mut edits = open.plan(|draft| array(draft, &[50]).map(drop));
+    let mut copy = document.clone();
+    edits.apply_to(&mut copy).unwrap();
+    let mut draft = Draft::new(&copy);
+    let list = Place::from(ObjectId(document.objects.len() as u32)).field(&copy, "transitions").unwrap();
+    draft.remove(&list, 0).unwrap();
+    edits.join(draft.finish().unwrap()).unwrap();
+    let mut wrong = Draft::new(&document);
+    let place = Place::from(document.root).field(&document, "namedVariants").unwrap();
+    wrong.insert(&place, 0, 5).unwrap();
+    let action = HavokAction::new(Description::new("Both"), open.id, edits).and(second, wrong.finish().unwrap());
+    assert!(open.project.execute(VIEWS[0], Box::new(action)).is_err());
+    assert_eq!(open.bytes(), document.write().unwrap());
+
+    // The next one has the same id
+    open.edit(0, |draft| {
+        let array = array(draft, &[1, 2, 3])?;
+        assert_eq!(at(draft, &array), list);
+        Ok(())
+    });
+    open.edit(0, |draft| draft.insert(&list, 3, transition(draft, 4)));
+    assert_eq!(events(open.document(), &list), [1, 2, 3, 4]);
+    open.undo(0);
+    assert_eq!(events(open.document(), &list), [1, 2, 3]);
+}
+
+#[test]
+fn an_undo_that_fails_half_way() {
+    let (document, list) = transitions(3);
+    let mut open = Open::new(&document);
+    let events = |open: &Open| events(open.document(), &list);
+    let edits = open.plan(|draft| {
+        draft.set_field(&list.item(1), "eventId", 10)?;
+        draft.set_item(&list, 2, transition(draft, 30))
+    });
+    let action = open.action(edits);
+    let group = open.project.group(VIEWS[0], Description::new("Group"), |project| {
+        project.execute(VIEWS[0], Box::new(Stuck))?;
+        project.execute(VIEWS[0], action)
+    });
+    group.unwrap();
+    open.edit(1, |draft| {
+        draft.set_field(&list.item(1), "eventId", 20)?;
+        draft.set_item(&list, 2, transition(draft, 40))
+    });
+    assert!(open.project.undo(VIEWS[0]).is_err());
+    assert_eq!(events(&open), [0, 20, 40]);
 }
 
 /// Lists in records of a list, and what another view does in one that is out.
@@ -403,7 +549,12 @@ fn records_that_are_out() {
     open.undo(1);
     assert_eq!(read(&open), ["c"]);
     open.redo(1);
+    assert_eq!(read(&open), ["a", "b"]);
+    open.redo(0);
     assert_eq!(read(&open), ["e"]);
+    // When something came in between, a redo puts in the step's own list
+    open.undo(0);
+    open.edit(2, |draft| draft.push(&names, "f").map(drop));
     open.redo(0);
     assert_eq!(read(&open), ["c"]);
 }

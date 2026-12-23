@@ -152,7 +152,7 @@ impl Parts {
     }
 
     /// Forgets objects that weren't added after all: others will have their ids.
-    fn forget_from(&mut self, first: usize) {
+    pub fn forget_from(&mut self, first: usize) {
         self.at.retain(|slot, _| !matches!(slot.owner, Owner::Object(id) if id.0 as usize >= first));
     }
 }
@@ -219,16 +219,19 @@ impl ObjectsMut for Target<'_> {
 /// A change that can be done and undone. Lists and records are indexes in [`Parts::inner`], and elements are numbers.
 #[derive(Debug, Clone)]
 enum Op {
-    /// A value that nothing can lead into. `other` is the one to set when this is undone, whatever another step sets until then.
+    /// A value that nothing can lead into. `other` is the one to set when this is undone, whatever another step sets until
+    /// then. `found` was there before the step was done or undone the last time.
     Set {
         slot: Slot,
         value: Value,
         other: Value,
+        found: Value,
     },
-    /// Puts a record or list into its slot. The same goes for `other`.
+    /// Puts a record or list into its slot. The same goes for `other` and `found`.
     Replace {
         inner: usize,
         other: usize,
+        found: usize,
     },
     Show {
         list: usize,
@@ -250,12 +253,12 @@ impl Op {
                 let parts = &mut *target.parts;
                 let slot = parts.slot(at)?;
                 if !matches!(value, Value::Record(_) | Value::Array(_)) {
-                    return Ok(Self::Set { slot, value: old, other: value.clone() });
+                    return Ok(Self::Set { slot, value: old.clone(), other: value.clone(), found: old });
                 }
                 let before = parts.inner_at(slot);
                 parts.inner[before].out = Some(parts.put_away(ty, old));
                 parts.at.remove(&slot);
-                Ok(Self::Replace { inner: before, other: parts.inner_at(slot) })
+                Ok(Self::Replace { inner: before, other: parts.inner_at(slot), found: before })
             }
             Change::Insert { list, index, value } => {
                 let count = list.items(target).ok_or_else(gone)?.len();
@@ -273,33 +276,36 @@ impl Op {
                 let count = items.len();
                 let list = target.parts.list(list, count)?;
                 let element = target.parts.inner[list].number(*index).ok_or_else(gone)?;
-                Self::Hide { list, element }.run(target)
+                Self::Hide { list, element }.run(target, true)
             }
         }
     }
 
-    /// Does it, and gives what takes it back.
-    fn run(self, target: &mut Target) -> Result<Self> {
+    /// Does it, and gives what takes it back. With `is_exact` it puts back what was there before the last time. Nothing else may
+    /// have changed the document since then.
+    fn run(self, target: &mut Target, is_exact: bool) -> Result<Self> {
         let lost = || AppError::internal("What a step should put back isn't there");
         match self {
-            Self::Set { slot, value, other } => {
-                set(target, &target.parts.place(slot), value.clone())?;
-                Ok(Self::Set { slot, value: other, other: value })
+            Self::Set { slot, value, other, found } => {
+                let next = if is_exact { found } else { value.clone() };
+                let found = set(target, &target.parts.place(slot), next)?;
+                Ok(Self::Set { slot, value: other, other: value, found })
             }
-            Self::Replace { inner, other } => {
+            Self::Replace { inner: own, other, found } => {
+                let inner = if is_exact { found } else { own };
+                let slot = target.parts.inner[inner].slot;
+                let found = target.parts.inner_at(slot);
                 if let Some(id) = target.parts.inner[inner].out {
-                    let slot = target.parts.inner[inner].slot;
                     let Taken { ty, value } = target.parts.taken.get(&id).cloned().ok_or_else(lost)?;
                     let old = set(target, &target.parts.place(slot), value)?;
                     let parts = &mut *target.parts;
                     parts.taken.remove(&id);
                     parts.inner[inner].out = None;
                     // Another step can have put something else there than `other`
-                    let before = parts.inner_at(slot);
-                    parts.inner[before].out = Some(parts.put_away(ty, old));
+                    parts.inner[found].out = Some(parts.put_away(ty, old));
                     parts.at.insert(slot, inner);
                 }
-                Ok(Self::Replace { inner: other, other: inner })
+                Ok(Self::Replace { inner: other, other: own, found })
             }
             Self::Show { list, element } => {
                 let (position, index) = target.parts.inner[list].find(element).ok_or_else(lost)?;
@@ -354,8 +360,10 @@ impl Steps {
         steps
     }
 
-    pub fn run(&mut self, target: &mut Target) -> Result<()> {
-        *self = run(self.ops.iter().cloned(), Op::run, target)?;
+    /// `is_exact` is for when nothing else has changed the document since the last time. Then it is as it was before that
+    /// afterwards, also where another step had set a value that this one sets too.
+    pub fn run(&mut self, target: &mut Target, is_exact: bool) -> Result<()> {
+        *self = run(self.ops.iter().cloned(), |op, target| op.run(target, is_exact), target)?;
         Ok(())
     }
 
@@ -375,7 +383,7 @@ fn run<T>(
         match each(op, target) {
             Ok(op) => back.push(op),
             Err(error) => {
-                back.into_iter().rev().try_for_each(|op: Op| op.run(target).map(drop))?;
+                back.into_iter().rev().try_for_each(|op: Op| op.run(target, true).map(drop))?;
                 return Err(error);
             }
         }
