@@ -22,7 +22,7 @@ fn check_number_end(bytes: &[u8]) -> bool {
 }
 
 /// `int.Parse` and its siblings: surrounding whitespace and a sign are allowed, thousands separators are not.
-pub(crate) fn parse_integer<T: TryFrom<i128>>(text: &str) -> Result<T> {
+pub fn parse_integer<T: TryFrom<i128>>(text: &str) -> Result<T> {
     let mut bytes = text.as_bytes();
     while let [first, rest @ ..] = bytes {
         if !is_number_white(*first) {
