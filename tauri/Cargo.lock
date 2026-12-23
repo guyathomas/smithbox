@@ -1558,6 +1558,7 @@ dependencies = [
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-process",
  "sb-project",
  "sb-settings",
  "serde",
@@ -3285,6 +3286,24 @@ dependencies = [
  "sb-io",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sb-process"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "notify",
+ "parking_lot",
+ "sb-contract",
+ "sb-core",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+ "windows",
 ]
 
 [[package]]
