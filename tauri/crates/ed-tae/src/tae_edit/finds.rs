@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Part, Project, Result, TaskContext};
+use sb_project::project_model::names::culture_order;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_scripts::tae::TaeFormat;
@@ -19,8 +20,8 @@ use super::query::{Question, Reader, SearchQuery, Subject};
 use super::views::TimeActViews;
 use super::{event_label, words};
 use crate::tae_data::{
-    open_source, read_copy, Animation, Event, Reading, SourceKind, SourceRules, TimeActAssets, TimeActBanks,
-    TimeActDef, TimeActEntry, TimeActSource,
+    open_source, read_copy, release_source, Animation, Event, Reading, SourceKind, SourceRules, TimeActAssets,
+    TimeActBanks, TimeActDef, TimeActEntry, TimeActSource,
 };
 
 /// How many results a search keeps. A mass edit keeps all.
@@ -73,6 +74,8 @@ pub struct FoundTimeAct {
 pub struct FoundMatch {
     pub time_act: Arc<FoundTimeAct>,
     pub animation: Arc<Animation>,
+    /// The place of the animation in the time act.
+    pub place: usize,
     /// Its place in the animation. `None` for the animation itself.
     pub event: Option<usize>,
     /// What to show for it.
@@ -83,17 +86,22 @@ pub struct FoundMatch {
 #[derive(Debug, Clone)]
 pub struct Find {
     number: u32,
+    finder: Finder,
     pub scope: FindScope,
     pub is_running: bool,
     /// There are more than are kept.
     pub is_truncated: bool,
     pub matches: Vec<Arc<FoundMatch>>,
+    /// Those that lists know the matches by, in order. No other match ever has the same.
+    ids: Vec<u32>,
     /// Whether events were looked for.
     pub is_about_events: bool,
     /// What the view had selected.
     selection: Selection,
     /// What a mass edit will do to the matches.
     pub(super) plan: Option<Arc<MassEditPlan>>,
+    /// The id of the plan's first row.
+    pub(super) plan_rows: u32,
     /// The plan that is being made, if one is.
     pub(super) planning: u32,
     /// What was done. After it, the matches aren't what is there any more.
@@ -163,14 +171,28 @@ impl Find {
         self.number
     }
 
+    pub fn ids(&self) -> &[u32] {
+        &self.ids
+    }
+
+    /// The match with an id. `None` when it was of an earlier find.
+    pub fn with_id(&self, id: u32) -> Option<&Arc<FoundMatch>> {
+        self.matches.get(self.ids.binary_search(&id).ok()?)
+    }
+
     /// What a mass edit will do to the matches.
     pub fn plan(&self) -> Option<&Arc<MassEditPlan>> {
         self.plan.as_ref()
     }
 
-    /// Whether the view has something else selected since, so that the matches aren't those of the scope any more.
+    /// Whether the view has something else selected since, so that the matches aren't those of the scope any more. What was
+    /// searched for stays while the view shows the same source.
     pub fn is_stale(&self, project: &Project, view: u32) -> bool {
-        Selection::of(project, view).map(|now| now.within(self.scope)) != Ok(self.selection.clone())
+        let Ok(now) = Selection::of(project, view) else { return true };
+        match self.finder {
+            Finder::Local => now.source != self.selection.source,
+            Finder::Global | Finder::MassEdit => now.within(self.scope) != self.selection,
+        }
     }
 }
 
@@ -201,7 +223,7 @@ fn items_of(project: &Project, view: u32, scope: FindScope) -> Result<Vec<Item>>
         let kinds = [SourceKind::Character, SourceKind::Asset, SourceKind::Behavior];
         let sources = kinds.into_iter().flat_map(|kind| {
             let mut sources: Vec<_> = banks.sources(kind).collect();
-            sources.sort_by(|a, b| a.name.cmp(&b.name));
+            sources.sort_by(|a, b| culture_order(&a.name, &b.name));
             sources
         });
         // One with changes is looked at as it is in the editor
@@ -238,11 +260,13 @@ pub(super) struct Order {
 /// say when to look again. When the task is cancelled, those found so far stay.
 pub fn search(cx: &TaskContext, view: u32, scope: FindScope, query: &SearchQuery) -> Result<()> {
     let finder = if scope == FindScope::AllSources { Finder::Global } else { Finder::Local };
+    // Also when there is nothing to look through
+    cx.edit(|project| {
+        TimeActFinds::clear(project, view, finder);
+        Ok(())
+    })?;
     if query.is_empty() {
-        return cx.edit(|project| {
-            TimeActFinds::clear(project, view, finder);
-            Ok(())
-        });
+        return Ok(());
     }
     find(cx, &Order { view, finder, scope, most: Some(MOST_RESULTS) }, &query.search())
 }
@@ -267,17 +291,21 @@ pub(super) fn find(cx: &TaskContext, order: &Order, question: &dyn Question) -> 
             found: Vec::new(),
             count: 0,
             shown: Instant::now(),
+            doing: String::new(),
             is_over: false,
         };
         let find = Find {
             number: run.number,
+            finder,
             scope,
             is_running: true,
             is_truncated: false,
             matches: Vec::new(),
+            ids: Vec::new(),
             is_about_events: question.is_about_events(),
             selection,
             plan: None,
+            plan_rows: 0,
             planning: 0,
             applied: None,
         };
@@ -288,14 +316,14 @@ pub(super) fn find(cx: &TaskContext, order: &Order, question: &dyn Question) -> 
     let (items, files, reading) = items;
     let result = run.go(items, &files, &reading);
     // Also after it was cancelled: what was found stays
-    cx.host().edit_project(cx.project()?, |project| {
+    let shown = cx.uncancellable().edit(|project| {
         run.show(project);
         if let Some(find) = run.current(project) {
             find.is_running = false;
         }
         Ok(())
-    })?;
-    result
+    });
+    result.and(shown)
 }
 
 struct Run<'a> {
@@ -314,6 +342,8 @@ struct Run<'a> {
     found: Vec<Arc<FoundMatch>>,
     count: usize,
     shown: Instant,
+    /// The source, or the time act of it, that is being looked through.
+    doing: String,
     /// As many were found as are kept, or a later find took the place of this one.
     is_over: bool,
 }
@@ -325,7 +355,8 @@ impl Run<'_> {
         let count = items.iter().map(|item| item.entries.as_ref().map_or(0, Vec::len)).sum();
         let (mut done, total) = (0, if is_global { items.len() } else { count });
         for mut item in items {
-            self.cx.message(item.name.as_str());
+            self.doing.clone_from(&item.name);
+            self.cx.message(self.doing.as_str());
             let is_open = item.entries.is_some();
             let entries = match item.entries.take() {
                 Some(entries) => entries,
@@ -340,6 +371,10 @@ impl Run<'_> {
                 },
             };
             for entry in &entries {
+                if !is_global {
+                    self.doing = format!("{} {}", item.name, entry.file.name);
+                    self.cx.message(self.doing.as_str());
+                }
                 self.time_act(&item, entry, is_open)?;
                 if self.is_over {
                     return Ok(());
@@ -377,12 +412,14 @@ impl Run<'_> {
                 _ => String::new(),
             },
         };
-        for animation in &time_act.animations {
+        for (place, animation) in time_act.animations.iter().enumerate() {
             if self.shown.elapsed() >= FIND_STEP {
                 self.cx.edit(|project| {
                     self.show(project);
                     Ok(())
                 })?;
+                // Its event tells the page to look again
+                self.cx.message(self.doing.as_str());
             }
             if self.is_over {
                 return Ok(());
@@ -393,7 +430,8 @@ impl Run<'_> {
             for (event, label) in self.matches_of(item, entry, animation) {
                 let time_act: &Arc<FoundTimeAct> = found.get_or_init(|| of().into());
                 let label = format!("{}{label}", time_act.prefix);
-                self.add(FoundMatch { time_act: time_act.clone(), animation: animation.clone(), event, label });
+                let (time_act, animation) = (time_act.clone(), animation.clone());
+                self.add(FoundMatch { time_act, animation, place, event, label });
             }
         }
         Ok(())
@@ -445,8 +483,10 @@ impl Run<'_> {
         self.shown = Instant::now();
         let is_full = self.is_over;
         let found = std::mem::take(&mut self.found);
+        let ids = project.ids(found.len() as u32);
         match self.current(project) {
             Some(find) => {
+                find.ids.extend(ids);
                 find.matches.extend(found);
                 find.is_truncated |= is_full;
             }
@@ -471,17 +511,19 @@ impl FoundMatch {
         self.locate_event(self.locate_animation(banks)?)
     }
 
-    fn locate_animation<'a>(&self, banks: &'a TimeActBanks) -> Option<Located<'a>> {
-        let of = &*self.time_act;
-        let source = banks.source(of.source).ok()?;
-        let same = of.entry.and_then(|uid| source.entry(uid));
-        let is_named = |entry: &&TimeActEntry| entry.file.category == of.category && entry.file.name == of.name;
-        let entry = same.or_else(|| source.entries().iter().find(is_named))?;
+    /// Its animation, whatever became of its event.
+    pub(super) fn locate_animation<'a>(&self, banks: &'a TimeActBanks) -> Option<Located<'a>> {
+        let (source, entry) = self.time_act.locate(banks)?;
         let time_act = entry.time_act.as_ref()?;
-        let known = |uid: u32| of.entry.map(|_| uid);
-        let same = known(self.animation.uid).and_then(|uid| time_act.animation(uid));
+        let same = self.time_act.entry.and_then(|_| time_act.animation(self.animation.uid));
         let id = self.animation.data.id;
-        let animation = same.or_else(|| time_act.animations.iter().find(|animation| animation.data.id == id))?;
+        let has_id = |animation: &&Arc<Animation>| animation.data.id == id;
+        let animation = same.or_else(|| {
+            // Two animations can have the same ID. Then only the place tells them apart
+            let mut others = time_act.animations.iter().filter(has_id);
+            let only = others.next().filter(|_| others.next().is_none());
+            time_act.animations.get(self.place).filter(has_id).or(only)
+        })?;
         Some(Located { source, entry, animation, event: None })
     }
 
@@ -518,6 +560,14 @@ pub(super) fn locate_all<'a, 'm>(
 }
 
 impl FoundTimeAct {
+    /// Finds it in its source, if that is open.
+    pub(super) fn locate<'a>(&self, banks: &'a TimeActBanks) -> Option<(&'a TimeActSource, &'a TimeActEntry)> {
+        let source = banks.source(self.source).ok()?;
+        let same = self.entry.and_then(|uid| source.entry(uid));
+        let is_named = |entry: &&TimeActEntry| entry.file.category == self.category && entry.file.name == self.name;
+        Some((source, same.or_else(|| source.entries().iter().find(is_named))?))
+    }
+
     /// `a000_003000`
     pub fn animation_name(&self, id: i64) -> String {
         self.rules.animation_name(self.rules.full_id(self.category, id))
@@ -537,16 +587,23 @@ pub struct Shown {
     pub time: Option<f32>,
 }
 
-/// Goes to a match (`TimeActQueryRunner.Jump`). Opens its source.
-pub fn show(cx: &TaskContext, view: u32, finder: Finder, at: usize) -> Result<Shown> {
+/// Goes to the match with an id (`TimeActQueryRunner.Jump`). Opens its source.
+pub fn show(cx: &TaskContext, view: u32, finder: Finder, id: u32) -> Result<Shown> {
     let (found, view) = cx.edit(|project| {
-        let found = TimeActFinds::get(project, view, finder).and_then(|find| find.matches.get(at)).cloned();
+        let found = TimeActFinds::get(project, view, finder).and_then(|find| find.with_id(id)).cloned();
         let found = found.ok_or_else(|| stale(project))?;
         let view = TimeActViews::select_source(project, view, found.time_act.source)?;
         Ok((found, view))
     })?;
-    open_source(cx, found.time_act.source)?;
-    cx.edit(|project| {
+    let source = found.time_act.source;
+    open_source(cx, source)?;
+    cx.uncancellable().edit(|project| {
+        // Something else can have been selected while it was read
+        let is_shown = project.parts.get::<TimeActViews>()?.get(view).is_ok_and(|view| view.source() == Some(source));
+        if !is_shown {
+            release_source(project, source)?;
+            return Err(AppError::cancelled());
+        }
         let located = found.locate(project.parts.get::<TimeActBanks>()?).ok_or_else(|| stale(project))?;
         let (entry, animation) = (located.entry.uid, located.animation.uid);
         let event = located.event.map(|event| (event.uid, event.data.start_time));

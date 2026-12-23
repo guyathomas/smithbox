@@ -8,11 +8,13 @@
 //! - `tae/addevent/c0000/3000/<type>/<first field>/<start>/<end>` adds an event.
 //! - `tae/copyanim/c0000/<template>/<new>` makes the entry of a new animation from another one's.
 //!
-//! A link can't wait for a source to be read. The view keeps it, and [`read`] follows it.
+//! A link can't wait for a source to be read. The views keep it, and [`read`] follows it. An edit is made then also when the
+//! view shows something else by that time.
 
 use sb_contract::{Action, AppError, Project, Result, TaskContext};
 use sb_edit::{Compound, Edit};
 use sb_scripts::tae::{AnimMiniHeader, Event, ParamValue, StandardMiniHeader};
+use sb_settings::localization::Argument;
 
 use super::actions::{
     described, AddAnimations, AddEvents, AnimationPlace, DeleteEvents, EditEvents, EventChange, EventEdit, NewEvent,
@@ -20,70 +22,171 @@ use super::actions::{
 use super::numbers::{from_number, parse_float, short_time_text};
 use super::time_map::TimeMap;
 use super::{event_name, history, info, words, TimeActViews};
-use crate::tae_data::{open_source, replace_ignoring_case, TimeActAssets, TimeActBanks, TimeActSource};
+use crate::tae_data::{open_source, release_source, replace_ignoring_case, TimeActAssets, TimeActBanks, TimeActSource};
 
 /// How many animations a time act's events are looked for in, when each imports them from the next.
 const MOST_IMPORTS: usize = 8;
 
+/// What a link asks for, with parts that make sense.
+#[derive(Debug, Clone)]
+enum Request {
+    Select { id: i64 },
+    Retime { id: i64, map: TimeMap, duration: f32, frame: f32 },
+    AddEvent { id: i64, event_type: i32, first: i32, times: (f32, f32) },
+    Copy { template: i64, new: i64 },
+}
+
+impl Request {
+    /// With the character.
+    fn parse<'a>(command: &[&'a str]) -> Result<(&'a str, Self)> {
+        let positive =
+            |text| time(text).and_then(|value| Some(value).filter(|value| *value > 0.0).ok_or_else(|| not_valid(text)));
+        Ok(match *command {
+            ["select", character, id, ..] => (character, Self::Select { id: number(id)? }),
+            ["retime", character, id, scale, offset, duration, frame, ..] => {
+                let scale = positive(scale)?;
+                let map = TimeMap::affine(scale, time(offset)?);
+                let (duration, frame) = (time(duration)?, positive(frame)?);
+                (character, Self::Retime { id: number(id)?, map, duration, frame })
+            }
+            ["retimemap", character, id, map, duration, frame, ..] => {
+                let map = TimeMap::parse(map).ok_or_else(|| not_valid(map))?;
+                let (duration, frame) = (time(duration)?, positive(frame)?);
+                (character, Self::Retime { id: number(id)?, map, duration, frame })
+            }
+            ["addevent", character, id, event_type, first, start, end, ..] => {
+                let times = (time(start)?, time(end)?);
+                if times.1 < times.0 {
+                    return Err(not_valid(end));
+                }
+                let (event_type, first) = (number(event_type)?, number(first)?);
+                (character, Self::AddEvent { id: number(id)?, event_type, first, times })
+            }
+            ["copyanim", character, template, new, ..] => {
+                let new = Some(number(new)?).filter(|id| *id >= 0).ok_or_else(|| not_valid(new))?;
+                (character, Self::Copy { template: number(template)?, new })
+            }
+            _ => return Err(not_known(command)),
+        })
+    }
+}
+
+/// A link whose source isn't read yet.
+#[derive(Debug, Clone)]
+pub(super) struct Waiting {
+    pub view: u32,
+    pub source: u32,
+    character: String,
+    request: Request,
+    /// The source that the view shows while it waits. When it is another one by then, the user went on to something else.
+    shown: Option<u32>,
+}
+
 /// Follows a link in the active view, or in the one that shows the source.
 pub(crate) fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
-    let Some(("select" | "retime" | "retimemap" | "addevent" | "copyanim", character)) =
-        command.first().copied().zip(command.get(1))
-    else {
-        return Err(not_known(command));
-    };
+    let (character, request) = Request::parse(command)?;
     let source = source_named(project, character)?.uid;
-    let view = project.parts.get::<TimeActViews>()?.active();
-    let view = TimeActViews::select_source(project, view, source)?;
-    if project.parts.get::<TimeActBanks>()?.source(source)?.open().is_none() {
-        return TimeActViews::wait(project, view, command.iter().map(|part| (*part).to_owned()).collect());
+    let mut view = project.parts.get::<TimeActViews>()?.active();
+    // A copy can turn out to be impossible, and then the view stays as it is
+    if !matches!(request, Request::Copy { .. }) {
+        view = TimeActViews::select_source(project, view, source)?;
     }
-    follow(project, view, command)
+    let views = project.parts.get::<TimeActViews>()?;
+    let shown = views.get(view)?.source();
+    let has_to_wait = views.waiting().iter().any(|link| link.source == source)
+        || project.parts.get::<TimeActBanks>()?.source(source)?.open().is_none();
+    let link = Waiting { view, source, character: character.to_owned(), request, shown };
+    match has_to_wait {
+        true => TimeActViews::wait(project, link),
+        false => follow(project, &link),
+    }
 }
 
-/// Reads the source that a view shows, and follows the link that waited for it.
+/// Follows the links that wait, and reads the source that a view shows. A link that can't be followed doesn't keep the others
+/// from it, and gives the error at the end.
 pub fn read(cx: &TaskContext, view: u32) -> Result<()> {
-    let source = cx.read(|project| Ok(project.parts.get::<TimeActViews>()?.get(view)?.source()))?;
-    let Some(source) = source else { return Ok(()) };
-    open_source(cx, source)?;
-    cx.edit(|project| {
-        // Another source can have been selected meanwhile
-        if project.parts.get::<TimeActViews>()?.get(view)?.source() != Some(source) {
+    let mut failed = None;
+    let next = || cx.read(|project| Ok(project.parts.get::<TimeActViews>()?.waiting().front().map(|link| link.source)));
+    while let Some(source) = next()? {
+        let opened = open_source(cx, source);
+        cx.check()?;
+        let followed = cx.uncancellable().edit(|project| {
+            // Another task can have been faster
+            let Some(link) = TimeActViews::next_waiting(project, source)? else { return Ok(Ok(())) };
+            let followed = opened.and_then(|()| follow(project, &link));
+            release_source(project, source)?;
+            Ok(followed)
+        })?;
+        failed = failed.or(followed.err());
+    }
+    let shown = cx.read(|project| {
+        let view = project.parts.get::<TimeActViews>()?.get(view);
+        Ok(view.ok().and_then(|view| view.source()))
+    })?;
+    if let Some(source) = shown {
+        open_source(cx, source)?;
+        cx.uncancellable().edit(|project| {
+            let now = project.parts.get::<TimeActViews>()?.get(view);
+            match now.is_ok_and(|view| view.source() == Some(source)) {
+                true => TimeActViews::is_read(project, view),
+                // Another source was selected meanwhile
+                false => release_source(project, source).map(drop),
+            }
+        })?;
+    }
+    failed.map_or(Ok(()), Err)
+}
+
+/// Where a link is followed.
+struct Target<'a> {
+    character: &'a str,
+    source: u32,
+    view: u32,
+    /// Whether the view goes to it.
+    shows: bool,
+}
+
+impl Target<'_> {
+    /// The animation with a full ID.
+    fn find(&self, project: &Project, id: i64) -> Result<u32> {
+        let source = project.parts.get::<TimeActBanks>()?.source(self.source)?;
+        let missing = || {
+            let arguments: [&dyn Argument; 2] = [&source.rules.animation_name(id), &self.character];
+            AppError::not_found(words(project, "TAE_Command_Select_Animation_Missing", &arguments))
+        };
+        source.find_animation(id).map(|(_, animation)| animation.uid).ok_or_else(missing)
+    }
+
+    fn show(&self, project: &mut Project, animation: u32) -> Result<()> {
+        if !self.shows {
             return Ok(());
         }
-        match TimeActViews::is_read(project, view)? {
-            Some(link) => follow(project, view, &link.iter().map(String::as_str).collect::<Vec<_>>()),
-            None => Ok(()),
+        let view = TimeActViews::select_source(project, self.view, self.source)?;
+        if project.parts.get::<TimeActViews>()?.get(view)?.animation() != Some(animation) {
+            TimeActViews::select_animation(project, view, Some(animation))?;
         }
-    })
+        Ok(())
+    }
 }
 
-/// Follows a link into the source that the view shows, which is open.
-fn follow(project: &mut Project, view: u32, command: &[&str]) -> Result<()> {
+/// Follows a link into its source, which is open.
+fn follow(project: &mut Project, link: &Waiting) -> Result<()> {
     // A value that is only shown while it is dragged isn't what the actions start from
     project.take_back()?;
-    match *command {
-        ["select", character, id, ..] => select(project, view, character, number(id)?).map(drop),
-        ["retime", character, id, scale, offset, duration, frame, ..] => {
-            let scale = Some(time(scale)?).filter(|scale| *scale > 0.0).ok_or_else(|| not_valid(scale))?;
-            let map = TimeMap::affine(scale, time(offset)?);
-            retime(project, view, (character, number(id)?), &map, (time(duration)?, time(frame)?))
+    let views = project.parts.get::<TimeActViews>()?;
+    let shows = views.get(link.view)?.source() == link.shown;
+    let view = views.view_of(link.source).unwrap_or(link.view);
+    let target = Target { character: &link.character, source: link.source, view, shows };
+    match &link.request {
+        Request::Select { id } => {
+            let animation = target.find(project, *id)?;
+            target.show(project, animation)
         }
-        ["retimemap", character, id, map, duration, frame, ..] => {
-            let map = TimeMap::parse(map).ok_or_else(|| not_valid(map))?;
-            retime(project, view, (character, number(id)?), &map, (time(duration)?, time(frame)?))
+        Request::Retime { id, map, duration, frame } => retime(project, &target, *id, map, (*duration, *frame)),
+        Request::AddEvent { id, event_type, first, times } => {
+            add_event(project, &target, *id, (*event_type, *first), *times)
         }
-        ["addevent", character, id, event_type, first, start, end, ..] => {
-            let times = (time(start)?, time(end)?);
-            if times.1 < times.0 {
-                return Err(not_valid(end));
-            }
-            add_event(project, view, (character, number(id)?), (number(event_type)?, number(first)?), times)
-        }
-        ["copyanim", character, template, new, ..] => {
-            copy_animation(project, view, character, number(template)?, number(new)?)
-        }
-        _ => Err(not_known(command)),
+        Request::Copy { template, new } => copy_animation(project, &target, *template, *new),
     }
 }
 
@@ -120,34 +223,18 @@ fn source_named<'a>(project: &'a Project, name: &str) -> Result<&'a TimeActSourc
     })
 }
 
-/// Selects an animation with its time act, and gives its uid.
-fn select(project: &mut Project, view: u32, character: &str, id: i64) -> Result<u32> {
-    let source = source_named(project, character)?;
-    let Some((_, animation)) = source.find_animation(id) else {
-        let arguments: [&dyn sb_settings::localization::Argument; 2] = [&source.rules.animation_name(id), &character];
-        return Err(AppError::not_found(words(project, "TAE_Command_Select_Animation_Missing", &arguments)));
-    };
-    let animation = animation.uid;
-    if project.parts.get::<TimeActViews>()?.get(view)?.animation() != Some(animation) {
-        TimeActViews::select_animation(project, view, Some(animation))?;
-    }
-    Ok(animation)
-}
-
 /// Moves the events to whole frames of the clip's new timing. An end that is open stays so. Events that would no longer play
 /// are removed, and one that starts before the clip starts with it.
 fn retime(
     project: &mut Project,
-    view: u32,
-    (character, id): (&str, i64),
+    target: &Target,
+    id: i64,
     timing: &TimeMap,
     (duration, frame): (f32, f32),
 ) -> Result<()> {
-    if frame <= 0.0 {
-        return Err(not_valid(&frame.to_string()));
-    }
+    let (uid, view) = (target.find(project, id)?, target.view);
     // So that the change is in view
-    let uid = select(project, view, character, id)?;
+    target.show(project, uid)?;
     let (source, _, animation) = project.parts.get::<TimeActBanks>()?.find_animation(uid)?;
     let name = source.rules.animation_name(id);
     if let AnimMiniHeader::ImportOtherAnim { .. } = animation.data.mini_header {
@@ -184,12 +271,13 @@ fn retime(
 /// Adds an event with the defaults of its layout, and this in its first field.
 fn add_event(
     project: &mut Project,
-    view: u32,
-    (character, id): (&str, i64),
+    target: &Target,
+    id: i64,
     (event_type, first): (i32, i32),
     (start, end): (f32, f32),
 ) -> Result<()> {
-    let uid = select(project, view, character, id)?;
+    let (uid, view) = (target.find(project, id)?, target.view);
+    target.show(project, uid)?;
     let (source, entry, animation) = project.parts.get::<TimeActBanks>()?.find_animation(uid)?;
     let name = source.rules.animation_name(id);
     if let AnimMiniHeader::ImportOtherAnim { .. } = animation.data.mini_header {
@@ -224,20 +312,16 @@ fn add_event(
 
 /// Adds the entry of an animation with the events of another one, or of the one that it has its events from. Its motion is
 /// its own, so it imports nothing.
-fn copy_animation(project: &mut Project, view: u32, character: &str, template: i64, new: i64) -> Result<()> {
-    let source = source_named(project, character)?;
+fn copy_animation(project: &mut Project, target: &Target, template: i64, new: i64) -> Result<()> {
+    if let Ok(there) = target.find(project, new) {
+        target.show(project, there)?;
+        let name = project.parts.get::<TimeActBanks>()?.source(target.source)?.rules.animation_name(new);
+        return Err(AppError::refused(words(project, "TAE_Command_Copy_Exists", &[&name])));
+    }
+    let template_uid = target.find(project, template)?;
+    let (source, template_entry, of) = project.parts.get::<TimeActBanks>()?.find_animation(template_uid)?;
     let rules = source.rules;
     let new_name = rules.animation_name(new);
-    if source.find_animation(new).is_some() {
-        select(project, view, character, new)?;
-        return Err(AppError::refused(words(project, "TAE_Command_Copy_Exists", &[&new_name])));
-    }
-    if new < 0 {
-        return Err(not_valid(&new.to_string()));
-    }
-    let Some((template_entry, of)) = source.find_animation(template) else {
-        return select(project, view, character, template).map(drop);
-    };
     let (mut events_entry, mut events_of) = (template_entry, of);
     for _ in 0..MOST_IMPORTS {
         let AnimMiniHeader::ImportOtherAnim { import_from_anim_id, .. } = events_of.data.mini_header else { break };
@@ -265,8 +349,10 @@ fn copy_animation(project: &mut Project, view: u32, character: &str, template: i
         AnimMiniHeader::ImportOtherAnim { .. } => StandardMiniHeader::default(),
     });
     let (count, entry_name) = (copy.events.len(), entry.file.name.clone());
-    let add = AddAnimations::new(project, view, entry.uid, copy, AnimationPlace::ById)?;
-    project.execute(history(view), Box::new(add))?;
+    let add = AddAnimations::new(project, target.view, entry.uid, copy, AnimationPlace::ById)?;
+    let added = add.animations()[0];
+    project.execute(history(target.view), Box::new(add))?;
+    target.show(project, added)?;
     info(project, "TAE_Command_Copy_Done", &[&new_name, &rules.animation_name(template), &count, &entry_name]);
     Ok(())
 }

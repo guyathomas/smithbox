@@ -3,9 +3,9 @@ use std::collections::BTreeMap;
 use sb_contract::{Action, AppError, Changes, Description, Project, Result};
 use sb_scripts::tae::{Event, ParamValue};
 
-use super::{changed, compound, described, is_source_shown, revealing};
+use super::{changed, compound, described, revealing_again};
 use crate::tae_data::{forced_bytes, TimeActAssets, TimeActBanks, TimeActDef};
-use crate::tae_edit::{event_name, same_value, value_text, words};
+use crate::tae_edit::{event_label, event_name, same_value, value_text, words};
 
 /// A change to one event.
 #[derive(Debug, Clone, PartialEq)]
@@ -67,32 +67,40 @@ impl EventChange {
         Some(Self::Parameter { at, bytes, length: written.len().max(event.parameter_bytes.len()) })
     }
 
-    /// Puts it into the event, and takes what was there before.
-    fn swap(&mut self, event: &mut Event) {
+    /// What the event has now where this puts something else.
+    fn before(&self, event: &Event) -> Self {
         match self {
-            Self::Times { start, end } => {
-                std::mem::swap(start, &mut event.start_time);
-                std::mem::swap(end, &mut event.end_time);
+            Self::Times { .. } => Self::Times { start: event.start_time, end: event.end_time },
+            Self::Unk04(_) => Self::Unk04(event.unk04),
+            Self::Parameter { at, bytes, .. } => {
+                let old = event.parameter_bytes.iter().copied().chain(std::iter::repeat(0));
+                let bytes = old.skip(*at).take(bytes.len()).collect();
+                Self::Parameter { at: *at, bytes, length: event.parameter_bytes.len() }
             }
-            Self::Unk04(value) => std::mem::swap(value, &mut event.unk04),
+            Self::Bytes(_) => Self::Bytes(event.parameter_bytes.clone()),
+            Self::Values(_) => Self::Values(EventValues::from(event)),
+        }
+    }
+
+    fn put(&self, event: &mut Event) {
+        match self {
+            Self::Times { start, end } => (event.start_time, event.end_time) = (*start, *end),
+            Self::Unk04(value) => event.unk04 = *value,
             Self::Parameter { at, bytes, length } => {
-                let old = &mut event.parameter_bytes;
-                let (from, to, before) = (*at, *at + bytes.len(), old.len());
-                old.resize(before.max(to), 0);
-                old[from..to].swap_with_slice(bytes);
+                let all = &mut event.parameter_bytes;
+                all.resize(all.len().max(at + bytes.len()), 0);
+                all[*at..at + bytes.len()].copy_from_slice(bytes);
                 // The layout can be longer than the event was. Only the zeros that were added for it are taken off again
-                if old.len() < *length || old[*length..].iter().all(|byte| *byte == 0) {
-                    old.resize(*length, 0);
+                if all.len() < *length || all[*length..].iter().all(|byte| *byte == 0) {
+                    all.resize(*length, 0);
                 }
-                *length = before;
             }
-            Self::Bytes(bytes) => std::mem::swap(bytes, &mut event.parameter_bytes),
+            Self::Bytes(bytes) => event.parameter_bytes.clone_from(bytes),
             Self::Values(values) => {
-                std::mem::swap(&mut values.start, &mut event.start_time);
-                std::mem::swap(&mut values.end, &mut event.end_time);
-                std::mem::swap(&mut values.is_real_end, &mut event.read_end_time_as_placeholder_value);
-                std::mem::swap(&mut values.unk04, &mut event.unk04);
-                std::mem::swap(&mut values.bytes, &mut event.parameter_bytes);
+                (event.start_time, event.end_time) = (values.start, values.end);
+                event.read_end_time_as_placeholder_value = values.is_real_end;
+                event.unk04 = values.unk04;
+                event.parameter_bytes.clone_from(&values.bytes);
             }
         }
     }
@@ -103,15 +111,21 @@ impl EventChange {
 pub struct EditEvents {
     view: u32,
     /// By animation, in the order they were given. An undo goes through them from the end.
-    edits: Vec<(u32, Vec<EventEdit>)>,
+    edits: Vec<(u32, Vec<Edited>)>,
     description: Description,
+}
+
+struct Edited {
+    edit: EventEdit,
+    /// What the event had the first time. An undo gives it that, whatever another view did since.
+    old: Option<EventChange>,
 }
 
 impl EditEvents {
     /// `None` without edits.
     pub fn new(project: &Project, view: u32, edits: Vec<EventEdit>, description: Description) -> Result<Option<Self>> {
         let banks = project.parts.get::<TimeActBanks>()?;
-        let mut groups: Vec<(u32, Vec<EventEdit>)> = Vec::new();
+        let mut groups: Vec<(u32, Vec<Edited>)> = Vec::new();
         let mut places = BTreeMap::new();
         for edit in edits {
             let animation = banks.find_event(edit.event)?.2.uid;
@@ -119,7 +133,7 @@ impl EditEvents {
                 groups.push((animation, Vec::new()));
                 groups.len() - 1
             });
-            groups[at].1.push(edit);
+            groups[at].1.push(Edited { edit, old: None });
         }
         Ok((!groups.is_empty()).then_some(Self { view, edits: groups, description }))
     }
@@ -195,7 +209,7 @@ impl EditEvents {
                 AppError::unsupported(words(project, "TAE_TemplateFit_No_Template", &[&event.event_type]))
             })?;
             let bytes = forced_bytes(event, layout, big_endian)?;
-            let name = event_name(def, event, big_endian);
+            let name = event_label(def, event.event_type);
             let name = words(project, "TAE_History_Force_Template", &[&layout.name, &name]);
             Ok((event.parameter_bytes != bytes).then_some((EventChange::Bytes(bytes), name)))
         })?;
@@ -204,15 +218,14 @@ impl EditEvents {
 
     /// Puts events back as the game has them: these are its events. Their place and group stay.
     pub fn revert(project: &Project, view: u32, events: &[(u32, &Event)]) -> Result<Option<Self>> {
-        let Some((first, _)) = events.first() else { return Ok(None) };
-        let name = match events.len() {
-            1 => {
-                let names = edits_of(project, [*first], |def, event, big_endian, _| {
-                    Ok(Some((EventChange::Unk04(0), event_name(def, event, big_endian))))
-                })?;
-                words(project, "TAE_History_Revert_Event", &[&names[0].1])
+        let name = match events {
+            [] => return Ok(None),
+            [(event, _)] => {
+                let (source, entry, _, event) = project.parts.get::<TimeActBanks>()?.find_event(*event)?;
+                let def = project.parts.get::<TimeActAssets>()?.def(&source.name).map(|def| &**def);
+                words(project, "TAE_History_Revert_Event", &[&event_name(def, &event.data, entry.big_endian())])
             }
-            count => words(project, "TAE_History_Revert_Events", &[&count]),
+            _ => words(project, "TAE_History_Revert_Events", &[&events.len()]),
         };
         let edit = |(event, vanilla): &(u32, &Event)| EventEdit {
             event: *event,
@@ -222,22 +235,30 @@ impl EditEvents {
         Self::new(project, view, events.iter().map(edit).collect(), description)
     }
 
-    fn done(&self, project: &Project, redo: bool) -> Result<Changes> {
-        let events = self.edits.iter().flat_map(|(_, edits)| edits).map(|edit| edit.event);
+    /// How many changes there are.
+    pub fn count(&self) -> usize {
+        self.edits.iter().map(|(_, edits)| edits.len()).sum()
+    }
+
+    /// Goes to the first event when all are of one time act.
+    fn done(&self, project: &Project, again: bool) -> Result<Changes> {
+        let events = self.edits.iter().flat_map(|(_, edits)| edits).map(|edited| edited.edit.event);
         let mut ids: Vec<_> = events.collect();
         let mut seen = std::collections::HashSet::new();
         ids.retain(|id| seen.insert(*id));
-        let changes = changed(project, self.edits.iter().map(|(animation, _)| *animation), ids.clone())?;
-        match &self.edits[..] {
-            [(animation, _)] if redo || is_source_shown(project, self.view, *animation) => {
-                Ok(revealing(changes, self.view, ids))
-            }
-            _ => Ok(changes),
-        }
+        let first = ids[0];
+        let animations = || self.edits.iter().map(|(animation, _)| *animation);
+        let changes = changed(project, animations(), ids)?;
+        let banks = project.parts.get::<TimeActBanks>()?;
+        let entry = banks.entry_of(first)?;
+        Ok(match animations().all(|animation| banks.entry_of(animation).is_ok_and(|other| other == entry)) {
+            true => revealing_again(project, changes, self.view, vec![first], again),
+            false => changes,
+        })
     }
 }
 
-/// An edit for each event that `edit` gives one for, with its name.
+/// An edit for each event that `edit` gives one for, with its name. Events that are gone are left out.
 fn edits_of(
     project: &Project,
     events: impl IntoIterator<Item = u32>,
@@ -247,7 +268,7 @@ fn edits_of(
     let assets = project.parts.get::<TimeActAssets>()?;
     let mut edits = Vec::new();
     for (n, uid) in events.into_iter().enumerate() {
-        let (source, entry, _, event) = banks.find_event(uid)?;
+        let Ok((source, entry, _, event)) = banks.find_event(uid) else { continue };
         let def = assets.def(&source.name).map(|def| &**def);
         if let Some((change, name)) = edit(def, &event.data, entry.big_endian(), n)? {
             edits.push((EventEdit { event: uid, change }, name));
@@ -261,8 +282,10 @@ impl Action for EditEvents {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
         for (animation, edits) in &mut self.edits {
             banks.edit_animation(*animation, |animation| {
-                edits.iter_mut().try_for_each(|edit| {
-                    edit.change.swap(&mut animation.event(edit.event)?.data);
+                edits.iter_mut().try_for_each(|Edited { edit, old }| {
+                    let event = &mut animation.event(edit.event)?.data;
+                    old.get_or_insert_with(|| edit.change.before(event));
+                    edit.change.put(event);
                     Ok(())
                 })
             })?;
@@ -272,10 +295,11 @@ impl Action for EditEvents {
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
-        for (animation, edits) in self.edits.iter_mut().rev() {
+        for (animation, edits) in self.edits.iter().rev() {
             banks.edit_animation(*animation, |animation| {
-                edits.iter_mut().rev().try_for_each(|edit| {
-                    edit.change.swap(&mut animation.event(edit.event)?.data);
+                edits.iter().rev().try_for_each(|Edited { edit, old }| {
+                    let event = &mut animation.event(edit.event)?.data;
+                    old.iter().for_each(|old| old.put(event));
                     Ok(())
                 })
             })?;

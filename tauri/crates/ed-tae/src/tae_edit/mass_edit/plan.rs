@@ -112,6 +112,8 @@ struct Target {
     def: Option<Arc<TimeActDef>>,
     animation: Arc<Animation>,
     event: Option<usize>,
+    /// The animation as it is now when only the event is gone, for what is added to each animation.
+    without_event: Option<Arc<Animation>>,
 }
 
 impl Target {
@@ -159,13 +161,17 @@ impl Planner {
                 Some(now) => (now.animation, now.event.and_then(|event| now.animation.event_index(event.uid))),
                 None => (&found.animation, found.event),
             };
+            let without_event = match located {
+                Some(_) => None,
+                None => found.locate_animation(banks).map(|now| now.animation.clone()),
+            };
             if ids.last().is_none_or(|(last, _)| !Arc::ptr_eq(last, &found.time_act)) {
-                let now = located.and_then(|now| Some(ids_of(now.entry.time_act.as_ref()?)));
+                let now = found.time_act.locate(banks).and_then(|(_, entry)| Some(ids_of(entry.time_act.as_ref()?)));
                 let ids_then = || found.time_act.animation_ids.iter().copied().collect();
                 ids.push((found.time_act.clone(), now.unwrap_or_else(ids_then)));
             }
             let def = assets.def(&found.time_act.source_name).cloned();
-            Target { found: found.clone(), def, animation: animation.clone(), event }
+            Target { found: found.clone(), def, animation: animation.clone(), event, without_event }
         });
         let targets = targets.collect();
         Ok(Self { targets, ids, reader: Reader::new(project)?, picked: picker_def(project, view)?.cloned() })
@@ -376,7 +382,14 @@ impl Planner {
             } else if skip_existing && !planned.insert(bits) {
                 // Two events at the same times would each get the same new one
                 Err(self.skip("TAE_MassEditTool_Skip_Has_Same_Event"))
-            } else if skip_existing && has_event(&target.animation, event_type, placement, (start, end)) {
+            } else if skip_existing
+                && has_event(
+                    target.without_event.as_ref().unwrap_or(&target.animation),
+                    event_type,
+                    placement,
+                    (start, end),
+                )
+            {
                 Err(self.skip(match placement {
                     Placement::InEachAnimation => "TAE_MassEditTool_Skip_Has_Type",
                     Placement::AlongsideEachEvent => "TAE_MassEditTool_Skip_Has_Same_Event",

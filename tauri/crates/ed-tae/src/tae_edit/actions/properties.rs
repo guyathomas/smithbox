@@ -1,9 +1,11 @@
+use std::collections::{HashMap, HashSet};
+
 use sb_contract::{Action, AppError, Changes, Description, Project, Result};
 use sb_scripts::tae::{self, AnimMiniHeader, StandardMiniHeader, Tae, TaeFormat};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::{changed, described, revealing};
+use super::{changed, described, revealing_again};
 use crate::tae_data::TimeActBanks;
 use crate::tae_edit::words;
 
@@ -88,13 +90,13 @@ impl TimeActValue {
         }
     }
 
-    fn swap(&mut self, time_act: &mut Tae) {
+    fn put(&self, time_act: &mut Tae) {
         match self {
-            Self::Id(id) => std::mem::swap(id, &mut time_act.id),
-            Self::Flags(flags) => std::mem::swap(flags, &mut time_act.flags),
-            Self::EventBank(bank) => std::mem::swap(bank, &mut time_act.event_bank),
-            Self::SkeletonName(name) => std::mem::swap(name, &mut time_act.skeleton_name),
-            Self::SibName(name) => std::mem::swap(name, &mut time_act.sib_name),
+            Self::Id(id) => time_act.id = *id,
+            Self::Flags(flags) => time_act.flags = *flags,
+            Self::EventBank(bank) => time_act.event_bank = *bank,
+            Self::SkeletonName(name) => time_act.skeleton_name.clone_from(name),
+            Self::SibName(name) => time_act.sib_name.clone_from(name),
         }
     }
 }
@@ -103,8 +105,8 @@ impl TimeActValue {
 pub struct EditTimeAct {
     view: u32,
     entry: u32,
-    /// What it is about to get.
-    value: TimeActValue,
+    old: TimeActValue,
+    new: TimeActValue,
     description: Description,
 }
 
@@ -115,20 +117,22 @@ impl EditTimeAct {
         let label = words(project, field.label_key(), &[]);
         let time_act = found.time_act.as_ref().filter(|time_act| field.is_stored(time_act.data.format));
         let time_act = time_act.ok_or_else(|| AppError::invalid(format!("The time act has no {label}")))?;
-        let value = field.parse(text).ok_or_else(|| not_valid(project, text, &label))?;
-        if field.get(&time_act.data) == value {
+        let new = field.parse(text).ok_or_else(|| not_valid(project, text, &label))?;
+        let old = field.get(&time_act.data);
+        if old == new {
             return Ok(None);
         }
-        let name = words(project, "TAE_History_Set_Property", &[&label, &value.text()]);
-        Ok(Some(Self { view, entry, value, description: described(project, name, [entry]) }))
+        let name = words(project, "TAE_History_Set_Property", &[&label, &new.text()]);
+        Ok(Some(Self { view, entry, old, new, description: described(project, name, [entry]) }))
     }
 
-    fn swap(&mut self, project: &mut Project) -> Result<Changes> {
+    fn put(&self, project: &mut Project, value: &TimeActValue, again: bool) -> Result<Changes> {
         project.parts.get_mut::<TimeActBanks>()?.edit_time_act(self.entry, |edit| {
-            self.value.swap(&mut edit.time_act.data);
+            value.put(&mut edit.time_act.data);
             Ok(())
         })?;
-        Ok(revealing(changed(project, [self.entry], vec![self.entry])?, self.view, vec![self.entry]))
+        let changes = changed(project, [self.entry], vec![self.entry])?;
+        Ok(revealing_again(project, changes, self.view, vec![self.entry], again))
     }
 }
 
@@ -137,12 +141,12 @@ fn not_valid(project: &Project, text: &str, label: &str) -> AppError {
 }
 
 impl Action for EditTimeAct {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.swap(project)
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        self.put(project, &self.new, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project)
+        self.put(project, &self.old, true)
     }
 
     fn describe(&self) -> Description {
@@ -243,32 +247,35 @@ impl AnimationField {
         })
     }
 
-    /// Puts a value in, and takes what was there before. Does nothing when the value isn't of this property.
-    fn swap(self, animation: &mut tae::Animation, value: &mut AnimationValue) {
+    /// Does nothing when the animation has no such property, or the value isn't of it.
+    fn put(self, animation: &mut tae::Animation, value: &AnimationValue) {
         use AnimMiniHeader::{ImportOtherAnim, Standard};
         match (self, &mut animation.mini_header, value) {
-            (Self::Id, _, AnimationValue::Id(id)) => std::mem::swap(id, &mut animation.id),
-            (Self::FileName, _, AnimationValue::Text(name)) => std::mem::swap(name, &mut animation.anim_file_name),
-            (Self::MiniHeaderType, header, AnimationValue::MiniHeader(value)) => std::mem::swap(value, header),
-            (Self::LoopByDefault, Standard(header), AnimationValue::Bool(value)) => {
-                std::mem::swap(value, &mut header.is_loop_by_default);
-            }
-            (Self::ImportsHkx, Standard(header), AnimationValue::Bool(value)) => {
-                std::mem::swap(value, &mut header.imports_hkx);
-            }
+            (Self::Id, _, AnimationValue::Id(id)) => animation.id = *id,
+            (Self::FileName, _, AnimationValue::Text(name)) => animation.anim_file_name.clone_from(name),
+            (Self::MiniHeaderType, header, AnimationValue::MiniHeader(value)) => header.clone_from(value),
+            (Self::LoopByDefault, Standard(header), AnimationValue::Bool(value)) => header.is_loop_by_default = *value,
+            (Self::ImportsHkx, Standard(header), AnimationValue::Bool(value)) => header.imports_hkx = *value,
             (Self::ImportHkxSource, Standard(header), AnimationValue::Int(value)) => {
-                std::mem::swap(value, &mut header.import_hkx_source_anim_id);
+                header.import_hkx_source_anim_id = *value;
             }
-            (Self::AllowDelayLoad, Standard(header), AnimationValue::Bool(value)) => {
-                std::mem::swap(value, &mut header.allow_delay_load);
-            }
+            (Self::AllowDelayLoad, Standard(header), AnimationValue::Bool(value)) => header.allow_delay_load = *value,
             (Self::ImportFrom, ImportOtherAnim { import_from_anim_id, .. }, AnimationValue::Int(value)) => {
-                std::mem::swap(value, import_from_anim_id);
+                *import_from_anim_id = *value;
             }
-            (Self::ImportUnknown, ImportOtherAnim { unknown, .. }, AnimationValue::Int(value)) => {
-                std::mem::swap(value, unknown);
-            }
+            (Self::ImportUnknown, ImportOtherAnim { unknown, .. }, AnimationValue::Int(value)) => *unknown = *value,
             _ => {}
+        }
+    }
+
+    /// Whether the mini header has this property.
+    fn is_in(self, header: &AnimMiniHeader) -> bool {
+        match self {
+            Self::Id | Self::FileName | Self::MiniHeaderType => true,
+            Self::ImportFrom | Self::ImportUnknown => matches!(header, AnimMiniHeader::ImportOtherAnim { .. }),
+            Self::LoopByDefault | Self::ImportsHkx | Self::ImportHkxSource | Self::AllowDelayLoad => {
+                matches!(header, AnimMiniHeader::Standard(_))
+            }
         }
     }
 
@@ -280,7 +287,7 @@ impl AnimationField {
             Self::FileName => AnimationValue::Text(text.to_owned()),
             Self::MiniHeaderType => AnimationValue::MiniHeader(match text {
                 "Standard" => AnimMiniHeader::Standard(StandardMiniHeader::default()),
-                "ImportOtherAnim" => AnimMiniHeader::ImportOtherAnim { import_from_anim_id: 0, unknown: 0 },
+                "ImportOtherAnim" => AnimMiniHeader::ImportOtherAnim { import_from_anim_id: 0, unknown: -1 },
                 _ => return None,
             }),
             Self::LoopByDefault | Self::ImportsHkx | Self::AllowDelayLoad => AnimationValue::Bool(parse_bool(text)?),
@@ -332,9 +339,23 @@ pub struct AnimationChange {
 /// back to its old place with an undo.
 pub struct EditAnimations {
     view: u32,
-    /// With the place an animation had before its ID changed.
-    changes: Vec<(AnimationChange, Option<usize>)>,
+    changes: Vec<Edited>,
     description: Description,
+}
+
+struct Edited {
+    change: AnimationChange,
+    /// What the animation had the first time. An undo gives it that, whatever another view did since.
+    old: Option<AnimationValue>,
+    /// The place it had before its ID changed.
+    place: Option<usize>,
+}
+
+/// What an animation loses with its mini header comes back with it, along with what was changed of it since.
+fn keep_header(held: &mut AnimationValue, now: AnimationValue) {
+    if held.is_same(&now) && matches!(held, AnimationValue::MiniHeader(_)) {
+        *held = now;
+    }
 }
 
 impl EditAnimations {
@@ -375,23 +396,59 @@ impl EditAnimations {
             _ => words(project, "TAE_History_Mass_Edit", &[&changes.len()]),
         };
         let description = described(project, name, changes.iter().map(|change| change.animation));
-        Some(Self { view, changes: changes.into_iter().map(|change| (change, None)).collect(), description })
+        let changes = changes.into_iter().map(|change| Edited { change, old: None, place: None }).collect();
+        Some(Self { view, changes, description })
     }
 
-    fn done(&self, project: &Project) -> Result<Changes> {
-        let mut ids: Vec<_> = self.changes.iter().map(|(change, _)| change.animation).collect();
-        ids.dedup();
+    /// Another view can have changed the type of a mini header since. An error then, before anything is changed: once that is
+    /// undone, this can be too.
+    fn check<'a>(
+        project: &Project,
+        changes: impl Iterator<Item = (&'a AnimationChange, Option<&'a AnimationValue>)>,
+    ) -> Result<()> {
+        let banks = project.parts.get::<TimeActBanks>()?;
+        let mut headers = HashMap::new();
+        for (AnimationChange { animation, field, .. }, value) in changes {
+            if let Some(AnimationValue::MiniHeader(header)) = value {
+                headers.insert(*animation, header);
+                continue;
+            }
+            let now = || banks.animation(*animation).map(|animation| &animation.data.mini_header);
+            let header = headers.get(animation).copied().or_else(now);
+            if header.is_some_and(|header| !field.is_in(header)) {
+                let label = words(project, field.label_key(), &[]);
+                return Err(AppError::refused(words(project, "TAE_MassEditTool_Skip_No_Animation_Field", &[&label])));
+            }
+        }
+        Ok(())
+    }
+
+    /// Goes to the animation, or to the time act when there are several of it.
+    fn done(&self, project: &Project, again: bool) -> Result<Changes> {
+        let mut ids: Vec<_> = self.changes.iter().map(|edited| edited.change.animation).collect();
+        let mut seen = HashSet::new();
+        ids.retain(|id| seen.insert(*id));
         let changes = changed(project, ids.clone(), ids.clone())?;
-        Ok(if ids.len() == 1 { revealing(changes, self.view, ids) } else { changes })
+        let banks = project.parts.get::<TimeActBanks>()?;
+        let mut entries: Vec<_> = ids.iter().filter_map(|id| banks.entry_of(*id).ok()).collect();
+        entries.dedup();
+        Ok(match entries.len() {
+            1 => revealing_again(project, changes, self.view, if ids.len() == 1 { ids } else { entries }, again),
+            _ => changes,
+        })
     }
 }
 
 impl Action for EditAnimations {
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        Self::check(project, self.changes.iter().map(|edited| (&edited.change, Some(&edited.change.value))))?;
         let banks = project.parts.get_mut::<TimeActBanks>()?;
-        for (AnimationChange { animation, field, value }, place) in &mut self.changes {
+        for Edited { change: AnimationChange { animation, field, value }, old, place } in &mut self.changes {
             banks.edit_animation(*animation, |edit| {
-                field.swap(&mut edit.animation.data, value);
+                if let Some(now) = field.get(&edit.animation.data) {
+                    keep_header(old.get_or_insert_with(|| now.clone()), now);
+                }
+                field.put(&mut edit.animation.data, value);
                 Ok(())
             })?;
             if *field == AnimationField::Id {
@@ -405,19 +462,19 @@ impl Action for EditAnimations {
                 })?;
             }
         }
-        let changes = self.done(project)?;
-        let is_shown = |animation| super::is_source_shown(project, self.view, animation);
-        Ok(match changes.reveal.as_ref().map(|reveal| reveal.objects[0]) {
-            Some(animation) if !redo && !is_shown(animation) => Changes { reveal: None, ..changes },
-            _ => changes,
-        })
+        self.done(project, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        Self::check(project, self.changes.iter().rev().map(|edited| (&edited.change, edited.old.as_ref())))?;
         let banks = project.parts.get_mut::<TimeActBanks>()?;
-        for (AnimationChange { animation, field, value }, place) in self.changes.iter_mut().rev() {
+        for Edited { change: AnimationChange { animation, field, value }, old, place } in self.changes.iter_mut().rev()
+        {
             banks.edit_animation(*animation, |edit| {
-                field.swap(&mut edit.animation.data, value);
+                if let Some(now) = field.get(&edit.animation.data) {
+                    keep_header(value, now);
+                }
+                old.iter().for_each(|old| field.put(&mut edit.animation.data, old));
                 Ok(())
             })?;
             if let Some(place) = place.take() {
@@ -430,7 +487,7 @@ impl Action for EditAnimations {
                 })?;
             }
         }
-        self.done(project)
+        self.done(project, true)
     }
 
     fn describe(&self) -> Description {

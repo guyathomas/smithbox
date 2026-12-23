@@ -332,7 +332,11 @@ time: number | null, };
 /**
  * The matches that a mass edit leaves out for one reason.
  */
-export type SkipGroup = { reason: string, count: number, 
+export type SkipGroup = { 
+/**
+ * Empty for the last group when there are too many reasons to give them all.
+ */
+reason: string, count: number, 
 /**
  * The first of them.
  */
@@ -379,6 +383,10 @@ shown: string | null, };
  * What a view shows. It changes with every `view-changed` of the view, and with its `docs`.
  */
 export type TimeActViewState = { view: number, source: number | null, sourceName: string | null, 
+/**
+ * The one time act of a behavior file. It can't be renamed or deleted, and no other can be added.
+ */
+isActionSource: boolean, 
 /**
  * Call `tae/view/read`: the source isn't read yet, or a link waits to be followed.
  */

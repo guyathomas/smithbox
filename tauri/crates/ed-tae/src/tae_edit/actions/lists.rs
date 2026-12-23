@@ -3,7 +3,7 @@ use std::collections::{HashMap, HashSet};
 use sb_contract::{Action, Changes, Description, Project, Result};
 use sb_scripts::tae;
 
-use super::{changed, described, is_source_shown, revealing};
+use super::{changed, described, revealing, revealing_again, revealing_new};
 use crate::tae_data::{with_ids, Event, EventGroup, TimeActAssets, TimeActBanks};
 use crate::tae_edit::{event_name, words, TimeActViews};
 
@@ -32,7 +32,7 @@ pub struct AddEvents {
 }
 
 impl AddEvents {
-    /// Selects the new events, in this order. Their groups are made here. `None` without events.
+    /// Selects the new events, in this order, when their animation is shown. Their groups are made here. `None` without events.
     pub fn new(project: &Project, view: u32, events: Vec<NewEvent>) -> Result<Option<Self>> {
         Self::make(project, view, events, false)
     }
@@ -108,11 +108,10 @@ impl Action for AddEvents {
         let (animations, ids) = (self.animations(), self.ids());
         let changes = changed(project, animations.clone(), ids.clone())?;
         Ok(match (&animations[..], self.is_mass) {
-            ([animation], true) if redo || is_source_shown(project, self.view, *animation) => {
-                revealing(changes, self.view, animations)
-            }
+            ([_], true) => revealing_again(project, changes, self.view, animations, redo),
             (_, true) => changes,
-            (_, false) => revealing(changes, self.view, ids),
+            ([first, ..], false) => revealing_new(project, changes, self.view, *first, ids, redo),
+            ([], false) => changes,
         })
     }
 
@@ -156,7 +155,7 @@ pub struct DeleteEvents {
 }
 
 impl DeleteEvents {
-    /// The events of one animation. `None` without events.
+    /// The events of one animation. Those that are gone are left out. `None` without events.
     pub fn new(project: &Project, view: u32, events: &[u32]) -> Result<Option<Self>> {
         Self::make(project, view, events, false)
     }
@@ -170,22 +169,15 @@ impl DeleteEvents {
         let banks = project.parts.get::<TimeActBanks>()?;
         let assets = project.parts.get::<TimeActAssets>()?;
         let mut seen = HashSet::new();
-        let events: Vec<_> = events.iter().copied().filter(|event| seen.insert(*event)).collect();
-        let mut animations = Vec::new();
-        let mut first = String::new();
-        for (n, uid) in events.iter().enumerate() {
-            let (source, entry, animation, event) = banks.find_event(*uid)?;
-            if n == 0 {
-                let def = assets.def(&source.name).map(|def| &**def);
-                first = event_name(def, &event.data, entry.big_endian());
-            }
-            if !animations.contains(&animation.uid) {
-                animations.push(animation.uid);
-            }
-        }
-        if events.is_empty() {
-            return Ok(None);
-        }
+        let is_there = |event: &u32| banks.find_event(*event).is_ok();
+        let events: Vec<_> = events.iter().copied().filter(is_there).filter(|event| seen.insert(*event)).collect();
+        let Some(first) = events.first() else { return Ok(None) };
+        let (source, entry, _, event) = banks.find_event(*first)?;
+        let def = assets.def(&source.name).map(|def| &**def);
+        let first = event_name(def, &event.data, entry.big_endian());
+        let mut known = HashSet::new();
+        let animations = events.iter().filter_map(|event| banks.animation_of(*event));
+        let animations: Vec<_> = animations.filter(|animation| known.insert(*animation)).collect();
         let mut removed = Vec::with_capacity(animations.len());
         for animation in animations {
             let all = banks.find_animation(animation)?.2.events.iter().map(|event| event.uid).enumerate();
@@ -221,10 +213,8 @@ impl Action for DeleteEvents {
         TimeActViews::prune(project)?;
         let animations = self.animations();
         let changes = changed(project, animations.clone(), self.events.clone())?;
-        Ok(match &animations[..] {
-            [animation] if redo || is_source_shown(project, self.view, *animation) => {
-                revealing(changes, self.view, animations)
-            }
+        Ok(match animations.len() {
+            1 => revealing_again(project, changes, self.view, animations, redo),
             _ => changes,
         })
     }
@@ -286,14 +276,14 @@ impl GroupEvents {
         Ok((!changes.is_empty()).then_some(Self { view, animation, changes, description }))
     }
 
-    fn done(&self, project: &Project) -> Result<Changes> {
-        let ids = self.changes.iter().map(|(event, ..)| *event).collect();
-        Ok(revealing(changed(project, [self.animation], ids)?, self.view, vec![self.animation]))
+    fn done(&self, project: &Project, again: bool) -> Result<Changes> {
+        let changes = changed(project, [self.animation], self.changes.iter().map(|(event, ..)| *event).collect())?;
+        Ok(revealing_again(project, changes, self.view, vec![self.animation], again))
     }
 }
 
 impl Action for GroupEvents {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
         project.parts.get_mut::<TimeActBanks>()?.edit_animation(self.animation, |edit| {
             for (event, _, group) in &self.changes {
                 edit.event(*event)?.group = Some(group.uid);
@@ -301,7 +291,7 @@ impl Action for GroupEvents {
             }
             Ok(())
         })?;
-        self.done(project)
+        self.done(project, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
@@ -312,7 +302,7 @@ impl Action for GroupEvents {
             }
             Ok(())
         })?;
-        self.done(project)
+        self.done(project, true)
     }
 
     fn describe(&self) -> Description {

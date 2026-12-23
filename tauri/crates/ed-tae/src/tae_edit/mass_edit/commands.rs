@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use sb_contract::list::{ListContent, ListRow, ListSource};
@@ -17,7 +18,7 @@ use crate::tae_edit::finds::{self, Find, FindScope, Finder, FoundMatch, TimeActF
 use crate::tae_edit::query::SearchQuery;
 use crate::tae_edit::TimeActViews;
 
-/// How many skipped matches are named for each reason.
+/// How many skipped matches are named for each reason, and how many reasons are given.
 const MOST_SKIPS: usize = 200;
 
 pub fn register(r: &mut Registry) {
@@ -27,7 +28,7 @@ pub fn register(r: &mut Registry) {
         Ok(())
     });
     r.query("tae/found/state", found_state);
-    r.task("tae/found/show", |cx, args: ShowFound| finds::show(&cx, args.view, args.finder, args.found as usize));
+    r.task("tae/found/show", |cx, args: ShowFound| finds::show(&cx, args.view, args.finder, args.found));
     r.list("tae/found", Arc::new(FoundList));
 
     r.task("tae/mass-edit/find", |cx, args: FindArgs| super::find(&cx, args.view, args.scope, &args.filter));
@@ -155,6 +156,7 @@ impl From<&MassEditPlan> for PlanState {
 /// The matches that a mass edit leaves out for one reason.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 pub struct SkipGroup {
+    /// Empty for the last group when there are too many reasons to give them all.
     pub reason: String,
     pub count: usize,
     /// The first of them.
@@ -196,22 +198,28 @@ fn found_state(project: &Project, args: OfFinder) -> Result<Option<FoundState>> 
     }))
 }
 
-fn plan_of(project: &Project, view: u32) -> Option<&MassEditPlan> {
-    TimeActFinds::get(project, view, Finder::MassEdit)?.plan.as_deref()
+fn plan_of(project: &Project, view: u32) -> Option<(&Find, &MassEditPlan)> {
+    let find = TimeActFinds::get(project, view, Finder::MassEdit)?;
+    Some((find, find.plan.as_deref()?))
 }
 
-/// In the order that the reasons first come up.
+/// In the order that the reasons first come up. A reason can name an ID, so there can be as many as matches: the last group
+/// has those that are too many, without a reason.
 fn skips(project: &Project, args: OfView) -> Result<Vec<SkipGroup>> {
+    let Some((find, plan)) = plan_of(project, args.view) else { return Ok(Vec::new()) };
     let mut groups: Vec<SkipGroup> = Vec::new();
-    for skip in plan_of(project, args.view).iter().flat_map(|plan| &plan.skips) {
-        let at = groups.iter().position(|group| group.reason == skip.reason).unwrap_or_else(|| {
-            groups.push(SkipGroup { reason: skip.reason.clone(), count: 0, first: Vec::new() });
-            groups.len() - 1
-        });
+    let mut places = HashMap::new();
+    for skip in &plan.skips {
+        let new = places.len().min(MOST_SKIPS);
+        let at = *places.entry(&skip.reason).or_insert(new);
+        if at == groups.len() {
+            let reason = if at < MOST_SKIPS { skip.reason.clone() } else { String::new() };
+            groups.push(SkipGroup { reason, count: 0, first: Vec::new() });
+        }
         let group = &mut groups[at];
         group.count += 1;
         if group.first.len() < MOST_SKIPS {
-            group.first.push(SkippedMatch { found: skip.found as u32, label: skip.text.clone() });
+            group.first.push(SkippedMatch { found: find.ids()[skip.found], label: skip.text.clone() });
         }
     }
     Ok(groups)
@@ -232,14 +240,11 @@ fn parsed(args: &Json) -> Result<ListArgs> {
     ListArgs::deserialize(args).map_err(|error| AppError::invalid(error.to_string()))
 }
 
-/// The places of the texts that match.
-fn filtered<'a>(args: &ListArgs, texts: impl ExactSizeIterator<Item = &'a str>) -> ListContent {
+/// The ids of the texts that match.
+fn filtered<'a>(args: &ListArgs, texts: impl Iterator<Item = (u32, &'a str)>) -> ListContent {
     let filter = Filter::parse(&args.filter, args.exact);
-    let rows = match filter.is_empty() {
-        true => (0..texts.len() as u32).collect(),
-        false => (0..).zip(texts).filter(|(_, text)| filter.matches(&Candidate::new(text))).map(|(at, _)| at).collect(),
-    };
-    ListContent { rows, docs: Vec::new() }
+    let is_wanted = |(_, text): &(u32, &str)| filter.is_empty() || filter.matches(&Candidate::new(text));
+    ListContent { rows: texts.filter(is_wanted).map(|(id, _)| id).collect(), docs: Vec::new() }
 }
 
 /// Whether the view has a match selected.
@@ -260,22 +265,25 @@ fn row(project: &Project, view: u32, id: u32, text: &str, found: Option<&Arc<Fou
 struct FoundList;
 
 impl FoundList {
-    fn matches<'a>(project: &'a Project, args: &ListArgs) -> &'a [Arc<FoundMatch>] {
-        let find = args.finder.and_then(|finder| TimeActFinds::get(project, args.view, finder));
-        find.map_or(&[], |find| &find.matches)
+    fn find<'a>(project: &'a Project, args: &ListArgs) -> Option<&'a Find> {
+        TimeActFinds::get(project, args.view, args.finder?)
     }
 }
 
 impl ListSource for FoundList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let args = parsed(args)?;
-        Ok(filtered(&args, Self::matches(project, &args).iter().map(|found| found.label.as_str())))
+        let texts = |find: &'_ Find| {
+            let texts = find.matches.iter().map(|found| found.label.as_str());
+            filtered(&args, find.ids().iter().copied().zip(texts))
+        };
+        Ok(Self::find(project, &args).map(texts).unwrap_or_default())
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
         let args = parsed(args)?;
-        let matches = Self::matches(project, &args);
-        let row = |id: &u32| match matches.get(*id as usize) {
+        let find = Self::find(project, &args);
+        let row = |id: &u32| match find.and_then(|find| find.with_id(*id)) {
             Some(found) => row(project, args.view, *id, &found.label, Some(found)),
             None => Ok(ListRow::gone(*id)),
         };
@@ -289,16 +297,20 @@ struct PlanList;
 impl ListSource for PlanList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let args = parsed(args)?;
-        let rows = plan_of(project, args.view).map_or(&[][..], |plan| &plan.rows);
-        Ok(filtered(&args, rows.iter().map(|row| row.text.as_str())))
+        let Some((find, plan)) = plan_of(project, args.view) else { return Ok(ListContent::default()) };
+        Ok(filtered(&args, (find.plan_rows..).zip(plan.rows.iter().map(|row| row.text.as_str()))))
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
         let args = parsed(args)?;
-        let rows = plan_of(project, args.view).map_or(&[][..], |plan| &plan.rows);
-        let matches = TimeActFinds::get(project, args.view, Finder::MassEdit).map_or(&[][..], |find| &find.matches);
-        let row = |id: &u32| match rows.get(*id as usize) {
-            Some(line) => row(project, args.view, *id, &line.text, matches.get(line.found)),
+        let plan = plan_of(project, args.view);
+        let line = |id: u32| {
+            let (find, plan) = plan?;
+            let line = plan.rows.get(id.checked_sub(find.plan_rows)? as usize)?;
+            Some((line, find.matches.get(line.found)))
+        };
+        let row = |id: &u32| match line(*id) {
+            Some((line, found)) => row(project, args.view, *id, &line.text, found),
             None => Ok(ListRow::gone(*id)),
         };
         ids.iter().map(row).collect()

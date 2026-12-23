@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use sb_contract::{Action, AppError, Changes, Description, Project, Result, VanillaStatus};
 use sb_scripts::tae::{AnimMiniHeader, Tae};
 
-use super::{changed, described, revealing, AddAnimations, EditEvents};
+use super::{changed, described, revealing_again, AddAnimations, EditEvents};
 use crate::tae_data::{with_ids, Animation, EventGroup, TimeActBanks, TimeActEntry, TimeActSource};
 use crate::tae_edit::{words, TimeActViews};
 
@@ -12,8 +12,8 @@ use crate::tae_edit::{words, TimeActViews};
 pub struct ReorderAnimations {
     view: u32,
     entry: u32,
-    /// The order it is about to get.
-    order: Vec<u32>,
+    /// The order it had.
+    old: Vec<u32>,
     description: Description,
 }
 
@@ -21,31 +21,47 @@ impl ReorderAnimations {
     /// `None` when they are in order.
     pub fn sorted(project: &Project, view: u32, entry: u32) -> Result<Option<Self>> {
         let (_, found) = project.parts.get::<TimeActBanks>()?.find_entry(entry)?;
-        let mut animations: Vec<_> = found.time_act.iter().flat_map(|time_act| &time_act.animations).collect();
+        let animations = found.time_act.iter().flat_map(|time_act| &time_act.animations);
         if animations.is_sorted_by_key(|animation| animation.data.id) {
             return Ok(None);
         }
-        animations.sort_by_key(|animation| animation.data.id);
-        let order = animations.iter().map(|animation| animation.uid).collect();
         let description = described(project, words(project, "TAE_History_Sort_Animations", &[]), [entry]);
-        Ok(Some(Self { view, entry, order, description }))
+        Ok(Some(Self { view, entry, old: Vec::new(), description }))
     }
 
-    fn swap(&mut self, project: &mut Project) -> Result<Changes> {
-        let banks = project.parts.get_mut::<TimeActBanks>()?;
-        self.order = banks.edit_time_act(self.entry, |edit| Ok(edit.set_animations(&self.order)))?;
-        TimeActViews::prune(project)?;
-        Ok(revealing(changed(project, [self.entry], self.order.clone())?, self.view, vec![self.entry]))
+    fn done(&self, project: &Project, again: bool) -> Result<Changes> {
+        let changes = changed(project, [self.entry], self.old.clone())?;
+        Ok(revealing_again(project, changes, self.view, vec![self.entry], again))
     }
 }
 
 impl Action for ReorderAnimations {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.swap(project)
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        self.old = project.parts.get_mut::<TimeActBanks>()?.edit_time_act(self.entry, |edit| {
+            let animations = &mut edit.time_act.animations;
+            let old = animations.iter().map(|animation| animation.uid).collect();
+            animations.sort_by_key(|animation| animation.data.id);
+            Ok(old)
+        })?;
+        self.done(project, redo)
     }
 
+    /// Those that another view added since keep their places.
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project)
+        project.parts.get_mut::<TimeActBanks>()?.edit_time_act(self.entry, |edit| {
+            let animations = &mut edit.time_act.animations;
+            let places: HashMap<_, _> = self.old.iter().enumerate().map(|(at, uid)| (*uid, at)).collect();
+            let (at, mut sorted): (Vec<_>, Vec<_>) = animations
+                .iter()
+                .enumerate()
+                .filter(|(_, animation)| places.contains_key(&animation.uid))
+                .map(|(at, animation)| (at, animation.clone()))
+                .unzip();
+            sorted.sort_by_key(|animation| places[&animation.uid]);
+            at.into_iter().zip(sorted).for_each(|(at, animation)| animations[at] = animation);
+            Ok(())
+        })?;
+        self.done(project, true)
     }
 
     fn describe(&self) -> Description {
@@ -88,7 +104,7 @@ impl RevertAnimation {
         }))
     }
 
-    fn swap(&mut self, project: &mut Project) -> Result<Changes> {
+    fn swap(&mut self, project: &mut Project, again: bool) -> Result<Changes> {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
         for event in self.new.take().into_iter().flat_map(|new| new.events) {
             banks.hold_event(self.animation, event)?;
@@ -104,17 +120,18 @@ impl RevertAnimation {
         TimeActViews::prune(project)?;
         ids.extend(&self.events);
         ids.push(self.animation);
-        Ok(revealing(changed(project, [self.animation], ids)?, self.view, vec![self.animation]))
+        let changes = changed(project, [self.animation], ids)?;
+        Ok(revealing_again(project, changes, self.view, vec![self.animation], again))
     }
 }
 
 impl Action for RevertAnimation {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.swap(project)
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        self.swap(project, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project)
+        self.swap(project, true)
     }
 
     fn describe(&self) -> Description {
@@ -163,7 +180,7 @@ impl RevertTimeAct {
         }))
     }
 
-    fn swap(&mut self, project: &mut Project) -> Result<Changes> {
+    fn swap(&mut self, project: &mut Project, again: bool) -> Result<Changes> {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
         for animation in self.new.drain(..) {
             banks.hold_animation(self.entry, animation)?;
@@ -178,17 +195,18 @@ impl RevertTimeAct {
         TimeActViews::animations_read_again(project, self.entry, |animation| old_ids.get(&animation).copied())?;
         ids.extend(&self.animations);
         ids.push(self.entry);
-        Ok(revealing(changed(project, [self.entry], ids)?, self.view, vec![self.entry]))
+        let changes = changed(project, [self.entry], ids)?;
+        Ok(revealing_again(project, changes, self.view, vec![self.entry], again))
     }
 }
 
 impl Action for RevertTimeAct {
-    fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
-        self.swap(project)
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        self.swap(project, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project)
+        self.swap(project, true)
     }
 
     fn describe(&self) -> Description {
@@ -226,9 +244,9 @@ pub fn removed_animations<'a>(source: &'a TimeActSource, entry: &TimeActEntry) -
 /// Puts those of these events back that the game has in another form. `None` when there are none. They are of one animation
 /// (`TimeActRevert.RevertEvents`).
 pub fn revert_events(project: &Project, view: u32, events: &[u32]) -> Result<Option<EditEvents>> {
-    let Some(first) = events.first() else { return Ok(None) };
     let banks = project.parts.get::<TimeActBanks>()?;
-    let (source, entry, animation, _) = banks.find_event(*first)?;
+    let Some(first) = events.iter().find_map(|event| banks.find_event(*event).ok()) else { return Ok(None) };
+    let (source, entry, animation, _) = first;
     let vanilla = source.vanilla_animation(entry, animation);
     let (Some(vanilla), Some(diff)) = (vanilla, source.animation_diff(entry, animation)) else { return Ok(None) };
     let matched = diff.events(animation, Some(vanilla));

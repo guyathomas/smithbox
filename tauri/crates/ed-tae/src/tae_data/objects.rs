@@ -187,6 +187,16 @@ impl TimeActBanks {
         Ok(result)
     }
 
+    /// An animation that is there or was taken out.
+    pub fn animation(&self, uid: u32) -> Option<&Animation> {
+        let owner = self.owners.get(uid)?;
+        let open = self.source(owner.source).ok()?.open()?;
+        let entry = open.entries.iter().find(|entry| entry.uid == owner.entry);
+        let entry = entry.or_else(|| open.removed.entries.get(&owner.entry))?;
+        let listed = entry.time_act.as_ref()?.animation(uid);
+        listed.or_else(|| open.removed.animations.get(&uid)).map(|animation| &**animation)
+    }
+
     /// The animation that an event is or was in.
     pub fn animation_of(&self, event: u32) -> Option<u32> {
         self.owners.get(event)?.animation

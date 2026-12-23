@@ -3,8 +3,9 @@
 //! They hold ids. What an action takes out stays with its source ([`TimeActBanks`]), where another view's history can still
 //! change it, as in C#, where the actions hold the objects.
 //!
-//! An edit is gone to when it is of one time act or animation, so that an undo is in view. The first time, a mass edit
-//! leaves the view as it is when that shows another source.
+//! An undo or a redo goes to what it changed when that is of one time act, so that it is in view. The first time, an edit
+//! leaves the view where it is, and something new is only selected when the view shows what it belongs to
+//! (`TimeActHistory.GoTo`).
 
 mod animations;
 mod entries;
@@ -30,7 +31,7 @@ pub use revert::{
 };
 
 use super::place::Common;
-use super::views::TimeActViews;
+use super::views::shows;
 use super::words;
 use crate::tae_data::{TimeActBanks, EDITOR};
 
@@ -41,16 +42,32 @@ fn changed(project: &Project, places: impl IntoIterator<Item = u32>, ids: Vec<u3
     Ok(Changes { docs: docs.into_iter().collect(), ids: ChangedIds::These(ids), reveal: None })
 }
 
+/// Goes to what was changed. For an undo.
 fn revealing(changes: Changes, view: u32, objects: Vec<u32>) -> Changes {
     Changes { reveal: Some(Reveal { editor: EDITOR, view, objects }), ..changes }
 }
 
-/// Whether the view shows the source of an object. A mass edit doesn't lead away from another one.
-fn is_source_shown(project: &Project, view: u32, uid: u32) -> bool {
-    let source = project.parts.get::<TimeActBanks>().ok().and_then(|banks| banks.source_of(uid));
-    let views = project.parts.get::<TimeActViews>().ok();
-    let shown = views.and_then(|views| views.get(view).ok()?.source());
-    source.is_some() && shown == source
+/// Goes to what was changed when it is a redo. The first time it says so only when the view shows it already.
+fn revealing_again(project: &Project, changes: Changes, view: u32, objects: Vec<u32>, redo: bool) -> Changes {
+    match redo || shows(project, view, &objects) {
+        true => revealing(changes, view, objects),
+        false => changes,
+    }
+}
+
+/// Selects what is new. The first time only when the view shows what it belongs to.
+fn revealing_new(
+    project: &Project,
+    changes: Changes,
+    view: u32,
+    parent: u32,
+    objects: Vec<u32>,
+    redo: bool,
+) -> Changes {
+    match redo || shows(project, view, &[parent]) {
+        true => revealing(changes, view, objects),
+        false => changes,
+    }
 }
 
 /// What the history calls a change, with the place that these objects share in the details.

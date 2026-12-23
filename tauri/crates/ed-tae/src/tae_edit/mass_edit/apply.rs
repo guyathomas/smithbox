@@ -141,8 +141,15 @@ impl Work {
 }
 
 fn change(project: &mut Project, view: u32, (matches, plan): &Order) -> Result<Applied> {
-    let located = locate_all(project.parts.get::<TimeActBanks>()?, matches.iter().map(|found| &**found));
     let work = plan.as_ref().map(|plan| &plan.work);
+    let banks = project.parts.get::<TimeActBanks>()?;
+    let located = match work {
+        // The events that were found don't matter then
+        Some(Work::Create { placement: Placement::InEachAnimation, .. }) => {
+            matches.iter().map(|found| found.locate_animation(banks)).collect()
+        }
+        _ => locate_all(banks, matches.iter().map(|found| &**found)),
+    };
     let (action, applied): (Option<Box<dyn Action>>, _) = match work {
         None => delete_all(project, view, matches, &located)?,
         Some(Work::Events(events)) => edit_events(project, view, events, &located)?,

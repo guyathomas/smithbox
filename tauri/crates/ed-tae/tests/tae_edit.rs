@@ -10,16 +10,19 @@ use std::thread;
 
 use common::*;
 use ed_tae::tae_data::{
-    self, with_ids, Animation, PendingAnimationFile, TimeAct, TimeActAssets, TimeActBanks, TimeActEditor, TimeActEntry,
+    self, with_ids, Animation, PendingAnimationFile, SourceKind, TimeAct, TimeActAssets, TimeActBanks, TimeActEditor,
+    TimeActEntry,
 };
 use ed_tae::tae_edit::actions::*;
 use ed_tae::tae_edit::*;
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
-use sb_contract::{assert_bindings, Action, Changes, Editor, Event, Project, ProjectType, Registry, Result};
+use sb_contract::{
+    assert_bindings, Action, Changes, Description, Editor, Event, Project, ProjectType, Registry, Result, SaveScope,
+};
 use sb_core::reference_helpers::{self, Found, Link, Resolved, Resolver};
 use sb_edit::testing::assert_undo;
-use sb_edit::Edit;
+use sb_edit::{Compound, Edit};
 use sb_scripts::tae::{self, ParamValue};
 use serde_json::{json, Value};
 
@@ -406,7 +409,12 @@ impl World {
         self.edit(|project| project.undo(history(VIEW)))
     }
 
-    /// Does it, undoes it and does it again, twice, and gives what the view has selected after the last three.
+    fn select_time_act(&self, entry: u32) {
+        self.edit(|project| TimeActViews::select_time_act(project, VIEW, Some(entry)));
+    }
+
+    /// Does it, undoes it and does it again, twice, and gives what the view has selected after the last three. The view has to
+    /// show already what is changed, because only then an edit goes to it the first time.
     fn check<A: Action + 'static>(&self, make: impl FnOnce(&Project) -> Result<Option<A>>) -> [Selected; 3] {
         self.edit(|project| {
             let docs: Vec<_> = project.documents().of("tae").map(|(doc, _)| doc).collect();
@@ -445,6 +453,7 @@ fn edits_of_time_acts_can_be_undone() {
     let entries = world.entries("c3000");
     let [first, second] = [entries[0].uid, entries[1].uid];
 
+    world.select_time_act(first);
     let values = ["7", "00 01 02 03 04 05 06 AF", "-25", "other.hkt", ""];
     for (field, text) in TimeActField::ALL.into_iter().zip(values) {
         world.check(|project| EditTimeAct::new(project, VIEW, first, field, text));
@@ -457,16 +466,17 @@ fn edits_of_time_acts_can_be_undone() {
     }
 
     // Its place is that of its category
+    world.select_time_act(second);
     let [done, undone, _] = world.check(|project| RenameTimeAct::new(project, VIEW, second, "a005", 5).map(Some));
     assert_eq!(world.names("c3000"), ["a000", "a002", "a005"]);
     assert_eq!((done.entry, undone.entry), (Some(second), Some(second)));
 
     let first_animation = |entry: &TimeActEntry| entry.time_act.as_ref().unwrap().animations[0].uid;
-    world.edit(|project| TimeActViews::select_time_act(project, VIEW, Some(first)));
+    world.select_time_act(first);
     let [done, undone, _] = world.check(|project| DeleteTimeAct::new(project, VIEW, first).map(Some));
     assert_eq!(world.names("c3000"), ["a002", "a005"]);
     assert_eq!((done.entry, done.animation), (None, None));
-    assert_eq!((undone.entry, undone.animation), (Some(first), Some(first_animation(&entries[0]))));
+    assert_eq!((undone.source, undone.entry), (Some(source), None), "C# doesn't select it again either");
 
     let copy = |project: &Project, of: &TimeActEntry, name: &str, category: i32| {
         let time_act = of.time_act.as_ref().unwrap();
@@ -488,6 +498,7 @@ fn edits_of_time_acts_can_be_undone() {
     assert_eq!((done.source, undone.source, undone.entry), (Some(source), Some(source), None));
 
     let old = world.entries("c3000")[1].uid;
+    world.select_time_act(old);
     let [done, undone, redone] = world.check(|project| {
         let new = copy(project, &entries[2], "a003", 3)?;
         ReplaceTimeAct::new(project, VIEW, old, new).map(Some)
@@ -515,6 +526,7 @@ fn edits_of_animations_can_be_undone() {
     let set =
         |animation, field, text| move |project: &Project| EditAnimations::new(project, VIEW, animation, field, text);
 
+    world.select(first, &[]);
     let [done, ..] = world.check(set(first, Id, "3002"));
     assert_eq!(world.ids("c3000", 0), [3001, 3002, 3005], "it moves to where its ID belongs");
     assert_eq!(done.animation, Some(first));
@@ -529,7 +541,8 @@ fn edits_of_animations_can_be_undone() {
         (first, ImportHkxSource, "-4"),
         (first, MiniHeaderType, "ImportOtherAnim"),
         (first, ImportFrom, "3001"),
-        (first, ImportUnknown, "9"),
+        // It was -1
+        (first, ImportUnknown, "0"),
         (first, MiniHeaderType, "Standard"),
         (first, ImportsHkx, "True"),
         (first, AllowDelayLoad, "True"),
@@ -548,6 +561,7 @@ fn edits_of_animations_can_be_undone() {
     assert_eq!(world.ids("c3000", 0), [3001, 3002, 9, 3005]);
     assert_eq!(done.animation, Some(world.animation("c3000", 9).uid));
     assert_eq!(undone.animation, Some(world.animation("c3000", 3005).uid), "the one that took its place");
+    world.select_time_act(entries[0].uid);
     world.check(|project| ReorderAnimations::sorted(project, VIEW, entries[0].uid));
     assert_eq!(world.ids("c3000", 0), [9, 3001, 3002, 3005]);
     assert!(world.read(|project, _| ReorderAnimations::sorted(project, VIEW, entries[0].uid).unwrap().is_none()));
@@ -589,12 +603,14 @@ fn edits_of_events_can_be_undone() {
     let (animation, other) = (now(), world.animation("c3000", 3001));
     let [first, second, third] = [0, 1, 2].map(|at| animation.events[at].uid);
 
+    world.select(animation.uid, &[second, third]);
     let times = [(second, 0.25, 100.0), (third, 0.5, 1.5)];
     let [done, undone, _] = world.check(|project| EditEvents::times(project, VIEW, &times));
     let time = |event: u32| now().event(event).map(|event| (event.data.start_time, event.data.end_time)).unwrap();
     assert_eq!((time(second), time(third)), ((0.25, 100.0), (0.5, 1.5)));
     assert_eq!((&done.events, &undone.events), (&vec![second, third], &vec![second, third]));
     assert!(world.read(|project, _| EditEvents::times(project, VIEW, &times).unwrap().is_none()));
+    world.select(animation.uid, &[first]);
     world.check(|project| EditEvents::unk04(project, VIEW, &[first, second, other.events[0].uid], 77));
     assert_eq!(world.animation("c3000", 3001).events[0].data.unk04, 77);
 
@@ -609,6 +625,7 @@ fn edits_of_events_can_be_undone() {
         };
         events.iter().find_map(number).unwrap()
     });
+    world.select(animation.uid, &[event]);
     let key = &key[..];
     let bytes = || now().event(event).unwrap().data.parameter_bytes.clone();
     let (old, value) = (bytes(), ParamValue::S32(0x0102_0304));
@@ -661,6 +678,7 @@ fn edits_of_events_can_be_undone() {
         })
     });
     let ungrouped = world.read(|project, _| snapshot(project));
+    world.select(other.uid, &[]);
     world.check(|project| GroupEvents::new(project, VIEW, other.uid));
     let grouped = world.animation("c3000", 3001);
     assert!(grouped.events.iter().all(|event| !grouped.is_ungrouped(event)));
@@ -691,6 +709,7 @@ fn what_the_game_has_can_be_put_back() {
     let same = world.animation("c0000", 3000).uid;
     assert!(world.read(|project, _| RevertAnimation::new(project, VIEW, same).unwrap().is_none()));
     let events: Vec<_> = changed.events.iter().map(|event| event.uid).collect();
+    world.select(changed.uid, &events);
     world.check(|project| revert_events(project, VIEW, &events));
     assert!(world.read(|project, _| revert_events(project, VIEW, &events).unwrap().is_none()));
 
@@ -700,13 +719,17 @@ fn what_the_game_has_can_be_put_back() {
     assert_eq!((done.animation, done.events), (Some(modified.uid), Vec::new()));
     assert_eq!(undone.animation, Some(modified.uid));
 
-    let gone = world.animation("c0000", 20).uid;
-    world.act(|project| DeleteAnimations::new(project, VIEW, gone).map(Some));
+    // C# mixes up the order of several when it does it again
+    for id in [20, 3000] {
+        let gone = world.animation("c0000", id).uid;
+        world.act(|project| DeleteAnimations::new(project, VIEW, gone).map(Some));
+    }
     let before = world.ids("c0000", 0);
     let [done, ..] = world.check(|project| restore_removed(project, VIEW, entry));
     let mut restored = world.ids("c0000", 0);
+    assert!(restored.is_sorted(), "{restored:?}");
     restored.retain(|id| !before.contains(id));
-    assert!(restored.contains(&20) && restored.is_sorted(), "{restored:?}");
+    assert!(restored.contains(&20) && restored.contains(&3000), "{restored:?}");
     assert_eq!(done.animation, Some(world.animation("c0000", *restored.last().unwrap()).uid));
     assert!(world.read(|project, _| restore_removed(project, VIEW, entry).unwrap().is_none()));
 
@@ -999,7 +1022,9 @@ fn a_result_is_gone_to() {
     let world = unread();
     let query = SearchQuery { animation: "a001_003001".into(), event: "[".into(), ..SearchQuery::default() };
     search(&world.cx(), VIEW, FindScope::AllSources, &query).unwrap();
-    let shown = show(&world.cx(), VIEW, Finder::Global, 1).unwrap();
+    let id = |at: usize| world.read(|project, _| TimeActFinds::get(project, VIEW, Finder::Global).unwrap().ids()[at]);
+    let (first, second) = (id(0), id(1));
+    let shown = show(&world.cx(), VIEW, Finder::Global, second).unwrap();
     let animation = world.animation("c3000", 1_003_001);
     let event = &animation.events[1];
     assert_eq!(shown, Shown { view: VIEW, time: Some(event.data.start_time) });
@@ -1007,8 +1032,16 @@ fn a_result_is_gone_to() {
     assert_eq!((selected.animation, selected.events), (Some(animation.uid), vec![event.uid]));
     world.act(|project| DeleteEvents::new(project, VIEW, &[event.uid]));
     world.act(|project| DeleteAnimations::new(project, VIEW, animation.uid).map(Some));
-    assert!(show(&world.cx(), VIEW, Finder::Global, 1).is_err(), "it was deleted");
-    assert!(show(&world.cx(), VIEW, Finder::Global, 99).is_err());
+    assert!(show(&world.cx(), VIEW, Finder::Global, second).is_err(), "it was deleted");
+    world.undo().unwrap();
+    world.undo().unwrap();
+    show(&world.cx(), VIEW, Finder::Global, second).unwrap();
+
+    // A row of the last search isn't one of the next
+    search(&world.cx(), VIEW, FindScope::AllSources, &query).unwrap();
+    assert!(show(&world.cx(), VIEW, Finder::Global, first).is_err());
+    assert_ne!(id(0), first);
+    show(&world.cx(), VIEW, Finder::Global, id(0)).unwrap();
 }
 
 #[test]
@@ -1064,6 +1097,458 @@ fn problems_are_fixed_before_a_save() {
     assert!(world.call("tae/save-check/fix", json!({})).unwrap().is_null(), "nothing is left to fix");
     world.undo().unwrap();
     assert_eq!(world.read(|project, _| snapshot(project)), before, "one step");
+}
+
+/// Calls an edit as the page does.
+fn edit(world: &World, name: &str, args: Value) -> Result<Value> {
+    let mut all = json!({ "view": VIEW });
+    all.as_object_mut().unwrap().extend(args.as_object().unwrap().clone());
+    world.call(name, all)
+}
+
+#[test]
+fn an_edit_leaves_the_view_and_its_undo_goes_there() {
+    let world = elden_ring();
+    let [first, second, last] = [3000, 3001, 3005].map(|id| world.animation("c3000", id));
+    let entries = world.entries("c3000");
+    let (entry, other) = (entries[0].uid, entries[1].uid);
+    let of_other = entries[1].time_act.as_ref().unwrap().animations[0].clone();
+    let selected = [first.events[1].uid, first.events[0].uid];
+    let copy = |id| second.copy_as(id, "copy");
+    let start = {
+        world.select(first.uid, &selected);
+        world.selected(VIEW)
+    };
+    // With what an undo selects then: a time act, or an animation and its events
+    let check = |changes: &dyn Fn(), undone: (Option<u32>, Option<u32>, Vec<u32>)| {
+        world.select(first.uid, &selected);
+        changes();
+        assert_eq!(world.selected(VIEW), start);
+        world.undo().unwrap();
+        let now = world.selected(VIEW);
+        assert_eq!((now.entry, now.animation.filter(|_| undone.1.is_some()), now.events), undone);
+    };
+    let rename = json!({ "timeAct": other, "name": "a005" });
+    check(&|| drop(edit(&world, "tae/time-act/rename", rename.clone()).unwrap()), (Some(other), None, vec![]));
+    let id = json!({ "animation": second.uid, "field": "Id", "text": "3003" });
+    check(&|| drop(edit(&world, "tae/animation/set", id.clone()).unwrap()), (Some(entry), Some(second.uid), vec![]));
+    let delete = json!({ "timeAct": other });
+    check(&|| drop(edit(&world, "tae/time-act/delete", delete.clone()).unwrap()), {
+        (Some(entry), Some(first.uid), selected.to_vec())
+    });
+    let times: Vec<_> = second.events.iter().map(|event| (event.uid, 1.0, 2.0)).collect();
+    check(
+        &|| drop(world.act(|project| EditEvents::times(project, VIEW, &times))),
+        (Some(entry), Some(second.uid), vec![second.events[0].uid]),
+    );
+    let times = [(of_other.events[0].uid, 1.0, 2.0), (second.events[0].uid, 1.0, 2.0)];
+    check(
+        &|| drop(world.act(|project| EditEvents::times(project, VIEW, &times))),
+        (Some(entry), Some(first.uid), selected.to_vec()),
+    );
+    let new = || NewEvent { animation: second.uid, event: copy_of(&second.events[0]) };
+    check(
+        &|| drop(world.act(|project| AddEvents::new(project, VIEW, vec![new()]))),
+        (Some(entry), Some(second.uid), vec![]),
+    );
+    let mass_copies = |project: &Project| AddAnimations::mass(project, VIEW, vec![(other, vec![copy(1_007_000)])]);
+    check(&|| drop(world.act(|project| mass_copies(project).map(Some))), (Some(other), None, vec![]));
+
+    // An animation that is taken out again gives its place to the next one
+    world.select(first.uid, &selected);
+    let place = AnimationPlace::ById;
+    world.act(|project| AddAnimations::new(project, VIEW, entry, copy(3004), place).map(Some));
+    assert_eq!(world.selected(VIEW).animation, Some(world.animation("c3000", 3004).uid), "it is new in this time act");
+    world.select(first.uid, &selected);
+    world.undo().unwrap();
+    assert_eq!(world.selected(VIEW).animation, Some(last.uid));
+    world.select(first.uid, &selected);
+    world.act(|project| AddAnimations::new(project, VIEW, other, copy(1_007_000), place).map(Some));
+    assert_eq!(world.selected(VIEW), start, "another time act is shown");
+    world.undo().unwrap();
+    world.act(|project| DeleteAnimations::new(project, VIEW, second.uid).map(Some));
+    world.undo().unwrap();
+    world.select(first.uid, &selected);
+    world.edit(|project| project.redo(history(VIEW))).unwrap();
+    assert_eq!(world.selected(VIEW).animation, Some(last.uid));
+    world.undo().unwrap();
+
+    // The fixes before a save are of another source
+    world.act(|project| AddAnimations::new(project, VIEW, entry, copy(1), AnimationPlace::At(3)).map(Some));
+    world.show("c0000");
+    let shown = world.animation("c0000", 3000);
+    world.select(shown.uid, &[shown.events[0].uid]);
+    let before = world.selected(VIEW);
+    assert!(!world.call("tae/save-check/fix", json!({})).unwrap().is_null());
+    assert_eq!(world.selected(VIEW), before);
+}
+
+#[test]
+fn something_new_is_selected_beside_its_file() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let entry = world.entries("c3000")[0].uid;
+    let copied = world.animation("c3000", 3000);
+    world.select(copied.uid, &[]);
+    let new = world.edit(|project| {
+        let file = PendingAnimationFile { id: 3900, bytes: b"x".to_vec(), binders: Vec::new() };
+        let copy = copied.copy_as(3900, "new");
+        let add = AddAnimations::new(project, VIEW, entry, copy, AnimationPlace::ById)?;
+        let new = add.animations()[0];
+        let import = ImportAnimationFile::new(project, VIEW, source, file.into())?;
+        let actions: Vec<Box<dyn Action>> = vec![Box::new(import), Box::new(add)];
+        project.execute(history(VIEW), Box::new(Compound::new(Description::new("both"), actions)))?;
+        Ok(new)
+    });
+    assert_eq!(world.selected(VIEW).animation, Some(new));
+    world.undo().unwrap();
+    assert_eq!(world.selected(VIEW).animation, Some(world.animation("c3000", 3005).uid), "it took its place");
+}
+
+#[test]
+fn an_import_is_there_again_after_a_save() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let pending = || {
+        world.read(|_, banks| {
+            let pending = banks.source(source).unwrap().pending();
+            pending.values().map(|file| String::from_utf8(file.bytes.clone()).unwrap()).collect::<Vec<_>>()
+        })
+    };
+    let import = |text: &str| {
+        let file = PendingAnimationFile { id: 3000, bytes: text.into(), binders: Vec::new() };
+        world.act(|project| ImportAnimationFile::new(project, VIEW, source, file.into()).map(Some));
+    };
+    let redo = || world.edit(|project| project.redo(history(VIEW))).unwrap();
+    import("first");
+    import("second");
+    // As a save leaves it
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, None));
+    world.undo().unwrap();
+    assert_eq!(pending(), ["first"]);
+    redo();
+    assert_eq!(pending(), ["second"]);
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, None));
+    world.undo().unwrap();
+    world.undo().unwrap();
+    assert_eq!(pending(), [""; 0]);
+    redo();
+    assert_eq!(pending(), ["first"]);
+}
+
+#[test]
+fn views_undo_what_they_did_themselves() {
+    let world = elden_ring();
+    let second = world.edit(TimeActViews::open);
+    let act = |view: u32, make: &dyn Fn(&Project) -> Result<Box<dyn Action>>| {
+        world.edit(|project| {
+            let action = make(project)?;
+            project.execute(history(view), action)
+        });
+    };
+    let undo = |view: u32| world.edit(|project| project.undo(history(view))).unwrap();
+    let redo = |view: u32| world.edit(|project| project.redo(history(view))).unwrap();
+
+    // The value of the step, not what was there before the undo
+    let entry = world.entries("c3000")[0].uid;
+    let id = || world.entries("c3000")[0].time_act.as_ref().unwrap().data.id;
+    let set = |view, text: &'static str| {
+        act(view, &|project| Ok(Box::new(EditTimeAct::new(project, view, entry, TimeActField::Id, text)?.unwrap())));
+    };
+    let start = id();
+    set(VIEW, "7");
+    set(second, "9");
+    undo(VIEW);
+    assert_eq!(id(), start);
+    redo(VIEW);
+    assert_eq!(id(), 7);
+
+    let event = world.animation("c3000", 3000).events[0].uid;
+    let time = || world.animation("c3000", 3000).event(event).unwrap().data.start_time;
+    let before = time();
+    for (view, start) in [(VIEW, 5.0), (second, 6.0)] {
+        act(view, &|project| Ok(Box::new(EditEvents::times(project, view, &[(event, start, 9.0)])?.unwrap())));
+    }
+    undo(VIEW);
+    assert_eq!(time(), before);
+    redo(VIEW);
+    assert_eq!(time(), 5.0);
+
+    // The other view changed the type of the header. The step stays until that is undone
+    let animation = world.animation("c3000", 3000).uid;
+    let loops = || AnimationField::LoopByDefault.get(&world.animation("c3000", 3000).data).map(|value| value.text());
+    let start = loops().unwrap();
+    let other = if start == "True" { "False" } else { "True" };
+    let set = |view, field, text: &str| {
+        act(view, &|project| Ok(Box::new(EditAnimations::new(project, view, animation, field, text)?.unwrap())));
+    };
+    set(VIEW, AnimationField::LoopByDefault, other);
+    set(second, AnimationField::MiniHeaderType, "ImportOtherAnim");
+    assert!(world.host.edit_project(world.id, |project| project.undo(history(VIEW))).is_err());
+    undo(second);
+    undo(VIEW);
+    assert_eq!(loops().as_ref(), Some(&start));
+    redo(VIEW);
+    assert_eq!(loops().as_deref(), Some(other));
+
+    // A time act that another view took out keeps its old name
+    let entry = world.entries("c3000")[1].uid;
+    act(VIEW, &|project| Ok(Box::new(RenameTimeAct::new(project, VIEW, entry, "a005", 5)?)));
+    act(second, &|project| Ok(Box::new(DeleteTimeAct::new(project, second, entry)?)));
+    let names = || world.names("c3000").into_iter().collect::<BTreeSet<_>>();
+    undo(VIEW);
+    undo(second);
+    assert!(names().contains("a001"), "{:?}", names());
+    redo(VIEW);
+    assert!(names().contains("a005"), "{:?}", names());
+    undo(VIEW);
+    assert!(names().contains("a001"), "{:?}", names());
+
+    // Animations that were added since they were sorted stay where they are
+    let entry = world.entries("c3000")[0].uid;
+    let copy = |id| world.animation("c3000", 3000).copy_as(id, "copy");
+    let add = |view, id: i64, at| {
+        let (copy, place) = (copy(id), AnimationPlace::At(at));
+        act(view, &|project| Ok(Box::new(AddAnimations::new(project, view, entry, copy.clone(), place)?)));
+    };
+    add(VIEW, 1, 9);
+    act(VIEW, &|project| Ok(Box::new(ReorderAnimations::sorted(project, VIEW, entry)?.unwrap())));
+    add(second, 2, 1);
+    assert_eq!(world.ids("c3000", 0), [1, 2, 3000, 3001, 3005]);
+    undo(VIEW);
+    assert_eq!(world.ids("c3000", 0), [3000, 2, 3001, 3005, 1]);
+}
+
+#[test]
+fn events_that_are_gone_are_left_out() {
+    let world = elden_ring();
+    let animation = world.animation("c3000", 3000);
+    let [first, second] = [0, 1].map(|at| animation.events[at].uid);
+    world.act(|project| DeleteEvents::new(project, VIEW, &[first]));
+    let unk04 = |event: u32| world.animation("c3000", 3000).event(event).map(|event| event.data.unk04);
+    world.act(|project| EditEvents::unk04(project, VIEW, &[first, second], 77));
+    assert_eq!(unk04(second), Some(77));
+    assert!(world.read(|project, _| EditEvents::unk04(project, VIEW, &[first], 78).unwrap().is_none()));
+    assert!(world.read(|project, _| DeleteEvents::new(project, VIEW, &[first]).unwrap().is_none()));
+    world.act(|project| DeleteEvents::new(project, VIEW, &[first, second]));
+    assert_eq!(unk04(second), None);
+}
+
+#[test]
+fn a_view_without_animation_has_no_events_selected() {
+    let world = elden_ring();
+    world.show("c0000");
+    let (first, second) = (world.animation("c0000", 3000), world.animation("c0000", 3001));
+    world.select(first.uid, &[first.events[1].uid]);
+    world.act(|project| DeleteEvents::mass(project, VIEW, &[first.events[0].uid, second.events[0].uid]));
+    world.show("c3000");
+    world.undo().unwrap();
+    assert_eq!(world.selected(VIEW).events, [0; 0], "they are of another source");
+    assert_eq!(edit(&world, "tae/event/delete", json!({})).unwrap(), Value::Null);
+}
+
+#[test]
+fn the_time_act_of_a_behavior_file_stays() {
+    let world = World::of(ProjectType::AC6, &fixture("tae_data/ac6"));
+    let entry = world.read(|_, banks| banks.sources(SourceKind::Behavior).next().unwrap().entries()[0].clone());
+    let source = world.read(|_, banks| banks.source_of(entry.uid).unwrap());
+    world.edit(|project| TimeActViews::select_source(project, VIEW, source));
+    assert_eq!(edit(&world, "tae/view/state", json!({})).unwrap()["isActionSource"], true);
+    let rename = edit(&world, "tae/time-act/rename", json!({ "timeAct": entry.uid, "name": "a005" }));
+    let delete = edit(&world, "tae/time-act/delete", json!({ "timeAct": entry.uid }));
+    for result in [rename, delete] {
+        assert!(result.unwrap_err().to_string().contains("behbnd"));
+    }
+}
+
+#[test]
+fn links_are_followed_in_order() {
+    let world = unread();
+    let follow = |link: &str| {
+        let link: Vec<_> = link.split('/').collect();
+        world.host.edit_project(world.id, |project| TimeActEditor.navigate(project, &link))
+    };
+    let starts = |source: &str, id: i64| {
+        let animation = world.animation(source, id);
+        animation.events.iter().map(|event| event.data.start_time).collect::<Vec<_>>()
+    };
+    let original = World::of(ProjectType::ER, &fixture("tae_data/er"));
+    let twice = |source: &str, id: i64| {
+        let events = original.animation(source, id).events.clone();
+        events.iter().map(|event| (event.data.start_time * 2.0 * 30.0).round_ties_even() / 30.0).collect::<Vec<_>>()
+    };
+    let is_twice = |source: &str, id: i64| {
+        let pairs = starts(source, id).into_iter().zip(twice(source, id)).collect::<Vec<_>>();
+        !pairs.is_empty() && pairs.iter().all(|(now, expected)| (now - expected).abs() < 0.001)
+    };
+
+    // An edit is made although the user went on, and another link came
+    follow("retime/c3000/3000/2/0/1000/0.033333335").unwrap();
+    follow("retime/c3000/3001/2/0/1000/0.033333335").unwrap();
+    follow("select/c3000/3005").unwrap();
+    let player = world.source("c0000");
+    world.edit(|project| TimeActViews::select_source(project, VIEW, player));
+    assert_eq!(edit(&world, "tae/view/state", json!({})).unwrap()["isWaiting"], true);
+    read(&world.cx(), VIEW).unwrap();
+    assert!(is_twice("c3000", 3000) && is_twice("c3000", 3001));
+    let selected = world.selected(VIEW);
+    assert_eq!((selected.source, selected.animation), (Some(player), None), "the view stays where the user went");
+    assert!(world.is_open("c0000"));
+    assert_eq!(edit(&world, "tae/view/state", json!({})).unwrap()["isWaiting"], false);
+
+    // Its view was closed
+    let second = world.edit(TimeActViews::open);
+    follow("retime/c3001/3000/2/0/1000/0.033333335").unwrap();
+    world.edit(|project| TimeActViews::close(project, second));
+    read(&world.cx(), VIEW).unwrap();
+    assert!(is_twice("c3001", 3000));
+
+    // Nothing is selected for what can't be done
+    let world = unread();
+    world.show("c3000");
+    let animation = world.animation("c3000", 3001);
+    world.select(animation.uid, &[animation.events[0].uid]);
+    let before = world.selected(VIEW);
+    let follow = |link: &str| {
+        let link: Vec<_> = link.split('/').collect();
+        world.host.edit_project(world.id, |project| TimeActEditor.navigate(project, &link))
+    };
+    for link in ["select/c3001", "retime/c3001/3000/0/0/1/1", "retime/c3001/3000/1/0/1/0", "copyanim/c3001/3000/-1"] {
+        assert!(follow(link).is_err(), "{link}");
+    }
+    follow("copyanim/c3001/3000/777003000").unwrap();
+    assert!(read(&world.cx(), VIEW).is_err(), "there is no such time act");
+    assert_eq!(world.selected(VIEW), before);
+    assert!(!world.is_open("c3001"), "nothing needs it");
+    follow("copyanim/c3001/3000/3900").unwrap();
+    read(&world.cx(), VIEW).unwrap();
+    assert_eq!(world.selected(VIEW).animation, Some(world.animation("c3001", 3900).uid));
+}
+
+#[test]
+fn a_search_belongs_to_its_source() {
+    let world = elden_ring();
+    let query = SearchQuery { animation: "300".into(), ..SearchQuery::default() };
+    let state = || edit(&world, "tae/found/state", json!({ "finder": "Local" })).unwrap();
+    let entries = world.entries("c3000");
+    world.select_time_act(entries[0].uid);
+    search(&world.cx(), VIEW, FindScope::CurrentTimeAct, &query).unwrap();
+    world.select_time_act(entries[1].uid);
+    assert_eq!(state()["isStale"], false, "it can still be gone to");
+    world.edit(|project| TimeActViews::select_time_act(project, VIEW, None));
+    assert!(search(&world.cx(), VIEW, FindScope::CurrentTimeAct, &query).is_err());
+    assert_eq!(state(), Value::Null, "what was found before isn't the answer");
+    search(&world.cx(), VIEW, FindScope::CurrentSource, &query).unwrap();
+    assert!(state()["count"].as_u64().unwrap() > 0);
+    world.show("c3001");
+    assert_eq!(state(), Value::Null);
+}
+
+/// Every file below a folder, by its path from `root`.
+fn files_below(root: &std::path::Path, folder: &str) -> BTreeMap<String, Vec<u8>> {
+    let mut files = BTreeMap::new();
+    let mut folders = vec![root.join(folder)];
+    while let Some(folder) = folders.pop() {
+        for file in std::fs::read_dir(folder).unwrap() {
+            let path = file.unwrap().path();
+            match path.is_dir() {
+                true => folders.push(path),
+                false => {
+                    let name = path.strip_prefix(root).unwrap().display().to_string();
+                    files.insert(name, std::fs::read(&path).unwrap());
+                }
+            }
+        }
+    }
+    files
+}
+
+#[test]
+fn animations_with_the_same_id_are_told_apart() {
+    let world = elden_ring();
+    let entry = world.entries("c3000")[0].uid;
+    let copy = world.animation("c3000", 3000).copy_as(3000, "second.hkt");
+    world.act(|project| AddAnimations::mass(project, VIEW, vec![(entry, vec![copy.clone()])]).map(Some));
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    let mut files = files_below(&world.folder, "game");
+    files.extend(files_below(&world.folder, "project"));
+
+    for (target, name, left) in [("Animations", "second", 1), ("Events", "second", 2), ("Animations", "3000", 0)] {
+        let world = World::new(ProjectType::ER, &files);
+        world.load();
+        let filter = json!({ "target": target, "animation": name });
+        let filter = serde_json::from_value(filter).unwrap();
+        mass_edit::find(&world.cx(), VIEW, FindScope::AllSources, &filter).unwrap();
+        mass_edit::delete(&world.cx(), VIEW).unwrap();
+        world.open_all();
+        let time_act = world.entries("c3000")[0].time_act.clone().unwrap();
+        let twins: Vec<_> = time_act.animations.iter().filter(|animation| animation.data.id == 3000).collect();
+        assert_eq!(twins.len(), left, "{target} {name}");
+        for twin in twins {
+            let is_second = twin.data.anim_file_name == "second.hkt";
+            assert_eq!(twin.events.is_empty(), is_second, "{target}: only those of the second one were deleted");
+        }
+    }
+}
+
+#[test]
+fn plans_are_made_from_what_is_there() {
+    let world = elden_ring();
+    let animation = world.animation("c3000", 3000);
+    let event_type = animation.events[0].data.event_type;
+    let find = |scope, filter: Value| {
+        mass_edit::find(&world.cx(), VIEW, scope, &serde_json::from_value(filter).unwrap()).unwrap();
+    };
+    let rows = || {
+        world.read(|project, _| {
+            let find = TimeActFinds::get(project, VIEW, Finder::MassEdit).unwrap();
+            find.plan().unwrap().rows.iter().map(|row| row.text.clone()).collect::<Vec<_>>()
+        })
+    };
+    let create = |skips: bool| json!({ "kind": "create", "eventType": event_type, "placement": "InEachAnimation", "start": "0", "end": "1", "skipExisting": skips });
+
+    // The event that stands for its animation is gone
+    for is_planned_before in [false, true] {
+        world.select(animation.uid, &[]);
+        find(FindScope::CurrentTimeAct, json!({ "target": "Events" }));
+        if is_planned_before {
+            plan(&world, create(false));
+        }
+        edit(&world, "tae/event/delete", json!({ "events": [animation.events[0].uid] })).unwrap();
+        if !is_planned_before {
+            plan(&world, create(false));
+        }
+        let applied = mass_edit::apply(&world.cx(), VIEW).unwrap();
+        assert_eq!((applied.count, applied.stale), (3, 0), "{is_planned_before}");
+        world.undo().unwrap();
+        world.undo().unwrap();
+    }
+    world.select(animation.uid, &[]);
+    find(FindScope::CurrentAnimation, json!({ "target": "Events", "eventType": event_type }));
+    let of_type = animation.events.iter().filter(|event| event.data.event_type == event_type);
+    let of_type: Vec<_> = of_type.map(|event| event.uid).collect();
+    edit(&world, "tae/event/delete", json!({ "events": of_type })).unwrap();
+    plan(&world, create(true));
+    assert_eq!(rows().len(), 1, "it has no event of the type any more");
+    world.undo().unwrap();
+
+    // An ID that is free now
+    find(FindScope::CurrentTimeAct, json!({ "target": "Animations" }));
+    edit(&world, "tae/animation/delete", json!({ "animation": animation.uid })).unwrap();
+    plan(&world, json!({ "kind": "copy", "offset": "-1", "takeNextFree": false }));
+    assert!(rows().iter().any(|row| row.ends_with("a000_003001 -> a000_003000")), "{:?}", rows());
+
+    // As many reasons as IDs
+    let entry = world.entries("c3000")[0].uid;
+    world.act(|project| {
+        let copies = (4000..4300).map(|id| animation.copy_as(id, "many")).collect();
+        AddAnimations::mass(project, VIEW, vec![(entry, copies)]).map(Some)
+    });
+    find(FindScope::CurrentTimeAct, json!({ "target": "Animations", "animation": "many" }));
+    plan(&world, json!({ "kind": "copy", "offset": "-10000", "takeNextFree": false }));
+    let skips = edit(&world, "tae/mass-edit/skips", json!({})).unwrap();
+    let skips = skips.as_array().unwrap();
+    assert_eq!((skips.len(), &skips[200]["reason"], &skips[200]["count"]), (201, &json!(""), &json!(100)));
 }
 
 /// Calls commands as the page does, and notes which.
@@ -1148,11 +1633,11 @@ fn the_page_can_do_all_of_it() {
     let rows = page.rows("tae/found", view(local.clone()));
     assert_eq!(rows.len(), count);
     let selected: Vec<_> = rows.iter().filter(|row| row.2).map(|row| row.0).collect();
-    assert_eq!(selected, [0, 1], "those that the view has selected: {rows:?}");
+    assert_eq!(selected, [rows[0].0, rows[1].0], "those that the view has selected: {rows:?}");
     let name = rows[2].1.rsplit(' ').next().unwrap();
     let filtered = page.rows("tae/found", view(json!({ "finder": "Local", "filter": name })));
     assert_eq!(filtered, rows.iter().filter(|row| row.1.contains(name)).cloned().collect::<Vec<_>>());
-    let shown = page.task("tae/found/show", view(json!({ "finder": "Local", "found": 2 })));
+    let shown = page.task("tae/found/show", view(json!({ "finder": "Local", "found": rows[2].0 })));
     assert_eq!(shown["view"], VIEW);
     assert_eq!(page.state()["events"].as_array().unwrap().len(), 1);
     page.call("tae/found/clear", view(local.clone()));

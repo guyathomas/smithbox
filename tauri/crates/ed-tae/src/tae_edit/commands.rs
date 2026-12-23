@@ -3,6 +3,7 @@
 use sb_contract::list::SelectMode;
 use sb_contract::{Action, AppError, Changes, DocId, Project, Registry, Result};
 use sb_edit::Edit;
+use sb_settings::localization::Argument;
 use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -12,7 +13,7 @@ use super::actions::{
     EditEvents, EditTimeAct, GroupEvents, RenameTimeAct, ReorderAnimations, RevertAnimation, RevertTimeAct,
     TimeActField,
 };
-use super::{history, mass_edit, navigate, save_fixes, TimeActFinds, TimeActViews};
+use super::{history, info, mass_edit, navigate, save_fixes, TimeActFinds, TimeActViews};
 use crate::tae_data::{text_of, TimeActBanks};
 
 pub fn register(r: &mut Registry) {
@@ -50,24 +51,43 @@ pub fn register(r: &mut Registry) {
         run(project, args.view, |project| DeleteTimeAct::new(project, args.view, args.time_act).map(Some))
     });
     r.edit("tae/time-act/revert", |project, args: OfTimeAct| {
-        run(project, args.view, |project| RevertTimeAct::new(project, args.view, args.time_act))
+        let done = run(project, args.view, |project| RevertTimeAct::new(project, args.view, args.time_act))?;
+        said(project, done, "TAE_Vanilla_Reverted_TimeAct", &[&time_act_name(project, args.time_act)?])
     });
     r.edit("tae/time-act/sort-animations", |project, args: OfTimeAct| {
-        run(project, args.view, |project| ReorderAnimations::sorted(project, args.view, args.time_act))
+        let done = run(project, args.view, |project| ReorderAnimations::sorted(project, args.view, args.time_act))?;
+        said(project, done, "TAE_AnimationWindow_Sorted", &[&time_act_name(project, args.time_act)?])
     });
     r.edit("tae/time-act/restore-animations", |project, args: OfTimeAct| {
-        run(project, args.view, |project| restore_removed(project, args.view, args.time_act))
+        let mut count = 0;
+        let done = run(project, args.view, |project| {
+            let add = restore_removed(project, args.view, args.time_act)?;
+            count = add.as_ref().map_or(0, |add| add.animations().len());
+            Ok(add)
+        })?;
+        said(project, done, "TAE_Vanilla_Restored_Animations", &[&count, &time_act_name(project, args.time_act)?])
     });
 
     r.edit("tae/animation/set", |project, args: SetAnimation| {
         let SetAnimation { view, animation, field, ref text } = args;
-        run(project, view, |project| EditAnimations::new(project, view, animation, field, text))
+        let old = animation_name(project, animation)?;
+        let done = run(project, view, |project| EditAnimations::new(project, view, animation, field, text))?;
+        match field {
+            AnimationField::Id => {
+                said(project, done, "TAE_AnimationWindow_Changed_ID", &[&old, &animation_name(project, animation)?])
+            }
+            _ => Ok(done),
+        }
     });
     r.edit("tae/animation/delete", |project, args: OfAnimation| {
-        run(project, args.view, |project| DeleteAnimations::new(project, args.view, args.animation).map(Some))
+        let name = animation_name(project, args.animation)?;
+        let done =
+            run(project, args.view, |project| DeleteAnimations::new(project, args.view, args.animation).map(Some))?;
+        said(project, done, "TAE_AnimationWindow_Deleted", &[&name])
     });
     r.edit("tae/animation/revert", |project, args: OfAnimation| {
-        run(project, args.view, |project| RevertAnimation::new(project, args.view, args.animation))
+        let done = run(project, args.view, |project| RevertAnimation::new(project, args.view, args.animation))?;
+        said(project, done, "TAE_Vanilla_Reverted_Animation", &[&animation_name(project, args.animation)?])
     });
     r.edit("tae/animation/group-events", |project, args: OfAnimation| {
         run(project, args.view, |project| GroupEvents::new(project, args.view, args.animation))
@@ -76,9 +96,7 @@ pub fn register(r: &mut Registry) {
     r.edit("tae/event/delete", |project, args: OfEvents| {
         run(project, args.view, |project| DeleteEvents::new(project, args.view, &args.events_in(project)?))
     });
-    r.edit("tae/event/revert", |project, args: OfEvents| {
-        run(project, args.view, |project| revert_events(project, args.view, &args.events_in(project)?))
-    });
+    r.edit("tae/event/revert", revert);
     r.edit("tae/event/force-layout", |project, args: OfEvent| {
         run(project, args.view, |project| EditEvents::force_layout(project, args.view, args.event))
     });
@@ -204,6 +222,8 @@ pub struct TimeActViewState {
     pub view: u32,
     pub source: Option<u32>,
     pub source_name: Option<String>,
+    /// The one time act of a behavior file. It can't be renamed or deleted, and no other can be added.
+    pub is_action_source: bool,
     /// Call `tae/view/read`: the source isn't read yet, or a link waits to be followed.
     pub is_waiting: bool,
     pub time_act: Option<u32>,
@@ -227,7 +247,8 @@ fn views(project: &Project, (): ()) -> Result<Vec<TimeActViewInfo>> {
 }
 
 fn state(project: &Project, args: OfView) -> Result<TimeActViewState> {
-    let view = project.parts.get::<TimeActViews>()?.get(args.view)?;
+    let views = project.parts.get::<TimeActViews>()?;
+    let view = views.get(args.view)?;
     let banks = project.parts.get::<TimeActBanks>()?;
     let source = view.source().and_then(|source| banks.source(source).ok());
     let open = source.and_then(|source| source.open());
@@ -235,7 +256,8 @@ fn state(project: &Project, args: OfView) -> Result<TimeActViewState> {
         view: args.view,
         source: view.source(),
         source_name: source.map(|source| source.name.clone()),
-        is_waiting: source.is_some() && (open.is_none() || view.has_link()),
+        is_action_source: source.is_some_and(|source| source.rules.is_behavior()),
+        is_waiting: source.is_some() && open.is_none() || views.waiting().iter().any(|link| link.view == args.view),
         time_act: view.entry(),
         animation: view.animation(),
         events: view.events().to_vec(),
@@ -258,8 +280,39 @@ fn run<A: Action + 'static>(
     action.map(|action| project.execute(history(view), Box::new(action))).transpose()
 }
 
+/// Says in the log what an edit did, if there was something to do.
+fn said(project: &Project, done: Option<Changes>, key: &str, arguments: &[&dyn Argument]) -> Result<Option<Changes>> {
+    if done.is_some() {
+        info(project, key, arguments);
+    }
+    Ok(done)
+}
+
+fn time_act_name(project: &Project, time_act: u32) -> Result<String> {
+    Ok(project.parts.get::<TimeActBanks>()?.find_entry(time_act)?.1.file.name.clone())
+}
+
+fn animation_name(project: &Project, animation: u32) -> Result<String> {
+    let (source, entry, animation) = project.parts.get::<TimeActBanks>()?.find_animation(animation)?;
+    Ok(source.animation_name(entry, animation))
+}
+
+fn revert(project: &mut Project, args: OfEvents) -> Result<Option<Changes>> {
+    let events = args.events_in(project)?;
+    let mut count = 0;
+    let done = run(project, args.view, |project| {
+        let edit = revert_events(project, args.view, &events)?;
+        count = edit.as_ref().map_or(0, EditEvents::count);
+        Ok(edit)
+    })?;
+    let animation = events.iter().find_map(|event| project.parts.get::<TimeActBanks>().ok()?.animation_of(*event));
+    let Some(animation) = animation else { return Ok(done) };
+    said(project, done, "TAE_Vanilla_Reverted_Events", &[&count, &animation_name(project, animation)?])
+}
+
 fn rename(project: &mut Project, args: RenameArgs) -> Result<Option<Changes>> {
-    run(project, args.view, |project| {
+    let old = time_act_name(project, args.time_act)?;
+    let done = run(project, args.view, |project| {
         let (source, entry) = project.parts.get::<TimeActBanks>()?.find_entry(args.time_act)?;
         let name = args.name.trim();
         if entry.file.name == name {
@@ -268,5 +321,6 @@ fn rename(project: &mut Project, args: RenameArgs) -> Result<Option<Changes>> {
         let text = text_of(project.shared.get::<Localization>());
         let category = source.check_name(name, Some(entry.uid), &text).map_err(AppError::invalid)?;
         RenameTimeAct::new(project, args.view, entry.uid, name, category).map(Some)
-    })
+    })?;
+    said(project, done, "TAE_SelectionWindow_Renamed", &[&old, &time_act_name(project, args.time_act)?])
 }

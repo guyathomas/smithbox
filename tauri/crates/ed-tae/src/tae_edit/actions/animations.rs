@@ -3,7 +3,7 @@ use std::collections::HashSet;
 use sb_contract::{Action, Changes, Description, Project, Result};
 use sb_scripts::tae;
 
-use super::{changed, described, is_source_shown, revealing};
+use super::{changed, described, revealing, revealing_again, revealing_new};
 use crate::tae_data::{with_ids, Animation, TimeActBanks};
 use crate::tae_edit::{words, TimeActViews};
 
@@ -42,7 +42,7 @@ pub struct AddAnimations {
 }
 
 impl AddAnimations {
-    /// Selects the new animation.
+    /// Selects the new animation when its time act is shown.
     pub fn new(project: &Project, view: u32, entry: u32, new: tae::Animation, place: AnimationPlace) -> Result<Self> {
         let (at, by_id) = match place {
             AnimationPlace::At(at) => (at, false),
@@ -126,26 +126,25 @@ impl Action for AddAnimations {
         let last = ids.last().copied();
         let changes = changed(project, entries.clone(), ids)?;
         Ok(match (&entries[..], self.is_mass) {
-            ([entry], true) if redo || is_source_shown(project, self.view, *entry) => {
-                revealing(changes, self.view, entries)
-            }
-            (_, true) => changes,
-            (_, false) => revealing(changes, self.view, last.into_iter().collect()),
+            ([_], true) => revealing_again(project, changes, self.view, entries, redo),
+            ([entry], false) => revealing_new(project, changes, self.view, *entry, last.into_iter().collect(), redo),
+            _ => changes,
         })
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        let mut objects = entries_of(&self.groups);
         for group in self.groups.iter().rev() {
             let removed = take(project, group.entry, group.animations.iter().map(|(_, animation)| *animation))?;
             if !self.is_mass {
                 TimeActViews::animations_went(project, group.entry, &removed)?;
+                objects = successor(project, group.entry, &removed)?;
             }
         }
         TimeActViews::prune(project)?;
-        let entries = entries_of(&self.groups);
-        let changes = changed(project, entries.clone(), ids_of(&self.groups))?;
-        Ok(match entries.len() {
-            1 => revealing(changes, self.view, entries),
+        let changes = changed(project, entries_of(&self.groups), ids_of(&self.groups))?;
+        Ok(match self.groups.len() {
+            1 => revealing(changes, self.view, objects),
             _ => changes,
         })
     }
@@ -166,6 +165,16 @@ fn take(project: &mut Project, entry: u32, animations: impl Iterator<Item = u32>
         }
         Ok(removed)
     })
+}
+
+/// What is gone to after an animation was taken out: the one that took its place, or else the time act.
+fn successor(project: &Project, entry: u32, removed: &[(usize, u32)]) -> Result<Vec<u32>> {
+    let (_, found) = project.parts.get::<TimeActBanks>()?.find_entry(entry)?;
+    let next = match (removed, &found.time_act) {
+        ([(at, _)], Some(time_act)) => time_act.animations.get(*at).or_else(|| time_act.animations.last()),
+        _ => None,
+    };
+    Ok(vec![next.map_or(entry, |animation| animation.uid)])
 }
 
 /// Takes animations out of time acts. An undo puts each back where it was (`TimeActAddAnimationAction`,
@@ -221,12 +230,10 @@ impl Action for DeleteAnimations {
             TimeActViews::animations_went(project, group.entry, &group.animations)?;
         }
         TimeActViews::prune(project)?;
-        let entries = entries_of(&self.groups);
-        let changes = changed(project, entries.clone(), ids)?;
-        Ok(match &entries[..] {
-            [entry] if redo || is_source_shown(project, self.view, *entry) => revealing(changes, self.view, entries),
-            _ => changes,
-        })
+        let changes = changed(project, entries_of(&self.groups), ids)?;
+        let [Group { entry, animations }] = &self.groups[..] else { return Ok(changes) };
+        let objects = if self.is_mass { vec![*entry] } else { successor(project, *entry, animations)? };
+        Ok(revealing_again(project, changes, self.view, objects, redo))
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {

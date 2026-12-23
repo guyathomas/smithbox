@@ -94,9 +94,10 @@ pub fn plan(cx: &TaskContext, view: u32, edit: &MassEdit) -> Result<()> {
         MassEdit::Copy { offset, take_next_free } => planner.copies(offset, *take_next_free, &check),
     }?;
     cx.edit(|project| {
+        let rows = project.ids(plan.rows.len() as u32).start;
         let find = TimeActFinds::get_mut(project, view, Finder::MassEdit);
         if let Some(find) = find.filter(|find| find.planning == number && find.applied.is_none()) {
-            find.plan = Some(Arc::new(plan));
+            (find.plan, find.plan_rows) = (Some(Arc::new(plan)), rows);
         }
         Ok(())
     })

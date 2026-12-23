@@ -1,10 +1,12 @@
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 use sb_edit::Edit;
 
+use super::finds::{Finder, TimeActFinds};
+use super::navigate::Waiting;
 use super::place::Common;
 use super::{history, info};
 use crate::tae_data::{release_source, TimeActBanks, TimeActEntry, EDITOR};
@@ -17,13 +19,15 @@ use crate::tae_data::{release_source, TimeActBanks, TimeActEntry, EDITOR};
 pub struct TimeActViews {
     views: Vec<Option<TimeActView>>,
     active: u32,
+    /// Links to sources that aren't read yet. They are followed in this order.
+    waiting: VecDeque<Waiting>,
 }
 
 impl Part for TimeActViews {}
 
 impl Default for TimeActViews {
     fn default() -> Self {
-        Self { views: vec![Some(TimeActView::default())], active: 0 }
+        Self { views: vec![Some(TimeActView::default())], active: 0, waiting: VecDeque::new() }
     }
 }
 
@@ -36,8 +40,6 @@ pub struct TimeActView {
     /// In the order they were selected. The first is the one whose values are shown.
     events: Vec<u32>,
     event_filter: String,
-    /// A link to follow when the source is read.
-    waiting: Option<Vec<String>>,
     changed: Changed,
 }
 
@@ -70,11 +72,6 @@ impl TimeActView {
 
     pub fn event_filter(&self) -> &str {
         &self.event_filter
-    }
-
-    /// Whether a link is to be followed when the source is read.
-    pub(super) fn has_link(&self) -> bool {
-        self.waiting.is_some()
     }
 
     fn set_source(&mut self, source: Option<u32>) {
@@ -183,7 +180,14 @@ impl TimeActViews {
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
+        // Another one follows its links then
+        let active = views.active;
+        let left = views.waiting.iter_mut().filter(|link| link.view == view);
+        let has_links = left.map(|link| link.view = active).count() > 0;
         emit(project, view, ViewChange::Closed);
+        if has_links {
+            emit(project, active, ViewChange::Selection);
+        }
         Ok(())
     }
 
@@ -268,35 +272,47 @@ impl TimeActViews {
         })
     }
 
-    /// Follows a link when the source of the view is read.
-    pub(super) fn wait(project: &mut Project, view: u32, link: Vec<String>) -> Result<()> {
-        Self::update(project, view, |view| {
-            view.waiting = Some(link);
-            view.changed.selection = true;
-        })
+    /// Follows a link when its source is read, and after those that wait already.
+    pub(super) fn wait(project: &mut Project, link: Waiting) -> Result<()> {
+        let view = link.view;
+        project.parts.get_mut::<Self>()?.waiting.push_back(link);
+        Self::update(project, view, |view| view.changed.selection = true)
     }
 
-    /// The source of the view is read. Gives the link that waited for it.
-    pub(super) fn is_read(project: &mut Project, view: u32) -> Result<Option<Vec<String>>> {
-        Self::update(project, view, |view| {
-            view.changed.selection = true;
-            view.waiting.take()
-        })
+    pub(super) fn waiting(&self) -> &VecDeque<Waiting> {
+        &self.waiting
+    }
+
+    /// Takes the next link, if it is to this source.
+    pub(super) fn next_waiting(project: &mut Project, source: u32) -> Result<Option<Waiting>> {
+        let waiting = &mut project.parts.get_mut::<Self>()?.waiting;
+        let Some(link) = waiting.pop_front_if(|link| link.source == source) else { return Ok(None) };
+        Self::update(project, link.view, |view| view.changed.selection = true)?;
+        Ok(Some(link))
+    }
+
+    /// The source of the view is read.
+    pub(super) fn is_read(project: &mut Project, view: u32) -> Result<()> {
+        Self::update(project, view, |view| view.changed.selection = true)
     }
 
     /// Drops what isn't there any more from every selection. Every action that takes something out calls it.
     pub(super) fn prune(project: &mut Project) -> Result<()> {
         Self::update_all(project, |banks, view| {
-            let Some(uid) = view.entry else { return };
-            if banks.find_entry(uid).ok().map(|(source, _)| source.uid) != view.source {
-                return view.set_entry(None, None);
-            }
-            let Some(animation) = view.animation else { return };
-            let Some((_, entry, animation)) = banks.find_animation(animation).ok().filter(|(_, e, _)| e.uid == uid)
-            else {
-                return view.set_animation(None);
+            let is_shown = |uid| banks.find_entry(uid).ok().map(|(source, _)| source.uid) == view.source;
+            let Some(uid) = view.entry.filter(|uid| is_shown(*uid)) else {
+                if view.entry.is_some() || !view.events.is_empty() {
+                    view.set_entry(None, None);
+                }
+                return;
             };
-            debug_assert_eq!(entry.uid, uid);
+            let animation = view.animation.and_then(|animation| banks.find_animation(animation).ok());
+            let Some((_, _, animation)) = animation.filter(|(_, entry, _)| entry.uid == uid) else {
+                if view.animation.is_some() || !view.events.is_empty() {
+                    view.set_animation(None);
+                }
+                return;
+            };
             if !view.events.is_empty() {
                 let there: HashSet<_> = animation.events.iter().map(|event| event.uid).collect();
                 view.keep_events(|event| there.contains(&event));
@@ -380,14 +396,51 @@ impl TimeActView {
     }
 }
 
-/// Lets go of what the view showed.
+/// Lets go of what the view showed, and of what was found in it.
 fn show(project: &mut Project, view: u32, source: Option<u32>) -> Result<()> {
     TimeActViews::update(project, view, |view| view.set_source(source))?;
+    TimeActFinds::clear(project, view, Finder::Local);
     let old = project.parts.get_mut::<TimeActBanks>()?.show(view, source);
     if let Some(old) = old.filter(|old| Some(*old) != source) {
         release_source(project, old)?;
     }
     Ok(())
+}
+
+/// Where objects are, as far as they have it in common.
+struct Destination {
+    source: u32,
+    entry: Option<u32>,
+    animation: Option<u32>,
+    events: Vec<u32>,
+}
+
+/// `None` when there is nothing to go to: nothing of it is left, or it is of several sources or time acts. A source among
+/// other objects doesn't count, so that an imported file doesn't lead away from the animation that was added with it.
+fn destination(banks: &TimeActBanks, objects: &[u32]) -> Option<Destination> {
+    let (sources, others): (Vec<_>, Vec<_>) = objects.iter().partition(|uid| banks.source(**uid).is_ok());
+    let place = match Common::of(banks, others.iter().copied()) {
+        Some(place) => {
+            place.entry?;
+            place
+        }
+        None => Common::of(banks, sources)?,
+    };
+    let is_event = |uid: &u32| banks.find(*uid).is_some_and(|place| place.event.is_some());
+    let events = others.into_iter().filter(|_| place.animation.is_some()).filter(is_event).collect();
+    Some(Destination { source: place.source?, entry: place.entry, animation: place.animation, events })
+}
+
+/// Whether the view shows these objects already, so that going there changes nothing.
+pub(super) fn shows(project: &Project, view: u32, objects: &[u32]) -> bool {
+    let (Ok(banks), Ok(views)) = (project.parts.get::<TimeActBanks>(), project.parts.get::<TimeActViews>()) else {
+        return false;
+    };
+    let (Some(to), Ok(view)) = (destination(banks, objects), views.get(view)) else { return false };
+    view.source == Some(to.source)
+        && (to.entry.is_none() || view.entry == to.entry)
+        && (to.animation.is_none() || view.animation == to.animation)
+        && to.events.iter().all(|event| view.events.contains(event))
 }
 
 /// Goes to what an action changed, as far as it is still there, so that the change is in view (`TimeActHistory.GoTo`). The
@@ -400,11 +453,7 @@ pub(crate) fn reveal(project: &mut Project, view: u32, objects: &[u32]) {
 
 fn try_reveal(project: &mut Project, view: u32, objects: &[u32]) -> Result<()> {
     let banks = project.parts.get::<TimeActBanks>()?;
-    let Some(Common { source: Some(source), entry, animation }) = Common::of(banks, objects.iter().copied()) else {
-        return Ok(());
-    };
-    let is_event = |uid: &u32| banks.find(*uid).is_some_and(|place| place.event.is_some());
-    let events: Vec<_> = objects.iter().copied().filter(is_event).collect();
+    let Some(Destination { source, entry, animation, events }) = destination(banks, objects) else { return Ok(()) };
     let view = TimeActViews::select_source(project, view, source)?;
     let shown = project.parts.get::<TimeActViews>()?.get(view)?;
     let Some(entry) = entry else { return Ok(()) };
