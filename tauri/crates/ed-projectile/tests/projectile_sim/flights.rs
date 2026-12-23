@@ -105,7 +105,12 @@ fn settings(words: &mut Words) -> SimulationSettings {
 }
 
 /// Reads what C# recorded and compares it, bit for bit where [`TOLERANCE`] is 0.
-fn compare(words: &mut Words, result: &SimulationResult, settings: &SimulationSettings) -> Vec<String> {
+fn compare(
+    words: &mut Words,
+    result: &SimulationResult,
+    settings: &SimulationSettings,
+    bullets: &HashMap<i32, BulletDefinition>,
+) -> Vec<String> {
     let mut to = Comparison { words, wrong: Vec::new(), all: 2_166_136_261 };
     to.same("tracks", result.tracks.len() as u32);
     if !to.wrong.is_empty() {
@@ -161,8 +166,19 @@ fn compare(words: &mut Words, result: &SimulationResult, settings: &SimulationSe
     to.same("warnings", result.warnings.0);
     let ignored = Ignored(to.words.word());
     // C# means to say what a bullet can't do without a target, but says nothing at all when it has nothing to aim at
-    let is_known = !settings.simulate_target && result.ignored.has(ignored);
-    if result.ignored != ignored && !is_known {
+    let mut meant = Ignored::NONE;
+    for bullet in result.tracks.iter().map(|track| &bullets[&track.row_id]) {
+        let aims = bullet.no_lock_target_distance != 0.0;
+        meant.add(bullet.ignored.without(if aims { Ignored::HOMING } else { Ignored::NONE }));
+    }
+    let has_all = !result.warnings.has(Warnings::PROJECTILE_LIMIT) && !result.warnings.has(Warnings::TIME_LIMIT);
+    let is_right = match (settings.simulate_target, has_all) {
+        (true, _) => result.ignored == ignored,
+        (false, true) => result.ignored == meant,
+        // Those that were never fired are known too
+        (false, false) => result.ignored.has(meant) && result.ignored.has(ignored),
+    };
+    if !is_right {
         to.wrong.push(format!("ignored: {ignored:?} in C#, {:?} here", result.ignored));
     }
     to.vector("bounds", result.bounds_min);
@@ -191,7 +207,7 @@ fn bullets_fly_as_in_csharp() {
         let roots = words.list();
         let result = run(&roots, |id| bullets.get(&id).cloned(), &settings);
         let mut recorded = words.part();
-        let differences = compare(&mut recorded, &result, &settings);
+        let differences = compare(&mut recorded, &result, &settings, &bullets);
         assert!(!differences.is_empty() || recorded.is_empty(), "case {case} has more than the test reads");
         wrong.extend(differences.into_iter().next().map(|first| format!("case {case}: {first}")));
 

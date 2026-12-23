@@ -412,7 +412,7 @@ impl BulletDefinition {
             distance_up_rate: row.float(1.0, &["spBulletDistUpRate"]),
             damage_falloff: AttackDamage {
                 physical: percent("damageDamp"),
-                magic: percent("spelDamageDamp"),
+                magic: row.float(0.0, &["spelDamageDamp", "magicDamageDamp"]) / 100.0,
                 fire: percent("fireDamageDamp"),
                 lightning: percent("thunderDamageDamp"),
                 dark: percent("darkDamageDamp"),
@@ -487,12 +487,12 @@ pub fn attack_id(row: ParamRow) -> i32 {
 
 /// The effect on a bullet while it flies, or -1 for none.
 pub fn flight_effect(row: ParamRow) -> i32 {
-    row.int(-1, &["sfxId_Bullet", "bulletSfxId"])
+    row.int(-1, &["sfxId_Bullet", "bulletSfxId", "sfxIdBullet"])
 }
 
 /// The effect a bullet leaves where it hits, or -1 for none.
 pub fn hit_effect(row: ParamRow) -> i32 {
-    row.int(-1, &["sfxId_Hit", "explosionSfxId"])
+    row.int(-1, &["sfxId_Hit", "explosionSfxId", "sfxIdHit"])
 }
 
 /// The bullets a bullet row creates, with the field each is in: when it ends (chained) and as it flies (at intervals).

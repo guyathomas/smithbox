@@ -210,16 +210,26 @@ impl Simulator {
         Ok(())
     }
 
-    /// Turns a bullet of the selected spell on, which plays it from the beginning, or off.
-    pub fn enable(&self, project: &Project, bullet: i32, enabled: bool) -> Result<()> {
-        self.change(project, |shown| {
-            if enabled {
-                shown.disabled.remove(&bullet);
-                (shown.playing, shown.time) = (true, 0.0);
-            } else {
-                shown.disabled.insert(bullet);
-            }
-        })
+    /// Turns a bullet of the selected spell on, which plays it from the beginning, or off. `row` is the spell, by its id in
+    /// the project. Fails when that isn't what is selected, or the bullet isn't in one of its slots.
+    pub fn enable(&self, project: &Project, row: u32, bullet: i32, enabled: bool) -> Result<()> {
+        let mut state = self.state.lock();
+        state.refresh(project)?;
+        let params = ProjectileParams::of(project)?;
+        let spell = state.keep_row(&params).filter(|(doc, uid, _)| is_spell_param(doc) && *uid == row);
+        if !spell.is_some_and(|(.., fields)| spell_bullets(fields).iter().any(|slot| slot.id == bullet)) {
+            return Err(AppError::not_found("The bullet isn't one of the selected spell"));
+        }
+        let shown = &mut state.shown;
+        if enabled {
+            shown.disabled.remove(&bullet);
+            (shown.playing, shown.time) = (true, 0.0);
+        } else {
+            shown.disabled.insert(bullet);
+        }
+        drop(state);
+        announce(project, ViewChange::Active);
+        Ok(())
     }
 
     /// Plays, or pauses. A finished simulation starts over.
@@ -233,6 +243,15 @@ impl Simulator {
         })
     }
 
+    /// Pauses, as when the editor is hidden. Unlike [`toggle_play`](Self::toggle_play) it never starts anything.
+    pub fn pause(&self, project: &Project) -> Result<()> {
+        if std::mem::take(&mut self.state.lock().shown.playing) {
+            announce(project, ViewChange::Active);
+        }
+        Ok(())
+    }
+
+    /// Goes back to the start.
     pub fn stop(&self, project: &Project) -> Result<()> {
         self.change(project, |shown| (shown.playing, shown.time) = (false, 0.0))
     }

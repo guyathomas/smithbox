@@ -1,4 +1,6 @@
+use ed_param::bank::ParamDoc;
 use sb_contract::{AppError, DocId, Project, ProjectType, Registry, Result};
+use sb_params::Param;
 use sb_project::project_model::ProjectModel;
 use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
@@ -24,16 +26,25 @@ pub(super) fn register(r: &mut Registry) {
         }
     });
     r.edit("projectile/spell-bullet", |project, args: EnableSpellBullet| {
-        project.parts.get::<Simulator>()?.enable(project, args.bullet, args.enabled)
+        project.parts.get::<Simulator>()?.enable(project, args.row, args.bullet, args.enabled)
     });
     r.edit("projectile/play", |project, args: PlaybackControl| {
         let simulator = project.parts.get::<Simulator>()?;
         match args {
             PlaybackControl::Toggle => simulator.toggle_play(project),
+            PlaybackControl::Pause => simulator.pause(project),
             PlaybackControl::Stop => simulator.stop(project),
             PlaybackControl::Seek { time } => simulator.seek(project, time),
         }
     });
+}
+
+/// The params the editor can show. Which these are changes with a `view-changed` of the editor `param`, when the params were read
+/// again, and not with what is in them, so there are no `docs`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+pub struct ProjectileParamList {
+    pub params: Vec<ProjectileParam>,
+    pub version: u32,
 }
 
 /// A param of bullets or spells.
@@ -54,6 +65,8 @@ pub struct SelectProjectile {
 /// Turns a bullet of the selected spell on, which plays it from the beginning, or off.
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
 pub struct EnableSpellBullet {
+    /// The spell, which has to be the selected row.
+    pub row: u32,
     /// Its ID in the game.
     pub bullet: i32,
     pub enabled: bool,
@@ -64,22 +77,29 @@ pub struct EnableSpellBullet {
 pub enum PlaybackControl {
     /// Plays, or pauses. A finished simulation starts over.
     Toggle,
+    /// Pauses, as when the editor is hidden.
+    Pause,
     /// Goes back to the start.
     Stop,
     /// Goes to a time in seconds, and pauses there.
     Seek { time: f32 },
 }
 
-/// The simulation of the selected row. It changes with every `view-changed` of the editor, with its `docs`, and with the
-/// settings.
+/// The simulation of the selected row. It changes with every `view-changed` of the editor and of the editor `param` (the params
+/// were read again), with its `docs`, with the settings, and its texts with the language (`locale-changed`).
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ShownProjectile {
     pub row: Option<ShownProjectileRow>,
-    /// Why there is no simulation.
+    /// Whether there is a simulation, which can be one without tracks.
+    pub simulated: bool,
+    /// A text to show in the place of a simulation. There is none either when all bullets of a spell are off, or their param
+    /// is missing, but that needs no words.
     pub problem: Option<String>,
     /// The bullets in the slots of a spell.
     pub spell_bullets: Vec<SpellBulletState>,
+    /// The param that the bullets are in.
+    pub bullets: Option<ProjectileParam>,
     /// Which settings the bullets have a use for.
     pub setup: SetupFields,
     /// What the simulation couldn't follow.
@@ -134,6 +154,8 @@ pub struct SetupFields {
 pub struct TrackInfo {
     /// Its row in the project. `None` when it is gone since.
     pub row: Option<u32>,
+    /// In the game.
+    pub id: i32,
     /// When it was fired and what.
     pub label: String,
     /// Where it came from and how it ended, in several lines.
@@ -145,14 +167,32 @@ pub struct TrackInfo {
     pub end: f32,
 }
 
-fn params(project: &Project, (): ()) -> Result<Vec<ProjectileParam>> {
-    let params = ProjectileParams::of(project)?.shown();
-    let info = params.iter().map(|doc| ProjectileParam {
-        doc: doc.id,
-        name: doc.name.clone(),
-        is_spells: is_spell_param(doc),
-    });
-    Ok(info.collect())
+impl ProjectileParam {
+    fn of(doc: &ParamDoc) -> Self {
+        Self { doc: doc.id, name: doc.name.clone(), is_spells: is_spell_param(doc) }
+    }
+}
+
+impl SetupFields {
+    /// `bullets` is the param that the bullets are in.
+    pub fn of(game: ProjectType, bullets: Option<&Param>) -> Self {
+        let has = |field| bullets.is_some_and(|bullets| bullets.column(field).is_some());
+        Self {
+            // Later games have a field for this
+            fixed_emit_radius: matches!(
+                game,
+                ProjectType::DES | ProjectType::DS1 | ProjectType::DS1R | ProjectType::BB
+            ),
+            emitter_duration: has("shootInterval"),
+            distance_scale: has("dist"),
+            distance_up_effect: has("spBulletDistUpRate"),
+        }
+    }
+}
+
+fn params(project: &Project, (): ()) -> Result<ProjectileParamList> {
+    let params = ProjectileParams::of(project)?.shown().into_iter().map(ProjectileParam::of).collect();
+    Ok(ProjectileParamList { params, version: project.version() })
 }
 
 fn shown(project: &Project, (): ()) -> Result<ShownProjectile> {
@@ -164,8 +204,10 @@ fn shown(project: &Project, (): ()) -> Result<ShownProjectile> {
 
     let mut answer = ShownProjectile {
         row: None,
+        simulated: result.is_some(),
         problem: None,
         spell_bullets: Vec::new(),
+        bullets: None,
         setup: SetupFields::default(),
         notes: Vec::new(),
         tracks: Vec::new(),
@@ -203,14 +245,8 @@ fn shown(project: &Project, (): ()) -> Result<ShownProjectile> {
     } else if !BulletDefinition::is_readable(row) {
         answer.problem = Some(words.get("PROJECTILE_Unsupported_Layout").to_owned());
     }
-    let has = |field| bullets.is_some_and(|bullets| bullets.param().column(field).is_some());
-    answer.setup = SetupFields {
-        // Later games have a field for this
-        fixed_emit_radius: matches!(game, ProjectType::DES | ProjectType::DS1 | ProjectType::DS1R | ProjectType::BB),
-        emitter_duration: has("shootInterval"),
-        distance_scale: has("dist"),
-        distance_up_effect: has("spBulletDistUpRate"),
-    };
+    answer.bullets = bullets.map(ProjectileParam::of);
+    answer.setup = SetupFields::of(game, bullets.map(ParamDoc::param));
     if let Some(result) = &result {
         answer.notes = notes(result, &words);
         answer.duration = result.duration;
@@ -218,6 +254,7 @@ fn shown(project: &Project, (): ()) -> Result<ShownProjectile> {
             let color = color(track.generation);
             TrackInfo {
                 row: bullets.and_then(|bullets| Some(bullets.row_uid(bullets.rows_with_id(track.row_id).next()?))),
+                id: track.row_id,
                 label: track_label(track),
                 description: describe_track(result, track, game, &words),
                 color: [color.x, color.y, color.z],

@@ -1060,6 +1060,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-projectile"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "parking_lot",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-tae"
 version = "3.0.0"
 dependencies = [
@@ -1742,6 +1760,7 @@ version = "3.0.0"
 dependencies = [
  "ed-param",
  "ed-project",
+ "ed-projectile",
  "ed-tae",
  "ed-text",
  "sb-contract",

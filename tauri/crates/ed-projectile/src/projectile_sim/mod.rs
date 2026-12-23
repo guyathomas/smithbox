@@ -30,8 +30,8 @@ use sb_contract::Registry;
 
 pub use attack::{AttackDamage, AttackDefinition};
 pub use commands::{
-    EnableSpellBullet, PlaybackControl, ProjectileParam, SelectProjectile, SetupFields, ShownProjectile,
-    ShownProjectileRow, SpellBulletState, TrackInfo,
+    EnableSpellBullet, PlaybackControl, ProjectileParam, ProjectileParamList, SelectProjectile, SetupFields,
+    ShownProjectile, ShownProjectileRow, SpellBulletState, TrackInfo,
 };
 pub use definition::{
     attack_id, cast_bullets, child_bullets, flight_effect, hit_effect, spell_bullets, BulletDefinition, ChainCondition,

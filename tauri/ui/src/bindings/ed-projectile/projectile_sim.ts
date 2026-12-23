@@ -7,16 +7,26 @@ import type { DocId } from '../contract'
  */
 export type EnableSpellBullet = { 
 /**
+ * The spell, which has to be the selected row.
+ */
+row: number, 
+/**
  * Its ID in the game.
  */
 bullet: number, enabled: boolean, };
 
-export type PlaybackControl = { "kind": "Toggle" } | { "kind": "Stop" } | { "kind": "Seek", time: number, };
+export type PlaybackControl = { "kind": "Toggle" } | { "kind": "Pause" } | { "kind": "Stop" } | { "kind": "Seek", time: number, };
 
 /**
  * A param of bullets or spells.
  */
 export type ProjectileParam = { doc: DocId, name: string, isSpells: boolean, };
+
+/**
+ * The params the editor can show. Which these are changes with a `view-changed` of the editor `param`, when the params were read
+ * again, and not with what is in them, so there are no `docs`.
+ */
+export type ProjectileParamList = { params: Array<ProjectileParam>, version: number, };
 
 /**
  * Shows a row, or without one nothing.
@@ -29,18 +39,27 @@ export type SelectProjectile = { row: number | null, };
 export type SetupFields = { fixedEmitRadius: boolean, emitterDuration: boolean, distanceScale: boolean, distanceUpEffect: boolean, };
 
 /**
- * The simulation of the selected row. It changes with every `view-changed` of the editor, with its `docs`, and with the
- * settings.
+ * The simulation of the selected row. It changes with every `view-changed` of the editor and of the editor `param` (the params
+ * were read again), with its `docs`, with the settings, and its texts with the language (`locale-changed`).
  */
 export type ShownProjectile = { row: ShownProjectileRow | null, 
 /**
- * Why there is no simulation.
+ * Whether there is a simulation, which can be one without tracks.
+ */
+simulated: boolean, 
+/**
+ * A text to show in the place of a simulation. There is none either when all bullets of a spell are off, or their param
+ * is missing, but that needs no words.
  */
 problem: string | null, 
 /**
  * The bullets in the slots of a spell.
  */
 spellBullets: Array<SpellBulletState>, 
+/**
+ * The param that the bullets are in.
+ */
+bullets: ProjectileParam | null, 
 /**
  * Which settings the bullets have a use for.
  */
@@ -91,6 +110,10 @@ export type TrackInfo = {
  */
 row: number | null, 
 /**
+ * In the game.
+ */
+id: number, 
+/**
  * When it was fired and what.
  */
 label: string, 
@@ -118,7 +141,7 @@ export const kinds = {
 
 declare module '$lib/api' {
   interface ProjectCommands {
-    'projectile/params': { args: null; result: Array<ProjectileParam> }
+    'projectile/params': { args: null; result: ProjectileParamList }
     'projectile/shown': { args: null; result: ShownProjectile }
     'projectile/select': { args: SelectProjectile; result: null }
     'projectile/spell-bullet': { args: EnableSpellBullet; result: null }

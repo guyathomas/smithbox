@@ -197,7 +197,7 @@ public sealed class Words
 /// <summary>What is read from the rows of each game, with bytes at random and with values that rows have</summary>
 public static class Rows
 {
-    private static readonly string[] Games = ["DES", "DS1", "DS1R", "DS2", "DS2S", "DS3", "BB", "SDT", "ER", "AC6", "NR"];
+    private static readonly string[] Games = ["DES", "DS1", "DS1R", "DS2", "DS2S", "DS3", "BB", "SDT", "ER", "AC6", "NR", "DB", "DB_NT"];
 
     public static Words Write()
     {
@@ -286,7 +286,8 @@ public static class Flights
     {
         var words = new Words();
         const int cases = 640;
-        words.Add(cases);
+        var chosen = Chosen();
+        words.Add(cases + chosen.Length);
         for (var i = 0; i < cases; i++)
         {
             Random = new Random(1000 + i);
@@ -295,16 +296,60 @@ public static class Flights
             // The last few cases have numbers that no row should have
             var bullets = Enumerable.Range(1, count).Select(id => Bullet(id, count, i % 8 == 7)).ToDictionary(b => b.RowId);
             var roots = Enumerable.Range(0, Chance(20) ? 3 : 1).Select(_ => Random.Next(1, Chance(10) ? count + 2 : count + 1)).ToArray();
-            Settings(words, settings);
-            words.Add(count);
-            foreach (var bullet in bullets.Values)
-                words.AddBullet(bullet);
-            words.AddList(roots);
-            var result = new Words();
-            Result(result, ProjectileSimulation.Run(roots, id => bullets.GetValueOrDefault(id), settings), settings);
-            words.AddPart(result);
+            Run(words, settings, bullets, roots);
         }
+        foreach (var (settings, bullets) in chosen)
+            Run(words, settings, bullets.ToDictionary(b => b.RowId), [1]);
         return words;
+    }
+
+    private static void Run(Words words, SimulationSettings settings, Dictionary<int, BulletDefinition> bullets, int[] roots)
+    {
+        Settings(words, settings);
+        words.Add(bullets.Count);
+        foreach (var bullet in bullets.Values)
+            words.AddBullet(bullet);
+        words.AddList(roots);
+        var result = new Words();
+        Result(result, ProjectileSimulation.Run(roots, id => bullets.GetValueOrDefault(id), settings), settings);
+        words.AddPart(result);
+    }
+
+    /// <summary>What numbers at random hardly ever come to. Bullet 1 is fired, and creates bullet 2.</summary>
+    private static (SimulationSettings, BulletDefinition[])[] Chosen()
+    {
+        var plain = new SimulationSettings(1.5f, 1, 1, 1, 1, CastOrientation.Forward, true, false, 10, 20, 20, ImpactSurface.Map, false,
+            new Vector3(0, 1.5f, 15), 0.5f, TargetMotion.Still, 0, 0, 1);
+        var target = plain with { SimulateTarget = true };
+        var water = plain with { SimulateWall = true, Surface = ImpactSurface.Water };
+        BulletDefinition Row(int id, float life, float speed, float radius = 0.1f, BulletChainCondition condition = 0, bool penetrates = false,
+            float batch = 0, float interval = 0, bool howitzer = false, float angle = 0) => new()
+        {
+            RowId = id, Name = $"B{id}", Life = life, Range = 100, InitialSpeed = speed, MaxSpeed = 100, Radius = radius, RadiusMax = radius,
+            VolleyCount = 1, ShotsPerVolley = 1, DistanceUpRate = 1, AccelEndTime = 100, BatchInterval = batch,
+            ChainChildren = id == 1 && interval == 0 ? [2] : [], ChainCondition = condition, PenetratesMap = penetrates,
+            IntervalChildren = interval > 0 ? [2] : [], IntervalMax = interval,
+            Howitzer = howitzer, HowitzerAngleMax = 90, AngleX = angle, GravityInRange = howitzer ? 9.8f : 0, GravityOutRange = howitzer ? 9.8f : 0
+        };
+        var child = Row(2, 0.1f, 1);
+        return
+        [
+            // Two elevations reach the target, and the one nearer to the row's is taken
+            (target, [Row(1, 9, 20, howitzer: true, angle: 80), child]),
+            (target, [Row(1, 9, 20, howitzer: true, angle: 20), child]),
+            // Water is part of the map for the chain, but nothing passes through it
+            (water, [Row(1, 3, 20, condition: BulletChainCondition.MapOnly), child]),
+            (water, [Row(1, 3, 20, penetrates: true), child]),
+            (water with { Surface = ImpactSurface.Map }, [Row(1, 3, 20, penetrates: true), child]),
+            // Volleys that fit in the time of the emitter, but for rounding
+            (plain with { EmitterDuration = 0.9f }, [Row(1, 0.1f, 1, batch: 0.3f), child]),
+            (plain with { EmitterDuration = 0.45f }, [Row(1, 0.1f, 1, batch: 0.09f), child]),
+            (plain with { EmitterDuration = 1.3f }, [Row(1, 0.1f, 1, batch: 0.1f), child]),
+            // No more than one bullet a step
+            (plain, [Row(1, 1, 1, interval: 0.01f), child]),
+            // Resting on the ground without a size
+            (plain with { LaunchHeight = 0 }, [Row(1, 1, 0, radius: 0, condition: BulletChainCondition.MapOnly), child])
+        ];
     }
 
     private static SimulationSettings Settings()
@@ -449,13 +494,12 @@ public static class Flights
 /// <summary>A small project of Elden Ring, what the editor does with it, and its texts</summary>
 public static class Editor
 {
-    private const string Regulation = "regulation.bin";
     private const uint Version = 11601000;
 
     private static readonly (string Param, string Def, (int Id, string Name, (string Field, object Value)[] Values)[] Rows)[] Params =
     [
         // Not the order that the editor shows them in
-        ("MagicEnemy", "MagicParam", [(1, "Enemy spell", [])]),
+        ("EnemyMagic", "MagicParam", [(1, "Enemy spell", [])]),
         ("Magic", "MagicParam",
         [
             (10, "Both casts", [("refCategory1", 1), ("refId1", 100), ("consumeType1", 0), ("refCategory2", 1), ("refId2", 200), ("consumeType2", 1), ("refCategory3", 1), ("refId3", 100), ("consumeType3", 2), ("refCategory4", 0), ("refId4", 300)]),
@@ -470,7 +514,8 @@ public static class Editor
             (101, "", [("atkId_Bullet", 1001), ("life", 0.2f), ("hitRadius", 0.5f), ("hitRadiusMax", 3f), ("spreadTime", 0.2f)]),
             (200, "Heavy", [("atkId_Bullet", 1002), ("life", 5f), ("dist", 10f), ("initVellocity", 15f), ("maxVellocity", 100f), ("gravityInRange", 9.8f), ("gravityOutRange", 9.8f), ("hitRadius", 0.3f), ("hitRadiusMax", -1f), ("homingAngle", (short)90), ("HitBulletID", 100), ("launchConditionType", (byte)254)]),
             (300, "Self", [("atkId_Bullet", 5), ("life", -1f), ("initVellocity", 1f), ("maxVellocity", 1f), ("HitBulletID", 300), ("intervalCreateBulletId", 300), ("intervalCreateTimeMin", 1f), ("intervalCreateTimeMax", 1f), ("FollowType", (byte)1)]),
-            (400, "Lost", [("life", 0.5f), ("intervalCreateBulletId", 101), ("intervalCreateTimeMin", 0.2f), ("intervalCreateTimeMax", 0.2f), ("HitBulletID", 999), ("launchConditionType", (byte)6)])
+            (400, "Lost", [("life", 0.5f), ("intervalCreateBulletId", 101), ("intervalCreateTimeMin", 0.2f), ("intervalCreateTimeMax", 0.2f), ("HitBulletID", 999), ("launchConditionType", (byte)6)]),
+            (100, "Dart again", [("life", 4f), ("initVellocity", 1f), ("maxVellocity", 1f)])
         ]),
         ("AtkParam_Pc", "AtkParam",
         [
@@ -495,8 +540,9 @@ public static class Editor
         ["set", "ProjectileEditor_SimulateTarget", false], ["set", "ProjectileEditor_UseEnemyAttacks", false], ["set", "ProjectileEditor_SimulateWall", false], ["set", "ProjectileEditor_Loop", true],
         ["select", "Bullet_Other", 100], ["select", "Bullet", 101], ["select", "Bullet", 200], ["select", "Bullet", 300], ["select", "Bullet", 400],
         ["select", "Magic", 10], ["advance", 0.2f], ["enable", 200, true], ["advance", 0.2f], ["enable", 100, false], ["enable", 200, false], ["advance", 0.2f], ["toggle"], ["enable", 100, true],
-        ["set", "ProjectileEditor_Auto_Play_On_Select", false], ["select", "Magic", 20], ["select", "Magic", 30], ["select", "Magic", 40], ["select", "MagicEnemy", 1],
-        ["select", "Bullet", 200], ["delete", "Bullet", 101], ["toggle"], ["delete", "Bullet", 200], ["undo"], ["select", "Bullet", 200], ["replace", "Bullet", 200], ["undo"], ["select", "Bullet", 999]
+        ["edit", "Bullet", 100, "life", 0.6f], ["edit", "AtkParam_Pc", 1000, "atkPhys", (ushort)121], ["undo"], ["undo"],
+        ["set", "ProjectileEditor_Auto_Play_On_Select", false], ["select", "Magic", 20], ["select", "Magic", 30], ["select", "Magic", 40], ["select", "EnemyMagic", 1],
+        ["select", "Bullet", 200], ["delete", "Bullet", 101], ["toggle"], ["delete", "Bullet", 200], ["undo"], ["select", "Bullet", 200], ["replace", "Bullet", 200], ["undo"], ["select", "Bullet", 999], ["last", "Bullet", 100], ["advance", 0.1f]
     ];
 
     private sealed class Change(Action execute, Action undo) : EditorAction
@@ -510,22 +556,27 @@ public static class Editor
         var temp = Directory.CreateTempSubdirectory("VisualProjectileSim").FullName;
         try
         {
-            var file = Path.Join(temp, "project", Regulation);
-            Directory.CreateDirectory(Path.GetDirectoryName(file));
-            File.WriteAllBytes(file, Build());
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.Join(temp, "game", Regulation)));
-            File.Copy(file, Path.Join(temp, "game", Regulation));
-            var project = Open(temp);
+            var regulation = Build();
+            var project = Open(Path.Join(temp, "ER"), ProjectType.ER, "regulation.bin", regulation);
+            var regulation2 = BuildDs2();
+            var project2 = Open(Path.Join(temp, "DS2S"), ProjectType.DS2S, "enc_regulation.bnd.dcx", regulation2);
             return new
             {
-                Regulation = Convert.ToBase64String(File.ReadAllBytes(file)),
+                Regulation = Convert.ToBase64String(regulation),
                 Shown = ProjectileParams.GetProjectileParams(project),
                 Spells = ProjectileParams.GetSpellParamName(project),
+                Regulation2 = Convert.ToBase64String(regulation2),
+                Shown2 = ProjectileParams.GetProjectileParams(project2),
+                Spells2 = ProjectileParams.GetSpellParamName(project2),
+                Bullets2 = new[] { "BulletParam", "EnemyBulletParam" }.Single(name => ProjectileParams.GetParam(project2, name) == ProjectileParams.GetSpellBulletParam(project2)),
+                // For each condition, with nothing hit and with each surface
+                Chains = Enumerable.Range(-1, 9).Concat([254, 255]).Select(c => new[] { c }.Concat(new ImpactSurface?[] { null, ImpactSurface.Map, ImpactSurface.Character, ImpactSurface.Water }
+                    .Select(surface => ProjectileSimulation.AllowsChain((BulletChainCondition)c, surface) ? 1 : 0)).ToArray()).ToArray(),
                 Steps = Run(project),
                 Damage = Damage(),
                 Names = Enumerable.Range(-1, 6).Select(i => new[] { ProjectileFormat.GetMotionName((TargetMotion)i), ProjectileFormat.GetOrientationName((CastOrientation)i), ProjectileFormat.GetSurfaceName((ImpactSurface)i) }),
                 Colors = Enumerable.Range(0, 8).Select(ProjectileFormat.GetColor).Append(ProjectileFormat.TargetColor).Append(ProjectileFormat.ReachColor)
-                    .Append(ProjectileFormat.DamageColor).Append(ProjectileFormat.WallColor).Select(c => new[] { c.X, c.Y, c.Z, c.W })
+                    .Append(ProjectileFormat.DamageColor).Append(ProjectileFormat.WallColor).Select(Color)
             };
         }
         finally
@@ -558,6 +609,25 @@ public static class Editor
         return SFUtil.EncryptERRegulation(new BND4 { Files = files.ToList(), Version = $"{Version}", Compression = DCXType.DCX_ZSTD }, new byte[16]);
     }
 
+    /// <summary>The params of Dark Souls II have names and types of their own</summary>
+    private static byte[] BuildDs2()
+    {
+        var files = new[] { ("SpellParam", "SPELL_PARAM"), ("EnemyBulletParam", "BULLET_PARAM"), ("BulletParam", "BULLET_PARAM") }.Select((param, index) =>
+        {
+            var table = new Param(PARAMDEF.XmlDeserialize(Path.Join("Assets", "PARAM", "DS2S", "Defs", $"{param.Item2}.xml"), true), false, 0)
+            {
+                Format2D = Param.FormatFlags1.Flag01 | Param.FormatFlags1.LongDataOffset,
+                Format2E = Param.FormatFlags2.UnicodeRowNames | Param.FormatFlags2.Flag02 | Param.FormatFlags2.Flag04,
+                ParamdefFormatVersion = 203
+            };
+            var row = new Param.Row(1, param.Item1, table);
+            row.SetRawData(new byte[table.RowSize]);
+            table.AddRow(row);
+            return new BinderFile(Binder.FileFlags.Flag1, index, $"N:/GAME/data/param/{param.Item1}.param", table.Write());
+        });
+        return new BND4 { Files = files.ToList(), Version = "14.04.21" }.Write(DCXType.None);
+    }
+
     private static void Set(Param.Row row, string field, object value)
     {
         if (field == "Name")
@@ -570,13 +640,18 @@ public static class Editor
         cell.Value = Convert.ChangeType(value, cell.Value.GetType());
     }
 
-    private static ProjectEntry Open(string temp)
+    private static ProjectEntry Open(string temp, ProjectType game, string regulation, byte[] bytes)
     {
+        foreach (var part in new[] { "project", "game" })
+        {
+            Directory.CreateDirectory(Path.Join(temp, part));
+            File.WriteAllBytes(Path.Join(temp, part, regulation), bytes);
+        }
         var entry = new ProjectEntry
         {
             Descriptor = new ProjectDescriptor
             {
-                ProjectName = "Test", ProjectType = ProjectType.ER, ProjectPath = Path.Join(temp, "project"), DataPath = Path.Join(temp, "game")
+                ProjectName = "Test", ProjectType = game, ProjectPath = Path.Join(temp, "project"), DataPath = Path.Join(temp, "game")
             }
         };
         entry.VFS = new ProjectVFS(entry);
@@ -611,6 +686,8 @@ public static class Editor
                     if (row != null)
                         simulator.Select((string)step[1], row);
                     break;
+                // The second row with its ID
+                case "last": simulator.Select((string)step[1], param.Rows.Last(r => r.ID == row.ID)); break;
                 case "advance": seconds = (float)step[1]; break;
                 case "toggle": simulator.TogglePlay(); break;
                 case "stop": simulator.Stop(); break;
@@ -659,6 +736,8 @@ public static class Editor
         return states;
     }
 
+    private static float[] Color(Vector4 color) => [color.X, color.Y, color.Z, color.W];
+
     private static object State(ProjectEntry project, ProjectileSimulator simulator)
     {
         var bullets = simulator.IsSpell ? ProjectileParams.GetSpellBulletParam(project) : ProjectileParams.GetParam(project, simulator.ParamName ?? "");
@@ -668,6 +747,7 @@ public static class Editor
         {
             Param = simulator.ParamName,
             Id = simulator.Row?.ID,
+            simulator.IsSpell,
             Label = simulator.Row != null ? ProjectileParams.RowLabel(simulator.Row.ID, simulator.Row.Name) : null,
             simulator.Playing,
             simulator.Time,
@@ -679,7 +759,11 @@ public static class Editor
             Tracks = result?.Tracks.Select(track => new
             {
                 Label = $"{track.SpawnTime:F2}s {ProjectileParams.RowLabel(track.RowId, track.Name)}",
-                Description = ProjectileFormat.DescribeTrack(result, track, ProjectType.ER)
+                Description = ProjectileFormat.DescribeTrack(result, track, ProjectType.ER),
+                Id = track.RowId,
+                Start = track.SpawnTime,
+                End = track.EndTime,
+                Color = Color(ProjectileFormat.GetColor(track.Generation))
             }).ToArray() ?? [],
             Warnings = (int)(result?.Warnings ?? 0),
             // With no target the C# leaves out all but some

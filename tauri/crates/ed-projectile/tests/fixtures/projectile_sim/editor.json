@@ -1,12 +1,99 @@
 {
-  "Regulation": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc7DPIAPtZ4pbGk9zobtYyI4KjcF+Sppn8dofVaCmLjxz5l9hzLN54Dcc8ksVbe/EpDLhL/b3vFYKKFnUCtAZrY3unCXNKyu8651hwCHM5dszbXI2nNUJpqga8qE2nHucx9/CXZhu+cofudR6E3soj8AWYEvNFENZ19QUVHZa0yY9LAHVIVuwRNj7VJv2O4lSxhkv9tqogqIF93q0akWVDky32EVZ0ZCj+FpRIDw68GsQCie7BxwmhvuJXzgaMVktu7pmRdTT4GORwvIp7ht5Dy1JYae67/BqOuUdNDXrYM3zlsesM4rffsY818K81LZ5BvllpJ8smL5DXUkz7Sdsk027pguPeHvh3WBVCcIM9dcqn1aIcj7hFD3zueyx7/jlBb9YBALHMvo7iOTuFyHHjFkYRpc+JRujaJM69l6bWtHYHFgOH4S8aicSywCGaaHLsiZU4Uv3MBq1+ZpHTAn5zG4KLJPHm9HK51GqwVB4zmKaprzjVj6aQuPPmogyNnReevIt+6KPt7EEM+I1/BKuhVF+2WEvz9ttenWuHa3B8+ncBbPFO2rpVo/vFVqVvFDI2IN/aaKlnKukxMeBBCwZYG07C7Sj7jVW+zPgT1MyqSoYc9n4jWwe3Gsy+HAUluf0dGoYk8Afv4EhAtZi5Er9zGZILaIRz7n8BdNfqg4S7sBZP0xPsHwzjUJwCc+Mpv9UtQt0Q3Q75SpNmusWa/9Hg9RK2aKKo92hbzQkLJ7AnYW04klI7bOGF9XE7TLib7RpDj00psSOfAqVjEmLgVkl9v5j7IDft+VepLXduoQzuLFarrudeIv2fKkiu11lDu9bjAfxJ4zuV8uFCxYxSvqZrPdhUU0LZDj7m9HJHKHCFpK8nDsXKwyzROUTjAWlHTo9xeVn4+um0lc6lET43vaLaSc55AsUtWZqXcBevTBxPRByn8Emw2BhIipbByKiPeI0/XKA8Jh/4pYAE3STJOrcGAVdZakKhrZnP3sXa2cOwYit1FmH4dkee6ezbqTZj7whNikar/oWFkhi9steaSOJwXYBNBFmDIx0iFT/hS/w3DiBY+ROK31mpiDOCzb6SmW50LAeUUaxzTRy6FQ8ZqM2b9+hHhIBnUXUhtqZRIRMUc7sB+nlIUfIDqDEcmszixsvCg=",
+  "Regulation": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc6o8lhb/ZA0lwM2xV5+rdK7XvtlXwKxWcLmiAQUXgzxFiu1yaEV2WhLAuZd5vkmyfHw0AQgQ1Z+uuUXs8cO3yNkQQjBpUDzUS4lozwbDFZyJlDFVekMgi0jcdjMbgBnlWMyLG0HLtHUVDnLexVjstJCxgk3yZO3FRMpzSksApYsFElhRX+w3IVtZNEgi+Bi7w6f8ik44IpAB4CYeaIPbJhj1yh1GxVWjBuhuz2QIsrG5bn8j5TyMhm2KsP4Mw0YdXrPaYJGfYNmySJD36u0OB7+7HrpvEAU5hrX669h/lLVFm40Z/2ingixs4gIe47PbYYQOMN3/E5y8qY0AO9uzYkOdavYyYxC2MxPl9ZghVBUv1YYef/59paSnCknBE0gQXpZHuX55/dBbfvpw0B63Hf0hMUCgoaFk7agXaE35X90WzcB+2VnztKVryMD/Bf7GUsajC8SW/jughHuBkz2yC18VLGsoQCTmb7r+8vdjQSDCGi2p2n0uA+viD2nU3ZKIvtfiQ7OOvWmTZvorflZMPVwwvtmfNgKYtiS4y2F3L6UWKFQdusKqHUKKv2E/4SW+tbY5EzkbJWQHX9GnCyNEq1GrC9YlMmq1cXz3uG55eLl04mDfFlIHDpbpPfqjrZZGeNGqPKKfxWz9/DYEmovI1uO1DjRN7eh7rSlIppAmFZx386fH01X+EHUwWEndqY1bYRL3c8JTU6pc6anlR4B9j3OJTkKU5bg8sVLceVR/OJXpDkBIzzuMZkt9Ls41r4IPc6qHmCCkcht2I0xwoV7LAGUl1XHCEemaSmIxVJspU9ay+tlZ1bKb08FuiSLi/jPW7GV5Fbys537iuub81PsjXS0jkdC1vT/mUc5emxK8EizCbnhJmHLRV3lHFD6WL76VzejcByFdP6Bq8TytzxGtu0kfU5lDLtNTzGGpim2QxEgsGvthFa8p8S9XsMxd3+U8AoNhjCFxC5z0LcvEZzay1P5kLAHzNaJm9ZBIf/61KBmu0RXZeCH9LaRyRflF1nMA6cacCHV1ag1EHhFby1DgCCPzMob/W9HvZN5jYPMCcDjC7b57CNoC2EjYTWlWAYegZ5iaZ/KSHXUpvM4ztDz9RqIkDz3JDfD3r/OMRTbyr2BboREjLzKuY0rgXl5dl2H0WdAhcuNzPUMMspGrmxsDse6",
   "Shown": [
     "Bullet",
     "Bullet_Other",
-    "Magic",
-    "MagicEnemy"
+    "EnemyMagic",
+    "Magic"
   ],
   "Spells": "Magic",
+  "Regulation2": "Qk5ENAAAAAAAAAEAAwAAAEAAAAAAAAAAMTQuMDQuMjEkAAAAAAAAANABAAAAAAAAAXQEAAAAAACYAQAAAAAAAEAAAAD/////eAEAAAAAAAB4AQAAAAAAANABAAAAAAAArAAAAEAAAAD/////vAEAAAAAAAC8AQAAAAAAAFADAAABAAAA9AAAAEAAAAD/////sgEAAAAAAACyAQAAAAAAABAFAAACAAAASAEAAE4AOgAvAEcAQQBNAEUALwBkAGEAdABhAC8AcABhAHIAYQBtAC8AUwBwAGUAbABsAFAAYQByAGEAbQAuAHAAYQByAGEAbQAAAE4AOgAvAEcAQQBNAEUALwBkAGEAdABhAC8AcABhAHIAYQBtAC8ARQBuAGUAbQB5AEIAdQBsAGwAZQB0AFAAYQByAGEAbQAuAHAAYQByAGEAbQAAAE4AOgAvAEcAQQBNAEUALwBkAGEAdABhAC8AcABhAHIAYQBtAC8AQgB1AGwAbABlAHQAUABhAHIAYQBtAC4AcABhAHIAYQBtAAAAAAAAAAAAuAEAAAAAAAACAAAAEAgIAAMAAAAAAAAAAAAAAAMAAABMIRZCAAAAAJjvgJsCAAAA0hXl0gEAAABgAQAAAAAAAA4AAQBTUEVMTF9QQVJBTQAgICAgICAgICAgICAgICAgICAgIAAFB8tYAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABYAAAAAAAAAGABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUwBwAGUAbABsAFAAYQByAGEAbQAAAAAAAAAAAAAAAACYAQAAAAAAAAcAAQBCVUxMRVRfUEFSQU0AICAgICAgICAgICAgICAgICAgIAAFB8tYAAAAAAAAAAAAAAAAAAAAAQAAAAAAAABYAAAAAAAAAJgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFAG4AZQBtAHkAQgB1AGwAbABlAHQAUABhAHIAYQBtAAAAAAAAAAAAmAEAAAAAAAAHAAEAQlVMTEVUX1BBUkFNACAgICAgICAgICAgICAgICAgICAABQfLWAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAWAAAAAAAAACYAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQgB1AGwAbABlAHQAUABhAHIAYQBtAAAAAAA=",
+  "Shown2": [
+    "BulletParam",
+    "EnemyBulletParam",
+    "SpellParam"
+  ],
+  "Spells2": "SpellParam",
+  "Bullets2": "BulletParam",
+  "Chains": [
+    [
+      -1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      4,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      5,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      254,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      255,
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
   "Steps": [
     {
       "Step": [
@@ -17,6 +104,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -26,27 +114,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -62,6 +204,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0.25,
@@ -71,27 +214,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -106,6 +303,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.25,
@@ -115,27 +313,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -150,6 +402,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0.25,
@@ -159,27 +412,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -195,6 +502,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0.75,
@@ -204,27 +512,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -240,6 +602,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -249,27 +612,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -286,6 +703,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -295,27 +713,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -331,6 +803,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0.75,
@@ -340,27 +813,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -376,6 +903,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 1.1999996,
@@ -385,27 +913,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -420,6 +1002,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -429,27 +1012,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -465,6 +1102,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0.1,
@@ -474,27 +1112,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -509,6 +1201,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -518,27 +1211,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -554,6 +1301,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -563,27 +1311,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -600,6 +1402,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -609,27 +1412,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -645,6 +1502,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.6,
@@ -654,27 +1512,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -690,6 +1602,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.6,
@@ -699,27 +1612,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -738,6 +1705,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.5000002,
@@ -747,27 +1715,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -786,6 +1808,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.31666672,
@@ -795,27 +1818,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.31666672,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.31666672,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.31666672,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -830,6 +1907,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.31666672,
@@ -839,27 +1917,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.30000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.30s 101",
-            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.30000004,
+            "End": 0.5000002,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -874,6 +2006,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.31666672,
@@ -883,27 +2016,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -920,6 +2107,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0.31666672,
@@ -929,27 +2117,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.74999994,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.75s 101",
-            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.74999994,
+            "End": 0.94999975,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -966,6 +2208,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 300,
+        "IsSpell": false,
         "Label": "300 Self",
         "Playing": true,
         "Time": 0,
@@ -975,7 +2218,16 @@
         "Tracks": [
           {
             "Label": "0.00s 300 Self",
-            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s."
+            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s.",
+            "Id": 300,
+            "Start": 0,
+            "End": 60.015923,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 10,
@@ -992,6 +2244,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 400,
+        "IsSpell": false,
         "Label": "400 Lost",
         "Playing": true,
         "Time": 0,
@@ -1001,15 +2254,42 @@
         "Tracks": [
           {
             "Label": "0.00s 400 Lost",
-            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 400,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.20s 101",
-            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.2,
+            "End": 0.40000013,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.40s 101",
-            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.40000013,
+            "End": 0.6000001,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 32,
@@ -1026,6 +2306,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": true,
         "Time": 0,
@@ -1035,7 +2316,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the target at 1.02s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the target at 1.02s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 1.0166664,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1052,6 +2342,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -1061,27 +2352,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.74999994,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.75s 101",
-            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.74999994,
+            "End": 0.94999975,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1098,6 +2443,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -1107,27 +2453,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the target at 0.65s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the target at 0.65s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.65000004,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the target at 0.70s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the target at 0.70s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.7,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.65s 101",
-            "Description": "Chained from 100.\nExpired at 0.85s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.85s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.65000004,
+            "End": 0.84999985,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.70s 101",
-            "Description": "Chained from 100.\nExpired at 0.90s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.90s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.7,
+            "End": 0.8999998,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1144,6 +2544,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -1153,27 +2554,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1190,6 +2645,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": true,
         "Time": 0,
@@ -1199,27 +2655,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1234,6 +2744,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -1243,27 +2754,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1279,6 +2844,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -1288,27 +2854,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1327,6 +2947,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Dart",
         "Playing": false,
         "Time": 0,
@@ -1336,27 +2957,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Dart",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1375,6 +3050,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Renamed",
         "Playing": false,
         "Time": 0,
@@ -1384,27 +3060,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1421,6 +3151,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Renamed",
         "Playing": false,
         "Time": 0,
@@ -1430,27 +3161,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1467,6 +3252,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Renamed",
         "Playing": false,
         "Time": 0,
@@ -1476,27 +3262,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5333335,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.50s 101",
-            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5000002,
+            "End": 0.7,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.53s 101",
-            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.5333335,
+            "End": 0.7333333,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1513,6 +3353,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Renamed",
         "Playing": false,
         "Time": 0,
@@ -1522,27 +3363,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1559,6 +3454,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Renamed",
         "Playing": false,
         "Time": 0,
@@ -1568,27 +3464,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1605,6 +3555,7 @@
       "State": {
         "Param": "Bullet_Other",
         "Id": 100,
+        "IsSpell": false,
         "Label": "100 Other",
         "Playing": true,
         "Time": 0,
@@ -1614,7 +3565,16 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Other",
-            "Description": "Fired directly.\nExpired at 1.00s."
+            "Description": "Fired directly.\nExpired at 1.00s.",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1631,6 +3591,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 101,
+        "IsSpell": false,
         "Label": "101",
         "Playing": true,
         "Time": 0,
@@ -1640,7 +3601,16 @@
         "Tracks": [
           {
             "Label": "0.00s 101",
-            "Description": "Fired directly.\nExpired at 0.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Fired directly.\nExpired at 0.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0,
+            "End": 0.2,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1657,6 +3627,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": true,
         "Time": 0,
@@ -1666,7 +3637,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1683,6 +3663,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 300,
+        "IsSpell": false,
         "Label": "300 Self",
         "Playing": true,
         "Time": 0,
@@ -1692,7 +3673,16 @@
         "Tracks": [
           {
             "Label": "0.00s 300 Self",
-            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s."
+            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s.",
+            "Id": 300,
+            "Start": 0,
+            "End": 60.015923,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 10,
@@ -1709,6 +3699,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 400,
+        "IsSpell": false,
         "Label": "400 Lost",
         "Playing": true,
         "Time": 0,
@@ -1718,15 +3709,42 @@
         "Tracks": [
           {
             "Label": "0.00s 400 Lost",
-            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 400,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.20s 101",
-            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.2,
+            "End": 0.40000013,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "0.40s 101",
-            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.40000013,
+            "End": 0.6000001,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 32,
@@ -1743,6 +3761,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0,
@@ -1761,27 +3780,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1797,6 +3870,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0.1,
@@ -1815,27 +3889,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1852,6 +3980,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0,
@@ -1870,31 +3999,94 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1910,6 +4102,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0.1,
@@ -1928,31 +4121,94 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -1969,6 +4225,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0.1,
@@ -1987,7 +4244,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2004,6 +4270,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": false,
         "Time": 0.1,
@@ -2033,6 +4300,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": false,
         "Time": 0.1,
@@ -2061,6 +4329,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": false,
         "Time": 0.1,
@@ -2091,6 +4360,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0,
@@ -2109,27 +4379,521 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "Bullet",
+        100,
+        "life",
+        0.6
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "IsSpell": true,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0.7999999,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "AtkParam_Pc",
+        1000,
+        "atkPhys",
+        121
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "IsSpell": true,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0.7999999,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 121  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 121  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 121  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "IsSpell": true,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0.7999999,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 0.60s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.6000001,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "0.60s 101",
+            "Description": "Chained from 100.\nExpired at 0.80s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.6000001,
+            "End": 0.7999999,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "IsSpell": true,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2146,6 +4910,7 @@
       "State": {
         "Param": "Magic",
         "Id": 10,
+        "IsSpell": true,
         "Label": "10 Both casts",
         "Playing": true,
         "Time": 0,
@@ -2164,27 +4929,81 @@
         "Tracks": [
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "0.00s 100 Renamed",
-            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           },
           {
             "Label": "1.00s 101",
-            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12",
+            "Id": 101,
+            "Start": 0.9999997,
+            "End": 1.1999996,
+            "Color": [
+              0.35,
+              0.75,
+              1,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2201,6 +5020,7 @@
       "State": {
         "Param": "Magic",
         "Id": 20,
+        "IsSpell": true,
         "Label": "20 Charged only",
         "Playing": false,
         "Time": 0,
@@ -2219,7 +5039,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 4,
@@ -2236,6 +5065,7 @@
       "State": {
         "Param": "Magic",
         "Id": 30,
+        "IsSpell": true,
         "Label": "30 No bullets",
         "Playing": false,
         "Time": 0,
@@ -2257,6 +5087,7 @@
       "State": {
         "Param": "Magic",
         "Id": 40,
+        "IsSpell": true,
         "Label": "40",
         "Playing": false,
         "Time": 0,
@@ -2277,12 +5108,13 @@
     {
       "Step": [
         "select",
-        "MagicEnemy",
+        "EnemyMagic",
         1
       ],
       "State": {
-        "Param": "MagicEnemy",
+        "Param": "EnemyMagic",
         "Id": 1,
+        "IsSpell": true,
         "Label": "1 Enemy spell",
         "Playing": false,
         "Time": 0,
@@ -2304,6 +5136,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2313,7 +5146,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2330,6 +5172,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2339,7 +5182,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2354,6 +5206,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": true,
         "Time": 0,
@@ -2363,7 +5216,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2380,6 +5242,7 @@
       "State": {
         "Param": null,
         "Id": null,
+        "IsSpell": false,
         "Label": null,
         "Playing": false,
         "Time": 0,
@@ -2399,6 +5262,7 @@
       "State": {
         "Param": null,
         "Id": null,
+        "IsSpell": false,
         "Label": null,
         "Playing": false,
         "Time": 0,
@@ -2420,6 +5284,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2429,7 +5294,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2446,6 +5320,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2455,7 +5330,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2470,6 +5354,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2479,7 +5364,16 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
@@ -2496,6 +5390,7 @@
       "State": {
         "Param": "Bullet",
         "Id": 200,
+        "IsSpell": false,
         "Label": "200 Heavy",
         "Playing": false,
         "Time": 0,
@@ -2505,10 +5400,142 @@
         "Tracks": [
           {
             "Label": "0.00s 200 Heavy",
-            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain.",
+            "Id": 200,
+            "Start": 0,
+            "End": 0.5000002,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
           }
         ],
         "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "last",
+        "Bullet",
+        100
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "IsSpell": false,
+        "Label": "100 Dart again",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.9999997,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          }
+        ],
+        "Warnings": 4,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.1
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "IsSpell": false,
+        "Label": "100 Dart again",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.9999997,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)",
+            "Id": 100,
+            "Start": 0,
+            "End": 0.9999997,
+            "Color": [
+              1,
+              0.75,
+              0.25,
+              1
+            ]
+          }
+        ],
+        "Warnings": 4,
         "Ignored": 0,
         "Damage": 0
       }
