@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 7 of 42 | |
+| 2 | Engines, shared services, renderer core | 11 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -52,17 +52,17 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 
 | Stream | Packages | State |
 |---|---|---|
-| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | started |
-| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18 |
+| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29 |
+| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18; havok-geometry-build merged, #30 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
 | Sound | script-sound-formats | merged, #11 |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
-| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | settings and shortcuts merged, #16 |
+| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
-| Text backend and MCP server | script-text-core, core-mcp-host | started |
+| Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
 | Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
@@ -98,9 +98,10 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
-| W9 | The tests of `sb-fbx`, `sb-viewport` and `sb-resources` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
+| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
+| W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
 
 ### With real game files, for each game you have
 
@@ -121,6 +122,13 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Can be tried once there is a Sound Editor | Sound Editor, sound links in params and time acts |
 | G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
 | G15 | The materials of each game look as in the C# program. Every shader of the shipped tables was compared, but no material of an installed game | how every model is drawn |
+| G16 | Aliases and enums saved here show the same names in the C# program. An enum option renamed here shows its new name at a param field with that enum | names in all editors |
+| G17 | An AI script, saved compiled, runs in the game. Can be tried once there is a Lua Editor | saving compiled scripts |
+| G18 | A collision mesh, box and hull made by the program load and collide in each game | collision editors, game ports |
+| G19 | A collision mesh of Demon's Souls to Dark Souls II, edited and saved, opens in the C# program and still works in the game | collision editing of the older games |
+| G20 | Every text file of each installed game loads and saves: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed` | Text Editor, the names beside IDs in all editors |
+| G21 | A project whose texts were saved here opens in the C# program, and the game shows the changed text; one each of Demon's Souls, Dark Souls, Dark Souls II and Elden Ring | every save of texts |
+| G22 | Dark Souls II: the names in the list of text files are right, and with Portuguese as the primary language its texts load | text list and lookups of Dark Souls II |
 
 ### With the real Oodle library
 
@@ -129,6 +137,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | O1 | Elden Ring, Sekiro, Armored Core VI and Nightreign open: Kraken is read | all editors for these games |
 | O2 | The same games accept a saved file: Kraken is written | all saves for these games |
 | O3 | A map of Armored Core VI can be saved. Without the library that fails with a message and writes nothing | saving any map of that game |
+| O4 | Text files of Elden Ring, Sekiro, Armored Core VI and Nightreign are read and written | texts of these games |
 
 ## What the local checks can't show
 
