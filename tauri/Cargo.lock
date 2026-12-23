@@ -3107,6 +3107,7 @@ dependencies = [
  "flate2",
  "rayon",
  "sb-containers",
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
@@ -3294,6 +3295,7 @@ dependencies = [
 name = "sb-mapfiles"
 version = "3.0.0"
 dependencies = [
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
@@ -3397,6 +3399,17 @@ dependencies = [
  "tracing",
  "ts-rs",
  "windows",
+]
+
+[[package]]
+name = "sb-sound"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
