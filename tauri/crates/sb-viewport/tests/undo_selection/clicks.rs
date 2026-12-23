@@ -33,6 +33,7 @@ fn five_pixels_are_no_box() {
     assert_eq!(user.drag(ALT, &[(100.0, 100.0), (103.0, 104.0)]), None);
     assert!(user.clicks.is_paused(user.now), "it is no click either");
     assert!(user.drag(ALT, &[(100.0, 100.0), (103.0, 104.1)]).is_some());
+    assert!(user.drag(ALT, &[(100.0, 100.0), (105_f32.next_up(), 100.0)]).is_some());
     // Back where it began it is still a box
     assert!(user.drag(ALT, &[(100.0, 100.0), (200.0, 104.0), (100.0, 100.0)]).is_some());
 }

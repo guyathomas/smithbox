@@ -22,6 +22,7 @@ struct Quirks {
     window_offset: i32,
     empty_compound: Empty,
     failed_compound: Failed,
+    same_value: [i32; 3],
     colors: Colors,
     cooldown: f32,
 }
@@ -45,6 +46,7 @@ struct Failed {
 struct Colors {
     line: Vec<[i32; 4]>,
     filling: Vec<[i32; 4]>,
+    line_width: f32,
 }
 
 fn csharp() -> Quirks {
@@ -126,6 +128,7 @@ fn colors() {
     let csharp = csharp().colors;
     let bytes = |color: [f32; 4]| color.map(|part| (part * 255.0).round() as i32);
     assert_eq!((csharp.line, csharp.filling), (vec![bytes(BOX_LINE_COLOR)], vec![bytes(BOX_FILL_COLOR)]));
+    assert_eq!(csharp.line_width, BOX_LINE_WIDTH);
 }
 
 /// C#: a step called "Edit" that does nothing, and what could be redone is gone.
@@ -152,5 +155,48 @@ fn a_compound_that_fails() {
         assert_eq!(project.execute(HISTORY, action).unwrap_err().code, ErrorCode::NotFound);
         assert_eq!(maps(project).values, [0; 9]);
         assert_eq!(names(project), [vec![], vec!["before (done)".to_owned()]]);
+    });
+}
+
+/// Sets the first number, and reads the old one when it is made, as `PropChangeAction` does.
+struct Change {
+    old: i32,
+    new: i32,
+}
+
+impl Action for Change {
+    fn apply(&mut self, project: &mut Project, _: bool) -> Result<Changes> {
+        maps(project).values[0] = self.new;
+        Ok(Changes::default())
+    }
+    fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        maps(project).values[0] = self.old;
+        Ok(Changes::default())
+    }
+    fn describe(&self) -> Description {
+        Description::default()
+    }
+}
+
+/// The first action is undone first. So it depends on when an action reads the old value whether undo leaves it.
+#[test]
+fn a_compound_that_changes_a_value_twice() {
+    with_maps(|project| {
+        maps(project).values[0] = 1;
+        let mut through = |actions: [Box<dyn Action>; 2]| {
+            let action = viewport_compound(project, None, actions.map(Some)).unwrap();
+            project.execute(HISTORY, action).unwrap();
+            let done = maps(project).values[0];
+            project.undo(HISTORY).unwrap();
+            let undone = maps(project).values[0];
+            project.redo(HISTORY).unwrap();
+            let redone = maps(project).values[0];
+            maps(project).values[0] = 1;
+            [done, undone, redone]
+        };
+        let made_before = [2, 3].map(|new| Box::new(Change { old: 1, new }) as Box<dyn Action>);
+        assert_eq!(through(made_before), csharp().same_value);
+        let read_later = [2, 3].map(|new| Box::new(SetValues::new("a", &[(0, new)])) as Box<dyn Action>);
+        assert_eq!(through(read_later), [3, 2, 3]);
     });
 }

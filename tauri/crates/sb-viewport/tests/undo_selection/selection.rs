@@ -51,6 +51,9 @@ fn how_a_click_or_a_box_selects() {
     let mut selection = of([1, 2]);
     assert_eq!(both(&selection.select(SelectMode::Toggle, [2, 3])), (&[3][..], &[2][..]));
     assert_eq!(ids(&selection), [1, 3]);
+    let mut many = of([1, 2, 3, 4]);
+    assert_eq!(both(&many.select(SelectMode::Toggle, [1])), (&[][..], &[1][..]));
+    assert_eq!(ids(&many), [2, 3, 4], "the others keep their order");
     assert_eq!(both(&selection.select(SelectMode::Add, [3, 4])), (&[4][..], &[][..]));
     assert_eq!(both(&selection.select(SelectMode::Replace, [4])), (&[][..], &[1, 3][..]));
     assert_eq!(both(&selection.select(SelectMode::Add, None)), (&[][..], &[][..]));

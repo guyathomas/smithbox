@@ -329,8 +329,25 @@ public static class Boxes
             17 => new BoundingBox(new Vector3(float.NegativeInfinity), new Vector3(float.PositiveInfinity)),
             19 => new BoundingBox(new Vector3(-3e38f), new Vector3(3e38f)),
             21 => new BoundingBox(new Vector3(-1e30f, 0, 0), new Vector3(1e30f, 1, 1)),
+            23 => InFront(viewport, 2),
+            25 => InFront(viewport, 3),
+            27 => InFront(viewport, 4),
             _ => new BoundingBox(center - half, center + half),
         };
+    }
+
+    /// <summary>A box with exactly so many corners in front of a perspective camera, of which one at least is in the image</summary>
+    private static BoundingBox InFront(FakeViewport viewport, int count)
+    {
+        for (;;)
+        {
+            var center = viewport.Camera.CameraTransform.Position + NextVector(4);
+            var half = new Vector3((float)_random.NextDouble(), (float)_random.NextDouble(), (float)_random.NextDouble()) * 6;
+            var box = new BoundingBox(center - half, center + half);
+            var inFront = Corners(box).Select(c => (At: viewport.Viewport.WorldToScreen(c, out var isInFront), IsInFront: isInFront)).Where(c => c.IsInFront).ToList();
+            if (viewport.Camera.ViewMode != ViewMode.Perspective || inFront.Count == count && inFront.Any(c => c.At.X >= 0))
+                return box;
+        }
     }
 
     /// <summary>Left, top, right and bottom. Many end exactly at, or just before, the corner of an object on the screen</summary>
@@ -618,7 +635,7 @@ public sealed class Sessions
         if (!_style.OtherKeys)
             return;
         InputManager._mouseBindings.Entries[MousebindID.MapEditor_Box_Drag_Start] = [new() { Key = MouseButton.Right, Shift = true }, new() { Key = MouseButton.Button1 }];
-        InputManager._mouseBindings.Entries[MousebindID.MapEditor_Box_Drag_End] = [new() { Key = MouseButton.Right }, new() { Key = MouseButton.Button1, Ctrl = true }];
+        InputManager._mouseBindings.Entries[MousebindID.MapEditor_Box_Drag_End] = [new() { Key = MouseButton.Right }, new() { Key = MouseButton.Button2, Ctrl = true }];
         InputManager._mouseBindings.Entries[MousebindID.Viewport_Picking_Action] = [new() { Key = MouseButton.Left }, new() { Key = MouseButton.Middle, Alt = true }];
     }
 
@@ -757,9 +774,11 @@ public sealed class Sessions
     private void PlanBox(List<Key> modifiers)
     {
         var trigger = _style.OtherKeys ? Any(ShiftKeys) : Any(AltKeys);
+        // Of the other bindings, the first side button begins a box that only the second one ends
+        var isSide = _style.OtherKeys && Chance(40);
         var from = Somewhere(Chance(15) ? 40 : 0);
         _steps.Enqueue(new Step(To: from, Down: [trigger, .. modifiers]));
-        _steps.Enqueue(new Step(Press: DragButton));
+        _steps.Enqueue(new Step(Press: isSide ? MouseButton.Button1 : DragButton));
         if (Chance(25))
         {
             // As far as a click may move, which is 5 pixels, or just further
@@ -780,7 +799,12 @@ public sealed class Sessions
             _steps.Enqueue(new Step(To: Somewhere()));
         }
         Wait(Any(0, 0, 2));
-        _steps.Enqueue(new Step(To: _random.Next(2) == 0 ? Somewhere() : null, Release: DragButton));
+        if (isSide)
+        {
+            _steps.Enqueue(new Step(To: Somewhere(), Release: MouseButton.Button1));
+            _steps.Enqueue(new Step(Press: MouseButton.Button2));
+        }
+        _steps.Enqueue(new Step(To: _random.Next(2) == 0 ? Somewhere() : null, Release: isSide ? MouseButton.Button2 : DragButton));
         _steps.Enqueue(new Step(Up: [trigger, .. modifiers]));
     }
 }
@@ -1005,7 +1029,7 @@ public static class Quirks
         var result = new
         {
             ClickAfterGizmo = ClickAfterGizmo(), BoxAfterGizmo = BoxAfterGizmo(), LostPause = LostPause(), WindowOffset = WindowOffset(),
-            EmptyCompound = EmptyCompound(), FailedCompound = FailedCompound(), Colors = Colors(),
+            EmptyCompound = EmptyCompound(), FailedCompound = FailedCompound(), SameValue = SameValue(), Colors = Colors(),
             Cooldown = new ClickSelection(null).CooldownInterval,
         };
         FocusManager.Focus = EditorFocusContext.None;
@@ -1174,7 +1198,24 @@ public static class Quirks
         return new { Left = Data.Keys.ToArray(), Undo = manager.GetUndoActions().Select(MapHistory.Describe) };
     }
 
-    /// <summary>The colours of the box as red, green, blue and alpha from 0 to 255: the line, then the filling</summary>
+    /// <summary>
+    /// An entity ID of 1 that becomes 2 and then 3 in one step, with the action of the Map Editor: after the step, after its undo and
+    /// after its redo
+    /// </summary>
+    private static uint[] SameValue()
+    {
+        var part = new MSBE.Part.MapPiece { EntityID = 1 };
+        ViewportAction Change(uint id) => new PropChangeAction(null, typeof(MSBE.Part).GetProperty("EntityID"), part, id);
+        var manager = new ViewportActionManager();
+        manager.ExecuteAction(new ViewportCompoundAction([Change(2), Change(3)]));
+        var done = part.EntityID;
+        manager.UndoAction();
+        var undone = part.EntityID;
+        manager.RedoAction();
+        return [done, undone, part.EntityID];
+    }
+
+    /// <summary>The colours of the box as red, green, blue and alpha from 0 to 255: the line, then the filling. Then the width of the line</summary>
     private static object Colors()
     {
         var viewport = new FakeViewport(Rect);
@@ -1186,11 +1227,13 @@ public static class Quirks
         FakeWindow.Run(Rect, viewport.Box.Update);
         Input(Vector2.Zero);
         static int[] Parts(uint color) => [(int)(color & 255), (int)(color >> 8 & 255), (int)(color >> 16 & 255), (int)(color >> 24)];
-        // Of the line, those that aren't its soft edge
-        var line = drawn.SkipLast(4).Where(v => v.Color >> 24 != 0).ToList();
+        var line = drawn.SkipLast(4).ToList();
+        // ImGui draws a line with a texture that has a pixel more on each side
+        var edges = line.Select(v => v.At.X).Distinct().Order().ToArray();
         return new
         {
             Line = line.Select(v => v.Color).Distinct().Select(Parts).ToArray(), Filling = drawn.TakeLast(4).Select(v => v.Color).Distinct().Select(Parts).ToArray(),
+            LineWidth = (int)MathF.Round(edges[1] - edges[0]) - 2,
         };
     }
 }

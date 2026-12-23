@@ -83,6 +83,17 @@ fn a_compound_is_one_event_with_all_its_objects() {
     });
 }
 
+#[test]
+fn a_label_names_the_step_with_its_details() {
+    with_maps(|project| {
+        let label = Description { name: "Mass edit".to_owned(), details: Some("id 1: hp = 2".to_owned()) };
+        let action = viewport_compound(project, Some(label.clone()), [set("a", &[(0, 1)])]).unwrap();
+        project.execute(HISTORY, action).unwrap();
+        let step = project.steps(HISTORY).undo.remove(0);
+        assert_eq!((step.name, step.details), (label.name, label.details));
+    });
+}
+
 /// C# asks `LastPerformed` whether an edit was of a variant file, and doesn't mark the model unsaved then.
 #[test]
 fn only_the_named_documents_are_unsaved() {

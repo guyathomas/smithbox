@@ -116,6 +116,7 @@ impl SetValues {
 impl Action for SetValues {
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
         let maps = maps(project);
+        assert_eq!(redo, !self.old.is_empty(), "every action is told whether it ran before");
         if !redo {
             self.selected_before = maps.selection.iter().collect();
         }

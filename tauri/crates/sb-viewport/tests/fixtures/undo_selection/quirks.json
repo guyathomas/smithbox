@@ -21,6 +21,11 @@
     ],
     "Undo": []
   },
+  "SameValue": [
+    3,
+    1,
+    3
+  ],
   "Colors": {
     "Line": [
       [
@@ -37,7 +42,8 @@
         255,
         38
       ]
-    ]
+    ],
+    "LineWidth": 2
   },
   "Cooldown": 0.25
 }

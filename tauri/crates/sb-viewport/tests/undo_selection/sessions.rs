@@ -178,16 +178,16 @@ fn session(number: usize, header: &Header, frames: &[Frame], seen: &mut Seen) {
 fn keybinds(other_keys: bool) -> Keybinds {
     let mut keybinds = Keybinds::default();
     if other_keys {
-        let [left, middle, right, side] =
-            [MouseButton::Left, MouseButton::Middle, MouseButton::Right, MouseButton::Button1]
-                .map(|button| button as i32);
+        let [left, middle, right] =
+            [MouseButton::Left, MouseButton::Middle, MouseButton::Right].map(|button| button as i32);
+        let [side, other_side] = [MouseButton::Button1, MouseButton::Button2].map(|button| button as i32);
         let bindings = |all: [(i32, bool, bool, bool); 2]| {
             all.map(|(button, ctrl, shift, alt)| Binding::new(button, ctrl, shift, alt)).to_vec()
         };
         let mouse = &mut keybinds.mouse;
         let start = bindings([(right, false, true, false), (side, false, false, false)]);
         mouse.set(MousebindId::MapEditor_Box_Drag_Start, start);
-        let end = bindings([(right, false, false, false), (side, true, false, false)]);
+        let end = bindings([(right, false, false, false), (other_side, true, false, false)]);
         mouse.set(MousebindId::MapEditor_Box_Drag_End, end);
         let picking = bindings([(left, false, false, false), (middle, false, false, true)]);
         mouse.set(MousebindId::Viewport_Picking_Action, picking);
