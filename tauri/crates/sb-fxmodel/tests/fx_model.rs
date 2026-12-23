@@ -4,6 +4,8 @@
 mod curves;
 #[path = "fx_model/damaged.rs"]
 mod damaged;
+#[path = "fx_model/differences.rs"]
+mod differences;
 #[path = "fx_model/sharing.rs"]
 mod sharing;
 #[path = "fx_model/states.rs"]

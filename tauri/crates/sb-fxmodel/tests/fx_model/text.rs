@@ -178,7 +178,8 @@ pub fn diff(a: &FxEffect, b: &FxEffect) -> Vec<String> {
 /// Whether C# doesn't have a line at all.
 fn is_added(key: &str) -> bool {
     let (path, name) = key.rsplit_once('/').unwrap_or_default();
-    matches!(name, "Header" | "Modifiers") || path.contains("/Exit ") && matches!(name, "Unknown" | "Left" | "Right")
+    matches!(name, "Header" | "Modifiers" | "Stored")
+        || path.contains("/Exit ") && matches!(name, "Unknown" | "Target" | "Left" | "Right")
 }
 
 fn common(text: &str) -> String {
