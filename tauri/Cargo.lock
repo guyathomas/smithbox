@@ -734,6 +734,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-recast"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-scripts"
 version = "3.0.0"
 dependencies = [

@@ -32,4 +32,8 @@
     <ProjectReference Include="..\..\src\Andre\Andre.IO\Andre.IO.csproj" />
     <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok'))" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- The version Smithbox.Program uses -->
+    <PackageReference Include="DotRecast.Recast" Version="2026.3.1" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsRecast'" />
+  </ItemGroup>
 </Project>
