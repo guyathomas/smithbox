@@ -1,0 +1,72 @@
+{
+  "Game": "DS3",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABOwAAAF/RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZPBSkJBFIa/uV3CRQupHqBFi1ZqIRoRJKVCYBoXiXYlWhhpiIi2yhZteoK2tWrTosdo2bJljxAR0c44987keLNN4H8Zzvxn/pkzc+efzWI2iQ/FFJAJCIl0Nu2lYFHzqKNVHdePLyrgoh8MBoNDPW6i6J+AB0tj1jax5cKHgqgaatb1mImPLuw70FZQZI04ebLsEqdGhQ4V4mxTpEwOD48SJcoc0OOEM1IkiVOlTtuPyyT8z+7HOKZBlyPaTK5GlQZNViZYoc4p57To0QW+9P3IdUQjETT1ufSvWnc3wq/vL94lN1fKfEo+X9jLeRSYx2HBGd6VCrVRXG6Y9jOuReP1ELhoDBxwtYd8H/2lszxpIP6x9xLwyUJqmPM9q+Csrzq+mQGF/7YE02bvoXWEG40goXP2EW+tHxk6OjPAbGiN/6DptxhNOtTAcpiB+lV7iL72gs0NJN9nq7AjjwBluUJ6S5bS9CW/GqoazJLZ41wV6Mw/cBm9/295FWu2"
+  },
+  "Counts": {
+    "MapPieces": 7252,
+    "Characters": 165,
+    "Assets": 1170,
+    "Parts": 2342,
+    "Collisions": 40
+  },
+  "Containers": [
+    {
+      "List": "Characters",
+      "Path": "/chr/c1000.chrbnd.dcx",
+      "Name": "c1000",
+      "Map": null,
+      "Models": [
+        "c1000"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/chr/c1000.chrbnd.dcx|c1000",
+      "Mark": "c1000",
+      "Vanilla": "c1000",
+      "Clm2": "434C4D32000000000100010000000000000000000100000028000000000000000000000028000000000000000100000038000000000000000100020000000000",
+      "Hkxpwv": "01000000000001000100010000000000000000000000000000000000000000000100020003000000000000000400FFFF000000000000000000000000",
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {
+    "project/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABMwAAAG6RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZMxS2NBEMd/+/IQ0StE/AApRKySnEgUEU40CkJMQhCx02Ce5Li85IjBWKmtWOhHEBs7P4PlcZXlXZf7AAfHYR+Zfbtm84gWgv9lmZ2Z/+7s7MyuFnLzaCh8YCVSyCzkFspZmDZ6VxlWW1hwY3Th93q93rjhjTv8KvDocPa9yGflPwU/gF8Ox8a3suTDk4Ix1ecsG5+V1z7serCkoEFAByiwRJqAOkfaUiOgRUCaNT6T0SPFIXWOteetHQfOjgPqhMy98DfIUSJNlQptKqTZpMA265QpU6TINnt0+EqDLPP6tBqtgVMHI9T4xgnf6XAMPJh3liebGB3FqCR0xWDk6mdW5J/7GW3/e/v7UrgXd6f/hdNotpOVZNisBnXt38jvrJfJM4VH0uu/s4rNQZx/sfPFb/thKB/dS0PhgW/qL5h4jSc+h4epvXuXSP9YSAyb36OKcu0aKf2roaJ6CEbs3WPniG45goyxuSnaPyWIpc4nYDJ2xnsQ6pkipK3/Z0hT/wBZ22Tisfs4M73g6hZiP2MtvyWfA+V0haxmHaZdi33RrBMmarRLdg/rquh29g18Buv/DH8Wblk="
+  },
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/chr/c1000.chrbnd.dcx|c1000",
+          "Kind": "Move",
+          "Value": 1
+        },
+        {
+          "Model": "/chr/c1000.chrbnd.dcx|c1000",
+          "Kind": "Clm2",
+          "Value": 2
+        },
+        {
+          "Model": "/chr/c1000.chrbnd.dcx|c1000",
+          "Kind": "Hkxpwv",
+          "Value": 3
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABMwAAAGwRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZPPLkNBFMZ/c92IYCHiAboQsdISKREJ0ZJIqqQRsaPRKxVtCU1rha1Y8AhiY+cZLMXKkh0PIBGxr5y5Mzq3GguJ72Zy5pzzzZx7/sxcNj2OhsIHZkOFxER6IpeEQaO/KMOqCguujC78RqPR6DG8HodfAB4dzqYX+qx8V3APPDkcG9/KFR8+FXSrJmfa+Ky89GHdgykFFQLqQJYp4gSUONSWIgEHBMRJMUpCfyNsU6KmPb+d2HJObFGizNg3f4E0K8QpkKdKnjiLZFllnhw5lllmlQ3q7FAhybi+rchB5NZohCK7HLFPnRpwZ+osJevr6sKodOiOQefFQ1Lk6+2Qtr9dP58L9+zm+EM4lb1qLB8r7xWCkvYvZNbmc2QYwCPmNeusWlYUpzN2ffvtPLTlo2epLTzwTf8FfW1jGZ/Dw/Te/ZdQ/19IDJvfowpzfTFS5ldDhf0QdNp/b7lHdMsRJIzNTdG+KUFL6vQC/S13/AVlvUYoU9Xvszl5FupH7CZOIv0JdQuxn5DKLMnjQDlTIbthh2n3Yp80+w4TNTwlp9tNVcizNfCJ9v8LaAJuIw=="
+      },
+      "Unsaved": []
+    }
+  ]
+}
