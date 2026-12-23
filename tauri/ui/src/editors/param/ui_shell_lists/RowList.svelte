@@ -13,6 +13,7 @@
     SearchField,
     t,
     TextField,
+    tooltip,
     VirtualList,
     type DropWhere,
   } from '$lib/kit'
@@ -24,7 +25,7 @@
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
-  import { rowCog, rowMenu, rowMenubar, rowSettings, type Filter, type RowActions } from './menus'
+  import { gameText, rowCog, rowMenu, rowMenubar, rowSettings, type Filter, type RowActions } from './menus'
   import PasteDialog from './PasteDialog.svelte'
   import { history, listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
 
@@ -136,7 +137,13 @@
     edit: (row) => onSelected(() => askEdit(row)),
     copy: () => onSelected(copy),
     paste: () => onSelected(askPaste),
-    remove: () => onSelected(() => api.call('param/row/delete', selected())),
+    remove: () =>
+      onSelected(() =>
+        // The row that is selected then is one of the same table group
+        panel?.inGroups
+          ? api.call('param/table/delete-rows', { view: view.view })
+          : api.call('param/row/delete', selected()),
+      ),
     duplicate: () => onSelected(() => api.call('param/row/duplicate', selected())),
     duplicateWith: () => onSelected(askDuplicate),
     duplicateTo: (target) => onSelected(() => api.call('param/row/duplicate-to', { ...selected(), target })),
@@ -217,11 +224,13 @@
     run(api.call('param/row/move', { view: view.view, rows: data.rows, target: row.id, after: where === 'after' }))
   }
 
+  const textOf = (row: ListRow) => panel && gameText(row, panel)
   const menu = (row: ListRow | undefined) => (panel ? rowMenu(row, panel, settings.values, targets, actions) : [])
 
   const pinsApart = $derived(settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false)
   const hasBackground = $derived(settings.values.ParamEditor_Row_List_Display_Modified_Row_Bg ?? false)
   const isComparing = $derived(panel?.compareField != null)
+  const hasChances = $derived(panel?.hasChances ?? false)
 
   $effect(() =>
     onEvent('navigate', (event) => {
@@ -231,6 +240,8 @@
   )
 
   const lists = ['param/params', 'param/rows', 'param/fields']
+  // Duplicate and Delete are for the groups there
+  const withTables = [...lists, 'param/tables']
   /** False when there are no rows, so that a key can be for something else. */
   const withRows = (act: () => void) => () => (param === null ? false : act())
   const step = (down: boolean) =>
@@ -241,14 +252,14 @@
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/rows', run: () => (field ? field.focus() : false) },
     {
       id: 'SelectAll',
-      context: lists,
+      context: withTables,
       run: withRows(() => run(api.call('param/rows/select-all', { view: view.view }))),
     },
-    { id: 'Copy', context: lists, run: withRows(actions.copy) },
-    { id: 'Paste', context: lists, run: withRows(actions.paste) },
+    { id: 'Copy', context: withTables, run: withRows(actions.copy) },
+    { id: 'Paste', context: withTables, run: withRows(actions.paste) },
     { id: 'Duplicate', context: lists, run: withRows(actions.duplicate) },
     { id: 'Delete', context: lists, run: withRows(actions.remove) },
-    { id: 'Jump', context: lists, run: withRows(actions.jump) },
+    { id: 'Jump', context: withTables, run: withRows(actions.jump) },
     { id: 'Find', context: 'param', run: withRows(() => void (finding = !isDialogOpen())) },
     { id: 'Reorder_Up', context: 'param/rows', repeat: true, run: step(false) },
     { id: 'Reorder_Down', context: 'param/rows', repeat: true, run: step(true) },
@@ -315,20 +326,24 @@
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
       <Marked {marks} {row} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</Marked>
-      {#if column === 1 && row.cells[3] !== undefined}<span class="text">&lt;{row.cells[3]}&gt;</span>{/if}
+      {#if column === 1 && textOf(row) !== undefined}<span class="text">&lt;{textOf(row)}&gt;</span>{/if}
     </span>
   {/if}
 {/snippet}
 
 {#snippet cells(row: ListRow, pinned: boolean)}
   <span
-    class={['line', isComparing && 'comparing', hasBackground && 'marked']}
+    class={['line', isComparing && 'comparing', hasChances && 'chances', hasBackground && 'marked']}
     data-status={row.vanilla}
     data-filtered={marks.of(row.id)?.filter}
   >
     {@render cell(row, 0, pinned)}
     {@render cell(row, 1, pinned)}
     {#if isComparing}<span class="kit-cut">{row.cells[2]}</span>{/if}
+    {#if hasChances}
+      {const [chance, about] = $derived(row.cells.slice(3))}
+      <span class={['chance', chance === '0%' && 'never']} {@attach tooltip(about)}>{chance}</span>
+    {/if}
   </span>
 {/snippet}
 
@@ -394,7 +409,7 @@
         onclick={actions.add}
       />
     </div>
-    <div class={['line', 'header', isComparing && 'comparing']}>
+    <div class={['line', 'header', isComparing && 'comparing', hasChances && 'chances']}>
       <span>{t('PARAM_RowWindow_Col_ID')}</span>
       <span class="name">
         <span class="kit-cut">{t('PARAM_RowWindow_Col_Name')}</span>
@@ -403,6 +418,11 @@
         </span>
       </span>
       {#if isComparing}<span class="kit-cut">{panel.compareField}</span>{/if}
+      {#if hasChances}
+        <span class="chance-title" {@attach tooltip(t('PARAM_RowWindow_Col_Chance_TT'))}>
+          {t('PARAM_RowWindow_Col_Chance')}
+        </span>
+      {/if}
     </div>
     {#if pinsApart && panel.pins.length}
       <div class="pins" style:height="calc({Math.min(panel.pins.length, pinnedShown) * rowHeight}rem + 2px)">
@@ -427,6 +447,7 @@
           search: searched,
           pins: pinsApart ? [] : panel.pins,
           round: searched ? marks.round : 0,
+          group: panel.group,
         }}
         label={t('PARAM_Window_Rows')}
         row={line}
@@ -439,7 +460,11 @@
         ondrop={drop}
       >
         {#snippet empty()}
-          <EmptyState title={t(panel.total ? 'PARAM_RowWindow_No_Match' : 'PARAM_RowWindow_No_Rows')} />
+          {#if panel.inGroups && panel.group === null && panel.total}
+            <EmptyState title={t('PARAM_RowWindow_Select_Table_Group_Hint')} />
+          {:else}
+            <EmptyState title={t(panel.total ? 'PARAM_RowWindow_No_Match' : 'PARAM_RowWindow_No_Rows')} />
+          {/if}
         {/snippet}
       </VirtualList>
     </div>
@@ -493,6 +518,28 @@
 
   .comparing {
     grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) clamp(3rem, 25%, 8rem);
+  }
+
+  .chances {
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) 4.5rem;
+  }
+
+  .comparing.chances {
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) clamp(3rem, 25%, 8rem) 4.5rem;
+  }
+
+  .chance,
+  .chance-title {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chance {
+    color: var(--ImGui_AliasName_Text);
+  }
+
+  .never {
+    color: var(--kit-muted);
   }
 
   .header {

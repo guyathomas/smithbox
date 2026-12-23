@@ -162,6 +162,9 @@ export interface RowActions {
   goToText: (row: number) => void
 }
 
+/** The game's text for a row. Undefined when it has none. */
+export const gameText = (row: ListRow, panel: RowsPanel) => row.cells[panel.hasChances ? 5 : 3]
+
 /** `row` is what the menu was opened at, and is selected by then, although `panel` may not say so yet. */
 export function rowMenu(
   row: ListRow | undefined,
@@ -274,7 +277,7 @@ export function rowMenu(
       ],
     },
     // The game's text of the row
-    ...(row.cells[3] === undefined
+    ...(gameText(row, panel) === undefined
       ? []
       : [
           {

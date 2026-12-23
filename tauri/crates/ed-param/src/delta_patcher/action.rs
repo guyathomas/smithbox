@@ -77,7 +77,7 @@ impl ImportPatch {
             }
         }
         for part in &self.params {
-            ParamViews::deselect(project, if is_undo { &part.added } else { &part.removed });
+            ParamViews::deselect(project, &part.outside);
         }
         Ok(Changes { docs: self.params.iter().map(|part| part.doc).collect(), ids: ChangedIds::All, reveal: None })
     }
