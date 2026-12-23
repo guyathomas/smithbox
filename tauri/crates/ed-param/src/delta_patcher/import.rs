@@ -171,12 +171,12 @@ impl<'a> Work<'a> {
     }
 
     /// Where the rows with an ID are.
-    fn places(&self, id: i32) -> Vec<usize> {
-        if self.is_sorted {
-            let first = self.order.partition_point(|row| self.rows[*row].id < id);
-            return (first..self.sorted_place(id)).collect();
-        }
-        (0..self.order.len()).filter(|place| self.id_at(*place) == id).collect()
+    fn places(&self, id: i32) -> impl DoubleEndedIterator<Item = usize> + '_ {
+        let all = match self.is_sorted {
+            true => self.order.partition_point(|row| self.rows[*row].id < id)..self.sorted_place(id),
+            false => 0..self.order.len(),
+        };
+        all.filter(move |place| self.id_at(*place) == id)
     }
 
     /// Before the first row with a greater ID.
@@ -187,16 +187,11 @@ impl<'a> Work<'a> {
         (0..self.order.len()).find(|place| self.id_at(*place) > id).unwrap_or(self.order.len())
     }
 
-    fn insert(&mut self, place: usize, row: WorkRow<'a>) {
-        self.order.insert(place, self.rows.len());
-        self.rows.push(row);
-    }
-
     fn import_groups(&mut self, groups: &[GroupDelta]) -> Result<()> {
         let options = self.options;
         let vanilla = self.target.vanilla.filter(|_| !groups.is_empty()).map(row_groups).unwrap_or_default();
         for group in groups {
-            let places = self.places(group.id);
+            let places: Vec<_> = self.places(group.id).collect();
             let theirs = vanilla.get(&group.id).map_or(&[][..], |rows| rows);
             if group.state == DeltaState::Deleted {
                 if options.delete_rows {
@@ -326,20 +321,21 @@ impl<'a> Work<'a> {
             }
             return Ok(());
         }
-        let places = self.places(delta.id);
-        if places.is_empty() || !self.options.restrict_add {
-            self.insert(self.place_for(delta, &places), new);
+        let last = self.places(delta.id).next_back();
+        if last.is_none() || !self.options.restrict_add {
+            self.order.insert(self.place_for(delta, last), self.rows.len());
+            self.rows.push(new);
         }
         Ok(())
     }
 
     /// Before the row that has this index now, or behind the last one with the ID, or by the order of a new ID
     /// (`InsertRowAtPosition`).
-    fn place_for(&self, delta: &RowDelta, places: &[usize]) -> usize {
-        let Some(last) = places.last() else { return self.sorted_place(delta.id) };
+    fn place_for(&self, delta: &RowDelta, last: Option<usize>) -> usize {
+        let Some(last) = last else { return self.sorted_place(delta.id) };
         let first = i64::from(delta.id == 0 && self.rows[self.order[0]].id == 0);
         let index = usize::try_from(i64::from(delta.index) - first).ok();
-        index.and_then(|index| places.get(index)).copied().unwrap_or(last + 1)
+        index.and_then(|index| self.places(delta.id).nth(index)).unwrap_or(last + 1)
     }
 
     fn finish(self) -> ParamChange {

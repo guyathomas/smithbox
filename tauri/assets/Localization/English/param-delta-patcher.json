@@ -1,0 +1,10 @@
+{
+  "Entries": [
+    { "Key": "PARAM_DeltaPatcher_Import_Action_Name", "Text": "Import patch: {0}" },
+    { "Key": "PARAM_DeltaPatcher_Unknown_Version", "Text": "Unknown Version" },
+    {
+      "Key": "PARAM_DeltaPatcher_Nothing_To_Export",
+      "Text": "There is nothing to export with these options."
+    }
+  ]
+}

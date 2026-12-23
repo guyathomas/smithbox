@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use sb_contract::{AppError, ProjectType, Result};
+use sb_contract::{AppError, Result};
 use sb_settings::settings::json::{self, Encoder};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -11,7 +11,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "PascalCase")]
 pub struct DeltaPatch {
-    /// The number of a [`ProjectType`]. A file can have one that this program doesn't know.
+    /// The number of a `ProjectType`. A file can have one that this program doesn't know.
     #[serde(deserialize_with = "or_default")]
     pub project_type: i32,
     /// Of the project's regulation, such as 11601000.
@@ -113,7 +113,7 @@ impl From<DeltaState> for i32 {
     }
 }
 
-fn or_default<'de, T: Deserialize<'de> + Default, D: Deserializer<'de>>(reader: D) -> Result<T, D::Error> {
+pub(super) fn or_default<'de, T: Deserialize<'de> + Default, D: Deserializer<'de>>(reader: D) -> Result<T, D::Error> {
     Ok(Option::deserialize(reader)?.unwrap_or_default())
 }
 
@@ -138,11 +138,6 @@ impl DeltaPatch {
     /// Byte for byte as the C# program writes it.
     pub fn write(&self) -> Result<Vec<u8>> {
         Ok(json::to_string(self, Encoder::Default)?.into_bytes())
-    }
-
-    /// `None` for a game this program doesn't know.
-    pub fn game(&self) -> Option<ProjectType> {
-        ProjectType::from_number(self.project_type)
     }
 }
 
