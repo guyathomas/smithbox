@@ -1,0 +1,116 @@
+{
+  "Files": {
+    ".smithbox/Assets/MSB/DS2S/Spawn States/a.json": "{\"id\":\"100\",\"name\":\"Mine\",\"states\":[{\"value\":\"7\",\"name\":\"Seven\"}]}",
+    ".smithbox/Assets/MSB/DS2S/Spawn States/b.json": "{\"id\":\"999\",\"id\":\"998\",\"new\":1,\"states\":[]}",
+    ".smithbox/Assets/MSB/DS2S/Spawn States/c.json": "{\"id\":",
+    ".smithbox/Assets/MSB/ER/Asset Masks/a.json": "{\"model\":\"AEG099_600\",\"section_one\":[{\"mask\":\"00\",\"name\":\"日本\"}],\"section_two\":[],\"section_three\":[]}",
+    ".smithbox/Project/Map Object Names/m10_00_00_00.json": "{\"Name\":\"m10_00_00_00\",\"Entries\":[{\"ID\":\"a\",\"Name\":\"A\"}]}"
+  },
+  "Lists": {
+    "DES": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "971651bb1c91715a"
+    },
+    "DS1": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DS1R": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DS2": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "717a3618acb57b57",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DS2S": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "717a3618acb57b57",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DS2S project": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "994e07be7023cc34",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "1de03e32548e2b13"
+    },
+    "BB": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DS3": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "SDT": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 772,
+      "Names": "cbf29ce484222325"
+    },
+    "ER": {
+      "AssetMasks": "af6357247b3ec891",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 224,
+      "Grass": 3064,
+      "Names": "3d11eea600b367d3"
+    },
+    "ER project": {
+      "AssetMasks": "fc6bfb3afbda005a",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 224,
+      "Grass": 3064,
+      "Names": "1de03e32548e2b13"
+    },
+    "AC6": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 186,
+      "Names": "cbf29ce484222325"
+    },
+    "NR": {
+      "AssetMasks": "af6357247b3ec891",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 39,
+      "Grass": 631,
+      "Names": "7f318a30febe316b"
+    },
+    "DB_NT": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    },
+    "DB": {
+      "AssetMasks": "cbf29ce484222325",
+      "SpawnStates": "cbf29ce484222325",
+      "SpeedTrees": 0,
+      "Grass": 0,
+      "Names": "cbf29ce484222325"
+    }
+  }
+}

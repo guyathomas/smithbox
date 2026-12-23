@@ -1,0 +1,42 @@
+[
+  {
+    "Text": "null",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"LastUsed\":null,\"Presets\":null}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"Presets\":[null,{\"Name\":\"a\",\"Groups\":[1,2]},{\"Groups\":[3]}],\"LastUsed\":\"a\"}",
+    "Saved": "{\n  \"Presets\": [\n    {\n      \"Name\": \"a\",\n      \"Groups\": [\n        1,\n        2\n      ]\n    },\n    {\n      \"Name\": \"\",\n      \"Groups\": [\n        3\n      ]\n    }\n  ],\n  \"LastUsed\": \"a\"\n}"
+  },
+  {
+    "Text": "{\"Presets\":[{\"Name\":\"a\",\"Groups\":[-1]}]}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"Presets\":[{\"Name\":\"a\",\"Groups\":[4294967296]}]}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"Presets\":[{\"Name\":\"a\",\"Groups\":[1.5]}]}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"Presets\":{}}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "{\"LastUsed\":5}",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  },
+  {
+    "Text": "x",
+    "Saved": "{\n  \"Presets\": [],\n  \"LastUsed\": \"\"\n}"
+  }
+]

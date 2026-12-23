@@ -1,0 +1,38 @@
+[
+  {
+    "Text": "{}",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "{\"List\":{\"b\":{\"Groups\":[]},\"a\":{\"MapID\":\"x\",\"MapID\":\"y\"},\"b\":{\"MapID\":\"twice\"}}}",
+    "Saved": "{\n  \"List\": {\n    \"b\": {\n      \"MapID\": \"twice\",\n      \"Groups\": []\n    },\n    \"a\": {\n      \"MapID\": \"y\",\n      \"Groups\": []\n    }\n  }\n}"
+  },
+  {
+    "Text": "{\"List\":{\"a\":{\"MapID\":\"a\",\"Groups\":[{\"Name\":\"n\",\"Objects\":[\"\\u65e5\",\"\"]}]}}}",
+    "Saved": "{\n  \"List\": {\n    \"a\": {\n      \"MapID\": \"a\",\n      \"Groups\": [\n        {\n          \"GUID\": \"\",\n          \"Name\": \"n\",\n          \"Objects\": [\n            \"\\u65E5\",\n            \"\"\n          ]\n        }\n      ]\n    }\n  }\n}"
+  },
+  {
+    "Text": "[]",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "{\"List\":[]}",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "{\"list\":{\"a\":{}}}",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "\uFEFF{\"List\":{}}",
+    "Saved": "{\n  \"List\": {}\n}"
+  },
+  {
+    "Text": "{\"List\":{},}",
+    "Saved": "{\n  \"List\": {}\n}"
+  }
+]

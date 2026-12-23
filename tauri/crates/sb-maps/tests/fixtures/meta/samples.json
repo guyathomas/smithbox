@@ -1,0 +1,128 @@
+[
+  {
+    "Game": "DS1",
+    "Type": "SoulsFormats.MSB1+Part+Collision",
+    "Field": "LightID",
+    "Meta": "Light ID|The light parameters to use when this map object is touched by the player.|LightBank+0|BankParam||||00000000000000000|",
+    "Wiki": "This map object represents a form of collision. Typically used to block player or enemy movement, but also used for detection such as for kill planes, or the generation of special footstep visual effects, such as in water or lava."
+  },
+  {
+    "Game": "DS2",
+    "Param": "GENERATOR_MERGED_PARAM",
+    "Field": "GeneratorRegistParam",
+    "Meta": "Generator Registration ID||generatorregistparam+0|MapParam||||00000000000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "DS2",
+    "Param": "GENERATOR_REGIST_PARAM",
+    "Field": "SpawnState",
+    "Meta": "Spawn State|What position/state the entity takes when spawning.||||||00000000000000010|",
+    "Wiki": ""
+  },
+  {
+    "Game": "DS2S",
+    "Type": "SoulsFormats.BTAB+Entry",
+    "Field": "PartName",
+    "Meta": "Part Name|||||||00000000000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "DS2S",
+    "Type": "SoulsFormats.MSB2+Part+Object",
+    "Field": "ObjectInstanceID",
+    "Meta": "Object Instance ID||ObjectInstanceParam+0|ObjectInstanceParam||||00000000000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "DS2S",
+    "Param": "GENERATOR_MERGED_PARAM",
+    "Field": "GeneratorRegistParam",
+    "Meta": "|||||||00000000000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "DS2S",
+    "Param": "nothing",
+    "Field": "SpawnState",
+    "Meta": "-",
+    "Wiki": ""
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part+Asset",
+    "Field": "EntityID",
+    "Meta": "Entity ID|Identifies the map object in event scripts.||||||00000000001000000|",
+    "Wiki": "This map object represents an in-game object of varying sizes, from clutter to cliffs. Supports in-built collision, however not all objects use it."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part+Enemy",
+    "Field": "NPCParamID",
+    "Meta": "NPC Param ID|The property parameters this character should use.|NpcParam+0|||||00000000000000000|",
+    "Wiki": "This map object represents an in-game entity, used for enemies, characters and interaction points that make use of the Talk system."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part+Enemy",
+    "Field": "TalkID",
+    "Meta": "Talk Script ID|The ID of a talk ESD used by the character.||||||00000000000000100|Talk",
+    "Wiki": "This map object represents an in-game entity, used for enemies, characters and interaction points that make use of the Talk system."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part+Enemy",
+    "Field": "nothing",
+    "Meta": "-",
+    "Wiki": "This map object represents an in-game entity, used for enemies, characters and interaction points that make use of the Talk system."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part+GparamConfigStruct",
+    "Field": "LightSetID",
+    "Meta": "Light Set ID|The ID of the value set from LightSet ParamEditor to use.||||||00000000000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Part",
+    "Field": "EntityID",
+    "Meta": "-",
+    "Wiki": ""
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSBE+Event+Generator",
+    "Field": "GenType",
+    "Meta": "Generator Type|How the generator is started. Automatic: it spawns on its own. Starts Disabled: like Automatic, but stays off until EMEVD Set Generator State enables it. Script Invoked: it only spawns when EMEVD Invoke Enemy Generator runs (the interval is skipped). Any value other than 2 or 3 acts as Automatic.||||GENERATOR_TYPE|1=Automatic;2=Starts Disabled;3=Script Invoked;|00000000000000000|",
+    "Wiki": "An enemy spawner. It reuses its own listed enemies: when one is dead (or still held back), the generator waits a random interval, picks a batch size, then warps that enemy to one of its spawn regions and revives it. It repeats while it is enabled and below its limits. Event scripts control it by Entity ID with EMEVD Set Generator State (enable or disable) and EMEVD Invoke Enemy Generator (spawn a batch now)."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.MSB+Shape+Box",
+    "Field": "Width",
+    "Meta": "-",
+    "Wiki": "This map object represents a box shape."
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.BTL+Light",
+    "Field": "Position",
+    "Meta": "Position|Location of the light.||||||00000001000000000|",
+    "Wiki": ""
+  },
+  {
+    "Game": "ER",
+    "Type": "SoulsFormats.BTL",
+    "Field": "Position",
+    "Meta": "-",
+    "Wiki": ""
+  },
+  {
+    "Game": "ER",
+    "Type": "System.Int32",
+    "Field": "Position",
+    "Meta": "-",
+    "Wiki": ""
+  }
+]

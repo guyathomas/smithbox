@@ -1,0 +1,18 @@
+[
+  {
+    "Text": "{\"Entries\":[{\"Type\":7,\"Name\":\"n\",\"Entries\":[\"a\"]}]}",
+    "Saved": "{\n  \"Entries\": [\n    {\n      \"ID\": \"00000000-0000-0000-0000-000000000000\",\n      \"Type\": 7,\n      \"Name\": \"n\",\n      \"Entries\": [\n        \"a\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+    "Text": "{\"Entries\":[{\"Type\":\"OR\",\"Name\":\"n\",\"Entries\":[]}]}",
+    "Saved": "{\n  \"Entries\": []\n}"
+  },
+  {
+    "Text": "{\"Entries\":[{\"Type\":1,\"Type\":0,\"Name\":\"n\",\"Entries\":[]}]}",
+    "Saved": "{\n  \"Entries\": [\n    {\n      \"ID\": \"00000000-0000-0000-0000-000000000000\",\n      \"Type\": 0,\n      \"Name\": \"n\",\n      \"Entries\": []\n    }\n  ]\n}"
+  },
+  {
+    "Text": "{\"Entries\":[]} x",
+    "Saved": "{\n  \"Entries\": []\n}"
+  }
+]
