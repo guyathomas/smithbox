@@ -1322,7 +1322,7 @@ fn unloading_asks_about_what_is_unsaved() {
     let light = world.map(B, |map| map.objects()[6]);
     world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
     assert_eq!(unload(&world, &[B, A], None).unwrap()["unsaved"], json!([B, A]));
-    assert_eq!(unload(&world, &[B, A], Some("Save")).unwrap(), done());
+    assert_eq!(unload(&world, &[B, A, B], Some("Save")).unwrap(), done());
     assert_eq!(world.states(0), "");
     let saved = read_map(ProjectType::ER, &world.written(ProjectType::ER, A));
     assert!(sb_maps::read::entries(saved.regions()).any(|entry| entry.name() == "renamed"));

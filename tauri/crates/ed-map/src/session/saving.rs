@@ -6,9 +6,8 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use sb_contract::{DocId, InFile, Project, Result, SaveReport, SaveScope, TaskContext};
 use sb_edit::{Edit, PendingFile};
-use sb_maps::read::{maps, MapFile};
+use sb_maps::read::MapFile;
 use sb_msb::Msb;
-use sb_project::project_model::ProjectModel;
 use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
@@ -114,10 +113,8 @@ fn pending_files(project: &Project, names: Option<&[String]>, outcome: &Arc<Outc
         }
     }
     let mut files = Vec::new();
-    for info in maps(project.parts.get::<ProjectModel>()?) {
-        if let Some(map) = session.find(&info.name).filter(|map| is_wanted(map.name())) {
-            files.extend(files_of(project, map, outcome));
-        }
+    for map in session.in_file_order(project)?.into_iter().filter(|map| is_wanted(map.name())) {
+        files.extend(files_of(project, map, outcome));
     }
     Ok(files)
 }

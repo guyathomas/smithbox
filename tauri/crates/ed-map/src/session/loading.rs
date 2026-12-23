@@ -22,7 +22,7 @@ use super::navigate::{follow_link, PendingLink};
 use super::offset::map_offset;
 use super::selection::select;
 use super::views::emit;
-use super::{MapSession, MapViews, Node, OpenMap};
+use super::{explained, MapSession, MapViews, Node, OpenMap};
 
 /// The task that reads a map. Only [`load_map`] starts it.
 pub(super) const LOAD: &str = "map/load-file";
@@ -300,7 +300,7 @@ fn read(cx: &TaskContext, args: &LoadTask) -> Result<Loaded> {
     let file = reader.read(&source.map).map_err(|error| {
         tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
         let message = (source.text)("MAP_Universe_Map_Load_No_MSB", &[&args.map]);
-        AppError { message, ..error.clone().with_details(error.message) }
+        explained(message, error)
     })?;
     let banks = banks(cx.shared());
     let mut files = Vec::new();
@@ -318,8 +318,7 @@ fn read(cx: &TaskContext, args: &LoadTask) -> Result<Loaded> {
 }
 
 fn failed(shared: &Shared, args: &LoadTask, error: AppError) -> AppError {
-    let message = shared.get::<Localization>().format("MAP_Universe_Map_Load_Failed", &[&args.map]);
-    AppError { message, ..error.clone().with_details(error.message) }
+    explained(shared.get::<Localization>().format("MAP_Universe_Map_Load_Failed", &[&args.map]), error)
 }
 
 /// Ends a load, and starts the next one. Nothing is shown when the project was reloaded meanwhile.

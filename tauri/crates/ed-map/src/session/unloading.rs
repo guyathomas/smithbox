@@ -3,8 +3,6 @@
 use sb_contract::event::ViewChange;
 use sb_contract::{AppError, DocId, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, Edit};
-use sb_maps::read::maps;
-use sb_project::project_model::ProjectModel;
 use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -14,7 +12,7 @@ use super::loading::{remove_dead, MapLoads};
 use super::saving::save_maps;
 use super::selection::{first_selected, show_map_of_selection};
 use super::views::emit;
-use super::{history, MapSession, MapViews, OpenMap};
+use super::{explained, history, MapSession, MapViews, OpenMap};
 
 /// What the user wants to happen to the unsaved changes of maps that are closed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -95,7 +93,7 @@ fn unload(cx: &TaskContext, what: &What, answer: Option<UnsavedAnswer>) -> Resul
                 let failed = save_maps(cx, Some(&maps))?.failed.into_iter().next();
                 if let Some(failed) = failed {
                     let message = words.format("MAP_Universe_Unload_Save_Incomplete", &[&failed.name]);
-                    return Err(AppError { message, ..failed.error.clone().with_details(failed.error.message) });
+                    return Err(explained(message, failed.error));
                 }
                 is_saved = true;
             }
@@ -155,16 +153,13 @@ fn attempt(project: &mut Project, what: &What, answer: Option<UnsavedAnswer>) ->
     Ok(Attempt::Unloaded)
 }
 
-/// The maps to close, in the order of the list of files.
+/// The maps to close, each once.
 fn targets<'a>(project: &'a Project, what: &What) -> Result<Vec<&'a OpenMap>> {
     let session = project.parts.get::<MapSession>()?;
     Ok(match what {
-        What::Maps(names) => names.iter().filter_map(|name| session.find(name)).collect(),
-        _ => {
-            let files = maps(project.parts.get::<ProjectModel>()?);
-            let open = files.iter().filter_map(|file| session.find(&file.name));
-            open.filter(|map| !matches!(what, What::View(view) if map.view() != *view)).collect()
-        }
+        What::Maps(names) => session.find_all(names.iter().map(String::as_str)),
+        What::All { .. } => session.in_file_order(project)?,
+        What::View(view) => session.in_file_order(project)?.into_iter().filter(|map| map.view() == *view).collect(),
     })
 }
 

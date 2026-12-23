@@ -31,7 +31,8 @@ use parking_lot::Mutex;
 use sb_contract::services::open_maps::MapSnapshot;
 use sb_contract::{AppError, DocId, Part, Project, Registry, Result};
 use sb_edit::{DocKey, Edit, UnsavedRule};
-use sb_maps::read::{MapFile, MapInfo};
+use sb_maps::read::{maps, MapFile, MapInfo};
+use sb_project::project_model::ProjectModel;
 use sb_project::vfs::VfsPath;
 
 pub use banks::{MapBank, MapSource, Publish, WithMsb, WriteWithMsb};
@@ -98,6 +99,23 @@ impl MapSession {
     /// `m10_00_00_00`. `None` when it isn't open.
     pub fn find(&self, name: &str) -> Option<&OpenMap> {
         self.maps.iter().find(|map| map.name() == name)
+    }
+
+    /// Those that are open of these maps, each once.
+    fn find_all<'a>(&self, names: impl Iterator<Item = &'a str>) -> Vec<&OpenMap> {
+        let mut found: Vec<&OpenMap> = Vec::new();
+        for map in names.filter_map(|name| self.find(name)) {
+            if !found.iter().any(|other| other.id == map.id) {
+                found.push(map);
+            }
+        }
+        found
+    }
+
+    /// All maps in the order of the list of files.
+    fn in_file_order(&self, project: &Project) -> Result<Vec<&OpenMap>> {
+        let files = maps(project.parts.get::<ProjectModel>()?);
+        Ok(self.find_all(files.iter().map(|file| file.name.as_str())))
     }
 
     pub fn map(&self, id: DocId) -> Result<&OpenMap> {
@@ -180,6 +198,12 @@ impl MapSession {
         session.snapshots.get_mut().remove(&map);
         Ok(dropped)
     }
+}
+
+/// The error with a message for the user. What it said becomes the details.
+fn explained(message: String, error: AppError) -> AppError {
+    let reason = error.message.clone();
+    AppError { message, ..error.with_details(reason) }
 }
 
 fn not_open() -> AppError {
