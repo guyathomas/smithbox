@@ -64,13 +64,13 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17; map-query-core is written, #33 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
 | References between params, texts and events (wave 3) | core-reference-helpers, param-references | core-reference-helpers merged, #32 |
 | ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
-| Time act (wave 3) | script-tae-data, script-tae-edit | started |
+| Time act (wave 3) | script-tae-data, script-tae-edit | script-tae-data merged, #36 |
 | GPARAM (wave 3) | script-gparam-core | started |
 | Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
 | Havok documents (wave 3) | havok-doc-model, havok-bank | started |
@@ -134,6 +134,9 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G25 | Collision made from a map piece's model lies on the model | the Create tabs of the Collision Editor |
 | G26 | Collision that was moved, cut and simplified in the editor works the same in the game | Collision Editor |
 | G27 | Fall protection walls stop the player in Elden Ring and Armored Core VI | the fall protection tool |
+| G28 | In the Time Act Editor, once it has its window: a character of Sekiro, Elden Ring, Armored Core VI and Nightreign opens (needs the real Oodle library), and so does the player, c0000, whose time acts are spread over several files | Time Act Editor |
+| G29 | How long it takes to list all time acts of Elden Ring after the project is loaded | nothing; it tells whether the list has to be made faster |
+| G30 | An event of a time act, changed and saved, shows in the game | saving time acts |
 
 ### With the real Oodle library
 
@@ -165,6 +168,7 @@ Last run on Windows that passed: 2026-12-23, #10.
 | Params that the C# saved to `gameparam_nt.parambnd.dcx` for Duskbloods aren't picked up, and nothing says so | param-bank |
 | A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
 | Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
+| When a save finds problems in time acts, C# asks whether to fix them, save anyway or cancel. Save All and the question at exit have no place for that, so the save goes ahead and lists them as warnings | core-shell-ui, before script-tae-ui-lists |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
