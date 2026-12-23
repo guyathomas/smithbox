@@ -355,7 +355,8 @@
     },
     {
       "source": "if (a or b) and (c or d) then x = 1 else x = 2 end",
-      "length": 298
+      "length": 298,
+      "hash": "a02f3db945a09799"
     },
     {
       "source": "if not (a and b or not c) then x = 1 end",
@@ -363,7 +364,8 @@
     },
     {
       "source": "if a < b and b <= c or c > d and d >= a then x = 1 end",
-      "length": 297
+      "length": 297,
+      "hash": "87eaf37945d596b1"
     },
     {
       "source": "local a, b if a and not b then x = a end",
@@ -463,7 +465,8 @@
     },
     {
       "source": "while a do local x f = function() x = 1 end end",
-      "length": 284
+      "length": 284,
+      "hash": "9ac73e16f3fc51e5"
     },
     {
       "source": "while a ~= nil do a = a.next end",
@@ -471,11 +474,13 @@
     },
     {
       "source": "while a and b and c do if x and y then x = 1 end end",
-      "length": 297
+      "length": 297,
+      "hash": "f5adf26611a1c86d"
     },
     {
       "source": "while a or b or c do x = d and y and z end",
-      "length": 310
+      "length": 310,
+      "hash": "4d61387da6d4fa20"
     },
     {
       "source": "while (a or b or c) and d do x = a or b or c or d end",
@@ -528,7 +533,8 @@
     },
     {
       "source": "repeat do local a f = function() return a end break end until x",
-      "length": 283
+      "length": 283,
+      "hash": "b838057b2cea7057"
     },
     {
       "source": "for i = 1, 2 do end",
@@ -567,7 +573,8 @@
     },
     {
       "source": "local i = 5 for i = i, i + 1, i + 2 do x = i end x = i",
-      "length": 290
+      "length": 290,
+      "hash": "6a130af04cc4740d"
     },
     {
       "source": "for i = nil, 1 do end",
@@ -575,7 +582,8 @@
     },
     {
       "source": "for i = 1, a == b do end",
-      "length": 281
+      "length": 281,
+      "hash": "02a41dbc89898119"
     },
     {
       "source": "for i = 1, a and b do end",
@@ -604,7 +612,8 @@
     },
     {
       "source": "for k, v in next, t, nil do local a = v end",
-      "length": 284
+      "length": 284,
+      "hash": "dda117958217edca"
     },
     {
       "source": "for k in a, b, c, d do end",
@@ -1266,7 +1275,8 @@
     },
     {
       "source": "x = a + 1 < b - 1 and c .. d ~= e or not f",
-      "length": 319
+      "length": 319,
+      "hash": "f5fec53244ad5a32"
     },
     {
       "source": "x = a - -b",
@@ -1424,7 +1434,8 @@
     },
     {
       "source": "local a, b, c = 1, 2, 3 a = b a = a a = (b) a = nil a = true a = {} a = 'x' a = 1 a = a and a a = a or a a = not a",
-      "length": 309
+      "length": 309,
+      "hash": "94e82e596562abb1"
     },
     {
       "source": "local a, b a = a and b or a b = b or 1 a = b and a == b a = (a or b) == 1 a = a == b or b",
@@ -1540,6 +1551,16 @@
     {
       "source": "x = a --[[ [[b]] ]] + c",
       "length": 154
+    },
+    {
+      "source": "x=a + b + c x=a + b - c x=a + b * c x=a + b / c x=a + b ^ c x=a + b .. c x=a + b ~= c x=a + b == c x=a + b < c x=a + b <= c x=a + b > c x=a + b >= c x=a + b and c x=a + b or c x=a - b + c x=a - b - c x=a - b * c x=a - b / c x=a - b ^ c x=a - b .. c x=a - b ~= c x=a - b == c x=a - b < c x=a - b <= c x=a - b > c x=a - b >= c x=a - b and c x=a - b or c x=a * b + c x=a * b - c x=a * b * c x=a * b / c x=a * b ^ c x=a * b .. c x=a * b ~= c x=a * b == c x=a * b < c x=a * b <= c x=a * b > c x=a * b >= c x=a * b and c x=a * b or c x=a / b + c x=a / b - c x=a / b * c x=a / b / c x=a / b ^ c x=a / b .. c x=a / b ~= c x=a / b == c x=a / b < c x=a / b <= c x=a / b > c x=a / b >= c x=a / b and c x=a / b or c x=a ^ b + c x=a ^ b - c x=a ^ b * c x=a ^ b / c x=a ^ b ^ c x=a ^ b .. c x=a ^ b ~= c x=a ^ b == c x=a ^ b < c x=a ^ b <= c x=a ^ b > c x=a ^ b >= c x=a ^ b and c x=a ^ b or c x=a .. b + c x=a .. b - c x=a .. b * c x=a .. b / c x=a .. b ^ c x=a .. b .. c x=a .. b ~= c x=a .. b == c x=a .. b < c x=a .. b <= c x=a .. b > c x=a .. b >= c x=a .. b and c x=a .. b or c x=a ~= b + c x=a ~= b - c x=a ~= b * c x=a ~= b / c x=a ~= b ^ c x=a ~= b .. c x=a ~= b ~= c x=a ~= b == c x=a ~= b < c x=a ~= b <= c x=a ~= b > c x=a ~= b >= c x=a ~= b and c x=a ~= b or c x=a == b + c x=a == b - c x=a == b * c x=a == b / c x=a == b ^ c x=a == b .. c x=a == b ~= c x=a == b == c x=a == b < c x=a == b <= c x=a == b > c x=a == b >= c x=a == b and c x=a == b or c x=a < b + c x=a < b - c x=a < b * c x=a < b / c x=a < b ^ c x=a < b .. c x=a < b ~= c x=a < b == c x=a < b < c x=a < b <= c x=a < b > c x=a < b >= c x=a < b and c x=a < b or c x=a <= b + c x=a <= b - c x=a <= b * c x=a <= b / c x=a <= b ^ c x=a <= b .. c x=a <= b ~= c x=a <= b == c x=a <= b < c x=a <= b <= c x=a <= b > c x=a <= b >= c x=a <= b and c x=a <= b or c x=a > b + c x=a > b - c x=a > b * c x=a > b / c x=a > b ^ c x=a > b .. c x=a > b ~= c x=a > b == c x=a > b < c x=a > b <= c x=a > b > c x=a > b >= c x=a > b and c x=a > b or c x=a >= b + c x=a >= b - c x=a >= b * c x=a >= b / c x=a >= b ^ c x=a >= b .. c x=a >= b ~= c x=a >= b == c x=a >= b < c x=a >= b <= c x=a >= b > c x=a >= b >= c x=a >= b and c x=a >= b or c x=a and b + c x=a and b - c x=a and b * c x=a and b / c x=a and b ^ c x=a and b .. c x=a and b ~= c x=a and b == c x=a and b < c x=a and b <= c x=a and b > c x=a and b >= c x=a and b and c x=a and b or c x=a or b + c x=a or b - c x=a or b * c x=a or b / c x=a or b ^ c x=a or b .. c x=a or b ~= c x=a or b == c x=a or b < c x=a or b <= c x=a or b > c x=a or b >= c x=a or b and c x=a or b or c ",
+      "length": 13917,
+      "hash": "788a898dc1256f18"
+    },
+    {
+      "source": "x=-a + b x=not a + b x=a + -b x=a + not b x=-a - b x=not a - b x=a - -b x=a - not b x=-a * b x=not a * b x=a * -b x=a * not b x=-a / b x=not a / b x=a / -b x=a / not b x=-a ^ b x=not a ^ b x=a ^ -b x=a ^ not b x=-a .. b x=not a .. b x=a .. -b x=a .. not b x=-a ~= b x=not a ~= b x=a ~= -b x=a ~= not b x=-a == b x=not a == b x=a == -b x=a == not b x=-a < b x=not a < b x=a < -b x=a < not b x=-a <= b x=not a <= b x=a <= -b x=a <= not b x=-a > b x=not a > b x=a > -b x=a > not b x=-a >= b x=not a >= b x=a >= -b x=a >= not b x=-a and b x=not a and b x=a and -b x=a and not b x=-a or b x=not a or b x=a or -b x=a or not b ",
+      "length": 3034,
+      "hash": "7fa98c620ffe39fc"
     }
   ],
   "tables": [
@@ -1743,7 +1764,8 @@
     },
     {
       "source": "local a function f() return function() return a end end",
-      "length": 306
+      "length": 306,
+      "hash": "d86320fea98bb6e3"
     },
     {
       "source": "local a function f() local b return function() return a, b end end",
@@ -1761,15 +1783,18 @@
     },
     {
       "source": "function f(a, b) return function() return b end end",
-      "length": 298
+      "length": 298,
+      "hash": "7523319d84dc5559"
     },
     {
       "source": "function f(...) return function() return arg end end",
-      "length": 284
+      "length": 284,
+      "hash": "fff2e55cd4ddddb2"
     },
     {
       "source": "function a:b() return function() return self end end",
-      "length": 305
+      "length": 305,
+      "hash": "b476c1159b981158"
     },
     {
       "source": "local arg function f(...) return arg.n end",
@@ -1815,7 +1840,8 @@
     },
     {
       "source": "local function f(n) if n == 0 then return 1 end return n * f(n - 1) end",
-      "length": 289
+      "length": 289,
+      "hash": "8c4a9878a758546a"
     },
     {
       "source": "local f, g function f() return g() end function g() return f() end",
@@ -1837,7 +1863,8 @@
     },
     {
       "source": "x = {f = function(a) return a end, function() end}",
-      "length": 281
+      "length": 281,
+      "hash": "736eb179ee4c15cb"
     },
     {
       "source": "return function(...) return ... end",
@@ -1845,11 +1872,13 @@
     },
     {
       "source": "function f() function g() function h() end end end",
-      "length": 314
+      "length": 314,
+      "hash": "482c43cc2b885351"
     },
     {
       "source": "function f() return function() return function() return x end end end",
-      "length": 319
+      "length": 319,
+      "hash": "278451aa70159196"
     },
     {
       "source": "local a = function() return a end",
@@ -2175,7 +2204,8 @@
     },
     {
       "source": "local a = 1\nlocal b\n\nfunction f()\nlocal c = a\nb = c\nend",
-      "length": 295
+      "length": 295,
+      "hash": "5fe995a18fde6621"
     },
     {
       "source": "x = f(a,\nb) + g(c,\nd)",
@@ -2453,6 +2483,14 @@
     },
     {
       "source": "x = 140737488355329.0078125",
+      "length": 125
+    },
+    {
+      "source": "x = 31909950893850.161000001",
+      "length": 125
+    },
+    {
+      "source": "x = 51909950893850.18000001",
       "length": 125
     },
     {
@@ -3814,7 +3852,8 @@
         "a,",
         "f()}"
       ],
-      "length": 282
+      "length": 282,
+      "hash": "0771d344b579f15e"
     },
     {
       "parts": [
@@ -3852,7 +3891,8 @@
         "a,",
         "f()}"
       ],
-      "length": 290
+      "length": 290,
+      "hash": "f3a57f1e2c0dc408"
     },
     {
       "parts": [
@@ -3890,7 +3930,8 @@
         "a,",
         "f()}"
       ],
-      "length": 298
+      "length": 298,
+      "hash": "21b1be4b0fdb6346"
     },
     {
       "parts": [
@@ -6371,6 +6412,58 @@
       ],
       "length": 15252,
       "hash": "dcde7ef40157d74f"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " or b"
+      ],
+      "length": 5418,
+      "hash": "0c3375ae42e85343"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " == b"
+      ],
+      "length": 8938,
+      "hash": "2723ead2843ae9ac"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " + b"
+      ],
+      "length": 3658,
+      "hash": "28712125beaba84a"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " / b"
+      ],
+      "length": 3658,
+      "hash": "94adff09925c7d1a"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " ^ b"
+      ],
+      "error": "100000_battle.lua:1: too many syntax levels near `b'"
+    },
+    {
+      "parts": [
+        "x = a",
+        220,
+        " .. b"
+      ],
+      "error": "100000_battle.lua:1: too many syntax levels near `b'"
     },
     {
       "parts": [

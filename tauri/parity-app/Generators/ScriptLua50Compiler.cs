@@ -14,7 +14,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
     private const string DefaultChunk = "@100000_battle.lua";
 
     /// <summary>Longer bytecode is only stored as its length and hash</summary>
-    private const int MaxStored = 320;
+    private const int MaxStored = 280;
 
     private Encoding ShiftJis;
     private readonly MemoryStream Bytecode = new();
@@ -30,6 +30,9 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
 
         AddAll("statements", Statements);
         AddAll("expressions", Expressions);
+        // Which of two operators comes first, for all of them
+        Add("expressions", [(string.Concat(Operators.SelectMany(a => Operators, (a, b) => $"x=a {a} b {b} c ")), 1)]);
+        Add("expressions", [(string.Concat(Operators.Select(o => $"x=-a {o} b x=not a {o} b x=a {o} -b x=a {o} not b ")), 1)]);
         AddAll("tables", Tables);
         AddAll("functions", Functions);
         AddAll("lines", Lines);
@@ -158,6 +161,8 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "return {f()}", "return function() end", "return f() == 1", "return 'a' .. f()", "local a, b return b", "do local a return a end",
     ];
 
+    private static readonly string[] Operators = ["+", "-", "*", "/", "^", "..", "~=", "==", "<", "<=", ">", ">=", "and", "or"];
+
     private static readonly string[] Expressions =
     [
         "x = nil", "x = true", "x = false", "x = 1", "x = 'a'", "x = [[a]]", "x = a", "x = (a)", "x = ((1))", "x = {}", "x = function() end",
@@ -256,6 +261,8 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "31909950893850.158203125", "319099508938501582.03125e-4", "31909950893850.15820312500000001", "31909950893850.158203124999999", "33187258138621.009765625",
         "35184372088832.05078125", "35184372088832.16015625", "35184372088832.17578125", "17592186044416.001953125", "17592186044416.005859375", "17592186044417.001953125", "54823505775419.61328125", "54823505775419.00390625", "47944751729444.5195312500",
         "8796093022208.0009765625", "140737488355329.0078125",
+        // As long as those, but not halfway
+        "31909950893850.161000001", "51909950893850.18000001",
         "0x10", "0x", "1x", "1a", "1.5.5", "1..5", "1...5", "1.", "1.5.", "1e", "1e+", "1e-", "1ee3", "1e3e3", "1e3.5", ".5.5", "..5", "...5", ".", ".e3", "5.e",
         "1_000", "1f", "inf", "nan", "1#INF", "1.#INF", "0b1", "1e3x", "3 4",
     ];
@@ -382,6 +389,9 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         Add(("if a then x = 0 ", 1), ("elseif a == $ then x = $ ", 400), ("else x = nil end", 1));
         Add(("while a do ", 1), ("if b == $ then break end ", 400), ("end", 1));
         Add(("x = a", 1), (" and b$", 400), (" or c", 1));
+        // Operators in a row aren't nested, except for those that start at the right
+        foreach (var o in new[] { "or", "==", "+", "/", "^", ".." })
+            Add(("x = a", 1), ($" {o} b", 220));
         // The code of a loop's condition is moved in between, or each jump starts the list anew
         Add(("while a do ", 1), ("if b then break end while c or d == $ do x = $ end ", 60), ("end", 1));
         Add(("if a then ", 1), ("elseif b then while c and d do end ", 60), ("end", 1));
