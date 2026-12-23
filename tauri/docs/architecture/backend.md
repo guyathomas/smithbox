@@ -206,7 +206,7 @@ with the renderer.
 
 ## 5. Documents, edits, undo
 
-The types are in `sb-contract` (`ChangedIds` is `All` or `These(ids)`); `sb-edit` adds the methods to `Project` through its trait `Edit`. **Tried**, in a smaller form.
+The types are in `sb-contract` (`ChangedIds` is `All` or `These(ids)`); `sb-edit` adds the methods to `Project` through its trait `Edit`. Written and tested.
 
 ```rust
 pub struct HistoryId { pub editor: &'static str, pub view: u32 }
@@ -226,11 +226,13 @@ pub struct Reveal { pub editor: &'static str, pub view: u32, pub objects: Vec<u3
 | `execute(history, action)` | every edit | one step | set; redo is cleared |
 | `live(history, action)` | a value shown while it is dragged, typed or picked | none | untouched |
 | `trial(\|project\| ...)` | Mass Edit Preview: run it, look, roll back | none | untouched; no events |
-| `replace(doc, change)` | param upgrade, row name import, reload | drops the steps that touched the document | set as the change says |
+| `replace(docs, change)` | param upgrade, row name import, reload | drops the steps that touched the document | set as the change says |
 
 - **Live.** One at a time per project. The next `live`, any `execute`, `undo` or save takes it back first, so a save never
   holds a value that wasn't applied. Letting go sends the normal edit; Escape sends `live/cancel`. It sends `doc-changed`, so
   viewports follow. This is `FxLiveEdit.cs`, with its rule about saves met by taking the value back.
+  Call `take_back` before building the action of a live value or an edit: built earlier, it keeps the live value as the old one. A live value
+  that can't be taken back counts as an edit without a step.
 - **Gizmo drags** don't touch the document. The viewport holds temporary transforms and draws with them (`SetTemporaryTransform`
   in C#). On release it sends one edit through the dispatcher, like the page does.
 - **Trial** runs under the exclusive lock and undoes what it executed, also after an error. The caller puts back what isn't
@@ -254,12 +256,13 @@ Every step keeps the documents it touched (`Changes.docs`, plus any the action a
 
 | Method | C# | Used for |
 |---|---|---|
-| `drop_touching(doc)`, `count_touching(doc)` | `RemoveActionsTouching`, `CountActionsTouching` | unloading or replacing a document **must** call the first; the unload prompt shows the second |
+| `drop_touching(doc)`, `count_touching(doc)` | `RemoveActionsTouching`, `CountActionsTouching` | `close_doc` and `replace` call the first; the unload prompt shows the second |
 | `keep_only(history, docs)` | `KeepOnlyActionsTouching` | Time Act, when another file is opened |
-| `take(history)`, `restore(history, steps)` | `TakeHistory`, `RestoreHistory` | models set aside and opened again |
-| `push_done(history, action)` | `ExecuteAppliedAction`, `PushDone` | brush strokes that are already painted |
+| `take(history)`, `restore(history, steps)` | `TakeHistory`, `RestoreHistory` | models set aside and opened again. `restore` leaves out steps whose documents were closed or replaced meanwhile |
+| `forget(history)` | `Clear` | closing a view |
+| `push_done(history, action, changes)` | `ExecuteAppliedAction`, `PushDone` | brush strokes that are already painted. Never refused |
 | `group(history, description, \|project\| ...)` | `PushSubManager` | Mass Edit: many actions, one step; rolls back if one fails |
-| `undo_to(step)`, `redo_to(step)`, `steps(history)` | the same | the history list |
+| `undo_to(history, step)`, `redo_to(history, step)`, `steps(history)` | the same | the history list |
 | `docs_in_history()` | | keeps files loaded that a step still needs (Havok) |
 
 A step over maps A and B goes as a whole when A is unloaded. B's data stays as it is and so does its unsaved
@@ -277,14 +280,17 @@ impl DocState {
     fn undone(&mut self, step: StepId) { match self.undo.pop() {
         Some((top, before)) if top == step => self.current = before,
         _ => { self.undo.clear(); self.fresh() } } }
-    fn dropped(&mut self) { self.undo.clear() }                      // a step of this file was dropped with another file
+    fn changed(&mut self) { self.undo.clear(); self.fresh() }       // by something that is no step: replaced, or broken by a panic
     fn begin_save(&self) -> u64 { self.current }                    // when serialising
     fn end_save(&mut self, state: u64) { self.saved = state }       // once written: later edits stay unsaved
 }
 ```
 
-A document that is only unloaded drops its state with it. Files with their own rule keep it (`EditState`: any edit is unsaved
-until saved; params: `ParamDirtyTracker`).
+A step that is dropped with another file needs no call: it stays the latest in this list, so undoing an older one doesn't match it.
+
+A document that is only unloaded drops its state with it. `UnsavedRule::AnyEdit` is the rule of `EditState`: any edit is unsaved
+until saved. An editor with marks of its own clears them in `PendingFile::on_saved` and calls `update_unsaved` after changing them.
+`files-changed` is sent by `sb-edit` whenever the answers of `Editor::unsaved` change.
 
 ### 5.4 One owner per document
 
@@ -301,10 +307,15 @@ saves to the same `Param/<name>.param` files. In Rust these params belong to `Pa
 
 Follow map-core §9 step by step. In the new structure:
 
-1. Take back a live value. Under the shared lock: serialise, `begin_save`, reserve the target files. Then release it.
+1. Wait until no other save of the project runs. Take back a live value. Under the shared lock: serialise, `begin_save`, reserve the target
+   files. Then release it. If a live value came in between, this step runs under the exclusive lock.
 2. On a worker: compress and encrypt, run the game-read guard on the final bytes (a fatal finding holds the save), write
    `.temp`, copy the old file to `.prev`, rename over. `.backup/<time>/` and `.bak` by the same settings. Pairs roll back.
-3. `end_save` and release the files. Saves of one editor run one at a time.
+3. Release the files, then take the project's lock for `end_save`. Never the other way round: a query may hold that lock while it waits to read
+   one of the files. A document counts as saved when every file it is in was written.
+
+One save runs at a time in a project, not one per editor: two editors can save the same document (§5.4), and their files and
+marks must come in the same order.
 
 Binders are read again at save time and only the edited entries replaced, so two editors can save into one file. Everything
 goes through `sb-project`'s `Vfs::write`; no package calls `std::fs::write` on a project file. The DES `.dcx` mirror lives there.

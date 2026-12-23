@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "EDIT_Already_Open",
+      "Text": "This is open already."
+    },
+    {
+      "Key": "EDIT_Document_Closed",
+      "Text": "The file was closed in the meantime."
+    },
+    {
+      "Key": "EDIT_Changed_Meanwhile",
+      "Text": "The file was edited in the meantime, so nothing was changed. Try again."
+    }
+  ]
+}

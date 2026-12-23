@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use parking_lot::RwLock;
-use sb_contract::{AppError, Descriptor, ErrorCode, InFile, ProjectType, Registry, Result, VanillaStatus};
+use sb_contract::{AppError, Descriptor, ErrorCode, InFile, Part, ProjectType, Registry, Result, VanillaStatus};
 use sb_io::encoding::to_lower_invariant;
 
 use archives::Archives;
@@ -127,6 +127,9 @@ pub type BeforeWrite = dyn Fn(&[(&VfsPath, &[u8])]) -> Result<()> + Send + Sync;
 /// The files of a project and its game. Clones share everything, so a save can take one to its worker.
 #[derive(Clone)]
 pub struct ProjectFiles(Arc<Inner>);
+
+/// Whoever opens a project puts one in, for saves (`sb-edit`).
+impl Part for ProjectFiles {}
 
 struct Inner {
     project: Arc<Folder>,

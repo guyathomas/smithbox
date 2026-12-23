@@ -215,18 +215,32 @@ byte for byte with C#. `PathBuilder` isn't here: renderer-locators has it.
 `sb-edit/src/save_undo`. §5, §6; map-core §8, §9. C#: `UndoStack.cs`, `ActionManager.cs`, `CompoundAction.cs`, `EditState.cs`, `UndoEditState.cs`, `BackgroundSave.cs`, `CrashRecovery.cs`, `ProjectUtils.cs`.
 
 ```rust
-pub trait Edit { execute, undo, redo, live, take_back, trial, replace, group, push_done, drop_touching, count_touching,
-                 keep_only, take, restore, undo_to, redo_to, steps, docs_in_history, check_version }     // for Project
-pub struct Documents;                            // a Part: DocId -> key, version, DocState
-documents.open(DocKey) -> DocId; close(doc); is_unsaved(doc); version(doc)
-pub struct IdMap;                                // id <-> own index (§4.6)
-pub struct Compound(Vec<Box<dyn Action>>);
-save(&TaskContext, history, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
-recover(&Project)                                // .recovery
-pub mod testing { pub fn assert_undo(project, action) }
+use sb_edit::Edit;                               // the trait adds these to Project; it has a doc comment for each
+execute(history, action) -> Result<Changes>; undo(history), redo(history) -> Result<Option<Changes>>; undo_to(history, step), redo_to(..)
+live(history, action); take_back(); cancel_live(history); trial(|project| ..) -> Result<R>; group(history, description, |project| ..) -> Result<(R, Changes)>
+push_done(history, action, changes); replace(&docs, |project| -> Result<Replaced::{AsSaved, Unsaved}>)
+drop_touching(doc), count_touching(doc), keep_only(history, docs), take(history), restore(history, taken), forget(history), steps(history), docs_in_history()
+open_doc(DocKey::new("param", "NpcParam"), UnsavedRule::{Differs, AnyEdit}) -> Result<DocId>; close_doc(doc)   // before its data goes
+mark_unsaved(doc), update_unsaved(), check_version(doc, version), is_saving()
+project.documents() -> &Documents                // find(&key), key(doc), version(doc), is_open(doc), is_unsaved(doc), unsaved(editor), of(editor)
+pub struct IdMap;                                // id <-> own index (§4.6); IdBlocks<T>: which document a block of ids belongs to
+Compound::new(description, actions); .undone_forward()        // the viewport's
+save(&TaskContext, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
+PendingFile::new(name, docs, paths, |files: &SaveFiles| ..), ::bytes(name, docs, path, data), ::failed(name, docs, error); .on_saved(|project| ..)
+wait_for_saves(&TaskContext); recover(&host, Vec<Crashed { id, name }>) -> Vec<String>; is_recovering()
+testing::assert_undo(&mut project, history, action, |project| snapshot) -> Reports
 ```
 
-Commands: `edit/undo`, `edit/redo`, `edit/undo-to`, `edit/redo-to`, `edit/steps`, `live/cancel`, each with editor and view.
+- Whoever opens a project puts its `ProjectFiles` into `project.parts` (a clone); `save` and `recover` take them from there.
+- Call `take_back()` before building an action that keeps old values (`props/edit`, `props/live`).
+- An action names every document it touched, and they must be open. An action never calls these methods; it uses the data directly.
+- In `PendingFile::new`, `paths` has every file that is read or written, and the closure takes no lock of the project.
+- `save` can only be called from a task, and not inside another `save`.
+- The panic hook calls `recover` only for a panic outside a command (`in_command()`). It works on threads of its own and gives up after
+  150 seconds, which it needs when the crashed thread still holds the project.
+
+Commands: `edit/undo`, `edit/redo`, `edit/steps`, `live/cancel` with `{ editor, view }`; `edit/undo-to`, `edit/redo-to` with `{ editor, view, step }`. A history list
+asks again after a `doc-changed` whose cause names its history, and after `view-changed` `History`. Undo and an edit send `files-changed` too.
 **Used by** core-app-host, core-props, param-bank and every editor. **Tests**: `UndoStackTests` ported; each method of §5.2; a step over two
 documents with one closed; an edit during a save; a live value during a save.
 

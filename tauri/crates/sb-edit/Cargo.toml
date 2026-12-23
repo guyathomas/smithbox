@@ -12,6 +12,7 @@ unused_dependencies = "allow"
 
 [dependencies]
 sb-contract.workspace = true
+sb-io.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
 chrono.workspace = true
