@@ -1,0 +1,1062 @@
+{
+  "Game": "BB",
+  "Primary": "English",
+  "Files": {
+    "game/msg/enggb/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAADBQAAAIPRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja5ZZBaxNBFMd/mzRtrVZEFLx1Dx6l7KYrLmKhStvUYkLBgqILNSXp2oMb0HwAT6IX7c1rP4JYD4Ii4t2TlwoVvHrzWkFXZvdt14bsMIUcpH1h8uft+8+bzY95kGuNWY8kLEaAmTTBdR3HdRznvORvy+LqDiV6T3Llj+M4XrbSPNOPZRgDrli5R+UqMrUrsHUWnlvFfZwKHAfeazwbw3AaOFkq9vwcgTPqvTWepWNwDnj9j6cltUxfjcHMBAyVocFlAmpcpc4cAS2adGkSUOcRIQGz8mSFORrUuMF1brJAwDwPCFnBxWGStSTTdezQ5T5tHjLJKutEDOp81+j8g3T0B9yxasjoIB29AXf0cZJP3jWNxzInJeDU6GiiKiry7NOHd7sqX3yy+UtZn/FiQl218S9vLg0DW7e2d5Xv5ddvv9Xk3Z1e+qP25lFK7q/ao/xqhmPg6T6P3GGgvbcL1mWpKPfk6qzPsrL3vWClCzlrw0pXMu89Z+1kfaSe7VsQXRRtExESsoqdzEL6rbSodhGbH4wvT29v7thUDX1TfX1V8akI6RDt8cki6nTtZmTP12uHkber4e0a8nYNebtGvA8XX1/D1zfk6xvy9Y8cX/Vri/jmNT3fIt9UX99R4+tp+HqGfD1Dvp4x39Z/yPe76Amp+6K3Re/04Zv9ZyhivL+u56zz9rLOvf15/wVLEGU8",
+    "game/msg/engus/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAADBQAAAIORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja5ZbBaxNREIe/TZq2VisiCt66B49SdtMVF7FQpW1qMaFgQdGFGkmMPZiAjXdPohftzWv/BLEeBEXEuycvFSp49ea1gq7M7mzXhuzyCjlIO+Hlx+z83rzNxxvIldqsRxQWI8BMnOC6juM6jnNW87dFdXWHIr2jufjDMAyXrThP9GMRxoBLVuqRXCJRuwSbp+G5ld3HKcFR4H2OZ30YTgLHC9menyNwSt47x7N0BM4Ar//xNLSW6KsxmJmAoSLUuEhAhctUmSOgQZ0udQKqrNEiYFafrDBHjQrXuMp1FgiY5wEtVnBxmORelOV17NDlPk0eMsldVmkzqPNdo/P309EfcMeyIaP9dPQG3NHHiT5p1zge65wUgBOjo5FKlPTZpw/vdiRffLLxS6zPeDEhV238y5sLw8Dmja0d8b38+u23TN7t6aU/sjeNQnR/ZY/4ZYZD4Okej95hoLm7C1Z1SRR7cjnrs67kfc9Z8ULPWrfiFc17z1nbSR+tJ/sWVBdVm7Rp8Yg17GgW4m/RrNp5bH4wvjy9tbFtUzb0TfX1ldUn0aJDe5dPEu1O16637flq5SDydnN4u4a8XUPerhHvg8XXz+HrG/L1Dfn6h46v/Nosvmktn2+Wb6qv77Dx9XL4eoZ8PUO+njHfxn/I97vqMa37qjdVb/Xhm/xnyGK8t57POc/byzr19uf9F4HVaCQ=",
+    "game/msg/engus/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABmQAAAGyRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZRPSsNQEMZ/af2HKLhRxI0RRVyIJFZBBbGKtiq2iFYQCUjFWl2YgtY76MqeQHoHD6AXEFyKVHDrBcRd5aXzTC1J6cKFE4YvM/O9GfjmJSvp1Rk8M2gD4rUA27Ys27KsMYnnIsIqKhZ8GbVY8avVanVLYo3xiOoIz3WcbumlsRSF+34wDZ+TkfMay1EYAdJ1nGOpaaQdJkahbECaBRySLJNiDYdjshTJ4pDikjwOq5I5ZI00SbbYYJd1HBKck+cQmylOvPdm/QoUOSXHBVMccYbL30yPEWtpfusd57G8x+8Kg7JPBX1dXR7qWPnQ9sBOFFh4+7xT+aWHvYjK33A7rGXXJ9TOVa4D6FQ7Aq5/cWRfQK5uzpm4smhDrG7Zk7ismEmj5sisklFzZY8Ns171i9TH9b0UXBHM4ZLniktMbM+VUmZIZRaTD3oziy/lisl0S6xYAGtaWMryFHB/dHELRTPrmolU0tc38w/1reg+Utfn1gU3A/RVNztMYb/WXOMwXiyQF66zbxHvP/Lf9H0X7JH6nOC+4EGAvvo7D9P4d725zs24jVr73GC9vwH8SrxW",
+    "game/msg/na/sellregion.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABEQAAAFYRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja3ZG7SgNhEIW/NV6CIFho7RYWIhL+jbEJCCq5GDBptFwIK9GYwg1oHsBSK32CkAews7H0BewsRPQB7MVKWJnd2ZjEGBsrDwxnzj+zMzszW5VchhAWCWAjEjiOMY4xZlH1raVZrfGQz1RLfhAEQUZ1zHfK1z0501orZml4Mw8fI+rMJuTPYNmCCllcimxSJo9LDY8WHi5lTqnjktOXKnkqFNmhxC7buBQ4pk4VQ4rD0B9Vr0mLIw44IcU+DXz+prvT0z1CR+cck1mTyXDWWIuffXlvi3/B5YLoUu6p3f1YM2VXEpsEpmSPwDnfUQMOeuo31PQUfVqufK8mmABWrMjQXldWZOG9B3o9KL8pz2nekrLcU+DjYWOwcTAhD76tYfPKzN76Y+fZJv1LfLUvnta4oE4Tvzt/DL/Zsj3fLpSL/2mfzpB9xm8/7XN4/GufEh++z0/6XHoV",
+    "project/msg/engus/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAADyYAAAJsRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja5ZbPaxNREMc/aRoTWgIiCh6ELqIgImU32WIqFKK0TS0mCAY9GGhTm8YKJqWNghdPUvRkT/Xav8H2VhDx5LEgSIQKXr15tAUbmezb5ofd7XabQ4kTXr47O9+ZtzvfN7C3MqMmdQsQAZKWg2HouqHr+iXlJ3oVq2JdVIOWL/xarVZbDli+jcle6AOmAw2O+GI2boVg/Ry8DzjX+RGCfsEmTlbFbFwIwxkg1uNcZysCZ4FXLpzpPjgPfG3irKqYjb/6ITkAV4LOnJUoXLgML4OQ4QY5UtwkzRg5ZslTIU+ONEsUyTGq7kwxRoYUd7jNPSbIMc5TikxhoDPIXN1zq1imwmMKLDLIDPOU6NT+hqf9j1Ix0eGKMY89OkpFs8MVE+j1X2erDjPUVlXst5rPHuB0JFJHsVPq3qcPmzviTy6v7Qr1DW8H5PhGv2xcF054YzMTBtYfVHeE/+7b9z8y+Q9H7u6FVC17B5kfya3nyUwAr/nXZoHCfhbMqyUWbPNlr89qicme1wLWst9jJWAtsY9te+0qvKjikwrnFNpWoESRZyyh1efM+hfUmOEFmpopjQUWKfOEAo+oOGYOofGTaHakuratEfPIix/IkzMtyKHP0rBSuaLlS9p4OtWN+hi+9TE86mN41MfwqY90NnsC9di266i4nTfRpk9rFxJNejjFDut4wmPHEy0dhyJlSvv9ae5vt5x3eVt/572R6d59J178QJ7f8949epi+9TA96mF61MM8hh6rJ1CPPYVXVfy+wucuetjfU/40ac1218WNG3fk/u/6DKsvU3/6tGa76+PGbdenwfWuz19CgN+1",
+    "project/msg/na/sellregion.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABq4AAAGlRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja3ZTPK0RRFMc/z/gxKSWlLMRdsJPuHRRKoflBmbdh+aLB+FVmxNvYWLPiL5j8CYqdjaWlpcQfYGshu9F9cx4zfs2QhZw6fd9553vPufd7bnfSjQ8SmEM9MF4KMEZro7XukXi4Tli+ZcGTU4otv1gsFlckDnFc+FdlnGapFeJJBE7bQTmf17mI2J2BW8bZk1yIugE6e6HggMsoHikmSJPAY5kMPhk80uywikdc/iyQwCXFDNPMMoVHkk1WWUDTz0rw/VW9PD5rZNmmn0XWyfE73U1N3WuvN8IQuuJM1jpkPhZao9FAY2uR4CbA6N1jweYOOOy2cdPZuWtz0/GbAhVWF8zKchotz84I2Oe9LQPZl1WwLh72LY/tLbsUt9YA9DklR3odOSUP7smbXg+CbZKPCSbDg4rlyKDQKEygkkKxyC5KpqvYYps8G2RZwn+3YgjFPS1zY9fHt4pYlfxART4mHanas2y/eV9lciqZTv0n/c239TdV9DdV9Dc/1N8qt/cH9X4S7JJ8XHD+Q73DN+G7qleu+0z7r1ivE3hl1T6HZ+jXyXQ="
+  },
+  "Known": [
+    {
+      "Path": "/msg/enggb/item.msgbnd.dcx",
+      "Count": 0
+    },
+    {
+      "Path": "/msg/engus/item.msgbnd.dcx",
+      "Count": 7
+    },
+    {
+      "Path": "/msg/engus/menu.msgbnd.dcx",
+      "Count": 3
+    },
+    {
+      "Path": "/msg/na/sellregion.msgbnd.dcx",
+      "Count": 0
+    }
+  ],
+  "Log": [],
+  "Failed": [],
+  "Loaded": [
+    {
+      "Path": "/msg/enggb/item.msgbnd.dcx",
+      "Language": "EnglishUK",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 10 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 10 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 11 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 11 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 18 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 20 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 20 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 24 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 24 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "enggb 8000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "enggb 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "enggb 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "enggb 8000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/engus/item.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 10 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 10 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 10 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 11 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 11 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 11 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 18 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 18 200 ",
+              "Added"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 20 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 20 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 20 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 24 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 24 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 24 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "engus 8000 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "engus 8000 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 8000 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "engus 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "engus 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/engus/menu.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Talk Messages",
+          "Internal": "Talk_Messages",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "engus 1 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "engus 1 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 33,
+          "Name": "Fmg_33.fmg",
+          "Display": "Blood Gems",
+          "Internal": "Description_Blood_Gem",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "engus 33 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 33 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 33 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "engus 33 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 9000,
+          "Name": "Fmg_9000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "engus 9000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "engus 9000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "engus 9000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "engus 9000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/na/sellregion.msgbnd.dcx",
+      "Language": "SellRegion",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Sell Region",
+      "Fmgs": [
+        {
+          "ID": 0,
+          "Name": "Fmg_0.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "na 0 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "na 0 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "na 0 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "na 0 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "na 0 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "na 1 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "na 1 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "na 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "na 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "na 1 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "na 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "na 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "na 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "na 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "Edits": [
+    {
+      "Kind": "Text",
+      "File": "/msg/engus/item.msgbnd.dcx",
+      "Fmg": 10,
+      "Index": 1,
+      "Id": 0,
+      "Text": "changed 名\nline"
+    },
+    {
+      "Kind": "Text",
+      "File": "/msg/engus/item.msgbnd.dcx",
+      "Fmg": 11,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Add",
+      "File": "/msg/engus/item.msgbnd.dcx",
+      "Fmg": 10,
+      "Index": -1,
+      "Id": 102,
+      "Text": "new"
+    },
+    {
+      "Kind": "Id",
+      "File": "/msg/engus/item.msgbnd.dcx",
+      "Fmg": 11,
+      "Index": 1,
+      "Id": 900,
+      "Text": null
+    },
+    {
+      "Kind": "Delete",
+      "File": "/msg/engus/menu.msgbnd.dcx",
+      "Fmg": 1,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Duplicate",
+      "File": "/msg/engus/menu.msgbnd.dcx",
+      "Fmg": 1,
+      "Index": 1,
+      "Id": 104,
+      "Text": null
+    }
+  ],
+  "Unsaved": [
+    "/msg/engus/item.msgbnd.dcx|10",
+    "/msg/engus/item.msgbnd.dcx|11",
+    "/msg/engus/menu.msgbnd.dcx|1"
+  ],
+  "Saved": {
+    "project/msg/engus/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAADyYAAALZRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja5ZbLaxNRFMZ/ebQJLQERBRdCB1EoImUmTTEVC1X6sthQsOjCQJu2aVrRpLTxtXFViq7sQqrL/g22u4KIK5cFQSpUcOvOZVuwkTtzhkymyXQasyh6wp3vntzvnDs5X86duZnqS2BagCjQazkYhq4buq5fFD8ZFlbRmmyHLF/xS6VSaSNg+Tb2hqEFmAiUOcpXZiPNsH4W3js4aYm38VQztAI/HJwxWbNxPgKngXiwzFmWNRu3onAGWPLgTLTAOeCrg7Mqazb+aoXeNmgP1easxOD8JXgRghTXSDPIDUboJ800GYpkSDPCIjnS9Mk34/STYpDb3OIOQ6QZ4BE5xjHQ6WDG9LwyFigyS5YFOphkjjyN2t/wtf9xMiYbnDHus0bHyZhocMYkuvlpbNZuulxZle1KfwZVD0WjJkrLmfNPHzb3lD+8vLavqK943ab+vrEvG1cVJ7KxmYoA6/e29xT/7bfvv1Xn3+8ZPWiy+1d2UD2vYlWcOkNKwEsO2zQwI3O155wMZWGXr/b4LMO+7ysBayhT97YSsAYOXlB8TbBdcFTwmeAbQduy5MnxmEU0s9+sq0KNSZ6jSW9pzLNAgQdkmaIITDFLxozOMo1GbKyFh2b3ZcG8Pq2ZvwuNn8TGerbXdjTiPnmdVXmqAxRy5B07LV8oapm8NjAyWNZTnb0BqXFE9HxXQ081lAVc+gVdfsilZ9ilZ5NLT6X3UsgaTtsS3KVS5+suPavravisu+Gz7kYddQ+azy27XyJH9EvWo57u/nHWt8lV32ZXfT+69tqx88i6HTckOCxY+fuTjj6ptXZUrZM+a52sqDXkKEiPVVrQfJ6ftPruC15w1XPG4xyKH+scqh7pXf1avM6qvPpOmH9Jj0TdeiR86pHwqUfiL/RYPYF6HAhelvW7gk889LDfp+rTpDLaWxcvbmdN7v+uT7e8mdanT2W0tz5eXLc+Za5/ff4A1gncJA==",
+    "project/msg/engus/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABnQAAAHBRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZTNLgNRFMd/0/qKkNgQsTHCwkJkpiWhifgIimgjVCIyiVRKdWGaUO/AiieQPoLEA/ACEksLEiuJFxC7yp05V6vGpAkLpzn5z7n3f89tf/dO59LzY3hh0ATM+AW2bVm2ZVlDUk9ExFVSLng3/Fr5K5VKZUtqrTMR1RHuazzt0ktrOQrX3WAaVU9G1mu9isIAkK7x5GROa1czDA9C2YA0CRySzJJiAYccWUpkcUhxTB6HeRnZYYE0SVZZZoMlHBY5JM8ONqPse89h/YqUOGCPI0bZpYDL3+weJ97Q/o13nMTyPtWu0CvnqaSrrc1TXavsW+tZjwKJp7dLNT59sxlR42ec9wv2zxXqzNVYC9Cqzgg45XvsSfq3DQ6AgtRReda1umV3kiqagRHDT2SvC8PP2rgVfRHtkPmY6Kqouk/+d3LJc8IxJraXFuOYvNKZmXooP5rE/tAVD3DFxKUiTxH3k5EKt1gys665mEpWeWca5J2r4R2p4/tb3pqzjkfdR+b1uiXRlQDe6qb7lCzv9wfPhXP+yRcP9IWz1qRy/5Dvs6i+zxN1/7fbAXz1e/8T46/z4ZzDvPWsq95g3h/1ucEX"
+  }
+}

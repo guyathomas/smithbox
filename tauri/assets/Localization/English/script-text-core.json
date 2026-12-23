@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "TEXT_Save_FMG_Gone", "Text": "{0} isn't in the file any more, so its changes can't be saved. The file was changed since it was loaded." },
+    { "Key": "TEXT_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library." }
+  ]
+}
