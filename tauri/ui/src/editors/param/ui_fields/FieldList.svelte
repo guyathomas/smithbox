@@ -4,6 +4,8 @@
   import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
+  import Distribution from '../references/Distribution.svelte'
+  import Graph from '../references/Graph.svelte'
   import { cogMenu, fieldMenu, settingKeys, type FieldActions, type PanelSettings } from './menus'
 
   /** Every view of the Param Editor writes into this one. */
@@ -46,6 +48,8 @@
       : api.call('param/view/search', { view: view.view, rows: null, fields: text })
   const toggleModified = () => void search(isModified ? '' : modified).catch(report)
 
+  let counted = $state<string>()
+
   /** For the param that is shown when the menu opens. */
   const actions = (param: string): FieldActions => ({
     pin: (change) => void api.call('param/fields/pin', { param, change }).catch(report),
@@ -53,6 +57,10 @@
     compare: (path) => void api.call('param/fields/compare', { view: view.view, param, path }).catch(report),
     searchRows: (text) =>
       void api.call('param/view/search', { view: view.view, rows: text, fields: null }).catch(report),
+    count:
+      settings.ParamEditor_Field_Context_Display_Field_Value_Distribution === false
+        ? undefined
+        : (name) => (counted = name),
   })
 
   defineShortcuts([
@@ -116,7 +124,12 @@
         bind:open={() => closed[param] ?? [], (paths) => (closed[param] = paths)}
       />
     </div>
+    {#if !panel.isStay}<Graph view={view.view} />{/if}
   </div>
+{/if}
+
+{#if counted !== undefined}
+  <Distribution view={view.view} field={counted} onclose={() => (counted = undefined)} />
 {/if}
 
 <style>
