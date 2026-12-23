@@ -1,4 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
@@ -31,6 +32,10 @@ pub struct HavokBinder {
     pub(super) stored: HashMap<u32, Stored>,
     pub(super) open: BTreeMap<u32, DocId>,
     pub(super) version: u64,
+    /// How often it was written, which a save counts before others can read the file again.
+    pub(super) writes: Arc<AtomicU64>,
+    /// How many of these the list knows of. When they differ, `stored` isn't right.
+    pub(super) known_writes: u64,
     pub(super) originals: HashMap<u32, Original>,
 }
 
@@ -145,6 +150,12 @@ impl HavokBinder {
     /// Demon's Souls and Dark Souls: a file of its own instead of a binder.
     pub fn is_loose(&self) -> bool {
         is_loose(&self.path)
+    }
+
+    /// The list and the binder on the disk as of now. `None` while a save has written the binder and the list doesn't know yet.
+    pub(super) fn state(&self) -> Option<(DocId, u64, u64)> {
+        let writes = self.writes.load(SeqCst);
+        (writes == self.known_writes).then_some((self.id, self.version, writes))
     }
 
     pub(super) fn existing(&self, file: u32) -> Result<&BinderEntry> {

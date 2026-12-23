@@ -297,6 +297,28 @@ impl Drop for World {
     }
 }
 
+/// What the page hears.
+#[derive(Default)]
+struct Events(parking_lot::Mutex<Vec<Event>>);
+
+impl EventSink for Events {
+    fn send(&self, event: &Event) {
+        self.0.lock().push(event.clone());
+    }
+}
+
+impl Events {
+    fn of(world: &World) -> Arc<Self> {
+        let events = Arc::new(Self::default());
+        world.host.subscribe(events.clone());
+        events
+    }
+
+    fn take(&self) -> Vec<Event> {
+        std::mem::take(&mut *self.0.lock())
+    }
+}
+
 fn first_variant(document: &HavokDocument) -> Place {
     Place::parse(document, document.root, "namedVariants[0]").unwrap()
 }
@@ -455,6 +477,191 @@ fn compressed_again_after_an_undo() {
     let saved = world.saved(CHARACTERS).swap_remove(0);
     assert_eq!(saved.name.as_deref(), Some("x.hkx.dcx"));
     assert_eq!(sb_containers::decompress(&saved.bytes).unwrap().0, vanilla());
+}
+
+/// A step changes a file only in what it is about, also after a save and after a step of another view.
+#[test]
+fn undo_of_a_compressed_file() {
+    let compressed = |world: &World| -> Vec<(String, bool)> {
+        let is_dcx = |file: BinderFile| (file.name.unwrap(), sb_containers::is_dcx(&file.bytes));
+        world.saved(CHARACTERS).into_iter().map(is_dcx).collect()
+    };
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&[("a.hkx", vanilla())]))].into());
+    world.open(CHARACTERS);
+    let a = world.uid(CHARACTERS, "a.hkx");
+    let rename = || FileChange::Rename { file: a, name: "x".to_owned() };
+    world.change(CHARACTERS, rename()).unwrap();
+    world.change(CHARACTERS, FileChange::Compress(vec![a])).unwrap();
+    world.save(SaveScope::All);
+    assert_eq!(compressed(&world), [("x.hkx.dcx".to_owned(), true)]);
+    world.undo();
+    world.undo();
+    world.save(SaveScope::All);
+    assert_eq!(compressed(&world), [("a.hkx".to_owned(), false)]);
+
+    let other = HistoryId { editor: HAVOK, view: 7 };
+    world.change(CHARACTERS, FileChange::Compress(vec![a])).unwrap();
+    rename().execute(&world.cx(), other, &path(CHARACTERS)).unwrap();
+    world.save(SaveScope::All);
+    world.undo();
+    assert_eq!(world.names(CHARACTERS), ["x.hkx"]);
+    world.edit(|project| project.undo(other).map(drop));
+    world.save(SaveScope::All);
+    assert_eq!(compressed(&world), [("a.hkx".to_owned(), false)]);
+}
+
+/// Two files change names, and one of them is opened, copied or exported while that is saved.
+#[test]
+fn reads_during_a_save() {
+    let named = |name: &str| {
+        let mut document = HavokDocument::read(&vanilla(), &profile::SDT, None).unwrap();
+        let mut draft = Draft::new(&document);
+        draft.set_field(&first_variant(&document), "name", name).unwrap();
+        let edits = draft.finish().unwrap();
+        edits.apply_to(&mut document).unwrap();
+        document.write().unwrap()
+    };
+    let mut files = vec![("a.hkx".to_owned(), named("A")), ("b.hkx".to_owned(), named("B"))];
+    files.extend((0..40).map(|number| (format!("{number}.bin"), vec![number; 200_000])));
+    let files: Vec<_> = files.iter().map(|(name, data)| (&**name, data.clone())).collect();
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&files))].into());
+    world.open(CHARACTERS);
+    let [mut a, mut b] = ["a.hkx", "b.hkx"].map(|name| world.uid(CHARACTERS, name));
+    let folder = world.folder.join("exported");
+    fs::create_dir_all(&folder).unwrap();
+    for round in 0..12 {
+        for (file, name) in [(a, "c"), (b, "a"), (a, "b")] {
+            world.change(CHARACTERS, FileChange::Rename { file, name: name.to_owned() }).unwrap();
+        }
+        (a, b) = (b, a);
+        // The file with the name a.hkx
+        let expected = if round % 2 == 0 { "B" } else { "A" };
+        std::thread::scope(|scope| {
+            let save = scope.spawn(|| world.save(SaveScope::All));
+            std::thread::sleep(std::time::Duration::from_millis(round % 6));
+            match round % 3 {
+                0 => {
+                    let doc = open_file(&world.cx(), None, a).unwrap();
+                    let name = world.read(|project, _| {
+                        name_in(project.parts.get::<HavokDocs>().unwrap().get(doc).unwrap().document())
+                    });
+                    assert_eq!(name, expected);
+                }
+                1 => {
+                    let written = export(&world.cx(), &[a], &folder).unwrap();
+                    let data = fs::read(&written[0]).unwrap();
+                    assert_eq!(name_in(&HavokDocument::read(&data, &profile::SDT, None).unwrap()), expected);
+                }
+                _ => {
+                    let clipboard = world.read(|_, bank| Clipboard::copy(bank, &[a])).unwrap();
+                    let pasted = world.change(CHARACTERS, FileChange::Paste(clipboard)).unwrap()[0];
+                    save.join().unwrap();
+                    world.save(SaveScope::All);
+                    let name = world.read(|_, bank| bank.file(pasted).unwrap().1.name.to_string());
+                    assert_eq!(saved_name(&world, CHARACTERS, &name), expected);
+                }
+            }
+        });
+        world.save(SaveScope::All);
+        // Closes the documents again
+        world.edit(|project| {
+            project.forget(LIST)?;
+            project.forget(FILE)
+        });
+        world.open(CHARACTERS);
+    }
+}
+
+/// The page hears of unsaved files, also when binders are opened and closed around them.
+#[test]
+fn unsaved_files_stay_known() {
+    let world = World::of_fixture();
+    let events = Events::of(&world);
+    let last = || {
+        let mut last = None;
+        for event in events.take() {
+            if let Event::FilesChanged(files) = event {
+                last = Some(files.unsaved.len());
+            }
+        }
+        last
+    };
+    world.open(BEHAVIORS);
+    world.rename_variant(world.uid(BEHAVIORS, "c0000.hkx"), "x");
+    assert_eq!(last(), Some(1));
+    world.open(CHARACTERS);
+    world.open(COLLISIONS);
+    assert!(last().is_none_or(|count| count == 1));
+    assert_eq!(world.unsaved().len(), 1);
+}
+
+/// What the binder on the disk doesn't have any more, or can't have.
+#[test]
+fn lists_that_differ_from_the_disk() {
+    let files = [("a.hkx", vanilla()), ("b.hkx", vanilla()), ("c.hkx", vanilla())];
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&files))].into());
+    let write = |change: &dyn Fn(&mut Bnd4)| {
+        let mut binder = Bnd4 { files: world.saved(CHARACTERS), ..Bnd4::default() };
+        change(&mut binder);
+        fs::write(world.folder.join(format!("project{CHARACTERS}")), binder.to_bytes().unwrap()).unwrap();
+    };
+    let on_disk = || -> Vec<String> { world.saved(CHARACTERS).into_iter().map(|file| file.name.unwrap()).collect() };
+    world.open(CHARACTERS);
+    let [a, b, c] = ["a.hkx", "b.hkx", "c.hkx"].map(|name| world.uid(CHARACTERS, name));
+
+    // Another program takes away a file with changes and one without, while the list has changed here
+    world.rename_variant(a, "changed");
+    world.change(CHARACTERS, FileChange::Rename { file: c, name: "d".to_owned() }).unwrap();
+    write(&|binder| drop(binder.files.drain(..2)));
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.saved.len(), report.warnings.len()), (1, 1), "{report:?}");
+    assert_eq!(on_disk(), ["a.hkx", "d.hkx"]);
+    assert_eq!(world.names(CHARACTERS), ["a.hkx", "d.hkx"]);
+    assert_eq!(saved_name(&world, CHARACTERS, "a.hkx"), "changed");
+    assert!(world.unsaved().is_empty());
+    assert!(open_file(&world.cx(), None, b).is_err());
+    world.undo();
+    world.save(SaveScope::All);
+    assert_eq!(on_disk(), ["a.hkx", "c.hkx"]);
+
+    // A deleted file with unsaved changes doesn't hold the list
+    world.rename_variant(a, "never saved");
+    world.change(CHARACTERS, FileChange::Delete(vec![a])).unwrap();
+    world.save(SaveScope::All);
+    write(&|binder| binder.files.push(BinderFile::new(FileFlags::FLAG1, 9, Some("late.hkx".to_owned()), vanilla())));
+    world.open(CHARACTERS);
+    assert_eq!(world.names(CHARACTERS), ["c.hkx"], "an undo can bring it back");
+    world.edit(|project| {
+        project.forget(LIST)?;
+        project.forget(FILE)
+    });
+    let events = Events::of(&world);
+    let list = world.read(|_, bank| bank.binder(&path(CHARACTERS)).unwrap().id);
+    world.open(CHARACTERS);
+    assert_eq!(world.names(CHARACTERS), ["c.hkx", "late.hkx"]);
+    let is_told = |event: &Event| matches!(event, Event::DocChanged(changed) if changed.docs.contains(&list));
+    assert!(events.take().iter().any(is_told), "other views don't know of the new list");
+    assert!(world.unsaved().is_empty());
+
+    // A name that Shift-JIS doesn't have
+    write(&|binder| binder.unicode = false);
+    world.change(CHARACTERS, FileChange::Rename { file: c, name: "é😀".to_owned() }).unwrap();
+    world.save(SaveScope::All);
+    assert_eq!(on_disk(), ["e??.hkx", "late.hkx"]);
+    open_file(&world.cx(), None, c).unwrap();
+    world.change(CHARACTERS, FileChange::Compress(vec![c])).unwrap();
+    world.save(SaveScope::All);
+    assert_eq!(on_disk(), ["e??.hkx.dcx", "late.hkx"]);
+}
+
+/// A compressed name that is taken.
+#[test]
+fn compressed_names_that_are_taken() {
+    let files = [("a.hkx", vanilla()), ("a.hkx.dcx", vanilla())];
+    let world = World::new(&[(format!("project{CHARACTERS}"), binder(&files))].into());
+    world.open(CHARACTERS);
+    let error = world.change(CHARACTERS, FileChange::Compress(vec![world.uid(CHARACTERS, "a.hkx")])).unwrap_err();
+    assert_eq!(error.code, ErrorCode::Refused);
 }
 
 /// A file that can't be read is left alone, and the binder can still be saved.

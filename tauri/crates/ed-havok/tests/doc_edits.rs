@@ -408,6 +408,8 @@ fn records_that_are_out() {
     assert_eq!(read(&open), ["c"]);
 }
 
+type Change<'a> = &'a dyn Fn(&mut Draft) -> Result<()>;
+
 /// Two views change a list and what is in it, and are undone in either order.
 #[test]
 fn lists_that_are_replaced_and_changed() {
@@ -421,13 +423,13 @@ fn lists_that_are_replaced_and_changed() {
         (0..items.len()).filter_map(|index| ed_havok::doc_model::item(items, index)).collect()
     };
     let texts = |texts: &[&str]| -> Vec<Value> { texts.iter().map(|text| Value::from(*text)).collect() };
-    let first: [&dyn Fn(&mut Draft) -> Result<()>; 4] = [
+    let first: [Change; 4] = [
         &|draft| draft.remove(&names, 0),
         &|draft| draft.remove(&names, 2).and_then(|()| draft.remove(&names, 0)),
         &|draft| draft.insert(&names, 0, "new"),
         &|draft| draft.set(&names, texts(&["d"])).and_then(|()| draft.push(&names, "e").map(drop)),
     ];
-    let second: [&dyn Fn(&mut Draft) -> Result<()>; 3] = [
+    let second: [Change; 3] = [
         &|draft| draft.set(&names, texts(&["f"])),
         &|draft| draft.insert(&names, 0, "g").and_then(|()| draft.set(&names, texts(&["h", "i"]))),
         &|draft| draft.set_item(&names, 0, "j").and_then(|()| draft.remove(&names, 0)),

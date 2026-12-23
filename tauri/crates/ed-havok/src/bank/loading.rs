@@ -1,10 +1,11 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::sync::atomic::AtomicU64;
 use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, HistoryId, Project, Result, TaskContext};
-use sb_edit::{DocKey, Edit, UnsavedRule};
+use sb_edit::{wait_for_saves, DocKey, Edit, Replaced, UnsavedRule};
 use sb_havok::HavokDocument;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::VfsPath;
@@ -34,35 +35,38 @@ pub fn open_binder(cx: &TaskContext, view: Option<HistoryId>, category: Category
         }
     };
     retry(cx, path, prepare, |project, entries| {
-        // Outside of the project, so that both can be changed
-        let mut bank = project.parts.remove::<HavokBank>().unwrap_or_default();
-        let result = bank.place(project, category, path, entries).and_then(|()| {
+        let changed = HavokBank::outside(project, |project, bank| {
+            let changed = bank.place(project, category, path, entries)?;
             if let Some(view) = view {
                 let shown = bank.shown(view).filter(|shown| shown.category == category && shown.binder == *path);
                 let file = shown.and_then(|shown| shown.file).filter(|file| bank.file(*file).is_ok());
                 bank.show(view, Some(Shown { category, binder: path.clone(), file }));
             }
-            bank.close_unneeded(project, category.editor(), path)
-        });
-        project.parts.insert(bank);
-        result
+            bank.close_unneeded(project, category.editor(), path)?;
+            Ok(changed)
+        })?;
+        match changed {
+            // The other views that show it have to know
+            Some(list) => project.replace(&[list], |_| Ok(Replaced::AsSaved)),
+            None => Ok(()),
+        }
     })
 }
 
 /// Reads something of a binder without a lock and then changes the project with it, again when the list of the binder
-/// changed or was saved in between.
+/// changed or was saved in between. What is read waits for a save by itself, and then the names in the list are the old ones.
 pub(super) fn retry<T, R>(
     cx: &TaskContext,
     path: &VfsPath,
     prepare: impl Fn() -> Result<T>,
     change: impl Fn(&mut Project, T) -> Result<R>,
 ) -> Result<R> {
-    let version = |project: &Project| project.parts.get::<HavokBank>().ok()?.binder(path).map(HavokBinder::version);
+    let paths = [path.clone()];
     for _ in 0..10 {
-        let before = cx.read(|project| Ok(version(project)))?;
-        let prepared = prepare()?;
-        let done = cx.edit(|project| match version(project) == before {
-            true => change(project, prepared).map(Some),
+        let before = states(cx, &paths)?;
+        let prepared = prepare();
+        let done = cx.edit(|project| match states_of(project, &paths).as_ref() == Some(&before) {
+            true => change(project, prepared?).map(Some),
             false => Ok(None),
         })?;
         if let Some(done) = done {
@@ -70,6 +74,40 @@ pub(super) fn retry<T, R>(
         }
     }
     Err(AppError::conflict(format!("{path} changes all the time")))
+}
+
+/// Reads something of several binders in the same way, without changing the project.
+pub(super) fn read_steadily<T>(cx: &TaskContext, paths: &[VfsPath], read: impl Fn() -> Result<T>) -> Result<T> {
+    for _ in 0..10 {
+        let before = states(cx, paths)?;
+        let found = read();
+        if cx.read(|project| Ok(states_of(project, paths).as_ref() == Some(&before)))? {
+            return found;
+        }
+    }
+    Err(AppError::conflict("The files change all the time"))
+}
+
+/// How binders are, and nothing for one that isn't open.
+type States = Vec<Option<(DocId, u64, u64)>>;
+
+/// `None` while a save has written one of them and the list doesn't know yet.
+fn states_of(project: &Project, paths: &[VfsPath]) -> Option<States> {
+    let bank = project.parts.get::<HavokBank>().ok();
+    let state = |path: &VfsPath| match bank.and_then(|bank| bank.binder(path)) {
+        Some(binder) => binder.state().map(Some),
+        None => Some(None),
+    };
+    paths.iter().map(state).collect()
+}
+
+fn states(cx: &TaskContext, paths: &[VfsPath]) -> Result<States> {
+    loop {
+        if let Some(states) = cx.read(|project| Ok(states_of(project, paths)))? {
+            return Ok(states);
+        }
+        wait_for_saves(cx)?;
+    }
 }
 
 /// Whether the list of a binder isn't the one on the disk, or can be brought back to one that isn't.
@@ -80,7 +118,7 @@ fn is_changed(project: &Project, binder: &HavokBinder) -> bool {
 /// Reads a file of an open binder, unless it is open, and gives its document (`HavokBank.LoadHavokFile`). The view, if there
 /// is one, shows it afterwards.
 pub fn open_file(cx: &TaskContext, view: Option<HistoryId>, file: u32) -> Result<DocId> {
-    let show = |project: &mut Project| {
+    let show = |project: &mut Project| -> Result<()> {
         let bank = project.parts.get_mut::<HavokBank>()?;
         if let Some(view) = view {
             let binder = bank.file(file)?.0;
@@ -93,24 +131,22 @@ pub fn open_file(cx: &TaskContext, view: Option<HistoryId>, file: u32) -> Result
     };
     let is_open = |project: &Project| -> Result<_> { Ok(project.parts.get::<HavokBank>()?.file(file)?.0.doc(file)) };
 
-    let contents = cx.read(|project| match is_open(project)? {
-        Some(doc) => Ok(Err(doc)),
-        None => Contents::of(project, file).map(Ok),
-    })?;
-    let document = match contents {
-        Err(doc) => {
-            cx.edit(show)?;
-            return Ok(doc);
-        }
-        Ok(contents) => contents.read()?,
+    let path = cx.read(|project| Ok(project.parts.get::<HavokBank>()?.file(file)?.0.path.clone()))?;
+    // Nothing is read of a file that is open
+    let prepare = || {
+        let contents = cx.read(|project| match is_open(project)? {
+            Some(_) => Ok(None),
+            None => Contents::of(project, file).map(Some),
+        })?;
+        contents.map(|contents| contents.read()).transpose()
     };
-    cx.edit(|project| {
+    retry(cx, &path, prepare, |project, document| {
         if let Some(doc) = is_open(project)? {
             show(project)?;
             return Ok(doc);
         }
-        let binder = project.parts.get::<HavokBank>()?.file(file)?.0;
-        let (path, editor) = (binder.path.clone(), binder.category.editor());
+        let document = document.ok_or_else(|| AppError::conflict(format!("{path} was closed")))?;
+        let editor = project.parts.get::<HavokBank>()?.file(file)?.0.category.editor();
         // Not its name, which can change
         let key = DocKey::new(editor, format!("{path}|{file}"));
         let doc = HavokDocs::open(project, key, UnsavedRule::AnyEdit, document)?;
@@ -207,17 +243,29 @@ impl HavokBank {
         Some(comparison)
     }
 
-    /// Puts what was read of a binder into the bank. `None` keeps the list as it is.
+    /// Takes the bank out of the project, so that both can be changed. The unsaved files are none in the meantime.
+    fn outside<R>(project: &mut Project, change: impl FnOnce(&mut Project, &mut Self) -> Result<R>) -> Result<R> {
+        let mut bank = project.parts.remove::<Self>().unwrap_or_default();
+        let result = change(project, &mut bank);
+        project.parts.insert(bank);
+        project.update_unsaved();
+        result
+    }
+
+    /// Puts what was read of a binder into the bank. `None` keeps the list as it is. The answer is the document of the list when
+    /// the binder was open with another one.
     fn place(
         &mut self,
         project: &mut Project,
         category: Category,
         path: &VfsPath,
         read: Option<Vec<(BinderEntry, Stored)>>,
-    ) -> Result<()> {
+    ) -> Result<Option<DocId>> {
         let needed = self.needed(project);
+        let mut changed = None;
         if let Some(read) = read {
-            if !self.binders.contains_key(path) {
+            let is_new = !self.binders.contains_key(path);
+            if is_new {
                 let id = project.open_doc(DocKey::new(category.editor(), path.as_str()), UnsavedRule::AnyEdit)?;
                 let binder = HavokBinder {
                     path: path.clone(),
@@ -229,13 +277,21 @@ impl HavokBank {
                     stored: HashMap::new(),
                     open: BTreeMap::new(),
                     version: 0,
+                    writes: Arc::new(AtomicU64::new(0)),
+                    known_writes: 0,
                     originals: HashMap::new(),
                 };
                 self.binders.insert(path.clone(), binder);
             }
-            let new = self.binder_mut(path)?.replace(project, read, &needed);
+            let binder = self.binder_mut(path)?;
+            let version = binder.version;
+            let new = binder.replace(project, read, &needed);
+            changed = (binder.version != version && !is_new).then_some(binder.id);
             for uid in new {
                 self.blocks.insert(uid..uid + 1, path.clone());
+            }
+            if changed.is_some() {
+                self.statuses.remove(path);
             }
         }
         // They are read again when a view opens them
@@ -246,7 +302,7 @@ impl HavokBank {
         for uid in unneeded {
             binder.close_file(project, uid)?;
         }
-        Ok(())
+        Ok(changed)
     }
 
     /// Closes the other binders of an editor that nothing needs.
@@ -277,17 +333,16 @@ impl HavokBank {
         if !project.parts.contains::<Self>() {
             return Ok(());
         }
-        let mut bank = project.parts.remove::<Self>().unwrap_or_default();
-        bank.shown.retain(|view, _| view.editor != editor);
-        let mut paths = Vec::new();
-        for binder in bank.binders.values_mut() {
-            if binder.editors.remove(editor) && binder.editors.is_empty() {
-                paths.push(binder.path.clone());
+        Self::outside(project, |project, bank| {
+            bank.shown.retain(|view, _| view.editor != editor);
+            let mut paths = Vec::new();
+            for binder in bank.binders.values_mut() {
+                if binder.editors.remove(editor) && binder.editors.is_empty() {
+                    paths.push(binder.path.clone());
+                }
             }
-        }
-        let result = paths.iter().try_for_each(|path| bank.close(project, path));
-        project.parts.insert(bank);
-        result
+            paths.iter().try_for_each(|path| bank.close(project, path))
+        })
     }
 }
 

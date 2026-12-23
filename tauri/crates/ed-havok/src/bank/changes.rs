@@ -4,7 +4,7 @@
 //! C# changes a copy of the binder in memory. Here a change is one of the list only, which says where the content of each file
 //! is. The content is copied and compressed when the binder is saved.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -18,8 +18,8 @@ use sb_project::vfs::VfsPath;
 
 use super::binder::{gone, read_entries, BinderEntry, Stored};
 use super::container::Container;
-use super::loading::{content, missing, retry};
-use super::names::{beside, file_name, is_file_name, renamed, stem, Names};
+use super::loading::{content, missing, read_steadily, retry};
+use super::names::{beside, file_name, is_dcx_name, is_file_name, renamed, stem, Names};
 use super::saving::compressed;
 use super::source::{From, Source};
 use super::{HavokBank, HavokBinder};
@@ -105,7 +105,9 @@ impl FileChange {
         let log = |key: &str, arguments: &[&str]| text(&format!("HAVOK_FileView_ContextAction_{key}"), arguments);
         match self {
             Self::Paste(clipboard) => {
-                let copies = cx.read(|project| Copies::of(project, source, clipboard))?.read(source)?;
+                let from = [clipboard.binder.clone()];
+                let read = || cx.read(|project| Copies::of(project, clipboard))?.read(source);
+                let copies = read_steadily(cx, &from, read)?;
                 let mut names = Names::new(files.entries.iter().map(|entry| &*entry.name));
                 for (copied, data) in copies {
                     let name = names.take(&copied.name);
@@ -155,6 +157,7 @@ impl FileChange {
             Self::Compress(compressed) => {
                 let container = source.existing_container(From::Project, &files.path)?;
                 let compression = files.usual_compression(&container);
+                let names = Names::new(files.entries.iter().map(|entry| &*entry.name));
                 for entry in files.with_names_of(compressed)? {
                     let is_compressed = match entry.compression {
                         Some(compression) => compression != DcxType::None,
@@ -162,6 +165,12 @@ impl FileChange {
                     };
                     if entry.is_compressed() || is_compressed {
                         plan.log.push(log("Compress_Skipped_Log", &[stem(&entry.name)]));
+                        continue;
+                    }
+                    // C# makes two files with one name, of which its list shows only one
+                    let name = format!("{}.dcx", entry.name);
+                    if names.has(&name) {
+                        plan.failed.push(AppError::refused(log("Rename_Name_Taken", &[file_name(&name), &files.name])));
                         continue;
                     }
                     if let Err(error) = check_compression(compression) {
@@ -172,8 +181,7 @@ impl FileChange {
                     plan.log.push(log("Compress_Log", &[stem(&entry.name), &name_of(compression)]));
                     // An undo after a save finds it compressed on the disk
                     plan.keep_undone(BinderEntry { compression: Some(DcxType::None), ..entry.clone() });
-                    let name = format!("{}.dcx", entry.name).into();
-                    plan.change(BinderEntry { name, compression: Some(compression), ..entry.clone() });
+                    plan.change(BinderEntry { name: name.into(), compression: Some(compression), ..entry.clone() });
                 }
             }
             Self::Recompress(changed, compression) => {
@@ -328,7 +336,7 @@ impl Copied {
 }
 
 impl Copies {
-    fn of(project: &Project, _: &Source, clipboard: &Clipboard) -> Result<Self> {
+    fn of(project: &Project, clipboard: &Clipboard) -> Result<Self> {
         let bank = project.parts.get::<HavokBank>()?;
         let open = bank.binder(&clipboard.binder).map(|binder| {
             // Files that were renamed since then are copied all the same
@@ -432,9 +440,7 @@ impl ListChange {
         let (from, to) = if is_undo { (&self.after, &self.before) } else { (&self.before, &self.after) };
         binder.entries = switch(&binder.entries, from, to);
         binder.version += 1;
-        for shown in bank.shown.values_mut().filter(|shown| shown.binder == self.path) {
-            shown.file = shown.file.filter(|file| binder.file(*file).is_some());
-        }
+        bank.hide_deleted(&self.path);
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(self.changed.clone()), reveal: None })
     }
 }
@@ -451,7 +457,7 @@ fn switch(list: &Arc<Vec<BinderEntry>>, from: &[BinderEntry], to: &Arc<Vec<Binde
     for entry in list.iter() {
         match (old.get(&entry.uid), new.get(&entry.uid)) {
             (Some(_), None) => {}
-            (Some(old), Some(new)) if old != new => result.push(BinderEntry::clone(new)),
+            (Some(old), Some(new)) => result.push(change_entry(entry, old, new)),
             _ => result.push(entry.clone()),
         }
     }
@@ -466,6 +472,27 @@ fn switch(list: &Arc<Vec<BinderEntry>>, from: &[BinderEntry], to: &Arc<Vec<Binde
         result.insert(at, entry.clone());
     }
     Arc::new(result)
+}
+
+/// Does to a file what makes `to` of `from`, and leaves the rest as it is. The ending `.dcx` of a name goes with the compression.
+fn change_entry(entry: &BinderEntry, from: &BinderEntry, to: &BinderEntry) -> BinderEntry {
+    let split = |entry: &BinderEntry| -> (String, String) {
+        let (name, ending) = entry.name.split_at(entry.name.len() - if is_dcx_name(&entry.name) { 4 } else { 0 });
+        (name.to_owned(), ending.to_owned())
+    };
+    let ((mut name, mut ending), old, new) = (split(entry), split(from), split(to));
+    if old.0 != new.0 {
+        name = new.0;
+    }
+    if old.1 != new.1 {
+        ending = new.1;
+    }
+    let mut compression = if from.compression == to.compression { entry.compression } else { to.compression };
+    if ending.is_empty() {
+        // It was compressed by a step that is undone
+        compression = compression.map(|_| DcxType::None);
+    }
+    BinderEntry { name: (name + &ending).into(), compression, ..entry.clone() }
 }
 
 impl Action for ListChange {
@@ -484,21 +511,27 @@ impl Action for ListChange {
 
 /// Writes files of binders into a folder, with their unsaved changes. They keep their names. The answer is their paths.
 pub fn export(cx: &TaskContext, files: &[u32], folder: &Path) -> Result<Vec<PathBuf>> {
-    let (source, files) = cx.read(|project| {
+    let binders: BTreeSet<VfsPath> = cx.read(|project| {
         let bank = project.parts.get::<HavokBank>()?;
-        let copied = files.iter().map(|file| {
-            let (binder, entry) = bank.file(*file)?;
-            Ok((binder.path.clone(), Copied::new(project, binder, entry)?))
-        });
-        Ok((Source::of(project)?, copied.collect::<Result<Vec<_>>>()?))
+        files.iter().map(|file| Ok(bank.file(*file)?.0.path.clone())).collect()
     })?;
-    let mut containers: HashMap<VfsPath, Container> = HashMap::new();
+    let binders = Vec::from_iter(binders);
+    let (source, files, containers) = read_steadily(cx, &binders, || {
+        let (source, files) = cx.read(|project| {
+            let bank = project.parts.get::<HavokBank>()?;
+            let copied = files.iter().map(|file| {
+                let (binder, entry) = bank.file(*file)?;
+                Ok((binder.path.clone(), Copied::new(project, binder, entry)?))
+            });
+            Ok((Source::of(project)?, copied.collect::<Result<Vec<_>>>()?))
+        })?;
+        let read = |path: &VfsPath| Ok((path.clone(), source.existing_container(From::Project, path)?));
+        let containers = binders.iter().map(read).collect::<Result<HashMap<_, _>>>()?;
+        Ok((source, files, containers))
+    })?;
     let mut written = Vec::new();
     for (done, (binder, file)) in files.iter().enumerate() {
         cx.progress(done, files.len())?;
-        if !containers.contains_key(binder) {
-            containers.insert(binder.clone(), source.existing_container(From::Project, binder)?);
-        }
         let (data, compression) = file.read(&source, &containers[binder])?;
         let data = compressed(&source, &data, compression)?;
         let path = folder.join(file_name(&file.entry.name));

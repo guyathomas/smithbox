@@ -2,8 +2,9 @@
 //! editors of events, params and textures save into the same ones.
 
 use std::borrow::Cow;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::mem;
+use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
@@ -71,6 +72,7 @@ struct Job {
     /// Files were added, removed, renamed or compressed in another way.
     is_list_changed: bool,
     files: Vec<ChangedFile>,
+    writes: Arc<AtomicU64>,
 }
 
 struct ChangedFile {
@@ -82,10 +84,18 @@ struct ChangedFile {
 /// What the bank has to know after a save.
 #[derive(Default)]
 struct Written {
+    /// The files as they are in the binder now, when its list was written.
+    list: Option<Vec<WrittenFile>>,
     /// The contents of files that are no longer in the binder.
     deleted: Vec<(u32, Arc<[u8]>)>,
     /// These couldn't be written and are still unsaved.
     failed: Vec<DocId>,
+}
+
+struct WrittenFile {
+    uid: u32,
+    /// `None` for one that couldn't be written, because another program took it away.
+    name: Option<Arc<str>>,
 }
 
 impl Job {
@@ -111,6 +121,7 @@ impl Job {
             stored: binder.stored.clone(),
             is_list_changed,
             files,
+            writes: binder.writes.clone(),
         }))
     }
 
@@ -118,18 +129,21 @@ impl Job {
         let list = self.is_list_changed.then_some(self.id);
         let docs = list.into_iter().chain(self.files.iter().map(|file| file.doc)).collect();
         let written = Arc::new(Mutex::new(Written::default()));
-        let (path, id, entries) = (self.path.clone(), self.id, self.is_list_changed.then(|| self.entries.clone()));
+        let (path, id) = (self.path.clone(), self.id);
         let (result, name) = (written.clone(), path.as_str().to_owned());
         PendingFile::new(name, docs, paths(&path), move |files| {
             *written.lock() = self.write(files)?;
+            // While nobody can read it yet
+            self.writes.fetch_add(1, SeqCst);
             Ok(())
         })
         .on_saved(move |project| {
-            let written = mem::take(&mut *result.lock());
+            let mut written = mem::take(&mut *result.lock());
             if let Ok(bank) = project.parts.get_mut::<HavokBank>() {
                 if let Some(binder) = bank.binders.get_mut(&path).filter(|binder| binder.id == id) {
-                    binder.saved(entries.as_deref(), written.deleted);
+                    binder.saved(written.list.take(), mem::take(&mut written.deleted));
                     bank.statuses.remove(&path);
+                    bank.hide_deleted(&path);
                 }
             }
             written.failed.into_iter().for_each(|doc| project.mark_unsaved(doc));
@@ -139,12 +153,15 @@ impl Job {
     fn write(&self, files: &SaveFiles) -> Result<Written> {
         let mut container = self.source.existing_container(From::Project, &self.path)?;
         let mut written = Written::default();
-        if self.is_list_changed {
-            written.deleted = self.write_list(&mut container)?;
-        }
         let stored = |entry: &BinderEntry| self.stored.get(&entry.uid).ok_or_else(gone);
         let places = match self.is_list_changed {
-            true => (0..self.entries.len()).map(Some).collect(),
+            true => {
+                let (list, deleted) = self.write_list(&mut container, files)?;
+                let mut next = 0..;
+                let places = list.iter().map(|file| file.name.as_ref().and_then(|_| next.next())).collect();
+                (written.list, written.deleted) = (Some(list), deleted);
+                places
+            }
             false => find_places(&container, self.entries.iter().map(stored).collect::<Result<Vec<_>>>()?.into_iter()),
         };
 
@@ -189,8 +206,8 @@ impl Job {
     }
 
     /// Gives the binder the files of the list, in its order. What another editor added since the list was read stays, behind
-    /// them. The answer is the contents of those that aren't in the list any more, for an undo.
-    fn write_list(&self, container: &mut Container) -> Result<Vec<(u32, Arc<[u8]>)>> {
+    /// them. The answer is the files, and the contents of those that aren't in the list any more, for an undo.
+    fn write_list(&self, container: &mut Container, files: &SaveFiles) -> Result<(Vec<WrittenFile>, Deleted)> {
         let known: Vec<(&u32, &Stored)> = self.stored.iter().collect();
         let places = find_places(container, known.iter().map(|(_, stored)| *stored));
         let mut old: Vec<Option<BinderFile>> = mem::take(container.files_mut()).into_iter().map(Some).collect();
@@ -201,14 +218,23 @@ impl Job {
             }
         }
 
-        let files = container.files_mut();
+        let mut new = Vec::with_capacity(self.entries.len());
+        let mut list = Vec::with_capacity(self.entries.len());
         for entry in self.entries.iter() {
             let mut file = match self.stored.get(&entry.uid) {
                 Some(Stored::Memory(data)) => {
                     let name = Some(String::new());
                     BinderFile::new(entry.flags, entry.id, name, data.to_vec())
                 }
-                _ => on_disk.remove(&entry.uid).ok_or_else(|| missing(&self.source, &entry.name))?,
+                _ => match on_disk.remove(&entry.uid).or_else(|| self.open_file(entry)) {
+                    Some(file) => file,
+                    // The others are saved all the same
+                    None => {
+                        files.warn(missing(&self.source, &entry.name).message);
+                        list.push(WrittenFile { uid: entry.uid, name: None });
+                        continue;
+                    }
+                },
             };
             if file.name.as_deref().unwrap_or_default() != &*entry.name {
                 file.name = Some(entry.name.to_string());
@@ -219,12 +245,27 @@ impl Job {
             {
                 file.bytes = data;
             }
-            files.push(file);
+            let name = match container.written_name(&entry.name) {
+                name if name == *entry.name => entry.name.clone(),
+                name => name.into(),
+            };
+            list.push(WrittenFile { uid: entry.uid, name: Some(name) });
+            new.push(file);
         }
-        files.extend(old.into_iter().flatten());
-        Ok(on_disk.into_iter().map(|(uid, file)| (uid, file.bytes.into())).collect())
+        new.extend(old.into_iter().flatten());
+        *container.files_mut() = new;
+        Ok((list, on_disk.into_iter().map(|(uid, file)| (uid, file.bytes.into())).collect()))
+    }
+
+    /// A file with changes that another program took away. `None` when it has none, or can't be written.
+    fn open_file(&self, entry: &BinderEntry) -> Option<BinderFile> {
+        let file = self.files.iter().find(|file| file.uid == entry.uid)?;
+        let data = self.file_bytes(file, entry, &[]).ok()?;
+        Some(BinderFile::new(entry.flags, entry.id, Some(entry.name.to_string()), data))
     }
 }
+
+type Deleted = Vec<(u32, Arc<[u8]>)>;
 
 /// The content of a file, compressed as it has to be. `None` leaves it as it is.
 pub(super) fn compressed<'a>(source: &Source, data: &'a [u8], wanted: Option<DcxType>) -> Result<Cow<'a, [u8]>> {
@@ -237,16 +278,25 @@ pub(super) fn compressed<'a>(source: &Source, data: &'a [u8], wanted: Option<Dcx
 }
 
 impl HavokBinder {
-    /// After a save of the list `entries`, if that was written: every file of it is in the binder now, and the others are
-    /// only here.
-    fn saved(&mut self, entries: Option<&Vec<BinderEntry>>, deleted: Vec<(u32, Arc<[u8]>)>) {
+    /// After a save, with the list if that was written: every file of it is in the binder now, and the others are only here.
+    fn saved(&mut self, list: Option<Vec<WrittenFile>>, deleted: Deleted) {
         let mut seen: HashMap<Arc<str>, usize> = HashMap::new();
-        for entry in entries.into_iter().flatten() {
-            let count = seen.entry(entry.name.clone()).or_default();
-            self.stored.insert(entry.uid, Stored::Disk { name: entry.name.clone(), nth: *count });
+        let mut lost = HashSet::new();
+        for WrittenFile { uid, name } in list.into_iter().flatten() {
+            let Some(name) = name else {
+                self.stored.remove(&uid);
+                lost.insert(uid);
+                continue;
+            };
+            let count = seen.entry(name.clone()).or_default();
+            self.stored.insert(uid, Stored::Disk { name, nth: *count });
             *count += 1;
+        }
+        if !lost.is_empty() {
+            Arc::make_mut(&mut self.entries).retain(|entry| !lost.contains(&entry.uid));
         }
         self.stored.extend(deleted.into_iter().map(|(uid, data)| (uid, Stored::Memory(data))));
         self.version += 1;
+        self.known_writes = self.writes.load(SeqCst);
     }
 }

@@ -1,5 +1,6 @@
 //! The files that hold Havok files: the binders of every game, those split into a header and a data file, and loose files.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use sb_containers::binder::{Binder, FileFlags};
@@ -8,6 +9,7 @@ use sb_contract::Result;
 use sb_edit::SaveFiles;
 use sb_havok::file::read_compendium;
 use sb_havok::{HavokCompendium, HavokDocument, HavokFileInfo, HavokProfile};
+use sb_io::encoding::{decode_shift_jis, encode_shift_jis};
 use sb_io::SoulsFile;
 use sb_project::project_model::compress_for_save;
 use sb_project::vfs::{FileSystem, Text, VfsPath};
@@ -108,6 +110,18 @@ impl Container {
             }
         };
         files.write(path, &compress_for_save(plain, compression, text)?)
+    }
+
+    /// How a name is after it was written and read. Most binders before Dark Souls III have Shift-JIS, and `?` for what that
+    /// doesn't have.
+    pub fn written_name<'a>(&self, name: &'a str) -> Cow<'a, str> {
+        match self {
+            Self::Bnd4(Bnd4 { unicode: true, .. }, _) | Self::Bxf4(Bxf4 { unicode: true, .. }) | Self::Loose(_) => {
+                name.into()
+            }
+            _ if name.is_ascii() => name.into(),
+            _ => decode_shift_jis(&encode_shift_jis(name)).into(),
+        }
     }
 
     /// The file with a name, or else with that name in another folder (`HavokBank.ReadBinderDocument`).

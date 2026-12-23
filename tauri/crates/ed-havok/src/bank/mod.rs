@@ -113,16 +113,31 @@ impl HavokBank {
         };
     }
 
+    /// After files went out of the list of a binder.
+    fn hide_deleted(&mut self, path: &VfsPath) {
+        let Some(binder) = self.binders.get(path) else { return };
+        for shown in self.shown.values_mut().filter(|shown| shown.binder == *path) {
+            shown.file = shown.file.filter(|file| binder.file(*file).is_some());
+        }
+    }
+
     fn binder_mut(&mut self, path: &VfsPath) -> Result<&mut HavokBinder> {
         let missing = || AppError::not_loaded(format!("{path} isn't open any more"));
         self.binders.get_mut(path).ok_or_else(missing)
     }
 
-    /// The documents that must stay open: those with unsaved changes, those in a history and those that a view shows.
+    /// The documents that must stay open: those with unsaved changes, those in a history and those that a view shows. Not those
+    /// of a deleted file that no undo can bring back.
     fn needed(&self, project: &Project) -> BTreeSet<DocId> {
         let documents = project.documents();
-        let mut needed = project.docs_in_history();
-        needed.extend(documents.ids().filter(|doc| documents.is_unsaved(*doc)));
+        let in_history = project.docs_in_history();
+        let mut needed: BTreeSet<_> = documents.ids().filter(|doc| documents.is_unsaved(*doc)).collect();
+        for binder in self.binders.values().filter(|binder| !in_history.contains(&binder.id)) {
+            for (_, doc) in binder.open.iter().filter(|(file, _)| binder.file(**file).is_none()) {
+                needed.remove(doc);
+            }
+        }
+        needed.extend(in_history);
         for shown in self.shown.values() {
             let binder = self.binders.get(&shown.binder);
             needed.extend(binder.and_then(|binder| binder.doc(shown.file?)));
