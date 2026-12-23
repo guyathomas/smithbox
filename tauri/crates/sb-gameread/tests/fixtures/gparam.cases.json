@@ -1,0 +1,1643 @@
+[
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 2, but Elden Ring uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Length": 1840,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 6, but Elden Ring uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6A"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "A701"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 423 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a negative number of groups",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has -1 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups outside, and one twice",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "9C06"
+      },
+      {
+        "At": 124,
+        "Bytes": "FFFFFF7F"
+      },
+      {
+        "At": 134,
+        "Bytes": "32"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1784 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-SharedGroup 124 The file has the group é2 twice. The game only uses the first.",
+      "- Fatal GPARAM-Data 124 The group é2 says it has 2147483647 fields, but they do not fit in the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group without the end of its name",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "3406"
+      },
+      {
+        "At": 1688,
+        "Bytes": "61616161"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1680 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fields that do not work",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 140,
+        "Bytes": "9C06"
+      },
+      {
+        "At": 248,
+        "Bytes": "00"
+      },
+      {
+        "At": 276,
+        "Bytes": "10"
+      },
+      {
+        "At": 296,
+        "Bytes": "9C06"
+      },
+      {
+        "At": 328,
+        "Bytes": "9C06"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1904 Field 0 of the group é1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-Type 240 The field field01 has type 0, which the game doesn't know. It would leave out its values.",
+      "- Wrong GPARAM-Type 268 The field field02 has type 16, which the game doesn't know. It would leave out its values.",
+      "- Fatal GPARAM-Data 296 The 2 values of the field field03 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 324 The 2 values of the field field04 do not fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values that share an ID",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 956,
+        "Bytes": "01"
+      },
+      {
+        "At": 964,
+        "Bytes": "01"
+      },
+      {
+        "At": 972,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 956 The field field01 has two values with the ID 1.",
+      "- Notice GPARAM-SharedId 964 The field field02 has two values with the ID 1.",
+      "- Notice GPARAM-SharedId 972 The field field03 has two values with the ID 1.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more values than the count can say",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 661,
+        "Bytes": "00"
+      },
+      {
+        "At": 680,
+        "Bytes": "C401"
+      },
+      {
+        "At": 708,
+        "Bytes": "C702"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Count 932 The field field20 has more than 255 values, which this version of the format can't count. The game would only use 0 of them.",
+      "- Wrong GPARAM-Count 1191 The field field21 has more than 255 values, which this version of the format can't count. The game would only use 3 of them.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "IDs that are not in the list",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 952,
+        "Bytes": "4D"
+      },
+      {
+        "At": 956,
+        "Bytes": "FBFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID -5, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID 77, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "lists that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 52,
+        "Bytes": "9C06"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 52 The file says it has 1692 lists of IDs, but they do not fit in it.",
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID 1, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID 2, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 1, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 2, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 3, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a list outside, and none for a group",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 1128,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 1148,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1124 The list of IDs of group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID 1, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 92 The group é1 has values for the ID 2, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 1, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 2, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 3, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two lists for a group",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 1136,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a table of IDs for more groups",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-IdTable 20 The table of IDs doesn't fit the number of groups (3). The game would read it wrong.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no table of IDs",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "00"
+      },
+      {
+        "At": 48,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a negative table of IDs",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-IdTable 20 The table of IDs doesn't fit the number of groups (3). The game would read it wrong.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that share an ID in version 4",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Length": 1840,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that share an ID in version 5",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 2, but Nightreign uses 3 or 4 or 5 or 6. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Length": 1840,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 7",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 7, but Nightreign uses 3 or 4 or 5 or 6. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6A"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "CF01"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 463 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a negative number of groups",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has -1 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups outside, and one twice",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "3C07"
+      },
+      {
+        "At": 124,
+        "Bytes": "FFFFFF7F"
+      },
+      {
+        "At": 134,
+        "Bytes": "32"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1944 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-SharedGroup 124 The file has the group é2 twice. The game only uses the first.",
+      "- Fatal GPARAM-Data 124 The group é2 says it has 2147483647 fields, but they do not fit in the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group without the end of its name",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "D406"
+      },
+      {
+        "At": 1848,
+        "Bytes": "61616161"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1840 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fields that do not work",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 140,
+        "Bytes": "3C07"
+      },
+      {
+        "At": 250,
+        "Bytes": "00"
+      },
+      {
+        "At": 278,
+        "Bytes": "10"
+      },
+      {
+        "At": 296,
+        "Bytes": "3C07"
+      },
+      {
+        "At": 328,
+        "Bytes": "3C07"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 2064 Field 0 of the group é1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-Type 240 The field field01 has type 0, which the game doesn't know. It would leave out its values.",
+      "- Wrong GPARAM-Type 268 The field field02 has type 16, which the game doesn't know. It would leave out its values.",
+      "- Fatal GPARAM-Data 296 The 2 values of the field field03 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 324 The 2 values of the field field04 do not fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values that share an ID",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more values than the count can say",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 660,
+        "Bytes": "00"
+      },
+      {
+        "At": 680,
+        "Bytes": "C401"
+      },
+      {
+        "At": 708,
+        "Bytes": "C702"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that share an ID in version 6",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 2, but Armored Core VI uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Length": 1840,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 6, but Armored Core VI uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6A"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "A701"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 423 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values that share an ID in version 5",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 2, but Sekiro uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Length": 1840,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 6, but Sekiro uses 3 or 4 or 5. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6A"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "A701"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 423 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "IDs that are not in the list",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 952,
+        "Bytes": "4D"
+      },
+      {
+        "At": 956,
+        "Bytes": "FBFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-IdList 92 The group é1 has values for the ID -5, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Notice GPARAM-IdList 92 The group é1 has values for the ID 77, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that share an ID in version 5",
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [
+      {
+        "At": 964,
+        "Bytes": "CDCCCC3D01"
+      },
+      {
+        "At": 972,
+        "Bytes": "CDCCCC3D"
+      },
+      {
+        "At": 982,
+        "Bytes": "C0FF01"
+      },
+      {
+        "At": 990,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 996,
+        "Bytes": "F902155001"
+      },
+      {
+        "At": 1004,
+        "Bytes": "F9029550"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-SharedId 968 The field field01 has two values with the ID 1 at the time 0.1.",
+      "- Notice GPARAM-SharedId 984 The field field02 has two values with the ID 1 at the time NaN.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 2, but Dark Souls III uses 3. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Version 8 The file has format version 4, but Dark Souls III uses 3. The game doesn't check this. It would read the file wrong, and may crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6A"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "A701"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 423 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "IDs that are not in the list",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 952,
+        "Bytes": "4D"
+      },
+      {
+        "At": 956,
+        "Bytes": "FBFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-IdList 92 The group é1 has values for the ID -5, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Notice GPARAM-IdList 92 The group é1 has values for the ID 77, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Version 4 The file has format version 1, but Dark Souls II only uses 2. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Version 4 The file has format version 3, but Dark Souls II only uses 2. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6D"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups that do not fit",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "6A01"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has 362 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a negative number of groups",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 16 The file says it has -1 groups, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups outside, and one twice",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "A805"
+      },
+      {
+        "At": 116,
+        "Bytes": "FFFFFF7F"
+      },
+      {
+        "At": 125,
+        "Bytes": "32"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1540 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-SharedGroup 116 The file has the group é2 twice. The game only uses the first.",
+      "- Fatal GPARAM-Data 116 The group é2 says it has 2147483647 fields, but they do not fit in the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group without the end of its name",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "4005"
+      },
+      {
+        "At": 1444,
+        "Bytes": "61616161"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1436 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fields that do not work",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "A805"
+      },
+      {
+        "At": 228,
+        "Bytes": "00"
+      },
+      {
+        "At": 248,
+        "Bytes": "10"
+      },
+      {
+        "At": 260,
+        "Bytes": "A805"
+      },
+      {
+        "At": 284,
+        "Bytes": "A805"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1648 Field 0 of the group é1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-Type 220 The field field01 has type 0, which the game doesn't know. It would leave out its values.",
+      "- Wrong GPARAM-Type 240 The field field02 has type 16, which the game doesn't know. It would leave out its values.",
+      "- Fatal GPARAM-Data 260 The 2 values of the field field03 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 280 The 2 values of the field field04 do not fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values that share an ID",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 800,
+        "Bytes": "01"
+      },
+      {
+        "At": 808,
+        "Bytes": "01"
+      },
+      {
+        "At": 816,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more values than the count can say",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 529,
+        "Bytes": "00"
+      },
+      {
+        "At": 540,
+        "Bytes": "C401"
+      },
+      {
+        "At": 560,
+        "Bytes": "C702"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Count 776 The field field20 has more than 255 values, which this version of the format can't count. The game would only use 0 of them.",
+      "- Wrong GPARAM-Count 1035 The field field21 has more than 255 values, which this version of the format can't count. The game would only use 3 of them.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1",
+    "Reader": "GparamGameReader",
+    "Game": "DS2",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Version 4 The file has format version 1, but Dark Souls II only uses 2. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "GparamGameReader",
+    "Game": "DS2",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "GparamGameReader",
+    "Game": "DS2",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Version 4 The file has format version 3, but Dark Souls II only uses 2. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "another header",
+    "Reader": "GparamGameReader",
+    "Game": "DS2",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "6D"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the settings of Dark Souls II",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Length": 1448,
+    "Edits": [],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the settings of Elden Ring",
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10.fltparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file of 79 bytes",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 79,
+    "Edits": [],
+    "Report": [
+      "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a game whose settings are not known",
+    "Reader": "GparamGameReader",
+    "Game": "DS1R",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam.bak",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Length": 1852,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "a table the game's own file has like this",
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "S_template.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Notice GPARAM-IdTable 20 The table of IDs doesn't fit the number of groups (3). The game would read it wrong.",
+      "loads"
+    ]
+  }
+]
