@@ -1,0 +1,171 @@
+# Progress
+
+What is done, what is being worked on and what comes next. Every pull request of the rewrite updates this file, so main always
+says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
+how to continue the work is in [HANDOVER.md](HANDOVER.md).
+
+**Now:** wave 1 is complete: the Param Editor works from end to end. Wave 2 and the first part of wave 3 are being written in threads that
+run side by side.
+
+**Next:** all waves of `waves.md` in order, to the finished port without .NET. The maintainer's checks on Windows come later and hold up
+nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
+
+## Waves
+
+| Wave | Content | Packages | State |
+|---|---|---|---|
+| Milestones 1 to 3 | Binary reading, containers, params, scripts, text, models, textures, Havok | | Merged: #1, #2, #3 |
+| | Plan, maps of the C# code, design | | Merged: #4, #5 |
+| 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
+| 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
+| 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
+| 2 | Engines, shared services, renderer core | 11 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 2 of 59 | |
+| 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
+| 5 | Everything with a viewport, map and model tools | 0 of 36 | |
+| 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
+
+## Wave 1
+
+"Checked" means that a second agent compared it with the C# and tried to break it, and that its findings are fixed.
+
+| Package | What it is | Written | Checked |
+|---|---|---|---|
+| arch-scaffold | Shared contract, window, build | yes | yes |
+| core-vfs | Reading game archives, writing project files | yes | yes |
+| core-settings | Settings, shortcuts, themes, languages | yes | yes |
+| core-ui-kit | Interface components | yes | yes |
+| core-project-model | Projects, file lists, aliases | yes | yes |
+| core-save-undo | Undo, saving, recovery after a crash | yes | yes |
+| core-app-host | Open projects, tasks, log | yes | yes |
+| core-props | Property grid | yes | yes |
+| core-shell-ui | Menus, panels, shortcuts | yes | yes |
+| core-project-ui | Creating, opening and changing projects | yes | yes |
+| param-assets | Param definitions and names | yes | yes |
+| param-bank | Loading and saving params | yes | yes |
+| param-edit-core | Editing fields and rows | yes | yes |
+| param-search-engine | Search in params, rows and fields | yes | yes |
+| param-ui-shell-lists | Lists of params and rows | yes | yes |
+| param-ui-fields | The fields of a row | yes | yes |
+
+## Wave 2: running side by side
+
+| Stream | Packages | State |
+|---|---|---|
+| Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29 |
+| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18; havok-geometry-build merged, #30 |
+| Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
+| Animation and textures | havok-anim-codec, visual-texture-codec | started |
+| Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
+| Sound | script-sound-formats | merged, #11 |
+| 3D frame speed | renderer-gpu-core, renderer-presenter | started |
+| Code editor and timeline | core-code-editor, core-timeline | started |
+| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
+| Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
+| Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
+| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
+| Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
+| Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
+| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
+| References between params, texts and events (wave 3) | core-reference-helpers, param-references | started |
+| ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
+| Time act (wave 3) | script-tae-data, script-tae-edit | started |
+| GPARAM (wave 3) | script-gparam-core | started |
+| Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
+| Havok documents (wave 3) | havok-doc-model, havok-bank | started |
+
+Shared by several streams:
+
+- The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
+- Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
+- How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
+
+## To verify by the maintainer
+
+Nothing here holds up the work. Everything was compared with what the C# writes from made-up data, on Linux. "Rests on it" is
+what would have to change if the check fails. Each pull request adds its own lines.
+
+### On Windows, with the program
+
+| # | What to try | Rests on it |
+|---|---|---|
+| W1 | The program starts, shows the existing projects and the theme, and closes with the question about unsaved changes | every editor |
+| W2 | In a text field: Tab, Enter and a click elsewhere keep the text, Escape drops it. A button pressed right after typing works at the first click | every editor |
+| W3 | Fast keys in a large param: arrows then Delete, search then Ctrl+A. Copy and paste rows | param tools, later lists |
+| W4 | The program minimised for some minutes with unsaved changes, then closed from the taskbar: does it still ask? | app-host |
+| W5 | Saving while another program has the file open, and while the C# Smithbox has the same project open | every save |
+| W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
+| W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
+| W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
+| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
+| W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
+| W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
+| W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
+
+### With real game files, for each game you have
+
+| # | What to try | Rests on it |
+|---|---|---|
+| G1 | A new project in an empty folder loads its params without warnings in the log | everything that reads the game |
+| G2 | Change one value and save: the C# program shows that value as the only difference | every save of params |
+| G3 | Add, duplicate, delete and move rows, save, open in the C# program | param tools |
+| G4 | The game starts with that project and shows the change | every save |
+| G5 | The games' own effects, face files and textures survive a save byte for byte. The formats are tested with made-up files only (`formats/`). There is no editor for them yet; a test that reads an installed game is planned | wave 3 and later |
+| G6 | A map of each game, opened and saved without a change, is the same as the original | everything that writes maps |
+| G7 | Which version the event list of Nightreign's maps has: C# writes 80 as 78, the Rust keeps it | nothing; it tells whether C# loses data |
+| G8 | Collision files of each game show their triangles in the right place, and none is refused for being too large (the limit of 16,777,216 triangles is a guess) | collision and navigation tools, map viewport |
+| G9 | Nav meshes of Dark Souls III and later survive an edit and a save, and the C# program opens them | every nav mesh edit |
+| G10 | An animation with a mesh, exported to FBX, opens in Blender, and an animation saved by Blender can be imported. A joint whose rest pose is scaled keeps the clip's scale, which C# leaves out. Can be tried once the Animation Editor has its export | FBX export and import |
+| G11 | The models, textures and collision of a map, a character, an object and a part of each game are found. Compared with C# on made-up paths only | all loading of models, textures and collision |
+| G12 | Dark Souls II shows leg armor. C# looks in `/model/parts`, the shipped file lists have all 442 files in `/model/parts/leg`, so the Rust looks there | one line in `path_builder.rs` |
+| G13 | Sound banks, event projects and Wwise banks of each game open and list the same sounds and events as the C# program. Can be tried once there is a Sound Editor | Sound Editor, sound links in params and time acts |
+| G14 | A sound replaced in Elden Ring, Nightreign or Armored Core VI plays in the game, also one that several banks have | saving in the Sound Editor |
+| G15 | The materials of each game look as in the C# program. Every shader of the shipped tables was compared, but no material of an installed game | how every model is drawn |
+| G16 | Aliases and enums saved here show the same names in the C# program. An enum option renamed here shows its new name at a param field with that enum | names in all editors |
+| G17 | An AI script, saved compiled, runs in the game. Can be tried once there is a Lua Editor | saving compiled scripts |
+| G18 | A collision mesh, box and hull made by the program load and collide in each game | collision editors, game ports |
+| G19 | A collision mesh of Demon's Souls to Dark Souls II, edited and saved, opens in the C# program and still works in the game | collision editing of the older games |
+| G20 | Every text file of each installed game loads and saves: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed` | Text Editor, the names beside IDs in all editors |
+| G21 | A project whose texts were saved here opens in the C# program, and the game shows the changed text; one each of Demon's Souls, Dark Souls, Dark Souls II and Elden Ring | every save of texts |
+| G22 | Dark Souls II: the names in the list of text files are right, and with Portuguese as the primary language its texts load | text list and lookups of Dark Souls II |
+
+### With the real Oodle library
+
+| # | What to try | Rests on it |
+|---|---|---|
+| O1 | Elden Ring, Sekiro, Armored Core VI and Nightreign open: Kraken is read | all editors for these games |
+| O2 | The same games accept a saved file: Kraken is written | all saves for these games |
+| O3 | A map of Armored Core VI can be saved. Without the library that fails with a message and writes nothing | saving any map of that game |
+| O4 | Text files of Elden Ring, Sekiro, Armored Core VI and Nightreign are read and written | texts of these games |
+
+## What the local checks can't show
+
+Pull requests are checked on Linux only. The code for Windows and macOS is type-checked there, but its tests don't run, so a run of
+`tauri.yml` comes before every build that the maintainer gets. Earlier runs found faults that Linux didn't show:
+
+- names of files that differ only in case, and files that are in use or just being removed
+- line endings and `\` in paths that tests compare
+- the program with its window, and the C and C++ libraries built with Microsoft's compiler
+- DirectX 12, WebView2 and the real Oodle library
+
+Last run on Windows that passed: 2026-12-23, #10.
+
+## Known and still open
+
+| What | Where it belongs |
+|---|---|
+| Saving a large regulation takes 5 to 9 seconds, nearly all of it compression on one thread. Several threads would take about 2; try the result in a game first | sb-containers |
+| The compression setting offers ZSTD and Kraken for Dark Souls games that can't read them, as in C# | core-project-ui |
+| Params that the C# saved to `gameparam_nt.parambnd.dcx` for Duskbloods aren't picked up, and nothing says so | param-bank |
+| A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
+| Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
+| When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
+| The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
+| The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
+| Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
+| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate) | param-references, wave 3 |
+| Settings that have a page but no effect yet: project load log, fonts, Scale by DPI, locking the panels, the search field's minimise button and fixed width, title headers | core-app-host, core-ui-kit, core-shell-ui |
+| Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
+| The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
+| References to a renamed map event must follow the new name | map-entities, wave 3 |

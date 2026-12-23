@@ -1,0 +1,21 @@
+[package]
+name = "headless"
+description = "The commands of Smithbox over HTTP, for development in a browser and for browser tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-core.workspace = true
+sb-edit.workspace = true
+sb-project.workspace = true
+sb-settings.workspace = true
+ed-param.workspace = true
+ed-project.workspace = true
+ed-text.workspace = true
+sb-servers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true

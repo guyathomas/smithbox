@@ -1,0 +1,340 @@
+{
+  "Game": "DS2",
+  "Primary": "English",
+  "Files": {
+    "game/menu/text/english/bloodmes/m10_02_00_00.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABlAG4AIAAxADAAMAAgAAAAZQBuACAAMgAwADAAIAAAAAAA",
+    "game/menu/text/english/common.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABlAG4AIAAxADAAMAAgAAAAZQBuACAAMgAwADAAIAAAAAAA",
+    "game/menu/text/english/itemname.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABlAG4AIAAxADAAMAAgAAAAZQBuACAAMgAwADAAIAAAAAAA",
+    "game/menu/text/english/talk/m10_02_00_00.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABlAG4AIAAxADAAMAAgAAAAZQBuACAAMgAwADAAIAAAAAAA",
+    "game/menu/text/french/itemname.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABmAHIAIAAxADAAMAAgAAAAZgByACAAMgAwADAAIAAAAAAA",
+    "game/menu/text/neutralspanish/common.fmg": "AAABAHIAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAADIAAAAyAAAAAMAAAAsAQAALAEAAFAAAAAAAAAAYAAAAHAAAABuAGUAIAAxADAAMAAgAAAAbgBlACAAMgAwADAAIAAAAAAA",
+    "project/menu/text/english/itemname.fmg": "AAABALoAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAAAsAQAALAEAAFAAAAAAAAAAfgAAAJoAAABlAG4AIAAxADAAMAAgACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAZQBuACAAMQAwADUAIADpAA1UPdig3CAAMgAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAA",
+    "project/menu/text/english/talk/m10_02_00_00.fmg": "AAABALoAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAAAsAQAALAEAAFAAAAAAAAAAfgAAAJoAAABlAG4AIAAxADAAMAAgACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAZQBuACAAMQAwADUAIADpAA1UPdig3CAAMgAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAA",
+    "project/menu/text/neutralspanish/common.fmg": "AAABALoAAAABAAAAAwAAAAQAAABAAAAAAAAAAAAAAABkAAAAZQAAAAIAAABpAAAAaQAAAAMAAAAsAQAALAEAAFAAAAAAAAAAfgAAAJoAAABuAGUAIAAxADAAMAAgACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAAbgBlACAAMQAwADUAIADpAA1UPdig3CAAMgAAACAAYgB5ACAAdABoAGUAIABwAHIAbwBqAGUAYwB0AAAA"
+  },
+  "Known": [
+    {
+      "Path": "/menu/text/english/bloodmes/m10_02_00_00.fmg",
+      "Count": 1
+    },
+    {
+      "Path": "/menu/text/english/common.fmg",
+      "Count": 1
+    },
+    {
+      "Path": "/menu/text/english/itemname.fmg",
+      "Count": 1
+    },
+    {
+      "Path": "/menu/text/english/talk/m10_02_00_00.fmg",
+      "Count": 1
+    },
+    {
+      "Path": "/menu/text/french/itemname.fmg",
+      "Count": 1
+    },
+    {
+      "Path": "/menu/text/neutralspanish/common.fmg",
+      "Count": 1
+    }
+  ],
+  "Log": [],
+  "Failed": [],
+  "Loaded": [
+    {
+      "Path": "/menu/text/english/bloodmes/m10_02_00_00.fmg",
+      "Language": "English",
+      "Sub": "bloodmes",
+      "Compression": "None",
+      "Name": "m10_02_00_00",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "m10_02_00_00",
+          "Display": "Unknown",
+          "Internal": "m10_02_00_00",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "en 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              200,
+              "en 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/menu/text/english/common.fmg",
+      "Language": "English",
+      "Sub": "common",
+      "Compression": "None",
+      "Name": "common",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "common",
+          "Display": "Unknown",
+          "Internal": "common",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "en 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              200,
+              "en 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/menu/text/english/itemname.fmg",
+      "Language": "English",
+      "Sub": "common",
+      "Compression": "None",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "itemname",
+          "Display": "Unknown",
+          "Internal": "itemname",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              200,
+              "en 200 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "en 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "en 105 é名\uD83D\uDCA0 2",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/menu/text/english/talk/m10_02_00_00.fmg",
+      "Language": "English",
+      "Sub": "talk",
+      "Compression": "None",
+      "Name": "m10_02_00_00",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "m10_02_00_00",
+          "Display": "Unknown",
+          "Internal": "m10_02_00_00",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              200,
+              "en 200 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "en 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "en 105 é名\uD83D\uDCA0 2",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/menu/text/french/itemname.fmg",
+      "Language": "French",
+      "Sub": "common",
+      "Compression": "None",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "itemname",
+          "Display": "Unknown",
+          "Internal": "itemname",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "fr 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              200,
+              "fr 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/menu/text/neutralspanish/common.fmg",
+      "Language": "SpanishNeutral",
+      "Sub": "common",
+      "Compression": "None",
+      "Name": "common",
+      "Fmgs": [
+        {
+          "ID": -1,
+          "Name": "common",
+          "Display": "Unknown",
+          "Internal": "common",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              200,
+              "ne 200 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ne 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ne 105 é名\uD83D\uDCA0 2",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "Edits": [
+    {
+      "Kind": "Text",
+      "File": "/menu/text/english/itemname.fmg",
+      "Fmg": -1,
+      "Index": 1,
+      "Id": 0,
+      "Text": "changed 名"
+    },
+    {
+      "Kind": "Add",
+      "File": "/menu/text/english/itemname.fmg",
+      "Fmg": -1,
+      "Index": -1,
+      "Id": 103,
+      "Text": "new"
+    },
+    {
+      "Kind": "Delete",
+      "File": "/menu/text/english/common.fmg",
+      "Fmg": -1,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    }
+  ],
+  "Unsaved": [
+    "/menu/text/english/common.fmg|-1",
+    "/menu/text/english/itemname.fmg|-1"
+  ],
+  "Saved": {
+    "project/menu/text/english/common.fmg": "AAABAF4AAAABAAAAAwAAAAMAAABAAAAAAAAAAAAAAABlAAAAZQAAAAEAAADIAAAAyAAAAAIAAAAsAQAALAEAAAAAAABMAAAAXAAAAGUAbgAgADIAMAAwACAAAAAAAA==",
+    "project/menu/text/english/itemname.fmg": "AAABAOYAAAABAAAABAAAAAUAAABMAAAAAAAAAAAAAABkAAAAZQAAAAIAAABnAAAAZwAAAAMAAABpAAAAaQAAAAQAAAAsAQAALAEAAGAAAACOAAAAogAAAKoAAADGAAAAZQBuACAAMQAwADAAIAAgAGIAeQAgAHQAaABlACAAcAByAG8AagBlAGMAdAAAAGMAaABhAG4AZwBlAGQAIAANVAAAbgBlAHcAAABlAG4AIAAxADAANQAgAOkADVQ92KDcIAAyAAAAIABiAHkAIAB0AGgAZQAgAHAAcgBvAGoAZQBjAHQAAAA="
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "Key": "MY_ENUM",
+  "Names": [
+    {
+      "Language": "English",
+      "Text": "Mine"
+    },
+    {
+      "Language": "日本語",
+      "Text": "列挙"
+    }
+  ],
+  "Options": [
+    {
+      "Key": "-2147483648",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is -2147483648"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "-1",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is -1"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ],
+      "Descriptions": [
+        {
+          "Language": "English",
+          "Text": "Less than <nothing>"
+        }
+      ]
+    },
+    {
+      "Key": "0",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is 0"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "+3",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is +3"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": " 4 ",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is  4 "
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "007",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is 007"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "9",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is 9"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "10",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is 10"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    },
+    {
+      "Key": "2147483647",
+      "Names": [
+        {
+          "Language": "English",
+          "Text": "Is 2147483647"
+        },
+        {
+          "Language": "Français",
+          "Text": "été"
+        }
+      ]
+    }
+  ]
+}

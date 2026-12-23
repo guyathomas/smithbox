@@ -1,0 +1,23 @@
+{
+  "Game": "ER",
+  "ParamType": "CS_GRAPHICS_CONFIG_PARAM_ST",
+  "Version": 10100000,
+  "Settings": {},
+  "Data": "0C0A02400D0F0D41010C0D00090A0700",
+  "Shown": [
+    "0x0 Texture Filter Quality (m_textureFilterQuality): 12 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x1 AA Quality (m_aaQuality): 10 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x2 SSAO Quality (m_ssaoQuality): 2 [GX_QUALITY_LEVEL_ENUM: Medium]",
+    "0x3 Depth of Field Quality (m_dofQuality): 64 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x4 Motion Blur Quality (m_motionBlurQuality): 13 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x5 Shadow Quality (m_shadowQuality): 15 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x6 Lighting Quality (m_lightingQuality): 13 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x7 Effect Quality (m_effectQuality): 65 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0x8 Decal Quality (m_decalQuality): 1 [GX_QUALITY_LEVEL_ENUM: Low]",
+    "0x9 Reflection Quality (m_reflectionQuality): 12 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0xa Water Quality (m_waterQuality): 13 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0xb Shader Quality (m_shaderQuality): 0 [GX_QUALITY_LEVEL_ENUM: Off]",
+    "0xc Volumetric Effect Quality (m_volumetricEffectQuality): 9 [GX_QUALITY_LEVEL_ENUM: ]",
+    "0xd m_dummy: [10|7|0]"
+  ]
+}

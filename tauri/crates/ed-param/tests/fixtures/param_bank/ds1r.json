@@ -1,0 +1,143 @@
+{
+  "Game": "DS1R",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/GameParam/GameParam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABAsAAAI1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGBhYGAQYWSAAwcGBobnDAwMClCxBigfJH6bgYFBgImBASS1EMoHibMzMjB8YGJgYGJgYDgH5YPEuUEGsDAwPGdmYPgO5ftZ6bs7+rrqpySWJOoXJBYl5ur75Kc4JeZl64F52BT4puaVOufn5BeFJCblpAaAxHArzrW0jA/Jz0v1TSzAb2p+SUZqkV5SZh7C8wwMDHsYGBhyGEB+ZGXw8XeJd3L082bAA1Kg6vdA2TUMDAzHGBgYTjAwMPQwMDBcYGBg0GFkYJjDwMBwi4GB4QsjA8MaaNh5r31Wnjdv5XMPtuU/A4Sc48oL1LoC96/cpJ/vkHl46u1o728nfrjfLEqdcHoLe0NRK6+P/aoqBRHrxzcmHBLdeOn4bp9LeTWXu8/ez5S6ayg8yVsCGpAKBgwwliGcZcQAZ5ogu78Byb++rn6h8QGOQY6+8c7+Pv5B8SGOTj6u8cEhWPzbAGUXMDAwTIP6F5Se1kD9W8HAwHAI6l9QmBxmYGAIvfIotnGGUmGY3JH7YenLEsJ+ZSVjiVsFAwZsooZYRY0YsAqbUDM+zyHF5wOk+PyEFJ+fGRgYlh9/Iti1dqlzo2dp/Vs9RufLXcoqueeW8GVs4vuQuHGmwwqBY5OSX+QdPMnX1CvX5/xpRdRyYRtlc3vByxNm+79rXbDiTbbYu1knrBfFrt6+YR3nX7SkrGDAgC5iiCFixIAhhBLfefklCokK4EwBAGCXCZY=",
+    "game/param/drawparam/a10_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAasAAAEhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjabZDLSgIBGIW/SWojRRGtgpiNQWCOViS5ymHERV6qF9AJgyIdRcadgQ/QyrYupBZTET5AuYwuto7caWD5AkIoQTEykBOd1f8dzr84R44pq16/4t9dBx0YA8r8ahP4BKoWb1ts+k7TF6DrgILFsYAUDkZDUkrVVSmn5tWMlPF5E5FsSla1I8/Q+S+U1Q/28569Qw276kAaEBgnElcScjC29SdiU8rKm3/mXQQawCNwAjQBtwAV4APoCXANdIH+zfvdl8uY61xM1RfEsx3Xseu1FTbaz9OGu3weiPYdD6GXZO50OTPfiJc634Po5X2tsjFT8C01S+3F2qCVfkrONiYnbpXeW/XKOVJc9DJKPhutYMO10T5aVhdVcTjbD6wdaa0=",
+    "game/param/drawparam/a11_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAasAAAEhRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjabZDLSgIBGIW/SWojRRGtgpiNQWCOU5HkKocRF3mpXkAnDIq8IePOwAdoZVsXUgsrwgcol9FlWkfuNLB8ASGUoBgZyInO6v8O51+co0TVVa9P9e2ugw6MAWV+tQl8AlWLty02fafpC9B1QMHiqF8KBSJBKanpmpTT8lpaSstyPJxNKlrmyDN0/gtl9YP9vGfvMINdDSAFCIwTjqlxJRDd+hOxKWnlzT/zLgIG8AicAE3ALUAF+AB6AlwDXaB/83735arNdS6mGgvi2Y7r2PXaCtXaz9M1d/ncH+k7HoIvidzpcnreiJU634PI5X29sjFTkJeapfZifdBKPSVmjcmJW7X3Vr1yjhQXvYySbKMVbLg22ieT1UVNHM72A65CabI="
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:LodBank 0",
+          "100:LodBank 1",
+          "200:LodBank 2",
+          "300:",
+          "500:LodBank 4"
+        ],
+        "Data": "542747d05b1674f6",
+        "Changed": []
+      },
+      {
+        "Name": "MenuColorTableParam",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:MenuColorTableParam 0",
+          "100:MenuColorTableParam 1",
+          "200:MenuColorTableParam 2",
+          "300:",
+          "500:MenuColorTableParam 4"
+        ],
+        "Data": "099fd1c7938a5e32",
+        "Changed": []
+      },
+      {
+        "Name": "m10_LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:m10_LodBank 0",
+          "100:m10_LodBank 1",
+          "200:m10_LodBank 2",
+          "300:",
+          "500:m10_LodBank 4"
+        ],
+        "Data": "bb5c6ffed7ffa299",
+        "Changed": []
+      },
+      {
+        "Name": "m11_LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:m11_LodBank 0",
+          "100:m11_LodBank 1",
+          "200:m11_LodBank 2",
+          "300:",
+          "500:m11_LodBank 4"
+        ],
+        "Data": "bb5c6ffed7ffa299",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  },
+  "Edits": [
+    {
+      "Param": "MenuColorTableParam",
+      "Data": "571EC4DF",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "m10_LodBank",
+      "Data": "F803C745D56070932D6D1BCA4F80E4FF",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/GameParam/GameParam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAA/sAAAI7RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZNtSBNxHMe/m5VENDQtohdyZPQq9pQ0zMBtt2Gx20NrGiR2ne7I5Xa3jokRQjPwzawYQtETUVFtVoZKYOAgekAX0QjXi0pCqWi9KBGLniCIk3/r0uWr/q++38/9OO77+/7P6rJt1ptsJu8WIAJgCYByFfLHDCAHgCIsSrzMnwIoUQPyo0vEy7xYBUypATWADPEyXwFgpgjIFQFfiXdt1dVZnHadn4twujAncSEdI/qtnNCmnXOFBpy80E6LQVHycc1B3iOzfw+HqqtZnyjwTi68+FvFSCsvaZsDwp/wAFIAgpAzLgXjtrFWi8uBRY6fzKeI7gQwCiAN4BjZ0SYVcB7ASwCfVcBNABMAHP3vOoQLfbntyxLfPavovR3hjbGdd/uGdKI58ODkRKPjS/pb3QuJjz++XRyVulcytdcPU+U1b57H768eHB8bYcaFzmzPk8nAuleGsl7HWrJISo/fypBXRuRllfL7o4q8TrurnvVYvBYnS7sZt5f1WayMnd3lK5A3SnQYQA/JGyH3Qs57CMAwySvv5A6A+mevm7pOrz+4u+LhZMP+a/safhxokXiBC/F+6lQKBWqmDAWpEQVx1X/qL6Pob0rR36yiv08AEmNvS2P9V+muHe1HPmpVdDZWuSGUuaJpHdLMcINnzMmS0d6W98K9R5qjxytO0LPJPYmybZWm2tJs/Jx7uvti8kPbmumz6ZrLTTeGB24t/znv6lJ6zCeGBcSIBeivfgUxQnHU3E/wC59yBsU="
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:LodBank 0",
+          "100:LodBank 1",
+          "200:LodBank 2",
+          "300:",
+          "500:LodBank 4"
+        ],
+        "Data": "542747d05b1674f6",
+        "Changed": []
+      },
+      {
+        "Name": "MenuColorTableParam",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:MenuColorTableParam 1",
+          "200:MenuColorTableParam 2",
+          "300:",
+          "500:MenuColorTableParam 4"
+        ],
+        "Data": "32ed9444b7e40ecb",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "m10_LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:m10_LodBank 0",
+          "100:m10_LodBank 1",
+          "200:m10_LodBank 2",
+          "300:",
+          "500:m10_LodBank 4"
+        ],
+        "Data": "bb5c6ffed7ffa299",
+        "Changed": []
+      },
+      {
+        "Name": "m11_LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:m11_LodBank 0",
+          "100:m11_LodBank 1",
+          "200:m11_LodBank 2",
+          "300:",
+          "500:m11_LodBank 4"
+        ],
+        "Data": "bb5c6ffed7ffa299",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  }
+}

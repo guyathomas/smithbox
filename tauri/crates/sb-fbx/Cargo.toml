@@ -8,6 +8,10 @@ license.workspace = true
 
 [dependencies]
 sb-io.workspace = true
+serde.workspace = true
+# As in sb-containers: the backend that compresses to the same bytes as .NET
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+indexmap = { version = "2", features = ["serde"] }
 
 [dev-dependencies]
 serde_json.workspace = true

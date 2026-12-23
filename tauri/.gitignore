@@ -1,7 +1,14 @@
 /target
 /target-*
+/package/
 node_modules/
 /ui/dist/
+/ui/dist-e2e/
+/ui/test-results/
+/ui/playwright-report/
+/ui/.vitest-attachments/
 /parity/bin/
 /parity/obj/
 /app/gen/schemas/
+# The root file means NuGet with it
+!/docs/packages/*

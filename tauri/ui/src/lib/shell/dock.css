@@ -1,0 +1,299 @@
+/*
+ * The styles dockview needs. Its npm package has them only inside a script with all of its themes, so what the shell uses is
+ * here. From dockview-core 8.11.1, MIT licence, (c) mathuo. Look at them again when the version changes.
+ */
+.dock {
+  --dv-overlay-z-index: 9;
+  --dv-transition-duration: 70ms;
+  height: 100%;
+}
+
+.dv-dockview {
+  position: relative;
+  background: var(--ImGui_MainBg);
+}
+
+.dv-dockview .dv-watermark-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.dv-dockview .dv-overlay-render-container {
+  position: relative;
+}
+
+.dv-grid-view,
+.dv-branch-node {
+  width: 100%;
+  height: 100%;
+}
+
+/* The parts and the edges between them */
+.dv-split-view-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dv-split-view-container .dv-sash-container,
+.dv-split-view-container .dv-view-container {
+  width: 100%;
+  height: 100%;
+}
+
+.dv-split-view-container .dv-sash-container {
+  position: absolute;
+}
+
+.dv-split-view-container .dv-view-container {
+  position: relative;
+}
+
+.dv-split-view-container .dv-view {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.dv-split-view-container.dv-horizontal > .dv-view-container > .dv-view {
+  width: auto;
+}
+
+.dv-split-view-container.dv-vertical > .dv-view-container > .dv-view {
+  height: auto;
+}
+
+.dv-split-view-container.dv-separator-border > .dv-view-container > .dv-view:not(:first-child)::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  background: var(--kit-line);
+  content: '';
+  pointer-events: none;
+}
+
+.dv-split-view-container.dv-horizontal > .dv-view-container > .dv-view:not(:first-child)::before {
+  width: 1px;
+  height: 100%;
+}
+
+.dv-split-view-container.dv-vertical > .dv-view-container > .dv-view:not(:first-child)::before {
+  width: 100%;
+  height: 1px;
+}
+
+.dv-sash {
+  position: absolute;
+  z-index: 7;
+  outline: none;
+  touch-action: none;
+  transition: background-color 0.1s 0.15s;
+}
+
+.dv-sash:not(.dv-disabled):is(:hover, :active) {
+  background: var(--kit-accent);
+}
+
+.dv-split-view-container.dv-horizontal > .dv-sash-container > .dv-sash {
+  width: 4px;
+  height: 100%;
+  cursor: ew-resize;
+}
+
+.dv-split-view-container.dv-vertical > .dv-sash-container > .dv-sash {
+  width: 100%;
+  height: 4px;
+  cursor: ns-resize;
+}
+
+.dv-split-view-container > .dv-sash-container > .dv-sash.dv-disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* A group: its tabs and what they show */
+.dv-groupview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  background: var(--ImGui_ChildBg);
+}
+
+.dv-groupview > .dv-content-container {
+  flex: 1;
+  min-height: 0;
+  outline: none;
+}
+
+.dv-render-overlay {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  contain: layout paint;
+  isolation: isolate;
+}
+
+.dock-content {
+  height: 100%;
+}
+
+.dv-tabs-and-actions-container {
+  display: flex;
+  flex: none;
+  height: 1.75rem;
+  overflow: hidden;
+  background: var(--ImGui_MainBg);
+  box-shadow: inset 0 -1px var(--kit-line);
+}
+
+.dv-tabs-and-actions-container.dv-hidden,
+.dv-hidden {
+  display: none;
+}
+
+.dv-scrollable {
+  position: relative;
+  overflow: hidden;
+}
+
+.dv-tabs-container {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.dv-tabs-container::-webkit-scrollbar {
+  display: none;
+}
+
+.dv-scrollbar {
+  display: none;
+}
+
+.dv-void-container {
+  flex: 1;
+  touch-action: none;
+}
+
+.dv-right-actions-container,
+.dv-left-actions-container,
+.dv-pre-actions-container {
+  display: flex;
+}
+
+.dv-tab {
+  position: relative;
+  flex: none;
+  outline: none;
+  background: var(--ImGui_Tab);
+  touch-action: none;
+}
+
+.dv-tab.dv-inactive-tab {
+  color: var(--kit-muted);
+}
+
+.dv-tab:hover {
+  background: color-mix(in srgb, var(--ImGui_Tab_Hover) 45%, var(--ImGui_Tab));
+}
+
+.dv-tab.dv-active-tab {
+  background: var(--ImGui_ChildBg);
+  box-shadow: inset 0 1px var(--kit-line);
+}
+
+/* The one with the keyboard */
+.dv-active-group > .dv-tabs-and-actions-container .dv-tab.dv-active-tab {
+  box-shadow: inset 0 2px var(--kit-accent);
+}
+
+.dv-tab:focus-visible {
+  outline: 1px solid var(--kit-accent);
+  outline-offset: -1px;
+}
+
+.dock-tab {
+  height: 100%;
+}
+
+/* One tab alone is cut to its group. More of them go into the list at the end */
+.dv-tab:only-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.dv-tabs-overflow-dropdown-default {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.5rem;
+  color: var(--kit-muted);
+}
+
+.dv-tabs-overflow-dropdown-default > svg {
+  transform: rotate(90deg);
+}
+
+.dv-tabs-overflow-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid var(--kit-line);
+  background: var(--ImGui_PopupBg);
+  box-shadow: var(--kit-shadow);
+}
+
+.dv-svg {
+  display: inline-block;
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 0;
+  line-height: 1;
+}
+
+/* Where a dragged tab would land */
+.dv-drop-target-container {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dv-drop-target {
+  position: relative;
+}
+
+.dv-drop-target > .dv-drop-target-dropzone {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.dv-drop-target-container .dv-drop-target-anchor,
+.dv-drop-target-selection {
+  position: relative;
+  border: 1px solid var(--kit-accent);
+  background: color-mix(in srgb, var(--kit-accent) 30%, transparent);
+  pointer-events: none;
+}
+
+.dv-drop-target-selection {
+  width: 100%;
+  height: 100%;
+}
+
+.dv-tab.dv-tab-dragging {
+  opacity: 0.6;
+}

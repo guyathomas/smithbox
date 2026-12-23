@@ -48,7 +48,7 @@ havok-anim-codec	sb-anim	2
 havok-geometry-read	sb-hkgeom	2	
 havok-geometry-build	sb-hkgeom	2	havok-geometry-read
 maptools-recast	sb-recast	2	
-maptools-nav-model	sb-navmesh	2	map-msb-core map-fmt-nav havok-geometry-build
+maptools-nav-model	sb-navmesh	2	map-msb-core map-fmt-nav havok-geometry-read
 maptools-nav-rules	sb-navmesh	2	maptools-nav-model
 maptools-nav-nvm	sb-navmesh	2	maptools-nav-rules
 maptools-nav-ngp	sb-navmesh	2	maptools-nav-rules
@@ -98,7 +98,7 @@ script-gparam-core	ed-gparam	3	core-app-host
 script-cutscene-core	ed-cutscene	3	script-mqb-format havok-anim-codec map-read core-app-host
 script-sound-backend	ed-sound	3	script-sound-formats core-app-host
 script-lua-sim	ed-lua	3	script-lua-lang param-bank
-visual-material-core	ed-material	3	visual-texture-codec core-app-host
+visual-material-core	ed-material	3	visual-texture-codec core-app-host renderer-material-definitions
 visual-texture-core	ed-texture	3	visual-texture-codec core-app-host
 visual-fx-core	ed-fx	3	visual-fx-model core-app-host
 visual-fx-edits	ed-fx	3	visual-fx-core param-bank map-query-core
@@ -248,7 +248,7 @@ havok-behavior-merge	ed-havok	6	havok-behavior-ops havok-editor-ui script-text-m
 maptools-port-core	ed-maptools	6	map-list-ui param-edit-core visual-texture-codec
 maptools-port-ds3	ed-maptools	6	maptools-port-core maptools-collision-geometry
 maptools-port-ernr	ed-maptools	6	maptools-port-core maptools-collision-geometry
-visual-character-scale	ed-model	6	visual-model-scene havok-anim-codec param-bank
+visual-character-scale	ed-model	6	visual-model-scene havok-anim-codec param-bank script-sound-formats
 script-text-reloader	ed-text	6	script-text-ui core-game-link
 script-gparam-reloader	ed-gparam	6	script-gparam-ui core-game-link
 visual-material-reloader	ed-material	6	visual-material-ui core-game-link

@@ -1,0 +1,25 @@
+[package]
+name = "sb-edit"
+description = "Undo, unsaved marks and saving"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints.cargo]
+# Until its packages are written. The integrator removes what is still unused at the end of the wave
+unused_dependencies = "allow"
+
+[dependencies]
+sb-contract.workspace = true
+sb-io.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+chrono.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true

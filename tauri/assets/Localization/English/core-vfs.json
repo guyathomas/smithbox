@@ -1,0 +1,44 @@
+{
+  "Entries": [
+    {
+      "Key": "VFS_File_Missing",
+      "Text": "{0} is neither in the project nor in the game."
+    },
+    {
+      "Key": "VFS_Read_Failed",
+      "Text": "Couldn't read {0}: {1}"
+    },
+    {
+      "Key": "VFS_Write_Failed",
+      "Text": "Couldn't write {0}, so the old file was kept: {1}"
+    },
+    {
+      "Key": "VFS_File_In_Use",
+      "Text": "Couldn't write {0}, so the old file was kept. It is open in another program, such as the game, or it is read-only. Close that program and save again."
+    },
+    {
+      "Key": "VFS_File_Is_Being_Saved",
+      "Text": "{0} is being saved already. Save again when that is done."
+    },
+    {
+      "Key": "VFS_Half_Written",
+      "Text": "Only some of these files could be replaced, and the others couldn't be put back: {0}. Don't use them in the game. Save again, or restart Smithbox, which tries to finish the save. Copies of the old files end in \".{1}.old\"."
+    },
+    {
+      "Key": "VFS_Remove_Failed",
+      "Text": "Couldn't move {0} to the backup folder: {1}"
+    },
+    {
+      "Key": "VFS_Folder_Missing",
+      "Text": "The folder {0} isn't there."
+    },
+    {
+      "Key": "VFS_Save_Finished",
+      "Text": "Smithbox was closed while it was saving. The save is now complete: {0}"
+    },
+    {
+      "Key": "VFS_Save_Not_Finished",
+      "Text": "Smithbox was closed while it was saving, and the save couldn't be completed. These files may not fit together: {0}. Check them, or take them from a backup. Copies of the old files end in \".{1}.old\"."
+    }
+  ]
+}

@@ -77,13 +77,15 @@ pub enum FieldType {
     Optional(Box<FieldType>),
 }
 
-/// An enum. A field can hold values without a name.
+/// An enum.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EnumDesc {
     pub name: Cow<'static, str>,
     /// The integer type behind it.
     pub repr: EnumRepr,
     pub options: Cow<'static, [EnumOption]>,
+    /// Only values with a name can be set. Otherwise a field can hold any number, as in C#.
+    pub closed: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -194,6 +196,11 @@ impl EnumDesc {
     /// Ignores ASCII case.
     pub fn value_of(&self, name: &str) -> Option<i64> {
         self.options.iter().find(|option| option.name.eq_ignore_ascii_case(name)).map(|option| option.value)
+    }
+
+    /// Whether a field can hold the value.
+    pub fn accepts(&self, value: i64) -> bool {
+        self.repr.contains(value) && (!self.closed || self.name_of(value).is_some())
     }
 }
 

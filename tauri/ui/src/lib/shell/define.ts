@@ -1,0 +1,197 @@
+/**
+ * What editors register. The shell finds it in `src/editors/<editor>/<package>/panels.ts`; nothing of an editor is loaded
+ * before it is shown.
+ */
+import { getContext, onDestroy, untrack, type Component } from 'svelte'
+import { SvelteMap } from 'svelte/reactivity'
+import type { HistoryId, ProjectApi } from '$lib/api'
+import type { IconName, MenuItem } from '$lib/kit'
+import type { KeybindId } from '../../bindings/sb-settings/settings'
+
+type Load = () => Promise<{ default: Component<Record<string, never>> }>
+
+export interface Panel {
+  /** The key of its name. */
+  title: string
+  /** Where it is until the user moves it. Panels of one side are beside each other, in the order they are defined. */
+  dock?: 'left' | 'center' | 'right' | 'bottom'
+  load: Load
+  /** The share of the editor it begins with, from 0 to 1. Without it 0.2, and 0.3 at the bottom. */
+  size?: number
+  /** The id of a panel that it begins behind, as another tab. */
+  behind?: string
+  /** False: only after the user or `openPanel` opens it. */
+  open?: boolean
+  /** False: without a way to close it. */
+  closable?: boolean
+  /** One for all views, showing the active one. The others are there once for each view. */
+  shared?: boolean
+}
+
+export interface Tool {
+  /** The key of its name. */
+  title: string
+  /** The key of the heading it is under: `EDITOR_ToolCategory_Data`. */
+  category?: string
+  load: Load
+}
+
+/**
+ * Lies over whatever editor is shown, such as a window of its own that isn't in the way. It is there once for the project that
+ * is shown, from when that opens, and gets it with `useProject()`. It decides by itself when there is something to see.
+ *
+ * The editor below goes on: an overlay doesn't take the focus when it appears, and shortcuts stay with the panel that had the
+ * keyboard last, also after a click into the overlay.
+ */
+export interface Overlay {
+  load: Load
+}
+
+/** What a shortcut or a menu is about: the active editor with its active view. */
+export interface Context {
+  /** Undefined in the Project and the Settings Editor. */
+  api: ProjectApi | undefined
+  editor: string
+  view: number
+  history: HistoryId
+}
+
+export interface Shortcut {
+  id: KeybindId
+  /**
+   * Where the focus has to be: a panel (`param/rows`), something in one that has its own `data-focus` (`map/viewport`), or
+   * a whole editor (`param`). Left out: everywhere.
+   */
+  context?: string | readonly string[]
+  /** Also while a text has the focus, a search included. Only where the C# program does the same. */
+  whileTyping?: boolean
+  /** Again and again while the key is held. */
+  repeat?: boolean
+  /** False: it wasn't for this one, and the next that fits is asked. A failure is shown to the user. */
+  run: (context: Context) => unknown
+}
+
+/** How an editor with several views opens and closes them. Without this it has the one view 0. */
+export interface Views {
+  /** Those that are open, as after the page was loaded again. */
+  list?: (api: ProjectApi) => Promise<number[]>
+  open: (api: ProjectApi) => Promise<number>
+  close: (api: ProjectApi, view: number) => Promise<unknown>
+  /** The user went to another view. */
+  onactive?: (api: ProjectApi, view: number) => unknown
+  /** All views share the undo history of view 0, instead of each having its own. */
+  sharedHistory?: boolean
+}
+
+export interface Menus {
+  editor: string
+  /** After what the shell puts into these menus: saving; undo and redo; views and panels. */
+  file?: (context: Context) => MenuItem[]
+  edit?: (context: Context) => MenuItem[]
+  view?: (context: Context) => MenuItem[]
+  /** Menus of its own, after View. `label` is a key. */
+  more?: { label: string; items: (context: Context) => MenuItem[] }[]
+}
+
+export interface EditorInfo {
+  id: string
+  /** The key of its name. */
+  title: string
+  icon: IconName
+  category: string
+}
+
+const editorOf = (id: string) => id.slice(0, id.indexOf('/'))
+
+export const panels = new SvelteMap<string, Panel>()
+export const tools = new SvelteMap<string, Tool>()
+export const overlays = new SvelteMap<string, Overlay>()
+export const views = new SvelteMap<string, Views>()
+export const menus = new SvelteMap<symbol, Menus & { owner?: PanelScope }>()
+export const shortcuts = new Map<symbol, Shortcut & { owner?: PanelScope }>()
+
+/** Which panel a component is in. The shell's own. */
+export interface PanelScope {
+  /** Whether it is in the editor on screen and belongs to its active view. */
+  readonly current: boolean
+}
+export const PANEL = Symbol('panel')
+
+export const panelsOf = (editor: string) => [...panels].filter(([id]) => editorOf(id) === editor)
+export const toolsOf = (editor: string) => [...tools].filter(([id]) => editorOf(id) === editor)
+/** The panel that the tools of an editor are in. The shell makes it. */
+export const toolsPanel = (editor: string) => `${editor}/tools`
+
+function check(ids: string[]) {
+  for (const id of ids) if (!/^[a-z]+\/[a-z0-9-]+$/.test(id)) throw new Error(`"${id}" isn't <editor>/<name>`)
+}
+
+/** Ids are `<editor>/<name>`. Use it as the default export of a `panels.ts`. */
+export function definePanels<const T extends Record<string, Panel>>(add: T): T {
+  check(Object.keys(add))
+  for (const [id, panel] of Object.entries(add)) panels.set(id, panel)
+  return add
+}
+
+/** Pages of the editor's Tools panel. They follow the active view. */
+export function defineTools<const T extends Record<string, Tool>>(add: T): T {
+  check(Object.keys(add))
+  for (const [id, tool] of Object.entries(add)) {
+    tools.set(id, tool)
+    const panel = toolsPanel(editorOf(id))
+    if (!panels.has(panel)) {
+      panels.set(panel, {
+        title: 'EDITOR_Menubar_Header_Tools',
+        dock: 'right',
+        size: 0.28,
+        shared: true,
+        load: () => import('./ToolsPanel.svelte') as unknown as ReturnType<Load>,
+      })
+    }
+  }
+  return add
+}
+
+/** Ids are `<editor>/<name>`, of the package they come from. */
+export function defineOverlays<const T extends Record<string, Overlay>>(add: T): T {
+  check(Object.keys(add))
+  for (const [id, overlay] of Object.entries(add)) overlays.set(id, overlay)
+  return add
+}
+
+export function defineViews(editor: string, how: Views) {
+  views.set(editor, how)
+}
+
+/**
+ * In a component they act while it is there, and only for its own view. Outside of one, as in `panels.ts`, always.
+ * Returns what takes them away again.
+ */
+export function defineShortcuts(add: readonly Shortcut[]): () => void {
+  return whileMounted(shortcuts, add)
+}
+
+/** As `defineShortcuts`. The functions are asked when a menu opens and whenever what they read changes. */
+export function defineMenus(add: Menus): () => void {
+  return whileMounted(menus, [add])
+}
+
+function whileMounted<T extends object>(all: Map<symbol, T & { owner?: PanelScope }>, add: readonly T[]): () => void {
+  const keys: symbol[] = []
+  const take = () => keys.forEach((key) => all.delete(key))
+  let owner: PanelScope | undefined
+  try {
+    owner = getContext<PanelScope | undefined>(PANEL)
+    onDestroy(take)
+  } catch {
+    // Not in a component
+  }
+  untrack(() => {
+    for (const one of add) {
+      const key = Symbol()
+      all.set(key, { ...one, owner })
+      keys.push(key)
+    }
+  })
+  return take
+}

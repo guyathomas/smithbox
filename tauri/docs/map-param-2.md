@@ -45,7 +45,7 @@ Order of setup: defs, META, annotations, enums, row name languages, graph annota
 |---|---|---|
 | `Defs/*.xml` | PARAMDEF, keyed by ParamType | all |
 | `Param Type Info.json` | `{Mapping:{param:type}, Exceptions:[]}` | all |
-| `Param Meta/*.xml` | §4, file name = ParamType | all but DB |
+| `Param Meta/*.xml` | §4, named as the file in `Defs`, in any case | all but DB |
 | `Param Annotations/<lang>/*.json` | `{Param,Type,Name,Description,Fields:[{Field,Name,Description}]}`, found by Type | all but DB, DB_NT |
 | `Param Row Names/<lang>/<Param>.json` | §5 | all but DB |
 | `Param Enums/*.json` | `{Key,Names:[{Language,Text}],Options:[{Key,Names,Descriptions?}]}` | all but DB |
@@ -66,7 +66,8 @@ Order of setup: defs, META, annotations, enums, row name languages, graph annota
 
 Every game missing from the list has no such folder; DB has only defs, type info, languages and table params. Treat a missing folder as empty.
 
-**Project copies.** `P/.smithbox/Assets/PARAM/<GAME>/<same folder>/` for META, enums, categories, commutativity groups, field reference groups, field layouts, icon configs, graph annotations and row FMG annotations. Two settings each: `Param_Editor_Enable_*_Addition` (default on: project entries load first, the first Key or Name wins) and `Param_Editor_Enable_*_Override` (default off: skip the base folder).
+**Project copies.** `P/.smithbox/Assets/PARAM/<GAME>/<same folder>/` for enums, categories, commutativity groups, field reference groups, field layouts, icon configs, graph annotations and row FMG annotations. Two settings each: `Param_Editor_Enable_*_Addition` (default on: project entries load first, the first Key or Name wins) and `Param_Editor_Enable_*_Override` (default off: skip the base folder).
+META has only the override: with it the project's files are used, without it the app's.
 `P/.smithbox/Project/Table Params.json` replaces the base file. `P/.smithbox/Project/Param Table Names/<lang>/*.json` merges over the base: same ID replaced, others added. The C# category editor writes to the wrong place, see §9 item 11.
 Asset text files are keyed by names, so compare names ordinally and look files up without regard to case on Linux.
 

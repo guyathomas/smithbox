@@ -12,15 +12,19 @@ major version. Versions on npm, checked: svelte 5.63.0, vite 8.4.5, @sveltejs/vi
 with prettier-plugin-svelte 4.2.0, @tauri-apps/api 3.0.0-alpha.4 (tag `next`), dockview-core 8.11.1,
 @tanstack/virtual-core 3.22.2, codemirror 6.0.2, @xyflow/svelte 2.1.0, elkjs 0.12.2, uplot 1.6.32.
 **Pin TypeScript 6.0.3**: svelte-check fails with 7.1.2. No ESLint: svelte-check and prettier are the gate.
-Icons use the C# program's own `Fonts/forkawesome-webfont.ttf` (the npm package is deprecated).
+These are pinned exactly in `ui/package.json`, with @types/node 22.20.8 and pnpm 10.28.0.
+Icons use the C# program's own `Fonts/forkawesome-webfont.ttf` (the npm package is deprecated); `$fonts` is that folder and
+`$lib` is `src/lib`. A sparse checkout needs `src/Smithbox.Data/Assets/Fonts` as soon as something imports from it.
 
 ```
 tauri/ui/src/
   bindings/<crate>/<module>.ts   generated, committed, never edited (§4.3)    the module's package
-  lib/api/                   call, bytes, events, resource, transports, mock   arch-scaffold
+  lib/api/                   calls, events, resource, tasks, platform, mock     arch-scaffold
+  e2e/                       the test page of arch-scaffold (e2e.html)          arch-scaffold
   lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
+  lib/references/            the box to pick a row, alias or option from       core-reference-helpers
   lib/code/                  code editor                                       core-code-editor
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
@@ -28,6 +32,9 @@ tauri/ui/src/
   editors/<editor>/<package>/panels.ts, *.svelte, *.test.ts
 tauri/ui/e2e/<package>.spec.ts
 ```
+
+`pnpm build:e2e` builds every `*.html` in `ui/`, so a package can have a page of its own, such as `gallery.html`. `pnpm build`, which
+the program ships, has only `index.html`.
 
 The shell finds panels with `import.meta.glob('/src/editors/*/*/panels.ts')` and their components load lazily, so adding a
 panel edits no shared file and each editor is its own chunk.
@@ -42,7 +49,8 @@ export default definePanels({
 changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
 data. If a tool, the viewport or MCP could need it (selection, filters, the active view), it lives in Rust.
 Docking is dockview-core, several views per editor. The layout is saved in a file of its own, not `imgui.ini`.
-Each open project has its own set of panels, which get its `ProjectId` from their context and keep it.
+Each open project has its own set of panels. The shell puts them in `<ProjectScope project={id}>`, and `useProject()` in a panel gives
+the commands of that project for as long as the panel lives.
 
 **Dragging.** On Windows, HTML5 drag and drop doesn't work in a Tauri window by default, because Tauri takes over WebView2's drop
 handler. No Chromium test shows this. So:
@@ -52,8 +60,9 @@ handler. No Chromium test shows this. So:
 - everything else (list order, event blocks, bones) uses the kit's `drag` helper, which works on pointer events. The HTML5
   `draggable` attribute is a review error.
 
-**The window** is made in Rust, in `app`, with what §9 needs for the frame socket and a handler that asks about unsaved files
-before it closes. On macOS the default menu's Quit ends the program without asking, so `app` turns that menu off
+**The window** is made in Rust, in `app`, with what §9 needs for the frame socket. It shows no page but its own, has the webview's
+own shortcuts off (`browser_accelerator_keys(false)`, WebView2 only) and lets sound play without a click. core-app-host adds the handler
+that asks about unsaved files before it closes (the event `close-requested`, or boxes of the system when the page is silent). On macOS the default menu's Quit ends the program without asking, so `app` turns that menu off
 (`enable_macos_default_menu(false)`) and adds its own, whose Quit runs the same question. Quit from the Dock and logging out
 can't be stopped until tao handles `applicationShouldTerminate:`; `RunEvent::Exit` then writes unsaved files to `.recovery`.
 
@@ -61,15 +70,18 @@ can't be stopped until tao handles `applicationShouldTerminate:`; `RunEvent::Exi
 
 One contract for params, map entities, Havok objects, FLVER, materials, FX, events, lights. Text fields, reference jumps,
 colour pickers, "modified" marks, copy path and multi-edit are written once, in `core-props`. The types compile and
-text was parsed and set through `sb-fields`; no provider has been written yet.
+text was parsed and set through `sb-fields`; the one provider so far is in the tests of core-props. `sb-contract/src/props.rs` has all of it; this is the outline.
 
 ```rust
 pub trait PropertyProvider: Send + Sync {
     fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>>;
-    /// The one action for this edit on every object of the target. Checks it; changes nothing
-    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Box<dyn Action>>;
+    /// The one action for this edit on every object of the target, `None` if they have that value. Checks it; changes nothing
+    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Option<Box<dyn Action>>>;
+    fn docs(&self, project: &Project, target: &Target) -> Result<Vec<DocId>>;     // when the grid must ask again
+    fn columns(&self, ..) -> Result<Vec<PropertyColumn>>;                         // one unless it is overridden
+    fn options(&self, project: &Project, name: &str) -> Result<Vec<Choice>>;      // for `Options::Named`
 }
-pub struct Target { pub source: String, pub objects: Vec<u32> }     // "map/entity", "param/row", "hkx/object"
+pub struct Target { pub source: String, pub objects: Vec<u32>, pub view: Option<u32> }     // view: when the rows depend on it; "map/entity", "param/row", "hkx/object"
 pub struct PropertyRow {
     pub path: String,             // sb-fields path: "EntityData.EntityID", "EntityGroupIDs[3]"
     pub name: String,             // the C# name, for search, mass edit and copying
@@ -77,19 +89,31 @@ pub struct PropertyRow {
     pub widget: Widget,           // Text Number Bool Enum Flags Vector Color Bytes Group List Custom
     pub cells: Vec<Cell>,         // one per column: project, vanilla, comparison
     pub read_only: bool, pub children: u32,
-    pub decorations: Vec<Decoration>,   // hint, reference with link, warning, menu
+    pub decorations: Vec<Decoration>,   // Label Hint Warning Reference Menu Action Pick Search Custom
 }
-pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool }     // vectors have several parts
-pub enum PropertyEdit { Set { path, text: Vec<String> }, Insert { path, index }, Remove { path, index }, Revert { path } }
+pub enum Options { Inline(Vec<Choice>), Named(String) }    // of Enum and Flags. Named: a long list, fetched once
+pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool, pub conflict: bool }     // vectors have several parts
+pub enum PropertyEdit {
+    Set { path, text: Vec<Option<String>> },    // null: leave this part, as in a vector with mixed values
+    Step { path, part, steps },                 // a drag, counted from its start
+    Insert { path, index }, Remove { path, index }, Revert { path },
+}
 ```
 
-- Editors register a provider per `source`; `props/rows`, `props/edit` and `props/live` are the only
+A cell without text means that its column has no such object or field.
+
+- Editors register a provider per `source`; `props/rows`, `props/edit`, `props/live` and `props/options` are the only
   commands, and `<PropertyGrid {target} {history} />` the only view. An editor adds decorations through a
   `Decorator` trait and special rows with `Custom`, whose component it registers by name.
-- `rows` returns closed groups with a child count; the grid sends the paths that are open. Metadata (labels, help, order,
+- A field whose value leads somewhere (a param row, an effect, a sound, a talk script, an animation, an alias, a project enum)
+  gets its decorations from `reference_helpers::add(project, row, &link, &value)` in `sb-core`, in every editor. The editor
+  that has what the values lead to registers a `reference_helpers::Resolver` with `r.service`. The grid shows where the value
+  leads, goes there, also by Ctrl+click on the value and with Shift in a new view, and opens the list to pick another one.
+  A grid with such fields asks again after each `doc-changed` of its project, so a resolver sends one when it has read more.
+- `rows` returns closed groups with a child count; the grid sends the paths of the groups that are not as they start. Metadata (labels, help, order,
   hidden, enums) is applied in the provider, using the C# names and files.
 - Text is parsed with `FieldType::parse`, which gives the message shown under the field. Numbers accept what the C# accepts.
-  The page never does arithmetic on values: a drag sends steps, Rust adds them.
+  The page never does arithmetic on values: a drag sends `Step`, Rust adds the steps.
 - Plain structs get access from `sb_fields::fields!`. Param rows and Havok objects implement `sb_fields::Object` with a
   descriptor built at run time. Search, diff and mass edit use `walk` and `diff` on the same trait.
 - `sb-fields` keeps its own `Value`; `sb-params::Value` converts at the edge.
@@ -164,7 +188,8 @@ Tauri's grab only keeps the cursor inside the window on Windows, and does nothin
 shows an error if no way works.
 
 **Localization.** Existing keys and files, looked up in Rust and in the page by the same rules (missing: English, then the key),
-with .NET `{0}` arguments. New texts go in `tauri/assets/Localization/<language>/<package>.json`, laid over the C# files. No
+with .NET `{0}` arguments. New texts go in `tauri/assets/Localization/<language>/<package>.json`, laid over the C# files
+(in the package: `Assets/Tauri/Localization`, §7). No
 literal text in components.
 
 **Themes.** The C# theme JSON; each colour becomes a CSS variable named after its C# member (`--ImGui_MainBg`). Components use

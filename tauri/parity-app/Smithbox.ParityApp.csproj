@@ -31,7 +31,10 @@
     <ProjectReference Include="..\..\src\Smithbox.Program\Smithbox.Program.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(AppBinaries)' != ''">
+    <!-- The application gets this through its own project. The logger is in it -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Reference Include="$(AppBinaries)/*.dll" Exclude="$(AppBinaries)/Smithbox.ParityApp.dll" />
     <None Include="$(AppBinaries)/runtimes/**" LinkBase="runtimes" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(AppBinaries)/Res/**" LinkBase="Res" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

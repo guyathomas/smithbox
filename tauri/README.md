@@ -22,8 +22,26 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-mapfiles` | The smaller files that go with maps |
 | `crates/sb-fx` | Effects (FXR3, FXR1, FFXDLSE) and Demon's Souls' ESD |
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
+| `crates/sb-sound` | Sounds: FMOD banks and event projects (FSB, FEV), Wwise banks (BNK, WEM), and the rules for their names |
 | `crates/sb-fields` | Access to the fields of any object by name, for the property editors |
 | `crates/sb-msb` | Maps (MSB) |
+| `crates/sb-maps` | Maps as the editors load and save them, and what is known about their fields |
+| `crates/sb-hkgeom` | Collision and navigation geometry in Havok files |
+| `crates/sb-collision` | What the collision editors do to a mesh: moving, cutting, simplifying, fall walls, new shapes, names |
+| `crates/sb-fbx` | FBX files (binary and ASCII), and animations and skinned meshes in them |
+| `crates/sb-fxmodel` | One model over the effect files of every game, and the simulation that previews them |
+| `crates/sb-viewport` | The viewport without a GPU or a window: transforms, rays, boxes, draw groups, input, the camera |
+| `crates/sb-resources` | What the renderer loads: animation data (to come) and material definitions |
+| `crates/sb-contract` | What all editors share: projects, commands, tasks, events, edits, properties, lists. Start here for anything above the formats |
+| `crates/sb-settings` | Settings, shortcuts, themes, texts |
+| `crates/sb-project` | Project files over the game's files, and what is known about a project |
+| `crates/sb-edit` | Undo and saving |
+| `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
+| `crates/ed-param` | Param Editor |
+| `crates/ed-project` | Project Editor |
+| `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |
+| `app` | The Tauri program |
+| `ui` | The interface (Svelte) |
 | `parity` | C# program that writes the test fixtures with the original libraries |
 | `parity-app` | The same for behaviour that is in the C# application rather than its libraries |
 
@@ -34,7 +52,19 @@ cargo test                     # in this folder; needs no .NET and no game files
 dotnet run --project parity -c Release-linux -- [generator]     # rewrite the fixtures (Release-win on Windows)
 ```
 
-CI runs the tests on Windows and Linux. For macOS it only type-checks (`ci/no-cc.sh` explains how), so linking, packaging
+The interface needs Node 22 and pnpm (`corepack enable`), and the program the libraries in
+[docs/HANDOVER.md](docs/HANDOVER.md) on Linux.
+
+```
+cd ui && pnpm install && pnpm build
+pnpm check && pnpm format:check && pnpm test && pnpm e2e       # set PLAYWRIGHT_CHROMIUM if Playwright has no browser of its own
+cargo run -p headless          # the interface in a browser, http://127.0.0.1:1430. With `pnpm dev` beside it: port 5173, reloads by itself
+cargo run -p app               # the program, with the page from ui/dist
+UPDATE_BINDINGS=1 cargo test   # after a change to a command or its types: rewrites ui/src/bindings
+```
+
+`sh ci/check.sh` runs all checks before a merge. Pull requests have no CI. The workflow `tauri.yml`, started by hand, runs the tests
+on Windows too and attaches a download that runs there, `Smithbox-Tauri`. For macOS both only type-check (`ci/no-cc.sh` explains how), so linking, packaging
 and running there need a real Mac.
 
 ## Porting a format

@@ -1,0 +1,152 @@
+{
+  "Game": "DB",
+  "Settings": {},
+  "IsWrong": true,
+  "Files": {
+    "game/param/gameparam/gameparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABMsAAAHORENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACC0OALbVUT4AtTMGWSq9XiKZ4xHNUESvG51oo67GSskpazGGNL+zLz8x/iowWJEMSde9sVJ0GWN9On9rQHM34cZbgO8vUzkAOQBKAC8P373w7uOXdy/ffe/l09uOXvbysKv/nv0j0G+iL0C0/5EcDl02y9YkJnnTR7FMlst8xPj9c0KVCAAv/t87uJKE/yW6BUXo/2m8EYePP50K/pe+iQf+d4yv3vtulx/8eo2/vusO/3fg0dX7+O/Xe/x9LbmL1oau6K3NoektXdtdWuuouTmZhXbzB4wFSmmQmZE2FAgWZCAqNOKI8MJiZBNC/HmhvC4VCJ6i2HFUqNPsAbrovcfUBIi8+P8PsCt0Y9Il5SDw598yLda2Ik1nutZGU9GcGR+YWBBHrfPKGGEMxZqFVamY1KRmmQ9Oitkg1bMyhHvgqUnCeEYe/fxb5s86GUGgsWDNAktM61Me8GpkarEBRVBTymWuIN1tFwNzRJ2J4la7pu5rfEzQ8JhtPeokX2y5NJlcMzI8UobIGqk4GdDbZAaW+TDpAb5p6j4JZEDRF8l48PEmBzxhORDnlyg6hCOMAs+UPTEIaXBj0PlzdE9D2hmjAmmwoC4jBQAAAAAAAA==",
+    "game/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAusAAAE6RENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAI0JAMJPNjgwkdIYwUHRAbqHgU77cSMR4MUhBY5VljZOS3gCVbWSYMs3P2t/NLF6H9mjsUkjegPSRX8egzWyU6oVd5VtVkNw0DfM384mjaiJE3kn04hEN0oepZ4GRQTNyBhSeI0t7mS8SClYeEB1Nxw2JxaG6WqRAysyp265CLACfvmXLhWUmn8EjwGM/E6H4Mf+X0L84N8dfxb3OOR6+Lnk+rfIO8ml6XRvkL8/Bg9Hqd7F99Xae31Prc2NMb1i7dDdH/Ocmcdee0wyWOMvDwCqtDhhm5vDXAJbDhJ1EwEroIFojoJb3uV44GqGzhjcrWYZymG1R2AYt7P7PjmSTXZOJntINl2bzEBlOBh1x7eW+7tBiS5nKpZJ9B+KIjo4mpAxkqPZGHQifUvaFRMDaBjBL3UGAAAAAAAAAAAAAA==",
+    "game/param/systemparam/systemparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAysAAAFHRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAPUJADYQOS5Ad8YDadTQRsZ4VCrjB55udzqh8vBP+n9rMmkymtmOXgdnKS87Hf8J23u+bTsFKgAnAC0AJz09+/b6mKef3P1//E/jf6IvyEK75X+TEZhN0BfqqkbWU/4Dbl5ycSsBF/1x1uOfPl/14Dy+6fL338tX7beO+vzR9eN3nj71fdb3V0+/P38HxXN2UwxfStd/jtYHNBM95EnnBQcxwYU3fTlb8v9Lu9jhP4Fg+A/4/9/MXD4qqc3aK3Sjs0q+5Iesv3rU04Fb/WoOzGJc/cLuRuPRH43HomG2U2tYiLRYN0TATENcMSygkWBsAowmNwtsNxBnZmcM74ZXxEemkmiDnmm2a1ufzI82n5PLMsqEvk04iCy3+f4G+MBngnh4YkcVnagjRcGmb8cPs+RtiIksBjMx382pQ4wAMXypJwAAAAAAAAAAAAAAAAA="
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "AnimWheelRotParam",
+        "Type": "ANIM_WHEEL_ROT_PARAM_ST",
+        "Rows": [
+          "100:AnimWheelRotParam 0",
+          "100:AnimWheelRotParam 1",
+          "200:AnimWheelRotParam 2",
+          "300:",
+          "500:AnimWheelRotParam 4"
+        ],
+        "Data": "2c7d69974a5cf742",
+        "Changed": []
+      },
+      {
+        "Name": "Gconfig_AAQuality",
+        "Type": "CS_AA_QUALITY_DETAIL",
+        "Rows": [
+          "100:Gconfig_AAQuality 0",
+          "100:Gconfig_AAQuality 1",
+          "200:Gconfig_AAQuality 2",
+          "300:",
+          "500:Gconfig_AAQuality 4"
+        ],
+        "Data": "defef68ee1de7c03",
+        "Changed": []
+      },
+      {
+        "Name": "KeyRepeat",
+        "Type": "KEY_REPEAT_PARAM_ST",
+        "Rows": [
+          "100:KeyRepeat 0",
+          "100:KeyRepeat 1",
+          "200:KeyRepeat 2",
+          "300:",
+          "500:KeyRepeat 4"
+        ],
+        "Data": "abc9085f65ca1f75",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:SeActivationRangeParam 0",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  },
+  "Edits": [
+    {
+      "Param": "KeyRepeat",
+      "Data": "A37D471F0E1D71FC",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "SeActivationRangeParam",
+      "Data": "D9678318",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "Gconfig_AAQuality",
+      "Data": "FE9745B8",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/gameparam/gameparam_nt.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABMsAAAHVRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACGUOAAYXVDwAeTMGfR0DUZhsK7JDp/WfvpoguK7Q/zT38V2KkjpwRg9x7YAketRwRyv6L+fuptabuARiwG645tekyRQ8ADwASwAr3884+PT67PXXg9dvr687ePK4j784ePHlj23/5/S33gtI4f/LNTU8+Dx7Ma0Wv2eQhTJaeIrv+DWLsiJDAS/n/f8BzvuPkzhkEv6z3h0bqP+/icA8/LvLVfCfdby7+pKHPLZPknv7k5s3+Sa5x9OXXP0Y21+/bz7XfT+9vvp99mcHihvNMYeeI5kjTRSEzFAZKqJxoUBcFvHD6cYByLVCUSBYuGhxb7sPoUeHishl1wRhs2k4otKUxI1g+ULY9U5d95+pZvWadW5P1H8W/rLnDRPVIEmbB4q7leNREJPPxFNKDwli5BMbeL2PFPb6IWd6Ou5BDcM1eC3lRHFEiJRX7GrLVa/9s4fPPweeAz+gkWTNxBLT+pQb4GxkarEBqzKw+QQlLfR8YLpbZ4xl19RTj3o/Jqi4fK2atMr+5EvLzJ2Tp5EZmHVk42WtZxMNh2yESY/4QhP3iUAAFHQpGQ843jSAJy2NRPPFCg3ZA8OBs8jOjU9S3BRw2hhdrpW6gS1AGTzoRc0AAAAAAAAAAAAAAAAAAAA=",
+    "project/param/graphicsconfig/graphicsconfig.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAtsAAAFLRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AABUKALaQOjhAc7MGw42HWfhCJIDeSw37EsuEu5Umg7Rqu8A9SDQSV7KgbvfdjOxw9ntRa/UwsJjiLc5Cqd0yBSoAIwAyAKm17Xc7uDY3xnXS2qK7X+Y7NX/F7DnJEDkPAC61WAG0gR62J67poVFHEf804icX7/izeTjI9/JzyXfxkO0kn67Xvz8W95i8HDVuN7cHCzOnikNpXagUMECguhaJhcO1NNCEFSuHhWZwlYuAScAv/3S1knLzj+AxgKGPYQT/9QGjNW0qs9ktyUPv8Hb23sDZ4OHjdvJwc1Opetzo4/BKprpx+mr9NCokbEZOUSygkWiOgsvPctzwaoZsDDRZrWVd5Ims2ZWVkydDss0azmdyZNK1iQdKToIJBz47XC/XFORmprIyG+cHQcQPh6F5G6FkKcjsGN2nnbjCMEAaRoDL7AEAAAAAAAAAAAA=",
+    "project/param/systemparam/systemparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAwsAAAFQRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAD0KAKYRPC5Ad8YJbdTQRsZ4VCrjB55udzrlngTjTwgMRNJ2ovH/ex2cpSzhEGdeaP///TsFLQAqADQA35+/Tzp69ZzrZ46e8vU/8TeHv/kXXiFY8n/JCMwl6AtICpGkr/wHvPwEs1oC//+XmsdHXfTH5cM/fb7q4Tl80+Pvs4+v2mcd9fmj68Nvjz71ffn7q6MBjUswBt+AiZYpWBMKTRhNARz1jvs8R4nuekhd8aTnfAOX4L+XO9vM+P8lnAvx//8JhMN/QKkt79W5z1kVf/JHnv68a/h50uGnvh8fvny3fTma1Z5XzayafdfOxtWfjXvRr9rKAiuggWBt5tJkF6znIGdmNgbwUF4iV/3RE8o2dlzt4k785A5nM3NZ6bQIB5DRAU75iEM3ARH15VFFb5SR9qD1E9jDnOwpOZFJAWandzN1iikwh68VBQAAAAA="
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "AnimWheelRotParam",
+        "Type": "ANIM_WHEEL_ROT_PARAM_ST",
+        "Rows": [
+          "100:AnimWheelRotParam 0",
+          "100:AnimWheelRotParam 1",
+          "200:AnimWheelRotParam 2",
+          "300:",
+          "500:AnimWheelRotParam 4"
+        ],
+        "Data": "2c7d69974a5cf742",
+        "Changed": []
+      },
+      {
+        "Name": "Gconfig_AAQuality",
+        "Type": "CS_AA_QUALITY_DETAIL",
+        "Rows": [
+          "100:renamed 名",
+          "100:Gconfig_AAQuality 1",
+          "200:Gconfig_AAQuality 2",
+          "300:",
+          "500:Gconfig_AAQuality 4"
+        ],
+        "Data": "c5c7e01e5db3fe6e",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "KeyRepeat",
+        "Type": "KEY_REPEAT_PARAM_ST",
+        "Rows": [
+          "100:KeyRepeat 0",
+          "100:KeyRepeat 1",
+          "200:KeyRepeat 2",
+          "300:",
+          "500:KeyRepeat 4"
+        ],
+        "Data": "abc9085f65ca1f75",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "dc6330ca5d225bc9",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  }
+}

@@ -1,0 +1,3056 @@
+[
+  {
+    "kind": "double",
+    "value": "0",
+    "format": "",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": "",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": "",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": "",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": "",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": "",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": "",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": "",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": "",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": "",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": "",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": "",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": "",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": "",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": "",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": "",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": "",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": "",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": "",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": "",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": "",
+    "expected": "<1234.5678>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": "",
+    "expected": "<1234.5677>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": "",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": "",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": "",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": "",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": "",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": "",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": "",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": "",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": "",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": "",
+    "expected": "<1E+10>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": "",
+    "expected": "<123456789.98765433>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": "",
+    "expected": "<123456790>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": "",
+    "expected": "<1E-09>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": "",
+    "expected": "<1E-09>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":0",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":0",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":0",
+    "expected": "<3>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":0",
+    "expected": "<3>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":0",
+    "expected": "<4>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":0",
+    "expected": "<4>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":0",
+    "expected": "<-3>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":0",
+    "expected": "<-3>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":0",
+    "expected": "<1235>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":0",
+    "expected": "<1235>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":0",
+    "expected": "<100>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":0",
+    "expected": "<100>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":0",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":0",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":0",
+    "expected": "<123456790>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":0",
+    "expected": "<123456800>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":0.0",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":0.0",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":0.0",
+    "expected": "<-1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":0.0",
+    "expected": "<-1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":0.0",
+    "expected": "<0.1>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":0.0",
+    "expected": "<0.1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":0.0",
+    "expected": "<0.4>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":0.0",
+    "expected": "<0.4>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":0.0",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":0.0",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":0.0",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":0.0",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":0.0",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":0.0",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":0.0",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":0.0",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":0.0",
+    "expected": "<1234.6>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":0.0",
+    "expected": "<1234.6>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":0.0",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":0.0",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":0.0",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":0.0",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":0.0",
+    "expected": "<100.0>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":0.0",
+    "expected": "<100.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":0.0",
+    "expected": "<10000000000.0>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":0.0",
+    "expected": "<10000000000.0>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":0.0",
+    "expected": "<123456790.0>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":0.0",
+    "expected": "<123456800.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":0.0",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":0.00",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":0.00",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":0.00",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":0.00",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":0.00",
+    "expected": "<-1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":0.00",
+    "expected": "<-1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":0.00",
+    "expected": "<0.13>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":0.00",
+    "expected": "<0.13>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":0.00",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":0.00",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":0.00",
+    "expected": "<2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":0.00",
+    "expected": "<2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":0.00",
+    "expected": "<3.50>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":0.00",
+    "expected": "<3.50>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":0.00",
+    "expected": "<-2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":0.00",
+    "expected": "<-2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":0.00",
+    "expected": "<0.01>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":0.00",
+    "expected": "<0.01>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":0.00",
+    "expected": "<1.01>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":0.00",
+    "expected": "<1.01>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":0.00",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":0.00",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":0.00",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":0.00",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":0.00",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":0.00",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":0.00",
+    "expected": "<100.00>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":0.00",
+    "expected": "<100.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":0.00",
+    "expected": "<0.05>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":0.00",
+    "expected": "<0.05>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":0.00",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":0.00",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":0.00",
+    "expected": "<123456789.99>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":0.00",
+    "expected": "<123456800.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":0.00",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":0.00",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":0.##",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":0.##",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":0.##",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":0.##",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":0.##",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":0.##",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":0.##",
+    "expected": "<0.13>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":0.##",
+    "expected": "<0.13>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":0.##",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":0.##",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":0.##",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":0.##",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":0.##",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":0.##",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":0.##",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":0.##",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":0.##",
+    "expected": "<0.01>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":0.##",
+    "expected": "<0.01>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":0.##",
+    "expected": "<1.01>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":0.##",
+    "expected": "<1.01>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":0.##",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":0.##",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":0.##",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":0.##",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":0.##",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":0.##",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":0.##",
+    "expected": "<100>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":0.##",
+    "expected": "<100>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":0.##",
+    "expected": "<0.05>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":0.##",
+    "expected": "<0.05>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":0.##",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":0.##",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":0.##",
+    "expected": "<123456789.99>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":0.##",
+    "expected": "<123456800>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":0.##",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":0.##",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":0.###",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":0.###",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":0.###",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":0.###",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":0.###",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":0.###",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":0.###",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":0.###",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":0.###",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":0.###",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":0.###",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":0.###",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":0.###",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":0.###",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":0.###",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":0.###",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":0.###",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":0.###",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":0.###",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":0.###",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":0.###",
+    "expected": "<1234.568>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":0.###",
+    "expected": "<1234.568>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":0.###",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":0.###",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":0.###",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":0.###",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":0.###",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":0.###",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":0.###",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":0.###",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":0.###",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":0.###",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":0.###",
+    "expected": "<123456789.988>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":0.###",
+    "expected": "<123456800>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":0.###",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":0.###",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":F0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":F0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":F0",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":F0",
+    "expected": "<-1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":F0",
+    "expected": "<2>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":F0",
+    "expected": "<2>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":F0",
+    "expected": "<4>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":F0",
+    "expected": "<4>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":F0",
+    "expected": "<-2>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":F0",
+    "expected": "<-2>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":F0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":F0",
+    "expected": "<1>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":F0",
+    "expected": "<1235>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":F0",
+    "expected": "<1235>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":F0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":F0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":F0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":F0",
+    "expected": "<-0>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":F0",
+    "expected": "<100>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":F0",
+    "expected": "<100>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":F0",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":F0",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":F0",
+    "expected": "<123456790>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":F0",
+    "expected": "<123456792>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":F0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":F1",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":F1",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":F1",
+    "expected": "<-1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":F1",
+    "expected": "<-1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":F1",
+    "expected": "<0.1>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":F1",
+    "expected": "<0.1>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":F1",
+    "expected": "<0.4>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":F1",
+    "expected": "<0.4>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":F1",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":F1",
+    "expected": "<2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":F1",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":F1",
+    "expected": "<3.5>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":F1",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":F1",
+    "expected": "<-2.5>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":F1",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":F1",
+    "expected": "<1.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":F1",
+    "expected": "<1234.6>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":F1",
+    "expected": "<1234.6>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":F1",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":F1",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":F1",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":F1",
+    "expected": "<-0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":F1",
+    "expected": "<100.0>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":F1",
+    "expected": "<100.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":F1",
+    "expected": "<10000000000.0>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":F1",
+    "expected": "<10000000000.0>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":F1",
+    "expected": "<123456790.0>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":F1",
+    "expected": "<123456792.0>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":F2",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":F2",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":F2",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":F2",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":F2",
+    "expected": "<-1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":F2",
+    "expected": "<-1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":F2",
+    "expected": "<0.12>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":F2",
+    "expected": "<0.12>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":F2",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":F2",
+    "expected": "<0.38>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":F2",
+    "expected": "<2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":F2",
+    "expected": "<2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":F2",
+    "expected": "<3.50>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":F2",
+    "expected": "<3.50>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":F2",
+    "expected": "<-2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":F2",
+    "expected": "<-2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":F2",
+    "expected": "<0.01>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":F2",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":F2",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":F2",
+    "expected": "<1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":F2",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":F2",
+    "expected": "<1234.57>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":F2",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":F2",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":F2",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":F2",
+    "expected": "<-0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":F2",
+    "expected": "<100.00>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":F2",
+    "expected": "<100.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":F2",
+    "expected": "<0.04>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":F2",
+    "expected": "<0.05>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":F2",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":F2",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":F2",
+    "expected": "<123456789.99>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":F2",
+    "expected": "<123456792.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":F2",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":F2",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ":F3",
+    "expected": "<0.000>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ":F3",
+    "expected": "<0.000>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ":F3",
+    "expected": "<1.000>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ":F3",
+    "expected": "<1.000>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ":F3",
+    "expected": "<-1.000>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ":F3",
+    "expected": "<-1.000>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ":F3",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ":F3",
+    "expected": "<0.125>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ":F3",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ":F3",
+    "expected": "<0.375>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ":F3",
+    "expected": "<2.500>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ":F3",
+    "expected": "<2.500>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ":F3",
+    "expected": "<3.500>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ":F3",
+    "expected": "<3.500>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ":F3",
+    "expected": "<-2.500>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ":F3",
+    "expected": "<-2.500>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ":F3",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ":F3",
+    "expected": "<0.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ":F3",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ":F3",
+    "expected": "<1.005>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ":F3",
+    "expected": "<1234.568>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ":F3",
+    "expected": "<1234.568>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ":F3",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ":F3",
+    "expected": "<-0.001>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ":F3",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ":F3",
+    "expected": "<-0.004>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ":F3",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ":F3",
+    "expected": "<99.995>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ":F3",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ":F3",
+    "expected": "<0.045>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ":F3",
+    "expected": "<10000000000.000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ":F3",
+    "expected": "<10000000000.000>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ":F3",
+    "expected": "<123456789.988>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ":F3",
+    "expected": "<123456792.000>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ":F3",
+    "expected": "<0.000>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ":F3",
+    "expected": "<0.000>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ",12:F2",
+    "expected": "<        0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ",12:F2",
+    "expected": "<        0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ",12:F2",
+    "expected": "<        1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ",12:F2",
+    "expected": "<        1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ",12:F2",
+    "expected": "<       -1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ",12:F2",
+    "expected": "<       -1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ",12:F2",
+    "expected": "<        0.12>"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ",12:F2",
+    "expected": "<        0.12>"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ",12:F2",
+    "expected": "<        0.38>"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ",12:F2",
+    "expected": "<        0.38>"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ",12:F2",
+    "expected": "<        2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ",12:F2",
+    "expected": "<        2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ",12:F2",
+    "expected": "<        3.50>"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ",12:F2",
+    "expected": "<        3.50>"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ",12:F2",
+    "expected": "<       -2.50>"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ",12:F2",
+    "expected": "<       -2.50>"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ",12:F2",
+    "expected": "<        0.01>"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ",12:F2",
+    "expected": "<        0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ",12:F2",
+    "expected": "<        1.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ",12:F2",
+    "expected": "<        1.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ",12:F2",
+    "expected": "<     1234.57>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ",12:F2",
+    "expected": "<     1234.57>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ",12:F2",
+    "expected": "<       -0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ",12:F2",
+    "expected": "<       -0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ",12:F2",
+    "expected": "<       -0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ",12:F2",
+    "expected": "<       -0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ",12:F2",
+    "expected": "<      100.00>"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ",12:F2",
+    "expected": "<      100.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ",12:F2",
+    "expected": "<        0.04>"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ",12:F2",
+    "expected": "<        0.05>"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ",12:F2",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ",12:F2",
+    "expected": "<10000000000.00>"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ",12:F2",
+    "expected": "<123456789.99>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ",12:F2",
+    "expected": "<123456792.00>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ",12:F2",
+    "expected": "<        0.00>"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ",12:F2",
+    "expected": "<        0.00>"
+  },
+  {
+    "kind": "double",
+    "value": "0",
+    "format": ",-8",
+    "expected": "<0       >"
+  },
+  {
+    "kind": "single",
+    "value": "0",
+    "format": ",-8",
+    "expected": "<0       >"
+  },
+  {
+    "kind": "double",
+    "value": "1",
+    "format": ",-8",
+    "expected": "<1       >"
+  },
+  {
+    "kind": "single",
+    "value": "1",
+    "format": ",-8",
+    "expected": "<1       >"
+  },
+  {
+    "kind": "double",
+    "value": "-1",
+    "format": ",-8",
+    "expected": "<-1      >"
+  },
+  {
+    "kind": "single",
+    "value": "-1",
+    "format": ",-8",
+    "expected": "<-1      >"
+  },
+  {
+    "kind": "double",
+    "value": "0.125",
+    "format": ",-8",
+    "expected": "<0.125   >"
+  },
+  {
+    "kind": "single",
+    "value": "0.125",
+    "format": ",-8",
+    "expected": "<0.125   >"
+  },
+  {
+    "kind": "double",
+    "value": "0.375",
+    "format": ",-8",
+    "expected": "<0.375   >"
+  },
+  {
+    "kind": "single",
+    "value": "0.375",
+    "format": ",-8",
+    "expected": "<0.375   >"
+  },
+  {
+    "kind": "double",
+    "value": "2.5",
+    "format": ",-8",
+    "expected": "<2.5     >"
+  },
+  {
+    "kind": "single",
+    "value": "2.5",
+    "format": ",-8",
+    "expected": "<2.5     >"
+  },
+  {
+    "kind": "double",
+    "value": "3.5",
+    "format": ",-8",
+    "expected": "<3.5     >"
+  },
+  {
+    "kind": "single",
+    "value": "3.5",
+    "format": ",-8",
+    "expected": "<3.5     >"
+  },
+  {
+    "kind": "double",
+    "value": "-2.5",
+    "format": ",-8",
+    "expected": "<-2.5    >"
+  },
+  {
+    "kind": "single",
+    "value": "-2.5",
+    "format": ",-8",
+    "expected": "<-2.5    >"
+  },
+  {
+    "kind": "double",
+    "value": "0.005",
+    "format": ",-8",
+    "expected": "<0.005   >"
+  },
+  {
+    "kind": "single",
+    "value": "0.005",
+    "format": ",-8",
+    "expected": "<0.005   >"
+  },
+  {
+    "kind": "double",
+    "value": "1.005",
+    "format": ",-8",
+    "expected": "<1.005   >"
+  },
+  {
+    "kind": "single",
+    "value": "1.005",
+    "format": ",-8",
+    "expected": "<1.005   >"
+  },
+  {
+    "kind": "double",
+    "value": "1234.5678",
+    "format": ",-8",
+    "expected": "<1234.5678>"
+  },
+  {
+    "kind": "single",
+    "value": "1234.5678",
+    "format": ",-8",
+    "expected": "<1234.5677>"
+  },
+  {
+    "kind": "double",
+    "value": "-0.001",
+    "format": ",-8",
+    "expected": "<-0.001  >"
+  },
+  {
+    "kind": "single",
+    "value": "-0.001",
+    "format": ",-8",
+    "expected": "<-0.001  >"
+  },
+  {
+    "kind": "double",
+    "value": "-0.004",
+    "format": ",-8",
+    "expected": "<-0.004  >"
+  },
+  {
+    "kind": "single",
+    "value": "-0.004",
+    "format": ",-8",
+    "expected": "<-0.004  >"
+  },
+  {
+    "kind": "double",
+    "value": "99.995",
+    "format": ",-8",
+    "expected": "<99.995  >"
+  },
+  {
+    "kind": "single",
+    "value": "99.995",
+    "format": ",-8",
+    "expected": "<99.995  >"
+  },
+  {
+    "kind": "double",
+    "value": "0.045",
+    "format": ",-8",
+    "expected": "<0.045   >"
+  },
+  {
+    "kind": "single",
+    "value": "0.045",
+    "format": ",-8",
+    "expected": "<0.045   >"
+  },
+  {
+    "kind": "double",
+    "value": "10000000000",
+    "format": ",-8",
+    "expected": "<10000000000>"
+  },
+  {
+    "kind": "single",
+    "value": "10000000000",
+    "format": ",-8",
+    "expected": "<1E+10   >"
+  },
+  {
+    "kind": "double",
+    "value": "123456789.98765433",
+    "format": ",-8",
+    "expected": "<123456789.98765433>"
+  },
+  {
+    "kind": "single",
+    "value": "123456789.98765433",
+    "format": ",-8",
+    "expected": "<123456790>"
+  },
+  {
+    "kind": "double",
+    "value": "1E-09",
+    "format": ",-8",
+    "expected": "<1E-09   >"
+  },
+  {
+    "kind": "single",
+    "value": "1E-09",
+    "format": ",-8",
+    "expected": "<1E-09   >"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": "",
+    "expected": "<0>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": "",
+    "expected": "<7>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": "",
+    "expected": "<-7>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": "",
+    "expected": "<255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": "",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": "",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": "",
+    "expected": "<-2147483648>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":D4",
+    "expected": "<0000>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":D4",
+    "expected": "<0007>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":D4",
+    "expected": "<-0007>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":D4",
+    "expected": "<0255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":D4",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":D4",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":D4",
+    "expected": "<-2147483648>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":D6",
+    "expected": "<000000>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":D6",
+    "expected": "<000007>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":D6",
+    "expected": "<-000007>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":D6",
+    "expected": "<000255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":D6",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":D6",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":D6",
+    "expected": "<-2147483648>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":X",
+    "expected": "<0>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":X",
+    "expected": "<7>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":X",
+    "expected": "<FFFFFFF9>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":X",
+    "expected": "<FF>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":X",
+    "expected": "<1E240>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":X",
+    "expected": "<F8A432EB>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":X",
+    "expected": "<80000000>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":X2",
+    "expected": "<00>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":X2",
+    "expected": "<07>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":X2",
+    "expected": "<FFFFFFF9>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":X2",
+    "expected": "<FF>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":X2",
+    "expected": "<1E240>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":X2",
+    "expected": "<F8A432EB>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":X2",
+    "expected": "<80000000>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":x8",
+    "expected": "<00000000>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":x8",
+    "expected": "<00000007>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":x8",
+    "expected": "<fffffff9>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":x8",
+    "expected": "<000000ff>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":x8",
+    "expected": "<0001e240>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":x8",
+    "expected": "<f8a432eb>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":x8",
+    "expected": "<80000000>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":0",
+    "expected": "<0>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":0",
+    "expected": "<7>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":0",
+    "expected": "<-7>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":0",
+    "expected": "<255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":0",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":0",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":0",
+    "expected": "<-2147483648>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":0.00",
+    "expected": "<0.00>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":0.00",
+    "expected": "<7.00>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":0.00",
+    "expected": "<-7.00>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":0.00",
+    "expected": "<255.00>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":0.00",
+    "expected": "<123456.00>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":0.00",
+    "expected": "<-123456789.00>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":0.00",
+    "expected": "<-2147483648.00>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":0.##",
+    "expected": "<0>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":0.##",
+    "expected": "<7>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":0.##",
+    "expected": "<-7>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":0.##",
+    "expected": "<255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":0.##",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":0.##",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":0.##",
+    "expected": "<-2147483648>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ":F1",
+    "expected": "<0.0>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ":F1",
+    "expected": "<7.0>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ":F1",
+    "expected": "<-7.0>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ":F1",
+    "expected": "<255.0>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ":F1",
+    "expected": "<123456.0>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ":F1",
+    "expected": "<-123456789.0>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ":F1",
+    "expected": "<-2147483648.0>"
+  },
+  {
+    "kind": "int",
+    "value": "0",
+    "format": ",6:D4",
+    "expected": "<  0000>"
+  },
+  {
+    "kind": "int",
+    "value": "7",
+    "format": ",6:D4",
+    "expected": "<  0007>"
+  },
+  {
+    "kind": "int",
+    "value": "-7",
+    "format": ",6:D4",
+    "expected": "< -0007>"
+  },
+  {
+    "kind": "int",
+    "value": "255",
+    "format": ",6:D4",
+    "expected": "<  0255>"
+  },
+  {
+    "kind": "int",
+    "value": "123456",
+    "format": ",6:D4",
+    "expected": "<123456>"
+  },
+  {
+    "kind": "int",
+    "value": "-123456789",
+    "format": ",6:D4",
+    "expected": "<-123456789>"
+  },
+  {
+    "kind": "int",
+    "value": "-2147483648",
+    "format": ",6:D4",
+    "expected": "<-2147483648>"
+  }
+]

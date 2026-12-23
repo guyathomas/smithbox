@@ -1,0 +1,247 @@
+{
+  "Game": "ER",
+  "Primary": "English",
+  "Files": {
+    "game/msg/deude/item_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMI",
+    "game/msg/engus/item.msgbnd.dcx": "",
+    "game/msg/engus/item_dlc01.msgbnd.dcx": "dGhpcyBpcyBub3QgYSBjb250YWluZXIgb2YgYW55IGtpbmQ=",
+    "game/msg/engus/item_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMIspgF5iBQ+R60cQj4gAGwGZmm5AYGZ5APv7AWAAAA",
+    "game/msg/engus/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAMoAAACKRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaPY4xCsJAEEXfikWwsrE2hbXsgpWVipoqOcE2KxFMswHZS1jZeg8bS2+2MnH0N4/3+QOza/YrhhgMsPkKzlnrrLUL9bfSpPHAh7rsc855ov6j7J8zaIGGNZ6KLTUHPC2BRMDTk7hw5sqSEx1Rr+GlHAHTovj38qPkxn0ujH0qQyyPdfUBC0gYJA==",
+    "game/msg/engus/menu_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMI",
+    "game/msg/engus/ngword.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAo4AAAEbRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjapZHBSsNAEIa/xB6qInjx7CKey0Y8iCctralgcin0FJRIYhRpAm0ewh7Eq4/gwZsv0Bfx6NFniEzcbaNIL/4wzP4z/8wsM92wd0gNhzXg5JvgeVp7Wut9w+eOUZWt2j8YLvqqqqqR0Y0a+g3gtaERLrBeufC2Ay1nqbk0Oeu1C5vAgQMhx0T4nBLQJyIhpiQmImBKRkTPRK7oE+JzwTlDBnVVQUHClJCYMSkdbhiTsapvQcktKRM6XHNHzv9+0WVCwT0peWO+4MXs0wW2220Tpb6JYMbTrkhmex/Potl6/Hy3FbJzyVmrgKNFhyUSY/ZugmyxF4WHRqN+1ORFqeJcnQW+jazXt7Gz5C+r5qXmPfiV+3vuF+A1T10=",
+    "game/msg/frafr/item_dlc02.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAaoAAADqRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjafZCxTgJBFEXPGopVGhprNsbCiswmFsQKCLiYsNvYTjRrdlkIYSeB/QipbC39B//G3u8YMsPDKIU3mby5755M5r1RNr7FK+AMGBwMcaxUrJS6Ft8PhGpavobiHW+ttU/CHesggDbw+ou5kOxYPwL4vIQvIOMOTcKQlAmagpyGHE3KlgrNWDrPTMhImPHAI1M0IzYYVpTU9Jizpvr3RUPDgpINPV5YUgM3Mo/bQScM5YcH77TjreuQ3dX3+0/ode5ndpk7jrduX38hrwIo5T49ySoMhoItETEKReT7tWmivI7u02QPCVQySA==",
+    "game/msg/frafr/menu_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABTIAAAGRRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACEUMANbVPjFQdzYDQGGDSlw1XuXCTqRVi7JPdYKGo8qOf833NMK772gEIJPDVk5snCJAhRAZEblTMwAwACwAMTf4yVYvmMSCMUTaVDMjcGs3n8kGOms0AqODC6xF3Ch6FvRJn5aqsG0bCjXiAUcbVi5VJLsauyM9np6MFfn1SoI8jS1xRQnr9SpmtHiR1XVixyokytZX7pcL+zqxVSLrK0RXRwkwW67J1JxcHpwQ2ZD+2VKJ4Nmvlf4kuR4cayvFU5SxDrbr/Rib0U3p7QYOABiz0YJqhmLgqOg5T/axWhSmjjN9XrfpdotqGhL2qReNvjHrI/QycICdFZWHk1I5QDgHQyDgimTGOT92Agu4IYEA7jUt5wQw4Bqw+ZZDBB647EPZ7Sc2C5kSWKKYDXpO9BfpsbWjdG/38w1jOh4A0pu9AtiQuJxMfL8to6ro8Hq5Fpb4llgptowdOABHxltrmRjAAZQAwzYvunNk4oYYMsMIspgF5iBQ+R60cQj4gAGwGZmm5AYGZ5APv7AWAAAA"
+  },
+  "Known": [
+    {
+      "Path": "/msg/engus/item_dlc02.msgbnd.dcx",
+      "Count": 4
+    },
+    {
+      "Path": "/msg/engus/menu.msgbnd.dcx",
+      "Count": 0
+    },
+    {
+      "Path": "/msg/frafr/item_dlc02.msgbnd.dcx",
+      "Count": 0
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc02.msgbnd.dcx",
+      "Count": 0
+    }
+  ],
+  "Log": [
+    "Error: Failed to load FMG container: item.msgbnd at /msg/engus/item.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: item.msgbnd at /msg/engus/item.msgbnd.dcx for Vanilla",
+    "Error: Failed to load FMG container: item_dlc01.msgbnd at /msg/engus/item_dlc01.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: item_dlc01.msgbnd at /msg/engus/item_dlc01.msgbnd.dcx for Vanilla",
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/deude/item_dlc02.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/deude/item_dlc02.msgbnd.dcx for Vanilla",
+    "Error: Failed to load FMG container: menu_dlc02.msgbnd at /msg/engus/menu_dlc02.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: menu_dlc02.msgbnd at /msg/engus/menu_dlc02.msgbnd.dcx for Vanilla",
+    "Error: Failed to load FMG container: ngword.msgbnd at /msg/engus/ngword.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: ngword.msgbnd at /msg/engus/ngword.msgbnd.dcx for Vanilla"
+  ],
+  "Failed": [
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/frafr/item_dlc02.msgbnd.dcx for Primary",
+    "Error: Failed to load FMG container: item_dlc02.msgbnd at /msg/frafr/item_dlc02.msgbnd.dcx for Vanilla"
+  ],
+  "Loaded": [
+    {
+      "Path": "/msg/engus/item_dlc02.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_ZSTD",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "GoodsName.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "goods 100 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 7777,
+          "Name": "Unknown.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              200,
+              "goods 200 ",
+              "Unchanged"
+            ],
+            [
+              201,
+              "goods 201 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 7777,
+          "Name": "Second.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              300,
+              "",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 21,
+          "Name": "a.fmg.bak",
+          "Display": "Weapons",
+          "Internal": "Summary_Weapons",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              5,
+              "goods 5 ",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/engus/menu.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Menu",
+      "Fmgs": []
+    },
+    {
+      "Path": "/msg/frafr/item_dlc02.msgbnd.dcx",
+      "Language": "French",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_44_9",
+      "Name": "Item",
+      "Fmgs": []
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc02.msgbnd.dcx",
+      "Language": "French",
+      "Sub": "None",
+      "Compression": "DCX_ZSTD",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "GoodsName.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "goods 100 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 7777,
+          "Name": "Unknown.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              200,
+              "goods 200 ",
+              "Unchanged"
+            ],
+            [
+              201,
+              "goods 201 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 7777,
+          "Name": "Second.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              300,
+              "",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 21,
+          "Name": "a.fmg.bak",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              5,
+              "goods 5 ",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "Edits": [
+    {
+      "Kind": "Text",
+      "File": "/msg/engus/item_dlc02.msgbnd.dcx",
+      "Fmg": 7777,
+      "Index": 0,
+      "Id": 0,
+      "Text": "changed"
+    }
+  ],
+  "Unsaved": [
+    "/msg/engus/item_dlc02.msgbnd.dcx|7777"
+  ],
+  "Saved": {
+    "project/msg/engus/item_dlc02.msgbnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAABUIAAAGIRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0ACP0LAJaWPzJAdZoDRNsKjFPVgtF41jci4YTD/HqsoLNJ9R5Aho4ZwlB/k4H/h2C6GlNDIhEBWrK7pTUAMQAuAB+2Xm4ApKle8MgFI2hUihmBe6t5JRvgvMkIiA4u8AZxY+iazx/NtlSF0+mEQoV4QFEGVUsiT3bfka/GV6RHU5OwIWc7kiBNYUlaZV+7XcWMFi+utk7sUMXKsrpyZ7mvrhNZI666Ah+lbnpsLkpoqfINZsa08sBEiGb015JIBNf+jfQfyfXgVlkpmsrC3uvb/Qib8QINABiohVfY2Jcb8uPPUbFzHe2tWBSlx5Vm3bv09BS1NPb1qQ+JvlHL88MycICcFBSHPCDwiERjHTOiCZ50hyA+7plSciQZlxUQFzvPl0wF1ihmg54T/UV6bO0o3Ev9fMOYx+OA9GZvAJsSl9OL79kyqgwdXpBrYYlvCUqxYWzACThyvLWWiQFcQBtg2Paiu5ER1gjirTmheB6UuydCnAcGwwLYjEyT5kaDM8gMv4IWAAAAAAAAAAAAAAAA"
+  }
+}
