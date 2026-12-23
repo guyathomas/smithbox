@@ -1,0 +1,56 @@
+{
+  "version": "FSB4",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_count": 75610,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 95064,
+      "has_data": true,
+      "seconds": 4614903896528486415
+    },
+    {
+      "name": "a\u0000b",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_count": 99292,
+      "loop_start": 0,
+      "loop_end": 5,
+      "codec": "MPEG",
+      "data_size": 59668,
+      "has_data": true,
+      "seconds": 4616755989109937465
+    },
+    {
+      "name": "",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_count": 31332,
+      "loop_start": 5,
+      "loop_end": 0,
+      "codec": "MPEG",
+      "data_size": 28386,
+      "has_data": true,
+      "seconds": 4609078219786015274
+    },
+    {
+      "name": "?.wav",
+      "sample_rate": 22050,
+      "channels": 3,
+      "sample_count": 77372,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 7872,
+      "has_data": true,
+      "seconds": 4615083836268700175
+    }
+  ],
+  "bytes": 1739456657
+}

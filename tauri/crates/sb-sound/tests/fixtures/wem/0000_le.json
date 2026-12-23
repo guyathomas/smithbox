@@ -1,0 +1,15 @@
+{
+  "header": {
+    "format_tag": 0,
+    "channels": 2,
+    "sample_rate": 48000,
+    "avg_bytes_per_sec": 24000,
+    "data_size": 5000,
+    "sample_count": null,
+    "approx_seconds": 4596674019669486251,
+    "seconds": 4596674019669486251,
+    "seconds_exact": false,
+    "codec": "0x0000"
+  },
+  "plugin_id": 0
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 65537,
+    "name": "PCM"
+  },
+  {
+    "id": 131073,
+    "name": "ADPCM"
+  },
+  {
+    "id": 262145,
+    "name": "Vorbis"
+  },
+  {
+    "id": 1245185,
+    "name": "Opus"
+  },
+  {
+    "id": 1310721,
+    "name": "Opus"
+  },
+  {
+    "id": 6553602,
+    "name": "Sine (generated)"
+  },
+  {
+    "id": 6619138,
+    "name": "Silence (generated)"
+  },
+  {
+    "id": 6684674,
+    "name": "Tone (generated)"
+  },
+  {
+    "id": 0,
+    "name": "Plugin 0x00000000"
+  },
+  {
+    "id": 2882338818,
+    "name": "Plugin 0xABCD0002"
+  }
+]

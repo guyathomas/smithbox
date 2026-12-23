@@ -1,0 +1,56 @@
+{
+  "version": "FSB5",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": null,
+      "sample_rate": 4000,
+      "channels": 1,
+      "sample_count": 843255156,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4686483519472352100
+    },
+    {
+      "name": null,
+      "sample_rate": 8000,
+      "channels": 2,
+      "sample_count": 902070381,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4682485138780745368
+    },
+    {
+      "name": null,
+      "sample_rate": 11000,
+      "channels": 6,
+      "sample_count": 705619928,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4679049146715323260
+    },
+    {
+      "name": null,
+      "sample_rate": 11025,
+      "channels": 8,
+      "sample_count": 718617031,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 13312,
+      "has_data": true,
+      "seconds": 4679191178452845693
+    }
+  ],
+  "bytes": 1181954727
+}
