@@ -98,3 +98,24 @@ fn down_heap(items: &mut [Item], mut i: usize, length: usize) {
     }
     items[i - 1] = item;
 }
+
+#[cfg(test)]
+mod tests {
+    use serde_json::Value;
+
+    /// The order .NET leaves equal keys in, from three items to a list its quicksort gives up on
+    #[test]
+    fn equal_keys_end_up_where_dotnet_puts_them() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/lua_lang/text.json");
+        let facts: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+        let cases = facts[0]["Sorted"].as_array().unwrap();
+        assert_eq!(cases.len(), 6);
+        for case in cases {
+            let keys: Vec<usize> = serde_json::from_value(case["Keys"].clone()).unwrap();
+            let expected: Vec<usize> = serde_json::from_value(case["Order"].clone()).unwrap();
+            let mut order: Vec<usize> = (0..keys.len()).collect();
+            super::sort_by_key_dotnet(&mut order, |&i| keys[i]);
+            assert_eq!(order, expected, "{keys:?}");
+        }
+    }
+}

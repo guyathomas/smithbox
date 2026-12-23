@@ -359,7 +359,16 @@ public sealed class ScriptLuaLang : IFixtureGenerator
             var functions = new HashSet<string> { Name(), Name() + "_Activate", Name() };
             var goal = new LUAINFO.Goal(1, s, false, false, random.Next(2) == 0 ? Name() : null);
 
-            yield return new
+            yield return Case(s, changes, value, constants, functions, goal);
+        }
+
+        yield return Case("ﾞ6130", [(5, 6)], 0, new() { ["GOAL_ﾞ6130"] = "GOAL_ﾞ1" }, [], new LUAINFO.Goal(1, "a", false, false, null));
+        yield return Case("6130６", [(6130, 5)], 0, [], [], new LUAINFO.Goal(1, "a", false, false, null));
+        yield return Case("A", [(5, 6)], 0, new() { ["GOAL_A"] = "B" }, ["a_Activat"], new LUAINFO.Goal(1, "a", false, false, "b"));
+
+        static object Case(string s, (int From, int To)[] changes, double value, Dictionary<string, string> constants, HashSet<string> functions, LUAINFO.Goal goal)
+        {
+            return new
             {
                 Name = s,
                 Ids = changes.Select(c => new[] { c.From, c.To }),
@@ -376,6 +385,41 @@ public sealed class ScriptLuaLang : IFixtureGenerator
                 OwnsGoal = LuaScriptStructure.OwnsGoal(goal, functions),
             };
         }
+    }
+
+    /// <summary>What .NET's sort makes of lists with equal keys: short ones, and one its quicksort gives up on</summary>
+    private static IEnumerable<object> SortCases()
+    {
+        var random = new Random(4);
+        int[] Keys(int count, int limit) => Enumerable.Range(0, count).Select(_ => random.Next(limit)).ToArray();
+
+        foreach (var keys in new[] { [2, 3, 1], [1, 1, 0], Keys(16, 4), Keys(17, 4), Keys(40, 6), HardKeys(60, random) })
+        {
+            var items = keys.Select((key, i) => (Key: key, Place: i)).ToList();
+            items.Sort((a, b) => a.Key.CompareTo(b.Key));
+            yield return new { Keys = keys, Order = items.Select(x => x.Place) };
+        }
+    }
+
+    /// <summary>
+    /// Keys that make a quicksort split off as little as possible each time, found by answering its own comparisons
+    /// (M. D. McIlroy, "A Killer Adversary for Quicksort"). It never gets to the largest ones, so those can be any numbers.
+    /// </summary>
+    private static int[] HardKeys(int count, Random random)
+    {
+        var keys = Enumerable.Repeat(count, count).ToArray();
+        var (next, candidate) = (0, 0);
+        Enumerable.Range(0, count).ToList().Sort((a, b) =>
+        {
+            if (keys[a] == count && keys[b] == count)
+                keys[a == candidate ? a : b] = next++;
+            if (keys[a] == count)
+                candidate = a;
+            else if (keys[b] == count)
+                candidate = b;
+            return keys[a].CompareTo(keys[b]);
+        });
+        return keys.Select(k => k < 28 ? k : 28 + random.Next(6)).ToArray();
     }
 
     /// <summary>The templates, inserted and removed lines, and Shift-JIS, all of it as hashes</summary>
@@ -405,6 +449,7 @@ public sealed class ScriptLuaLang : IFixtureGenerator
             RegisteredBattleTemplate = LuaScriptStructure.BattleTemplate("Test6130", false, true),
             LogicTemplate = LuaScriptStructure.LogicTemplate("Test6130"),
             RegisteredLogicTemplate = LuaScriptStructure.LogicTemplate("Test6130", true),
+            Sorted = SortCases(),
             Lines = Enumerable.Range(0, 50).Select(i =>
             {
                 var text = texts[i % texts.Length];
@@ -645,8 +690,46 @@ public static class LuaSamples
             while z:AddSubGoal(1, 2, 3003) do z:AddSubGoal(1, 2, 3004) end
             shared2 = shared
             """)),
+        ("operators", "x = a or b and c or d and e x = a == b < c .. d + e * f ^ g y = not a == b z = - a ^ - b * c"),
+        ("order of calls", "x = f(1)(g(2), h(3)):i(j(4)) y = { [f(1)] = g(2), k = h(3), i(4) } z[a(1)][b(2)], z = c(3)[d(4)] .. e(5)"),
+        ("names that are local", Lf("""
+            local g local function h(arg, self) arg = 1 self = 2 end
+            function g() end
+            function a:b() self = 1 end
+            function a:c() end
+            function d(...) arg = 1 self = 1 end
+            for k in f(function () k = 1 end) do end
+            """)),
+        ("registrations", Lf("""
+            GOAL_A, GOAL_B = 1 GOAL_C = 1, 2
+            RegisterTableGoal(GOAL_X, 5, "name") REGISTER_GOAL(GOAL_Y, 'even') REGISTER_GOAL(GOAL_Z, "even")
+            """)),
+        ("other numbers", Lf("""
+            local shared = 5000
+            do local inBlock = 4000 end
+            function f(ai, goal)
+                local shared = ai
+                goal:AddSubGoal(G, 1, shared) goal:AddSubGoal(G, 1, inBlock)
+                ai:DeleteObserveSpecialEffectAttribute(TARGET_SELF, 5030) ai:HasSpecialEffectId(TARGET_SELF, 0)
+                goal:AddSubGoal(G, 1, 999999) goal:AddSubGoal(G, 1, 1000000) Other(1, 2, 3000) ai:SetCoolTime(1, 2, 3000)
+            end
+            """)),
+        ("more names", Lf("""
+            local f0_local1 = GetDist(1)
+            local f0_local0 = GetDist(2)
+            local f0_local01 = GetLife(1)
+            dist3 = 1
+            targetLife2 = 1
+            function f(f1_arg0)
+                local f1_local10 = GetDist(1) local f1_local9 = GetDist(1) local f1_local0 = GetLife(TARGET_ENE_0) local f1_local1 = GetLife(TARGET_ENE_0)
+            end
+            function g() local f2_local0 = GetDist(1) local f2_local1 = GetLife(TARGET_ENE_0) local f2_local2 = ai:Getﾟ(TARGET_ENE_0) end
+            Goal.X = f(f3_arg1, f3_arg2)
+            function h(f5_arg0) f5_arg0.AddSubGoal() local f5_local0 = _hit(b) local f5_local1 = GetParam(b) local f5_local2 = GetParam(b) local f5_local3 = GetParam(2) end
+            a = Goal; X = function (f4_arg0, f4_arg1) end
+            """)),
         // Many uses on few lines, whose order in the list is up to .NET's sort
-        ("many uses", string.Concat(Enumerable.Range(0, 60).Select(i =>
+        ("many uses", string.Concat(Enumerable.Range(0, 35).Select(i =>
             $"{(i % 7 == 0 ? "\n" : " ")}{(i % 5 == 0 ? "function f" + i + "() " : "")}a:AddSubGoal(G{i}, 1, {(i % 3 == 0 ? 3000 : 3001)}){(i % 5 == 0 ? " end" : "")}"))),
         ("three uses", "function f() a:AddSubGoal(G1, 1, 3000) a:AddSubGoal(G2, 1, 3000) end a:AddSubGoal(G3, 1, 3000)\nfunction g()\na:AddSubGoal(G1, 1, 3001) a:AddSubGoal(G2, 1, 3001) end\n"),
         ("windows line ends", "a = 1\r\n-- b\r\nb = \"x\\\r\n\"\r\n"),
@@ -675,7 +758,8 @@ public static class LuaSamples
         "x = #t", "x = 5 % 2", "x = 0x10", "x = 1e", "x = 1e+", "x = 1..2", "x = 1.2.3", "x = 5a", "x = ５", "x = 1ａ", "x != 1", "x = a ? b", "x = @", "x = $5", "x = `a`", "a = 1 \0 b = 2", "x = a\\b",
         "x = \"abc", "x = 'abc\ny = 1", "x = \"abc\\\ndef", "x = \"abc\\\ndef\nghi\"", "x = [[abc", "x = [[a\nbc\n\n", "x = [[a [[b]] ", "--[[ abc", "x = 1 --[[ a\nb\nc", "x = [==[a]==]", "--[==[ a\nb = ]==] c",
         "x = \"abc\\", "x = 'abc\\", "x = 😀", "𠮷 = 1", "x = \"😀\" y = 😀😀 z = %", "表 = = 1", "x = \"表", "x = ～1", "x = １", "\uFEFFx = 1", "x = ﾞ", "a = '\\", "[[a]]", "[", "]", ".", "..", "~", "=", "-", "--",
-        "function f() return function() x = = 1 end end", "a.b.c = function() end x = ", "local q = 1 z = 1 function r() s = 1 end = ",
+        "function f() return function() x = = 1 end end", "a.b.c = function() end x = ", "local q = 1 z = 1 function r() s = 1 end = ", "x = function\n(a)\nx = 1\n",
+        "for i = 1, 2, 3, 4 do end", "x = {\n1 2}", "local f1_local0 = GetDist(1, 2) x = = 1",
     ];
 
     /// <summary>Random scripts: most parse, some are then damaged, and a few are only odd characters</summary>
