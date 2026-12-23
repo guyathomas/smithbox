@@ -94,3 +94,15 @@ Times are frames, as numbers that may have a fraction. `types.ts` says what each
 It has no transport bar and no texts, and doesn't play: who runs the clock hands in `playhead`. It has no curve view, no
 clipboard and no event templates. It doesn't make the rows (`packLanes` finds the lanes for bars that overlap) and doesn't fold
 them (`onfold` asks for it). Items can't be selected by keyboard alone, as in the C# program.
+
+**Known and left**
+
+- No Rust command uses it yet. The gallery has a made-up Rust (`gallery/rust.svelte.ts`) that keeps the rules above and answers after 30 ms.
+- Keys that a drag would replace aren't marked beforehand, and the arrow keys show no `readout`.
+- The view doesn't go to the playhead by itself after a seek while paused: call `reveal`.
+- Drawing was only measured in software: 2,000 bars and 60,000 marks with 12,000 of them in sight take 18 to 39 ms for a step of panning, zooming or
+  dragging. The playhead alone takes 1 to 3 ms.
+- Never tried: WebView2, WebKit, a graphics card, a trackpad or touch, windows between screens of different scaling, real animations.
+
+`tests/asked.random.svelte.test.ts` and `held.random.test.ts` run random orders of edits and answers against a simple model. Change
+`asked.svelte.ts` or the keys only with them.

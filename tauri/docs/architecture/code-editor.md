@@ -86,3 +86,17 @@ Tab width, spaces, visible white space, completion and descriptions come from th
 and place for a script while another is shown in the same editor. The expression search uses JavaScript's rules, not .NET's: `\d`, `\w` and `\b` know only
 ASCII, and `(?i)` or `(?>...)` show as invalid. An expression that takes longer than a second is given up. Text drawn in Chromium: 300 KB of Lua
 takes about 10 ms for a key, and a read-only text of 5 MB opens in 20 ms.
+
+**Known and left**
+
+- Rust's side of `version` and `follows` isn't written yet: the first script editor has to remember who made the last change of a document.
+- A `CodeTextBox` with `oncommit` shows an older value for a moment when that value arrives after two more edits were sent.
+- `discard()` while an edit is on its way: the next edit can be refused as a conflict, or replace that edit.
+- An editor that is moved to another place of the page scrolls to its start. The dock doesn't move panels that way.
+- A `CodeTextBox` that is the first field of a kit `Dialog` doesn't get the keyboard, because the dialog looks for an `input` or `textarea`.
+- What opens over the editor must not be the kit's `Popup`: closing one runs `finishEdits()`, which would send half-typed text.
+- Never tried: WebView2, WebKit, input methods such as Japanese, screen readers, real game scripts.
+- Nothing imports the package `codemirror` any more. It can go from `package.json`.
+
+`tests/random.test.ts` types at random and looks for lost text. Change `session.svelte.ts` or `undo.ts` only with it. Clipboard tests belong in
+`clipboard.test.ts`, as test files run side by side and share one clipboard.
