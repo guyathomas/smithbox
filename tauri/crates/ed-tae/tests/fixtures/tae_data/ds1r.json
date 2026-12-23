@@ -1,0 +1,799 @@
+{
+  "Files": {
+    "game/chr/c0000.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADqEAAAT1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZdPaBR3FMc/v9/MrClbUw9BgofiqYRSNpNsGosU3dUY2+YPki5SRLSbuBJNsoa4hRxCugfxUHLwECSUUjwE6aF4KBLa1IqEIkUkpaWUIuJJpIiIFAlSJClvf7/ZzM7OaqF9YbPvfd+bmfd+v/e+89t9gz1pf1fPrqFuKAGvAE8UVckAbRZrAZ5ZW/AmYKeGb5OwXRk7wH0NP7V4dEXwjIbsvtcYCuHzHhzSkOnrZ1wZW3CR+1sg29fPeZuT4LMJeLIF8n39XFLGFtwHJpvhxs+nWVbGFlwuvdQMn15c4A9l7MHd7QezAwfaT+RL+fbRsen2vO8f9/1OPzU6Nh3vTft+I2863cB7dqwwXiidKdZ7SvmC3NVPlfKFWE9HI086Xe8Z8eVWI2cmJgvFE6c+maj1TuSnxgpTqdK07DBtuexBPwPbPuzpO9zpd3T7nX7Fzu0f6h2gVoLCq7YtNbCDAgM7lz2wU76TqOo+ynofkr0BdMVqLAqltVIqiMpsdfCA34F14AJU7DdtgHyVQ9dLvHzkeYEsAF8BKyHsLGMUGKdAiTMUSTHKWGUCRvDtX4qznGIY0/nyROn0XgXfJWFYwXISZhWsJOFzBQ6QsJPSYrOWayTunmSQNJ81wJVpCi2G2H8qWFJGv65rfVc0zGijn5MHWZHVmHRgj2N8g26tb7cLTa7xtXq1PteDX238dQWrdjo2NjY2BMtW1uF45X9nZUWCVYLyXrixFzIZKGck86cK2rSpQvjiXQ2PrJ6zuMSMavMU4Yio9MRgEntU12OTMbHnNMzr+CrS1X3drKIi1SpkjZc0PNZmvZc1JBz4xuLbQ/objnQzrMVkIWvbHNmj10O2XJIK2WHpdeCw9cVX0BFbQblaRcmBsgNXHRB9xoEfHdMlgt91YNrqTxyT3bVIdrdjspM1vR+DP2tQyTYXdrov2ovO2kr2RrtKevcDF2Zd2Gf1iy7scaHXhSuu6W/Br7sm8/Oh/g9X9GUMLpUvhXDJ9GZM3B0XHr6gko6YrqqtpMmDFg/e8+BVD7Z5cNSDJquXPDONop/zLGeGpjWQEzGYQDORyZ6LiYvyc/De/C/8nN/qkLBMJ8wn/Cz2jgb8LPH5/52fhWN3WF7utrwsJ4zvk1BUcC0Jnyn4IQmXLcc1Wz4XTLKXbW8KzbIsoLDViuXj1QgfCz/PWT5eDE2AVD9nZ1h8xQgfH3GhzfJxV2iX5BZtHqxZ37pXe88HHly12C0Fd+q4Ok36JSy3yRHPpSoN72hTpYyInMGeW/1jbd5OElPSZoLk7BYVSeijEC6XC79HRd5ccSJcvSg+Zc6L9ZXUs91mFbIHtzSsa1ixuvCu6DctRwcx8n6U+wufByIPFk6Pysv4OSpS9TEHphxTRbAn9dVEGC+W9aR7vnDgNwcuOHDJgUcOzFtc2mPB6q2W9e42yOppBJdYOQ1ERVZGuDosvgsZweyk1FeTjq1ms5JhF067hnuPWF04+5gLJ13DtQF+zzVZXI5kEebnsKw2wB80wNddaBZmVfBLbKd1xXZaOSNT6XuGewN92oO3rD4Xwhctd49H+LfCgzGcLGfkqAj0dQS/5sFti8VP/Nv/orP+En7xIJWAhx787cGehOEWwYcS8NjiJxMmk24hn1AVvSE7wI5EMOmyYgSrip/bPxD3+6M1t//9nuD3x6D97vgHMNyJfw==",
+    "game/chr/c0000_a00_hi.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAKgAAABpRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGBiYGDoYUAABwYGBg4GBoYJDAwMO7gZGAKgfJj4AgYGhp3cDAx5UL6flb67o6+rfkpiSaJ+RnaFfqKBQbyxgYGBXkZ2BU5ZQ7AsCMCUw+yHKQAAHegcjw==",
+    "game/obj/o0100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABBYAAAGvRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjadZFBSxtRFIW/+9JCobgtLvsHOnkqKGRhJkFbECpF3MtoRhKSJtIMIasS6KI7cSUuXYmr0h9QRETEpSvpLyhdFdduUu7Mi76EmTsMb865b94557765tqSXVlb2VqGBDDAN54rBF4CR8At8Mlh5QclONWeQMvhzUr5Q+3jerkRJVG5ZxesDfY7g/hLXiPqtna7DU8M+NxrxB0P13P8fS/wx4y/e5P5u7x5R9fhKRvN9rAcWbtjrbVBsz2c7iZRrN0gieJnvajfj9XHpLZr6291fY2k56uuOB8HqV9FxSWIMSIy2RXOldKM98Afl0vx49N+GPn550rpq3qTOgHOgSuP69MmpkNMQo8uAU3a6UT3sO4J6NNi1/3x6NTeSLb+8xyouxfA0AunU28ILErWe2+me4uKHVcR2HDnjsfjsXK11MOO52biEKjCqAqXVQhDGIWqdCBwLtARSAR+CTQdf+d4/f7rlH7OXIXC6xlODf7OuTLlHwqu8pWBeZcsP83CdBovUZZm2UDdwMBAxcCqgUOTzUz5MwO6R/kLp/TVm6/v8riA/1HA3+Tw/wHAc2+b",
+    "project/chr/c0000.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADrEAAAT4RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZd/SJ1lFMc/z/vjZt5mMUSGf4REhIy4vnrNRYS7TudoOhkmEhJbV73ipl6H3sA/ht0/hkTI2B9jSIwYISMiIiJGmY0hY4SEEcSIMfZHhESMiDFGhGic+zzv9b33vm8N6oj3nvM9533e55znnO/73kN9XUnvQNeB/jbIAU8CfyiKkgIaDVYL/GlswauABgu+jEOd0raPexZ8W+vSWoanLOg49DT9AfxDF45bkOrpZVJpW3CRB09AR08vC2ZPgs/H9GLpnl6uKG0L7gH5Grjx/WlWlLYFl0s/q4F3Li3xk9J23ytNRzqOHW4aTefSTeMTc01pzzvpeS1eYnxiLtyb9LwobzIZ4Z2dyExmctPZSk8unZFVvUQunQn1NEd5kslKz4gnS41MT53JZEdPvT1V6p1Kz0xkZhK5OTlhGgc6jngpeOb1rp7BFq+5zWvxCvZAZ3/3MUrFT7xom1R920/Qtwc6DjfIdxxVPEep93HgDGAVrGhRKMtSSvlRqT02LnAb2AYuQMHebwLkKx+4XuLlX+7nyxLwEbAWwGaZIMMkGXJMkyXBOBOFCRjBM38JZjnFMFBt7igT0K10xw8r+CoO8wpW4vC+AhuIKR1fbXZda/7voa+T2E3AkWkKFEPsXxVcU1q/ZZX6rllwztL6ol3qO2vDUVvrg/JhRAal3YGnHO17VkpnRNRqF+6Y+OsKNsx07Ozs7AjWUajDycJnc6EifpUgfxBuHIRUCvKp+woeKmi0dBaiv2qB4MIdA0YXfNLSdxGOCIqYXWWYj78ZgovkIvBFCy5b0dm0/GM2Uus1Cx5Zuu7XLai2YcXoz9kal5g2W99lO2QnewPn5IvE7rcrsfaQ2H4bhu3wLJLFLt3NoiDFLKQrztmwausOedeGH23IG/yXgP7Q1nW+GbIL6ZS7dql9P2DLdVsh14nUOvC86bDwDJpDMyg9j6MO9Duw4Oh+Fv2SA91G/zigrzl6h+cDcyD1+yBg+/J5CCayHoH/7MADp/Q80mSZJsc4GWZKc6nIQ+at3oU+F/YafcyFGhfqXJh39UwKft7VlR0MzGyw4tkQXKCFAC77vBQStytBvvafo/+Fr9N77ALr3DZMKHwtdn0EX0t8+n/na+HZesPPbYaf5Y3j6zhkFazG4T0F38ThquG8GsPrgsnupQWqAjMtZRT2WjP8vFHGz8ILwjqiLwemIWb4etDwc9YpXXPIgUbDz62Bs5IlGl14ZHzbbumamy58YbB1BXcquDtJ8l94Il/szC3JyoKXLZ2ltJi8k20Z/S1LP60kRjjXMu9y5SIbeiOAy+XjIXFnI3j7ogXL4lP6/bEyk0q+2M1CzmDd0ly8ZvQaW+vyPH3B1uckuPCtrB8rY7K6ECYTPBHBcN0RHH/ChhlbZ+GfSWU2LY/BftI9lw13X7Dhiq3596LBpT2WjL7P0bu9G7Er4fnyzKpC2E4q01CGew6kBDOTUplNMjSb3UyGHTjtaC4eMvqnDpxwYMyBWwH8nuHxq2W7uBbBzRsR+GYEvu1o3hXq+iG001pDOy2fkqn0XBh19YSKPufCi0ZfDODLcgdgsoyFCzwYwswXI1j9kzJ81YXvDBY+8S89Rmc9EH5xIRGD31z4y4X2mOYWwftj8LvBx2J6J21CPoEsugO2jw2VYYXnVRlWFG+g81jY75F9A52vdfm/R/rMd/PfGGaLRw==",
+    "project/chr/c3000.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADREAAAO1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZVBaFxVFIa/e29aK7GlK+nCRRAXRcrkvUm1RQqdCakuEksREQJimbEjsdPGkA6SFtFZuOjCRRYiWXRRRKS4kOBCqqCELiQKioiUKgquuhAppYi4MvLPvTPz5s57SUpzwuPdc86d3HPuOd87kyenJpIjU0deeBpawEPAZUNPKsAuYNnA9VFYD3ol7L1qYL0Mt4Peta8a+LYMI6Zv/9HBmoHK9AyPG6/LvupgeRdUp2c4Zrwu+7reD8Pk9Awv6ZxgV3j798I7H6ywYLx+8pnx56rPnxg/U2vVxueaS+O1JDk9kSRJaa65lOdNt/amw95WraH/nJRatUauJy30lIc952uLzcZiqbWkm/fSmG+cv9i/fq+PpZFe7ukvVk+M6T2K6d2n7uMUsADYjlYsBmOtMaa7q7LX4YCbwB3VHTr6vrBBr3bm99qvR+d1ZQW4BtzI2C7QpME5GrR4g3lKzNHsdNyrJOGvxAVep47vNJ34xSg8aeCrUXjWKBv4J/jlU5Ty6VEHjujkTMLq1PcN1I33vW0HfWctHLXeN+UGfYmD/8L+swYuhU7b2NjYkK3aifk0E73ouxkFOQ5rx6FSgXZlxXhWbhkf0UcG7hro2vdYuBLsY9Zn+kdO6WT/t6Ck+zPZZeVggb1i4VTw5WeVDmXVHshK93fJwqcW5sP6a+vv9U0LP1hYDOvb1t/r51ENvomiu1kQ7Z0C+24Hj6p24Us0nMVTW9RGlT7moOXgaFhfdnA4rK8Ge8XBdee74K1Mt0gU3HJk69qvFdjXcuxZnld3gOfqffKs/dUd51l12Rcmgnj+vjzIs/zyKUr59GyHZ/VW1veKhUOB50MRzwec78HNeE63zfOViGet/wo8i2EyPB+w/qSYZ6l/RzYFqG/BcF39dyGWwxamchhON2FYmbR7mdQDrx9af3/i+DMLrwX7DQv1YP8pMPxJdO9fRvp3djDyX20+z53va8RtugW3/cjHHBx08LKDx8L6nPOVfsLBuxn7ivORncl0hQ4X83l3/V4O3/oObMbr+g7wOnmfvGr/5I7zemvWn/jLrOf199lBXuWXT1HKp6fLa6f7g4xEvGoOdGV3xKu+rtnfbWf+lot4zZ29P+ewKkZHbH8Oi1Ud+lvB7I157dbkEftgvJa3wevg3BWPHwdO58Pc1X0uBk7rYf1nOE0zOi/yeP7aAl61916OvWj+9jOKOB7IRDNWs3UhM2/bzldfa3GrtfZoHorhpYhDzepYiniVXTO8SNL/Aa3TUxY=",
+    "project/chr/c3001.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAyoAAAFmRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjahZExS8NAFMd/71pdSnHxA4i7SbDSSoc2laqTRYq4atSCUqlCgzg4ZBBHcXQSJ/EDiDiIFBEHcRQncXQSJ0ehcslVY2nxH457738veb97maqUM06unKtmwQcEqPIrF3hQsAy07seYNHklb8+W5qbtNc/3bN+r2Z7jOJbv1firhdL0iN5TSPiea3rMA9uACrP+EkQpEelUuekECngG3oCj8BswaAr0FsT504lw6X4dHQPnwG3Ma1KnxiY1fLZoYLFOPZzIKo55LJpssAJcpaKOp0MwKhHBh/H10nT6TK9XIAnsxy46oG8vUJDorKA/YKRzS8GXqZ8RWJToZu12u629UsizROaHrEMbKShCqwiuC4GrO+0JXAjsmvhOwBcIBJ5i8btEdNddtI+xXMO+9Phtuu6zy08qGFa96Sf+pc8qyCtoqGgmOj6IxScKxk18aWa4E5tlXId9/LMevqa96fK/AewOTng=",
+    "project/chr/c3002.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAGgAAABORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGBkYGAIYkAABwYGBg4GBoYEENuJn8ECyvez0nd39HXVT0ksSdQvzk7NSS3Jz9PLyK5A0gsCMCkA0MoQvg=="
+  },
+  "Loaded": [
+    {
+      "Name": "c0000",
+      "SourcePath": "/chr/c0000.anibnd.dcx",
+      "Model": "/chr/c0000.chrbnd.dcx",
+      "Kind": "Character",
+      "DisplayName": "c0000",
+      "IsUnsaved": false,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Modified",
+          "Diff": "Modified False 2 1 3010",
+          "Animations": [
+            "10 a00_0010 Added",
+            "20 a00_0020 Same",
+            "3000 a00_3000 Same",
+            "3001 a00_3001 Modified False False True False 0,2=,3=,+|1",
+            "3002 a00_3002 Modified False True False False "
+          ]
+        },
+        {
+          "Name": "a033",
+          "BinderID": 5000033,
+          "BindIndex": 33,
+          "BinderFileName": "N:/GAME/data/tae/a033.tae",
+          "IsDirty": false,
+          "Free": 34,
+          "Status": "Same",
+          "Diff": "Same False 0 0 ",
+          "Animations": [
+            "3000 a33_3000 Same",
+            "3001 a33_3001 Same",
+            "3002 a33_3002 Same",
+            "3003 a33_3003 Same",
+            "3004 a33_3004 Same",
+            "3005 a33_3005 Same"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3000",
+      "SourcePath": "/chr/c3000.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3000",
+      "IsUnsaved": false,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 3,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "3001 a00_3001 Added",
+            "3005 a00_3005 Added"
+          ]
+        },
+        {
+          "Name": "a001",
+          "BinderID": 5000001,
+          "BindIndex": 1,
+          "BinderFileName": "N:/GAME/data/tae/a001.tae",
+          "IsDirty": false,
+          "Free": 3,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "13000 a01_3000 Added",
+            "13001 a01_3001 Added",
+            "13005 a01_3005 Added"
+          ]
+        },
+        {
+          "Name": "a002",
+          "BinderID": 5000002,
+          "BindIndex": 2,
+          "BinderFileName": "N:/GAME/data/tae/a002.tae",
+          "IsDirty": false,
+          "Free": 3,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "23000 a02_3000 Added",
+            "23001 a02_3001 Added",
+            "23005 a02_3005 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3001",
+      "SourcePath": "/chr/c3001.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3001",
+      "IsUnsaved": false,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "4000 a00_4000 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "o0100",
+      "SourcePath": "/obj/o0100.objbnd.dcx",
+      "Model": "/obj/o0100.objbnd.dcx",
+      "Kind": "Asset",
+      "DisplayName": "o0100",
+      "IsUnsaved": false,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a00",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a00.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Same",
+          "Diff": "Same False 0 0 ",
+          "Animations": [
+            "0 a00_0000 Same",
+            "1 a00_0001 Same"
+          ]
+        }
+      ]
+    }
+  ],
+  "Lookups": {
+    "c0000": {
+      "SetName": "c0000",
+      "HasAnimationFiles": true,
+      "Stored": "20,3000,3001,333000",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c0000.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c0000.anibnd.dcx",
+        "20 True a00_0020.hkx 8d43d2f0e7927918 /chr/c0000.anibnd.dcx",
+        "3000 True a00_3000.hkx cfe3e10f6274392a /chr/c0000.anibnd.dcx,/chr/c0000_a00_hi.anibnd.dcx",
+        "3001 True a00_3001.hkx cfe3e20f62743add /chr/c0000_a00_hi.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c0000.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c0000.anibnd.dcx",
+        "333000 True a33_3000.hkx 512149d33c70a4fc /chr/c0000.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c0000.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c0000.anibnd.dcx",
+        "13000 False a01_3000.hkx - /chr/c0000.anibnd.dcx",
+        "13001 False a01_3001.hkx - /chr/c0000.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c0000.anibnd.dcx"
+      ],
+      "Binder": "/chr/c0000.anibnd.dcx",
+      "Lacks": [
+        false,
+        true
+      ]
+    },
+    "c0000 shared": {
+      "SetName": "c0000",
+      "HasAnimationFiles": true,
+      "Stored": "20,3000,3001,333000",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c0000.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c0000.anibnd.dcx",
+        "20 True a00_0020.hkx 8d43d2f0e7927918 /chr/c0000.anibnd.dcx",
+        "3000 True a00_3000.hkx cfe3e10f6274392a /chr/c0000.anibnd.dcx,/chr/c0000_a00_hi.anibnd.dcx",
+        "3001 True a00_3001.hkx cfe3e20f62743add /chr/c0000_a00_hi.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c0000.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c0000.anibnd.dcx",
+        "333000 True a33_3000.hkx 512149d33c70a4fc /chr/c0000.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c0000.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c0000.anibnd.dcx",
+        "13000 False a01_3000.hkx - /chr/c0000.anibnd.dcx",
+        "13001 False a01_3001.hkx - /chr/c0000.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c0000.anibnd.dcx"
+      ],
+      "Binder": "/chr/c0000.anibnd.dcx",
+      "Lacks": [
+        false,
+        true
+      ]
+    },
+    "c0000 links": {
+      "Importers": [
+        "a00_0010: ",
+        "a00_0020: ",
+        "a00_3000: a33_3003 False",
+        "a00_3001: ",
+        "a00_3002: ",
+        "a33_3000: a33_3001 False, a33_3002 True",
+        "a33_3001: ",
+        "a33_3002: ",
+        "a33_3003: ",
+        "a33_3004: ",
+        "a33_3005: "
+      ],
+      "Identical": [
+        444,
+        52
+      ],
+      "Copied": [
+        "a00_0010 NEW.hkt ",
+        "a00_0020 NEW.hkt ",
+        "a00_3000 NEW.hkt ",
+        "a00_3001 NEW.hkt ",
+        "a00_3002 another.hkt ",
+        "a33_3000 NEW.hkt ",
+        "a33_3001 NEW.hkt 333000",
+        "a33_3002 NEW.hkt 333000",
+        "a33_3003 NEW.hkt 3000",
+        "a33_3004 NEW.hkt 333009",
+        "a33_3005 NEW.hkt "
+      ]
+    },
+    "c3000": {
+      "SetName": "c3000",
+      "HasAnimationFiles": true,
+      "Stored": "3000,13000,13001",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c3000.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c3000.anibnd.dcx",
+        "20 False a00_0020.hkx - /chr/c3000.anibnd.dcx",
+        "3000 True a00_3000.hkx 3c4d1ebf0282db4b /chr/c3000.anibnd.dcx",
+        "3001 False a00_3001.hkx - /chr/c3000.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c3000.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c3000.anibnd.dcx",
+        "333000 False a33_3000.hkx - /chr/c3000.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c3000.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c3000.anibnd.dcx",
+        "13000 True a01_3000.hkx fdc901d7265b1ea0 /chr/c3000.anibnd.dcx",
+        "13001 True a01_3001.hkx fdc904d7265b23b9 /chr/c3000.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c3000.anibnd.dcx"
+      ],
+      "Binder": "/chr/c3000.anibnd.dcx",
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "c3000 shared": {
+      "SetName": "c3000",
+      "HasAnimationFiles": true,
+      "Stored": "3000,13000,13001",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c3000.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c3000.anibnd.dcx",
+        "20 False a00_0020.hkx - /chr/c3000.anibnd.dcx",
+        "3000 True a00_3000.hkx 3c4d1ebf0282db4b /chr/c3000.anibnd.dcx",
+        "3001 False a00_3001.hkx - /chr/c3000.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c3000.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c3000.anibnd.dcx",
+        "333000 False a33_3000.hkx - /chr/c3000.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c3000.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c3000.anibnd.dcx",
+        "13000 True a01_3000.hkx fdc901d7265b1ea0 /chr/c3000.anibnd.dcx",
+        "13001 True a01_3001.hkx fdc904d7265b23b9 /chr/c3000.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c3000.anibnd.dcx"
+      ],
+      "Binder": "/chr/c3000.anibnd.dcx",
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "c3000 links": {
+      "Importers": [
+        "a00_3000: ",
+        "a00_3001: ",
+        "a00_3005: ",
+        "a01_3000: a00_3005 False, a01_3005 False, a02_3005 False",
+        "a01_3001: ",
+        "a01_3005: ",
+        "a02_3000: ",
+        "a02_3001: ",
+        "a02_3005: "
+      ],
+      "Identical": [
+        318,
+        50
+      ],
+      "Copied": [
+        "a00_3000 NEW.hkt ",
+        "a00_3001 NEW.hkt ",
+        "a00_3005 NEW.hkt 13000",
+        "a01_3000 NEW.hkt ",
+        "a01_3001 NEW.hkt ",
+        "a01_3005 NEW.hkt 13000",
+        "a02_3000 NEW.hkt ",
+        "a02_3001 NEW.hkt ",
+        "a02_3005 NEW.hkt 13000"
+      ]
+    },
+    "c3001": {
+      "SetName": "c3001",
+      "HasAnimationFiles": false,
+      "Stored": "",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c3001.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c3001.anibnd.dcx",
+        "20 False a00_0020.hkx - /chr/c3001.anibnd.dcx",
+        "3000 False a00_3000.hkx - /chr/c3001.anibnd.dcx",
+        "3001 False a00_3001.hkx - /chr/c3001.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c3001.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c3001.anibnd.dcx",
+        "333000 False a33_3000.hkx - /chr/c3001.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c3001.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c3001.anibnd.dcx",
+        "13000 False a01_3000.hkx - /chr/c3001.anibnd.dcx",
+        "13001 False a01_3001.hkx - /chr/c3001.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c3001.anibnd.dcx"
+      ],
+      "Binder": null,
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "c3001 shared": {
+      "SetName": "c3000",
+      "HasAnimationFiles": true,
+      "Stored": "3000,13000,13001",
+      "Files": [
+        "0 False a00_0000.hkx - /chr/c3000.anibnd.dcx",
+        "1 False a00_0001.hkx - /chr/c3000.anibnd.dcx",
+        "20 False a00_0020.hkx - /chr/c3000.anibnd.dcx",
+        "3000 True a00_3000.hkx 3c4d1ebf0282db4b /chr/c3000.anibnd.dcx",
+        "3001 False a00_3001.hkx - /chr/c3000.anibnd.dcx",
+        "3002 False a00_3002.hkx - /chr/c3000.anibnd.dcx",
+        "3005 False a00_3005.hkx - /chr/c3000.anibnd.dcx",
+        "333000 False a33_3000.hkx - /chr/c3000.anibnd.dcx",
+        "333001 False a33_3001.hkx - /chr/c3000.anibnd.dcx",
+        "50000 False a05_0000.hkx - /chr/c3000.anibnd.dcx",
+        "13000 True a01_3000.hkx fdc901d7265b1ea0 /chr/c3000.anibnd.dcx",
+        "13001 True a01_3001.hkx fdc904d7265b23b9 /chr/c3000.anibnd.dcx",
+        "19000 False a01_9000.hkx - /chr/c3000.anibnd.dcx"
+      ],
+      "Binder": null,
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "c3001 links": {
+      "Importers": [
+        "a00_3000: ",
+        "a00_4000: "
+      ],
+      "Identical": [
+        12,
+        2
+      ],
+      "Copied": [
+        "a00_3000 NEW.hkt ",
+        "a00_4000 NEW.hkt "
+      ]
+    },
+    "o0100": {
+      "SetName": "o0100",
+      "HasAnimationFiles": true,
+      "Stored": "0",
+      "Files": [
+        "0 True a00_0000.hkx c93b8ebcc208569b /obj/o0100.objbnd.dcx",
+        "1 False a00_0001.hkx - /obj/o0100.objbnd.dcx",
+        "20 False a00_0020.hkx - /obj/o0100.objbnd.dcx",
+        "3000 False a00_3000.hkx - /obj/o0100.objbnd.dcx",
+        "3001 False a00_3001.hkx - /obj/o0100.objbnd.dcx",
+        "3002 False a00_3002.hkx - /obj/o0100.objbnd.dcx",
+        "3005 False a00_3005.hkx - /obj/o0100.objbnd.dcx",
+        "333000 False a33_3000.hkx - /obj/o0100.objbnd.dcx",
+        "333001 False a33_3001.hkx - /obj/o0100.objbnd.dcx",
+        "50000 False a05_0000.hkx - /obj/o0100.objbnd.dcx",
+        "13000 False a01_3000.hkx - /obj/o0100.objbnd.dcx",
+        "13001 False a01_3001.hkx - /obj/o0100.objbnd.dcx",
+        "19000 False a01_9000.hkx - /obj/o0100.objbnd.dcx"
+      ],
+      "Binder": null,
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "o0100 shared": {
+      "SetName": "o0100",
+      "HasAnimationFiles": true,
+      "Stored": "0",
+      "Files": [
+        "0 True a00_0000.hkx c93b8ebcc208569b /obj/o0100.objbnd.dcx",
+        "1 False a00_0001.hkx - /obj/o0100.objbnd.dcx",
+        "20 False a00_0020.hkx - /obj/o0100.objbnd.dcx",
+        "3000 False a00_3000.hkx - /obj/o0100.objbnd.dcx",
+        "3001 False a00_3001.hkx - /obj/o0100.objbnd.dcx",
+        "3002 False a00_3002.hkx - /obj/o0100.objbnd.dcx",
+        "3005 False a00_3005.hkx - /obj/o0100.objbnd.dcx",
+        "333000 False a33_3000.hkx - /obj/o0100.objbnd.dcx",
+        "333001 False a33_3001.hkx - /obj/o0100.objbnd.dcx",
+        "50000 False a05_0000.hkx - /obj/o0100.objbnd.dcx",
+        "13000 False a01_3000.hkx - /obj/o0100.objbnd.dcx",
+        "13001 False a01_3001.hkx - /obj/o0100.objbnd.dcx",
+        "19000 False a01_9000.hkx - /obj/o0100.objbnd.dcx"
+      ],
+      "Binder": null,
+      "Lacks": [
+        false,
+        false
+      ]
+    },
+    "o0100 links": {
+      "Importers": [
+        "a00_0000: ",
+        "a00_0001: "
+      ],
+      "Identical": [
+        22,
+        2
+      ],
+      "Copied": [
+        "a00_0000 NEW.hkt ",
+        "a00_0001 NEW.hkt "
+      ]
+    }
+  },
+  "Edits": {
+    "Index": 34,
+    "Copied": 1,
+    "Kept": 0,
+    "Missing": 2,
+    "Retargeted": 3,
+    "Pending": {
+      "c0000": [
+        "3000 imported /chr/c0000.anibnd.dcx,/chr/c0000_a00_hi.anibnd.dcx",
+        "343000 a33_3000 /chr/c0000.anibnd.dcx"
+      ],
+      "c3000": [
+        "13005 new in 1 /chr/c3000.anibnd.dcx",
+        "70001 new category /chr/c3000.anibnd.dcx"
+      ],
+      "c3001": [],
+      "o0100": []
+    }
+  },
+  "Edited": [
+    {
+      "Name": "c0000",
+      "SourcePath": "/chr/c0000.anibnd.dcx",
+      "Model": "/chr/c0000.chrbnd.dcx",
+      "Kind": "Character",
+      "DisplayName": "c0000",
+      "IsUnsaved": true,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": true,
+          "Free": 1,
+          "Status": "Modified",
+          "Diff": "Modified False 3 1 3010",
+          "Animations": [
+            "20 a00_0020 Modified False False True False 0,1=,2=,3=|",
+            "10 a00_0010 Added",
+            "3000 a00_3000 Same",
+            "3001 a00_3001 Modified False False True False 0,2=,3=,+|1",
+            "3002 a00_3002 Modified False True False False "
+          ]
+        },
+        {
+          "Name": "a033",
+          "BinderID": 5000033,
+          "BindIndex": 33,
+          "BinderFileName": "N:/GAME/data/tae/a033.tae",
+          "IsDirty": false,
+          "Free": 35,
+          "Status": "Same",
+          "Diff": "Same False 0 0 ",
+          "Animations": [
+            "3000 a33_3000 Same",
+            "3001 a33_3001 Same",
+            "3002 a33_3002 Same",
+            "3003 a33_3003 Same",
+            "3004 a33_3004 Same",
+            "3005 a33_3005 Same"
+          ]
+        },
+        {
+          "Name": "a034",
+          "BinderID": 5000034,
+          "BindIndex": 34,
+          "BinderFileName": "N:/GAME/data/tae/a034.tae",
+          "IsDirty": true,
+          "Free": 35,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a34_3000 Added",
+            "3001 a34_3001 Added",
+            "3002 a34_3002 Added",
+            "3003 a34_3003 Added",
+            "3004 a34_3004 Added",
+            "3005 a34_3005 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3000",
+      "SourcePath": "/chr/c3000.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3000",
+      "IsUnsaved": true,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "3001 a00_3001 Added",
+            "3005 a00_3005 Added"
+          ]
+        },
+        {
+          "Name": "a999",
+          "BinderID": 5000999,
+          "BindIndex": 999,
+          "BinderFileName": "N:/GAME/data/tae/a999.tae",
+          "IsDirty": true,
+          "Free": 299,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "13000 a01_3000 Added",
+            "13000 a01_3000 Added",
+            "13005 a01_3005 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3001",
+      "SourcePath": "/chr/c3001.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3001",
+      "IsUnsaved": false,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "4000 a00_4000 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "o0100",
+      "SourcePath": "/obj/o0100.objbnd.dcx",
+      "Model": "/obj/o0100.objbnd.dcx",
+      "Kind": "Asset",
+      "DisplayName": "o0100",
+      "IsUnsaved": true,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a00",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a00.tae",
+          "IsDirty": true,
+          "Free": 1,
+          "Status": "Modified",
+          "Diff": "Modified False 1 0 ",
+          "Animations": [
+            "0 a00_0000 Modified False False True False 1=,2=,3=|0",
+            "1 a00_0001 Same"
+          ]
+        }
+      ]
+    }
+  ],
+  "Issues": [
+    "c0000 a000: the animations aren't in ID order, unlike every time act in the game. Fix: sort them by ID.|TimeActSortAnimationsAction",
+    "c3000 a999: 2 animations share the ID of a01_3000, which no time act in the game does. Change the IDs by hand.|",
+    "c3000 a999: the game only loads time acts up to a299, so nothing in this one runs in game. Duplicate it to get a copy the game loads.|"
+  ],
+  "Saved": [
+    {
+      "Name": "c0000",
+      "SourcePath": "/chr/c0000.anibnd.dcx",
+      "Model": "/chr/c0000.chrbnd.dcx",
+      "Kind": "Character",
+      "DisplayName": "c0000",
+      "IsUnsaved": false,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Modified",
+          "Diff": "Modified False 3 1 3010",
+          "Animations": [
+            "20 a00_0020 Modified False False True False 0,1=,2=,3=|",
+            "10 a00_0010 Added",
+            "3000 a00_3000 Same",
+            "3001 a00_3001 Modified False False True False 0,2=,3=,+|1",
+            "3002 a00_3002 Modified False True False False "
+          ]
+        },
+        {
+          "Name": "a033",
+          "BinderID": 5000033,
+          "BindIndex": 33,
+          "BinderFileName": "N:/GAME/data/tae/a033.tae",
+          "IsDirty": false,
+          "Free": 35,
+          "Status": "Same",
+          "Diff": "Same False 0 0 ",
+          "Animations": [
+            "3000 a33_3000 Same",
+            "3001 a33_3001 Same",
+            "3002 a33_3002 Same",
+            "3003 a33_3003 Same",
+            "3004 a33_3004 Same",
+            "3005 a33_3005 Same"
+          ]
+        },
+        {
+          "Name": "a034",
+          "BinderID": 5000034,
+          "BindIndex": 34,
+          "BinderFileName": "N:/GAME/data/tae/a034.tae",
+          "IsDirty": false,
+          "Free": 35,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a34_3000 Added",
+            "3001 a34_3001 Added",
+            "3002 a34_3002 Added",
+            "3003 a34_3003 Added",
+            "3004 a34_3004 Added",
+            "3005 a34_3005 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3000",
+      "SourcePath": "/chr/c3000.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3000",
+      "IsUnsaved": false,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 5000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "3001 a00_3001 Added",
+            "3005 a00_3005 Added"
+          ]
+        },
+        {
+          "Name": "a999",
+          "BinderID": 5000999,
+          "BindIndex": 999,
+          "BinderFileName": "N:/GAME/data/tae/a999.tae",
+          "IsDirty": false,
+          "Free": 299,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "13000 a01_3000 Added",
+            "13000 a01_3000 Added",
+            "13005 a01_3005 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "c3001",
+      "SourcePath": "/chr/c3001.anibnd.dcx",
+      "Model": null,
+      "Kind": "Character",
+      "DisplayName": "c3001",
+      "IsUnsaved": false,
+      "GameHasSource": false,
+      "Entries": [
+        {
+          "Name": "a000",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a000.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Added",
+          "Diff": "Added False 0 0 ",
+          "Animations": [
+            "3000 a00_3000 Added",
+            "4000 a00_4000 Added"
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "o0100",
+      "SourcePath": "/obj/o0100.objbnd.dcx",
+      "Model": "/obj/o0100.objbnd.dcx",
+      "Kind": "Asset",
+      "DisplayName": "o0100",
+      "IsUnsaved": false,
+      "GameHasSource": true,
+      "Entries": [
+        {
+          "Name": "a00",
+          "BinderID": 3000000,
+          "BindIndex": 0,
+          "BinderFileName": "N:/GAME/data/tae/a00.tae",
+          "IsDirty": false,
+          "Free": 1,
+          "Status": "Modified",
+          "Diff": "Modified False 1 0 ",
+          "Animations": [
+            "0 a00_0000 Modified False False True False 1=,2=,3=|0",
+            "1 a00_0001 Same"
+          ]
+        }
+      ]
+    }
+  ],
+  "SavedFiles": {
+    "project/chr/c0000.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAFbEAAAU/RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZhdaBRXFMd/987MElz8oKiIDyI+lFBkM8mmsbSgG42xbWKQNIjkQbsxK/ncSNyWPBS7SB9EfBAJJUgpUkT6UIqUEtrUSvBBRMS2ICKlSPsiUkREpIiUpJy9d5LZ2ZlWsAULOcvunvM/Z2fOufec/x12e1db1t/StqW7BUpAGtinWZAcUA+8q2G16MrYgtcBpzR8k4Z2ZewAP6vh6mqP/gh+QcPtNzyORfBZDa3bV3I2hJ/34EcNuY5OZpSxBRd5vw5aOzq5qRbzPJqCch3kOzp5oIwd4KyEvo5O6vQi7gPlNTD7wxCbtLEFl0teWAMffjxFThu76/WGXa27dzb050v5hoHhiYa87x/w/SY/MzA8Ee/N+n6SN5v9W29zgvfIcGGkUBor1npK+YLc08+U8oVYT2OSJ5tN9DTXeg76cpODY6OHC8X+wfdGq72j+fHhwnimNCGdtCD1Pa27/ByseqetY2+T39jiN/kVu2dHd/vucCQwOHp4bLxU6A/sYKmS7GBJArundedG+U6jFvpF9m8PcBjQFStZFEprpVQQlVvu4AG3gDnpd6jYr9gA+SqHfi/x8pb7BTIFfA5cDmFHGKbACAVKjFEkwwDDlQk8iG9fGY4wSB9m8uSOyzCTJhPXp+DbNBxVMJOGMwocIKVM/Gqb9TL7voP5ncTeBVzgz9BiSFX3FEwr47scYgGxv9JQ1kY/5VT7yg50OUbvlQ8rMnjbXVjlGt8mr/p+Kzy4Y+MvKbihzIrOz8/PC9ZaWYcDlc+myooEqwS5bVDeBrPbIJeDck6yf6Jgs4b7Ch4rKvP70Or7LC4xI3aum0NVBvJmDKYsB0axUkzscQ1TOrmSxkgl1VVMa7ik4ZE2ay56ygHBZzRssLrgLY65y9NIFmKuCO1RGH85BhfZmoDvdeCQE19NdqFTF6upyEI10hnHHZh1TJecdOC2Ax9Z/F5If+KYDK/GZCLd8qtTbT8M2ZUFCHVeWNa5UG998RU0xlZQvS9dLux14YRrelr0My68bfUvQ/oV12R4OpSRrN9nMRlOJ2R9IwG/68IfbvV+5CkyRokBCoxX11JTh8zcBg+6PVhr9SEPXvJgvQfHPDOXgp/2zMr2huY2vOLjMbhAJ0K45HkmJq6Wr4Nz+Xn4Or/cqbDOLcuEwtdir0/ga4nP/+t8LTy73vJzi+XnbgXfpaGo4GIaTij4Pg3nLeetsLwumGQv2y9PK+F1FRa7bPn5RoSfhQ9OWn4+F5oMqV6mTuZYfEW3+pq9djoEbg7tk1yi3jO9Jr45r/qadz342mLXFPxcw91Zsv/AEeWFrpSTyNXwmjZVSnvt0faE0oZ7n9gY4VwpXrg9Kl7k+VV+PhAT90EMJjKp4Zz4lHl+ra2klisWq5A9uKZhTpvzU3ThYdGvaMO9QYzwrVxfuD0QufHaBN7OJPBzewwuVe93YNwxVQR7UltN0zMwn3TPJw7cdMzJf9aB+w5MWlzaY8rqwrWS7S8JWT2O4BJbF8N0sjIbI7jvQk4wOym11WRjq1mspM+FIRc+dU3fD1ne3u/CIcvbAS7PJZLFeff5+TpO5lzDs0JdP8V2WnNsp5VzMpW+B/2emVDRJzzYbPWTIfyc3AEYiTBwhQdjWHkygdG/iOAXPbhusfiJf/UZOuuR8IsHmRT87sFTD7amDLcI3p2CBxY/lDKZtKSqq2gP2QHWm6rtsmIEM7J0/iydPy/q+SP/k/z/zx+pYun8ebHPn99iO23p/On+z88feazp2bE77v+xdT073moL/h/rst+NfwEO4TNT",
+    "project/chr/c0000_a00_hi.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAKgAAABvRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGBiYGDoYUAABwYGBg4GBoYJDAwMO7gZGAKgfJj4AgYGhp3cDAx5UL6flb67o6+rfkpiSaJ+RnaFfqKBQbyxgYGBXkZ2BU5ZQ7AsCGTmFuQXlaSmwOyHKQAAPBkeEA==",
+    "project/chr/c3000.anibnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAACbEAAAMpRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZVPSBRRHMc/702WZUVBdIgOHoQkZJ3V/EvgbmgdMhPp0E02GzI3V1sXM4naU3T0EOGhgwcPEhIeIgwspEPUoegkncJDeIqQDiEdMn773qzjOFt78C3DvN/395t9v/d+v8/MuZ7ORrels6WvGXJAJfBWURwJoAL4rGCxClatLfo+YFXB+wb4Y21fX1fwoQFOqi1d/hsNHxugXRlb9IPAEQ23jyquKmOL/tmBag2Ji92MK2OLvuTAegWcutzNlDK26JL2wn548GSaZ8rYPe31F5KXuuqvp3Kp+sH0RH3KdfsbXdeNDaYnorzx/3vj//Q2lfK29LuRz+ZSnmTlxnIpL8LT1ta20zOcyqa9bCw3ITULDi/jDd8N29XxkN1QtDPeneqbma0AsQdSOe/GSLbwN1eSXdVyr0IVz1/OtRcYLZQz0CwRQ6G0Vkr5UYlDDg6wAvwApqBgH7YBcssHnpd4uWQ9f0wDc9KnAW2MNB638MgxQoYYg6QLHT2Aa38xxrjJNUwny4qvquC0gtdVcF4VmpNf1i8+yVJ8cq0Be2TlwIaFhMcKrinju6+3+4Y0tGrj63S2+1wH/tj4IQWTtmM3Nzc3RUsWcu6nsZi9vyM7OmC5AxIJyCemFcwo+KJMRrPKMOjrlRqeWl2Y0pbd8BB9o0RJhdGoUVtCT2jotb7oXcV37Cq/bVdyfpManmvI2Pkbbc51XMMnDVk7X9PmXF+GavAulN1KiWx/lND3OnBcamffdDt30fSf2kilzzqQc6DVzh85cMbOZ6yecGDRMV1wL9AtMiS5qZDm63Ml9OUIPcjz0i7wnCzB84kSPEt8ctd5lrrIinJvVuYL06dMJsKz6HKtBOZfMXFy+Wy/CLEt5GTKYFuqF/TVOPDTxsuX62EE2/Gy2ZY3zryCb5ZlmW9Ylhfke6nNW0nmNdqs9D1UxoIZ6nAxj0V0vcTW6fJ5jv+DZ9lJvriTjGVVeB4K8JwN8Oxz/rUMnitCPEvm8h4Ij98aDkQwvJV5NMNbmddZXgcdqLXzCcdUWvgWNn191jGZjQa6QpLKR/AoGU9HsD4fESsj/hcrThSK",
+    "project/obj/o0100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAA/YAAAGrRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjadZExSBxREIa/eZdUwSaFRQoJKdJl76kQweb2RAkEPIKEK5U1t3LHrXuSW+TKg0DShZQpgqQIYplKUoqFXJnKOlWwshabC7P3Lr6T3VmWt/PP7Mw389Ya68t2ZX1l6yVkgAE+cGch8BD4AoyAN85XvVmB7xoT6Di/sVp9Vd/cqLaiLKr27KK1wV5yGL8vCkRpZzdtec2A/V4rTjx/rYDvUwkf9/hOzYTv7OIFqfNnMNrdQTWydsdaa4N2dzAbzaJYo0EWxXf9on4/Vo6pva1vPNXzEZLX177iOA5yXvXKTRBjRGSaFc5V8hkvgb9uLvVv/+fD0J9/rpK/2m9qX4ET4NzT+nSJSYjJ6JES0Kabb/Qd1j0BfTrsuj9uXbd5mZzXHoHSVYCBN5xuvSWwJPAAeG5mY48N/HH5qwKvXd3xeDxWrZ4z7Hg0U0KgBsManNUgDGEYJgKZwDeBtsCBwE+BxH2PXPUf99avUL8KrkT13yVXdSVw42LFtIuztB7xhHbewDMDTQNPDCwYSM1kJ6p/NKA5qh+5vW17+/MpD0v0zyX6cYH+D43zbGY="
+  }
+}

@@ -14,6 +14,7 @@ sb-project.workspace = true
 sb-settings.workspace = true
 ed-param.workspace = true
 ed-project.workspace = true
+ed-tae.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 ts-rs.workspace = true
