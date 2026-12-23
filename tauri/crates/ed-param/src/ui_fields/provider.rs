@@ -183,7 +183,7 @@ fn game(project: &Project) -> Result<ProjectType> {
 }
 
 /// The field that a row of the grid is for.
-fn field_at(object: &Object, path: &str) -> Result<ParamField> {
+pub fn field_at(object: &Object, path: &str) -> Result<ParamField> {
     if let (Object::Row(..), ID | NAME) = (object, path) {
         return Ok(if path == ID { ParamField::Id } else { ParamField::Name });
     }

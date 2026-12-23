@@ -51,7 +51,7 @@ fn params(weapons: &[RowOf], lots: &[RowOf]) -> Vec<u8> {
         let path = format!("N:\\NTC\\data\\Param\\param\\GameParam\\{name}.param");
         BinderFile::new(FileFlags::FLAG1, index as i32, Some(path), param(name, rows))
     });
-    Bnd4 { files: files.collect(), ..Bnd4::default() }.to_bytes().unwrap()
+    Bnd4 { files: files.collect(), version: "07D7R6".to_owned(), ..Bnd4::default() }.to_bytes().unwrap()
 }
 
 const LOTS: &[RowOf] = &[(
@@ -352,7 +352,7 @@ fn searching() {
     world.search("modified");
     assert_eq!(paths(&world.grid()), ["Name", "ID", "-", "attackBasePhysics", "-", "rightHandEquipable"]);
     let panel = world.panel();
-    assert_eq!((&panel["found"], &panel["search"]), (&json!(3), &json!("modified")));
+    assert_eq!((&panel["found"], &panel["search"]), (&json!(2), &json!("modified")));
     world.search("attackbase");
     assert!(paths(&world.grid()).len() > 6);
     world.search("no such field");
@@ -416,8 +416,17 @@ fn a_compared_row_and_a_reset_of_several() {
     world.undo();
     assert_eq!(world.value("EquipParamWeapon", 2, "weight"), Value::F32(5.0));
 
-    let view = world.call("param/row/delete", json!({ "view": 0, "rows": [compared] }));
-    view.unwrap();
+    let compare = |path: Json| {
+        world.call("param/fields/compare", json!({ "view": 0, "param": "EquipParamWeapon", "path": path }))
+    };
+    compare(json!("sortId")).unwrap();
+    assert_eq!(world.panel()["compareField"], "sortId");
+    compare(Json::Null).unwrap();
+    assert_eq!(world.panel()["compareField"], Json::Null);
+    assert_eq!(compare(json!("ID")).unwrap_err().code, ErrorCode::Invalid);
+    assert_eq!(world.grid()["columns"].as_array().unwrap().len(), 3);
+
+    world.call("param/row/delete", json!({ "view": 0, "rows": [compared] })).unwrap();
     assert_eq!(world.grid()["columns"].as_array().unwrap().len(), 2);
 }
 

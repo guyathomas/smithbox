@@ -7,17 +7,18 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::fields::Fields;
-use super::provider::{fields_named, pins, reset, Object, ROW, STAY};
+use super::provider::{field_at, fields_named, pins, reset, Object, ROW, STAY};
 use super::search::{self, StaySearches};
 use crate::assets::ParamAssets;
-use crate::bank::ParamBanks;
-use crate::edit_core::{ParamViews, SetFields, HISTORY};
+use crate::bank::{ParamBanks, ParamDoc};
+use crate::edit_core::{ParamField, ParamViews, SetFields, HISTORY};
 
 pub fn register(r: &mut Registry) {
     r.query("param/fields/panel", panel);
     r.edit("param/fields/search-stay", search_stay);
     r.edit("param/fields/pin", pin);
     r.edit("param/fields/reset", reset_fields);
+    r.edit("param/fields/compare", compare);
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
@@ -182,6 +183,38 @@ fn changed(project: &Project, view: u32) {
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
+pub struct CompareField {
+    pub view: u32,
+    /// The name of the param that the view had when the user chose this.
+    pub param: String,
+    /// Null for none.
+    pub path: Option<String>,
+}
+
+/// The list of rows shows the values of this field.
+fn compare(project: &mut Project, args: CompareField) -> Result<()> {
+    let doc = doc_of(project, args.view, &args.param)?;
+    let row = project.parts.get::<ParamViews>()?.get(args.view)?.active_row();
+    let object = row.and_then(|row| doc.index(row)).map(|index| Object::Row(doc, index));
+    let field = match (&args.path, object) {
+        (Some(path), Some(object)) => match field_at(&object, path)? {
+            ParamField::Column(column) => Some(column.field_index() as u32),
+            _ => return Err(AppError::invalid("Only fields can be compared")),
+        },
+        _ => None,
+    };
+    ParamViews::update(project, args.view, |view| view.set_compare_field(field))
+}
+
+/// The param of a view, when it is still this one.
+fn doc_of<'a>(project: &'a Project, view: u32, param: &str) -> Result<&'a ParamDoc> {
+    let view = project.parts.get::<ParamViews>()?.get(view)?;
+    let banks = project.parts.get::<ParamBanks>()?;
+    let doc = view.param().filter(|_| view.stay().is_none()).and_then(|param| banks.doc(param));
+    doc.filter(|doc| doc.name == param).ok_or_else(|| AppError::conflict("Another param is shown now"))
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
 pub struct ResetFields {
     pub view: u32,
     /// The name of the param that the view had when the user chose this.
@@ -195,9 +228,7 @@ fn reset_fields(project: &mut Project, args: ResetFields) -> Result<Option<Chang
     project.take_back()?;
     let banks = project.parts.get::<ParamBanks>()?;
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
-    let doc = view.param().filter(|_| view.stay().is_none()).and_then(|param| banks.doc(param));
-    let doc =
-        doc.filter(|doc| doc.name == args.param).ok_or_else(|| AppError::conflict("Another param is shown now"))?;
+    let doc = doc_of(project, args.view, &args.param)?;
     let rows: Vec<_> = view.rows().iter().filter_map(|row| Some((*row, Object::Row(doc, doc.index(*row)?)))).collect();
     let Some((_, first)) = rows.first() else { return Ok(None) };
     let fields = fields_named(first, &args.path)?;

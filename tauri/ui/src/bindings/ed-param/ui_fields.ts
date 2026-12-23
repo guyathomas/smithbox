@@ -2,6 +2,16 @@
 
 import type { ChangedIds, Changes, DocId, Reveal, Target } from '../contract'
 
+export type CompareField = { view: number, 
+/**
+ * The name of the param that the view had when the user chose this.
+ */
+param: string, 
+/**
+ * Null for none.
+ */
+path: string | null, };
+
 export type FieldsOf = { view: number, };
 
 /**
@@ -63,6 +73,7 @@ export const kinds = {
   'param/fields/search-stay': 'edit',
   'param/fields/pin': 'edit',
   'param/fields/reset': 'edit',
+  'param/fields/compare': 'edit',
 } as const
 
 declare module '$lib/api' {
@@ -71,5 +82,6 @@ declare module '$lib/api' {
     'param/fields/search-stay': { args: SearchStayFields; result: null }
     'param/fields/pin': { args: PinFields; result: null }
     'param/fields/reset': { args: ResetFields; result: Changes | null }
+    'param/fields/compare': { args: CompareField; result: null }
   }
 }
