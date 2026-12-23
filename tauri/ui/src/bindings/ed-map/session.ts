@@ -67,7 +67,7 @@ export type MapsArgs = { maps: Array<string>, };
  */
 export type MissingName = { object: number, 
 /**
- * The paths of the fields that have the name.
+ * The paths of the fields that have the name. Empty when it is that of a part's model.
  */
 fields: Array<string>, name: string, };
 

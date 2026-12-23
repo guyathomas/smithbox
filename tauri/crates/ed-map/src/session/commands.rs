@@ -177,11 +177,10 @@ pub fn map_items(project: &Project, view: u32) -> Result<Vec<MapItem>> {
 }
 
 fn open_info(project: &Project, session: &MapSession, map: &OpenMap) -> OpenMapInfo {
-    let docs = [map.id()].into_iter().chain(map.files().iter().map(|file| file.doc));
     OpenMapInfo {
         doc: map.id(),
         root: map.root(),
-        unsaved: docs.filter(|doc| project.documents().is_unsaved(*doc)).collect(),
+        unsaved: map.docs().filter(|doc| project.documents().is_unsaved(*doc)).collect(),
         save_error: session.save_error(map.id()).cloned(),
     }
 }

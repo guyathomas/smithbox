@@ -1,6 +1,5 @@
 //! Writes the maps to the project (`MapUniverse.SaveMap`, `SaveMSB`, `SaveAllMaps`).
 
-use std::collections::HashSet;
 use std::sync::Arc;
 
 use parking_lot::Mutex;
@@ -30,7 +29,7 @@ pub struct SaveError {
 #[serde(rename_all = "camelCase")]
 pub struct MissingName {
     pub object: u32,
-    /// The paths of the fields that have the name.
+    /// The paths of the fields that have the name. Empty when it is that of a part's model.
     pub fields: Vec<String>,
     pub name: String,
 }
@@ -124,13 +123,7 @@ fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<Pen
     let documents = project.documents();
     let is_always = project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save;
     let is_due = |doc: &DocId| is_always || documents.is_unsaved(*doc);
-    let due_of = |kind: FileKind| -> Vec<DocId> {
-        let files = map.files().iter().filter(|file| file.kind == kind).map(|file| file.doc);
-        let msb = (kind == FileKind::MSB).then_some(map.id());
-        files.chain(msb).filter(is_due).collect()
-    };
-    let kinds: HashSet<_> = map.files().iter().map(|file| file.kind).chain([FileKind::MSB]).collect();
-    if kinds.iter().all(|kind| due_of(*kind).is_empty()) {
+    if !map.docs().any(|doc| is_due(&doc)) {
         tracing::info!("{}", words.format("EDITOR_Data_Skip_File_Save", &[&map.name()]));
         return Vec::new();
     }
@@ -138,15 +131,16 @@ fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<Pen
 
     let mut files = Vec::new();
     for bank in banks(&project.shared) {
-        let due = due_of(bank.kind());
-        if !due.is_empty() && bank.kind() != FileKind::MSB {
+        let of_kind = map.files().iter().filter(|file| file.kind == bank.kind()).map(|file| file.doc);
+        let due: Vec<_> = of_kind.filter(is_due).collect();
+        if !due.is_empty() {
             match guarded(|| bank.save(project, map, &due)) {
                 Ok(pending) => files.extend(pending),
                 Err(error) => files.push(PendingFile::failed(map.name(), due, error)),
             }
         }
     }
-    if !due_of(FileKind::MSB).is_empty() {
+    if is_due(&map.id()) {
         files.push(msb_file(project, map, outcome.clone()));
     }
     files

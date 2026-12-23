@@ -69,7 +69,8 @@ fn unload(cx: &TaskContext, what: &What, answer: Option<UnsavedAnswer>) -> Resul
         let title = words.get("MAP_Options_Dialog_Confirm").to_owned();
         Ok(Unloaded::Ask { title, text, unsaved })
     };
-    let mut is_saved = false;
+    // What the save that the user wanted ended with
+    let mut saved: Option<Result<()>> = None;
     loop {
         // Loading the map again has to read what is being written
         wait_for_saves(cx)?;
@@ -84,18 +85,16 @@ fn unload(cx: &TaskContext, what: &What, answer: Option<UnsavedAnswer>) -> Resul
                 };
                 return ask(words.format(key, &[&maps.join(", ")]), maps);
             }
-            Attempt::Unsaved(maps) if is_saved => {
-                return Err(AppError::refused(
-                    words.format("MAP_Universe_Unload_Save_Incomplete", &[&maps.join(", ")]),
-                ));
-            }
             Attempt::Unsaved(maps) => {
-                let failed = save_maps(cx, Some(&maps))?.failed.into_iter().next();
-                if let Some(failed) = failed {
-                    let message = words.format("MAP_Universe_Unload_Save_Incomplete", &[&failed.name]);
-                    return Err(explained(message, failed.error));
+                if let Some(saved) = saved {
+                    let message = words.format("MAP_Universe_Unload_Save_Incomplete", &[&maps.join(", ")]);
+                    return Err(match saved {
+                        Ok(()) => AppError::refused(message),
+                        Err(error) => explained(message, error),
+                    });
                 }
-                is_saved = true;
+                let failed = save_maps(cx, Some(&maps))?.failed.into_iter().next();
+                saved = Some(failed.map_or(Ok(()), |failed| Err(failed.error)));
             }
         }
     }
@@ -106,9 +105,9 @@ fn attempt(project: &mut Project, what: &What, answer: Option<UnsavedAnswer>) ->
     let words = project.shared.get::<Localization>();
     let loading = project.parts.get::<MapLoads>()?.running(&project.shared);
     if let What::View(view) = what {
-        let views = project.parts.get::<MapViews>()?;
-        views.get(*view)?;
-        if loading.iter().any(|(loading_in, _)| loading_in == view) {
+        project.parts.get::<MapViews>()?.check_close(*view)?;
+        // Of any view, as nothing can be edited meanwhile
+        if !loading.is_empty() {
             return Err(AppError::refused(words.get("MAP_Universe_Log_Close_View_While_Loading")));
         }
     }
@@ -135,19 +134,16 @@ fn attempt(project: &mut Project, what: &What, answer: Option<UnsavedAnswer>) ->
 
     let targets: Vec<_> = targets.into_iter().map(OpenMap::id).collect();
     let loads = project.parts.get_mut::<MapLoads>()?;
-    match what {
-        What::Maps(names) => names.iter().for_each(|name| loads.drop_queued(name)),
-        What::All { view } => loads.clear_queue(*view),
-        // First, as the last view can't be closed
-        What::View(view) => {
-            MapViews::close(project, *view)?;
-            project.parts.get_mut::<MapLoads>()?.forget_view(*view);
-        }
-    }
+    let changed = loads.drop_queued(|loaded_in, map| match what {
+        What::Maps(names) => names.iter().any(|name| name == map),
+        What::All { view } | What::View(view) => loaded_in == *view,
+    });
+    changed.into_iter().for_each(|view| emit(project, view, ViewChange::Active));
     for map in targets {
         unload_map(project, map)?;
     }
     if let What::View(view) = what {
+        MapViews::close(project, *view)?;
         project.forget(history(*view))?;
     }
     Ok(Attempt::Unloaded)
@@ -165,8 +161,7 @@ fn targets<'a>(project: &'a Project, what: &What) -> Result<Vec<&'a OpenMap>> {
 
 /// Whether the MSB or another file of a map is unsaved.
 fn is_unsaved(project: &Project, map: &OpenMap) -> bool {
-    let documents = project.documents();
-    map.files().iter().map(|file| file.doc).chain([map.id()]).any(|doc| documents.is_unsaved(doc))
+    map.docs().any(|doc| project.documents().is_unsaved(doc))
 }
 
 /// Closes a map, saved or not: its objects leave every selection, and the steps that touched it are dropped.
@@ -183,22 +178,19 @@ pub(super) fn unload_map(project: &mut Project, map: DocId) -> Result<()> {
             tracing::error!("{:?} of {name}: {error}", bank.kind());
         }
     }
-    let first = first_selected(project, view);
+    let first = first_selected(project, view)?;
     MapViews::deselect(project, &objects);
     let dropped = MapSession::close(project, map)?;
     if dropped > 0 {
         let words = project.shared.get::<Localization>();
         tracing::info!("{}", words.format("MAP_History_Unload_Dropped", &[&name, &dropped]));
     }
-    // The view itself can have been closed
-    if let Ok(first) = first {
-        MapViews::update(project, view, |view| {
-            if view.map() == Some(&name) {
-                view.show_map(None);
-            }
-        })?;
-        show_map_of_selection(project, view, first)?;
-        emit(project, view, ViewChange::Active);
-    }
+    MapViews::update(project, view, |view| {
+        if view.map() == Some(&name) {
+            view.show_map(None);
+        }
+    })?;
+    show_map_of_selection(project, view, first)?;
+    emit(project, view, ViewChange::Active);
     Ok(())
 }

@@ -138,19 +138,17 @@ impl MapLoads {
         self.views.values().any(|loads| !loads.running.is_empty() || !loads.queue.is_empty())
     }
 
-    /// Takes a map out of all queues, because it is unloaded.
-    pub(super) fn drop_queued(&mut self, map: &str) {
-        self.views.values_mut().for_each(|loads| loads.queue.retain(|queued| queued != map));
-    }
-
-    pub(super) fn clear_queue(&mut self, view: u32) {
-        if let Some(loads) = self.views.get_mut(&view) {
-            loads.queue.clear();
+    /// Takes maps out of the queues, by their view and name. Gives the views that had them.
+    pub(super) fn drop_queued(&mut self, is_dropped: impl Fn(u32, &str) -> bool) -> Vec<u32> {
+        let mut changed = Vec::new();
+        for (view, loads) in &mut self.views {
+            let before = loads.queue.len();
+            loads.queue.retain(|map| !is_dropped(*view, map));
+            if loads.queue.len() != before {
+                changed.push(*view);
+            }
         }
-    }
-
-    pub(super) fn forget_view(&mut self, view: u32) {
-        self.views.remove(&view);
+        changed
     }
 
     /// The tickets of the loads whose task was cancelled before it began. Nobody else says that these are over.
@@ -218,7 +216,7 @@ pub fn load_map(project: &mut Project, view: u32, name: &str, options: LoadOptio
 }
 
 /// Loads those of the maps that aren't open. `preferred`, or else the first, is loaded before the others and picked at
-/// the end (`MapListView.LoadMaps`).
+/// the end (`MapListView.LoadMaps`). One that can't be loaded doesn't stop the others. The answer is the first error.
 pub fn load_maps(project: &mut Project, view: u32, names: &[String], preferred: Option<&str>) -> Result<()> {
     let session = project.parts.get::<MapSession>()?;
     let mut closed: Vec<_> = names.iter().map(String::as_str).filter(|name| session.find(name).is_none()).collect();
@@ -227,11 +225,15 @@ pub fn load_maps(project: &mut Project, view: u32, names: &[String], preferred: 
         return Ok(());
     }
     let first = closed.remove(first);
-    load_map(project, view, first, LoadOptions { select: true, at_once: false })?;
+    let mut result = load_map(project, view, first, LoadOptions { select: true, at_once: false });
     for name in closed {
-        load_map(project, view, name, LoadOptions::default())?;
+        let loaded = load_map(project, view, name, LoadOptions::default());
+        if let (Err(_), Err(error)) = (&result, &loaded) {
+            tracing::error!("{error}");
+        }
+        result = result.and(loaded);
     }
-    Ok(())
+    result
 }
 
 /// Dark Souls II has the generators of its maps in params.

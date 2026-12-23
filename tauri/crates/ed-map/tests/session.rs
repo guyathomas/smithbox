@@ -10,6 +10,7 @@ use ed_map::session::*;
 use ed_param::bank::ParamBanks;
 use parking_lot::{Condvar, Mutex};
 use sb_containers::{dcx, Bxf4, ReadOptions};
+use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::services::OpenMaps;
 use sb_contract::*;
@@ -19,7 +20,7 @@ use sb_io::Vector3;
 use sb_maps::query_core::{Category, EditorMaps, OpenState};
 use sb_maps::read::MapFile;
 use sb_msb::ds2;
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{FileData, FileEntry, ProjectModel};
 use sb_project::vfs::VfsPath;
 use sb_settings::settings::MapEditorSettings;
 use sb_settings::Settings;
@@ -870,6 +871,23 @@ fn a_list_of_maps_starts_with_the_preferred_one() {
 }
 
 #[test]
+fn a_map_of_a_list_that_cannot_be_loaded_does_not_stop_the_others() {
+    let world = World::small();
+    let second = world.edit(MapViews::open);
+    world.gate.hold(&[A]);
+    world.request(second, A, false);
+    world.gate.wait_for(A);
+    let maps = json!({ "view": 0, "maps": [A, "m99_00_00_00", B, C], "preferred": null });
+    let error = world.call("map/load-all", maps).unwrap_err();
+    // The first is loading in another view
+    assert_eq!(error.code, ErrorCode::Refused);
+    assert!(logged("m99_00_00_00 wasn't loaded") > 0);
+    world.gate.release(A);
+    world.finish_loads();
+    assert_eq!(world.states(0), "m10 OpenElsewhere 1, m11 Open 0, m12 Open 0");
+}
+
+#[test]
 fn a_map_that_fails_does_not_stop_the_others() {
     let small = small_map();
     let maps: [(&str, &[u8]); 3] = [(A, b"not a map"), (B, &small), (C, &small)];
@@ -1027,6 +1045,10 @@ fn regions_with_the_same_id_are_in_the_log() {
         |id: i64, name: &str| logged(&format!("Duplicate EntityID: {id} is used by multiple regions, {name} and one."));
     assert_eq!((hit(91_234, "two"), hit(91_234, "three")), (1, 1));
     assert_eq!((logged("3000000000"), logged("-1294967296")), (0, 0));
+    // A save tells it again
+    world.rename(A, "first", "renamed");
+    world.editor().save(&world.cx(), SaveScope::All).unwrap();
+    assert_eq!((hit(91_234, "two"), hit(91_234, "three")), (2, 2));
 }
 
 // ---- Banks ----
@@ -1476,6 +1498,30 @@ fn lights_that_cannot_be_read_are_left_out() {
 }
 
 #[test]
+fn lights_in_several_archives_are_loaded_once() {
+    let case = light_cases().into_iter().find(|case| case.name == "er").unwrap();
+    let world = World::new(case.game, &[(MAP, &original(&case.name))], &[]);
+    let paths = &case.files[..2];
+    for (path, data) in paths.iter().flat_map(|path| light_file(&case, path, "original")) {
+        let file = world.folder.join(format!("project{path}"));
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        fs::write(file, data).unwrap();
+    }
+    let entry = |file: usize, archive: &str| {
+        let (path, name) = (VfsPath::new(&paths[file]).unwrap(), format!("{MAP}_{file:04}"));
+        FileEntry::from(FileData { path, name, extension: "btl".into(), archive: archive.into(), is_added: false })
+    };
+    world.edit(|project| {
+        let locator = &mut project.parts.get_mut::<ProjectModel>()?.locator;
+        assert_eq!(locator.add(vec![entry(0, "data1"), entry(0, "data2"), entry(1, "data1")]), 3);
+        Ok(())
+    });
+    world.open(MAP);
+    let names = world.map(MAP, |map| map.files().iter().map(|file| file.path.to_string()).collect::<Vec<_>>());
+    assert_eq!(names, paths);
+}
+
+#[test]
 fn lights_that_cannot_be_saved_stay_unsaved() {
     let case = light_cases().into_iter().find(|case| case.name == "ds3").unwrap();
     let world = world_with_lights(&case, |_| ());
@@ -1571,6 +1617,16 @@ fn a_map_that_cannot_be_saved_stays_open() {
     }
     // The other one was saved, and only the edits of the first are lost
     assert_eq!(unload(&world, &[A, B], None).unwrap()["unsaved"], json!([A]));
+
+    // It is the map that stays, whichever of its files can't be written
+    world.edit(|project| project.undo(history(0)));
+    let light = world.map(A, |map| map.objects()[6]);
+    world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
+    world.gate.broken.lock().insert(A.to_owned(), Broken::Write);
+    world.settings(|settings| settings.MapEditor_IgnoreSaveExceptions = false);
+    let error = unload(&world, &[A, B], Some("Save")).unwrap_err();
+    assert!(error.message.starts_with(&format!("{A} still has unsaved changes after saving")), "{error}");
+    assert_eq!(error.details.as_deref(), Some("the disk is full"));
     assert_eq!(unload(&world, &[A, B], Some("Discard")).unwrap(), done());
 }
 
@@ -1608,9 +1664,12 @@ fn a_map_that_is_loading_is_not_unloaded() {
     world.gate.hold(&[A]);
     [A, B, C].iter().for_each(|map| world.request(0, map, false));
     world.gate.wait_for(A);
-    // One that waits is taken out of the queue
+    // One that waits is taken out of the queue, and the page hears of it
+    world.events.lock().clear();
     assert_eq!(unload(&world, &[B], None).unwrap(), done());
     assert_eq!(world.states(0), "m10 Loading 0, m12 Queued 0");
+    let queue_changed = ViewChanged { project: world.id, editor: "map".into(), view: 0, change: ViewChange::Active };
+    assert!(world.events.lock().contains(&Event::ViewChanged(queue_changed)));
     let error = unload(&world, &[A, C], None).unwrap_err();
     assert_eq!(error.code, ErrorCode::Refused);
     assert!(error.message.starts_with(&format!("{A} is still loading")), "{error}");
@@ -1683,17 +1742,25 @@ fn a_view_is_closed_with_its_maps() {
     world.open(A);
     let close =
         |view: u32, answer: Option<&str>| world.call("map/close-view", json!({ "view": view, "answer": answer }));
+    world.rename(A, "first", "renamed");
+    // Before a question about what is unsaved
     assert_eq!(close(0, None).unwrap_err().code, ErrorCode::Refused);
     assert!(world.is_open(A));
     let second = world.call("map/open-view", json!(null)).unwrap().as_u64().unwrap() as u32;
     world.gate.hold(&[B]);
     world.request(second, B, true);
     world.gate.wait_for(B);
-    let error = close(second, None).unwrap_err();
-    assert_eq!(error.code, ErrorCode::Refused);
-    assert!(error.message.starts_with("This view is still loading maps"), "{error}");
+    // Any load stops it, also that of another view
+    world.call("map/open-view", json!(null)).unwrap();
+    for view in [second, 2] {
+        let error = close(view, None).unwrap_err();
+        assert_eq!(error.code, ErrorCode::Refused);
+        assert!(error.message.starts_with("This view is still loading maps"), "{error}");
+    }
     world.gate.release(B);
     world.finish_loads();
+
+    assert_eq!(close(2, None).unwrap(), done());
 
     let object = world.object(B, "first");
     world.edit(|project| project.execute(history(second), Set::text(object, "Name", "renamed")));
