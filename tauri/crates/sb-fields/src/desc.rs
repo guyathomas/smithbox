@@ -264,13 +264,19 @@ impl Deref for EnumRef {
     }
 }
 
-// Compared and printed by name only: a type can hold itself
+// Types with the same name can have other fields: a param's fields depend on the version of the game. The types of the
+// fields aren't compared, because a type can hold itself.
 impl PartialEq for TypeRef {
     fn eq(&self, other: &Self) -> bool {
-        self.name == other.name
+        let (a, b): (&TypeDesc, &TypeDesc) = (self, other);
+        std::ptr::eq(a, b)
+            || (a.name == b.name
+                && a.fields.len() == b.fields.len()
+                && a.fields.iter().zip(&b.fields).all(|(a, b)| a.name == b.name))
     }
 }
 
+// Compared and printed by name only
 impl PartialEq for EnumRef {
     fn eq(&self, other: &Self) -> bool {
         self.name == other.name

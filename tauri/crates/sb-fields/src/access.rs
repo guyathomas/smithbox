@@ -117,6 +117,7 @@ impl FieldPath {
         object: &mut dyn Object,
         edit: impl FnOnce(&mut dyn Items, Option<&FieldType>) -> Result<Value>,
     ) -> Result<Value> {
+        let nested = self.element_type(object);
         self.edit(object, |target| {
             let (node, whole, element) = match target {
                 Target::Field(object, index) => {
@@ -139,9 +140,29 @@ impl FieldPath {
                     let element = object.ty.fields[index].ty.element().cloned();
                     edit(value_items(&mut object.fields[index]).ok_or_else(|| self.absent())?, element.as_ref())
                 }
+                (_, Some((Value::Array(lists), Step::Index(index)))) => {
+                    let len = lists.len();
+                    let list = lists.get_mut(*index).ok_or(FieldError::OutOfRange { index: *index, len })?;
+                    edit(value_items(list).ok_or_else(|| self.absent())?, nested.as_ref())
+                }
                 _ => Err(self.absent()),
             }
         })
+    }
+
+    /// The type of the items of the list at the path, if the types alone say it.
+    fn element_type(&self, object: &dyn Object) -> Option<FieldType> {
+        let mut ty = FieldType::Object(object.object_type());
+        for step in self.steps() {
+            ty = match step {
+                Step::Field(name) => match ty.required() {
+                    FieldType::Object(desc) => desc.field(name)?.ty.clone(),
+                    _ => return None,
+                },
+                Step::Index(_) => ty.element()?.clone(),
+            };
+        }
+        ty.element().cloned()
     }
 
     /// Runs an edit on whatever holds the last step.
