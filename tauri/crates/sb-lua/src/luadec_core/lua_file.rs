@@ -209,6 +209,14 @@ fn read_functions(br: &mut Reader, header: &Header) -> Result<Vec<Function>> {
     }
 }
 
+/// Whether a name is that of one of the compiler's own variables, such as "(for index)". The C# compares with the rules of
+/// a language, which skip control characters and take a parenthesis with a sound mark for one character.
+fn is_internal_name(name: &str) -> bool {
+    let is_skipped = |c: char| c.is_control() && !matches!(c, '\t'..='\r' | '\u{85}');
+    let rest = name.trim_start_matches(is_skipped).strip_prefix('(');
+    rest.is_some_and(|rest| !rest.starts_with(['\u{FF9E}', '\u{FF9F}']))
+}
+
 impl Function {
     /// Reads a function up to the ones within it. Returns how many there are.
     fn read(br: &mut Reader, header: &Header, function_id: usize) -> Result<(Self, usize)> {
@@ -258,7 +266,7 @@ impl Function {
         }
         for (i, local) in function.locals.iter().enumerate() {
             // The compiler's own variables, such as "(for index)", don't count
-            if local.name.as_ref().is_some_and(|name| !name.starts_with('(')) {
+            if local.name.as_ref().is_some_and(|name| !is_internal_name(name)) {
                 function.local_map.entry(local.start).or_default().push(i);
             }
         }

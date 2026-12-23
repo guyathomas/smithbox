@@ -1,7 +1,7 @@
 //! Files that are nested deeply, or that a decompiler without limits needs too much time or memory for
 
-use sb_lua::luadec_core::LuaFile;
-use sb_lua::luadec_passes::decompile;
+use sb_lua::luadec_core::{decompile_lua_function, DecompilationOptions, LuaFile};
+use sb_lua::luadec_passes::{decompile, Lua50Decompiler};
 
 const MOVE: u32 = 0;
 const LOADNIL: u32 = 3;
@@ -66,7 +66,7 @@ fn decompile_code(code: &[u32]) -> Result<String, String> {
 }
 
 fn assert_stopped(result: Result<String, String>, message: &str) {
-    let error = result.unwrap_err();
+    let error = result.map(|text| format!("{} bytes of text", text.len())).unwrap_err();
     assert!(error.ends_with(message), "{error}");
 }
 
@@ -74,18 +74,20 @@ const TOO_DEEP: &str = "The function is nested too deeply.";
 
 #[test]
 fn functions_within_functions() {
-    let nested = |count: usize| {
+    let nested = |count: usize, innermost: &[u32]| {
         let mut data = header();
         (0..count).for_each(|_| data.extend(function_start(1)));
         data.extend(function_start(0));
-        data.extend(function_end(&[]));
+        data.extend(function_end(innermost));
         let code = [abx(CLOSURE, 0, 0), abx(SETGLOBAL, 0, 0)];
         (0..count).for_each(|_| data.extend(function_end(&code)));
         decompile_data(data)
     };
-    let text = nested(3000).unwrap();
+    let text = nested(3000, &[]).unwrap();
     assert_eq!(text.matches("function x()").count(), 3000);
-    assert_stopped(nested(12_000), TOO_DEEP);
+    assert_stopped(nested(12_000, &[]), TOO_DEEP);
+    // Each of the lines begins with 12,000 spaces
+    assert_stopped(nested(3000, &vec![abc(RETURN, 0, 1, 0); 23_000]), "The decompiled text is too long.");
 }
 
 #[test]
@@ -139,4 +141,26 @@ fn jumps_in_a_circle() {
     let mut code = ifs(50, |i| (i * 7919) % 150);
     code.extend([jump(152, 40), jump(153, 153)]);
     let _ = decompile_code(&code);
+}
+
+#[test]
+fn parameters_of_havok_script() {
+    // There the count of parameters has 32 bits. A function of one instruction, with nothing else in it:
+    for count in [0_u32, 256, 257, 0xFFFF, 0x7FFF_FFFF, 0x8000_0000, 0xFFFF_FFFF] {
+        let mut data = b"\x1BLua\x51\x0E\x00\x04\x08\x04\x04\x00".to_vec();
+        data.resize(0xEE, 0);
+        data.extend([[0; 4], count.to_be_bytes()].concat());
+        data.push(0);
+        data.extend([[0; 4], [0; 4], 1_u32.to_be_bytes()].concat());
+        data.resize(data.len().next_multiple_of(4), 0);
+        data.extend([0; 4]);
+        // No constants, debug information or functions
+        data.extend([0; 4 * 7 + 8 * 2 + 4 + 4]);
+        let file = LuaFile::read(&data).unwrap();
+        assert_eq!(file.main_function().num_params, count);
+        let result = decompile_lua_function(DecompilationOptions::default(), &Lua50Decompiler, &file).unwrap();
+        let error = result.source.err().unwrap_or_default();
+        let is_too_many = count > 256 && (count as i32) > 0;
+        assert_eq!(error.contains("Register number out of bounds"), is_too_many, "{count}: {error}");
+    }
 }

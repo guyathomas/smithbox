@@ -1,0 +1,164 @@
+[
+  {
+    "Name": "return_of_nothing",
+    "Text": "return LEVEL\n",
+    "Error": null,
+    "IrHashes": "14e79cbe e545be6e 5ec31bf5 68db6c50 6c1eaad2 f396a14b f9583725 ce895c98 3e202c7a e84bb1e8 49d96bbe 06b01504 d2804463 72c13be1 5e72b3ef 96b9d42f 3b8f15f8 e3640906 c7ca9cc4 744c6af2 8758b19c 4820d2f1 d5110b55 324d376b b22e39aa 12febee7 88a27714 89eb27dd e15a4f2c 8f22d6cb 9c087936 ede61d02 917c77ea"
+  },
+  {
+    "Name": "false_branch_to_next",
+    "Text": "-- Warning: block_8 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "33bac9aa 4662f3da 8d164a14 5b3f62a3 2980b0c6 97281f23 0315d59c 7c11bcbf 5510b00d fa27378b 9242c6f1 b611a076 515f201b 387d52b5 d0fcff6f 45715d80 a0aae9be 3a22db05 e8b2473a 3ebd0332 9d84b551 4ce60f28 356a49a2 4223043b 99e5e326 dff13f0b 49cfac00 7e6d5f12 5a58832a"
+  },
+  {
+    "Name": "breaks_of_for_loops",
+    "Text": "for f0_local0 = 1, 3, 1 do\n    if f0_local0 == 2 then\n        break\n    end\nend\nfor f0_local2, f0_local3 in pairs(t) do\n    if f0_local3 then\n        break\n    else\n        p()\n    end\nend\n\n\n\n",
+    "Error": null,
+    "IrHashes": "9dd048f7 30f55827 81ea05e1 bbbed946 fae037a2 d98265a9 8c136f07 c53aef7e e5c00f0a a10db800 93462c3e 94cf0af0 da9ac07d acae267b 1df8b1b9 d3363b79 c6379944 464ecf7a d22fd130 c6594556 592ea0e8 9733848b eaaf7707 6523a258 7e2269e0 583fb989 6e234aa2 2d010ceb 9116f0fa d52c41f3 515ef2b4 ef1b296d 9cb4ca55"
+  },
+  {
+    "Name": "else_without_jump",
+    "Text": "local f0_local0 = ai.Owner:time(1E+308, LEVEL, 1.0435996585753189E+195, DIST)\nlocal f0_local1 = {}\nfor f0_local2 = 1, 3, 1 do\n    for f0_local5 = f0_local2, 3, 1 do\n        f0_local1[f0_local2 * 3 + f0_local5] = f0_local5.time[ai] / f0_local5[19] + f0_local1\n        if f0_local0 then\n            return\n        elseif f0_local5 or not f0_local0 then\n        elseif not f0_local2.GetDist[17].flags or false then\n        else\n        end\n    end\nend\nlocal f0_local2 = f0_local0\nprint(f0_local2)\n\n\n",
+    "Error": null,
+    "IrHashes": "e62ab2d4 d9250f44 a7a3d649 39a87f9e ffc7f18a 091148f5 c0bf16b6 eba64813 a457163c 68337336 62f27ac0 8cf84fd9 cef96cb4 fe0ea3cf 11bb9055 594b13fa e9eeedc1 0c817313 9a5b8f0d 7856f843 62d68c54 0b8f7b4a f58e1b60 861b395f 5aa0a855 84f335a0 17b0b0e5 f6b11003 e1200e3a 6b176ce1 51a3f098 249e0690 9978a34d 945c1150 4036fe93 efa63d2f 1da0def7"
+  },
+  {
+    "Name": "loop_with_three_ways_in",
+    "Text": "local f0_local0 = nil\nlocal f0_local1\nif false then\n    local f0_local2 = next\n    local f0_local3 = goal\nelse\n    if false then\n        return\n    end\n    if false then\n        f0_local0 = f0_local2(f0_local3, f0_local0)\n        if f0_local0 ~= nil then\n            \n        end\n    end\nend\nlocal f0_local4 = f0_local0\nlocal f0_local5 = nil\nf0_local1 = nil\n",
+    "Error": null,
+    "IrHashes": "82dac609 e569a059 b822cbe7 7595ca32 1f723e41 c30e075a ce159ab5 796d6610 113739c8 a8e4e71a 1750c5a4 fae7ac59 03ed792a efc654f0 20529cb6 1fd6b7cf efc84f01 f4857f00 97ebe776 5c3323ec 43afa610 90694fb5 9488bcd7 8c0e6217 cbe72664 ba9dd79f 335149be e8efd70c ee37de44"
+  },
+  {
+    "Name": "latch_before_loop",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_4\n",
+    "Error": null,
+    "IrHashes": "ca5a593e b072b96e 9319c072 194df16f 912494c8 5c6b8193 55aeb5d1 a6b12f2a 2d147c6e 81852b4c 0e2053ca 71181fa5 289385de 70644b78 24794baa 1817edea 2b862c39 99a3992b f039fe65 b46bee87 0abe665d 8dbc0788 dbba4895 388e01d7 143f44f1 7497f5f4 e190e03b 43899821 20e2eefa 838aae53 471feff4 01bb4522 874bd8ca"
+  },
+  {
+    "Name": "condition_after_returns",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_6\n-- Warning: block_8 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_4 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "a36c8f0b 72499a1b fd38c75b 46682792 ad487712 0de812b4 d99c318d 5968241a a2f8f6b0 e6433362 8e2cbbdc 2161128d e8f370dc 3b7fe062 b75a91e8 ea011bf9 7e470890 e172799a f8038e44 e3d1b52a 4aabe323 350e52e9 28775437 fdfbebde 420b1e3c 18464e77 a078f9cf 8eb99da5 137d3a84 be66d9a7 e5754a72 4978137f fbba29ca 35fb1803 77d738e4 14d3ab80 2789eed8"
+  },
+  {
+    "Name": "lone_return_of_two",
+    "Text": "local f0_local0 = TARGET\nlocal f0_local1 = f0_local0\nlocal f0_local2 = print\nlocal f0_local3\nif false then\n    f0_local2 = print\n    f0_local3 = f0_local1\n    if false then\n        f0_local2(f0_local3)\n        return\n    end\n    f0_local2(f0_local3)\n    \nend\nf0_local3 = f0_local1\n",
+    "Error": null,
+    "IrHashes": "f4d24d75 8968dfe5 ee3a00fc ac2f0617 1058ae58 aa89f533 5b120b0d 72ab61d8 076c1f92 9683de8c e9e82916 d5428573 d9cd8c1c 042e0f2a 5f1008e0 bf7cded1 56cb50cb ea8462fa d3e5caa6 57fe9d44 5ffb6fac 6b19e26d a7ada458 63adb07c bb3e5063 69567418 0a84a96d 8db7f9a9 be8b9cf1"
+  },
+  {
+    "Name": "follow_of_follow",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_11\n-- Warning: Function 0 using already code-generated block basicblock_14\n-- Warning: Function 0 using already code-generated block basicblock_15\n-- Warning: Function 0 using already code-generated block basicblock_10\n",
+    "Error": null,
+    "IrHashes": "6f7722ac 72cccc3c 1830f0f9 4ed1bcf4 cf150d6e e931a463 3ce23e2d 2c0d9c00 d496f3fe 7739a384 7145d592 014a80fd a10484f0 fc7e9eef 91cbd91d 7c76925d 0fd08c24 b806ddd2 1a1a5f50 70fafefe 43da2d28 1ea9679f 3eb8d443 28c1f209 e455df05 e883a26c 2b21aa31 69cbac5f 3b828650 01e7ee8f 182bb778 8cba2274 7a3f9dec"
+  },
+  {
+    "Name": "assigned_values_in_list",
+    "Text": "local f0_local0 = {[1] = x, [2] = y}\nf(f0_local0)\n\n",
+    "Error": null,
+    "IrHashes": "a43fc999 75709729 2cb38776 5bf32693 66ba6845 fbef8274 47a77d2c 3dc49131 bdc72b63 6fcf1021 3bf1fa0f f3d6b718 d9c1b8a3 d3526aad 5c8df4c7 42185407 7447ae14 50969d1e ca807208 b3660ce2 bc516950 b7cd8ebd 7a05e209 206ef8db ad63668a 6321948f 53c8f76c 4c346052 7848a881 65f9edde 54e2748f dc911e5b 1eee1243"
+  },
+  {
+    "Name": "almost_whole_key",
+    "Text": "local f0_local0 = {[1] = x, [2] = y}\nf(f0_local0)\n\n",
+    "Error": null,
+    "IrHashes": "fd1bf8c2 bdb4e872 a98cefc1 537d6ae8 e2c6f37e aacdf763 458314e3 9de4bee2 71d477b0 10a472b2 915d83cc f9935c6f d9c1b8a3 d3526aad 5c8df4c7 42185407 7447ae14 50969d1e ca807208 b3660ce2 bc516950 b7cd8ebd 7a05e209 206ef8db ad63668a 6321948f 53c8f76c 4c346052 7848a881 65f9edde 54e2748f dc911e5b 1eee1243"
+  },
+  {
+    "Name": "method_called_in_return",
+    "Text": "local f0_local0 = Config\nlocal f0_local1, f0_local2 = next:time()\ndo\n    return ai(f0_local0, false, 1000000000000000, f0_local0)\nend\nf0_local1 = REG4\n",
+    "Error": null,
+    "IrHashes": "9f2385a1 0cb9f9f1 93312f2a 8a062bfb d8a0fa37 93af5cfe dbaa356c 02475e09 ced7d7b3 c2f21059 68b1ce2f 8ad3252c d7f1b5ff 13f4518d 8984073b d30dfdfb 6babecf0 ce6db306 a5f4bb6c 30a084d2 c1a8f624 da22405d 6f0903f1 d3470c07 255969ca b56494f3 633ffc3d 7e934634 15d85907 00f8df88 a2ac3405 9d529e59 10003ea1"
+  },
+  {
+    "Name": "constants_in_registers",
+    "Text": "local f0_local0 = x\nlocal f0_local1 = 249\nf0_local0.y = f0_local1\nf0_local0 = x\nf0_local1 = 250\nf0_local0.y = f0_local1\nf0_local0 = x\nf0_local1 = 255\nf0_local0.y = f0_local1\nf0_local0 = x\nf0_local1 = 259\nf0_local0.y = f0_local1\nf0_local0 = x\nf0_local1 = 260\nf0_local0.y = f0_local1\nx.y = 261\nx.y = 262\nx.y = 263\n\n",
+    "Error": null,
+    "IrHashes": "dfb7955f 6b0165cf 50833f84 45e78c7d 0101bf1b 03ab688e 23464ffc b21bd32d 91981fcb 147902fd f51fb8b7 e7ef75e0 5201e717 4c471785 b53b1ac3 4c38e783 54a2aff4 1c2f34da 46a00d20 4702b226 7e19ff28 081c14f5 1cbf4789 c59833cf 9554088e c564b36b 6f1b5928 d141559b 79f728ca 7a4a5405 d22866d4 c222fc80 1c09acb8"
+  },
+  {
+    "Name": "bool_with_three_ways_in",
+    "Text": "if false then\n    if \"GetDist\" ~= math then\n        local f0_local0 = false\n    end\n    do\n        return\n    end\n    if false then\n        local f0_local0 = false\n    else\n        local f0_local0 = true\n    end\nend\n\n",
+    "Error": null,
+    "IrHashes": "44b9e15f 51e47c2f 9b75140c 9810d8e1 3d37a0d9 f06ba496 13fea5e3 8021a6c4 41b3763e 7bbe5b74 6c7140b2 d1ab5fa4 f3891545 b48a891b f21b5df1 70f69131 1fcb3958 4f8fe0e6 3f2cf264 0e5ecd32 f7051e1c bbf05b0b b8eb5b6f c8ba8a0d a2187e6f 10d262a8 d16af89a e8817262 f07469fb e26b613c 96d64cb5 67ee0905 d5104f5d"
+  },
+  {
+    "Name": "locals_of_two_results",
+    "Text": "local f0_local0, f0_local1 = f()\nx = f0_local1\ny = f0_local0\nprint(f0_local0)\n\n",
+    "Error": null,
+    "IrHashes": "b9135e6d 504bf35d 706f6760 4762b107 b914a429 cc510236 ac01f708 c7c9e737 8a02b74d 22c17647 a713fcb1 2fe1bfbb 05645676 12416c78 8de28bd2 3a233812 6a0510df 3a6a7fd1 545e2c7b 98550bfd 60e8f4a3 9dc31c48 65c5445c c8dfd3ee 0b177685 f2c13ffa 2989841d a80c67e7 437f6884 3847d247 ef59ea3a 6cb019a6 b6a0530e"
+  },
+  {
+    "Name": "jump_to_outer_follow",
+    "Text": "for f0_local0 = 1, 17, 1 do\n    Config.end_ = function (f1_arg0, f1_arg1, f1_arg2)\n        if f1_arg0 ~= f1_arg1 then\n        else\n            if not f1_arg2 then\n                return\n            end\n            if false then\n                return\n            else\n                \n            end\n        end\n        return\n    end\nend\n\n\n",
+    "Error": null,
+    "IrHashes": "4f894a55 142f8d45 6fb32c38 54fa9345 f74f9df1 b01077ec 779818a5 e2581ce6 81628630 4e200456 a972acec f378f235 e528f2f4 e3879fd6 22b63190 87d81cd0 b8ee4149 f6c6b8b3 c2c7a1f5 b3cfb61f 1a8dd40d 04e022a6 8aa97d6e 64b6eb74 9a4de6bd a3568ff2 71a7ca66 bcfca460 700e8269 1560f97c 5e8be0a7 8a8464bd 1b6637dd"
+  },
+  {
+    "Name": "ambiguous_return_twice",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: resolve-ambiguous-call-args\nFunction ID: 0\n\nError: Ambiguous return without preceding ambiguous return function call",
+    "IrHashes": "64e4cad8 6d0a13c8 dcbaddf1 e4aa313a cb18336c"
+  },
+  {
+    "Name": "else_if_with_more",
+    "Text": "-- Warning: block_4 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "a01a22f3 cfb7fbe3 37800b3c f08c5091 13d8f9eb 5a146fd2 9f2cf491 33537c90 40ed5eae a2c02760 6121ab22 c10e71f9 81755156 50d4df7c 50d900ea 29e32c2a d18ef615 c352ece3 d4b526b9 aee68047 cf442581 4782da2c 057d9f12 1d02ac8c 28b52889 b1df01cc c3aac074 4551d6cd ecde4fa4 326a9515 4d47fe26 8967e30e 26226bb6"
+  },
+  {
+    "Name": "else_if_not_isolated",
+    "Text": "-- Warning: block_2 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_11 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "db2b5f0c 1065ea9c b9a9cf5b 030960ac b4e8f077 48bbcfb6 803e2a1a 44e9f5a5 782bed63 37ed6875 6eb94f0f 169f2fae a28fd03b b0dee829 244c0dbb e0f6befb 5c3d7678 d7d764f2 5ecb3e44 769c764e be0de38c ce0bb219 ee82601d 651972a3 3cbdc6c0 44d3f577 77c0c4e4 693ab94e 47651655 cbd0f88f 05919768 7e78422c a09b9dd4"
+  },
+  {
+    "Name": "register_used_and_defined",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: validate-liveness-no-interference\nFunction ID: 0\n\nThe given key 'REG0_0' was not present in the dictionary.",
+    "IrHashes": "23c66a46 91fe08f6 f8dddf39 e9dba782 c8f0681b c30abe9c e5c55030 3355ec21 7594ac93 2f79abd1 503e3ebf 405aa194 7b6d20d1 81314a43 db86455d ec99a49d ba8e5468 3335a4aa b04ed454 7626d2e6 4118e47c"
+  },
+  {
+    "Name": "inlined_temporaries",
+    "Text": "local function f0_local0(f1_arg0, f1_arg1)\n    local f1_local0 = LEVEL\n    local f1_local1 = f1_arg1\n    local f1_local2 = f1_arg0\n    local f1_local3 = true\n    if f1_local0 == f1_local3 then\n    else\n    end\n    f1_local0 = f0_local0\n    f1_local3 = 12\n    f1_local1 = f1_local1 .. f1_local2 .. f0_local0[9][9] .. f1_arg0\n    f1_local2 = f1_arg0 - f1_arg1\n    f1_local2 = f1_arg0 - f1_local2\n    return f1_local0(f1_local3, f1_local1, f1_local2)\n    \nend\n\nlocal f0_local1 = next(f0_local0, 0)\nreturn f0_local1\n\n",
+    "Error": null,
+    "IrHashes": "2121e94b e3b483bb fe7167e8 7be14333 c2f5d29d 596c525a 8432994f 74f2c23a 354a47b4 bd93c5ea ed816698 6477ee3a e41c7627 a7de7acd 6cadbac3 a7c79183 b39061fe 06a40304 e1598b7a 0bccee40 a990cdb2 ff4b853d 90b020c1 56bd674f 19789e68 09f0c743 31f4ba96 49150fda d1fb861d 2bb312ce ea4b7b97 4106e649 a7939051"
+  },
+  {
+    "Name": "swapped_constants",
+    "Text": "if ai then\n    if not (LEVEL <= goal - ai + 18) then\n        local f0_local0 = false\n    else\n        local ok1 = true\n    end\nend\n\n",
+    "Error": null,
+    "IrHashes": "d79b4b75 1f4064a5 ed6713b1 9eea5e34 e13525ec 0f287801 1bd0745e bd1dc9c3 1047f0cd a04c6d53 1ba9dd71 ce31dbb2 5153f29d f6bc8d2f 65d5abd1 86899691 fc95e39e 0ed1e5b0 8efd88f2 7c1aa264 583bfc9a 6488d1df 97f7eabb 11fcc695 30372168 c5439555 165d4840 70066677 f12d7814 add3e01f e5b36c2a ea09c5a8 abdccc10"
+  },
+  {
+    "Name": "merged_condition",
+    "Text": "local f0_local0 = TARGET .. LEVEL() .. TARGET .. os .. Config\nif not (false and f0_local0) then\nelse\nend\n\n",
+    "Error": null,
+    "IrHashes": "6fbce0d1 eda8f3a1 42e38f62 980a30bf 2cbc2f2a 7bd2578b a9f7050f 94cbd0ea 553bc220 d2750e9a cd89e164 5dd45739 56143cce ad066c41 54db8cc7 7ab1f587 239b6352 3ee04098 42863f26 c3f03c2c e2678cfe 3335c251 72b84c5d 11342f4b 484f88d1 da8def2a 37a3c42b af0d9851 0ac56ed4 540787c3 1dea4f92 52245b19 6d95ec91"
+  },
+  {
+    "Name": "break_in_the_middle",
+    "Text": "while false do\n    do\n        return\n    end\n    do\n        break\n    end\n    if false then\n        local f0_local0 = 2\n        return\n    end\nend\nlocal f0_local0 = 2\n\n\n",
+    "Error": null,
+    "IrHashes": "76b5279b e2d61f8b c21dc6e8 ce658a75 7084ebe9 650bd4d4 a57c6139 8ebb5724 ff49f452 ad075134 a54a61e6 9c719b77 9e109c64 09c243ba 5101bc18 ddc2f1b5 609c4b7f b89fe8ea 789a0dee 8ee95613 2bef3a27 21cc17e6 bea289ee 1a6155e3 d82d14a2 26c98605 cc2b969c bd6c1f31 1873d289"
+  },
+  {
+    "Name": "loop_with_two_exits",
+    "Text": "-- Warning: Function 0 using already code-generated block basicblock_3\n-- Warning: Function 0 using already code-generated block basicblock_2\n",
+    "Error": null,
+    "IrHashes": "eeb5b541 7e741291 fea68faf 8d4ba51c 38238ef2 d59d99c1 f0b27292 8bd11c25 2d7513ab 3d6db695 f2d3daef a67b71c8 41fbfae5 0f200ca3 671f9bb9 0b4bed7e 7122d020 04f2f673 c3f7094e 69e7a19c d2b133f7 4a366180 d4db7f2c 30ed888a 7cf1afc1 29115b0a 76c6fc63 1ea9dabf 2403a297"
+  },
+  {
+    "Name": "exit_to_before_loop",
+    "Text": "-- Warning: block_7 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n-- Warning: block_3 in function 0 was not used in code generation. THIS IS LIKELY A DECOMPILER BUG!\n",
+    "Error": null,
+    "IrHashes": "6768a417 ed01b387 fefc4132 35dd21f9 3dd662c1 1774f326 40a3da00 f937cee7 da3089a5 dbad68f7 edd494a9 9d29089e 6fcb6fbf 0bf24ed5 20ee7ec3 cae7a703 be4b69da 5c8ac168 538d565e 2c0ac11c 2f2969a6 b667a885 eca5c37a 3299eb54 899160bf 289eec2e e2cd20ed 791ee228 2400f4b5 7732ea52 c1d75441 81676fe4 0f48b11c"
+  },
+  {
+    "Name": "long_compound_condition",
+    "Text": "local f0_local0 = Infinity\nlocal f0_local1 = LEVEL\nlocal f0_local2 = f0_local1\nf0_local1 = f0_local1.getn\nlocal f0_local3 = \"x\"\nf0_local2 = TARGET\nf0_local3 = print\nif f0_local2 <= f0_local3 then\n    f0_local2 = 17\n    if not f0_local2 then\n    else\n        f0_local3 = os\n        if not (f0_local1 or not (f0_local0.x[1010614.2919921875][11] and f0_local2 and f0_local1)) or f0_local3 ~= 1000000000000000 or not math(f0_local1, 5811100) then\n            f0_local1 = 4294967296\n        else\n            f0_local1 = \"end\"\n        end\n        \n    end\nend\nf0_local2 = unpack\n",
+    "Error": null,
+    "IrHashes": "21c18b8e 699e155e 430afb76 96e43beb 339dc741 3f3e40a6 54056e06 ef6faad9 212b7f03 032ede3d 0f898767 c1bb093d 58a5cf0a 007a102f 6afa19f9 4d8cbeb9 6b45018e 56e44940 1723a9ca 253b70ec d12f2862 fc9c027f e970bdb3 1df3bb75 acdaee74 57dd43ab 8da55302 3c98c7a9 a09d2db4 1804cca7 2a601128 2d8f38fb 63152d53"
+  }
+]

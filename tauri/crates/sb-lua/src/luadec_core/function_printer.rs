@@ -6,8 +6,8 @@ use super::ir::{
 use super::{Exception, Result, MAX_DEPTH};
 use std::borrow::Cow;
 
-/// A closure that stands in several places is printed several times, so the text of a damaged file can grow without end.
-/// The C# runs out of memory there.
+/// A closure that stands in several places is printed several times, and a line within thousands of functions begins with
+/// thousands of spaces, so the text of a damaged file can grow without end. The C# runs out of memory there.
 const MAX_TEXT: usize = 256 << 20;
 
 /// Prints a function with everything in it: as Lua source once it is a syntax tree, before that as blocks of
@@ -25,30 +25,38 @@ impl<'i> FunctionPrinter<'i, '_> {
         let mut printer =
             FunctionPrinter { ir, text: String::new(), function_stack: Vec::new(), indent_level: 0, depth: 0 };
         printer.visit_function(function, None)?;
+        printer.check_length()?;
         Ok(printer.text)
     }
 
+    fn check_length(&self) -> Result<()> {
+        if self.text.len() > MAX_TEXT {
+            return Err(Exception::stopped("The decompiled text is too long."));
+        }
+        Ok(())
+    }
+
+    /// Appends text, or nothing once there is too much of it. That is an error at the end at the latest.
     fn append(&mut self, text: &str) {
-        self.text.push_str(text);
+        if self.text.len() <= MAX_TEXT {
+            self.text.push_str(text);
+        }
     }
 
     fn new_line(&mut self) {
-        self.text.push('\n');
+        self.append("\n");
+    }
+
+    fn append_spaces(&mut self, count: usize) {
+        self.append(&" ".repeat(count));
     }
 
     fn indent(&mut self) {
-        for _ in 0..self.indent_level {
-            self.append("    ");
-        }
+        self.append_spaces(4 * self.indent_level);
     }
 
     fn half_indent(&mut self) {
-        for _ in 1..self.indent_level {
-            self.append("    ");
-        }
-        if self.indent_level > 0 {
-            self.append("  ");
-        }
+        self.append_spaces((4 * self.indent_level).saturating_sub(2));
     }
 
     /// Goes one level deeper into the tree, within limits.
@@ -56,9 +64,7 @@ impl<'i> FunctionPrinter<'i, '_> {
         if self.depth >= MAX_DEPTH {
             return Err(Exception::too_deep());
         }
-        if self.text.len() > MAX_TEXT {
-            return Err(Exception::stopped("The decompiled text is too long."));
-        }
+        self.check_length()?;
         self.depth += 1;
         visit(self)?;
         self.depth -= 1;

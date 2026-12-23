@@ -134,7 +134,7 @@ fn files_are_read_like_in_the_csharp() {
             assert_eq!(hash(&f.bytecode), expected["Bytecode"].as_str().unwrap(), "{name}");
         }
     }
-    assert_eq!(versions, [6, 6]);
+    assert_eq!(versions, [7, 6]);
 }
 
 #[test]
@@ -180,4 +180,17 @@ fn expressions_within_themselves_are_found() {
     assert!(both.check_tree(&ir).is_ok());
     assert!(both.replace_uses(&mut ir, register, outer).unwrap());
     assert!(both.check_tree(&ir).is_err());
+}
+
+#[test]
+fn expressions_that_double_are_too_large() {
+    let mut ir = Ir::new();
+    let mut sum = ir.identifier_reference(Identifier::register(0).unwrap());
+    let mut results = Vec::new();
+    for _ in 0..64 {
+        sum = ir.add_expression(ExpressionKind::BinOp(BinOp::new(sum, sum, BinOpType::Add))).unwrap();
+        results.push(sum.check_tree(&ir).is_ok());
+    }
+    // 2^17 - 1 expressions are more than the 100,000 that are always allowed
+    assert_eq!(results.iter().filter(|&&is_ok| is_ok).count(), 15);
 }
