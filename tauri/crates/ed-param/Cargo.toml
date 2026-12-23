@@ -22,6 +22,7 @@ sb-io.workspace = true
 sb-params.workspace = true
 chrono.workspace = true
 fancy-regex.workspace = true
+flate2.workspace = true
 icu_collator.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true

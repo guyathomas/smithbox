@@ -1,0 +1,19 @@
+{
+  "Entries": [
+    { "Key": "PARAM_AcAssembly_Other_Game", "Text": "Only Armored Core VI has design files." },
+    { "Key": "PARAM_AcAssembly_Loading", "Text": "Reading the designs..." },
+    { "Key": "PARAM_AcAssembly_Template", "Text": "Copy from" },
+    { "Key": "PARAM_AcAssembly_Search_Designs", "Text": "Search the designs" },
+    { "Key": "PARAM_AcAssembly_Search_Parts", "Text": "Search the rows of {0}" },
+    { "Key": "PARAM_AcAssembly_Nothing_Found", "Text": "Nothing found." },
+    { "Key": "PARAM_AcAssembly_Go_To_Row", "Text": "Open this row in a new view." },
+    { "Key": "PARAM_AcAssembly_Name_Too_Long", "Text": "A name can have at most {0} characters." },
+    { "Key": "PARAM_AcAssembly_Part_Too_Great", "Text": "A design has no room for the ID {0}. The greatest is {1}." },
+    { "Key": "PARAM_AcAssembly_Damaged_Sizes", "Text": "ASMC sizes are out of range." },
+    { "Key": "PARAM_AcAssembly_Damaged_Compression", "Text": "The ASMC data can't be decompressed, or it ends too early." },
+    { "Key": "PARAM_AcAssembly_Damaged_Header", "Text": "Missing the '---- begin ----' header." },
+    { "Key": "PARAM_AcAssembly_Damaged_Trailer", "Text": "Missing the '----  end  ----' trailer." },
+    { "Key": "PARAM_AcAssembly_Damaged_Section_Header", "Text": "Section header at 0x{0} runs past the end." },
+    { "Key": "PARAM_AcAssembly_Damaged_Section", "Text": "Section '{0}' runs past the end." }
+  ]
+}
