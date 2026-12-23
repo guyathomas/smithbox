@@ -23,7 +23,7 @@ pub fn open(validation: bool) -> Option<TestGpu> {
     log::set_max_level(log::LevelFilter::Error);
     match Gpu::open(GpuOptions { validation, ..Default::default() }) {
         Ok(gpu) => Some(TestGpu(gpu)),
-        Err(error) if std::env::var_os("SMITHBOX_REQUIRE_GPU").is_some() => panic!("{error}"),
+        Err(error) if std::env::var("SMITHBOX_REQUIRE_GPU").is_ok_and(|value| !value.is_empty()) => panic!("{error}"),
         Err(error) => {
             eprintln!("left out: {error}");
             None

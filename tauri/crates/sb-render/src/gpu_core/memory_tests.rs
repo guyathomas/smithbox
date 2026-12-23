@@ -10,7 +10,7 @@ use super::*;
 fn gpu() -> Option<Arc<Gpu>> {
     match Gpu::open(GpuOptions { validation: true, ..Default::default() }) {
         Ok(gpu) => Some(gpu),
-        Err(error) if std::env::var_os("SMITHBOX_REQUIRE_GPU").is_some() => panic!("{error}"),
+        Err(error) if std::env::var("SMITHBOX_REQUIRE_GPU").is_ok_and(|value| !value.is_empty()) => panic!("{error}"),
         Err(_) => None,
     }
 }
