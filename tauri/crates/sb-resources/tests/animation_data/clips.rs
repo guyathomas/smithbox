@@ -4,6 +4,7 @@ use crate::{
     assert_same, file, float, floats, game, integer, json, list, number, numbers, reader, text, transform, vector,
     Match, Values,
 };
+use sb_contract::ProjectType;
 use sb_io::{Quaternion, Vector3, Vector4};
 use sb_resources::animation_data::{
     BlendMode, Bone, Clip, FloatSlot, Frames, QsTransform, RootMotion, RootMotionScale, SkeletonData, TrackBinding,
@@ -92,6 +93,16 @@ fn files_of_every_version() {
         }
     }
     values.finish();
+}
+
+/// Of skeletons with as many bones the first one counts, as with .NET's `MaxBy`.
+#[test]
+fn finest_of_equal_skeletons() {
+    let data = file("poses.hkx.dcx");
+    let reader = reader(ProjectType::DS3);
+    let scene = reader.scene(&data, None).unwrap();
+    assert_eq!(scene[0].skeleton.bones.len(), scene[1].skeleton.bones.len());
+    assert_eq!(reader.finest_skeleton(&data).unwrap().unwrap(), scene[0].skeleton);
 }
 
 #[test]
@@ -187,7 +198,7 @@ fn tracks_the_clip_lacks_move_nothing() {
 #[test]
 fn parts_that_are_not_finite() {
     let data = file("clips/ds3_scene.hkx.dcx");
-    let scene = reader(sb_contract::ProjectType::DS3).scene(&data, None).unwrap();
+    let scene = reader(ProjectType::DS3).scene(&data, None).unwrap();
     let clip = scene[0].clip.as_ref().unwrap();
     for frame in [0.0, 10.0, 20.0] {
         assert_eq!(clip.sample(1, frame), QsTransform::IDENTITY);
@@ -207,7 +218,7 @@ fn parts_that_are_not_finite() {
 #[test]
 fn clips_are_shared_between_threads() {
     let data = file("clips/er_scene.hkx.dcx");
-    let scene = reader(sb_contract::ProjectType::ER).scene(&data, None).unwrap();
+    let scene = reader(ProjectType::ER).scene(&data, None).unwrap();
     let clip = Arc::new(scene.into_iter().next().unwrap().clip.unwrap());
     let sample = |clip: &Clip| (0..600).map(|i| clip.sample(i % 6, i as f32 / 30.0)).collect::<Vec<_>>();
     let expected = sample(&clip);

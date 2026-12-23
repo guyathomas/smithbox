@@ -49,3 +49,13 @@ fn cameras_that_share_keys() {
     let error = Sibcam::read(&shared_keys(300, 3000)).unwrap_err();
     assert_eq!(error.to_string(), "The camera animation has more keys than fit in it.");
 }
+
+#[test]
+fn negative_counts() {
+    for at in [0x1C, 0x28] {
+        let mut data = shared_keys(1, 1);
+        assert!(Sibcam::read(&data).unwrap().is_some());
+        data[at..at + 4].copy_from_slice(&(-1_i32).to_le_bytes());
+        assert_eq!(Sibcam::read(&data).unwrap(), None);
+    }
+}

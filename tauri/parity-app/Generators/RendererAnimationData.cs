@@ -1150,8 +1150,8 @@ internal static class Sibcams
             var points = Enumerable.Range(0, 1 + numbers.Next(8)).Select(_ => numbers.Vector(1.5f)).ToArray();
             var cameras = Enumerable.Range(0, i == 0 ? 1 : numbers.Next(4)).Select(_ =>
             {
-                // Out of order now and then, with flags in the indices, and indices past the end
-                var keys = Enumerable.Range(0, numbers.Next(7)).Select(k => (numbers.OneIn(6) ? -3 : k * 5 + numbers.Next(4), Index(), Index())).ToArray();
+                // Some a frame apart, out of order now and then, with flags in the indices and indices past the end
+                var keys = Enumerable.Range(0, numbers.Next(7)).Select(k => (numbers.OneIn(6) ? -3 : k * (i % 2 * 4 + 1) + numbers.Next(4), Index(), Index())).ToArray();
                 int Index() => numbers.Next(points.Length + 1) | (numbers.OneIn(3) ? numbers.Next(16) << 27 : 0);
                 return new Camera(numbers.OneIn(3) ? Vector3.Zero : numbers.Vector(1), numbers.OneIn(3) ? Vector3.Zero : numbers.Vector(1), keys);
             }).ToArray();
