@@ -6,7 +6,7 @@
 
 mod data;
 mod meta;
-mod source;
+pub(crate) mod source;
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
