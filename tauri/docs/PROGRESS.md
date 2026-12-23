@@ -17,7 +17,7 @@ the end of [wave-1.md](wave-1.md).
 | | Plan, maps of the C# code, design | | Merged: #4, #5 |
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
-| 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | #7 merged; the lists follow in their own pull request |
+| 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
 | 2 | Engines, shared services, renderer core | 0 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 0 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
@@ -58,7 +58,7 @@ the end of [wave-1.md](wave-1.md).
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | started |
 | Sound | script-sound-formats | started |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
-| Code editor and timeline | core-code-editor, core-timeline | starts after #7 |
+| Code editor and timeline | core-code-editor, core-timeline | started |
 
 ## Never tried yet
 
