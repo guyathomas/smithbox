@@ -3,12 +3,12 @@
 
 #[path = "fx_model_dlse/damaged.rs"]
 mod damaged;
-#[path = "fx_model_dlse/edit.rs"]
-mod edit;
 #[path = "fx_model_dlse/exact.rs"]
 mod exact;
 #[path = "fx_model_dlse/make.rs"]
 mod make;
+#[path = "fx_model_older/mod.rs"]
+mod older;
 #[path = "fx_model/text.rs"]
 mod shared_text;
 #[path = "fx_model_dlse/structure.rs"]
@@ -18,33 +18,17 @@ mod support;
 #[path = "fx_model_dlse/text.rs"]
 mod text;
 
-use sb_fx::ffxdlse::{Action, FfxDlse, FfxGame, FfxSchema, ParamList, State, StreamFormat};
-use sb_fxmodel::fx_model::{usage, DlseEffect, FxEffect};
+use older::text as texts;
+use older::{assert_is_fixture, bytes, edit, fields, game, rows, sb_fx_file, schema};
+use sb_fx::ffxdlse::{Action, FfxDlse, FfxGame, ParamList, State, StreamFormat};
+use sb_fxmodel::fx_model::{DlseEffect, FxEffect};
 use sb_io::SoulsFile;
-use std::path::Path;
-use std::sync::{Arc, OnceLock};
-use support::{check, hash, schema_text, Rng};
+use support::{check, hash, Rng};
+
+/// Where the fixtures are.
+const FOLDER: &str = "fx_model_dlse";
 
 const GAMES: [FfxGame; 3] = [FfxGame::DES, FfxGame::DS2, FfxGame::DS2S];
-
-fn game(name: &str) -> FfxGame {
-    FfxGame::from_name(name).unwrap()
-}
-
-fn schema() -> Arc<FfxSchema> {
-    static SCHEMA: OnceLock<Arc<FfxSchema>> = OnceLock::new();
-    Arc::clone(SCHEMA.get_or_init(|| Arc::new(FfxSchema::parse(&schema_text("ffx_schema.json")).unwrap())))
-}
-
-fn fixture(name: &str) -> String {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/fx_model_dlse").join(name);
-    std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
-}
-
-/// The words of each line.
-fn rows(name: &str) -> Vec<Vec<String>> {
-    fixture(name).lines().map(|line| line.split(' ').map(String::from).collect()).collect()
-}
 
 /// A file of sb-fx by folder and name, or a random one by its number.
 fn file(name: &str) -> FfxDlse {
@@ -52,9 +36,7 @@ fn file(name: &str) -> FfxDlse {
     if folder == "random" {
         return make::random(name.parse().unwrap());
     }
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../sb-fx/tests/fixtures").join(folder);
-    let bytes = std::fs::read(path.join(format!("{name}.bin"))).unwrap_or_else(|e| panic!("{name}: {e}"));
-    FfxDlse::from_bytes_with(&bytes, folder == "ffxdlse_lenient").unwrap()
+    FfxDlse::from_bytes_with(&sb_fx_file(folder, name), folder == "ffxdlse_lenient").unwrap()
 }
 
 fn open(file: FfxDlse, game: FfxGame) -> DlseEffect {
@@ -67,8 +49,14 @@ fn open_own(file: FfxDlse) -> DlseEffect {
     open(file, game)
 }
 
-fn bytes(effect: &FxEffect) -> String {
-    hash(&effect.to_bytes().unwrap())
+fn dlse(effect: &FxEffect) -> &DlseEffect {
+    let FxEffect::Dlse(effect) = effect else { panic!() };
+    effect
+}
+
+fn dlse_mut(effect: &mut FxEffect) -> &mut DlseEffect {
+    let FxEffect::Dlse(effect) = effect else { panic!() };
+    effect
 }
 
 #[test]
@@ -80,14 +68,8 @@ fn reads_every_file_as_every_game() {
         let effect = FxEffect::from(open(file(name), game(game_name)));
         let label = format!("dlse-{name}-{game_name}");
         check(&label, model, &text::effect(&effect));
-        check(&format!("{label}-flat"), flat, &text::flat(&effect));
-        let types: Vec<i32> = usage::actions(&effect).iter().map(|action| action.type_id).collect();
-        let resources: Vec<String> = usage::resources(&effect).into_iter().collect();
-        let lines = [&types, &usage::targets(&effect)]
-            .map(|ids| shared_text::joined(ids, " "))
-            .into_iter()
-            .chain([resources.join(" ")]);
-        check(&format!("{label}-uses"), uses, &lines.collect::<Vec<_>>());
+        check(&format!("{label}-flat"), flat, &texts::flat(&effect));
+        check(&format!("{label}-uses"), uses, &texts::uses(&effect));
     }
 }
 
@@ -95,8 +77,8 @@ fn reads_every_file_as_every_game() {
 fn reads_these_files() {
     for (seed, game) in [(3, FfxGame::DS2S), (4, FfxGame::DES), (6, FfxGame::DES)] {
         let effect = FxEffect::from(open(make::random(seed), game));
-        assert_eq!(text::effect(&effect).join("\n") + "\n", fixture(&format!("random_{seed}.model.txt")));
-        assert_eq!(text::flat(&effect).join("\n") + "\n", fixture(&format!("random_{seed}.compare.txt")));
+        assert_is_fixture(&text::effect(&effect), &format!("random_{seed}.model.txt"));
+        assert_is_fixture(&texts::flat(&effect), &format!("random_{seed}.compare.txt"));
     }
 }
 
@@ -136,20 +118,14 @@ fn edits_one_action(file: FfxDlse, game: FfxGame, rng: &mut Rng, row: &[String])
     let first = effect.to_bytes().unwrap();
     let action = effect.states()[0].actions[0];
     assert!(effect.action(action).unwrap().is_typed, "{label}");
-    check(&label, &row[3], &text::action(&effect, action));
+    check(&label, &row[3], &texts::action(&effect, action));
     assert_eq!(hash(&first), row[4], "{label}");
 
     let before = effect.snapshot(action).unwrap();
     let count = effect.values(action).unwrap().len();
-    for (step, expected) in [("each", &row[5..7]), ("some", &row[7..9])] {
-        let values: Vec<usize> = match step {
-            "each" => (0..count).collect(),
-            _ => (0..if count == 0 { 0 } else { 8 }).map(|_| rng.below(count)).collect(),
-        };
-        let done: String = values.into_iter().map(|index| edit::value(rng, &mut effect, action, index)).collect();
-        let lines: Vec<String> = [done].into_iter().chain(text::action(&effect, action)).collect();
-        check(&format!("{label}-{step}"), &expected[0], &lines);
-        assert_eq!(bytes(&effect), expected[1], "{label}-{step}");
+    for (step, expected) in [("each", [&row[5][..], &row[6]]), ("some", [&row[7], &row[8]])] {
+        let values = if step == "each" { (0..count).collect() } else { edit::some_values(rng, count) };
+        edit::check_values(rng, &mut effect, action, values, &format!("{label}-{step}"), expected);
         effect.restore(&before).unwrap();
         assert_eq!(effect.to_bytes().unwrap(), first, "{label}-{step}");
     }
@@ -162,51 +138,27 @@ fn edits_values_and_exits_of_every_file() {
         let [name, model, written, diff] = &row[..] else { panic!("{row:?}") };
         let first = FxEffect::from(open_own(file(name)));
         let mut effect = first.clone();
-        let mut rng = Rng(i as u64);
         let whole = text::whole(&effect);
-        let actions: Vec<_> = whole.iter().flat_map(|one| text::actions(&effect, one)).collect();
-        let states = whole.iter().flat_map(|one| one.states.iter().map(|state| (state, one.states.len())));
-        let exits: Vec<_> = states.flat_map(|(s, count)| s.transitions.iter().map(move |t| (t.id, count))).collect();
-        let mut done = String::new();
-        let mut undo = Vec::new();
-        for _ in 0..24 {
-            let action = actions[rng.below(actions.len())];
-            let count = effect.values(action).unwrap().len();
-            if count > 0 {
-                undo.push(effect.snapshot(action).unwrap());
-                let index = rng.below(count);
-                done.push(edit::value(&mut rng, &mut effect, action, index));
-            }
-            if !exits.is_empty() {
-                let (exit, state_count) = exits[rng.below(exits.len())];
-                undo.push(effect.snapshot(exit).unwrap());
-                done.push(edit::exit(&mut rng, &mut effect, exit, state_count));
-            }
-        }
+        let actions = text::all_actions(&effect);
+        let (done, undo) = edit::all(&mut Rng(i as u64), &mut effect, &actions, &text::exits(&whole));
         letters += &done;
         let label = format!("dlse-edits-{name}");
         let lines: Vec<String> = [done].into_iter().chain(text::effect(&effect)).collect();
         check(&label, model, &lines);
         assert_eq!(&bytes(&effect), written, "{name}");
-        check(&format!("{label}-diff"), diff, &text::diff(&first, &effect));
+        check(&format!("{label}-diff"), diff, &texts::diff(&first, &effect));
         if name == "random-4" {
-            assert_eq!(text::diff(&first, &effect).join("\n") + "\n", fixture("random_4.diff.txt"));
+            assert_is_fixture(&texts::diff(&first, &effect), "random_4.diff.txt");
         }
 
         // All items are still there, with what they had first
-        assert_eq!(
-            text::whole(&effect).iter().map(|one| one.root).collect::<Vec<_>>(),
-            whole.iter().map(|one| one.root).collect::<Vec<_>>()
-        );
+        assert_eq!(text::all_actions(&effect), actions);
         undo.iter().rev().for_each(|snapshot| effect.restore(snapshot).unwrap());
         assert_eq!(effect.to_bytes().unwrap(), first.to_bytes().unwrap(), "{name}");
         assert_eq!(text::whole(&effect), whole);
-        let calls = |effect: &FxEffect| actions.iter().map(|&id| effect.action(id).unwrap().calls).collect::<Vec<_>>();
-        assert_eq!(calls(&effect), calls(&first));
+        assert!(actions.into_iter().all(|id| effect.action(id) == first.action(id)));
     }
-    for letter in "sfratln-xoca".chars() {
-        assert!(letters.contains(letter), "{letter}");
-    }
+    edit::assert_has_all_kinds(&letters);
 }
 
 #[test]
@@ -214,8 +166,25 @@ fn compares_different_effects() {
     for row in rows("diffs.txt") {
         let seed: u64 = row[0].parse().unwrap();
         let [a, b] = [seed, seed + 1].map(|seed| FxEffect::from(open_own(make::random(seed))));
-        check(&format!("dlse-diff-{seed}"), &row[1], &text::diff(&a, &b));
+        check(&format!("dlse-diff-{seed}"), &row[1], &texts::diff(&a, &b));
     }
+}
+
+/// Everything that is changed in a file shows in the comparison, but for the ids and versions, and for the numbers of states
+/// that end the effect like -1.
+#[test]
+fn compares_every_field() {
+    let names = ["ffxdlse-ds2_all_types", "ffxdlse-des_random3"].into_iter().map(String::from);
+    let mut total = 0;
+    for name in names.chain([3, 4, 5, 6, 7, 12, 13].map(|seed| format!("random-{seed}"))) {
+        let (count, unseen) = fields::unseen(&file(&name), |file| open_own(file).into());
+        total += count;
+        let is_known = |place: &String| {
+            ["effect/id", "/class_version", "/triggers/state_index"].iter().any(|end| place.ends_with(end))
+        };
+        assert!(unseen.iter().all(is_known), "{name}: {unseen:?}");
+    }
+    assert!(total > 800, "{total}");
 }
 
 #[test]

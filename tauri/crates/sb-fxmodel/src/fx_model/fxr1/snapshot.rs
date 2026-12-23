@@ -65,7 +65,7 @@ impl Fxr1Effect {
             Item::Modifier(id) => Contents::Modifier(file.modifiers.get(id)?.clone()),
             Item::Exit(id) => {
                 let exit = file.transitions.get(id)?.clone();
-                let nodes = copies(file, exits::nodes(file, exit.evaluator_node));
+                let nodes = copies(file, exits::nodes(file, exit.evaluator_node).parts);
                 Contents::Exit { exit, nodes }
             }
             Item::Node(_) | Item::State(_) => return None,
@@ -95,6 +95,11 @@ impl Fxr1Effect {
                     return Err(Error::invalid_operation("The state that the exit led to isn't there any more"));
                 }
                 current.clone_from(exit);
+                // An effect that was put back doesn't have those that a later change of an operator has made
+                let count = nodes.iter().map(|(id, _)| id.index() + 1).max().unwrap_or(0);
+                while self.file.nodes.len() < count {
+                    self.file.nodes.push(Node::EmptyNode112 {});
+                }
                 nodes
             }
             (Contents::Nodes { list, nodes }, item) => {

@@ -1,11 +1,12 @@
 //! Changes of what an effect consists of. The items that stay keep their ids.
 //!
-//! None of them gives what undoes it: as in C#, that is the whole file from before.
+//! None of them gives what undoes it: that is a clone of the effect from before.
 
 use super::index::{is_call, states_of, Item};
 use super::part::Fxr1Part;
 use super::values::nodes_of;
 use super::{no_such_item, Fxr1Effect};
+use crate::fx_model::older::move_item;
 use crate::fx_model::ItemId;
 use sb_fx::fxr1::{ContainerId, Node, NodeId, ObjectId, State, StateId};
 use sb_io::{Error, Result};
@@ -276,13 +277,4 @@ impl Fxr1Effect {
 
 fn wrong_part() -> Error {
     Error::invalid_operation("This can't be put there")
-}
-
-fn move_item<T>(items: &mut Vec<T>, from: usize, to: usize) -> Result<()> {
-    if from >= items.len() {
-        return Err(no_such_item());
-    }
-    let item = items.remove(from);
-    items.insert(to.min(items.len()), item);
-    Ok(())
 }

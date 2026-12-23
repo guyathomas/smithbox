@@ -1,5 +1,6 @@
-use sb_fx::fxr1::{Container, ContainerId, Fxr1, Node, ObjectId, State, StateId};
+use sb_fx::fxr1::{Arena, Container, ContainerId, Fxr1, Node, ObjectId, State, StateId};
 use std::collections::HashMap;
+use std::fmt::Debug;
 
 /// An action, a call or an exit with all that belongs to it, to be put in the same or another effect of its game.
 ///
@@ -59,6 +60,26 @@ impl Fxr1Part {
             _ => None,
         });
         containers.collect()
+    }
+
+    /// All that is in it as a text, which another part with the same contents also has.
+    pub(super) fn into_text(self) -> String {
+        fn add<T: Debug>(texts: &mut Vec<String>, objects: &Arena<T>) {
+            texts.extend(objects.iter().map(|(_, object)| format!("{object:?}")));
+        }
+        let mut objects = self.objects;
+        // Only where they are in the file
+        objects.containers.iter_mut().for_each(|(_, container)| container.v2_packed_read = -1);
+        let mut texts = Vec::new();
+        add(&mut texts, &objects.nodes);
+        add(&mut texts, &objects.containers);
+        add(&mut texts, &objects.states);
+        add(&mut texts, &objects.transitions);
+        add(&mut texts, &objects.actions);
+        add(&mut texts, &objects.action_data);
+        add(&mut texts, &objects.modifiers);
+        add(&mut texts, &objects.records);
+        texts.join(" ")
     }
 
     /// An effect with nothing but one state, which has the action or exit.

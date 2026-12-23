@@ -1,12 +1,12 @@
 //! Changes of what an effect consists of. The items that stay keep their ids.
 //!
-//! None of them gives what undoes it: as in C#, that is the whole file from before.
+//! None of them gives what undoes it: that is a clone of the effect from before.
 
 use super::describe::Found;
 use super::ids::{ActionIds, ListKind, StateIds};
-use super::values::describe_type;
 use super::{convert, no_such_item, walk, DlseEffect};
 use crate::fx_model::effect::no_such_value;
+use crate::fx_model::older::{describe_type, move_item};
 use crate::fx_model::{FxFileType, FxItemKind, ItemId};
 use sb_fx::ffxdlse::{Action, FfxDlse, FxEffect as Effect, Param, ParamBody, ParamList, State, StreamFormat, Trigger};
 use sb_io::{Error, Result, SoulsFile};
@@ -233,12 +233,12 @@ impl DlseEffect {
     pub fn move_action(&mut self, id: ItemId, to: usize) -> Result<()> {
         let (parent, index) = self.action_place(id)?;
         if let Ok((state, ids)) = self.state_mut(parent) {
-            move_item(&mut state.actions, index, to);
-            move_item(&mut ids.actions, index, to);
+            move_item(&mut state.actions, index, to)?;
+            move_item(&mut ids.actions, index, to)?;
         } else {
             let (list, ids) = self.find_calls_mut(parent)?;
-            move_item(&mut list.params, index, to);
-            move_item(&mut ids.calls, index, to);
+            move_item(&mut list.params, index, to)?;
+            move_item(&mut ids.calls, index, to)?;
         }
         self.update_places();
         Ok(())
@@ -301,9 +301,4 @@ fn stored(format: StreamFormat, state: State) -> Result<State> {
 /// Without those that are wrapped.
 fn is_call(param: &Param) -> bool {
     matches!(param.body, ParamBody::Param37 { .. } | ParamBody::Param38 { .. })
-}
-
-fn move_item<T>(items: &mut Vec<T>, from: usize, to: usize) {
-    let item = items.remove(from);
-    items.insert(to.min(items.len()), item);
 }

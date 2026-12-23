@@ -3,7 +3,7 @@
 use super::index::{calls, children, containers, roots, states_of, Item};
 use super::values::nodes_of;
 use super::{exits, records, Fxr1Effect};
-use crate::fx_model::{FxAction, FxActionRole, FxNode, FxNodeKind, FxState, FxTransition, ItemId};
+use crate::fx_model::{older, FxAction, FxActionRole, FxNode, FxNodeKind, FxState, FxTransition, ItemId};
 use sb_fx::ffxdlse::{ActionDef, ParamDef, Slots};
 use sb_fx::fxr1::{ContainerId, Node, NodeId, StateId, TransitionId};
 
@@ -107,37 +107,23 @@ impl Fxr1Effect {
         if let Some((type_id, name, role)) = record {
             let slot = records::slot(name);
             return Some(FxAction {
-                id,
-                type_id,
                 name: Some(name).filter(|name| !name.is_empty()).map(String::from),
                 slot: slot.map(String::from),
                 is_appearance: slot == Some("Appearance"),
-                description: None,
                 has_layout: true,
                 is_typed: true,
-                calls: Vec::new(),
-                target_effect: None,
-                role,
+                ..older::describe_action(id, type_id, role, None)
             });
         }
 
         let action = self.node_action(item)?;
-        // The schema's names for the lists of the effect are only its keys
-        let named = action.def.filter(|_| action.role == FxActionRole::Action);
-        let slot = named.map(|def| &def.category).filter(|category| !category.is_empty());
         let calls = calls(&self.file, action.container).into_iter().map(|(item, _)| item);
         Some(FxAction {
-            id,
-            type_id: action.type_id,
-            name: named.map(|def| def.name.clone()),
-            slot: slot.cloned(),
-            is_appearance: slot.is_some_and(|slot| slot == "Appearance"),
-            description: action.def.and_then(|def| def.desc.clone()),
             has_layout: action.slots.is_some(),
             is_typed: self.is_typed(&action),
             calls: self.index.ids(calls),
             target_effect: action.target_effect,
-            role: action.role,
+            ..older::describe_action(id, action.type_id, action.role, action.def)
         })
     }
 
@@ -146,12 +132,7 @@ impl Fxr1Effect {
         let node = self.file.nodes.get(node_id)?;
         Some(FxNode {
             id,
-            kind: match node {
-                Node::EffectCreateNode133 { .. } => FxNodeKind::Root,
-                Node::EffectCreateNode134 { .. } => FxNodeKind::Roots,
-                Node::ContainerNode { .. } => FxNodeKind::Container,
-                _ => FxNodeKind::Unknown,
-            },
+            kind: node_kind(node),
             type_id: node.type_id(),
             children: self.index.ids(children(&self.file, node_id).into_iter().map(Item::Node)),
             actions: self.index.ids(containers(&self.file, node_id).into_iter().map(Item::Container)),
@@ -226,5 +207,14 @@ impl Fxr1Effect {
         }
         // A state that several roots have is found in the first one
         states_of(&self.file, root)?.iter().position(|&id| id == state)
+    }
+}
+
+pub(super) fn node_kind(node: &Node) -> FxNodeKind {
+    match node {
+        Node::EffectCreateNode133 { .. } => FxNodeKind::Root,
+        Node::EffectCreateNode134 { .. } => FxNodeKind::Roots,
+        Node::ContainerNode { .. } => FxNodeKind::Container,
+        _ => FxNodeKind::Unknown,
     }
 }

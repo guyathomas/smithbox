@@ -1,9 +1,10 @@
 //! Files that are cut or have wrong bytes: they are refused, or can be shown and changed like any other.
 
+use crate::older::{damaged, edit};
 use crate::structure::change;
 use crate::support::Rng;
-use crate::text::{self, actions, whole};
-use crate::{edit, file, make, schema, GAMES};
+use crate::text::{self, all_actions, exits, whole};
+use crate::{file, make, schema, GAMES};
 use sb_fx::ffxdlse::FfxDlse;
 use sb_fxmodel::fx_model::{self, usage, DlseEffect, DlseTemplates, FxEffect};
 use sb_io::SoulsFile;
@@ -25,25 +26,8 @@ fn use_all(bytes: &[u8], rng: &mut Rng) -> bool {
     usage::targets(&effect);
 
     let first = effect.to_bytes();
-    let all: Vec<_> = whole(&effect).iter().flat_map(|one| actions(&effect, one)).collect();
-    for _ in 0..4 {
-        let action = all[rng.below(all.len())];
-        let count = effect.values(action).unwrap().len();
-        if count > 0 {
-            let before = effect.snapshot(action).unwrap();
-            let index = rng.below(count);
-            edit::value(rng, &mut effect, action, index);
-            effect.restore(&before).unwrap();
-        }
-    }
-    let states = effect.states();
-    for state in &states {
-        for exit in &state.transitions {
-            let before = effect.snapshot(exit.id).unwrap();
-            edit::exit(rng, &mut effect, exit.id, states.len());
-            effect.restore(&before).unwrap();
-        }
-    }
+    let (actions, exits) = (all_actions(&effect), exits(&whole(&effect)));
+    edit::try_all(rng, &mut effect, &actions, &exits);
     // A damaged file can be one that can't be written
     if let Ok(first) = first {
         assert_eq!(effect.to_bytes().unwrap(), first);
@@ -70,16 +54,7 @@ fn damaged_files_do_no_harm() {
     for file in files {
         let bytes = file.to_bytes().unwrap();
         for _ in 0..250 {
-            let mut bytes = bytes.clone();
-            for _ in 0..rng.below(4) + 1 {
-                let index = rng.below(bytes.len());
-                bytes[index] =
-                    if rng.below(2) == 0 { rng.next() as u8 } else { [0, 1, 0x7F, 0x80, 0xFF][rng.below(5)] };
-            }
-            if rng.below(8) == 0 {
-                bytes.truncate(rng.below(bytes.len()));
-            }
-            readable += usize::from(use_all(&bytes, &mut rng));
+            readable += usize::from(use_all(&damaged(&bytes, &mut rng), &mut rng));
         }
     }
     assert!(readable > 500, "{readable}");

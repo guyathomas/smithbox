@@ -38,9 +38,9 @@ use std::sync::Arc;
 
 /// An open effect of this format, with an id for each of its items.
 ///
-/// The ids stay through changes of its values and of its structure. A change of structure is undone with the whole
-/// file: [`FxEffect::to_bytes`](super::FxEffect::to_bytes) before it, and
-/// [`FxEffect::restore_file`](super::FxEffect::restore_file), which gives every item a new id.
+/// The ids stay through changes of its values and of its structure. A change of structure is undone with a clone from
+/// before it, which has the same ids, so that snapshots taken before and after still fit. The bytes of the file do it
+/// too, as in C#, but [`FxEffect::restore_file`](super::FxEffect::restore_file) gives every item a new id.
 #[derive(Debug, Clone)]
 pub struct Fxr1Effect {
     file: Fxr1,
@@ -186,7 +186,8 @@ impl Model for Fxr1Effect {
     }
 
     fn restore_file(&mut self, bytes: &[u8]) -> Result<()> {
-        self.file = Fxr1::from_bytes(bytes)?;
+        // Asserts are ignored, since the effect may have been opened so
+        self.file = Fxr1::from_bytes_with(bytes, true)?;
         self.index = Index::new(&self.file, &Index::default(), &mut self.next_ids);
         Ok(())
     }

@@ -6,14 +6,14 @@ use super::records::{self, RecordValue};
 use super::stored::Stored;
 use super::Fxr1Effect;
 use crate::fx_model::effect::{no_such_item, no_such_value};
-use crate::fx_model::{FxContent, FxEnumMember, FxFileType, FxValue, ItemId, ValuePath};
-use sb_fx::ffxdlse::{EnumMemberDef, ParamDef};
+use crate::fx_model::{older, FxContent, FxFileType, FxValue, ItemId, ValuePath};
+use sb_fx::ffxdlse::ParamDef;
 use sb_fx::fxr1::{ContainerId, Fxr1, Node, NodeId};
 use sb_fx::fxr3::FxrCurve;
-use sb_io::{Error, Result};
+use sb_io::Result;
 
 /// How many wrappers there can be around a value. More are only in a damaged file, where one can be in itself.
-const MAX_WRAPPERS: usize = 32;
+pub(super) const MAX_WRAPPERS: usize = 32;
 
 /// The nodes of a container. None of them is there if it isn't.
 pub(super) fn nodes_of(file: &Fxr1, container: Option<ContainerId>) -> &[Option<NodeId>] {
@@ -75,26 +75,14 @@ impl Fxr1Effect {
         let is_texture = matches!(node, Some(Node::TextureNode40 { .. }));
         let is_constant_color = matches!(node, Some(Node::ColorNode15 { .. }));
         let stored = node.as_mut().map_or(Stored::Other, Stored::of_node);
-
-        let enumeration = def.and_then(|def| self.schema.enums.get_key_value(def.enum_name.as_ref()?));
-        let member = |member: &EnumMemberDef| FxEnumMember {
-            name: member.name.clone(),
-            value: member.value,
-            description: member.desc.clone(),
-        };
         let value = FxValue {
-            is_unknown: name.starts_with("unk") || name.starts_with("param"),
+            kind: stored.kind(),
+            components: stored.components(),
             is_stored: type_id.is_some(),
-            description: def.and_then(|def| def.desc.clone()),
-            enum_name: enumeration.map(|(name, _)| name.clone()),
-            enum_members: enumeration.iter().flat_map(|(_, def)| &def.members).map(member).collect(),
             resource: is_texture.then(|| "texture".into()),
             is_color: is_constant_color || matches!(&stored, Stored::Sequence(sequence) if sequence.is_color()),
-            file_type: type_id.map(|id| FxFileType {
-                id,
-                name: self.schema.value_type(id, self.game).and_then(|def| def.name.clone()),
-            }),
-            ..plain_value(name.into(), &stored)
+            file_type: type_id.map(|id| older::describe_type(&self.schema, id, self.game)),
+            ..older::describe_value(&self.schema, def, name)
         };
         let content = match stored {
             Stored::Wrapper { inner: Some(_), .. } if depth == MAX_WRAPPERS => {
@@ -137,11 +125,7 @@ impl Fxr1Effect {
 
     pub(super) fn change_numbers(&mut self, action: ItemId, path: ValuePath, shown: &[f64]) -> Result<()> {
         let Stored::Numbers(_, numbers) = self.stored_mut(action, path)? else { return Err(no_such_value()) };
-        if numbers.len() != shown.len() {
-            return Err(Error::invalid_operation(format!("The value has {} numbers", numbers.len())));
-        }
-        numbers.into_iter().zip(shown).for_each(|(number, &shown)| number.set(shown));
-        Ok(())
+        older::set_numbers(numbers, shown)
     }
 
     pub(super) fn change_curve(&mut self, action: ItemId, path: ValuePath, shown: &FxrCurve) -> Result<()> {
@@ -156,27 +140,6 @@ impl Fxr1Effect {
     }
 }
 
-/// A value of which nothing more is known than how it is stored.
-fn plain_value(name: String, stored: &Stored) -> FxValue {
-    FxValue {
-        name,
-        kind: stored.kind(),
-        components: stored.components(),
-        is_unknown: false,
-        is_stored: true,
-        description: None,
-        enum_name: None,
-        enum_members: Vec::new(),
-        resource: None,
-        texture_type: None,
-        argument: None,
-        is_converted: false,
-        is_color: false,
-        file_type: None,
-        content: FxContent::Nothing,
-    }
-}
-
 fn describe_field(value: RecordValue) -> FxValue {
     let RecordValue { name, field_type, stored } = value;
     let lower = name.to_lowercase();
@@ -185,14 +148,16 @@ fn describe_field(value: RecordValue) -> FxValue {
         _ if lower.starts_with("textureid") => Some("texture"),
         _ => None,
     };
-    let value = FxValue {
+    FxValue {
+        kind: stored.kind(),
+        components: stored.components(),
         is_unknown: name.contains("Unk"),
         resource: resource.map(String::from),
         file_type: Some(FxFileType {
             id: field_type.unwrap_or(-1),
             name: field_type.map(|number| format!("FXField {number}")),
         }),
-        ..plain_value(name, &stored)
-    };
-    FxValue { content: stored.content(), ..value }
+        content: stored.content(),
+        ..older::named_value(name)
+    }
 }

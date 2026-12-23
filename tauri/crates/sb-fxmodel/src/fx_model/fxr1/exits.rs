@@ -2,13 +2,13 @@
 
 use super::index::states_of;
 use super::{no_such_item, Fxr1Effect};
+use crate::fx_model::older::{
+    argument, expression, fixed_operation, no_such_part, operation, operators, wrong_operator,
+};
 use crate::fx_model::{FxExpression, FxExpressionKind as Kind, ItemId};
 use sb_fx::fxr1::{Fxr1, Node, NodeId};
 use sb_io::{Error, Result};
 use std::collections::HashSet;
-
-const COMPARISONS: [&str; 6] = ["==", "!=", "<", "<=", ">", ">="];
-const LOGIC: [&str; 2] = ["&&", "||"];
 
 /// How deep a condition is shown, and how many parts it can have. Only a damaged file has more, since a node of it can
 /// be in several places.
@@ -37,17 +37,8 @@ impl Describer<'_> {
         let operands = operands(node).into_iter().map(|operand| self.describe(operand)).collect::<Vec<_>>();
         self.above.pop();
 
-        if let Some(operator) = operator(node) {
-            let kind = match operator {
-                "&&" => Kind::And,
-                "||" => Kind::Or,
-                _ => Kind::Compare,
-            };
-            return FxExpression {
-                operators: alternatives(operator),
-                is_editable: true,
-                ..fixed(kind, operator, operands)
-            };
+        if let Some((operator, ..)) = binary(node) {
+            return operation(operator, operands);
         }
         match node {
             Node::IntNode111 { value } => {
@@ -71,24 +62,10 @@ impl Describer<'_> {
     }
 }
 
-fn expression(kind: Kind) -> FxExpression {
-    let (operator, value, index, operands, operators) = (None, None, 0, Vec::new(), &[][..]);
-    FxExpression { kind, operator, value, index, operands, operators, is_editable: false }
-}
-
-/// An expression whose operator can't be changed.
-fn fixed(kind: Kind, operator: &'static str, operands: Vec<FxExpression>) -> FxExpression {
-    FxExpression { operator: Some(operator), operands, ..expression(kind) }
-}
-
-fn argument(kind: Kind, index: i32, unknown: i32) -> FxExpression {
-    FxExpression { index, value: Some(unknown.into()), is_editable: true, ..expression(kind) }
-}
-
 /// The types of condition that stand for a whole one, of which only the arguments can be changed.
 fn packed(node: &Node) -> Option<FxExpression> {
     let zero = || FxExpression { value: Some(0.0), ..expression(Kind::Constant) };
-    let compare = |operator, a, b| fixed(Kind::Compare, operator, vec![a, b]);
+    let compare = |operator, a, b| fixed_operation(operator, vec![a, b]);
     let distance = |operator, index: &i32| {
         compare(operator, expression(Kind::DistanceFromCamera), argument(Kind::ArgumentA, *index, 1))
     };
@@ -100,11 +77,11 @@ fn packed(node: &Node) -> Option<FxExpression> {
             let has_no_parent =
                 FxExpression { operands: vec![expression(Kind::ParentExists)], ..expression(Kind::Not) };
             let is_orphan = vec![argument(Kind::ArgumentA, *orphan, *unknown), has_no_parent];
-            fixed(Kind::Or, "||", vec![fixed(Kind::And, "&&", is_over), fixed(Kind::And, "&&", is_orphan)])
+            fixed_operation("||", vec![fixed_operation("&&", is_over), fixed_operation("&&", is_orphan)])
         }
         Node::FxNode138 { unk1 } => distance("<", unk1),
         Node::FxNode139 { unk1 } => distance(">", unk1),
-        Node::FxNode140 { unk1, unk2 } => fixed(Kind::Or, "||", vec![distance("<", unk1), distance(">", unk2)]),
+        Node::FxNode140 { unk1, unk2 } => fixed_operation("||", vec![distance("<", unk1), distance(">", unk2)]),
         _ => return None,
     })
 }
@@ -118,10 +95,6 @@ fn operands(node: &Node) -> Vec<Option<NodeId>> {
         Node::NodeNode128 { node } => vec![*node],
         _ => Vec::new(),
     }
-}
-
-fn operator(node: &Node) -> Option<&'static str> {
-    binary(node).map(|(operator, ..)| operator)
 }
 
 fn binary(node: &Node) -> Option<(&'static str, Option<NodeId>, Option<NodeId>)> {
@@ -152,32 +125,28 @@ fn new_binary(operator: &str, node1: Option<NodeId>, node2: Option<NodeId>) -> O
     })
 }
 
-/// The operators that one can be changed to.
-fn alternatives(operator: &str) -> &'static [&'static str] {
-    if LOGIC.contains(&operator) {
-        &LOGIC
-    } else {
-        &COMPARISONS
-    }
+/// The nodes of a condition, each once.
+#[derive(Default)]
+pub(super) struct Nodes {
+    pub parts: Vec<NodeId>,
+    /// Those that a condition can't have.
+    pub others: Vec<NodeId>,
 }
 
-/// The nodes of a condition, each once, without what isn't one.
-pub(super) fn nodes(file: &Fxr1, condition: Option<NodeId>) -> Vec<NodeId> {
+pub(super) fn nodes(file: &Fxr1, condition: Option<NodeId>) -> Nodes {
     let mut seen = HashSet::new();
-    let mut nodes = Vec::new();
+    let mut nodes = Nodes::default();
     let mut stack: Vec<NodeId> = condition.into_iter().collect();
     while let Some(id) = stack.pop() {
-        let node = file.nodes.get(id).filter(|node| matches!(node.type_id(), 111..=132 | 136..=140));
-        if let Some(node) = node.filter(|_| seen.insert(id)) {
-            nodes.push(id);
+        let Some(node) = file.nodes.get(id).filter(|_| seen.insert(id)) else { continue };
+        if matches!(node.type_id(), 111..=132 | 136..=140) {
+            nodes.parts.push(id);
             stack.extend(operands(node).into_iter().flatten());
+        } else {
+            nodes.others.push(id);
         }
     }
     nodes
-}
-
-fn other_part() -> Error {
-    Error::invalid_operation("The condition doesn't have this part, or it is of another kind")
 }
 
 impl Fxr1Effect {
@@ -194,10 +163,10 @@ impl Fxr1Effect {
     /// that are left then.
     fn find_part<'a>(&self, exit: ItemId, part: &'a [usize]) -> Result<(NodeId, &'a [usize])> {
         let id = self.exit_id(exit).ok_or_else(no_such_item)?;
-        let mut node = self.file.transitions.get(id).and_then(|exit| exit.evaluator_node).ok_or_else(other_part)?;
+        let mut node = self.file.transitions.get(id).and_then(|exit| exit.evaluator_node).ok_or_else(no_such_part)?;
         for (i, &index) in part.iter().enumerate() {
             match self.file.nodes.get(node).map(operands).unwrap_or_default().get(index) {
-                Some(operand) => node = operand.ok_or_else(other_part)?,
+                Some(operand) => node = operand.ok_or_else(no_such_part)?,
                 None => return Ok((node, &part[i..])),
             }
         }
@@ -209,7 +178,7 @@ impl Fxr1Effect {
         let shown = self.describe_exit(exit).ok_or_else(no_such_item)?.condition;
         let shown = part.iter().try_fold(&shown, |expression, &index| expression.operands.get(index));
         if !shown.is_some_and(|shown| kinds.contains(&shown.kind)) {
-            return Err(other_part());
+            return Err(no_such_part());
         }
         self.find_part(exit, part)
     }
@@ -217,13 +186,13 @@ impl Fxr1Effect {
     /// Puts a new node in the place of the part. Where else the old one is used, it stays.
     pub(super) fn change_operator(&mut self, exit: ItemId, part: &[usize], wanted: &str) -> Result<()> {
         let (node, _) = self.find_editable(exit, part, &[Kind::Compare, Kind::And, Kind::Or])?;
-        let (old, a, b) = self.file.nodes.get(node).and_then(binary).ok_or_else(other_part)?;
+        let (old, a, b) = self.file.nodes.get(node).and_then(binary).ok_or_else(no_such_part)?;
         if old == wanted {
             return Ok(());
         }
-        let new = Some(wanted).filter(|wanted| alternatives(old).contains(wanted));
+        let new = Some(wanted).filter(|wanted| operators(old).contains(wanted));
         let new = new.and_then(|wanted| new_binary(wanted, a, b));
-        let new = new.ok_or_else(|| Error::invalid_operation(format!("The operator can't be changed to {wanted}")))?;
+        let new = new.ok_or_else(|| wrong_operator(wanted))?;
         let new = Some(self.file.nodes.push(new));
 
         let Some((&index, above)) = part.split_last() else {
@@ -232,14 +201,14 @@ impl Fxr1Effect {
             return Ok(());
         };
         let (above, _) = self.find_part(exit, above)?;
-        let node = self.file.nodes.get_mut(above).ok_or_else(other_part)?;
-        *operand_mut(node, index).ok_or_else(other_part)? = new;
+        let node = self.file.nodes.get_mut(above).ok_or_else(no_such_part)?;
+        *operand_mut(node, index).ok_or_else(no_such_part)? = new;
         Ok(())
     }
 
     pub(super) fn change_constant(&mut self, exit: ItemId, part: &[usize], new: i32) -> Result<()> {
         let (node, _) = self.find_editable(exit, part, &[Kind::Constant])?;
-        let Some(Node::IntNode111 { value }) = self.file.nodes.get_mut(node) else { return Err(other_part()) };
+        let Some(Node::IntNode111 { value }) = self.file.nodes.get_mut(node) else { return Err(no_such_part()) };
         *value = new;
         Ok(())
     }
@@ -247,7 +216,7 @@ impl Fxr1Effect {
     /// As in C#, numbers that don't fit keep their low bits, and the unknown number of a distance can't be changed.
     pub(super) fn change_argument(&mut self, exit: ItemId, part: &[usize], new: i32, unknown: i32) -> Result<()> {
         let (node, inside) = self.find_editable(exit, part, &[Kind::ArgumentA, Kind::ArgumentB])?;
-        match self.file.nodes.get_mut(node).ok_or_else(other_part)? {
+        match self.file.nodes.get_mut(node).ok_or_else(no_such_part)? {
             Node::UnkIndexedValueNode114 { r#type, index } | Node::UnkIndexedValueNode115 { r#type, index } => {
                 (*r#type, *index) = (unknown as i16, new as i16);
             }
@@ -257,7 +226,7 @@ impl Fxr1Effect {
             }
             Node::FxNode140 { unk1: _, unk2 } if inside.first() == Some(&1) => *unk2 = new,
             Node::FxNode138 { unk1 } | Node::FxNode139 { unk1 } | Node::FxNode140 { unk1, .. } => *unk1 = new,
-            _ => return Err(other_part()),
+            _ => return Err(no_such_part()),
         }
         Ok(())
     }

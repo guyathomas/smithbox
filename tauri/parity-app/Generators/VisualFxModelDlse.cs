@@ -3,8 +3,8 @@ using System.Text;
 using Smithbox.Parity.VisualFxModel;
 using SoulsFormats;
 using StudioCore.Editors.FxEditor.Model;
+using static Smithbox.Parity.VisualFxModel.OlderMake;
 using static SoulsFormats.FFXDLSE;
-using Function = SoulsFormats.FxrPropertyFunction;
 using Hash = Smithbox.Parity.VisualFxModel.Hash;
 
 namespace Smithbox.Parity.VisualFxModelDlse;
@@ -204,7 +204,7 @@ public sealed class VisualFxModelDlse : IFixtureGenerator
             var done = string.Concat(values.Select(i =>
             {
                 isWrapped |= action.Values[i] is IFxWrappedValue { Inner: not null };
-                return DlseEdit.Value(rng, action.Values[i]);
+                return OlderEdit.Value(rng, action.Values[i]);
             }));
             result.Add(Hash.Of($"{label}-{step}", [done, .. DlseText.Action(action)]));
             result.Add(Bytes(file));
@@ -239,9 +239,9 @@ public sealed class VisualFxModelDlse : IFixtureGenerator
             {
                 var action = actions[rng.Below(actions.Count)];
                 if (action.Values.Count > 0)
-                    done.Append(DlseEdit.Value(rng, action.Values[rng.Below(action.Values.Count)]));
+                    done.Append(OlderEdit.Value(rng, action.Values[rng.Below(action.Values.Count)]));
                 if (exits.Count > 0)
-                    done.Append(DlseEdit.Exit(rng, (IFxEditableTransition)exits[rng.Below(exits.Count)]));
+                    done.Append(OlderEdit.Exit(rng, (IFxEditableTransition)exits[rng.Below(exits.Count)]));
             }
             var label = $"dlse-edits-{name}";
             var first = Open(name.StartsWith("random") ? Random(ulong.Parse(name[7..])) : FFXDLSE.Read(_files[name]), game);
@@ -505,17 +505,6 @@ internal static class DlseMake
 
     public static int[] Types(StreamFormat format) => format == StreamFormat.DES ? FFXDLSE.Param.DesBodyClass.Keys.Order().ToArray() : Ds2Types;
 
-    /// <summary>Small ones are common, since those are the numbers of the schema's actions.</summary>
-    public static int Int(Rng rng) => rng.Below(8) switch
-    {
-        0 => 0,
-        1 => int.MaxValue,
-        2 => int.MinValue,
-        3 => -1,
-        4 => rng.Below(100000),
-        _ => rng.Below(100)
-    };
-
     private static List<int> Ints(Rng rng) => List(rng.Below(4), () => Int(rng));
 
     private static List<T> List<T>(int count, Func<T> make)
@@ -654,122 +643,6 @@ internal static class DlseMake
     }
 }
 
-/// <summary>Random changes of values and exits. Each gives a letter for what was done.</summary>
-internal static class DlseEdit
-{
-    public static string Value(Rng rng, IFxValue value)
-    {
-        while (value is IFxWrappedValue { Inner: { } inner })
-            value = inner;
-        switch (value.Kind)
-        {
-            case FxValueKind.Curve:
-                var curves = (IFxCurveValue)value;
-                var (curve, letter) = Curve(rng, curves.GetCurve(), value.Components);
-                curves.SetCurve(curve);
-                return letter;
-            case FxValueKind.IntList:
-                var list = ((IFxListValue)value).GetList();
-                if (rng.Below(4) != 0)
-                    list.Insert(rng.Below(list.Count + 1), DlseMake.Int(rng));
-                ((IFxListValue)value).SetList(list);
-                return "l";
-            case FxValueKind.Other:
-                return "-";
-        }
-        var numbers = value.Get();
-        for (var i = 0; i < numbers.Length; i++)
-            if (rng.Below(3) != 0)
-                numbers[i] = Number(rng);
-        value.Set(numbers);
-        return "n";
-    }
-
-    private static double Number(Rng rng) => rng.Below(20) switch
-    {
-        0 => 0,
-        1 => 1,
-        2 => 0.5,
-        3 => 1.5,
-        4 => -2.5,
-        5 => 3e9,
-        6 => -1e20,
-        7 => BitConverter.UInt64BitsToDouble(0x7FF8000000000000),
-        8 => -0.0,
-        9 => 123456789,
-        _ => (rng.Below(2000001) - 1000000) / 1000.0
-    };
-
-    private static (FxrCurve, string) Curve(Rng rng, FxrCurve curve, int components)
-    {
-        switch (rng.Below(7))
-        {
-            case 0:
-                return (curve, "s");
-            case 1:
-                // C# leaves the value as it is then
-                curve.Function = curve.Function == Function.Linear ? Function.Bezier : Function.Linear;
-                return (curve, "f");
-            case 2:
-                curve.Loop = !curve.Loop;
-                return (curve, "f");
-            case 3 when curve.Keyframes.Count > 0:
-                curve.Keyframes.RemoveAt(rng.Below(curve.Keyframes.Count));
-                return (curve, "r");
-            case 4 or 5:
-                var hasTangents = rng.Below(2) == 0;
-                curve.Keyframes.Insert(rng.Below(curve.Keyframes.Count + 1), new FxrKeyframe
-                {
-                    Position = Make.Float(rng),
-                    // Too few are filled with 0
-                    Value = Make.Floats(rng, rng.Below(4) == 0 ? components - 1 : components),
-                    In = hasTangents ? Make.Floats(rng, components) : null,
-                    Out = hasTangents ? Make.Floats(rng, components) : null
-                });
-                return (curve, "a");
-            default:
-                VisualFxModel.Edit.Tweak(rng, curve);
-                return (curve, "t");
-        }
-    }
-
-    public static string Exit(Rng rng, IFxEditableTransition exit)
-    {
-        if (rng.Below(4) == 0)
-        {
-            var target = rng.Below(exit.StateCount + 1);
-            exit.SetTarget(target);
-            return target < exit.StateCount ? "t" : "x";
-        }
-        var parts = new List<IFxExpression>();
-        void Add(IFxExpression e)
-        {
-            parts.Add(e);
-            foreach (var operand in e.Operands)
-                Add(operand);
-        }
-        Add(((IFxTransition)exit).Condition);
-        var part = parts[rng.Below(parts.Count)];
-        var editable = (IFxEditableExpression)part;
-        switch (part.Kind)
-        {
-            case FxExpressionKind.Compare or FxExpressionKind.And or FxExpressionKind.Or:
-                string[] operators = ["==", "!=", "<", "<=", ">", ">=", "&&", "||", "?"];
-                var op = operators[rng.Below(operators.Length)];
-                editable.SetOperator(op);
-                return editable.Operators.Contains(op) ? "o" : "x";
-            case FxExpressionKind.Constant:
-                editable.SetValue(DlseMake.Int(rng));
-                return "c";
-            case FxExpressionKind.ArgumentA or FxExpressionKind.ArgumentB:
-                editable.SetArgument(DlseMake.Int(rng), DlseMake.Int(rng));
-                return "a";
-            default:
-                return "-";
-        }
-    }
-}
-
 /// <summary>The model as lines of text, with all that the interfaces tell. The Rust tests write the same.</summary>
 internal static class DlseText
 {
@@ -815,7 +688,7 @@ internal static class DlseText
         {
             yield return $"state {state.Index}";
             foreach (var exit in state.Transitions)
-                yield return $"exit {exit.TargetState} {((IFxEditableTransition)exit).StateCount} {Expression(exit.Condition)}";
+                yield return OlderText.Exit(exit);
             foreach (var line in state.Actions.SelectMany(WithCalls).SelectMany(Action))
                 yield return line;
         }
@@ -827,52 +700,12 @@ internal static class DlseText
             yield return line;
     }
 
-    private static string Expression(IFxExpression e) => $"{e.Kind}[{e.Operator ?? "-"} {(e.Value is { } value ? value : "-")} {e.Index} " +
-        $"{string.Join(',', ((IFxEditableExpression)e).Operators)}{string.Concat(e.Operands.Select(o => " " + Expression(o)))}]";
-
     public static IEnumerable<string> Action(IFxAction action)
     {
-        yield return string.Join('|', $"action {action.TypeId}", action.Name ?? "-", action.Slot ?? "-", Flag(action.IsAppearance, 'a') +
-            Flag(action.HasLayout, 'l') + Flag(action.IsTyped, 't'), (action as IFxEffectParams)?.ListIndex.ToString() ?? "-",
-            (action as IFxProxy)?.TargetEffect.ToString() ?? "-", string.Join(',', action.Calls.Select(c => c.TypeId)), action.Description ?? "-");
+        yield return OlderText.Action(action);
         foreach (var value in action.Values)
-            yield return "  " + Value(value);
+            yield return "  " + OlderText.Value(value);
     }
-
-    private static string Flag(bool value, char flag) => value ? flag.ToString() : "";
-
-    private static string Value(IFxValue v)
-    {
-        var flags = Flag(v.IsUnknown, 'u') + Flag(v.IsStored, 's') + Flag(v.IsConverted, 'c') + Flag(v.IsColor, 'k') + Flag(v is IFxFixedCurveShape, 'f');
-        var members = string.Join(',', v.EnumMembers.Select(m => $"{m.Name}={m.Value}={m.Description ?? "-"}"));
-        var type = (IFxTypedValue)v;
-        return string.Join('|', v.Name, v.Kind, v.Components, flags, $"{type.FileType}={type.TypeName ?? "-"}", v.Resource ?? "-",
-            v.TextureType ?? "-", v.Argument ?? "-", v.Enum ?? "-", members, v.Description ?? "-", Content(v));
-    }
-
-    private static string Content(IFxValue v)
-    {
-        switch (v.Kind)
-        {
-            case FxValueKind.Curve:
-                var c = (IFxCurveValue)v;
-                return $"{ModelText.Curve(c.GetCurve())} factors={ModelText.Floats(c.DisplayFactors)} modifiers={string.Join(',', c.ModifierTypes)}";
-            case FxValueKind.IntList:
-                return $"[{string.Join(',', ((IFxListValue)v).GetList())}]";
-            case FxValueKind.Other:
-                if (((FfxValueAdapter)v).IsArgument)
-                    return $"argument {((IFxArgumentValue)v).ArgumentIndex} {string.Join(',', ((IFxArgumentValue)v).Extra)}";
-                if (((IFxCallValue)v).Call is { } call)
-                    return $"call {call.TypeId}";
-                var wrapped = (IFxWrappedValue)v;
-                return $"{Numbers(wrapped.Factor)} * {Value(wrapped.Inner)}";
-            default:
-                return Numbers(v.Get());
-        }
-    }
-
-    private static string Numbers(IEnumerable<double> numbers) =>
-        string.Join(',', numbers.Select(n => double.IsNaN(n) ? "nan" : $"{BitConverter.DoubleToUInt64Bits(n):x}"));
 
     /// <summary>The texts of the comparison. C# has "argument -1 ()" for calls and wrapped values, and so does the test.</summary>
     public static List<string> Flat(IFxEffect effect) => FxModelCompare.Flatten(effect).Select(line => $"{line.Key} = {line.Value}").ToList();

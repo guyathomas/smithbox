@@ -1,5 +1,6 @@
 //! Random effects, the same as the C# generator makes.
 
+use crate::older::int;
 use crate::support::{float, Rng};
 use sb_fx::ffxdlse::{
     Action, BinaryOperator, Evaluatable, EvaluatableBody, FfxDlse, FxEffect as Effect, Param, ParamBody, ParamList,
@@ -22,18 +23,6 @@ pub fn types(format: StreamFormat) -> Vec<i32> {
             types.sort_unstable();
             types
         }
-    }
-}
-
-/// Small ones are common, since those are the numbers of the schema's actions.
-pub fn int(rng: &mut Rng) -> i32 {
-    match rng.below(8) {
-        0 => 0,
-        1 => i32::MAX,
-        2 => i32::MIN,
-        3 => -1,
-        4 => rng.below(100000) as i32,
-        _ => rng.below(100) as i32,
     }
 }
 
