@@ -24,13 +24,16 @@ sb-project = { path = "crates/sb-project" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
+sb-sound = { path = "crates/sb-sound" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
+ed-sound = { path = "crates/ed-sound" }
 ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
 
 arboard = { version = "3.7", default-features = false }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+cpal = "0.18"
 fancy-regex = "0.22"
 icu_collator = "2.4"
 indexmap = { version = "2", features = ["serde"] }

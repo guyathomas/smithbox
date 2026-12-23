@@ -24,7 +24,7 @@ findings.
   `changed.txt`, for which C# read six small files with every value in every place. None of it hid an error.
 - **Where:** tests/fixtures/fev/riff_waveform_type **Problem:** The table it was made for was never read, as a good one came first.
 - **Where:** tests/parity.rs, compare **Problem:** The order of the keys in JSON objects wasn't compared, and with it that of
-  nodes, actions and found names. It is now, and was right. Other crates may have copied this function.
+  nodes, actions and found names. It is now, and was right. Other crates leave the order out on purpose.
 - **Where:** parity-app/Generators/ScriptSoundFormats.cs **Problem:** A damaged bank could by chance have a chunk ID that C#
   writes with question marks (a known difference). Those are left out now.
 

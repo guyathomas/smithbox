@@ -1,0 +1,34 @@
+[package]
+name = "ed-sound"
+description = "The Sound Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints.cargo]
+# Until its packages are written. The integrator removes what is still unused at the end of the wave
+unused_dependencies = "allow"
+
+[features]
+# Plays through the system's audio device. Only the program with a window has it: on Linux it needs libasound2-dev to build,
+# and nobody hears `headless`
+audio = ["dep:cpal"]
+
+[dependencies]
+ed-project.workspace = true
+sb-containers.workspace = true
+sb-contract.workspace = true
+sb-core.workspace = true
+sb-edit.workspace = true
+sb-io.workspace = true
+sb-project.workspace = true
+sb-settings.workspace = true
+sb-sound.workspace = true
+cpal = { workspace = true, optional = true }
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
