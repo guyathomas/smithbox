@@ -1,0 +1,95 @@
+{
+  "SdkVersion": "hk_2010.2.0-r1",
+  "Overlays": [],
+  "Count": 314,
+  "Types": [
+    "622495B6",
+    "670CE967",
+    "866E54F9",
+    "C237EAA2",
+    "B964532E",
+    "7BE97873",
+    "CC4F1FEB",
+    "7A3104BB",
+    "AB3CCCE9",
+    "FD05C584"
+  ],
+  "Layouts": [
+    {
+      "Rules": "MSVC",
+      "Infer": false,
+      "Types": [
+        "241C0A17",
+        "266AB4CC",
+        "2BFD3F72",
+        "FB89A9D8",
+        "12FD7ED5",
+        "876E7705",
+        "659A92C1",
+        "92AD5423",
+        "21EB707C",
+        "3AF1737E"
+      ],
+      "Notes": [
+        "E4622151"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": false,
+      "Types": [
+        "76D6FB4A",
+        "266AB4CC",
+        "2BFD3F72",
+        "FB89A9D8",
+        "9DAAB6EB",
+        "876E7705",
+        "659A92C1",
+        "92AD5423",
+        "21EB707C",
+        "3AF1737E"
+      ],
+      "Notes": [
+        "E4622151"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": true,
+      "Types": [
+        "76D6FB4A",
+        "266AB4CC",
+        "2BFD3F72",
+        "FB89A9D8",
+        "9DAAB6EB",
+        "876E7705",
+        "659A92C1",
+        "92AD5423",
+        "21EB707C",
+        "3AF1737E"
+      ],
+      "Notes": [
+        "E4622151"
+      ]
+    },
+    {
+      "Rules": "Itanium (BB)",
+      "Infer": true,
+      "Types": [
+        "76D6FB4A",
+        "266AB4CC",
+        "2BFD3F72",
+        "FB89A9D8",
+        "9DAAB6EB",
+        "876E7705",
+        "659A92C1",
+        "92AD5423",
+        "21EB707C",
+        "3AF1737E"
+      ],
+      "Notes": [
+        "E4622151"
+      ]
+    }
+  ]
+}

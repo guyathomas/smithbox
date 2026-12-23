@@ -1,0 +1,1584 @@
+[
+  {
+    "Game": "DES",
+    "Sdk": "Hk5x",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 4,
+    "BigEndian": true,
+    "RegistryFile": "HavokTypeRegistry05050000.xml",
+    "OverlayFiles": [],
+    "Text": "DES (Hk5x)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": [
+          "HavokTypeRegistry05050000_DES_51.xml"
+        ]
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "DS1",
+    "Sdk": "Hk2010",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 4,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20100200.xml",
+    "OverlayFiles": [],
+    "Text": "DS1 (Hk2010)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "DS1R",
+    "Sdk": "Hk2015",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20150100.xml",
+    "OverlayFiles": [],
+    "Text": "DS1R (Hk2015)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "DS2",
+    "Sdk": "Hk2012",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 4,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20120100.xml",
+    "OverlayFiles": [],
+    "Text": "DS2 (Hk2012)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "DS2S",
+    "Sdk": "Hk2014",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20140100.xml",
+    "OverlayFiles": [],
+    "Text": "DS2S (Hk2014)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2S",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2S",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS2S",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS2S",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "BB",
+    "Sdk": "Hk2014",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20140100.xml",
+    "OverlayFiles": [
+      "HavokTypeRegistry20140100_BB.xml"
+    ],
+    "Text": "BB (Hk2014)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "BB",
+        "OverlayFiles": [
+          "HavokTypeRegistry20140100_BB.xml"
+        ]
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "BB",
+        "OverlayFiles": [
+          "HavokTypeRegistry20140100_BB.xml"
+        ]
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "BB",
+        "OverlayFiles": [
+          "HavokTypeRegistry20140100_BB.xml"
+        ]
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "BB",
+        "OverlayFiles": [
+          "HavokTypeRegistry20140100_BB.xml"
+        ]
+      }
+    ]
+  },
+  {
+    "Game": "DS3",
+    "Sdk": "Hk2014",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20140100.xml",
+    "OverlayFiles": [],
+    "Text": "DS3 (Hk2014)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DS3",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "SDT",
+    "Sdk": "Hk2016",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20160200.xml",
+    "OverlayFiles": [],
+    "Text": "SDT (Hk2016)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "SDT",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "ER",
+    "Sdk": "Hk2018",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20180100.xml",
+    "OverlayFiles": [],
+    "Text": "ER (Hk2018)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "ER",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "NR",
+    "Sdk": "Hk2018",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20180100.xml",
+    "OverlayFiles": [
+      "HavokTypeRegistry20180100_NR.xml"
+    ],
+    "Text": "NR (Hk2018)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "NR",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_NR.xml"
+        ]
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "NR",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_NR.xml"
+        ]
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "NR",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_NR.xml"
+        ]
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "NR",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_NR.xml"
+        ]
+      }
+    ]
+  },
+  {
+    "Game": "DB_NT",
+    "Sdk": "Hk2018",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20180100.xml",
+    "OverlayFiles": [
+      "HavokTypeRegistry20180100_DB_NT.xml"
+    ],
+    "Text": "DB_NT (Hk2018)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB_NT",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_DB_NT.xml"
+        ]
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB_NT",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_DB_NT.xml"
+        ]
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "DB_NT",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_DB_NT.xml"
+        ]
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB_NT",
+        "OverlayFiles": [
+          "HavokTypeRegistry20180100_DB_NT.xml"
+        ]
+      }
+    ]
+  },
+  {
+    "Game": "DB",
+    "Sdk": "Hk2018",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20180100.xml",
+    "OverlayFiles": [],
+    "Text": "DB (Hk2018)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "DB",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DB",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "AC6",
+    "Sdk": "Hk2019",
+    "DefaultContainer": "Tagfile",
+    "PointerSize": 8,
+    "BigEndian": false,
+    "RegistryFile": "HavokTypeRegistry20190100.xml",
+    "OverlayFiles": [],
+    "Text": "AC6 (Hk2019)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "AC6",
+        "OverlayFiles": []
+      }
+    ]
+  },
+  {
+    "Game": "DES",
+    "Sdk": "Hk5x",
+    "DefaultContainer": "Packfile",
+    "PointerSize": 4,
+    "BigEndian": true,
+    "RegistryFile": "HavokTypeRegistry05050000.xml",
+    "OverlayFiles": [
+      "HavokTypeRegistry05050000_DES_51.xml"
+    ],
+    "Text": "DES (Hk5x)",
+    "Files": [
+      {
+        "Version": "",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": [
+          "HavokTypeRegistry05050000_DES_51.xml"
+        ]
+      },
+      {
+        "Version": "Havok-4.5.0-r1",
+        "Sdk": "Hk4x",
+        "InScope": false,
+        "Game": null,
+        "OverlayFiles": null
+      },
+      {
+        "Version": "Havok-5.1.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": [
+          "HavokTypeRegistry05050000_DES_51.xml"
+        ]
+      },
+      {
+        "Version": "Havok-5.5.0-r1",
+        "Sdk": "Hk5x",
+        "InScope": true,
+        "Game": "DES",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2010.2.0-r1",
+        "Sdk": "Hk2010",
+        "InScope": true,
+        "Game": "DS1",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2011.3.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2012.1.0-r1",
+        "Sdk": "Hk2012",
+        "InScope": true,
+        "Game": "DS2",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "hk_2013.3.0-r1",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": [
+          "HavokTypeRegistry05050000_DES_51.xml"
+        ]
+      },
+      {
+        "Version": "hk_2014.1.0-r1",
+        "Sdk": "Hk2014",
+        "InScope": true,
+        "Game": "DS3",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20150100",
+        "Sdk": "Hk2015",
+        "InScope": true,
+        "Game": "DS1R",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20160200",
+        "Sdk": "Hk2016",
+        "InScope": true,
+        "Game": "SDT",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20180100",
+        "Sdk": "Hk2018",
+        "InScope": true,
+        "Game": "ER",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20190100",
+        "Sdk": "Hk2019",
+        "InScope": true,
+        "Game": "AC6",
+        "OverlayFiles": []
+      },
+      {
+        "Version": "20200100",
+        "Sdk": "Unknown",
+        "InScope": false,
+        "Game": "DES",
+        "OverlayFiles": [
+          "HavokTypeRegistry05050000_DES_51.xml"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "SdkVersion": "20150100",
+  "Overlays": [],
+  "Count": 466,
+  "Types": [
+    "A2C8BA66",
+    "834F6956",
+    "A5A356C6",
+    "CF739B44",
+    "0F293EA3",
+    "CD807FD2",
+    "0DE9F915",
+    "4600A0FE",
+    "3036F76C",
+    "B78A2C17",
+    "2F59D407",
+    "098171AB",
+    "25C58D2E",
+    "3BF70496",
+    "6954BC16"
+  ],
+  "Layouts": [
+    {
+      "Rules": "MSVC",
+      "Infer": false,
+      "Types": [
+        "DCC81BF4",
+        "7164338F",
+        "7164338F",
+        "AF96CA9A",
+        "E2D95299",
+        "BE15BF0D",
+        "567DE4E4",
+        "D3CB4C66",
+        "2FA74DC6",
+        "BB1CE1C7",
+        "69BF3ECC",
+        "4AA5371D",
+        "75341A4C",
+        "F825963C",
+        "47FED736"
+      ],
+      "Notes": [
+        "B77CD7CD"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": false,
+      "Types": [
+        "D3AA1383",
+        "7164338F",
+        "7164338F",
+        "AF96CA9A",
+        "E2D95299",
+        "BE15BF0D",
+        "567DE4E4",
+        "496C0C61",
+        "A37AFEE5",
+        "601D98A8",
+        "D5351F71",
+        "4D083365",
+        "B7BB068F",
+        "247E164E",
+        "53256D4B"
+      ],
+      "Notes": [
+        "B77CD7CD"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": true,
+      "Types": [
+        "D3AA1383",
+        "7164338F",
+        "7164338F",
+        "AF96CA9A",
+        "E2D95299",
+        "BE15BF0D",
+        "567DE4E4",
+        "496C0C61",
+        "A37AFEE5",
+        "601D98A8",
+        "D5351F71",
+        "4D083365",
+        "B7BB068F",
+        "247E164E",
+        "53256D4B"
+      ],
+      "Notes": [
+        "B77CD7CD"
+      ]
+    },
+    {
+      "Rules": "Itanium (BB)",
+      "Infer": true,
+      "Types": [
+        "D3AA1383",
+        "7164338F",
+        "7164338F",
+        "AF96CA9A",
+        "E2D95299",
+        "BE15BF0D",
+        "567DE4E4",
+        "496C0C61",
+        "A37AFEE5",
+        "601D98A8",
+        "D5351F71",
+        "4D083365",
+        "B7BB068F",
+        "247E164E",
+        "53256D4B"
+      ],
+      "Notes": [
+        "B77CD7CD"
+      ]
+    }
+  ]
+}

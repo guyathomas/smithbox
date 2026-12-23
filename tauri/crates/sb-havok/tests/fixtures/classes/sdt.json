@@ -1,0 +1,9 @@
+{
+  "Unusable": [
+    "hclSetupMeshSection",
+    "hkBaseObject",
+    "hkContainerHeapAllocator",
+    "hkbVerifiable",
+    "hkcdStaticMeshTreeCommonConfig<hkUint32, hkUint64, 11, 21>"
+  ]
+}

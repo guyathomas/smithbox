@@ -1,0 +1,102 @@
+{
+  "SdkVersion": "Havok-5.5.0-r1",
+  "Overlays": [
+    "DES_51"
+  ],
+  "Count": 338,
+  "Types": [
+    "A29BA770",
+    "944E3D65",
+    "1467202F",
+    "39EE8D9C",
+    "7AE7CD41",
+    "522ECBDC",
+    "CF123AB1",
+    "57C99223",
+    "0113A5F6",
+    "4B99361B",
+    "18BA81B1"
+  ],
+  "Layouts": [
+    {
+      "Rules": "MSVC",
+      "Infer": false,
+      "Types": [
+        "35CBA29F",
+        "61FE4727",
+        "B592C3CB",
+        "CF4F250D",
+        "1C84769E",
+        "2B3C0B17",
+        "4703429A",
+        "7889949C",
+        "E05B8864",
+        "C3EBC7F6",
+        "F7149559"
+      ],
+      "Notes": [
+        "8E03C935"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": false,
+      "Types": [
+        "DBA531C8",
+        "61FE4727",
+        "B592C3CB",
+        "CF4F250D",
+        "1C84769E",
+        "FCFACF3F",
+        "4703429A",
+        "7889949C",
+        "E05B8864",
+        "C3EBC7F6",
+        "F7149559"
+      ],
+      "Notes": [
+        "8E03C935"
+      ]
+    },
+    {
+      "Rules": "Itanium",
+      "Infer": true,
+      "Types": [
+        "DBA531C8",
+        "61FE4727",
+        "B592C3CB",
+        "CF4F250D",
+        "1C84769E",
+        "FCFACF3F",
+        "4703429A",
+        "7889949C",
+        "E05B8864",
+        "C3EBC7F6",
+        "F7149559"
+      ],
+      "Notes": [
+        "8E03C935"
+      ]
+    },
+    {
+      "Rules": "Itanium (BB)",
+      "Infer": true,
+      "Types": [
+        "DBA531C8",
+        "61FE4727",
+        "B592C3CB",
+        "CF4F250D",
+        "1C84769E",
+        "FCFACF3F",
+        "4703429A",
+        "7889949C",
+        "E05B8864",
+        "C3EBC7F6",
+        "F7149559"
+      ],
+      "Notes": [
+        "8E03C935"
+      ]
+    }
+  ]
+}

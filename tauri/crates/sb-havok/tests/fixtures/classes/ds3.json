@@ -1,0 +1,26 @@
+{
+  "Unusable": [
+    "hclSetupMeshSection",
+    "hkBaseObject",
+    "hkColor",
+    "hkaiHierarchyUtils",
+    "hkaiOverlappingTriangles",
+    "hkaiPathfindingUtil",
+    "hkaiSearchParameters",
+    "hkaiSplitGenerationUtils",
+    "hkaiUserEdgeUtils",
+    "hkaiVolumePathfindingUtil",
+    "hkbBlendCurveUtils",
+    "hkbDefaultMessageLog",
+    "hkbToolNodeType",
+    "hkbWorldEnums",
+    "hkcdDynamicTree::AnisotropicMetric",
+    "hkcdDynamicTree::BalanceMetric",
+    "hkcdDynamicTree::CentroidMetric",
+    "hknpCollisionDispatchType",
+    "hknpCompoundShapeKeyMask",
+    "hknpShapeKeyMask",
+    "hknpShapeType",
+    "hkpWheelFrictionConstraintData::Runtime"
+  ]
+}

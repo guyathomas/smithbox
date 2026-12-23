@@ -1,0 +1,18 @@
+[package]
+name = "sb-assets"
+description = "Models, textures and materials (FLVER, TPF, MTD, MATBIN), and map lighting and streaming files (BTL, BTAB, ENFL)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+sb-containers.workspace = true
+# Not used here, but ENFL files go through sb-containers: .NET 10 compresses with zlib-ng 2.2, which gives other bytes for
+# about one in a hundred files than 2.3. This is the last version on the zlib-rs that ports 2.2
+flate2 = { version = "=1.1.8", default-features = false, features = ["zlib-rs"] }
+
+[dev-dependencies]
+serde_json.workspace = true

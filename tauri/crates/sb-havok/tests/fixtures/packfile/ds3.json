@@ -1,0 +1,266 @@
+{
+  "Game": "DS3",
+  "FileOrder": [
+    "hkRootLevelContainer",
+    "hkaAnimationContainer",
+    "hkaSkeleton",
+    "hkaAnimationBinding",
+    "CustomManualSelectorGenerator",
+    "CustomManualSelectorGenerator",
+    "hkaSkeleton"
+  ],
+  "Objects": [
+    {
+      "Type": "hkRootLevelContainer",
+      "Fields": {
+        "namedVariants": [
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Merged Animation Container",
+              "className": "hkaAnimationContainer",
+              "variant": {
+                "Object": 1
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Loop",
+              "className": "CustomManualSelectorGenerator",
+              "variant": {
+                "Object": 2
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Shared",
+              "className": "hkaSkeleton",
+              "variant": {
+                "Object": 3
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": null,
+              "className": "",
+              "variant": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "hkaAnimationContainer",
+      "Fields": {
+        "skeletons": [
+          {
+            "Object": 3
+          },
+          {
+            "Object": 4
+          },
+          null,
+          {
+            "Object": 3
+          }
+        ],
+        "animations": [],
+        "bindings": [
+          {
+            "Object": 5
+          }
+        ],
+        "attachments": [],
+        "skins": []
+      }
+    },
+    {
+      "Type": "CustomManualSelectorGenerator",
+      "Fields": {
+        "variableBindingSet": null,
+        "userData": 0,
+        "name": null,
+        "generators": [
+          {
+            "Object": 6
+          }
+        ],
+        "offsetType": 0,
+        "animId": 0,
+        "animeEndEventType": 0,
+        "enableScript": false,
+        "enableTae": false,
+        "changeTypeOfSelectedIndexAfterActivate": 0,
+        "generatorChangedTransitionEffect": null,
+        "checkAnimEndSlotNo": 0,
+        "replanningAI": 0
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "Master",
+        "parentIndices": [
+          -1,
+          0,
+          1
+        ],
+        "bones": [
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "骨0",
+              "lockTranslation": true
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "骨1",
+              "lockTranslation": false
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "骨2",
+              "lockTranslation": true
+            }
+          }
+        ],
+        "referencePose": [
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                0,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                1,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.25,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                2,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.5,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "",
+        "parentIndices": [],
+        "bones": [],
+        "referencePose": [],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaAnimationBinding",
+      "Fields": {
+        "originalSkeletonName": null,
+        "animation": null,
+        "transformTrackToBoneIndices": [
+          0,
+          -1,
+          300
+        ],
+        "floatTrackToFloatSlotIndices": [],
+        "partitionIndices": [],
+        "blendHint": 1
+      }
+    },
+    {
+      "Type": "CustomManualSelectorGenerator",
+      "Fields": {
+        "variableBindingSet": null,
+        "userData": 0,
+        "name": null,
+        "generators": [
+          {
+            "Object": 2
+          },
+          null
+        ],
+        "offsetType": 0,
+        "animId": 0,
+        "animeEndEventType": 0,
+        "enableScript": false,
+        "enableTae": false,
+        "changeTypeOfSelectedIndexAfterActivate": 0,
+        "generatorChangedTransitionEffect": null,
+        "checkAnimEndSlotNo": 0,
+        "replanningAI": 0
+      }
+    }
+  ]
+}

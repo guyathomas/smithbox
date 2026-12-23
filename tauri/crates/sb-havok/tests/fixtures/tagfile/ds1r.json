@@ -1,0 +1,261 @@
+{
+  "Game": "DS1R",
+  "FileOrder": null,
+  "Objects": [
+    {
+      "Type": "hkRootLevelContainer",
+      "Fields": {
+        "namedVariants": [
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Merged Animation Container",
+              "className": "hkaAnimationContainer",
+              "variant": {
+                "Object": 1
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Loop",
+              "className": "hkpBreakableConstraintData",
+              "variant": {
+                "Object": 2
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Shared",
+              "className": "hkaSkeleton",
+              "variant": {
+                "Object": 3
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": null,
+              "className": "",
+              "variant": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "hkaAnimationContainer",
+      "Fields": {
+        "skeletons": [
+          {
+            "Object": 3
+          },
+          {
+            "Object": 4
+          },
+          null,
+          {
+            "Object": 3
+          }
+        ],
+        "animations": [],
+        "bindings": [
+          {
+            "Object": 5
+          }
+        ],
+        "attachments": [],
+        "skins": []
+      }
+    },
+    {
+      "Type": "hkpBreakableConstraintData",
+      "Fields": {
+        "userData": 0,
+        "constraintData": {
+          "Object": 6
+        },
+        "atoms": {
+          "Type": "hkpBridgeAtoms",
+          "Fields": {
+            "bridgeAtom": {
+              "Type": "hkpBridgeConstraintAtom",
+              "Fields": {
+                "type": 0,
+                "constraintData": null
+              }
+            }
+          }
+        },
+        "solverResultLimit": 0,
+        "removeWhenBroken": false,
+        "revertBackVelocityOnBreak": false
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "Master",
+        "parentIndices": [
+          -1,
+          0,
+          1
+        ],
+        "bones": [
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é0",
+              "lockTranslation": true
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é1",
+              "lockTranslation": false
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é2",
+              "lockTranslation": true
+            }
+          }
+        ],
+        "referencePose": [
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                0,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                1,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.25,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                2,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.5,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "name": "",
+        "parentIndices": [],
+        "bones": [],
+        "referencePose": [],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaAnimationBinding",
+      "Fields": {
+        "originalSkeletonName": null,
+        "animation": null,
+        "transformTrackToBoneIndices": [
+          0,
+          -1,
+          300
+        ],
+        "floatTrackToFloatSlotIndices": [],
+        "partitionIndices": [],
+        "blendHint": 1
+      }
+    },
+    {
+      "Type": "hkpBreakableConstraintData",
+      "Fields": {
+        "userData": 0,
+        "constraintData": {
+          "Object": 2
+        },
+        "atoms": {
+          "Type": "hkpBridgeAtoms",
+          "Fields": {
+            "bridgeAtom": {
+              "Type": "hkpBridgeConstraintAtom",
+              "Fields": {
+                "type": 0,
+                "constraintData": null
+              }
+            }
+          }
+        },
+        "solverResultLimit": 0,
+        "removeWhenBroken": false,
+        "revertBackVelocityOnBreak": false
+      }
+    }
+  ]
+}

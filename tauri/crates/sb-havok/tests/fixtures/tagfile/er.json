@@ -1,0 +1,283 @@
+{
+  "Game": "ER",
+  "FileOrder": null,
+  "Objects": [
+    {
+      "Type": "hkRootLevelContainer",
+      "Fields": {
+        "namedVariants": [
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Merged Animation Container",
+              "className": "hkaAnimationContainer",
+              "variant": {
+                "Object": 1
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Loop",
+              "className": "fsnpCustomParamCompressedMeshShape",
+              "variant": {
+                "Object": 2
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": "Shared",
+              "className": "hkaSkeleton",
+              "variant": {
+                "Object": 3
+              }
+            }
+          },
+          {
+            "Type": "hkRootLevelContainer::NamedVariant",
+            "Fields": {
+              "name": null,
+              "className": "",
+              "variant": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Type": "hkaAnimationContainer",
+      "Fields": {
+        "propertyBag": null,
+        "skeletons": [
+          {
+            "Object": 3
+          },
+          {
+            "Object": 4
+          },
+          null,
+          {
+            "Object": 3
+          }
+        ],
+        "animations": [],
+        "bindings": [
+          {
+            "Object": 5
+          }
+        ],
+        "attachments": [],
+        "skins": []
+      }
+    },
+    {
+      "Type": "fsnpCustomParamCompressedMeshShape",
+      "Fields": {
+        "propertyBag": null,
+        "flags": 0,
+        "type": 0,
+        "numShapeKeyBits": 0,
+        "dispatchType": 0,
+        "convexRadius": 0,
+        "userData": 0,
+        "properties": null,
+        "shapeTagCodecInfo": 0,
+        "materialTable": {
+          "Object": 6
+        },
+        "data": null,
+        "triangleIsInterior": {
+          "Type": "hkBitField",
+          "Fields": {
+            "storage": {
+              "Type": "hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>",
+              "Fields": {
+                "words": [],
+                "numBits": 0
+              }
+            }
+          }
+        },
+        "externShapes": [],
+        "pParam": null,
+        "triangleIndexToShapeKey": []
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "propertyBag": null,
+        "name": "Master",
+        "parentIndices": [
+          -1,
+          0,
+          1
+        ],
+        "bones": [
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é0",
+              "lockTranslation": true
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é1",
+              "lockTranslation": false
+            }
+          },
+          {
+            "Type": "hkaBone",
+            "Fields": {
+              "name": "bone é2",
+              "lockTranslation": true
+            }
+          }
+        ],
+        "referencePose": [
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                0,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                1,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.25,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          {
+            "Type": "hkQsTransform",
+            "Fields": {
+              "translation": [
+                2,
+                1.5,
+                -2,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0.5,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          }
+        ],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaSkeleton",
+      "Fields": {
+        "propertyBag": null,
+        "name": "",
+        "parentIndices": [],
+        "bones": [],
+        "referencePose": [],
+        "referenceFloats": [],
+        "floatSlots": [],
+        "localFrames": [],
+        "partitions": []
+      }
+    },
+    {
+      "Type": "hkaAnimationBinding",
+      "Fields": {
+        "propertyBag": null,
+        "originalSkeletonName": null,
+        "animation": null,
+        "transformTrackToBoneIndices": [
+          0,
+          -1,
+          300
+        ],
+        "floatTrackToFloatSlotIndices": [],
+        "partitionIndices": [],
+        "blendHint": 1
+      }
+    },
+    {
+      "Type": "fsnpCustomParamCompressedMeshShape",
+      "Fields": {
+        "propertyBag": null,
+        "flags": 0,
+        "type": 0,
+        "numShapeKeyBits": 0,
+        "dispatchType": 0,
+        "convexRadius": 0,
+        "userData": 0,
+        "properties": null,
+        "shapeTagCodecInfo": 0,
+        "materialTable": {
+          "Object": 2
+        },
+        "data": null,
+        "triangleIsInterior": {
+          "Type": "hkBitField",
+          "Fields": {
+            "storage": {
+              "Type": "hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator>>",
+              "Fields": {
+                "words": [],
+                "numBits": 0
+              }
+            }
+          }
+        },
+        "externShapes": [],
+        "pParam": null,
+        "triangleIndexToShapeKey": []
+      }
+    }
+  ]
+}

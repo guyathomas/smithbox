@@ -1,0 +1,1 @@
+{"big_endian":true,"long_format":true,"goals":[{"id":50509,"name":"x1","battle_interrupt":false,"logic_interrupt":false,"logic_interrupt_name":null},{"id":6967,"name":"Battle Interrupt","battle_interrupt":false,"logic_interrupt":true,"logic_interrupt_name":"x1"}]}
