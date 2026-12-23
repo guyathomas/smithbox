@@ -3112,6 +3112,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-clip"
+version = "3.0.0"
+dependencies = [
+ "icu_collator",
+ "sb-havok",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-containers"
 version = "3.0.0"
 dependencies = [
