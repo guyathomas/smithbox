@@ -1,0 +1,393 @@
+//! The list of the rows of a param (`ParamRowWindow.cs`).
+
+use std::collections::HashSet;
+use std::fmt::Write;
+use std::sync::Arc;
+
+use sb_contract::list::{ListContent, ListSelection, SelectMode};
+use sb_contract::{Changes, DocId, ListRow, ListSource, Project, Registry, Result};
+use sb_core::app_host;
+use sb_edit::Edit;
+use sb_settings::{Localization, Settings};
+use serde::{Deserialize, Serialize};
+use serde_json::Value as Json;
+use ts_rs::TS;
+
+use super::{parsed, pins_changed};
+use crate::assets::ParamAssets;
+use crate::bank::{ParamBanks, ParamDoc};
+use crate::edit_core::{format_field, InputRules, ParamView, ParamViews, ReorderRows, HISTORY};
+use crate::search_engine::RowSearch;
+use crate::ui_fields::fields::Fields;
+
+pub fn register(r: &mut Registry) {
+    r.list("param/rows", Arc::new(RowList));
+    r.query("param/rows/panel", panel);
+    r.query("param/rows/text", text);
+    r.query("param/rows/selected", |project, args: Of| {
+        Ok(project.parts.get::<ParamViews>()?.get(args.view)?.rows().to_vec())
+    });
+    r.edit("param/rows/pin", pin);
+    r.edit("param/rows/select-all", select_all);
+    r.edit("param/rows/select-id", select_id);
+    // Unlike `param/view/compare` it leaves the field that is compared
+    r.edit("param/rows/compare", |project, args: CompareRow| {
+        ParamViews::update(project, args.view, |view| view.set_compare_row(args.row))
+    });
+    r.edit("param/rows/step", step);
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+#[ts(rename = "RowsOf")]
+pub struct Of {
+    pub view: u32,
+}
+
+/// What is shown beside the list of rows. It changes with every `view-changed` of the view, with its `docs` and with the
+/// settings.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct RowsPanel {
+    /// Null when no param is shown, or a stay param is.
+    pub param: Option<DocId>,
+    pub param_name: String,
+    /// The stay param that is shown instead. It has no rows.
+    pub stay: Option<String>,
+    pub search: String,
+    /// Why the search doesn't work. Then every row is shown.
+    pub search_error: Option<String>,
+    /// How many rows pass the search.
+    pub found: usize,
+    pub total: usize,
+    pub active: Option<RowInfo>,
+    pub selected: usize,
+    /// How many of the selected rows the game has too, for a reset.
+    pub resettable: usize,
+    pub compare_row: Option<RowInfo>,
+    /// The name of the field that the list has a column for.
+    pub compare_field: Option<String>,
+    /// The IDs of the pinned rows that are there.
+    pub pins: Vec<i32>,
+    /// Whether any param has a pinned row.
+    pub has_pins: bool,
+    pub version: u32,
+    pub docs: Vec<DocId>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+pub struct RowInfo {
+    pub row: u32,
+    pub id: i32,
+    pub name: String,
+}
+
+impl RowInfo {
+    fn new(doc: &ParamDoc, row: u32) -> Option<Self> {
+        let data = &doc.param().rows()[doc.index(row)?];
+        Some(Self { row, id: data.id, name: data.name.as_deref().unwrap_or_default().to_owned() })
+    }
+}
+
+fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
+    let banks = project.parts.get::<ParamBanks>()?;
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let stay = view.stay().and_then(|stay| banks.stay_param(stay.0));
+    let mut panel = RowsPanel {
+        stay: stay.map(|stay| stay.name.clone()),
+        version: project.version(),
+        docs: view.param().into_iter().chain(view.stay()).collect(),
+        ..RowsPanel::default()
+    };
+    let Some(doc) = shown(project, view)? else { return Ok(panel) };
+    let (found, error) = found(project, args.view, doc, view.row_search())?;
+    panel.param = Some(doc.id);
+    panel.param_name = doc.name.clone();
+    panel.search = view.row_search().to_owned();
+    panel.search_error = error;
+    panel.found = found.len();
+    panel.total = doc.rows().len();
+    panel.active = view.active_row().and_then(|row| RowInfo::new(doc, row));
+    panel.selected = view.rows().len();
+    panel.resettable = view.rows().iter().filter(|row| banks.vanilla_row(**row).is_some()).count();
+    panel.compare_row = view.compare_row().and_then(|row| RowInfo::new(doc, row));
+    let settings = project.shared.get::<Settings>();
+    let words = project.shared.get::<Localization>();
+    panel.compare_field = compared(project, doc, view, &settings, &words)?.map(|(fields, at)| fields.label(at, false));
+    let ids = |row: &u32| doc.param().rows()[doc.index(*row)?].id.into();
+    panel.pins = pinned(project, doc)?.iter().filter_map(ids).collect();
+    panel.has_pins = app_host::descriptor(project)?.pinned_rows.values().any(|pins| !pins.is_empty());
+    Ok(panel)
+}
+
+/// The param whose rows a view shows.
+fn shown<'a>(project: &'a Project, view: &ParamView) -> Result<Option<&'a ParamDoc>> {
+    let banks = project.parts.get::<ParamBanks>()?;
+    Ok(view.param().filter(|_| view.stay().is_none()).and_then(|param| banks.doc(param)))
+}
+
+/// The rows that pass a search, in their order. All of them when it doesn't work.
+fn found(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<(Vec<u32>, Option<String>)> {
+    if search.trim().is_empty() {
+        return Ok((doc.rows().to_vec(), None));
+    }
+    Ok(match RowSearch::parse(search, true).run(project, view, doc.id) {
+        Ok(rows) => (rows, None),
+        Err(error) => (doc.rows().to_vec(), Some(error.message)),
+    })
+}
+
+/// The rows of the main list, in their order. The pinned ones are in a list of their own unless the setting is off; then they
+/// are here, before the others, wherever they are in the param.
+struct Shown {
+    pins: Vec<u32>,
+    others: Vec<u32>,
+}
+
+fn in_list(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<Shown> {
+    let (mut others, _) = found(project, view, doc, search)?;
+    let mut pins = Vec::new();
+    if !project.shared.get::<Settings>().param_editor.ParamEditor_Row_List_Pinned_Stay_Visible {
+        pins = pinned(project, doc)?;
+        let hidden: HashSet<_> = pins.iter().collect();
+        others.retain(|row| !hidden.contains(row));
+    }
+    Ok(Shown { pins, others })
+}
+
+/// Pins are IDs. Of several rows with one, the first is shown.
+fn pinned(project: &Project, doc: &ParamDoc) -> Result<Vec<u32>> {
+    let pins = app_host::descriptor(project)?;
+    let Some(pins) = pins.pinned_rows.get(&doc.name) else { return Ok(Vec::new()) };
+    let mut seen = HashSet::new();
+    let first = |id: &i32| doc.rows_with_id(*id).next().map(|index| doc.row_uid(index));
+    Ok(pins.iter().filter(|id| seen.insert(**id)).filter_map(first).collect())
+}
+
+/// The field that has a column, as an index into the columns.
+fn compared<'a>(
+    project: &'a Project,
+    doc: &'a ParamDoc,
+    view: &ParamView,
+    settings: &'a Settings,
+    words: &'a Localization,
+) -> Result<Option<(Fields<'a>, usize)>> {
+    let (Some(field), Some(def)) = (view.compare_field(), doc.param().applied_paramdef()) else { return Ok(None) };
+    let columns = doc.param().columns();
+    let place = columns.iter().position(|column| column.field_index() == field as usize);
+    let assets = project.parts.get::<ParamAssets>()?;
+    Ok(place.map(|place| (Fields::new(assets, &settings.param_editor, words, def, columns), place)))
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub enum RowText {
+    Ids,
+    Names,
+    /// `1000;Kusabimaru`
+    IdsAndNames,
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct TextOfRows {
+    pub view: u32,
+    pub text: RowText,
+}
+
+/// The selected rows as text, one in each line, in the order of the param.
+fn text(project: &Project, args: TextOfRows) -> Result<String> {
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(String::new()) };
+    let mut rows: Vec<_> = view.rows().iter().filter_map(|row| doc.index(*row)).collect();
+    rows.sort_unstable();
+    let mut text = String::new();
+    for row in rows {
+        let row = &doc.param().rows()[row];
+        let name = row.name.as_deref().unwrap_or_default();
+        let _ = match args.text {
+            RowText::Ids => writeln!(text, "{}", row.id),
+            RowText::Names => writeln!(text, "{name}"),
+            RowText::IdsAndNames => writeln!(text, "{};{name}", row.id),
+        };
+    }
+    Ok(text)
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct PinRows {
+    pub view: u32,
+    pub change: RowPinChange,
+}
+
+/// The rows are the selected ones.
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub enum RowPinChange {
+    Pin,
+    Unpin,
+    /// All rows of the param.
+    Clear,
+    /// The pinned rows of every param.
+    ClearAll,
+}
+
+fn pin(project: &mut Project, args: PinRows) -> Result<()> {
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(()) };
+    let id = |row: &u32| Some(doc.param().rows()[doc.index(*row)?].id);
+    let ids: Vec<_> = view.rows().iter().filter_map(id).collect();
+    app_host::edit_descriptor(project, |descriptor| {
+        let all = &mut descriptor.pinned_rows;
+        if let RowPinChange::ClearAll = args.change {
+            return all.clear();
+        }
+        let pins = all.entry(doc.name.clone()).or_default();
+        match args.change {
+            RowPinChange::Pin => {
+                let mut there: HashSet<_> = pins.iter().copied().collect();
+                pins.extend(ids.into_iter().filter(|id| there.insert(*id)));
+            }
+            RowPinChange::Unpin => {
+                let gone: HashSet<_> = ids.into_iter().collect();
+                pins.retain(|id| !gone.contains(id));
+            }
+            RowPinChange::Clear | RowPinChange::ClearAll => pins.clear(),
+        }
+        if pins.is_empty() {
+            all.shift_remove(&doc.name);
+        }
+    })?;
+    pins_changed(project)
+}
+
+/// Adds every row that passes the search to the selection.
+fn select_all(project: &mut Project, args: Of) -> Result<()> {
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(()) };
+    let (rows, _) = found(project, args.view, doc, view.row_search())?;
+    ParamViews::update(project, args.view, |view| view.select(&rows, SelectMode::Add, None))
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct SelectId {
+    pub view: u32,
+    pub id: i32,
+}
+
+/// Selects the first row with an ID. The answer is the row, or null when there is none.
+fn select_id(project: &mut Project, args: SelectId) -> Result<Option<u32>> {
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(None) };
+    let Some(row) = doc.rows_with_id(args.id).next().map(|index| doc.row_uid(index)) else { return Ok(None) };
+    ParamViews::update(project, args.view, |view| view.select_row(Some(row)))?;
+    Ok(Some(row))
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct CompareRow {
+    pub view: u32,
+    /// Null ends the comparison.
+    pub row: Option<u32>,
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct StepRows {
+    pub view: u32,
+    pub down: bool,
+}
+
+/// Moves the selected rows, as one block, past the next row that the search shows. Null when there is none. Pinned rows at
+/// the top of the list aren't in their place, so nothing moves past them.
+fn step(project: &mut Project, args: StepRows) -> Result<Option<Changes>> {
+    project.take_back()?;
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(None) };
+    let rows = in_list(project, args.view, doc, view.row_search())?.others;
+    let is_selected = |row: &u32| view.is_selected(*row);
+    let neighbour = match args.down {
+        true => rows.iter().rposition(is_selected).and_then(|last| rows.get(last + 1)),
+        false => rows.iter().position(is_selected).filter(|first| *first > 0).map(|first| &rows[first - 1]),
+    };
+    let Some(index) = neighbour.and_then(|row| doc.index(*row)) else { return Ok(None) };
+    let action = ReorderRows::moved(project, doc, view.rows(), index + usize::from(args.down));
+    action.map(|action| project.execute(HISTORY, Box::new(action))).transpose()
+}
+
+/// The arguments of the list `param/rows`. The cells of a row are its ID, its name and the value of the field to compare,
+/// when there is one.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default)]
+struct ListArgs {
+    view: u32,
+    param: Option<DocId>,
+    search: String,
+    /// Only the pinned rows, whatever the search is.
+    pinned: bool,
+}
+
+struct RowList;
+
+impl ListSource for RowList {
+    fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
+        let args: ListArgs = parsed(args)?;
+        let doc = args.param.and_then(|param| project.parts.get::<ParamBanks>().ok()?.doc(param));
+        let Some(doc) = doc else { return Ok(ListContent::default()) };
+        let rows = match args.pinned {
+            true => pinned(project, doc)?,
+            false => {
+                let Shown { mut pins, others } = in_list(project, args.view, doc, &args.search)?;
+                pins.extend(others);
+                pins
+            }
+        };
+        Ok(ListContent { rows, docs: vec![doc.id] })
+    }
+
+    fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
+        let args: ListArgs = parsed(args)?;
+        let banks = project.parts.get::<ParamBanks>()?;
+        let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+        let Some(doc) = args.param.and_then(|param| banks.doc(param)) else {
+            return Ok(ids.iter().map(|id| ListRow::gone(*id)).collect());
+        };
+        let settings = project.shared.get::<Settings>();
+        let words = project.shared.get::<Localization>();
+        let is_shown = view.param() == Some(doc.id);
+        let compared = match is_shown {
+            true => compared(project, doc, view, &settings, &words)?,
+            false => None,
+        };
+        let row = |id: &u32| {
+            let Some(index) = doc.index(*id) else { return ListRow::gone(*id) };
+            let row = &doc.param().rows()[index];
+            let mut cells = vec![row.id.to_string(), row.name.as_deref().unwrap_or_default().to_owned()];
+            if let Some((fields, column)) = &compared {
+                let rules = InputRules::of(&settings, fields.meta(*column));
+                let value = doc.param().value(index, &doc.param().columns()[*column]);
+                cells.push(value.map(|value| format_field(&value, rules)).unwrap_or_default());
+            }
+            ListRow {
+                vanilla: banks.status(*id),
+                selected: is_shown && view.is_selected(*id),
+                active: is_shown && view.active_row() == Some(*id),
+                ..ListRow::new(*id, cells)
+            }
+        };
+        Ok(ids.iter().map(row).collect())
+    }
+
+    /// Answers a click in the list of a param that was left meanwhile with nothing.
+    fn select(&self, project: &mut Project, args: &Json, selection: ListSelection) -> Result<()> {
+        let args: ListArgs = parsed(args)?;
+        let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+        let Some(doc) = shown(project, view)?.filter(|doc| Some(doc.id) == args.param) else { return Ok(()) };
+        let is_all = selection.active.is_none() && !selection.ids.is_empty();
+        let rows: Vec<_> = match is_all && !args.pinned {
+            // What is searched for now, which the list may not show yet: the next key can be Delete
+            true => found(project, args.view, doc, view.row_search())?.0,
+            false => selection.ids.iter().copied().filter(|row| doc.index(*row).is_some()).collect(),
+        };
+        if rows.is_empty() && !selection.ids.is_empty() && !is_all {
+            return Ok(());
+        }
+        ParamViews::update(project, args.view, |view| view.select(&rows, selection.mode, selection.active))?;
+        ParamViews::activate(project, args.view)
+    }
+}
