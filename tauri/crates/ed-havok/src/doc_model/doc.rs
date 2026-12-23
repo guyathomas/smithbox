@@ -1,6 +1,9 @@
-use std::collections::BTreeMap;
+use std::any::{Any, TypeId};
+use std::collections::{BTreeMap, HashMap};
 use std::ops::Range;
 use std::sync::Arc;
+
+use parking_lot::Mutex;
 
 use sb_contract::{AppError, DocId, Part, Project, Result};
 use sb_edit::{DocKey, Edit, IdBlocks, IdMap, UnsavedRule};
@@ -20,6 +23,33 @@ pub struct HavokDoc {
     structure: u64,
     state: u64,
     moves: Moves,
+    made: Made,
+}
+
+/// What was made out of a document, with the number of the changes or of the structure that it was made for.
+#[derive(Debug, Default)]
+struct Made(Mutex<HashMap<TypeId, (u64, AnyArc)>>);
+
+type AnyArc = Arc<dyn Any + Send + Sync>;
+
+impl Clone for Made {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
+}
+
+impl Made {
+    fn get<T: Any + Send + Sync>(&self, number: u64, make: impl FnOnce() -> T) -> Arc<T> {
+        let key = TypeId::of::<T>();
+        let made = self.0.lock().get(&key).filter(|(made_for, _)| *made_for == number).map(|(_, made)| made.clone());
+        if let Some(made) = made.and_then(|made| made.downcast().ok()) {
+            return made;
+        }
+        // Not locked, because making it can ask for something else that is made
+        let made = Arc::new(make());
+        self.0.lock().insert(key, (number, made.clone()));
+        made
+    }
 }
 
 impl HavokDoc {
@@ -59,6 +89,16 @@ impl HavokDoc {
     /// same, lists of the objects are right, but not the values in them.
     pub fn structure(&self) -> u64 {
         self.structure
+    }
+
+    /// Something that is made out of the document and kept until objects are added or removed. There is one of each type.
+    pub fn by_structure<T: Any + Send + Sync>(&self, make: impl FnOnce(&HavokDocument) -> T) -> Arc<T> {
+        self.made.get(self.structure, || make(&self.document))
+    }
+
+    /// Something that is made out of the document and kept until anything in it changes. There is one of each type.
+    pub fn by_changes<T: Any + Send + Sync>(&self, make: impl FnOnce(&HavokDocument) -> T) -> Arc<T> {
+        self.made.get(self.changes, || make(&self.document))
     }
 
     pub(super) fn graph(&self) -> &ObjectGraph {
@@ -120,6 +160,7 @@ impl HavokDocs {
                 structure: 0,
                 state: 0,
                 moves: Moves::default(),
+                made: Made::default(),
             },
         );
         Ok(id)

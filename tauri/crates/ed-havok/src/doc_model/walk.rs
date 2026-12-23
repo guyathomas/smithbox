@@ -81,6 +81,17 @@ pub fn find_all(objects: &impl Objects, start: impl Into<Place>, identity: &str)
     walk.filter(|(_, record)| record.ty().is_a(identity)).map(|(place, _)| place).collect()
 }
 
+/// Each object and record that a record has in its fields and lists, in the order that the editors show them in. An object that is
+/// there more than once is given each time. Lists in lists aren't looked into.
+pub fn for_each_child<'a>(
+    objects: &'a impl Objects,
+    place: &Place,
+    record: &'a Record,
+    mut child: impl FnMut(Place, &'a Record),
+) {
+    for_children(objects, place, record, &class_of(record.ty()).links, false, &mut None, &mut child);
+}
+
 /// Calls a function with each object and record that a record has in the fields.
 pub(super) fn for_children<'a>(
     objects: &'a impl Objects,
