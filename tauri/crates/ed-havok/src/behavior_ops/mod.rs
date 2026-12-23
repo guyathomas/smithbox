@@ -10,13 +10,21 @@ mod duplicate;
 mod edit;
 mod events;
 mod placement;
+mod registration;
 mod states;
+mod template_animations;
+mod template_states;
+mod templates;
 
 pub use character::open_character_file;
 pub use duplicate::{Duplicate, NewAction};
 pub use edit::{BehaviorEdit, Context, Operation};
 pub use events::Event;
 pub use placement::Placement;
+pub use registration::{RegisterRow, RegisterStatus, RegisterTarget};
+pub use template_animations::{Added, CategoryAnimations, CategoryInputs, CategoryRow, CategoryStatus, CategoryTarget};
+pub use template_states::{StateEvent, StateInputs, StateRow, TemplateState};
+pub use templates::{BehaviorTemplate, TemplateGroup, TemplateNumber};
 
 use sb_contract::Registry;
 
