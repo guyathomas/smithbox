@@ -95,57 +95,10 @@ pub(super) fn parse_int(text: &str) -> Option<i32> {
 /// `float.TryParse` with the invariant culture. `NumberStyles.Float` has no `thousands`; without a style they are
 /// allowed, anywhere between the digits before the point.
 pub(super) fn parse_float(text: &str, thousands: bool) -> Option<f32> {
-    let is_white = |c: char| matches!(c, '\t'..='\r' | ' ');
-    let number = text.trim_start_matches(is_white);
-    // Nearly every text is a param's name
-    if !number.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '+' | '-' | '.')) {
-        return named_float(text);
+    if !thousands && text.contains(',') {
+        return None;
     }
-    let unsigned = number.strip_prefix(['+', '-']).unwrap_or(number);
-    let mut digits = String::with_capacity(number.len());
-    digits.push_str(&number[..number.len() - unsigned.len()]);
-
-    let mut rest = unsigned;
-    let (mut any_digit, mut point) = (false, false);
-    while let Some(c) = rest.chars().next() {
-        match c {
-            '0'..='9' => any_digit = true,
-            '.' if !point => point = true,
-            ',' if thousands && any_digit && !point => {
-                rest = &rest[1..];
-                continue;
-            }
-            _ => break,
-        }
-        digits.push(c);
-        rest = &rest[1..];
-    }
-    if !any_digit {
-        return named_float(text);
-    }
-    if let Some(exponent) = rest.strip_prefix(['e', 'E']) {
-        let number = exponent.strip_prefix(['+', '-']).unwrap_or(exponent);
-        let after = number.trim_start_matches(|c: char| c.is_ascii_digit());
-        if after.len() < number.len() {
-            digits.push_str(&rest[..rest.len() - after.len()]);
-            rest = after;
-        }
-    }
-    // .NET leaves null characters at the end out
-    let ends = rest.trim_start_matches(is_white).chars().all(|c| c == '\0');
-    ends.then(|| digits.parse().ok())?
-}
-
-fn named_float(text: &str) -> Option<f32> {
-    let text = text.trim();
-    let is = |name| text.eq_ignore_ascii_case(name);
-    if is("Infinity") || is("+Infinity") {
-        Some(f32::INFINITY)
-    } else if is("-Infinity") {
-        Some(f32::NEG_INFINITY)
-    } else {
-        (is("NaN") || is("+NaN") || is("-NaN")).then_some(f32::NAN)
-    }
+    sb_params::parse_f32(text).ok()
 }
 
 /// `Math.Min(value, 1)`, which keeps a NaN. `f32::min` doesn't.

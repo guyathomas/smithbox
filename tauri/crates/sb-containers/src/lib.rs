@@ -29,3 +29,4 @@ pub use game::Game;
 pub use path_hash::from_path_hash;
 pub use regulation::{decrypt_regulation, encrypt_regulation};
 pub use save::{decrypt_sl2_file, encrypt_sl2_file};
+pub use sort::sort_unstable_dotnet;

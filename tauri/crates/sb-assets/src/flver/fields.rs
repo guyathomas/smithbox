@@ -13,45 +13,13 @@ use super::flver2::{
     TilingType, VertexBuffer,
 };
 use super::{BufferLayout, Dummy, LayoutMember, LayoutSemantic, LayoutType, Node, Vertex, VertexColor};
+use crate::util::enums;
 use sb_fields::{
     Attribute, Described, EnumDesc, EnumOption, EnumRef, EnumRepr, EnumValue, Field, FieldError, FieldType, Items,
     NodeMut, Object, TypeDesc, TypeRef, Value,
 };
 use std::borrow::Cow;
 use std::sync::LazyLock;
-
-/// For enums of `file_enum!`, which only have their known values.
-macro_rules! enums {
-    ($($type:ident: $repr:ident $desc:ident as $name:literal { $($option:ident)* })*) => {$(
-        static $desc: EnumDesc = EnumDesc {
-            name: Cow::Borrowed($name),
-            repr: EnumRepr::$repr,
-            options: Cow::Borrowed(&[
-                $(EnumOption { name: Cow::Borrowed(stringify!($option)), value: $type::$option as i64 }),*
-            ]),
-            closed: true,
-        };
-
-        impl Field for $type {
-            fn field_type() -> FieldType {
-                FieldType::Enum(EnumRef::Static(&$desc))
-            }
-
-            fn get(&self) -> Value {
-                EnumValue { ty: EnumRef::Static(&$desc), value: *self as i64 }.into()
-            }
-
-            fn set(&mut self, value: Value) -> sb_fields::Result<()> {
-                let number = Self::field_type().convert(value)?.as_integer();
-                // The conversion only lets these through
-                if let Some(known) = [$($type::$option),*].into_iter().find(|option| Some(*option as i128) == number) {
-                    *self = known;
-                }
-                Ok(())
-            }
-        }
-    )*};
-}
 
 enums! {
     TilingType: U8 TILING_TYPE as "SoulsFormats.FLVER2+Texture+TilingType" {

@@ -215,8 +215,8 @@ fn numbers_are_parsed_as_in_dotnet() {
     for case in json_fixture("parse.json").as_array().unwrap() {
         let text = case["Text"].as_str().unwrap();
         let value = Value::Text(text.into());
-        let bits32 = |v: f32| format!("{:08X}", if v.is_nan() { 0x7FC00000 } else { v.to_bits() });
-        let bits64 = |v: f64| format!("{:016X}", if v.is_nan() { 0x7FF8000000000000 } else { v.to_bits() });
+        let bits32 = |v: f32| format!("{:08X}", v.to_bits());
+        let bits64 = |v: f64| format!("{:016X}", v.to_bits());
         // The fields of the XML with this version are the only ones with u64s
         let xml = format!(
             "<PARAMDEF><ParamType/><DataVersion>0</DataVersion><BigEndian>true</BigEndian><Unicode>true</Unicode>\

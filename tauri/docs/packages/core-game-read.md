@@ -57,6 +57,7 @@ The check:
 - **What is fatal in one file of an archive counts even if the check doesn't work for another.** In C# such an archive is saved.
 - **Findings of the same severity stay in the order in which they were found.** C# mixes them when there are more than 16.
 - **A big-endian BND4 is held whatever number of files it has.** With 128 to 255 files, for example, the check fails in C#, so the archive is saved.
+- **A model that says it has more nodes or face sets than it can hold is held.** In C# the check fails, so the model is saved.
 - **Graphics settings:** an empty field that starts where another one does is never said to have more than 255 values.
 - **Names with rare letters:** scenes of cutscenes are compared in lower case (C#: upper case), and `ſkeleton.hkx` counts as a skeleton.
 

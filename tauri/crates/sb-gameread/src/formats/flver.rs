@@ -1,4 +1,5 @@
 use crate::reader::GameFileReader;
+use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// 143C2B710, NR 143AB0D50: vertex type -> DXGI format. A type with no format gives the GPU an input it can't use.
@@ -416,6 +417,7 @@ impl<'a, 'r> Model<'a, 'r> {
             let (kind, semantic) = (self.file.u32(o + 8)?, self.file.u32(o + 0x0C)?);
             // 141B0E480
             if types.get(kind as usize).is_none_or(|format| *format == 0) {
+                self.file.count(Work::MESSAGE)?;
                 let message = format!(
                     "Buffer layout {i}, member {m} has type 0x{kind:X}, which {} has no format for. Meshes using it \
                      will be broken or missing.",
@@ -424,6 +426,7 @@ impl<'a, 'r> Model<'a, 'r> {
                 self.report.wrong("FLVER-LayoutType", o + 8, message);
             }
             if semantic >= game.flver_semantics {
+                self.file.count(Work::MESSAGE)?;
                 let message = format!(
                     "Buffer layout {i}, member {m} has semantic {semantic}, which {} doesn't know. Meshes using it \
                      will be broken or missing.",
@@ -831,7 +834,6 @@ impl Buffer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::work::Work;
     use crate::{testing, GameReadProfile, GameReadSeverity};
     use sb_containers::Game;
 

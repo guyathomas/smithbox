@@ -17,7 +17,7 @@ import {
 import { finishEdits } from '$lib/kit'
 import type { EditorInfo as EditorState, ListedProject } from '../../bindings/sb-core/app_host'
 import type { Settings } from '../../bindings/sb-settings/settings'
-import { panelsOf, tools as allTools, toolsPanel, type Context, type EditorInfo } from './define'
+import { panelsOf, tools as allTools, toolsOf, toolsPanel, type Context, type EditorInfo, type Tool } from './define'
 import { EditorDock } from './dock.svelte'
 import { editors, inOrder, PROJECT, SETTINGS } from './editors'
 import { addLine } from './log.svelte'
@@ -77,6 +77,8 @@ class Shell {
 
   readonly editorStates = new SvelteMap<ProjectId, EditorState[]>()
   readonly unsaved = new SvelteMap<ProjectId, readonly UnsavedFile[]>()
+  /** Whether a project has a tool, for those that it was asked about. */
+  readonly hasTool = new SvelteMap<ProjectId, ReadonlyMap<string, boolean>>()
   /** Those that were shown. They keep their state while another one is. */
   readonly docks = new SvelteMap<string, EditorDock>()
 
@@ -132,6 +134,33 @@ class Shell {
     return files?.filter((file) => file.editor === editor).length ?? 0
   }
 
+  /** The tools of an editor that a project has. None until that is known of all, so that the first one isn't another soon. */
+  toolsOf(editor: string, project: ProjectId | undefined): [string, Tool][] {
+    const all = toolsOf(editor)
+    const known = project === undefined ? undefined : this.hasTool.get(project)
+    if (all.some(([id, tool]) => tool.available && !known?.has(id))) return []
+    return all.filter(([id]) => known?.get(id) !== false)
+  }
+
+  /** Asks a project which tools of an editor it has. */
+  async askTools(editor: string, project: ProjectId) {
+    const ask = async ([id, { available }]: [string, Tool]) => {
+      if (!available) return
+      let is = false
+      let failure: unknown
+      try {
+        is = await available(projectApi(project))
+      } catch (error) {
+        failure = error
+      }
+      // Closed meanwhile
+      if (!this.open.some(({ id }) => id === project)) return
+      if (failure) report(failure)
+      this.hasTool.set(project, new Map(this.hasTool.get(project)).set(id, is))
+    }
+    await Promise.all(toolsOf(editor).map(ask))
+  }
+
   /** Shows an editor. False when the shown project doesn't have it. */
   activate(editor: string): boolean {
     if (editor !== PROJECT && editor !== SETTINGS && !this.available.some(({ id }) => id === editor)) return false
@@ -174,7 +203,7 @@ class Shell {
     this.open = open
     this.selected = selected
     const there = new Set(open.map((project) => project.id))
-    for (const map of [this.editorStates, this.unsaved]) {
+    for (const map of [this.editorStates, this.unsaved, this.hasTool]) {
       for (const id of [...map.keys()]) if (!there.has(id)) map.delete(id)
     }
     for (const [key, dock] of [...this.docks]) {
@@ -309,9 +338,14 @@ export function openPanel(id: string, options: { view?: number; focus?: boolean 
 /** The page that the Tools panel of an editor shows. */
 export const openTools = new SvelteMap<string, string>()
 
+/**
+ * Shows a tool. False when there is none with this id, or the shown project has said that it doesn't have it. It is asked when
+ * the editor is shown for the first time: before that this is true, and if the answer is no, the first tool is there.
+ */
 export function openTool(id: string): boolean {
   const editor = id.slice(0, id.indexOf('/'))
   if (!allTools.has(id)) return false
+  if (shell.selected !== null && shell.hasTool.get(shell.selected)?.get(id) === false) return false
   openTools.set(editor, id)
   return openPanel(toolsPanel(editor))
 }

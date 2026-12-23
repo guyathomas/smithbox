@@ -226,7 +226,7 @@ open_doc(DocKey::new("param", "NpcParam"), UnsavedRule::{Differs, AnyEdit}) -> R
 mark_unsaved(doc), update_unsaved(), check_version(doc, version), is_saving()
 project.documents() -> &Documents                // find(&key), key(doc), version(doc), is_open(doc), is_unsaved(doc), unsaved(editor), of(editor)
 pub struct IdMap;                                // id <-> own index (§4.6); IdBlocks<T>: which document a block of ids belongs to
-Compound::new(description, actions); .undone_forward()        // the viewport's
+Compound::new(description, actions); .actions()               // undoes the last one first
 save(&TaskContext, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
 PendingFile::new(name, docs, paths, |files: &SaveFiles| ..), ::bytes(name, docs, path, data), ::failed(name, docs, error); .on_saved(|project| ..)
 wait_for_saves(&TaskContext); recover(&host, Vec<Crashed { id, name }>) -> Vec<String>; is_recovering()
