@@ -27,6 +27,7 @@ pub fn register(r: &mut Registry) {
     r.query("param/structured/params", |project, (): ()| param_names(project));
     r.query("param/structured/fields", fields);
     r.query("param/structured/state", |project, args: Of| state(project, args.view));
+    r.query("param/structured/shown", shown_rows);
     r.edit("param/structured/find", find);
     r.edit("param/structured/clear", |project, args: Of| {
         project.parts.get_or_default::<Structured>().0.remove(&args.view);
@@ -518,6 +519,21 @@ fn show(project: &mut Project, view: u32, found: Match) -> Result<()> {
     ParamViews::activate(project, view)
 }
 
+#[derive(Debug, Clone, Deserialize, TS)]
+#[ts(rename = "MassEditShown")]
+pub struct Shown {
+    pub view: u32,
+    /// Of the list of the rows found.
+    pub search: String,
+    pub exact: bool,
+}
+
+/// How many of the rows found their list shows.
+fn shown_rows(project: &Project, args: Shown) -> Result<usize> {
+    let Shown { view, search, exact } = args;
+    Ok(MatchList::content(project, &ListArgs { view, search, exact, skipped: None })?.rows.len())
+}
+
 /// Rows that were deleted meanwhile are left out.
 struct MatchList;
 
@@ -530,15 +546,18 @@ impl MatchList {
         });
         matches.map_or(&[], Vec::as_slice)
     }
+
+    fn content(project: &Project, args: &ListArgs) -> Result<ListContent> {
+        // Two steps can skip a row for the same reason
+        let mut seen = HashSet::new();
+        let rows = Self::matches(project, args).iter().filter(|found| seen.insert(found.row));
+        content(project, args, rows.map(|found| (found.row, found)), |banks, _, found| found.label(banks))
+    }
 }
 
 impl ListSource for MatchList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
-        let args: ListArgs = super::parsed(args)?;
-        // Two steps can skip a row for the same reason
-        let mut seen = HashSet::new();
-        let rows = Self::matches(project, &args).iter().filter(|found| seen.insert(found.row));
-        content(project, &args, rows.map(|found| (found.row, found)), |banks, _, found| found.label(banks))
+        Self::content(project, &super::parsed(args)?)
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {

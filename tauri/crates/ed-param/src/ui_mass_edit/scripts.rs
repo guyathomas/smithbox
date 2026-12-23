@@ -4,7 +4,7 @@
 use std::fmt::Write;
 use std::path::Path;
 
-use sb_contract::{AppError, Registry, Result, TaskContext};
+use sb_contract::{AppError, InFile, Registry, Result, TaskContext};
 use sb_project::project_model::names::{culture_order, is_safe_file_name};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
@@ -15,6 +15,7 @@ use ts_rs::TS;
 pub fn register(r: &mut Registry) {
     r.task("param/scripts/list", |cx, (): ()| list(&cx));
     r.task("param/scripts/save", |cx, args| save(&cx, &args));
+    r.task("param/scripts/folder", |cx, (): ()| folder(&cx));
 }
 
 /// Of the project's own scripts.
@@ -30,14 +31,7 @@ pub struct Script {
     pub text: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
-pub struct Scripts {
-    pub scripts: Vec<Script>,
-    /// Where those of the project are.
-    pub folder: String,
-}
-
-fn list(cx: &TaskContext) -> Result<Scripts> {
+fn list(cx: &TaskContext) -> Result<Vec<Script>> {
     let (files, game) = cx.read(|project| {
         let model = project.parts.get::<ProjectModel>()?;
         Ok((project.parts.get::<ProjectFiles>()?.clone(), model.descriptor.project_type))
@@ -55,11 +49,10 @@ fn list(cx: &TaskContext) -> Result<Scripts> {
         let read = |name: &String| std::fs::read(folder.join(name)).map_err(AppError::from);
         add(cx, &mut scripts, found, "", read);
     }
-    let folder = VfsPath::new(FOLDER)?;
-    let own = files.project().list(&folder)?.into_iter().filter(|entry| !entry.is_folder);
+    let own = files.project().list(&VfsPath::new(FOLDER)?)?.into_iter().filter(|entry| !entry.is_folder);
     let read = |name: &String| Ok(files.project().read(&VfsPath::new(&format!("{FOLDER}/{name}"))?)?.to_vec());
     add(cx, &mut scripts, own.map(|entry| entry.name).collect(), "Project: ", read);
-    Ok(Scripts { scripts, folder: files.root().join(folder.relative()).display().to_string() })
+    Ok(scripts)
 }
 
 fn files_in(folder: &Path) -> std::io::Result<Vec<String>> {
@@ -158,6 +151,14 @@ fn save(cx: &TaskContext, args: &SaveScript) -> Result<String> {
     })?;
     tracing::info!("{}", words.format("PARAM_MassEdit_Log_Saved_Template", &[name, &place]));
     Ok(place)
+}
+
+/// Where the scripts of the project are, to show it to the user. It is made when there is none yet.
+fn folder(cx: &TaskContext) -> Result<String> {
+    let files = cx.read(|project| Ok(project.parts.get::<ProjectFiles>()?.clone()))?;
+    let folder = files.root().join(FOLDER);
+    std::fs::create_dir_all(&folder).in_file(&folder)?;
+    Ok(folder.display().to_string())
 }
 
 #[cfg(test)]

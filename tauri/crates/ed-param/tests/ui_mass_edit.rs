@@ -469,6 +469,9 @@ fn finding_and_changing_in_a_view() {
         ["EquipMtrlSetParam  300  second", "MaterialEx  200"]
     );
     assert_eq!(texts(json!({ "view": 0, "search": "materialex  200", "exact": true })), ["MaterialEx  200"]);
+    let shown =
+        |search: &str| world.call("param/structured/shown", json!({ "view": 0, "search": search, "exact": false }));
+    assert_eq!((shown("ex  200"), shown("")), (json!(1), json!(5)));
 
     // Steps that aren't filled in are left out
     assert!(world.plan(&["materialId\tAdd\t\t", "\tSet\t1\t"]).plan.is_none());
@@ -604,14 +607,11 @@ fn scripts_of_the_program_and_the_project() {
     let world = World::new();
     let names = || {
         let scripts = world.task("param/scripts/list", Json::Null).unwrap();
-        scripts["scripts"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|script| script["name"].as_str().unwrap().to_owned())
-            .collect::<Vec<_>>()
+        scripts.as_array().unwrap().iter().map(|script| script["name"].as_str().unwrap().to_owned()).collect::<Vec<_>>()
     };
     assert_eq!(names(), ["FieldMerge", "QuickMerge", "GenerateAffinity", "GenerateAlteration"]);
+    let folder = || world.task("param/scripts/folder", Json::Null).unwrap().as_str().unwrap().to_owned();
+    assert_eq!(fs::read_dir(folder()).unwrap().count(), 0);
 
     let save =
         |name: &str| world.task("param/scripts/save", json!({ "name": name, "text": "newvar é:1;\nvars é: + 1;" }));
@@ -619,9 +619,9 @@ fn scripts_of_the_program_and_the_project() {
     assert_eq!(fs::read_to_string(place.as_str().unwrap()).unwrap(), "newvar é:1;\nvars é: + 1;");
     assert_eq!(names().last().unwrap(), "Project: Größe");
     let scripts = world.task("param/scripts/list", Json::Null).unwrap();
-    let script = scripts["scripts"].as_array().unwrap().last().unwrap().clone();
+    let script = scripts.as_array().unwrap().last().unwrap().clone();
     assert_eq!((&script["file"], &script["text"]), (&json!("Größe"), &json!("newvar é:1;\nvars é: + 1;")));
-    assert!(Path::new(scripts["folder"].as_str().unwrap()).join("Größe.txt").exists());
+    assert!(Path::new(&folder()).join("Größe.txt").exists());
 
     for (name, message) in [
         ("", "The Mass Edit template name can't be empty."),

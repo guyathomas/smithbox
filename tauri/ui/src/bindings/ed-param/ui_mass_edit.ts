@@ -89,6 +89,12 @@ params: Array<string>, filter: MassEditFilter, };
 
 export type MassEditScope = "SelectedRows" | "ActiveParam" | "ChosenParams" | "AllParams";
 
+export type MassEditShown = { view: number, 
+/**
+ * Of the list of the rows found.
+ */
+search: string, exact: boolean, };
+
 /**
  * Changes that can't be made, for one reason.
  */
@@ -139,12 +145,6 @@ file: string,
  */
 text: string, };
 
-export type Scripts = { scripts: Array<Script>, 
-/**
- * Where those of the project are.
- */
-folder: string, };
-
 export type StructuredOf = { view: number, };
 
 /**
@@ -168,9 +168,11 @@ problem: string | null, found: FoundRows | null, plan: PlannedChanges | null, ap
 export const kinds = {
   'param/scripts/list': 'task',
   'param/scripts/save': 'task',
+  'param/scripts/folder': 'task',
   'param/structured/params': 'query',
   'param/structured/fields': 'query',
   'param/structured/state': 'query',
+  'param/structured/shown': 'query',
   'param/structured/find': 'edit',
   'param/structured/clear': 'edit',
   'param/structured/plan': 'edit',
@@ -183,6 +185,7 @@ declare module '$lib/api' {
     'param/structured/params': { args: null; result: Array<string> }
     'param/structured/fields': { args: MassEditFieldsIn; result: MassEditFields }
     'param/structured/state': { args: StructuredOf; result: StructuredState }
+    'param/structured/shown': { args: MassEditShown; result: number }
     'param/structured/find': { args: MassEditFind; result: StructuredState }
     'param/structured/clear': { args: StructuredOf; result: null }
     'param/structured/plan': { args: MassEditSteps; result: StructuredState }
@@ -190,7 +193,8 @@ declare module '$lib/api' {
     'param/structured/delete': { args: StructuredOf; result: StructuredState }
   }
   interface ProjectTasks {
-    'param/scripts/list': { args: null; result: Scripts }
+    'param/scripts/list': { args: null; result: Array<Script> }
     'param/scripts/save': { args: SaveScript; result: string }
+    'param/scripts/folder': { args: null; result: string }
   }
 }
