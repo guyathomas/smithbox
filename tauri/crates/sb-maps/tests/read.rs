@@ -313,21 +313,13 @@ fn maps_are_saved_as_the_reference_saves_them() {
         add_all(map.events_mut(), &snapshots(edited.events()));
         add_all(map.parts_mut(), &snapshots(edited.parts()));
         if let Some(poses) = poses(&mut map) {
-            add_all(poses, &snapshots(edited.clone().param_mut(poses_name(game)).unwrap()));
+            add_all(poses, &snapshots(self::poses(&mut edited.clone()).unwrap()));
         }
         let loaded = entries(original.models()).map(|model| (model.name().to_owned(), Some(snapshot(model))));
         let used = renamed.iter().filter(|(part, _)| *part != "removed").map(|(_, model)| (model.clone(), None));
         assert_eq!(map.add_models(MAP, loaded.chain(used)).unwrap(), [""; 0], "{name}");
         assert!(as_the_reference(map.clone()).to_bytes().unwrap() == saved, "{name}");
         assert_eq!(map, edited, "{name}");
-    }
-}
-
-fn poses_name(game: ProjectType) -> &'static str {
-    if matches!(game, ProjectType::DS2 | ProjectType::DS2S) {
-        "PartPoses"
-    } else {
-        "PartsPoses"
     }
 }
 
@@ -412,8 +404,12 @@ fn games_without_a_reader_are_refused() {
     for game in [ProjectType::DB, ProjectType::Undefined] {
         assert!(!MapFile::is_supported(game));
         assert_eq!(MapFile::new(game).unwrap_err().code, ErrorCode::Unsupported);
-        let error = MapFile::read(game, &map_bytes("er_original"), &ReadOptions::default()).unwrap_err();
-        assert_eq!(error.code, ErrorCode::Unsupported);
+        // Whatever the data is: its compression may not be supported either
+        for data in [&map_bytes("er_original")[..], b"DCX\0", b""] {
+            let error = MapFile::read(game, data, &ReadOptions::default()).unwrap_err();
+            assert_eq!(error.code, ErrorCode::Unsupported);
+            assert!(error.message.contains(&format!("{game:?}")), "{error:?}");
+        }
     }
     assert!(ProjectType::GAMES.into_iter().filter(|game| MapFile::is_supported(*game)).count() == 12);
 }
@@ -424,11 +420,22 @@ fn settings_say_how_strictly_to_read() {
     assert_eq!(read_options(ProjectType::ER, &settings), ReadOptions::default());
     settings.program.System_Ignore_Read_Asserts = true;
     settings.program.System_Apply_DCX_Heuristic = true;
-    let fallback = |game| read_options(game, &settings).dcx_fallback;
-    assert!(read_options(ProjectType::ER, &settings).ignore_asserts);
-    assert_eq!(fallback(ProjectType::ER), Some(DcxType::DcxDflt11000_44_9_15));
-    assert_eq!(fallback(ProjectType::DS1R), Some(DcxType::DcxDflt10000_24_9));
-    assert_eq!((fallback(ProjectType::AC6), fallback(ProjectType::DES)), (None, None));
+    for game in ProjectType::GAMES {
+        use ProjectType::*;
+        // `DCX.Decompress`
+        let fallback = match game {
+            DS1 | DS1R | DS2 | DS2S => Some(DcxType::DcxDflt10000_24_9),
+            BB | DS3 => Some(DcxType::DcxDflt10000_44_9),
+            SDT => Some(DcxType::DcxDflt11000_44_9),
+            ER => Some(DcxType::DcxDflt11000_44_9_15),
+            _ => None,
+        };
+        assert_eq!(
+            read_options(game, &settings),
+            ReadOptions { ignore_asserts: true, dcx_fallback: fallback },
+            "{game:?}"
+        );
+    }
 }
 
 // ---- A project on disk ----
@@ -527,6 +534,7 @@ fn maps_of_a_project_are_listed() {
 struct Messages {
     missing: String,
     damaged: String,
+    unreadable: String,
 }
 
 #[test]
@@ -552,9 +560,12 @@ fn maps_are_read_and_saved_in_a_project() {
     assert_eq!((error.code, error.message.as_str()), (ErrorCode::Invalid, messages.damaged.as_str()));
     assert!(error.details.as_ref().unwrap().contains(map.path.as_str()) && error.details.unwrap().lines().count() == 2);
     fs::remove_file(world.folder.join(project_file)).unwrap();
-    fs::create_dir(world.folder.join(project_file)).unwrap();
-    assert_eq!(reader.read(&map).unwrap_err().code, ErrorCode::Io);
-    fs::remove_dir(world.folder.join(project_file)).unwrap();
+    // As on a drive that was pulled out
+    let folders = ["project", "gone"].map(|folder| world.folder.join(folder));
+    fs::rename(&folders[0], &folders[1]).unwrap();
+    let error = reader.read(&map).unwrap_err();
+    assert_eq!((error.code, error.message), (ErrorCode::Io, messages.unreadable));
+    fs::rename(&folders[1], &folders[0]).unwrap();
 
     // The game's, until the project has its own
     let original = map_bytes("er_original");
@@ -621,6 +632,15 @@ fn an_open_map_comes_before_the_saved_one() {
     let broken = MapSnapshot { bytes: vec![0; 9], ..MapSnapshot::clone(&open) };
     let error = reader.read_open_or_saved(&map, Some(&broken)).unwrap_err();
     assert_eq!(error.message, format!("Failed to read MSB file: {}", map.path.as_str()));
+
+    // As strictly as the user wants
+    let mut odd = saved.clone();
+    let MapFile::DS3(msb) = &mut odd else { unreachable!() };
+    msb.regions.version = 4;
+    let open = MapSnapshot { bytes: odd.to_bytes().unwrap(), ..broken };
+    assert_eq!(reader.read_open_or_saved(&map, Some(&open)).unwrap_err().code, ErrorCode::Invalid);
+    world.shared.update(|settings: &mut Settings| settings.program.System_Ignore_Read_Asserts = true);
+    assert_eq!(world.reader().read_open_or_saved(&map, Some(&open)).unwrap(), odd);
 }
 
 /// The one test here that depends on the folder of the library, which is a setting of the whole process.

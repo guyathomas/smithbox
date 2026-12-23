@@ -29,7 +29,9 @@ public sealed class MapRead : IFixtureGenerator
     [
         "m000001", "M000001", "m000002", "m000010", "m-1", "m_1", "m 1", "m1", "M", "m", "m火1", "m000001 {2}", "h000000", "H1", "h", "o000000", "O000000",
         "o00_0000", "o12", "o1", "O", "n0000B1", "N0000B1", "n", "c0000", "C0000", "c0000 {2}", "c1000", "c", "aeg001_002", "AEG001_002", "AEG001_002 {2}",
-        "aEg099_001", "AEG12", "aeg123", "aeg", "ae", "aep001_002", "AEP001_002", "Aep12", "aep", "x1234", "l000001", "", " m1", "_m", "1m",
+        "aEg099_001", "AEG12", "aeg123", "aeg", "ae", "aep001_002", "AEP001_002", "Aep12", "aep", "x1234", "l000001", "", " m1", "_m", "1m", "mf1", "mé1", "me1", "m'1",
+        // The same as m1 in culture order, so they stay in the order they are given in
+        "m\u00AD1", "m1\u200B",
     ];
 
     private sealed record Game(ProjectType Type, string Map, string Name);
@@ -290,7 +292,9 @@ public sealed class MapRead : IFixtureGenerator
             }
             var missing = Load();
             entry.VFS.ProjectFS.WriteFile(file.Path, "not a map"u8.ToArray());
-            return new { Missing = missing, Damaged = Load() };
+            var damaged = Load();
+            using var locked = File.Open(Path.Join(temp, "project", file.Path), FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+            return new { Missing = missing, Damaged = damaged, Unreadable = Load() };
         }
         finally
         {

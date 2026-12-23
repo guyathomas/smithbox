@@ -56,38 +56,29 @@ macro_rules! without_entries {
     };
 }
 
-/// Makes the variant of a game from an expression that has the type of its map.
-macro_rules! make_map {
-    ($game:expr, $value:expr) => {
-        match $game {
-            ProjectType::DES => MapFile::DES($value),
-            ProjectType::DS1 | ProjectType::DS1R => MapFile::DS1($value),
-            ProjectType::DS2 | ProjectType::DS2S => MapFile::DS2($value),
-            ProjectType::BB => MapFile::BB($value),
-            ProjectType::DS3 => MapFile::DS3($value),
-            ProjectType::SDT => MapFile::SDT($value),
-            ProjectType::ER => MapFile::ER($value),
-            ProjectType::NR => MapFile::NR($value),
-            ProjectType::AC6 => MapFile::AC6($value),
-            ProjectType::DB_NT => MapFile::DB_NT($value),
-            ProjectType::DB | ProjectType::Undefined => return Err(unsupported($game)),
-        }
-    };
-}
-
-fn unsupported(game: ProjectType) -> AppError {
-    AppError::unsupported(format!("Maps of {game:?} can't be read"))
-}
-
 impl MapFile {
-    /// Whether the maps of a game can be read. Those of The Duskbloods can't yet, but for its network test.
+    /// Whether the maps of a game can be read. Those of The Duskbloods can't yet, only those of its network test.
     pub fn is_supported(game: ProjectType) -> bool {
         !matches!(game, ProjectType::DB | ProjectType::Undefined)
     }
 
     /// An empty map.
     pub fn new(game: ProjectType) -> Result<Self> {
-        Ok(make_map!(game, Default::default()))
+        Ok(match game {
+            ProjectType::DES => Self::DES(Default::default()),
+            ProjectType::DS1 | ProjectType::DS1R => Self::DS1(Default::default()),
+            ProjectType::DS2 | ProjectType::DS2S => Self::DS2(Default::default()),
+            ProjectType::BB => Self::BB(Default::default()),
+            ProjectType::DS3 => Self::DS3(Default::default()),
+            ProjectType::SDT => Self::SDT(Default::default()),
+            ProjectType::ER => Self::ER(Default::default()),
+            ProjectType::NR => Self::NR(Default::default()),
+            ProjectType::AC6 => Self::AC6(Default::default()),
+            ProjectType::DB_NT => Self::DB_NT(Default::default()),
+            ProjectType::DB | ProjectType::Undefined => {
+                return Err(AppError::unsupported(format!("Maps of {game:?} can't be read")));
+            }
+        })
     }
 
     /// The map to put the edited models, parts, regions and events into (`CreateForWrite`). What the editor doesn't
@@ -117,8 +108,11 @@ impl MapFile {
 
     /// Reads a map file, compressed or not.
     pub fn read(game: ProjectType, data: &[u8], options: &ReadOptions) -> Result<Self> {
+        // This comes first, so that a game without support is what the error says, and not its compression
+        let mut map = Self::new(game)?;
         let (data, _) = dcx::unwrap_dcx(data, options)?;
-        Ok(make_map!(game, SoulsFile::from_bytes_with(&data, options.ignore_asserts)?))
+        with_map!(&mut map, msb => *msb = SoulsFile::from_bytes_with(&data, options.ignore_asserts)?);
+        Ok(map)
     }
 
     /// The file without compression.

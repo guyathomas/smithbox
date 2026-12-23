@@ -54,7 +54,7 @@ const BB: &[Rule] = &[
     rule("m", "MapPiece", |map, name| format!(r"N:\SPRJ\data\Model\map\{map}\sib\{name}A{}.sib", area(map))),
     rule("h", "Collision", |map, name| format!(r"N:\SPRJ\data\Model\map\{map}\hkt\{name}A{}.hkt", area(map))),
     rule("o", "Object", |_, name| format!(r"N:\SPRJ\data\Model\obj\{}\{name}\sib\{name}.sib", part(name, 0, 3))),
-    // As the game's maps have it
+    // The game's own maps have this one in upper case
     rule("c", "Enemy", |_, name| {
         let extension = if name == "c0000" { "SIB" } else { "sib" };
         format!(r"N:\SPRJ\data\Model\chr\{name}\sib\{name}.{extension}")
@@ -129,9 +129,9 @@ impl MapFile {
         }
     }
 
-    /// Adds a model for every name, in the order the games have them. One that the map had when it was read is added as
-    /// it is, so that a map without changes is written as it was. Without one it is made from how the name begins. A
-    /// name can be given more than once.
+    /// Adds a model for every name, in .NET's order of the names. One that the map had when it was read is added as it
+    /// is, so that a map without changes is written as it was. Without one it is made from how the name begins. A name
+    /// can be given more than once.
     ///
     /// Returns the names that say nothing about the kind of model. They get none, and a part that uses one keeps the
     /// map from being written ([`Msb::missing_references`](sb_msb::Msb::missing_references) has those parts).
