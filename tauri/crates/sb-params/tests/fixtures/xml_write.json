@@ -1,0 +1,8 @@
+[
+  "\uFEFF<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PARAMDEF XmlVersion=\"3\">\n  <ParamType />\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>False</Unicode>\n  <FormatVersion>202</FormatVersion>\n  <Fields>\n    <!-- +0x0 -->\n    <Field Def=\"u8 a\">\n      <DisplayName />\n      <Enum />\n      <Description />\n      <DisplayFormat />\n      <EditFlags>10</EditFlags>\n    </Field>\n  </Fields>\n</PARAMDEF>",
+  "\uFEFF<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PARAMDEF XmlVersion=\"3\">\n  <ParamType />\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>False</Unicode>\n  <FormatVersion>202</FormatVersion>\n  <Fields>\n    <!-- +0x0 -->\n    <Field Def=\"s32 b&lt;&amp;&gt;&quot;'&#x9;&#xD;&#xA; = 1.25\">\n      <DisplayName>b&lt;&amp;&gt;\"'\t\n\n \n</DisplayName>\n      <Minimum>0</Minimum>\n      <Maximum>3</Maximum>\n      <Increment>NaN</Increment>\n    </Field>\n  </Fields>\n</PARAMDEF>",
+  null,
+  "\uFEFF<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<PARAMDEF XmlVersion=\"3\">\n  <ParamType />\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>False</Unicode>\n  <FormatVersion>203</FormatVersion>\n  <Fields>\n    <!-- +0x0 -->\n    <Field Def=\"u8 a = 0\">\n      <DisplayName />\n      <Enum />\n      <Description />\n      <DisplayFormat />\n      <EditFlags>10</EditFlags>\n    </Field>\n  </Fields>\n</PARAMDEF>",
+  null,
+  null
+]

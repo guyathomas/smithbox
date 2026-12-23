@@ -1,0 +1,7423 @@
+[
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 0,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        352
+      ],
+      [
+        0,
+        0,
+        362
+      ],
+      [
+        33,
+        33,
+        368
+      ],
+      [
+        0,
+        0,
+        401
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 401,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 706,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        352
+      ],
+      [
+        0,
+        0,
+        362
+      ],
+      [
+        33,
+        33,
+        368
+      ],
+      [
+        0,
+        0,
+        401
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 1107,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 46,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 1412,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        304
+      ],
+      [
+        0,
+        0,
+        314
+      ],
+      [
+        33,
+        33,
+        320
+      ],
+      [
+        0,
+        0,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 1765,
+      "Bhd": 385,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        336
+      ],
+      [
+        0,
+        0,
+        346
+      ],
+      [
+        33,
+        33,
+        352
+      ],
+      [
+        0,
+        0,
+        385
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 2150,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        304
+      ],
+      [
+        0,
+        0,
+        314
+      ],
+      [
+        33,
+        33,
+        320
+      ],
+      [
+        0,
+        0,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 2503,
+      "Bhd": 385,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 62,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        336
+      ],
+      [
+        0,
+        0,
+        346
+      ],
+      [
+        33,
+        33,
+        352
+      ],
+      [
+        0,
+        0,
+        385
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 2888,
+      "Bhd": 193,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        144
+      ],
+      [
+        0,
+        -1,
+        154
+      ],
+      [
+        33,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        193
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 3081,
+      "Bhd": 193,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        144
+      ],
+      [
+        0,
+        -1,
+        154
+      ],
+      [
+        33,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        193
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 3274,
+      "Bhd": 193,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        144
+      ],
+      [
+        0,
+        -1,
+        154
+      ],
+      [
+        33,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        193
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 3467,
+      "Bhd": 193,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 0,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        144
+      ],
+      [
+        0,
+        -1,
+        154
+      ],
+      [
+        33,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        193
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 3660,
+      "Bhd": 209,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        170
+      ],
+      [
+        33,
+        -1,
+        176
+      ],
+      [
+        0,
+        -1,
+        209
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 3869,
+      "Bhd": 209,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        170
+      ],
+      [
+        33,
+        -1,
+        176
+      ],
+      [
+        0,
+        -1,
+        209
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 4078,
+      "Bhd": 209,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        170
+      ],
+      [
+        33,
+        -1,
+        176
+      ],
+      [
+        0,
+        -1,
+        209
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 4287,
+      "Bhd": 209,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": null,
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": null,
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        160
+      ],
+      [
+        0,
+        -1,
+        170
+      ],
+      [
+        33,
+        -1,
+        176
+      ],
+      [
+        0,
+        -1,
+        209
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 4496,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        272
+      ],
+      [
+        0,
+        -1,
+        282
+      ],
+      [
+        33,
+        -1,
+        288
+      ],
+      [
+        0,
+        -1,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 4817,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        304
+      ],
+      [
+        0,
+        -1,
+        314
+      ],
+      [
+        33,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 5170,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        272
+      ],
+      [
+        0,
+        -1,
+        282
+      ],
+      [
+        33,
+        -1,
+        288
+      ],
+      [
+        0,
+        -1,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 5491,
+      "Bhd": 289,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 4,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        240
+      ],
+      [
+        0,
+        -1,
+        250
+      ],
+      [
+        33,
+        -1,
+        256
+      ],
+      [
+        0,
+        -1,
+        289
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 5780,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        304
+      ],
+      [
+        0,
+        -1,
+        314
+      ],
+      [
+        33,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 6133,
+      "Bhd": 257,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        208
+      ],
+      [
+        0,
+        -1,
+        218
+      ],
+      [
+        33,
+        -1,
+        224
+      ],
+      [
+        0,
+        -1,
+        257
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 6390,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        304
+      ],
+      [
+        0,
+        -1,
+        314
+      ],
+      [
+        33,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 6743,
+      "Bhd": 257,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 8,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        208
+      ],
+      [
+        0,
+        -1,
+        218
+      ],
+      [
+        33,
+        -1,
+        224
+      ],
+      [
+        0,
+        -1,
+        257
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 7000,
+      "Bhd": 289,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        240
+      ],
+      [
+        0,
+        -1,
+        250
+      ],
+      [
+        33,
+        -1,
+        256
+      ],
+      [
+        0,
+        -1,
+        289
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 7289,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        272
+      ],
+      [
+        0,
+        -1,
+        282
+      ],
+      [
+        33,
+        -1,
+        288
+      ],
+      [
+        0,
+        -1,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 7610,
+      "Bhd": 289,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        240
+      ],
+      [
+        0,
+        -1,
+        250
+      ],
+      [
+        33,
+        -1,
+        256
+      ],
+      [
+        0,
+        -1,
+        289
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 7899,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 12,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        272
+      ],
+      [
+        0,
+        -1,
+        282
+      ],
+      [
+        33,
+        -1,
+        288
+      ],
+      [
+        0,
+        -1,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 8220,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        272
+      ],
+      [
+        0,
+        0,
+        282
+      ],
+      [
+        33,
+        33,
+        288
+      ],
+      [
+        0,
+        0,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 8541,
+      "Bhd": 289,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        240
+      ],
+      [
+        0,
+        0,
+        250
+      ],
+      [
+        33,
+        33,
+        256
+      ],
+      [
+        0,
+        0,
+        289
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 8830,
+      "Bhd": 385,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        336
+      ],
+      [
+        0,
+        0,
+        346
+      ],
+      [
+        33,
+        33,
+        352
+      ],
+      [
+        0,
+        0,
+        385
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 9215,
+      "Bhd": 289,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 36,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        240
+      ],
+      [
+        0,
+        0,
+        250
+      ],
+      [
+        33,
+        33,
+        256
+      ],
+      [
+        0,
+        0,
+        289
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 9504,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        330
+      ],
+      [
+        33,
+        -1,
+        336
+      ],
+      [
+        0,
+        -1,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 9873,
+      "Bhd": 273,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        224
+      ],
+      [
+        0,
+        -1,
+        234
+      ],
+      [
+        33,
+        -1,
+        240
+      ],
+      [
+        0,
+        -1,
+        273
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 10146,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        256
+      ],
+      [
+        0,
+        -1,
+        266
+      ],
+      [
+        33,
+        -1,
+        272
+      ],
+      [
+        0,
+        -1,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 10451,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 84,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        288
+      ],
+      [
+        0,
+        -1,
+        298
+      ],
+      [
+        33,
+        -1,
+        304
+      ],
+      [
+        0,
+        -1,
+        337
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 10788,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        288
+      ],
+      [
+        0,
+        0,
+        298
+      ],
+      [
+        33,
+        33,
+        304
+      ],
+      [
+        0,
+        0,
+        337
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 11125,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        320
+      ],
+      [
+        0,
+        0,
+        330
+      ],
+      [
+        33,
+        33,
+        336
+      ],
+      [
+        0,
+        0,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 11494,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        288
+      ],
+      [
+        0,
+        0,
+        298
+      ],
+      [
+        33,
+        33,
+        304
+      ],
+      [
+        0,
+        0,
+        337
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 11831,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 116,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 12136,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        352
+      ],
+      [
+        0,
+        0,
+        362
+      ],
+      [
+        33,
+        33,
+        368
+      ],
+      [
+        0,
+        0,
+        401
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 12537,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 12842,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        352
+      ],
+      [
+        0,
+        0,
+        362
+      ],
+      [
+        33,
+        33,
+        368
+      ],
+      [
+        0,
+        0,
+        401
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 13243,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 47,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 13548,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        288
+      ],
+      [
+        0,
+        0,
+        298
+      ],
+      [
+        33,
+        33,
+        304
+      ],
+      [
+        0,
+        0,
+        337
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 13885,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        320
+      ],
+      [
+        0,
+        0,
+        330
+      ],
+      [
+        33,
+        33,
+        336
+      ],
+      [
+        0,
+        0,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 14254,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        288
+      ],
+      [
+        0,
+        0,
+        298
+      ],
+      [
+        33,
+        33,
+        304
+      ],
+      [
+        0,
+        0,
+        337
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 14591,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 110,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        320
+      ],
+      [
+        0,
+        0,
+        330
+      ],
+      [
+        33,
+        33,
+        336
+      ],
+      [
+        0,
+        0,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 14960,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 117,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        288
+      ],
+      [
+        0,
+        0,
+        -21474836182
+      ],
+      [
+        33,
+        33,
+        72623859706102064
+      ],
+      [
+        0,
+        0,
+        38654706001
+      ]
+    ],
+    "RewrittenSame": false,
+    "Rewritten": {
+      "Offset": 15297,
+      "Bhd": 337,
+      "Bdt": 0
+    }
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 15634,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 15939,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": "ArgumentOutOfRangeException",
+    "Read": null,
+    "Headers": null,
+    "RewrittenSame": false,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 16340,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 174,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 16645,
+      "Bhd": 401,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 245,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -1,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": -1,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": -1,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        352
+      ],
+      [
+        0,
+        0,
+        -21474836118
+      ],
+      [
+        33,
+        33,
+        72623859706102128
+      ],
+      [
+        0,
+        0,
+        38654706065
+      ]
+    ],
+    "RewrittenSame": false,
+    "Rewritten": {
+      "Offset": 17046,
+      "Bhd": 401,
+      "Bdt": 0
+    }
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 17447,
+      "Bhd": 305,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        256
+      ],
+      [
+        0,
+        0,
+        266
+      ],
+      [
+        33,
+        33,
+        272
+      ],
+      [
+        0,
+        0,
+        305
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 17752,
+      "Bhd": 337,
+      "Bdt": 0
+    },
+    "ReadError": "ArgumentOutOfRangeException",
+    "Read": null,
+    "Headers": null,
+    "RewrittenSame": false,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 18089,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 175,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        320
+      ],
+      [
+        0,
+        0,
+        330
+      ],
+      [
+        33,
+        33,
+        336
+      ],
+      [
+        0,
+        0,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 18458,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        304
+      ],
+      [
+        0,
+        0,
+        314
+      ],
+      [
+        33,
+        33,
+        320
+      ],
+      [
+        0,
+        0,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 18811,
+      "Bhd": 385,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        336
+      ],
+      [
+        0,
+        0,
+        346
+      ],
+      [
+        33,
+        33,
+        352
+      ],
+      [
+        0,
+        0,
+        385
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 19196,
+      "Bhd": 353,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": true,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 1,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        304
+      ],
+      [
+        0,
+        0,
+        314
+      ],
+      [
+        33,
+        33,
+        320
+      ],
+      [
+        0,
+        0,
+        353
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 19549,
+      "Bhd": 321,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 255,
+      "BigEndian": false,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 128,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        10,
+        272
+      ],
+      [
+        0,
+        0,
+        282
+      ],
+      [
+        33,
+        33,
+        288
+      ],
+      [
+        0,
+        0,
+        321
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": []
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 19870,
+      "Bhd": 96,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": []
+    },
+    "Headers": [],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 6,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": []
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 19966,
+      "Bhd": 64,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 6,
+      "BigEndian": true,
+      "BitBigEndian": true,
+      "Unk18": 0,
+      "Unk04": true,
+      "Unk05": false,
+      "Unicode": false,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": []
+    },
+    "Headers": [],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": "NullReferenceException",
+    "Written": null,
+    "ReadError": null,
+    "Read": null,
+    "Headers": null,
+    "RewrittenSame": false,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 20030,
+      "Bhd": 88,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "17E16N2",
+      "Format": 2,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": false,
+      "Unicode": true,
+      "Extended": 0,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": -1,
+          "Name": null,
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        0,
+        -1,
+        88
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "24M31X59",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 20118,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "24M31X59",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        330
+      ],
+      [
+        33,
+        -1,
+        336
+      ],
+      [
+        0,
+        -1,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "123456789",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 20487,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "12345678",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        330
+      ],
+      [
+        33,
+        -1,
+        336
+      ],
+      [
+        0,
+        -1,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  },
+  {
+    "Source": {
+      "Version": "",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "WriteError": null,
+    "Written": {
+      "Offset": 20856,
+      "Bhd": 369,
+      "Bdt": 0
+    },
+    "ReadError": null,
+    "Read": {
+      "Version": "",
+      "Format": 6,
+      "BigEndian": false,
+      "BitBigEndian": false,
+      "Unk18": 0,
+      "Unk04": false,
+      "Unk05": true,
+      "Unicode": true,
+      "Extended": 4,
+      "PadHeaderEnd": false,
+      "Files": [
+        {
+          "Flags": 2,
+          "ID": 0,
+          "Name": "N:\\FRPG\\data\\Msg\\a.tpf",
+          "Bytes": "0102030405060708090A",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 192,
+          "ID": -5,
+          "Name": "地図\\b",
+          "Bytes": "",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 36,
+          "ID": 16909060,
+          "Name": "",
+          "Bytes": "C67E816B4BFBE2FB54F6BDDF7C1CE18701BF31DE56720F4767668759AA883C59EA",
+          "Compression": "Zlib"
+        },
+        {
+          "Flags": 0,
+          "ID": 9,
+          "Name": "c.hkx",
+          "Bytes": "",
+          "Compression": "Zlib"
+        }
+      ]
+    },
+    "Headers": [
+      [
+        10,
+        -1,
+        320
+      ],
+      [
+        0,
+        -1,
+        330
+      ],
+      [
+        33,
+        -1,
+        336
+      ],
+      [
+        0,
+        -1,
+        369
+      ]
+    ],
+    "RewrittenSame": true,
+    "Rewritten": null
+  }
+]

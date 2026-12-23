@@ -1,0 +1,404 @@
+[
+  {
+    "Type": "Unknown",
+    "Error": "ArgumentException"
+  },
+  {
+    "Type": "None",
+    "Error": "NotImplementedException"
+  },
+  {
+    "Type": "Zlib",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/Zlib_text_0.dcx",
+    "IsDcx": false,
+    "Detected": "Zlib",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "Zlib",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/Zlib_text_1000.dcx",
+    "IsDcx": false,
+    "Detected": "Zlib",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "Zlib",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/Zlib_noise_300.dcx",
+    "IsDcx": false,
+    "Detected": "Zlib",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "Zlib",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/Zlib_text_151552.dcx",
+    "IsDcx": false,
+    "Detected": "Zlib",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCP_EDGE",
+    "Error": "NotImplementedException"
+  },
+  {
+    "Type": "DCP_DFLT",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCP_DFLT_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCP_DFLT",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCP_DFLT",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCP_DFLT_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCP_DFLT",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCP_DFLT",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCP_DFLT_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCP_DFLT",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCP_DFLT",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCP_DFLT_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCP_DFLT",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_ZSTD",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_ZSTD_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_ZSTD",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_ZSTD",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_ZSTD_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_ZSTD",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_ZSTD",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_ZSTD_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_ZSTD",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_ZSTD",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_ZSTD_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_ZSTD",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_EDGE_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_EDGE_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_EDGE_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_EDGE_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "text",
+    "Length": 65536,
+    "File": "dcx/DCX_EDGE_text_65536.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "text",
+    "Length": 131072,
+    "File": null,
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": "NotSupportedException",
+    "Same": false
+  },
+  {
+    "Type": "DCX_EDGE",
+    "Kind": "mixed",
+    "Length": 69632,
+    "File": null,
+    "IsDcx": true,
+    "Detected": "DCX_EDGE",
+    "Error": "NotSupportedException",
+    "Same": false
+  },
+  {
+    "Type": "DCX_DFLT_10000_24_9",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_DFLT_10000_24_9_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_24_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_24_9",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_24_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_24_9",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_DFLT_10000_24_9_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_24_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_24_9",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_DFLT_10000_24_9_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_24_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_44_9",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_DFLT_10000_44_9_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_44_9",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_DFLT_10000_44_9_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_44_9",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_DFLT_10000_44_9_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_10000_44_9",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_DFLT_10000_44_9_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_10000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_8",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_DFLT_11000_44_8_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_8",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_8",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_DFLT_11000_44_8_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_8",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_8",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_DFLT_11000_44_8_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_8",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_8",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_DFLT_11000_44_8_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_8",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_DFLT_11000_44_9_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_DFLT_11000_44_9_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_DFLT_11000_44_9_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9_15",
+    "Kind": "text",
+    "Length": 0,
+    "File": "dcx/DCX_DFLT_11000_44_9_15_text_0.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9_15",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9_15",
+    "Kind": "text",
+    "Length": 1000,
+    "File": "dcx/DCX_DFLT_11000_44_9_15_text_1000.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9_15",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9_15",
+    "Kind": "noise",
+    "Length": 300,
+    "File": "dcx/DCX_DFLT_11000_44_9_15_noise_300.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9_15",
+    "Error": null,
+    "Same": true
+  },
+  {
+    "Type": "DCX_DFLT_11000_44_9_15",
+    "Kind": "text",
+    "Length": 151552,
+    "File": "dcx/DCX_DFLT_11000_44_9_15_text_151552.dcx",
+    "IsDcx": true,
+    "Detected": "DCX_DFLT_11000_44_9_15",
+    "Error": null,
+    "Same": true
+  }
+]

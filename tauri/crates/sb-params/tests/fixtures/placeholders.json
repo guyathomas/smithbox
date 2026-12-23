@@ -1,0 +1,38 @@
+[
+  {
+    "Size": 0,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_0</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 1,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_1</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"u8 unk00\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 2,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_2</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"u16 unk00\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 3,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_3</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"u16 unk00\" />\n    <Field Def=\"u8 unk01\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 4,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_4</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"s32 unk00\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 5,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_5</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"s32 unk00\" />\n    <Field Def=\"u8 unk01\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 6,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_6</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"s32 unk00\" />\n    <Field Def=\"u16 unk01\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 7,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_7</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"s32 unk00\" />\n    <Field Def=\"u16 unk01\" />\n    <Field Def=\"u8 unk02\" />\n  </Fields>\n</PARAMDEF>\n"
+  },
+  {
+    "Size": 70,
+    "Text": "<PARAMDEF XmlVersion=\"2\">\n  <ParamType>SIZE_70</ParamType>\n  <DataVersion>0</DataVersion>\n  <BigEndian>False</BigEndian>\n  <Unicode>True</Unicode>\n  <FormatVersion>0</FormatVersion>\n  <Fields>\n    <Field Def=\"s32 unk00\" />\n    <Field Def=\"s32 unk01\" />\n    <Field Def=\"s32 unk02\" />\n    <Field Def=\"s32 unk03\" />\n    <Field Def=\"s32 unk04\" />\n    <Field Def=\"s32 unk05\" />\n    <Field Def=\"s32 unk06\" />\n    <Field Def=\"s32 unk07\" />\n    <Field Def=\"s32 unk08\" />\n    <Field Def=\"s32 unk09\" />\n    <Field Def=\"s32 unk0A\" />\n    <Field Def=\"s32 unk0B\" />\n    <Field Def=\"s32 unk0C\" />\n    <Field Def=\"s32 unk0D\" />\n    <Field Def=\"s32 unk0E\" />\n    <Field Def=\"s32 unk0F\" />\n    <Field Def=\"s32 unk10\" />\n    <Field Def=\"u16 unk11\" />\n  </Fields>\n</PARAMDEF>\n"
+  }
+]

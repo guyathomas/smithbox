@@ -1,0 +1,258 @@
+[
+  {
+    "File": "dcx/dcp_edge.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCP_EDGE",
+    "Length": 65836,
+    "Hash": "9FCF3D2684DCBC16132A21F6837365B6"
+  },
+  {
+    "File": "dcx/dcp_edge_empty.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCP_EDGE",
+    "Length": 0,
+    "Hash": "D41D8CD98F00B204E9800998ECF8427E"
+  },
+  {
+    "File": "dcx/zlib_01.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "Zlib",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/zlib_5e.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "Zlib",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/zlib_9c.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "Zlib",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/zlib_20.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/too_short.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/not_dcx.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_cut_short.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_DFLT_10000_44_9",
+    "Length": 1528,
+    "Hash": "F88A97006D716C0B5E6C0598C391964D"
+  },
+  {
+    "File": "dcx/zstd_cut_short.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_ZSTD",
+    "Length": 1526,
+    "Hash": "F1F8E161561D287F3C6EA56B350EA8A8"
+  },
+  {
+    "File": "dcx/DCX_DFLT_10000_44_9_too_small.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_DFLT_10000_44_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/DCX_DFLT_10000_44_9_too_large.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_DFLT_10000_44_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/DCX_ZSTD_too_small.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_ZSTD",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/DCX_ZSTD_too_large.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_ZSTD",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/DCX_EDGE_too_small.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/DCX_EDGE_too_large.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": "DCX_EDGE",
+    "Length": 5000,
+    "Hash": "EF73DBB36BD20130888A93AEEBE64CF2"
+  },
+  {
+    "File": "dcx/dflt_odd_level.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_level_ignored.dcx",
+    "IgnoreAsserts": true,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_level_heuristic.dcx",
+    "IgnoreAsserts": false,
+    "Project": "SDT",
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_level_DES.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DES",
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_level_DS1.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DS1",
+    "Type": "DCX_DFLT_10000_24_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_DS1R.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DS1R",
+    "Type": "DCX_DFLT_10000_24_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_DS2.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DS2",
+    "Type": "DCX_DFLT_10000_24_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_DS2S.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DS2S",
+    "Type": "DCX_DFLT_10000_24_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_BB.dcx",
+    "IgnoreAsserts": true,
+    "Project": "BB",
+    "Type": "DCX_DFLT_10000_44_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_DS3.dcx",
+    "IgnoreAsserts": true,
+    "Project": "DS3",
+    "Type": "DCX_DFLT_10000_44_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_SDT.dcx",
+    "IgnoreAsserts": true,
+    "Project": "SDT",
+    "Type": "DCX_DFLT_11000_44_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_ER.dcx",
+    "IgnoreAsserts": true,
+    "Project": "ER",
+    "Type": "DCX_DFLT_11000_44_9_15",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  },
+  {
+    "File": "dcx/dflt_odd_level_AC6.dcx",
+    "IgnoreAsserts": true,
+    "Project": "AC6",
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_level_NR.dcx",
+    "IgnoreAsserts": true,
+    "Project": "NR",
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_unk04.dcx",
+    "IgnoreAsserts": false,
+    "Project": null,
+    "Type": null,
+    "Length": null,
+    "Hash": null
+  },
+  {
+    "File": "dcx/dflt_odd_unk04_ignored.dcx",
+    "IgnoreAsserts": true,
+    "Project": null,
+    "Type": "DCX_DFLT_10000_24_9",
+    "Length": 1000,
+    "Hash": "F23AC05EE5CAF8A49704BC68D5EFF431"
+  }
+]

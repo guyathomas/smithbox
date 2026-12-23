@@ -1,0 +1,2079 @@
+{
+  "Types": [
+    {
+      "Type": "s8",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": true,
+      "Size": 1,
+      "BitLimit": 8,
+      "Fixed": [
+        "Single:0",
+        "Single:-128",
+        "Single:127",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:-128",
+        "Int32:127",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "u8",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": false,
+      "Size": 1,
+      "BitLimit": 8,
+      "Fixed": [
+        "Single:0",
+        "Single:0",
+        "Single:255",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:0",
+        "Int32:255",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "s16",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": true,
+      "Size": 2,
+      "BitLimit": 16,
+      "Fixed": [
+        "Single:0",
+        "Single:-32768",
+        "Single:32767",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:-32768",
+        "Int32:32767",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "u16",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": false,
+      "Size": 2,
+      "BitLimit": 16,
+      "Fixed": [
+        "Single:0",
+        "Single:0",
+        "Single:65535",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:0",
+        "Int32:65535",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "s32",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": true,
+      "Size": 4,
+      "BitLimit": 32,
+      "Fixed": [
+        "Single:0",
+        "Single:-2.1474835E+09",
+        "Single:2.1474835E+09",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:-2147483648",
+        "Int32:2147483647",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "u32",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": true,
+      "SignedBit": false,
+      "Size": 4,
+      "BitLimit": 32,
+      "Fixed": [
+        "Single:0",
+        "Single:0",
+        "Single:4.294967E+09",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:0",
+        "Int32:2147483647",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "b32",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 4,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:0",
+        "Single:1",
+        "Single:1"
+      ],
+      "Variable": [
+        "Int32:0",
+        "Int32:0",
+        "Int32:1",
+        "Int32:1"
+      ]
+    },
+    {
+      "Type": "f32",
+      "Format": "%f",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 4,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:-3.4028235E+38",
+        "Single:3.4028235E+38",
+        "Single:0.01"
+      ],
+      "Variable": [
+        "Single:0",
+        "Single:-3.4028235E+38",
+        "Single:3.4028235E+38",
+        "Single:0.01"
+      ]
+    },
+    {
+      "Type": "angle32",
+      "Format": "%f",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 4,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:-3.4028235E+38",
+        "Single:3.4028235E+38",
+        "Single:0.01"
+      ],
+      "Variable": [
+        "Single:0",
+        "Single:-3.4028235E+38",
+        "Single:3.4028235E+38",
+        "Single:0.01"
+      ]
+    },
+    {
+      "Type": "f64",
+      "Format": "%f",
+      "EditFlags": "Wrap",
+      "Array": false,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 8,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:-3.4028235E+38",
+        "Single:3.4028235E+38",
+        "Single:0.01"
+      ],
+      "Variable": [
+        "Double:0",
+        "Double:-1.7976931348623157E+308",
+        "Double:1.7976931348623157E+308",
+        "Double:0.01"
+      ]
+    },
+    {
+      "Type": "dummy8",
+      "Format": "",
+      "EditFlags": "None",
+      "Array": true,
+      "Bit": true,
+      "SignedBit": false,
+      "Size": 1,
+      "BitLimit": 8,
+      "Fixed": [
+        "Single:0",
+        "Single:0",
+        "Single:0",
+        "Single:0"
+      ],
+      "Variable": [
+        "null",
+        "null",
+        "null",
+        "null"
+      ]
+    },
+    {
+      "Type": "fixstr",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": true,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 1,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:-1",
+        "Single:1E+09",
+        "Single:1"
+      ],
+      "Variable": [
+        "null",
+        "null",
+        "null",
+        "null"
+      ]
+    },
+    {
+      "Type": "fixstrW",
+      "Format": "%d",
+      "EditFlags": "Wrap",
+      "Array": true,
+      "Bit": false,
+      "SignedBit": false,
+      "Size": 2,
+      "BitLimit": 0,
+      "Fixed": [
+        "Single:0",
+        "Single:-1",
+        "Single:1E+09",
+        "Single:1"
+      ],
+      "Variable": [
+        "null",
+        "null",
+        "null",
+        "null"
+      ]
+    }
+  ],
+  "Conversions": [
+    {
+      "Value": "null",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0",
+        "Single:0",
+        "Double:0",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:0",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0",
+        "Single:0",
+        "Double:0",
+        "Byte:0",
+        "String:0",
+        "String:0"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0",
+        "Single:0",
+        "Double:0",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:1",
+      "Cell": [
+        "SByte:1",
+        "Byte:1",
+        "Int16:1",
+        "UInt16:1",
+        "Int32:1",
+        "UInt32:1",
+        "Int32:1",
+        "Single:1",
+        "Single:1",
+        "Double:1",
+        "Byte:1",
+        "String:1",
+        "String:1"
+      ],
+      "Default": [
+        "SByte:1",
+        "Byte:1",
+        "Int16:1",
+        "UInt16:1",
+        "Int32:1",
+        "UInt32:1",
+        "Int32:1",
+        "Single:1",
+        "Single:1",
+        "Double:1",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:-1",
+      "Cell": [
+        "SByte:-1",
+        null,
+        "Int16:-1",
+        null,
+        "Int32:-1",
+        null,
+        "Int32:-1",
+        "Single:-1",
+        "Single:-1",
+        "Double:-1",
+        null,
+        "String:-1",
+        "String:-1"
+      ],
+      "Default": [
+        "SByte:-1",
+        null,
+        "Int16:-1",
+        null,
+        "Int32:-1",
+        null,
+        "Int32:-1",
+        "Single:-1",
+        "Single:-1",
+        "Double:-1",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:127",
+      "Cell": [
+        "SByte:127",
+        "Byte:127",
+        "Int16:127",
+        "UInt16:127",
+        "Int32:127",
+        "UInt32:127",
+        "Int32:127",
+        "Single:127",
+        "Single:127",
+        "Double:127",
+        "Byte:127",
+        "String:127",
+        "String:127"
+      ],
+      "Default": [
+        "SByte:127",
+        "Byte:127",
+        "Int16:127",
+        "UInt16:127",
+        "Int32:127",
+        "UInt32:127",
+        "Int32:127",
+        "Single:127",
+        "Single:127",
+        "Double:127",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:128",
+      "Cell": [
+        null,
+        "Byte:128",
+        "Int16:128",
+        "UInt16:128",
+        "Int32:128",
+        "UInt32:128",
+        "Int32:128",
+        "Single:128",
+        "Single:128",
+        "Double:128",
+        "Byte:128",
+        "String:128",
+        "String:128"
+      ],
+      "Default": [
+        null,
+        "Byte:128",
+        "Int16:128",
+        "UInt16:128",
+        "Int32:128",
+        "UInt32:128",
+        "Int32:128",
+        "Single:128",
+        "Single:128",
+        "Double:128",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:-128",
+      "Cell": [
+        "SByte:-128",
+        null,
+        "Int16:-128",
+        null,
+        "Int32:-128",
+        null,
+        "Int32:-128",
+        "Single:-128",
+        "Single:-128",
+        "Double:-128",
+        null,
+        "String:-128",
+        "String:-128"
+      ],
+      "Default": [
+        "SByte:-128",
+        null,
+        "Int16:-128",
+        null,
+        "Int32:-128",
+        null,
+        "Int32:-128",
+        "Single:-128",
+        "Single:-128",
+        "Double:-128",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:-129",
+      "Cell": [
+        null,
+        null,
+        "Int16:-129",
+        null,
+        "Int32:-129",
+        null,
+        "Int32:-129",
+        "Single:-129",
+        "Single:-129",
+        "Double:-129",
+        null,
+        "String:-129",
+        "String:-129"
+      ],
+      "Default": [
+        null,
+        null,
+        "Int16:-129",
+        null,
+        "Int32:-129",
+        null,
+        "Int32:-129",
+        "Single:-129",
+        "Single:-129",
+        "Double:-129",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:255",
+      "Cell": [
+        null,
+        "Byte:255",
+        "Int16:255",
+        "UInt16:255",
+        "Int32:255",
+        "UInt32:255",
+        "Int32:255",
+        "Single:255",
+        "Single:255",
+        "Double:255",
+        "Byte:255",
+        "String:255",
+        "String:255"
+      ],
+      "Default": [
+        null,
+        "Byte:255",
+        "Int16:255",
+        "UInt16:255",
+        "Int32:255",
+        "UInt32:255",
+        "Int32:255",
+        "Single:255",
+        "Single:255",
+        "Double:255",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:256",
+      "Cell": [
+        null,
+        null,
+        "Int16:256",
+        "UInt16:256",
+        "Int32:256",
+        "UInt32:256",
+        "Int32:256",
+        "Single:256",
+        "Single:256",
+        "Double:256",
+        null,
+        "String:256",
+        "String:256"
+      ],
+      "Default": [
+        null,
+        null,
+        "Int16:256",
+        "UInt16:256",
+        "Int32:256",
+        "UInt32:256",
+        "Int32:256",
+        "Single:256",
+        "Single:256",
+        "Double:256",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:65535",
+      "Cell": [
+        null,
+        null,
+        null,
+        "UInt16:65535",
+        "Int32:65535",
+        "UInt32:65535",
+        "Int32:65535",
+        "Single:65535",
+        "Single:65535",
+        "Double:65535",
+        null,
+        "String:65535",
+        "String:65535"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        "UInt16:65535",
+        "Int32:65535",
+        "UInt32:65535",
+        "Int32:65535",
+        "Single:65535",
+        "Single:65535",
+        "Double:65535",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:65536",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:65536",
+        "UInt32:65536",
+        "Int32:65536",
+        "Single:65536",
+        "Single:65536",
+        "Double:65536",
+        null,
+        "String:65536",
+        "String:65536"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:65536",
+        "UInt32:65536",
+        "Int32:65536",
+        "Single:65536",
+        "Single:65536",
+        "Double:65536",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:2147483647",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483647",
+        "UInt32:2147483647",
+        "Int32:2147483647",
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647",
+        null,
+        "String:2147483647",
+        "String:2147483647"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483647",
+        "UInt32:2147483647",
+        "Int32:2147483647",
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int32:-2147483648",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648",
+        null,
+        "String:-2147483648",
+        "String:-2147483648"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:0.5",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.5",
+        "Single:0.5",
+        "Double:0.5",
+        "Byte:0",
+        "String:0.5",
+        "String:0.5"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.5",
+        "Single:0.5",
+        "Double:0.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:1.5",
+      "Cell": [
+        "SByte:2",
+        "Byte:2",
+        "Int16:2",
+        "UInt16:2",
+        "Int32:2",
+        "UInt32:2",
+        "Int32:2",
+        "Single:1.5",
+        "Single:1.5",
+        "Double:1.5",
+        "Byte:2",
+        "String:1.5",
+        "String:1.5"
+      ],
+      "Default": [
+        "SByte:2",
+        "Byte:2",
+        "Int16:2",
+        "UInt16:2",
+        "Int32:2",
+        "UInt32:2",
+        "Int32:2",
+        "Single:1.5",
+        "Single:1.5",
+        "Double:1.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:2.5",
+      "Cell": [
+        "SByte:2",
+        "Byte:2",
+        "Int16:2",
+        "UInt16:2",
+        "Int32:2",
+        "UInt32:2",
+        "Int32:2",
+        "Single:2.5",
+        "Single:2.5",
+        "Double:2.5",
+        "Byte:2",
+        "String:2.5",
+        "String:2.5"
+      ],
+      "Default": [
+        "SByte:2",
+        "Byte:2",
+        "Int16:2",
+        "UInt16:2",
+        "Int32:2",
+        "UInt32:2",
+        "Int32:2",
+        "Single:2.5",
+        "Single:2.5",
+        "Double:2.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:-0.5",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:-0.5",
+        "Single:-0.5",
+        "Double:-0.5",
+        "Byte:0",
+        "String:-0.5",
+        "String:-0.5"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:-0.5",
+        "Single:-0.5",
+        "Double:-0.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:-0.51",
+      "Cell": [
+        "SByte:-1",
+        null,
+        "Int16:-1",
+        null,
+        "Int32:-1",
+        null,
+        "Int32:-1",
+        "Single:-0.51",
+        "Single:-0.51",
+        "Double:-0.5099999904632568",
+        null,
+        "String:-0.51",
+        "String:-0.51"
+      ],
+      "Default": [
+        "SByte:-1",
+        null,
+        "Int16:-1",
+        null,
+        "Int32:-1",
+        null,
+        "Int32:-1",
+        "Single:-0.51",
+        "Single:-0.51",
+        "Double:-0.5099999904632568",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:-1.5",
+      "Cell": [
+        "SByte:-2",
+        null,
+        "Int16:-2",
+        null,
+        "Int32:-2",
+        null,
+        "Int32:-2",
+        "Single:-1.5",
+        "Single:-1.5",
+        "Double:-1.5",
+        null,
+        "String:-1.5",
+        "String:-1.5"
+      ],
+      "Default": [
+        "SByte:-2",
+        null,
+        "Int16:-2",
+        null,
+        "Int32:-2",
+        null,
+        "Int32:-2",
+        "Single:-1.5",
+        "Single:-1.5",
+        "Double:-1.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:127.4",
+      "Cell": [
+        "SByte:127",
+        "Byte:127",
+        "Int16:127",
+        "UInt16:127",
+        "Int32:127",
+        "UInt32:127",
+        "Int32:127",
+        "Single:127.4",
+        "Single:127.4",
+        "Double:127.4000015258789",
+        "Byte:127",
+        "String:127.4",
+        "String:127.4"
+      ],
+      "Default": [
+        "SByte:127",
+        "Byte:127",
+        "Int16:127",
+        "UInt16:127",
+        "Int32:127",
+        "UInt32:127",
+        "Int32:127",
+        "Single:127.4",
+        "Single:127.4",
+        "Double:127.4000015258789",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:127.5",
+      "Cell": [
+        null,
+        "Byte:128",
+        "Int16:128",
+        "UInt16:128",
+        "Int32:128",
+        "UInt32:128",
+        "Int32:128",
+        "Single:127.5",
+        "Single:127.5",
+        "Double:127.5",
+        "Byte:128",
+        "String:127.5",
+        "String:127.5"
+      ],
+      "Default": [
+        null,
+        "Byte:128",
+        "Int16:128",
+        "UInt16:128",
+        "Int32:128",
+        "UInt32:128",
+        "Int32:128",
+        "Single:127.5",
+        "Single:127.5",
+        "Double:127.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:255.5",
+      "Cell": [
+        null,
+        null,
+        "Int16:256",
+        "UInt16:256",
+        "Int32:256",
+        "UInt32:256",
+        "Int32:256",
+        "Single:255.5",
+        "Single:255.5",
+        "Double:255.5",
+        null,
+        "String:255.5",
+        "String:255.5"
+      ],
+      "Default": [
+        null,
+        null,
+        "Int16:256",
+        "UInt16:256",
+        "Int32:256",
+        "UInt32:256",
+        "Int32:256",
+        "Single:255.5",
+        "Single:255.5",
+        "Double:255.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:254.5",
+      "Cell": [
+        null,
+        "Byte:254",
+        "Int16:254",
+        "UInt16:254",
+        "Int32:254",
+        "UInt32:254",
+        "Int32:254",
+        "Single:254.5",
+        "Single:254.5",
+        "Double:254.5",
+        "Byte:254",
+        "String:254.5",
+        "String:254.5"
+      ],
+      "Default": [
+        null,
+        "Byte:254",
+        "Int16:254",
+        "UInt16:254",
+        "Int32:254",
+        "UInt32:254",
+        "Int32:254",
+        "Single:254.5",
+        "Single:254.5",
+        "Double:254.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:-128.5",
+      "Cell": [
+        "SByte:-128",
+        null,
+        "Int16:-128",
+        null,
+        "Int32:-128",
+        null,
+        "Int32:-128",
+        "Single:-128.5",
+        "Single:-128.5",
+        "Double:-128.5",
+        null,
+        "String:-128.5",
+        "String:-128.5"
+      ],
+      "Default": [
+        "SByte:-128",
+        null,
+        "Int16:-128",
+        null,
+        "Int32:-128",
+        null,
+        "Int32:-128",
+        "Single:-128.5",
+        "Single:-128.5",
+        "Double:-128.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:0.1",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.1",
+        "Single:0.1",
+        "Double:0.10000000149011612",
+        "Byte:0",
+        "String:0.1",
+        "String:0.1"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.1",
+        "Single:0.1",
+        "Double:0.10000000149011612",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:2.1474835E+09",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483520",
+        "UInt32:2147483520",
+        "Int32:2147483520",
+        "Single:2.1474835E+09",
+        "Single:2.1474835E+09",
+        "Double:2147483520",
+        null,
+        "String:2.1474835E+09",
+        "String:2.1474835E+09"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483520",
+        "UInt32:2147483520",
+        "Int32:2147483520",
+        "Single:2.1474835E+09",
+        "Single:2.1474835E+09",
+        "Double:2147483520",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:2.1474836E+09",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:2147483648",
+        null,
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483648",
+        null,
+        "String:2.1474836E+09",
+        "String:2.1474836E+09"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:2147483648",
+        null,
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483648",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:-2.1474836E+09",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648",
+        null,
+        "String:-2.1474836E+09",
+        "String:-2.1474836E+09"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:4.294967E+09",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4294967040",
+        null,
+        "Single:4.294967E+09",
+        "Single:4.294967E+09",
+        "Double:4294967040",
+        null,
+        "String:4.294967E+09",
+        "String:4.294967E+09"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4294967040",
+        null,
+        "Single:4.294967E+09",
+        "Single:4.294967E+09",
+        "Double:4294967040",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:4.2949673E+09",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967296",
+        null,
+        "String:4.2949673E+09",
+        "String:4.2949673E+09"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967296",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:1E+30",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:1E+30",
+        "Single:1E+30",
+        "Double:1.0000000150474662E+30",
+        null,
+        "String:1E+30",
+        "String:1E+30"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:1E+30",
+        "Single:1E+30",
+        "Double:1.0000000150474662E+30",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:NaN",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:NaN",
+        "Single:NaN",
+        "Double:NaN",
+        null,
+        "String:NaN",
+        "String:NaN"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:NaN",
+        "Single:NaN",
+        "Double:NaN",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Single:Infinity",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:Infinity",
+        "Single:Infinity",
+        "Double:Infinity",
+        null,
+        "String:Infinity",
+        "String:Infinity"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:Infinity",
+        "Single:Infinity",
+        "Double:Infinity",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:0.5",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.5",
+        "Single:0.5",
+        "Double:0.5",
+        "Byte:0",
+        "String:0.5",
+        "String:0.5"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.5",
+        "Single:0.5",
+        "Double:0.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:2147483647.5",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:2147483648",
+        null,
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647.5",
+        null,
+        "String:2147483647.5",
+        "String:2147483647.5"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:2147483648",
+        null,
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:2147483647.4",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483647",
+        "UInt32:2147483647",
+        "Int32:2147483647",
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647.4",
+        null,
+        "String:2147483647.4",
+        "String:2147483647.4"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:2147483647",
+        "UInt32:2147483647",
+        "Int32:2147483647",
+        "Single:2.1474836E+09",
+        "Single:2.1474836E+09",
+        "Double:2147483647.4",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:-2147483648.5",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648.5",
+        null,
+        "String:-2147483648.5",
+        "String:-2147483648.5"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        "Int32:-2147483648",
+        null,
+        "Int32:-2147483648",
+        "Single:-2.1474836E+09",
+        "Single:-2.1474836E+09",
+        "Double:-2147483648.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:4294967295.4",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4294967295",
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967295.4",
+        null,
+        "String:4294967295.4",
+        "String:4294967295.4"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4294967295",
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967295.4",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:4294967295.5",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967295.5",
+        null,
+        "String:4294967295.5",
+        "String:4294967295.5"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:4.2949673E+09",
+        "Single:4.2949673E+09",
+        "Double:4294967295.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:0.1",
+      "Cell": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.1",
+        "Single:0.1",
+        "Double:0.1",
+        "Byte:0",
+        "String:0.1",
+        "String:0.1"
+      ],
+      "Default": [
+        "SByte:0",
+        "Byte:0",
+        "Int16:0",
+        "UInt16:0",
+        "Int32:0",
+        "UInt32:0",
+        "Int32:0",
+        "Single:0.1",
+        "Single:0.1",
+        "Double:0.1",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Double:1E+300",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:Infinity",
+        "Single:Infinity",
+        "Double:1E+300",
+        null,
+        "String:1E+300",
+        "String:1E+300"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:Infinity",
+        "Single:Infinity",
+        "Double:1E+300",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "SByte:-3",
+      "Cell": [
+        "SByte:-3",
+        null,
+        "Int16:-3",
+        null,
+        "Int32:-3",
+        null,
+        "Int32:-3",
+        "Single:-3",
+        "Single:-3",
+        "Double:-3",
+        null,
+        "String:-3",
+        "String:-3"
+      ],
+      "Default": [
+        "SByte:-3",
+        null,
+        "Int16:-3",
+        null,
+        "Int32:-3",
+        null,
+        "Int32:-3",
+        "Single:-3",
+        "Single:-3",
+        "Double:-3",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Byte:200",
+      "Cell": [
+        null,
+        "Byte:200",
+        "Int16:200",
+        "UInt16:200",
+        "Int32:200",
+        "UInt32:200",
+        "Int32:200",
+        "Single:200",
+        "Single:200",
+        "Double:200",
+        "Byte:200",
+        "String:200",
+        "String:200"
+      ],
+      "Default": [
+        null,
+        "Byte:200",
+        "Int16:200",
+        "UInt16:200",
+        "Int32:200",
+        "UInt32:200",
+        "Int32:200",
+        "Single:200",
+        "Single:200",
+        "Double:200",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "Int16:-300",
+      "Cell": [
+        null,
+        null,
+        "Int16:-300",
+        null,
+        "Int32:-300",
+        null,
+        "Int32:-300",
+        "Single:-300",
+        "Single:-300",
+        "Double:-300",
+        null,
+        "String:-300",
+        "String:-300"
+      ],
+      "Default": [
+        null,
+        null,
+        "Int16:-300",
+        null,
+        "Int32:-300",
+        null,
+        "Int32:-300",
+        "Single:-300",
+        "Single:-300",
+        "Double:-300",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "UInt16:60000",
+      "Cell": [
+        null,
+        null,
+        null,
+        "UInt16:60000",
+        "Int32:60000",
+        "UInt32:60000",
+        "Int32:60000",
+        "Single:60000",
+        "Single:60000",
+        "Double:60000",
+        null,
+        "String:60000",
+        "String:60000"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        "UInt16:60000",
+        "Int32:60000",
+        "UInt32:60000",
+        "Int32:60000",
+        "Single:60000",
+        "Single:60000",
+        "Double:60000",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "UInt32:4000000000",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4000000000",
+        null,
+        "Single:4E+09",
+        "Single:4E+09",
+        "Double:4000000000",
+        null,
+        "String:4000000000",
+        "String:4000000000"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "UInt32:4000000000",
+        null,
+        "Single:4E+09",
+        "Single:4E+09",
+        "Double:4000000000",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "String:12",
+      "Cell": [
+        "SByte:12",
+        "Byte:12",
+        "Int16:12",
+        "UInt16:12",
+        "Int32:12",
+        "UInt32:12",
+        "Int32:12",
+        "Single:12",
+        "Single:12",
+        "Double:12",
+        "Byte:12",
+        "String:12",
+        "String:12"
+      ],
+      "Default": [
+        "SByte:12",
+        "Byte:12",
+        "Int16:12",
+        "UInt16:12",
+        "Int32:12",
+        "UInt32:12",
+        "Int32:12",
+        "Single:12",
+        "Single:12",
+        "Double:12",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "String: -12 ",
+      "Cell": [
+        "SByte:-12",
+        null,
+        "Int16:-12",
+        null,
+        "Int32:-12",
+        null,
+        "Int32:-12",
+        "Single:-12",
+        "Single:-12",
+        "Double:-12",
+        null,
+        "String: -12 ",
+        "String: -12 "
+      ],
+      "Default": [
+        "SByte:-12",
+        null,
+        "Int16:-12",
+        null,
+        "Int32:-12",
+        null,
+        "Int32:-12",
+        "Single:-12",
+        "Single:-12",
+        "Double:-12",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "String:1.5",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:1.5",
+        "Single:1.5",
+        "Double:1.5",
+        null,
+        "String:1.5",
+        "String:1.5"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Single:1.5",
+        "Single:1.5",
+        "Double:1.5",
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    },
+    {
+      "Value": "String:text",
+      "Cell": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "String:text",
+        "String:text"
+      ],
+      "Default": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Byte[]:[0|0]",
+        "String:",
+        "String:"
+      ]
+    }
+  ],
+  "EditFlags": [
+    {
+      "Text": "None",
+      "Value": "None"
+    },
+    {
+      "Text": "Wrap",
+      "Value": "Wrap"
+    },
+    {
+      "Text": "Lock",
+      "Value": "Lock"
+    },
+    {
+      "Text": "Wrap, Lock",
+      "Value": "Wrap, Lock"
+    },
+    {
+      "Text": "Lock,Wrap",
+      "Value": "Wrap, Lock"
+    },
+    {
+      "Text": " Wrap ",
+      "Value": "Wrap"
+    },
+    {
+      "Text": "wrap",
+      "Value": null
+    },
+    {
+      "Text": "3",
+      "Value": "3"
+    },
+    {
+      "Text": "2",
+      "Value": "2"
+    },
+    {
+      "Text": "5",
+      "Value": "Wrap, Lock"
+    },
+    {
+      "Text": "",
+      "Value": null
+    },
+    {
+      "Text": "Wrap Lock",
+      "Value": null
+    },
+    {
+      "Text": "-1",
+      "Value": "-1"
+    },
+    {
+      "Text": "4,1",
+      "Value": null
+    },
+    {
+      "Text": "Wrap,",
+      "Value": null
+    }
+  ],
+  "DefTypes": [
+    {
+      "Text": "s8",
+      "Value": "s8"
+    },
+    {
+      "Text": " u8 ",
+      "Value": "u8"
+    },
+    {
+      "Text": "S8",
+      "Value": null
+    },
+    {
+      "Text": "5",
+      "Value": "u32"
+    },
+    {
+      "Text": "12",
+      "Value": "fixstrW"
+    },
+    {
+      "Text": "fixstrW",
+      "Value": "fixstrW"
+    },
+    {
+      "Text": "fixstrw",
+      "Value": null
+    },
+    {
+      "Text": "u8,s16",
+      "Value": "u16"
+    },
+    {
+      "Text": "",
+      "Value": null
+    },
+    {
+      "Text": "f32 x",
+      "Value": null
+    }
+  ]
+}

@@ -46,6 +46,20 @@ public sealed class IoFixtures : IFixtureGenerator
         }
         fixtures.Bytes("../../src/shift_jis.bin", table.ToArray());
 
+        // Every character ToLowerInvariant changes, with its lowercase (src/lowercase.bin)
+        var lowercase = new MemoryStream();
+        var pairs = new BinaryWriter(lowercase);
+        foreach (var rune in Enumerable.Range(0, 0x110000).Where(Rune.IsValid).Select(c => new Rune(c)))
+        {
+            var lowered = rune.ToString().ToLowerInvariant().EnumerateRunes().Single();
+            if (lowered != rune)
+            {
+                pairs.Write(rune.Value);
+                pairs.Write(lowered.Value);
+            }
+        }
+        fixtures.Bytes("../../src/lowercase.bin", lowercase.ToArray());
+
         fixtures.Json("text.json", new
         {
             AsciiDecode = Encoding.ASCII.GetString([0x41, 0x80, 0xFF]),

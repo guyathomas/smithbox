@@ -8,6 +8,9 @@
 /// of every UTF-16 unit (the first byte in the high half, zero for single bytes).
 static SHIFT_JIS: &[u8; (0x100 + 0x8000 + 0x10000) * 2] = include_bytes!("shift_jis.bin");
 
+/// Little-endian u32 pairs in order: each character .NET changes, and its lowercase.
+static LOWERCASE: &[u8] = include_bytes!("lowercase.bin");
+
 const PAIRS: usize = 0x100;
 const ENCODED: usize = PAIRS + 0x8000;
 
@@ -68,4 +71,23 @@ pub fn decode_utf16(bytes: &[u8], big_endian: bool) -> String {
 
 pub fn encode_utf16(text: &str, big_endian: bool) -> Vec<u8> {
     text.encode_utf16().flat_map(|u| if big_endian { u.to_be_bytes() } else { u.to_le_bytes() }).collect()
+}
+
+/// .NET's `ToLowerInvariant`, which archive path hashes depend on. Rust's own lowercasing follows newer versions of
+/// Unicode with every release, and lowers 'İ' to two characters.
+pub fn to_lower_invariant(text: &str) -> String {
+    text.chars().map(char_to_lower_invariant).collect()
+}
+
+fn char_to_lower_invariant(c: char) -> char {
+    if c.is_ascii() {
+        return c.to_ascii_lowercase();
+    }
+    let (pairs, _) = LOWERCASE.as_chunks::<8>();
+    let entry = |pair: &[u8; 8]| u64::from_le_bytes(*pair);
+    // The first character is in the low half of an entry
+    match pairs.binary_search_by_key(&u32::from(c), |pair| entry(pair) as u32) {
+        Ok(index) => char::from_u32((entry(&pairs[index]) >> 32) as u32).unwrap_or(c),
+        Err(_) => c,
+    }
 }

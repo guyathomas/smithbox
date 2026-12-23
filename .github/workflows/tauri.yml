@@ -46,3 +46,14 @@ jobs:
 
       - name: Test
         run: cargo test --workspace --locked
+
+      # Type-checks the macOS code without a Mac. It doesn't link or run anything, so it can't find problems that
+      # only show on a real one.
+      - name: Check for macOS
+        if: runner.os == 'Linux'
+        env:
+          CC_aarch64_apple_darwin: ${{ github.workspace }}/tauri/ci/no-cc.sh
+          AR_aarch64_apple_darwin: ${{ github.workspace }}/tauri/ci/no-cc.sh
+        run: |
+          rustup target add aarch64-apple-darwin
+          cargo check --workspace --locked --target aarch64-apple-darwin

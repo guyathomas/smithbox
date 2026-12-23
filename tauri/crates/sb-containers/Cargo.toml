@@ -1,0 +1,30 @@
+[package]
+name = "sb-containers"
+description = "DCX compression, binders (BND/BXF), BHD5 archives and the encryption around them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+aes = "0.8"
+base64 = "0.22"
+bitflags = { version = "2", features = ["serde"] }
+cbc = { version = "0.1", features = ["alloc"] }
+# Only the local time, for the version of a new binder
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+ctr = "0.9"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+getrandom = "0.3"
+libloading = "0.8"
+md-5 = "0.10"
+memmap2 = "0.9"
+num-bigint = "0.4"
+pkcs1 = "0.7"
+rayon = "1.10"
+zstd = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true

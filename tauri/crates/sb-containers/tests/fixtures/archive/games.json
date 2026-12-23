@@ -1,0 +1,125 @@
+[
+  {
+    "Game": "DES",
+    "BhdGame": null,
+    "Archives": null
+  },
+  {
+    "Game": "DS1",
+    "BhdGame": "DarkSouls1",
+    "Archives": [
+      "dvdbnd0",
+      "dvdbnd1",
+      "dvdbnd2",
+      "dvdbnd3"
+    ]
+  },
+  {
+    "Game": "DS1R",
+    "BhdGame": "DarkSouls1",
+    "Archives": [
+      "dvdbnd0",
+      "dvdbnd1",
+      "dvdbnd2",
+      "dvdbnd3"
+    ]
+  },
+  {
+    "Game": "DS2S",
+    "BhdGame": "DarkSouls2",
+    "Archives": [
+      "GameDataEbl",
+      "LqChrEbl",
+      "LqMapEbl",
+      "LqObjEbl",
+      "LqPartsEbl"
+    ]
+  },
+  {
+    "Game": "DS3",
+    "BhdGame": "DarkSouls3",
+    "Archives": [
+      "Data1",
+      "Data2",
+      "Data3",
+      "Data4",
+      "Data5",
+      "DLC1",
+      "DLC2"
+    ]
+  },
+  {
+    "Game": "BB",
+    "BhdGame": null,
+    "Archives": null
+  },
+  {
+    "Game": "SDT",
+    "BhdGame": "DarkSouls3",
+    "Archives": [
+      "Data1",
+      "Data2",
+      "Data3",
+      "Data4",
+      "Data5"
+    ]
+  },
+  {
+    "Game": "ER",
+    "BhdGame": "EldenRing",
+    "Archives": [
+      "Data0",
+      "Data1",
+      "Data2",
+      "Data3",
+      "DLC",
+      "sd/sd",
+      "sd/sd_dlc02"
+    ]
+  },
+  {
+    "Game": "AC6",
+    "BhdGame": "EldenRing",
+    "Archives": [
+      "Data0",
+      "Data1",
+      "Data2",
+      "Data3",
+      "sd/sd"
+    ]
+  },
+  {
+    "Game": "DS2",
+    "BhdGame": "DarkSouls2",
+    "Archives": [
+      "GameDataEbl",
+      "LqChrEbl",
+      "LqMapEbl",
+      "LqObjEbl",
+      "LqPartsEbl"
+    ]
+  },
+  {
+    "Game": "NR",
+    "BhdGame": "EldenRing",
+    "Archives": [
+      "data0",
+      "data1",
+      "data2",
+      "data3",
+      "dlc01",
+      "sd/sd",
+      "sd/sd_dlc01"
+    ]
+  },
+  {
+    "Game": "DB_NT",
+    "BhdGame": null,
+    "Archives": null
+  },
+  {
+    "Game": "DB",
+    "BhdGame": null,
+    "Archives": null
+  }
+]

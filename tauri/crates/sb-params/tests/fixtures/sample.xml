@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PARAMDEF XmlVersion="3">
+  <ParamType>SAMPLE_PARAM_ST</ParamType>
+  <DataVersion>7</DataVersion>
+  <BigEndian>False</BigEndian>
+  <Unicode>True</Unicode>
+  <FormatVersion>203</FormatVersion>
+  <Fields>
+    <Field Def="s8 byteSigned = -5" />
+    <Field Def="u8 byteUnsigned = 200">
+      <Enum>SAMPLE_BOOL</Enum>
+      <Description>説明 &lt;b&gt; "quoted" &amp;
+second line	tab</Description>
+      <Minimum>1</Minimum>
+      <UnkB8>shared</UnkB8>
+      <UnkC0>shared</UnkC0>
+      <UnkC8>shared</UnkC8>
+    </Field>
+    <Field Def="s16 shortSigned" />
+    <Field Def="u16 shortUnsigned = 65535"><DisplayName></DisplayName></Field>
+    <Field Def="s32 intSigned = -2147483648"><EditFlags>Wrap, Lock</EditFlags></Field>
+    <Field Def="u32 intUnsigned = 17"><EditFlags>None</EditFlags><SortID>-3</SortID></Field>
+    <Field Def="b32 boolean = 1" />
+    <Field Def="f32 real = 0.1"><Maximum>1E+10</Maximum><Increment>1e-05</Increment></Field>
+    <Field Def="angle32 angle = -90.5"><DisplayFormat>%.2f</DisplayFormat></Field>
+    <Field Def="f64 big = 1.5"><Minimum>-1e300</Minimum></Field>
+    <Field Def="u8 flagA:1 = 1" />
+    <Field Def="u8 flagB:3 = 5"><DisplayName>フラグ</DisplayName></Field>
+    <Field Def="dummy8 flagPad:4" />
+    <Field Def="u16 wideA:9" />
+    <Field Def="u16 wideB:7" />
+    <Field Def="u16 wideC:16" />
+    <Field Def="u32 longA:31" />
+    <Field Def="u32 longB:1" />
+    <Field Def="u32 longC:32" />
+    <Field Def="dummy8 single[1]" />
+    <Field Def="dummy8 pad[5]" />
+    <Field Def="fixstr text[9]" />
+    <Field Def="fixstrW wideText[6]"><UnkC8>shared</UnkC8></Field>
+  </Fields>
+</PARAMDEF>
