@@ -21,13 +21,15 @@ test('a key that is still down doesn’t go on with something else', async () =>
   key(it, 'keydown', 'ArrowRight', { repeat: true })
   first = 'other'
   it.set({ target: 'two', bars: [bar('other', 0, 50, 60, { selected: true })] })
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith(move('x', 2), 'one')
   for (let at = 0; at < 2; at++) key(it, 'keydown', 'ArrowRight', { repeat: true })
   key(it, 'keyup', 'ArrowRight')
-  expect(oncommit).not.toHaveBeenCalled()
+  expect(oncommit).toHaveBeenCalledOnce()
   expect(step).not.toHaveBeenCalled()
   key(it, 'keydown', 'ArrowRight')
   key(it, 'keyup', 'ArrowRight')
-  expect(oncommit).toHaveBeenCalledExactlyOnceWith(move('other', 1), 'two')
+  expect(oncommit).toHaveBeenCalledTimes(2)
+  expect(oncommit).toHaveBeenLastCalledWith(move('other', 1), 'two')
 })
 
 const releases: Record<string, (it: It) => void> = {

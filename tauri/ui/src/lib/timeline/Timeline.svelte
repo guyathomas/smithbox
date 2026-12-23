@@ -440,7 +440,7 @@
     addEventListener('pointercancel', broken, true)
     addEventListener('keydown', keyDuring, true)
     addEventListener('keyup', keyDuring, true)
-    addEventListener('blur', stop)
+    addEventListener('blur', blurred)
   }
 
   function finish(messages: Message[]) {
@@ -450,7 +450,7 @@
     removeEventListener('pointercancel', broken, true)
     removeEventListener('keydown', keyDuring, true)
     removeEventListener('keyup', keyDuring, true)
-    removeEventListener('blur', stop)
+    removeEventListener('blur', blurred)
     cancelAnimationFrame(running)
     running = 0
     pointer = undefined
@@ -469,6 +469,14 @@
   function stop() {
     if (busy()) finish(gesture ? abort(gesture) : [])
   }
+
+  /** Something else has the keyboard or is shown. That takes a drag back, but what the arrow keys have done is done, as in C#. */
+  function leave(gone = false) {
+    if (!busy()) return
+    if (gesture?.kind === 'nudge') finish(release(gesture, scene()))
+    else finish(gesture ? abort(gesture, gone) : [])
+  }
+  const blurred = () => leave()
 
   function pointOf({ x, y, box }: NonNullable<typeof pointer>): Point {
     return { x: x - box.left - left, y: y - box.top - ruler + top }
@@ -579,7 +587,7 @@
     if (about === shownAbout) return
     shownAbout = about
     untrack(() => {
-      if (busy()) finish(gesture ? abort(gesture, true) : [])
+      leave(true)
       asked.clear()
       sought = drawn = undefined
       offer(undefined)
@@ -595,13 +603,13 @@
 
   // Hidden, without a size: a pixel would be as much as all of the view
   $effect.pre(() => {
-    if (!visible) untrack(stop)
+    if (!visible) untrack(() => leave())
   })
 
   onDestroy(() => {
     clearTimeout(timer)
     clearTimeout(forget)
-    if (busy()) finish(gesture ? abort(gesture, true) : [])
+    leave(true)
   })
 
   // Keys
@@ -612,7 +620,12 @@
   const COMMAS: Record<string, number> = { Comma: -1, Period: 1 }
   const far = (event: KeyboardEvent) => (event.shiftKey ? 10 : 1)
 
+  const MODIFIERS = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'NumLock'])
+
   function keyDuring(event: KeyboardEvent) {
+    // The next key can go down before the arrow comes up. It acts on what the arrow has done
+    const next = !(event.key in ARROWS) && !MODIFIERS.has(event.key) && event.key !== 'Escape'
+    if (gesture?.kind === 'nudge' && event.type === 'keydown' && next) return leave()
     // On Windows, Alt alone goes to the menu of the window
     event.preventDefault()
     const down = event.type === 'keydown'
@@ -777,7 +790,7 @@
     bind:this={root}
     onkeydown={key}
     onwheel={wheeled}
-    onfocusout={(event) => !root.contains(event.relatedTarget as Node | null) && stop()}
+    onfocusout={(event) => !root.contains(event.relatedTarget as Node | null) && leave()}
   >
     <span class="probe" hidden bind:this={probe}></span>
     <!-- svelte-ignore a11y_no_static_element_interactions -->
