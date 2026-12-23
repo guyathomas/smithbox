@@ -341,3 +341,16 @@ fn clips_too_large_to_store_are_refused() {
     let result = replace_clip(&mut document, Some("third"), shape, transform, |_, _| 0.0, options);
     assert_eq!(result.unwrap_err().to_string(), "A clip of 1099511627776 frames and 1 tracks is too large.");
 }
+
+#[test]
+fn unsigned_positions_are_cast_as_in_dotnet() {
+    let mut document = HavokDocument::read(&fixture("des.hkx"), &profile::DES, None).unwrap();
+    let (id, _) = document.objects.objects_of("hkaWaveletSkeletalAnimation").next().unwrap();
+    let decode = |document: &HavokDocument| match Animation::of(&document.objects, id) {
+        Some(Animation::Quantized(clip)) => clip.decode(|_| QsTransform::IDENTITY).map(|poses| poses.transforms.len()),
+        other => panic!("{other:?}"),
+    };
+    assert!(decode(&document).unwrap() > 0);
+    document.objects[id].set("staticMaskIdx", u32::MAX).unwrap();
+    assert_eq!(decode(&document).unwrap_err().to_string(), "The quantized animation data ends early.");
+}

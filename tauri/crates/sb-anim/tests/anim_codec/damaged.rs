@@ -5,6 +5,7 @@ use crate::quantized::{hash_of, QuantizedCase};
 use crate::spline::SplineCase;
 use crate::{hash, items, Values};
 
+use sb_anim::quantized::des::Codec;
 use sb_anim::quantized::Poses;
 use sb_anim::spline::layout::{self, Written};
 use sb_anim::spline::SplineBlocks;
@@ -194,6 +195,19 @@ fn blocks_that_share_their_data_are_refused() {
     case.track_count = 0;
     assert_eq!(read(&case).unwrap_err().to_string(), OVERLAP);
     assert_eq!(read_layout(&case).unwrap_err().to_string(), OVERLAP);
+}
+
+#[test]
+fn wavelet_blocks_that_share_their_data_are_refused() {
+    // A header of 1024 bits, all of them 0, and as many values of 8 bits
+    let (blocks, block_size, block_bytes) = (1000, 1024, 1024 + 128);
+    let index = blocks * 4;
+    let mut data = vec![0; (index + block_bytes + 16) as usize];
+    let after = index + block_bytes;
+    data[after as usize + 8] = 8;
+    let fields = [1, 1, block_size, 0, 1, after, after + 4, after + 8, after + 10, 0, index, 0, blocks];
+    let error = decode(&QuantizedCase { des: Some((Codec::Wavelet, fields)), data }).unwrap_err();
+    assert_eq!(error.to_string(), "The animation's blocks overlap too much. It is likely damaged.");
 }
 
 #[test]

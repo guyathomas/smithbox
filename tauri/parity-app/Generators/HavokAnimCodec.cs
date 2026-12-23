@@ -307,6 +307,7 @@ internal static class EncodedCases
 
         Add("one frame", 1, new(), [new MotionTrack().With(0, wave), turning], wave);
         Add("one frame of a character", 1, character, [new MotionTrack().With(0, wave), turning], wave);
+        Add("one frame, negative tolerances", 1, new() { PositionTolerance = -1, RotationTolerance = -1, FloatTolerance = -1 }, [new MotionTrack().With(0, wave), turning], wave);
         Add("two frames", 2, new(), [new MotionTrack().With(0, wave, new Motion(5), wave), turning], wave, new Motion(3));
         Add("three frames", 3, character, [new MotionTrack().With(7, wave), turning]);
         Add("no tracks", 40, new(), []);
@@ -327,6 +328,7 @@ internal static class EncodedCases
         Add("a whole block", 16, small, [turning]);
         Add("far travel needs shorter blocks", 300, new() { SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(0, 1), new Motion(20, 0, 5, 90))]);
         Add("farther than 16 bits can hold", 90, new() { SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(9000, 40, 700, 13))]);
+        Add("blocks are no shorter than 16 frames", 90, new() { MaxFramesPerBlock = 20, SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(9000, 40, 700, 13))]);
         Add("a jump between frames", 40, new(), [new MotionTrack().With(2, new Motion(0, 0, 3, 1.5))], new Motion(0, 0, 1, 0.75));
         Add("noise", 40, new(), [new MotionTrack().With(0, new Motion(0, 0, 0, 1, 0.1)).With(3, new Motion(0, 0, 0, 2, 0.1))], new Motion(0, 0, 0, 3, 1));
         Add("exact", 20, new() { PositionTolerance = 0, RotationTolerance = 0, ScaleTolerance = 0, FloatTolerance = 0, SamplesPerFrame = 1 },
@@ -335,6 +337,9 @@ internal static class EncodedCases
         Add("wide tolerances", 60, new() { PositionTolerance = 0.2f, RotationTolerance = 0.2f, FloatTolerance = 0.1f }, [turning, new MotionTrack().With(0, wave)], wave);
         Add("values a tolerance from the default", 20, new() { PositionTolerance = 0.25f, ScaleTolerance = 0.25f, FloatTolerance = 0.25f },
             [new MotionTrack().With(0, new(0.25), new(-0.25), new(0.2500001)).With(7, new(1.25), new(0.75), new(1.2500001))], new Motion(0.25));
+        Add("near the default only at one end", 20, new() { PositionTolerance = 0.25f, ScaleTolerance = 0.25f }, [new MotionTrack().With(0, new(0.2, 0.01), new(-0.2, -0.01)).With(7, new(1.2, 0.01), new(0.8, -0.01))]);
+        Add("no rotation as either quaternion", 20, new(), [new MotionTrack { Rotates = false }.With(6, new Motion(-1)), new MotionTrack { Rotates = false }.With(6, new Motion(1))]);
+        Add("short quaternions", 20, new(), [new MotionTrack { Rotates = false }.With(3, new(0.1, 0.01), new(0.1), new(-0.1), new(0.2)), new MotionTrack { Rotates = false }.With(3, new(0.3, 0.01), new(0.3), new(-0.3), new(0.6))]);
         Add("rotations of no length", 20, character, [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
         Add("rotations of no length, uncompressed", 20, new(), [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
         Add("negative zeroes", 20, new(), [new MotionTrack().With(0, new(-0.0), new(-0.0, 0.1), new(-0.0)).With(3, new(-0.0), new(-0.0), new(-0.0))], new Motion(-0.0));
@@ -914,9 +919,12 @@ internal static class QuantizedCases
         void Short(int value) { file.Byte(value); file.Byte(value >> 8); }
         void Align() { while (file.Length % 16 != 0) file.Byte(0); }
         void Values(int count) { for (var i = 0; i < count; i++) file.Float(numbers.Float(2)); }
+        // Sometimes the first track's rotation is taken apart into scalars, all of them 0
+        var zero = numbers.OneIn(3);
+        if (zero) statics[0] = 4;
         void Indices(int[] counts)
         {
-            for (var i = 0; i < counts[0]; i++) Short(numbers.Next(tracks * 12));
+            for (var i = 0; i < counts[0]; i++) Short(zero && counts == statics ? 4 + i : numbers.Next(tracks * 12));
             for (var i = 0; i < counts[1]; i++) Short(numbers.Next(tracks) * 3 + (numbers.OneIn(8) ? 0 : 1));
             for (var i = 0; i < counts[2]; i++) Short(numbers.Next(floats + 1));
         }
@@ -930,7 +938,7 @@ internal static class QuantizedCases
         Indices(dynamics);
         Align();
         ends.Add(file.Length);
-        Values(statics[0]);
+        for (var i = 0; i < statics[0]; i++) file.Float(zero ? 0 : numbers.Float(2));
         foreach (var value in numbers.Bytes(statics[1] * 6)) file.Byte(value);
         Values(statics[2]);
         Align();
@@ -1179,7 +1187,8 @@ internal sealed class DocumentBuilder(HavokProfile profile)
         ("rotation", new Quaternion(0, 0.6f, 0, 0.8f)), ("scale", new Vector4(1, 1, 1.5f, 0.25f)));
 
     private object Skeleton(string name, int bones) => New("hkaSkeleton", ("name", name),
-        ("parentIndices", Enumerable.Range(-1, bones).ToArray()),
+        // The third lacks its parents
+        ("parentIndices", name == "third" ? [] : Enumerable.Range(-1, bones).ToArray()),
         ("bones", Enumerable.Range(0, bones).Select(i => New("hkaBone", ("name", $"{name}_{i}"))).ToArray()),
         ("referencePose", Enumerable.Range(0, bones).Select(i => Transform(i)).ToArray()),
         ("floatSlots", new[] { $"{name}_FOV" }), ("referenceFloats", new[] { 0.75f }));
@@ -1250,8 +1259,9 @@ internal sealed class DocumentBuilder(HavokProfile profile)
         object[] skeletons = [Skeleton("first", 3), Skeleton("second", 2), Skeleton("third", 1)];
         var bindings = new List<object> { Binding("first", first, [2, 0], [0]), Binding("second", second, [], []), Binding("third", null, [], []) };
         if (frames != null) bindings.Add(Binding("fourth", Interleaved(frames), [0], [1, 0]));
+        // With nothing in the place of the third's
         var animations = bindings.Select(b => _set.Access(b, _set.Registry.GetType("hkaAnimationBinding")).TryGetField("animation", out var a) ? a : null);
-        var container = New("hkaAnimationContainer", ("skeletons", skeletons), ("animations", animations.Where(a => a != null).ToArray()), ("bindings", bindings));
+        var container = New("hkaAnimationContainer", ("skeletons", skeletons), ("animations", animations.ToArray()), ("bindings", bindings));
         var variants = new List<object> { Variant("Merged Animation Container", "hkaAnimationContainer", container) };
         // Keeps the first animation in the file once its binding has another. C# then has one list of annotation tracks for
         // both, which a tagfile holds only once. The Rust library has a list for each, so this is left out there.

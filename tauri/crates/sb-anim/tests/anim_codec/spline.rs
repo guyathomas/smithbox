@@ -202,6 +202,8 @@ fn layouts_that_cannot_be_written_are_refused() {
     };
     let error = write(rotation.clone()).unwrap_err();
     assert_eq!(error, "A spline with 2 control points of degree 1 needs 4 knots, not 3.");
+    let error = write(RotationGroup { knots: vec![0; 5], ..rotation.clone() }).unwrap_err();
+    assert_eq!(error, "A spline with 2 control points of degree 1 needs 4 knots, not 5.");
     let error = write(RotationGroup { knots: vec![0; 4], points: vec![0; 9], ..rotation.clone() }).unwrap_err();
     assert_eq!(error, "A rotation point has the wrong size for its quantization.");
     // Two for one static rotation

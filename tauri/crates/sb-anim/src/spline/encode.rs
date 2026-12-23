@@ -364,8 +364,8 @@ impl Fitter {
                 (error <= tolerance).then_some(Fit { curve, control_points, error })
             };
 
-            // The error falls roughly as the control points grow. Search for the first number that fits, then walk up
-            // from there in case the search landed on an unlucky one.
+            // The error falls roughly as the control points grow, so this finds about the first number that fits. If none
+            // it looks at does, it ends with one for each frame.
             let (mut low, mut high) = (degree + 1, frames);
             let mut found: Option<Fit> = None;
             while low < high {
@@ -377,12 +377,7 @@ impl Fitter {
                     low = middle + 1;
                 }
             }
-            if found.as_ref().is_none_or(|fit| fit.curve.count != low) {
-                found = try_count(low).or(found);
-            }
-            let found = found.or_else(|| (low + 1..=frames).find_map(try_count));
-
-            if let Some(fit) = found {
+            if let Some(fit) = found.or_else(|| try_count(low)) {
                 if best.as_ref().is_none_or(|best| fit.curve.count < best.curve.count) {
                     best = Some(fit);
                 }
