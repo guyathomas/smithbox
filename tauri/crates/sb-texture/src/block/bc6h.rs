@@ -1,19 +1,25 @@
 //! BC6H: half floats without alpha.
 
-use block_compression::half::f16;
+mod encode;
 
-use super::bptc::{weights, BitReader, Partition};
+use half::f16;
+use rayon::prelude::*;
+
+use super::bptc::{steps, BitReader, Partition};
 use super::Block;
 
 /// What a block of a mode holds.
 struct Mode {
+    /// The bits a block begins with: 2 if they are 00 or 01, otherwise 5.
+    prefix: u32,
+    subsets: usize,
     /// Whether the endpoints after the first are stored as their distance from it.
     relative: bool,
     /// The bits of the first endpoint's channels.
     bits: u32,
     /// The bits of the other endpoints' channels.
     other_bits: [u32; 3],
-    /// Where the bits are. A mode with two subsets has a shape and 3-bit indices, one with a single subset 4-bit indices.
+    /// Where the bits are, from the end of the prefix to the indices.
     layout: &'static [Run],
 }
 
@@ -39,106 +45,120 @@ const SHAPE: usize = 12;
 
 #[rustfmt::skip]
 const MODES: [Mode; 14] = [
-    Mode { relative: true, bits: 10, other_bits: [5, 5, 5], layout: &[
+    Mode { prefix: 0x00, subsets: 2, relative: true, bits: 10, other_bits: [5, 5, 5], layout: &[
         (GY, 4, 4), (BY, 4, 4), (BZ, 4, 4), (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 4), (GZ, 4, 4), (GY, 0, 3),
         (GX, 0, 4), (BZ, 0, 0), (GZ, 0, 3), (BX, 0, 4), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 4), (BZ, 2, 2), (RZ, 0, 4),
         (BZ, 3, 3), (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 7, other_bits: [6, 6, 6], layout: &[
+    Mode { prefix: 0x01, subsets: 2, relative: true, bits: 7, other_bits: [6, 6, 6], layout: &[
         (GY, 5, 5), (GZ, 4, 5), (RW, 0, 6), (BZ, 0, 1), (BY, 4, 4), (GW, 0, 6), (BY, 5, 5), (BZ, 2, 2), (GY, 4, 4),
         (BW, 0, 6), (BZ, 3, 3), (BZ, 5, 4), (RX, 0, 5), (GY, 0, 3), (GX, 0, 5), (GZ, 0, 3), (BX, 0, 5), (BY, 0, 3),
         (RY, 0, 5), (RZ, 0, 5), (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 11, other_bits: [5, 4, 4], layout: &[
+    Mode { prefix: 0x02, subsets: 2, relative: true, bits: 11, other_bits: [5, 4, 4], layout: &[
         (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 4), (RW, 10, 10), (GY, 0, 3), (GX, 0, 3), (GW, 10, 10), (BZ, 0, 0),
         (GZ, 0, 3), (BX, 0, 3), (BW, 10, 10), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 4), (BZ, 2, 2), (RZ, 0, 4), (BZ, 3, 3),
         (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 11, other_bits: [4, 5, 4], layout: &[
+    Mode { prefix: 0x06, subsets: 2, relative: true, bits: 11, other_bits: [4, 5, 4], layout: &[
         (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 3), (RW, 10, 10), (GZ, 4, 4), (GY, 0, 3), (GX, 0, 4), (GW, 10, 10),
         (GZ, 0, 3), (BX, 0, 3), (BW, 10, 10), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 3), (BZ, 0, 0), (BZ, 2, 2), (RZ, 0, 3),
         (GY, 4, 4), (BZ, 3, 3), (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 11, other_bits: [4, 4, 5], layout: &[
+    Mode { prefix: 0x0A, subsets: 2, relative: true, bits: 11, other_bits: [4, 4, 5], layout: &[
         (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 3), (RW, 10, 10), (BY, 4, 4), (GY, 0, 3), (GX, 0, 3), (GW, 10, 10),
         (BZ, 0, 0), (GZ, 0, 3), (BX, 0, 4), (BW, 10, 10), (BY, 0, 3), (RY, 0, 3), (BZ, 1, 2), (RZ, 0, 3), (BZ, 4, 3),
         (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 9, other_bits: [5, 5, 5], layout: &[
+    Mode { prefix: 0x0E, subsets: 2, relative: true, bits: 9, other_bits: [5, 5, 5], layout: &[
         (RW, 0, 8), (BY, 4, 4), (GW, 0, 8), (GY, 4, 4), (BW, 0, 8), (BZ, 4, 4), (RX, 0, 4), (GZ, 4, 4), (GY, 0, 3),
         (GX, 0, 4), (BZ, 0, 0), (GZ, 0, 3), (BX, 0, 4), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 4), (BZ, 2, 2), (RZ, 0, 4),
         (BZ, 3, 3), (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 8, other_bits: [6, 5, 5], layout: &[
+    Mode { prefix: 0x12, subsets: 2, relative: true, bits: 8, other_bits: [6, 5, 5], layout: &[
         (RW, 0, 7), (GZ, 4, 4), (BY, 4, 4), (GW, 0, 7), (BZ, 2, 2), (GY, 4, 4), (BW, 0, 7), (BZ, 3, 4), (RX, 0, 5),
         (GY, 0, 3), (GX, 0, 4), (BZ, 0, 0), (GZ, 0, 3), (BX, 0, 4), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 5), (RZ, 0, 5),
         (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 8, other_bits: [5, 6, 5], layout: &[
+    Mode { prefix: 0x16, subsets: 2, relative: true, bits: 8, other_bits: [5, 6, 5], layout: &[
         (RW, 0, 7), (BZ, 0, 0), (BY, 4, 4), (GW, 0, 7), (GY, 5, 4), (BW, 0, 7), (GZ, 5, 5), (BZ, 4, 4), (RX, 0, 4),
         (GZ, 4, 4), (GY, 0, 3), (GX, 0, 5), (GZ, 0, 3), (BX, 0, 4), (BZ, 1, 1), (BY, 0, 3), (RY, 0, 4), (BZ, 2, 2),
         (RZ, 0, 4), (BZ, 3, 3), (SHAPE, 0, 4),
     ] },
-    Mode { relative: true, bits: 8, other_bits: [5, 5, 6], layout: &[
+    Mode { prefix: 0x1A, subsets: 2, relative: true, bits: 8, other_bits: [5, 5, 6], layout: &[
         (RW, 0, 7), (BZ, 1, 1), (BY, 4, 4), (GW, 0, 7), (BY, 5, 5), (GY, 4, 4), (BW, 0, 7), (BZ, 5, 4), (RX, 0, 4),
         (GZ, 4, 4), (GY, 0, 3), (GX, 0, 4), (BZ, 0, 0), (GZ, 0, 3), (BX, 0, 5), (BY, 0, 3), (RY, 0, 4), (BZ, 2, 2),
         (RZ, 0, 4), (BZ, 3, 3), (SHAPE, 0, 4),
     ] },
-    Mode { relative: false, bits: 6, other_bits: [6, 6, 6], layout: &[
+    Mode { prefix: 0x1E, subsets: 2, relative: false, bits: 6, other_bits: [6, 6, 6], layout: &[
         (RW, 0, 5), (GZ, 4, 4), (BZ, 0, 1), (BY, 4, 4), (GW, 0, 5), (GY, 5, 5), (BY, 5, 5), (BZ, 2, 2), (GY, 4, 4),
         (BW, 0, 5), (GZ, 5, 5), (BZ, 3, 3), (BZ, 5, 4), (RX, 0, 5), (GY, 0, 3), (GX, 0, 5), (GZ, 0, 3), (BX, 0, 5),
         (BY, 0, 3), (RY, 0, 5), (RZ, 0, 5), (SHAPE, 0, 4),
     ] },
-    Mode { relative: false, bits: 10, other_bits: [10, 10, 10], layout: &[
+    Mode { prefix: 0x03, subsets: 1, relative: false, bits: 10, other_bits: [10, 10, 10], layout: &[
         (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 9), (GX, 0, 9), (BX, 0, 9),
     ] },
-    Mode { relative: true, bits: 11, other_bits: [9, 9, 9], layout: &[
-        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 8), (RW, 10, 10), (GX, 0, 8), (GW, 10, 10), (BX, 0, 8), (BW, 10, 10),
+    Mode { prefix: 0x07, subsets: 1, relative: true, bits: 11, other_bits: [9, 9, 9], layout: &[
+        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 8), (RW, 10, 10), (GX, 0, 8), (GW, 10, 10), (BX, 0, 8),
+        (BW, 10, 10),
     ] },
-    Mode { relative: true, bits: 12, other_bits: [8, 8, 8], layout: &[
-        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 7), (RW, 11, 10), (GX, 0, 7), (GW, 11, 10), (BX, 0, 7), (BW, 11, 10),
+    Mode { prefix: 0x0B, subsets: 1, relative: true, bits: 12, other_bits: [8, 8, 8], layout: &[
+        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 7), (RW, 11, 10), (GX, 0, 7), (GW, 11, 10), (BX, 0, 7),
+        (BW, 11, 10),
     ] },
-    Mode { relative: true, bits: 16, other_bits: [4, 4, 4], layout: &[
-        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 3), (RW, 15, 10), (GX, 0, 3), (GW, 15, 10), (BX, 0, 3), (BW, 15, 10),
+    Mode { prefix: 0x0F, subsets: 1, relative: true, bits: 16, other_bits: [4, 4, 4], layout: &[
+        (RW, 0, 9), (GW, 0, 9), (BW, 0, 9), (RX, 0, 3), (RW, 15, 10), (GX, 0, 3), (GW, 15, 10), (BX, 0, 3),
+        (BW, 15, 10),
     ] },
 ];
 
-impl Mode {
-    /// The first of the modes with a single subset.
-    const FIRST_WHOLE: usize = 10;
+const NO_MODE: usize = MODES.len();
 
-    /// The mode's place in the table for the 5 bits that a block begins with, of which two modes use only 2.
-    fn find(prefix: u32) -> Option<usize> {
-        match prefix {
-            _ if prefix & 3 < 2 => Some(prefix as usize & 3),
-            0x02 => Some(2),
-            0x06 => Some(3),
-            0x0A => Some(4),
-            0x0E => Some(5),
-            0x12 => Some(6),
-            0x16 => Some(7),
-            0x1A => Some(8),
-            0x1E => Some(9),
-            0x03 => Some(10),
-            0x07 => Some(11),
-            0x0B => Some(12),
-            0x0F => Some(13),
-            _ => None,
+/// The place in the table for each value of the first 5 bits.
+const MODE_BY_PREFIX: [usize; 32] = {
+    let mut modes = [NO_MODE; 32];
+    let mut bits = 0;
+    while bits < 32 {
+        let mut mode = 0;
+        while mode < MODES.len() {
+            if bits & ((1 << MODES[mode].prefix_bits()) - 1) == MODES[mode].prefix {
+                modes[bits as usize] = mode;
+            }
+            mode += 1;
+        }
+        bits += 1;
+    }
+    modes
+};
+
+impl Mode {
+    const fn prefix_bits(&self) -> u32 {
+        if self.prefix < 2 {
+            2
+        } else {
+            5
+        }
+    }
+
+    const fn index_bits(&self) -> u32 {
+        if self.subsets == 2 {
+            3
+        } else {
+            4
         }
     }
 }
 
 /// Decodes a block as DirectXTex does. Alpha is 1.
 pub fn decode(block: &[u8; 16], signed: bool) -> Block<f32> {
-    let mut bits = BitReader::new(block);
-    let Some(index) = Mode::find(u32::from(block[0] & 31)) else {
+    let Some(mode) = MODES.get(MODE_BY_PREFIX[usize::from(block[0] & 31)]) else {
         // The reserved modes are opaque black
         return [[0.0, 0.0, 0.0, 1.0]; 16];
     };
-    let mode = &MODES[index];
 
     // Each mode fills the block exactly, so its data can't end early whatever the bits are
-    bits.take(if index < 2 { 2 } else { 5 });
+    let mut bits = BitReader::new(block);
+    bits.take(mode.prefix_bits());
     let mut numbers = [0; 13];
     for &(number, first, last) in mode.layout {
         let count = first.abs_diff(last) + 1;
@@ -146,20 +166,19 @@ pub fn decode(block: &[u8; 16], signed: bool) -> Block<f32> {
         numbers[number] |= if first > last { value.reverse_bits() >> (32 - count) << last } else { value << first };
     }
 
-    let subsets = if index < Mode::FIRST_WHOLE { 2 } else { 1 };
-    let partition = Partition::new(subsets, numbers[SHAPE] as usize);
+    let partition = Partition::new(mode.subsets, numbers[SHAPE] as usize);
     let endpoints = endpoints(mode, &numbers, signed);
 
-    let index_bits = if subsets == 2 { 3 } else { 4 };
-    let weights = weights(index_bits);
+    let index_bits = mode.index_bits();
+    let steps = steps(index_bits);
     let mut pixels = [[1.0; 4]; 16];
     for (i, pixel) in pixels.iter_mut().enumerate() {
-        let weight = i32::from(weights[bits.take(index_bits - partition.is_anchor(i)) as usize]);
+        let weight = i32::from(steps[bits.take(index_bits - partition.is_anchor(i)) as usize]);
         let subset = partition.subset(i);
         let (a, b) = (endpoints[2 * subset], endpoints[2 * subset + 1]);
         for channel in 0..3 {
-            let value = (a[channel] * (64 - weight) + b[channel] * weight + 32) >> 6;
-            pixel[channel] = to_half(value, signed).to_f32();
+            let half = interpolate(a[channel], b[channel], weight, signed);
+            pixel[channel] = to_half(half).to_f32_const();
         }
     }
     pixels
@@ -220,19 +239,30 @@ fn unquantize(value: i32, bits: u32, signed: bool) -> i32 {
     }
 }
 
-/// The half float an interpolated value stands for: its bits, scaled so that the highest value is the highest half.
-fn to_half(value: i32, signed: bool) -> f16 {
-    if signed {
-        // The lowest value of a mode with 16 bits is one below the highest negative half, so it gives infinity
-        let magnitude = (value.abs() * 31 >> 5) as u16;
-        // Zero is never negative
-        f16::from_bits(if value < 0 && magnitude > 0 { 0x8000 | magnitude } else { magnitude })
+/// A value between two endpoints: the bits of a half float, negative for a negative one. They are scaled so that the
+/// highest endpoint gives the highest half.
+#[inline(always)]
+fn interpolate(a: i32, b: i32, weight: i32, signed: bool) -> i32 {
+    let value = (a * (64 - weight) + b * weight + 32) >> 6;
+    if !signed {
+        (value * 31) >> 6
+    } else if value < 0 {
+        -((-value * 31) >> 5)
     } else {
-        f16::from_bits((value * 31 >> 6) as u16)
+        (value * 31) >> 5
     }
 }
 
-/// Encodes blocks, on all processor cores. Alpha is ignored.
-pub fn encode(_blocks: &[Block<f32>], _signed: bool) -> Vec<[u8; 16]> {
-    todo!("bc6h")
+/// The lowest endpoint of a signed mode with 16 bits gives negative infinity.
+fn to_half(value: i32) -> f16 {
+    let sign = if value < 0 { 0x8000 } else { 0 };
+    f16::from_bits(sign | value.unsigned_abs() as u16)
+}
+
+/// Encodes blocks, on all processor cores. The result doesn't depend on their number. Alpha is ignored.
+///
+/// Values that the format can't hold become the nearest it can, and what isn't a number becomes 0. A block of a single
+/// colour stays exactly that, as half floats.
+pub fn encode(blocks: &[Block<f32>], signed: bool) -> Vec<[u8; 16]> {
+    blocks.par_iter().map(|block| encode::encode(block, signed)).collect()
 }

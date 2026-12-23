@@ -6,8 +6,8 @@ namespace Smithbox.Parity.VisualTextureCodecBc7;
 /// <summary>
 /// What DirectXTex decodes from BC6H and BC7 blocks.
 ///
-/// The blocks are random bits after each mode's prefix, reserved ones included. The Rust test makes the same blocks with
-/// the same random numbers, so digests of their pixels are enough. A few blocks of each mode are written out with
+/// The blocks are random bits after each mode's prefix, reserved ones included. The Rust test makes the same blocks
+/// with the same random numbers, so digests of their pixels are enough. A few blocks of each mode are written out with
 /// their pixels, to have something to look at when a digest differs.
 /// </summary>
 public sealed class VisualTextureCodecBc7 : IFixtureGenerator
@@ -100,7 +100,7 @@ public sealed class VisualTextureCodecBc7 : IFixtureGenerator
     }
 
     /// <summary>The pixels of each block in turn, row by row.</summary>
-    public static unsafe byte[] Decode(byte[] blocks, int format, int target, int pixelSize)
+    private static unsafe byte[] Decode(byte[] blocks, int format, int target, int pixelSize)
     {
         int count = blocks.Length / 16;
         var result = new byte[count * 16 * pixelSize];

@@ -1,6 +1,10 @@
 //! BC7: 8-bit RGBA.
 
-use super::bptc::{weights, BitReader, Partition};
+mod encode;
+
+use rayon::prelude::*;
+
+use super::bptc::{steps, BitReader, Partition};
 use super::Block;
 
 /// What a block of a mode holds, in the order in which it is stored.
@@ -28,14 +32,22 @@ enum Parity {
 
 #[rustfmt::skip]
 const MODES: [Mode; 8] = [
-    Mode { subsets: 3, partition_bits: 4, rotation_bits: 0, selector_bits: 0, color_bits: 4, alpha_bits: 0, parity: Parity::PerEndpoint, index_bits: 3, second_index_bits: 0 },
-    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 6, alpha_bits: 0, parity: Parity::PerSubset, index_bits: 3, second_index_bits: 0 },
-    Mode { subsets: 3, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 5, alpha_bits: 0, parity: Parity::None, index_bits: 2, second_index_bits: 0 },
-    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 7, alpha_bits: 0, parity: Parity::PerEndpoint, index_bits: 2, second_index_bits: 0 },
-    Mode { subsets: 1, partition_bits: 0, rotation_bits: 2, selector_bits: 1, color_bits: 5, alpha_bits: 6, parity: Parity::None, index_bits: 2, second_index_bits: 3 },
-    Mode { subsets: 1, partition_bits: 0, rotation_bits: 2, selector_bits: 0, color_bits: 7, alpha_bits: 8, parity: Parity::None, index_bits: 2, second_index_bits: 2 },
-    Mode { subsets: 1, partition_bits: 0, rotation_bits: 0, selector_bits: 0, color_bits: 7, alpha_bits: 7, parity: Parity::PerEndpoint, index_bits: 4, second_index_bits: 0 },
-    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 5, alpha_bits: 5, parity: Parity::PerEndpoint, index_bits: 2, second_index_bits: 0 },
+    Mode { subsets: 3, partition_bits: 4, rotation_bits: 0, selector_bits: 0, color_bits: 4, alpha_bits: 0,
+        parity: Parity::PerEndpoint, index_bits: 3, second_index_bits: 0 },
+    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 6, alpha_bits: 0,
+        parity: Parity::PerSubset, index_bits: 3, second_index_bits: 0 },
+    Mode { subsets: 3, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 5, alpha_bits: 0,
+        parity: Parity::None, index_bits: 2, second_index_bits: 0 },
+    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 7, alpha_bits: 0,
+        parity: Parity::PerEndpoint, index_bits: 2, second_index_bits: 0 },
+    Mode { subsets: 1, partition_bits: 0, rotation_bits: 2, selector_bits: 1, color_bits: 5, alpha_bits: 6,
+        parity: Parity::None, index_bits: 2, second_index_bits: 3 },
+    Mode { subsets: 1, partition_bits: 0, rotation_bits: 2, selector_bits: 0, color_bits: 7, alpha_bits: 8,
+        parity: Parity::None, index_bits: 2, second_index_bits: 2 },
+    Mode { subsets: 1, partition_bits: 0, rotation_bits: 0, selector_bits: 0, color_bits: 7, alpha_bits: 7,
+        parity: Parity::PerEndpoint, index_bits: 4, second_index_bits: 0 },
+    Mode { subsets: 2, partition_bits: 6, rotation_bits: 0, selector_bits: 0, color_bits: 5, alpha_bits: 5,
+        parity: Parity::PerEndpoint, index_bits: 2, second_index_bits: 0 },
 ];
 
 /// Decodes a block as DirectXTex does.
@@ -76,7 +88,9 @@ fn decode_mode(mode: &Mode, mode_bits: u32, block: &[u8; 16]) -> Block<u8> {
     match mode.parity {
         Parity::None => {}
         Parity::PerEndpoint => parity[..endpoint_count].iter_mut().for_each(|bit| *bit = bits.take(1)),
-        Parity::PerSubset => parity[..endpoint_count].chunks_exact_mut(2).for_each(|pair| pair.fill(bits.take(1))),
+        Parity::PerSubset => {
+            parity.as_chunks_mut::<2>().0[..mode.subsets].iter_mut().for_each(|pair| pair.fill(bits.take(1)))
+        }
     }
 
     for (endpoint, parity) in endpoints[..endpoint_count].iter_mut().zip(parity) {
@@ -102,8 +116,8 @@ fn decode_mode(mode: &Mode, mode_bits: u32, block: &[u8; 16]) -> Block<u8> {
         }
     }
 
-    let first = (&indices[0], weights(mode.index_bits));
-    let second = (&indices[1], weights(mode.second_index_bits));
+    let first = (&indices[0], steps(mode.index_bits));
+    let second = (&indices[1], steps(mode.second_index_bits));
     let (color, alpha) = match (mode.second_index_bits > 0, swap_indices) {
         (false, _) => (first, first),
         (true, false) => (first, second),
@@ -118,13 +132,19 @@ fn decode_mode(mode: &Mode, mode_bits: u32, block: &[u8; 16]) -> Block<u8> {
         let alpha_weight = u32::from(alpha.1[alpha.0[i] as usize]);
         for channel in 0..4 {
             let weight = if channel == 3 { alpha_weight } else { color_weight };
-            pixel[channel] = ((a[channel] * (64 - weight) + b[channel] * weight + 32) >> 6) as u8;
+            pixel[channel] = mix(a[channel], b[channel], weight) as u8;
         }
         if rotation > 0 {
             pixel.swap(rotation - 1, 3);
         }
     }
     pixels
+}
+
+/// A value between two, for the weight of the second one of 64.
+#[inline(always)]
+fn mix(a: u32, b: u32, weight: u32) -> u32 {
+    (a * (64 - weight) + b * weight + 32) >> 6
 }
 
 /// Repeats the highest bits of a value below its lowest, to get 8.
@@ -134,7 +154,10 @@ fn expand(value: u32, bits: u32) -> u32 {
     value | value >> bits
 }
 
-/// Encodes blocks, on all processor cores.
-pub fn encode(_blocks: &[Block<u8>]) -> Vec<[u8; 16]> {
-    todo!("bc7")
+/// Encodes blocks, on all processor cores. The result doesn't depend on their number.
+///
+/// A block of a single colour stays exactly that. In a block that is opaque or fully transparent throughout, alpha is
+/// exact.
+pub fn encode(blocks: &[Block<u8>]) -> Vec<[u8; 16]> {
+    blocks.par_iter().map(encode::encode).collect()
 }

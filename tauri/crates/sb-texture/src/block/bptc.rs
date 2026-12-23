@@ -26,8 +26,8 @@ const THREE_SUBSETS: [u32; 64] = [
     0x2A4A5254,
 ];
 
-/// The pixels whose index has a bit less, a bit for each pixel. Every subset has one: the first pixel of the block for the
-/// first, and for the others as given by the format.
+/// The pixels whose index has a bit less, a bit for each pixel. Every subset has one: the first pixel of the block for
+/// the first, and for the others as given by the format.
 const TWO_ANCHORS: [u16; 64] = [
     0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001, 0x8001,
     0x8001, 0x8001, 0x8001, 0x0005, 0x0101, 0x0005, 0x0005, 0x0101, 0x0101, 0x8001, 0x0005, 0x0101, 0x0005, 0x0005,
@@ -68,6 +68,11 @@ impl Partition {
         (self.subsets >> (2 * pixel) & 3) as usize
     }
 
+    /// The pixel of a subset whose index has a bit less.
+    pub fn anchor(self, subset: usize) -> usize {
+        (0..16).find(|pixel| self.is_anchor(*pixel) == 1 && self.subset(*pixel) == subset).unwrap_or(0)
+    }
+
     /// 1 if the pixel's index has a bit less than the others, because its highest one is always 0.
     #[inline(always)]
     pub fn is_anchor(self, pixel: usize) -> u32 {
@@ -75,8 +80,8 @@ impl Partition {
     }
 }
 
-/// The weight of the second endpoint, of 64, for an index of 2, 3 or 4 bits.
-pub fn weights(index_bits: u32) -> &'static [u8] {
+/// The weight of the second endpoint, of 64, for each index of 2, 3 or 4 bits.
+pub fn steps(index_bits: u32) -> &'static [u8] {
     match index_bits {
         2 => &[0, 21, 43, 64],
         3 => &[0, 9, 18, 27, 37, 46, 55, 64],
@@ -98,5 +103,25 @@ impl BitReader {
         let value = self.0 as u32 & ((1u64 << count) - 1) as u32;
         self.0 >>= count;
         value
+    }
+}
+
+/// Writes a block from its lowest bit on.
+#[derive(Default)]
+pub struct BitWriter {
+    bits: u128,
+    position: u32,
+}
+
+impl BitWriter {
+    /// Appends the lowest bits of a value.
+    pub fn put(&mut self, value: u32, count: u32) {
+        self.bits |= u128::from(value & ((1u64 << count) - 1) as u32) << self.position;
+        self.position += count;
+    }
+
+    pub fn finish(self) -> [u8; 16] {
+        debug_assert_eq!(self.position, 128);
+        self.bits.to_le_bytes()
     }
 }
