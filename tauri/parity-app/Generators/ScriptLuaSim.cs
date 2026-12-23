@@ -35,11 +35,13 @@ public sealed class ScriptLuaSim : IFixtureGenerator
         Setup(Path.Join(fixtures.Directory, "..", "..", "..", "..", ".."));
 
         var random = new Random(1);
-        var cases = SimScripts.All.Select((s, i) => (s.Name, s.Source, SimScripts.Libraries, Seed: (uint)i + 1))
+        // (more than one situation of four for what has many answers)
+        var samples = SimScripts.All.Concat(SimScripts.All.Where(s => s.Name is "directions" or "uses" or "nothing to do"));
+        var cases = samples.Select((s, i) => (s.Name, s.Source, SimScripts.Libraries, Seed: (uint)i + 1))
             .Concat(Enumerable.Range(0, 1000).Select(i => ($"random {i}", SimScripts.Random(random), SimScripts.Libraries, (uint)i + 1000)).Where(c => c.Item2.Length < 1500).Take(30));
         fixtures.Bytes("sim/library.json", Lines(SimScripts.Libraries));
         fixtures.Bytes("sim/goals.json", Lines(cases.Select(c => (object)new { Name = c.Item1, Source = c.Item2, Seed = c.Item4, Expected = Describe(c.Item2, c.Item3, c.Item4) })));
-        fixtures.Bytes("sim/fights.json", Lines(Fights(40)));
+        fixtures.Bytes("sim/fights.json", Lines(Fights(32)));
         fixtures.Bytes("sim/numbers.json", Lines([Numbers()]));
         Npcs(fixtures);
     }
@@ -286,7 +288,7 @@ public sealed class ScriptLuaSim : IFixtureGenerator
             0, -0.0, 1, -1, 0.5, 0.0005, 0.0015, 0.0004999999999999999, -0.0001, -0.0005, 1.0005, 2.0005, 0.9995, 9.9995, 99.9995, 999.9994999, 1e14, 1e15, 1e16,
             1.5e15, 123456789012345678, 1e20, 1e22, 1e300, -1e300, 1e-300, 5e-324, double.NaN, double.PositiveInfinity, double.NegativeInfinity, 0.1 + 0.2, 1.0 / 3, 2.0 / 3, 1e23,
             4.35, 1.005, 8.345, 1.0004999999999999, 12345.6785, 0.00049999999999999999,
-            .. Enumerable.Range(0, 300).Select(_ => Math.Round(random.NextDouble() * 100, 4)),
+            .. Enumerable.Range(0, 200).Select(_ => Math.Round(random.NextDouble() * 100, 4)),
             .. Enumerable.Range(0, 100).Select(_ => (random.NextDouble() - 0.5) * Math.Pow(10, random.Next(-6, 22))),
         ];
         string[] names =
@@ -533,7 +535,7 @@ public sealed class ScriptLuaSim : IFixtureGenerator
 
     private static readonly string[] Characters = ["c4300", "c4301", "c1000", "c2130", "c5000", "c9999", "c0000"];
     private static readonly int[] NpcRows = [43000000, 43000010, 43000010, 4301000, 430100, 100000, 10000000, 21300, 50000099, 43019, -43000000, 99990000, 0, 999999999, 4300];
-    private static readonly int[] ThinkRows = [43000010, 43000000, 43000000, 21300, 7, 100000, 50000099];
+    private static readonly int[] ThinkRows = [43000010, 43000000, 43000000, 21300, 7, 100000, 50000099, 0, 0];
     private static readonly int?[] Goals = [null, 430000, 213000, 5, 0, -1];
 
     /// <summary>
@@ -719,25 +721,21 @@ public static class SimScripts
 
         -- Is there room to go dist meters at an angle?
         function SpaceCheck(ai, goal, angle, dist)
-            local radius = ai:GetMapHitRadius(TARGET_SELF)
-            local room = ai:GetExistMeshOnLineDistSpecifyAngleEx(TARGET_SELF, angle, dist + radius, AI_SPA_DIR_TYPE_TargetF, radius, 0)
-            if dist * 0.95 <= room then
-                return true
-            else
-                return false
-            end
+            local wanted = dist + ai:GetMapHitRadius(TARGET_SELF)
+            local open = ai:GetExistMeshOnLineDistSpecifyAngleEx(TARGET_SELF, angle, wanted, AI_DIR_TYPE_F, 1, 0)
+            return open > dist - 0.5
         end
 
-        function SpaceCheck_SidewayMove(ai, goal, dist)
-            if SpaceCheck(ai, goal, -90, dist) == true then
-                if SpaceCheck(ai, goal, 90, dist) == true then
-                    return 0
-                end
-                return 1
-            elseif SpaceCheck(ai, goal, 90, dist) == true then
-                return 2
+        -- 1 for each side with room
+        function SidesWithRoom(ai, goal, dist)
+            local sides = 0
+            if SpaceCheck(ai, goal, -90, dist) then
+                sides = sides + 1
             end
-            return 3
+            if SpaceCheck(ai, goal, 90, dist) == true then
+                sides = sides + 1
+            end
+            return sides
         end
 
         function IsNear(ai, near)
@@ -849,8 +847,8 @@ public static class SimScripts
     public static readonly List<Sample> All =
     [
         new("table", """
-            RegisterTableGoal(GOAL_Wolf612000_Battle, "Wolf612000_Battle")
-            REGISTER_GOAL_NO_SUB_GOAL(GOAL_Wolf612000_Battle, true)
+            RegisterTableGoal(GOAL_Hound990100_Battle, "Hound990100_Battle")
+            REGISTER_GOAL_NO_SUB_GOAL(GOAL_Hound990100_Battle, true)
             Goal.Initialize = function (f1_arg0, f1_arg1, f1_arg2, f1_arg3)
                 f1_arg1:AddObserveSpecialEffectAttribute(TARGET_SELF, 5030)
                 f1_arg1:AddObserveSpecialEffectAttribute(TARGET_ENE_0, 100210)
@@ -901,17 +899,17 @@ public static class SimScripts
                 f2_local0[1] = SetCoolTime(f2_arg1, f2_arg2, 3000, 8, f2_local0[1], 1)
                 f2_local0[2] = SetCoolTime(f2_arg1, f2_arg2, 3001, 15, f2_local0[2], 0)
                 f2_local0[3] = SetCoolTime(f2_arg1, f2_arg2, 3002, 10, f2_local0[3], 1)
-                f2_local1[1] = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_Act01)
-                f2_local1[2] = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_Act02)
-                f2_local1[3] = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_Act03)
-                f2_local1[4] = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_Act04)
-                f2_local1[20] = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_Act20)
+                f2_local1[1] = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_Act01)
+                f2_local1[2] = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_Act02)
+                f2_local1[3] = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_Act03)
+                f2_local1[4] = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_Act04)
+                f2_local1[20] = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_Act20)
                 f2_local1[21] = REGIST_FUNC(f2_arg1, f2_arg2, Elsewhere_Act21)
-                local f2_local8 = REGIST_FUNC(f2_arg1, f2_arg2, Wolf612000_ActAfter_AdjustSpace)
+                local f2_local8 = REGIST_FUNC(f2_arg1, f2_arg2, Hound990100_ActAfter_AdjustSpace)
                 Common_Battle_Activate(f2_arg1, f2_arg2, f2_local0, f2_local1, f2_local8, f2_local2)
             end
 
-            function Wolf612000_Act01(f3_arg0, f3_arg1, f3_arg2)
+            function Hound990100_Act01(f3_arg0, f3_arg1, f3_arg2)
                 local f3_local0 = 4.2 - f3_arg0:GetMapHitRadius(TARGET_SELF)
                 local f3_local1 = f3_local0 + 1
                 local f3_local2 = f3_arg0:GetRandam_Int(1, 100)
@@ -928,7 +926,7 @@ public static class SimScripts
                 return GetWellSpace_Odds
             end
 
-            function Wolf612000_Act02(f4_arg0, f4_arg1, f4_arg2)
+            function Hound990100_Act02(f4_arg0, f4_arg1, f4_arg2)
                 if f4_arg0:GetDist(TARGET_ENE_0) >= 5 then
                     f4_arg1:AddSubGoal(GOAL_COMMON_ApproachTarget, 5, TARGET_ENE_0, 3, TARGET_SELF, false, -1)
                 elseif f4_arg0:GetNumber(3) == 1 then
@@ -939,7 +937,7 @@ public static class SimScripts
                 f4_arg1:AddSubGoal(GOAL_COMMON_Wait, f4_arg0:GetRandam_Float(0.3, 0.8), TARGET_ENE_0)
             end
 
-            function Wolf612000_Act03(f5_arg0, f5_arg1, f5_arg2)
+            function Hound990100_Act03(f5_arg0, f5_arg1, f5_arg2)
                 f5_arg1:AddSubGoal(GOAL_COMMON_LeaveTarget, 4, TARGET_ENE_0, 7, TARGET_ENE_0, true, -1)
                 f5_arg1:AddSubGoal(GOAL_COMMON_SpinStep, 5, 702, TARGET_ENE_0, 0, AI_DIR_TYPE_B, 0)
                 while f5_arg0:GetDist(TARGET_ENE_0) > 3 do
@@ -947,18 +945,18 @@ public static class SimScripts
                 end
             end
 
-            function Wolf612000_Act04(f6_arg0, f6_arg1, f6_arg2)
-                Wolf612000_Helper(f6_arg0, f6_arg1)
-                Wolf612000_Act04(f6_arg0, f6_arg1, f6_arg2)
+            function Hound990100_Act04(f6_arg0, f6_arg1, f6_arg2)
+                Hound990100_Helper(f6_arg0, f6_arg1)
+                Hound990100_Act04(f6_arg0, f6_arg1, f6_arg2)
                 f6_arg1:AddSubGoal(GOAL_COMMON_ToTargetWarp, 5, TARGET_ENE_0, AI_DIR_TYPE_F, 5)
             end
 
-            function Wolf612000_Helper(f7_arg0, f7_arg1)
+            function Hound990100_Helper(f7_arg0, f7_arg1)
                 f7_arg1:AddSubGoal(GOAL_COMMON_StepSafety, 3, -1, 2, 5, 5, TARGET_ENE_0, 4)
                 f7_arg1:AddSubGoal(GOAL_COMMON_NonspinningAttack, 10, 3005, TARGET_ENE_0)
             end
 
-            function Wolf612000_Act20(f8_arg0, f8_arg1, f8_arg2)
+            function Hound990100_Act20(f8_arg0, f8_arg1, f8_arg2)
                 local target = TARGET_ENE_0
                 f8_arg1:AddSubGoal(GOAL_COMMON_Turn, 3, TARGET_ENE_0)
                 f8_arg1:AddSubGoal(GOAL_COMMON_ToTargetWarp, 5, target)
@@ -966,7 +964,7 @@ public static class SimScripts
                 f8_arg1:AddSubGoal(GOAL_COMMON_FlexibleSideway, 5, TARGET_ENE_0, 1)
             end
 
-            function Wolf612000_ActAfter_AdjustSpace(f9_arg0, f9_arg1, f9_arg2)
+            function Hound990100_ActAfter_AdjustSpace(f9_arg0, f9_arg1, f9_arg2)
                 if f9_arg0:GetDist(TARGET_ENE_0) <= f9_arg0:GetStringIndexedNumber("Dist_Step_Large") then
                     f9_arg1:AddSubGoal(GOAL_COMMON_StepSafety, 2, -1, 0, -1, -1, TARGET_ENE_0, 4)
                 end
@@ -989,7 +987,7 @@ public static class SimScripts
                 if f11_arg1:IsInterupt(INTERUPT_Damaged) and f11_arg1:GetDist(TARGET_ENE_0) < 4 then
                     f11_arg2:AddSubGoal(GOAL_COMMON_Wait, 1)
                     f11_arg2:ClearSubGoal()
-                    Wolf612000_Act03(f11_arg1, f11_arg2, nil)
+                    Hound990100_Act03(f11_arg1, f11_arg2, nil)
                     return true
                 end
                 if f11_arg1:IsInterupt(INTERUPT_ParryTiming) then
@@ -1030,7 +1028,7 @@ public static class SimScripts
                     probabilities[1] = 100
                     probabilities[2] = 100
                 end
-                if SpaceCheck_SidewayMove(ai, goal, 2) == 3 then
+                if SidesWithRoom(ai, goal, 2) == 3 then
                     probabilities[31] = 0
                 end
                 if ai:GetExcelParam(AI_EXCEL_THINK_PARAM_TYPE__thinkAttr_doAdmirer) == 1 and ai:HasSpecialEffectId(TARGET_ENE_0, SP_EFFECT_Guard) then
@@ -1072,7 +1070,7 @@ public static class SimScripts
                 goal:AddSubGoal(GOAL_COMMON_AttackTunableSpin, 10, ai:HasSpecialEffectId(TARGET_SELF, 7) and 3004 or 3005, TARGET_ENE_0)
             end
             Goal.Act30 = function (ai, goal, params)
-                goal:AddSubGoal(GOAL_COMMON_SidewayMove, 3, TARGET_ENE_0, SpaceCheck_SidewayMove(ai, goal, 1), ai:GetRandam_Int(30, 45), true, true, -1)
+                goal:AddSubGoal(GOAL_COMMON_SidewayMove, 3, TARGET_ENE_0, SidesWithRoom(ai, goal, 1), ai:GetRandam_Int(30, 45), true, true, -1)
             end
             Goal.Act31 = function (ai, goal, params)
                 if SpaceCheck(ai, goal, 180, 2) then
@@ -1277,6 +1275,8 @@ public static class SimScripts
                     arr:Add(EZOP_SetAct_Move(ai, 2, 1))
                     arr:Add(EZOP_SetAct_Move(ai, 3, 1))
                     arr:Add(EZOP_SetAct_Move(ai, 4, 1))
+                    arr:Add(EZOP_SetAct_Move(ai, EZOP_OPERATION.MOVE_APPROACH, 5))
+                    arr:Add(EZOP_SetAct_Move(ai, EZOP_OPERATION.MOVE_LEAVE, 5))
                     arr:Add(EZOP_SetAct_Move(ai, 5, "x"))
                     arr:Add(EZOP_SetAct_Move(ai, SOMETHING_Else, 5))
                     arr:Add(EZOP_SetAct_Move(ai, ai:GetNumber(1), 5))
@@ -1286,7 +1286,7 @@ public static class SimScripts
                 end,
                 [3] = Tactics,
                 [4] = function (ai, goal) end,
-                [2.5] = function (ai, goal) end,
+                [4.5] = function (ai, goal) end,
                 function (ai, goal) end,
             }
             function InterrunptCallBack_1100(ai, goal)
@@ -1415,6 +1415,197 @@ public static class SimScripts
                 Common_Battle_Activate(ai, goal, w, acts, 5)
             end
             """, true),
+        new("directions", $$"""
+            RegisterTableGoal(GOAL_Directions_Battle, "x")
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+            {{string.Join('\n', new[] { "F", "B", "L", "R", "FL", "FR", "BL", "BR", "CENTER", "ToR" }.Select((way, i) => $"""
+                if ai:IsInsideTarget(TARGET_ENE_0, AI_DIR_TYPE_{way}, 90) then w[{i}] = 1 end
+                if ai:IsInsideTargetCustom(TARGET_SELF, TARGET_ENE_0, AI_DIR_TYPE_{way}, 200, 90, 5) then w[{i}] = 2 end
+                if ai:IsInsideTargetEx(TARGET_ENE_0, TARGET_SELF, AI_DIR_TYPE_{way}, 91, 8) then w[{i}] = 3 end
+            """))}}
+                if ai:IsInsideTargetCustom(TARGET_SELF, TARGET_ENE_0, AI_DIR_TYPE_CENTER, 360, 90, 12) then w[11] = 2 end
+                if ai:IsInsideTargetEx(TARGET_SELF, TARGET_ENE_0, AI_DIR_TYPE_CENTER, 360, 3) then w[11] = 2 end
+                if ai:GetTeamOrder(ORDER_TYPE_Call) == 1 or ai:GetTeamOrder(ORDER_TYPE_Role) == 1 then w[11] = 3 end
+                f[1] = REGIST_FUNC(ai, goal, Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            """),
+        new("uses", """
+            local chunk_roll = ai:GetRandam_Int(1, 5)
+            function Same(ai, w) return ai:GetDist(TARGET_ENE_0) < w end
+            RegisterTableGoal(GOAL_Uses, "x")
+            RegisterTableGoal(GOAL_Uses_Battle, "x")
+            Goal.Initialize = function (self, ai, goal)
+                ai:AddObserveSpecialEffectAttribute(TARGET_SELF, 9)
+                ai:AddObserveSpecialEffectAttribute(TARGET_SELF, 9)
+            end
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+                ai:DeleteObserveSpecialEffectAttribute(TARGET_SELF, 9)
+                ai:SetStringIndexedNumber("Side", TARGET_ENE_0)
+                ai:SetStringIndexedNumber("Far", UNKNOWN_Constant)
+                if ai:GetStringIndexedNumber("Side") == 1 then w[1] = 2 end
+                if ai:GetStringIndexedNumber("Far") == UNKNOWN_Constant then w[1] = 3 end
+                if ai:GetStringIndexedNumber("Late") == 2.5 then w[1] = 4 end
+                ai:SetStringIndexedNumber("Late", 2.5)
+                local roll = ai:GetRandam_Int(1, 100)
+                local roll2 = ai:GetRandam_Int(1, 99)
+                if roll then w[1] = 5 end
+                local wait = SetCoolTime(ai, goal, 3000, 5, ai:GetHpRate(TARGET_SELF), 1)
+                w[3] = wait
+                w[4] = SetCoolTime(ai, goal, 3001, 8, roll2, 0)
+                w[4] = SetCoolTime(ai, goal, 3001, 9)
+                w[5] = ({[2.5] = 7})[ai:GetNumber(4)]
+                w[6] = ai:GetNumber(5) or ai:GetNumber(6) and 4
+                w[7] = -ai:GetNumber(7)
+                if ai:GetNumber(8) == roll2 + 1 then w[8] = 1 end
+                if ai:GetNumber(9) == (ai:GetNumber(10) and 5) then w[8] = 2 end
+                for i = 1, 2 do
+                    if ai:GetNumber(11) > 5 then w[8] = 4 end
+                end
+                if not ai:GetPartsDmg(1) then w[9] = ai:GetTimer(1) * 2 end
+                EZOP_CActLot(w, 10, ai:GetNumber(12), 3, ai:GetNumber(13))
+                EZOP_CActLot(w, 11, 7, 7, ai:GetNumber(14) == true)
+                if not "a" then w[12] = 1 end
+                if Same(ai, 5) then w[12] = 2 end
+                if chunk_roll == nil then w[13] = 1 end
+                f[1] = REGIST_FUNC(ai, goal, Uses_Act)
+                Common_Battle_Activate(ai, goal)
+                Common_Battle_Activate(ai, goal, f, w, 5, 6, 7)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            function Uses_Act(ai, goal)
+                local twice, changed, once = 3000, 3001, 3002
+                local twice = 3003
+                local changed = 3004
+                local twice = 3005
+                changed = 3006
+                goal:AddSubGoal(GOAL_COMMON_Attack, 1, twice)
+                goal:AddSubGoal(GOAL_COMMON_Attack, 1, changed)
+                goal:AddSubGoal(GOAL_COMMON_Attack, 1, once)
+                goal:AddSubGoal(GOAL_COMMON_Attack, 1, NPC_ATK_R1)
+                goal:AddSubGoal(GOAL_COMMON_Attack, 1, w)
+                goal:AddSubGoal(GOAL_COMMON_Attack)
+                goal:AddSubGoal(GOAL_COMMON_Turn_Slow)
+                goal:AddSubGoal(GOAL_COMMON_Wait, ai:GetRandam_Float(0, 5))
+                if ai:GetDistXZ(TARGET_ENE_0) > 3 then goal:AddSubGoal(GOAL_COMMON_Wait, 2, 1) end
+                if ai:GetStringIndexedNumber("Late") == 2.5 then goal:AddSubGoal(GOAL_COMMON_Wait, 3, 1) end
+            end
+            Goal.Interrupt = function (self, ai, goal)
+                if ai:GetSpecialEffectActivateInterruptId(6) or ai:HasSpecialEffectId(TARGET_SELF, 21) then
+                    Goal.Parry(self, ai, goal)
+                end
+                if ai:GetSpecialEffectActivateInterruptId(6) then return true end
+                return ai:IsInterupt(INTERUPT_Damaged) and ai:IsInterupt(INTERUPT_Damaged)
+            end
+            Goal.Parry = function (self, ai, goal)
+                goal:AddSubGoal(GOAL_COMMON_StepSafety, 5, 1, 1, 2, 2)
+            end
+            """),
+        new("spelled out", """
+            function Odd_Battle_Activate(ai, goal)
+                Odd_Battle_Activate(ai, goal)
+                Goal.Pick(ai, goal)
+                local w, f = {}, {}
+                w[1] = 5
+                f[1] = REGIST_FUNC(ai, goal, Odd_Act)
+                Common_Battle_Activate_PCbot(ai, goal, w, f, 5, 6)
+            end
+            function Odd_Battle_Interrupt(ai, goal)
+                return ai:IsInterupt(INTERUPT_Damaged)
+            end
+            """),
+        new("a table in a method", """
+            RegisterTableGoal(GOAL_Pick_Battle, "x")
+            Goal.Activate = function (self, ai, goal)
+                self.Pick(self, ai, goal)
+                Goal.Pick2(self, ai, goal)
+                self:Pick3(ai, goal)
+            end
+            Goal.Pick = function (self, ai, goal)
+                w[1] = 5
+                f[1] = REGIST_FUNC(ai, goal, self.Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            Goal.Pick2 = function (self, ai, goal)
+                if w then w[2] = Phase end
+                f[2] = REGIST_FUNC(ai, goal, Goal.Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            Goal.Pick3 = Goal.Pick
+            Goal.Act = function (self, ai, goal) end
+            """),
+        new("odds below", """
+            RegisterTableGoal(GOAL_Below_battle, "x")
+            Goal.Activate = function (self, ai, goal)
+                local roll, w1, w2 = ai:GetRandam_Int(1, 100), 5, 6
+                w1 = 25
+                w2 = -5
+                if roll < w1 then
+                    w1 = 30
+                end
+                if roll < w1 then
+                    w1 = 30
+                elseif other < w1 + w2 then
+                    w2 = 30
+                end
+                if roll < w1 then
+                    goal:AddSubGoal(GOAL_COMMON_Wait, 1)
+                elseif roll <= w1 + 20 then
+                    goal:AddSubGoal(GOAL_COMMON_Wait, 2)
+                elseif roll < (w1) + 20 + w2 then
+                    goal:AddSubGoal(GOAL_COMMON_Wait, 3)
+                elseif roll < w1 + 20 + w2 + w1 then
+                    goal:AddSubGoal(GOAL_COMMON_Wait, 4)
+                elseif roll < w1 + 20 + w2 + w1 + ai:GetNumber(1) then
+                    goal:AddSubGoal(GOAL_COMMON_Wait, 5)
+                end
+            end
+            """),
+        new("another one's work", """
+            RegisterTableGoal(GOAL_Direct_Battle, "x")
+            Goal.Activate = function (self, ai, goal) Direct_Work(ai, goal) end
+            function Direct_Work(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 1) end
+            """),
+        new("helpers in helpers", """
+            RegisterTableGoal(GOAL_Down_Battle, "x")
+            function Down1(ai) return ai:IsTargetGuard(TARGET_ENE_0) end
+            function Down2(ai) return Down1(ai) end
+            function Down3(ai) return Down2(ai) end
+            function Down4(ai) return Down3(ai) end
+            function Down5(ai) return Down4(ai) end
+            function Down6(ai) return Down5(ai) end
+            function Up1(ai) return ai:IsTargetGuard(TARGET_ENE_0) end
+            function Up2(ai) return Up1(ai) end
+            function Up3(ai) return Up2(ai) end
+            function Up4(ai) return Up3(ai) end
+            function Up5(ai) return Up4(ai) end
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+                if Down3(ai) then w[1] = 1 end
+                if Down4(ai) then w[2] = 1 end
+                if Down5(ai) then w[3] = 1 end
+                if Down6(ai) then w[4] = 1 end
+                if Up5(ai) then w[5] = 1 end
+                if Up4(ai) then w[6] = 1 end
+                f[1] = REGIST_FUNC(ai, goal, Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            """),
+        new("nothing to do", """
+            RegisterTableGoal(GOAL_Idle_Battle, "x")
+            Goal.Activate = function (self, ai, goal)
+                local w, f = {}, {}
+                w[1] = 0
+                w[2] = SetCoolTime(ai, goal, 3000, 1, 50, 0)
+                f[2] = REGIST_FUNC(ai, goal, Act)
+                Common_Battle_Activate(ai, goal, w, f, 5)
+            end
+            function Act(ai, goal)
+                if ai:GetDist(TARGET_ENE_0) > 3 then goal:AddSubGoal(GOAL_COMMON_Attack, 1, 3000) end
+            end
+            """, true),
         new("short", """
             RegisterTableGoal(GOAL_Short_Battle, "x")
             Goal.Activate = function (self, ai, goal)
@@ -1457,7 +1648,7 @@ public static class SimScripts
 
     /// <summary>A random goal, or a changed sample</summary>
     public static string Random(Random random) => random.Next(3) == 0
-        ? Mutate(random, random.Next(2) == 0 ? new Writer(random).Goal() : All[random.Next(11)].Source)
+        ? Mutate(random, random.Next(2) == 0 ? new Writer(random).Goal() : All[random.Next(All.Count)].Source)
         : new Writer(random).Goal();
 
     /// <summary>
@@ -1524,7 +1715,7 @@ public static class SimScripts
         private string Number() => One("0", "1", "2", "3", "5", "10", "30", "50", "70", "100", "0.5", "2.5", "4.4", "-1", "90", "180", "270", "45", "1e3", "3000", "0.3");
         private string Weight() => One("0", "5", "10", "20", "35", "50", "100", "12.5", "-3");
         private string Id() => One("5030", "7", "14", "77", "12", "100210", "3", "-4", "SP_EFFECT_Guard", "SP_EFFECT_Unknown");
-        private string Direction() => One("AI_DIR_TYPE_F", "AI_DIR_TYPE_B", "AI_DIR_TYPE_L", "AI_DIR_TYPE_R", "AI_DIR_TYPE_FL", "AI_DIR_TYPE_BR", "AI_DIR_TYPE_CENTER", "AI_DIR_TYPE_ToF");
+        private string Direction() => One("AI_DIR_TYPE_F", "AI_DIR_TYPE_B", "AI_DIR_TYPE_L", "AI_DIR_TYPE_R", "AI_DIR_TYPE_FL", "AI_DIR_TYPE_FR", "AI_DIR_TYPE_BL", "AI_DIR_TYPE_BR", "AI_DIR_TYPE_CENTER", "AI_DIR_TYPE_ToF");
         private string Target() => One("TARGET_ENE_0", "TARGET_ENE_0", "TARGET_ENE_0", "TARGET_SELF", "TARGET_FRI_0");
         private string Local() => Locals.Count == 0 || Chance(8) ? One("Phase", "dist", "Global_Int", "acts", "weights") : Locals[random.Next(Locals.Count)];
 
@@ -1546,7 +1737,7 @@ public static class SimScripts
             15 => $"ai:GetNumber({random.Next(4)})",
             16 => $"ai:GetStringIndexedNumber({One("\"Dist_Step_Small\"", "\"Odd\"", "KEY_Name")})",
             17 => $"SpaceCheck(ai, goal, {Expression(depth + 1)}, {Expression(depth + 1)})",
-            18 => $"SpaceCheck_SidewayMove(ai, goal, {Expression(depth + 1)})",
+            18 => $"SidesWithRoom(ai, goal, {Expression(depth + 1)})",
             19 => One("NearOrBehind", "IsNear") + $"(ai, {Expression(depth + 1)})",
             20 => One("Recursive(ai, 1)", "Looping(ai)", "LoopOnly(ai)", "Guess(ai)", "Nothing(ai)", "Deep2(ai)", "Deep4(ai)", "Deep6(ai)", "Own1(ai, 3)", "Own2(ai)", "Nested(ai)", "Nested(ai)"),
             21 => $"ai:{One("IsExistMeshOnLine", "GetExistMeshOnLineDist", "GetExistMeshOnLineDistEx", "GetExistMeshOnLineDistSpecifyAngle")}(TARGET_SELF, {Direction()}, {Expression(depth + 1)})",

@@ -3,9 +3,13 @@
 
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::Arc;
 
-use ed_lua::sim::{format_input, format_number, looks_like_constant, LuaFiredBy, LuaNoBattleGoal, LuaSimMessage};
-use sb_lua::lua_lang::LuaArgument;
+use ed_lua::sim::{
+    format_input, format_number, looks_like_constant, LuaBattleGoal, LuaFiredBy, LuaInterrupts, LuaNoBattleGoal,
+    LuaSimAction, LuaSimMessage, LuaSimulation, LuaSituation, LuaWorld,
+};
+use sb_lua::lua_lang::{parse, LuaArgument};
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
 
@@ -13,6 +17,8 @@ use serde::Deserialize;
 mod describe;
 #[path = "sim/fight.rs"]
 mod fight;
+
+use describe::ScriptedScene;
 
 fn fixture<T: DeserializeOwned>(name: &str) -> T {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sim").join(name);
@@ -79,6 +85,47 @@ fn fights_match() {
         assert!(stopped, "{name}");
         let differences = fight::differences(&source, &library, npc, &set, &frames);
         assert!(differences.is_empty(), "{name}: {differences:#?}");
+    }
+}
+
+/// What takes longer than the fights of the fixtures.
+#[test]
+fn waits_and_keeps_histories() {
+    let script = "
+        RegisterTableGoal(GOAL_Slow_Battle, 'x')
+        Goal.Activate = function (self, ai, goal)
+            w[1] = ai:GetNumber(1)
+            f[1] = REGIST_FUNC(ai, goal, Act)
+            Common_Battle_Activate(ai, goal, w, f, 5)
+        end
+        function Act(ai, goal) goal:AddSubGoal(GOAL_COMMON_Wait, 1) end
+        Goal.Interrupt = function (self, ai, goal) return false end";
+    let goal = Arc::new(LuaBattleGoal::read(&Arc::new(parse(script)), None).unwrap());
+    let mut situation = LuaSituation::new(goal, Arc::default());
+    let mut simulation = LuaSimulation::default();
+    let mut interrupts = LuaInterrupts::default();
+    let scene = ScriptedScene { distance: 1.0, target_angle_from_self: 0.0, self_angle_from_target: 0.0 };
+    let world = LuaWorld { scene: Some(&scene), npc: None };
+    let mut random = || 0.5;
+
+    // Without any weight it tries again after a second
+    simulation.start(&mut situation);
+    let actions = simulation.update(0.5, &mut situation, &world, true, &mut random);
+    assert_eq!(actions, [LuaSimAction::Status(Some(LuaSimMessage::NoWeight)), LuaSimAction::Idle]);
+    situation.inputs_mut()[0].number = 10.0;
+    assert_eq!(simulation.update(0.96875, &mut situation, &world, true, &mut random), []);
+    let actions = simulation.update(0.03125, &mut situation, &world, true, &mut random);
+    assert!(matches!(actions.as_slice(), [LuaSimAction::Status(None), LuaSimAction::Play(_)]), "{actions:?}");
+
+    for count in 1..=70 {
+        assert_eq!(simulation.history().len(), count.min(50));
+        assert_eq!(interrupts.history().len(), (count - 1).min(30));
+        simulation.finished();
+        simulation.update(0.0, &mut situation, &world, true, &mut random);
+        let kind = ("Damaged", None);
+        interrupts.fire(kind, LuaFiredBy::Hand, &mut situation, &world, &mut simulation, count as f32, 1.0);
+        assert_eq!(interrupts.version(), count as u64);
+        assert_eq!(interrupts.history().last().unwrap().scene_time, count as f32);
     }
 }
 
