@@ -1,0 +1,873 @@
+[
+  {
+    "Name": "animations with a compendium",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "tagfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS3",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [],
+    "Report": [
+      "- Fatal HKX-Magic 376 a000_000000.hkx is not a Havok packfile, the only kind of animation the game reads. It will likely crash.",
+      "- Fatal HKX-Magic 464 a000_000001.hkx is not a Havok packfile, the only kind of animation the game reads. It will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "packfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS3",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "tagfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "packfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "tagfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS2S",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "packfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS2S",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "packfiles",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [],
+    "Report": [
+      "- Fatal HKX-Magic 248 a000_000000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "- Fatal HKX-Magic 288 a999_000000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an older archive",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an older archive",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no compendium",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 200,
+        "Bytes": "C1"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compendium without one of the IDs",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 560,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx was made for another character's compendium (ID 0000000000000005), which this archive's compendium doesn't include. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compendium without the other ID",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 568,
+        "Bytes": "89"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx was made for another character's compendium (ID 1122334455667788), which this archive's compendium doesn't include. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compendium with half an ID",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 555,
+        "Bytes": "14"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx was made for another character's compendium (ID 1122334455667788), which this archive's compendium doesn't include. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compendium that is a normal file",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 549,
+        "Bytes": "4147"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compendium without a list of IDs",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 556,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the first of two compendiums counts",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "C0CF6A00"
+      },
+      {
+        "At": 318,
+        "Bytes": "4944"
+      },
+      {
+        "At": 381,
+        "Bytes": "434D"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the first of two compendiums has no IDs",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "C0CF6A"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation that isn't a tagfile",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 468,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 464 a000_000001.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an animation that is a compendium",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 381,
+        "Bytes": "434D"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 376 a000_000000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file that isn't a tagfile",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 292,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section with a size of 7",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 299,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section past the end",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 298,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a short reference",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 315,
+        "Bytes": "0F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file outside the archive",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 196,
+        "Bytes": "000001"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file of 7 bytes",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 188,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file with a negative size",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 192,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file without a name",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "00"
+      },
+      {
+        "At": 98,
+        "Bytes": "01"
+      },
+      {
+        "At": 568,
+        "Bytes": "89"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 File 0 was made for another character's compendium (ID 1122334455667788), which this archive's compendium doesn't include. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name without an end",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "6202"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more files than fit",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID 999999999",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "FFC9"
+      },
+      {
+        "At": 380,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID 1000000000",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 380,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 376 a000_000000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID -1",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 380,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 376 a000_000000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an archive with other fields",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 49,
+        "Bytes": "54"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "an archive with longer entries",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "28"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "35"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.chrbnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "a name in capitals",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "C0000.ANIBND.DCX",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 612,
+    "Edits": [
+      {
+        "At": 200,
+        "Bytes": "010000"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 320 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 408 a000_000000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "less than a header",
+    "Reader": "AnibndHkxReader",
+    "Game": "ER",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd4.anibnd",
+    "Length": 63,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "no packfile",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS3",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [
+      {
+        "At": 248,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 248 a000_000000.hkx is not a Havok packfile, the only kind of animation the game reads. It will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no packfile with the ID -1",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS3",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/packfiles.anibnd",
+    "Length": 296,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 288 a999_000000.hkx is not a Havok packfile, the only kind of animation the game reads. It will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no compendium",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 116,
+        "Bytes": "41420F"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 176 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 256 a00_0000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID 999999",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 68,
+        "Bytes": "3F420F"
+      },
+      {
+        "At": 228,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 224 a00_0000.hkx is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID 1000000",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 68,
+        "Bytes": "40420F"
+      },
+      {
+        "At": 228,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no tagfile with the ID -1",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 68,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 228,
+        "Bytes": "58585858"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "entries without a second size",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-Magic 56 BND3 is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "- Fatal HKX-Magic 64 @ is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "- Fatal HKX-Magic 32 @ is not a Havok tagfile, the only kind of animation the game reads. It can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 176 skeleton.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries without IDs",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "34"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another byte order",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 13,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file without a name",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "00"
+      },
+      {
+        "At": 50,
+        "Bytes": "01"
+      },
+      {
+        "At": 116,
+        "Bytes": "41420F"
+      }
+    ],
+    "Report": [
+      "- Fatal HKX-CompendiumMissing 176 File 0 takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "- Fatal HKX-CompendiumMissing 256 a00_0000.hkx takes its data types from a compendium, and this archive has none with the file ID 7000000. The game can't load it and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more files than fit",
+    "Reader": "AnibndHkxReader",
+    "Game": "DS1R",
+    "As": "c0000.anibnd",
+    "File": "sb-gameread/anibnd-hkx/bnd3.anibnd",
+    "Length": 376,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  }
+]

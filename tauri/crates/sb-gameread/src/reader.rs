@@ -1,5 +1,5 @@
 use crate::formats::dcx;
-use crate::havok::hkx;
+use crate::havok::{anibnd_hkx, hkx};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -15,7 +15,8 @@ pub(crate) trait GameFileReader: Sync {
 }
 
 /// All readers, by [`GameFileReader::name`].
-pub(crate) static READERS: &[&dyn GameFileReader] = &[&dcx::DcxGameReader, &hkx::HkxGameReader];
+pub(crate) static READERS: &[&dyn GameFileReader] =
+    &[&anibnd_hkx::AnibndHkxReader, &dcx::DcxGameReader, &hkx::HkxGameReader];
 
 #[cfg(test)]
 mod tests {
