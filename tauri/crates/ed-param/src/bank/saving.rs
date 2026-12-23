@@ -13,14 +13,13 @@ use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::encoding::to_lower_invariant;
 use sb_io::SoulsFile;
 use sb_params::Param;
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{
+    compress_for_save, compression_override, containers_game, is_kraken, read_options, ProjectModel,
+};
 use sb_project::vfs::{FileSystem, Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::files::{
-    compression_override, containers_game, has_extension, read_options, stem, AnyBinder, Kind, ParamFile, Role,
-    DES_GAME, DS3_LOOSE,
-};
+use super::files::{has_extension, stem, AnyBinder, Kind, ParamFile, Role, DES_GAME, DS3_LOOSE};
 use super::{names, text_of, Against, ParamBanks, ParamDoc};
 use crate::assets::source::in_parallel;
 
@@ -281,14 +280,7 @@ impl Save {
     fn write_param(&self, files: &SaveFiles, path: &VfsPath, doc: &Doc) -> Result<()> {
         let plain = self.param_bytes(doc)?;
         let compression = self.compression_for(Kind::Loose, doc.compression);
-        if compression == DcxType::None {
-            return files.write(path, &plain);
-        }
-        let data = sb_containers::compress(&plain, compression)?;
-        if is_kraken(compression) && sb_containers::decompress(&data)?.0 != plain {
-            return Err(self.damaged());
-        }
-        files.write(path, &data)
+        files.write(path, &compress_for_save(plain, compression, &self.text)?)
     }
 
     fn damaged(&self) -> AppError {
@@ -298,10 +290,6 @@ impl Save {
     fn missing(&self, role: Role) -> AppError {
         AppError::not_found((self.text)(role.keys().1, &[&self.bank]))
     }
-}
-
-fn is_kraken(compression: DcxType) -> bool {
-    matches!(compression, DcxType::DcxKrak | DcxType::DcxKrakMax)
 }
 
 /// The name of a param in a binder, in lower case. `None` for other files.

@@ -953,6 +953,7 @@ name = "ed-project"
 version = "3.0.0"
 dependencies = [
  "chrono",
+ "ed-param",
  "icu_collator",
  "indexmap",
  "parking_lot",
@@ -3222,6 +3223,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-fbx"
+version = "3.0.0"
+dependencies = [
+ "flate2",
+ "indexmap",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-fields"
 version = "3.0.0"
 dependencies = [
@@ -3237,6 +3249,17 @@ version = "3.0.0"
 dependencies = [
  "indexmap",
  "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-fxmodel"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-fx",
  "sb-io",
  "serde",
  "serde_json",
@@ -3262,6 +3285,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-hkgeom"
+version = "3.0.0"
+dependencies = [
+ "sb-havok",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-io"
 version = "3.0.0"
 dependencies = [
@@ -3277,6 +3309,26 @@ dependencies = [
  "sb-io",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sb-maps"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "roxmltree",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-fields",
+ "sb-io",
+ "sb-msb",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
 ]
 
 [[package]]
