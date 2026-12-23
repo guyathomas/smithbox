@@ -821,15 +821,15 @@ fn only_programs_of_this_computer_are_answered() {
     assert_eq!(world.client().send("POST", "/mcp", &[], &large[..1_000_000]).status, 400);
 }
 
-/// What the server answers to a request whose body doesn't come.
+/// The status that the server answers to a request whose body doesn't come.
 fn stalled(port: u16, host: &str, length: usize) -> String {
     let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
     stream.set_read_timeout(Some(LONG)).unwrap();
     let request = format!("POST /mcp HTTP/1.1\r\nHost: {host}\r\nContent-Length: {length}\r\n\r\n{{");
     stream.write_all(request.as_bytes()).unwrap();
-    let mut answer = String::new();
-    stream.read_to_string(&mut answer).unwrap();
-    answer
+    let mut status = [0; 12];
+    stream.read_exact(&mut status).unwrap();
+    String::from_utf8(status.to_vec()).unwrap()
 }
 
 #[test]
@@ -837,11 +837,9 @@ fn a_request_that_never_ends() {
     let world = World::new();
     // Whoever may not ask hears it before anything is read
     world.host.shared.update(|limits: &mut Limits| limits.request = Duration::MAX);
-    let answer = stalled(world.port, "evil.example", 29_000_000);
-    assert!(answer.starts_with("HTTP/1.1 403 "), "{answer}");
+    assert_eq!(stalled(world.port, "evil.example", 29_000_000), "HTTP/1.1 403");
     world.host.shared.update(|limits: &mut Limits| limits.request = Duration::from_millis(50));
-    let answer = stalled(world.port, "localhost", 100);
-    assert!(answer.starts_with("HTTP/1.1 408 "), "{answer}");
+    assert_eq!(stalled(world.port, "localhost", 100), "HTTP/1.1 408");
 }
 
 #[test]
