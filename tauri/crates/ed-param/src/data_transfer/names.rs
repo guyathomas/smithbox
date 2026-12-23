@@ -126,7 +126,7 @@ fn import(cx: TaskContext, args: ImportNames) -> Result<TransferReport> {
         project.execute(HISTORY, Box::new(action))?;
         Ok(())
     })?;
-    Ok(report)
+    Ok(report.logged())
 }
 
 impl Job {
@@ -391,7 +391,7 @@ fn export(cx: TaskContext, args: ExportNames) -> Result<TransferReport> {
     let written = docs.len() - report.files.len();
     let folder = folder.display().to_string();
     report.message = words.format("PARAM_DataTransfer_Exported_Files", &[&written, &folder]);
-    Ok(report)
+    Ok(report.logged())
 }
 
 fn names_of(doc: &ParamDoc) -> RowNames {

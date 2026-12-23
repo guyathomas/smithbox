@@ -1025,7 +1025,8 @@ fn panels() {
     assert_eq!(csv["fields"].as_array().unwrap().len(), 12);
     assert_eq!(csv["fields"][3]["path"], "ItemID");
     let names = panel("names");
-    assert_eq!(names["languages"], json!(["English", "Japanese"]));
+    let language = |name: &str| json!({ "name": name, "label": name });
+    assert_eq!(names["languages"], json!([language("English"), language("Japanese")]));
     let fields: Vec<_> = names["aliasFields"].as_array().unwrap().iter().map(|field| &field["path"]).collect();
     assert_eq!(fields, ["SfxIdOnMap", "SfxIdFlying", "SfxIdOnHit"]);
 }

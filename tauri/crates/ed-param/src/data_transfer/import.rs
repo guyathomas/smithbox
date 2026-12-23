@@ -559,7 +559,7 @@ fn import(cx: TaskContext, args: ImportCsv) -> Result<TransferReport> {
     // Copies of the param make the edit copy it too
     drop((text, import));
     apply(&cx, vec![(version, changes)], description)?;
-    Ok(report)
+    Ok(report.logged())
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -609,7 +609,7 @@ fn import_folder(cx: TaskContext, args: ImportCsvFolder) -> Result<TransferRepor
     apply(&cx, all, step(&words, "PARAM_DataTransfer_Header_Import_CSV", &args.folder))?;
     let effect = words.format("PARAM_CSV_Result_Effect", &[&report.changed, &report.added]);
     report.message = format!("{} {effect}", words.format("PARAM_DataTransfer_Imported_Files", &[&count]));
-    Ok(report)
+    Ok(report.logged())
 }
 
 /// Does all of them as one step, or nothing. A param that was changed since its version was read is a conflict.

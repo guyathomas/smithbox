@@ -185,9 +185,10 @@ pub struct CsvText {
 }
 
 fn text(cx: TaskContext, args: CsvToText) -> Result<CsvText> {
+    let words = cx.shared().get::<Localization>();
+    cx.title(words.get("PARAM_DataTransfer_Header_Export_CSV"));
     let export = cx.read(|project| Export::new(project, &args.source))?;
     let text = export.text(&|at| cx.progress(at, export.rows.len()))?;
-    let words = cx.shared().get::<Localization>();
     Ok(CsvText {
         bytes: text.len(),
         rows: export.rows.len(),
@@ -199,6 +200,7 @@ fn text(cx: TaskContext, args: CsvToText) -> Result<CsvText> {
 /// So that the text doesn't have to go through the page, however long it is.
 fn copy(cx: TaskContext, source: CsvSource) -> Result<TransferReport> {
     let words = cx.shared().get::<Localization>();
+    cx.title(words.get("PARAM_DataTransfer_Header_Export_CSV"));
     let platform = cx.shared().service::<dyn Platform>();
     let platform = platform.ok_or_else(|| AppError::unsupported("This isn't available here"))?;
     let export = cx.read(|project| Export::new(project, &source))?;
@@ -208,7 +210,8 @@ fn copy(cx: TaskContext, source: CsvSource) -> Result<TransferReport> {
         CsvRows::Modified => "PARAM_DataTransfer_Saved_Modified_Rows_CSV_to_Clipboard",
         CsvRows::Selected { .. } => "PARAM_DataTransfer_Saved_Selected_Rows_CSV_to_Clipboard",
     };
-    Ok(TransferReport { message: words.get(key).to_owned(), notes: export.notes(&words), ..TransferReport::default() })
+    let message = words.get(key).to_owned();
+    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -234,7 +237,7 @@ fn save(cx: TaskContext, args: SaveCsv) -> Result<TransferReport> {
         CsvRows::Selected { .. } => "PARAM_DataTransfer_Saved_Selected_Rows_CSV_to_File",
     };
     let message = words.format(key, &[&file.display().to_string()]);
-    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() })
+    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -267,7 +270,7 @@ fn save_all(cx: TaskContext, args: SaveAllCsv) -> Result<TransferReport> {
         }
     }
     report.message = words.format("PARAM_DataTransfer_Exported_Files", &[&written, &folder.display().to_string()]);
-    Ok(report)
+    Ok(report.logged())
 }
 
 /// The params with rows that changed, are new or are gone, and those that the game doesn't have.

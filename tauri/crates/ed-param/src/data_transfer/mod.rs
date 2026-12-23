@@ -81,6 +81,22 @@ pub struct TransferReport {
     pub added: usize,
 }
 
+impl TransferReport {
+    /// The log keeps what the page shows only until the next one.
+    fn logged(self) -> Self {
+        tracing::info!(details = self.notes.join("\n"), "{}", self.message);
+        if !self.files.is_empty() {
+            let line = |file: &FileProblem| match file.kind {
+                ProblemKind::NoParam => file.message.clone(),
+                ProblemKind::Failed => format!("{}: {}", file.file, file.message),
+            };
+            let lines: Vec<_> = self.files.iter().map(line).collect();
+            tracing::warn!("{}", lines.join("\n"));
+        }
+        self
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 pub struct FileProblem {
     /// The name of the file, or its path when it isn't in the folder that the user picked.

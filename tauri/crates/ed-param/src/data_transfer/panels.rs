@@ -7,7 +7,7 @@ use ts_rs::TS;
 
 use super::rename::alias_type;
 use super::words;
-use crate::assets::ParamAssets;
+use crate::assets::{Language, ParamAssets};
 use crate::bank::{Against, ParamBanks, ParamDoc};
 use crate::edit_core::{ParamView, ParamViews};
 use crate::ui_fields::fields::Fields;
@@ -49,6 +49,14 @@ pub struct FieldChoice {
     pub label: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[ts(rename = "RowNameLanguage")]
+pub struct LanguageChoice {
+    /// What the import takes.
+    pub name: String,
+    pub label: String,
+}
+
 /// For the names of rows. It changes like [`CsvPanel`].
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -58,7 +66,7 @@ pub struct NamesPanel {
     pub param_name: String,
     pub selected: usize,
     /// The languages that the program has names in, for this game. Empty when it has none.
-    pub languages: Vec<String>,
+    pub languages: Vec<LanguageChoice>,
     /// The fields whose values have names in a list of aliases.
     pub alias_fields: Vec<FieldChoice>,
     pub version: u32,
@@ -91,9 +99,13 @@ fn csv(project: &Project, args: Of) -> Result<CsvPanel> {
 
 fn names(project: &Project, args: Of) -> Result<NamesPanel> {
     let (view, doc) = shown(project, args.view)?;
-    let languages = &project.parts.get::<ParamAssets>()?.row_name_languages;
+    let words = words(project);
+    let choice = |language: &Language| LanguageChoice {
+        name: language.name.clone(),
+        label: if words.has(&language.key) { words.get(&language.key) } else { &language.name }.to_owned(),
+    };
     let panel = NamesPanel {
-        languages: languages.iter().map(|language| language.name.clone()).collect(),
+        languages: project.parts.get::<ParamAssets>()?.row_name_languages.iter().map(choice).collect(),
         version: project.version(),
         docs: view.param().into_iter().collect(),
         ..NamesPanel::default()

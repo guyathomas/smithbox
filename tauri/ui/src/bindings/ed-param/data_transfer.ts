@@ -145,7 +145,7 @@ param: DocId | null, paramName: string, selected: number,
 /**
  * The languages that the program has names in, for this game. Empty when it has none.
  */
-languages: Array<string>, 
+languages: Array<RowNameLanguage>, 
 /**
  * The fields whose values have names in a list of aliases.
  */
@@ -156,6 +156,12 @@ export type ReplaceInNames = {
  * Each is replaced everywhere in the name, one after the other. Empty ones are left out.
  */
 texts: Array<string>, by: string, view: number, rows: Array<number> | null, };
+
+export type RowNameLanguage = { 
+/**
+ * What the import takes.
+ */
+name: string, label: string, };
 
 export type SaveAllCsv = { folder: string, 
 /**
