@@ -45,7 +45,7 @@ pub(crate) fn decode(file: &[u8]) -> Result<Image, &'static str> {
     };
     let mut pixels: Vec<[u8; 4]> = match (kind & 3, pixel_bytes) {
         (1, 1) => {
-            let palette = if color_bytes == 0 { Vec::new() } else { decode_colors(palette, color_bytes, opaque)? };
+            let palette = decode_colors(palette, color_bytes, opaque)?;
             let find = |&index: &u8| palette.get(usize::from(index).checked_sub(first_color)?).copied();
             stored.iter().map(find).collect::<Option<_>>().ok_or("a pixel has a colour that isn't in the palette")?
         }

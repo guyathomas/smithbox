@@ -61,111 +61,117 @@
 0 .png 61 0 - 1 0 0 16 16 1 0 64
 0 .png 85 0 - 1 0 0 16 16 1 0 65
 0 .png 26 0 - 1 0 0 16 16 1 0 66
-4 .png 80 0 ATI1 1 0 0 20 12 1 0 67
-4 .png 83 0 ATI1 1 0 0 20 12 1 0 68
-4 .png 71 0 ATI1 1 0 0 20 12 1 0 69
-4 .png 80 0 BC4U 1 0 0 20 12 1 0 70
-4 .png 83 0 BC4U 1 0 0 20 12 1 0 68
-4 .png 71 0 BC4U 1 0 0 20 12 1 0 69
-4 .png 80 0 ATI2 1 0 0 20 12 1 0 70
-4 .png 83 0 ATI2 1 0 0 20 12 1 0 68
-4 .png 71 0 ATI2 1 0 0 20 12 1 0 69
-4 .png 80 0 BC5U 1 0 0 20 12 1 0 70
-4 .png 83 0 BC5U 1 0 0 20 12 1 0 68
-4 .png 71 0 BC5U 1 0 0 20 12 1 0 69
-4 .png 80 0 DXT1 1 0 0 20 12 1 0 70
-4 .png 83 0 DXT1 1 0 0 20 12 1 0 68
-4 .png 71 0 DXT1 1 0 0 20 12 1 0 69
-4 .png 80 0 DX10 1 0 0 20 12 1 0 70
-4 .png 83 0 DX10 1 0 0 20 12 1 0 68
-4 .png 71 0 DX10 1 0 0 20 12 1 0 69
-4 .png 80 0 ATI 1 0 0 20 12 1 0 70
-4 .png 83 0 ATI 1 0 0 20 12 1 0 68
-4 .png 71 0 ATI 1 0 0 20 12 1 0 69
-4 .png 83 1 ATI2 1 0 0 20 12 1 0 71
-72 .dds 71 0 - 0 0 0 16 8 5 1 72
-72 .DDS 71 0 - 5 16 8 16 8 5 1 72
-72 .dds 71 0 - 1 0 0 16 8 1 0 73
-72 .dds 77 0 - 1 0 0 16 8 1 0 74
-72 .dds 10 0 - 1 0 0 16 8 1 0 75
-76 .dds 77 0 - 0 0 0 16 8 5 1 76
-76 .DDS 77 0 - 5 16 8 16 8 5 1 76
-76 .dds 77 0 - 1 0 0 16 8 1 0 77
-76 .dds 71 0 - 1 0 0 16 8 1 0 78
-76 .dds 10 0 - 1 0 0 16 8 1 0 79
-80 .dds 78 0 - 0 0 0 16 8 5 1 80
-80 .DDS 78 0 - 5 16 8 16 8 5 1 80
-80 .dds 78 0 - 1 0 0 16 8 1 0 81
-80 .dds 71 0 - 1 0 0 16 8 1 0 82
-83 .dds 80 0 - 0 0 0 16 8 5 1 83
-83 .DDS 80 0 - 5 16 8 16 8 5 1 83
-83 .dds 80 0 - 1 0 0 16 8 1 0 84
-83 .dds 71 0 - 1 0 0 16 8 1 0 85
-83 .dds 10 0 - 1 0 0 16 8 1 0 86
-87 .dds 83 0 - 0 0 0 16 8 5 1 88
-87 .DDS 83 0 - 5 16 8 16 8 5 1 88
-87 .dds 83 0 - 1 0 0 16 8 1 0 89
-87 .dds 71 0 - 1 0 0 16 8 1 0 90
-87 .dds 10 0 - 1 0 0 16 8 1 0 91
-92 .dds 84 0 - 0 0 0 16 8 5 1 92
-92 .DDS 84 0 - 5 16 8 16 8 5 1 92
-92 .dds 84 0 - 1 0 0 16 8 1 0 93
-92 .dds 71 0 - 1 0 0 16 8 1 0 94
-92 .dds 10 0 - 1 0 0 16 8 1 0 95
-96 .dds 28 0 - 0 0 0 16 8 5 1 96
-96 .DDS 28 0 - 5 16 8 16 8 5 1 96
-96 .dds 28 0 - 1 0 0 16 8 1 0 97
-96 .dds 71 0 - 1 0 0 16 8 1 0 98
-96 .dds 10 0 - 1 0 0 16 8 1 0 99
-100 .dds 29 0 - 0 0 0 16 8 5 1 100
-100 .DDS 29 0 - 5 16 8 16 8 5 1 100
-100 .dds 29 0 - 1 0 0 16 8 1 0 101
-100 .dds 71 0 - 1 0 0 16 8 1 0 102
-103 .dds 87 0 - 0 0 0 16 8 5 1 103
-103 .DDS 87 0 - 5 16 8 16 8 5 1 103
-103 .dds 87 0 - 1 0 0 16 8 1 0 104
-103 .dds 71 0 - 1 0 0 16 8 1 0 105
-103 .dds 10 0 - 1 0 0 16 8 1 0 106
-107 .dds 10 0 - 0 0 0 16 8 5 1 107
-107 .DDS 10 0 - 5 16 8 16 8 5 1 107
-107 .dds 10 0 - 1 0 0 16 8 1 0 108
-107 .dds 71 0 - 1 0 0 16 8 1 0 109
-107 .dds 10 0 - 1 0 0 16 8 1 0 108
-110 .dds 26 0 - 0 0 0 16 8 5 1 110
-110 .DDS 26 0 - 5 16 8 16 8 5 1 110
-110 .dds 26 0 - 1 0 0 16 8 1 0 111
-110 .dds 71 0 - 1 0 0 16 8 1 0 112
-110 .dds 10 0 - 1 0 0 16 8 1 0 113
-114 .dds 41 0 - 0 0 0 16 8 5 1 114
-114 .DDS 41 0 - 5 16 8 16 8 5 1 114
-114 .dds 41 0 - 1 0 0 16 8 1 0 115
-114 .dds 71 0 - 1 0 0 16 8 1 0 116
-114 .dds 10 0 - 1 0 0 16 8 1 0 117
-118 .dds 95 0 - 0 0 0 16 8 5 1 118
-118 .DDS 95 0 - 5 16 8 16 8 5 1 118
-118 .dds 71 0 - 1 0 0 16 8 1 0 119
-118 .dds 10 0 - 1 0 0 16 8 1 0 120
-121 .dds 96 0 - 0 0 0 16 8 5 1 121
-121 .DDS 96 0 - 5 16 8 16 8 5 1 121
-121 .dds 71 0 - 1 0 0 16 8 1 0 122
-121 .dds 10 0 - 1 0 0 16 8 1 0 123
-124 .dds 98 0 - 0 0 0 16 8 5 1 124
-124 .DDS 98 0 - 5 16 8 16 8 5 1 124
-124 .dds 71 0 - 1 0 0 16 8 1 0 125
-124 .dds 10 0 - 1 0 0 16 8 1 0 126
-127 .dds 99 0 - 0 0 0 16 8 5 1 127
-127 .DDS 99 0 - 5 16 8 16 8 5 1 127
-127 .dds 71 0 - 1 0 0 16 8 1 0 128
-129 .dds 71 0 - 1 0 0 | Cubemaps, arrays and volume textures can only be imported as a DDS file already in the texture's format, size and mip count
-130 .dds 71 0 - 1 0 0 | Cubemaps, arrays and volume textures can only be imported as a DDS file already in the texture's format, size and mip count
-131 .dds 71 0 - 0 0 0 | Failed to read the DDS file (0x80070026)
-132 .dds 71 0 - 0 0 0 | Failed to decode the DDS file's format 27 (0x80070032)
-133 .png 77 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
+67 .dds 2 0 - 1 0 0 16 8 1 0 68
+0 .png 71 0 - 0 8 0 16 16 5 0 1
+0 .png 71 0 - 0 0 8 16 16 5 0 1
+4 .png 80 0 ATI1 1 0 0 20 12 1 0 69
+4 .png 83 0 ATI1 1 0 0 20 12 1 0 70
+4 .png 71 0 ATI1 1 0 0 20 12 1 0 71
+4 .png 80 0 BC4U 1 0 0 20 12 1 0 72
+4 .png 83 0 BC4U 1 0 0 20 12 1 0 70
+4 .png 71 0 BC4U 1 0 0 20 12 1 0 71
+4 .png 80 0 ATI2 1 0 0 20 12 1 0 72
+4 .png 83 0 ATI2 1 0 0 20 12 1 0 70
+4 .png 71 0 ATI2 1 0 0 20 12 1 0 71
+4 .png 80 0 BC5U 1 0 0 20 12 1 0 72
+4 .png 83 0 BC5U 1 0 0 20 12 1 0 70
+4 .png 71 0 BC5U 1 0 0 20 12 1 0 71
+4 .png 80 0 DXT1 1 0 0 20 12 1 0 72
+4 .png 83 0 DXT1 1 0 0 20 12 1 0 70
+4 .png 71 0 DXT1 1 0 0 20 12 1 0 71
+4 .png 80 0 DX10 1 0 0 20 12 1 0 72
+4 .png 83 0 DX10 1 0 0 20 12 1 0 70
+4 .png 71 0 DX10 1 0 0 20 12 1 0 71
+4 .png 80 0 ATI 1 0 0 20 12 1 0 72
+4 .png 83 0 ATI 1 0 0 20 12 1 0 70
+4 .png 71 0 ATI 1 0 0 20 12 1 0 71
+4 .png 83 1 ATI2 1 0 0 20 12 1 0 73
+74 .dds 71 0 - 0 0 0 16 8 5 1 74
+74 .DDS 71 0 - 5 16 8 16 8 5 1 74
+74 .dds 71 0 - 1 0 0 16 8 1 0 75
+74 .dds 77 0 - 1 0 0 16 8 1 0 76
+74 .dds 10 0 - 1 0 0 16 8 1 0 77
+78 .dds 77 0 - 0 0 0 16 8 5 1 78
+78 .DDS 77 0 - 5 16 8 16 8 5 1 78
+78 .dds 77 0 - 1 0 0 16 8 1 0 79
+78 .dds 71 0 - 1 0 0 16 8 1 0 80
+78 .dds 10 0 - 1 0 0 16 8 1 0 81
+82 .dds 78 0 - 0 0 0 16 8 5 1 82
+82 .DDS 78 0 - 5 16 8 16 8 5 1 82
+82 .dds 78 0 - 1 0 0 16 8 1 0 83
+82 .dds 71 0 - 1 0 0 16 8 1 0 84
+85 .dds 80 0 - 0 0 0 16 8 5 1 85
+85 .DDS 80 0 - 5 16 8 16 8 5 1 85
+85 .dds 80 0 - 1 0 0 16 8 1 0 86
+85 .dds 71 0 - 1 0 0 16 8 1 0 87
+85 .dds 10 0 - 1 0 0 16 8 1 0 88
+89 .dds 83 0 - 0 0 0 16 8 5 1 90
+89 .DDS 83 0 - 5 16 8 16 8 5 1 90
+89 .dds 83 0 - 1 0 0 16 8 1 0 91
+89 .dds 71 0 - 1 0 0 16 8 1 0 92
+89 .dds 10 0 - 1 0 0 16 8 1 0 93
+94 .dds 84 0 - 0 0 0 16 8 5 1 94
+94 .DDS 84 0 - 5 16 8 16 8 5 1 94
+94 .dds 84 0 - 1 0 0 16 8 1 0 95
+94 .dds 71 0 - 1 0 0 16 8 1 0 96
+94 .dds 10 0 - 1 0 0 16 8 1 0 97
+98 .dds 28 0 - 0 0 0 16 8 5 1 98
+98 .DDS 28 0 - 5 16 8 16 8 5 1 98
+98 .dds 28 0 - 1 0 0 16 8 1 0 99
+98 .dds 71 0 - 1 0 0 16 8 1 0 100
+98 .dds 10 0 - 1 0 0 16 8 1 0 101
+102 .dds 29 0 - 0 0 0 16 8 5 1 102
+102 .DDS 29 0 - 5 16 8 16 8 5 1 102
+102 .dds 29 0 - 1 0 0 16 8 1 0 103
+102 .dds 71 0 - 1 0 0 16 8 1 0 104
+105 .dds 87 0 - 0 0 0 16 8 5 1 105
+105 .DDS 87 0 - 5 16 8 16 8 5 1 105
+105 .dds 87 0 - 1 0 0 16 8 1 0 106
+105 .dds 71 0 - 1 0 0 16 8 1 0 107
+105 .dds 10 0 - 1 0 0 16 8 1 0 108
+109 .dds 10 0 - 0 0 0 16 8 5 1 109
+109 .DDS 10 0 - 5 16 8 16 8 5 1 109
+109 .dds 10 0 - 1 0 0 16 8 1 0 110
+109 .dds 71 0 - 1 0 0 16 8 1 0 111
+109 .dds 10 0 - 1 0 0 16 8 1 0 110
+112 .dds 26 0 - 0 0 0 16 8 5 1 112
+112 .DDS 26 0 - 5 16 8 16 8 5 1 112
+112 .dds 26 0 - 1 0 0 16 8 1 0 113
+112 .dds 71 0 - 1 0 0 16 8 1 0 114
+112 .dds 10 0 - 1 0 0 16 8 1 0 115
+116 .dds 41 0 - 0 0 0 16 8 5 1 116
+116 .DDS 41 0 - 5 16 8 16 8 5 1 116
+116 .dds 41 0 - 1 0 0 16 8 1 0 117
+116 .dds 71 0 - 1 0 0 16 8 1 0 118
+116 .dds 10 0 - 1 0 0 16 8 1 0 119
+120 .dds 95 0 - 0 0 0 16 8 5 1 120
+120 .DDS 95 0 - 5 16 8 16 8 5 1 120
+120 .dds 71 0 - 1 0 0 16 8 1 0 121
+120 .dds 10 0 - 1 0 0 16 8 1 0 122
+123 .dds 96 0 - 0 0 0 16 8 5 1 123
+123 .DDS 96 0 - 5 16 8 16 8 5 1 123
+123 .dds 71 0 - 1 0 0 16 8 1 0 124
+123 .dds 10 0 - 1 0 0 16 8 1 0 125
+126 .dds 98 0 - 0 0 0 16 8 5 1 126
+126 .DDS 98 0 - 5 16 8 16 8 5 1 126
+126 .dds 71 0 - 1 0 0 16 8 1 0 127
+126 .dds 10 0 - 1 0 0 16 8 1 0 128
+129 .dds 99 0 - 0 0 0 16 8 5 1 129
+129 .DDS 99 0 - 5 16 8 16 8 5 1 129
+129 .dds 71 0 - 1 0 0 16 8 1 0 130
+131 .dds 71 0 - 1 0 0 | Cubemaps, arrays and volume textures can only be imported as a DDS file already in the texture's format, size and mip count
+132 .dds 71 0 - 1 0 0 | Cubemaps, arrays and volume textures can only be imported as a DDS file already in the texture's format, size and mip count
+133 .dds 71 0 - 0 0 0 | Failed to read the DDS file (0x80070026)
+134 .dds 71 0 - 0 0 0 | Failed to decode the DDS file's format 27 (0x80070032)
+135 .png 77 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
 0 .png 77 0 - 0 10 8 | Block compressed textures need a width and height divisible by 4 (10x8)
-134 .png 95 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
+0 .png 77 0 - 0 8 10 | Block compressed textures need a width and height divisible by 4 (8x10)
+136 .png 95 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
 0 .png 95 0 - 0 10 8 | Block compressed textures need a width and height divisible by 4 (10x8)
-135 .png 98 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
+0 .png 95 0 - 0 8 10 | Block compressed textures need a width and height divisible by 4 (8x10)
+137 .png 98 0 - 0 0 0 | Block compressed textures need a width and height divisible by 4 (10x7)
 0 .png 98 0 - 0 10 8 | Block compressed textures need a width and height divisible by 4 (10x8)
+0 .png 98 0 - 0 8 10 | Block compressed textures need a width and height divisible by 4 (8x10)
 0 .png 0 0 - 0 0 0 | Failed to convert to DXGI format 0 (0x80070057)
 0 .png 27 0 - 0 0 0 | Failed to convert to DXGI format 27 (0x80070032)
 0 .png 70 0 - 0 0 0 | Failed to compress to DXGI format 70 (0x80070032)

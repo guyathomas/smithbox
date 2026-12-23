@@ -295,9 +295,11 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             topic.Case(topic.Add(file), "|", Hex(result));
             return;
         }
-        topic.Case(topic.Add(file), m.Width, m.Height, m.Depth, m.ArraySize, m.MipLevels, m.MiscFlags, m.MiscFlags2,
-            m.Format, (int)m.Dimension, topic.Add(pixels));
+        topic.Case([topic.Add(file), .. Describe(m), topic.Add(pixels)]);
     }
+
+    private static object[] Describe(TexMetadata m) =>
+        [m.Width, m.Height, m.Depth, m.ArraySize, m.MipLevels, m.MiscFlags, m.MiscFlags2, m.Format, (int)m.Dimension];
 
     /// <summary>DDS files with what is in them: size, count, mips, flags, format, kind and all pixels.</summary>
     private void Read(Topic topic)
@@ -342,6 +344,15 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         ReadCase(topic, [.. Header(4, 4, 1, 0xFE00, dxt1), .. Noise(48)]);
         ReadCase(topic, [.. Header(4, 4, 1, 0x0600, dxt1), .. Noise(48)]);
         ReadCase(topic, [.. Header(4, 4, 0, 0, dxt1), .. Noise(7)]);
+        // No pixels at all
+        ReadCase(topic, Header(4, 4, 1, 0, dxt1));
+        // Masks that a kind of format has no use for don't count
+        foreach (var m in (int[][])[[0x20000, 0, 8, 0xFF, 1, 2, 4], [0x20001, 0, 16, 0xFF, 1, 2, 0xFF00],
+            [0x40, 0, 16, 0xF800, 0x7E0, 0x1F, 1], [2, 0, 8, 1, 2, 4, 0xFF], [0x80000, 0, 16, 0xFF, 0xFF00, 1, 2]])
+            ReadCase(topic, [.. Header(2, 2, 1, 0, m), .. Noise(8)]);
+        // The mark for sRGB counts only if NVIDIA's tools say who they are
+        foreach (var nvidia in new[] { false, true })
+            ReadCase(topic, [.. Header(4, 4, 1, 0, [0x40000004, .. dxt1[1..]], nvidia), .. Noise(8)]);
         ReadCase(topic, []);
         ReadCase(topic, "DDS "u8.ToArray());
 
@@ -357,7 +368,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         [
             Texture(71, 16, 8, count: 3, mips: 2), Texture(28, 4, 4, count: 6, cube: true, mips: 3),
             Texture(71, 8, 8, count: 12, cube: true), Texture(77, 8, 8, depth: 4, mips: 3), Texture(61, 5, 3, depth: 3),
-            Texture(28, 7, 1) with { Dimension = TexDimension.Texture1D }, Texture(77, 4, 4) with { MiscFlags2 = 2 }
+            Texture(28, 7, 1) with { Dimension = TexDimension.Texture1D }, Texture(77, 4, 4) with { MiscFlags2 = 2 },
+            Texture(28, 4, 2) with { Dimension = TexDimension.Texture3D }
         ];
         foreach (var shape in shapes)
         {
@@ -365,15 +377,27 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             ReadCase(topic, Dds(shape, true));
         }
         // What the new header says of alpha
-        for (byte mode = 1; mode < 5; mode++)
+        foreach (byte mode in (byte[])[1, 2, 3, 4, 10])
         {
             var file = Dds(Texture(77, 4, 4), true);
             file[0x90] = mode;
             ReadCase(topic, file);
         }
+        // A height that a one dimensional texture can't have counts for nothing if the header doesn't claim it
+        foreach (byte flags in (byte[])[7, 5])
+        {
+            var file = Dds(Texture(28, 7, 1) with { Dimension = TexDimension.Texture1D }, true);
+            (file[8], file[0xC]) = (flags, 2);
+            ReadCase(topic, file);
+        }
+        var volume = Dds(Texture(28, 8, 4, depth: 2), true);
+        volume[0x80] = 103;
+        ReadCase(topic, volume);
     }
 
-    /// <summary>What a header is refused for: a file, where it is changed, the new value and the error, or 0.</summary>
+    /// <summary>
+    /// What a header is refused for: a file, where it is changed, the new value and the error, or 0 and what it says.
+    /// </summary>
     private void Damaged(Topic topic)
     {
         byte[][] files = [Dds(Texture(71, 16, 16, 5)), Dds(Texture(71, 16, 16, 5), true),
@@ -388,7 +412,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
                 {
                     var changed = (byte[])file.Clone();
                     BitConverter.TryWriteBytes(changed.AsSpan(offset), value);
-                    topic.Case(topic.Add(file), offset, value, Hex(Load(changed, out _, out _)));
+                    var result = Load(changed, out var m, out _);
+                    topic.Case([topic.Add(file), offset, value, Hex(result), .. result.IsFailure ? [] : Describe(m)]);
                 }
             }
             for (var length = 0; length < file.Length; length += 7)
@@ -406,7 +431,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             Texture(71, 16, 8, count: 3), Texture(71, 8, 8, count: 6, cube: true),
             Texture(77, 8, 8, count: 12, cube: true),
             Texture(28, 8, 8, depth: 4, mips: 2), Texture(28, 7, 1) with { Dimension = TexDimension.Texture1D },
-            Texture(77, 5, 3) with { MiscFlags2 = 2 }, Texture(74, 5, 3) with { MiscFlags2 = 2 }
+            Texture(77, 5, 3) with { MiscFlags2 = 2 }, Texture(74, 5, 3) with { MiscFlags2 = 2 },
+            Texture(28, 8, 8) with { MiscFlags = 0x10 }
         ]);
         foreach (var texture in textures)
         {
@@ -446,6 +472,31 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             result.IsFailure ? $"| {Hex(result)}" : topic.Add(target.Bytes())]);
     }
 
+    private static readonly float[] Corners =
+    [
+        float.NaN, float.PositiveInfinity, float.NegativeInfinity, 0, -0f, 1, -1, -1.5f, 1.0000001f, 0.99999994f,
+        // Whole numbers
+        0.5f, 1.5f, 2.5f, -0.5f, -2.5f, -5, 126.5f, -127.5f, 254.5f, 255.5f, 1022.5f, 32766.5f, -32768, 65534.5f, 65536,
+        2147483520, 2147483648, -2147483648, -3e9f, 3e9f, 4294967040, 1e10f,
+        // Parts of 3, 15, 31, 127, 255, 511, 1023, 32767 and 65535
+        0.5f / 3, 1.5f / 3, 0.5f / 15, 2.5f / 15, 0.5f / 31, 2.5f / 31, 0.5f / 127, 2.5f / 127, -2.5f / 127, 0.5f / 255,
+        2.5f / 255, 0.25f, 0.25000003f, 0.50000006f, 0.5f / 511, -2.5f / 511, 2.5f / 1023, 0.5f / 32767, 2.5f / 32767,
+        -2.5f / 32767, 0.5f / 65535, 2.5f / 65535,
+        // Half floats: the smallest, those without a leading 1, the largest
+        Bits(0x33000000), Bits(0x33000001), Bits(0x33C00000), Bits(0x34200000), Bits(0x34200001), Bits(0x387FE000),
+        Bits(0x38801000), Bits(0x38803000), 65504, 65519, 65520,
+        // 11 and 10 bits
+        Bits(0x35000000), Bits(0x357FFFFF), Bits(0x35800000), Bits(0x36C00000), Bits(0x36400000), Bits(0x388E0000),
+        Bits(0x477C0000), Bits(0x477D0000), Bits(0x477E0000), Bits(0x477E0001),
+        // A shared exponent, which grows if the mantissa is rounded up
+        1.998f, 1.9990234f, 3.997f, 65408, 1e-5f, 1e-40f,
+        // The floats of the Xbox
+        Bits(0x3E7FFFFF), Bits(0x3E800000), Bits(0x3D010000), Bits(0x41FF0000), 31.875f, 32,
+        Bits(0x3C7FFFFF), Bits(0x3C800000), Bits(0x3B018000), Bits(0x43FE0000), 508, 512
+    ];
+
+    private static float Bits(uint bits) => BitConverter.UInt32BitsToSingle(bits);
+
     /// <summary>New format, old format, size, pixels before and after.</summary>
     private void Conversions(Topic topic)
     {
@@ -460,13 +511,21 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             Add(Float, format);
         }
         foreach (var (from, to) in new[] {
-            (61, 49), (61, 65), (65, 61), (65, 88), (49, 65), (31, 85), (10, 51), (20, 45), (55, 40), (41, 55) })
+            (61, 49), (61, 65), (65, 61), (65, 88), (49, 65), (31, 85), (10, 51), (20, 45), (55, 40), (41, 55),
+            (13, 20), (13, 45), (40, 31) })
             Add(from, to);
         Add(BytesSrgb, 87);
         Add(BytesSrgb, 91);
         Add(Bytes, 27);
         Add(Bytes, 103);
         Add(Bytes, 71);
+
+        // Numbers at the ends of what a format can hold, or halfway between two that it can
+        var corners = Enumerable.Range(0, Corners.Length * 4)
+            .SelectMany(i => BitConverter.GetBytes(Corners[(i / 4 + i % 4) % Corners.Length])).ToArray();
+        foreach (var to in PlainFormats.Except([Float]))
+            PixelCase(topic, Float, Corners.Length, 1, corners, [to],
+                (source, target) => DirectXTex.Convert(source, to, TexFilterFlags.Default, 0.5f, target));
     }
 
     /// <summary>New format, old format, size, pixels before and after, to blocks and back.</summary>
@@ -508,8 +567,9 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         }
         foreach (var format in LargeFormats)
             Decompress(format, Noise(Size(format, 18, 8)));
-        PixelCase(topic, 27, 4, 4, Noise(64), [71],
-            (source, target) => DirectXTex.Compress(source, 71, TexCompressFlags.Parallel, 0.5f, target));
+        foreach (var from in new[] { 27, 66 })
+            PixelCase(topic, from, 8, 4, Noise(Size(from, 8, 4)), [71],
+                (source, target) => DirectXTex.Compress(source, 71, TexCompressFlags.Parallel, 0.5f, target));
         PixelCase(topic, 70, 4, 4, Noise(8), [Bytes], (source, target) => DirectXTex.Decompress(source, Bytes, target));
     }
 
@@ -521,10 +581,10 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
     {
         (int, int, int, int)[] sizes =
             [(16, 16, 8, 8), (20, 12, 33, 7), (5, 3, 17, 9), (64, 4, 3, 3), (1, 32, 4, 16), (10, 6, 5, 3),
-                (4, 4, 4, 4)];
+                (4, 4, 4, 4), (16, 8, 8, 6), (8, 16, 6, 8)];
         (int, int, int)[] chains = [(32, 16, 0), (20, 12, 0), (1, 32, 0), (64, 2, 0), (5, 3, 0), (16, 16, 3),
-            (16, 16, 9)];
-        foreach (var format in new[] { Bytes, BytesSrgb, Float, 10, 61, 85, 87 })
+            (16, 16, 9), (16, 12, 0), (12, 16, 0)];
+        foreach (var format in new[] { Bytes, BytesSrgb, Float, 10, 61, 85, 86, 87 })
         {
             foreach (var (width, height, newWidth, newHeight) in sizes)
             {
@@ -604,6 +664,12 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         foreach (var format in new[] { 2, 24, 49, 61, 85, 26 })
             EncodeCase(topic, picture, ".png", new() { TargetFormat = format, MipLevels = 1 });
 
+        // Floating point isn't cut to 8 bits on the way
+        EncodeCase(topic, Dds(Texture(10, 16, 8)), ".dds", new() { TargetFormat = Float, MipLevels = 1 });
+        // Half of a size counts as none
+        EncodeCase(topic, picture, ".png", new() { TargetFormat = 71, ResizeWidth = 8 });
+        EncodeCase(topic, picture, ".png", new() { TargetFormat = 71, ResizeHeight = 8 });
+
         // The other names of BC4 and BC5
         foreach (var name in new[] { "ATI1", "BC4U", "ATI2", "BC5U", "DXT1", "DX10", "ATI" })
         {
@@ -639,6 +705,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             EncodeCase(topic, File(Pixels(10, 7, 0), 10, 7, new PngEncoder()), ".png",
                 new() { TargetFormat = format });
             EncodeCase(topic, picture, ".png", new() { TargetFormat = format, ResizeWidth = 10, ResizeHeight = 8 });
+            EncodeCase(topic, picture, ".png", new() { TargetFormat = format, ResizeWidth = 8, ResizeHeight = 10 });
         }
         foreach (var format in new[] { 0, 27, 70, 94, 97, 103, 250 })
             EncodeCase(topic, picture, ".png", new() { TargetFormat = format });
@@ -677,6 +744,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             PatchCase(topic, Dds(Texture(71, 32, 32, 6)), cell);
         PatchCase(topic, Dds(Texture(77, 32, 32, 3)), cells);
         PatchCase(topic, Dds(Texture(71, 64, 16, 7)), new CellPatch("wide", -100, 3, 300, 5, small, ".png"));
+        PatchCase(topic, NoAlpha(), cells[1]);
 
         // Failures
         var bc1 = Dds(Texture(71, 16, 16));
@@ -686,9 +754,13 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         foreach (var format in new[] { 94, 95, 96, 97, 10, 27, 103 })
             PatchCase(topic, Dds(Texture(format, 16, 16)), cells[0]);
         PatchCase(topic, bc1, new CellPatch("flat", 0, 0, 0, 4, small, ".png"));
+        PatchCase(topic, bc1, new CellPatch("low", 0, 0, 4, 0, small, ".png"));
         PatchCase(topic, bc1, new CellPatch("negative", 0, 0, 4, -4, small, ".png"));
         PatchCase(topic, bc1, new CellPatch("broken", 0, 0, 0, 0, bc1[..140], ".dds"));
     }
+
+    /// <summary>A sheet with 5 bits for each colour, whose header says that the last bit isn't alpha.</summary>
+    private byte[] NoAlpha() => [.. Header(16, 16, 2, 0, [0x40, 0, 16, 0x7C00, 0x3E0, 0x1F, 0]), .. Noise(640)];
 
     private static void GrowCase(Topic topic, byte[] sheet, int width, int height)
     {
@@ -707,6 +779,7 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         Add(sheet, 21, 12);
         Add(sheet, 19, 12);
         Add(sheet, 20, 11);
+        Add(NoAlpha(), 20, 32);
         Add(sheet[..200], 32, 32);
         Add(sheet[..100], 32, 32);
         Add(Dds(Texture(71, 8, 8, count: 6, cube: true)), 32, 32);
@@ -785,7 +858,8 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
         }
         // Kinds of TGA that ImageSharp doesn't write: bits of a pixel, flags and the kind, with or without a palette
         foreach (var (bits, flags, kind) in new[] {
-            (16, 0x21, 2), (16, 0, 2), (15, 0x10, 2), (32, 0, 2), (24, 0x30, 2), (8, 0x20, 1), (8, 1, 1) })
+            (16, 0x21, 2), (16, 0, 2), (15, 0x10, 2), (32, 0, 2), (24, 0x30, 2), (8, 0x20, 1), (8, 1, 1),
+            (16, 0x28, 3) })
         {
             var colors = kind == 1 ? flags == 1 ? 16 : 24 : 0;
             var writer = new BinaryWriter(new MemoryStream());
@@ -810,6 +884,14 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             writer.Write(pixels.Select((value, i) => i % 4 == 3 && !alpha ? (byte)0 : value).ToArray());
             Read($"bmp_plain32_{name}", ((MemoryStream)writer.BaseStream).ToArray());
         }
+        // Here masks say where the colours are, and none for alpha
+        var masked = new BinaryWriter(new MemoryStream());
+        masked.Write("BM"u8);
+        foreach (var value in new[] { 66 + pixels.Length, 0, 66, 40, width, height, 1 | 32 << 16, 3, 0, 0, 0, 0, 0,
+            0xFF, 0xFF00, 0xFF0000 })
+            masked.Write(value);
+        masked.Write(pixels);
+        Read("bmp_masks32", ((MemoryStream)masked.BaseStream).ToArray());
         foreach (var bits in new[] { TiffBitsPerPixel.Bit1, TiffBitsPerPixel.Bit8, TiffBitsPerPixel.Bit24,
             TiffBitsPerPixel.Bit32, TiffBitsPerPixel.Bit48, TiffBitsPerPixel.Bit64 })
         {
@@ -847,6 +929,70 @@ public sealed unsafe class VisualTextureCodecFixtures : IFixtureGenerator
             }
         }
         folder.Delete(true);
+
+        // Kinds of TIFF that ImageSharp doesn't write: with a fourth channel of unknown meaning, with colours that are
+        // multiplied by their alpha, and with a palette, whose colours have 16 bits or only 8. Here kind 2 is RGB and 3
+        // a palette, and the extra channel is 0 or odd if unknown and 1 if the colours are multiplied by it
+        foreach (var (name, bits, extra, bigEndian) in new[]
+        {
+            ("unknown8", 8, 0, false), ("unknown16", 16, 0, true), ("odd8", 8, 999, true),
+            ("premultiplied8", 8, 1, true), ("premultiplied16", 16, 1, false), ("premultiplied32", 32, 1, false)
+        })
+        {
+            var data = Noise(width * height * bits / 2);
+            if (bits == 32)
+            {
+                foreach (ref var value in MemoryMarshal.Cast<byte, float>(data.AsSpan()))
+                    value = _random.NextSingle();
+            }
+            Read($"tiff_{name}", Tiff(width, height, bits, 2, data, bigEndian, extra: extra));
+        }
+        foreach (var largest in new[] { 255, 65535 })
+        {
+            var colors = Enumerable.Range(0, 768).Select(_ => _random.Next(largest + 1)).ToArray();
+            Read($"tiff_palette{largest}", Tiff(width, height, 8, 3, Noise(width * height), largest > 255, colors));
+        }
+    }
+
+    /// <summary>A plain TIFF file: a header, the pixels, long values, and the tags with their short values.</summary>
+    private static byte[] Tiff(int width, int height, int bits, int kind, byte[] pixels, bool bigEndian,
+        int[] colors = null, int extra = 0)
+    {
+        var file = new List<byte>();
+        void Add(int value, int bytes)
+        {
+            var number = BitConverter.GetBytes(value)[..bytes];
+            file.AddRange(bigEndian ? number.Reverse() : number);
+        }
+        var channels = colors == null ? 4 : 1;
+        var (bitsAt, colorsAt) = (8 + pixels.Length, 8 + pixels.Length + channels * 2);
+        file.AddRange(bigEndian ? "MM"u8 : "II"u8);
+        Add(42, 2);
+        Add(colorsAt + (colors?.Length ?? 0) * 2, 4);
+        file.AddRange(pixels);
+        for (var i = 0; i < channels; i++)
+            Add(bits, 2);
+        foreach (var color in colors ?? [])
+            Add(color, 2);
+        (int Name, int Count, int Value)[] tags =
+        [
+            (256, 1, width), (257, 1, height), (258, channels, channels == 1 ? bits : bitsAt), (259, 1, 1),
+            (262, 1, kind), (273, 1, 8), (277, 1, channels), (278, 1, height), (279, 1, pixels.Length),
+            colors == null ? (338, 1, extra) : (320, colors.Length, colorsAt), (339, 1, bits == 32 ? 3 : 1)
+        ];
+        Add(tags.Length, 2);
+        foreach (var (name, count, value) in tags)
+        {
+            Add(name, 2);
+            Add(3, 2);
+            Add(count, 4);
+            // A short value comes first in its 4 bytes
+            Add(value, count == 1 ? 2 : 4);
+            if (count == 1)
+                Add(0, 2);
+        }
+        Add(0, 4);
+        return file.ToArray();
     }
 
     // ---------------------------------------------------------------- TPF files

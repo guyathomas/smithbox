@@ -1,11 +1,11 @@
 //! What comes from DirectXTex: formats, DDS files, conversion, block compression, scaling.
 
-use crate::common::{assert_bytes, assert_srgb_pixels, Case, Random, Topic, BYTES, BYTES_SRGB};
+use crate::common::{assert_bytes, assert_srgb_pixels, Case, Random, Topic, BYTES, BYTES_SRGB, FLOAT};
 use sb_assets::tpf::DxgiFormat;
 use sb_texture::dds::{Dimension, HeaderStyle, Metadata, Texture};
 use sb_texture::{
     bits_per_pixel, compress, compute_pitch, convert, decompress, full_mip_chain, generate_mipmaps, is_compressed,
-    is_srgb, make_srgb, resize, Image, Result,
+    is_srgb, make_srgb, resize, CodecError, Image, Result,
 };
 
 #[test]
@@ -27,13 +27,22 @@ fn format_facts_match() {
 
 /// The nine numbers DirectXTex describes a texture with.
 fn describe(m: &Metadata) -> [usize; 9] {
+    assert_eq!(m.misc_flags & 4, 0, "the flag for cubes is given apart");
     let flags = m.misc_flags as usize | if m.cube { 4 } else { 0 };
     let flags_2 = if m.premultiplied { 2 } else { 0 };
     let format = m.format.0 as usize;
     [m.width, m.height, m.depth, m.array_size, m.mip_levels, flags, flags_2, format, m.dimension as usize]
 }
 
-fn hex(error: sb_texture::CodecError) -> String {
+/// The same numbers of a case, from the given word on.
+fn described(case: &Case, first: usize) -> [usize; 9] {
+    let mut numbers: [usize; 9] = std::array::from_fn(|i| case.number(first + i));
+    // Of the second flags only the kind of alpha is used, and only one kind makes a difference to anything
+    numbers[6] = if numbers[6] & 7 == 2 { 2 } else { 0 };
+    numbers
+}
+
+fn hex(error: CodecError) -> String {
     format!("{:08X}", error.0)
 }
 
@@ -45,12 +54,7 @@ fn dds_files_are_read_the_same() {
         match (Texture::read_dds(case.blob(0)), case.error) {
             (Err(error), Some(wanted)) => assert_eq!(hex(error), wanted, "{name}"),
             (Ok(texture), None) => {
-                let mut wanted: Vec<usize> = (1..=9).map(|word| case.number(word)).collect();
-                // The other kinds of alpha make no difference to anything here
-                if wanted[6] != 2 {
-                    wanted[6] = 0;
-                }
-                assert_eq!(describe(&texture.metadata).as_slice(), wanted, "{name}");
+                assert_eq!(describe(&texture.metadata), described(&case, 1), "{name}");
                 let pixels: Vec<u8> = texture.images.iter().flat_map(Image::pixels).copied().collect();
                 assert_bytes(&pixels, case.blob(10), &name);
                 assert_eq!(Metadata::read_dds(case.blob(0)), Ok(texture.metadata), "{name}");
@@ -71,8 +75,13 @@ fn damaged_headers_are_refused_the_same() {
             let offset: usize = case.number(1);
             file[offset..offset + 4].copy_from_slice(&case.number::<u32>(2).to_le_bytes());
         }
-        let error = Texture::read_dds(&file).map_or_else(|error| error.0, |_| 0);
-        assert_eq!(format!("{error:08X}"), case.words[3], "{}", case.name());
+        let name = case.name();
+        match Texture::read_dds(&file) {
+            Ok(texture) if case.words.len() > 4 => {
+                assert_eq!(describe(&texture.metadata), described(&case, 4), "{name}");
+            }
+            result => assert_eq!(result.map_or_else(hex, |_| hex(CodecError(0))), case.words[3], "{name}"),
+        }
     }
 }
 
@@ -112,6 +121,25 @@ fn dds_files_are_written_the_same() {
         assert_eq!(file.len(), wanted.len() + texture.images.iter().map(|i| i.pixels().len()).sum::<usize>());
         assert_eq!(Texture::read_dds(&file).unwrap().images, texture.images, "{}", case.name());
     }
+}
+
+#[test]
+fn only_textures_with_the_images_they_describe_are_written() {
+    let level = |format, size| Image::zeroed(format, size, size).unwrap();
+    let good = Texture::from_levels(vec![level(BYTES, 4), level(BYTES, 2)]).unwrap();
+    assert!(good.write_dds(HeaderStyle::Legacy).is_ok());
+    let changes: [fn(&mut Texture); 4] = [
+        |texture| texture.images.truncate(1),
+        |texture| texture.images.push(Image::zeroed(BYTES, 1, 1).unwrap()),
+        |texture| texture.images[1] = Image::zeroed(BYTES, 1, 1).unwrap(),
+        |texture| texture.images[1] = Image::zeroed(BYTES_SRGB, 2, 2).unwrap(),
+    ];
+    for change in changes {
+        let mut texture = good.clone();
+        change(&mut texture);
+        assert_eq!(texture.write_dds(HeaderStyle::Legacy), Err(CodecError::FAILED));
+    }
+    assert_eq!(Texture::from_levels(Vec::new()), Err(CodecError::INVALID_ARGUMENT));
 }
 
 /// Runs a case that ends with the format, size and pixels of an image, then what comes of them.
@@ -204,12 +232,29 @@ fn the_number_of_threads_changes_nothing() {
 }
 
 #[test]
+fn a_part_of_an_image_can_be_cut_out() {
+    let image = Image::rgba8(3, 2, (0..24).collect()).unwrap();
+    let part = image.crop(1..3, 1..2).unwrap();
+    assert_eq!((part.width(), part.height(), part.pixels()), (2, 1, &[16, 17, 18, 19, 20, 21, 22, 23][..]));
+    #[expect(clippy::reversed_empty_ranges)]
+    for (columns, rows) in [(1..4, 0..1), (0..1, 1..3), (1..1, 0..1), (0..1, 2..2), (2..1, 0..1), (0..usize::MAX, 0..1)]
+    {
+        assert_eq!(image.crop(columns, rows), Err(CodecError::INVALID_ARGUMENT));
+    }
+    assert_eq!(Image::zeroed(FLOAT, 2, 2).unwrap().crop(0..1, 0..1), Err(CodecError::NOT_SUPPORTED));
+}
+
+#[test]
 fn images_need_pixels_that_fit() {
     assert!(Image::rgba8(4, 4, vec![0; 63]).is_err());
+    assert!(Image::rgba8(4, 4, vec![0; 65]).is_err());
     assert!(Image::rgba8(0, 4, Vec::new()).is_err());
     assert!(Image::zeroed(BYTES, 16385, 1).is_err());
     assert!(Image::zeroed(DxgiFormat(0), 4, 4).is_err());
     assert!(Image::zeroed(BYTES, 4, 4).unwrap().reinterpret(DxgiFormat(71)).is_err());
+    // BC7 has 8 bits a pixel as well, but its rows are four times as long
+    assert!(Image::zeroed(DxgiFormat(98), 16, 16).unwrap().reinterpret(DxgiFormat(61)).is_err());
+    assert_eq!(Image::zeroed(DxgiFormat(113), 4, 4), Err(CodecError::NOT_SUPPORTED));
     let image = Image::zeroed(BYTES, 4, 4).unwrap();
     assert!(resize(&image, usize::MAX, 1).is_err());
     assert!(generate_mipmaps(image, 4).is_err());

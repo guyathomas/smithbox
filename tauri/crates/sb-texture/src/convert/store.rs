@@ -3,7 +3,7 @@
 use sb_assets::tpf::DxgiFormat;
 
 use super::pixel::{
-    float_to_half, limit, limit_number, max, pack_float3, pack_shared_exponent, pack_xbox_float, saturate, Pixel,
+    float_to_half, limit, limit_number, pack_float3, pack_shared_exponent, pack_xbox_float, saturate, Pixel,
 };
 use super::yuv::{Yuv, YUV_10, YUV_16, YUV_8};
 use crate::error::{CodecError, Result};
@@ -80,15 +80,6 @@ fn swap_red_blue(&[red, green, blue, alpha]: &Pixel) -> Pixel {
     [blue, green, red, alpha]
 }
 
-fn float_to_unsigned(value: f32) -> u32 {
-    let value = max(value, 0.0);
-    if value > 4_294_967_040.0 {
-        u32::MAX
-    } else {
-        value as u32
-    }
-}
-
 fn float_to_signed(value: f32) -> u32 {
     if value.is_nan() {
         0x8000_0000
@@ -105,10 +96,10 @@ pub(crate) fn store_row(format: DxgiFormat, row: &[Pixel], out: &mut [u8], thres
         dxgi::R32G32B32_FLOAT => each::<12>(row, out, |pixel| words(pixel, f32::to_bits)),
         dxgi::R32G32_FLOAT => each::<8>(row, out, |pixel| words(pixel, f32::to_bits)),
         dxgi::R32_FLOAT | dxgi::D32_FLOAT => each::<4>(row, out, |pixel| words(pixel, f32::to_bits)),
-        dxgi::R32G32B32A32_UINT => each::<16>(row, out, |pixel| words(pixel, float_to_unsigned)),
-        dxgi::R32G32B32_UINT => each::<12>(row, out, |pixel| words(pixel, float_to_unsigned)),
-        dxgi::R32G32_UINT => each::<8>(row, out, |pixel| words(pixel, float_to_unsigned)),
-        dxgi::R32_UINT => each::<4>(row, out, |pixel| words(pixel, float_to_unsigned)),
+        dxgi::R32G32B32A32_UINT => each::<16>(row, out, |pixel| words(pixel, |value| value as u32)),
+        dxgi::R32G32B32_UINT => each::<12>(row, out, |pixel| words(pixel, |value| value as u32)),
+        dxgi::R32G32_UINT => each::<8>(row, out, |pixel| words(pixel, |value| value as u32)),
+        dxgi::R32_UINT => each::<4>(row, out, |pixel| words(pixel, |value| value as u32)),
         dxgi::R32G32B32A32_SINT => each::<16>(row, out, |pixel| words(pixel, float_to_signed)),
         dxgi::R32G32B32_SINT => each::<12>(row, out, |pixel| words(pixel, float_to_signed)),
         dxgi::R32G32_SINT => each::<8>(row, out, |pixel| words(pixel, float_to_signed)),

@@ -2,7 +2,9 @@
 
 use crate::common::{average_difference, largest_difference, Topic, BYTES};
 use sb_texture::dds::{HeaderStyle, Texture};
-use sb_texture::{decode_dds, decode_image_file, export, is_image_file, write_image_file, ExportFormat, Image};
+use sb_texture::{
+    decode_dds, decode_image_file, export, is_image_file, write_image_file, ExportFormat, Image, IMAGE_EXTENSIONS,
+};
 
 /// How far the pixels of a file may be off, at most and on average. Most formats leave no choice.
 fn tolerance(name: &str) -> (u8, f64) {
@@ -49,6 +51,8 @@ fn exports_hold_the_same_pixels() {
             // Without loss here, but with loss in ImageSharp
             ExportFormat::Webp => assert_eq!(written, image),
             ExportFormat::Jpeg => {
+                // How coarse the first numbers of a block are with quality 75
+                assert!(file.windows(8).any(|bytes| bytes == [8, 6, 6, 7, 6, 5, 8, 7]));
                 // The file is nearer to the original than that of ImageSharp, which stores less of the colours
                 let opaque = |pixels: &[u8]| -> Vec<u8> {
                     pixels
@@ -87,6 +91,7 @@ fn image_files_are_known_by_their_name() {
     for name in ["", "png", "a.gif", "a.png/b", "a.png\\b", "a.png.", "a.dds.dcx"] {
         assert!(!is_image_file(name), "{name}");
     }
+    assert!(IMAGE_EXTENSIONS.iter().all(|extension| is_image_file(&format!("a.{extension}"))));
 }
 
 #[test]
@@ -100,7 +105,40 @@ fn other_files_are_refused() {
     assert!(decode_image_file(&targa).is_err());
     targa[13] = 0x40;
     targa[15] = 0x40;
-    assert!(decode_image_file(&targa).is_err());
+    assert_eq!(decode_image_file(&targa).unwrap_err().0, "Failed to read the image (the image is too large)");
+    // The `image` crate is told the largest size, so that it doesn't read the pixels first
+    for (width, height) in [(16385, 1), (1, 16385)] {
+        let header = [0, 0, 54, 40, width, height, 1 | 24 << 16, 0, 0, 0, 0, 0, 0];
+        let mut bitmap = [b"BM", header.map(u32::to_le_bytes).as_flattened()].concat();
+        bitmap.resize(54 + 4 * 16385, 0);
+        let error = decode_image_file(&bitmap).unwrap_err().0;
+        assert!(error.starts_with("Failed to read the image ("), "{error}");
+    }
+}
+
+#[test]
+fn targa_files_are_known_by_their_header() {
+    // A grey pixel, and the first bytes of the header that no such file has
+    let file = |start: [u8; 8]| [&start[..], &[0, 0, 0, 0, 1, 0, 1, 0, 8, 0, 7]].concat();
+    assert_eq!(decode_image_file(&file([0, 0, 3, 0, 0, 0, 0, 0])).unwrap().pixels(), [7, 7, 7, 255]);
+    for start in [[0, 2, 3, 0, 0, 0, 0, 0], [0, 0, 4, 0, 0, 0, 0, 0], [0, 0, 3, 0, 0, 0, 0, 24]] {
+        assert!(decode_image_file(&file(start)).is_err(), "{start:?}");
+    }
+}
+
+/// The C# application takes the second byte of the first of these for alpha, makes the second black and clear, and fails
+/// on the last.
+#[test]
+fn targa_files_that_imagesharp_misreads() {
+    let file =
+        |start: [u8; 8], bits: u8, data: &[u8]| [&start[..], &[0, 0, 0, 0, 2, 0, 1, 0, bits, 0x20], data].concat();
+    let pixels = |file: Vec<u8>| decode_image_file(&file).unwrap().into_pixels();
+    let gray = file([0, 0, 3, 0, 0, 0, 0, 0], 16, &[10, 0, 20, 99]);
+    assert_eq!(pixels(gray), [10, 10, 10, 255, 20, 20, 20, 255]);
+    let small_colors = file([0, 1, 1, 0, 0, 2, 0, 15], 8, &[0x1F, 0, 0, 0x7C, 1, 0]);
+    assert_eq!(pixels(small_colors), [255, 0, 0, 255, 0, 0, 255, 255]);
+    let long_run = file([0, 0, 11, 0, 0, 0, 0, 0], 8, &[0x84, 9]);
+    assert_eq!(pixels(long_run), [9, 9, 9, 255, 9, 9, 9, 255]);
 }
 
 #[test]
@@ -113,4 +151,76 @@ fn the_palette_of_a_targa_file_may_start_later() {
     assert_eq!(image.pixels(), [3, 2, 1, 255, 6, 5, 4, 255]);
     assert!(decode_image_file(&file(5, 4)).is_err());
     assert!(decode_image_file(&file(5, 7)).is_err());
+}
+
+/// A TIFF file from its data and its tags: name, count, and the value or where the values are, all with 16 bits.
+fn tiff(data: &[u8], tags: &[(u16, u32, u32)]) -> Vec<u8> {
+    let mut file = b"II*\0".to_vec();
+    file.extend((8 + data.len() as u32).to_le_bytes());
+    file.extend(data);
+    file.extend((tags.len() as u16).to_le_bytes());
+    for (name, count, value) in tags {
+        file.extend([name.to_le_bytes(), [3, 0]].as_flattened());
+        file.extend([count.to_le_bytes(), value.to_le_bytes()].as_flattened());
+    }
+    file.extend([0; 4]);
+    file
+}
+
+#[test]
+fn tiff_files_have_tiles_or_their_channels_apart() {
+    // Each pixel is stored as the difference to the one before
+    let shorts = [8u16, 8, 8, 8, 11, 14, 3, 3, 3].map(u16::to_le_bytes);
+    let data = [&[10, 1, 1, 20, 2, 2, 30, 3, 3], shorts.as_flattened()].concat();
+    let size = [(256, 1, 3), (257, 1, 1), (258, 3, 17), (259, 1, 1), (262, 1, 2)];
+    let layout = [(273, 3, 23), (277, 1, 3), (278, 1, 1), (279, 3, 29), (284, 1, 2), (317, 1, 2)];
+    let image = decode_image_file(&tiff(&data, &[&size[..], &layout].concat())).unwrap();
+    assert_eq!(image.pixels(), [10, 20, 30, 255, 11, 22, 33, 255, 12, 24, 36, 255]);
+
+    // A tile of 16x16 pixels, of which the image has only two
+    let tags = [(256, 1, 2), (257, 1, 1), (258, 1, 8), (259, 1, 1), (262, 1, 1)];
+    let tiles = [(322, 1, 16), (323, 1, 16), (324, 1, 8), (325, 1, 256)];
+    let image = decode_image_file(&tiff(&[5, 6].repeat(128), &[&tags[..], &tiles].concat())).unwrap();
+    assert_eq!(image.pixels(), [5, 5, 5, 255, 6, 6, 6, 255]);
+    // Four such tiles for each channel
+    let data = [[8, 0].repeat(12), [0, 1].repeat(12), vec![0; 512]].concat();
+    let size = [(256, 1, 20), (257, 1, 20), (258, 3, 8), (259, 1, 1), (262, 1, 2), (277, 1, 3)];
+    let layout = [(284, 1, 2), (322, 1, 16), (323, 1, 16), (324, 12, 32), (325, 12, 32)];
+    let mut file = tiff(&data, &[&size[..], &layout].concat());
+    assert!(decode_image_file(&file).is_err());
+    // The same, but with 8 bits for the tag that says so
+    file[8 + data.len() + 2 + size.len() * 12 + 2] = 1;
+    assert!(decode_image_file(&file).is_err());
+}
+
+#[test]
+fn the_palette_of_a_tiff_file_needs_256_colours() {
+    let tags = |colors| {
+        [(256, 1, 1), (257, 1, 1), (258, 1, 8), (259, 1, 1), (262, 1, 3), (273, 1, 8), (279, 1, 1), (320, colors, 8)]
+    };
+    let mut data = [0; 1536];
+    data[0] = 2;
+    data[2 * 2 + 1] = 77;
+    let read = |colors, data: &[u8]| decode_image_file(&tiff(data, &tags(colors)));
+    assert_eq!(read(768, &data).unwrap().pixels(), [77, 0, 0, 255]);
+    assert!(read(767, &data).is_err());
+    assert!(read(768, &data[..1300]).is_err());
+}
+
+#[test]
+fn a_tiff_file_with_an_absurd_size_is_refused() {
+    let read = |width, height| {
+        // Of two tags with the same name the last counts
+        let size = [(256, 1, width), (257, 1, 1), (257, 1, height), (258, 3, 8), (259, 1, 1), (262, 1, 2)];
+        let layout = [(273, 3, 8), (277, 1, 3), (278, 1, 1), (279, 3, 8), (284, 1, 2)];
+        // Sizes have 32 bits here, unlike the other tags
+        let mut file = tiff(&[8, 0].repeat(32), &[&size[..], &layout].concat());
+        for tag in [0, 2] {
+            file[8 + 64 + 2 + tag * 12 + 2] = 4;
+        }
+        decode_image_file(&file)
+    };
+    for (width, height) in [(1, u32::MAX), (u32::MAX, 1), (u32::MAX, u32::MAX), (1, 16385), (0, 1), (1, 0)] {
+        assert!(read(width, height).is_err(), "{width}x{height}");
+    }
 }

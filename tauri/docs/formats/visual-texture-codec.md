@@ -8,7 +8,8 @@ Crate `sb-texture`: reads, converts, compresses, edits and exports textures. No 
   to BC5, `Decompress` of BC1 to BC7, `Resize`, `GenerateMipMaps`, pitches and facts about formats.
 - `Texture Viewer/Utils`: TextureEncoder, TextureCellPatcher, DdsDecoder, TextureFormats and TexUtils (export, info).
 - The bicubic scaling of ImageSharp, after its source (Six Labors Split License, which is in the notices).
-- Image files are read and written with the `image` crate. TGA is read by code of our own, since `image` drops 1-bit alpha.
+- Image files are read and written with the `image` crate. TGA is read by code of our own, since `image` drops 1-bit alpha,
+  and TIFF is prepared for it: `image` knows no palettes, and drops alpha that isn't called so.
 - BC6H and BC7 have encoders of our own, see below.
 
 Not ported: the BC7 encoder on the graphics card (the BC7 arm of `compress` is the one place for it) and the Pfim fallback.
@@ -30,7 +31,8 @@ let file = sb_texture::export(&dds, ExportFormat::Png)?; // ExportFormat::ALL an
 ```
 
 - For TPF files: `get_dds_bytes`, `get_info`, `suggest_format_byte(game, tpf, format, exclude)`, `is_editable`,
-  `with_game_four_cc`. For lists: `CHOICES`, `format_label`, `is_image_file`.
+  `with_game_four_cc`. For lists: `CHOICES`, `format_label`. For files to import: `is_image_file`, `IMAGE_EXTENSIONS`.
+- `Image::crop` cuts a cell out of a sheet, for `CellImage::Pixels`.
 - Lower down: `dds::Texture`, `convert`, `compress`, `decompress`, `resize`, `generate_mipmaps`, `compute_pitch`,
   `bits_per_pixel`, `full_mip_chain`, `make_srgb`.
 - Errors of whole operations are `TextureError` with the C#'s texts, those of the lower level `CodecError` with the
@@ -45,8 +47,9 @@ cases, but for:
 - **sRGB in floating point:** `pow` differs by a last bit between C libraries, so the tests allow 3e-7 for such results.
   With 8 bits a channel nothing changed when `pow` was shaken by two such steps.
 - **Files of image formats that leave a choice:** JPEG is up to 2 of 255 off, on average 0.32. With colours stored at a lower
-  resolution up to 74 at hard edges, on average 7, as ImageSharp repeats them and `image` interpolates. CMYK 1, YCCK 21.
-  Bitmaps with 16 bits a pixel: 1.
+  resolution (4:2:0 and 4:2:2) up to 140 at hard edges, on average 7, as ImageSharp repeats them and `image` interpolates.
+  CMYK 1. YCCK up to 99 in strong colours, which ImageSharp doesn't limit before it darkens them. Bitmaps with 10 bits a
+  channel or 16 a pixel: 1.
 - **NaN** loses its payload bits.
 - **Encoded BC6H and BC7:** the bytes differ, the quality is at least as good. Headers, sizes, mipmaps before encoding, which
   blocks a patch changes and everything about growing are the same.
@@ -66,7 +69,9 @@ cases, but for:
   is used.
 - SoulsFormats' enum has P208, V208, V408 and FORCE_UINT as 116 to 119, where DXGI has other formats (its P208 is 130).
   Labels here are "DXGI 116" and so on.
-- ImageSharp leaves pixels unset in interlaced PNG files 1 pixel wide.
+- ImageSharp leaves pixels unset in interlaced PNG files 1 pixel wide. It misreads some rare files that are read rightly
+  here: PNG with one transparent colour of 16 bits a channel, bitmaps with 4 bits a channel, TGA with a palette of 15 bits
+  or with grey and an unused byte, TIFF whose channels lie apart with a predictor or in floating point.
 
 Kept as it is: cells outside of the sheet but close to it still encode blocks of the smallest mip levels anew.
 
@@ -76,8 +81,12 @@ Kept as it is: cells outside of the sheet but close to it still encode blocks of
 - WEBP files are written without loss (C#: with loss, quality 75), as `image` can't do otherwise. They are larger but exact.
 - JPEG files keep all colours (4:4:4, C#: 4:2:0), also quality 75. They come nearer to the original.
 - BMP, TGA and TIFF exports have no alpha, as in the C#: ImageSharp's defaults drop it.
-- Not read, though ImageSharp does: GIF, QOI and other kinds that the file dialogs don't offer, TIFF with a palette, some
-  1-bit TIFF and some with grey JPEG inside. ImageSharp's own error texts are not repeated.
+- Not read, though ImageSharp does: GIF, QOI and other kinds that the file dialogs don't offer. Bitmaps of OS/2 with a
+  header of 64 bytes. TIFF with grey or a palette of 4 bits, with 1 bit and a predictor, with 32 bits for grey or whole numbers,
+  with tiles and channels apart, with fax compression, some with JPEG inside, and BigTIFF. Files that end too early, of
+  which ImageSharp often gives the first part. ImageSharp's own error texts are not repeated.
+- A bitmap with 32 bits a pixel whose fourth byte is always 0 is opaque. ImageSharp says so too, but not if the header is
+  longer than usual. A mask for alpha in a bitmap with 16 bits is followed; ImageSharp ignores it.
 - DDS files in expanded old formats with NVIDIA's sRGB flag are read. DirectXTex refuses them (0x80004005).
 - `generate_mipmaps` with 1 level gives the image back; DirectXTex calls it an error. The C# never asks for it.
 - `suggest_format_byte` leaves a texture out by its index instead of by reference.
@@ -166,8 +175,9 @@ a block is a third lower on average (geometric mean), and about one block in six
 
 ## Damaged files
 
-Sizes and counts are checked against the file before memory is taken. 4.6 million damaged DDS files, image files and extreme
-cells ran without a panic, the slowest in 0.2 s (built with overflow checks).
+Sizes and counts are checked against the file before memory is taken. Many millions of damaged DDS files, image files and
+extreme cells ran without a panic (built with overflow checks). The slowest take a second: files that claim 16384 pixels a
+side, or sheets that grow to that. The `tiff` crate panics for some damaged files, which `tiff.rs` refuses before.
 
 ## Not verified
 
@@ -178,6 +188,6 @@ cells ran without a panic, the slowest in 0.2 s (built with overflow checks).
 
 ## Tests
 
-`tests/texture_codec/` with 35 fixture files (1.2 MB) from `parity-app/Generators/VisualTextureCodec.cs`
+`tests/texture_codec/` with 35 fixture files (1.3 MB) from `parity-app/Generators/VisualTextureCodec.cs`
 (`-p:Only=VisualTextureCodec`, class `VisualTextureCodecFixtures`), the same on every run. BC6H and BC7: `bc6h_bc7.rs`
 compares with the C#, `quality.rs` holds the encoders to their quality.

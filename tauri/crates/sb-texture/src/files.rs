@@ -13,6 +13,7 @@ use crate::error::TextureError;
 use crate::format::rgba8_like;
 use crate::image::{Image, MAX_SIZE};
 use crate::targa::{self, is_targa};
+use crate::tiff;
 
 /// The quality ImageSharp writes JPEG files with.
 const JPEG_QUALITY: u8 = 75;
@@ -49,11 +50,14 @@ impl ExportFormat {
     }
 }
 
+/// What the names of files that can be imported end with, without the dot, for dialogs that open files.
+pub const IMAGE_EXTENSIONS: [&str; 9] = ["dds", "png", "tga", "tif", "tiff", "bmp", "jpg", "jpeg", "webp"];
+
 /// Whether the name ends as one of the files that can be imported does.
 pub fn is_image_file(path: &str) -> bool {
-    const EXTENSIONS: [&str; 9] = ["dds", "png", "tga", "tif", "tiff", "bmp", "jpg", "jpeg", "webp"];
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    name.rsplit_once('.').is_some_and(|(_, extension)| EXTENSIONS.iter().any(|e| e.eq_ignore_ascii_case(extension)))
+    name.rsplit_once('.')
+        .is_some_and(|(_, extension)| IMAGE_EXTENSIONS.iter().any(|e| e.eq_ignore_ascii_case(extension)))
 }
 
 /// Reads the first image of a DDS file as RGBA with 8 bits a channel. The colours stay in the colour space they are
@@ -74,7 +78,10 @@ pub fn decode_image_file(file: &[u8]) -> Result<Image, TextureError> {
         Err(_) if is_targa(file) => return targa::decode(file).map_err(|e| failed(e.into())),
         Err(e) => return Err(failed(e.to_string())),
     };
-    let mut pixels = decode(file, format).map_err(|e| failed(e.to_string()))?.into_rgba8();
+    let mut pixels = match format {
+        ImageFormat::Tiff => tiff::decode(file).map_err(failed)?,
+        _ => decode(file, format).map_err(|e| failed(e.to_string()))?.into_rgba8(),
+    };
     if format == ImageFormat::Bmp {
         restore_bitmap_alpha(file, &mut pixels);
     }
@@ -97,7 +104,7 @@ pub(crate) fn is_dds(extension: &str) -> bool {
     extension.eq_ignore_ascii_case(".dds")
 }
 
-fn decode(file: &[u8], format: ImageFormat) -> ImageResult<DynamicImage> {
+pub(crate) fn decode(file: &[u8], format: ImageFormat) -> ImageResult<DynamicImage> {
     let mut reader = ImageReader::with_format(Cursor::new(file), format);
     let mut limits = Limits::default();
     limits.max_image_width = Some(MAX_SIZE as u32);

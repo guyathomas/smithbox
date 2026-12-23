@@ -14,12 +14,15 @@ mod patch;
 mod resample;
 mod resize;
 mod targa;
+mod tiff;
 
 pub use compress::{compress, decompress};
 pub use convert::convert;
 pub use encode::{encode, encode_image, with_game_four_cc, EncodeRequest, EncodedTexture};
 pub use error::{CodecError, Result, TextureError};
-pub use files::{decode_dds, decode_image_file, export, is_image_file, write_image_file, ExportFormat};
+pub use files::{
+    decode_dds, decode_image_file, export, is_image_file, write_image_file, ExportFormat, IMAGE_EXTENSIONS,
+};
 pub use format::{bits_per_pixel, compute_pitch, full_mip_chain, is_compressed, is_srgb, make_srgb, Pitch};
 pub use image::{Image, MAX_SIZE};
 pub use info::{format_label, get_dds_bytes, get_info, is_editable, suggest_format_byte, TextureInfo, CHOICES};

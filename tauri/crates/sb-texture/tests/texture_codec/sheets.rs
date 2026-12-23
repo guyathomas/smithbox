@@ -229,9 +229,16 @@ fn sheets_have_a_largest_size() {
     let small = sheet(71, 16, 16, 1);
     assert_eq!(grow(&small, 16385, 16).unwrap_err().0, "A sheet can't be larger than 16384x16384");
     assert!(grow(&small, 16, 16384).is_ok());
-    let planar = Texture::from_levels(vec![Image::zeroed(DxgiFormat(130), 8, 8).unwrap()]).unwrap();
-    let planar = planar.write_dds(HeaderStyle::Dx10).unwrap();
-    assert_eq!(grow(&planar, 16, 16).unwrap_err().0, "DXGI format 130 can't grow");
+}
+
+/// Video formats with their colours in a plane of their own, which the C# application puts in the wrong place.
+#[test]
+fn planar_sheets_cannot_grow() {
+    for format in [103, 104, 105, 106, 110, 118, 119, 120, 130, 131, 132] {
+        let image = Image::zeroed(DxgiFormat(format), 8, 8).unwrap();
+        let sheet = Texture::from_levels(vec![image]).unwrap().write_dds(HeaderStyle::Dx10).unwrap();
+        assert_eq!(grow(&sheet, 16, 16).unwrap_err().0, format!("DXGI format {format} can't grow"));
+    }
 }
 
 #[test]
