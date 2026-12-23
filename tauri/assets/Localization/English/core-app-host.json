@@ -23,6 +23,18 @@
     {
       "Key": "APP_Editor_Not_Ready",
       "Text": "This can't be shown, because the {0} isn't available in this project."
+    },
+    {
+      "Key": "APP_Quit",
+      "Text": "Quit Smithbox"
+    },
+    {
+      "Key": "APP_Menu_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "APP_Menu_Window",
+      "Text": "Window"
     }
   ]
 }
