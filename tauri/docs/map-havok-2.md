@@ -88,6 +88,9 @@ hand-run scripts nothing calls: `Scripts/ParamMetadata` 544, `IconLayouts` 277, 
 
 ## 12. Work packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Rules for all: backend packages hold no UI state and return results or typed errors; UI packages call them through
 commands. Text fields apply when they lose focus (Enter, Tab, click), not on Escape, and not when the click was on Cancel;
 a dialog with several fields applies only with its Apply button. All strings come from

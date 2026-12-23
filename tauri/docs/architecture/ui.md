@@ -1,0 +1,172 @@
+# Architecture: UI, properties, input, text and themes
+
+Sections 3, 8 and 10 of [architecture.md](../architecture.md).
+
+## 3. UI
+
+**Why Svelte.** Grids with thousands of cells, drags and timelines need updates that touch one node; Svelte 5 does that
+without memo rules that many parallel authors would each get wrong. The heavy parts (dockview, CodeMirror, virtual-core)
+are framework-neutral, so little depends on the choice. React is the alternative with the larger ecosystem; Solid 2 is a new
+major version. Versions on npm, checked: svelte 5.63.0, vite 8.4.5, @sveltejs/vite-plugin-svelte 7.4.0, vitest and
+@vitest/browser-playwright 5.1.2, vitest-browser-svelte 3.1.0, @playwright/test 1.66.1, svelte-check 4.8.2, prettier 3.10.3
+with prettier-plugin-svelte 4.2.0, @tauri-apps/api 3.0.0-alpha.4 (tag `next`), dockview-core 8.11.1,
+@tanstack/virtual-core 3.22.2, codemirror 6.0.2, @xyflow/svelte 2.1.0, elkjs 0.12.2, uplot 1.6.32.
+**Pin TypeScript 6.0.3**: svelte-check fails with 7.1.2. No ESLint: svelte-check and prettier are the gate.
+Icons use the C# program's own `Fonts/forkawesome-webfont.ttf` (the npm package is deprecated).
+
+```
+tauri/ui/src/
+  bindings/<crate>/<module>.ts   generated, committed, never edited (§4.3)    the module's package
+  lib/api/                   call, bytes, events, resource, transports, mock   arch-scaffold
+  lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
+  lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
+  lib/props/                 PropertyGrid                                      core-props
+  lib/code/                  code editor                                       core-code-editor
+  lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
+  lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
+  lib/viewport/panels/       camera and view settings around the canvas        renderer-viewport-ui
+  editors/<editor>/<package>/panels.ts, *.svelte, *.test.ts
+tauri/ui/e2e/<package>.spec.ts
+```
+
+The shell finds panels with `import.meta.glob('/src/editors/*/*/panels.ts')` and their components load lazily, so adding a
+panel edits no shared file and each editor is its own chunk.
+
+```ts
+export default definePanels({
+  'param/rows': { title: 'PARAM_ROWS', dock: 'left', load: () => import('./RowList.svelte') },
+})
+```
+
+**State in the page.** Two kinds only: `resource(...)`, a cached query result fetched again when an event says its document
+changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
+data. If a tool, the viewport or MCP could need it (selection, filters, the active view), it lives in Rust.
+Docking is dockview-core, several views per editor. The layout is saved in a file of its own, not `imgui.ini`.
+Each open project has its own set of panels, which get its `ProjectId` from their context and keep it.
+
+**Dragging.** On Windows, HTML5 drag and drop doesn't work in a Tauri window by default, because Tauri takes over WebView2's drop
+handler. No Chromium test shows this. So:
+
+- the main window is made with `disable_drag_drop_handler()` (nothing in the C# program accepts dropped files);
+- dockview gets `dndStrategy: 'pointer'`;
+- everything else (list order, event blocks, bones) uses the kit's `drag` helper, which works on pointer events. The HTML5
+  `draggable` attribute is a review error.
+
+**The window** is made in Rust, in `app`, with what §9 needs for the frame socket and a handler that asks about unsaved files
+before it closes. On macOS the default menu's Quit ends the program without asking, so `app` turns that menu off
+(`enable_macos_default_menu(false)`) and adds its own, whose Quit runs the same question. Quit from the Dock and logging out
+can't be stopped until tao handles `applicationShouldTerminate:`; `RunEvent::Exit` then writes unsaved files to `.recovery`.
+
+## 8. Properties
+
+One contract for params, map entities, Havok objects, FLVER, materials, FX, events, lights. Text fields, reference jumps,
+colour pickers, "modified" marks, copy path and multi-edit are written once, in `core-props`. The types compile and
+text was parsed and set through `sb-fields`; no provider has been written yet.
+
+```rust
+pub trait PropertyProvider: Send + Sync {
+    fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>>;
+    /// The one action for this edit on every object of the target. Checks it; changes nothing
+    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Box<dyn Action>>;
+}
+pub struct Target { pub source: String, pub objects: Vec<u32> }     // "map/entity", "param/row", "hkx/object"
+pub struct PropertyRow {
+    pub path: String,             // sb-fields path: "EntityData.EntityID", "EntityGroupIDs[3]"
+    pub name: String,             // the C# name, for search, mass edit and copying
+    pub label: String, pub help: String, pub depth: u8,
+    pub widget: Widget,           // Text Number Bool Enum Flags Vector Color Bytes Group List Custom
+    pub cells: Vec<Cell>,         // one per column: project, vanilla, comparison
+    pub read_only: bool, pub children: u32,
+    pub decorations: Vec<Decoration>,   // hint, reference with link, warning, menu
+}
+pub struct Cell { pub text: Vec<String>, pub mixed: bool, pub differs: bool }     // vectors have several parts
+pub enum PropertyEdit { Set { path, text: Vec<String> }, Insert { path, index }, Remove { path, index }, Revert { path } }
+```
+
+- Editors register a provider per `source`; `props/rows`, `props/edit` and `props/live` are the only
+  commands, and `<PropertyGrid {target} {history} />` the only view. An editor adds decorations through a
+  `Decorator` trait and special rows with `Custom`, whose component it registers by name.
+- `rows` returns closed groups with a child count; the grid sends the paths that are open. Metadata (labels, help, order,
+  hidden, enums) is applied in the provider, using the C# names and files.
+- Text is parsed with `FieldType::parse`, which gives the message shown under the field. Numbers accept what the C# accepts.
+  The page never does arithmetic on values: a drag sends steps, Rust adds them.
+- Plain structs get access from `sb_fields::fields!`. Param rows and Havok objects implement `sb_fields::Object` with a
+  descriptor built at run time. Search, diff and mass edit use `walk` and `diff` on the same trait.
+- `sb-fields` keeps its own `Value`; `sb-params::Value` converts at the edge.
+
+**What a target points at.** `objects` are project-wide ids (§4.6), so no document is needed beside them, and a selection across
+several maps is one target. Something inside an object that has no id of its own, such as an inline Havok record, is reached
+by `path`. An id that no longer exists gives `NotFound`, and the grid closes the target.
+
+`props/live` shows a value while it is dragged or picked (`project.live`, §5.1). Letting go sends `props/edit`; Escape sends
+`live/cancel`.
+
+## 10. Input, text, themes
+
+**Text fields** apply when left (Enter, Tab, click elsewhere), not on Escape and not when the click is on Cancel. All text
+entry uses the kit's `TextField` and `NumberField`; a bare `<input>` in an editor is a review error. **Tried** in Chromium: all
+five ways of leaving a field, and a selection that changes while typing.
+
+The selection lives in Rust and can change without the field losing focus: from the viewport, MCP or a link. So a field gets its
+`target` as a prop, keeps the one it had when typing began, and hands that back.
+
+```svelte
+let { value, target, oncommit } = $props()   // oncommit(text, target)
+let edit = $state<{ text: string; start: string; target: T }>()   // undefined: the field follows `value`
+let cancelled = false
+function input(text: string) { edit = edit ? { ...edit, text } : { text, start: value, target } }
+function leave() {                  // onblur, and onDestroy: WebKit sends no blur when a field is removed
+  const done = edit
+  edit = undefined
+  if (!cancelled && done && done.text !== done.start) oncommit(done.text, done.target)
+  cancelled = false
+}
+function key(e: KeyboardEvent) {
+  if (e.isComposing) return         // Enter that ends an IME composition
+  if (e.key === 'Escape') { cancelled = true; e.stopPropagation(); e.currentTarget.blur() }
+  if (e.key === 'Enter' && !multiline) e.currentTarget.blur()
+}
+// On document, capture phase: runs before blur. relatedTarget is no use, WebKit doesn't focus buttons
+function press(e: PointerEvent) { if (edit && e.target.closest?.('[data-cancel]')) cancelled = true }
+```
+
+- An inline arrow as `oncommit` that reads the current id is wrong: it reads the id when it is called. Use the `target` it gets.
+- A field being edited is not overwritten by an event. The virtual list keeps the row being edited mounted.
+- Closing a panel or window blurs it first, and `call` finishes pending edits before a save or close.
+- core-ui-kit's tests include: a selection event while typing, a list that selects on pointer down, a field removed while typing.
+
+**Search boxes are the one exception.** `SearchField` sends its text while typing, after 150 ms without a key, and drops answers
+to older text. It has the C# exact toggle, the error outline and the focus shortcut. Escape clears it. The filter is state in
+Rust, so MCP and tools set it with the same command.
+
+**Dialogs** use the kit's `Dialog` with Apply and Cancel. With several inputs, leaving a field only updates the dialog's own
+draft; Apply alone applies it, and Enter in a field doesn't.
+
+**Shortcuts** come from `Keybinds.json` and `Mousebinds.json`. One table maps Veldrid `Key` to `KeyboardEvent.code`. Panels carry
+`data-focus="map/viewport"`, which gives the context. The webview's own shortcuts (reload, find, zoom, print) are suppressed.
+
+- **While a text field, code editor or IME composition has focus, no shortcut acts**, with or without Ctrl or Alt. Otherwise
+  Ctrl+V, Ctrl+Z, Ctrl+A and Ctrl+D in a field would act on rows and files.
+- The exceptions are actions marked `whileTyping`: `Save` (which applies the field first) and `Toggle_Tools_Menu`. This is what the
+  C# checks before it looks at `WantTextInput`. A package may mark more only where the C# does the same.
+- The mark is on the action, after the user's own bindings are applied, not on the keys. Search fields count as text fields.
+- A dialog blocks the shortcuts of what is behind it.
+- Test every default edit binding with a focused field.
+
+**Mouse look**, per platform:
+
+| | How |
+|---|---|
+| Windows, Linux | Pointer Lock. If Windows refuses it, move the cursor back to the middle each frame with `set_cursor_position` |
+| macOS | Pointer Lock is always refused. Tauri's cursor grab with a hidden cursor, which detaches the mouse there |
+
+Tauri's grab only keeps the cursor inside the window on Windows, and does nothing on Linux while returning `Ok`. The viewport
+shows an error if no way works.
+
+**Localization.** Existing keys and files, looked up in Rust and in the page by the same rules (missing: English, then the key),
+with .NET `{0}` arguments. New texts go in `tauri/assets/Localization/<language>/<package>.json`, laid over the C# files. No
+literal text in components.
+
+**Themes.** The C# theme JSON; each colour becomes a CSS variable named after its C# member (`--ImGui_MainBg`). Components use
+variables only. UI scale is the root font size.
+

@@ -146,6 +146,9 @@ Files not named individually are covered by the folder line. "Split" means that 
 
 ## 6. Work packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Order: the MSB core first (it fixes the field API that everything uses), then other games and formats in parallel, then the session, then the rest in parallel. UI packages can start on the JSON API of `map-session` as soon as its command types are written.
 
 | Id | Lines | Layer | Depends on | Difficulty | Priority |
