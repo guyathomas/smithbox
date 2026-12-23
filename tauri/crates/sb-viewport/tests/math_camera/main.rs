@@ -330,7 +330,10 @@ fn views() {
         for point in 0..13 {
             data.case = format!("{case}, point {point}");
             let (screen, in_front) = view.world_to_screen(data.vector3());
-            data.close("WorldToScreen", screen, 5e-5);
+            // As a part of the image: a point close to a side is the difference of two large numbers
+            let in_image = |p: Vector2| [p.x / camera.rect.width as f32, p.y / camera.rect.height as f32];
+            let expected = data.vector2();
+            data.compare("WorldToScreen", &in_image(screen), &in_image(expected), 5e-6);
             let expected = data.flag();
             data.same("WorldToScreen, in front", in_front, expected);
         }
@@ -338,7 +341,8 @@ fn views() {
             data.case = format!("{case}, ray {number}");
             let ray = view.ray(data.vector2());
             data.close("GetRay, the origin", ray.origin, 5e-5);
-            data.close("GetRay, the direction", ray.direction, 5e-6);
+            // From a point on the near plane to one on the far plane, which can be 10 cm apart
+            data.close("GetRay, the direction", ray.direction, if is_slicing { 3e-4 } else { 5e-6 });
         }
         for number in 0..4 {
             data.case = format!("{case}, depth {number}");
@@ -379,6 +383,14 @@ fn views() {
         camera.snap_to_nearest_axis();
         framed("SnapToNearestAxis", &camera);
         data.rotation("SnapToNearestAxis", camera.transform.rotation, 0.0);
+
+        let settings = ViewportSettings { Viewport_Oblique_Snap_To_Axis: true, ..settings };
+        let slanted = data.quaternion();
+        for _ in 0..2 {
+            camera.transform.rotation = slanted;
+            camera.set_view_mode(ViewMode::Oblique, &settings);
+            data.rotation("SetProjectionType, oblique", camera.transform.rotation, 0.0);
+        }
     }
     data.finish();
 }

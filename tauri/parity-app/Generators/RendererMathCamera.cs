@@ -531,7 +531,8 @@ public sealed class RendererMathCamera : IFixtureGenerator
             void Framed() => _words.Add(camera.CameraTransform.Position, camera.FocusDistance, camera.OrthographicSize);
 
             var framed = NextBox(100, i % 7 == 0 ? 0 : 10);
-            var (offset, distance) = (NextVector(3), Between(0, 10));
+            // At times so far away that an orthographic view reaches its largest size
+            var (offset, distance) = (NextVector(3), i % 10 == 4 ? 60000 : Between(0, 10));
             _words.Add(framed, offset, distance);
             viewport.FrameBox(framed, offset, distance);
             Framed();
@@ -547,6 +548,17 @@ public sealed class RendererMathCamera : IFixtureGenerator
             camera.SnapToNearestAxis();
             Framed();
             _words.Add(camera.CameraTransform.Rotation);
+
+            // Only going to an oblique view turns the camera, not being in one
+            settings.Viewport_Oblique_Snap_To_Axis = true;
+            var slanted = NextRotation();
+            _words.Add(slanted);
+            for (var turn = 0; turn < 2; turn++)
+            {
+                camera.CameraTransform.Rotation = slanted;
+                camera.SetProjectionType(ViewMode.Oblique);
+                _words.Add(camera.CameraTransform.Rotation);
+            }
         }
     }
 
@@ -785,7 +797,7 @@ public sealed class Sessions(Random random, Words words)
 
     /// <summary>What a session does: chances for each frame, in percent</summary>
     private sealed record Style(ViewMode Start, MouseButton[] Buttons, int View, int Wheel, int Modifier, int Command, bool Slice = false,
-        bool Custom = false, int Reset = 1, int MoreButtons = 1, bool Small = false);
+        bool Custom = false, int Reset = 1, int MoreButtons = 1, bool Small = false, bool OnlyAxes = false);
 
     public void Write()
     {
@@ -794,12 +806,12 @@ public sealed class Sessions(Random random, Words words)
             new(ViewMode.Perspective, [MouseButton.Right], 0, 8, 4, 0),
             new(ViewMode.Orthographic, [MouseButton.Middle, MouseButton.Left], 0, 12, 4, 0),
             new(ViewMode.Oblique, [MouseButton.Middle, MouseButton.Right], 1, 15, 12, 0, Slice: true),
-            new(ViewMode.Perspective, [MouseButton.Right, MouseButton.Middle], 10, 5, 5, 0),
+            new(ViewMode.Perspective, [MouseButton.Right, MouseButton.Middle], 10, 5, 5, 0, OnlyAxes: true),
             new(ViewMode.Perspective, [MouseButton.Right, MouseButton.Middle, MouseButton.Button1], 2, 8, 6, 15),
             new(ViewMode.Orthographic, [MouseButton.Right, MouseButton.Middle], 6, 10, 10, 10, Slice: true, Custom: true),
             new(ViewMode.Perspective, Enum.GetValues<MouseButton>().Where(b => (int)b < 5).ToArray(), 8, 15, 15, 8, Slice: true, Reset: 10, MoreButtons: 20),
             new(ViewMode.Oblique, [MouseButton.Right, MouseButton.Middle, MouseButton.Button2], 5, 10, 8, 10, Custom: true),
-            new(ViewMode.Orthographic, [MouseButton.Right, MouseButton.Middle], 2, 25, 20, 3, Slice: true, Small: true),
+            new(ViewMode.Orthographic, [MouseButton.Right, MouseButton.Middle], 2, 25, 20, 0, Slice: true, Small: true),
         ];
         words.Add(styles.Length, Frames);
         foreach (var style in styles)
@@ -935,7 +947,7 @@ public sealed class Sessions(Random random, Words words)
             _snapshot.Buttons.AddRange(_buttons.Select(b => new MouseEvent(b, false)));
         }
         if (step is 1 or 5 or 9)
-            Turn(true, Key.W, Key.R);
+            Turn(true, Key.E, Key.R);
         if (step is 2 or 7)
             Turn(false, Key.R);
         if (step is 1 or 5)
@@ -962,14 +974,15 @@ public sealed class Sessions(Random random, Words words)
             Turn(Moves[random.Next(Moves.Length)], true);
         if (Chance(style.Modifier))
             Turn(Modifiers[random.Next(Modifiers.Length)], true);
+        // A view along an axis is orthographic, and turning the camera brings the perspective back, unless the mode was changed
         if (Chance(style.View))
-            Turn(Views[random.Next(Views.Length)], true);
+            Turn(Views[random.Next(style.OnlyAxes ? 4 : Views.Length)], true);
         if (Chance(style.Reset))
             Turn(Key.R, true);
         if (Chance(style.View / 2))
         {
             // Too quick to be seen
-            var key = Views[random.Next(Views.Length)];
+            var key = Views[random.Next(style.OnlyAxes ? 4 : Views.Length)];
             Turn(key, !_keys.Contains(key));
             Turn(key, !_keys.Contains(key));
         }
