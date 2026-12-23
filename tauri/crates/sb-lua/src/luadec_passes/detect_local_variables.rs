@@ -7,6 +7,9 @@ use std::collections::HashSet;
 /// a declaration without a value is added before them.
 pub fn run(ir: &mut Ir, context: &mut FunctionContext, function: FunctionRef) -> Result<bool> {
     let dominance = context.dominance(ir)?;
+    if ir[function].parameter_count < 0 {
+        return Err(Exception::capacity());
+    }
     let parameters = (0..ir[function].parameter_count).map(|i| Identifier::register(i as u32));
     let declared = parameters.collect::<Result<_>>()?;
     let begin_block = ir[function].begin_block;

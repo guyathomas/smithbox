@@ -5,12 +5,7 @@ use std::collections::VecDeque;
 /// Gives each definition of a register its own name (static single assignment form). Where definitions meet, phi
 /// functions choose between them.
 pub fn run(ir: &mut Ir, context: &mut FunctionContext, function: FunctionRef) -> Result<bool> {
-    let register_count = ir[function].register_count;
-    let register_count = u32::try_from(register_count).map_err(|_| {
-        Exception::new(format!(
-            "capacity ('{register_count}') must be a non-negative value. (Parameter 'capacity')\nActual value was {register_count}."
-        ))
-    })?;
+    let register_count = u32::try_from(ir[function].register_count).map_err(|_| Exception::capacity())?;
     // Havok Script files have 32 bits for the count of parameters. Too many fail below.
     let mut all_registers = IdentifierSet::with_capacity(register_count.min(256) as usize);
     for register in 0..register_count {

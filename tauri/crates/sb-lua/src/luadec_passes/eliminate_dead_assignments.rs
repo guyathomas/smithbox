@@ -14,6 +14,10 @@ struct Uses {
 /// but isn't asked to anywhere. It goes through the whole function again for each phi function that leaves another one
 /// unused. This only looks at the ones that a removed phi function used.)
 pub fn run(ir: &mut Ir, _: &mut FunctionContext, function: FunctionRef) -> Result<bool> {
+    // Only the count of parameters in a damaged Havok Script file can be negative
+    if i64::from(ir[function].parameter_count) + (ir[function].ssa_variables.len() as i64) < 0 {
+        return Err(Exception::capacity());
+    }
     // The C# traverses the graph here, and fails if there are blocks that can't be reached
     let blocks = function.postorder_traversal(ir, true, true)?;
     let blocks: Vec<_> = blocks.into_iter().collect::<Option<_>>().ok_or_else(Exception::null_reference)?;
