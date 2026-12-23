@@ -51,7 +51,8 @@ pub(super) trait Model {
     fn value(&self, action: ItemId, index: usize) -> Option<FxValue> {
         self.values(action)?.into_iter().nth(index)
     }
-    /// What the comparison has to know of an action or exit that neither it nor its values have, as names with texts.
+    /// What the comparison has to know of a node, action or exit that neither it nor its values have, as names with
+    /// texts.
     fn details(&self, _id: ItemId) -> Vec<(String, String)> {
         Vec::new()
     }

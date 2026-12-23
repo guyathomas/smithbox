@@ -7,9 +7,9 @@ use std::collections::HashMap;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Place {
     pub kind: FxItemKind,
-    /// The node, config or state it is in. None for the root and the states.
+    /// The item it is in. None for a root, and for the states of FXR3.
     pub parent: Option<ItemId>,
-    /// In the parent's list of its kind.
+    /// In the parent's list of its kind, or for a DLSE call, of values.
     pub index: usize,
 }
 

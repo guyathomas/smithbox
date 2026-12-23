@@ -116,6 +116,7 @@ impl<'a> Flattener<'a> {
             for (kind, ids) in &node.resource_lists {
                 self.line(format!("{path}/Resources {kind:?}"), joined(ids, " "));
             }
+            self.details(&path, id);
             self.line(format!("{path}/Children"), node.children.len());
             stack.extend(node.children.iter().enumerate().map(|(i, &child)| (format!("{path}/{i}"), child)).rev());
         }
