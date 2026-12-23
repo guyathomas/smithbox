@@ -38,11 +38,15 @@ pub(super) struct Status {
 pub struct Limits {
     /// How long a call waits for the project, as in C#.
     pub wait: Duration,
+    /// How long the rest of a request may take after its headers. Kestrel wants 240 bytes a second.
+    pub request: Duration,
+    /// The C# server keeps 10,000 that nobody uses.
+    pub sessions: usize,
 }
 
 impl Default for Limits {
     fn default() -> Self {
-        Self { wait: Duration::from_secs(30) }
+        Self { wait: Duration::from_secs(30), request: Duration::from_secs(10), sessions: 1000 }
     }
 }
 

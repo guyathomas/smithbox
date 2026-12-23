@@ -98,8 +98,8 @@ impl Handler {
         }
     }
 
-    fn longest_wait(&self) -> Duration {
-        self.0.host.upgrade().map_or(Duration::ZERO, |host| host.shared.get::<Limits>().wait)
+    pub fn limits(&self) -> Limits {
+        self.0.host.upgrade().map(|host| Limits::clone(&host.shared.get())).unwrap_or_default()
     }
 
     /// The tools that are offered now, or an error when the project can't be asked in this time.
@@ -151,7 +151,7 @@ impl Handler {
                 let _ = sender.send((message.to_owned(), done));
             })
         });
-        let work = self.working(self.longest_wait(), context.ct.clone(), progress, move |mut call| {
+        let work = self.working(self.limits().wait, context.ct.clone(), progress, move |mut call| {
             if let Some(reason) = call.catalog.refusal(&call, tool.name)? {
                 return Ok(Outcome::Refused(reason));
             }
@@ -412,7 +412,7 @@ impl ServerHandler for Handler {
             let message = format!("Unknown resource URI: '{uri}'");
             return Err(ErrorData::new(ErrorCode::RESOURCE_NOT_FOUND, message, None));
         };
-        let text = self.working(self.longest_wait(), context.ct.clone(), None, move |mut call| {
+        let text = self.working(self.limits().wait, context.ct.clone(), None, move |mut call| {
             call.arguments = [(name.to_owned(), value.into())].into_iter().collect();
             read(&call)
         });

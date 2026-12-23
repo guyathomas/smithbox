@@ -1,40 +1,50 @@
 //! The HTTP side: one address, and the errors of the protocol in the form that the C# server gives them.
 
 use std::convert::Infallible;
+use std::sync::Arc;
 use std::time::Duration;
 
 use http_body_util::combinators::BoxBody;
-use http_body_util::{BodyExt, Full, Limited};
+use http_body_util::{BodyExt, Empty, Full, Limited};
 use hyper::body::{Bytes, Incoming};
-use hyper::header::{HeaderValue, CONTENT_TYPE};
+use hyper::header::{HeaderMap, HeaderValue, CONTENT_TYPE};
+use hyper::http::request::Parts;
 use hyper::{Method, Request, Response, StatusCode};
 use rmcp::model::{ErrorCode, ProtocolVersion};
 use rmcp::transport::streamable_http_server::session::local::{LocalSessionManager, SessionConfig};
 use rmcp::transport::{StreamableHttpServerConfig, StreamableHttpService};
 use serde_json::{json, Value};
+use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
 use super::handler::Handler;
+use super::sessions::Sessions;
 
 /// As Kestrel's, so that a client can send a picture.
 const MAX_REQUEST: usize = 30_000_000;
 /// As in the C# server.
 const SESSION_IDLE: Duration = Duration::from_secs(2 * 60 * 60);
+const SESSION: &str = "mcp-session-id";
 
 pub(super) type Body = BoxBody<Bytes, Infallible>;
 
 /// Answers requests. Clones share the sessions.
 #[derive(Clone)]
-pub(super) struct Service(StreamableHttpService<Handler, LocalSessionManager>);
+pub(super) struct Service {
+    handler: Handler,
+    sessions: Arc<Sessions>,
+    protocol: StreamableHttpService<Handler, LocalSessionManager>,
+}
 
 impl Service {
     /// `stop` ends the sessions.
     pub fn new(handler: Handler, stop: CancellationToken) -> Self {
-        let mut sessions = LocalSessionManager::default();
-        sessions.session_config = SessionConfig::default();
-        sessions.session_config.keep_alive = Some(SESSION_IDLE);
+        let mut manager = LocalSessionManager::default();
+        manager.session_config = SessionConfig::default();
+        manager.session_config.keep_alive = Some(SESSION_IDLE);
         // The C# server sends no event before the answer, and some clients take the first one for it
-        sessions.session_config.sse_retry = None;
+        manager.session_config.sse_retry = None;
+        let sessions = Sessions::new(manager);
         // A page in a browser can reach this computer, too, under its own name. So whoever asks has to be of here. `Host`
         // is checked by default
         let config = StreamableHttpServerConfig::default()
@@ -47,7 +57,9 @@ impl Service {
             .with_max_request_body_bytes(MAX_REQUEST)
             .with_sse_retry(None)
             .with_cancellation_token(stop);
-        Self(StreamableHttpService::new(move || Ok(handler.clone()), sessions.into(), config))
+        let for_session = handler.clone();
+        let protocol = StreamableHttpService::new(move || Ok(for_session.clone()), sessions.manager.clone(), config);
+        Self { handler, sessions, protocol }
     }
 
     pub async fn answer(self, request: Request<Incoming>) -> Result<Response<Body>, Infallible> {
@@ -58,21 +70,51 @@ impl Service {
         if ![Method::GET, Method::POST, Method::DELETE].contains(request.method()) {
             return Ok(empty(StatusCode::METHOD_NOT_ALLOWED));
         }
-        let method = request.method().clone();
+        let (method, session) = (request.method().clone(), session_of(request.headers()));
         let (parts, body) = request.into_parts();
-        let body = match Limited::new(body, MAX_REQUEST).collect().await {
-            Ok(body) => body.to_bytes(),
-            Err(_) => return Ok(empty(StatusCode::PAYLOAD_TOO_LARGE)),
+        if let Some(refusal) = self.refusal(&parts).await {
+            return Ok(refusal);
+        }
+        let limits = self.handler.limits();
+        let body = match timeout(limits.request, Limited::new(body, MAX_REQUEST).collect()).await {
+            Ok(Ok(body)) => body.to_bytes(),
+            Ok(Err(_)) => return Ok(empty(StatusCode::PAYLOAD_TOO_LARGE)),
+            Err(_) => return Ok(empty(StatusCode::REQUEST_TIMEOUT)),
         };
-        let response = self.0.handle(Request::from_parts(parts, Full::new(body.clone()))).await;
-        Ok(match response.status() {
-            status if status.is_success() => match response.headers().get(CONTENT_TYPE) {
-                None if method == Method::DELETE => empty(StatusCode::OK),
-                _ => response,
-            },
-            _ => with_json_error(response, &body).await,
-        })
+        let response = self.protocol.handle(Request::from_parts(parts, Full::new(body.clone()))).await;
+        if !response.status().is_success() {
+            return Ok(with_json_error(response, &body).await);
+        }
+        let Some(session) = session.or_else(|| session_of(response.headers())) else { return Ok(response) };
+        if method == Method::DELETE {
+            self.sessions.forget(&session);
+            return Ok(empty(StatusCode::OK));
+        }
+        // Until the answer is at its end
+        let using = self.sessions.using(session.into(), limits.sessions).await;
+        let keep = move |frame| {
+            let _ = &using;
+            frame
+        };
+        Ok(response.map(|body| body.map_frame(keep).boxed()))
     }
+
+    /// The answer to a request that isn't from this computer, before anything more of it is read. `None` for the others.
+    async fn refusal(&self, parts: &Parts) -> Option<Response<Body>> {
+        let mut request = Request::new(Empty::<Bytes>::new());
+        (*request.uri_mut(), *request.headers_mut()) = (parts.uri.clone(), parts.headers.clone());
+        // rmcp looks at the method only after that
+        *request.method_mut() = Method::OPTIONS;
+        let response = self.protocol.handle(request).await;
+        match response.status() {
+            StatusCode::METHOD_NOT_ALLOWED => None,
+            _ => Some(with_json_error(response, &[]).await),
+        }
+    }
+}
+
+fn session_of(headers: &HeaderMap) -> Option<String> {
+    Some(headers.get(SESSION)?.to_str().ok()?.to_owned())
 }
 
 fn empty(status: StatusCode) -> Response<Body> {

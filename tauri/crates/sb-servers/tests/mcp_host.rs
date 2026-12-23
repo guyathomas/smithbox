@@ -821,6 +821,50 @@ fn only_programs_of_this_computer_are_answered() {
     assert_eq!(world.client().send("POST", "/mcp", &[], &large[..1_000_000]).status, 400);
 }
 
+/// What the server answers to a request whose body doesn't come.
+fn stalled(port: u16, host: &str, length: usize) -> String {
+    let mut stream = std::net::TcpStream::connect(("127.0.0.1", port)).unwrap();
+    stream.set_read_timeout(Some(LONG)).unwrap();
+    let request = format!("POST /mcp HTTP/1.1\r\nHost: {host}\r\nContent-Length: {length}\r\n\r\n{{");
+    stream.write_all(request.as_bytes()).unwrap();
+    let mut answer = String::new();
+    stream.read_to_string(&mut answer).unwrap();
+    answer
+}
+
+#[test]
+fn a_request_that_never_ends() {
+    let world = World::new();
+    // Whoever may not ask hears it before anything is read
+    world.host.shared.update(|limits: &mut Limits| limits.request = Duration::MAX);
+    let answer = stalled(world.port, "evil.example", 29_000_000);
+    assert!(answer.starts_with("HTTP/1.1 403 "), "{answer}");
+    world.host.shared.update(|limits: &mut Limits| limits.request = Duration::from_millis(50));
+    let answer = stalled(world.port, "localhost", 100);
+    assert!(answer.starts_with("HTTP/1.1 408 "), "{answer}");
+}
+
+#[test]
+fn clients_that_leave_their_sessions_behind() {
+    let world = World::new();
+    world.host.shared.update(|limits: &mut Limits| limits.sessions = 4);
+    let is_there = |session: &Session| session.post(&message(1, "ping", Value::Null)).status == 200;
+    // The one that listens is in use, however long ago it asked something
+    let listening = world.session();
+    let mut listener = listening.listen();
+    let (asks_again, left, closed) = (world.session(), world.session(), world.session());
+    assert_eq!(closed.client.send("DELETE", "/mcp", &closed.headers(), "").status, 200);
+    let after_closed = world.session();
+    assert!(is_there(&asks_again));
+    let new = world.session();
+    assert_eq!(left.post(&message(1, "ping", Value::Null)).status, 404);
+    for session in [&listening, &asks_again, &after_closed, &new] {
+        assert!(is_there(session));
+    }
+    world.set(json!({ "Mcp_Tool_Groups": { "params": "Off" } }));
+    assert_eq!(listener.next(LONG).unwrap()["method"], "notifications/tools/list_changed");
+}
+
 /// What tools can do that none of the core tools does.
 #[derive(Default)]
 struct Odd {

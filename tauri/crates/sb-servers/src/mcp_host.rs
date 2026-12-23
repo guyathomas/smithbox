@@ -14,6 +14,7 @@ mod instructions;
 mod params;
 mod prompts;
 mod server;
+mod sessions;
 mod text;
 mod tool;
 mod tools;
