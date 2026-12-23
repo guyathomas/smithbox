@@ -31,6 +31,8 @@
              Link="Navigation\%(Filename).cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
+    <!-- Builders of the app itself, which nothing below references -->
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Havok Editor\Utilities\HavokCompressedMeshGenerator_hk2014.cs;..\..\src\Smithbox.Program\Editors\Havok Editor\Utilities\HavokShapeGenerator.cs;..\..\src\Smithbox.Program\Editors\Havok Editor\Utilities\HavokCollisionMaterials.cs" Condition="'$(Only)' == '' Or '$(Only)' == 'HavokCompressedMeshBuild'" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Andre\Andre.Formats\Andre.Formats.csproj" />

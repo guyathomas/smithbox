@@ -1,0 +1,1312 @@
+{
+  "Game": "DS1R",
+  "Primary": "English",
+  "Files": {
+    "game/msg/ENGLISH/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADEwAAAItRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja1ZbBahNBGIC/STbGWgSRCsWLq3gQKWUn2dqtIFRJmhaSgNaDYKCutMYemkC7oIceevbURwjiGxTfwYNCDx489AUEH8CTyGQmTVqzu7MgpR34szOz30xmv/nZ2SfNStmbr8w/ewARMAG8zHFcFoG7Al7l4Arw27RVv2rv5+HgBtwWuj3ge3mYBAIx5NX10IHrQHiqn0swBXw41e8VYRo4GOn31Xouw+ItOBK6rfp31f9OQBco5nRb9c8IcCfhHSBzut182Ko9blRb62EUtho77VYljMK1arNWX1ldbi1ttdekN/tmq30S7EZvN7ZnX292bMbLf8ePBwNLsOTZgr4lGHie7ZzS/nnkQp80RfT3zWwxRWB9mF79+gagUm7TRH6k7gDfTBTMXqpQc+0LHXtmrh7w1eTotICbAqo0qVFnhVWWcZF45lddk+7P4fKTq88f/egduZQysOVYtmRYVdp06fSffbR0upEbdtylRu28+pMp/mQGfzKDP2nl7/z5ClJ8BRl8BRl8BRfSl1pxkq/h/XRfcWw5lr2IvvwUX34GX34GX761L/+MfH0CvqsxAu4JuD/GV9A3lZxjJ5l0b0l8OZG387eb4K/uQMPR/p46OvIjdeXvs6ND+Zsq6FBzvS/o2DPuvgC/gGvmm+pFzPtfv7WTz4AhIy2Yuf/AlCyYssWa/WNm4H/mjPL3I3AI/AFcAXdi/C+knsADwu4MHk/HncKKHp+3fwGaH5Td",
+    "game/msg/ENGLISH/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABLQAAAFnRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjavZLNSgJRFIC/q/1AEEQRRLSYyIVEyOhYYhBUqKOgQ2TLAZnQJheOUPMAPkJPEC5atO8B2raoXYsWPUBtW7WMO06pNWOuPHDgnnO+M3A+5tDIaWomlzneAReYApYEP7EPrAlQBMh2x69lf07OI3C3DLffNRATcBSBdeDer2U/LaAThfgGvPm1sWvqB5W8Wbdcy6xc2mbOcq1a3tDLpWrRLLTsWjJx1rKHubZ73rhInDadMdY17e9+IJhVVdVDf4Xw7pW3zwCzQH1gKt8NIAI0/YwOvKXPJz+ngS3RS/mtK9FL6VTGNfAAfAALAhYF5DHQKVOiShGFpJcqKgrh020U3pk/2Xvpviqkxia1EDLlkzJs2jjezTKctqtYjlKo6H1fsQn56gKPwCewImA1wJeGNtJYf/6/szBWC2XDvQ3+X+kJ+boBnuWOgLiAzQBfWc+UdBXubJj539soPshdnw/29wVDFqAC",
+    "game/msg/GERMAN/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAC9QAAAIsRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja1ZZNaxNBGICfSTb9EqGUCkUEV+lJStnJbu1WEFpJGoVswOrNhbrSGnvoBmpAjzl76i+Q4i8Qiv/AgweFHj30LHgTT55EJjtt0nY/BoTSDryZr2cnu8+87OyDVs11FmuLa3ehC4wDz0ocl2XghoDnJZgA/ui+Glf9Xhn2r8EtkfSP+N0yXAF8MeBV/dGCKSA6NX5QgWng3anxXyMwA+wPjc8JmByD5ZtwKJK+Go9VPQ4dYLSk+8Cs+t8JeAPIUtJv3QsbK0E93Ii6URi8boe1qBut11uN5qMnD8PV7fa6dOZfbrdPgp3uq82d+Rdbscn18uz16aBvCFYdU9AzBH3HMV1Tmj+PXOqTuoj+vglgRO0LsDFIr357E1Apt6WjPNS2gG86KnrvVai1dlWeCejptd4DX4DfwKSAKQEN6qwRsEILG4mjf1WdPbuAzU+uPr3/fe/QpmpMuhlkVZOqtOkQ959ZlbjTtaPYXg0aF9OXzPUljX1JY18y19dF8+Pn+vGN/fjGfvxL5EfdZ7afwWyRnyzSzSAvjx8v149n7Mcz9uMV+pk7Jz8fgAPgL2ALuH3Gj983k5dDJ4kiT3m0m0Pn+4pzfDUtCKzE12MrifJQW/n6ZCWhfE2r76BKstbbShI97eoz8AMYE3BHQDP1fZ28afPe2QNCFhIL/0lUCwm38E69YyLxPXtO+bkHfNXfvDMCrqf6Xio4IY/mTc7IdDb9lFRsel7+A4Fhilk=",
+    "game/msg/POLISH/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABJwAAAFlRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjavZO7SgNBFEDPJL4ICOKjS7FqYyFhk0FDBEElT0iiGMuFsJK4pshGdD/AT/ADRMTK3g+wsbARLC38AAUrP0BkNqtJ3GxMlQsX5t57ZuAemJ1yWurJdHJ/HRxgDJgT/MYWMC9AE6Da516t+hE1D8HdAtz+1EBUwF4IFoF7r1b9VQEnYVhZhjevLm8Yue1SxqiZjmmUziwjbTpmNVPOFQuVvJFtWtV47Khp9XIt57h+Gjts2ENcl9J/vy+Y0nXdRf+EcPdVu08Ak0Cta6rOdSAENLwMd52Vzycvx72dVaq3LkQ7lVMVl8AD8AFMCYgoj+xSpECFPBpxN3V0NIJma2i8M32w+XL9qpEYkpN9uYTHqbBoYbu7dofdcjTT1rKlXMdXdES+roBH4BOYETDr8yWRA4x1pv85CyJlADnIm3D3GYWfG+AZ+KL9f5d8flKuGeUmyFEv8Z+nQbTfVYfu7+sbL66dkQ==",
+    "project/msg/ENGLISH/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADxYAAAKKRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZbPaxNBFMc/k26qVgtFqhQpdJF6k5JNNm1WUKrkRwNJqFbEQ2hNbZJWaFLagBZ68E/wL5Ag/gEF7yKeBD149OA/oIgH8eBRJrNpNppsdpMSMvCy82a/83bms29f5k4uHgktxZfuLUINmABeBjhpy8ADAfWAujcllC/HpY8Gby6BJZTf1E9pcB5YdejnBewF4SJwKJR/En8cpoFXDr28chZmgI+O8ZKAR+dgeQ5+C+XL8SMBnyegCswFlC/H1wWsXoCnQDqg/Gac40mYvQYHAeXnbuRTt7OJ/FahVshnD8r5eKFW2EjkUpn02ko+uVveMEILpd1yu7Ba2y7uL2zuVLzMN/6f31kY8ygMh7wKTY/CWCjkNabhfT+G5VFpRe3HyyYa712mwjhwBthqpWejXwRkyu7YNuboa8AH24LAdaFMxnohlD23Y70FvgOXBSzKBwIJcqTIkGaNFXQMQvavvOpscohOjW2K6OyxT5UnFHnc+Jq6z46i843J+ze/1L/qhH1oI121YXtV9FxXq1WqNb1Q0ZPZVHNk1HgbA/E2fPA2fPA2+uQtyc4PiW8d+AT8AWYEXBGddhJz8HW774VgzAfBWBtBKFOl0tj7v7xGKR/livvPx9bs3jS7aSNdtf3m42jxNQfia/rga/rgaw7AtzQkvu+BX8BVAckufGONPQySw+0RenN200dc9f3yPnLhndEgqynedzVlY46+5H2sKZO8p4PKZKxnQWWS92v7nfywz8SmgIcd62vzf8Wtxjo1hgdN9BQ0LbrdNREPGtNRwxX/9SHl+zvgJzAr4JbL+cEa8ARh+TpDWL5OEZbvPB+temIRHbCetEfozdhN34lyS++d818hkQfs",
+    "project/msg/POLISH/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABs4AAAGRRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja1ZS7SgNREIa/E28gCDZ2FkdEEZSwyRKDgqKSi4JZxYjVEt1ojAomIW5j5yNYWvoIgp1YpPQNtLCyEGx8Bjnr0Wxwc1FB8MDAmdn/H4ZvdnfJSphGPBHfmAYX6AG2BJ9nAUgJ2BGgyhc6V/V+4CoE10NQ07mqWwJqIRgB7nWu6jkBg90wMYrXLOerV3pgeAwmdd2atdOLmaS957iOnTkp2gnHdbaTVnp1Jbtsp46L25Hw/nGxUVd2DwrVcP6w1IHdNL/6A4UzhmF0Ko1pqf8Ij5di1wv0AXu+p+peAELAoY4u370buNOhdjMl3kP1OhfvcaZ73QBPag8CxvUO11ljlRWyLCOJeGFgIJHkOUXickABSYUqZY4osOu9CcHOGJIXBjbnHi4fJdEOdWagLqonoe0s9VMqu9IpyVQmXedr/RHfW+AZGBQQDuRrYv6YcN3bjnEzpdlE+T3Owvv+/oKn+me8AsMC5gN5zniTGz9m2uhvx7WV2myh/s98Y7/k6/e359tcHcT3Q9053zc5hfN7"
+  },
+  "Known": [
+    {
+      "Path": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Count": 9
+    },
+    {
+      "Path": "/msg/ENGLISH/menu.msgbnd.dcx",
+      "Count": 3
+    },
+    {
+      "Path": "/msg/GERMAN/item.msgbnd.dcx",
+      "Count": 0
+    },
+    {
+      "Path": "/msg/POLISH/menu.msgbnd.dcx",
+      "Count": 0
+    }
+  ],
+  "Log": [],
+  "Failed": [],
+  "Loaded": [
+    {
+      "Path": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_24_9",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 10 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 10 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 10 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 11 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 11 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 11 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 18 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 18 200 ",
+              "Added"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 20 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 20 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 20 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 24 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 24 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 24 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 8000 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 8000 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 8000 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 111,
+          "Name": "Fmg_111.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods_DLC",
+          "Group": "Title",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              1205,
+              "ENGLISH 111 1205 "
+            ]
+          ],
+          "Entries": [
+            [
+              1100,
+              "ENGLISH 111 1100 ",
+              "Unchanged"
+            ],
+            [
+              1101,
+              "ENGLISH 111 1101 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "ENGLISH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "ENGLISH 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1200,
+              "ENGLISH 111 1200 ",
+              "Added"
+            ],
+            [
+              1300,
+              "ENGLISH 111 1300 ",
+              "Unchanged"
+            ],
+            [
+              1400,
+              "ENGLISH 111 1400 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 119,
+          "Name": "Fmg_119.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters_DLC",
+          "Group": "Common",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "ENGLISH 119 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 119 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 119 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 119 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 119 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "ENGLISH 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/ENGLISH/menu.msgbnd.dcx",
+      "Language": "English",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_24_9",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Talk Messages",
+          "Internal": "Talk_Messages",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 1 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 1 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 33,
+          "Name": "Fmg_33.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 33 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 33 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 33 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 33 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 9000,
+          "Name": "Fmg_9000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "ENGLISH 9000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "ENGLISH 9000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "ENGLISH 9000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "ENGLISH 9000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/GERMAN/item.msgbnd.dcx",
+      "Language": "German",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_24_9",
+      "Name": "Item",
+      "Fmgs": [
+        {
+          "ID": 10,
+          "Name": "Fmg_10.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 10 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 10 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 10 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 10 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 11,
+          "Name": "Fmg_11.fmg",
+          "Display": "Weapons",
+          "Internal": "Title_Weapons",
+          "Group": "Title",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 11 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 11 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 11 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 11 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 18,
+          "Name": "Fmg_18.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 18 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 18 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 18 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 18 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 20,
+          "Name": "Fmg_20.fmg",
+          "Display": "Goods",
+          "Internal": "Summary_Goods",
+          "Group": "Summary",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 20 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 20 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 20 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 20 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 24,
+          "Name": "Fmg_24.fmg",
+          "Display": "Goods",
+          "Internal": "Description_Goods",
+          "Group": "Description",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 24 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 24 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 24 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 24 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 8000,
+          "Name": "Fmg_8000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 8000 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 8000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 8000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 8000 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 111,
+          "Name": "Fmg_111.fmg",
+          "Display": "Goods",
+          "Internal": "Title_Goods_DLC",
+          "Group": "Title",
+          "Dlc": "DLC 1",
+          "Status": "Unchanged",
+          "Deleted": [],
+          "Entries": [
+            [
+              1100,
+              "GERMAN 111 1100 ",
+              "Unchanged"
+            ],
+            [
+              1101,
+              "GERMAN 111 1101 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "GERMAN 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1105,
+              "GERMAN 111 1105 ",
+              "Unchanged"
+            ],
+            [
+              1205,
+              "GERMAN 111 1205 ",
+              "Unchanged"
+            ],
+            [
+              1300,
+              "GERMAN 111 1300 ",
+              "Unchanged"
+            ],
+            [
+              1400,
+              "GERMAN 111 1400 ",
+              "Unchanged"
+            ]
+          ]
+        },
+        {
+          "ID": 119,
+          "Name": "Fmg_119.fmg",
+          "Display": "Characters",
+          "Internal": "Title_Characters_DLC",
+          "Group": "Common",
+          "Dlc": "DLC 1",
+          "Status": "Modified",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "GERMAN 119 100 ",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "GERMAN 119 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "GERMAN 119 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              205,
+              "GERMAN 119 205 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              "",
+              "Unchanged"
+            ],
+            [
+              400,
+              "gone",
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "Path": "/msg/POLISH/menu.msgbnd.dcx",
+      "Language": "Polish",
+      "Sub": "None",
+      "Compression": "DCX_DFLT_10000_24_9",
+      "Name": "Menu",
+      "Fmgs": [
+        {
+          "ID": 1,
+          "Name": "Fmg_1.fmg",
+          "Display": "Talk Messages",
+          "Internal": "Talk_Messages",
+          "Group": "Common",
+          "Dlc": "",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "POLISH 1 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "POLISH 1 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "POLISH 1 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "POLISH 1 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "POLISH 1 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 33,
+          "Name": "Fmg_33.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "POLISH 33 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "POLISH 33 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "POLISH 33 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "POLISH 33 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "POLISH 33 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9000,
+          "Name": "Fmg_9000.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Modified",
+          "Deleted": [
+            [
+              205,
+              "POLISH 9000 205 "
+            ]
+          ],
+          "Entries": [
+            [
+              100,
+              "POLISH 9000 100  by the project",
+              "Modified"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "POLISH 9000 105 é名\uD83D\uDCA0 2",
+              "Modified"
+            ],
+            [
+              105,
+              "POLISH 9000 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "POLISH 9000 200 ",
+              "Added"
+            ],
+            [
+              300,
+              " by the project",
+              "Modified"
+            ],
+            [
+              400,
+              null,
+              "Modified"
+            ]
+          ]
+        },
+        {
+          "ID": 9500,
+          "Name": "Fmg_9500.fmg",
+          "Display": "Unknown",
+          "Internal": "",
+          "Group": "Unknown",
+          "Dlc": "Unknown",
+          "Status": "Added",
+          "Deleted": [],
+          "Entries": [
+            [
+              100,
+              "POLISH 9500 100  by the project",
+              "Unchanged"
+            ],
+            [
+              101,
+              null,
+              "Unchanged"
+            ],
+            [
+              105,
+              "POLISH 9500 105 é名\uD83D\uDCA0 2",
+              "Unchanged"
+            ],
+            [
+              105,
+              "POLISH 9500 105 é名\uD83D\uDCA0 3",
+              "Unchanged"
+            ],
+            [
+              200,
+              "POLISH 9500 200 ",
+              "Unchanged"
+            ],
+            [
+              300,
+              " by the project",
+              "Unchanged"
+            ],
+            [
+              400,
+              null,
+              "Unchanged"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "Edits": [
+    {
+      "Kind": "Text",
+      "File": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Fmg": 10,
+      "Index": 1,
+      "Id": 0,
+      "Text": "changed 名\nline"
+    },
+    {
+      "Kind": "Text",
+      "File": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Fmg": 11,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Add",
+      "File": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Fmg": 10,
+      "Index": -1,
+      "Id": 102,
+      "Text": "new"
+    },
+    {
+      "Kind": "Id",
+      "File": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Fmg": 11,
+      "Index": 1,
+      "Id": 900,
+      "Text": null
+    },
+    {
+      "Kind": "Delete",
+      "File": "/msg/ENGLISH/menu.msgbnd.dcx",
+      "Fmg": 1,
+      "Index": 0,
+      "Id": 0,
+      "Text": null
+    },
+    {
+      "Kind": "Duplicate",
+      "File": "/msg/ENGLISH/menu.msgbnd.dcx",
+      "Fmg": 1,
+      "Index": 1,
+      "Id": 104,
+      "Text": null
+    }
+  ],
+  "Unsaved": [
+    "/msg/ENGLISH/item.msgbnd.dcx|10",
+    "/msg/ENGLISH/item.msgbnd.dcx|11",
+    "/msg/ENGLISH/menu.msgbnd.dcx|1"
+  ],
+  "Saved": {
+    "project/msg/ENGLISH/item.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADwYAAALwRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjazZbPaxNBFMc/k2xSrRZEqhQpdBG9ScnmR5sISpW2aaEJ1ZbiIbSmbZJWbFLaQC300EOPHvoXSBD/AMGLJymeBP0DPHjw4EFFRMSDR5nMxkxqNtltpHTh7c57+53Z3c97Mzu306OR0PDo8N0hKAPdwBMff48RYFdAxafunRPKl3Hpmwa8uAAJoXwZvyIgZMAZYFoovxa/H4DzwLYWnxOwH4Re4KlQfi3+owv6gLdaPC9g+jSMDMAvoXwZ3xFw0A0lYMCnfBmfl9ezsAVM+mzfHqfSA/1XYdOn/PT1TPJWaiyznC1nM6nNQmY0W84ujKWTU5MzE5nxtcKCFRrMrxUahaXySm5jcHG16Ka/9W//5sK4S2E45FYYdSmMh0Jux7Tcf4+VcKlMxOzHy0NU600AQeAUsFwvz2o7D/iBVdsMrR0A3tgm+18TyrqAfVl3AvaA18BH4DPQK+tD1qp8KDBGmiRTTDLDBCYWIfssryaLbGNSZoUcJutsUOIBOZaqM2qJFbIUKZBjGZOe2W4eskqRHFTPWy2fEcPkCz2zN95XPpiEPWgjjtqw/e60fftiqWxmi+Z4KlkjLqrzVqLpsm39UD6kCS0HPq3t1/JhaPkIaPmQedrzK5PHY+Al8En2sXPSPC+WB2aWB2aWJ2aNR51X0OZ1uH5zTRjptVzjFdB4BTVeu/ZYFeAd8BvoE3BJNPuWuFa7re67YRj3wDDewBAKlOw5cJjX3DHxegV8BS4KGHKY62FPc925d3uaTtqIo/ZoFXnS+EY74hv1wDfqgW+0A775Y+Ir/1k/gcsCxh34xqvf0EkNN47QnnMrfaSl/qi8d1rwnjIgZSjedwxlfq0teT83lEnevQFlcqxHAWWS9zM7J9/sPXBUwL2m62vtz9JqjdU1lgtN7D9o6nSdNREXmqi2hiv+88dU7wfAd6BfwE3HvZlFooNq1/u720UkPO0jEp7r/GStJwliHa4njSO0Z9xK34xyXe+e8x8v4AhC",
+    "project/msg/ENGLISH/menu.msgbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABMQAAAFyRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjavZPBSgJRFEDPUysIWkUQETGRC4mQ0bHEIKhQR0ElsuWATWjqIoWaD+gT/AQXLaJtH9AP1K5Fiz6g/qBVxBufqTWjBdGFy7x737kD9zCzX0obejKdPNwCBwgB84LP2AUiAjQBsn2patmfBQ4CcLsA16qW/bCA4wCsAneqlv2EgE4QImvwourStmXuFTNW1XZsq3hRt9K2Y1cyJbOQL+es7Fm9EouentVHubbTqJ1HT5qtH4wbxvd5TzCl67qLfgnh7it3nwZmgOrQbU2lvG8ATSConk3l80HlFLAheinf1ZE+lGvp9QZ4BN6BZQErAjKUMCmQp0wOjZibOptovDJ3tPPUfdaI8/ek4UPGFSmjTpuWu38/Wm1Hs1tatmgO/IXH+JNnOR8YcvZbf9KdjC5wD7wBiwKWPPwZGGpb3d3B/36yNz/W8GXHu+v7SvyTryv1vYVE759e9/CVck1JV/7ORpnJ3sbxXu4GvLe/D8jdpMM="
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 1,
+    "in_bank_media": [
+      {
+        "id": 100,
+        "offset": 104,
+        "size": 5,
+        "data": 2285143497
+      },
+      {
+        "id": 200,
+        "offset": 112,
+        "size": 20,
+        "data": 1568711872
+      },
+      {
+        "id": 300,
+        "offset": 108,
+        "size": 10,
+        "data": 1265717491
+      }
+    ],
+    "sounds": [],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": null
+  },
+  "hirc": "none",
+  "written": [
+    {
+      "size": 168,
+      "hash": 417975816,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 232,
+      "hash": 2656789536,
+      "media_replaced": 1,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": true
+    },
+    {
+      "size": 168,
+      "hash": 4086080248,
+      "media_replaced": 0,
+      "prefixes_replaced": 1,
+      "sources_patched": 0,
+      "changed": true
+    },
+    {
+      "size": 168,
+      "hash": 1839024328,
+      "media_replaced": 0,
+      "prefixes_replaced": 2,
+      "sources_patched": 0,
+      "changed": true
+    }
+  ]
+}

@@ -72,7 +72,7 @@ registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
 
 **CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
 mode and uploads a folder `Smithbox-Tauri`: the program and the assets it reads (`PARAM`, `Aliases`, `File Dictionaries`, `UXM Dictionaries`,
-`Localization`, `Themes`, `Fonts`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
+`Localization`, `Themes`, `Fonts`, `Game Link`, `Character Reloader`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
 workspace; the macOS check leaves out `app`.
 
 **Done when** one query, edit, task and app command of a test module go from a Svelte test component through the mock and through

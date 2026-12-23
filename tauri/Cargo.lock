@@ -972,6 +972,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-text"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1556,10 +1576,12 @@ version = "3.0.0"
 dependencies = [
  "ed-param",
  "ed-project",
+ "ed-text",
  "sb-contract",
  "sb-core",
  "sb-edit",
  "sb-project",
+ "sb-servers",
  "sb-settings",
  "serde",
  "serde_json",
@@ -3107,6 +3129,7 @@ dependencies = [
  "flate2",
  "rayon",
  "sb-containers",
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
@@ -3202,6 +3225,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-fbx"
+version = "3.0.0"
+dependencies = [
+ "flate2",
+ "indexmap",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-fields"
 version = "3.0.0"
 dependencies = [
@@ -3217,6 +3251,17 @@ version = "3.0.0"
 dependencies = [
  "indexmap",
  "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-fxmodel"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "sb-fx",
  "sb-io",
  "serde",
  "serde_json",
@@ -3260,9 +3305,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-lua"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-mapfiles"
 version = "3.0.0"
 dependencies = [
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
@@ -3362,6 +3416,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-resources"
+version = "3.0.0"
+dependencies = [
+ "sb-assets",
+ "sb-contract",
+ "sb-io",
+ "sb-params",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "sb-scripts"
 version = "3.0.0"
 dependencies = [
@@ -3370,6 +3438,26 @@ dependencies = [
  "sb-io",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sb-servers"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "ed-text",
+ "parking_lot",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "ts-rs",
 ]
 
 [[package]]
@@ -3385,6 +3473,27 @@ dependencies = [
  "tracing",
  "ts-rs",
  "windows",
+]
+
+[[package]]
+name = "sb-sound"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "regex",
+ "sb-io",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-viewport"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "sb-msb",
+ "sb-settings",
+ "serde_json",
 ]
 
 [[package]]
