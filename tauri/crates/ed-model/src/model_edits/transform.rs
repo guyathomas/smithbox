@@ -72,6 +72,9 @@ pub fn transform(
     to: &Pose,
     with_scale: bool,
 ) -> Result<Option<Box<dyn Action>>> {
+    if from == to {
+        return Ok(None);
+    }
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     let (flver, display) = (model.flver(), model.display_rotation);
     let objects = movable(model, objects);

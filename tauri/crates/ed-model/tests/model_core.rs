@@ -1,0 +1,400 @@
+//! Views, what they keep, and what happens to a model when it is loaded, saved, reverted and closed. That files are read and
+//! written as by the C# is in `model_core_bank.rs` and `model_core_files.rs`.
+
+mod world;
+
+use ed_model::model_core::*;
+use ed_model::model_edits::{DuplicateObjects, EditFields, FieldEdit};
+use sb_assets::flver::flver2::Flver2;
+use sb_containers::binder::Bnd4;
+use sb_contract::event::ViewChange;
+use sb_contract::list::SelectMode;
+use sb_contract::*;
+use sb_edit::Edit;
+use sb_io::{SoulsFile, Vector3};
+use world::*;
+
+/// Gives the first material another name.
+fn rename(world: &World, view: u32, name: &str) {
+    let model = shown(world, view).unwrap();
+    let material = world.objects(model, ObjectKind::Material)[0];
+    world.edit(|project| {
+        let edit = FieldEdit::set_field(material, "Name", name.to_owned());
+        let edit = EditFields::new(project, model, vec![edit])?.unwrap();
+        project.execute(history(view), Box::new(edit))
+    });
+}
+
+fn shown(world: &World, view: u32) -> Option<DocId> {
+    world.view(view, |view| view.model())
+}
+
+fn material(world: &World, view: u32) -> String {
+    let model = shown(world, view).unwrap();
+    world.doc(model, |doc| doc.flver().materials[0].name.clone())
+}
+
+fn is_open(world: &World, model: DocId) -> bool {
+    world.read(|project| bank(project).doc(model).is_some() && project.documents().is_open(model))
+}
+
+fn undo(world: &World, view: u32) -> bool {
+    world.edit(|project| project.undo(history(view))).is_some()
+}
+
+/// The names of the models that a view keeps.
+fn kept(world: &World, view: u32) -> Vec<String> {
+    world.read(|project| {
+        let view = project.parts.get::<ModelViews>().unwrap().get(view).unwrap();
+        view.parked().iter().map(|parked| bank(project).doc(parked.model).unwrap().name.clone()).collect()
+    })
+}
+
+/// Saves, and gives the files that were written.
+fn written(world: &World, scope: SaveScope) -> Vec<String> {
+    let report = world.save(scope);
+    assert!(report.failed.is_empty(), "{report:?}");
+    report.saved
+}
+
+/// A file of the project, if it was saved.
+fn saved(world: &World, name: &str) -> Option<Vec<(String, Flver2)>> {
+    let data = std::fs::read(world.folder.join(format!("project/chr/{name}.chrbnd.dcx"))).ok()?;
+    let files = Bnd4::from_bytes(&data).unwrap().files.into_iter();
+    Some(files.map(|file| (file.name.unwrap(), Flver2::from_bytes(&file.bytes).unwrap())).collect())
+}
+
+#[test]
+fn files_are_in_the_first_list_that_has_them() {
+    let world = World::characters();
+    let lists = |name: &str| {
+        let has = |list: &ModelList| world.read(|project| bank(project).list(*list).any(|file| file.name == name));
+        ModelList::ALL.into_iter().filter(has).collect::<Vec<_>>()
+    };
+    // Those that the game has, wherever they are
+    assert_eq!(lists("c1000"), [ModelList::Characters]);
+    assert_eq!(lists("c1010"), [ModelList::Characters]);
+    assert_eq!(lists("c1002"), []);
+    let file = world.file("c1000");
+    assert_eq!(models_in(&world.cx(), file).unwrap(), ["c1000"]);
+    assert_eq!(models_in(&world.cx(), 9999).unwrap_err().code, ErrorCode::NotFound);
+    assert!(world.read(|project| bank(project).docs().next().is_none()));
+}
+
+#[test]
+fn a_model_is_as_in_its_file() {
+    let (world, model) = World::with_model();
+    world.doc(model, |doc| {
+        assert_eq!(**doc.flver(), Flver2::from_bytes(&world::model().to_bytes().unwrap()).unwrap());
+        assert_eq!((&*doc.name, doc.objects(ObjectKind::Mesh).len()), ("c1000", 2));
+        let all: Vec<_> = doc.all_objects().collect();
+        assert_eq!(all.len(), 2 + 7 + 3 + 2 + 1);
+        for object in all {
+            let (kind, index) = doc.place(object).unwrap();
+            assert_eq!(doc.objects(kind)[index], object);
+            assert!(doc.object(object).is_some(), "{kind:?}");
+        }
+        let [first, second] = doc.objects(ObjectKind::Mesh) else { panic!() };
+        assert_eq!((doc.mesh_source(*first), doc.mesh_source(*second)), (Some(0), Some(1)));
+
+        let nodes = doc.objects(ObjectKind::Node);
+        let dummies = doc.objects(ObjectKind::Dummy);
+        let tree = Tree::of(doc);
+        let of = |kind| doc.objects(kind).to_vec();
+        let rest = [of(ObjectKind::Mesh), of(ObjectKind::Skeletons)].concat();
+        assert_eq!(tree.roots, [of(ObjectKind::Material), vec![nodes[0], nodes[6]], rest].concat());
+        assert_eq!(tree.children(nodes[0]), [nodes[1], nodes[4], dummies[0], dummies[1]]);
+        assert_eq!(tree.children(nodes[1]), [nodes[2], nodes[5]]);
+        assert_eq!(tree.path(dummies[2]), [nodes[0], nodes[1], nodes[2], dummies[2]]);
+        assert_eq!(parent(doc, nodes[3]), Some(nodes[2]));
+        assert_eq!(parent(doc, nodes[0]), None);
+    });
+    assert!(!world.is_unsaved(model));
+    // Loaded again, it is read from its file again
+    let again = world.show(0, "c1000").unwrap().unwrap();
+    assert!(is_open(&world, again) && !is_open(&world, model));
+    // One that the game is known to have, but not here
+    let missing = world.show(0, "c1030").unwrap_err();
+    assert_ne!(missing.code, ErrorCode::Internal);
+    // The view is empty then, and not stuck
+    assert!(world.view(0, |view| view.model().is_none() && view.loading().is_none()));
+    assert!(!is_open(&world, again));
+}
+
+#[test]
+fn a_bone_that_is_under_itself_is_at_the_top_of_the_tree() {
+    let mut circle = model();
+    circle.nodes[1].parent_index = 3;
+    circle.nodes[6].parent_index = 99;
+    circle.dummies[1].parent_bone_index = -1;
+    let world = World::new(&[("chr/c1000.chrbnd.dcx", binder(&[("c1000", circle)]))]);
+    let model = world.show(0, "c1000").unwrap().unwrap();
+    world.doc(model, |doc| {
+        let nodes = doc.objects(ObjectKind::Node);
+        let tree = Tree::of(doc);
+        let loose = doc.objects(ObjectKind::Dummy)[1];
+        let is_placed = |object: &u32| nodes.contains(object) || doc.index(ObjectKind::Dummy, *object).is_some();
+        let roots: Vec<_> = tree.roots.iter().copied().filter(is_placed).collect();
+        assert_eq!(roots, [nodes[0], nodes[1], nodes[6], loose]);
+        assert_eq!(tree.path(nodes[3]), [nodes[1], nodes[2], nodes[3]]);
+        let all: usize = nodes.iter().map(|node| tree.children(*node).len()).sum();
+        assert_eq!(all + roots.len(), 7 + 3);
+    });
+}
+
+#[test]
+fn a_view_keeps_the_history_of_the_model_before() {
+    let (world, first) = World::with_model();
+    let mesh = world.objects(first, ObjectKind::Mesh)[1];
+    world.edit(|project| ModelViews::select(project, 0, &[mesh], SelectMode::Replace));
+    rename(&world, 0, "One");
+    rename(&world, 0, "Two");
+    assert!(undo(&world, 0));
+
+    let second = world.show(0, "c1010").unwrap().unwrap();
+    assert!(world.view(0, |view| view.selection().is_empty()));
+    assert_eq!((kept(&world, 0), is_open(&world, first)), (vec!["c1000".to_owned()], true));
+    assert!(!undo(&world, 0), "the steps of the other model aren't in the history");
+    assert_eq!(world.read(|project| project.parts.get::<ModelViews>().unwrap().keeping(first)), Some(0));
+
+    // Without steps, the second model isn't kept
+    assert_eq!(show_model(&world.cx(), 0, world.file("c1000"), "C1000").unwrap(), Some(first));
+    assert!(!is_open(&world, second));
+    assert!(kept(&world, 0).is_empty());
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [mesh]);
+    assert_eq!(material(&world, 0), "One");
+    world.edit(|project| project.redo(history(0)));
+    assert_eq!(material(&world, 0), "Two");
+    assert!(undo(&world, 0) && undo(&world, 0) && !undo(&world, 0));
+    assert_eq!(material(&world, 0), "Cloth");
+
+    // The same model again drops its history, and keeps the edits
+    rename(&world, 0, "Three");
+    assert_eq!(world.show(0, "c1000").unwrap(), Some(first));
+    assert!(!undo(&world, 0));
+    assert_eq!(material(&world, 0), "Three");
+}
+
+#[test]
+fn views_keep_as_many_models_as_the_settings_say() {
+    let (world, first) = World::with_model();
+    world.set(|settings| settings.ModelEditor_History_Parked_Limit = 1);
+    rename(&world, 0, "One");
+    let second = world.show(0, "c1010").unwrap().unwrap();
+    rename(&world, 0, "Two");
+    // Both have edits that aren't saved, so the older one goes, but not its edits
+    world.show(0, "c1020").unwrap();
+    assert_eq!(kept(&world, 0), ["c1010"]);
+    assert!(is_open(&world, first) && world.is_unsaved(first));
+
+    // Saved ones go first
+    world.set(|settings| settings.ModelEditor_History_Parked_Limit = 2);
+    world.show(0, "c1000").unwrap();
+    rename(&world, 0, "Three");
+    world.show(0, "c1010").unwrap();
+    assert_eq!(written(&world, SaveScope::Current { view: 0 }), ["chr/c1010.chrbnd.dcx"]);
+    world.show(0, "c1020").unwrap();
+    assert_eq!(kept(&world, 0), ["c1000", "c1010"]);
+    rename(&world, 0, "Four");
+    world.set(|settings| settings.ModelEditor_History_Parked_Limit = 1);
+    world.show(0, "c1020").unwrap();
+    assert_eq!(kept(&world, 0), ["c1000"]);
+    assert!(!is_open(&world, second));
+
+    world.edit(|project| ModelViews::forget_parked(project, first));
+    assert!(kept(&world, 0).is_empty() && is_open(&world, first));
+    world.set(|settings| settings.ModelEditor_History_Parked_Limit = 0);
+    rename(&world, 0, "Five");
+    world.show(0, "c1000").unwrap();
+    assert!(kept(&world, 0).is_empty());
+    assert_eq!(material(&world, 0), "Three");
+}
+
+#[test]
+fn a_model_is_only_in_one_view() {
+    let (world, first) = World::with_model();
+    rename(&world, 0, "One");
+    let other = world.edit(ModelViews::open);
+    assert_eq!(world.read(|project| project.parts.get::<ModelViews>().unwrap().active()), other);
+    let refused = world.show(other, "c1000").unwrap_err();
+    assert_eq!(refused.code, ErrorCode::Refused);
+    assert_eq!(refused.message, world.text("MODEL_View_Model_Open_In_Other_View", &[&"c1000", &0]));
+
+    // One that is only kept moves, without its history
+    world.show(0, "c1010").unwrap();
+    assert_eq!(world.show(other, "c1000").unwrap(), Some(first));
+    assert!(kept(&world, 0).is_empty());
+    assert_eq!(material(&world, other), "One");
+    assert!(!undo(&world, other));
+
+    // Every view has its own history
+    rename(&world, other, "Two");
+    assert!(!undo(&world, 0));
+    world.events();
+    world.edit(|project| ModelViews::close(project, other));
+    let closed = world.events().into_iter().any(
+        |event| matches!(event, Event::ViewChanged(change) if change.view == other && change.change == ViewChange::Closed),
+    );
+    assert!(closed);
+    // The edits stay, and are in the list of what isn't saved
+    assert!(is_open(&world, first));
+    let unsaved = world.read(|project| ModelEditor.unsaved(project));
+    assert_eq!(unsaved.iter().map(|file| (&*file.name, file.doc)).collect::<Vec<_>>(), [("c1000", Some(first))]);
+    assert_eq!(world.try_edit(|project| ModelViews::close(project, 0)).unwrap_err().code, ErrorCode::Refused);
+    // The next one takes the free number
+    assert_eq!(world.edit(ModelViews::open), other);
+}
+
+#[test]
+fn a_view_only_takes_the_model_it_was_told_last() {
+    let (world, first) = World::with_model();
+    rename(&world, 0, "One");
+    // One load is overtaken by another while its files are read: the many threads end in some order
+    let cx = world.cx();
+    let files = [world.file("c1010"), world.file("c1020")];
+    std::thread::scope(|scope| {
+        let loads: Vec<_> = (0..8)
+            .map(|turn| {
+                let name = ["c1010", "c1020"][turn % 2];
+                let (cx, file) = (&cx, files[turn % 2]);
+                scope.spawn(move || show_model(cx, 0, file, name).unwrap())
+            })
+            .collect();
+        for load in loads {
+            load.join().unwrap();
+        }
+    });
+    let shown = shown(&world, 0).unwrap();
+    assert!(world.view(0, |view| view.loading().is_none()));
+    // What nobody shows was closed again
+    world.read(|project| {
+        let open: Vec<_> = bank(project).docs().map(|doc| doc.id).collect();
+        assert_eq!(open, [first, shown]);
+    });
+    assert_eq!(kept(&world, 0), ["c1000"]);
+}
+
+#[test]
+fn a_save_writes_the_unsaved_models() {
+    let mut other = model();
+    other.materials[0].name = "Other".to_owned();
+    let world = World::new(&[
+        ("chr/c1000.chrbnd.dcx", binder(&[("c1000", model()), ("c1001", other.clone())])),
+        ("chr/c1010.chrbnd.dcx", binder(&[("c1010", model())])),
+    ]);
+    let first = world.show(0, "c1000").unwrap().unwrap();
+    assert!(written(&world, SaveScope::All).is_empty());
+    rename(&world, 0, "One");
+
+    let view = world.edit(ModelViews::open);
+    let file = world.file("c1000");
+    let second = show_model(&world.cx(), view, file, "c1001").unwrap().unwrap();
+    let meshes = world.objects(second, ObjectKind::Mesh);
+    world.edit(|project| {
+        let copy = DuplicateObjects::new(project, second, &meshes[..1])?.unwrap();
+        project.execute(history(view), Box::new(copy))
+    });
+    // Only that of the view, though they are in the same file
+    assert_eq!(written(&world, SaveScope::Current { view }), ["chr/c1000.chrbnd.dcx"]);
+    assert_eq!((world.is_unsaved(first), world.is_unsaved(second)), (true, false));
+    let files = saved(&world, "c1000").unwrap();
+    assert_eq!((files.len(), &*files[0].1.materials[0].name, files[1].1.meshes.len()), (2, "Cloth", 3));
+    // The copy has a place in the file now
+    let copy = world.objects(second, ObjectKind::Mesh)[2];
+    assert_eq!(world.doc(second, |doc| doc.mesh_source(copy)), Some(2));
+
+    assert_eq!(written(&world, SaveScope::All), ["chr/c1000.chrbnd.dcx"]);
+    let files = saved(&world, "c1000").unwrap();
+    assert_eq!((&*files[0].1.materials[0].name, files[1].1.meshes.len()), ("One", 3));
+    assert!(!world.is_unsaved(first));
+
+    world.set(|settings| settings.ModelEditor_Allow_Unmodified_Save = true);
+    world.edit(|project| ModelViews::unload(project, view));
+    assert!(!is_open(&world, second));
+    world.show(view, "c1010").unwrap();
+    assert_eq!(written(&world, SaveScope::All), ["chr/c1000.chrbnd.dcx", "chr/c1010.chrbnd.dcx"]);
+
+    // A model without a view is closed once it is saved
+    world.set(|settings| settings.ModelEditor_Allow_Unmodified_Save = false);
+    rename(&world, view, "Two");
+    let third = shown(&world, view).unwrap();
+    world.edit(|project| ModelViews::unload(project, view));
+    assert!(is_open(&world, third));
+    assert_eq!(written(&world, SaveScope::All), ["chr/c1010.chrbnd.dcx"]);
+    assert!(!is_open(&world, third));
+}
+
+#[test]
+fn a_model_goes_back_to_that_of_the_game_or_the_file() {
+    let (world, model) = World::with_model();
+    rename(&world, 0, "One");
+    world.save(SaveScope::All);
+    rename(&world, 0, "Two");
+    let old = world.objects(model, ObjectKind::Material);
+
+    reload_from_disk(&world.cx(), 0).unwrap();
+    assert_eq!((shown(&world, 0), material(&world, 0)), (Some(model), "One".to_owned()));
+    assert!(!world.is_unsaved(model) && !undo(&world, 0));
+    assert!(world.doc(model, |doc| doc.place(old[0]).is_none()));
+    let mesh = world.objects(model, ObjectKind::Mesh)[1];
+    assert_eq!(world.doc(model, |doc| doc.mesh_source(mesh)), Some(1));
+
+    revert_to_vanilla(&world.cx(), 0).unwrap();
+    assert_eq!(material(&world, 0), "Cloth");
+    assert!(world.is_unsaved(model) && !undo(&world, 0));
+    // The viewport can't draw it from the stored file
+    let mesh = world.objects(model, ObjectKind::Mesh)[1];
+    assert_eq!(world.doc(model, |doc| doc.mesh_source(mesh)), None);
+    world.save(SaveScope::All);
+    assert_eq!(saved(&world, "c1000").unwrap()[0].1, Flver2::from_bytes(&world::model().to_bytes().unwrap()).unwrap());
+    assert_eq!(world.doc(model, |doc| doc.mesh_source(mesh)), Some(1));
+
+    let file = world.file("c1000");
+    assert!(vanilla_flver(&world.cx(), file, "c1000").unwrap().is_some());
+    world.edit(|project| ModelViews::unload(project, 0));
+    assert_eq!(revert_to_vanilla(&world.cx(), 0).unwrap_err().code, ErrorCode::NotFound);
+}
+
+#[test]
+fn a_tool_opens_a_model_without_showing_it() {
+    let world = World::characters();
+    let file = world.file("c1000");
+    let model = load_for_edit(&world.cx(), file, "c1000").unwrap();
+    assert_eq!(load_for_edit(&world.cx(), file, "c1000").unwrap(), model);
+    assert!(is_open(&world, model) && shown(&world, 0).is_none());
+    world.edit(|project| close_unused(project, model));
+    assert!(!is_open(&world, model));
+
+    let model = load_for_edit(&world.cx(), file, "c1000").unwrap();
+    let node = world.objects(model, ObjectKind::Node)[1];
+    world.edit(|project| {
+        let edit = FieldEdit::set_field(node, "Scale", Vector3::splat(2.0));
+        let edit = EditFields::new(project, model, vec![edit])?.unwrap();
+        project.execute(HistoryId { editor: EDITOR, view: 0 }, Box::new(edit))
+    });
+    world.edit(|project| close_unused(project, model));
+    assert!(is_open(&world, model));
+    // It reads what is edited, not the file
+    let edited = flver_for_reading(&world.cx(), file, "c1000").unwrap();
+    assert_eq!(edited.nodes[1].scale, Vector3::splat(2.0));
+    // It can be shown, and the step is still there to undo
+    assert_eq!(world.show(0, "c1000").unwrap(), Some(model));
+}
+
+#[test]
+fn unloading_the_editor_closes_everything() {
+    let (world, model) = World::with_model();
+    rename(&world, 0, "One");
+    world.show(0, "c1010").unwrap();
+    ModelEditor.load(&world.cx()).unwrap();
+    assert!(!is_open(&world, model));
+    assert_eq!(world.read(|project| project.documents().ids().count()), 0);
+    world.show(0, "c1000").unwrap();
+    assert_eq!(material(&world, 0), "Cloth");
+    world.edit(|project| {
+        ModelEditor.unload(project);
+        Ok(())
+    });
+    assert!(world.read(|project| project.parts.get::<ModelBank>().is_err()));
+    assert!(world.read(|project| ModelEditor.unsaved(project)).is_empty());
+}
