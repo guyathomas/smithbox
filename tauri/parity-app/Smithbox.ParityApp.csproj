@@ -34,8 +34,6 @@
     <!-- The application gets this through its own project -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <Reference Include="$(AppBinaries)/*.dll" Exclude="$(AppBinaries)/Smithbox.ParityApp.dll" />
-    <!-- The logger is in it -->
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <None Include="$(AppBinaries)/runtimes/**" LinkBase="runtimes" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
