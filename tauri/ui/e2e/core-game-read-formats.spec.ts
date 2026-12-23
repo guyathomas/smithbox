@@ -75,19 +75,15 @@ test('a file the game cannot load is held back until the user decides', async ({
   await name.press('Enter')
   await expect.poll(unsaved).toBe(1)
 
-  // The editor says that the save failed, and the window is behind that
+  // The window asks, so there is no box about the save
   await page.keyboard.press('Control+s')
   const failed = page.locator('dialog:modal')
-  await expect(failed).toContainText("Data0.bdt was not saved, as the game can't load it")
   const check = page.getByRole('dialog', { name: 'Game File Check' })
   await expect(check.getByText('Not saved, as the game would refuse or crash on: Data0.bdt')).toBeVisible()
   await expect(check.getByRole('option')).toContainText('compressed with "ZSTD"')
   expect(existsSync(saved)).toBe(false)
-  await picture(page, '1-two-dialogs')
-  await failed.getByRole('button', { name: 'Close' }).last().click()
   await expect(failed).toHaveCount(0)
-  await expect(check).toBeVisible()
-  await picture(page, '2-window')
+  await picture(page, '1-window')
 
   // It lies over the editor, which can be used meanwhile
   const before = (await check.boundingBox())!
@@ -102,7 +98,7 @@ test('a file the game cannot load is held back until the user decides', async ({
   await page.mouse.move(before.x - 50 + before.width - 153, before.y + 80 + before.height - 103, { steps: 4 })
   await page.mouse.up()
   await expect.poll(async () => (await check.boundingBox())!.width).toBeCloseTo(before.width - 150)
-  await picture(page, '3-moved')
+  await picture(page, '2-moved')
 
   await check.getByRole('button', { name: "Don't Save" }).click()
   await expect(check).toHaveCount(0)
@@ -111,7 +107,6 @@ test('a file the game cannot load is held back until the user decides', async ({
 
   // The shortcut works right after the window has closed: the focus is back in the editor
   await page.keyboard.press('Control+s')
-  await failed.getByRole('button', { name: 'Close' }).last().click()
   await check.getByRole('button', { name: 'Save Anyway' }).click()
   await expect(check).toHaveCount(0)
   expect(existsSync(saved)).toBe(true)

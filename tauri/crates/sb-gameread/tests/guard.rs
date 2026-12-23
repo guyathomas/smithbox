@@ -262,7 +262,7 @@ fn a_file_the_game_cannot_load_is_held_and_its_editor_keeps_it_unsaved() {
     let report = save(broken_dcx());
     assert_eq!((report.saved.len(), report.failed.len(), report.failed[0].name.as_str()), (0, 1, "a"));
     let error = &report.failed[0].error;
-    assert_eq!(error.code, ErrorCode::Refused);
+    assert_eq!(error.code, ErrorCode::Held);
     assert!(error.message.starts_with("a.msb.dcx was not saved, as the game can't load it: "), "{error}");
     assert!(error.message.contains("version 0x20000"), "{error}");
     assert!(is_unsaved());
@@ -558,10 +558,7 @@ fn the_guard_keeps_neither_the_project_nor_the_program() {
     let files = world.host.read_project(world.id, |project| Ok(project.parts.get::<ProjectFiles>()?.clone())).unwrap();
     world.task("project/close", None, json!({ "project": world.id })).unwrap();
     // A save on another thread may still have the files
-    assert_eq!(
-        files.write(&at("a.dcx"), &broken_dcx(), &WriteOptions::default()).unwrap_err().code,
-        ErrorCode::Refused
-    );
+    assert_eq!(files.write(&at("a.dcx"), &broken_dcx(), &WriteOptions::default()).unwrap_err().code, ErrorCode::Held);
     let host = Arc::downgrade(&world.host);
     drop(world);
     until(|| Weak::strong_count(&host) == 0);

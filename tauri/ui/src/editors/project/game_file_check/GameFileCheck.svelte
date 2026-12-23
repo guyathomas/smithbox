@@ -1,10 +1,10 @@
 <!-- What the game will have trouble with in the files that were saved, and the files that were held back for it. It opens by
      itself when a save finds something new. -->
 <script lang="ts">
-  import { untrack } from 'svelte'
+  import { tick, untrack } from 'svelte'
   import { resource, useProject } from '$lib/api'
   import { Button, Checkbox, t, tooltip, VirtualList } from '$lib/kit'
-  import { report } from '$lib/shell'
+  import { asksAboutHeld, report } from '$lib/shell'
   import FloatingWindow from './FloatingWindow.svelte'
   import { gameFileCheck } from './state.svelte'
 
@@ -27,6 +27,18 @@
     })
     api.call('game-read/noticed', attention).catch(report)
   })
+
+  // A save left files out. None is held any more when the user has decided before the save was over
+  async function askAboutHeld() {
+    const { held } = await api.call('game-read/saves')
+    if (!held.length) return true
+    // The event about them may still be on its way
+    saves.refresh()
+    gameFileCheck.open = true
+    await tick()
+    return box !== undefined && !saves.error
+  }
+  $effect(() => asksAboutHeld(api.id, askAboutHeld))
 
   /** Closes the window when it was done. */
   async function decide(done: () => Promise<boolean>) {

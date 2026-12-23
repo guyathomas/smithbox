@@ -29,6 +29,7 @@ export { default as Shell } from './Shell.svelte'
 export {
   activateEditor,
   activeContext,
+  asksAboutHeld,
   navigate,
   openPanel,
   openTool,

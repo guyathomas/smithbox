@@ -15,7 +15,8 @@ use sb_containers::{DcxType, Game, ReadOptions};
 use sb_contract::event::{Cause, DocChanged};
 use sb_contract::services::ProjectExtension;
 use sb_contract::{
-    AppError, ChangedIds, DocId, Event, Host, Part, Project, ProjectId, ProjectType, Registry, Result, Shared,
+    AppError, ChangedIds, DocId, ErrorCode, Event, Host, Part, Project, ProjectId, ProjectType, Registry, Result,
+    Shared,
 };
 use sb_edit::{is_automatic_save, is_recovering};
 use sb_project::project_model::ProjectModel;
@@ -229,7 +230,7 @@ impl Guard {
         };
         summary.log(&localization, priority);
         match is_held {
-            true => Err(AppError::refused(error)),
+            true => Err(AppError::new(ErrorCode::Held, error)),
             false => Ok(()),
         }
     }

@@ -326,12 +326,28 @@ export async function navigate(command: string, project = shell.selected) {
 /** Files that couldn't be saved, for the dialog. */
 export const unsaved = $state<{ failed: SaveReport['failed']; error?: unknown }>({ failed: [] })
 
-async function save(run: () => Promise<SaveReport>) {
+/** What asks the user about the held files of a project. False: it can't show them. */
+const askers = new Map<ProjectId, () => Promise<boolean>>()
+
+/** Files that failed as `Held` are left out of the dialog about a save while something asks about them. Gives what ends it. */
+export function asksAboutHeld(project: ProjectId, ask: () => Promise<boolean>) {
+  askers.set(project, ask)
+  return () => void (askers.get(project) === ask && askers.delete(project))
+}
+
+async function save(project: ProjectId, run: () => Promise<SaveReport>) {
   // What is being typed belongs to the file
   finishEdits()
   try {
     // Its warnings are in the log
-    unsaved.failed = (await run()).failed
+    const { failed } = await run()
+    const others = failed.filter(({ error }) => error.code !== 'Held')
+    const asked =
+      others.length < failed.length &&
+      (await askers
+        .get(project)?.()
+        .catch(() => false))
+    unsaved.failed = asked ? others : failed
   } catch (error) {
     if ((error as ApiError).code !== 'Cancelled') unsaved.error = error
   }
@@ -342,14 +358,14 @@ export async function saveCurrent() {
   const context = activeContext()
   if (!context?.api) return
   const { api, editor, view } = context
-  await save(() => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done)
+  await save(api.id, () => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done)
 }
 
 /** Everything unsaved in the shown project. */
 export async function saveAll() {
   if (shell.selected === null) return
   const api = projectApi(shell.selected)
-  await save(() => api.startTask('files/save-all').done)
+  await save(api.id, () => api.startTask('files/save-all').done)
 }
 
 export async function undo() {

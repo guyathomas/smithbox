@@ -4,10 +4,11 @@ import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
 import { startKit } from '$lib/kit'
 import { fakeLists, type FakeLists, type FakeRow } from '$lib/kit/testing'
-import { Shell, shell, startShell } from '$lib/shell'
+import { saveAll, Shell, shell, startShell } from '$lib/shell'
 import { texts } from '$lib/shell/demo/assets'
 import { defineDemo } from '$lib/shell/demo/panels'
 import { log } from '$lib/shell/log.svelte'
+import { unsaved } from '$lib/shell/state.svelte'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
 import own from '../../../../../../src/Smithbox.Data/Assets/Localization/English/Project-GUI-Game-File-Check.json'
@@ -183,6 +184,39 @@ test('held files are dropped or saved anyway', async () => {
   }
   await button('Save Anyway').click()
   await expect.element(dialog()).not.toBeInTheDocument()
+})
+
+test('the window asks about held files in place of the box about a save', async () => {
+  const save = async () => {
+    unsaved.failed = []
+    program.setUnsaved(1, [{ editor: 'param', name: 'a.msb', doc: 1 }])
+    program.held.add('a.msb')
+    await saveAll()
+  }
+  const box = () => document.querySelector('dialog:modal')
+  // No event has come yet, so the window learns of it here
+  saves = { ...saves, count: 1, held: ['map/m10.msb.dcx'] }
+  await save()
+  expect(unsaved.failed).toEqual([])
+  await expect.element(dialog()).toBeVisible()
+  expect(box()).toBeNull()
+
+  // The user has decided before the save was over
+  await button("Don't Save").click()
+  await expect.element(dialog()).not.toBeInTheDocument()
+  await save()
+  expect(unsaved.failed).toEqual([])
+  await expect.element(dialog()).not.toBeInTheDocument()
+
+  // Without the window the box says it
+  program.mock.use({
+    'game-read/saves': () => {
+      throw new ApiError({ code: 'Internal', message: 'It crashed', details: null })
+    },
+  })
+  await save()
+  await vi.waitFor(() => expect(box()?.textContent).toContain('a.msb was not saved'))
+  unsaved.failed = []
 })
 
 test('notes are listed when the user wants them, also in the next window', async () => {

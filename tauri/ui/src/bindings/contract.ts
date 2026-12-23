@@ -81,7 +81,7 @@ version: number, docs: Array<DocId>, ids: ChangedIds, };
  */
 export type DocId = number;
 
-export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Conflict" | "Unsupported" | "Cancelled" | "Io" | "Internal";
+export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Held" | "Conflict" | "Unsupported" | "Cancelled" | "Io" | "Internal";
 
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.

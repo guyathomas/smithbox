@@ -134,12 +134,13 @@ The id is one of `EDITOR_IDS`. `HistoryId` arrives from the page as `{ editor, v
 
 ```rust
 pub struct AppError { pub code: ErrorCode, pub message: String, pub details: Option<String> }
-pub enum ErrorCode { Invalid, NotFound, NotLoaded, Refused, Conflict, Unsupported, Cancelled, Io, Internal }
+pub enum ErrorCode { Invalid, NotFound, NotLoaded, Refused, Held, Conflict, Unsupported, Cancelled, Io, Internal }
 ```
 
-`message` is already localized. `Refused` is an action's stated reason ("the map is being saved"). Format errors keep the
-offset in the message, and `.in_file(path)?` puts the file in `details`. A damaged file is `Invalid`; a file that is missing or can't be read is
-`Io`, because `NotFound` tells a panel that its object is gone.
+`message` is already localized. `Refused` is an action's stated reason ("the map is being saved"). `Held` is only for files
+that the Game File Check keeps back: its window asks what to do, so the shell doesn't say it again. Format errors keep the
+offset in the message, and `.in_file(path)?` puts the file in `details`. A damaged file is `Invalid`; a file that is missing or
+can't be read is `Io`, because `NotFound` tells a panel that its object is gone.
 
 **Events.** Few and small; they say *what* changed, the page asks for the rest. Those of a project carry its id. A command's
 events (`project.emit(..)`) are sent after its lock is released, in the order they were made, also when it fails. Another thread that is
