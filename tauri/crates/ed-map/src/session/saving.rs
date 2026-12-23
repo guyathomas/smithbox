@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use parking_lot::Mutex;
-use sb_contract::{DocId, InFile, Project, Result, SaveReport, SaveScope, TaskContext};
+use sb_contract::{DocId, InFile, Project, Result, SaveReport, TaskContext};
 use sb_edit::{Edit, PendingFile};
 use sb_maps::read::MapFile;
 use sb_msb::Msb;
@@ -14,7 +14,7 @@ use ts_rs::TS;
 use super::banks::{banks, guarded};
 use super::loading::{log_duplicate_ids, MapLoads};
 use super::snapshot::{references_to, Contents};
-use super::{FileKind, MapSession, MapViews, OpenMap};
+use super::{FileKind, MapSession, OpenMap};
 
 /// Why the last save of a map failed (`MapContainer.SaveError`). It is kept until one works.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -48,24 +48,17 @@ struct Announced {
     docs: Vec<DocId>,
 }
 
-/// The scope that a save of the editor has: the picked map of a view, or every map.
-///
-/// The automatic save writes every map like in the C#, which has only that. A map that nobody looks at would else
-/// never be saved by itself.
-pub(super) fn save(cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
+/// Saves the editor (`MapEditorScreen.Save`): every open map, whatever a view shows. `map/save` saves only some.
+pub(super) fn save(cx: &TaskContext) -> Result<SaveReport> {
     if sb_edit::is_automatic_save() {
         let is_enabled = cx.shared().get::<Settings>().map_editor.MapEditor_Allow_Automatic_Save;
         // One that is running can write for minutes. The next automatic save has what it left
         let is_due = is_enabled && !cx.read(|project| Ok(project.is_saving()))?;
-        return if is_due { save_maps(cx, None) } else { Ok(SaveReport::default()) };
-    }
-    match scope {
-        SaveScope::All => save_maps(cx, None),
-        SaveScope::Current { view } => {
-            let picked = cx.read(|project| Ok(project.parts.get::<MapViews>()?.get(view)?.map().map(str::to_owned)))?;
-            save_maps(cx, Some(&picked.into_iter().collect::<Vec<_>>()))
+        if !is_due {
+            return Ok(SaveReport::default());
         }
     }
+    save_maps(cx, None)
 }
 
 /// Saves the unsaved files of these maps, or of all that are open. With `MapEditor_Allow_Unmodified_Save` it saves the

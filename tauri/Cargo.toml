@@ -19,8 +19,10 @@ sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
 sb-havok = { path = "crates/sb-havok" }
 sb-io = { path = "crates/sb-io" }
+sb-mapfiles = { path = "crates/sb-mapfiles" }
 sb-maps = { path = "crates/sb-maps" }
 sb-msb = { path = "crates/sb-msb" }
+sb-nav = { path = "crates/sb-nav" }
 sb-params = { path = "crates/sb-params" }
 sb-project = { path = "crates/sb-project" }
 sb-scripts = { path = "crates/sb-scripts" }

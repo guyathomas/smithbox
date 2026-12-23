@@ -1164,7 +1164,7 @@ fn a_save_writes_what_is_unsaved() {
 }
 
 #[test]
-fn the_picked_map_or_every_map_is_saved() {
+fn a_save_has_every_open_map() {
     let world = World::small();
     let docs = [world.open(A), world.open(B)];
     let unsaved = || docs.map(|doc| world.is_unsaved(doc));
@@ -1175,15 +1175,13 @@ fn the_picked_map_or_every_map_is_saved() {
         });
     };
     let current = SaveScope::Current { view: 0 };
+    // Like the shortcut in the C#, whichever map is picked
     mark();
-    world.editor().save(&world.cx(), current).unwrap();
-    assert_eq!(unsaved(), [true, true]);
     world.call("map/pick", json!({ "view": 0, "map": B })).unwrap();
-    world.editor().save(&world.cx(), current).unwrap();
-    assert_eq!(unsaved(), [true, false]);
-    assert_eq!(world.editor().save(&world.cx(), SaveScope::Current { view: 7 }).unwrap_err().code, ErrorCode::NotFound);
+    let report = world.editor().save(&world.cx(), current).unwrap();
+    assert_eq!((report.saved, unsaved()), (vec![A.to_owned(), B.to_owned()], [false, false]));
 
-    // The automatic save has every map, unless it is off
+    // The automatic save too, unless it is off
     mark();
     let automatic = || sb_edit::automatic_save(|| world.editor().save(&world.cx(), current)).unwrap().saved;
     world.settings(|settings| settings.MapEditor_Allow_Automatic_Save = false);

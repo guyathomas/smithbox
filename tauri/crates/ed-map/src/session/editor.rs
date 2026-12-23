@@ -60,8 +60,8 @@ impl Editor for MapEditor {
             .collect()
     }
 
-    fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        saving::save(cx, scope)
+    fn save(&self, cx: &TaskContext, _: SaveScope) -> Result<SaveReport> {
+        saving::save(cx)
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
