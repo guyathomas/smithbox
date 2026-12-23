@@ -36,11 +36,13 @@ sb-lua (`src/luadec_core`, `src/luadec_passes`)
 - **Where:** Printer, numbers **Problem:** Infinite numbers are printed as `Infinity` and `-Infinity`, which Lua reads as global names. **Handled by:** Same text kept, fixture `numbers`.
 - **Where:** Values made with and/or **Problem:** `local c = a or b` can become an `if` with a `local` in each branch, under different names, so what is used afterwards is a global. **Handled by:** Same text kept, fixture `values`.
 - **Where:** repeat … until with one block or a compound condition **Problem:** build-ast fails with "Index was out of range" or "Unrecognized post-tested loop". **Handled by:** Same error, fixture `too_hard_repeat`.
+- **Where:** build-ast, `while true do … end` and `repeat … until` **Problem:** Almost no function with such a loop is decompiled. Mostly it is printed as the warnings "using already code-generated block" and "was not used in code generation", or build-ast fails. Of 373 random scripts with `while true do`, 1 text had such a loop, and of 213 with `repeat … until`, 2 had one. **Handled by:** Same behavior. `is_incomplete` recognizes both warnings.
 - **Where:** simplify-if-else-follow-chain, build-ast, merge-compound-conditionals **Problem:** They never end if the follow blocks of conditions form a circle (a `repeat` with a `break` or a condition at its end is enough), if the blocks of the syntax tree do, or if a jump leads back to itself. In Smithbox opening such a script hangs. **Handled by:** Rust notices the circle and returns an error. Fixtures `repeat_until` and `follow_circle`.
 - **Where:** Vararg functions that use `arg` **Problem:** expression-propagation-1 fails with "Index was outside the bounds of the array." **Handled by:** Same error.
 - **Where:** Values made with and/or in the arguments of a call **Problem:** Some fail with "The given key 'REG…' was not present in the dictionary." **Handled by:** Same error.
 - **Where:** All recursive parts **Problem:** No limit on the depth. With a 1 MB stack, as on Windows, the process ended (stack overflow, which can't be caught) for a function with 1000 `if`s in a row, 1000 `elseif`s, 1000 nested `if`s, 1000 nested functions (500 of each worked) or a sum of 5000 values (3000 worked). **Handled by:** Rust runs on a thread with its own stack and has a limit, see below.
 - **Where:** BitSetArray.CopySetIndicesToSpan, used for dominance **Problem:** It skips 4 or 8 ints of a set if their sum is 0, but the sum can wrap around to 0 for ints that are not 0. In functions with 97 blocks or more, blocks go missing, and in their place the analysis reads what earlier files left in the array pool. ssa-transform then puts phi functions in the wrong blocks. One of the files below gave a different text alone than after other files, so there is no one text to reproduce. **Handled by:** Rust always uses the right sets, see Deliberate differences.
+- **Where:** LuaFile, names of locals **Problem:** `StartsWith("(")` compares by the rules of a language, so control characters before the parenthesis are skipped, and one before a half-width sound mark (ﾞ, ﾟ) isn't found. **Handled by:** Same behavior, fixture `odd_names`.
 - **Where:** Lua50Decompiler, boolean constants **Problem:** LuaFile reads them, but the decompiler turns them into nil. The compiler never writes any. **Handled by:** Same text kept.
 - **Where:** ValidateJumpDestinationLabelsPass **Problem:** It looks for the conditional jump itself instead of its label, so a missing label isn't reported there but later, by build-cfg. **Handled by:** Same behavior.
 - **Where:** Analyzers **Problem:** Uses by phi functions are counted for definitions, the defining block of a phi function is 0 instead of -1, and LocalVariablesAnalyzer skips instructions by changing its loop counter. **Handled by:** Same behavior, with comments, because it decides which locals are declared.
@@ -49,7 +51,7 @@ sb-lua (`src/luadec_core`, `src/luadec_passes`)
 
 - Functions with 97 blocks or more in which C# loses blocks of a dominance frontier (see C# bugs) are decompiled with the right ones. Of 1000 random functions with 100 to 400 loops and conditions, 8 had such a frontier. In 3 the IR differs from C#, in 2 of them also the text (C# prints one more warning). With only CopySetIndicesToSpan corrected in the C#, all 1000 are equal.
 - Where C# doesn't end, Rust returns an error of the pass: "The ends of the conditions go in a circle.", "The blocks of the syntax tree go in a circle." or "A jump leads back to itself."
-- Where C# ends the process (stack overflow) or takes practically forever, Rust has limits and returns an error: 10,000 levels of nesting (expressions, blocks, functions, dominator tree), 2 million instructions and 3 million expressions, 2 million nodes in the graph for loops, 256 MB of text, 1 million warnings, and some on the sizes and steps of the analyses. The functions of a large script are far below them.
+- Where C# ends the process (stack overflow) or takes practically forever, Rust has limits and returns an error: 10,000 levels of nesting (expressions, blocks, functions, dominator tree), 2 million instructions and 3 million expressions, 2 million nodes in the graph for loops, 256 MB of text (counted for every line), 1 million warnings, 256 registers (Havok Script has 32 bits for the count of parameters), an expression no larger than all expressions of the function or 100,000, counting shared ones each time, and some on the sizes and steps of the analyses. The functions of a large script are far below them.
 - One of those limits can matter for text that C# might print if it had the stack and the time: 10,000 lines that all merge into one expression. C# didn't finish them within a minute. Rust returns "The function is nested too deeply."
 - The thread has a stack of 256 MB. Memory is only used as far as the stack gets.
 - Several analyses and passes work differently to be faster (labels in a map, liveness per register, worklists for phi functions, propagation goes on from the removed definition instead of starting over). The comments there say why the result is the same, and the IR comparisons below cover them.
@@ -102,15 +104,16 @@ To add Havok Script:
 
 ## Tests
 
-13 tests in tests/luadec_core.rs (5), tests/luadec_passes.rs (3) and tests/luadec_passes_limits.rs (5). The fixtures (557 KB) are written by parity-app/Generators/ScriptLuadecPasses.cs, except programs.json, which is its input.
+16 tests in tests/luadec_core.rs (6), tests/luadec_passes.rs (4) and tests/luadec_passes_limits.rs (6). The fixtures (590 KB) are written by parity-app/Generators/ScriptLuadecPasses.cs, except programs.json and edge_programs.json, which are its input. The check (luadec-check.md) added three of the tests and edge_programs.json.
 
 - Collections: 40 random series of operations on .NET's HashSet and Dictionary, same order.
-- Files: the contents of Lua 5.0 files and of 6 random Havok Script files made by hand, all cut lengths of a file, wrong counts and versions.
+- Files: the contents of 7 Lua 5.0 files, one with odd names of locals, and of 6 random Havok Script files made by hand, all cut lengths of a file, wrong counts and versions.
 - Programs: 107 (26 written for this, 81 random ones), compiled with the application's lua502.dll. 94 texts and 11 error messages are C#'s, and so is the IR after every pass (3719 dumps, compared by hash, two programs in full). For the other two C# doesn't end.
+- Edge cases: 29 small programs, mostly bytecode that the compiler doesn't make. Each depends on a condition in the code that the other tests don't notice. 26 texts, 3 error messages, 899 IR dumps.
 - Damaged files: 2000, same text, same error message, or an error in reading or printing like in C#. C# doesn't end for 16 of them, and Rust returns an error.
-- Limits: nested functions, expressions and conditions, small files of very large instructions, jumps in a circle, all from a thread with a 256 KB stack.
+- Limits: nested functions, expressions and conditions, too much text, any count of parameters, small files of very large instructions, jumps in a circle, all from a thread with a 256 KB stack.
 
-Compared outside the repository, against a console program that runs the C# decompiler. Text and error message have to be equal; for files that can't be read, only that both fail. All of it was run again with the final code. **The only differences are two functions with the frontiers described above.** "Ends only in Rust" are the circles above: C# was stopped after 1 to 20 seconds, and Rust returned one of the three errors for every one of them.
+Compared outside the repository, against a console program that runs the C# decompiler. Text and error message have to be equal; for files that can't be read, only that both fail. All of it was run again with the code of commit 15463eae. What the check compared after that is in luadec-check.md. **The only differences are two functions with the frontiers described above.** "Ends only in Rust" are the circles above: C# was stopped after 1 to 20 seconds, and Rust returned one of the three errors for every one of them.
 
 | Set | Files | Same text | Same error | Can't be read | Printer fails | Ends only in Rust |
 |---|---|---|---|---|---|---|
@@ -135,11 +138,11 @@ Time in release builds, on a shared machine with 4 cores. C# within one process,
 | 10,002 lines of a table | 297 ms | 176 ms | 169 ms |
 | 6,604 lines of `elseif` (3300) | not done after 60 s | 543 ms | 345 ms |
 
-Those took 24 to 37 MB of memory. Files of up to 8.5 MB built to be as bad as possible (most of them 100,000 instructions of one shape) took at most 2.5 s, and 470 MB of memory, or 990 MB for the 8.5 MB of nested functions.
+Those took 24 to 37 MB of memory. Files of up to 8.5 MB built to be as bad as possible (most of them 100,000 instructions of one shape) took at most 2.5 s, and 470 MB of memory, or 990 MB for the 8.5 MB of nested functions. The check found worse ones: 7.9 s for 200 registers over 3000 branches (2.4 MB), and 1,240 MB for 600,000 conditions (4.7 MB).
 
 Not proven here:
 
 - No game scripts were available, so nothing was compared with those. The comment in LuaDecompile.cs says the C# gives back the original bytecode for 637 of Elden Ring's 638 scripts.
 - Reading Havok Script was only compared for 6 small files made by hand. What only Havok Script uses in the core and the passes (assignments after a taken jump that several expressions share, ranges of the SELF instruction, Data instructions, its varargs) has never run.
-- The bytecode in programs.json can't be made again by the generator on Linux, because it needs lua502.dll. The sources are in the file for the 26 own programs.
+- The bytecode in programs.json and edge_programs.json can't be made again by the generator on Linux, because it needs lua502.dll. The sources are in the files for the 26 own programs and 4 of the edge cases.
 - C# was compared on Linux with .NET's invariant culture.
