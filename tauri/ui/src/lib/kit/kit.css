@@ -1,0 +1,212 @@
+@font-face {
+  font-family: 'Fork Awesome';
+  src: url('$fonts/forkawesome-webfont.ttf');
+}
+
+@font-face {
+  font-family: 'Roboto Mono Light';
+  src: url('$fonts/RobotoMono-Light.ttf');
+}
+
+:root {
+  /* UI scale: everything is in rem. startKit() sets it */
+  font-size: 14px;
+
+  --kit-font: 'Segoe UI', system-ui, sans-serif;
+  --kit-mono: Consolas, 'Roboto Mono Light', ui-monospace, monospace;
+  --kit-size: 0.93rem;
+  --kit-small: 0.857rem;
+  --kit-row: 1.5rem;
+  --kit-control: 1.6rem;
+  --kit-gap: 0.4rem;
+
+  /* Made from the theme, so that a theme needs no colours of its own for these */
+  --kit-text: var(--ImGui_Default_Text_Color);
+  --kit-muted: color-mix(in srgb, var(--ImGui_Default_Text_Color) 65%, transparent);
+  --kit-faint: color-mix(in srgb, var(--ImGui_Default_Text_Color) 14%, transparent);
+  --kit-line: color-mix(in srgb, var(--ImGui_Default_Text_Color) 12%, var(--ImGui_Border));
+  --kit-accent: var(--ImGui_Tab_Active);
+  --kit-error: var(--ImGui_Invalid_Text_Color);
+  --kit-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.4);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ImGui_MainBg);
+  color: var(--kit-text);
+  font: var(--kit-size) / 1.35 var(--kit-font);
+  /* A program, not a page: only what is marked can be selected */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--ImGui_ScrollbarBg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ImGui_ScrollbarGrab);
+  border: 2px solid var(--ImGui_ScrollbarBg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ImGui_ScrollbarGrab_Hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--ImGui_ScrollbarGrab_Active);
+}
+
+:focus-visible {
+  outline: 1px solid var(--kit-accent);
+  outline-offset: 0;
+}
+
+/* Text that is there to be copied */
+.kit-selectable {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+/* One line that ends in an ellipsis */
+.kit-cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.kit-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--kit-control);
+  margin: 0;
+  padding: 0 0.4rem;
+  border: 1px solid var(--kit-line);
+  border-radius: 0;
+  background: var(--ImGui_Input_Background);
+  color: var(--kit-text);
+  font: inherit;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.kit-input:hover:not(:disabled) {
+  background: var(--ImGui_Input_Background_Hover);
+}
+
+.kit-input:focus {
+  outline: 1px solid var(--kit-accent);
+  outline-offset: -1px;
+  background: var(--ImGui_Input_Background_Active);
+}
+
+.kit-input::placeholder {
+  color: var(--kit-muted);
+  opacity: 1;
+}
+
+.kit-input:disabled {
+  opacity: 0.5;
+}
+
+.kit-input[data-tone='conflict'] {
+  background: var(--ImGui_Input_Conflict_Background);
+}
+.kit-input[data-tone='vanilla'] {
+  background: var(--ImGui_Input_Vanilla_Background);
+}
+.kit-input[data-tone='default'] {
+  background: var(--ImGui_Input_Default_Background);
+}
+.kit-input[data-tone='aux-vanilla'] {
+  background: var(--ImGui_Input_AuxVanilla_Background);
+}
+.kit-input[data-tone='compare'] {
+  background: var(--ImGui_Input_DiffCompare_Background);
+}
+.kit-input[data-tone='multiple'] {
+  background: linear-gradient(var(--ImGui_MultipleInput_Background) 0 0), var(--ImGui_Input_Background);
+}
+
+.kit-input[aria-invalid='true'] {
+  border-color: var(--ImGui_ErrorInput_Background);
+  outline-color: var(--ImGui_ErrorInput_Background);
+}
+
+.kit-message {
+  padding: 0.1rem 0.2rem;
+  color: var(--kit-error);
+  font-size: var(--kit-small);
+  overflow-wrap: anywhere;
+}
+
+/* Above everything, whatever it is inside of. It takes nothing from the text around it */
+.kit-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--kit-line);
+  background: var(--ImGui_PopupBg);
+  color: var(--kit-text);
+  box-shadow: var(--kit-shadow);
+  font: var(--kit-size) / 1.35 var(--kit-font);
+  text-align: start;
+  white-space: normal;
+  cursor: default;
+  overflow: auto;
+}
+
+.kit-check {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1px solid var(--kit-line);
+  background: var(--ImGui_Input_Background);
+  color: var(--ImGui_Input_CheckMark);
+  font: 0.75rem / 1 'Fork Awesome';
+}
+
+.kit-check:hover {
+  background: var(--ImGui_Input_Background_Hover);
+}
+
+.kit-check:checked::before {
+  content: '\f00c';
+}
+
+.kit-check:indeterminate::before {
+  content: '\f068';
+}
