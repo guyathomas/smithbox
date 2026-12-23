@@ -4,7 +4,7 @@
 //! data, transitions, transition params, conditions, condition data, animations, struct C, struct D, struct DA, strings.
 //! Data of a variable length has no length stored, only where the next one starts.
 
-use crate::util::{count, stored_count};
+use crate::util::{count, stored_count, ReadLimit};
 use sb_io::{encoding, Error, Reader, Result, SoulsFile, Writer};
 use serde::{Deserialize, Serialize};
 
@@ -289,6 +289,7 @@ impl SoulsFile for Bhv {
         // the next kind of data starts
         let mut transition_bounds = Vec::new();
         let mut condition_bounds = Vec::new();
+        let mut limit = ReadLimit::new(br);
 
         for i in 0..state_count {
             br.set_position(DATA_START + i64::from(states_offset) + (i * bhv.state_size()) as i64);
@@ -298,6 +299,7 @@ impl SoulsFile for Bhv {
             let transition_count = count(br.read_i32()?)?;
             let body = br.read_bytes(bhv.state_size() - 0x10)?.to_vec();
             transition_bounds.push(transitions_offset);
+            limit.take(transition_count, TRANSITION_SIZE as usize)?;
 
             let mut transitions = Vec::new();
             for t in 0..transition_count as i64 {
@@ -308,6 +310,7 @@ impl SoulsFile for Bhv {
                 params.offsets.push(br.read_i32()?);
                 br.assert_pattern(0x10, 0)?;
                 condition_bounds.push(conditions_offset);
+                limit.take(condition_count, CONDITION_SIZE as usize)?;
 
                 let mut conditions = Vec::new();
                 for c in 0..condition_count as i64 {
@@ -338,6 +341,7 @@ impl SoulsFile for Bhv {
             br.assert_i32(&[0])?;
             let unk10 = br.read_i32()?;
             br.assert_pattern(0xC, 0)?;
+            limit.take(struct_da_count, bhv.struct_da_size())?;
             let struct_das = read_records(br, struct_das_offset, struct_da_count, bhv.struct_da_size())?;
 
             let struct_das_end = i64::from(struct_das_offset) + (struct_da_count * bhv.struct_da_size()) as i64;
@@ -368,7 +372,8 @@ impl SoulsFile for Bhv {
             let string_count = count(br.read_i16()?)?;
             let offsets = br.read_i16s(string_count)?;
             let start = br.position();
-            let strings = offsets.into_iter().map(|offset| br.get_shift_jis(start + i64::from(offset)));
+            let strings =
+                offsets.into_iter().map(|offset| limit.at(br, start + i64::from(offset), |br, _| br.read_shift_jis()));
             bhv.strings = Some(strings.collect::<Result<_>>()?);
         }
         Ok(bhv)

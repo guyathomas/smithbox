@@ -418,9 +418,8 @@ impl<'a> Unit<'a> {
         let container = self.fxr.containers.find(id)?;
         self.charge(1 + container.nodes.len())?;
         self.members.push((self.bw.position(), Target::Object(ObjectId::Container(id))));
-        // For the header of v2
-        self.shared.pointers.remove(&id);
         if !container.nodes.is_empty() {
+            // For the header of v2
             self.shared.pointers.insert(id, Target::List(self.shared.lists.len()));
         }
         let count = length(container.nodes.len())?;
@@ -591,7 +590,6 @@ struct Layout<'a> {
     /// How many of the first nodes of a container are packed.
     packed_counts: HashMap<ContainerId, i32>,
     v2_roots_141: HashSet<Target>,
-    deferred_v2: VecDeque<Target>,
     in_packed: bool,
     root_count: usize,
 }
@@ -784,9 +782,8 @@ impl<'a> Layout<'a> {
                 }
                 if let Target::Transitions(_) = target {
                     self.transitions.push_back(target);
-                } else if self.v2_roots_141.contains(&target) {
-                    self.deferred_v2.push_back(target);
-                } else {
+                // A root writes its container node itself, last
+                } else if !self.v2_roots_141.contains(&target) {
                     self.start(target, Some((parent, at)))?;
                 }
                 continue;
@@ -809,12 +806,13 @@ impl<'a> Layout<'a> {
 }
 
 /// Where a unit goes: a v2 file ends with each root's packed nodes and container node, and then all the packed colours.
-fn section_order(fxr: &Fxr1, unit: &Written) -> (u8, usize, usize) {
+/// With more than 10,000 roots the colours come before the last ones.
+fn section_order(fxr: &Fxr1, unit: &Written) -> usize {
     let rank = unit.section.rank(fxr.version, fxr.wide);
     match unit.section {
-        Section::PackedNode | Section::V2Root141 => (1, unit.root, rank),
-        Section::PackedLate | Section::PackedColor => (2, 0, rank),
-        _ => (0, 0, rank),
+        Section::PackedNode | Section::V2Root141 => unit.root * 100 + rank,
+        Section::PackedLate | Section::PackedColor => 1_000_000 + rank,
+        _ => rank,
     }
 }
 
@@ -868,7 +866,6 @@ pub(super) fn write(fxr: &Fxr1, bw: &mut Writer) -> Result<()> {
         in_transitions: false,
         packed_counts: HashMap::new(),
         v2_roots_141: HashSet::new(),
-        deferred_v2: VecDeque::new(),
         in_packed: false,
         root_count: 0,
     };
@@ -880,10 +877,6 @@ pub(super) fn write(fxr: &Fxr1, bw: &mut Writer) -> Result<()> {
     }
     layout.in_transitions = true;
     while let Some(target) = layout.transitions.pop_front() {
-        layout.write_all(target)?;
-    }
-    layout.in_transitions = false;
-    while let Some(target) = layout.deferred_v2.pop_front() {
         layout.write_all(target)?;
     }
     let Layout { mut units, shared, .. } = layout;

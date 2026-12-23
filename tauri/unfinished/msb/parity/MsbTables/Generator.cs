@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace Smithbox.Parity.MsbTables;
 
@@ -14,6 +15,9 @@ public sealed class Generator
     public Report Report { get; } = new();
     public List<Hook> Hooks { get; } = [];
     public List<Param> Params { get; } = [];
+
+    /// <summary>The params that never have entries.</summary>
+    public List<(string Property, (string Name, int Version))> Empty { get; } = [];
 
     public Generator(Source source, Type game)
     {
@@ -48,10 +52,27 @@ public sealed class Generator
         foreach (var property in _game.GetProperties().Where(p => p.GetMethod.IsPublic && p.DeclaringType == _game).OrderBy(p => p.MetadataToken))
         {
             var entry = Base(property.PropertyType);
-            if (entry == null || property.PropertyType.Name == "EmptyParam")
+            var type = property.PropertyType;
+            var instance = property.GetValue(file);
+            if (entry == null && type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>))
+            {
+                // A list without its param, which is a private class
+                entry = type.GetGenericArguments()[0];
+                type = _game.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(t => Base(t) == entry);
+                instance = type == null ? null : Activator.CreateInstance(type, true);
+            }
+            if (type?.Name == "EmptyParam")
+            {
+                Empty.Add((property.Name, ParamName(type, instance)));
                 continue;
-            var param = new Param { Property = property.Name, Type = property.PropertyType, Entry = entry };
-            Kinds(param, property.GetValue(file));
+            }
+            if (entry == null || type == null)
+            {
+                Report.Add(_game, $"{property.Name} isn't a param: {property.PropertyType.Name}");
+                continue;
+            }
+            var param = new Param { Property = property.Name, Type = type, Entry = entry };
+            Kinds(param, instance);
             Params.Add(param);
         }
         foreach (var param in Params)
@@ -75,7 +96,7 @@ public sealed class Generator
             var type = property.PropertyType.GetGenericArguments()[0];
             if (type.IsAbstract || !type.IsAssignableTo(param.Entry))
                 continue;
-            lists[type] = property.Name;
+            lists[type] = Base(_game.GetProperty(param.Property).PropertyType) == null ? param.Property : property.Name;
             if (property.GetValue(instance) == null)
             {
                 Report.Add(param.Type, $"a new one has no {property.Name}");
@@ -91,8 +112,14 @@ public sealed class Generator
             param.Kinds.Add(new Kind { List = lists[type], Type = type, New = entry, Number = number == null ? 0 : Convert.ToInt64(number) });
             lists.Remove(type);
         }
+        // Read, but lost when written. Here they come last instead
         foreach (var (type, list) in lists)
-            Report.Add(type, $"{list} isn't written by GetEntries");
+        {
+            Report.Add(type, $"{list} isn't written by GetEntries, so the C# loses its entries. They are written after all others here");
+            var entry = Activator.CreateInstance(type);
+            var number = type.GetProperty("Type", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)?.GetValue(entry);
+            param.Kinds.Add(new Kind { List = list, Type = type, New = entry, Number = number == null ? 0 : Convert.ToInt64(number) });
+        }
     }
 
     private void Layouts(Param param)
@@ -104,9 +131,8 @@ public sealed class Generator
         foreach (var kind in param.Kinds)
         {
             var sections = new List<(string, List<Op>)>();
-            foreach (var op in Flat(param.Head.Sections[0].Ops).Where(op => op.Is("section")))
+            foreach (var name in SectionNames(param))
             {
-                var name = op.Text[8..^1];
                 var method = Section(kind.Type, name, "Read");
                 var writer = Section(kind.Type, name, "Write");
                 if (method.Item2 == null && writer.Item2 == null)
@@ -118,6 +144,22 @@ public sealed class Generator
             }
             kind.Layout = new(kind.Type, sections);
         }
+    }
+
+    /// <summary>The sections the entry reads itself, and those for its hooks.</summary>
+    public List<string> SectionNames(Param param)
+    {
+        var used = Flat(param.Head.Sections[0].Ops).Where(op => op.Is("section")).Select(op => op.Text[8..^1]).Distinct().ToList();
+        foreach (var method in _source.Methods(param.Entry).Where(m => m.Modifiers.Any(t => t.Text is "virtual" or "abstract") && m.ParameterList.Parameters.Count == 1))
+        {
+            var match = Regex.Match(method.Identifier.Text, "^(Read|Write)(\\w+)$");
+            if (match.Success && Names.Snake(match.Groups[2].Value) is var name && !used.Contains(name))
+            {
+                used.Add(name);
+                Report.Add(param.Entry, $"the section {name} is only read by hooks: v.read_section(Section::{name}, r, cx)?");
+            }
+        }
+        return used;
     }
 
     /// <summary>The method of a section that does something, not one that throws.</summary>
@@ -136,18 +178,21 @@ public sealed class Generator
         new Merge(place, type.FullName, Hooks, line => Report.Add(type, line)).Run(read, write);
 
     /// <summary>The name and version of a param in a new file.</summary>
-    public (string, int) ParamName(Param param)
+    public (string, int) ParamName(Type param, object instance = null)
     {
         const BindingFlags all = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-        var instance = Activator.CreateInstance(param.Type, true);
+        instance ??= Activator.CreateInstance(param, true);
         var name = Find("Name") ?? Find("Type");
         return ((string)name, Convert.ToInt32(Find("Version") ?? 0));
 
         object Find(string property)
         {
-            for (var type = param.Type; type != null; type = type.BaseType)
+            for (var type = param; type != null; type = type.BaseType)
                 if (type.GetProperty(property, all | BindingFlags.DeclaredOnly) is { } found)
                     return found.GetValue(instance);
+            for (var type = param; type != null; type = type.BaseType)
+                if (type.GetField(property, all | BindingFlags.DeclaredOnly) is { } field)
+                    return field.GetValue(instance);
             return null;
         }
     }
@@ -158,10 +203,11 @@ public sealed class Generator
     public string KindAt(Param param)
     {
         var body = _source.Method(param.Type, "ReadEntry")?.ToString() ?? "";
-        var match = System.Text.RegularExpressions.Regex.Match(body, @"br\.GetEnum(\d+)<\w+>\(br\.Position \+ ([^)]+)\)");
+        var match = Regex.Match(body, @"br\.GetEnum(\d+)<\w+>\(br\.Position \+ ([^)]+)\)");
         if (!match.Success)
         {
-            Report.Add(param.Type, "ReadEntry has no type number");
+            if (param.Kinds.Count > 1)
+                Report.Add(param.Type, "ReadEntry has no type number");
             return "";
         }
         var position = string.Join(" + ", match.Groups[2].Value.Split('+').Select(p => p.Trim() switch
@@ -172,17 +218,76 @@ public sealed class Generator
         return $" |r| u{match.Groups[1].Value} at {position}";
     }
 
-    /// <summary>Writes the modules of the params, and the hooks that aren't there yet.</summary>
+    /// <summary>Writes the modules of the params. The file and the hooks are written by hand, so these only get a start.</summary>
     public void Write(string directory)
     {
-        System.IO.Directory.CreateDirectory(directory);
+        Directory.CreateDirectory(directory);
         var read = _source.Method(_game, "Read")?.ToString() ?? "";
-        var unique = System.Text.RegularExpressions.Regex.Matches(read, @"^\s*MSB\.DisambiguateNames\((?:entries\.)?(\w+)", System.Text.RegularExpressions.RegexOptions.Multiline)
+        var unique = Regex.Matches(read, @"^\s*MSB\.DisambiguateNames\((?:entries\.)?(\w+)", RegexOptions.Multiline)
             .Select(m => char.ToUpperInvariant(m.Groups[1].Value[0]) + m.Groups[1].Value[1..]).ToHashSet();
         foreach (var param in Params)
         {
             var module = new Emit(_source, _layout, this, param, Report, unique).Module();
             File.WriteAllText(Path.Join(directory, Names.Snake(param.Property) + ".rs"), module);
         }
+        Start(Path.Join(directory, "mod.rs"), Module(read));
+        if (Hooks.Count > 0)
+            Start(Path.Join(directory, "hooks.rs"), HookModule());
+    }
+
+    private static void Start(string path, string text)
+    {
+        if (!File.Exists(path))
+            File.WriteAllText(path, text);
+    }
+
+    private string Module(string read)
+    {
+        // In the order of the file
+        int Position(string property) => Regex.Match(read, $@"\b{property}(\.Read\(br| = new \w+\(\)\.Read\(br)") is { Success: true } match ? match.Index : int.MaxValue;
+        var fields = Params.Select(p => (p.Property, Type: $"Param<{p.Entry.Name}>", New: "Param::default()"))
+            .Concat(Empty.Select(e => (e.Property, Type: "EmptyParam", New: $"EmptyParam::new({e.Item2.Version}, {Names.Quote(e.Item2.Name)})")))
+            .OrderBy(f => Position(f.Property));
+        var text = new System.Text.StringBuilder();
+        foreach (var param in Params.OrderBy(p => p.Property, StringComparer.Ordinal))
+            text.Append($"pub mod {Names.Snake(param.Property)};\n");
+        if (Hooks.Count > 0)
+            text.Append("mod hooks;\n");
+        text.Append($"\nuse crate::{{msb, {(Empty.Count > 0 ? "EmptyParam, " : "")}Format, Param}};\n");
+        foreach (var param in Params)
+            text.Append($"use {Names.Snake(param.Property)}::{param.Entry.Name};\n");
+        text.Append("\nmsb! {\n    pub struct MapFile: Format::DEFAULT => {\n");
+        foreach (var (property, type, start) in fields)
+            text.Append($"        {Names.Snake(property)} {Names.Quote(property)}: {type} = {start},\n");
+        return text.Append("    }\n}\n").ToString();
+    }
+
+    private string HookModule()
+    {
+        var text = new System.Text.StringBuilder("use crate::{ReadCx, WriteCx};\nuse sb_io::{Reader, Result, Writer};\n");
+        foreach (var hook in Hooks)
+        {
+            var type = hook.Type.Split('+', '.')[^1];
+            var param = Params.First(p => hook.Type == p.Entry.FullName || hook.Type.StartsWith(p.Entry.FullName + "+"));
+            var path = $"super::{Names.Snake(param.Property)}::{type}";
+            void Function(string signature, string source)
+            {
+                text.Append($"    pub fn {signature} {{\n");
+                foreach (var line in source.Split('\n').Where(l => l.Trim() != ""))
+                    text.Append($"        // {line.Trim()}\n");
+                text.Append("        todo!()\n    }\n");
+            }
+            if (hook.Write == null)
+            {
+                text.Append($"\npub fn {hook.Name}(v: &{path}) -> String {{\n    // {hook.Read}\n    todo!()\n}}\n");
+                continue;
+            }
+            text.Append($"\npub mod {hook.Name} {{\n    use super::*;\n    use super::{path};\n\n");
+            Function($"read(v: &mut {type}, r: &mut Reader, cx: &mut ReadCx) -> Result<()>", hook.Read);
+            text.Append('\n');
+            Function($"write(v: &{type}, w: &mut Writer, cx: &mut WriteCx) -> Result<()>", hook.Write);
+            text.Append("}\n");
+        }
+        return text.ToString();
     }
 }

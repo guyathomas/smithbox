@@ -233,6 +233,29 @@ fn effects_that_cannot_be_written_fail() {
     assert!(missing_state.to_bytes().is_ok());
 }
 
+#[test]
+fn effects_that_refer_to_the_wrong_place_fail() {
+    // Where the root of a DS1 effect has the offset of its states
+    let data = fixture("ds1_small.bin");
+    let states = i32::from_le_bytes(data[8..12].try_into().unwrap()) as usize + 0x58;
+    let other_offset = |offset: i32| {
+        let mut data = data.clone();
+        data[states..states + 4].copy_from_slice(&offset.to_le_bytes());
+        Fxr1::from_bytes(&data)
+    };
+    let offset = i32::from_le_bytes(data[states..states + 4].try_into().unwrap());
+    assert_eq!(other_offset(offset).unwrap(), read("ds1_small"));
+    assert!(other_offset(0).is_err());
+    assert!(other_offset(states as i32 - 0x58).is_err());
+
+    // A kind of record that isn't known, so neither is its size
+    let mut data = fixture("bb_graph2.bin");
+    let record = read("bb_graph2").records[RecordId::new(0)].data.clone();
+    let at = data.windows(record.len()).position(|bytes| bytes == record).unwrap();
+    data[at] = 2;
+    assert!(Fxr1::from_bytes(&data).is_err());
+}
+
 /// The limits on overlapping objects must leave room for the smallest objects there are, however many.
 #[test]
 fn effects_of_many_small_objects_can_be_read_and_written() {

@@ -18,7 +18,7 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 |---|---|
 | Milestone 1: `sb-io`, C# reference data (`parity`) | Merged, PR #1 |
 | Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
-| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open. Reviewed, and the findings are fixed. Merge it once CI is green on its last commit. It is also on this branch |
+| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | Merged, PR #3 |
 | `parity-app`: reference data from the C# application itself | On this branch only |
 | Remaining file formats | Being written: `unfinished/` |
 | Shared design (`docs/architecture.md`) and order of work (`docs/waves.md`) | First version. Three critics found problems, some of them blocking: `docs/design-findings.md`. They aren't worked into the design yet |
@@ -57,7 +57,7 @@ root).
 
 ### Next, in this order
 
-1. Merge PR #3, and work `design-findings.md` into `architecture.md` and `waves.md`.
+1. Work `design-findings.md` into `architecture.md` and `waves.md`.
 2. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
 3. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
    Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.

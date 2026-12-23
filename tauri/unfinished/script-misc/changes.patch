@@ -249,7 +249,7 @@ index c1d06a25..0d206e43 100644
  pub use headerizer::{headerize, texture_format, HeaderizedType};
  pub use layout::{DataSizeRule, TpfLayout};
 diff --git a/tauri/crates/sb-assets/src/tpf/swizzle.rs b/tauri/crates/sb-assets/src/tpf/swizzle.rs
-index 4c46314b..5779a83a 100644
+index 4c46314b..416404d4 100644
 --- a/tauri/crates/sb-assets/src/tpf/swizzle.rs
 +++ b/tauri/crates/sb-assets/src/tpf/swizzle.rs
 @@ -1,6 +1,6 @@
@@ -388,6 +388,16 @@ index 4c46314b..5779a83a 100644
  /// Cuts an image of the given size out of the top left of a wider one.
  pub(super) fn extract_tile(
      data: &[u8],
+@@ -166,6 +285,9 @@ pub(super) fn extract_tile(
+ ) -> Result<Vec<u8>> {
+     let bytes = size.image_size(width, height);
+     let mut image = vec![0; usize::try_from(bytes).map_err(|_| Error::invalid_data("Negative texture size"))?];
++    if size.bytes == 0 {
++        return Ok(image);
++    }
+     let columns = width / size.block;
+     for row in 0..height / size.block {
+         let from = size.index(row * (data_width / size.block));
 diff --git a/tauri/crates/sb-assets/tests/parity.rs b/tauri/crates/sb-assets/tests/parity.rs
 index 7905ec62..e6266a5b 100644
 --- a/tauri/crates/sb-assets/tests/parity.rs
@@ -447,6 +457,47 @@ index 008e1418..683171b3 100644
  pub use luainfo::LuaInfo;
 +pub use mqb::Mqb;
  pub use tae::Tae;
+diff --git a/tauri/crates/sb-scripts/src/util.rs b/tauri/crates/sb-scripts/src/util.rs
+index aa0d8f90..ee1a639e 100644
+--- a/tauri/crates/sb-scripts/src/util.rs
++++ b/tauri/crates/sb-scripts/src/util.rs
+@@ -16,3 +16,36 @@ pub(crate) fn has_magic(br: &mut Reader, magics: &[&str]) -> Result<bool> {
+     let magic = br.get_ascii_len(0, 4)?;
+     Ok(magics.contains(&magic.as_str()))
+ }
++
++/// Limits what reading a file takes when its lists overlap. In a sound file each list has its own data, but a small
++/// crafted one could have every list be the same long one, and theirs too.
++pub(crate) struct ReadLimit(usize);
++
++impl ReadLimit {
++    pub fn new(br: &Reader) -> Self {
++        Self(br.data().len().saturating_mul(4))
++    }
++
++    /// Counts bytes that something outside the main sequence of the file takes up.
++    pub fn take(&mut self, count: usize, size: usize) -> Result<()> {
++        self.0 = count
++            .checked_mul(size)
++            .and_then(|bytes| self.0.checked_sub(bytes))
++            .ok_or_else(|| Error::invalid_data("The file's lists overlap, or are longer than the file"))?;
++        Ok(())
++    }
++
++    /// Reads elsewhere in the file and counts how far that went, then returns to the current position.
++    pub fn at<T>(
++        &mut self,
++        br: &mut Reader,
++        offset: i64,
++        read: impl FnOnce(&mut Reader, &mut Self) -> Result<T>,
++    ) -> Result<T> {
++        br.at(offset, |br| {
++            let value = read(br, self)?;
++            self.take(br.position().abs_diff(offset) as usize, 1)?;
++            Ok(value)
++        })
++    }
++}
 diff --git a/tauri/parity/Smithbox.Parity.csproj b/tauri/parity/Smithbox.Parity.csproj
 index 67f59c9a..84e7aabf 100644
 --- a/tauri/parity/Smithbox.Parity.csproj

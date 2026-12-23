@@ -1,6 +1,6 @@
 //! MQB (MovieSequencer Binary): cutscenes, from at least Armored Core V onwards. Extension: .mqb
 
-use crate::util::{count, has_magic, stored_count};
+use crate::util::{count, has_magic, stored_count, ReadLimit};
 use sb_io::{Color, Error, Reader, Result, SoulsFile, Vector2, Vector3, Vector4, Writer};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -314,6 +314,10 @@ fn read_list<T>(br: &mut Reader, count: usize, mut read: impl FnMut(&mut Reader)
     (0..count).map(|_| read(br)).collect()
 }
 
+fn read_parameters(br: &mut Reader, count: usize, limit: &mut ReadLimit) -> Result<Vec<Parameter>> {
+    read_list(br, count, |br| Parameter::read(br, limit))
+}
+
 impl SoulsFile for Mqb {
     fn matches(br: &mut Reader) -> Result<bool> {
         has_magic(br, &["MQB "])
@@ -355,12 +359,13 @@ impl SoulsFile for Mqb {
         br.read_i32()?; // Unknown; SoulsFormats doesn't keep it and writes 0
         assert_zeros(br, 4)?;
 
+        let limit = &mut ReadLimit::new(br);
         let mut resources = Vec::new();
         for i in 0..resource_count {
-            resources.push(Resource::read(br, i)?);
+            resources.push(Resource::read(br, i, limit)?);
         }
         let mut slots = TimelineSlots { timelines_end: i64::MIN, parameters_start: i64::MAX };
-        let cuts = read_list(br, cut_count, |br| Cut::read(br, version, &mut slots))?;
+        let cuts = read_list(br, cut_count, |br| Cut::read(br, version, &mut slots, limit))?;
         let unused_timeline_slots = slots.count_unused(br, version)?;
 
         br.set_position(resource_paths_offset);
@@ -368,7 +373,7 @@ impl SoulsFile for Mqb {
         let resource_directory = br.read_utf16()?;
         for (resource, offset) in resources.iter_mut().zip(resource_path_offsets) {
             if offset != 0 {
-                resource.path = Some(br.get_utf16(offset)?);
+                resource.path = Some(limit.at(br, offset, |br, _| br.read_utf16())?);
             }
         }
         Ok(Self { big_endian, version, name, framerate, resources, cuts, resource_directory, unused_timeline_slots })
@@ -520,13 +525,13 @@ impl TimelineSlots {
 }
 
 impl Resource {
-    fn read(br: &mut Reader, index: usize) -> Result<Self> {
+    fn read(br: &mut Reader, index: usize, limit: &mut ReadLimit) -> Result<Self> {
         let name = br.read_fix_str_w(NAME_SIZE)?;
         let parent_index = br.read_i32()?;
         br.assert_i32(&[stored_count(index)?])?;
         let r#type = br.read_i32()?;
         let parameter_count = count(br.read_i32()?)?;
-        let parameters = read_list(br, parameter_count, Parameter::read)?;
+        let parameters = read_parameters(br, parameter_count, limit)?;
         Ok(Self { name, parent_index, r#type, parameters, path: None })
     }
 
@@ -538,7 +543,7 @@ impl Resource {
 }
 
 impl Cut {
-    fn read(br: &mut Reader, version: MqbVersion, slots: &mut TimelineSlots) -> Result<Self> {
+    fn read(br: &mut Reader, version: MqbVersion, slots: &mut TimelineSlots, limit: &mut ReadLimit) -> Result<Self> {
         let name = br.read_fix_str_w(NAME_SIZE)?;
         let event_count = count(br.read_i32()?)?;
         let unk44 = br.read_i32()?;
@@ -557,10 +562,10 @@ impl Cut {
         // Events that no timeline refers to are dropped, as in SoulsFormats
         let mut events_by_offset = HashMap::new();
         for _ in 0..event_count {
-            events_by_offset.insert(br.position(), Event::read(br)?);
+            events_by_offset.insert(br.position(), Event::read(br, limit)?);
         }
-        let timelines = br.at(timelines_offset, |br| {
-            read_list(br, timeline_count, |br| Timeline::read(br, version, &mut events_by_offset, slots))
+        let timelines = limit.at(br, timelines_offset, |br, limit| {
+            read_list(br, timeline_count, |br| Timeline::read(br, version, &mut events_by_offset, slots, limit))
         })?;
         if !timelines.is_empty() {
             // The position of the last one can't be far beyond the data, so this doesn't overflow
@@ -607,6 +612,7 @@ impl Timeline {
         version: MqbVersion,
         events_by_offset: &mut HashMap<i64, Event>,
         slots: &mut TimelineSlots,
+        limit: &mut ReadLimit,
     ) -> Result<Self> {
         let event_offsets_offset = br.read_varint()?;
         let event_count = count(br.read_i32()?)?;
@@ -625,7 +631,7 @@ impl Timeline {
                 .ok_or_else(|| Error::invalid_data(format!("No event at 0x{offset:X}, or it is in two timelines")))
         };
         let events = event_offsets.into_iter().map(take_event).collect::<Result<_>>()?;
-        let parameters = br.at(parameters_offset, |br| read_list(br, parameter_count, Parameter::read))?;
+        let parameters = limit.at(br, parameters_offset, |br, limit| read_parameters(br, parameter_count, limit))?;
         Ok(Self { events, parameters, parent_index })
     }
 
@@ -643,7 +649,7 @@ impl Timeline {
 }
 
 impl Event {
-    fn read(br: &mut Reader) -> Result<Self> {
+    fn read(br: &mut Reader, limit: &mut ReadLimit) -> Result<Self> {
         let id = br.read_i32()?;
         let resource_index = br.read_i32()?;
         br.read_i32()?; // Timeline index
@@ -656,7 +662,7 @@ impl Event {
         let parameter_count = count(br.read_i32()?)?;
         br.read_i32()?; // Parent timeline index
         br.assert_i32(&[0])?;
-        let parameters = read_list(br, parameter_count, Parameter::read)?;
+        let parameters = read_parameters(br, parameter_count, limit)?;
 
         br.assert_i32(&[0])?;
         let transform_count = count(br.read_i32()?)?;
@@ -711,7 +717,7 @@ impl Transform {
 }
 
 impl Parameter {
-    fn read(br: &mut Reader) -> Result<Self> {
+    fn read(br: &mut Reader, limit: &mut ReadLimit) -> Result<Self> {
         let name = br.read_fix_str_w(NAME_SIZE)?;
         let data_type = DataType::try_from(br.read_u32()?)?;
         let member_count = br.read_i32()?;
@@ -759,8 +765,8 @@ impl Parameter {
         };
         let mut sequences = Vec::new();
         if sequence_count > 0 {
-            sequences = br.at(sequences_offset.into(), |br| {
-                read_list(br, sequence_count, |br| Sequence::read(br, value_offset as i32))
+            sequences = limit.at(br, sequences_offset.into(), |br, limit| {
+                read_list(br, sequence_count, |br| Sequence::read(br, value_offset as i32, limit))
             })?;
         }
         Ok(Self { name, member_count, value, sequences })
@@ -937,7 +943,7 @@ impl Sequence {
         }
     }
 
-    fn read(br: &mut Reader, value_offset: i32) -> Result<Self> {
+    fn read(br: &mut Reader, value_offset: i32, limit: &mut ReadLimit) -> Result<Self> {
         br.assert_i32(&[SEQUENCE_SIZE])?;
         let point_count = count(br.read_i32()?)?;
         let value_type = DataType::try_from(br.read_u32()?)?;
@@ -945,8 +951,9 @@ impl Sequence {
         br.assert_i32(&[Self::point_size(point_type)])?;
         let points_offset = br.read_i32()?;
         let value_index = br.read_i32()?.wrapping_sub(value_offset);
-        let points =
-            br.at(points_offset.into(), |br| read_list(br, point_count, |br| Point::read(br, value_type, point_type)))?;
+        let points = limit.at(br, points_offset.into(), |br, _| {
+            read_list(br, point_count, |br| Point::read(br, value_type, point_type))
+        })?;
         if !matches!(value_type, DataType::Byte | DataType::UInt | DataType::Float) {
             return Err(Error::unsupported(format!("Unsupported sequence value type: {value_type:?}")));
         }

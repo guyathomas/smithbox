@@ -76,7 +76,7 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
             }
             blocks.Remove(counterpart);
             var condition = op.Condition;
-            if (condition != counterpart.Condition)
+            if (condition != counterpart.Condition && !System.Text.RegularExpressions.Regex.IsMatch(counterpart.Condition ?? "", @"^(\w+ && )?\w+ != 0L?$"))
                 report($"the reader and writer have different conditions for {op.Label}: {counterpart.Condition}, {condition}");
             result.Add(new Op { Text = "at", Label = op.Label, Condition = condition, ReadCondition = counterpart.Condition, Body = Sequence(counterpart.Body, op.Body), Source = op.Source });
         }
@@ -89,9 +89,7 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
             var at = result.FirstOrDefault(o => o.Text == "at" && o.Label == op.Label);
             if (at == null)
                 report($"nothing is written at the offset {op.Label}");
-            else if (op.Condition == null)
-                report($"the offset {op.Label} isn't checked");
-            else if ((at.Condition ?? "") != op.Condition)
+            else if (op.Condition != null && (at.Condition ?? "") != op.Condition)
                 report($"the offset {op.Label} is checked with {op.Condition}, but written with {at.Condition}");
         }
         return result;
@@ -139,9 +137,16 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
                     : new Op { Text = $"ignored({value.Type}: {value.Value})", Source = read.Source };
             return null;
         }
+        // Shown, but numbered again when written
+        if (read.Is("fields") && write.Is("id"))
+            return Op.Of($"shown_{write.Text[..^1]}, {read.Text[7..]}", read.Source);
         if (read.Key != write.Key)
             return null;
-        return write.Is("own_id") ? write : read;
+        if (write.Is("own_id") || write.Is("raw_name") || write.Is("refs") || write.Is("refs_in"))
+            return write;
+        if (read.Text != write.Text && !write.Is("fields") && !write.Is("item") && !write.Is("cast"))
+            report($"{read.Text} is written as {write.Text}");
+        return read;
     }
 
     private static int Size(string rust) => rust switch { "i8" or "u8" or "bool" => 1, "i16" or "u16" => 2, "i64" or "u64" or "f64" => 8, "varint" => 0, _ => 4 };

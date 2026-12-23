@@ -100,9 +100,9 @@ public sealed class Layout(Source source, Type game, Report report)
     private void CheckIndex(Type type, StatementSyntax statement, Dictionary<string, Reference> result)
     {
         var text = Clean(statement);
-        if (Regex.IsMatch(text, @"^\w+ = new \w+\[|^base\.GetIndices\(|^\w+\.GetIndices\(|is MSB\.Shape\.Composite"))
+        if (Regex.IsMatch(text, @"^\w+ = new \w+\[|BoneNames\.(Any|ContainsKey|Add)\(|^lookups\.BoneNames\[|^base\.GetIndices\(|^\w+\.GetIndices\(|is MSB\.Shape\.Composite"))
             return;
-        var match = Regex.Match(text, @"^(?<index>\w+)(\[\w+\])? = (\(\w+\))?(MSB\.)?Find(Index|Indices|ShortIndices)(?<sub>OfSubType)?\((?<this>this, )?(?<list>[\w.]+(\.FindAll\(e => .*?\)\))?), (typeof\((?<of>[\w.]+)\), )?(?<name>\w+)(\[\w+\])?\);$");
+        var match = Regex.Match(text, @"^(?<index>\w+)(\[\w+\])? = (\(\w+\))?(MSB\.)?Find(Index|Indices|ShortIndices)(?<sub>OfSubType)?\((?<this>(this|entry), )?(?<list>[\w.]+(\.FindAll\(e => .*?\)\))?), (typeof\((?<of>[\w.]+)\), )?(?<name>\w+)(\[\w+\])?\);$");
         if (!match.Success)
         {
             report.Add(type, $"GetIndices has a statement that needs a hook: {text}");
@@ -135,6 +135,8 @@ public sealed class Layout(Source source, Type game, Report report)
             var kind = game.GetProperty(parts[1])?.PropertyType.GetProperty(parts[2])?.PropertyType.GetGenericArguments()[0].Name;
             return kind == null ? null : $"{parts[1]}.{kind}";
         }
+        if (parts[0] == "lookups" && parts.Length == 2)
+            return parts[1] == "Collisions" ? "Parts.Collision" : parts[1];
         return parts.Length == 1 && char.IsLower(text[0]) ? char.ToUpperInvariant(text[0]) + text[1..] : null;
     }
 
@@ -243,6 +245,12 @@ public sealed class Layout(Source source, Type game, Report report)
                 i++;
                 continue;
             }
+            if (Items(type, statements, i, write, out var used) is { } items)
+            {
+                current.Add(items);
+                i += used - 1;
+                continue;
+            }
             current.AddRange(Parse(type, statement, write));
         }
         return result;
@@ -304,7 +312,7 @@ public sealed class Layout(Source source, Type game, Report report)
         var (a, b) = (Clean(first), Clean(second));
         if (write)
         {
-            var count = Regex.Match(a, @"^bw\.Write(\w+)\(\(\w+\)(\w+)\.(?:Count|Length)\);$");
+            var count = Regex.Match(a, @"^bw\.Write(\w+)\((?:\(\w+\))?(\w+)\.(?:Count|Length)\);$");
             var items = Regex.Match(b, @"^bw\.Write(\w+)s\((\w+)\);$");
             if (count.Success && items.Success && count.Groups[2].Value == items.Groups[2].Value)
                 return Op.Of($"list({Scalars[count.Groups[1].Value].Rust}, {Names.Snake(items.Groups[2].Value)})", a + " " + b);
@@ -317,6 +325,32 @@ public sealed class Layout(Source source, Type game, Report report)
         Used.Add(Member(type, read.Groups[1].Value));
         Lists.Add(Member(type, read.Groups[1].Value));
         return Op.Of($"list({Scalars[length.Groups[2].Value].Rust}, {Names.Snake(read.Groups[1].Value)})", a + " " + b);
+    }
+
+    /// <summary>A list of structs, whose length is somewhere before it.</summary>
+    private Op Items(Type type, IReadOnlyList<StatementSyntax> statements, int i, bool write, out int used)
+    {
+        used = 1;
+        var text = Clean(statements[i]);
+        var next = i + 1 < statements.Count ? Clean(statements[i + 1]) : "";
+        if (write)
+        {
+            var length = Regex.Match(text, @"^bw\.Write(\w+)\((?:\(\w+\))?(\w+)\.Count\);$");
+            if (length.Success)
+                return Op.Of($"count({Scalars[length.Groups[1].Value].Rust}, {Names.Snake(length.Groups[2].Value)})", text);
+            var each = Regex.Match(text, @"^foreach \(\w+ (\w+) in (\w+)\) \1\.Write\(bw\);$");
+            return each.Success ? Op.Of($"items({Names.Snake(each.Groups[2].Value)})", text) : null;
+        }
+        var count = Regex.Match(text, @"^\w+ (\w+) = br\.Read(\w+)\(\);$");
+        if (count.Success && statements.Skip(i).Select(s => Regex.Match(Clean(s), $@"^(\w+) = new List<\w+>\({count.Groups[1].Value}\);$")).FirstOrDefault(m => m.Success) is { } list)
+            return Op.Of($"count({Scalars[count.Groups[2].Value].Rust}, {Names.Snake(list.Groups[1].Value)})", text);
+        var made = Regex.Match(text, @"^(\w+) = new List<(\w+)>\((\w+)\);$");
+        if (!made.Success || !Regex.IsMatch(next, $@"^for \(int i = 0; i < {made.Groups[3].Value}; i\+\+\) {made.Groups[1].Value}\.Add\(new {made.Groups[2].Value}\(br\)\);$"))
+            return null;
+        used = 2;
+        Used.Add(Member(type, made.Groups[1].Value));
+        Lists.Add(Member(type, made.Groups[1].Value));
+        return Op.Of($"items({Names.Snake(made.Groups[1].Value)})", text + " " + next);
     }
 
     private IEnumerable<Op> Parse(Type type, StatementSyntax statement, bool write)

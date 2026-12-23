@@ -381,6 +381,9 @@ public sealed class NavFixtures : IFixtureGenerator
         plain.Navmeshes = Fill(new NVA.NavmeshSection(4),
             new NVA.Navmesh { Unk44 = 0, Unk50 = 0x10, NameID = Int() }, new NVA.Navmesh { Unk44 = 0, ModelID = Int() });
         File("nva/plain_navmeshes", plain);
+        // Fills up the block of connected navmeshes
+        plain.Navmeshes = Fill(new NVA.NavmeshSection(4), new NVA.Navmesh { ConnectedNavmeshes = [5] });
+        File("nva/new_navmesh", plain);
     }
 
     #endregion
@@ -465,6 +468,24 @@ public sealed class NavFixtures : IFixtureGenerator
             int root = Get(data, 0x14, bigEndian);
             Put(data, root + 0x24, Get(data, root + 0x20, bigEndian), bigEndian);
             File<NVM>($"nvm/{order}_shared", data);
+
+            // The box in the zeroes of the header, so that the vertices are last
+            data = new NVM { BigEndian = bigEndian, Vertices = List(2, Vec3), Triangles = [], RootBox = Box(0), Entities = [] }.Write();
+            Put(data, 0x14, 0x40, bigEndian);
+            File<NVM>($"nvm/{order}_vertices_last", data[..^0x40]);
+            // A list of triangles after everything else, but for some stale data
+            foreach (var (name, boxList, entityList) in
+                     new[] { ("box_list_last", 0xD4, 0xD0), ("entity_list_last", 0xD0, 0xD4) })
+            {
+                data = new byte[0xDE];
+                foreach (var (offset, value) in new[]
+                         {
+                             (0, 1), (0x8, 0x80), (0x10, 0x80), (0x14, 0x80), (0x1C, 1), (0x20, 0xC0), (0x8C, 1), (0x9C, boxList),
+                             (0xC0, 77), (0xC4, entityList), (0xC8, 1), (0xD0, 5), (0xD4, 6), (0xD8, 7)
+                         })
+                    Put(data, offset, value, bigEndian);
+                File<NVM>($"nvm/{order}_{name}", data);
+            }
         }
     }
 
@@ -530,6 +551,21 @@ public sealed class NavFixtures : IFixtureGenerator
             int node = Get(data, 0xC, bigEndian) + 3 * 0x20;
             Put(data, node + 0x10, data.Length - 2, bigEndian);
             File<MCG>($"mcg/{order}_unused_offset", data);
+
+            // Tables before their lists, and without lists
+            foreach (var (name, connections) in new[] { ("lists_last", 1), ("edges_last", 0) })
+            {
+                var tables = new BinaryWriterEx(bigEndian);
+                tables.WriteInt32s([1, 2, 1, 0x20, 1, 0x40, 3, 4]);
+                tables.WriteInt32s([connections, 0, 0, 0, connections * 0x64, connections * 0x68, 5, 6]);
+                tables.WriteInt32s([0, 0, 0, 0, 0, 0, 7, 8, 0]);
+                tables.WriteInt32s([0, 0, 9]);
+                File<MCG>($"mcg/{order}_{name}", tables.FinishBytes());
+            }
+            // Nothing but the header, and what follows it
+            var header = new BinaryWriterEx(bigEndian);
+            header.WriteInt32s([1, 2, 0, 0, 0, 0, 3, 4, 5, 6]);
+            File<MCG>($"mcg/{order}_no_offsets", header.FinishBytes());
         }
     }
 
@@ -693,14 +729,6 @@ public sealed class NavFixtures : IFixtureGenerator
                     BinaryReaderEx.IgnoreAsserts = false;
                     bytes[position] = old;
                 }
-                if (path.EndsWith("plain_navmeshes.bin"))
-                {
-                    // The version of the section that C# uses for the navmeshes of Sekiro
-                    bytes[0x14] = 19;
-                    BinaryReaderEx.IgnoreAsserts = true;
-                    text.Append($"14 13 {Outcome<T>(bytes)} lenient\n");
-                    BinaryReaderEx.IgnoreAsserts = false;
-                }
             }
         }
         Folder<NVA>("nva");
@@ -709,6 +737,27 @@ public sealed class NavFixtures : IFixtureGenerator
         Folder<MCP>("mcp");
         Folder<MCG>("mcg");
         Folder<NGP>("ngp", IsEndlessNgp);
+
+        // Values that random changes rarely hit
+        void Change<T>(string name, Func<byte[], int> position, byte value, bool lenient = false) where T : SoulsFile<T>, new()
+        {
+            var bytes = System.IO.File.ReadAllBytes(Path.Join(_fixtures.Directory, name + ".bin"));
+            int at = position(bytes);
+            bytes[at] = value;
+            BinaryReaderEx.IgnoreAsserts = lenient;
+            text.Append($">{name}\n{at:X} {value:X} {Outcome<T>(bytes)}{(lenient ? " lenient" : "")}\n");
+            BinaryReaderEx.IgnoreAsserts = false;
+        }
+        static int Section(byte[] file, int index) =>
+            0x10 + SplitSections(file).TakeWhile(s => s.Index != index).Sum(s => s.Data.Length);
+        // The number that C# has for the layout of Sekiro's navmeshes
+        Change<NVA>("nva/plain_navmeshes", f => Section(f, 0) + 4, 19, true);
+        Change<NVA>("nva/Sekiro_4", f => Section(f, 8) + 4, 3);
+        foreach (var lenient in new[] { false, true })
+        {
+            Change<NVA>("nva/Sekiro_4", f => Section(f, 8) + 0x10 + 0x1C, 1, lenient);
+            Change<NGP>("ngp/Scholar_le", f => Get(f, 0x40) + 0xC, 1, lenient);
+        }
         _fixtures.Bytes("damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
     }
 

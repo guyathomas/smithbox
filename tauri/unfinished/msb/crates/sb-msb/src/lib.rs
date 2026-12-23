@@ -18,7 +18,9 @@ pub mod er;
 pub use file::{MissingReference, ReadCx, WriteCx};
 pub use generic::{Msb, MsbEntry, MsbParam, NoData};
 pub use names::{disambiguate, reambiguate, ParamId};
-pub use param::{read_header, write_header, EmptyParam, Encoding, Entry, FileParam, Format, Header, Kind, Param};
+pub use param::{read_header, write_header, BoneNames, EmptyParam, Encoding, Entry, FileParam, Format, Header, Kind, Names, Param};
+#[doc(hidden)]
+pub use param::kind_type_name;
 pub use shape::{Shape, ShapeChild};
 
 #[doc(hidden)]

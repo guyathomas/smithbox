@@ -60,11 +60,12 @@ impl ReadCx {
         }
     }
 
-    pub(crate) fn set_names(&mut self, param: ParamId, names: Vec<(String, &'static str)>) {
+    /// Sets the names of a param in the order of the file, each with the C# class of the entry.
+    pub fn set_names(&mut self, param: ParamId, names: Vec<(String, &'static str)>) {
         self.names[param as usize] = NameList::new(names);
     }
 
-    pub(crate) fn begin_entry(&mut self, name: String) {
+    pub fn begin_entry(&mut self, name: String) {
         self.name = name;
     }
 
@@ -97,6 +98,15 @@ impl ReadCx {
             return Err(Error::invalid_data(format!("The offset {label} of the entry \"{}\" {problem}", self.name)));
         }
         self.offsets.push((label, offset));
+        Ok(())
+    }
+
+    #[doc(hidden)]
+    pub fn set_count(&mut self, field: &'static str, count: i64) -> Result<()> {
+        if count < 0 {
+            return Err(Error::invalid_data(format!("{count} is not a count")));
+        }
+        self.offsets.push((field, count));
         Ok(())
     }
 
@@ -155,6 +165,7 @@ pub struct WriteCx<'a> {
     start: i64,
     offsets: Vec<(&'static str, Option<i64>)>,
     depth: usize,
+    bone_names: Vec<String>,
     unresolved: Vec<String>,
     /// Keep going when names are missing, to find all of them.
     pub(crate) collect_missing: bool,
@@ -172,13 +183,15 @@ impl<'a> WriteCx<'a> {
             start: 0,
             offsets: Vec::new(),
             depth: 0,
+            bone_names: Vec::new(),
             unresolved: Vec::new(),
             collect_missing: false,
             missing: Vec::new(),
         }
     }
 
-    pub(crate) fn set_names(&mut self, param: ParamId, names: Vec<(&'a str, &'static str)>) {
+    /// Sets the names of a param in the order they are written, each with the C# class of the entry.
+    pub fn set_names(&mut self, param: ParamId, names: Vec<(&'a str, &'static str)>) {
         self.names[param as usize] = NameIndex::new(names);
     }
 
@@ -189,7 +202,7 @@ impl<'a> WriteCx<'a> {
     }
 
     /// Fails if a name wasn't found since the last call, or notes it if all are being collected.
-    pub(crate) fn end_entry(&mut self, param: ParamId, index: usize, referrer: impl Fn() -> String) -> Result<()> {
+    pub fn end_entry(&mut self, param: ParamId, index: usize, referrer: impl Fn() -> String) -> Result<()> {
         for name in std::mem::take(&mut self.unresolved) {
             let missing = MissingReference { param, index, referrer: referrer(), name };
             if !self.collect_missing {
@@ -259,10 +272,22 @@ impl<'a> WriteCx<'a> {
             Some(name) if !name.is_empty() || rule == Rule::Last => name,
             _ => return -1,
         };
+        if param == ParamId::BoneNames {
+            // Written after everything that refers to them, so they are made as needed
+            let index = self.bone_names.iter().position(|bone| bone == name).unwrap_or_else(|| {
+                self.bone_names.push(name.to_string());
+                self.bone_names.len() - 1
+            });
+            return index as i32;
+        }
         self.names[param as usize].find(kind, name, rule).unwrap_or_else(|| {
             self.unresolved.push(name.to_string());
             -1
         })
+    }
+
+    pub(crate) fn bone_names(&self) -> &[String] {
+        &self.bone_names
     }
 
     /// How many parts use a model.
@@ -379,6 +404,17 @@ impl<T: FileValue + Copy + Default, const N: usize> FileValue for [T; N] {
     fn write(&self, w: &mut Writer) {
         self.iter().for_each(|value| value.write(w));
     }
+}
+
+/// Reads as many structs as a `count` step before said.
+pub fn read_items<T: Layout + Default>(field: &str, r: &mut Reader, cx: &mut ReadCx) -> Result<Vec<T>> {
+    let mut items = Vec::new();
+    for _ in 0..cx.offset(field) {
+        let mut item = T::default();
+        item.read(r, cx)?;
+        items.push(item);
+    }
+    Ok(items)
 }
 
 /// Reads a count, then that many values.

@@ -107,7 +107,8 @@ public class Fxr1Fixtures : IFixtureGenerator
             {
                 var garbage = New("garbage");
                 garbage.RootFXNode = Graph(1);
-                // Not in the header, where any other value makes the file look narrow
+                // The one value the first can have: any other makes the file look narrow
+                Garbage(garbage)[0xC] = 0xCDCDCDCD;
                 for (long at = 0x30; at < garbage.Write().Length; at += 4)
                     if (_random.Next(2) == 0)
                         Garbage(garbage)[at] = _v2 ? (uint)_random.Next() : 0xCDCDCDCD;
@@ -115,6 +116,7 @@ public class Fxr1Fixtures : IFixtureGenerator
             }
         }
         Loops();
+        Shared();
         Damaged();
     }
 
@@ -339,9 +341,9 @@ public class Fxr1Fixtures : IFixtureGenerator
         var actions = types.Select(type => new FXAction { ActionType = type, Container = Of(Number(type)) });
         return new FXNode.EffectCreateNode133
         {
-            Container1 = Of(Call(27, packed), Call(1, packed), Call(1, unpacked), Call(27, unpacked)),
+            Container1 = Of(Call(27, packed), Call(1, packed), Call(1, unpacked), Call(27, unpacked), new FXNode.EffectCallNode { Container = Of(Call(27, Of(Number(1002)))) }),
             States = [new FXState { Actions = actions.ToList(), Transitions = [] }],
-            V2Node = new FXNode.ContainerNode { NodeType = 141, Container = Of(Number(0)) },
+            V2Node = new FXNode.ContainerNode { NodeType = 141, Container = Of(Call(27, Of(Number(1003)))) },
         };
     }
 
@@ -551,6 +553,7 @@ public class Fxr1Fixtures : IFixtureGenerator
     {
         foreach (var wide in new[] { false, true })
         {
+            var layout = wide ? "ds1r" : "ds1";
             _random = new Random(1);
             _v2 = false;
             _nodes = [];
@@ -574,22 +577,66 @@ public class Fxr1Fixtures : IFixtureGenerator
             var containers = FXR1.Read(bytes).AllFXContainers;
             int At(int count, int first) => OffsetOf(containers.Single(c => c.FXNodes.Count == count && c.FXNodes[0] is FXNode.EffectCallNode == (first == 1)));
             Copy(bytes, At(2, 1), At(2, 0));
-            Both("loop", bytes);
+            Both($"{layout}_loop", bytes);
 
             var data = (FXActionData)Make(ActionTypes[1]);
-            bytes = File(new FXContainer { FXNodes = [], ActionData = data }, new FXContainer { FXNodes = [Number(1)], ActionData = data }).Write();
+            // The third container has the data that was read as a part of the second one
+            bytes = File(new FXContainer { FXNodes = [], ActionData = data }, new FXContainer { FXNodes = [Number(1)], ActionData = data }, new FXContainer { FXNodes = [], ActionData = data }).Write();
             var read = FXR1.Read(bytes);
             // The parent is after the header, at 0x14 (narrow) or 0x20 (wide)
             BitConverter.TryWriteBytes(bytes.AsSpan(OffsetOf(read.AllFXActionDatas[0]) + (wide ? 0x20 : 0x14)), OffsetOf(read.AllFXActions[1].Container));
-            Both("twice", bytes);
+            Both($"{layout}_twice", bytes);
+        }
+    }
 
-            void Both(string name, byte[] file)
+    /// <summary>
+    /// Two states with the same list of actions, whose container is called too. C# writes that container three times, and
+    /// what refers to it gets the offset of the one that is written by itself or, if there is none, of the first.
+    /// </summary>
+    private void Shared()
+    {
+        foreach (var (name, version, wide, _) in Layouts.Where(l => !l.BigEndian))
+        {
+            foreach (var isCalled in new[] { false, true })
             {
-                name = $"fxr1/{(wide ? "ds1r" : "ds1")}_{name}";
-                _fixtures.Bytes($"{name}.bin", file);
-                _fixtures.Bytes($"{name}.written", FXR1.Read(file).Write());
+                _random = new Random(2);
+                _v2 = version == 2;
+                FXContainer Of(params FXNode[] nodes) => new() { FXNodes = nodes.ToList() };
+                FXState Doing(params FXContainer[] containers) =>
+                    new() { Transitions = [], Actions = containers.Select(c => new FXAction { ActionType = 27, Container = c }).ToList() };
+
+                var shared = Of(new FXNode.IntNode { Value = 1 });
+                if (!_v2)
+                    shared.ActionData = (FXActionData)Make(ActionTypes[1]);
+                var file = new FXR1
+                {
+                    Version = version,
+                    Wide = wide,
+                    RootFXNode = new FXNode.EffectCreateNode133
+                    {
+                        Container1 = Of(new FXNode.EffectCallNode { Container = Of() }),
+                        Container2 = Of(),
+                        States = [Doing(shared), Doing(Of())],
+                    },
+                };
+                var bytes = file.Write();
+                var read = FXR1.Read(bytes);
+                int size = wide ? 8 : 4;
+                bytes.AsSpan(OffsetOf(read.AllStates[0]) + size, 4).CopyTo(bytes.AsSpan(OffsetOf(read.AllStates[1]) + size));
+                if (isCalled)
+                {
+                    var call = read.AllFXNodes.OfType<FXNode.EffectCallNode>().Single();
+                    BitConverter.TryWriteBytes(bytes.AsSpan(OffsetOf(call) + 2 * size), OffsetOf(read.AllFXActions[0].Container));
+                }
+                Both($"{name}_{(isCalled ? "called" : "shared")}", bytes);
             }
         }
+    }
+
+    private void Both(string name, byte[] file)
+    {
+        _fixtures.Bytes($"fxr1/{name}.bin", file);
+        _fixtures.Bytes($"fxr1/{name}.written", FXR1.Read(file).Write());
     }
 
     /// <summary>

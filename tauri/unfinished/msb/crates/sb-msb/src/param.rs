@@ -1,5 +1,5 @@
 use crate::file::{write_text, Layout, ReadCx, WriteCx};
-use crate::names::{disambiguate, ParamId};
+use crate::names::{disambiguate, reambiguate, ParamId};
 use crate::Shape;
 use sb_fields::{FieldError, Object, ObjectValue, TypeRef};
 use sb_io::{Error, Reader, Result, Writer};
@@ -50,6 +50,38 @@ pub struct Kind {
     pub number: i64,
 }
 
+/// Whether entries have names, and what happens to them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Names {
+    /// Duplicate names are changed when read, so that each stands for one entry.
+    Unique,
+    /// There can be duplicates, and references mean the first one.
+    AsIs,
+    None,
+}
+
+/// The full name of a kind, which is the entry class itself if that is the only one.
+#[doc(hidden)]
+pub const fn kind_type_name(
+    entry: &'static str,
+    entry_class: &str,
+    class: &str,
+    nested: &'static str,
+) -> &'static str {
+    let (a, b) = (entry_class.as_bytes(), class.as_bytes());
+    if a.len() != b.len() {
+        return nested;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return nested;
+        }
+        i += 1;
+    }
+    entry
+}
+
 /// An entry of a param. Its fields are those of its kind in C#.
 pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
     const PARAM: ParamId;
@@ -58,8 +90,7 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
     /// The version of the param in a new file.
     const VERSION: i32;
     const NAME_ENCODING: Encoding;
-    /// Names are made unique when read. If not, there can be duplicates, and references mean the first one.
-    const UNIQUE_NAMES: bool;
+    const NAMES: Names;
     /// In the order they are written.
     const KINDS: &'static [Kind];
 
@@ -75,9 +106,12 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
     /// The fields of the kind at an index of `KINDS`.
     fn describe_kind(kind: usize) -> TypeRef;
 
-    fn name(&self) -> &str;
+    /// Empty if entries have no names.
+    fn name(&self) -> &str {
+        ""
+    }
 
-    fn set_name(&mut self, name: String);
+    fn set_name(&mut self, _name: String) {}
 
     /// C#'s `ToString`, which messages use.
     fn label(&self) -> String;
@@ -259,13 +293,17 @@ impl<E: Entry> FileParam for Param<E> {
                     Error::invalid_data(format!("Unknown type {number} of an entry in {}", E::PARAM_NAME))
                 })?,
             });
-            // Every entry begins with the offset of its name
+            if E::NAMES == Names::None {
+                names.push(String::new());
+                continue;
+            }
+            // Every entry with a name begins with its offset
             r.set_position(start);
             let name = r.read_varint()?;
             r.set_position(start.checked_add(name).unwrap_or(-1));
             names.push(cx.text(r, E::NAME_ENCODING)?);
         }
-        if E::UNIQUE_NAMES {
+        if E::NAMES == Names::Unique {
             disambiguate(&mut names);
         }
         cx.set_names(E::PARAM, names.iter().cloned().zip(kinds.iter().map(|&kind| E::KINDS[kind].name)).collect());
@@ -333,5 +371,53 @@ impl FileParam for EmptyParam {
 
     fn write(&self, format: &Format, w: &mut Writer, _cx: &mut WriteCx) -> Result<()> {
         write_header(format, w, self.version, self.name, 0)
+    }
+}
+
+/// The names of bones that poses refer to by index. Like C#, writes only those that are used, in the order of their use.
+/// Must come after the poses.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BoneNames {
+    name: &'static str,
+    reambiguate: bool,
+}
+
+impl BoneNames {
+    /// `reambiguate` says whether the ` {2}` of a name is removed when writing.
+    pub const fn new(name: &'static str, reambiguate: bool) -> Self {
+        Self { name, reambiguate }
+    }
+}
+
+impl FileParam for BoneNames {
+    type Scan = ();
+
+    fn scan(&mut self, format: &Format, r: &mut Reader, cx: &mut ReadCx) -> Result<()> {
+        let header = read_header(format, r, 0, self.name)?;
+        let next = r.position();
+        let mut names = Vec::new();
+        for start in header.entries {
+            r.set_position(start);
+            names.push(cx.text(r, Encoding::Utf16)?);
+        }
+        disambiguate(&mut names);
+        cx.set_names(ParamId::BoneNames, names.into_iter().map(|name| (name, "BoneName")).collect());
+        r.set_position(next);
+        Ok(())
+    }
+
+    fn read(&mut self, _scan: (), _r: &mut Reader, _cx: &mut ReadCx) -> Result<()> {
+        Ok(())
+    }
+
+    fn write(&self, format: &Format, w: &mut Writer, cx: &mut WriteCx) -> Result<()> {
+        write_header(format, w, 0, self.name, cx.bone_names().len())?;
+        for (i, name) in cx.bone_names().iter().enumerate() {
+            let position = w.position();
+            w.fill_varint(format!("EntryOffset{i}"), position)?;
+            write_text(w, Encoding::Utf16, &if self.reambiguate { reambiguate(name) } else { name.clone() });
+            w.pad(w.varint_size())?;
+        }
+        Ok(())
     }
 }

@@ -22,7 +22,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
 
     // ---- Fields ----
 
-    private sealed record Field(MemberInfo Member, string Type, string Default, bool Hidden, bool PrivateSet);
+    private sealed record Field(MemberInfo Member, string Type, string Default, string Access);
 
     /// <summary>The public properties in the order of their declarations, then the hidden state that reaches the file.</summary>
     private List<Field> Fields(object instance, Func<Type, bool> declaring)
@@ -31,25 +31,26 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var fields = new List<Field>();
         foreach (var property in type.GetProperties(Public).Where(p => p.GetIndexParameters().Length == 0 && declaring(p.DeclaringType)).OrderBy(p => p.MetadataToken))
         {
-            if (property.GetSetMethod(true) == null)
+            var backed = property.DeclaringType.GetField($"<{property.Name}>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic) != null;
+            if (property.GetSetMethod(true) == null && !backed)
             {
-                report.Add(type, $"{property.Name} can only be read, so it is left out");
+                report.Add(type, $"{property.Name} is computed, so it is left out");
                 continue;
             }
             var member = Declared(property);
             fields.Add(new(member, RustType(member, property.PropertyType, property.GetValue(instance)), Value(member, property.PropertyType, property.GetValue(instance)),
-                false, property.GetSetMethod() == null));
+                property.GetSetMethod() != null ? "" : property.GetSetMethod(true) == null ? " (read_only)" : " (private_set)"));
         }
         for (var t = type; t != null && t != typeof(object); t = t.BaseType)
         {
             if (!declaring(t))
                 continue;
-            foreach (var member in layout.Used.Where(m => m.DeclaringType == t && m is FieldInfo or PropertyInfo { GetMethod.IsPublic: false }))
+            foreach (var member in layout.Used.Where(m => m.DeclaringType == t && m is FieldInfo or PropertyInfo { GetMethod.IsPublic: false }).ToList())
             {
                 if (layout.References(type).ContainsKey(member.Name) || member.Name is "InstanceCount" || member.Name.Contains("Offset"))
                     continue;
                 var (memberType, value) = member is PropertyInfo p ? (p.PropertyType, p.GetValue(instance)) : (((FieldInfo)member).FieldType, ((FieldInfo)member).GetValue(instance));
-                fields.Add(new(member, RustType(member, memberType, value), Value(member, memberType, value), true, false));
+                fields.Add(new(member, RustType(member, memberType, value), Value(member, memberType, value), " (hidden)"));
             }
         }
         return fields;
@@ -237,9 +238,8 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         foreach (var field in fields)
         {
             Doc(text, "        ", source.Summary(field.Member.DeclaringType, field.Member.Name));
-            var access = field.Hidden ? " (hidden)" : field.PrivateSet ? " (private_set)" : "";
             var attributes = Attributes(field.Member);
-            var start = $"        {Names.Snake(field.Member.Name)} {Names.Quote(field.Member.Name)}{access}";
+            var start = $"        {Names.Snake(field.Member.Name)} {Names.Quote(field.Member.Name)}{field.Access}";
             start += (start.Length + attributes.Length + 1 > Width ? "\n           " : "") + attributes + ":";
             var end = $" {field.Type} = {field.Default},";
             text.Append(start.Length - start.LastIndexOf('\n') + end.Length <= Width ? start + end : start + "\n           " + end).Append('\n');
@@ -296,7 +296,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     {
         for (var type = kind; type != param.Entry; type = type.BaseType)
         {
-            var own = type.GetProperties(Public | BindingFlags.DeclaredOnly).Any(p => p.GetSetMethod(true) != null)
+            var own = type.GetProperties(Public | BindingFlags.DeclaredOnly).Any(p => p.GetIndexParameters().Length == 0)
                 || source.Methods(type).Any(m => m.Identifier.Text.StartsWith("Read") || m.Identifier.Text.StartsWith("Write"));
             if (own)
                 return type;
@@ -308,7 +308,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     {
         var name = param.Entry.Name;
         var head = param.Head.Sections[0].Ops;
-        var sections = Generator.Flat(head).Where(op => op.Is("section")).Select(op => op.Text[8..^1]).Distinct().ToList();
+        var sections = generator.SectionNames(param);
 
         // The common fields must come first in every kind, as they do in the struct
         var common = Fields(param.Kinds[0].New, t => t.IsAssignableFrom(param.Entry));
@@ -320,10 +320,11 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         }
 
         var text = new StringBuilder("\nentries! {\n");
+        var named = Generator.Flat(head).Any(op => op.Is("name") || op.Is("raw_name"));
         var names = Generator.Flat(head).FirstOrDefault(op => op.Is("name") || op.Is("raw_name"))?.Text ?? "name(utf16)";
         var encoding = names.Contains("shift_jis") ? "ShiftJis" : names.Contains("ascii") ? "Ascii" : "Utf16";
-        var (paramName, version) = generator.ParamName(param);
-        text.Append($"    {generator.ParamId(param)} {Names.Quote(paramName)} version {version}, names {encoding} {(unique.Contains(param.Property) ? "unique" : "as_is")},\n");
+        var (paramName, version) = generator.ParamName(param.Type);
+        text.Append($"    {generator.ParamId(param)} {Names.Quote(paramName)} version {version}, names {encoding} {(!named ? "none" : unique.Contains(param.Property) ? "unique" : "as_is")},\n");
         text.Append($"    kind{generator.KindAt(param)};\n");
         text.Append($"    label |v| {Label()};\n\n");
         Doc(text, "    ", source.Summary(param.Entry));
@@ -372,7 +373,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
 
         var body = text.ToString() + layoutText + _structs + kinds;
         var result = new StringBuilder("//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `PORTING.md`.\n\n");
-        if (body.Contains("hook("))
+        if ((body.Contains("hook(") || body.Contains("hooks::")))
             result.Append("use super::hooks;\n");
         var macros = new List<string> { "entries", "layout", "sections" };
         if (_enums.Count > 0)
@@ -415,10 +416,13 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var method = source.Method(param.Entry, "ToString");
         var body = method == null ? "" : string.Join(" ", Source.Statements(method).Select(s => s.WithoutTriviaText()));
         var match = System.Text.RegularExpressions.Regex.Match(body, "^return \\$\"(.*)\";$");
+        if (method == null)
+            return $"String::from({Names.Quote(FullName(param.Entry))})";
         if (!match.Success)
         {
-            report.Add(param.Entry, $"ToString can't be translated: {body}");
-            return "format!(\"{} {}\", v.kind().name, v.name)";
+            var name = Names.Snake(param.Entry.Name);
+            generator.Hooks.Add(new Hook(name + "_label", FullName(param.Entry), body, null));
+            return $"hooks::{name}_label(v)";
         }
         var args = new List<string>();
         var format = System.Text.RegularExpressions.Regex.Replace(match.Groups[1].Value, "\\{([\\w.]+)\\}", m =>
@@ -495,7 +499,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             if (op.Is("offset"))
             {
                 var at = all.FirstOrDefault(o => o.Text == "at" && o.Label == op.Label);
-                var presence = at == null || op.Condition == null ? "any" : Presence(at).TrimEnd('?');
+                var presence = at == null || op.Condition == null ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
                 op = Op.Of(presence == "" ? $"offset({op.Label})" : $"offset({op.Label}: {presence})", "");
             }
             else if (op.Text == "at")
@@ -535,9 +539,10 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     /// <summary>The section or shape an offset belongs to, with a question mark if it can still be missing.</summary>
     private string Presence(Op at)
     {
+        // The reader also accepts 0
+        var optional = System.Text.RegularExpressions.Regex.IsMatch(at.ReadCondition ?? "", @"^(\w+ && |Shape\.HasShapeData && )?\w+ != 0L?$") ? "?" : "";
         if (at.Condition == null)
-            return "";
-        var optional = at.ReadCondition != at.Condition && at.ReadCondition?.StartsWith(at.Condition + " && ") == true ? "?" : "";
+            return optional == "" ? "" : "any?";
         if (at.Condition == "Shape.HasShapeData")
             return "shape" + optional;
         if (at.Body.FirstOrDefault(op => op.Is("section")) is { } section)

@@ -112,9 +112,14 @@ fn check_files<T: SoulsFile + Serialize>(folder: &str, differs: &[&str]) -> Vec<
 fn nva_files() {
     // C# reads it, but without its connections, and then can't write it
     let names = check_files::<Nva>("nva", &["connections_missing"]);
-    assert_eq!(names.len(), 7 * 5 + 4 + 14);
+    assert_eq!(names.len(), 7 * 5 + 4 + 15);
     let default = Nva::default().to_bytes().unwrap();
     assert_bytes("nva/default", &fixture("nva/default.bin"), &default);
+
+    let navmesh = nva::Navmesh { connected_navmeshes: vec![5], ..Default::default() };
+    let navmeshes = Some(nva::Section { version: 4, entries: vec![navmesh] });
+    let new = Nva { navmeshes, ..Nva::without_sections(nva::NvaVersion::EldenRing) }.to_bytes().unwrap();
+    assert_bytes("nva/new_navmesh", &fixture("nva/new_navmesh.bin"), &new);
 }
 
 #[test]
@@ -125,7 +130,7 @@ fn nvc_files() {
 
 #[test]
 fn nvm_files() {
-    assert_eq!(check_files::<Nvm>("nvm", &[]).len(), 12);
+    assert_eq!(check_files::<Nvm>("nvm", &[]).len(), 18);
 }
 
 #[test]
@@ -136,7 +141,7 @@ fn mcp_files() {
 
 #[test]
 fn mcg_files() {
-    assert_eq!(check_files::<Mcg>("mcg", &[]).len(), 10);
+    assert_eq!(check_files::<Mcg>("mcg", &[]).len(), 16);
     let mcg = Mcg { nodes: vec![mcg::Node::default()], ..Mcg::default() };
     assert_bytes("mcg/le_only_nodes", &fixture("mcg/le_only_nodes.bin"), &mcg.to_bytes().unwrap());
 }

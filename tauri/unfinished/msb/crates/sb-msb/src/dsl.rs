@@ -143,7 +143,7 @@ macro_rules! entries {
                         fields.extend(new.data.object().object_type().fields.iter().cloned());
                         Arc::new(TypeDesc {
                             name: KINDS[kind].type_name.into(),
-                            variant_of: Some($name.into()),
+                            variant_of: (KINDS[kind].type_name != $name).then(|| $name.into()),
                             fields,
                         })
                     })
@@ -166,7 +166,7 @@ macro_rules! entries {
 
             const KINDS: &[Kind] = &[$(Kind {
                 name: stringify!($kind),
-                type_name: concat!($name, "+", stringify!($kind)),
+                type_name: $crate::kind_type_name($name, stringify!($type), stringify!($kind), concat!($name, "+", stringify!($kind))),
                 list: $list,
                 number: $number,
             }),*];
@@ -213,7 +213,7 @@ macro_rules! entries {
                 const PARAM_NAME: &'static str = $param_name;
                 const VERSION: i32 = $version;
                 const NAME_ENCODING: $crate::Encoding = $crate::Encoding::$encoding;
-                const UNIQUE_NAMES: bool = $crate::names_unique!($unique);
+                const NAMES: $crate::Names = $crate::names!($unique);
                 const KINDS: &'static [Kind] = KINDS;
 
                 fn new_of(kind: usize) -> Self {
@@ -224,7 +224,7 @@ macro_rules! entries {
                     })*
                     let Some((data, name)) = chosen else { panic!("{} has no kind {kind}", stringify!($type)) };
                     let mut entry = Self { $($field: $default,)* data };
-                    entry.name = name;
+                    entry.set_name(name);
                     entry
                 }
 
@@ -250,14 +250,6 @@ macro_rules! entries {
 
                 fn describe_kind(kind: usize) -> TypeRef {
                     TypeRef::Shared(TYPES[kind].clone())
-                }
-
-                fn name(&self) -> &str {
-                    &self.name
-                }
-
-                fn set_name(&mut self, name: String) {
-                    self.name = name;
                 }
 
                 fn label(&self) -> String {
@@ -293,12 +285,15 @@ macro_rules! entries {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! names_unique {
+macro_rules! names {
     (unique) => {
-        true
+        $crate::Names::Unique
     };
     (as_is) => {
-        false
+        $crate::Names::AsIs
+    };
+    (none) => {
+        $crate::Names::None
     };
 }
 
@@ -306,6 +301,15 @@ macro_rules! names_unique {
 #[doc(hidden)]
 #[macro_export]
 macro_rules! entry_fields {
+    (name) => {
+        fn name(&self) -> &str {
+            &self.name
+        }
+
+        fn set_name(&mut self, name: String) {
+            self.name = name;
+        }
+    };
     (model_name) => {
         fn model_name(&self) -> Option<&str> {
             self.model_name.as_deref()
@@ -468,6 +472,13 @@ macro_rules! read_op {
         $v.$index = index as _;
         $v.$field = $cx.name_at($crate::ParamId::$param, $crate::kind_name!($($kind)?), index)?;
     };
+    ($v:ident, $r:ident, $cx:ident; count($file:ident, $field:ident)) => {
+        let count = <$file as $crate::file::FileValue>::read($r)?;
+        $cx.set_count(stringify!($field), count.into())?;
+    };
+    ($v:ident, $r:ident, $cx:ident; items($field:ident)) => {
+        $v.$field = $crate::file::read_items(stringify!($field), $r, $cx)?
+    };
     ($v:ident, $r:ident, $cx:ident; nested($field:ident)) => {
         $crate::file::Layout::read(&mut $v.$field, $r, $cx)?
     };
@@ -494,6 +505,9 @@ macro_rules! read_op {
     };
     ($v:ident, $r:ident, $cx:ident; id($file:ident)) => {
         <$file as $crate::file::FileValue>::read($r)?
+    };
+    ($v:ident, $r:ident, $cx:ident; shown_id($file:ident, $field:ident)) => {
+        $v.$field = <$file as $crate::file::FileValue>::read($r)?
     };
     ($v:ident, $r:ident, $cx:ident; own_id($file:ident, $field:ident)) => {
         $v.$field = <$file as $crate::file::FileValue>::read($r)?
@@ -619,6 +633,14 @@ macro_rules! write_op {
     ($v:ident, $w:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
         $crate::write_op!($v, $w, $cx; refs($file, $param $(.$kind)?, $field))
     };
+    ($v:ident, $w:ident, $cx:ident; count($file:ident, $field:ident)) => {
+        $crate::file::FileValue::write(&($v.$field.len() as $file), $w)
+    };
+    ($v:ident, $w:ident, $cx:ident; items($field:ident)) => {
+        for item in &$v.$field {
+            $crate::file::Layout::write(item, $w, $cx)?;
+        }
+    };
     ($v:ident, $w:ident, $cx:ident; nested($field:ident)) => {
         $crate::file::Layout::write(&$v.$field, $w, $cx)?
     };
@@ -642,6 +664,9 @@ macro_rules! write_op {
         <$file as $crate::file::FileValue>::write(&($crate::Entry::kind($v).number as $file), $w)
     };
     ($v:ident, $w:ident, $cx:ident; id($file:ident)) => {
+        <$file as $crate::file::FileValue>::write(&($cx.id as $file), $w)
+    };
+    ($v:ident, $w:ident, $cx:ident; shown_id($file:ident, $field:ident)) => {
         <$file as $crate::file::FileValue>::write(&($cx.id as $file), $w)
     };
     ($v:ident, $w:ident, $cx:ident; own_id($file:ident, $field:ident)) => {
@@ -788,7 +813,8 @@ macro_rules! is_kind {
 }
 
 /// Declares the file of a game: a struct with its params in the order of the file, their reading and writing, and
-/// [`Msb`](crate::Msb). What is around the params is up to the game's `SoulsFile` implementation.
+/// [`Msb`](crate::Msb), which only shows the params with a C# name. What is around the params is up to the game's
+/// `SoulsFile` implementation.
 ///
 /// ```text
 /// msb! {
@@ -801,7 +827,7 @@ macro_rules! is_kind {
 #[macro_export]
 macro_rules! msb {
     ($(#[$meta:meta])* pub struct $type:ident: $format:expr => {
-        $($(#[$field_meta:meta])* $field:ident $label:literal: $field_type:ty = $default:expr),* $(,)?
+        $($(#[$field_meta:meta])* $field:ident $($label:literal)?: $field_type:ty = $default:expr),* $(,)?
     }) => {
         $(#[$meta])*
         #[derive(Debug, Clone, PartialEq)]
@@ -855,11 +881,15 @@ macro_rules! msb {
 
         impl $crate::Msb for $type {
             fn params(&self) -> Vec<(&'static str, &dyn $crate::MsbParam)> {
-                vec![$(($label, &self.$field)),*]
+                let mut params: Vec<(&str, &dyn $crate::MsbParam)> = Vec::new();
+                $($(params.push(($label, &self.$field));)?)*
+                params
             }
 
             fn params_mut(&mut self) -> Vec<(&'static str, &mut dyn $crate::MsbParam)> {
-                vec![$(($label, &mut self.$field)),*]
+                let mut params: Vec<(&str, &mut dyn $crate::MsbParam)> = Vec::new();
+                $($(params.push(($label, &mut self.$field));)?)*
+                params
             }
 
             fn missing_references(&self) -> $crate::private::Result<Vec<$crate::MissingReference>> {

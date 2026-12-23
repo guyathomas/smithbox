@@ -23,7 +23,7 @@ public static class Program
         foreach (var line in generator.Report.Lines)
             Console.WriteLine(line);
         foreach (var hook in generator.Hooks)
-            Console.WriteLine($"HOOK {hook.Name} on {hook.Type}\n  read:\n    {hook.Read.Replace("\n", "\n    ")}\n  write:\n    {hook.Write.Replace("\n", "\n    ")}");
+            Console.WriteLine($"HOOK {hook.Name} on {hook.Type}\n  read:\n    {hook.Read.Replace("\n", "\n    ")}\n  write:\n    {(hook.Write ?? "").Replace("\n", "\n    ")}");
         return 0;
     }
 }

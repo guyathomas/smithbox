@@ -2,7 +2,7 @@
 //! reads damaged ones.
 
 use sb_io::{Error, Reader, Result, SoulsFile};
-use sb_scripts::bhv::{BhvKind, State, Transition};
+use sb_scripts::bhv::{BhvKind, State, StructD, Transition};
 use sb_scripts::edd::CommandDesc;
 use sb_scripts::mqb::{
     Cut, DataType, Event, MqbVersion, Parameter, ParameterValue, Point, PointValue, Resource, Sequence, Timeline,
@@ -319,6 +319,51 @@ fn mqb_values_that_do_not_fit_fail() {
     assert!(Mqb { unused_timeline_slots: usize::MAX, ..Mqb::new(MqbVersion::DarkSouls3) }.to_bytes().is_err());
 }
 
+/// Reads a file whose lists were made to overlap, which would take up many times its size.
+fn check_overlapping<T: SoulsFile>(data: &[u8]) {
+    let before = IN_USE.get();
+    PEAK.set(before);
+    assert!(read::<T>(data, false).is_err_and(|e| e.to_string().contains("overlap")));
+    let used = (PEAK.get() - before) as usize;
+    assert!(used <= MEMORY_BASE + MEMORY_FACTOR * data.len(), "{used} bytes");
+}
+
+fn put(data: &mut [u8], position: usize, values: &[u32]) {
+    let bytes: Vec<u8> = values.iter().flat_map(|v| v.to_le_bytes()).collect();
+    data[position..position + bytes.len()].copy_from_slice(&bytes);
+}
+
+fn get(data: &[u8], position: usize) -> u32 {
+    u32::from_le_bytes(data[position..position + 4].try_into().unwrap())
+}
+
+#[test]
+fn overlapping_mqb_lists_fail() {
+    let sequence = |points| Sequence { points: vec![Point::default(); points], ..Sequence::default() };
+    let mut sequences = vec![sequence(0); 99];
+    sequences.push(sequence(500));
+    let mut parameters = vec![Parameter::default(); 99];
+    parameters.push(Parameter { sequences, ..Parameter::default() });
+    let mqb =
+        Mqb { resources: vec![Resource { parameters, ..Resource::default() }], ..Mqb::new(MqbVersion::DarkSouls3) };
+    let mut data = mqb.to_bytes().unwrap();
+    assert!(read::<Mqb>(&data, false).unwrap() == mqb);
+
+    // Every parameter gets the sequences of the last, and every sequence the points of the last
+    let sequence_info = |i: usize| 0xD4 + i * 0x60 + 0x50;
+    let sequences = get(&data, sequence_info(99));
+    for i in 0..99 {
+        put(&mut data, sequence_info(i), &[sequences, 100]);
+    }
+    let sequences = sequences as usize;
+    let points = get(&data, sequences + 99 * 0x1C + 0x14);
+    for i in 0..99 {
+        put(&mut data, sequences + i * 0x1C + 4, &[500]);
+        put(&mut data, sequences + i * 0x1C + 0x14, &[points]);
+    }
+    check_overlapping::<Mqb>(&data);
+}
+
 // ----------------------------------------------------------------------------------------------------------------- EDD
 
 /// Everything in the file, as the C# generator puts it together too.
@@ -388,6 +433,51 @@ fn edited_bhv_matches() {
 fn damaged_bhv_matches() {
     check_damaged("bhv", 700, |bhv: &Bhv| bhv.to_bytes());
     check_fails_cleanly::<Bhv>("bhv");
+}
+
+#[test]
+fn overlapping_bhv_lists_fail() {
+    const STATES: usize = 0x80;
+    // Every state gets the transitions of the last, and every transition the conditions of the last
+    let transition = |conditions| Transition {
+        conditions: vec![Default::default(); conditions],
+        params: Vec::new(),
+        ..Transition::default()
+    };
+    let mut bhv = Bhv { states: vec![State::default(); 100], ..Bhv::default() };
+    bhv.states[99].transitions = vec![transition(0); 100];
+    bhv.states[99].transitions[99] = transition(1000);
+    let mut data = bhv.to_bytes().unwrap();
+    assert!(read::<Bhv>(&data, false).unwrap() == bhv);
+    let transitions = get(&data, STATES + 99 * 0xA0 + 8);
+    for i in 0..99 {
+        put(&mut data, STATES + i * 0xA0 + 8, &[transitions, 100]);
+    }
+    let transitions = transitions as usize + 0x20;
+    let conditions = get(&data, transitions + 99 * 0x20 + 4);
+    for i in 0..99 {
+        put(&mut data, transitions + i * 0x20 + 4, &[conditions, 1000]);
+    }
+    check_overlapping::<Bhv>(&data);
+
+    // Every struct D gets the struct DAs of the last
+    let mut struct_ds = vec![StructD::default(); 1000];
+    struct_ds[999].struct_das = vec![vec![0; 0x30]; 1000];
+    let mut data = Bhv { struct_ds, ..Bhv::default() }.to_bytes().unwrap();
+    let struct_das = get(&data, STATES + 999 * 0x20);
+    for i in 0..999 {
+        put(&mut data, STATES + i * 0x20, &[struct_das, 1000]);
+    }
+    check_overlapping::<Bhv>(&data);
+
+    // Every string is the last
+    let mut strings = vec![String::new(); 10000];
+    strings[9999] = "a".repeat(20000);
+    let mut data = Bhv { strings: Some(strings), ..Bhv::default() }.to_bytes().unwrap();
+    let offsets = STATES + 2;
+    let last: [u8; 2] = data[offsets + 9999 * 2..][..2].try_into().unwrap();
+    data[offsets..][..10000 * 2].as_chunks_mut().0.fill(last);
+    check_overlapping::<Bhv>(&data);
 }
 
 #[test]

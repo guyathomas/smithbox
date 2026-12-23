@@ -262,7 +262,7 @@ fn damaged_console_textures_fail_cleanly() {
         };
         let before = IN_USE.get();
         PEAK.set(before);
-        let t = std::time::Instant::now(); let ok = texture.headerize().is_ok(); succeeded += usize::from(ok); if t.elapsed().as_millis() > 200 { eprintln!("{i} {ok} {:?} {} {:?} mips {} len {length} {:?}", t.elapsed(), texture.format, texture.header, texture.mipmaps, texture.platform); }
+        succeeded += usize::from(texture.headerize().is_ok());
         let used = (PEAK.get() - before) as usize;
         // A byte of ASTC is up to 36 of the result, which is copied once
         assert!(used < (4 << 20) + 160 * length, "{i}: {used} bytes for {length}");
