@@ -5,18 +5,28 @@
 //! it made, or refuses with the reason for the user.
 
 mod animations;
+mod binding;
 mod character;
+mod deletion;
 mod duplicate;
 mod edit;
 mod events;
+mod modifiers;
+mod name_deletion;
 mod placement;
 mod states;
+mod variables;
 
+pub use binding::BindableMember;
 pub use character::open_character_file;
+pub use deletion::{DeletedPlace, GeneratorDeletion, Note};
 pub use duplicate::{Duplicate, NewAction};
 pub use edit::{BehaviorEdit, Context, Operation};
 pub use events::Event;
+pub use modifiers::ModifierHolders;
+pub use name_deletion::{DeletedEvent, EventDeletion, VariableDeletion};
 pub use placement::Placement;
+pub use variables::{VariableSnapshot, VariableType};
 
 use sb_contract::Registry;
 
