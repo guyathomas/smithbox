@@ -178,6 +178,9 @@ impl Camera {
 }
 
 fn interpolate(a: &Matrix4x4, b: &Matrix4x4, amount: f32) -> Matrix4x4 {
+    if amount <= 0.0 {
+        return *a;
+    }
     let (from, to) = (a.decompose(), b.decompose());
     match (from.rotation, to.rotation) {
         (Some(from_rotation), Some(to_rotation)) => {

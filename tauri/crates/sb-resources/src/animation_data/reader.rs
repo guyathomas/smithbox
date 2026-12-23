@@ -1,7 +1,7 @@
 //! Reads skeletons and clips from Havok files, whatever their container and SDK.
 
 use std::borrow::Cow;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use sb_anim::spline::SplineBlocks;
@@ -102,37 +102,34 @@ impl AnimationReader {
             by_name.entry(binding.original_skeleton_name).or_insert(binding);
         }
 
-        let mut decoded = HashSet::new();
-        let mut repeated = 0_usize;
-        let mut tracks = Vec::new();
-        for view in &skeletons {
-            let skeleton = skeleton_data(view)?;
-            let binding = by_name.get(&view.name).copied().or(match (&skeletons[..], &bindings[..]) {
+        let clip_of = |skeleton: &Skeleton| {
+            let binding = by_name.get(&skeleton.name).copied().or(match (&skeletons[..], &bindings[..]) {
                 // A file with one of each needn't name the skeleton
                 ([_], [binding]) => Some(binding),
                 _ => None,
-            });
-            let animation = binding.and_then(|binding| binding.animation).and_then(|id| {
-                let animation = Animation::of(&document.objects, id)?;
-                Some((id, animation))
-            });
-            let clip = match animation {
-                None => None,
-                Some((id, animation)) => {
-                    // In a damaged file every skeleton can have the same large clip
-                    if !decoded.insert(id) {
-                        repeated = repeated.saturating_add(decoded_size(&animation)?);
-                        if repeated > MAX_REPEATED_SIZE {
-                            let message = "The file binds one animation to too many skeletons.";
-                            return Err(Error::invalid_data(message).into());
-                        }
-                    }
-                    build_clip(&animation, binding, &skeleton, document.info.big_endian)?
-                }
-            };
-            tracks.push(SceneTrack { skeleton, clip });
+            })?;
+            Some((binding, Animation::of(&document.objects, binding.animation?)?))
+        };
+        let clips: Vec<_> = skeletons.iter().map(clip_of).collect();
+        let mut size = 0_usize;
+        for (_, animation) in clips.iter().flatten() {
+            size = size.saturating_add(decoded_size(animation)?);
         }
-        Ok(tracks)
+        if size > MAX_SCENE_SIZE {
+            return Err(Error::invalid_data("The file's clips are larger than any cutscene needs.").into());
+        }
+
+        let track = |(skeleton, clip): (&Skeleton, Option<(&Binding, Animation)>)| {
+            let skeleton = skeleton_data(skeleton)?;
+            let clip = match clip {
+                Some((binding, animation)) => {
+                    build_clip(&animation, Some(binding), &skeleton, document.info.big_endian)?
+                }
+                None => None,
+            };
+            Ok(SceneTrack { skeleton, clip })
+        };
+        skeletons.iter().zip(clips).map(track).collect()
     }
 
     /// The clip of a file with one, for the skeleton it is bound to. `None` when the file has no clip of a kind that
@@ -181,8 +178,9 @@ impl AnimationReader {
     }
 }
 
-/// What a file may take that binds one animation to several skeletons, beyond what each animation takes once.
-const MAX_REPEATED_SIZE: usize = 256 << 20;
+/// The most bytes the clips of a scene may take: a minute at 30 frames a second with 150 characters of 100 bones. A small
+/// damaged file can have many large clips, or bind the same one to every skeleton.
+const MAX_SCENE_SIZE: usize = 1 << 30;
 
 /// The profile to read a file with. Reading fails with the same error, but there it can't be told from others.
 fn version_of(game: &'static HavokProfile, info: &HavokFileInfo) -> Result<&'static HavokProfile> {
@@ -265,14 +263,18 @@ fn counts(animation: &Animation) -> Frames {
 
 /// About how many bytes a clip takes, at most.
 fn decoded_size(animation: &Animation) -> sb_io::Result<usize> {
-    let transforms = match animation {
+    let size = |transforms: usize, floats: usize| {
+        transforms.saturating_mul(size_of::<QsTransform>()).saturating_add(floats.saturating_mul(4))
+    };
+    Ok(match animation {
         // A track without data has 4 bytes in the file, and its three parts take up to 80 here
-        Animation::Spline(spline) => return Ok(spline.data.len().saturating_mul(20)),
-        Animation::Interleaved(interleaved) => interleaved.transform_count(),
+        Animation::Spline(spline) => spline.data.len().saturating_mul(20),
+        Animation::Interleaved(interleaved) => size(interleaved.transform_count(), interleaved.floats.len()),
         Animation::Quantized(quantized) => {
             let frames = quantized.pose_count()?.max(0) as usize;
-            frames.saturating_mul(quantized.transform_track_count.max(0) as usize)
+            let Frames { track_count, float_track_count, .. } = counts(animation);
+            // sb-anim decodes no larger ones, but the counts of a damaged file can be anything
+            frames.saturating_mul(size(track_count, float_track_count)).min(256 << 20)
         }
-    };
-    Ok(transforms.saturating_mul(size_of::<QsTransform>()))
+    })
 }

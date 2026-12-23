@@ -1079,7 +1079,8 @@ internal static class Names
         [
             "c2010.anibnd.dcx", "c2010_div01.anibnd.dcx", "C2010_Div00.anibnd", "c2010_a.anibnd.dcx", "c2010_B.anibnd.dcx", "c2010_.anibnd", "c20101.anibnd.dcx", "c2010.chrbnd.dcx",
             "c2010.anibnd", "xc2010.anibnd", "c2010x_a.anibnd", "c2010_a.b.anibnd.dcx", "c2010_a_b.anibnd.dcx", "c2010_aab.anibnd.dcx", "c2010.anibnd.dcx.bak", "c0000.anibnd.dcx",
-            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx", "c2010_éa.anibnd.dcx"
+            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx", "c2010_éa.anibnd.dcx", "c2010_ßa.anibnd.dcx", "c2010_ıa.anibnd.dcx", "c2010_\U0001F600.anibnd.dcx",
+            "c2010_ａa.anibnd.dcx"
         ];
         var folder = Directory.CreateTempSubdirectory("animation_data").FullName;
         object[] binders;
@@ -1101,6 +1102,12 @@ internal static class Names
         [
             [], ["a.flver"], [@"N:\a\AEG001_420_1.anibnd", @"N:\a\aeg001_420.ANIBND.dcx", "x.anibnd"], [@"N:\aeg001_420.anibnd\b.flver", "c.anibnd_old", "aeg001_420.anibnd"], ["AEG001_420.flver", "b.anibnd"]
         ];
+        // Some of those that Packages wrote
+        (ProjectType Game, string File)[] anibnds =
+        [
+            (ProjectType.DES, "des/chr/c2040.anibnd.dcx"), (ProjectType.DES, "des/chr/c2049.anibnd.dcx"), (ProjectType.DS1, "ds1/chr/c2000.anibnd"), (ProjectType.DS1, "ds1/chr/c2041.anibnd"),
+            (ProjectType.DS3, "ds3/chr/c2050_b.anibnd.dcx"), (ProjectType.DS3, "ds3/asset/o000100.objbnd.dcx")
+        ];
         ProjectType[] games = [ProjectType.DES, ProjectType.ER];
         int[] ids = [-1, 0, 999999, 1000000, 999999999, 1000000000, int.MaxValue];
         fixtures.Json("animation_data/names.json", new
@@ -1115,6 +1122,10 @@ internal static class Names
             {
                 Game = g.ToString(), Id = id, Name = n, Is = AnimationPackage.IsAnimationFile(g, id, n)
             }))),
+            HasAnimations = anibnds.Select(a => new
+            {
+                Game = a.Game.ToString(), a.File, Has = AnimationPackage.ListsAnimations(a.Game, File.ReadAllBytes(Path.Join(fixtures.Directory, "animation_data/anibnds", a.File)))
+            }),
             SkeletonIds = new[] { AnimationPackage.SkeletonBinderId([1, 4000000, 1000000]), AnimationPackage.SkeletonBinderId([]) },
             Supported = Enum.GetValues<ProjectType>().Where(AnimationPackage.IsSupportedGame).Select(g => g.ToString()),
             Legacy = Enum.GetValues<ProjectType>().Where(AnimationPackage.UsesLegacyBinders).Select(g => g.ToString())

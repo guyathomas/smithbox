@@ -63,6 +63,11 @@ impl GameBinder {
         self.files().iter().find(|file| file.id == id)
     }
 
+    /// Whether any of the files is a clip, without reading them. See [`is_animation_file`].
+    pub fn has_animations(&self, game: ProjectType) -> bool {
+        self.files().iter().any(|file| is_animation_file(game, file.id, file_name(file)))
+    }
+
     /// The anibnd of a model in the container of an object or asset. See [`find_nested_anibnd`].
     pub fn nested_anibnd(&self, model: &str) -> Option<&BinderFileHeader> {
         let files = self.files();

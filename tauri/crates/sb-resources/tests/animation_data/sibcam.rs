@@ -50,6 +50,25 @@ fn cameras_that_share_keys() {
     assert_eq!(error.to_string(), "The camera animation has more keys than fit in it.");
 }
 
+/// So close to a key that the way to the next one rounds to 0, the camera is right on it. A turn that is taken apart and
+/// put together again differs in its last bits.
+#[test]
+fn just_after_a_key() {
+    let mut data = shared_keys(1, 2);
+    let numbers = data.len() / 4;
+    let mut set = |at: usize, value: u32| data[at * 4..at * 4 + 4].copy_from_slice(&value.to_le_bytes());
+    // The second key's frame, and the place of the only point, which is position and rotation at once
+    set(numbers - 11, 100);
+    set(8, (numbers as u32 - 3) * 4);
+    for (axis, value) in [0.3_f32, 0.5, 0.7].into_iter().enumerate() {
+        set(numbers - 3 + axis, value.to_bits());
+    }
+    let camera = Sibcam::read(&data).unwrap().unwrap();
+    assert_eq!(camera.last_key_frame(), 100);
+    assert_ne!(camera.sample(1e-9), camera.sample(0.0));
+    assert_eq!(camera.sample(f32::from_bits(1)), camera.sample(0.0));
+}
+
 #[test]
 fn negative_counts() {
     for at in [0x1C, 0x28] {

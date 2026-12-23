@@ -103,8 +103,20 @@ pub fn find_character_binders(files: &dyn FileSystem, container: &VfsPath, model
     let keys: HashSet<_> = names.iter().map(|file| to_lower_invariant(&file.name)).collect();
     names.retain(|file| !keys.contains(&(to_lower_invariant(&file.name) + ".dcx")));
 
-    names.sort_by_cached_key(|file| (stem(&file.name).encode_utf16().count(), file.name.to_uppercase()));
+    names.sort_by_cached_key(|file| (stem(&file.name).encode_utf16().count(), to_upper(&file.name)));
     names.iter().map(|file| folder.join(&file.name)).collect()
+}
+
+/// What .NET compares by when it ignores case. `to_uppercase` has two letters for some, such as ß.
+fn to_upper(text: &str) -> String {
+    let upper = |c: char| {
+        let mut upper = c.to_uppercase();
+        match (upper.next(), upper.next()) {
+            (Some(upper), None) if c != 'ı' => upper,
+            _ => c,
+        }
+    };
+    text.chars().map(upper).collect()
 }
 
 impl AnimationPackage {

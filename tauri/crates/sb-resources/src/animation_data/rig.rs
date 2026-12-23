@@ -194,7 +194,7 @@ impl ModelRig {
             return Err(Error::invalid_data(format!("The model's node {node} is below itself.")));
         }
 
-        let locals: Vec<_> = nodes.iter().map(node_local_transform).collect();
+        let locals: Vec<_> = nodes.iter().map(Node::compute_local_transform).collect();
         let mut worlds = vec![Matrix4x4::IDENTITY; nodes.len()];
         for &node in &order {
             worlds[node] = world_matrix(node, &parents, &locals, &worlds);
@@ -315,15 +315,6 @@ pub fn rigid_vertex_node(mesh: &flver0::Mesh, vertex: &Vertex, has_bone_indices:
     }
     let used = mesh.bone_indices.iter().take_while(|&&node| node >= 0);
     used.copied().nth(usize::try_from(vertex.bone_indices[0]).ok()?).map(i32::from)
-}
-
-/// The transform from the space of a node to that of its parent, with the rounding of .NET.
-pub fn node_local_transform(node: &Node) -> Matrix4x4 {
-    Matrix4x4::from_scale(node.scale)
-        * Matrix4x4::from_rotation_x(node.rotation.x)
-        * Matrix4x4::from_rotation_z(node.rotation.z)
-        * Matrix4x4::from_rotation_y(node.rotation.y)
-        * Matrix4x4::from_translation(node.translation)
 }
 
 /// How far up a node's own matrices are multiplied. No model is anywhere near as deep.

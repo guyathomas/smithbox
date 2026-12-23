@@ -1,12 +1,12 @@
 //! The animations of made-up characters and assets, with one folder for each game.
 
 use crate::clips::{check_clip, check_skeleton};
-use crate::{game, integer, json, list, number, numbers, path, text, Values, OPTIONS};
+use crate::{file, game, integer, json, list, number, numbers, path, text, Values, OPTIONS};
 use sb_contract::{ProjectType, Result};
 use sb_project::vfs::{FileSystem, Listed, Source, VfsPath};
 use sb_resources::animation_data::{
     animation_set_names, find_character_binders, find_nested_anibnd, is_animation_file, is_supported_game, skeleton_id,
-    uses_legacy_binders, AnimatedModel, AnimationPackage, ModelKind,
+    uses_legacy_binders, AnimatedModel, AnimationPackage, GameBinder, ModelKind,
 };
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -188,6 +188,12 @@ fn names() {
     for file in list(&expected["Animations"]) {
         let is = is_animation_file(game(&file["Game"]), integer(&file["Id"]) as i32, text(&file["Name"]));
         assert_eq!(file["Is"], is, "{file}");
+    }
+    for expected in list(&expected["HasAnimations"]) {
+        let game = game(&expected["Game"]);
+        let file = file(&format!("anibnds/{}", text(&expected["File"])));
+        let binder = GameBinder::open(game, file, &OPTIONS).unwrap();
+        assert_eq!(expected["Has"], binder.has_animations(game), "{expected}");
     }
     let ids = [skeleton_id([1, 4_000_000, 1_000_000]), skeleton_id([])];
     assert_eq!(expected["SkeletonIds"], Value::from(ids.to_vec()));

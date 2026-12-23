@@ -53,10 +53,7 @@ pub use package::{
 };
 pub use pose::{ModelPose, PoseLayer};
 pub use reader::{AnimationReader, ReadError, SceneTrack};
-pub use rig::{
-    has_bone_indices, node_local_transform, rigid_vertex_node, MeshRig, MeshSkin, Model, ModelRig, RigDummy, RigNode,
-    SkinVertex,
-};
+pub use rig::{has_bone_indices, rigid_vertex_node, MeshRig, MeshSkin, Model, ModelRig, RigDummy, RigNode, SkinVertex};
 pub use root_motion::{RootMotion, RootMotionScale};
 pub use sb_anim::QsTransform;
 pub use sibcam::Sibcam;

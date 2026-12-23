@@ -3,11 +3,11 @@
 use crate::packages::{Files, Log};
 use crate::{file, game, json, list, path, reader, text, OPTIONS};
 use sb_contract::ProjectType;
-use sb_havok::{HavokDocument, HavokProfile, Record, Value};
+use sb_havok::{HavokDocument, HavokProfile, ObjectId, Record, Value};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_resources::animation_data::{
-    AnimatedModel, AnimationPackage, Clip, ModelKind, ModelPose, ModelRig, PoseLayer, RootMotionScale, Sibcam,
-    SkeletonData,
+    AnimatedModel, AnimationPackage, Clip, ModelKind, ModelPose, ModelRig, PoseLayer, ReadError, RootMotionScale,
+    SceneTrack, Sibcam, SkeletonData,
 };
 use std::sync::Arc;
 
@@ -165,37 +165,85 @@ fn cameras() {
     assert!(read > 100, "{read}");
 }
 
+/// A made-up cutscene: a file with one clip to which skeletons, and clips of their own for them, can be added.
+struct Scene {
+    document: HavokDocument,
+    container: ObjectId,
+    skeleton: ObjectId,
+    binding: ObjectId,
+    animation: ObjectId,
+}
+
+impl Scene {
+    fn new(name: &str, animation: &str) -> Self {
+        let profile = HavokProfile::from_game("DS3").unwrap();
+        let mut document = HavokDocument::read(&unpacked(name), profile, None).unwrap();
+        let find = |class| document.objects.iter().find(|(_, record)| record.ty().is_a(class)).unwrap().0;
+        let (container, animation) = (find("hkaAnimationContainer"), find(animation));
+        let (skeleton, binding) = (find("hkaSkeleton"), find("hkaAnimationBinding"));
+        let name = document.objects.get(skeleton).unwrap().get("name").unwrap().clone();
+        document.objects.get_mut(binding).unwrap().set("originalSkeletonName", name).unwrap();
+        Self { document, container, skeleton, binding, animation }
+    }
+
+    fn object(&mut self, id: ObjectId) -> &mut Record {
+        self.document.objects.get_mut(id).unwrap()
+    }
+
+    /// Adds a copy of an object to a list of the file's container.
+    fn copy(&mut self, id: ObjectId, list: &str) -> ObjectId {
+        let copy = self.object(id).clone();
+        let copy = self.document.objects.add(copy);
+        self.object(self.container).list_mut(list).unwrap().push(Value::Pointer(Some(copy)));
+        copy
+    }
+
+    fn read(&self) -> Result<Vec<SceneTrack>, ReadError> {
+        reader(ProjectType::DS3).scene(&self.document.write().unwrap(), None)
+    }
+}
+
+const TOO_LARGE: &str = "The file's clips are larger than any cutscene needs.";
+
 /// A small file can bind a large clip to thousands of skeletons, each of which would get one of its own.
 #[test]
 fn scenes_that_repeat_a_clip() {
-    let profile = HavokProfile::from_game("DS3").unwrap();
-    let mut document = HavokDocument::read(&unpacked("clips/ds3_interleaved.hkx.dcx"), profile, None).unwrap();
-    let find = |document: &HavokDocument, class: &str| {
-        document.objects.iter().find(|(_, record)| record.ty().is_a(class)).unwrap().0
-    };
-    let skeleton = find(&document, "hkaSkeleton");
-    let binding = find(&document, "hkaAnimationBinding");
-    let animation = find(&document, "hkaInterleavedUncompressedAnimation");
-    let container = find(&document, "hkaAnimationContainer");
-
-    let name = document.objects.get(skeleton).unwrap().get("name").unwrap().clone();
-    document.objects.get_mut(binding).unwrap().set("originalSkeletonName", name).unwrap();
-    let transforms = document.objects.get_mut(animation).unwrap().list_mut::<Record>("transforms").unwrap();
+    let mut scene = Scene::new("clips/ds3_interleaved.hkx.dcx", "hkaInterleavedUncompressedAnimation");
+    let transforms = scene.object(scene.animation).list_mut::<Record>("transforms").unwrap();
     // Makes a clip of 0.8 MB
     transforms.extend(vec![transforms[0].clone(); 20_000]);
-
-    let reader = reader(ProjectType::DS3);
-    let mut scene = |more: usize| {
-        for _ in 0..more {
-            let copy = document.objects.get(skeleton).unwrap().clone();
-            let copy = document.objects.add(copy);
-            let container = document.objects.get_mut(container).unwrap();
-            container.list_mut("skeletons").unwrap().push(Value::Pointer(Some(copy)));
+    let mut add = |count| {
+        for _ in 0..count {
+            scene.copy(scene.skeleton, "skeletons");
         }
-        reader.scene(&document.write().unwrap(), None)
+        scene.read()
     };
-    let few = scene(3).unwrap();
+    let few = add(3).unwrap();
     assert_eq!(few.len(), 4);
     assert!(few.iter().all(|track| track.clip.is_some()));
-    assert_eq!(scene(400).unwrap_err().to_string(), "The file binds one animation to too many skeletons.");
+    assert_eq!(add(1400).unwrap_err().to_string(), TOO_LARGE);
+}
+
+/// What doesn't move is once in a quantized clip, so that a few bytes can hold a clip of 200 MB.
+#[test]
+fn scenes_of_large_clips() {
+    let mut scene = Scene::new("clips/ds3_quantized.hkx.dcx", "hkaQuantizedAnimation");
+    let (tracks, frames) = (85_u8, u16::MAX);
+    let mut header = vec![0; 0x28];
+    header[2] = tracks;
+    header[6..8].copy_from_slice(&frames.to_le_bytes());
+    let animation = scene.object(scene.animation);
+    animation.set("numberOfTransformTracks", Value::Int(tracks.into())).unwrap();
+    *animation.list_mut("data").unwrap() = header;
+
+    for i in 0..4 {
+        let name = Value::String(Some(format!("Actor {i}").into()));
+        let skeleton = scene.copy(scene.skeleton, "skeletons");
+        scene.object(skeleton).set("name", name.clone()).unwrap();
+        let animation = scene.copy(scene.animation, "animations");
+        let binding = scene.copy(scene.binding, "bindings");
+        scene.object(binding).set("originalSkeletonName", name).unwrap();
+        scene.object(binding).set("animation", Value::Pointer(Some(animation))).unwrap();
+    }
+    assert_eq!(scene.read().unwrap_err().to_string(), TOO_LARGE);
 }

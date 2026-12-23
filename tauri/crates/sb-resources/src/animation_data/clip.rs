@@ -218,7 +218,7 @@ fn tracks_of(count: usize, binding: &[i16], track_count: usize) -> Vec<Option<u3
 
 /// The block a frame is in, and the frame counted from the start of that block.
 fn block_of(frame: f32, frames_per_block: i32, block_count: usize) -> (usize, f32) {
-    let span = frames_per_block.saturating_sub(1);
+    let span = frames_per_block.wrapping_sub(1);
     let last = block_count.saturating_sub(1) as i32;
     let block = if span > 0 { ((frame / span as f32) as i32).clamp(0, last) } else { 0 };
     let in_block = frame - block.wrapping_mul(span) as f32;
