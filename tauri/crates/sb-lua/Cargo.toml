@@ -8,6 +8,7 @@ license.workspace = true
 
 [dependencies]
 sb-io.workspace = true
+sb-params = { path = "../sb-params" }
 
 [dev-dependencies]
 serde_json.workspace = true
