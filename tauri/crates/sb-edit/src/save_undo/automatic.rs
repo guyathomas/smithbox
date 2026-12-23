@@ -7,11 +7,11 @@ thread_local! {
 /// Runs a save that the user didn't ask for. What watches the files being written may then keep quiet about what it has
 /// said before.
 ///
-/// The mark is one of this thread. A save that goes on in another thread takes [`is_automatic_save`] there and runs in this
-/// again when it was set.
+/// The mark is one of this thread. A save that goes on in another thread asks [`is_automatic_save`] before it starts that one, and
+/// runs there in this again if it was set.
 pub fn automatic_save<R>(run: impl FnOnce() -> R) -> R {
     struct Outer(bool);
-    // Also after a panic, as the thread that saves by itself goes on
+    // Also after a panic, which the caller may catch
     impl Drop for Outer {
         fn drop(&mut self) {
             AUTOMATIC.set(self.0);

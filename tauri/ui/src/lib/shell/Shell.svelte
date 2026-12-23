@@ -22,11 +22,7 @@
   </div>
 </div>
 <div class="overlays">
-  {#key shell.selected}
-    {#if shell.selected !== null}
-      {#each overlays.keys() as id (id)}<Overlay {id} project={shell.selected} />{/each}
-    {/if}
-  {/key}
+  {#each overlays.keys() as id (id)}<Overlay {id} project={shell.selected} />{/each}
 </div>
 <UnsavedPrompt />
 <Messages />
@@ -51,7 +47,7 @@
     flex-direction: column;
   }
 
-  /* Over the panels, whose highest is 20, and under dialogs and menus, which are in the top layer */
+  /* Over the panels, whose highest is 20. Dialogs and the menus of the kit are in the top layer */
   .overlays {
     position: fixed;
     inset: 0;

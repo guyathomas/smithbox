@@ -76,7 +76,7 @@ normal: the feature hides itself. `service` gives the one registered last, so a 
 | `UsedBy` | what uses a param row, file or effect. Several can register; the results are joined | each editor's core package | param-references |
 | `Thumbnails` | a small picture of a texture, icon or model | visual-texture-core, renderer-icons, renderer-preview-capture | core-file-browser |
 | `FullModMerger` | merges one file type, bytes in and bytes out. One per extension | the `-merge` packages | param-merge-full-mod |
-| `ProjectExtension` | puts a part, a document or a hook on written files into each project that opens, before its editors load. Several can register | sb-gameread, sb-process | core-game-read-formats |
+| `ProjectExtension` | puts a part, a document or the one hook on written files into each project that opens, before its editors load. Several can register | sb-gameread, sb-process | core-game-read-formats |
 
 A new service is the integrator's change, not a package's.
 

@@ -452,7 +452,8 @@ fn a_crate_without_an_editor_adds_to_each_project() {
         program.host.read_project(id, |project| project.parts.get::<Extra>().map(drop)).unwrap();
     }
     assert_eq!(*seen.lock(), [(true, false); 2], "after the files, before the editors");
-    assert!(was_logged("an extension that fails"));
+    let missing = "A part of Smithbox is missing in this project: ";
+    assert!(was_logged(&format!("{missing}an extension that fails")) && was_logged(&format!("{missing}It crashed")));
 }
 
 #[test]
@@ -658,6 +659,7 @@ fn the_shown_editor_is_saved_by_itself() {
     program.set(id, 5);
     program.behaviour.save_fails.store(true, SeqCst);
     auto_save(&program.host);
+    assert!(!is_automatic_save(), "the mark ends with a save that fails");
     program.behaviour.save_fails.store(false, SeqCst);
     program.task("files/save-all", Some(id), Value::Null).unwrap();
     assert_eq!(folder.note("a"), "5");
