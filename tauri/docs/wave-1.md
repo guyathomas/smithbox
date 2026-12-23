@@ -105,19 +105,26 @@ files.status(&VfsPath) -> FileStatus
 `GUI`, `AppDataFolder.cs`.
 
 ```rust
-pub mod json;                    // to_string(&T, Encoder::Default | Relaxed), and reading with unknown keys kept
-pub struct Settings { pub interface: InterfaceSettings, pub param_editor: ParamEditorSettings, .. }    // shared value
-pub struct Keybinds; pub struct Theme; pub struct Localization;                                       // shared values
-localization.get("PARAM_ROWS"), .format(key, &[..])           // language, English, key; .NET {0} arguments
-AppData::root(), AppData::projects()                          // first v3 start copies the older folder, as in C#
+pub mod json;                    // to_string(&T, Encoder::Default | Relaxed), from_str; update(text, &old, &new, encoder) puts changes into a file
+pub struct Settings { pub interface: InterfaceSettings, pub param_editor: ParamEditorSettings, .. }    // shared value; fields have the C# names
+pub struct Keybinds { pub keys, pub mouse }; pub struct Theme; pub struct Localization; pub struct Startup;    // shared values
+localization.get("PARAM_ROWS"), .format(key, &[&count, &name])    // language, English, key; .NET {0} arguments
+AppData::root(), configuration(), projects()                  // first v3 start copies the older folder, as in C#. SMITHBOX_APP_DATA: another folder
 Assets::path("PARAM/ER/Defs")                                 // SMITHBOX_ASSETS, `Assets` beside the program, then src/Smithbox.Data/Assets
-Assets::path("Tauri/Localization")                            // the rewrite's own: in the last case tauri/assets/Localization
-Startup::load(); load_all(&Shared); save_changed(&Shared)     // only changed keys, read again first
+Assets::path("Tauri/Localization")                            // the rewrite's own: tauri/assets/Localization, unless the folder above has `Tauri`
+load_all(&Shared); save_changed(&Shared) -> Result<()>        // load_from(&Shared, folder) for tests. Only changed keys, read again first
+select_theme(&Shared, name), export_theme(..); select_language(&Shared, name)    // read files: in a task. The caller sends the event
+Startup::load()                                               // only reads, for what comes before load_all
 ```
 
-Commands: `settings/get`, `settings/set` (keys and values), `settings/keybinds`, `settings/theme`, `settings/localization` (the merged table).
-The 25 sections have hundreds of keys: write a `parity-app` generator that emits the Rust structs with names, types and defaults
-by reflection, then review and commit them.
+Settings are plain values: `shared.update::<Settings>(|s| ..)`, then send `settings-changed`. `save_changed` finds what changed, so the host calls it about once a
+second and at the end, outside any command. `load_all` logs with `tracing`, so that is set up before. A setting that can't be read keeps its default
+and stays in the file; C# gives up the whole file. Interface.json keeps the user's own colours while a theme is
+selected; C# writes the theme over them. `Interface_Selected_Theme` alone doesn't load the theme: use `select_theme`.
+
+Commands: `settings/get`, `settings/set` (keys and values, all or none), `settings/keybinds` (with `KeyboardEvent.code` and the text for menus), `settings/theme`,
+`settings/localization` (the merged table; a missing text is its key). The settings, colours and bindings are Rust tables written by `parity-app/Generators/CoreSettings.cs`.
+Run it again when the C# classes or texts change.
 **Used by** everything. **Tests**: the C# writes each file, Rust reads it and writes the same bytes; unknown keys survive; a broken
 file goes to `.bak`.
 

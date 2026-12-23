@@ -2,8 +2,8 @@
 
 pub mod settings;
 
-use sb_contract::Registry;
+pub use settings::*;
 
-pub fn register(r: &mut Registry) {
+pub fn register(r: &mut sb_contract::Registry) {
     r.module("sb-settings/settings", settings::register);
 }
