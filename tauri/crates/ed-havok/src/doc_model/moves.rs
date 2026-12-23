@@ -123,6 +123,18 @@ impl Moves {
         None
     }
 
+    /// The point that the document is at now.
+    pub fn len(&self) -> usize {
+        self.log.len()
+    }
+
+    /// Where a place is now that was right at a point.
+    pub fn follow(&self, place: &Place, point: usize) -> Place {
+        let mut place = place.clone();
+        self.since(point).iter().for_each(|step| step.carry(&mut place));
+        place
+    }
+
     /// The moves since a point, without those that were taken back.
     fn since(&self, point: usize) -> Vec<&Move> {
         let mut moves: Vec<&Move> = Vec::new();

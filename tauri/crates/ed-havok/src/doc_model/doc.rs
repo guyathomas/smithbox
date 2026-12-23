@@ -12,6 +12,7 @@ use sb_havok::{HavokDocument, ObjectGraph, ObjectId, Record};
 use super::action::States;
 use super::draft::Draft;
 use super::moves::{Moves, Target};
+use super::place::Place;
 
 /// An open Havok file, with an id of the project for each object.
 #[derive(Debug, Clone)]
@@ -89,6 +90,17 @@ impl HavokDoc {
     /// same, lists of the objects are right, but not the values in them.
     pub fn structure(&self) -> u64 {
         self.structure
+    }
+
+    /// A moment in the life of the document, for [`follow`](Self::follow).
+    pub fn moment(&self) -> usize {
+        self.moves.len()
+    }
+
+    /// Where something is now that was at a place in a moment before, as if it had been a reference. While it is taken out of
+    /// the document it is at a place that doesn't [exist](Place::exists).
+    pub fn follow(&self, place: &Place, moment: usize) -> Place {
+        self.moves.follow(place, moment)
     }
 
     /// Something that is made out of the document and kept until objects are added or removed. There is one of each type.
