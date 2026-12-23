@@ -1,0 +1,404 @@
+{
+  "Game": "DS3",
+  "Files": {
+    "game/mtd/allmaterialbnd.mtdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAHygAAAbORENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatVhvbFNVFP91LTIUYQIGY0wsaICE2JWxDYLI1q5IMLSra8GRvfn21r51zV77mvbVtUocGj8Sw5+EKC5+KR8QNSpGEgkBQkIiBv2gxC8SQ4wfjBBiDB8QE2rO67vr20v/3K7lLut9791zf/fc887vnHOfN+Drht5sWAKgv3QD9xbflqFe4HnjfsMiQ0pz6P2lUgcvgGKxWPzOXrpnvduQf89WlvEZY6ynBW0AfjfJGLBgfXAp0EZz2soyJ435rB9bCtDlCZPMY8Z81nd0GJj2sswGYz7rnR0Aqb3PJPOHMcb64ErgEQBn7dX16V8NLAawwlGW2WpsiPV/Pw20A4g6gAC2QcDL8CEIAVFI0CBBwG4EEMZODGEIgxhEGCKmEUcSveiGgAQ0RCEggk1w638ivFARRR4uY7R5dD9G4IEfIQQwChFDUBHBVAtXSEOGhCgSkOGChhy0FqAGIcIPWZ+lYAQ+hODVdyC3UPdxpKFiCjKSLUQNIQkV0xCxS8fPIoloC/HNHiMj31KL7IKi6946xNf0GTLSEJHQNS9j3zT4RDGio71d56ZBc/36s4llTuLiu8/+spue3R1fnSOOH94rFkhu9vrdkwRxaP3rVwkj8vNf64mXRz766UOKTdnrb37MMFm7ZPCcOpKh9oxxTRhfGvHLH/Y5Kbj+aS/LHbCXZGicFFhD9tnWGQoOvdIZlTSpMzMpReV0Z2REGhVjijrtyqRyhZL84ZvHL5jXpLhlN2GZ901tjzHGxqk/fv7IIF2TDSYUVaJwzvBWkf4dpfvv59aZGWCxuBImxdeY6FXkZNSvRuUCPR9XVYV6hvuEHoBL95fYcxPosAVzJa0j5eV0ZsQ96gpNSulUUs5kCrw671xz1GvWecyCT/rERF98YiKbkf1SakBV1HShZDcdf7Nj3ns145N9Q6+eunA79/lYPduQvjFxb3KqwG/v9x0xbz17+8VQJK0qirh3X4H0iSc1hxnTZmBeMTDJnxkmybP0u51+nCXdCHt5yS6yJsUVbzaRSkipHhLpMXIY87FzmP/uzBiPk/0T8Uwm/oYs+qXMlI5QwlhsyJCOkU1ut1scV6N50ePSUhOuaCRHuMSNT0+f3gHgYCUdCX9A9MuapCjxiF/X0GbgMxmzjtZ6wmxb1rY3wed7ba3j88m2ynw2SikEa/jXnO92lX33KYt/kZ4bT9zxHCp87THbQeDkH43Hk7QC5q1h9jdaY5ZqugflWo75iXkNeo8xMSznDFd2N7AH94u9XvIRM364AscHxDlPFBnHeeOTzQQebTR+dJf1d1r01zHyt/YUizMzusytxBzf7cb+2Ls2+/1zOu89/lBAFDPJFFlOy6blLp/YJXqUcTmq+qWU6O6xcs3MBWpbLbhU88fEMtvtNebzcEmTc1S8zWuzTfBr2JIvV+j8EoaF4IhnKBQYFeUSoSrxaZW9Np8q+aTkXDu+1rk9smPd+o1jDfgkgD66r+Xz1fyGNze803HnofJWBjBoOoMxP6zH24Vwyqr7Mh13Tzw2qcWTsXA+JRe48zHxCTh4kXJypTx3gJtLW8SAmk5ICnGpu4fllXZjXmfJ93YNCRTZhUFtUk4LoXwmLOeE0P5QeOew6MsmEnlvNp0U5YRLi0/MUY8nj7VZ1rNylydft9XI1zz8TarOhKTJ6bikzD1zNsHfG5b8+MJ8G4b07Cj4R/S3sW90xD/eNToXtmvkygNVcqWjin+VbBVKyZGsIqWD6rScLvD6F3Cwj/zr6P5P5tVmPPGDl3s/0nML9wTO+MG7xn8ArtaJUdX4zYOfKxaLT1pqzWbzGfNnexVOKBy8ggVjITw29t3Hw6EbTfDlgybyXbjOeVDgrJF4cx5dUx1Ty58q1qh16iMi3A/Xrr1E/1b8cAOcaDQnteK8bK1Lgxx5jucMR/Nq2aHSOZyHs789KBb/qXI+HGuyBrWZ9hzYJhy7f/wt4ewVlxaTzuljX/VnvLy5kWG2VYkDwSZzfCVcHq63ur5tVX68Vyc/BjlyF49fLrXYJVjnewUvj6y19FijsatOTqfr/QFcptqxVs5tvi4FrHWpo4F6zlqDWv2+34IxLx4ypzfxp9p3nIXWyFaut7JGXmLei6k+tu6B1qZcwctXt2PhfL3dRH4+VSc/8+Y2Hl4SnxdyVuTN/eTTvf+u9D6ss2Kt78MLqSlWLf/2MtVvm98+4/n12HnvQr4d8dg9tu6bRbXqIXNNwas72bpYnOl79P4XHuorxRIfJ3fsNXKy2R48McVmYLK91fquy1qlXG/9Xsy+QbGYQq3WN+dG6xLrWYJsk/efuWi2rTWG/A8Fs3Qs",
+    "project/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABIEAAAIqRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGZgYGBgcIh8HA3MU8yIyBQQXK92CEqiphAdMCUD5I/f////9vgfJhdACUXoOkJgZqFowWYAbZysBwDkmNIFQfjC5gZmBgYmBgeMPAwODHYMUQw1DBEMOQzGDIYACGegxpDDkMZQypDEU4VZQwFDCk4ZRNZMhjyGRIYshjSAH5G2ovyE4BDg6w+2B8EPveqbVWIH70w0VpILHcLXcWwNSAgJtPmGsQgw+DFFgHLGQZGCChRgJANpTOwIGA3RkE5KcRkN+ERx5bHMUzODHkM6QwVDLoMeQylIDjCaHOGUWdP4MLQyRYXSJDCUMFQy5DDopqd4YchnyGciSTUEFIgBuYhsQeqkMtsLg3CEojuzYJ6tp4hkRQCmHIZMhjSIWqc3GOgBkrwQDJXi4MDAw+Ls7BIPuUGBgYjro4BzC4uPmEMDAwKHCiW8jIyODi7AhicVTcKv5UbJjIwOzG5sbGxsbO0X7wwJ2jNid6Gh1ZT91nWCrpHXGghH0KfxAoY/13DbDraVvpn5iQcCLlRPKJZI9UjaQLyR7JJxI1mjcFS0yS1FrwKswhU42NjY2Rj0+D/4kWR8SsdDN+l90W7gdYVCUUzhUnJiR8KCzkY+tcm5KQEFBcyJdQUPiZMzEhIeBBy2wW4wkTDx69KXjk0YodoX9mbp5h/tL5UcuSFhX2bXK8s6N914j6vxOpt/q79YS1R5Niqt7rEIZ5v7W+AgA1OaQ+",
+    "project/chr/c1000.texbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAPwAAACNRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaVY49CoNAEEbfhhSWOUTqYEA0ZRBJKUHsFMyPESzyU1iYK+QEKXOo3Gdld8dIvikej/lgJk6TABuFArZO8KMkykJYin+Eqptb9uKmr7XWpfjIsV8DZ9b4dlZ0PGiAt+xnwMLzxMwXLsXh+zLM97tfb9q6bP7MJRNONytO3Kl5UnEErrTcuAADghsW4w==",
+    "project/map/m10/m10_0000.tpfbdt": "QkRGNAAAAAAAAAEAAAAAADAAAAAAAAAAMDdEN1I2AAAAAAAAAAAAAAAAAAAAAAAARENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAD4AAAArRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaCwlwYwABRiQSBlSgdCJDKkM6gwGDAYM5QzyYNmSIZ3BkYGAAAHIQBGU=",
+    "project/map/m10/m10_0000.tpfbhd": "QkhGNAAAAAAAAAEAAQAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAACQAAAAAAAAAEAAAAD/////dwAAAAAAAAB3AAAAAAAAADAAAAAAAAAAZAAAAGEAZQBnADAAMAA3AF8AMAAwADEAXwBBAC4AdABwAGYALgBkAGMAeAAAAAAAsAAAAAAAAAACAAAAEAgIAAEAAAAAAAAAAAAAAAEAAACcNbI/AAAAAAAAAAAAAAAA",
+    "project/mtd/allmaterialbnd.mtdbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAIZAAAAd4RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatVldbBtVFv4cmxKg0PKPEGINVLQSwpmGNkGFpY3rtATFjoldCMqEm4k9cayOPZY93tqAaNjtw66EUFhEJUSFisxDVUBqeeAnQqWNhASou0L89AGEhLQ8rBaE9oEHtC9enZl77fHIGY9jdyL1euae+ebMmfN959zbcCyyC+bhw9UA9lknkEYjo9MjwDZ+fuoKbmUEzPFBfh4GUK/X65/5rXMxnuHzp3xNmxcHrGtiXL6KngpsGmjaWOiAGLduBsh8yWazxJ8hxuBmgH6es9lcw+8X48oWC3Obv2kj8fvFeHILQG4/Y7M5xefE+OUNwCYA39lsfudzYly+BbgSwEigafMhnxPj8u3AIIC/2mzifE6M++4ErgLwUwCIYQ9kHEAEcchIQ4EBBTImEEMS45jGNKYwhSQYjiCLPEawCzJyMJCGjBR2QjL/GMLQkUYVIT7bO3oUsxhDFAnEMAeGaehI4XAfn1CECgVp5KAiBAMVGH1AjYMhCtW8S8MsIkggbL6B2kffF1CEjsNQke8jagJ56DgChoMmfhl5pPuIb88YFdW+RuQgNNP3/iE+ad6hogiGnOl5/7Ap79JQW6I7w/WNtGnr4KCpCUK36Pc7i9cFSQP+/IdLE0Tn3xZurdAtK4dYjexOfPPbW2T74vanPyeMifkPbiWup77+z3bShZdf/+o10sbyN8+8IbDFcZ7rAw1kQ8cd/DdhneF+RJORIIn7v/1Nu+f8lg3NkyN3UXz2DCXi048NpRVDGSotKWm1OJSaVeZYRtOPhEqFSs2yX/nx+Dn7M3f4LR8ElvBJ+DvJ58Q8jcc/fnmKflMsFjVdoXIi8G4i/7da5180nnN0v6gF7TBJ3zMsrKn5dFRPqzW6vqDrGo0C93qzkFjn58V1G+iMA/NGeo5SVYulWWkulFhSioW8WirVvPo8ftffw3af5x345E+GRbKLi+WSGlUK+3VNL9asuJn4DwRavqsdn+KbePzUuV8q7853ig35m2GH8odr3uP9UiAT7hTvKEukirqmsUNP1MifbN4I2DF9HPNTjkn5LDDJnqcvHqZ/gpZvhL3FiotqKFktXM4VckphN5ns5vVR5NgqWr+dHeNain8uWypl/6SyqFI6bCJYGFdyG/IxtVOSJLagp6tsLGQUFkPpVIVwiRtvnz79CJXodj4S/n4WVQ1F07KpqOmhj+MLG7uPzn7GHltxHBvYOJ/3DfSPz7/42vNZ+Jx05ALFIsOSaoWng9RFnv3j4sU/2mMx4wG7wY/hJj9uc2BTLKSHRsL0De34yTYc3M8amcIEB73qh88Gnu6W37ua/gcd/psY1Z8n6/WjR02bn3MNPtq/1YOOvKTakWFN1vgdOe81Jw21Qo1VyzHfQ725w1Fv7jfzUz44LVN2ygkzO+Xo7Fg0EWNPzM1GF4bnGp/FJVc/Hmifq7wsQ+4mnzroLX2PF7b+Okaa229tJL665el6tWgjdc6JbeltoqCmyppSjOtH1KLnGgcsf2L3O+5Se+haNk+sRQtv7bGgHHma+h7bGpDix6URxxz5fo8ZazNrWClfoC9rlIvqcISNsphezClaVCmwXbsHOA98/L6h1vybMpbUopyolpJqRU48lUiOz7BIOZerhsvFPFNzISO7uEoY9frRve7c43zvgXt05PVgTjHUYlbRGtd29MC/nxz14Qbr/Wfk+OzYdCI2xzjJ2nHs5DocC/Qx/zPf//NvbnXA2d955ezFl8bD1548e4GuueWpvSf1mqeVer1+swPXqTfXmX5PZjNLRjafSVYLas2z3lDtmvjLexd+/aF+oV3fNNkh/3yOnCdfYnvkV/53/Fn5/U9DRkZZhchpqjMEp3nocwSXBnvgEn/vZS81DI7neeXRyR74IvdxfTTod69R8x613mve0PHqJ5cecOZ80kNudqH7e9341K6mbKRWPdqBp932aHK3PVqHHvPsvlKY+oJ2/FzqkNeiPmzi88OtPCKd02SlVFINWVEzkjQqG2pFHhs/KEmjTJJ2MsWkUsv3ddODbtc/pAt8DeRpjSb0JrDB9c9/e+DrO5epv5z0d99fKsG7F+4OPpx65N7t98132V+ye86tsftX1ty41a6H9VJj7fvq63Gh3VrIKxdG3zy95lxvzbjw1+s6iHrMSw+trn17cSX8ferY2uXYBxIaYe9r4p57zWE2pi2oaZ16TanBA4pJu70KuYMuOHtViklsz9CBSNwqPYZaGbJ4G56KPMWUUHLiwKptnwzi/29sz2jROeG4TRPa7VnQEfHQDwgMODDoPW7a8tEagL1e+H+mB/5rl4n/m/3d7YU4e1+v3KHfJ3Zva8ntfu9Hkp674bv2qh38J+xa9faudasXfmobXAs69+k61UFTf0aeX+umV/Wvwycv/bXPUad77Qu61YJ2uuWFv4/2wN+Af+Pr0/Md1qczLnsS3ezFkbbS3o+TR/EONch7T41lN36266m98vPEu+E16V/lxjrycuwxteNopz0St54RXdVg9/0eJ66zrq3HCdGj00F2hBsMrjb0dP13bGqCeMdu1q//BywTylc=",
+    "project/parts/bd_m_1000.partsbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAq4AAAEGRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjanZGxasJQGIU/0w4ZBbfOHZwkBTFrKFYXEZFSugXFCNIkFgm2S1+jjyAILr5Bl27t2kcQ25eI/Df3YlS0pSfDn/Ofc3POJdftehWFAmeAlxEct+52a3CpuVfQruRcTVtz8adpmq61b73nX+Q88n2BmY4lqfCR88RaM9OzwAJWQJ8BPhE+VzjqqTAkZErAROkTxjwQEB8ohycTHhnqFCjrvpJVtG3Vy3B5n76+zIS/L3/msvt2S5+yb7Tubrq0uFDOLXbZH2AC/4G3X/SvE1pMwBMVInokPBMRAk1CxnqfMMjXtMzfy3DbaaiZ3Xf3Eve5jX0kv3/EEzFS3UxDnx6wAUtzO6Q=",
+    "project/parts/common_body.tpf.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAADgAAAAoRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaCwlwYwABRjCJClSgdHFlcUlqRXxKaW5uZVJpUV58ai4DAJFTCTM="
+  },
+  "Loaded": [
+    {
+      "Name": "allmaterialbnd",
+      "Path": "/mtd/allmaterialbnd.mtdbnd.dcx",
+      "Source": "MTD",
+      "Files": [
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd dc6a823c68bef6d1 Same saved 143 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd 43bdfb1edebaa439 Modified saved 13 Warning|Param_Duplicate|g_TexScroll_0|g_TexScroll_0",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\readme.txt -",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\P_Metal[DSB]_e.mtd 9e930b3b9d0c3203 Modified saved 108 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\broken.mtd -",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Snow_Ground.mtd 8ae14b5c89fc3c10 Modified saved 2090 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_eye.mtd 717c6b326ca29bee Modified saved 133 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd 1742e6a8908e8855 Modified saved 78 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Water_m10.mtd 15fd10a8d90b54aa Modified saved 1102 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\added.mtd f3f3fa9533854c49 Added saved 96 "
+      ]
+    }
+  ],
+  "Missing": [
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Missing": [
+        "P|g_TexScroll_0",
+        "T|g_Bumpmap"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "Missing": [
+        "P|Layers[0].Sharpness",
+        "P|名前",
+        "T|g_DetailBumpmap"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\P_Metal[DSB]_e.mtd",
+      "Missing": [
+        "T|C_MetallicMap",
+        "T|g_Bumpmap",
+        "T|g_DiffuseTexture2"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Snow_Ground.mtd",
+      "Missing": [
+        "P|Layers[0].Sharpness",
+        "P|g_SpecularPower",
+        "P|g_Unk",
+        "T|M_AMSN__snp_Texture2D_7_NormalMap_4",
+        "T|g_DiffuseTexture2"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_eye.mtd",
+      "Missing": [
+        "P|g_TexScroll_0"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd",
+      "Missing": [
+        "P|Layers[0].Sharpness",
+        "P|M_Scroll_UV",
+        "T|M_AMSN__snp_Texture2D_7_NormalMap_4"
+      ]
+    },
+    {
+      "Key": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\added.mtd",
+      "Missing": [
+        "P|M_Scroll_UV",
+        "P|g_LightingType",
+        "P|名前",
+        "T|C_MetallicMap"
+      ]
+    }
+  ],
+  "Scans": {
+    "Usage": {
+      "new": [
+        {
+          "Container": "/parts/bd_m_1000.partsbnd.dcx",
+          "ContainerName": "bd_m_1000",
+          "Kind": "Part",
+          "Flver": "bd_m_1000.flver"
+        }
+      ],
+      "Glow": [
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        },
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "inner.flver.dcx"
+        },
+        {
+          "Container": "/parts/bd_m_1000.partsbnd.dcx",
+          "ContainerName": "bd_m_1000",
+          "Kind": "Part",
+          "Flver": "bd_m_1000.flver"
+        }
+      ],
+      "c1000_Body": [
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        }
+      ],
+      "": [
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        }
+      ]
+    },
+    "Models": {
+      "c1000": {
+        "Kind": "Character",
+        "Materials": [
+          "",
+          "c1000_Body",
+          "Glow"
+        ]
+      },
+      "inner": {
+        "Kind": "Character",
+        "Materials": [
+          "Glow"
+        ]
+      },
+      "BD_M_1000": {
+        "Kind": "Part",
+        "Materials": [
+          "Glow",
+          "new"
+        ]
+      }
+    },
+    "FlverCount": 3,
+    "Textures": {
+      "mine": [
+        "/parts/bd_m_1000.partsbnd.dcx",
+        "/chr/c1000.texbnd.dcx"
+      ],
+      "c1000_body_a": [
+        "/chr/c1000.texbnd.dcx"
+      ],
+      "systex_dummyburn_em": [
+        "/parts/common_body.tpf.dcx"
+      ],
+      "aeg007_001_A": [
+        "/map/m10/m10_0000.tpfbhd"
+      ],
+      "new_a": [
+        "/parts/bd_m_1000.partsbnd.dcx"
+      ]
+    }
+  },
+  "Steps": [
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "ShaderPath",
+      "Text": "new\\Shader[A].spx"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Description",
+      "Text": "other"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[0].Name",
+      "Text": "a new name"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[1].Type",
+      "Text": "Float4"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[1].Value",
+      "Text": "1.5, 0, -2.25, 0.1"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[2].Type",
+      "Text": "Int"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[2].Value",
+      "Text": "7"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[3].Type",
+      "Text": "Bool"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Params[3].Value",
+      "Text": "True"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[0].Path",
+      "Text": "x\\new_a.tif"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[1].Type",
+      "Text": "g_Other"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[0].UVNumber",
+      "Text": "3"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[1].Extended",
+      "Text": "False"
+    },
+    {
+      "Do": "insert",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 4
+    },
+    {
+      "Do": "remove",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 0
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 0,
+      "Over": true,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Params\",\n  \"Param\": {\n    \"Name\": \"a new name\",\n    \"Type\": \"Float\",\n    \"Floats\": [\n      255\n    ]\n  }\n}"
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 4,
+      "Over": false,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Params\",\n  \"Param\": {\n    \"Name\": \"a new name\",\n    \"Type\": \"Float\",\n    \"Floats\": [\n      255\n    ]\n  }\n}"
+    },
+    {
+      "Do": "insert",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 1
+    },
+    {
+      "Do": "remove",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 0
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 0,
+      "Over": true,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Textures\",\n  \"Texture\": {\n    \"Type\": \"g_DetailBumpmap\",\n    \"Extended\": true,\n    \"UVNumber\": 3,\n    \"ShaderDataIndex\": -1,\n    \"Path\": \"x\\\\new_a.tif\",\n    \"UnkFloats\": []\n  }\n}"
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 1,
+      "Over": false,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Textures\",\n  \"Texture\": {\n    \"Type\": \"g_DetailBumpmap\",\n    \"Extended\": true,\n    \"UVNumber\": 3,\n    \"ShaderDataIndex\": -1,\n    \"Path\": \"x\\\\new_a.tif\",\n    \"UnkFloats\": []\n  }\n}"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "redo"
+    },
+    {
+      "Do": "revert",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_eye.mtd"
+    },
+    {
+      "Do": "add-missing",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd"
+    },
+    {
+      "Do": "duplicate",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd",
+      "Name": "Glow_copy"
+    },
+    {
+      "Do": "rename",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Snow_Ground.mtd",
+      "Name": "Snow_Field"
+    },
+    {
+      "Do": "delete",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Water_m10.mtd"
+    },
+    {
+      "Do": "paste-file",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow_copy.mtd",
+      "Text": "{\n  \"Format\": \"Smithbox Material\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"Name\": \"other\",\n  \"ShaderPath\": \"new\\\\Shader[A].spx\",\n  \"SourcePath\": null,\n  \"Description\": \"other\",\n  \"Params\": [\n    {\n      \"Name\": \"a new name\",\n      \"Type\": \"Float\",\n      \"Floats\": [\n        255\n      ]\n    },\n    {\n      \"Name\": \"g_BlendMode\",\n      \"Type\": \"Float4\",\n      \"Floats\": [\n        1.5,\n        0,\n        -2.25,\n        0.1\n      ]\n    },\n    {\n      \"Name\": \"Layers[0].Sharpness\",\n      \"Type\": \"Int\",\n      \"Ints\": [\n        7\n      ]\n    },\n    {\n      \"Name\": \"g_DiffuseMapColor\",\n      \"Type\": \"Bool\",\n      \"Bool\": true\n    },\n    {\n      \"Name\": \"g_Unk\",\n      \"Type\": \"Float\",\n      \"Floats\": [\n        57.754448\n      ]\n    },\n    {\n      \"Name\": \"M_Scroll_UV\",\n      \"Type\": \"Int\",\n      \"Ints\": [\n        8\n      ]\n    }\n  ],\n  \"Samplers\": null,\n  \"Textures\": [\n    {\n      \"Type\": \"g_DetailBumpmap\",\n      \"Extended\": true,\n      \"UVNumber\": 3,\n      \"ShaderDataIndex\": -1,\n      \"Path\": \"x\\\\new_a.tif\",\n      \"UnkFloats\": []\n    },\n    {\n      \"Type\": \"g_Other\",\n      \"Extended\": false,\n      \"UVNumber\": 0,\n      \"ShaderDataIndex\": 7,\n      \"Path\": \"c1000_body_A.tpf.dcx\",\n      \"UnkFloats\": [\n        0.33333334,\n        -0\n      ]\n    },\n    {\n      \"Type\": \"C_MetallicMap\",\n      \"Extended\": true,\n      \"UVNumber\": 1,\n      \"ShaderDataIndex\": 5,\n      \"Path\": \"\",\n      \"UnkFloats\": []\n    }\n  ]\n}"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "redo"
+    },
+    {
+      "Do": "rename",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\P_Metal[DSB]_e.mtd",
+      "Name": "Metal"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "delete",
+      "File": "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd"
+    },
+    {
+      "Do": "undo"
+    }
+  ],
+  "Edited": [
+    {
+      "Name": "allmaterialbnd",
+      "Path": "/mtd/allmaterialbnd.mtdbnd.dcx",
+      "Source": "MTD",
+      "Files": [
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd d0644088f980f28d Modified unsaved 139 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd f0d673c09e54c081 Modified unsaved 133 Warning|Param_Duplicate|a new name|a new name",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\readme.txt -",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\P_Metal[DSB]_e.mtd 9e930b3b9d0c3203 Modified saved 108 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\broken.mtd -",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Snow_Field.mtd 8ae14b5c89fc3c10 Added unsaved 2090 Warning|Texture_Not_Found|g_Diffuse|g_Diffuse|ｶﾅ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_eye.mtd a334aafaf9743c8e Same unsaved 38 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd 99995ab55eb733c7 Modified unsaved 78 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow_copy.mtd d0644088f980f28d Added unsaved 143 ",
+        "N:\\FDP\\data\\INTERROOT_win64\\mtd\\added.mtd f3f3fa9533854c49 Added saved 96 "
+      ]
+    }
+  ],
+  "Unsaved": [
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_Body.mtd",
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\c1000_eye.mtd",
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow_copy.mtd",
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\Glow.mtd",
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\M[AMSN]_Rock.mtd",
+    "/mtd/allmaterialbnd.mtdbnd.dcx : N:\\FDP\\data\\INTERROOT_win64\\mtd\\Snow_Field.mtd"
+  ],
+  "UnsavedAfter": [],
+  "Saved": {
+    "project/mtd/allmaterialbnd.mtdbnd.dcx": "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"
+  }
+}

@@ -1014,6 +1014,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "ed-material"
+version = "3.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "indexmap",
+ "parking_lot",
+ "rayon",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-resources",
+ "sb-settings",
+ "sb-texture",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-model"
 version = "3.0.0"
 dependencies = [
@@ -1778,6 +1805,7 @@ dependencies = [
 name = "headless"
 version = "3.0.0"
 dependencies = [
+ "ed-material",
  "ed-model",
  "ed-param",
  "ed-project",
