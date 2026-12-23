@@ -3260,6 +3260,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-maps"
+version = "3.0.0"
+dependencies = [
+ "indexmap",
+ "parking_lot",
+ "roxmltree",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-fields",
+ "sb-io",
+ "sb-msb",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "sb-msb"
 version = "3.0.0"
 dependencies = [
