@@ -15,6 +15,7 @@ pub mod fvb;
 pub mod grass;
 pub mod hkxpwv;
 pub mod ivinfo;
+mod map_fields;
 pub mod mfr;
 pub mod mpw;
 pub mod msld;

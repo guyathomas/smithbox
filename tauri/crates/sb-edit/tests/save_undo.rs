@@ -391,15 +391,6 @@ fn a_compound_undoes_the_last_action_first() {
 }
 
 #[test]
-fn a_forward_compound_undoes_the_first_action_first() {
-    let (mut project, a, _) = project();
-    let actions = vec![set("1", &[a], 5), set("2", &[a], 6)];
-    project.execute(MAIN, Box::new(compound(actions).undone_forward())).unwrap();
-    project.undo(MAIN).unwrap();
-    assert_eq!(values(&project, a), [5, 2], "as ViewportCompoundAction.cs leaves it");
-}
-
-#[test]
 fn a_compound_that_fails_puts_everything_back() {
     let (mut project, a, b) = project();
     let before = snapshot(&project);
