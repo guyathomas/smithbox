@@ -953,6 +953,7 @@ name = "ed-project"
 version = "3.0.0"
 dependencies = [
  "chrono",
+ "ed-param",
  "icu_collator",
  "indexmap",
  "parking_lot",

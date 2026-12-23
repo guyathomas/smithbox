@@ -11,6 +11,7 @@ license.workspace = true
 unused_dependencies = "allow"
 
 [dependencies]
+ed-param.workspace = true
 sb-containers.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
