@@ -8,6 +8,8 @@ const at = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 // Pages for tests and for looking at components, such as e2e.html, are only in the test build
 const testPages = () => readdirSync(at('.')).filter((name) => name.endsWith('.html'))
 const fonts = at('../../src/Smithbox.Data/Assets/Fonts')
+// For the tests and the gallery of the kit: the real themes and texts
+const assets = [at('../../src/Smithbox.Data/Assets'), at('../assets')]
 
 export default defineConfig(({ mode }) => ({
   plugins: [svelte()],
@@ -29,7 +31,7 @@ export default defineConfig(({ mode }) => ({
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
-    fs: { allow: [at('.'), fonts] },
+    fs: { allow: [at('.'), ...assets] },
     // cargo run -p headless
     proxy: { '/api': 'http://127.0.0.1:1430' },
   },
