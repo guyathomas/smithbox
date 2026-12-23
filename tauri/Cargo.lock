@@ -956,6 +956,7 @@ dependencies = [
  "icu_collator",
  "indexmap",
  "parking_lot",
+ "sb-containers",
  "sb-contract",
  "sb-core",
  "sb-edit",
