@@ -5,7 +5,7 @@ use sb_havok::ObjectId;
 
 use super::change::Edits;
 use super::doc::{HavokDoc, HavokDocs};
-use super::moves::Steps;
+use super::steps::Steps;
 
 /// Edits of one or more Havok files as one step (`HavokChangeField.cs`, `HavokAddListEntry.cs`, `HavokRemoveListEntry.cs`,
 /// `HavokCompoundAction.cs`).
@@ -120,7 +120,7 @@ impl HavokAction {
         let mut uids = Vec::new();
         for file in &self.files {
             let doc = docs.get(file.doc)?;
-            uids.extend(file.steps.objects(doc.graph()).map(|object| doc.uid(object)));
+            uids.extend(file.steps.objects(doc.graph(), &doc.parts).map(|object| doc.uid(object)));
             uids.extend(file.added.iter().flat_map(Clone::clone));
         }
         uids.sort_unstable();

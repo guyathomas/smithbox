@@ -12,9 +12,9 @@ mod compare;
 mod doc;
 mod draft;
 mod meta;
-mod moves;
 mod outline;
 mod place;
+mod steps;
 mod walk;
 
 pub use action::HavokAction;
@@ -27,7 +27,7 @@ pub use draft::Draft;
 pub use meta::{ClassMeta, FieldMeta, HavokMeta, IndexRole};
 pub use outline::Outline;
 pub use place::{is_fixed, item, Objects, Place, Step};
-pub use walk::{find_all, Order, Walk};
+pub use walk::{find_all, for_each_child, Order, Walk};
 
 use sb_contract::Registry;
 

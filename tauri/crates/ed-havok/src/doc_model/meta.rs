@@ -2,12 +2,14 @@ use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Arc;
 
+use parking_lot::RwLock;
 use sb_contract::{AppError, ProjectType, Shared};
 use sb_havok::profile::HavokSdk;
+use sb_havok::reflection::Type;
 use sb_settings::{json, Assets, Localization};
 use serde::{Deserialize, Deserializer};
 
-use super::classes::Class;
+use super::classes::{class_of, Class};
 
 /// `null` is the same as nothing, as for the reader of the C# app.
 pub(super) fn or_default<'de, T: Deserialize<'de> + Default, D: Deserializer<'de>>(value: D) -> Result<T, D::Error> {
@@ -20,6 +22,10 @@ pub enum IndexRole {
     Event,
     Variable,
     State,
+    /// Only for the names in a file: no description says it of a field.
+    CharacterProperty,
+    /// As for character properties.
+    Animation,
 }
 
 /// What the app knows about a Havok class: the files in `Assets/HAVOK/hk2018` and `hk2014`.
@@ -99,7 +105,12 @@ impl FieldMeta {
 pub struct HavokMeta {
     /// By the name of the folder, then by [`normalize`]d name.
     folders: HashMap<String, HashMap<String, ClassMeta>>,
+    /// What [`index_fields`](Self::index_fields) found, by the address of the type.
+    indices: RwLock<HashMap<usize, Arc<IndexFields>>>,
 }
+
+/// The fields of a type that are an index of something, by their index in [`Type::fields`].
+type IndexFields = [(usize, IndexRole)];
 
 impl HavokMeta {
     /// Those of the app, which are read when they are needed first.
@@ -149,6 +160,25 @@ impl HavokMeta {
         let name = class.full_name.split('`').next().unwrap_or_default();
         let key = normalize(name);
         folders(sdk).iter().find_map(|folder| self.folders.get(*folder)?.get(&key))
+    }
+
+    /// The fields of a class that are an index or an id of something, in the order of its description.
+    pub fn index_fields(&self, sdk: HavokSdk, ty: Type<'static>) -> Arc<IndexFields> {
+        // The registries are never dropped, so an address is always the same type
+        let key = std::ptr::from_ref(ty.data()) as usize;
+        if let Some(fields) = self.indices.read().get(&key) {
+            return fields.clone();
+        }
+        let meta = self.class(sdk, class_of(ty));
+        let fields = meta.iter().flat_map(|meta| meta.fields.iter().map(|field| (*meta, field)));
+        let fields = fields.filter_map(|(meta, field)| {
+            // Of two with the same name the first one counts
+            let role = meta.field(&field.field)?.index_role()?;
+            Some((ty.field_index(&field.field).filter(|index| ty.fields()[*index].is_serialized())?, role))
+        });
+        let fields: Arc<IndexFields> = fields.collect();
+        self.indices.write().insert(key, fields.clone());
+        fields
     }
 
     pub fn is_empty(&self) -> bool {

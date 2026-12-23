@@ -3,8 +3,7 @@ use std::collections::HashMap;
 use sb_contract::{AppError, Result};
 use sb_havok::{HavokDocument, Items, ObjectId, Record, Value};
 
-use super::change::{carry, gone, insert, pointers, record_mut, remove, set, Change, Edits, ObjectsMut};
-use super::moves::Move;
+use super::change::{carry, gone, insert, pointers, record_mut, remove, set, Change, Edits, Move, ObjectsMut};
 use super::place::{Objects, Place, Step};
 
 /// An edit of one document that is being made.

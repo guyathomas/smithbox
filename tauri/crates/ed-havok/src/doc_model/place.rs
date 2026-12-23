@@ -3,7 +3,7 @@ use std::borrow::Cow;
 use sb_havok::reflection::{ArrayShape, Type, TypeKind};
 use sb_havok::{HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
 
-use super::moves::Taken;
+use super::steps::Taken;
 
 /// Something that has objects: a document, or an edit that is being made, with the objects that it will add.
 pub trait Objects {

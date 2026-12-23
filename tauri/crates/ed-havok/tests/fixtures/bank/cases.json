@@ -1,0 +1,4911 @@
+{
+  "Files": {
+    "project/chr/c0000.behbnd.dcx": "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",
+    "project/chr/c0000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAGIgAAAVaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VdLbxNXFP7uzMRzHYdk4jjOi8fEnpjY5uEECMSLyk4cSAQJaTwgEK1gYk/iaeyxNXMdEdQFqvgBXXXVRbd9rLpimUU3XSCx7LZ/oGsqIaW6M5PglgqBVKQifBa+95x7Hvfc+Tzf3IW10kV4QiACKPgKcpdLlzfmAC3QFRJ4Mckbfwvs3P/g4ODgqezrhyP37wXwU4fPy2DtcHxOgQiPeUOe5woQA/ALAAPnUMMOHgLY7Ji7aGMT51HpsL0I9ifwvVDqjX6Xvu3LX3M2HzOL955x2/wPnzzzPeSnevFargAo5dL127O5mbncbI7rV0pFvXiY5+1FVvW760sFkDv6ur7xzuFdeaMUIHyml/WN2s5Gs8lumLtmfbFpM8OyTQe1naLjGHtgOlixXm9WDNbk1tdd8/k1o2FWbxuOZdgMtZ2jlWXTaL2K1TOwvPUycyx7e5156cytw8BK03aZWqkZTsZfMB3TrpjVm5tfmBUet2C45pGy7jRbpsP2Foxt1HZuWTabmUNtp2RuGe0661xt2661bZtV1a01HR66bLi1VaMFdn3pLtjt4o1bS4GVVwBb0ZdWOyqsVP3t1M0Ky+eL9t6rFCWTGVY9n181Wnq7VTdfX1mxq+ZDnow5Rbu6YjOwdY5pXoUPu6vF8vXO/J+2jbq1ZZlVfa9lgnlORx3ww4F+b+1z7K6htuPXZHoOTJ8B02fB9Atg+kUw/RKYPgemX+7opGS6lVfJ/IdxVNir55/khmnUsdu0eONX68a2C7awopfByvrNjeK1pY6U3nI+v2S3G0HwhVkfW/hWXyvOZAAiCKIoSehBiAiiDIowehHhWm8fjqEfA3w+oGBQiMaGhmNkOB7HCEY9jQhCXJTGMC5OqMcnT5CT5FRSxaQgTCWkJNViU8Op1OnUdCqdyqSyqRAR4iEipM7gLM+pnuO/yfPIYUaYnb6QvohL3t5eXC3rG3YHbF007lcNZqBx37UemWjcrxgto2KxvaJd9c+Au6NSN1yX4x27AWxdD82BF1rMQasDfA2zUbYemUdJHHNrsdm2GTa5c+DogdExbNcy7SPocqPFzIYLy8NQlT88xh+SywzWdrHZ3uJ9wbSZY5kuahx5zSrfQgC1La+ky5qOsW3yvslTfaF0lyAtK5RAhSAgS0WFiiSBHiFBQ2KiLyTirExGqShpkHs0Koc0hUqYlwlR0INISKQ0hPD+V5IkyUiLlBJZQ5giG+qllFANkTDCIqW9fWdlcZSKYY0e651S+iNT0f4IItyrD/MypY+/xjFk6QClpC8JpX8QA7x0gQrHEoj2J9WogkhogNJBhPcLkiBEh+ZllSoYQlpWqTCQwIiSVEZjSMuUksEpjA0jS6EqYlTD+JBGJ2Kacjx+Yl7OKQpGkKVxv9eTh72OekchjKg4NarS0Ji3L0LGNCTGkQ0lKSVRDdoEwt9JhBxH5Mn0lCKdQFrOKcKwilhcVYZPIhKKU3oKkVCKUhVpeZSKURWapNLwuKqcnkR4/7EkSQlEQiqlSYQJ/zqI8PxTk0hhjLPraaQ9LzKhIT0dnHB60sOroi+Xlwkx4vI3nk719WIJwPLKWulOATjjvbM6hABKMPJvE1UJ5gUgtq4vLnMuJq/z7ct34W/+zfNvsmvYVr1u8Hw3Av5+0OXv9ycFCA+6PN7l8f+cx73PDe+d8R3n8uz/j8vnfPx/tHy+3+XzD47PM35xD7ca5/Uej9dF/Pzj7xnrj+afQlHOR+QnubHv/8b1DwKuv/K2XJ8B1GkA1P+PqP/kfTmYe8G+pXt//4Cke3/v3t+79/ePiu+79/cPj+/xvu/vfwFos27U",
+    "project/map/m10/m10.hkxbhd": "QkhGNAAAAAAAAAEAAgAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAADAAAAAAAAAAEAAAAD/////fwQAAAAAAAB/BAAAAAAAADAAAAAAAAAAiAAAAEAAAAD/////sgQAAAAAAACyBAAAAAAAALAEAAABAAAApAAAAGgAMAAwADAAMAAuAGgAawB4AC4AZABjAHgAAABoADAAMAAwADEALgBoAGsAeAAuAGQAYwB4AAAA4AAAAAAAAAACAAAAEAgIAAEAAAAAAAAAAQAAAAEAAAACmcjRAQAAACGGsQEAAAAA",
+    "project/map/m10/m10.hkxbdt": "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",
+    "project/map/m10/h0000.hkx": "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",
+    "project/map/m10/h0001.hkx.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAB7gAAAQzRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VVNb9tGEH1L0uTK8gcty7Js54OWKNmyklZ2PlrrJDpyYiOxo1obI0FbBBtpbbGWKIFcGXVOQdEf0FNPPfRn5Jif1WOxlGILCFAg986B3Nl582Zn9oEErI/Me1apAXaz/vx0p7L9uLJTUf73dY95Gr7WLIe9aezXQF6zBjv56vT/7T+tBu0n1mQnnYuTfl++EJei+6QfSO4HIkTnwgtDfgXJIL1ut9/isq92v4RWq8e8J9qnPPR5ING5uI4cCD64yWVb8ON4U4Z+cN6QMZ04+5zY6geRdFodHm6NAiIUQUu0X777RbRU3h6PxLXTCPsDEcqrPX6OzsUrP5Dbj9G5qIszPuzKyegwiPzzQLSdqNMPVeoBjzpHfAD5fP8N5Kn34tX+eFdVgDxk+0cTFQ7bo+N0RUtWq15wdUNRF5L73Wr1iA/YcNAVX0YOg7b4VZHJ0Avah4GEbChNqyrqdXnkNZ9P8v8w5F3/zBdtdjUQkDHougM1HLAfj3/G5TE6F6OaklUg2TYk24FkDyDZQ0j2CJI9hmTfTXRSF1Hrhmx0GdeF43qjSZ4I3sVl31eNP+3y8why75A1IZvs5Yn3bH+CMg5Xq/vBsDdOfrAz0hb+Ysfe9hZANE3XDQNTMImmW6BIYBpJ5U3PYBZzmFfreRsLWiq9uJQmS5kMlpGNPaJpGd1Ywaq+5txav03ukLt5B+uaVsgZeeqmC0vF4kZxs1gqbhXLRZNoGZNoxXu4rzidb9Qz/y0q2NZ2Nh+UHuJRfLZ/njbZSTAh2wi9t20uOXpvI/+9QO9tiw94y5dXXtAezUDB0eryKFJ6x+VYtlGs5jEKAxliMCG+nug1/ffimiQUZ0/6w0DinQKPgbEYQx5Evgiupas2fSl6EfxYQ211eVJdUiS5HEZ4NzxTfUEEMvRFhI5SXr+tjjCW2llcMpL9kJ8L1Tf5yPbqbwhKlk0JHGgaylS3qU5ymNJy1NRzM6aO+xbJUt1wYU251DJdmxrYtQixMYWkqVNqIvHpN8MwLJR0SonlIkFRNqcpJdRFMoGETun0zH1Lz1I94dLZ6YI9lyyk5pJIKtQMdi1KP/yBWZTpPKVkJg97bgHzqnSNarM5pObyTspG0pyndAGJTzVD01KLu5ZDbSyiZDlUm89h2c7b2TRKFqVkoYCVJZQpHFtPuVhddOla2rVvZW7vWhXbxjLKNDPq9c7nXrPxKLRlB3ezDjVX4nMRsuIit4qymaeUpFy4a0j8bRByC8nfNwu2cRslq2JrSw7SGcdeuoOkmaH0LpJmkVIHJStL9ZQD13BoYtWxN9aR+PTBMIwckqZDaR4JArhIKv7COopYAUA2UIpRZM1FaXM84dJ6rFebHTQPCOEZ68/Yp6zh1QEcHB7XX9eAe/E3a8IIYI/f0AFHOWpdA9IN9uRA/YuVr8D/AqOjaFM=",
+    "game/chr/c0000.behbnd.dcx": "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",
+    "game/chr/c0000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAGIgAAAVaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VdLbxNXFP7uzMRzHYdk4jjOi8fEnpjY5uEECMSLyk4cSAQJaTwgEK1gYk/iaeyxNXMdEdQFqvgBXXXVRbd9rLpimUU3XSCx7LZ/oGsqIaW6M5PglgqBVKQifBa+95x7Hvfc+Tzf3IW10kV4QiACKPgKcpdLlzfmAC3QFRJ4Mckbfwvs3P/g4ODgqezrhyP37wXwU4fPy2DtcHxOgQiPeUOe5woQA/ALAAPnUMMOHgLY7Ji7aGMT51HpsL0I9ifwvVDqjX6Xvu3LX3M2HzOL955x2/wPnzzzPeSnevFargAo5dL127O5mbncbI7rV0pFvXiY5+1FVvW760sFkDv6ur7xzuFdeaMUIHyml/WN2s5Gs8lumLtmfbFpM8OyTQe1naLjGHtgOlixXm9WDNbk1tdd8/k1o2FWbxuOZdgMtZ2jlWXTaL2K1TOwvPUycyx7e5156cytw8BK03aZWqkZTsZfMB3TrpjVm5tfmBUet2C45pGy7jRbpsP2Foxt1HZuWTabmUNtp2RuGe0661xt2661bZtV1a01HR66bLi1VaMFdn3pLtjt4o1bS4GVVwBb0ZdWOyqsVP3t1M0Ky+eL9t6rFCWTGVY9n181Wnq7VTdfX1mxq+ZDnow5Rbu6YjOwdY5pXoUPu6vF8vXO/J+2jbq1ZZlVfa9lgnlORx3ww4F+b+1z7K6htuPXZHoOTJ8B02fB9Atg+kUw/RKYPgemX+7opGS6lVfJ/IdxVNir55/khmnUsdu0eONX68a2C7awopfByvrNjeK1pY6U3nI+v2S3G0HwhVkfW/hWXyvOZAAiCKIoSehBiAiiDIowehHhWm8fjqEfA3w+oGBQiMaGhmNkOB7HCEY9jQhCXJTGMC5OqMcnT5CT5FRSxaQgTCWkJNViU8Op1OnUdCqdyqSyqRAR4iEipM7gLM+pnuO/yfPIYUaYnb6QvohL3t5eXC3rG3YHbF007lcNZqBx37UemWjcrxgto2KxvaJd9c+Au6NSN1yX4x27AWxdD82BF1rMQasDfA2zUbYemUdJHHNrsdm2GTa5c+DogdExbNcy7SPocqPFzIYLy8NQlT88xh+SywzWdrHZ3uJ9wbSZY5kuahx5zSrfQgC1La+ky5qOsW3yvslTfaF0lyAtK5RAhSAgS0WFiiSBHiFBQ2KiLyTirExGqShpkHs0Koc0hUqYlwlR0INISKQ0hPD+V5IkyUiLlBJZQ5giG+qllFANkTDCIqW9fWdlcZSKYY0e651S+iNT0f4IItyrD/MypY+/xjFk6QClpC8JpX8QA7x0gQrHEoj2J9WogkhogNJBhPcLkiBEh+ZllSoYQlpWqTCQwIiSVEZjSMuUksEpjA0jS6EqYlTD+JBGJ2Kacjx+Yl7OKQpGkKVxv9eTh72OekchjKg4NarS0Ji3L0LGNCTGkQ0lKSVRDdoEwt9JhBxH5Mn0lCKdQFrOKcKwilhcVYZPIhKKU3oKkVCKUhVpeZSKURWapNLwuKqcnkR4/7EkSQlEQiqlSYQJ/zqI8PxTk0hhjLPraaQ9LzKhIT0dnHB60sOroi+Xlwkx4vI3nk719WIJwPLKWulOATjjvbM6hABKMPJvE1UJ5gUgtq4vLnMuJq/z7ct34W/+zfNvsmvYVr1u8Hw3Av5+0OXv9ycFCA+6PN7l8f+cx73PDe+d8R3n8uz/j8vnfPx/tHy+3+XzD47PM35xD7ca5/Uej9dF/Pzj7xnrj+afQlHOR+QnubHv/8b1DwKuv/K2XJ8B1GkA1P+PqP/kfTmYe8G+pXt//4Cke3/v3t+79/ePiu+79/cPj+/xvu/vfwFos27U",
+    "game/map/m10/m10.hkxbhd": "QkhGNAAAAAAAAAEAAgAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAADAAAAAAAAAAEAAAAD/////fwQAAAAAAAB/BAAAAAAAADAAAAAAAAAAiAAAAEAAAAD/////sgQAAAAAAACyBAAAAAAAALAEAAABAAAApAAAAGgAMAAwADAAMAAuAGgAawB4AC4AZABjAHgAAABoADAAMAAwADEALgBoAGsAeAAuAGQAYwB4AAAA4AAAAAAAAAACAAAAEAgIAAEAAAAAAAAAAQAAAAEAAAACmcjRAQAAACGGsQEAAAAA",
+    "game/map/m10/m10.hkxbdt": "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",
+    "game/map/m10/h0000.hkx": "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",
+    "game/map/m10/h0001.hkx.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAB7gAAAQzRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VVNb9tGEH1L0uTK8gcty7Js54OWKNmyklZ2PlrrJDpyYiOxo1obI0FbBBtpbbGWKIFcGXVOQdEf0FNPPfRn5Jif1WOxlGILCFAg986B3Nl582Zn9oEErI/Me1apAXaz/vx0p7L9uLJTUf73dY95Gr7WLIe9aezXQF6zBjv56vT/7T+tBu0n1mQnnYuTfl++EJei+6QfSO4HIkTnwgtDfgXJIL1ut9/isq92v4RWq8e8J9qnPPR5ING5uI4cCD64yWVb8ON4U4Z+cN6QMZ04+5zY6geRdFodHm6NAiIUQUu0X777RbRU3h6PxLXTCPsDEcqrPX6OzsUrP5Dbj9G5qIszPuzKyegwiPzzQLSdqNMPVeoBjzpHfAD5fP8N5Kn34tX+eFdVgDxk+0cTFQ7bo+N0RUtWq15wdUNRF5L73Wr1iA/YcNAVX0YOg7b4VZHJ0Avah4GEbChNqyrqdXnkNZ9P8v8w5F3/zBdtdjUQkDHougM1HLAfj3/G5TE6F6OaklUg2TYk24FkDyDZQ0j2CJI9hmTfTXRSF1Hrhmx0GdeF43qjSZ4I3sVl31eNP+3y8why75A1IZvs5Yn3bH+CMg5Xq/vBsDdOfrAz0hb+Ysfe9hZANE3XDQNTMImmW6BIYBpJ5U3PYBZzmFfreRsLWiq9uJQmS5kMlpGNPaJpGd1Ywaq+5txav03ukLt5B+uaVsgZeeqmC0vF4kZxs1gqbhXLRZNoGZNoxXu4rzidb9Qz/y0q2NZ2Nh+UHuJRfLZ/njbZSTAh2wi9t20uOXpvI/+9QO9tiw94y5dXXtAezUDB0eryKFJ6x+VYtlGs5jEKAxliMCG+nug1/ffimiQUZ0/6w0DinQKPgbEYQx5Evgiupas2fSl6EfxYQ211eVJdUiS5HEZ4NzxTfUEEMvRFhI5SXr+tjjCW2llcMpL9kJ8L1Tf5yPbqbwhKlk0JHGgaylS3qU5ymNJy1NRzM6aO+xbJUt1wYU251DJdmxrYtQixMYWkqVNqIvHpN8MwLJR0SonlIkFRNqcpJdRFMoGETun0zH1Lz1I94dLZ6YI9lyyk5pJIKtQMdi1KP/yBWZTpPKVkJg97bgHzqnSNarM5pObyTspG0pyndAGJTzVD01KLu5ZDbSyiZDlUm89h2c7b2TRKFqVkoYCVJZQpHFtPuVhddOla2rVvZW7vWhXbxjLKNDPq9c7nXrPxKLRlB3ezDjVX4nMRsuIit4qymaeUpFy4a0j8bRByC8nfNwu2cRslq2JrSw7SGcdeuoOkmaH0LpJmkVIHJStL9ZQD13BoYtWxN9aR+PTBMIwckqZDaR4JArhIKv7COopYAUA2UIpRZM1FaXM84dJ6rFebHTQPCOEZ68/Yp6zh1QEcHB7XX9eAe/E3a8IIYI/f0AFHOWpdA9IN9uRA/YuVr8D/AqOjaFM="
+  },
+  "Cases": [
+    {
+      "Name": "edit",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit Behaviors/c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "save",
+        "edit c0000.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|880f889e",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|880f889e",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|563e6b50",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "pair",
+      "Binder": "/map/m10/m10.hkxbhd",
+      "Commands": [
+        "edit h0000.hkx.dcx",
+        "save",
+        "delete h0001.hkx.dcx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "h0000.hkx.dcx",
+          "h0001.hkx.dcx"
+        ],
+        [
+          "h0000.hkx.dcx|0|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "h0001.hkx.dcx|1|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4"
+        ],
+        [
+          "h0000.hkx.dcx"
+        ],
+        [
+          "h0000.hkx.dcx|0|2|Zlib|DCX_DFLT_11000_44_9|880f889e"
+        ],
+        [
+          "h0000.hkx.dcx",
+          "h0001.hkx.dcx"
+        ],
+        [
+          "h0000.hkx.dcx|0|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "h0001.hkx.dcx|1|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "h0000.hkx.dcx": "Modified",
+        "h0001.hkx.dcx": "Unchanged"
+      }
+    },
+    {
+      "Name": "loose",
+      "Binder": "/map/m10/h0000.hkx",
+      "Commands": [
+        "edit h0000.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "h0000.hkx"
+        ],
+        [
+          "|0|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "h0000.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "loose packed",
+      "Binder": "/map/m10/h0001.hkx.dcx",
+      "Commands": [
+        "edit h0001.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "h0001.hkx.dcx"
+        ],
+        [
+          "|0|2|Zlib|DCX_DFLT_10000_24_9|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "h0001.hkx.dcx": "Modified"
+      }
+    },
+    {
+      "Name": "paste c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "paste c0000.hkx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "c0000_1.hkx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, paste c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "paste c0000.hkx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|880f889e"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "paste c0000.hkx|readme.txt from /chr/c0000.chrbnd.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "paste c0000.hkx|readme.txt from /chr/c0000.chrbnd.dcx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, paste c0000.hkx|readme.txt from /chr/c0000.chrbnd.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "paste c0000.hkx|readme.txt from /chr/c0000.chrbnd.dcx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "paste a.hkx|sub/c.hkx from /chr/c0000.chrbnd.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "paste a.hkx|sub/c.hkx from /chr/c0000.chrbnd.dcx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "a.hkx|101|2|Zlib|None|7e652abe",
+          "sub/c.hkx|102|2|Zlib|None|7e652abe"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "a.hkx|101|2|Zlib|None|7e652abe",
+          "sub/c.hkx|102|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "a.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "readme.txt": "Unchanged",
+        "sub/c.hkx": "Added"
+      }
+    },
+    {
+      "Name": "edited, paste a.hkx|sub/c.hkx from /chr/c0000.chrbnd.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "paste a.hkx|sub/c.hkx from /chr/c0000.chrbnd.dcx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "a.hkx|101|2|Zlib|None|7e652abe",
+          "sub/c.hkx|102|2|Zlib|None|7e652abe"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "delete Behaviors/c0001.hkx.dcx|c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "delete Behaviors/c0001.hkx.dcx|c0000.hkx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Characters/c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Characters/c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, delete Behaviors/c0001.hkx.dcx|c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "delete Behaviors/c0001.hkx.dcx|c0000.hkx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Characters/c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "rename Characters/c0000.hkx to hero",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "rename Characters/c0000.hkx to hero",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/hero.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/hero.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/hero.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/hero.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/hero.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, rename Characters/c0000.hkx to hero",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "rename Characters/c0000.hkx to hero",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/hero.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/hero.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "rename Behaviors/c0001.hkx.dcx to other",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "rename Behaviors/c0001.hkx.dcx to other",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/other.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/other.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/other.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/other.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/other.hkx.dcx": "Added",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, rename Behaviors/c0001.hkx.dcx to other",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "rename Behaviors/c0001.hkx.dcx to other",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/other.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/other.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "insert new.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "insert new.hkx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "new.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "new.hkx|101|3|Zlib|None|d8fc13d4"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "new.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "new.hkx|101|3|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "new.hkx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, insert new.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "insert new.hkx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "new.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "new.hkx|101|3|Zlib|None|d8fc13d4"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "insert Behaviors.hkx|c0000.hkx.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "insert Behaviors.hkx|c0000.hkx.dcx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "Behaviors.hkx",
+          "c0000.hkx.dcx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "Behaviors.hkx|101|3|Zlib|None|d8fc13d4",
+          "c0000.hkx.dcx|102|3|Zlib|None|d8fc13d4"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "Behaviors.hkx",
+          "c0000.hkx.dcx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "Behaviors.hkx|101|3|Zlib|None|d8fc13d4",
+          "c0000.hkx.dcx|102|3|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors.hkx": "Added",
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "c0000.hkx.dcx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, insert Behaviors.hkx|c0000.hkx.dcx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "insert Behaviors.hkx|c0000.hkx.dcx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "Behaviors.hkx",
+          "c0000.hkx.dcx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "Behaviors.hkx|101|3|Zlib|None|d8fc13d4",
+          "c0000.hkx.dcx|102|3|Zlib|None|d8fc13d4"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "compress c0000.hkx|Behaviors/c0001.hkx.dcx|Characters/c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "compress c0000.hkx|Behaviors/c0001.hkx.dcx|Characters/c0000.hkx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx.dcx",
+          "c0000.hkx.dcx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx.dcx|100|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "c0000.hkx.dcx|3|2|Zlib|DCX_DFLT_11000_44_8|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx.dcx",
+          "c0000.hkx.dcx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx.dcx|100|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "c0000.hkx.dcx|3|2|Zlib|DCX_DFLT_11000_44_8|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx.dcx": "Added",
+        "c0000.hkx.dcx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, compress c0000.hkx|Behaviors/c0001.hkx.dcx|Characters/c0000.hkx",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "compress c0000.hkx|Behaviors/c0001.hkx.dcx|Characters/c0000.hkx",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx.dcx",
+          "c0000.hkx.dcx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx.dcx|100|2|Zlib|DCX_DFLT_11000_44_8|563e6b50",
+          "c0000.hkx.dcx|3|2|Zlib|DCX_DFLT_11000_44_8|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "recompress Behaviors/c0001.hkx.dcx|c0000.hkx DCX_DFLT_10000_44_9",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "recompress Behaviors/c0001.hkx.dcx|c0000.hkx DCX_DFLT_10000_44_9",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_10000_44_9|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_10000_44_9|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|d8fc13d4",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Unchanged",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "edited, recompress Behaviors/c0001.hkx.dcx|c0000.hkx DCX_DFLT_10000_44_9",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "edit Behaviors/c0001.hkx.dcx",
+        "edit Characters/c0000.hkx",
+        "recompress Behaviors/c0001.hkx.dcx|c0000.hkx DCX_DFLT_10000_44_9",
+        "save",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_10000_44_9|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055",
+          "Characters/c0000.hkx|100|2|Zlib|None|563e6b50",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Modified",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "copied with edits",
+      "Binder": "/chr/c0000.behbnd.dcx",
+      "Commands": [
+        "edit c0000.hkx",
+        "paste c0000.hkx",
+        "undo",
+        "redo",
+        "save",
+        "edit c0000_1.hkx",
+        "save",
+        "undo",
+        "save",
+        "redo",
+        "save"
+      ],
+      "States": [
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|880f889e"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|6a9b1055"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199"
+        ],
+        [
+          "Behaviors/c0000.hkx",
+          "Behaviors/c0001.hkx.dcx",
+          "Characters/c0000.hkx",
+          "c0000.hkx",
+          "readme.txt",
+          "c0000_1.hkx"
+        ],
+        [
+          "Behaviors/c0000.hkx|0|2|Zlib|None|7e652abe",
+          "Behaviors/c0000.hkx|1|2|Zlib|None|d8fc13d4",
+          "Behaviors/c0001.hkx.dcx|5|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "Characters/c0000.hkx|100|2|Zlib|None|7e652abe",
+          "c0000.hkx|3|2|Zlib|None|880f889e",
+          "readme.txt|4|3|Zlib|None|ed961199",
+          "c0000_1.hkx|101|2|Zlib|None|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "Behaviors/c0000.hkx": "Unchanged",
+        "Behaviors/c0001.hkx.dcx": "Unchanged",
+        "Characters/c0000.hkx": "Added",
+        "c0000.hkx": "Modified",
+        "c0000_1.hkx": "Added",
+        "readme.txt": "Unchanged"
+      }
+    },
+    {
+      "Name": "random 0",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit sub/c.hkx",
+        "edit a.hkx",
+        "compress sub/c.hkx",
+        "save",
+        "recompress sub/c.hkx.dcx DCX_DFLT_11000_44_8",
+        "edit sub/c.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|880f889e"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_8|563e6b50"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "b.hkx": "Unchanged",
+        "sub/c.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 1",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete a.hkx",
+        "undo",
+        "compress b.hkx",
+        "save",
+        "edit a.hkx",
+        "rename a.hkx to r5",
+        "save",
+        "edit sub/c.hkx",
+        "edit r5.hkx",
+        "edit sub/c.hkx",
+        "delete sub/c.hkx",
+        "compress r5.hkx",
+        "delete b.hkx.dcx",
+        "insert i13.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "r5.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx",
+          "b.hkx.dcx"
+        ],
+        [
+          "r5.hkx.dcx",
+          "b.hkx.dcx"
+        ],
+        [
+          "r5.hkx.dcx"
+        ],
+        [
+          "r5.hkx.dcx",
+          "i13.hkx"
+        ],
+        [
+          "r5.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|563e6b50",
+          "i13.hkx|11|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "i13.hkx": "Added",
+        "r5.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 2",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "compress sub/c.hkx",
+        "save",
+        "paste a.hkx",
+        "paste a_1.hkx",
+        "insert i7.hkx",
+        "rename a_1_1.hkx to r8",
+        "paste r8.hkx",
+        "insert i10.hkx",
+        "undo",
+        "undo",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "a_1_1.hkx",
+          "i7.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "r8.hkx",
+          "i7.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "r8.hkx",
+          "i7.hkx",
+          "r8_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "r8.hkx",
+          "i7.hkx",
+          "r8_1.hkx",
+          "i10.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "r8.hkx",
+          "i7.hkx",
+          "r8_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx",
+          "r8.hkx",
+          "i7.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "a_1.hkx|21|2|Zlib|None|7e652abe",
+          "r8.hkx|22|2|Zlib|None|7e652abe",
+          "i7.hkx|23|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "a_1.hkx|21|2|Zlib|None|7e652abe",
+          "r8.hkx|22|2|Zlib|None|7e652abe",
+          "i7.hkx|23|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "a_1.hkx": "Added",
+        "b.hkx": "Unchanged",
+        "i7.hkx": "Added",
+        "r8.hkx": "Added",
+        "sub/c.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 3",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit a.hkx",
+        "rename sub/c.hkx to r1",
+        "delete b.hkx",
+        "save",
+        "compress a.hkx",
+        "undo",
+        "redo",
+        "edit a.hkx.dcx",
+        "paste a.hkx.dcx",
+        "recompress a_1.hkx.dcx DCX_DFLT_11000_44_8",
+        "compress sub/r1.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "sub/r1.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx",
+          "a_1.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx",
+          "a_1.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/r1.hkx.dcx",
+          "a_1.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "sub/r1.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "a_1.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_8|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "a_1.hkx.dcx": "Added",
+        "sub/r1.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 4",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "compress b.hkx",
+        "paste a.hkx",
+        "compress sub/c.hkx",
+        "undo",
+        "edit a.hkx",
+        "edit b.hkx.dcx",
+        "redo",
+        "delete a.hkx",
+        "delete sub/c.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "b.hkx.dcx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "b.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "a_1.hkx|21|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a_1.hkx": "Added",
+        "b.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 5",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit a.hkx",
+        "save",
+        "save",
+        "delete b.hkx",
+        "compress sub/c.hkx",
+        "paste a.hkx",
+        "delete sub/c.hkx.dcx",
+        "delete a_1.hkx",
+        "rename a.hkx to r9",
+        "paste r9.hkx",
+        "undo",
+        "undo",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx"
+        ],
+        [
+          "r9.hkx"
+        ],
+        [
+          "r9.hkx",
+          "r9_1.hkx"
+        ],
+        [
+          "r9.hkx"
+        ],
+        [
+          "a.hkx"
+        ],
+        [
+          "a.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "a_1.hkx|21|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "a_1.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 6",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit sub/c.hkx",
+        "compress b.hkx",
+        "delete sub/c.hkx",
+        "edit b.hkx.dcx",
+        "undo",
+        "edit b.hkx.dcx",
+        "edit sub/c.hkx",
+        "delete a.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|563e6b50",
+          "sub/c.hkx|20|2|Zlib|None|d3eeaaf7"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx.dcx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 7",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "paste b.hkx",
+        "edit b.hkx",
+        "save",
+        "save",
+        "delete b.hkx",
+        "compress b_1.hkx",
+        "insert i8.hkx",
+        "paste i8.hkx",
+        "edit i8.hkx",
+        "paste i8_1.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx.dcx",
+          "i8.hkx",
+          "i8_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx.dcx",
+          "i8.hkx",
+          "i8_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx",
+          "b_1.hkx.dcx",
+          "i8.hkx",
+          "i8_1.hkx",
+          "i8_1_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "i8.hkx|22|2|Zlib|None|6a9b1055",
+          "i8_1.hkx|23|2|Zlib|None|d8fc13d4",
+          "i8_1_1.hkx|24|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "b_1.hkx.dcx": "Added",
+        "i8.hkx": "Added",
+        "i8_1.hkx": "Added",
+        "i8_1_1.hkx": "Added",
+        "sub/c.hkx": "Unchanged"
+      }
+    },
+    {
+      "Name": "random 8",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete sub/c.hkx",
+        "rename a.hkx to r1",
+        "edit b.hkx",
+        "rename b.hkx to r4",
+        "edit r1.hkx",
+        "edit r1.hkx",
+        "paste r4.hkx",
+        "save",
+        "compress r4_1.hkx",
+        "undo",
+        "redo",
+        "edit r4.hkx",
+        "edit r4_1.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx"
+        ],
+        [
+          "r1.hkx",
+          "b.hkx"
+        ],
+        [
+          "r1.hkx",
+          "b.hkx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx"
+        ],
+        [
+          "r1.hkx|10|2|Zlib|None|563e6b50",
+          "r4.hkx|11|2|Zlib|None|880f889e",
+          "r4_1.hkx|12|2|Zlib|None|880f889e"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx.dcx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx.dcx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx.dcx"
+        ],
+        [
+          "r1.hkx",
+          "r4.hkx",
+          "r4_1.hkx.dcx"
+        ],
+        [
+          "r1.hkx|10|2|Zlib|None|563e6b50",
+          "r4.hkx|11|2|Zlib|None|d3eeaaf7",
+          "r4_1.hkx.dcx|12|2|Zlib|DCX_DFLT_11000_44_9|8a3c0efa"
+        ]
+      ],
+      "Statuses": {
+        "r1.hkx": "Added",
+        "r4.hkx": "Added",
+        "r4_1.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 9",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "compress a.hkx",
+        "save",
+        "edit a.hkx.dcx",
+        "delete sub/c.hkx",
+        "edit a.hkx.dcx",
+        "edit b.hkx",
+        "undo",
+        "paste a.hkx.dcx",
+        "delete sub/c.hkx",
+        "insert i12.hkx",
+        "rename a_1.hkx.dcx to r13",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "a_1.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "a_1.hkx.dcx",
+          "i12.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "r13.hkx.dcx",
+          "i12.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "b.hkx|11|2|Zlib|None|563e6b50",
+          "r13.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "i12.hkx|22|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "b.hkx": "Modified",
+        "i12.hkx": "Added",
+        "r13.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 10",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit sub/c.hkx",
+        "save",
+        "edit b.hkx",
+        "rename a.hkx to r8",
+        "rename sub/c.hkx to r9",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r8.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r8.hkx",
+          "b.hkx",
+          "sub/r9.hkx"
+        ],
+        [
+          "r8.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|6a9b1055",
+          "sub/r9.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "r8.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|6a9b1055",
+          "sub/r9.hkx|20|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Modified",
+        "r8.hkx": "Added",
+        "sub/r9.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 11",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "paste b.hkx",
+        "delete a.hkx",
+        "save",
+        "insert i4.hkx",
+        "rename b.hkx to r6",
+        "undo",
+        "edit i4.hkx",
+        "edit sub/c.hkx",
+        "redo",
+        "edit i4.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "r6.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "r6.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "r6.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i4.hkx"
+        ],
+        [
+          "r6.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|6a9b1055",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4",
+          "i4.hkx|22|2|Zlib|None|563e6b50"
+        ]
+      ],
+      "Statuses": {
+        "b_1.hkx": "Added",
+        "i4.hkx": "Added",
+        "r6.hkx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 12",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete a.hkx",
+        "edit b.hkx",
+        "edit sub/c.hkx",
+        "compress sub/c.hkx",
+        "save",
+        "undo",
+        "rename b.hkx to r11",
+        "rename sub/c.hkx to r12",
+        "delete r11.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r11.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r11.hkx",
+          "sub/r12.hkx"
+        ],
+        [
+          "sub/r12.hkx"
+        ],
+        [
+          "sub/r12.hkx|20|2|Zlib|None|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "sub/r12.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 13",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit b.hkx",
+        "save",
+        "save",
+        "paste b.hkx",
+        "edit b_1.hkx",
+        "rename sub/c.hkx to r6",
+        "delete a.hkx",
+        "paste b.hkx",
+        "insert i9.hkx",
+        "paste b_1.hkx",
+        "edit sub/r6.hkx",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx",
+          "b_2.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx",
+          "b_2.hkx",
+          "i9.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx",
+          "b_2.hkx",
+          "i9.hkx",
+          "b_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx",
+          "b_2.hkx",
+          "i9.hkx",
+          "b_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx",
+          "b_1.hkx",
+          "b_2.hkx",
+          "i9.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/r6.hkx|20|2|Zlib|None|563e6b50",
+          "b_1.hkx|21|2|Zlib|None|6a9b1055",
+          "b_2.hkx|22|2|Zlib|None|880f889e",
+          "i9.hkx|23|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Modified",
+        "b_1.hkx": "Added",
+        "b_2.hkx": "Added",
+        "i9.hkx": "Added",
+        "sub/r6.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 14",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "edit b.hkx",
+        "compress sub/c.hkx",
+        "compress b.hkx",
+        "undo",
+        "undo",
+        "edit sub/c.hkx",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|6a9b1055"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "b.hkx": "Modified",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 15",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename b.hkx to r0",
+        "undo",
+        "edit sub/c.hkx",
+        "save",
+        "delete b.hkx",
+        "compress a.hkx",
+        "delete a.hkx.dcx",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "r0.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "sub/c.hkx"
+        ],
+        [
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 16",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "delete sub/c.hkx",
+        "save",
+        "undo",
+        "paste a.hkx",
+        "save",
+        "undo",
+        "edit sub/c.hkx",
+        "edit sub/c.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "a_1.hkx|21|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "b.hkx": "Unchanged",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 17",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename b.hkx to r1",
+        "compress sub/c.hkx",
+        "save",
+        "undo",
+        "edit sub/c.hkx",
+        "redo",
+        "paste a.hkx",
+        "save",
+        "rename sub/c.hkx.dcx to r13",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "r1.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/c.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "r1.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "a_1.hkx|21|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "r1.hkx",
+          "sub/r13.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "r1.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/r13.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "a_1.hkx|21|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "a_1.hkx": "Added",
+        "r1.hkx": "Added",
+        "sub/r13.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 18",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete a.hkx",
+        "compress b.hkx",
+        "save",
+        "rename sub/c.hkx to r7",
+        "delete b.hkx.dcx",
+        "rename sub/r7.hkx to r10",
+        "save"
+      ],
+      "States": [
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "b.hkx.dcx",
+          "sub/r7.hkx"
+        ],
+        [
+          "sub/r7.hkx"
+        ],
+        [
+          "sub/r10.hkx"
+        ],
+        [
+          "sub/r10.hkx|20|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "sub/r10.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 19",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "compress b.hkx",
+        "edit a.hkx",
+        "delete sub/c.hkx",
+        "save",
+        "insert i4.hkx",
+        "insert i5.hkx",
+        "insert i6.hkx",
+        "undo",
+        "edit a.hkx",
+        "recompress b.hkx.dcx DCX_DFLT_10000_44_9",
+        "edit i4.hkx",
+        "rename i4.hkx to r12",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx",
+          "i6.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "r12.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "i4.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_10000_44_9|d8fc13d4",
+          "i4.hkx|12|2|Zlib|None|563e6b50",
+          "i5.hkx|13|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "b.hkx.dcx": "Added",
+        "i4.hkx": "Added",
+        "i5.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 20",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit a.hkx",
+        "paste a.hkx",
+        "edit b.hkx",
+        "paste a.hkx",
+        "compress b.hkx",
+        "paste b.hkx.dcx",
+        "undo",
+        "paste b.hkx.dcx",
+        "compress a_1.hkx",
+        "paste a.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "b_1.hkx.dcx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "a_1.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "a_2.hkx|22|2|Zlib|None|880f889e",
+          "b_1.hkx.dcx|23|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "a_1.hkx|24|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "a_1.hkx": "Added",
+        "a_1.hkx.dcx": "Added",
+        "a_2.hkx": "Added",
+        "b.hkx.dcx": "Added",
+        "b_1.hkx.dcx": "Added",
+        "sub/c.hkx": "Unchanged"
+      }
+    },
+    {
+      "Name": "random 21",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "paste b.hkx",
+        "save",
+        "save",
+        "compress a.hkx",
+        "delete sub/c.hkx",
+        "paste b_1.hkx",
+        "paste b_1.hkx",
+        "compress b_1.hkx",
+        "paste b_1_1.hkx",
+        "edit b_1_1_1.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "b_1_2.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx.dcx",
+          "b_1_1.hkx",
+          "b_1_2.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx.dcx",
+          "b_1_1.hkx",
+          "b_1_2.hkx",
+          "b_1_1_1.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "b_1.hkx.dcx",
+          "b_1_1.hkx",
+          "b_1_2.hkx",
+          "b_1_1_1.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "b_1.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "b_1_1.hkx|22|2|Zlib|None|d8fc13d4",
+          "b_1_2.hkx|23|2|Zlib|None|d8fc13d4",
+          "b_1_1_1.hkx|24|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "b.hkx": "Unchanged",
+        "b_1.hkx.dcx": "Added",
+        "b_1_1.hkx": "Added",
+        "b_1_1_1.hkx": "Added",
+        "b_1_2.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 22",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename a.hkx to r0",
+        "rename r0.hkx to r1",
+        "undo",
+        "compress sub/c.hkx",
+        "edit b.hkx",
+        "save",
+        "undo",
+        "edit r0.hkx",
+        "redo",
+        "rename sub/c.hkx.dcx to r10",
+        "edit sub/r10.hkx.dcx",
+        "edit sub/r10.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r1.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "r0.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|7e652abe"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/r10.hkx.dcx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/r10.hkx.dcx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/r10.hkx.dcx"
+        ],
+        [
+          "r0.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/r10.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|d3eeaaf7"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Modified",
+        "r0.hkx": "Added",
+        "sub/r10.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 23",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit sub/c.hkx",
+        "edit b.hkx",
+        "save",
+        "compress a.hkx",
+        "compress b.hkx",
+        "rename b.hkx.dcx to r8",
+        "rename a.hkx.dcx to r9",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|6a9b1055",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r8.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r9.hkx.dcx",
+          "r8.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "r9.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "r8.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "r9.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "r8.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ]
+      ],
+      "Statuses": {
+        "r8.hkx.dcx": "Added",
+        "r9.hkx.dcx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 24",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit b.hkx",
+        "delete sub/c.hkx",
+        "rename b.hkx to r5",
+        "save",
+        "paste r5.hkx",
+        "edit a.hkx",
+        "undo",
+        "compress a.hkx",
+        "save",
+        "edit r5.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx",
+          "r5.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "r5.hkx|11|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx",
+          "r5.hkx",
+          "r5_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "r5.hkx",
+          "r5_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "r5.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "r5.hkx|11|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|6a9b1055",
+          "r5.hkx|11|2|Zlib|None|563e6b50"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "r5.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 25",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete sub/c.hkx",
+        "compress a.hkx",
+        "save",
+        "recompress a.hkx.dcx DCX_DFLT_11000_44_8",
+        "recompress a.hkx.dcx DCX_DFLT_11000_44_8",
+        "recompress a.hkx.dcx DCX_DFLT_10000_44_9",
+        "delete b.hkx",
+        "rename a.hkx.dcx to r9",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx"
+        ],
+        [
+          "r9.hkx.dcx"
+        ],
+        [
+          "r9.hkx.dcx|10|2|Zlib|DCX_DFLT_10000_44_9|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "r9.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 26",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "compress a.hkx",
+        "delete sub/c.hkx",
+        "insert i2.hkx",
+        "undo",
+        "save",
+        "rename a.hkx.dcx to r7",
+        "delete b.hkx",
+        "rename r7.hkx.dcx to r10",
+        "rename r10.hkx.dcx to r12",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "i2.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "r7.hkx.dcx",
+          "b.hkx"
+        ],
+        [
+          "r7.hkx.dcx"
+        ],
+        [
+          "r10.hkx.dcx"
+        ],
+        [
+          "r12.hkx.dcx"
+        ],
+        [
+          "r10.hkx.dcx"
+        ],
+        [
+          "r10.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "r10.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 27",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "delete b.hkx",
+        "save",
+        "rename a.hkx to r4",
+        "edit r4.hkx",
+        "undo",
+        "undo",
+        "redo",
+        "compress a.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "r4.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r4.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "sub/c.hkx": "Unchanged"
+      }
+    },
+    {
+      "Name": "random 28",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "paste b.hkx",
+        "paste b_1.hkx",
+        "edit sub/c.hkx",
+        "insert i5.hkx",
+        "paste i5.hkx",
+        "insert i8.hkx",
+        "delete b_1.hkx",
+        "edit b_1_1.hkx",
+        "undo",
+        "paste a.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "b_1_1.hkx",
+          "i5.hkx",
+          "i5_1.hkx",
+          "i8.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|880f889e",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4",
+          "b_1_1.hkx|22|2|Zlib|None|6a9b1055",
+          "i5.hkx|23|2|Zlib|None|d8fc13d4",
+          "i5_1.hkx|24|2|Zlib|None|d8fc13d4",
+          "i8.hkx|25|2|Zlib|None|d8fc13d4",
+          "a_1.hkx|26|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "a_1.hkx": "Added",
+        "b.hkx": "Unchanged",
+        "b_1.hkx": "Added",
+        "b_1_1.hkx": "Added",
+        "i5.hkx": "Added",
+        "i5_1.hkx": "Added",
+        "i8.hkx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 29",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "save",
+        "delete b.hkx",
+        "edit sub/c.hkx",
+        "delete a.hkx",
+        "save",
+        "save",
+        "edit sub/c.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "sub/c.hkx"
+        ],
+        [
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "sub/c.hkx"
+        ],
+        [
+          "sub/c.hkx|20|2|Zlib|None|6a9b1055"
+        ]
+      ],
+      "Statuses": {
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 30",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit b.hkx",
+        "save",
+        "paste a.hkx",
+        "undo",
+        "edit b.hkx",
+        "save",
+        "rename sub/c.hkx to r10",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|6a9b1055",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/r10.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|6a9b1055",
+          "sub/r10.hkx|20|2|Zlib|None|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Unchanged",
+        "b.hkx": "Modified",
+        "sub/r10.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 31",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "delete b.hkx",
+        "edit a.hkx",
+        "save",
+        "edit sub/c.hkx",
+        "edit a.hkx",
+        "edit sub/c.hkx",
+        "compress sub/c.hkx",
+        "rename sub/c.hkx.dcx to r8",
+        "recompress sub/r8.hkx.dcx DCX_DFLT_11000_44_8",
+        "delete sub/r8.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "sub/r8.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "sub/r8.hkx.dcx"
+        ],
+        [
+          "a.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|563e6b50"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 32",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename b.hkx to r0",
+        "compress a.hkx",
+        "recompress a.hkx.dcx DCX_DFLT_11000_44_8",
+        "edit r0.hkx",
+        "compress sub/c.hkx",
+        "compress r0.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "r0.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r0.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r0.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r0.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r0.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r0.hkx.dcx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_8|7e652abe",
+          "r0.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_8|880f889e",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_8|7e652abe"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx.dcx": "Added",
+        "r0.hkx.dcx": "Added",
+        "sub/c.hkx.dcx": "Added"
+      }
+    },
+    {
+      "Name": "random 33",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit sub/c.hkx",
+        "compress a.hkx",
+        "save",
+        "rename b.hkx to r5",
+        "edit a.hkx.dcx",
+        "edit a.hkx.dcx",
+        "delete r5.hkx",
+        "save",
+        "edit sub/c.hkx",
+        "undo",
+        "delete a.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx|10|2|Zlib|DCX_DFLT_11000_44_9|563e6b50",
+          "sub/c.hkx|20|2|Zlib|None|880f889e"
+        ],
+        [
+          "a.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx.dcx",
+          "r5.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r5.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|d3eeaaf7"
+        ]
+      ],
+      "Statuses": {
+        "r5.hkx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 34",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename b.hkx to r2",
+        "undo",
+        "paste b.hkx",
+        "delete a.hkx",
+        "rename b_1.hkx to r7",
+        "paste b.hkx",
+        "rename sub/c.hkx to r10",
+        "save",
+        "compress b.hkx",
+        "undo",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "r2.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "r7.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "r7.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r10.hkx",
+          "r7.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/r10.hkx|20|2|Zlib|None|7e652abe",
+          "r7.hkx|21|2|Zlib|None|d8fc13d4",
+          "b_1.hkx|22|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "b.hkx.dcx",
+          "sub/r10.hkx",
+          "r7.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r10.hkx",
+          "r7.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/r10.hkx|20|2|Zlib|None|7e652abe",
+          "r7.hkx|21|2|Zlib|None|d8fc13d4",
+          "b_1.hkx|22|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Unchanged",
+        "b_1.hkx": "Added",
+        "r7.hkx": "Added",
+        "sub/r10.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 35",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "paste a.hkx",
+        "paste a.hkx",
+        "delete a.hkx",
+        "paste a_1.hkx",
+        "delete sub/c.hkx",
+        "undo",
+        "edit a_2.hkx",
+        "redo",
+        "edit a_2.hkx",
+        "compress a_1.hkx",
+        "rename a_1_1.hkx to r11",
+        "paste b.hkx",
+        "compress b.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "a_1_1.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "r11.hkx"
+        ],
+        [
+          "b.hkx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "r11.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx.dcx",
+          "a_1.hkx.dcx",
+          "a_2.hkx",
+          "r11.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "b.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|d8fc13d4",
+          "a_1.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|7e652abe",
+          "a_2.hkx|22|2|Zlib|None|6a9b1055",
+          "r11.hkx|23|2|Zlib|None|7e652abe",
+          "b_1.hkx|24|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a_1.hkx.dcx": "Added",
+        "a_2.hkx": "Added",
+        "b.hkx.dcx": "Added",
+        "b_1.hkx": "Added",
+        "r11.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 36",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "compress b.hkx",
+        "rename sub/c.hkx to r1",
+        "paste b.hkx.dcx",
+        "edit b.hkx.dcx",
+        "edit b_1.hkx.dcx",
+        "rename b.hkx.dcx to r6",
+        "insert i8.hkx",
+        "rename b_1.hkx.dcx to r9",
+        "edit r9.hkx.dcx",
+        "edit a.hkx",
+        "edit r6.hkx.dcx",
+        "save",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/r1.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/r1.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/r1.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx.dcx",
+          "sub/r1.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "b_1.hkx.dcx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "b_1.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "r9.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "r9.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "r9.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx",
+          "r6.hkx.dcx",
+          "sub/r1.hkx",
+          "r9.hkx.dcx",
+          "i8.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|d3eeaaf7",
+          "r6.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|8a3c0efa",
+          "sub/r1.hkx|20|2|Zlib|None|7e652abe",
+          "r9.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|563e6b50",
+          "i8.hkx|22|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|d3eeaaf7",
+          "r6.hkx.dcx|11|2|Zlib|DCX_DFLT_11000_44_9|8a3c0efa",
+          "sub/r1.hkx|20|2|Zlib|None|7e652abe",
+          "r9.hkx.dcx|21|2|Zlib|DCX_DFLT_11000_44_9|563e6b50",
+          "i8.hkx|22|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "i8.hkx": "Added",
+        "r6.hkx.dcx": "Added",
+        "r9.hkx.dcx": "Added",
+        "sub/r1.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 37",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "edit a.hkx",
+        "paste b.hkx",
+        "save",
+        "insert i5.hkx",
+        "edit a.hkx",
+        "delete i5.hkx",
+        "save",
+        "edit sub/c.hkx",
+        "save",
+        "save",
+        "insert i12.hkx",
+        "edit b_1.hkx",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|880f889e",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i5.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|563e6b50",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|563e6b50",
+          "b_1.hkx|21|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i12.hkx"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx",
+          "i12.hkx"
+        ],
+        [
+          "a.hkx|10|2|Zlib|None|6a9b1055",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|563e6b50",
+          "b_1.hkx|21|2|Zlib|None|d3eeaaf7",
+          "i12.hkx|22|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "a.hkx": "Modified",
+        "b.hkx": "Unchanged",
+        "b_1.hkx": "Added",
+        "i12.hkx": "Added",
+        "sub/c.hkx": "Modified"
+      }
+    },
+    {
+      "Name": "random 38",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "save",
+        "edit a.hkx",
+        "delete a.hkx",
+        "rename sub/c.hkx to r6",
+        "undo",
+        "edit sub/c.hkx",
+        "delete sub/c.hkx",
+        "insert i11.hkx",
+        "save",
+        "rename i11.hkx to r13",
+        "save"
+      ],
+      "States": [
+        [
+          "a.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|7e652abe"
+        ],
+        [
+          "a.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/r6.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx"
+        ],
+        [
+          "b.hkx",
+          "i11.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "i11.hkx|12|2|Zlib|None|d8fc13d4"
+        ],
+        [
+          "b.hkx",
+          "r13.hkx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "r13.hkx|12|2|Zlib|None|d8fc13d4"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Unchanged",
+        "r13.hkx": "Added"
+      }
+    },
+    {
+      "Name": "random 39",
+      "Binder": "/chr/c0000.chrbnd.dcx",
+      "Commands": [
+        "rename a.hkx to r0",
+        "edit sub/c.hkx",
+        "paste b.hkx",
+        "edit b_1.hkx",
+        "save",
+        "undo",
+        "compress r0.hkx",
+        "delete r0.hkx.dcx",
+        "compress sub/c.hkx",
+        "edit sub/c.hkx.dcx",
+        "edit sub/c.hkx.dcx",
+        "save"
+      ],
+      "States": [
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx",
+          "b_1.hkx"
+        ],
+        [
+          "r0.hkx|10|2|Zlib|None|7e652abe",
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx|20|2|Zlib|None|880f889e",
+          "b_1.hkx|21|2|Zlib|None|6a9b1055"
+        ],
+        [
+          "r0.hkx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "r0.hkx.dcx",
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "b.hkx",
+          "sub/c.hkx.dcx"
+        ],
+        [
+          "b.hkx|11|2|Zlib|None|d8fc13d4",
+          "sub/c.hkx.dcx|20|2|Zlib|DCX_DFLT_11000_44_9|d3eeaaf7"
+        ]
+      ],
+      "Statuses": {
+        "b.hkx": "Unchanged",
+        "sub/c.hkx.dcx": "Added"
+      }
+    }
+  ]
+}
