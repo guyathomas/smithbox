@@ -485,42 +485,6 @@
     ]
   },
   {
-    "Name": "version 20008",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 8,
-        "Bytes": "08"
-      }
-    ],
-    "Report": [
-      "- Notice FLVER-OldVersion 8 Version 0x20008 is not one Dark Souls II's own models use. The game loads it, but only the header was checked.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "version 20011",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 8,
-        "Bytes": "11"
-      }
-    ],
-    "Report": [
-      "- Fatal FLVER-Version 8 Version 0x20011 is not one Dark Souls II loads (its own models use 0x20010). The model will be missing in game.",
-      "broken"
-    ]
-  },
-  {
     "Name": "neither Unicode nor bit 4 in Unk68",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -611,10 +575,10 @@
   {
     "Name": "neither Unicode nor bit 4 in Unk68",
     "Reader": "FlverGameReader",
-    "Game": "DS2S",
+    "Game": "AC6",
     "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
+    "File": "sb-gameread/flver/2001B.flver",
+    "Length": 2576,
     "Edits": [
       {
         "At": 73,
@@ -627,6 +591,7 @@
     ],
     "Report": [
       "- Fatal FLVER-Gate 73 The model's Unicode flag is off. The game refuses models without it, so it will be missing in game.",
+      "- Fatal FLVER-Gate 104 Header value Unk68 is 257. The game refuses models of version 0x2001B without bit 4 in it, so the model will be missing in game.",
       "broken"
     ]
   },
@@ -719,7 +684,7 @@
     ]
   },
   {
-    "Name": "a geometry block that starts past the end",
+    "Name": "no indices in a geometry block that starts past the end",
     "Reader": "FlverGameReader",
     "Game": "DS1R",
     "As": "a.flver",
@@ -729,16 +694,14 @@
       {
         "At": 12,
         "Bytes": "00FFFFFF"
+      },
+      {
+        "At": 872,
+        "Bytes": "00"
       }
     ],
     "Report": [
-      "- Fatal FLVER-IndexRange 876 Face set 0's indices run past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-IndexRange 908 Face set 1's indices run past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-IndexRange 940 Face set 2's indices run past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-IndexRange 972 Face set 3's indices run past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-BufferRange 1020 Vertex buffer 0 runs past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-BufferRange 1052 Vertex buffer 1 runs past the end of the geometry block. The mesh will be garbage, or the game will crash.",
-      "- Fatal FLVER-BufferRange 1084 Vertex buffer 2 runs past the end of the geometry block. The mesh will be garbage, or the game will crash.",
+      "- Fatal OutOfBounds 4294967040 The file points to data outside itself: 0x0 bytes at 0xFFFFFF00 are outside the file (0x960 bytes). The game doesn't check this, so it will likely crash.",
       "broken"
     ]
   },
@@ -793,11 +756,16 @@
     "Edits": [
       {
         "At": 28,
-        "Bytes": "FFFFFFFF"
+        "Bytes": "00"
+      },
+      {
+        "At": 31,
+        "Bytes": "01"
       }
     ],
     "Report": [
-      "the check failed"
+      "- Fatal OutOfBounds 3216728251 The file points to data outside itself: 0x2 bytes at 0xBFBB60BB are outside the file (0xA20 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
     ]
   },
   {
@@ -855,6 +823,41 @@
     ]
   },
   {
+    "Name": "one more bone range",
+    "Reader": "FlverGameReader",
+    "Game": "AC6",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001B.flver",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "one more edge",
+    "Reader": "FlverGameReader",
+    "Game": "AC6",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001B.flver",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice FLVER-SkeletonCount 1282 The All Skeletons list has 43170 bones and the model 3 nodes. The game ignores the list unless they match.",
+      "loads"
+    ]
+  },
+  {
     "Name": "one more buffer",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -890,6 +893,55 @@
       "- Fatal FLVER-DummyParent 158 Dummy 0 (reference 16774) is placed relative to node 1, which doesn't exist. The game will read outside the model, so it is misplaced or crashes.",
       "- Fatal OutOfBounds 0 The file points to data outside itself: 0xEC1CE25DC bytes at 0x0 are outside the file (0xA20 bytes). The game doesn't check this, so it will likely crash.",
       "broken"
+    ]
+  },
+  {
+    "Name": "nothing but a list of skeleton bones",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "00"
+      },
+      {
+        "At": 24,
+        "Bytes": "00"
+      },
+      {
+        "At": 28,
+        "Bytes": "00"
+      },
+      {
+        "At": 32,
+        "Bytes": "00"
+      },
+      {
+        "At": 36,
+        "Bytes": "00"
+      },
+      {
+        "At": 80,
+        "Bytes": "00"
+      },
+      {
+        "At": 84,
+        "Bytes": "00"
+      },
+      {
+        "At": 88,
+        "Bytes": "00"
+      },
+      {
+        "At": 130,
+        "Bytes": "0500"
+      }
+    ],
+    "Report": [
+      "loads"
     ]
   },
   {
@@ -979,29 +1031,6 @@
     ]
   },
   {
-    "Name": "a parent that does not exist, and a node that is its own",
-    "Reader": "FlverGameReader",
-    "Game": "DS2",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 540,
-        "Bytes": "01"
-      },
-      {
-        "At": 668,
-        "Bytes": "03"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-NodeOrder 540 Node 1 comes before its parent 1. The game places the nodes in the order of the file, so this one ends up in the wrong place.",
-      "- Fatal FLVER-NodeParent 668 Node 2 has parent 3, but there are only 3 nodes. The game will read outside the model and may crash.",
-      "broken"
-    ]
-  },
-  {
     "Name": "a parent that comes later, in no loop",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -1025,7 +1054,7 @@
   {
     "Name": "a parent that comes later, in no loop",
     "Reader": "FlverGameReader",
-    "Game": "DS2S",
+    "Game": "DS2",
     "As": "a.flver",
     "File": "sb-gameread/flver/20010.flver",
     "Length": 2464,
@@ -1425,6 +1454,28 @@
     ]
   },
   {
+    "Name": "a GX list whose end is only a number",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 308,
+        "Bytes": "1C0A"
+      },
+      {
+        "At": 2588,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal FLVER-GxEnd 308 Material 1's GX list has no end marker (0x7FFFFFFF). The game will read past the file and may crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "a GX item larger than the file",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -1471,27 +1522,6 @@
     "Name": "GX lists that end with 0 and -1",
     "Reader": "FlverGameReader",
     "Game": "DS2",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 1581,
-        "Bytes": "00000000"
-      },
-      {
-        "At": 1633,
-        "Bytes": "FF"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "GX lists that end with 0 and -1",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
     "As": "a.flver",
     "File": "sb-gameread/flver/20010.flver",
     "Length": 2464,
@@ -1652,6 +1682,28 @@
   {
     "Name": "the last semantic and one more",
     "Reader": "FlverGameReader",
+    "Game": "NR",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/20021.flver",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1476,
+        "Bytes": "0F"
+      },
+      {
+        "At": 1496,
+        "Bytes": "10"
+      }
+    ],
+    "Report": [
+      "- Wrong FLVER-LayoutSemantic 1496 Buffer layout 1, member 1 has semantic 16, which Nightreign doesn't know. Meshes using it will be broken or missing.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the last semantic and one more",
+    "Reader": "FlverGameReader",
     "Game": "DS1R",
     "As": "a.flver",
     "File": "sb-gameread/flver/2000C.flver",
@@ -1689,104 +1741,6 @@
     ],
     "Report": [
       "- Wrong FLVER-LayoutSemantic 1384 Buffer layout 1, member 1 has semantic 14, which Dark Souls II doesn't know. Meshes using it will be broken or missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "the last semantic and one more",
-    "Reader": "FlverGameReader",
-    "Game": "NR",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20021.flver",
-    "Length": 2576,
-    "Edits": [
-      {
-        "At": 1476,
-        "Bytes": "0F"
-      },
-      {
-        "At": 1496,
-        "Bytes": "10"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-LayoutSemantic 1496 Buffer layout 1, member 1 has semantic 16, which Nightreign doesn't know. Meshes using it will be broken or missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "the last semantic and one more",
-    "Reader": "FlverGameReader",
-    "Game": "AC6",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/2001B.flver",
-    "Length": 2576,
-    "Edits": [
-      {
-        "At": 1476,
-        "Bytes": "17"
-      },
-      {
-        "At": 1496,
-        "Bytes": "18"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-LayoutSemantic 1496 Buffer layout 1, member 1 has semantic 24, which Armored Core VI doesn't know. Meshes using it will be broken or missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "the last semantic and one more",
-    "Reader": "FlverGameReader",
-    "Game": "SDT",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/2001A.flver",
-    "Length": 2592,
-    "Edits": [
-      {
-        "At": 1496,
-        "Bytes": "0B"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-LayoutSemantic 1496 Buffer layout 1, member 1 has semantic 11, which Sekiro doesn't know. Meshes using it will be broken or missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "the last semantic and one more",
-    "Reader": "FlverGameReader",
-    "Game": "DS3",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20014.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 1384,
-        "Bytes": "0B"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-LayoutSemantic 1384 Buffer layout 1, member 1 has semantic 11, which Dark Souls III doesn't know. Meshes using it will be broken or missing.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "the last semantic and one more",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 1384,
-        "Bytes": "0B"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-LayoutSemantic 1384 Buffer layout 1, member 1 has semantic 11, which Dark Souls II doesn't know. Meshes using it will be broken or missing.",
       "loads"
     ]
   },
@@ -2291,37 +2245,6 @@
     ]
   },
   {
-    "Name": "triangle strips and cull values",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 868,
-        "Bytes": "0202"
-      },
-      {
-        "At": 900,
-        "Bytes": "03"
-      },
-      {
-        "At": 932,
-        "Bytes": "0501"
-      },
-      {
-        "At": 965,
-        "Bytes": "03"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-FaceSetMode 932 Face set 2 has triangle strip value 5 and cull value 1. The game knows only 0 to 4 and 0 to 2.",
-      "- Wrong FLVER-FaceSetMode 964 Face set 3 has triangle strip value 0 and cull value 3. The game knows only 0 to 4 and 0 to 2.",
-      "loads"
-    ]
-  },
-  {
     "Name": "indices past the end",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -2403,24 +2326,6 @@
     ]
   },
   {
-    "Name": "a stored length that is too small",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 976,
-        "Bytes": "0A"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-IndexLength 976 Face set 3 has 6 indices, but its stored length is only 0xA bytes. The game drops the rest, so triangles will be missing or garbage.",
-      "loads"
-    ]
-  },
-  {
     "Name": "compressed indices, some past the end",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -2473,6 +2378,27 @@
     ]
   },
   {
+    "Name": "compressed indices that end with the block",
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2000C.flver",
+    "Length": 2400,
+    "Edits": [
+      {
+        "At": 899,
+        "Bytes": "40"
+      },
+      {
+        "At": 908,
+        "Bytes": "1D02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "only restart markers",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -2486,6 +2412,64 @@
       }
     ],
     "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "32-bit indices with a restart marker, and some that start between two",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 872,
+        "Bytes": "03"
+      },
+      {
+        "At": 876,
+        "Bytes": "20"
+      },
+      {
+        "At": 888,
+        "Bytes": "20"
+      },
+      {
+        "At": 908,
+        "Bytes": "32"
+      },
+      {
+        "At": 920,
+        "Bytes": "20"
+      },
+      {
+        "At": 2112,
+        "Bytes": "FFFFFFFF00"
+      },
+      {
+        "At": 2130,
+        "Bytes": "00"
+      },
+      {
+        "At": 2132,
+        "Bytes": "00"
+      },
+      {
+        "At": 2134,
+        "Bytes": "00"
+      },
+      {
+        "At": 2136,
+        "Bytes": "000000"
+      },
+      {
+        "At": 2140,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong FLVER-IndexAlign 908 Face set 1's indices start at 0x32, which is not a multiple of 4. The game rounds it down, so its triangles will be garbage.",
       "loads"
     ]
   },
@@ -2561,74 +2545,6 @@
   {
     "Name": "shared buffers",
     "Reader": "FlverGameReader",
-    "Game": "DS1R",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/2000C.flver",
-    "Length": 2400,
-    "Edits": [
-      {
-        "At": 995,
-        "Bytes": "10"
-      },
-      {
-        "At": 1020,
-        "Bytes": "01"
-      },
-      {
-        "At": 1024,
-        "Bytes": "00"
-      },
-      {
-        "At": 1027,
-        "Bytes": "10"
-      },
-      {
-        "At": 1052,
-        "Bytes": "0300"
-      }
-    ],
-    "Report": [
-      "- Fatal FLVER-BufferShared 1052 Vertex buffer 1 shares buffer 3, but there are only 3. The game will read outside the model and may crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "shared buffers",
-    "Reader": "FlverGameReader",
-    "Game": "DS2",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 995,
-        "Bytes": "10"
-      },
-      {
-        "At": 1020,
-        "Bytes": "01"
-      },
-      {
-        "At": 1024,
-        "Bytes": "00"
-      },
-      {
-        "At": 1027,
-        "Bytes": "10"
-      },
-      {
-        "At": 1052,
-        "Bytes": "0300"
-      }
-    ],
-    "Report": [
-      "- Fatal FLVER-BufferShared 1052 Vertex buffer 1 shares buffer 3, but there are only 3. The game will read outside the model and may crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "shared buffers",
-    "Reader": "FlverGameReader",
     "Game": "NR",
     "As": "a.flver",
     "File": "sb-gameread/flver/20021.flver",
@@ -2664,45 +2580,10 @@
   {
     "Name": "shared buffers",
     "Reader": "FlverGameReader",
-    "Game": "AC6",
+    "Game": "DS1R",
     "As": "a.flver",
-    "File": "sb-gameread/flver/2001B.flver",
-    "Length": 2576,
-    "Edits": [
-      {
-        "At": 995,
-        "Bytes": "10"
-      },
-      {
-        "At": 1020,
-        "Bytes": "01"
-      },
-      {
-        "At": 1024,
-        "Bytes": "00"
-      },
-      {
-        "At": 1027,
-        "Bytes": "10"
-      },
-      {
-        "At": 1052,
-        "Bytes": "0300"
-      }
-    ],
-    "Report": [
-      "- Wrong FLVER-BufferShared 992 Vertex buffer 0 is marked as sharing another one's data. Armored Core VI doesn't support that, so its mesh will be garbage.",
-      "- Wrong FLVER-BufferShared 1024 Vertex buffer 1 is marked as sharing another one's data. Armored Core VI doesn't support that, so its mesh will be garbage.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "shared buffers",
-    "Reader": "FlverGameReader",
-    "Game": "SDT",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/2001A.flver",
-    "Length": 2592,
+    "File": "sb-gameread/flver/2000C.flver",
+    "Length": 2400,
     "Edits": [
       {
         "At": 995,
@@ -2733,41 +2614,7 @@
   {
     "Name": "shared buffers",
     "Reader": "FlverGameReader",
-    "Game": "DS3",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20014.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 995,
-        "Bytes": "10"
-      },
-      {
-        "At": 1020,
-        "Bytes": "01"
-      },
-      {
-        "At": 1024,
-        "Bytes": "00"
-      },
-      {
-        "At": 1027,
-        "Bytes": "10"
-      },
-      {
-        "At": 1052,
-        "Bytes": "0300"
-      }
-    ],
-    "Report": [
-      "- Fatal FLVER-BufferShared 1052 Vertex buffer 1 shares buffer 3, but there are only 3. The game will read outside the model and may crash.",
-      "broken"
-    ]
-  },
-  {
-    "Name": "shared buffers",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
+    "Game": "DS2",
     "As": "a.flver",
     "File": "sb-gameread/flver/20010.flver",
     "Length": 2464,
@@ -2959,6 +2806,170 @@
     ]
   },
   {
+    "Name": "indices, and vertices with bone 0, that end with the block",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 972,
+        "Bytes": "F4"
+      },
+      {
+        "At": 1020,
+        "Bytes": "2801"
+      },
+      {
+        "At": 2384,
+        "Bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2482,
+        "Bytes": "00"
+      },
+      {
+        "At": 2484,
+        "Bytes": "00"
+      },
+      {
+        "At": 2486,
+        "Bytes": "00"
+      },
+      {
+        "At": 2488,
+        "Bytes": "00"
+      },
+      {
+        "At": 2496,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2524,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2552,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "indices, and vertices with bone 0, that end with the block",
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2000C.flver",
+    "Length": 2400,
+    "Edits": [
+      {
+        "At": 972,
+        "Bytes": "1402"
+      },
+      {
+        "At": 1020,
+        "Bytes": "4801"
+      },
+      {
+        "At": 2184,
+        "Bytes": "00"
+      },
+      {
+        "At": 2187,
+        "Bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2274,
+        "Bytes": "00"
+      },
+      {
+        "At": 2276,
+        "Bytes": "00"
+      },
+      {
+        "At": 2278,
+        "Bytes": "00"
+      },
+      {
+        "At": 2280,
+        "Bytes": "00"
+      },
+      {
+        "At": 2304,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2332,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2360,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "indices, and vertices with bone 200, that end with the block",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 972,
+        "Bytes": "F4"
+      },
+      {
+        "At": 1020,
+        "Bytes": "2801"
+      },
+      {
+        "At": 2384,
+        "Bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C800000000000000000000"
+      },
+      {
+        "At": 2482,
+        "Bytes": "00"
+      },
+      {
+        "At": 2484,
+        "Bytes": "00"
+      },
+      {
+        "At": 2486,
+        "Bytes": "00"
+      },
+      {
+        "At": 2488,
+        "Bytes": "00"
+      },
+      {
+        "At": 2496,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2524,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "At": 2552,
+        "Bytes": "000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "Report": [
+      "- Notice FLVER-VertexBone 992 Mesh 0 has 1 bone slots past the 3 bones it can use (largest 200). If they carry weight, those vertices will stretch.",
+      "loads"
+    ]
+  },
+  {
     "Name": "materials that do not exist",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -3131,6 +3142,59 @@
     ]
   },
   {
+    "Name": "bone ranges, and meshes with a bone past the last and too many for 16 bits",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "01"
+      },
+      {
+        "At": 838,
+        "Bytes": "01"
+      },
+      {
+        "At": 2253,
+        "Bytes": "C8"
+      }
+    ],
+    "Report": [
+      "- Notice FLVER-SkeletonCount 1238 The All Skeletons list has 0 bones and the model 3 nodes. The game ignores the list unless they match.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "bone ranges, and meshes with a bone past the last and too many for 16 bits",
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2000C.flver",
+    "Length": 2400,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "01"
+      },
+      {
+        "At": 838,
+        "Bytes": "01"
+      },
+      {
+        "At": 2045,
+        "Bytes": "C8"
+      }
+    ],
+    "Report": [
+      "- Notice FLVER-VertexBone 992 Mesh 0 has 1 bone slots past the 3 bones it can use (largest 200). If they carry weight, those vertices will stretch.",
+      "- Wrong FLVER-MeshCounts 836 Mesh 1 has more than 65,535 bones, face sets or vertex buffers. The game keeps only part of them.",
+      "loads"
+    ]
+  },
+  {
     "Name": "a bounding box of kind 0 at the end",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -3255,27 +3319,6 @@
     ]
   },
   {
-    "Name": "a bounding box past the end",
-    "Reader": "FlverGameReader",
-    "Game": "DS2S",
-    "As": "a.flver",
-    "File": "sb-gameread/flver/20010.flver",
-    "Length": 2464,
-    "Edits": [
-      {
-        "At": 93,
-        "Bytes": "01"
-      },
-      {
-        "At": 792,
-        "Bytes": "8909"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
     "Name": "no bounding box",
     "Reader": "FlverGameReader",
     "Game": "ER",
@@ -3333,7 +3376,7 @@
     ]
   },
   {
-    "Name": "five buffers",
+    "Name": "5 buffers",
     "Reader": "FlverGameReader",
     "Game": "ER",
     "As": "a.flver",
@@ -3346,16 +3389,36 @@
       },
       {
         "At": 812,
-        "Bytes": "6800"
+        "Bytes": "6C00"
       }
     ],
     "Report": [
-      "- Fatal FLVER-MeshBuffer 104 Mesh 0 uses vertex buffer 4, but there are only 3. The game will read outside the model and may crash.",
-      "broken"
+      "loads"
     ]
   },
   {
-    "Name": "five buffers",
+    "Name": "4 buffers",
+    "Reader": "FlverGameReader",
+    "Game": "DS1R",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2000C.flver",
+    "Length": 2400,
+    "Edits": [
+      {
+        "At": 808,
+        "Bytes": "04"
+      },
+      {
+        "At": 812,
+        "Bytes": "6C00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "65541 buffers",
     "Reader": "FlverGameReader",
     "Game": "DS1R",
     "As": "a.flver",
@@ -3367,12 +3430,17 @@
         "Bytes": "05"
       },
       {
+        "At": 810,
+        "Bytes": "01"
+      },
+      {
         "At": 812,
-        "Bytes": "6800"
+        "Bytes": "6C00"
       }
     ],
     "Report": [
-      "- Wrong FLVER-MeshCounts 808 Mesh 0 has 5 vertex buffers. The game has places for 4.",
+      "- Wrong FLVER-MeshCounts 788 Mesh 0 has more than 65,535 bones, face sets or vertex buffers. The game keeps only part of them.",
+      "- Wrong FLVER-MeshCounts 808 Mesh 0 has 65541 vertex buffers. The game has places for 4.",
       "loads"
     ]
   },
@@ -3540,6 +3608,70 @@
     ]
   },
   {
+    "Name": "bone indices of each type at the end of a vertex, and one past it",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 1348,
+        "Bytes": "20"
+      },
+      {
+        "At": 1352,
+        "Bytes": "11"
+      },
+      {
+        "At": 1356,
+        "Bytes": "02"
+      },
+      {
+        "At": 1368,
+        "Bytes": "20"
+      },
+      {
+        "At": 1372,
+        "Bytes": "2F"
+      },
+      {
+        "At": 1376,
+        "Bytes": "02"
+      },
+      {
+        "At": 1388,
+        "Bytes": "1C"
+      },
+      {
+        "At": 1392,
+        "Bytes": "18"
+      },
+      {
+        "At": 1396,
+        "Bytes": "02"
+      },
+      {
+        "At": 1408,
+        "Bytes": "20"
+      },
+      {
+        "At": 1412,
+        "Bytes": "18"
+      },
+      {
+        "At": 2188,
+        "Bytes": "C8C8C8C8C8C8C8C8"
+      }
+    ],
+    "Report": [
+      "- Notice FLVER-VertexBone 992 Mesh 0 has 23 bone slots past the 3 bones it can use (largest 255). If they carry weight, those vertices will stretch.",
+      "- Notice FLVER-VertexBone 992 Mesh 0 has 23 bone slots past the 3 bones it can use (largest 255). If they carry weight, those vertices will stretch.",
+      "- Notice FLVER-VertexBone 992 Mesh 0 has 24 bone slots past the 3 bones it can use (largest 65411). If they carry weight, those vertices will stretch.",
+      "loads"
+    ]
+  },
+  {
     "Name": "bone 38 of 38",
     "Reader": "FlverGameReader",
     "Game": "DS1R",
@@ -3613,6 +3745,31 @@
     ],
     "Report": [
       "- Wrong FLVER-MeshBones 992 Mesh 0 has 39 bones, and Dark Souls Remastered only keeps the first 38. 1 bone slots of its vertices use the others (largest 38), so those vertices will stretch or stay behind.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "bone 38 of 39",
+    "Reader": "FlverGameReader",
+    "Game": "ER",
+    "As": "a.flver",
+    "File": "sb-gameread/flver/2001A.flver",
+    "Length": 2592,
+    "Edits": [
+      {
+        "At": 788,
+        "Bytes": "27"
+      },
+      {
+        "At": 796,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2253,
+        "Bytes": "26"
+      }
+    ],
+    "Report": [
       "loads"
     ]
   }

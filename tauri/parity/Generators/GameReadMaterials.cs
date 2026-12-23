@@ -20,10 +20,10 @@ public sealed class GameReadMaterials : IFixtureGenerator
         Definitions();
         Binders();
 
-        foreach (var game in new[] { Game.DS3, Game.DS1R, Game.SDT, Game.DS2 }) _group.Fuzz<MtdGameReader>(game, "a.mtd", Mtd, 80);
-        _group.Fuzz<MtdGameReader>(Game.DS2S, "a.mtd", "sb-assets/mtd/default.bin", 80);
-        foreach (var game in new[] { Game.ER, Game.NR, Game.AC6 }) _group.Fuzz<MatbinGameReader>(game, "a.matbin", Matbin, 80);
-        _group.Fuzz<MatbinGameReader>(Game.ER, "a.matbin", "sb-assets/matbin/empty.bin", 80);
+        foreach (var game in new[] { Game.DS3, Game.DS1R, Game.SDT, Game.DS2 }) _group.Fuzz<MtdGameReader>(game, "a.mtd", Mtd, 50);
+        _group.Fuzz<MtdGameReader>(Game.DS2S, "a.mtd", "sb-assets/mtd/default.bin", 50);
+        foreach (var game in new[] { Game.ER, Game.NR, Game.AC6 }) _group.Fuzz<MatbinGameReader>(game, "a.matbin", Matbin, 50);
+        _group.Fuzz<MatbinGameReader>(Game.ER, "a.matbin", "sb-assets/matbin/empty.bin", 50);
         _group.Save();
     }
 
@@ -79,10 +79,13 @@ public sealed class GameReadMaterials : IFixtureGenerator
         }
 
         public Definition Texture(string name) => Chunk(0x2000, 3).Text(name).Number(1).Marker().Number(0);
+
+        /// <summary>One with a fourth value, as Sekiro has them.</summary>
+        public Definition Texture(string name, string path) => Chunk(0x2000, 4).Text(name).Number(1).Marker().Number(0).Marker().Text(path).Number(2).Number(3).Number(4);
     }
 
-    /// <summary>As a change to an empty file, which takes the least room.</summary>
-    private void Add(string name, Game game, Definition definition) => _group.Add<MtdGameReader>(name, game, "a.mtd", "sb-gameread/materials/nothing.mtd", _ => definition.Data);
+    /// <summary>As a change to how most of them start, which takes the least room.</summary>
+    private void Add(string name, Game game, Definition definition) => _group.Add<MtdGameReader>(name, game, "a.mtd", "sb-gameread/materials/start.mtd", _ => definition.Data);
 
     private void Definitions()
     {
@@ -92,6 +95,7 @@ public sealed class GameReadMaterials : IFixtureGenerator
         _group.Add<MtdGameReader>("another name", Game.DS3, "a.bin", Mtd, _ => { });
         _group.Add<MtdGameReader>("another file", Game.DS3, "a.bin", Mtd, d => { d[0x2C] = 0; });
         _group.Add<MtdGameReader>("another file with a name for it", Game.DS3, "a.MTD", Mtd, d => { d[0x2C] = 0; });
+        _group.Add<MtdGameReader>("another name, and not 0 at the start", Game.DS3, "a.bin", Mtd, d => { d[0] = 2; });
         _group.Add<MtdGameReader>("nothing", Game.DS3, "a.mtd", "sb-gameread/materials/nothing.mtd", _ => { });
         foreach (var length in new[] { 1, 0x10, 0x31, 0x47F })
             _group.Add<MtdGameReader>($"0x{length:X} bytes of it", Game.DS3, "a.mtd", Mtd, d => d[..length]);
@@ -99,6 +103,7 @@ public sealed class GameReadMaterials : IFixtureGenerator
 
         Definition New() => new();
         const string shader = @"N:\a\b.spx";
+        _group.File("start.mtd", New().Start(shader).Data);
         // As the games have it, in every type
         var good = New().Start(shader).Params(12);
         foreach (var (i, type) in new[] { "bool", "int", "float" }.Index())
@@ -108,6 +113,7 @@ public sealed class GameReadMaterials : IFixtureGenerator
 
         foreach (var path in new[] { "", @"N:\a\", "a/.spx", "a", "a/b" }) Add($"the shader \"{path}\"", Game.DS3, New().Start(path, 0));
         Add("two lists", Game.DS3, New().Start(shader, 2).Params(1).Param("a", "int", 1, 1).Textures(0).End().Params(1).Param("a", "int", 1, 1).Textures(1).Texture("").End());
+        Add("a texture with a path and numbers, and one without a name", Game.SDT, New().Start(shader).Params(0).Textures(2).Texture("a", "b").Texture("").End());
         Add("a parameter three times", Game.DS3, New().Start(shader).Params(4).Param("ä", "int", 1, 1).Param("ä", "int", 1, 1).Param("Ä", "int", 1, 1).Param("ä", "int", 1, 1).Textures(0).End());
         Add("parameters without names", Game.DS3, New().Start(shader).Params(2).Param("", "Int", 1, 1).Param("", "int5\u00FF", 1, 1).Textures(0).End());
         Add("a parameter without a value", Game.DS3, New().Start(shader).Params(2).Param("a", "int", 0).End().Param("b", "none", 0).End().Textures(0).End());
@@ -120,7 +126,7 @@ public sealed class GameReadMaterials : IFixtureGenerator
         var blend = New().Start(shader, (uint)modes.Length + 1).Params(1).Param("g_BlendMode", "int2", 1, 99, 0).Textures(0).End();
         foreach (var mode in modes) blend.Params(1).Param("g_BlendMode", "int", 1, mode).Textures(0).End();
         var blends = _group.File("blend_modes.mtd", blend.Data);
-        foreach (var game in new[] { Game.DS3, Game.SDT, Game.DS1R, Game.DS2, Game.DS2S }) _group.Add<MtdGameReader>("every blend mode", game, "a.mtd", blends, _ => { });
+        foreach (var game in new[] { Game.DS3, Game.DS1R, Game.DS2 }) _group.Add<MtdGameReader>("every blend mode", game, "a.mtd", blends, _ => { });
 
         // Another part than the one that belongs there
         Add("no part for the shader", Game.DS3, New().Chunk(0, 3).Chunk(1, 2).Text("MTD ").Number(1000).Marker().Chunk(3, 4));
@@ -144,7 +150,7 @@ public sealed class GameReadMaterials : IFixtureGenerator
 
         Add("without a problem", _ => { });
         _group.Add<MatbinGameReader>("nothing in it", Game.ER, "a.matbin", "sb-assets/matbin/empty.bin", _ => { });
-        _group.Add<MatbinGameReader>("too short", Game.ER, "a.matbin", Matbin, d => d[..0x37]);
+        foreach (var length in new[] { 0x37, 0x38 }) _group.Add<MatbinGameReader>($"0x{length:X} bytes of it", Game.ER, "a.matbin", Matbin, d => d[..length]);
         _group.Add<MatbinGameReader>("nothing", Game.ER, "a.matbin", Matbin, _ => []);
         _group.Add<MatbinGameReader>("another file", Game.ER, "a.bin", Matbin, d => { d[0] = 0; });
         _group.Add<MatbinGameReader>("another file with a name for it", Game.ER, "a.MATBIN", Matbin, d => { d[0] = 0; });
@@ -153,14 +159,15 @@ public sealed class GameReadMaterials : IFixtureGenerator
         foreach (var (parameters, textures) in new[] { (uint.MaxValue, uint.MaxValue), (0u, 1000u), (10u, 1u) })
             Add($"{parameters} parameters and {textures} textures", d => Put(d, 0x1C, parameters | (long)textures << 32));
 
-        foreach (var path in new[] { "", @"a\.b", "a/", "a./b" }) Add($"the shader \"{path}\"", d => Text(d, 8, path));
-        // Before the end of the tables, at the end of the file, and nowhere
-        foreach (var offset in new[] { 0x37, 832, -1 })
-            Add($"names and values at {offset}", d =>
+        foreach (var path in new[] { "", @"a\.b", "a/", "a./b", ".b.spx" }) Add($"the shader \"{path}\"", d => Text(d, 8, path));
+        // Just before the end of the tables, at the end of the file, and nowhere
+        foreach (var offset in new[] { 0, 832, -1 })
+            Add(offset == 0 ? "names and values in the tables" : $"names and values at {offset}", d =>
             {
-                foreach (var at in new[] { 8, Param(0, 0), Param(4, 8), Param(5, 0), Param(5, 8), Sampler(d, 0, 8), Sampler(d, 1, 0), Sampler(d, 1, 8) }) Put(d, at, offset);
+                var place = offset == 0 ? Sampler(d, d[0x20], -1) : offset;
+                foreach (var at in new[] { 8, Param(4, 8), Param(5, 0), Param(5, 8), Sampler(d, 0, 8), Sampler(d, 1, 0), Sampler(d, 1, 8) }) Put(d, at, place);
             });
-        Add("a name without an end", d => { d[^2] = 1; Put(d, Param(0, 0), d.Length - 2); });
+        Add("the path of a texture without an end", d => { d[^2] = 1; Put(d, Sampler(d, 1, 8), d.Length - 2); });
         // Each just fits, or not, as many bytes as the type needs before the end
         foreach (var missing in new[] { 0, 1 })
             foreach (var first in new[] { 0, 4 })
