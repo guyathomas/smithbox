@@ -18,6 +18,9 @@ const LISTED: usize = 500;
 /// The arguments of the list `param/filter/results`. There is a row with the id of the param for each param that has rows,
 /// with its name and their number; below it, when it is in `open`, its rows with ID and name. When there are more rows than are
 /// listed, the last has one cell that says how many.
+///
+/// The rows depend on the documents of the list and on the rules. The page adds `FilterPanel::round` to the arguments, so that
+/// they are another list after a change of the rules.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
 struct ListArgs {
@@ -73,7 +76,8 @@ impl ListSource for ResultList {
             }
             let count = matches(project, doc)?.map_or(0, |found| found.rows.len());
             let open = Some(args.open.contains(&doc.id));
-            Ok(ListRow { open, heading: true, ..ListRow::new(*id, vec![doc.name.clone(), count.to_string()]) })
+            // No heading: a click on it shows the param
+            Ok(ListRow { open, ..ListRow::new(*id, vec![doc.name.clone(), count.to_string()]) })
         };
         ids.iter().map(row).collect()
     }

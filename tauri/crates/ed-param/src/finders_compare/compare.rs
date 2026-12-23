@@ -147,7 +147,7 @@ pub(super) fn load(cx: &TaskContext, guid: &str) -> Result<String> {
         })?;
         cx.progress(done + 1, docs.len())?;
     }
-    cx.edit(|project| refresh_views(project))?;
+    cx.edit(refresh_views)?;
     tracing::info!("{}", words.format("PARAM_Data_Setup_AuxBank_PASS", &[&other.project_name]));
     Ok(name)
 }

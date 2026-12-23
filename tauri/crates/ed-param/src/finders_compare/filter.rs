@@ -38,6 +38,8 @@ pub(super) struct ModifiedFilter {
     is_loaded: bool,
     /// What the user has to know about the file.
     problem: Option<String>,
+    /// Goes up when the results may be others for another reason than an edit.
+    pub round: u32,
     /// Locked while it is read and written, but never by one who has the project locked.
     file: Arc<Mutex<File>>,
     results: Mutex<HashMap<DocId, Arc<Matches>>>,
@@ -181,6 +183,8 @@ pub struct FilterPanel {
     /// How many params have rows that match, and how many rows there are.
     pub params: usize,
     pub rows: usize,
+    /// For the list of the results: it is another when the rules or the other projects changed.
+    pub round: u32,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
@@ -214,6 +218,7 @@ fn panel(project: &Project) -> Result<FilterPanel> {
     panel.enabled = filter.rules.enabled;
     panel.mode = filter.rules.mode;
     panel.active = filter.is_active();
+    panel.round = filter.round;
     let rule = |Rule { id, enabled, params, rows, .. }: &Rule| FilterRule {
         id: *id,
         enabled: *enabled,
@@ -257,6 +262,8 @@ pub struct Marks {
 /// Its background is that of the filter whenever it matches.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
 pub struct FilterMarks {
+    /// As in `FilterPanel`, for lists whose search is about the filter or the other projects.
+    pub round: u32,
     /// Only those with a mark.
     pub rows: Vec<RowMark>,
     /// Those of the params with a row that the filter matches.
@@ -282,7 +289,8 @@ pub enum OthersMark {
 
 fn marks(project: &Project, args: Marks) -> Result<FilterMarks> {
     let banks = project.parts.get::<ParamBanks>()?;
-    let mut marks = FilterMarks::default();
+    let round = project.parts.get::<ModifiedFilter>().map_or(0, |filter| filter.round);
+    let mut marks = FilterMarks { round, ..FilterMarks::default() };
     if let Some(doc) = args.param.and_then(|param| banks.doc(param)) {
         let filtered = filtered_rows(project, doc)?;
         for row in args.rows {
@@ -440,7 +448,7 @@ fn show_again(cx: &TaskContext) -> Result<()> {
             None => Ok(()),
         })?;
     }
-    cx.edit(|project| refresh_views(project))
+    cx.edit(refresh_views)
 }
 
 /// Changes the rules and writes them. When that fails they are changed all the same, until the project is closed.

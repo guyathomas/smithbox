@@ -31,6 +31,10 @@ export type FilterChange = { "kind": "Enabled", enabled: boolean, } | { "kind": 
  */
 export type FilterMarks = { 
 /**
+ * As in `FilterPanel`, for lists whose search is about the filter or the other projects.
+ */
+round: number, 
+/**
  * Only those with a mark.
  */
 rows: Array<RowMark>, 
@@ -58,7 +62,11 @@ active: boolean, rules: Array<FilterRule>,
 /**
  * How many params have rows that match, and how many rows there are.
  */
-params: number, rows: number, version: number, docs: Array<DocId>, };
+params: number, rows: number, 
+/**
+ * For the list of the results: it is another when the rules or the other projects changed.
+ */
+round: number, version: number, docs: Array<DocId>, };
 
 export type FilterRule = { id: number, enabled: boolean, 
 /**

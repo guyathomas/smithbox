@@ -725,7 +725,9 @@ fn rows_and_params_are_marked() {
         world.call("param/filter/marks", json!({ "param": doc, "rows": rows, "params": params })).unwrap()
     };
     let mark = |index, filter: bool, others: Json| json!({ "row": row(index), "filter": filter, "others": others });
-    assert_eq!(marks(), json!({ "rows": [mark(2, true, Json::Null)], "params": [doc] }));
+    let round = || world.panel()["round"].clone();
+    let expected = json!({ "round": round(), "rows": [mark(2, true, Json::Null)], "params": [doc] });
+    assert_eq!(marks(), expected);
     world.task("param/compare/load", json!({ "guid": "other" })).unwrap();
     let rows = json!([
         // By ID, as in C#: the other has another price for the first row with this ID
@@ -743,7 +745,8 @@ fn rows_and_params_are_marked() {
     sort(&mut rows);
     sort(&mut ours["rows"]);
     assert_eq!(ours["rows"], rows);
-    assert_eq!(world.call("param/filter/marks", json!({})).unwrap(), json!({ "rows": [], "params": [] }));
+    let nothing = json!({ "round": round(), "rows": [], "params": [] });
+    assert_eq!(world.call("param/filter/marks", json!({})).unwrap(), nothing);
 }
 
 #[test]
@@ -761,6 +764,8 @@ fn matches_are_listed_by_param() {
     assert_eq!(texts[2..8], below);
     assert_eq!(texts[8..], ["GrassTypeParam|2", "SpEffectSetParam|1"]);
     assert_eq!((&shown[1].1, &shown[1].2), (&json!(0), &json!(true)));
+    // A click on a param shows it, so it isn't a heading
+    assert_ne!(rows[0]["heading"], true);
     assert_eq!((&shown[2].1, &shown[2].2), (&json!(1), &Json::Null));
 
     let click = |id: &Json| {
@@ -777,6 +782,16 @@ fn matches_are_listed_by_param() {
     assert_eq!(click(&rows[1]["id"]), (Some(doc), Some(world.row("EquipParamAccessory", 7))));
     let docs = world.call("list/refresh", json!({ "list": list })).unwrap()["docs"].clone();
     assert_eq!(docs.as_array().unwrap().len(), 4);
+
+    // The page makes the list anew after a change of the rules or of the other projects, not after one of the rows
+    let round = || world.panel()["round"].as_u64().unwrap();
+    let first = round();
+    world.set("EquipParamAccessory", 0, "sellValue", "300");
+    assert_eq!(round(), first);
+    world.filter(json!({ "kind": "Mode", "mode": "All" })).unwrap();
+    assert_eq!(round(), first + 1);
+    world.task("param/compare/load", json!({ "guid": "other" })).unwrap();
+    assert_eq!(round(), first + 2);
 }
 
 // ---- Comparison ----

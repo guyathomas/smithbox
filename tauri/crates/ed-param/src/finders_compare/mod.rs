@@ -43,6 +43,7 @@ use crate::edit_core::{ParamViews, HISTORY};
 pub use finds::{find, find_value, FindState};
 pub use search::{Finder, Search};
 
+use filter::ModifiedFilter;
 pub(crate) use filter::{filtered_rows, not_here};
 
 pub fn register(r: &mut Registry) {
@@ -76,8 +77,9 @@ fn emit(project: &Project, view: u32, change: ViewChange) {
     project.emit(Event::ViewChanged(ViewChanged { project: project.id, editor, view, change }));
 }
 
-/// Has the lists and panels of every view made anew.
-fn refresh_views(project: &Project) -> Result<()> {
+/// Has the lists and panels of every view made anew, after the rules or the other projects changed.
+fn refresh_views(project: &mut Project) -> Result<()> {
+    project.parts.get_or_default::<ModifiedFilter>().round += 1;
     for (view, _) in project.parts.get::<ParamViews>()?.open_views() {
         emit(project, view, ViewChange::Filter);
     }
