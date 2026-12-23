@@ -7,11 +7,11 @@ mod every_field;
 
 use csharp_fields::CSharp;
 use every_field::{csharp_types, set_every_field};
-use sb_fields::{get, insert, set, snapshot, Access, Described, Field, FieldError, FieldType, ObjectValue, Value};
-use sb_io::Vector3;
+use sb_fields::{get, insert, set, Access, Described, Field, FieldError, Value};
+use sb_io::{SoulsFile, Vector3};
 use sb_mapfiles::aip::{Aip, AutoInvadePoint, BlockId};
 use sb_mapfiles::btpb::{Btpb, BtpbVersion, Group, Probe};
-use sb_mapfiles::fvb::{Fvb, Property, PropertyValue, Volume};
+use sb_mapfiles::fvb::{Fvb, Property, PropertyType, Volume};
 use sb_mapfiles::mpw::{Mpw, Panel};
 use sb_mapfiles::msld::{Area, Edge, Msld};
 use std::collections::BTreeSet;
@@ -55,8 +55,7 @@ fn every_field_can_be_set() {
         set_every_field::<Btpb>(&[]),
         set_every_field::<Group>(&[]),
         set_every_field::<Probe>(&[]),
-        // Below, as its values depend on one another
-        Property::describe().name.to_string(),
+        set_every_field::<Property>(&[]),
     ]);
     assert_eq!(tested, csharp_types(&[AIP, MPW, MSLD, FVB, BTPB]));
 }
@@ -122,108 +121,42 @@ fn a_guid_is_the_text_of_dotnet() {
     assert_eq!(volume.guid, guid);
 }
 
-const PROPERTY_VALUES: [(PropertyValue, [&str; 4]); 4] = [
-    (PropertyValue::Int(-8), ["Int", "-8", "0", "0"]),
-    (PropertyValue::Enum(8), ["Enum", "8", "0", "0"]),
-    (PropertyValue::Float(2.5), ["Float", "0", "2.5", "0"]),
-    (PropertyValue::Bool(1), ["Bool", "0", "0", "1"]),
-];
-const PROPERTY_FIELDS: [&str; 4] = ["Type", "IntValue", "FloatValue", "ByteValue"];
-
-fn fog(value: PropertyValue) -> Fvb {
-    let volume = Volume { properties: vec![Property { id: 20, value }], ..Volume::default() };
-    Fvb { volumes: vec![volume], ..Fvb::default() }
-}
-
-fn property_path(field: &str) -> String {
-    format!("Volumes[0].Properties[0].{field}")
+fn fog(property: Property) -> Fvb {
+    Fvb { volumes: vec![Volume { properties: vec![property], ..Volume::default() }], ..Fvb::default() }
 }
 
 #[test]
-fn a_fog_property_has_the_values_that_csharp_reads() {
-    for (value, expected) in PROPERTY_VALUES {
-        let mut fvb = fog(value);
-        assert_eq!(PROPERTY_FIELDS.map(|field| text(&fvb, &property_path(field))), expected);
-        let mut copy = Fvb::default();
-        copy.set(snapshot(&fvb).into()).unwrap();
-        assert_eq!(copy, fvb);
+fn a_fog_property_can_change_its_type() {
+    let before = Property { id: 20, r#type: PropertyType::Int, int_value: 5, float_value: 0.0, byte_value: 0 };
+    let mut fvb = fog(before);
+    let old = set(&mut fvb, "Volumes[0].Properties[0].Type", 2.into()).unwrap();
+    set(&mut fvb, "Volumes[0].Properties[0].FloatValue", Value::F32(1.5)).unwrap();
+    let after = fvb.volumes[0].properties[0];
+    assert_eq!(after, Property { r#type: PropertyType::Float, float_value: 1.5, ..before });
 
-        set(&mut fvb, &property_path("ID"), 21.into()).unwrap();
-        assert_eq!(fvb.volumes[0].properties[0], Property { id: 21, value });
-    }
-}
+    // Nothing is lost before it is saved
+    set(&mut fvb, "Volumes[0].Properties[0].Type", old).unwrap();
+    assert_eq!(fvb.volumes[0].properties[0], Property { float_value: 1.5, ..before });
+    assert!(set(&mut fvb, "Volumes[0].Properties[0].Type", 4.into()).is_err());
 
-#[test]
-fn a_change_of_a_fog_property_can_be_undone() {
-    let mut changes = 0;
-    for (value, _) in PROPERTY_VALUES.into_iter().chain([
-        (PropertyValue::Int(0), [""; 4]),
-        (PropertyValue::Enum(0), [""; 4]),
-        (PropertyValue::Float(0.0), [""; 4]),
-        (PropertyValue::Float(-0.0), [""; 4]),
-        (PropertyValue::Float(f32::NAN), [""; 4]),
-        (PropertyValue::Bool(0), [""; 4]),
-    ]) {
-        // Shows the sign of 0 and is the same for NaN
-        let state = |fvb: &Fvb| format!("{fvb:?}");
-        let before = state(&fog(value));
-        for field in PROPERTY_FIELDS {
-            for new in 0..4 {
-                let mut fvb = fog(value);
-                match set(&mut fvb, &property_path(field), new.into()) {
-                    Ok(old) => {
-                        changes += usize::from(state(&fvb) != before);
-                        // Nothing is set that doesn't show, and so wouldn't be saved
-                        let shown = Property::describe().field(field).unwrap().ty.convert(new.into());
-                        assert_eq!(get(&fvb, &property_path(field)), shown);
-                        set(&mut fvb, &property_path(field), old).unwrap();
-                    }
-                    Err(error) => assert!(matches!(error, FieldError::Mismatch { .. }), "{error}"),
-                }
-                assert_eq!(state(&fvb), before, "{field} = {new}");
-            }
-        }
-    }
-    assert!(changes > 40, "{changes}");
-}
-
-#[test]
-fn the_type_of_a_fog_property_changes_while_it_is_0() {
-    let mut fvb = fog(PropertyValue::Int(5));
-    let path = |field| property_path(field);
-    set(&mut fvb, &path("Type"), 1.into()).unwrap();
-    assert_eq!(fvb, fog(PropertyValue::Enum(5)));
-
-    let error = set(&mut fvb, &path("Type"), 2.into()).unwrap_err();
-    assert_eq!(error.to_string(), "Float is not a valid Type while the property has a value other than 0");
-    set(&mut fvb, &path("IntValue"), 0.into()).unwrap();
-    set(&mut fvb, &path("Type"), 2.into()).unwrap();
-    set(&mut fvb, &path("FloatValue"), Value::F32(1.5)).unwrap();
-    assert_eq!(fvb, fog(PropertyValue::Float(1.5)));
-
-    let error = set(&mut fvb, &path("IntValue"), 3.into()).unwrap_err();
-    assert_eq!(error.to_string(), "3 is not a valid value of a property of type Float");
-    assert!(set(&mut fvb, &path("Type"), 4.into()).is_err());
-    assert_eq!(fvb, fog(PropertyValue::Float(1.5)));
-}
-
-#[test]
-fn a_whole_fog_property_can_be_replaced() {
-    let mut fvb = fog(PropertyValue::Int(5));
     insert(&mut fvb, "Volumes[0].Properties", 0, None).unwrap();
     assert_eq!(fvb.volumes[0].properties[0], Property::default());
+}
 
-    // A new one of another type still has the -1 of an Int, which C# doesn't save
-    let mut new = ObjectValue::new(Property::describe());
-    let FieldType::Enum(ty) = &Property::describe().field("Type").unwrap().ty.clone() else { panic!() };
-    new.fields[1] = sb_fields::EnumValue { ty: ty.clone(), value: 2 }.into();
-    new.fields[3] = Value::F32(0.25);
-    let old = set(&mut fvb, "Volumes[0].Properties[1]", new.into()).unwrap();
-    assert_eq!(fvb.volumes[0].properties[1], Property { id: 0, value: PropertyValue::Float(0.25) });
-    set(&mut fvb, "Volumes[0].Properties[1]", old).unwrap();
-    assert_eq!(fvb.volumes[0].properties[1], Property { id: 20, value: PropertyValue::Int(5) });
-
-    let edge = snapshot(&Edge::default());
-    assert!(set(&mut fvb, "Volumes[0].Properties[1]", edge.into()).is_err());
-    assert!(set(&mut fvb, "Volumes[0].Properties[1]", Value::Null).is_err());
+#[test]
+fn a_fog_property_is_saved_with_the_value_of_its_type() {
+    let all = Property { id: 20, r#type: PropertyType::Int, int_value: 5, float_value: 1.5, byte_value: 1 };
+    let none = Property { int_value: 0, float_value: 0.0, byte_value: 0, ..all };
+    for saved in [
+        Property { r#type: PropertyType::Int, int_value: 5, ..none },
+        Property { r#type: PropertyType::Enum, int_value: 5, ..none },
+        Property { r#type: PropertyType::Float, float_value: 1.5, ..none },
+        Property { r#type: PropertyType::Bool, byte_value: 1, ..none },
+    ] {
+        let written = fog(Property { r#type: saved.r#type, ..all }).to_bytes().unwrap();
+        let read = Fvb::from_bytes(&written).unwrap();
+        assert_eq!(read, fog(saved));
+        // A file that was read stays the same
+        assert_eq!(read.to_bytes().unwrap(), written);
+    }
 }

@@ -57,7 +57,7 @@ sb-mapfiles (tauri/crates/sb-mapfiles)
 ## Deliberate differences
 
 - ACB: Asset is a struct with a `kind` enum instead of a class hierarchy
-- FVB: Property is {id, value: Int|Enum|Float|Bool} instead of a type with three value fields; `guid` is the 16 raw bytes
+- FVB: `guid` is the 16 raw bytes
 - MFR: the entry type is a newtype over u8 with constants, because C# keeps unknown values
 - WALL: Triangle holds its cell in `cell`, which is flattened when serialized
 - EDGE and the entries of AITH, MFR and others are named by module (edge::EdgeEntry, aith::Entry); the file types are also exported from the crate root
@@ -77,7 +77,7 @@ use sb_mapfiles::{Acb, Aip, Aith, BreakGeom, BreakObj, BreakObj2, BreakPieces, B
 
 Btpb { version: btpb::BtpbVersion, unk1c, unk28, groups: Vec<btpb::Group> }   // Group { name: Option<String>, flags08, .., probes: Vec<Probe> }
 Fvb { version, volumes: Vec<fvb::Volume> }    // Volume { guid: [u8; 16], name, unk1c, fog_id, height_map_name: Option<String>, color_map_name, texture_name3, position, rotation, scale, properties }
-fvb::Property { id, value: fvb::PropertyValue }   // Int(i32) | Enum(i32) | Float(f32) | Bool(u8)
+fvb::Property { id, type: fvb::PropertyType, int_value, float_value, byte_value }   // Int | Enum | Float | Bool. Only the value of the type is written
 IvInfo { version, sh_luminance: Vector4, unk18 }
 Grass { bounding_volume_hierarchy: Vec<grass::Volume>, vertices: Vec<grass::Vertex>, faces: Vec<grass::Face> }
 Acb { big_endian, assets: Vec<acb::Asset> }   // Asset { absolute_path, relative_path, kind: acb::AssetKind }
