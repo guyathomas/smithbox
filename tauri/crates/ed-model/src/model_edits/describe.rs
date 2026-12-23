@@ -35,7 +35,7 @@ pub fn name_object(words: &Localization, doc: &ModelDoc, object: u32) -> String 
         Some((ObjectKind::Node, index)) => named(&flver.nodes[index].name),
         Some((ObjectKind::Material, index)) => named(&flver.materials[index].name),
         Some((ObjectKind::Dummy, index)) => name_dummy(words, flver.dummies[index].reference_id),
-        Some((ObjectKind::Mesh, index)) => words.format("MODEL_History_Mesh", &[&index]),
+        Some((ObjectKind::Mesh, index)) => name_mesh(words, index),
         _ => match doc.object(object) {
             Some(object) => {
                 let name = &object.object_type().name;
@@ -48,6 +48,10 @@ pub fn name_object(words: &Localization, doc: &ModelDoc, object: u32) -> String 
 
 pub(super) fn name_dummy(words: &Localization, id: i16) -> String {
     words.format("MODEL_History_Dummy", &[&id])
+}
+
+pub(super) fn name_mesh(words: &Localization, index: usize) -> String {
+    words.format("MODEL_History_Mesh", &[&index])
 }
 
 /// `fields` has those that were set, each once. An entry of a list within a list is `None`.

@@ -1,10 +1,13 @@
+use std::collections::HashSet;
+
+use sb_assets::flver::flver2::Flver2;
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, PropertyEdit, Result};
 use sb_core::props::FieldChange;
 use sb_fields::{FieldPath, Object, Step, Value};
 use sb_settings::Localization;
 
 use super::describe::{field_name, name_objects, of_fields};
-use super::remapper::{mark_dummy_owners, relink_node, IndexChanges};
+use super::remapper::{can_be_under, mark_dummy_owners, move_to_chain, IndexChanges};
 use crate::model_core::{text, ModelBank, ModelDoc, ObjectKind};
 
 /// Sets fields of objects, or changes the lists in them (`ModelPropertyChangeAction.cs`, `ModelAddListEntryAction.cs`,
@@ -132,8 +135,11 @@ impl EditFields {
     ) -> Result<Option<Self>> {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;
         let words = project.shared.get::<Localization>();
+        // An object that is given twice must not get two entries
+        let mut seen = HashSet::new();
+        let objects: Vec<_> = objects.iter().copied().filter(|object| seen.insert(*object)).collect();
         let mut edits = Vec::new();
-        for &object in objects {
+        for &object in &objects {
             if let Some(change) = FieldChange::of(editable(model, object)?, edit, vanilla(object), &words)? {
                 edits.push(FieldEdit { object, change: Change::Grid(change) });
             }
@@ -148,7 +154,7 @@ impl EditFields {
             Some(Step::Field(name)) => name,
             _ => words.get("MODEL_History_Field_Unnamed"),
         };
-        let description = Description::new(words.format(key, &[&list, &name_objects(&words, model, objects)]));
+        let description = Description::new(words.format(key, &[&list, &name_objects(&words, model, &objects)]));
         Ok(Some(Self { doc, edits, followed: Vec::new(), description }))
     }
 
@@ -177,12 +183,16 @@ impl Action for EditFields {
             return Ok(self.changes());
         }
 
+        let (mut parents, dummies): (Vec<_>, Vec<_>) =
+            bones.into_iter().partition(|bone| bone.kind == BoneFieldKind::NodeParent);
         let mut refused = Vec::new();
-        for bone in bones {
-            match follow(model, bone) {
-                Ok(followed) => self.followed.extend(followed),
-                Err(parent) => refused.push((bone, parent)),
-            }
+        if !parents.is_empty() {
+            let flver = model.flver_mut();
+            refused = refuse_circles(flver, &mut parents);
+            self.followed.extend(move_bones(flver, &parents).into_iter().map(Followed::Links));
+        }
+        for bone in dummies {
+            self.followed.extend(follow(model, bone));
         }
         // The other objects keep the edit
         let mut message = None;
@@ -251,28 +261,57 @@ fn bone_fields(model: &ModelDoc, edits: &[FieldEdit]) -> Vec<BoneField> {
     edits.iter().enumerate().filter_map(of).collect()
 }
 
-/// What follows from a new bone (`ApplyParentChange`). The error is a parent that would make a circle or doesn't exist; the
-/// bone has its old one again then.
-fn follow(model: &mut ModelDoc, field: BoneField) -> Result<Vec<Followed>, i16> {
-    let BoneField { kind, index, old, .. } = field;
-    if kind == BoneFieldKind::NodeParent {
-        let flver = model.flver_mut();
-        let new = flver.nodes[index].parent_index;
-        if new == old {
-            return Ok(Vec::new());
-        }
-        return match relink_node(flver, index, old, new) {
-            Some(links) => Ok(vec![Followed::Links(links)]),
-            None => {
-                flver.nodes[index].parent_index = old;
-                Err(new)
+/// Gives bones their old parent again when the new one doesn't exist or makes a circle, and says which they are and what
+/// was refused, in the order of the edits.
+fn refuse_circles(flver: &mut Flver2, parents: &mut Vec<BoneField>) -> Vec<(BoneField, i16)> {
+    let mut refused: Vec<(BoneField, i16)> = Vec::new();
+    loop {
+        let before = refused.len();
+        parents.retain(|bone| {
+            let new = flver.nodes[bone.index].parent_index;
+            // One that is there twice
+            let is_refused = || refused.iter().any(|(other, _)| other.index == bone.index);
+            let is_fine = if new == bone.old { !is_refused() } else { can_be_under(&flver.nodes, bone.index, new) };
+            if !is_fine {
+                flver.nodes[bone.index].parent_index = bone.old;
+                refused.push((*bone, new));
             }
-        };
+            is_fine
+        });
+        // The old parent of one can make a circle with the new one of another. C# leaves that in the model
+        if refused.len() == before {
+            refused.sort_by_key(|(bone, _)| bone.edit);
+            return refused;
+        }
     }
+}
+
+/// Moves bones to the chains of their new parents, one after the other. Until its turn a bone has the parent that its links
+/// are of. In C# they all have the new one already, and one that isn't linked at the top yet can be taken for the first there.
+fn move_bones(flver: &mut Flver2, bones: &[BoneField]) -> Vec<IndexChanges> {
+    let mut moves = Vec::with_capacity(bones.len());
+    for bone in bones {
+        let parent = &mut flver.nodes[bone.index].parent_index;
+        // One that is there twice moves once
+        if *parent != bone.old {
+            moves.push((bone, std::mem::replace(parent, bone.old)));
+        }
+    }
+    let mut links = Vec::with_capacity(moves.len());
+    for (bone, new) in moves {
+        flver.nodes[bone.index].parent_index = new;
+        links.push(move_to_chain(flver, bone.index, bone.old, new));
+    }
+    links
+}
+
+/// What follows from the new bone of a dummy (`ApplyParentChange`).
+fn follow(model: &mut ModelDoc, field: BoneField) -> Vec<Followed> {
+    let BoneField { kind, index, old, .. } = field;
     let dummy = &model.flver().dummies[index];
     let new = if kind == BoneFieldKind::DummyParent { dummy.parent_bone_index } else { dummy.attach_bone_index };
     if new == old {
-        return Ok(Vec::new());
+        return Vec::new();
     }
     let mut followed = vec![Followed::Links(mark_owners(model, &[new]))];
     // A dummy follows its attach bone exactly when it has one
@@ -284,7 +323,7 @@ fn follow(model: &mut ModelDoc, field: BoneField) -> Result<Vec<Followed>, i16> 
             followed.push(Followed::Edit(edit));
         }
     }
-    Ok(followed)
+    followed
 }
 
 /// In the games every bone that a dummy names is marked.

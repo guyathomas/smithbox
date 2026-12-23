@@ -116,7 +116,7 @@ pub fn transform(
 }
 
 /// Moves objects together so that their middle is at a point in the space of the viewport (`PullToCameraAction.cs`). `None`
-/// when none of them has a place.
+/// when none of them has a place, or they are there already.
 pub fn pull_to(project: &Project, doc: DocId, objects: &[u32], point: Vector3) -> Result<Option<Box<dyn Action>>> {
     let objects = movable(project.parts.get::<ModelBank>()?.open(doc)?, objects);
     let mut sum = Vector3::ZERO;

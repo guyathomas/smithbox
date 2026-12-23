@@ -5,7 +5,7 @@ use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::describe::{name_dummy, of_objects};
+use super::describe::{name_dummy, name_mesh, of_objects};
 use super::fields::{gone, mark_owners};
 use super::remapper::{
     blocking_references, describe_references, link_cloned_nodes, link_new_nodes, remap, unlink_nodes, IndexChanges,
@@ -50,8 +50,9 @@ pub struct DeleteObjects {
 pub struct ReorderObject {
     doc: DocId,
     object: u32,
+    to: Move,
+    /// Where it was.
     from: usize,
-    to: usize,
     remapped: IndexChanges,
     description: Description,
 }
@@ -78,7 +79,7 @@ fn model(project: &mut Project, doc: DocId) -> Result<&mut ModelDoc> {
 }
 
 /// Those that can be added, removed and moved: not the files beside the model, nor its skeletons.
-fn listed(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
+pub(super) fn listed(model: &ModelDoc, objects: &[u32]) -> Vec<u32> {
     let mut listed = Vec::with_capacity(objects.len());
     for object in objects {
         if model.place(*object).is_some_and(|(kind, _)| kind.is_listed()) && !listed.contains(object) {
@@ -93,12 +94,13 @@ impl AddObject {
         if !object.kind().is_listed() {
             return Err(AppError::invalid(format!("{:?} can't be added", object.kind())));
         }
-        project.parts.get::<ModelBank>()?.open(doc)?;
+        let model = project.parts.get::<ModelBank>()?.open(doc)?;
         let words = project.shared.get::<Localization>();
         let name = match &object {
             ModelObject::Material(material) => material.name.clone(),
             ModelObject::Node(node) => node.name.clone(),
             ModelObject::Dummy(dummy) => name_dummy(&words, dummy.reference_id),
+            ModelObject::Mesh(_) => name_mesh(&words, model.objects(ObjectKind::Mesh).len()),
             _ => String::new(),
         };
         let name = if name.is_empty() { words.get("MODEL_History_Unnamed").to_owned() } else { name };
@@ -294,27 +296,36 @@ impl ReorderObject {
     /// `None` when it is there already.
     pub fn new(project: &Project, doc: DocId, object: u32, to: Move) -> Result<Option<Self>> {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;
-        let (kind, from) = model.place(object).filter(|(kind, _)| kind.is_listed()).ok_or_else(gone)?;
-        let last = model.objects(kind).len() - 1;
-        let to = match to {
-            Move::Up => from.saturating_sub(1),
-            Move::Down => last.min(from + 1),
-            Move::Top => 0,
-            Move::Bottom => last,
-        };
+        let (from, new) = way(model, object, to)?;
         let description = of_objects(project, "MODEL_History_Reorder", model, &[object]);
-        Ok((to != from).then(|| Self { doc, object, from, to, remapped: IndexChanges::default(), description }))
+        Ok((new != from).then(|| Self { doc, object, to, from, remapped: IndexChanges::default(), description }))
     }
+}
+
+/// The index of an object, and the one it moves to.
+fn way(model: &ModelDoc, object: u32, to: Move) -> Result<(usize, usize)> {
+    let (kind, from) = model.place(object).filter(|(kind, _)| kind.is_listed()).ok_or_else(gone)?;
+    let last = model.objects(kind).len() - 1;
+    let new = match to {
+        Move::Up => from.saturating_sub(1),
+        Move::Down => last.min(from + 1),
+        Move::Top => 0,
+        Move::Bottom => last,
+    };
+    Ok((from, new))
 }
 
 impl Action for ReorderObject {
     fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
         let model = model(project, self.doc)?;
-        model.reorder(self.object, self.to)?;
+        // As the list is now: what was done before it in the same step can have moved the object
+        let (from, to) = way(model, self.object, self.to)?;
+        model.reorder(self.object, to)?;
+        self.from = from;
         let order = |len: usize| {
             let mut order: Vec<_> = (0..len).map(Some).collect();
-            let moved = order.remove(self.from);
-            order.insert(self.to, moved);
+            let moved = order.remove(from);
+            order.insert(to, moved);
             ListOrder::new(len, order)
         };
         let (materials, nodes) = match model.place(self.object) {
