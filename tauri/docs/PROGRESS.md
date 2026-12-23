@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 12 of 42 | |
+| 2 | Engines, shared services, renderer core | 13 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 3 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -53,7 +53,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Stream | Packages | State |
 |---|---|---|
 | Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | script-lua50-compiler merged, #29 |
-| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18; havok-geometry-build merged, #30 |
+| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | merged, #18, #30 and #35 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
@@ -98,7 +98,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
-| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
+| W9 | The tests of `sb-fbx`, `sb-viewport`, `sb-resources`, `sb-hkgeom`, `sb-collision` and `ed-text` pass on Windows, where sines and tangents can differ in the last bit and the tests allow for it. The next build started by hand shows it | nothing in the program yet |
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 | W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
@@ -131,6 +131,9 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G22 | Dark Souls II: the names in the list of text files are right, and with Portuguese as the primary language its texts load | text list and lookups of Dark Souls II |
 | G23 | Once the editors answer for their data: names under fields, Ctrl+click and Ctrl+Shift+click on them, the menu of a value by right click and by Shift+F10, and picking a value from a list | all links between editors |
 | G24 | A mass edit and a mass delete on maps that aren't open give the same files as the C# program does for the same inputs. For Armored Core VI this needs the real Oodle library | map mass edit, every tool that edits closed maps |
+| G25 | Collision made from a map piece's model lies on the model | the Create tabs of the Collision Editor |
+| G26 | Collision that was moved, cut and simplified in the editor works the same in the game | Collision Editor |
+| G27 | Fall protection walls stop the player in Elden Ring and Armored Core VI | the fall protection tool |
 
 ### With the real Oodle library
 
