@@ -22,7 +22,8 @@
 //! - All files of a folder are one step, and what couldn't be read or written is reported instead of logged as written.
 //! - The cells of new rows don't count as affected ones.
 //! - "Modified Params" exports only these, also when all that changed is that rows are gone. The file name for the
-//!   export is used, and a file is replaced only once the new one is complete.
+//!   export is used, for the param it was typed for, and a file is replaced only once the new one is complete.
+//! - A project keeps the last export that was too long for the page, to copy and save it as it was.
 //! - Names are imported in a step that can be undone. An empty name in the files that come with the program replaces
 //!   none; those files have thousands. `Param_RowNameImport_ReplaceEmptyNamesOnly` counts for every kind of file.
 //! - Names from CSV are in a file, for which C# asked for a folder and then found none. With a header they can have

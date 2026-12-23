@@ -71,7 +71,7 @@
       const modified = draft.exported === 'ModifiedParams'
       await job.run((options) => api.startTask('param/csv/save-all', { folder, modified }, options))
     } else if (args) {
-      const save = { source: args, folder, file: draft.file || null }
+      const save = { source: args, folder, file: draft.files.get(panel.paramName) || null }
       await job.run((options) => api.startTask('param/csv/save', save, options))
     }
   }
@@ -113,10 +113,11 @@
       {const title = t('PARAM_DataTransfer_Header_Export_Filename')}
       <Section {title} tip={t('PARAM_DataTransfer_Header_Export_Filename_TT')}>
         <TextField
-          value={draft.file}
+          value={draft.files.get(panel.paramName) ?? ''}
+          target={panel.paramName}
           label={title}
           placeholder={t('PARAM_DataTransfer_Export_Filename_Hint')}
-          oncommit={(text) => void (draft.file = text.trim())}
+          oncommit={(text, param) => void draft.files.set(param, text.trim())}
         />
       </Section>
     {/if}

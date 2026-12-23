@@ -70,9 +70,11 @@ async function setup(tool: 'csv' | 'names' | undefined, change: object = {}, mor
     'param/names/panel': () => ({ ...namesPanel, ...change }),
     'param/csv/import': () => done(),
     'param/csv/import-folder': () => done(),
-    'param/csv/text': () => ({ text: 'ID,Name\n1,Wolf\n', bytes: 15, rows: 1, notes: [] }),
+    'param/csv/text': () => ({ text: 'ID,Name\n1,Wolf\n', kept: null, bytes: 15, rows: 1, notes: [] }),
     'param/csv/copy': () => done(),
+    'param/csv/copy-kept': () => done(),
     'param/csv/save': () => done(),
+    'param/csv/save-kept': () => done(),
     'param/csv/save-all': () => done(),
     'param/names/import': () => done(),
     'param/names/export': () => done(),
@@ -227,27 +229,30 @@ test('an export has the chosen fields and rows', async () => {
   await expect.element(page.getByText('PARAM_DataTransfer_Export_Window_Section_Invalid')).toBeVisible()
 })
 
-test('an export that is too long is copied and saved by Rust', async () => {
-  const { page, button, sent } = await setup(
+test('an export that is too long is copied and saved as it was made', async () => {
+  const { page, button, sent, csv, changed } = await setup(
     'csv',
     {},
-    { 'param/csv/text': () => ({ text: null, bytes: 5 << 20, rows: 60000, notes: ['a note'] }) },
+    { 'param/csv/text': () => ({ text: null, kept: 9, bytes: 5 << 20, rows: 60000, notes: ['a note'] }) },
   )
   await page.getByRole('tab', { name: 'PARAM_DataTransfer_Tab_Export' }).click()
   await button('PARAM_DataTransfer_Export_CSV_to_Window').click()
   await expect.element(page.getByText('NpcParam: 60000 rows, 5.0 MB')).toBeVisible()
   await expect.element(page.getByText('PARAM_DataTransfer_Output_Too_Long')).toBeVisible()
   await expect.element(page.getByText('a note')).toBeVisible()
-  const source = { param: 7, rows: { kind: 'All' }, fields: { kind: 'All' } }
+  // Whatever is shown and selected by now
+  Object.assign(csv, { param: 8, paramName: 'Bullet', selected: 1 })
+  changed()
   await button('PARAM_DataTransfer_Action_Copy_to_Clipboard').click()
-  await vi.waitFor(() => expect(sent('param/csv/copy')).toEqual([source]))
+  await vi.waitFor(() => expect(sent('param/csv/copy-kept')).toEqual([{ kept: 9 }]))
   await button('PARAM_DataTransfer_Action_Export_to_File').click()
-  await vi.waitFor(() => expect(sent('param/csv/save')).toEqual([{ source, folder: 'C:/csv', file: null }]))
-  expect(sent('platform/write-clipboard')).toEqual([])
+  await vi.waitFor(() => expect(sent('param/csv/save-kept')).toEqual([{ kept: 9, folder: 'C:/csv' }]))
+  await expect.element(page.getByText('NpcParam: 60000 rows, 5.0 MB')).toBeVisible()
+  expect([...sent('platform/write-clipboard'), ...sent('param/csv/copy'), ...sent('param/csv/save')]).toEqual([])
 })
 
 test('an export to files', async () => {
-  const { page, button, choose, sent } = await setup('csv')
+  const { page, button, choose, sent, csv, changed } = await setup('csv')
   await page.getByRole('tab', { name: 'PARAM_DataTransfer_Tab_Export' }).click()
   await choose('PARAM_DataTransfer_Header_Export_Mode', 'PARAM_ENUM_CsvExportMode_File')
   await button('PARAM_DataTransfer_Action_Export_to_File').click()
@@ -256,8 +261,19 @@ test('an export to files', async () => {
   await page.getByRole('textbox', { name: 'PARAM_DataTransfer_Header_Export_Filename' }).fill('npc')
   await button('PARAM_DataTransfer_Action_Export_to_File').click()
   await vi.waitFor(() => expect(sent('param/csv/save')).toMatchObject([{ folder: 'D:/out', file: 'npc' }]))
-  await choose('PARAM_DataTransfer_Header_Export_Type', 'PARAM_ENUM_CsvExportType_Modified_Params')
   const file = page.getByRole('textbox', { name: 'PARAM_DataTransfer_Header_Export_Filename' })
+  // The name is for this param, or another one would take its place
+  Object.assign(csv, { param: 8, paramName: 'Bullet' })
+  changed()
+  await expect.element(file).toHaveValue('')
+  await button('PARAM_DataTransfer_Action_Export_to_File').click()
+  await vi.waitFor(() =>
+    expect(sent('param/csv/save')[1]).toMatchObject({ source: { param: 8 }, folder: 'D:/out', file: null }),
+  )
+  Object.assign(csv, { param: 7, paramName: 'NpcParam' })
+  changed()
+  await expect.element(file).toHaveValue('npc')
+  await choose('PARAM_DataTransfer_Header_Export_Type', 'PARAM_ENUM_CsvExportType_Modified_Params')
   await expect.element(file).not.toBeInTheDocument()
   await button('PARAM_DataTransfer_Action_Export_to_File').click()
   await vi.waitFor(() => expect(sent('param/csv/save-all')).toEqual([{ folder: 'D:/out', modified: true }]))
@@ -427,7 +443,7 @@ test('the export dialog follows the delimiter', async () => {
   })
   const output = page.getByRole('textbox', { name: 'PARAM_DataTransfer_Header_Export_Output' })
   await expect.element(output).toHaveValue('ID,Name\n1,Wolf\n')
-  mock.use({ 'param/csv/text': () => ({ text: 'ID;Name\n1;Wolf\n', bytes: 15, rows: 1, notes: [] }) })
+  mock.use({ 'param/csv/text': () => ({ text: 'ID;Name\n1;Wolf\n', kept: null, bytes: 15, rows: 1, notes: [] }) })
   await page.getByRole('textbox', { name: 'PARAM_DataTransfer_Header_Delimiter' }).fill(';')
   await userEvent.keyboard('{Enter}')
   await expect.element(output).toHaveValue('ID;Name\n1;Wolf\n')
@@ -513,7 +529,14 @@ test('a shortcut and a link open a window', async () => {
   followLink('param/menu/massEditCSVExport/AllRows', act)
   followLink('param/menu/massEditSingleCSVImport/Name', act)
   followLink('param/menu/ctrlVPopup', act)
-  expect(act.show.mock.calls).toEqual([['Modified', 'hp'], ['All']])
+  // C# itself gives the number for the selected rows
+  followLink('param/menu/massEditSingleCSVExport/Name/2', act)
+  followLink('param/menu/massEditCSVExport/1', act)
+  // C# opens nothing for these
+  followLink('param/menu/massEditCSVExport/3', act)
+  followLink('param/menu/massEditCSVExport', act)
+  followLink('param/menu/massEditSingleCSVExport/Name', act)
+  expect(act.show.mock.calls).toEqual([['Modified', 'hp'], ['All'], ['Selected', 'Name'], ['Modified']])
   expect(act.import.mock.calls).toEqual([['Name']])
 })
 

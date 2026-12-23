@@ -1,10 +1,12 @@
 //! Params as CSV: `ParamIO.GenerateCSV`, `ParamDataExportTab.cs`, `ParamDataExportMenu.cs`.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+use std::sync::Arc;
 
 use indexmap::IndexMap;
 use sb_contract::services::Platform;
-use sb_contract::{AppError, DocId, Project, Registry, Result, TaskContext};
+use sb_contract::{AppError, DocId, Part, Project, Registry, Result, TaskContext};
 use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -17,7 +19,9 @@ use crate::ui_fields::fields::{paths, NAME};
 pub(super) fn register(r: &mut Registry) {
     r.task("param/csv/text", text);
     r.task("param/csv/copy", copy);
+    r.task("param/csv/copy-kept", copy_kept);
     r.task("param/csv/save", save);
+    r.task("param/csv/save-kept", save_kept);
     r.task("param/csv/save-all", save_all);
 }
 
@@ -82,8 +86,9 @@ impl Export {
         let doc = doc_of(project, source.param)?;
         let mut rows: BTreeSet<_> = rows_of(project, doc, source.rows)?.into_iter().collect();
         let wanted = rows.len();
-        let ids: BTreeSet<_> = rows.iter().map(|row| (doc.param().rows()[*row].id, *row)).collect();
-        for (id, row) in ids {
+        // The last one of each ID. Thousands of rows can have the same
+        let last: BTreeMap<_, _> = rows.iter().map(|row| (doc.param().rows()[*row].id, *row)).collect();
+        for (id, row) in last {
             rows.extend(doc.rows_with_id(id).take_while(|other| *other < row));
         }
         Ok(Self {
@@ -179,6 +184,8 @@ pub struct CsvToText {
 pub struct CsvText {
     /// Null when it is longer than the limit. Then only a file or the clipboard can take it.
     pub text: Option<String>,
+    /// Such a long one, for `param/csv/copy-kept` and `param/csv/save-kept`. The project has it until there is another.
+    pub kept: Option<u32>,
     pub bytes: usize,
     pub rows: usize,
     pub notes: Vec<String>,
@@ -189,29 +196,73 @@ fn text(cx: TaskContext, args: CsvToText) -> Result<CsvText> {
     cx.title(words.get("PARAM_DataTransfer_Header_Export_CSV"));
     let export = cx.read(|project| Export::new(project, &args.source))?;
     let text = export.text(&|at| cx.progress(at, export.rows.len()))?;
-    Ok(CsvText {
-        bytes: text.len(),
-        rows: export.rows.len(),
-        notes: export.notes(&words),
-        text: Some(text).filter(|text| text.len() <= args.limit),
-    })
+    let (bytes, rows, notes) = (text.len(), export.rows.len(), export.notes(&words));
+    if bytes <= args.limit {
+        return Ok(CsvText { text: Some(text), kept: None, bytes, rows, notes });
+    }
+    let (param, text) = (export.doc.name, Arc::new(text));
+    let kept = cx.edit(|project| {
+        let id = project.new_id();
+        project.parts.insert(Kept { id, param, rows: args.source.rows, text });
+        Ok(id)
+    })?;
+    Ok(CsvText { text: None, kept: Some(kept), bytes, rows, notes })
+}
+
+/// The last export that was too long for the page. Made again it could be another one, because the user went on.
+#[derive(Clone)]
+struct Kept {
+    id: u32,
+    /// The name of the param.
+    param: String,
+    rows: CsvRows,
+    text: Arc<String>,
+}
+
+impl Part for Kept {}
+
+impl Kept {
+    fn get(cx: &TaskContext, id: u32) -> Result<Self> {
+        cx.read(|project| {
+            let kept = project.parts.get::<Self>().ok().filter(|kept| kept.id == id);
+            kept.cloned().ok_or_else(|| AppError::not_found(words(project).get("PARAM_DataTransfer_Not_Kept")))
+        })
+    }
 }
 
 /// So that the text doesn't have to go through the page, however long it is.
 fn copy(cx: TaskContext, source: CsvSource) -> Result<TransferReport> {
     let words = cx.shared().get::<Localization>();
     cx.title(words.get("PARAM_DataTransfer_Header_Export_CSV"));
+    let export = cx.read(|project| Export::new(project, &source))?;
+    let text = export.text(&|at| cx.progress(at, export.rows.len()))?;
+    let message = to_clipboard(&cx, source.rows, &text)?;
+    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct KeptCsv {
+    pub kept: u32,
+}
+
+fn copy_kept(cx: TaskContext, KeptCsv { kept }: KeptCsv) -> Result<TransferReport> {
+    cx.title(cx.shared().get::<Localization>().get("PARAM_DataTransfer_Header_Export_CSV"));
+    let kept = Kept::get(&cx, kept)?;
+    let message = to_clipboard(&cx, kept.rows, &kept.text)?;
+    Ok(TransferReport { message, ..TransferReport::default() }.logged())
+}
+
+/// Gives what to say about it.
+fn to_clipboard(cx: &TaskContext, rows: CsvRows, text: &str) -> Result<String> {
     let platform = cx.shared().service::<dyn Platform>();
     let platform = platform.ok_or_else(|| AppError::unsupported("This isn't available here"))?;
-    let export = cx.read(|project| Export::new(project, &source))?;
-    platform.write_clipboard(&export.text(&|at| cx.progress(at, export.rows.len()))?)?;
-    let key = match source.rows {
+    platform.write_clipboard(text)?;
+    let key = match rows {
         CsvRows::All => "PARAM_DataTransfer_Saved_Selected_Param_CSV_to_Clipboard",
         CsvRows::Modified => "PARAM_DataTransfer_Saved_Modified_Rows_CSV_to_Clipboard",
         CsvRows::Selected { .. } => "PARAM_DataTransfer_Saved_Selected_Rows_CSV_to_Clipboard",
     };
-    let message = words.get(key).to_owned();
-    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
+    Ok(cx.shared().get::<Localization>().get(key).to_owned())
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -229,15 +280,38 @@ fn save(cx: TaskContext, args: SaveCsv) -> Result<TransferReport> {
     let export = cx.read(|project| Export::new(project, &args.source))?;
     let file = files::csv_file(&folder, args.file.as_deref(), &export.doc.name, &words)?;
     let text = export.text(&|at| cx.progress(at, export.rows.len()))?;
+    let message = to_file(&cx, &file, args.source.rows, &text)?;
+    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct SaveKeptCsv {
+    pub kept: u32,
+    /// The file in it is called like the param.
+    pub folder: String,
+}
+
+fn save_kept(cx: TaskContext, args: SaveKeptCsv) -> Result<TransferReport> {
+    let words = cx.shared().get::<Localization>();
+    cx.title(words.get("PARAM_DataTransfer_Header_Export_CSV"));
+    let folder = files::export_folder(&args.folder, &words)?;
+    let kept = Kept::get(&cx, args.kept)?;
+    let file = files::csv_file(&folder, None, &kept.param, &words)?;
+    let message = to_file(&cx, &file, kept.rows, &kept.text)?;
+    Ok(TransferReport { message, ..TransferReport::default() }.logged())
+}
+
+/// Gives what to say about it.
+fn to_file(cx: &TaskContext, file: &Path, rows: CsvRows, text: &str) -> Result<String> {
+    let words = cx.shared().get::<Localization>();
     cx.check()?;
-    files::write_text(&file, &text, &words)?;
-    let key = match args.source.rows {
+    files::write_text(file, text, &words)?;
+    let key = match rows {
         CsvRows::All => "PARAM_DataTransfer_Saved_Selected_Param_CSV_to_File",
         CsvRows::Modified => "PARAM_DataTransfer_Saved_Modified_Rows_CSV_to_File",
         CsvRows::Selected { .. } => "PARAM_DataTransfer_Saved_Selected_Rows_CSV_to_File",
     };
-    let message = words.format(key, &[&file.display().to_string()]);
-    Ok(TransferReport { message, notes: export.notes(&words), ..TransferReport::default() }.logged())
+    Ok(words.format(key, &[&file.display().to_string()]))
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]

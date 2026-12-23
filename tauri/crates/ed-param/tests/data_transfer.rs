@@ -6,7 +6,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::{mpsc, Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use ed_param::bank::{ParamBanks, ParamEditor};
 use ed_param::data_transfer::{adjust, names_from_alias, replace, Adjust, CsvImport, CsvInto};
@@ -778,6 +778,59 @@ fn an_import_spares_what_was_edited_meanwhile() {
     }
 }
 
+/// Going through the earlier rows again for each of them took minutes.
+#[test]
+fn an_export_of_many_rows_with_one_id() {
+    let world = World::sekiro();
+    world.set(|settings| settings.param_editor.Param_CSV_Append_Only = true);
+    let count = 30_000;
+    let rows: String = (0..count).map(|value| format!("7000,{value}\n")).collect();
+    world.import(RESOURCES, &format!("ID,ItemID\n{rows}")).unwrap();
+    let start = Instant::now();
+    let text = world.text(RESOURCES, json!({ "kind": "Modified" }), one("ItemID")).unwrap();
+    assert!(start.elapsed() < Duration::from_secs(15), "{:?}", start.elapsed());
+    assert_eq!(text.lines().filter(|line| line.starts_with("7000,")).count(), count);
+}
+
+/// Copied and saved as it was shown, whatever the user does meanwhile.
+#[test]
+fn an_export_that_is_too_long_is_kept() {
+    let world = World::sekiro();
+    let source =
+        json!({ "param": world.doc(RESOURCES), "rows": { "kind": "Selected", "view": 0 }, "fields": one("Name") });
+    let export =
+        |limit: usize| world.task::<Json>("param/csv/text", json!({ "source": source, "limit": limit })).unwrap();
+    world.select(RESOURCES, &[1, 2, 3, 7]);
+    let shown = export(1000);
+    assert!(shown["kept"].is_null());
+    let long = export(1);
+    assert_eq!((&long["text"], &long["rows"], &long["bytes"]), (&Json::Null, &json!(4), &shown["bytes"]));
+
+    world.import(RESOURCES, "ID,Name\n1,Other\n").unwrap();
+    world.select("BehaviorParam", &[0]);
+    let report: Report = world.task("param/csv/copy-kept", json!({ "kept": long["kept"] })).unwrap();
+    assert_eq!(report.message, "Copied the selected rows CSV to the clipboard.");
+    assert_eq!(world.platform.read_clipboard().unwrap(), shown["text"].as_str().unwrap());
+    let save = |kept: &Json, folder: &str| {
+        world.task::<Report>("param/csv/save-kept", json!({ "kept": kept, "folder": folder }))
+    };
+    let report = save(&long["kept"], &world.out_folder()).unwrap();
+    assert!(report.message.contains("ResourceItemParam.csv"), "{report:?}");
+    assert_eq!(fs::read_to_string(world.out("ResourceItemParam.csv")).unwrap(), shown["text"].as_str().unwrap());
+    assert!(save(&long["kept"], "").is_err());
+
+    // Only the last one
+    world.select(RESOURCES, &[1]);
+    let other = export(1);
+    let error = save(&long["kept"], &world.out_folder()).unwrap_err();
+    assert_eq!(
+        error.message,
+        "This export isn't kept any more, because there was another long one after it. Export it again."
+    );
+    save(&other["kept"], &world.out_folder()).unwrap();
+    assert_eq!(fs::read_to_string(world.out("ResourceItemParam.csv")).unwrap(), "ID,Name\n1,Other\n");
+}
+
 #[test]
 fn exports_to_the_clipboard_and_to_files() {
     let world = World::sekiro();
@@ -881,6 +934,21 @@ fn a_folder_of_csv() {
     assert!(world
         .task::<Report>("param/csv/import-folder", json!({ "folder": "/nowhere", "into": one("Name") }))
         .is_err());
+}
+
+/// A param that only the project has differs from the game, too.
+#[test]
+fn a_param_that_the_game_does_not_have() {
+    let files = fixture::<BTreeMap<String, String>>("project");
+    let mut files: BTreeMap<_, _> = files.iter().map(|(path, data)| (path.clone(), from_base64(data))).collect();
+    let game = files.get_mut("game/param/gameparam/gameparam.parambnd.dcx").unwrap();
+    let mut binder = Bnd4::from_bytes(&sb_containers::decompress(game).unwrap().0).unwrap();
+    binder.files.retain(|file| !file.name.as_ref().unwrap().contains("BehaviorParam"));
+    *game = binder.to_bytes().unwrap();
+    let world = World::new(ProjectType::SDT, &files);
+    let args = json!({ "folder": world.out_folder(), "modified": true });
+    world.task::<Report>("param/csv/save-all", args).unwrap();
+    assert_eq!(world.files(""), ["BehaviorParam.csv", "ResourceItemParam.csv"]);
 }
 
 #[test]

@@ -65,7 +65,11 @@ export type CsvText = {
 /**
  * Null when it is longer than the limit. Then only a file or the clipboard can take it.
  */
-text: string | null, bytes: number, rows: number, notes: Array<string>, };
+text: string | null, 
+/**
+ * Such a long one, for `param/csv/copy-kept` and `param/csv/save-kept`. The project has it until there is another.
+ */
+kept: number | null, bytes: number, rows: number, notes: Array<string>, };
 
 export type CsvToText = { source: CsvSource, 
 /**
@@ -114,6 +118,8 @@ export type ImportNames = {
  * Null for every param.
  */
 param: DocId | null, from: NamesFrom, };
+
+export type KeptCsv = { kept: number, };
 
 /**
  * What to do with a name. An empty text does nothing.
@@ -175,6 +181,12 @@ export type SaveCsv = { source: CsvSource, folder: string,
  */
 file: string | null, };
 
+export type SaveKeptCsv = { kept: number, 
+/**
+ * The file in it is called like the param.
+ */
+folder: string, };
+
 export type TransferOf = { view: number, };
 
 /**
@@ -204,7 +216,9 @@ export const kinds = {
   'param/names/panel': 'query',
   'param/csv/text': 'task',
   'param/csv/copy': 'task',
+  'param/csv/copy-kept': 'task',
   'param/csv/save': 'task',
+  'param/csv/save-kept': 'task',
   'param/csv/save-all': 'task',
   'param/csv/import': 'task',
   'param/csv/import-folder': 'task',
@@ -226,7 +240,9 @@ declare module '$lib/api' {
   interface ProjectTasks {
     'param/csv/text': { args: CsvToText; result: CsvText }
     'param/csv/copy': { args: CsvSource; result: TransferReport }
+    'param/csv/copy-kept': { args: KeptCsv; result: TransferReport }
     'param/csv/save': { args: SaveCsv; result: TransferReport }
+    'param/csv/save-kept': { args: SaveKeptCsv; result: TransferReport }
     'param/csv/save-all': { args: SaveAllCsv; result: TransferReport }
     'param/csv/import': { args: ImportCsv; result: TransferReport }
     'param/csv/import-folder': { args: ImportCsvFolder; result: TransferReport }

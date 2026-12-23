@@ -71,13 +71,19 @@ export const openExport = (at: Target, rows: RowKind, field?: string) =>
     ),
   )
 
-export async function saveSource(api: ProjectApi, source: CsvSource) {
+/** An export that was too long to show. */
+export async function saveKept(api: ProjectApi, kept: number) {
   const folder = await pickFolder('param-csv-export')
-  if (folder !== null) await run(() => api.startTask('param/csv/save', { source, folder, file: null }))
+  if (folder !== null) await run(() => api.startTask('param/csv/save-kept', { kept, folder }))
 }
 
+async function saveNow(at: Target, rows: RowKind, field?: string) {
+  const { source } = await sourceOf(at, rows, field)
+  const folder = await pickFolder('param-csv-export')
+  if (folder !== null) await run(() => at.api.startTask('param/csv/save', { source, folder, file: null }))
+}
 export const saveExport = (at: Target, rows: RowKind, field?: string) =>
-  act(afterSelecting(async () => saveSource(at.api, (await sourceOf(at, rows, field)).source)))
+  act(afterSelecting(() => saveNow(at, rows, field)))
 
 async function saveAllNow({ api }: Target, modified: boolean) {
   const folder = await pickFolder('param-csv-export')

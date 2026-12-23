@@ -137,6 +137,10 @@
       "Text": "This is too long to show here. Copy it to the clipboard or export it to a file."
     },
     {
+      "Key": "PARAM_DataTransfer_Not_Kept",
+      "Text": "This export isn't kept any more, because there was another long one after it. Export it again."
+    },
+    {
       "Key": "PARAM_DataTransfer_Files_Left_Out",
       "Text": "Files that were left out: {0}"
     },

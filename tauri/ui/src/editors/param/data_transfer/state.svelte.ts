@@ -1,5 +1,5 @@
 /** What the pages, dialogs and menus of this package share. */
-import { SvelteSet } from 'svelte/reactivity'
+import { SvelteMap, SvelteSet } from 'svelte/reactivity'
 import {
   ApiError,
   onEvent,
@@ -95,15 +95,13 @@ export type Into = 'All' | 'Name' | 'Field'
 export type RowKind = CsvRows['kind']
 export type Exported = 'AllParams' | 'ModifiedParams' | RowKind
 
-/** An export that is shown, with what it was made of. */
+/** An export that is shown. */
 export class Output extends Job<CsvText> {
   /** Of the param. */
   name = $state('')
-  source = $state.raw<CsvSource>()
 
   make(api: ProjectApi, name: string, source: CsvSource) {
     this.name = name
-    this.source = source
     return this.run((options) => api.startTask('param/csv/text', { source, limit: SHOWN_BYTES }, options))
   }
 }
@@ -127,7 +125,8 @@ class CsvDraft {
   leftOutOf = ''
   showFields = $state(true)
   exportFolder = $state('')
-  file = $state('')
+  /** What the user called the file for a param, so that another one isn't written over it. */
+  readonly files = new SvelteMap<string, string>()
   readonly output = new Output()
   readonly export = new Job<TransferReport>()
 }
