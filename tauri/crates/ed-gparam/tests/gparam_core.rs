@@ -13,7 +13,7 @@ use sb_edit::testing::assert_undo;
 use sb_edit::*;
 use sb_io::{Color, SoulsFile, Vector2, Vector3, Vector4};
 use sb_project::project_model::ProjectModel;
-use sb_project::vfs::{english, VfsPath};
+use sb_project::vfs::{english, OpenOptions, ProjectFiles, VfsPath};
 use sb_scripts::gparam::{self, Gparam, GparamVersion, UnkParamExtra};
 use sb_settings::Settings;
 use serde::de::DeserializeOwned;
@@ -189,6 +189,11 @@ impl World {
 
     fn redo(&self, history: HistoryId) {
         self.edit(|project| project.redo(history)).unwrap();
+    }
+
+    /// The IDs that the game uses, of each group.
+    fn lists(&self, doc: DocId) -> Vec<Vec<i32>> {
+        self.gparam(doc).unk_param_extras.into_iter().map(|extra| extra.ids).collect()
     }
 
     fn unsaved(&self) -> Vec<String> {
@@ -767,15 +772,6 @@ fn two_views_edit_one_file() {
     world.undo(HISTORY);
     assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
 
-    // This view adds an ID, the other one too. An undo here keeps the other ID in the list; C# drops it
-    world.run(HISTORY, |project| GparamEdit::add_rows(project, *x, vec![float(7, 0.0, 0.0)])).unwrap();
-    world.run(OTHER_VIEW, |project| GparamEdit::add_rows(project, *x, vec![float(8, 0.0, 0.0)])).unwrap();
-    world.undo(HISTORY);
-    let lists = |world: &World| world.doc(doc, |doc| doc.header().unk_param_extras.clone());
-    assert_eq!(lists(&world)[0].ids, [1, 0, 8]);
-    world.undo(OTHER_VIEW);
-    assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
-
     // An undo of the one, after the other replaced the whole file
     world.run(HISTORY, |project| GparamEdit::delete_fields(project, &[*x])).unwrap();
     let other = sample(GparamVersion::V5);
@@ -785,6 +781,250 @@ fn two_views_edit_one_file() {
     assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
     world.undo(OTHER_VIEW);
     assert_eq!(ids(&world, doc, 0).1, fields);
+    assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
+}
+
+/// The sample's first group has a row with the ID 2 that isn't in its list, so the game ignores it.
+#[test]
+fn the_lists_of_ids_with_two_views() {
+    let start = sample(GparamVersion::V5);
+    let world = || {
+        let (world, doc) = World::of(ProjectType::ER, &start);
+        let (a, b) = (ids(&world, doc, 0).1, ids(&world, doc, 1).1);
+        (world, doc, a, b)
+    };
+    let add = |id| move |project: &Project, field| GparamEdit::add_rows(project, field, vec![float(id, 0.0, 0.0)]);
+
+    // Each adds an ID
+    let (w, doc, a, _) = world();
+    w.run(HISTORY, |project| add(7)(project, a[0].0)).unwrap();
+    w.run(OTHER_VIEW, |project| add(8)(project, a[0].0)).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc)[0], [1, 0, 8]);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+
+    // Both add the same one
+    let (w, doc, a, _) = world();
+    w.run(HISTORY, |project| add(7)(project, a[0].0)).unwrap();
+    w.run(OTHER_VIEW, |project| add(7)(project, a[1].0)).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc)[0], [1, 0, 7]);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+
+    // The row that the game ignores is deleted, and comes back as it was
+    let (w, doc, a, b) = world();
+    w.run(HISTORY, |project| GparamEdit::delete_rows(project, &a[0].1[2..])).unwrap();
+    w.run(OTHER_VIEW, |project| add(8)(project, b[0].0)).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc), [vec![1, 0], vec![0, 1, 2, 8]]);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+
+    // It gets another ID, or its ID gets into the list with a new row
+    for edit in [
+        &(|project: &Project, rows: &[u32]| GparamEdit::set_ids(project, &rows[2..], 5)) as &dyn Fn(&_, &_) -> _,
+        &|project: &Project, _: &[u32]| GparamEdit::add_rows(project, a[1].0, vec![float(2, 6.0, 0.0)]),
+    ] {
+        let (w, doc, a, _) = world();
+        w.run(HISTORY, |project| edit(project, &a[0].1)).unwrap();
+        w.run(OTHER_VIEW, |project| add(8)(project, a[1].0)).unwrap();
+        w.undo(HISTORY);
+        assert_eq!(w.lists(doc)[0], [1, 0, 8]);
+    }
+
+    // One in the middle goes, and comes back to its place
+    let (w, doc, _, b) = world();
+    w.run(HISTORY, |project| GparamEdit::delete_rows(project, &b[0].1[1..2])).unwrap();
+    w.run(OTHER_VIEW, |project| add(8)(project, b[0].0)).unwrap();
+    assert_eq!(w.lists(doc)[1], [0, 2, 8]);
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc)[1], [0, 1, 2, 8]);
+
+    // An undo for what isn't in the file, as another view has replaced it with a copy of itself
+    let (w, doc, a, _) = world();
+    w.run(HISTORY, |project| add(7)(project, a[0].0)).unwrap();
+    let copy = w.gparam(doc);
+    w.run(OTHER_VIEW, |project| GparamEdit::import_file(project, doc, copy.clone())).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.gparam(doc), copy);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+    // And a redo
+    let (w, doc, a, _) = world();
+    w.run(HISTORY, |project| add(7)(project, a[0].0)).unwrap();
+    w.undo(HISTORY);
+    w.run(OTHER_VIEW, |project| GparamEdit::import_file(project, doc, start.clone())).unwrap();
+    w.redo(HISTORY);
+    assert_eq!(w.gparam(doc), start);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), copy);
+    w.undo(HISTORY);
+    assert_eq!(w.gparam(doc), start);
+}
+
+#[test]
+fn a_group_is_never_in_a_file_twice() {
+    let (world, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let new = || group("new", vec![field("x", &[float(0, 0.0, 0.0)])]);
+    world.run(HISTORY, |project| GparamEdit::import_group(project, doc, new(), None)).unwrap();
+    world.run(OTHER_VIEW, |project| GparamEdit::import_file(project, doc, sample(GparamVersion::V5))).unwrap();
+    // It isn't in this file, so that the undo has nothing to do. The next one brings it back, before the redo
+    world.undo(HISTORY);
+    world.undo(OTHER_VIEW);
+    world.redo(HISTORY);
+    assert_eq!(world.doc(doc, |doc| doc.groups().len()), 3);
+    world.undo(HISTORY);
+    world.redo(HISTORY);
+    assert_eq!(world.gparam(doc).params.len(), 3);
+}
+
+#[test]
+fn one_edit_of_two_files() {
+    let paths = [path_of(ProjectType::ER), "param/drawparam/cutsceneweatheroverridedefault.gparam.dcx"];
+    let start = sample(GparamVersion::V5);
+    let data = start.to_bytes().unwrap();
+    let files = paths.map(|path| format!("game/{path}"));
+    let world = World::new(ProjectType::ER, &[(&files[0], &data), (&files[1], &data)]);
+    let docs = paths.map(|path| world.open(path));
+    let rows = docs.map(|doc| ids(&world, doc, 0).1[0].1.clone());
+    let sorted = |mut docs: Vec<DocId>| {
+        docs.sort_unstable_by_key(|doc| doc.0);
+        docs
+    };
+
+    let changes = world.run(HISTORY, |project| GparamEdit::set_ids(project, &[rows[1][0], rows[0][0]], 9)).unwrap();
+    let mut changed = vec![rows[0][0], rows[1][0]];
+    changed.sort_unstable();
+    assert_eq!((sorted(changes.docs), changes.ids), (docs.to_vec(), ChangedIds::These(changed.clone())));
+    assert_eq!(world.unsaved().len(), 2);
+    let undone = world.edit(|project| project.undo(HISTORY)).unwrap();
+    assert_eq!((sorted(undone.docs), undone.ids), (docs.to_vec(), ChangedIds::These(changed)));
+    assert_eq!(docs.map(|doc| world.gparam(doc)), [&start, &start].map(Gparam::clone));
+
+    assert_eq!(world.save().saved.len(), 2);
+
+    // One of the files was read again, or closed, after the edit was made
+    let edit = || world.edit(|project| GparamEdit::set_ids(project, &[rows[0][1], rows[1][1]], 9)).unwrap();
+    let refused = |edit: GparamEdit| {
+        let error = world.host.edit_project(world.id, |project| project.execute(HISTORY, Box::new(edit))).unwrap_err();
+        assert_eq!(error.code, ErrorCode::NotFound);
+        assert_eq!(world.gparam(docs[0]), start);
+        assert!(world.unsaved().is_empty());
+    };
+    let (first, second) = (edit(), edit());
+    reload(&world.cx(), docs[1]).unwrap();
+    refused(first);
+    assert_eq!(world.gparam(docs[1]), start);
+    world.edit(|project| close(project, docs[1]));
+    refused(second);
+}
+
+#[test]
+fn a_file_with_several_lists_for_a_group() {
+    let mut start = sample(GparamVersion::V5);
+    let more = [(0, vec![5]), (7, vec![6])];
+    let more = more.map(|(group_index, ids)| UnkParamExtra { group_index, ids, unk0c: 3 });
+    start.unk_param_extras.extend(more);
+    let (world, doc) = World::of(ProjectType::ER, &start);
+    let (x, rows) = ids(&world, doc, 0).1.remove(0);
+    let value = Value::Float(9.0);
+    world.run(HISTORY, |project| GparamEdit::set_values(project, &rows, &value, Change::Set)).unwrap();
+    assert_eq!(world.gparam(doc).unk_param_extras, start.unk_param_extras);
+    // Only a change of IDs makes them anew
+    world.run(HISTORY, |project| GparamEdit::add_rows(project, x, vec![float(7, 0.0, 0.0)])).unwrap();
+    assert_eq!(world.lists(doc), [vec![1, 0, 7], vec![0, 1, 2]]);
+    world.undo(HISTORY);
+    world.undo(HISTORY);
+    assert_eq!(world.gparam(doc), start);
+}
+
+#[test]
+fn the_status_follows_edits() {
+    let (world, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let (group, fields) = ids(&world, doc, 0);
+    let statuses = || world.doc(doc, |doc| [group, fields[0].0, fields[1].0].map(|id| doc.status(id)));
+    assert_eq!(statuses(), [VanillaStatus::Unchanged; 3]);
+    let value = Value::Float(9.0);
+    world.run(HISTORY, |project| GparamEdit::set_values(project, &fields[0].1[..1], &value, Change::Set)).unwrap();
+    assert_eq!(statuses(), [VanillaStatus::Modified, VanillaStatus::Modified, VanillaStatus::Unchanged]);
+    world.undo(HISTORY);
+    assert_eq!(statuses(), [VanillaStatus::Unchanged; 3]);
+}
+
+#[test]
+fn a_preview_leaves_nothing_behind() {
+    let (world, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let (x, rows) = ids(&world, doc, 0).1.remove(0);
+    let size = || world.doc(doc, |doc| format!("{doc:?}").len());
+    let before = size();
+    for _ in 0..10 {
+        world.edit(|project| {
+            project.trial(|project| {
+                let edit = GparamEdit::duplicate_rows(project, x, &rows, CopyTo::Offset(0))?.unwrap();
+                project.execute(HISTORY, Box::new(edit)).map(drop)
+            })
+        });
+    }
+    // A counter has a digit more
+    assert!(size() < before + 10, "{before} {}", size());
+}
+
+/// What a merge is made of.
+#[test]
+fn parts_of_another_file() {
+    let start = sample(GparamVersion::V5);
+    let (world, doc) = World::of(ProjectType::ER, &start);
+    let (a, fields) = ids(&world, doc, 0);
+    let x = fields[0].0;
+    let mut added = Vec::new();
+    let description = Description::new("Merge");
+    world.edit(|project| {
+        project.group(HISTORY, description, |project| {
+            let mut run = |project: &mut Project, edit: Result<Option<GparamEdit>>| -> Result<()> {
+                let edit = edit?.unwrap();
+                added.push(edit.added().count());
+                project.execute(HISTORY, Box::new(edit)).map(drop)
+            };
+            let edit = GparamEdit::set_header(project, doc, true, 1.0, 2.0);
+            run(project, edit)?;
+            let edit = GparamEdit::insert_group(project, doc, group("new", Vec::new()), 1);
+            run(project, edit)?;
+            let new = project.parts.get::<GparamFiles>()?.doc(doc).unwrap().group_by_key("new").unwrap();
+            let edit = GparamEdit::insert_field(project, new, field("w", &[float(4, 0.0, 0.0)]), 5);
+            run(project, edit)?;
+            let edit = GparamEdit::set_group_texts(project, a, "A".to_owned(), vec!["text".to_owned()]);
+            run(project, edit)?;
+            let edit = GparamEdit::set_field_texts(project, x, "X".to_owned(), 7);
+            run(project, edit)?;
+            // An ID that is there, at the same time of day
+            let edit = GparamEdit::insert_rows(project, x, vec![float(1, 0.0, 8.0), float(3, 0.0, 9.0)], 1);
+            run(project, edit)
+        })
+    });
+    assert_eq!(added, [0, 1, 1, 0, 0, 2]);
+    let now = world.gparam(doc);
+    assert_eq!((now.unk0d, now.unk40, now.unk50), (true, 1.0, 2.0));
+    assert_eq!(now.params.iter().map(|param| param.key.as_str()).collect::<Vec<_>>(), ["a", "new", "b"]);
+    assert_eq!((now.params[0].name.as_str(), now.params[0].comments.as_slice()), ("A", &["text".to_owned()][..]));
+    assert_eq!((now.params[0].fields[0].name.as_str(), now.params[0].fields[0].unk), ("X", 7));
+    let found: Vec<_> = world.doc(doc, |doc| doc.rows(x).map(|(_, row)| row.id).collect());
+    assert_eq!(found, [0, 1, 3, 1, 2]);
+    assert_eq!(world.lists(doc), [vec![1, 0, 3], vec![4], vec![0, 1, 2]]);
+    world.undo(HISTORY);
+    assert_eq!(world.gparam(doc), start);
+    world.redo(HISTORY);
+    assert_eq!(world.gparam(doc), now);
+
+    // Nothing to do
+    world.edit(|project| {
+        assert!(GparamEdit::set_header(project, doc, true, 1.0, 2.0)?.is_none());
+        assert!(GparamEdit::set_group_texts(project, a, "A".to_owned(), vec!["text".to_owned()])?.is_none());
+        assert!(GparamEdit::set_field_texts(project, x, "X".to_owned(), 7)?.is_none());
+        assert!(GparamEdit::insert_rows(project, x, Vec::new(), 0)?.is_none());
+        Ok(())
+    });
 }
 
 #[test]
@@ -827,6 +1067,15 @@ fn slots() {
         assert_eq!([-5, 0, 2].map(|start| doc.next_free_id(*x, start, 0.0, None)), [2, 2, 2]);
         assert_eq!(doc.next_free_id(*x, -5, 6.0, None), 0);
     });
+
+    // There is none after the last one
+    let mut last = sample(GparamVersion::V5);
+    last.params[0].fields[0] = field("x", &[float(i32::MAX, 0.0, 1.0)]);
+    let (world, doc) = World::of(ProjectType::ER, &last);
+    let (x, rows) = ids(&world, doc, 0).1.remove(0);
+    world.run(HISTORY, |project| GparamEdit::duplicate_rows(project, x, &rows, CopyTo::Offset(0))).unwrap();
+    let found: Vec<_> = world.doc(doc, |doc| doc.rows(x).map(|(_, row)| row.id).collect());
+    assert_eq!(found, [i32::MAX, i32::MIN]);
 }
 
 #[test]
@@ -932,6 +1181,8 @@ fn reading_a_file_again() {
     fs::remove_file(world.folder.join("game").join(path)).unwrap();
     let error = reload(&world.cx(), doc).unwrap_err();
     assert!(error.message.contains(path), "{error:?}");
+    let details = error.details.unwrap();
+    assert_eq!(details.lines().count(), 2, "{details}");
     assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
     world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[new])).unwrap();
     let report = world.save();
@@ -943,6 +1194,78 @@ fn reading_a_file_again() {
         assert!(GparamEditor.unsaved(project).is_empty());
         Ok(())
     });
+}
+
+/// Saves in the middle of a reload, while that still reads the game's file.
+#[test]
+fn a_save_while_a_file_is_read_again() {
+    for is_edited_before in [true, false] {
+        let path = path_of(ProjectType::ER);
+        let data = sample(GparamVersion::V5).to_bytes().unwrap();
+        let files = [format!("game/{path}"), format!("project/{path}")];
+        let world = World::new(ProjectType::ER, &[(&files[0], &data), (&files[1], &data)]);
+        let doc = world.open(path);
+        let group = ids(&world, doc, 0).0;
+        let edit = || world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+        if is_edited_before {
+            edit();
+        }
+        // As a slow disk would
+        let folder = Descriptor {
+            project_type: ProjectType::Undefined,
+            project_path: world.folder.join("game").display().to_string(),
+            ..Descriptor::default()
+        };
+        let options = OpenOptions { prefer_loose: true, dictionaries: PathBuf::new(), text: english() };
+        let (game, _) = ProjectFiles::open(&folder, &options, |_, _| Ok(())).unwrap();
+        let hold = game.reserve(&[VfsPath::new(path).unwrap()]);
+        std::thread::scope(|scope| {
+            let reloading = scope.spawn(|| reload(&world.cx(), doc));
+            std::thread::sleep(std::time::Duration::from_millis(300));
+            assert!(!reloading.is_finished());
+            if !is_edited_before {
+                edit();
+            }
+            assert_eq!(world.save().saved.len(), 1);
+            drop(hold);
+            reloading.join().unwrap().unwrap();
+        });
+        let saved = Gparam::from_bytes(&fs::read(world.folder.join("project").join(path)).unwrap()).unwrap();
+        assert_eq!(saved.params.len(), 1);
+        assert_eq!(world.gparam(doc), saved);
+    }
+}
+
+#[test]
+fn a_file_is_not_read_again_during_a_save() {
+    let (world, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let (end, ended) = std::sync::mpsc::channel::<()>();
+    std::thread::scope(|scope| {
+        // Of another file, so that only the turn is taken
+        let write = move |_: &SaveFiles| ended.recv().map_err(|error| AppError::internal(error.to_string()));
+        let pending = PendingFile::new("other", Vec::new(), Vec::new(), write);
+        let saving = scope.spawn(|| save(&world.cx(), |_| Ok(vec![pending])).unwrap());
+        while !world.read(|project, _| project.is_saving()) {
+            std::thread::yield_now();
+        }
+        let reloading = scope.spawn(|| reload(&world.cx(), doc));
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        assert!(!reloading.is_finished());
+        end.send(()).unwrap();
+        assert_eq!(saving.join().unwrap().saved.len(), 1);
+        reloading.join().unwrap().unwrap();
+    });
+}
+
+#[test]
+fn loading_twice() {
+    let (world, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    GparamEditor.load(&world.cx()).unwrap();
+    assert!(world.unsaved().is_empty());
+    let doc = world.open(path_of(ProjectType::ER));
+    assert_eq!(world.gparam(doc), sample(GparamVersion::V5));
 }
 
 #[test]
@@ -990,11 +1313,12 @@ fn a_binder_without_the_file() {
     let error = open(&world.cx(), &VfsPath::new(path).unwrap()).unwrap_err();
     assert!(error.message.contains("m21_00_0000"), "{error:?}");
 
-    // Of files with the same name only the loaded one changes, and copies of it
+    // Of files with the same name only the loaded one changes, and copies of it. Others don't, whatever they contain
     let files = vec![
-        entry(0, "m21_00_0000.gparam", &content),
+        entry(0, "M21_00_0000.gparam", &content),
         entry(1, "m21_00_0000.txt", b"text"),
         entry(2, r"copy\m21_00_0000.gparam", &content),
+        entry(3, "m21_00_0001.gparam", &content),
     ];
     let world = World::new(ProjectType::BB, &[(&format!("game/{path}"), &binder(files))]);
     let doc = world.open(path);
@@ -1004,4 +1328,18 @@ fn a_binder_without_the_file() {
     let saved = Bnd4::from_bytes(&fs::read(world.folder.join("project").join(path)).unwrap()).unwrap();
     let new = world.gparam(doc).to_bytes().unwrap();
     assert!(saved.files[0].bytes == new && saved.files[1].bytes == b"text" && saved.files[2].bytes == new);
+    assert!(saved.files[3].bytes == content);
+
+    // Another program changed the binder since
+    world.undo(HISTORY);
+    let saved = world.folder.join("project").join(path);
+    fs::write(&saved, binder(vec![entry(0, "lock.txt", b""), entry(1, "m21_00_0000.gparam", b"")])).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    let binder = Bnd4::from_bytes(&fs::read(&saved).unwrap()).unwrap();
+    assert!(binder.files[0].bytes.is_empty() && binder.files[1].bytes == content);
+    world.redo(HISTORY);
+    fs::write(&saved, b"BND4 and nothing else").unwrap();
+    let failed = world.save().failed.remove(0).error;
+    assert_eq!(failed.message, format!("Failed to read container file: /{path}"));
+    assert_eq!(world.unsaved().len(), 1);
 }

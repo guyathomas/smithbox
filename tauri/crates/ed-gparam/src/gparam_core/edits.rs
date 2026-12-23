@@ -54,7 +54,7 @@ impl GparamDoc {
         self.slots(field, except).contains(&slot(id, time_of_day))
     }
 
-    /// The first ID from this one on, and not below 0, that is free at the time (`GparamUtils.NextFreeValueId`).
+    /// The first ID from this one on, but at least 0, that is free at the time (`GparamUtils.NextFreeValueId`).
     pub fn next_free_id(&self, field: u32, start: i32, time_of_day: f32, except: Option<u32>) -> i32 {
         next_free(&self.slots(field, except), start, time_of_day)
     }
@@ -69,15 +69,16 @@ impl GparamDoc {
 }
 
 fn next_free(taken: &HashSet<Slot>, start: i32, time_of_day: f32) -> i32 {
-    // C# goes on below 0 after the last one, which no file comes near
-    (start.max(0)..=i32::MAX).find(|id| !taken.contains(&slot(*id, time_of_day))).unwrap_or(i32::MAX)
+    // After the last one it goes on with the lowest, as in C#
+    let ids = (start.max(0)..=i32::MAX).chain(i32::MIN..0);
+    ids.into_iter().find(|id| !taken.contains(&slot(*id, time_of_day))).unwrap_or(start)
 }
 
 fn text(project: &Project, key: &str, arguments: &[&dyn Argument]) -> String {
     project.shared.get::<Localization>().format(key, arguments)
 }
 
-fn gone(project: &Project) -> AppError {
+pub(super) fn gone(project: &Project) -> AppError {
     AppError::not_found(text(project, "GPARAM_Edit_Target_Gone", &[]))
 }
 
@@ -173,7 +174,7 @@ impl GparamEdit {
         let value_type = doc.field(field).ok_or_else(|| gone(project))?.value_type;
         rows.iter().try_for_each(|row| check_type(project, value_type, &row.value))?;
         let index = doc.rows(field).count();
-        Self::insert_rows(project, doc, field, index, rows, "GPARAM_Action_Name_Add_Values")
+        Self::add_free_rows(project, doc, field, index, rows, "GPARAM_Action_Name_Add_Values")
     }
 
     /// Copies rows of one field to behind the last of them (`AddValueAction.cs`).
@@ -187,10 +188,11 @@ impl GparamEdit {
                 ValueRow { id, time_of_day: time_of_day.unwrap_or(row.time_of_day), value: row.value.clone() }
             }
         });
-        Self::insert_rows(project, doc, field, last + 1, copies.collect(), "GPARAM_Action_Name_Duplicate_Values")
+        Self::add_free_rows(project, doc, field, last + 1, copies.collect(), "GPARAM_Action_Name_Duplicate_Values")
     }
 
-    fn insert_rows(
+    /// Each with the next ID that is free.
+    fn add_free_rows(
         project: &Project,
         doc: &GparamDoc,
         field: u32,
@@ -230,7 +232,7 @@ impl GparamEdit {
     pub fn delete_rows(project: &Project, rows: &[u32]) -> Result<Option<Self>> {
         let find = |doc: &GparamDoc, id| {
             let field = doc.field_of(id)?;
-            Some((Place::Field(field), doc.rows(field).position(|(row, _)| row == id)?))
+            Some((Place::Field(field), doc.field(field)?.rows.iter().position(|row| *row == id)?))
         };
         Self::delete(project, rows, find, "GPARAM_Action_Name_Delete_Values")
     }
@@ -258,7 +260,8 @@ impl GparamEdit {
         Ok(finish(project, name, edits.collect()))
     }
 
-    /// Changes the values of rows (`EditValueAction.cs`). A number for a field of another type is converted.
+    /// Changes the values of rows (`EditValueAction.cs`). A number for a field of another type is converted. A redo sets the
+    /// same values again; C# calculates with those that it finds, which differ when another view changed them.
     pub fn set_values(project: &Project, rows: &[u32], value: &Value, change: Change) -> Result<Option<Self>> {
         let mut converted: HashMap<ValueType, Value> = HashMap::new();
         let mut edits = Vec::new();
@@ -445,6 +448,67 @@ impl GparamEdit {
         }
         let edit = FileEdit::of_ids(steps, objects);
         Ok(finish(project, "GPARAM_Action_Name_Replace_Values", vec![(doc.id, edit)]))
+    }
+}
+
+/// For a merge, which takes over parts of another file: as they are, and without looking whether their keys or IDs are there
+/// already. An index is the place of the first one; what is behind the end goes to the end.
+impl GparamEdit {
+    pub fn insert_group(project: &Project, doc: DocId, group: gparam::Param, index: usize) -> Result<Option<Self>> {
+        let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
+        let mut objects = Objects::for_file(doc.header());
+        let object = objects.add_group(project, group)?;
+        let edit = FileEdit::of_ids(vec![Step::Insert { place: Place::File, index, object }], objects);
+        Ok(finish(project, "GPARAM_Action_Name_Import_Group", vec![(doc.id, edit)]))
+    }
+
+    pub fn insert_field(project: &Project, group: u32, field: gparam::Field, index: usize) -> Result<Option<Self>> {
+        let doc = doc_of(project, group)?.filter(|doc| doc.group(group).is_some()).ok_or_else(|| gone(project))?;
+        let mut objects = Objects::for_file(doc.header());
+        let object = objects.add_field(project, group, field)?;
+        let edit = FileEdit::of_ids(vec![Step::Insert { place: Place::Group(group), index, object }], objects);
+        Ok(finish(project, "GPARAM_Action_Name_Import_Field", vec![(doc.id, edit)]))
+    }
+
+    pub fn insert_rows(project: &Project, field: u32, rows: Vec<ValueRow>, index: usize) -> Result<Option<Self>> {
+        let doc = doc_of(project, field)?.ok_or_else(|| gone(project))?;
+        let value_type = doc.field(field).ok_or_else(|| gone(project))?.value_type;
+        rows.iter().try_for_each(|row| check_type(project, value_type, &row.value))?;
+        let mut objects = Objects::for_file(doc.header());
+        let added = objects.add_rows(project, field, rows)?;
+        let edit = FileEdit::of_ids(insert_all(Place::Field(field), index, added), objects);
+        Ok(finish(project, "GPARAM_Action_Name_Import_Value", vec![(doc.id, edit)]))
+    }
+
+    /// The name and the comments of a group.
+    pub fn set_group_texts(project: &Project, group: u32, name: String, comments: Vec<String>) -> Result<Option<Self>> {
+        let doc = doc_of(project, group)?.ok_or_else(|| gone(project))?;
+        let old = doc.group(group).ok_or_else(|| gone(project))?;
+        let is_same = old.name == name && old.comments == comments;
+        let step = (!is_same).then_some(Step::GroupTexts { group, name, comments });
+        let edit = FileEdit::new(step.into_iter().collect(), Objects::default());
+        Ok(finish(project, "GPARAM_Action_Name_Import_Group", vec![(doc.id, edit)]))
+    }
+
+    /// The name and the unknown number of a field.
+    pub fn set_field_texts(project: &Project, field: u32, name: String, unk: i16) -> Result<Option<Self>> {
+        let doc = doc_of(project, field)?.ok_or_else(|| gone(project))?;
+        let old = doc.field(field).ok_or_else(|| gone(project))?;
+        let is_same = old.name == name && old.unk == unk;
+        let step = (!is_same).then_some(Step::FieldTexts { field, name, unk });
+        let edit = FileEdit::new(step.into_iter().collect(), Objects::default());
+        Ok(finish(project, "GPARAM_Action_Name_Import_Field", vec![(doc.id, edit)]))
+    }
+
+    /// `unk0d`, `unk40` and `unk50` of the file.
+    pub fn set_header(project: &Project, doc: DocId, unk0d: bool, unk40: f32, unk50: f32) -> Result<Option<Self>> {
+        let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
+        let old = doc.header();
+        let bits = |unk40: f32, unk50: f32| (unk40.to_bits(), unk50.to_bits());
+        let is_same = old.unk0d == unk0d && bits(old.unk40, old.unk50) == bits(unk40, unk50);
+        let step = (!is_same).then_some(Step::Header { unk0d, unk40, unk50 });
+        let edit = FileEdit::new(step.into_iter().collect(), Objects::default());
+        Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
     }
 }
 

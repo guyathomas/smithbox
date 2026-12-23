@@ -29,6 +29,8 @@ impl Editor for GparamEditor {
         })?;
         let annotations = GparamAnnotations::load(game, &words);
         cx.edit(|project| {
+            // What a load before this one left
+            self.unload(project);
             project.parts.insert(annotations);
             project.parts.insert(GparamFiles::default());
             Ok(())

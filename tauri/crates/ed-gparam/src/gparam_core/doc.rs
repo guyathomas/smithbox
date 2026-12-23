@@ -1,5 +1,6 @@
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
+use std::sync::atomic::AtomicU64;
 use std::sync::{Arc, OnceLock};
 
 use sb_contract::{AppError, DocId, Project, Result, VanillaStatus};
@@ -7,6 +8,7 @@ use sb_project::project_model::FileEntry;
 use sb_scripts::gparam::{self, Gparam, GparamVersion, UnkParamExtra};
 
 use super::changes::{Place, Step};
+use super::extras::Listed;
 use super::files::Loaded;
 use super::value::{ValueRow, ValueType};
 
@@ -19,6 +21,7 @@ pub struct Group {
     pub comments: Vec<String>,
     /// The ids of its fields, in their order.
     pub fields: Vec<u32>,
+    pub(super) listed: Listed,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -46,8 +49,8 @@ pub(super) struct Objects {
     groups: HashMap<u32, Group>,
     fields: HashMap<u32, Field>,
     rows: HashMap<u32, Row>,
-    /// The blocks of ids they have.
-    pub blocks: Vec<Range<u32>>,
+    /// The blocks of ids that were made here.
+    blocks: Vec<Range<u32>>,
     /// For a file without times of day. Then new rows have none.
     is_timeless: bool,
 }
@@ -70,7 +73,7 @@ impl Objects {
         let id = self.ids(project, 1)?.start;
         let gparam::Param { fields, key, name, comments } = group;
         let fields = fields.into_iter().map(|field| self.add_field(project, id, field)).collect::<Result<_>>()?;
-        self.groups.insert(id, Group { key, name, comments, fields });
+        self.groups.insert(id, Group { key, name, comments, fields, listed: Listed::default() });
         Ok(id)
     }
 
@@ -92,12 +95,28 @@ impl Objects {
         Ok(ids)
     }
 
-    /// Takes everything out of `other`.
-    pub fn append(&mut self, other: &mut Self) {
+    pub fn blocks(&self) -> &[Range<u32>] {
+        &self.blocks
+    }
+
+    /// Takes everything out of `other`, which still knows what it made.
+    fn append(&mut self, other: &mut Self) {
         self.groups.extend(other.groups.drain());
         self.fields.extend(other.fields.drain());
         self.rows.extend(other.rows.drain());
-        self.blocks.append(&mut other.blocks);
+    }
+
+    /// Gives `other` back what it made.
+    fn give_back(&mut self, other: &mut Self) {
+        for id in other.blocks.iter().cloned().flatten() {
+            if let Some(row) = self.rows.remove(&id) {
+                other.rows.insert(id, row);
+            } else if let Some(field) = self.fields.remove(&id) {
+                other.fields.insert(id, field);
+            } else if let Some(group) = self.groups.remove(&id) {
+                other.groups.insert(id, group);
+            }
+        }
     }
 
     fn param(&self, group: &Group) -> gparam::Param {
@@ -131,22 +150,35 @@ pub struct GparamDoc {
     objects: Objects,
     pub(super) origin: Loaded,
     statuses: OnceLock<HashMap<u32, VanillaStatus>>,
+    /// A number for what is in it: another one after each edit, and the old one again when it is exactly as it was.
+    content: u64,
+    last_content: u64,
+    /// How often a save began to write the file.
+    pub(super) writes: Arc<AtomicU64>,
 }
 
 /// What an import replaces.
 #[derive(Debug, Clone)]
 pub(super) struct State {
-    /// Without its groups.
+    /// Without its groups and their lists of IDs.
     pub header: Gparam,
     pub groups: Vec<u32>,
+    /// All lists as they are in the file, until an edit makes them anew. A file can have several for a group.
+    pub file_lists: Option<Vec<UnkParamExtra>>,
 }
 
 impl State {
     /// The groups go into `objects`.
     pub fn new(project: &Project, objects: &mut Objects, mut gparam: Gparam) -> Result<Self> {
         let params = std::mem::take(&mut gparam.params);
-        let groups = params.into_iter().map(|param| objects.add_group(project, param)).collect::<Result<_>>()?;
-        Ok(Self { header: gparam, groups })
+        let lists = std::mem::take(&mut gparam.unk_param_extras);
+        let groups = params.into_iter().map(|param| objects.add_group(project, param)).collect::<Result<Vec<_>>>()?;
+        for (index, group) in (0..).zip(&groups) {
+            if let Some(group) = objects.groups.get_mut(group) {
+                group.listed = Listed::from_file(&lists, index);
+            }
+        }
+        Ok(Self { header: gparam, groups, file_lists: Some(lists) })
     }
 }
 
@@ -154,15 +186,27 @@ impl GparamDoc {
     pub(super) fn new(project: &Project, id: DocId, file: FileEntry, gparam: Gparam, origin: Loaded) -> Result<Self> {
         let mut objects = Objects::for_file(&gparam);
         let state = State::new(project, &mut objects, gparam)?;
-        Ok(Self { id, file, state, objects, origin, statuses: OnceLock::new() })
+        Ok(Self {
+            id,
+            file,
+            state,
+            objects,
+            origin,
+            statuses: OnceLock::new(),
+            content: 0,
+            last_content: 0,
+            writes: Arc::default(),
+        })
     }
 
-    /// The parts of the file that aren't groups. The list of groups in it is empty.
+    /// The parts of the file that aren't groups. `params` and `unk_param_extras` are empty here;
+    /// [`to_gparam`](Self::to_gparam) has them.
     pub fn header(&self) -> &Gparam {
         &self.state.header
     }
 
-    /// Bloodborne's and Dark Souls II's files have no time of day, so there an ID can only be in a field once.
+    /// Files from before Sekiro (Dark Souls II and III, and Bloodborne) have no time of day, so there an ID is in a field
+    /// only once.
     pub fn has_time_of_day(&self) -> bool {
         self.header().version >= GparamVersion::V5
     }
@@ -192,7 +236,7 @@ impl GparamDoc {
         self.field(field)?.rows.contains(&row).then_some(field)
     }
 
-    /// The rows of a field with their ids. None when the field isn't there any more.
+    /// The rows of a field with their ids. Nothing when the field isn't there any more.
     pub fn rows(&self, field: u32) -> impl Iterator<Item = (u32, &ValueRow)> {
         let rows = self.field(field).map_or(&[][..], |field| &field.rows);
         rows.iter().map(|row| (*row, &self.objects.rows[row].content))
@@ -211,7 +255,23 @@ impl GparamDoc {
     /// The whole file.
     pub fn to_gparam(&self) -> Gparam {
         let params = self.groups().iter().map(|group| self.objects.param(&self.objects.groups[group])).collect();
-        Gparam { params, ..self.header().clone() }
+        Gparam { params, unk_param_extras: self.lists(), ..self.header().clone() }
+    }
+
+    fn lists(&self) -> Vec<UnkParamExtra> {
+        let listed = || (0..).zip(self.groups()).map(|(index, group)| (index, &self.objects.groups[group].listed));
+        match &self.state.file_lists {
+            // While an import was in its place, an undo or redo in another view can have changed what is in the file
+            Some(lists) if listed().all(|(index, listed)| *listed == Listed::from_file(lists, index)) => lists.clone(),
+            _ => {
+                let lists = listed().map(|(group_index, Listed { ids, unk0c })| UnkParamExtra {
+                    group_index,
+                    ids: ids.clone(),
+                    unk0c: *unk0c,
+                });
+                lists.collect()
+            }
+        }
     }
 
     /// A copy of a group, as a file has it.
@@ -278,13 +338,33 @@ impl GparamDoc {
             })
     }
 
-    pub(super) fn block_ids(&self) -> &[Range<u32>] {
-        &self.objects.blocks
+    pub(super) fn blocks(&self) -> &[Range<u32>] {
+        self.objects.blocks()
     }
 
     /// Also what isn't in the file yet.
     pub(super) fn add_objects(&mut self, objects: &mut Objects) {
         self.objects.append(objects);
+    }
+
+    /// Takes them out again. No list may have them any more.
+    pub(super) fn remove_objects(&mut self, objects: &mut Objects) {
+        self.objects.give_back(objects);
+    }
+
+    pub(super) fn content(&self) -> u64 {
+        self.content
+    }
+
+    pub(super) fn set_content(&mut self, content: u64) {
+        self.content = content;
+    }
+
+    /// After a change.
+    pub(super) fn next_content(&mut self) -> u64 {
+        self.last_content += 1;
+        self.content = self.last_content;
+        self.content
     }
 
     fn list_mut(&mut self, place: Place) -> Option<&mut Vec<u32>> {
@@ -311,7 +391,8 @@ impl GparamDoc {
             }
             Step::Remove { place, object } => {
                 let list = self.list_mut(*place)?;
-                let index = list.iter().position(|id| id == object)?;
+                // Deleting begins with the last one
+                let index = list.iter().rposition(|id| id == object)?;
                 list.remove(index);
                 Step::Insert { place: *place, index, object: *object }
             }
@@ -336,15 +417,66 @@ impl GparamDoc {
                 let content = &mut self.objects.rows.get_mut(row)?.content;
                 Step::Value { row: *row, value: std::mem::replace(&mut content.value, value.clone()) }
             }
+            Step::GroupTexts { group, name, comments } => {
+                let content = self.objects.groups.get_mut(group)?;
+                Step::GroupTexts {
+                    group: *group,
+                    name: std::mem::replace(&mut content.name, name.clone()),
+                    comments: std::mem::replace(&mut content.comments, comments.clone()),
+                }
+            }
+            Step::FieldTexts { field, name, unk } => {
+                let content = self.objects.fields.get_mut(field)?;
+                Step::FieldTexts {
+                    field: *field,
+                    name: std::mem::replace(&mut content.name, name.clone()),
+                    unk: std::mem::replace(&mut content.unk, *unk),
+                }
+            }
+            Step::Header { unk0d, unk40, unk50 } => {
+                let header = &mut self.state.header;
+                Step::Header {
+                    unk0d: std::mem::replace(&mut header.unk0d, *unk0d),
+                    unk40: std::mem::replace(&mut header.unk40, *unk40),
+                    unk50: std::mem::replace(&mut header.unk50, *unk50),
+                }
+            }
             Step::State(state) => Step::State(Box::new(std::mem::replace(&mut self.state, State::clone(state)))),
         })
     }
 
-    pub(super) fn extras(&self) -> &[UnkParamExtra] {
-        &self.state.header.unk_param_extras
+    /// The group whose rows a step changes, also one that isn't in the file any more.
+    pub(super) fn group_of_step(&self, step: &Step) -> Option<u32> {
+        let field = match (step, step.place()) {
+            (_, Some(Place::Group(group))) => return Some(group),
+            (_, Some(Place::Field(field))) => field,
+            (Step::Id { row, .. } | Step::TimeOfDay { row, .. } | Step::Value { row, .. }, _) => {
+                self.objects.rows.get(row)?.field
+            }
+            _ => return None,
+        };
+        Some(self.objects.fields.get(&field)?.group)
     }
 
-    pub(super) fn set_extras(&mut self, extras: Vec<UnkParamExtra>) {
-        self.state.header.unk_param_extras = extras;
+    /// The rows of a group with the keys of their fields, also of a group that isn't in the file any more.
+    pub(super) fn rows_in(&self, group: u32) -> impl Iterator<Item = (&str, u32, &ValueRow)> {
+        let fields = self.objects.groups.get(&group).map_or(&[][..], |group| &group.fields);
+        fields
+            .iter()
+            .map(|field| &self.objects.fields[field])
+            .flat_map(|field| field.rows.iter().map(|row| (field.key.as_str(), *row, &self.objects.rows[row].content)))
+    }
+
+    pub(super) fn listed(&self, group: u32) -> Option<&Listed> {
+        Some(&self.objects.groups.get(&group)?.listed)
+    }
+
+    /// Gives the old one.
+    pub(super) fn set_listed(&mut self, group: u32, listed: Listed) -> Option<Listed> {
+        Some(std::mem::replace(&mut self.objects.groups.get_mut(&group)?.listed, listed))
+    }
+
+    pub(super) fn file_lists_mut(&mut self) -> &mut Option<Vec<UnkParamExtra>> {
+        &mut self.state.file_lists
     }
 }

@@ -1,10 +1,11 @@
 //! Which files are open, and how they are opened (`GparamBank.cs`).
 
 use std::ops::Range;
+use std::sync::atomic::Ordering::Relaxed;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_containers::{Bnd4, DcxType, ReadOptions};
+use sb_containers::{BinderFile, Bnd4, DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, Part, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, DocKey, Edit, IdBlocks, Replaced, UnsavedRule};
 use sb_project::project_model::{containers_game, read_options, FileEntry, FileKind, ProjectModel};
@@ -13,6 +14,7 @@ use sb_scripts::gparam::Gparam;
 use sb_settings::{Localization, Settings};
 
 use super::doc::GparamDoc;
+use super::edits::gone;
 use super::EDITOR;
 
 /// The open GPARAM files of a project. A part, there as long as the editor is loaded.
@@ -50,7 +52,7 @@ impl GparamFiles {
 
     fn insert(&mut self, doc: GparamDoc) {
         self.remove(doc.id);
-        self.add_blocks(doc.id, doc.block_ids());
+        self.add_blocks(doc.id, doc.blocks());
         self.docs.insert(doc.id, doc);
     }
 
@@ -96,13 +98,7 @@ impl Reader {
     }
 
     fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, DcxType)> {
-        let failed = |key: &str, path: &str, error: AppError| {
-            let details = match &error.details {
-                Some(details) => format!("{}\n{details}", error.message),
-                None => error.message.clone(),
-            };
-            AppError { message: self.words.format(key, &[&path]), ..error }.with_details(details)
-        };
+        let failed = |key: &str, path: &str, error: AppError| self.failed(key, path, error);
         let path = file.path.as_str();
         let is_binder = is_binder(file);
         let (gone, unreadable) = match is_binder {
@@ -115,8 +111,7 @@ impl Reader {
             let read = sb_containers::read_file_with(&data, &self.options);
             return read.map_err(|error| failed(unreadable, path, error.into()));
         }
-        let (binder, _) = sb_containers::read_file_with::<Bnd4>(&data, &self.options)
-            .map_err(|error| failed(unreadable, path, error.into()))?;
+        let (binder, _) = self.read_binder(file, &data)?;
         // C# shows an empty file then, without a word
         let Some(entry) = find_entry(&binder, &file.name) else {
             return Err(AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&file.name]))
@@ -125,6 +120,18 @@ impl Reader {
         let name = binder.files[entry].name.as_deref().unwrap_or_default();
         sb_containers::read_file_with(&binder.files[entry].bytes, &self.options)
             .map_err(|error| failed("EDITOR_Data_Failed_Read_Internal_File", name, error.into()))
+    }
+
+    pub(super) fn read_binder(&self, file: &FileEntry, data: &[u8]) -> Result<(Bnd4, DcxType)> {
+        let read = sb_containers::read_file_with(data, &self.options);
+        read.map_err(|error| self.failed("EDITOR_Data_Failed_Read_Container", file.path.as_str(), error.into()))
+    }
+
+    /// What went wrong is for the details.
+    fn failed(&self, key: &str, path: &str, error: AppError) -> AppError {
+        let AppError { code, message, details } = error;
+        let failed = AppError { code, message: self.words.format(key, &[&path]), details };
+        failed.with_details(message)
     }
 
     /// The file, and what the game has in its place.
@@ -140,23 +147,23 @@ impl Reader {
         };
         Ok((gparam, Loaded { compression, vanilla: vanilla.map(Arc::new) }))
     }
-
-    pub(super) fn options(&self) -> &ReadOptions {
-        &self.options
-    }
 }
 
 pub(super) fn is_binder(file: &FileEntry) -> bool {
     &*file.extension == "gparambnd"
 }
 
-/// The first file in the binder with this name, whatever its extension.
+/// Whether a file in a binder has this name, whatever its extension. The names in the list of files are in lower case, those
+/// in binders don't have to be. C# would show an empty file then.
+pub(super) fn is_named(entry: &BinderFile, name: &str) -> bool {
+    let entry = entry.name.as_deref().unwrap_or_default();
+    let entry = entry.rsplit(['/', '\\']).next().unwrap_or_default();
+    entry.rsplit_once('.').map_or(entry, |(stem, _)| stem).eq_ignore_ascii_case(name)
+}
+
+/// The first one with this name.
 pub(super) fn find_entry(binder: &Bnd4, name: &str) -> Option<usize> {
-    binder.files.iter().position(|entry| {
-        let entry = entry.name.as_deref().unwrap_or_default();
-        let entry = entry.rsplit(['/', '\\']).next().unwrap_or_default();
-        entry.rsplit_once('.').map_or(entry, |(stem, _)| stem) == name
-    })
+    binder.files.iter().position(|entry| is_named(entry, name))
 }
 
 fn find_open(project: &Project, path: &VfsPath) -> Option<DocId> {
@@ -196,23 +203,39 @@ pub fn open(cx: &TaskContext, path: &VfsPath) -> Result<DocId> {
 /// Reads an open file again, such as after the project's copy was deleted (`GparamBank.ReloadGraphicsParam`). What is unsaved
 /// in it is lost, and undo steps that touched it are dropped. Its groups, fields and rows have new ids.
 pub fn reload(cx: &TaskContext, doc: DocId) -> Result<()> {
+    // Again when the file was saved while it was read. Otherwise the old content would take the place of the new
+    while !try_reload(cx, doc)? {
+        cx.check()?;
+    }
+    Ok(())
+}
+
+fn try_reload(cx: &TaskContext, doc: DocId) -> Result<bool> {
     wait_for_saves(cx)?;
-    let closed = || AppError::not_found("The file isn't open any more");
-    let (reader, file) = cx.read(|project| {
-        let file = project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(closed)?.file.clone();
-        Ok((Reader::new(project)?, file))
+    // How often it was written, as long as no save runs
+    let writes = |project: &Project| -> Result<Option<u64>> {
+        let open = project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?;
+        Ok((!project.is_saving()).then(|| open.writes.load(Relaxed)))
+    };
+    let (reader, file, before) = cx.read(|project| {
+        let before = writes(project)?;
+        let file = project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(|| gone(project))?.file.clone();
+        Ok((Reader::new(project)?, file, before))
     })?;
+    if before.is_none() {
+        return Ok(false);
+    }
     let (gparam, origin) = reader.load(&file)?;
     cx.edit(|project| {
-        if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
+        if writes(project)? != before {
+            return Ok(false);
         }
-        project.parts.get::<GparamFiles>()?.doc(doc).ok_or_else(closed)?;
         let new = GparamDoc::new(project, doc, file, gparam, origin)?;
         project.replace(&[doc], |project| {
             project.parts.get_mut::<GparamFiles>()?.insert(new);
             Ok(Replaced::AsSaved)
-        })
+        })?;
+        Ok(true)
     })
 }
 

@@ -1,6 +1,7 @@
+use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 use std::sync::Arc;
 
-use sb_containers::{Bnd4, DcxType};
+use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, Project, Result};
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::SoulsFile;
@@ -10,7 +11,7 @@ use sb_scripts::gparam::{Gparam, GparamVersion};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
 
-use super::files::{find_entry, is_binder, GparamFiles, Reader};
+use super::files::{find_entry, is_binder, is_named, GparamFiles, Reader};
 
 /// Which files a save is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +37,7 @@ pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>
             file: doc.file.clone(),
             gparam: doc.to_gparam(),
             compression: doc.origin.compression,
+            writes: doc.writes.clone(),
             reader: Reader::new(project)?,
             words: project.shared.get::<Localization>(),
         };
@@ -49,12 +51,14 @@ struct Save {
     file: FileEntry,
     gparam: Gparam,
     compression: DcxType,
+    writes: Arc<AtomicU64>,
     reader: Reader,
     words: Arc<Localization>,
 }
 
 impl Save {
     fn write(self, files: &SaveFiles) -> Result<()> {
+        self.writes.fetch_add(1, Relaxed);
         let path = &self.file.path;
         let is_binder = is_binder(&self.file);
         let gone = match is_binder {
@@ -72,14 +76,14 @@ impl Save {
             return files.write(path, &data);
         }
 
-        let (mut binder, compression) = sb_containers::read_file_with::<Bnd4>(&current, self.reader.options())?;
+        let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
         let name = &self.file.name;
         let entry = find_entry(&binder, name).ok_or_else(|| {
             AppError::not_found(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&name.as_str()]))
         })?;
-        // The one that was loaded, and copies of it. C# also replaces other files with the same name before the extension
+        // The one that was loaded, and copies of it. C# replaces every file with its name before the extension
         let old = std::mem::take(&mut binder.files[entry].bytes);
-        for copy in binder.files.iter_mut().filter(|file| file.bytes == old) {
+        for copy in binder.files.iter_mut().filter(|file| is_named(file, name) && file.bytes == old) {
             copy.bytes.clone_from(&data);
         }
         binder.files[entry].bytes = data;
