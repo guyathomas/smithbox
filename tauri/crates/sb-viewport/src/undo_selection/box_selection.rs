@@ -66,6 +66,7 @@ pub enum ObjectKind {
     Light,
     /// A mesh of a FLVER2 model in the Model or Time Act Editor.
     Mesh,
+    /// Anything else, such as navmesh parts, the warp collisions of Dark Souls 2, dummy points and bones.
     Other,
 }
 
@@ -100,7 +101,8 @@ impl BoxSelection {
     /// Call it in every frame, before [`ClickSelection::update`]. It gives the box when the button is let go.
     ///
     /// `is_enabled` is the setting `Viewport_Enable_Box_Selection`, but false while a gizmo is dragged or walls are
-    /// painted. A drag that was begun is then forgotten.
+    /// painted. A drag that was begun is then forgotten. So it is also false in the frame of [`Input::release_all`]:
+    /// otherwise the box ends there and selects.
     pub fn update(
         &mut self,
         input: &Input,

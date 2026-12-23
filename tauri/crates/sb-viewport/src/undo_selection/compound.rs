@@ -5,8 +5,12 @@ use sb_contract::{Action, Changes, Description, Project, Result};
 use sb_edit::Compound;
 use sb_settings::Localization;
 
-/// Several actions as one step, for the editors with a viewport. They are undone in the order they were done, as in C#.
-/// So when two of them change the same value, undo leaves the wrong one. C#: `ViewportCompoundAction`.
+/// Several actions as one step, for the editors with a viewport. C#: `ViewportCompoundAction`.
+///
+/// They are undone in the order they were done, as in C#. So an action has to read the old value when it is made, as the
+/// property actions of C# do. If it reads it when it runs, and an earlier action of the step changed the same value,
+/// undo leaves what that one wrote. For such actions, and for entries of one list that are named by their index, use
+/// [`Compound`]: it undoes the last one first.
 ///
 /// Without a `label` the history list names the step from its actions. Actions that are `None` are left out. If none are
 /// left there is no step to do.

@@ -10,7 +10,8 @@ use crate::math_camera::Input;
 #[derive(Debug, Clone, Default)]
 pub struct Selection {
     ids: IndexSet<u32>,
-    /// The object that the list should open and scroll to. The list takes it out once it is there. C#: `GotoTreeTarget`.
+    /// The object that the list should open and scroll to. The list takes it out once it is there. Tell the page when you
+    /// set it, also when what is selected stays the same. C#: `GotoTreeTarget`.
     pub goto: Option<u32>,
 }
 
@@ -25,8 +26,9 @@ pub enum SelectMode {
 }
 
 impl SelectMode {
-    /// What a click does with the modifiers that are held.
-    pub(super) fn of_click(input: &Input) -> Self {
+    /// What a click does with the modifiers that are held. For tools that find what is clicked themselves, such as the
+    /// icons of regions.
+    pub fn of_click(input: &Input) -> Self {
         if input.ctrl() {
             Self::Toggle
         } else if input.shift() {
