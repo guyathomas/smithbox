@@ -3,6 +3,7 @@
 use crate::motion::MotionClip;
 use crate::{hash, json, list, number};
 use sb_anim::spline::{encode, ClipShape, EncodedClip, RotationFormat, SplineEncodeSettings};
+use sb_anim::QsTransform;
 use sb_io::Result;
 use serde_json::{json, Value};
 
@@ -94,4 +95,21 @@ fn clips_have_a_largest_size() {
         let expected = format!("A clip of {frame_count} frames and {track_count} tracks is too large.");
         assert_eq!(result.unwrap_err().to_string(), expected);
     }
+}
+
+#[test]
+fn samples_are_taken_at_even_times() {
+    // Each time is rounded once, however far into the clip its block starts
+    let shape = ClipShape { frame_count: 600, track_count: 0, float_count: 1, frame_duration: 1.0 };
+    let settings = SplineEncodeSettings { samples_per_frame: 3, ..Default::default() };
+    let mut times = Vec::new();
+    let float = |_, time: f32| {
+        times.push(time.to_bits());
+        0.0
+    };
+    encode(shape, |_, _| QsTransform::IDENTITY, float, &settings).unwrap();
+    times.sort_unstable();
+    times.dedup();
+    let expected: Vec<u32> = (0..=599 * 3).map(|third| ((f64::from(third) / 3.0) as f32).to_bits()).collect();
+    assert_eq!(expected, times);
 }

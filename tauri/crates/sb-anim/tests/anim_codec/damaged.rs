@@ -198,6 +198,33 @@ fn blocks_that_share_their_data_are_refused() {
 }
 
 #[test]
+fn blocks_that_share_a_long_spline_are_refused() {
+    // One position or float track whose spline has 32768 control points
+    let size = 1 << 17;
+    for (track_count, float_count, mask) in [(1, 0, 1), (0, 1, 0)] {
+        let mut case = SplineCase {
+            big_endian: false,
+            track_count,
+            float_count,
+            block_count: 1,
+            data: vec![0; size],
+            block_offsets: vec![0],
+            float_block_offsets: vec![4],
+            times: Vec::new(),
+        };
+        case.data[mask] = 0x10;
+        case.data[4..7].copy_from_slice(&[0xFF, 0x7F, 1]);
+        read(&case).unwrap();
+        read_layout(&case).unwrap();
+        case.block_count = 100;
+        case.block_offsets = vec![0; 100];
+        case.float_block_offsets = vec![4; 100];
+        assert_eq!(read(&case).unwrap_err().to_string(), OVERLAP);
+        assert_eq!(read_layout(&case).unwrap_err().to_string(), OVERLAP);
+    }
+}
+
+#[test]
 fn wavelet_blocks_that_share_their_data_are_refused() {
     // A header of 1024 bits, all of them 0, and as many values of 8 bits
     let (blocks, block_size, block_bytes) = (1000, 1024, 1024 + 128);
@@ -212,16 +239,21 @@ fn wavelet_blocks_that_share_their_data_are_refused() {
 
 #[test]
 fn quantized_clips_have_a_largest_size() {
-    // Frames without any data, all of them the same: 28 values of 65535 frames are fine, a thousand times more aren't
+    // Frames without any data, all of them the same: 28 values of 65535 frames are fine, far more aren't
     let mut data = vec![0; 0x100];
     data[0x06..0x08].copy_from_slice(&u16::MAX.to_le_bytes());
     data[0x02] = 2;
     data[0x04] = 4;
     let poses = QuantizedCase { des: None, data: data.clone() }.decode().unwrap();
     assert_eq!((poses.transforms.len(), poses.floats.len()), (2 * 65535, 4 * 65535));
+    // As many more tracks of either kind
+    for tracks in [0x03, 0x05] {
+        let mut data = data.clone();
+        data[tracks] = 0x08;
+        let error = decode(&QuantizedCase { des: None, data }).unwrap_err().to_string();
+        assert!(error.contains("65535 frames"), "{error}");
+    }
     data[0x03] = 0xFF;
-    let error = decode(&QuantizedCase { des: None, data: data.clone() }).unwrap_err().to_string();
-    assert!(error.contains("65535 frames"), "{error}");
 
     let error = QuantizedCase { des: None, data: data[..0x27].to_vec() }.decode().unwrap_err();
     assert_eq!(error.to_string(), "hkaQuantizedAnimation data is shorter than its header.");

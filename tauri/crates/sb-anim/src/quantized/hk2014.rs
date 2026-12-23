@@ -112,9 +112,9 @@ pub fn decode(data: &[u8], mut reference_pose: impl FnMut(usize) -> QsTransform)
 
     let mut result =
         Poses { transforms: Vec::with_capacity(frames * tracks), floats: Vec::with_capacity(frames * float_tracks) };
-    let mut pose = base.clone();
+    // Every frame sets the same values, so the one before needs no clearing
+    let mut pose = base;
     for frame in 0..frames {
-        pose.copy_from_slice(&base);
         let mut at = i64::from(header.data_start) + frame as i64 * i64::from(header.stride);
         let value = |at, minimums, steps, i| -> Result<f32> {
             Ok(f32_at(data, minimums + i as i64 * 4)?

@@ -118,6 +118,20 @@ fn blocks_follow_on_each_other_without_offsets() {
 }
 
 #[test]
+fn float_tracks_need_both_offsets_of_each_block() {
+    let clips = SplineCase::all().filter(|case| case.float_count > 0 && case.block_count > 1);
+    let mut count = 0;
+    for case in clips {
+        let animation = case.animation();
+        assert!(SplineBlocks::read(&animation, case.big_endian).unwrap().float_block_count() > 0);
+        let without = SplineAnimation { float_block_offsets: &case.float_block_offsets[1..], ..animation };
+        assert_eq!(SplineBlocks::read(&without, case.big_endian).unwrap().float_block_count(), 0);
+        count += 1;
+    }
+    assert!(count > 2);
+}
+
+#[test]
 fn layouts_are_written_back_as_they_were() {
     for case in SplineCase::all().filter(|case| !case.big_endian) {
         let blocks = layout::read(&case.animation()).unwrap();

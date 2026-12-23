@@ -2284,6 +2284,110 @@
     }
   },
   {
+    "Name": "near no rotation only on average",
+    "Clip": {
+      "FrameCount": 20,
+      "FrameDuration": 0.033333335,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0.008 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.1,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 20,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0.6333334,
+      "FrameDuration": 0.033333335,
+      "BlockDuration": 8.5,
+      "BlockInverseDuration": 0.11764706,
+      "MissedGroups": 0,
+      "WorstErrorRatio": 0,
+      "DataSize": 32,
+      "Data": 2341188704,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "20"
+    }
+  },
+  {
+    "Name": "no time between frames",
+    "Clip": {
+      "FrameCount": 30,
+      "FrameDuration": 0,
+      "Tracks": [
+        {
+          "Rotates": true,
+          "Channels": [
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0 0 0 1 0",
+            "0.1 0 0 1 0",
+            "0 0.01 0 1 0",
+            "0.2 0 0.3 17 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0",
+            "1 0 0 1 0"
+          ]
+        }
+      ],
+      "Floats": []
+    },
+    "Settings": {
+      "MaxFramesPerBlock": 256,
+      "PositionTolerance": 0.0005,
+      "RotationTolerance": 0.0001,
+      "ScaleTolerance": 0.0005,
+      "FloatTolerance": 5E-05,
+      "SamplesPerFrame": 2,
+      "RotationQuantization": 5
+    },
+    "Result": {
+      "TransformTrackCount": 1,
+      "FloatTrackCount": 0,
+      "FrameCount": 30,
+      "BlockCount": 1,
+      "MaxFramesPerBlock": 256,
+      "MaskAndQuantizationSize": 4,
+      "Duration": 0,
+      "FrameDuration": 0,
+      "BlockDuration": 0,
+      "BlockInverseDuration": 0,
+      "MissedGroups": 1,
+      "WorstErrorRatio": 1.2794688489523278E-12,
+      "DataSize": 528,
+      "Data": 93734919,
+      "BlockOffsets": "0",
+      "FloatBlockOffsets": "520"
+    }
+  },
+  {
     "Name": "random 0",
     "Clip": {
       "FrameCount": 224,

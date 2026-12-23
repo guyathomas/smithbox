@@ -307,7 +307,8 @@ internal static class EncodedCases
 
         Add("one frame", 1, new(), [new MotionTrack().With(0, wave), turning], wave);
         Add("one frame of a character", 1, character, [new MotionTrack().With(0, wave), turning], wave);
-        Add("one frame, negative tolerances", 1, new() { PositionTolerance = -1, RotationTolerance = -1, FloatTolerance = -1 }, [new MotionTrack().With(0, wave), turning], wave);
+        Add("one frame, negative tolerances", 1, new() { PositionTolerance = -1, RotationTolerance = -1, FloatTolerance = -1 },
+            [new MotionTrack().With(0, wave), turning], wave);
         Add("two frames", 2, new(), [new MotionTrack().With(0, wave, new Motion(5), wave), turning], wave, new Motion(3));
         Add("three frames", 3, character, [new MotionTrack().With(7, wave), turning]);
         Add("no tracks", 40, new(), []);
@@ -326,28 +327,55 @@ internal static class EncodedCases
         Add("a block for every step", 5, new() { MaxFramesPerBlock = 2 }, [turning, new MotionTrack().With(0, wave)], wave);
         Add("a frame more than a block", 17, small, [turning]);
         Add("a whole block", 16, small, [turning]);
-        Add("far travel needs shorter blocks", 300, new() { SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(0, 1), new Motion(20, 0, 5, 90))]);
+        Add("far travel needs shorter blocks", 300, new() { SamplesPerFrame = 1 },
+            [new MotionTrack().With(0, new Motion(0, 1), new Motion(20, 0, 5, 90))]);
         Add("farther than 16 bits can hold", 90, new() { SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(9000, 40, 700, 13))]);
-        Add("blocks are no shorter than 16 frames", 90, new() { MaxFramesPerBlock = 20, SamplesPerFrame = 1 }, [new MotionTrack().With(0, new Motion(9000, 40, 700, 13))]);
+        Add("blocks are no shorter than 16 frames", 90, new() { MaxFramesPerBlock = 20, SamplesPerFrame = 1 },
+            [new MotionTrack().With(0, new Motion(9000, 40, 700, 13))]);
         Add("a jump between frames", 40, new(), [new MotionTrack().With(2, new Motion(0, 0, 3, 1.5))], new Motion(0, 0, 1, 0.75));
-        Add("noise", 40, new(), [new MotionTrack().With(0, new Motion(0, 0, 0, 1, 0.1)).With(3, new Motion(0, 0, 0, 2, 0.1))], new Motion(0, 0, 0, 3, 1));
+        Add("noise", 40, new(),
+            [new MotionTrack().With(0, new Motion(0, 0, 0, 1, 0.1)).With(3, new Motion(0, 0, 0, 2, 0.1))], new Motion(0, 0, 0, 3, 1));
         Add("exact", 20, new() { PositionTolerance = 0, RotationTolerance = 0, ScaleTolerance = 0, FloatTolerance = 0, SamplesPerFrame = 1 },
             [turning, new MotionTrack().With(0, wave, new(3)).With(7, wave)], wave, new(2));
         Add("negative tolerances", 20, new() { PositionTolerance = -1, RotationTolerance = -1, FloatTolerance = -1 }, [turning], wave);
-        Add("wide tolerances", 60, new() { PositionTolerance = 0.2f, RotationTolerance = 0.2f, FloatTolerance = 0.1f }, [turning, new MotionTrack().With(0, wave)], wave);
+        Add("wide tolerances", 60, new() { PositionTolerance = 0.2f, RotationTolerance = 0.2f, FloatTolerance = 0.1f },
+            [turning, new MotionTrack().With(0, wave)], wave);
         Add("values a tolerance from the default", 20, new() { PositionTolerance = 0.25f, ScaleTolerance = 0.25f, FloatTolerance = 0.25f },
             [new MotionTrack().With(0, new(0.25), new(-0.25), new(0.2500001)).With(7, new(1.25), new(0.75), new(1.2500001))], new Motion(0.25));
-        Add("near the default only at one end", 20, new() { PositionTolerance = 0.25f, ScaleTolerance = 0.25f }, [new MotionTrack().With(0, new(0.2, 0.01), new(-0.2, -0.01)).With(7, new(1.2, 0.01), new(0.8, -0.01))]);
-        Add("no rotation as either quaternion", 20, new(), [new MotionTrack { Rotates = false }.With(6, new Motion(-1)), new MotionTrack { Rotates = false }.With(6, new Motion(1))]);
-        Add("short quaternions", 20, new(), [new MotionTrack { Rotates = false }.With(3, new(0.1, 0.01), new(0.1), new(-0.1), new(0.2)), new MotionTrack { Rotates = false }.With(3, new(0.3, 0.01), new(0.3), new(-0.3), new(0.6))]);
-        Add("rotations of no length", 20, character, [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
-        Add("rotations of no length, uncompressed", 20, new(), [new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)), new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))]);
-        Add("negative zeroes", 20, new(), [new MotionTrack().With(0, new(-0.0), new(-0.0, 0.1), new(-0.0)).With(3, new(-0.0), new(-0.0), new(-0.0))], new Motion(-0.0));
+        Add("near the default only at one end", 20, new() { PositionTolerance = 0.25f, ScaleTolerance = 0.25f },
+            [new MotionTrack().With(0, new(0.2, 0.01), new(-0.2, -0.01)).With(7, new(1.2, 0.01), new(0.8, -0.01))]);
+        Add("no rotation as either quaternion", 20, new(),
+            [new MotionTrack { Rotates = false }.With(6, new Motion(-1)), new MotionTrack { Rotates = false }.With(6, new Motion(1))]);
+        Add("short quaternions", 20, new(),
+        [
+            new MotionTrack { Rotates = false }.With(3, new(0.1, 0.01), new(0.1), new(-0.1), new(0.2)),
+            new MotionTrack { Rotates = false }.With(3, new(0.3, 0.01), new(0.3), new(-0.3), new(0.6))
+        ]);
+        Add("rotations of no length", 20, character,
+        [
+            new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)),
+            new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))
+        ]);
+        Add("rotations of no length, uncompressed", 20, new(),
+        [
+            new MotionTrack { Rotates = false }.With(3, new Motion(0), new(0), new(0), new(0)),
+            new MotionTrack { Rotates = false }.With(6, new Motion(0, 0, 1, 40))
+        ]);
+        Add("negative zeroes", 20, new(),
+            [new MotionTrack().With(0, new(-0.0), new(-0.0, 0.1), new(-0.0)).With(3, new(-0.0), new(-0.0), new(-0.0))], new Motion(-0.0));
         Add("zeroes of either sign", 20, new(), [], new Motion(-0.0, -0.0, -0.0, 1, -0.0));
-        Add("not a number", 20, new(), [new MotionTrack().With(0, new Motion(double.NaN)).With(3, new Motion(double.NaN)), turning], new Motion(double.NaN));
-        Add("not a number, then infinite", 20, character, [new MotionTrack().With(1, new Motion(0, double.PositiveInfinity)).With(4, new Motion(0, double.NegativeInfinity)), turning], new Motion(0, double.PositiveInfinity));
+        Add("not a number", 20, new(),
+            [new MotionTrack().With(0, new Motion(double.NaN)).With(3, new Motion(double.NaN)), turning], new Motion(double.NaN));
+        Add("not a number, then infinite", 20, character,
+        [
+            new MotionTrack().With(1, new Motion(0, double.PositiveInfinity)).With(4, new Motion(0, double.NegativeInfinity)), turning
+        ], new Motion(0, double.PositiveInfinity));
         Add("infinite", 20, new(), [new MotionTrack().With(1, new Motion(1e300)).With(7, new Motion(-1e300)), turning], new Motion(1e300));
         Add("enormous", 20, new(), [new MotionTrack().With(1, new Motion(1e30, 1e29)).With(7, new Motion(-1e38, 1e37))], new Motion(3e38, -3e37));
+
+        // Every sample is near the mean and the mean near no rotation, but the last samples aren't near no rotation
+        Add("near no rotation only on average", 20, new() { RotationTolerance = 0.1f }, [new MotionTrack().With(5, new Motion(0, 0.008))]);
+        cases.Add(Encode("no time between frames", new MotionClip { FrameDuration = 0, Tracks = [turning] }, new()));
 
         for (var i = 0; i < random; i++)
         {
