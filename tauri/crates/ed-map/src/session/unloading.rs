@@ -164,7 +164,7 @@ fn targets<'a>(project: &'a Project, what: &What) -> Result<Vec<&'a OpenMap>> {
 }
 
 /// Whether the MSB or another file of a map is unsaved.
-pub(super) fn is_unsaved(project: &Project, map: &OpenMap) -> bool {
+fn is_unsaved(project: &Project, map: &OpenMap) -> bool {
     let documents = project.documents();
     map.files().iter().map(|file| file.doc).chain([map.id()]).any(|doc| documents.is_unsaved(doc))
 }
