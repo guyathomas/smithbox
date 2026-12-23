@@ -7,6 +7,7 @@ use sb_contract::{AppError, Result};
 use sb_params::{parse_integer, Value};
 use sb_settings::Localization;
 
+use crate::edit_core::{integer_range, ParamField};
 use crate::search_engine::pattern::{Clock, PatternError, Replacer};
 
 /// An operation with its arguments.
@@ -69,11 +70,11 @@ impl Work {
             }
             "max" => {
                 let least = number(0)?;
-                compute(move |value| if value.is_nan() || value > least { value } else { least })
+                compute(move |value| greater(value, least))
             }
             "min" => {
                 let most = number(0)?;
-                compute(move |value| if value.is_nan() || value < most { value } else { most })
+                compute(move |value| -greater(-value, -most))
             }
             "round" => {
                 let digits = parse_integer::<i32>(&args[0]).ok().filter(|digits| (0..=15).contains(digits));
@@ -103,6 +104,15 @@ impl Work {
             }
         };
         convert(value, Value::Text(text), words)
+    }
+}
+
+/// `Math.Max`. What isn't a number wins, and 0 is more than -0.
+fn greater(a: f64, b: f64) -> f64 {
+    if a.is_nan() || a > b || a == b && b.is_sign_negative() {
+        a
+    } else {
+        b
     }
 }
 
@@ -158,6 +168,16 @@ fn convert(old: &Value, new: Value, words: &Localization) -> Result<Value> {
     })
 }
 
+/// Refuses a number that a field of a few bits can't hold, although its type can. It would lose its upper bits.
+pub fn check_field(field: &ParamField, value: &Value, words: &Localization) -> Result<()> {
+    match integer_range(field) {
+        Some((min, max)) if !(min as f64..=max as f64).contains(&value.to_f64()?) => {
+            Err(out_of_range(&value.to_string(), (min, max), words))
+        }
+        _ => Ok(()),
+    }
+}
+
 /// `double.Parse`
 pub(super) fn number(text: &str, words: &Localization) -> Result<f64> {
     Value::Text(text.to_owned()).to_f64().map_err(|_| not_a_number(text, words))
@@ -167,7 +187,7 @@ pub(super) fn not_a_number(text: &str, words: &Localization) -> AppError {
     invalid(words, "PARAM_SE_Error_Not_A_Number", text)
 }
 
-pub(super) fn out_of_range(number: &str, (min, max): (i64, i64), words: &Localization) -> AppError {
+fn out_of_range(number: &str, (min, max): (i64, i64), words: &Localization) -> AppError {
     AppError::invalid(words.format("PARAM_ME_Error_Out_Of_Range", &[&number, &min, &max]))
 }
 

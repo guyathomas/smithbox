@@ -14,13 +14,11 @@ use sb_settings::Localization;
 
 use super::arguments::Argument;
 use super::copies::{EditCopies, EditedCopy};
-use super::operations::{invalid, out_of_range, Work};
+use super::operations::{check_field, invalid, Work};
 use super::script::{commands, Reader, Rows, Target};
 use super::{Outcome, ParamStats};
 use crate::bank::ParamDoc;
-use crate::edit_core::{
-    integer_range, Clipboard, FieldEdit, IfTaken, InsertRows, NewNames, ParamField, Place, SetFields, HISTORY,
-};
+use crate::edit_core::{Clipboard, FieldEdit, IfTaken, InsertRows, NewNames, ParamField, Place, SetFields, HISTORY};
 use crate::search_engine::{
     help, CommandHelp, FieldSearch, GivenRowSearch, GivenRows, ParamSearch, PreparedFields, RowRef, RowSearch,
     SearchContext, SearchKind, VarSearch, Variables,
@@ -36,6 +34,9 @@ pub(super) struct Done {
     pub params: Vec<ParamStats>,
     /// The messages of searches that failed.
     pub warnings: IndexSet<String>,
+    /// The params with fields that were left out, because the param that their values come from is of another version and
+    /// doesn't have them.
+    pub other_versions: IndexSet<String>,
 }
 
 /// Why a script stopped.
@@ -143,6 +144,7 @@ struct Stats {
 struct Run {
     stats: IndexMap<String, Stats>,
     warnings: IndexSet<String>,
+    other_versions: IndexSet<String>,
     /// How often rows were copied.
     copied: usize,
 }
@@ -182,7 +184,8 @@ impl Run {
         let mut params: Vec<_> = self.stats.into_iter().map(of_param).collect();
         let changes = |stats: &ParamStats| stats.fields + stats.added;
         params.sort_by(|a, b| changes(b).cmp(&changes(a)).then_with(|| culture_order(&a.param, &b.param)));
-        Done { changed: params.iter().map(changes).sum(), params, warnings: self.warnings }
+        let changed = params.iter().map(changes).sum();
+        Done { changed, params, warnings: self.warnings, other_versions: self.other_versions }
     }
 }
 
@@ -306,17 +309,24 @@ impl<'a> Worker<'a> {
         for (index, row) in rows.into_iter().enumerate() {
             let args = args.iter().map(|arg| arg.in_row(cx, index, Some(row))).collect::<Result<Vec<_>>>();
             let args = args.map_err(fail)?;
-            let at = |index, field| args.iter().map(|arg| arg.in_field(cx, index, field)).collect::<Result<Vec<_>>>();
+            let at = |index, field| {
+                let args = args.iter().map(|arg| arg.in_field(cx, index, field));
+                args.collect::<Result<Option<Vec<_>>>>().map_err(fail)
+            };
             let found = match &fields {
                 None => {
-                    self.row(row, operation.name, &at(0, None).map_err(fail)?).map_err(fail)?;
+                    self.row(row, operation.name, &at(0, None)?.unwrap_or_default()).map_err(fail)?;
                     continue;
                 }
                 Some(Fields::Same(fields)) => Cow::Borrowed(fields),
                 Some(Fields::Of(fields)) => Cow::Owned(self.run.found(fields.run(row))),
             };
             for (index, field) in found.iter().enumerate() {
-                self.field(row, *field, operation, &at(index, Some(field)).map_err(fail)?)?;
+                let Some(args) = at(index, Some(field))? else {
+                    self.run.other_versions.insert(doc.name.clone());
+                    continue;
+                };
+                self.field(row, *field, operation, &args)?;
             }
         }
         Ok(())
@@ -334,15 +344,8 @@ impl<'a> Worker<'a> {
     fn field(&mut self, row: RowRef, field: ParamField, operation: &mut Operation, args: &[Cow<str>]) -> Step<()> {
         let words = &*self.cx.texts;
         let old = row.value(&field).map_err(|error| on_line(words, self.line, &error))?;
-        let new = operation.with(args, words).and_then(|work| work.on(&old, words)).and_then(|new| {
-            // A field of a few bits holds less than its type
-            match integer_range(&field) {
-                Some((min, max)) if !(min as f64..=max as f64).contains(&new.to_f64()?) => {
-                    Err(out_of_range(&new.to_string(), (min, max), words))
-                }
-                _ => Ok(new),
-            }
-        });
+        let new = operation.with(args, words).and_then(|work| work.on(&old, words));
+        let new = new.and_then(|new| check_field(&field, &new, words).map(|()| new));
         let new = new.map_err(|error| {
             let name = field.name(row.doc.param());
             let args = args.join(" ");
@@ -401,9 +404,8 @@ impl<'a> Worker<'a> {
             (None, Some(index)) => row.doc.param().copy_row(index)?,
             (copy, _) => copy.cloned().ok_or_else(error)?,
         };
-        if copy.data.len() != doc.param().row_size().unwrap_or(0) as usize {
-            return Err(invalid(words, "PARAM_Edit_Other_Row_Size", name));
-        }
+        // Those of a param of another version can have another size
+        let copy = copy.resized(doc.param().row_size().unwrap_or(0));
         if operation == "paste" {
             self.changed.pasted.entry(doc.id).or_default().push(copy);
             self.run.stats(name).added += 1;
@@ -456,7 +458,7 @@ impl Operation<'_> {
     fn args_alone(&self, cx: &SearchContext) -> Result<Vec<String>> {
         let alone = |arg: &Argument| {
             let arg = arg.in_param(cx, 0, None)?.in_row(cx, 0, None)?;
-            Ok(arg.in_field(cx, 0, None)?.into_owned())
+            Ok(arg.in_field(cx, 0, None)?.unwrap_or_default().into_owned())
         };
         self.args.iter().map(alone).collect()
     }

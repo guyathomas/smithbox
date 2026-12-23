@@ -19,6 +19,7 @@
     "f32 -2.5",
     "f32 1E+10",
     "f32 16777216",
+    "f32 -0",
     "f32 NaN",
     "f32 Infinity",
     "f64 0.1",
@@ -40,315 +41,315 @@
       "Args": [
         "5"
       ],
-      "Results": "5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t<error>\t<error>\t5\t5\t5\t5\t5"
+      "Results": "5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t<error>\t<error>\t5\t5\t5\t5\t5"
     },
     {
       "Operation": "=",
       "Args": [
         "-1"
       ],
-      "Results": "-1\t-1\t<error>\t<error>\t<error>\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t-1\t-1"
+      "Results": "-1\t-1\t<error>\t<error>\t<error>\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t-1\t<error>\t<error>\t-1\t-1\t-1\t-1\t-1"
     },
     {
       "Operation": "=",
       "Args": [
         "5.0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t<error>\t<error>\t5.0\t5.0\t5.0\t5.0\t5.0"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t5\t<error>\t<error>\t5.0\t5.0\t5.0\t5.0\t5.0"
     },
     {
       "Operation": "=",
       "Args": [
         "2.5"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t<error>\t<error>\t2.5\t2.5\t2.5\t2.5\t2.5"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t2.5\t<error>\t<error>\t2.5\t2.5\t2.5\t2.5\t2.5"
     },
     {
       "Operation": "=",
       "Args": [
         "abc"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tabc\tabc\tabc\tabc\tabc"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tabc\tabc\tabc\tabc\tabc"
     },
     {
       "Operation": "=",
       "Args": [
         ""
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t\t\t\t\t"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t\t\t\t\t"
     },
     {
       "Operation": "=",
       "Args": [
         " 7 "
       ],
-      "Results": "7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t<error>\t<error>\t 7 \t 7 \t 7 \t 7 \t 7 "
+      "Results": "7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t7\t<error>\t<error>\t 7 \t 7 \t 7 \t 7 \t 7 "
     },
     {
       "Operation": "=",
       "Args": [
         "1e3"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t<error>\t<error>\t1e3\t1e3\t1e3\t1e3\t1e3"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t<error>\t<error>\t1e3\t1e3\t1e3\t1e3\t1e3"
     },
     {
       "Operation": "=",
       "Args": [
         "[4|5|6]"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[4|5|6]\t<error>\t[4|5|6]\t[4|5|6]\t[4|5|6]\t[4|5|6]\t[4|5|6]"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[4|5|6]\t<error>\t[4|5|6]\t[4|5|6]\t[4|5|6]\t[4|5|6]\t[4|5|6]"
     },
     {
       "Operation": "=",
       "Args": [
         "[4]"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[4]\t[4]\t[4]\t[4]\t[4]\t[4]"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[4]\t[4]\t[4]\t[4]\t[4]\t[4]"
     },
     {
       "Operation": "=",
       "Args": [
         "300"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t<error>\t<error>\t300\t300\t300\t300\t300"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t300\t<error>\t<error>\t300\t300\t300\t300\t300"
     },
     {
       "Operation": "=",
       "Args": [
         "NaN"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN"
     },
     {
       "Operation": "=",
       "Args": [
         "1,000"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t<error>\t<error>\t1,000\t1,000\t1,000\t1,000\t1,000"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t1000\t<error>\t<error>\t1,000\t1,000\t1,000\t1,000\t1,000"
     },
     {
       "Operation": "=",
       "Args": [
         "0x5"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0x5\t0x5\t0x5\t0x5\t0x5"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0x5\t0x5\t0x5\t0x5\t0x5"
     },
     {
       "Operation": "=",
       "Args": [
         "+3"
       ],
-      "Results": "3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t<error>\t<error>\t+3\t+3\t+3\t+3\t+3"
+      "Results": "3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t3\t<error>\t<error>\t+3\t+3\t+3\t+3\t+3"
     },
     {
       "Operation": "=",
       "Args": [
         "4294967296"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4294967296\t4294967296\t4294967296\t4294967296\t4294967296\t<error>\t<error>\t4294967296\t4294967296\t4294967296\t4294967296\t4294967296"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4.2949673E+09\t4294967296\t4294967296\t4294967296\t4294967296\t4294967296\t<error>\t<error>\t4294967296\t4294967296\t4294967296\t4294967296\t4294967296"
     },
     {
       "Operation": "+",
       "Args": [
         "1"
       ],
-      "Results": "6\t-127\t1\t8\t<error>\t-299\t3\t<error>\t4\t<error>\t-6\t1\t<error>\t6\t1\t1.1\t-1.5\t1E+10\t16777216\tNaN\tInfinity\t1.1\t3.5\t-1E+300\t1235.5678\t10000000000000000\t<error>\t<error>\t1\tabc1\t121\t1.501\ta.b|a1"
+      "Results": "6\t-127\t1\t8\t<error>\t-299\t3\t<error>\t4\t<error>\t-6\t1\t<error>\t6\t1\t1.1\t-1.5\t1E+10\t16777216\t1\tNaN\tInfinity\t1.1\t3.5\t-1E+300\t1235.5678\t10000000000000000\t<error>\t<error>\t1\tabc1\t121\t1.501\ta.b|a1"
     },
     {
       "Operation": "+",
       "Args": [
         "0.5"
       ],
-      "Results": "6\t-128\t1\t8\t<error>\t-300\t3\t<error>\t4\t<error>\t-7\t1\t<error>\t6\t0.5\t0.6\t-2\t1E+10\t16777216\tNaN\tInfinity\t0.6\t3\t-1E+300\t1235.0678\t10000000000000000\t<error>\t<error>\t0.5\tabc0.5\t120.5\t1.500.5\ta.b|a0.5"
+      "Results": "6\t-128\t1\t8\t<error>\t-300\t3\t<error>\t4\t<error>\t-7\t1\t<error>\t6\t0.5\t0.6\t-2\t1E+10\t16777216\t0.5\tNaN\tInfinity\t0.6\t3\t-1E+300\t1235.0678\t10000000000000000\t<error>\t<error>\t0.5\tabc0.5\t120.5\t1.500.5\ta.b|a0.5"
     },
     {
       "Operation": "+",
       "Args": [
         "-0.5"
       ],
-      "Results": "5\t<error>\t<error>\t7\t255\t-301\t2\t65535\t3\t2147483647\t-8\t-1\t4294967295\t5\t-0.5\t-0.4\t-3\t1E+10\t16777216\tNaN\tInfinity\t-0.4\t2\t-1E+300\t1234.0678\t10000000000000000\t<error>\t<error>\t-0.5\tabc-0.5\t12-0.5\t1.50-0.5\ta.b|a-0.5"
+      "Results": "5\t<error>\t<error>\t7\t255\t-301\t2\t65535\t3\t2147483647\t-8\t-1\t4294967295\t5\t-0.5\t-0.4\t-3\t1E+10\t16777216\t-0.5\tNaN\tInfinity\t-0.4\t2\t-1E+300\t1234.0678\t10000000000000000\t<error>\t<error>\t-0.5\tabc-0.5\t12-0.5\t1.50-0.5\ta.b|a-0.5"
     },
     {
       "Operation": "+",
       "Args": [
         "0.49"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0.49\t0.59\t-2.01\t1E+10\t16777216\tNaN\tInfinity\t0.59\t2.99\t-1E+300\t1235.0578\t10000000000000000\t<error>\t<error>\t0.49\tabc0.49\t120.49\t1.500.49\ta.b|a0.49"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0.49\t0.59\t-2.01\t1E+10\t16777216\t0.49\tNaN\tInfinity\t0.59\t2.99\t-1E+300\t1235.0578\t10000000000000000\t<error>\t<error>\t0.49\tabc0.49\t120.49\t1.500.49\ta.b|a0.49"
     },
     {
       "Operation": "+",
       "Args": [
         "abc"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tabc\tabcabc\t12abc\t1.50abc\ta.b|aabc"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tabc\tabcabc\t12abc\t1.50abc\ta.b|aabc"
     },
     {
       "Operation": "+",
       "Args": [
         "e3"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t100\t-2500\t<error>\t1.6777216E+10\t<error>\t<error>\t100\t2500\t<error>\t1234567.8\t1E+19\t<error>\t<error>\te3\tabce3\t12e3\t1.50e3\ta.b|ae3"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t100\t-2500\t<error>\t1.6777216E+10\t-0\t<error>\t<error>\t100\t2500\t<error>\t1234567.8\t1E+19\t<error>\t<error>\te3\tabce3\t12e3\t1.50e3\ta.b|ae3"
     },
     {
       "Operation": "+",
       "Args": [
         "1,000"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t700\t1002\t<error>\t1003\t<error>\t993\t1000\t<error>\t1005\t1000\t1000.1\t997.5\t1.0000001E+10\t16778216\tNaN\tInfinity\t1000.1\t1002.5\t-1E+300\t2234.5678\t10000000000001000\t<error>\t<error>\t1000\tabc1000\t121000\t1.501000\ta.b|a1000"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t700\t1002\t<error>\t1003\t<error>\t993\t1000\t<error>\t1005\t1000\t1000.1\t997.5\t1.0000001E+10\t16778216\t1000\tNaN\tInfinity\t1000.1\t1002.5\t-1E+300\t2234.5678\t10000000000001000\t<error>\t<error>\t1000\tabc1000\t121000\t1.501000\ta.b|a1000"
     },
     {
       "Operation": "+",
       "Args": [
         "|9]"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t|9]\tabc|9]\t12|9]\t1.50|9]\ta.b|a|9]"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t|9]\tabc|9]\t12|9]\t1.50|9]\ta.b|a|9]"
     },
     {
       "Operation": "+",
       "Args": [
         "1e400"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\tNaN\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\t<error>\t<error>\tInfinity\tabcInfinity\t12Infinity\t1.50Infinity\ta.b|aInfinity"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\tNaN\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\tInfinity\t<error>\t<error>\tInfinity\tabcInfinity\t12Infinity\t1.50Infinity\ta.b|aInfinity"
     },
     {
       "Operation": "+",
       "Args": [
         ""
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1.50\ta.b|a"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1.50\ta.b|a"
     },
     {
       "Operation": "-",
       "Args": [
         "1"
       ],
-      "Results": "4\t<error>\t<error>\t6\t254\t-301\t1\t65534\t2\t2147483646\t-8\t-1\t4294967294\t4\t-1\t-0.9\t-3.5\t1E+10\t16777215\tNaN\tInfinity\t-0.9\t1.5\t-1E+300\t1233.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "4\t<error>\t<error>\t6\t254\t-301\t1\t65534\t2\t2147483646\t-8\t-1\t4294967294\t4\t-1\t-0.9\t-3.5\t1E+10\t16777215\t-1\tNaN\tInfinity\t-0.9\t1.5\t-1E+300\t1233.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "-",
       "Args": [
         "2.5"
       ],
-      "Results": "3\t<error>\t<error>\t5\t253\t-303\t-1\t65533\t1\t2147483645\t-10\t-3\t4294967293\t3\t-2.5\t-2.4\t-5\t1E+10\t16777214\tNaN\tInfinity\t-2.4\t0\t-1E+300\t1232.0678\t9999999999999998\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "3\t<error>\t<error>\t5\t253\t-303\t-1\t65533\t1\t2147483645\t-10\t-3\t4294967293\t3\t-2.5\t-2.4\t-5\t1E+10\t16777214\t-2.5\tNaN\tInfinity\t-2.4\t0\t-1E+300\t1232.0678\t9999999999999998\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "-",
       "Args": [
         "-0.1"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0.1\t0.2\t-2.4\t1E+10\t16777216\tNaN\tInfinity\t0.2\t2.6\t-1E+300\t1234.6678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0.1\t0.2\t-2.4\t1E+10\t16777216\t0.1\tNaN\tInfinity\t0.2\t2.6\t-1E+300\t1234.6678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "-",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "-",
       "Args": [
         ""
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "*",
       "Args": [
         "2"
       ],
-      "Results": "10\t<error>\t0\t14\t<error>\t-600\t4\t<error>\t6\t<error>\t-14\t0\t<error>\t10\t0\t0.2\t-5\t2E+10\t33554432\tNaN\tInfinity\t0.2\t5\t-2E+300\t2469.1356\t20000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "10\t<error>\t0\t14\t<error>\t-600\t4\t<error>\t6\t<error>\t-14\t0\t<error>\t10\t0\t0.2\t-5\t2E+10\t33554432\t-0\tNaN\tInfinity\t0.2\t5\t-2E+300\t2469.1356\t20000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "*",
       "Args": [
         "0.5"
       ],
-      "Results": "3\t-64\t0\t4\t128\t-150\t1\t32768\t2\t1073741824\t-4\t0\t2147483648\t3\t0\t0.05\t-1.25\t5E+09\t8388608\tNaN\tInfinity\t0.05\t1.25\t-5E+299\t617.2839\t5000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "3\t-64\t0\t4\t128\t-150\t1\t32768\t2\t1073741824\t-4\t0\t2147483648\t3\t0\t0.05\t-1.25\t5E+09\t8388608\t-0\tNaN\tInfinity\t0.05\t1.25\t-5E+299\t617.2839\t5000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "*",
       "Args": [
         "-1"
       ],
-      "Results": "-5\t<error>\t0\t<error>\t<error>\t300\t-2\t<error>\t<error>\t-2147483647\t7\t0\t<error>\t<error>\t-0\t-0.1\t2.5\t-1E+10\t-16777216\tNaN\t-Infinity\t-0.1\t-2.5\t1E+300\t-1234.5678\t-10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "-5\t<error>\t0\t<error>\t<error>\t300\t-2\t<error>\t<error>\t-2147483647\t7\t0\t<error>\t<error>\t-0\t-0.1\t2.5\t-1E+10\t-16777216\t0\tNaN\t-Infinity\t-0.1\t-2.5\t1E+300\t-1234.5678\t-10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "*",
       "Args": [
         "1e300"
       ],
-      "Results": "<error>\t<error>\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t<error>\t<error>\t0\tInfinity\t-Infinity\tInfinity\tInfinity\tNaN\tInfinity\t1E+299\t2.5E+300\t-Infinity\t1.2345678E+303\tInfinity\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t<error>\t<error>\t0\tInfinity\t-Infinity\tInfinity\tInfinity\t-0\tNaN\tInfinity\t1E+299\t2.5E+300\t-Infinity\t1.2345678E+303\tInfinity\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "*",
       "Args": [
         "0.1"
       ],
-      "Results": "1\t-13\t0\t1\t26\t-30\t0\t6554\t0\t214748365\t-1\t0\t429496730\t1\t0\t0.01\t-0.25\t1E+09\t1677721.6\tNaN\tInfinity\t0.010000000000000002\t0.25\t-1E+299\t123.45678000000001\t1000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "1\t-13\t0\t1\t26\t-30\t0\t6554\t0\t214748365\t-1\t0\t429496730\t1\t0\t0.01\t-0.25\t1E+09\t1677721.6\t-0\tNaN\tInfinity\t0.010000000000000002\t0.25\t-1E+299\t123.45678000000001\t1000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "/",
       "Args": [
         "2"
       ],
-      "Results": "3\t-64\t0\t4\t128\t-150\t1\t32768\t2\t1073741824\t-4\t0\t2147483648\t3\t0\t0.05\t-1.25\t5E+09\t8388608\tNaN\tInfinity\t0.05\t1.25\t-5E+299\t617.2839\t5000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "3\t-64\t0\t4\t128\t-150\t1\t32768\t2\t1073741824\t-4\t0\t2147483648\t3\t0\t0.05\t-1.25\t5E+09\t8388608\t-0\tNaN\tInfinity\t0.05\t1.25\t-5E+299\t617.2839\t5000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "/",
       "Args": [
         "3"
       ],
-      "Results": "2\t-43\t0\t2\t85\t-100\t1\t21845\t1\t715827882\t-2\t0\t1431655765\t2\t0\t0.033333335\t-0.8333333\t3.3333332E+09\t5592405.5\tNaN\tInfinity\t0.03333333333333333\t0.8333333333333334\t-3.3333333333333335E+299\t411.5226\t3333333333333333.5\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "2\t-43\t0\t2\t85\t-100\t1\t21845\t1\t715827882\t-2\t0\t1431655765\t2\t0\t0.033333335\t-0.8333333\t3.3333332E+09\t5592405.5\t-0\tNaN\tInfinity\t0.03333333333333333\t0.8333333333333334\t-3.3333333333333335E+299\t411.5226\t3333333333333333.5\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "/",
       "Args": [
         "0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tInfinity\t-Infinity\tInfinity\tInfinity\tNaN\tInfinity\tInfinity\tInfinity\t-Infinity\tInfinity\tInfinity\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tInfinity\t-Infinity\tInfinity\tInfinity\tNaN\tNaN\tInfinity\tInfinity\tInfinity\t-Infinity\tInfinity\tInfinity\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "/",
       "Args": [
         "-0.5"
       ],
-      "Results": "-10\t<error>\t0\t<error>\t<error>\t600\t-4\t<error>\t<error>\t<error>\t14\t0\t<error>\t<error>\t-0\t-0.2\t5\t-2E+10\t-33554432\tNaN\t-Infinity\t-0.2\t-5\t2E+300\t-2469.1356\t-20000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "-10\t<error>\t0\t<error>\t<error>\t600\t-4\t<error>\t<error>\t<error>\t14\t0\t<error>\t<error>\t-0\t-0.2\t5\t-2E+10\t-33554432\t0\tNaN\t-Infinity\t-0.2\t-5\t2E+300\t-2469.1356\t-20000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "/",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "%",
       "Args": [
         "3"
       ],
-      "Results": "2\t-2\t0\t1\t0\t0\t2\t0\t0\t1\t-1\t0\t0\t2\t0\t0.1\t-2.5\t1\t1\tNaN\tNaN\t0.1\t2.5\t-0\t1.5678000000000338\t1\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "2\t-2\t0\t1\t0\t0\t2\t0\t0\t1\t-1\t0\t0\t2\t0\t0.1\t-2.5\t1\t1\t-0\tNaN\tNaN\t0.1\t2.5\t-0\t1.5678000000000338\t1\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "%",
       "Args": [
         "2.5"
       ],
-      "Results": "0\t-1\t0\t2\t0\t0\t2\t0\t1\t2\t-2\t0\t0\t0\t0\t0.1\t-0\t0\t1\tNaN\tNaN\t0.1\t0\t-0\t2.067800000000034\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "0\t-1\t0\t2\t0\t0\t2\t0\t1\t2\t-2\t0\t0\t0\t0\t0.1\t-0\t0\t1\t-0\tNaN\tNaN\t0.1\t0\t-0\t2.067800000000034\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "%",
       "Args": [
         "0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "%",
       "Args": [
         "-2"
       ],
-      "Results": "1\t0\t0\t1\t1\t0\t0\t1\t1\t1\t-1\t0\t1\t1\t0\t0.1\t-0.5\t0\t0\tNaN\tNaN\t0.1\t0.5\t-0\t0.5678000000000338\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "1\t0\t0\t1\t1\t0\t0\t1\t1\t1\t-1\t0\t1\t1\t0\t0.1\t-0.5\t0\t0\t-0\tNaN\tNaN\t0.1\t0.5\t-0\t0.5678000000000338\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "scale",
@@ -356,7 +357,7 @@
         "2",
         "100"
       ],
-      "Results": "-90\t<error>\t<error>\t<error>\t<error>\t-700\t-96\t<error>\t<error>\t<error>\t-114\t-100\t<error>\t<error>\t-100\t-99.8\t-105\t2E+10\t33554332\tNaN\tInfinity\t-99.80000000000001\t-95\t-2E+300\t2369.1356\t19999999999999900\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "-90\t<error>\t<error>\t<error>\t<error>\t-700\t-96\t<error>\t<error>\t<error>\t-114\t-100\t<error>\t<error>\t-100\t-99.8\t-105\t2E+10\t33554332\t-100\tNaN\tInfinity\t-99.80000000000001\t-95\t-2E+300\t2369.1356\t19999999999999900\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "scale",
@@ -364,7 +365,7 @@
         "0.5",
         "1"
       ],
-      "Results": "3\t-64\t1\t4\t128\t-150\t2\t32768\t2\t1073741824\t-3\t1\t2147483648\t3\t0.5\t0.55\t-0.75\t5E+09\t8388608\tNaN\tInfinity\t0.55\t1.75\t-5E+299\t617.7839\t5000000000000001\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "3\t-64\t1\t4\t128\t-150\t2\t32768\t2\t1073741824\t-3\t1\t2147483648\t3\t0.5\t0.55\t-0.75\t5E+09\t8388608\t0.5\tNaN\tInfinity\t0.55\t1.75\t-5E+299\t617.7839\t5000000000000001\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "scale",
@@ -372,7 +373,7 @@
         "x",
         "1"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "scale",
@@ -380,7 +381,7 @@
         "1",
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "scale",
@@ -388,7 +389,7 @@
         "-1",
         "0"
       ],
-      "Results": "-5\t<error>\t0\t<error>\t<error>\t300\t-2\t<error>\t<error>\t-2147483647\t7\t0\t<error>\t<error>\t0\t-0.1\t2.5\t-1E+10\t-16777216\tNaN\t-Infinity\t-0.1\t-2.5\t1E+300\t-1234.5678\t-10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "-5\t<error>\t0\t<error>\t<error>\t300\t-2\t<error>\t<error>\t-2147483647\t7\t0\t<error>\t<error>\t0\t-0.1\t2.5\t-1E+10\t-16777216\t0\tNaN\t-Infinity\t-0.1\t-2.5\t1E+300\t-1234.5678\t-10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "replace",
@@ -396,7 +397,7 @@
         "1",
         "2"
       ],
-      "Results": "5\t<error>\t0\t7\t255\t-300\t2\t65535\t3\t<error>\t-7\t0\t4294967295\t5\t0\t0.2\t-2.5\t2E+20\t26777226\tNaN\tInfinity\t0.2\t2.5\t-2E+300\t2234.5678\t20000000000000000\t[2|2|3]\t[0]\t\tabc\t22\t2.50\ta.b|a"
+      "Results": "5\t<error>\t0\t7\t255\t-300\t2\t65535\t3\t<error>\t-7\t0\t4294967295\t5\t0\t0.2\t-2.5\t2E+20\t26777226\t-0\tNaN\tInfinity\t0.2\t2.5\t-2E+300\t2234.5678\t20000000000000000\t[2|2|3]\t[0]\t\tabc\t22\t2.50\ta.b|a"
     },
     {
       "Operation": "replace",
@@ -404,7 +405,7 @@
         "a",
         ""
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t<error>\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tbc\t12\t1.50\t.b|"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\t<error>\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tbc\t12\t1.50\t.b|"
     },
     {
       "Operation": "replace",
@@ -412,7 +413,7 @@
         "",
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "replace",
@@ -420,7 +421,7 @@
         "|",
         "||"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t[0]\t\tabc\t12\t1.50\ta.b||a"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t[0]\t\tabc\t12\t1.50\ta.b||a"
     },
     {
       "Operation": "replace",
@@ -428,7 +429,7 @@
         "2",
         "9"
       ],
-      "Results": "5\t<error>\t0\t7\t<error>\t-300\t9\t65535\t3\t<error>\t-7\t0\t<error>\t5\t0\t0.1\t-9.5\t1E+10\t16777916\tNaN\tInfinity\t0.1\t9.5\t-1E+300\t1934.5678\t10000000000000000\t[1|9|3]\t[0]\t\tabc\t19\t1.50\ta.b|a"
+      "Results": "5\t<error>\t0\t7\t<error>\t-300\t9\t65535\t3\t<error>\t-7\t0\t<error>\t5\t0\t0.1\t-9.5\t1E+10\t16777916\t-0\tNaN\tInfinity\t0.1\t9.5\t-1E+300\t1934.5678\t10000000000000000\t[1|9|3]\t[0]\t\tabc\t19\t1.50\ta.b|a"
     },
     {
       "Operation": "replace",
@@ -436,7 +437,7 @@
         ".",
         "x"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t<error>\t<error>\t1E+10\t16777216\tNaN\tInfinity\t<error>\t<error>\t-1E+300\t<error>\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1x50\taxb|a"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t<error>\t<error>\t1E+10\t16777216\t-0\tNaN\tInfinity\t<error>\t<error>\t-1E+300\t<error>\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1x50\taxb|a"
     },
     {
       "Operation": "replace",
@@ -444,7 +445,7 @@
         "0",
         "00"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-30000\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\tInfinity\t16777216\tNaN\tInfinity\t0.1\t2.5\t-Infinity\t1234.5678\t1E+32\t[1|2|3]\t[0]\t\tabc\t12\t1.500\ta.b|a"
+      "Results": "5\t-128\t0\t7\t255\t-30000\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\tInfinity\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-Infinity\t1234.5678\t1E+32\t[1|2|3]\t[0]\t\tabc\t12\t1.500\ta.b|a"
     },
     {
       "Operation": "replacex",
@@ -452,7 +453,7 @@
         "(\\d)",
         "$1$1"
       ],
-      "Results": "55\t<error>\t0\t77\t<error>\t<error>\t22\t<error>\t33\t<error>\t-77\t0\t<error>\t55\t0\t0.11\t-22.55\tInfinity\t1.1667778E+15\tNaN\tInfinity\t0.11\t22.55\t-Infinity\t11223344.55667788\t1.1E+33\t[11|22|33]\t[0]\t\tabc\t1122\t11.5500\ta.b|a"
+      "Results": "55\t<error>\t0\t77\t<error>\t<error>\t22\t<error>\t33\t<error>\t-77\t0\t<error>\t55\t0\t0.11\t-22.55\tInfinity\t1.1667778E+15\t-0\tNaN\tInfinity\t0.11\t22.55\t-Infinity\t11223344.55667788\t1.1E+33\t[11|22|33]\t[0]\t\tabc\t1122\t11.5500\ta.b|a"
     },
     {
       "Operation": "replacex",
@@ -460,7 +461,7 @@
         "a|b",
         "<$0>"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t<error>\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\t<a><b>c\t12\t1.50\t<a>.<b>|<a>"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\t<error>\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\t<a><b>c\t12\t1.50\t<a>.<b>|<a>"
     },
     {
       "Operation": "replacex",
@@ -468,7 +469,7 @@
         "(",
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "replacex",
@@ -476,7 +477,7 @@
         "[a",
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "replacex",
@@ -484,7 +485,7 @@
         "^",
         "1"
       ],
-      "Results": "15\t<error>\t10\t17\t<error>\t<error>\t12\t<error>\t13\t<error>\t<error>\t10\t<error>\t15\t10\t10.1\t<error>\t1.1E+11\t116777220\t<error>\t<error>\t10.1\t12.5\t<error>\t11234.5678\t1.1E+17\t<error>\t<error>\t1\t1abc\t112\t11.50\t1a.b|a"
+      "Results": "15\t<error>\t10\t17\t<error>\t<error>\t12\t<error>\t13\t<error>\t<error>\t10\t<error>\t15\t10\t10.1\t<error>\t1.1E+11\t116777220\t<error>\t<error>\t<error>\t10.1\t12.5\t<error>\t11234.5678\t1.1E+17\t<error>\t<error>\t1\t1abc\t112\t11.50\t1a.b|a"
     },
     {
       "Operation": "replacex",
@@ -492,7 +493,7 @@
         "\\|",
         ""
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t[0]\t\tabc\t12\t1.50\ta.ba"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t[0]\t\tabc\t12\t1.50\ta.ba"
     },
     {
       "Operation": "replacex",
@@ -500,7 +501,7 @@
         "(?<n>\\d)\\D",
         "${n}|"
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t<error>\t<error>\t<error>\t16777216\tNaN\tInfinity\t<error>\t<error>\t<error>\t<error>\t10000000000000000\t<error>\t<error>\t\tabc\t12\t1|50\ta.b|a"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t<error>\t<error>\t<error>\t16777216\t-0\tNaN\tInfinity\t<error>\t<error>\t<error>\t<error>\t10000000000000000\t<error>\t<error>\t\tabc\t12\t1|50\ta.b|a"
     },
     {
       "Operation": "replacex",
@@ -508,189 +509,203 @@
         ".*",
         "7"
       ],
-      "Results": "77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t<error>\t<error>\t7\t77\t77\t77\t77"
+      "Results": "77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t77\t<error>\t<error>\t7\t77\t77\t77\t77"
     },
     {
       "Operation": "max",
       "Args": [
         "10"
       ],
-      "Results": "10\t10\t10\t10\t255\t10\t10\t65535\t10\t2147483647\t10\t10\t4294967295\t10\t10\t10\t10\t1E+10\t16777216\tNaN\tInfinity\t10\t10\t10\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "10\t10\t10\t10\t255\t10\t10\t65535\t10\t2147483647\t10\t10\t4294967295\t10\t10\t10\t10\t1E+10\t16777216\t10\tNaN\tInfinity\t10\t10\t10\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "max",
       "Args": [
         "-3.5"
       ],
-      "Results": "5\t-4\t0\t7\t255\t-4\t2\t65535\t3\t2147483647\t-4\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-3.5\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "5\t-4\t0\t7\t255\t-4\t2\t65535\t3\t2147483647\t-4\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-3.5\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "max",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "max",
       "Args": [
         "NaN"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "max",
       "Args": [
         "0.05"
       ],
-      "Results": "5\t0\t0\t7\t255\t0\t2\t65535\t3\t2147483647\t0\t0\t4294967295\t5\t0.05\t0.1\t0.05\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t0.05\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "5\t0\t0\t7\t255\t0\t2\t65535\t3\t2147483647\t0\t0\t4294967295\t5\t0.05\t0.1\t0.05\t1E+10\t16777216\t0.05\tNaN\tInfinity\t0.1\t2.5\t0.05\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+    },
+    {
+      "Operation": "max",
+      "Args": [
+        "-0"
+      ],
+      "Results": "5\t0\t0\t7\t255\t0\t2\t65535\t3\t2147483647\t0\t0\t4294967295\t5\t0\t0.1\t-0\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-0\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "min",
       "Args": [
         "10"
       ],
-      "Results": "5\t-128\t0\t7\t10\t-300\t2\t10\t3\t10\t-7\t0\t10\t5\t0\t0.1\t-2.5\t10\t10\tNaN\t10\t0.1\t2.5\t-1E+300\t10\t10\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "5\t-128\t0\t7\t10\t-300\t2\t10\t3\t10\t-7\t0\t10\t5\t0\t0.1\t-2.5\t10\t10\t-0\tNaN\t10\t0.1\t2.5\t-1E+300\t10\t10\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "min",
       "Args": [
         "-3.5"
       ],
-      "Results": "-4\t-128\t<error>\t<error>\t<error>\t-300\t-4\t<error>\t<error>\t-4\t-7\t-4\t<error>\t<error>\t-3.5\t-3.5\t-3.5\t-3.5\t-3.5\tNaN\t-3.5\t-3.5\t-3.5\t-1E+300\t-3.5\t-3.5\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "-4\t-128\t<error>\t<error>\t<error>\t-300\t-4\t<error>\t<error>\t-4\t-7\t-4\t<error>\t<error>\t-3.5\t-3.5\t-3.5\t-3.5\t-3.5\t-3.5\tNaN\t-3.5\t-3.5\t-3.5\t-1E+300\t-3.5\t-3.5\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "min",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "min",
       "Args": [
         "NaN"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\tNaN\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "min",
       "Args": [
         "0.05"
       ],
-      "Results": "0\t-128\t0\t0\t0\t-300\t0\t0\t0\t0\t-7\t0\t0\t0\t0\t0.05\t-2.5\t0.05\t0.05\tNaN\t0.05\t0.05\t0.05\t-1E+300\t0.05\t0.05\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "0\t-128\t0\t0\t0\t-300\t0\t0\t0\t0\t-7\t0\t0\t0\t0\t0.05\t-2.5\t0.05\t0.05\t-0\tNaN\t0.05\t0.05\t0.05\t-1E+300\t0.05\t0.05\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+    },
+    {
+      "Operation": "min",
+      "Args": [
+        "0"
+      ],
+      "Results": "0\t-128\t0\t0\t0\t-300\t0\t0\t0\t0\t-7\t0\t0\t0\t0\t0\t-2.5\t0\t0\t-0\tNaN\t0\t0\t0\t-1E+300\t0\t0\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-2\t1E+10\t16777216\tNaN\tInfinity\t0\t2\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-2\t1E+10\t16777216\t-0\tNaN\tInfinity\t0\t2\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "1"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.6\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.6\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "2"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.57\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.57\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "15"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "16"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "-1"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "round",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "ceil",
       "Args": [
         "0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t1\t-2\t1E+10\t16777216\tNaN\tInfinity\t1\t3\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t1\t-2\t1E+10\t16777216\t-0\tNaN\tInfinity\t1\t3\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "ceil",
       "Args": [
         "x"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t1\t-2\t1E+10\t16777216\tNaN\tInfinity\t1\t3\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t1\t-2\t1E+10\t16777216\t-0\tNaN\tInfinity\t1\t3\t-1E+300\t1235\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "floor",
       "Args": [
         "0"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-3\t1E+10\t16777216\tNaN\tInfinity\t0\t2\t-1E+300\t1234\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-3\t1E+10\t16777216\t-0\tNaN\tInfinity\t0\t2\t-1E+300\t1234\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "floor",
       "Args": [
         ""
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-3\t1E+10\t16777216\tNaN\tInfinity\t0\t2\t-1E+300\t1234\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t0\t0\t-3\t1E+10\t16777216\t-0\tNaN\tInfinity\t0\t2\t-1E+300\t1234\t10000000000000000\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>"
     },
     {
       "Operation": "prepend",
       "Args": [
         "1"
       ],
-      "Results": "15\t<error>\t10\t17\t<error>\t<error>\t12\t<error>\t13\t<error>\t<error>\t10\t<error>\t15\t10\t10.1\t<error>\t1.1E+11\t116777220\t<error>\t<error>\t10.1\t12.5\t<error>\t11234.5678\t1.1E+17\t<error>\t<error>\t1\t1abc\t112\t11.50\t1a.b|a"
+      "Results": "15\t<error>\t10\t17\t<error>\t<error>\t12\t<error>\t13\t<error>\t<error>\t10\t<error>\t15\t10\t10.1\t<error>\t1.1E+11\t116777220\t<error>\t<error>\t<error>\t10.1\t12.5\t<error>\t11234.5678\t1.1E+17\t<error>\t<error>\t1\t1abc\t112\t11.50\t1a.b|a"
     },
     {
       "Operation": "prepend",
       "Args": [
         "a"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\ta\taabc\ta12\ta1.50\taa.b|a"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\ta\taabc\ta12\ta1.50\taa.b|a"
     },
     {
       "Operation": "prepend",
       "Args": [
         "-"
       ],
-      "Results": "-5\t<error>\t0\t<error>\t<error>\t<error>\t-2\t<error>\t<error>\t-2147483647\t<error>\t0\t<error>\t<error>\t-0\t-0.1\t<error>\t-1E+10\t-16777216\tNaN\t-Infinity\t-0.1\t-2.5\t<error>\t-1234.5678\t-10000000000000000\t<error>\t<error>\t-\t-abc\t-12\t-1.50\t-a.b|a"
+      "Results": "-5\t<error>\t0\t<error>\t<error>\t<error>\t-2\t<error>\t<error>\t-2147483647\t<error>\t0\t<error>\t<error>\t-0\t-0.1\t<error>\t-1E+10\t-16777216\t<error>\tNaN\t-Infinity\t-0.1\t-2.5\t<error>\t-1234.5678\t-10000000000000000\t<error>\t<error>\t-\t-abc\t-12\t-1.50\t-a.b|a"
     },
     {
       "Operation": "prepend",
       "Args": [
         ""
       ],
-      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1.50\ta.b|a"
+      "Results": "5\t-128\t0\t7\t255\t-300\t2\t65535\t3\t2147483647\t-7\t0\t4294967295\t5\t0\t0.1\t-2.5\t1E+10\t16777216\t-0\tNaN\tInfinity\t0.1\t2.5\t-1E+300\t1234.5678\t10000000000000000\t[1|2|3]\t[0]\t\tabc\t12\t1.50\ta.b|a"
     },
     {
       "Operation": "prepend",
       "Args": [
         "[0|"
       ],
-      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[0|\t[0|abc\t[0|12\t[0|1.50\t[0|a.b|a"
+      "Results": "<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t<error>\t[0|\t[0|abc\t[0|12\t[0|1.50\t[0|a.b|a"
     }
   ]
 }

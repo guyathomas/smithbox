@@ -1,0 +1,371 @@
+[
+  {
+    "Files": {
+      "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc7THFwngIjOWkh+Iw1UuGQnFxhPDfg5JvA4ImtW2ha+WkwlkeQp5SZJcO3bTgTs04Kf6kBYJXEuMJLWLyMZTaLlVZcMPmIEI9ST0DmVSNap8aX88ht2DGsIJ5CtlyJs8WieRUYF5o7MpjSd7/i88vh0iTV77+Mzosr7eLIEZk/7nDWshpJz6zcG3fo5px763/yT7XpUGDU4kNZ39np89GDHAT5abv4ECfsoRF/RB/BHNqKntItPBAgv8vqYnrh7jrRCoUTJSbCUIsZdO7s517riOiMKPDQkMTF4yBu4y8wTFALQtzYcIe4+99CybIm0iysk1tB3zq6PXqzp+OJaYXJByiYATJxo95YK/MGrCbqr3Y45hgz98AxisBALjU30dJmZFofD3f0bxzjicRX9kxbkdB+KufX0MDx4Rpou0rQa4CA0V5ABRxxf0Xq5fRFsA9IQxcSC7sC+BidwJpLcvAjGonTiY/zIPkvLcq5MF53xS5rgyzZBr1ldhud6IrQA0eDM0Y20KRw4VAQ0RsWPnOspdg+KG2c+FWH3sbWAdt9D8/olhTH1RKjrdq9ufw3EEumdCttTjBpGLTbc+1S/xqeoaxsvOIQf93/p+jnfoAO2cDyp7+wkdlnF5xYsKGc+WJwBaiKiwjKO16IbNN4+yozX6j8pDfnR5D3Lsz9zQmWOF6O75LhW6CYcJ5K0dLTR5E+R98/pf6DBwHki5VgrglNatLc9MQRBnV35BrlrziSrvHM8HcFRRPT74XuQWD/gtdnE8Cf6RXUcfNeiIEoy6KKAfuitHpEnEmagG4YdXAUajA==",
+      "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc5yO9/bKJC/zcB1lUGgPWEfkvttnxZmD08dhIxK4qOlZ448Ghmd0heyhTMJj9A//ZFuuvHUIXNdOH1aSlHfSw+ZTWnmEsN1nzI3Kn8suUtZvJ+HjCZdkpLwreteR3WYF94xWazdaJGGvHY57L8y+7qxWwjXxlcB+jLk+kPlaG6eC8Iz66k/Sh6I0tmpVhZsSEBdMwt2UtDloerzPnHXTctDcS0NFdqxGGwuvwdbH2dKBUi1RWJsW+e8Dz90eRjqmqGIuAbFnUP6JSzYX5k6M5Ve0k0L2qQDKwEBKNfDr2pSYmQZwAxTGxtS4mAnxGCdd+dFunOWirc89fd8wrNHjzWkhcDFC3qkj8DLKXWc2jlpqV4Iajllaq/NFAgGaNd1YUDo6YZ/Fx5R0bkjkTm/miHoQXSZzOEZBg7DAH+pVTTwCCRFazungTEOprrxvj0B2xJo4AyWZKFNOHCuGxREl6lUDu1E45xg7mB5UYyy2fEGxdOzTnLPyW8NJYE5be3638cxzy/BWRGPuoV9u9RUlyFW34psuupudrHfmzzluKcKnBfbD6voFfTGXxO59Hw8PewcFdPfNoALIkhUwApxqSAAwMiHYdJiBn+016l9SCvJFrxwE4O2nRiTcIYK30cC8OvWZC1Wn0GDgyM3gfU8euSwtvjNkBtyo4MNlrNh9gwzjS2MCz8EfZdMXPPC4Yf5pRPwkiSQK4WatfNGYeGdzOgbGgRnnQva+6W4y1aW+cCkxZUi/T03Gbm8W0XIcS1OIpXn0Wljb/W4nIh3v6oGOInRX4+h26raqstW3kr634E0tSrzWIz+O3hW4GlTHl16F98WGiK2+gzlKsBp08ROBAOD",
+      "other/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc4Wx4VUJDHemnj7wYENg6mjXgaRCr9DHy+sWXellhKlkRPOEruidqA9AuzL9IkFj71Qea+oV/UbIAOCtF2Rc2u9MI3HvESe+/s4D5rmwySuaz7ebwrF6S1zMESVq0V+1WiMboW+2j1/51mtIyinUCahX1VNmSjFUZBFWA82nLbhpMgy+LKdHqjIcO+LRKC/huU2w0a3WESAP03yj2YMRVzX8i5mf3smt3YuLR7rUJ4lLY8N7/2w1HDooIsCTYg3oZsx8j4kd3w3PBzjGrdclEDTHblxFdGVry1NG/BhaJZhkPB2STUQXYsxkyIZLl5V1KWVTvjQm+u/a7dAJKqLQr4gaFmS443RoubT8qdTrfbw5U5x1glQVEBwK8IA8UVrUORRaorO1HifH96zM8li7/6iaGfYyNjay+0rbFZOChHgTQmVpsCeoG9zBHFHNUoEzynnV8MNezD/7PVeobArKyBqqN9M2fGaClHdx0Lom3/UJrC5YM0tV8wTfmJ1r3Nrp1ksRaVXllHOn/KoBQdFPLMRR/QDfiYKuDXVzNqoQA3KPMXPyKnF+kFy+ZFq/DTFWKqE7rvfwUjDVMYEjbenR7xVE/0HS2HxzdDlb2q7rKbHcrxmAWU7WxCLtQlG6sla9ifnjc10y+zclwNIuwjwJ4kIemKY97i1kOgsAuf2nTRoR76MYA12l1QkFOnht4ub5zBSvqaOc/HYVyJ31JFkSf1VEAOiVijdJFxExIdDCs68Esc7vozLdcDtpqpiZSc4m1PLik6C1Wo7KEBLS4gskBKiIU9szzW7gTag3u0ZoeG0IVzRVIv3PkAhzjw0Kmo8Gk5fBEHQHwSaFosuiHmCX4WE"
+    },
+    "Scripts": [
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: !conflicts && unique ID: paste;\nparam .*: conflicts && unique ID: !modified && auxmodified $regulationFolderName: = aux $regulationFolderName;",
+        "Outcome": "SUCCESS",
+        "Text": "7 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  BuddyParam: 0 field(s) in 0 row(s), 2 row(s) added\n  SwordArtsParam: 1 field(s) in 1 row(s), 1 row(s) added\nSome searches failed and matched nothing:\n- \"auxmodified $regulationFolderName\": Unable to cast object of type 'System.Int32' to type 'System.Byte[]'.",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "1: 2000|jar|y_angle=0.5",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|useMagicPoint_L1=9",
+            "1: 200|kick|useMagicPoint_L1=8|swordArtsTypeNew=1"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: modified && unique ID: paste;",
+        "Outcome": "SUCCESS",
+        "Text": "8 cells affected.\n  BuddyParam: 0 field(s) in 0 row(s), 3 row(s) added\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 0 field(s) in 0 row(s), 2 row(s) added",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "2: 200|Shield|weight=0.25",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "0: 1000|wolf|npcParamId=7|x_offset=1|dopingSpEffect_lv0=100|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0",
+            "1: 2000|jar|y_angle=0.5",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|swordArtsTypeNew=3",
+            "1: 200|kick|useMagicPoint_L1=8|swordArtsTypeNew=1"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "auxparam other BuddyParam: all: copyN 2",
+        "Outcome": "SUCCESS",
+        "Text": "0 cells affected.",
+        "Params": {},
+        "Clipboard": [
+          "BuddyParam",
+          "1000|wolf|npcParamId=7|x_offset=1|dopingSpEffect_lv0=100|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0",
+          "1000|wolf|npcParamId=7|x_offset=1|dopingSpEffect_lv0=100|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0",
+          "2000|jar|y_angle=0.5",
+          "2000|jar|y_angle=0.5",
+          "3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0",
+          "3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=0"
+        ],
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "auxparam other BuddyParam: added: copy; clipboard: arenaHostileSpEffect_5: = 9; clipboard: paste",
+        "Outcome": "SUCCESS",
+        "Text": "2 cells affected.\n  BuddyParam: 1 field(s) in 1 row(s), 1 row(s) added",
+        "Params": {
+          "BuddyParam": [
+            "1000 2000 3000",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=9"
+          ]
+        },
+        "Clipboard": [
+          "BuddyParam",
+          "3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=9"
+        ],
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "auxparam other SwordArtsParam: all: paste",
+        "Outcome": "SUCCESS",
+        "Text": "2 cells affected.\n  SwordArtsParam: 0 field(s) in 0 row(s), 2 row(s) added",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|swordArtsTypeNew=3",
+            "1: 200|kick|useMagicPoint_L1=8|swordArtsTypeNew=1"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "BuddyParam: id 1000: npcParamId: = aux other",
+        "Outcome": "SUCCESS",
+        "Text": "1 cells affected.\n  BuddyParam: 1 field(s) in 1 row(s)",
+        "Params": {
+          "BuddyParam": [
+            "0: 1000|wolf|npcParamId=7"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "BuddyParam: id 1000: arenaHostileSpEffect_5: = aux other",
+        "Outcome": "OPERATIONERROR",
+        "Text": "Error on line 1\n<System.ArgumentOutOfRangeException>\nFailing command (1): BuddyParam: id 1000: arenaHostileSpEffect_5: = aux other",
+        "Params": {},
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "SwordArtsParam: id 100: swordArtsTypeNew: = aux other",
+        "Outcome": "SUCCESS",
+        "Text": "1 cells affected.\n  SwordArtsParam: 1 field(s) in 1 row(s)",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|swordArtsTypeNew=3"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "SwordArtsParam: id 100: iconId|swordArtsTypeNew|useMagicPoint_L1: + aux other",
+        "Outcome": "SUCCESS",
+        "Text": "3 cells affected.\n  SwordArtsParam: 3 field(s) in 1 row(s)",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|useMagicPoint_L1=13|swordArtsTypeNew=303|iconId=120"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "BuddyParam: id 1000: x_offset: = auxfield other arenaHostileSpEffect_5",
+        "Outcome": "OPERATIONERROR",
+        "Text": "Error on line 1\nCouldn't find field arenaHostileSpEffect_5.\nFailing command (1): BuddyParam: id 1000: x_offset: = auxfield other arenaHostileSpEffect_5",
+        "Params": {},
+        "Clipboard": null,
+        "Variables": null
+      }
+    ]
+  },
+  {
+    "Files": {
+      "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc7uuKTvCLdFVV2+VV/vt2SMM2iesfOj3lE8s18HTSQrdLCfyJzeSu53nGsTWfWKbwSlodBQyCFJ2SPyZr1GF/Gt6vbh+HKTJekFMo+WcZVcwFbkXvg+zRXdEFJug8tzhtlQxliGpJJFxwXSy5xCmClDKNSooyXUjlUjkCV2BE8sIELT4eTvAbKKyv8pcDbAfFDjcBq/DoQ1ek8y2ftcIoZTU3pFrIWKtLRtRa0ORs9kSFj3rVHP0xDE+9IP8a23mRJSo04HsUejfNRH6nJmHIYmNl7xaZAz+TQkmgkrPW0f0oH6R7gn3QcHIGJ1tK8DUw/v8qNV0bqR0e6yx0/UuN/jTszcc4O80NoCoqA6THNoP44E0aBU9URQ+332jANjYDnfzAy9/9xpIJRDJDN3Un6R4U0OHtKLt++SYqYI49Z/VAkOJyRklSJUdRdHfKfGMRrZmDp1qZgmo16dE60FwBIPwFLzT9ikLBybFSW9QDVHz0b9Uq51uHvQ6wfPGo80kynKKXYvv9reClTuMd1qhpp2zRZDLk/WT3/LPM7sqBZIa7tb++2V6h4lS6rjG1p0Bb6AZO2ZwT1Ca3eNvxp84VhFi9C2m4UM925Rh/kdg9gEnVxXcJ0/svnlWEjuGbp384emlYbOU2eU6Qv4eCWTfQSwTHWr3j4T5S01ehbdRszdxbhHVw4fV/6MVtG+X9YlFEb75kO+ZcXuHxkX6xU20hCG3FrizB5j9Ln4LteJ4uUFrVYbwB8dZQIfGUh/UoL8zsyieRrpo08B4667G1cBR/UbPBU3iCM/OozHenrPfL1a1Q==",
+      "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc67MaOhRBbx3nd7YikVzPX4Lq/0XmF//QCuoNDRxM3neRRaFwCs9AEEdpVogbjQsuLdHGjBnyf+mXNSna2nq64HcUIKDMYW58s6e33PFHGOmNwUCq9wrvijY1x35lm7X7lv4f9u47+42R2MowEIYVpMoRq2c6II6pny+ZRJircsVTuhtzHEFL1JvREFRtv/UUP9tEr4LbMMHdST93pgRjfWDa+jdnLAFHrv9mXgtKlwpMgP0A0Hlvz6PDrvrJLtHXeQoAm4vDe+TEaAVMWvyef+oaOw6wPdEm2fzZHBoGauigPn9MTu24rg6NiaXI1GLOh3bmWMOHHERAMBOmfm5xPPlS/CLh+61jx7L2Mrgh6Yi6GUuIffX3Y7WOH4aJ2+YRx8bFICjgrSDUBIlKwNTiBzPMFrXdgioujFInDPAmadqCUB7BZaKR0yZFd1aOkyIocTrWcGpZXJMNzaWYrljrXHNgAmKWrKA/tb3Zd6Mgp+Qu5W1ETMpmJ1e0EN1dUDqN0HDUBCw2CywLKxWZsHHApxKV0xMI6jr1HD8jnpu2xSBH8gMAHKVZIMJ5hztvQkRi6YhR4tUKYtobslyEss0eFL0k6Qjq6VXgJM3p66sJonctjz9cUv7EEoVfqIyKOYwKZJJpCKqLXYVkduAzn7bC3zr30qIyLqkvPE85R+yWNfMabKHGnSeL3cFaOuiJHmrfCrW4+BukJK24itdXO1e6y1BGUPcijAKvny9UltrbKXcIbQFyHQz6XTfhx9m2j6SyMO5aII56gb+mAfF3a6hlqlI7vcu4tM/N6vKWgVpPWwvjJ6zquIg1niuHylhTeDD3eqe7qqPlabEvdsuxEB5nJl",
+      "other/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc701yn9/kbN+AfXO1en7efr7mLEFCZR6TYCVOqsabl+RSMvxJZN+fsfKb8XXG+fbNjjgKQpDoMhHnkTj99xrcJW+14HUOyIXBhOGisEdkduZeaBqS8ro8H3cJyYb5T85b1wmnZ8INAjYfuiux4kdfflg9nvd7V4rUUHL9K1DHDRiDWbZ1+LoSH0NiEytX8q5U/54273Yu2fcbw1fCBridFoWlI8p440UyNYBEiKVpq95Lks9k2pjYvZmLVB+x62bYc8X6jJ+eE8taTqOgPu6HFLCv7a9PvO8n3TvCGTeNONQqj28LGwC49w+2uRzwV22REvWx11MyyITPt6uEU3zCVlJrqbTbxVmuLL1vd0F6tMTjDng+YIqI1WhCL9XU67Qz7A61qnP+zK2qDYK6agTu395+zBo5Z9UbQfQU6JRp1/rTjxMAv1CaoiKd+Rd+jWVFjahQcxoi5VdZwTkJVybqs2XtABC+mnPSUp9GOD+cUQB3d/Xco9t8YQHYng1RFSj0RrOSOWQRtM9yxHNxYpi3gI/f1P055RSwsr7dkFj7IqWEynloaxqfKDradc2pu5frD23JBowD9bKwLPAmzW7unFAg6+tCuE4MaiHsH+MGlXMWAe7tECwLSjRlFU7SUPRSvEUaMTxzwhKluQA7R4aZBRtRuffs2409V47Gb+zkblN8s3ljnXFBGphLHYr9CYk7QGMrOX7xcPBvZJ6vCOxydOebL7lEc0qsLgfxz62TPuiOc59e1n3r8gTnu2fl9bMVukn3Y6X8KduKde62Uvo5y8JQhVvVRRSpcAlQQMchnJmUcgfNJyoXacaqKH8aFSBBlw8evy+dMjnBsa2zmlnhK87lInNdFeD+QChFhax0Zs7A=="
+    },
+    "Scripts": [
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: !conflicts && unique ID: paste;\nparam .*: conflicts && unique ID: !modified && auxmodified $regulationFolderName: = aux $regulationFolderName;",
+        "Outcome": "SUCCESS",
+        "Text": "8 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 2 field(s) in 1 row(s), 1 row(s) added\n  BuddyParam: 0 field(s) in 0 row(s), 2 row(s) added\nSome searches failed and matched nothing:\n- \"auxmodified $regulationFolderName\": Unable to cast object of type 'System.Int32' to type 'System.Byte[]'.",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "1: 2000|jar|y_angle=0.5",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|useMagicPoint_L1=9|shieldIconType=-56",
+            "1: 200|kick|useMagicPoint_L1=8|shieldIconType=-55"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: modified && unique ID: paste;",
+        "Outcome": "SUCCESS",
+        "Text": "8 cells affected.\n  BuddyParam: 0 field(s) in 0 row(s), 3 row(s) added\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 0 field(s) in 0 row(s), 2 row(s) added",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "2: 200|Shield|weight=0.25",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "0: 1000|wolf|npcParamId=7|x_offset=1|dopingSpEffect_lv0=100|Reserve2=[10|0|0|0]",
+            "1: 2000|jar|y_angle=0.5",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|shieldIconType=-56",
+            "1: 200|kick|useMagicPoint_L1=8|shieldIconType=-55"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "auxparam other BuddyParam: added: copy; clipboard: paste",
+        "Outcome": "SUCCESS",
+        "Text": "1 cells affected.\n  BuddyParam: 0 field(s) in 0 row(s), 1 row(s) added",
+        "Params": {
+          "BuddyParam": [
+            "1000 2000 3000",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0"
+          ]
+        },
+        "Clipboard": [
+          "BuddyParam",
+          "3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0"
+        ],
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "auxparam other SwordArtsParam: all: paste",
+        "Outcome": "SUCCESS",
+        "Text": "2 cells affected.\n  SwordArtsParam: 0 field(s) in 0 row(s), 2 row(s) added",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|shieldIconType=-56",
+            "1: 200|kick|useMagicPoint_L1=8|shieldIconType=-55"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "SwordArtsParam: id 100: .*: = aux other",
+        "Outcome": "SUCCESS",
+        "Text": "3 cells affected.\n  SwordArtsParam: 3 field(s) in 1 row(s)",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|shieldIconType=-56"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      }
+    ]
+  },
+  {
+    "Files": {
+      "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc7uuKTvCLdFVV2+VV/vt2SMM2iesfOj3lE8s18HTSQrdLCfyJzeSu53nGsTWfWKbwSlodBQyCFJ2SPyZr1GF/Gt6vbh+HKTJekFMo+WcZVcwFbkXvg+zRXdEFJug8tzhtlQxliGpJJFxwXSy5xCmClDKNSooyXUjlUjkCV2BE8sIELT4eTvAbKKyv8pcDbAfFDjcBq/DoQ1ek8y2ftcIoZTU3pFrIWKtLRtRa0ORs9kSFj3rVHP0xDE+9IP8a23mRJSo04HsUejfNRH6nJmHIYmNl7xaZAz+TQkmgkrPW0f0oH6R7gn3QcHIGJ1tK8DUw/v8qNV0bqR0e6yx0/UuN/jTszcc4O80NoCoqA6THNoP44E0aBU9URQ+332jANjYDnfzAy9/9xpIJRDJDN3Un6R4U0OHtKLt++SYqYI49Z/VAkOJyRklSJUdRdHfKfGMRrZmDp1qZgmo16dE60FwBIPwFLzT9ikLBybFSW9QDVHz0b9Uq51uHvQ6wfPGo80kynKKXYvv9reClTuMd1qhpp2zRZDLk/WT3/LPM7sqBZIa7tb++2V6h4lS6rjG1p0Bb6AZO2ZwT1Ca3eNvxp84VhFi9C2m4UM925Rh/kdg9gEnVxXcJ0/svnlWEjuGbp384emlYbOU2eU6Qv4eCWTfQSwTHWr3j4T5S01ehbdRszdxbhHVw4fV/6MVtG+X9YlFEb75kO+ZcXuHxkX6xU20hCG3FrizB5j9Ln4LteJ4uUFrVYbwB8dZQIfGUh/UoL8zsyieRrpo08B4667G1cBR/UbPBU3iCM/OozHenrPfL1a1Q==",
+      "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc5yO9/bKJC/zcB1lUGgPWEfkvttnxZmD08dhIxK4qOlZ448Ghmd0heyhTMJj9A//ZFuuvHUIXNdOH1aSlHfSw+ZTWnmEsN1nzI3Kn8suUtZvJ+HjCZdkpLwreteR3WYF94xWazdaJGGvHY57L8y+7qxWwjXxlcB+jLk+kPlaG6eC8Iz66k/Sh6I0tmpVhZsSEBdMwt2UtDloerzPnHXTctDcS0NFdqxGGwuvwdbH2dKBUi1RWJsW+e8Dz90eRjqmqGIuAbFnUP6JSzYX5k6M5Ve0k0L2qQDKwEBKNfDr2pSYmQZwAxTGxtS4mAnxGCdd+dFunOWirc89fd8wrNHjzWkhcDFC3qkj8DLKXWc2jlpqV4Iajllaq/NFAgGaNd1YUDo6YZ/Fx5R0bkjkTm/miHoQXSZzOEZBg7DAH+pVTTwCCRFazungTEOprrxvj0B2xJo4AyWZKFNOHCuGxREl6lUDu1E45xg7mB5UYyy2fEGxdOzTnLPyW8NJYE5be3638cxzy/BWRGPuoV9u9RUlyFW34psuupudrHfmzzluKcKnBfbD6voFfTGXxO59Hw8PewcFdPfNoALIkhUwApxqSAAwMiHYdJiBn+016l9SCvJFrxwE4O2nRiTcIYK30cC8OvWZC1Wn0GDgyM3gfU8euSwtvjNkBtyo4MNlrNh9gwzjS2MCz8EfZdMXPPC4Yf5pRPwkiSQK4WatfNGYeGdzOgbGgRnnQva+6W4y1aW+cCkxZUi/T03Gbm8W0XIcS1OIpXn0Wljb/W4nIh3v6oGOInRX4+h26raqstW3kr634E0tSrzWIz+O3hW4GlTHl16F98WGiK2+gzlKsBp08ROBAOD",
+      "other/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc701yn9/kbN+AfXO1en7efr7mLEFCZR6TYCVOqsabl+RSMvxJZN+fsfKb8XXG+fbNjjgKQpDoMhHnkTj99xrcJW+14HUOyIXBhOGisEdkduZeaBqS8ro8H3cJyYb5T85b1wmnZ8INAjYfuiux4kdfflg9nvd7V4rUUHL9K1DHDRiDWbZ1+LoSH0NiEytX8q5U/54273Yu2fcbw1fCBridFoWlI8p440UyNYBEiKVpq95Lks9k2pjYvZmLVB+x62bYc8X6jJ+eE8taTqOgPu6HFLCv7a9PvO8n3TvCGTeNONQqj28LGwC49w+2uRzwV22REvWx11MyyITPt6uEU3zCVlJrqbTbxVmuLL1vd0F6tMTjDng+YIqI1WhCL9XU67Qz7A61qnP+zK2qDYK6agTu395+zBo5Z9UbQfQU6JRp1/rTjxMAv1CaoiKd+Rd+jWVFjahQcxoi5VdZwTkJVybqs2XtABC+mnPSUp9GOD+cUQB3d/Xco9t8YQHYng1RFSj0RrOSOWQRtM9yxHNxYpi3gI/f1P055RSwsr7dkFj7IqWEynloaxqfKDradc2pu5frD23JBowD9bKwLPAmzW7unFAg6+tCuE4MaiHsH+MGlXMWAe7tECwLSjRlFU7SUPRSvEUaMTxzwhKluQA7R4aZBRtRuffs2409V47Gb+zkblN8s3ljnXFBGphLHYr9CYk7QGMrOX7xcPBvZJ6vCOxydOebL7lEc0qsLgfxz62TPuiOc59e1n3r8gTnu2fl9bMVukn3Y6X8KduKde62Uvo5y8JQhVvVRRSpcAlQQMchnJmUcgfNJyoXacaqKH8aFSBBlw8evy+dMjnBsa2zmlnhK87lInNdFeD+QChFhax0Zs7A=="
+    },
+    "Scripts": [
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: !conflicts && unique ID: paste;\nparam .*: conflicts && unique ID: !modified && auxmodified $regulationFolderName: = aux $regulationFolderName;",
+        "Outcome": "SUCCESS",
+        "Text": "6 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 2 field(s) in 2 row(s)\n  BuddyParam: 0 field(s) in 0 row(s), 1 row(s) added\nSome searches failed and matched nothing:\n- \"!modified\": Unable to cast object of type 'System.Int32' to type 'System.Byte[]'.",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=40"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|useMagicPoint_L1=9",
+            "1: 200|kick|useMagicPoint_L1=8"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: modified && unique ID: paste;",
+        "Outcome": "SUCCESS",
+        "Text": "8 cells affected.\n  BuddyParam: 0 field(s) in 0 row(s), 3 row(s) added\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 0 field(s) in 0 row(s), 2 row(s) added",
+        "Params": {
+          "EquipParamAccessory": [
+            "100 100 200 300 400 500 600",
+            "2: 200|Shield|weight=0.25",
+            "5: 500|sword (old)|weight=3",
+            "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+          ],
+          "BuddyParam": [
+            "1000 2000 3000",
+            "0: 1000|wolf|npcParamId=7|x_offset=1|dopingSpEffect_lv0=100|arenaHostileSpEffect_5=30",
+            "1: 2000|jar|y_angle=0.5",
+            "2: 3000|knight|npcParamId=8|x_offset=0|dopingSpEffect_lv0=0|arenaDopingSpEffect_1=0|arenaHostileSpEffect_5=40"
+          ],
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|useMagicPoint_L1=9|swordArtsTypeNew=200",
+            "1: 200|kick|useMagicPoint_L1=8"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": [
+          "regulationFolderName:String=other"
+        ]
+      },
+      {
+        "Context": "param only",
+        "Script": "BuddyParam: id 1000: modified: = vanilla",
+        "Outcome": "SUCCESS",
+        "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"modified\": Unable to cast object of type 'System.Int32' to type 'System.Byte[]'.",
+        "Params": {},
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "SwordArtsParam: modified: modified: = vanilla",
+        "Outcome": "SUCCESS",
+        "Text": "3 cells affected.\n  SwordArtsParam: 3 field(s) in 2 row(s)",
+        "Params": {
+          "SwordArtsParam": [
+            "0: 100|roar|textId=1|swordArtsTypeNew=3",
+            "1: 200|kick|swordArtsTypeNew=1"
+          ]
+        },
+        "Clipboard": null,
+        "Variables": null
+      },
+      {
+        "Context": "param only",
+        "Script": "param .*: modified: modified: = vanilla",
+        "Outcome": "OPERATIONERROR",
+        "Text": "Error on line 1\nCouldn't find vanilla row 400.\nFailing command (1): param .*: modified: modified: = vanilla",
+        "Params": {},
+        "Clipboard": null,
+        "Variables": null
+      }
+    ]
+  }
+]

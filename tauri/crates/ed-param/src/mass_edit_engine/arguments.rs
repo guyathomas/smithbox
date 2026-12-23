@@ -233,14 +233,20 @@ pub(super) enum InRow<'a> {
 }
 
 impl InRow<'_> {
-    /// `None` for an operation that isn't about fields.
-    pub fn in_field(&self, cx: &SearchContext, index: usize, field: Option<&ParamField>) -> Result<Cow<'_, str>> {
-        Ok(match self {
+    /// Without a field for an operation that isn't about fields. `None` when the value is in a param of another version,
+    /// which doesn't have the field.
+    pub fn in_field(
+        &self,
+        cx: &SearchContext,
+        index: usize,
+        field: Option<&ParamField>,
+    ) -> Result<Option<Cow<'_, str>>> {
+        Ok(Some(match self {
             Self::Text(text) => Cow::Borrowed(text),
             Self::Same(Source::Here, _, row) => row.value(field.unwrap_or(&ParamField::Id))?.to_string().into(),
             Self::Same(source, doc, row) => {
-                let theirs = field.and_then(|field| field.in_other(doc.param(), row.doc.param()));
-                let theirs = theirs.ok_or_else(|| AppError::invalid(cx.texts.get(source.errors()[2])))?;
+                let field = field.ok_or_else(|| AppError::invalid(cx.texts.get(source.errors()[2])))?;
+                let Some(theirs) = field.in_other(doc.param(), row.doc.param()) else { return Ok(None) };
                 row.value(&theirs)?.to_string().into()
             }
             Self::Later(argument) => match argument {
@@ -253,7 +259,7 @@ impl InRow<'_> {
                 Argument::RandomOf(values) => Cow::Borrowed(&values[random_below(values.len() as u64) as usize]),
                 _ => index_text(field.map(|_| index)).into(),
             },
-        })
+        }))
     }
 }
 

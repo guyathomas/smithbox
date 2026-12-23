@@ -36,12 +36,11 @@ impl Template {
         Self { name: name.into(), preamble, inputs, commands: lines.collect::<Vec<_>>().join("\n") }
     }
 
-    /// The script with the inputs as they are now (`GenerateMassedit`). One with a preamble starts with nothing copied and no
-    /// variables.
+    /// The script with the inputs as they are now (`GenerateMassedit`). One with a preamble starts without variables.
     pub fn script(&self) -> String {
         let mut script = self.preamble.join("\n");
         if !self.preamble.is_empty() {
-            script.push_str("\nclear;\nclearvars;\n");
+            script.push_str("\nclearvars;\n");
         }
         for (index, (name, value)) in self.inputs.iter().enumerate() {
             let line_break = if index > 0 { "\n" } else { "" };
@@ -61,6 +60,6 @@ mod tests {
         assert_eq!(template.preamble, ["##b"]);
         assert_eq!(template.inputs, [("c".to_owned(), "d:e;".to_owned())]);
         assert_eq!(template.commands, "newvar f;\nnewvar g:h");
-        assert_eq!(template.script(), "##b\nclear;\nclearvars;\nnewvar c:d:e;;\nnewvar f;\nnewvar g:h");
+        assert_eq!(template.script(), "##b\nclearvars;\nnewvar c:d:e;;\nnewvar f;\nnewvar g:h");
     }
 }

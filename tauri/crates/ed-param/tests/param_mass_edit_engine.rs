@@ -1,5 +1,6 @@
 //! `tests/fixtures/mass_edit_engine` is made by `parity-app/Generators/ParamMassEditEngine.cs`: what scripts do in the C# in a
-//! small project of Elden Ring, and what its operations make of values. `replace.json` is tested in `search_engine/pattern.rs`.
+//! small project of Elden Ring, with the params of one game version and of several, and what its operations make of values.
+//! `replace.json` is tested in `search_engine/pattern.rs`.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -282,7 +283,7 @@ struct State {
 
 fn state(world: &World) -> State {
     world.read(|project, banks| {
-        let params = PARAMS.map(|name| (name.to_owned(), read_rows(banks.primary.get(name).unwrap())));
+        let params = banks.primary.docs().map(|doc| (doc.name.clone(), read_rows(doc)));
         let clipboard = project.parts.get::<Clipboard>().unwrap();
         let doc = clipboard.param.map(|doc| banks.doc(doc).unwrap());
         let variables = project.parts.get::<Variables>().unwrap().0.iter().map(|(name, value)| {
@@ -294,7 +295,7 @@ fn state(world: &World) -> State {
             format!("{name}:{kind}={value}")
         });
         State {
-            params: params.into(),
+            params: params.collect(),
             clipboard: clipboard.rows.iter().map(|row| read_row(doc.unwrap(), row)).collect(),
             copied: doc.map(|doc| doc.name.clone()).unwrap_or_default(),
             variables: variables.collect(),
@@ -308,7 +309,7 @@ fn try_script(world: &World, context: &str, script: &str) -> Case {
     let before = state(world);
     let result = world.apply(script);
     let after = state(world);
-    let params = PARAMS.map(|name| (name.to_owned(), changes(&before.params[name], &after.params[name])));
+    let params = before.params.iter().map(|(name, rows)| (name.clone(), changes(rows, &after.params[name])));
     let copies = |state: &State| {
         let of = |row| line(row, &before.params[&state.copied]);
         std::iter::once(state.copied.clone()).chain(state.clipboard.iter().map(of)).collect::<Vec<_>>()
@@ -323,7 +324,7 @@ fn try_script(world: &World, context: &str, script: &str) -> Case {
         }
         .to_owned(),
         text: result.text,
-        params: params.into_iter().filter(|(_, lines)| !lines.is_empty()).collect(),
+        params: params.filter(|(_, lines)| !lines.is_empty()).collect(),
         clipboard: Some(copies(&after)).filter(|copied| *copied != copies(&before)),
         variables: Some(after.variables.clone()).filter(|variables| *variables != before.variables),
     };
@@ -386,7 +387,9 @@ fn instead(case: &mut Case) {
             case.variables = lines(&[]);
         }
         // `clear` behind the comments at the start
-        script if script.starts_with("##") && script.contains("\nclear;") => case.clipboard = lines(&[""]),
+        script if script.starts_with("##") && script.contains("\nclear;") && case.context.is_empty() => {
+            case.clipboard = lines(&[""]);
+        }
         // In the C# the name of the variable is the value of `x`, `100`
         "vars $x: + 1" => case.variables = lines(&["x:Int32=101", "name:String=Sword", "half:Double=0.5"]),
         // The messages of the search are its own
@@ -408,10 +411,87 @@ fn instead(case: &mut Case) {
     }
 }
 
-/// Every script is tried first, which changes nothing and says the same.
 #[test]
 fn scripts_do_what_csharp_does() {
-    let Scripts { files, scripts } = fixture("scripts");
+    compare(fixture("scripts"), instead);
+}
+
+/// The game, the project and the other one don't have the same versions of the params.
+#[test]
+fn versions_can_be_mixed() {
+    for (world, scripts) in fixture::<Vec<Scripts>>("versions").into_iter().enumerate() {
+        compare(scripts, |case| instead_with_versions(world, case));
+    }
+}
+
+/// As [`instead`], where a param doesn't have a field that another one has. The C# took it for modified, and read what the
+/// row had in this place. When it was one of bytes, the search failed for the whole row.
+fn instead_with_versions(world: usize, case: &mut Case) {
+    const WOLF: &str = "0: 1000|wolf|npcParamId=7|dopingSpEffect_lv0=100";
+    let is_merge = case.script.contains("auxmodified");
+    // The changes, the params with fields that were left out, and the changed rows that the C# doesn't have
+    let (text, left_out, rows) = match (world, case.script.as_str()) {
+        (0 | 1, _) if is_merge => (
+            "9 cells affected.\n  BuddyParam: 2 field(s) in 1 row(s), 2 row(s) added\n  \
+            EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  \
+            SwordArtsParam: 1 field(s) in 1 row(s), 1 row(s) added",
+            &["BuddyParam", "SwordArtsParam"][..=world],
+            &[WOLF][..],
+        ),
+        (_, _) if is_merge => (
+            "9 cells affected.\n  BuddyParam: 3 field(s) in 2 row(s), 1 row(s) added\n  \
+            EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  SwordArtsParam: 2 field(s) in 2 row(s)",
+            &[][..],
+            &[WOLF, "1: 2000|jar|y_angle=0.5"][..],
+        ),
+        (_, "BuddyParam: id 1000: arenaHostileSpEffect_5: = aux other") => {
+            ("0 cells affected.", &["BuddyParam"][..], &[][..])
+        }
+        (_, "SwordArtsParam: id 100: swordArtsTypeNew: = aux other") => {
+            ("0 cells affected.", &["SwordArtsParam"][..], &[][..])
+        }
+        (_, "SwordArtsParam: id 100: iconId|swordArtsTypeNew|useMagicPoint_L1: + aux other") => (
+            "2 cells affected.\n  SwordArtsParam: 2 field(s) in 1 row(s)",
+            &["SwordArtsParam"][..],
+            &["0: 100|roar|useMagicPoint_L1=13|iconId=120"][..],
+        ),
+        (_, "SwordArtsParam: id 100: .*: = aux other") => (
+            "2 cells affected.\n  SwordArtsParam: 2 field(s) in 1 row(s)",
+            &["SwordArtsParam"][..],
+            &["0: 100|roar|textId=1|useMagicPoint_L1=9"][..],
+        ),
+        (_, "BuddyParam: id 1000: modified: = vanilla") => (
+            "1 cells affected.\n  BuddyParam: 1 field(s) in 1 row(s)",
+            &["BuddyParam"][..],
+            &["0: 1000|wolf|x_offset=1"][..],
+        ),
+        (_, "SwordArtsParam: modified: modified: = vanilla") => (
+            "1 cells affected.\n  SwordArtsParam: 1 field(s) in 1 row(s)",
+            &["SwordArtsParam"][..],
+            &["0: 100|roar|textId=1"][..],
+        ),
+        _ => return,
+    };
+    case.outcome = "SUCCESS".to_owned();
+    case.text = text.to_owned();
+    if !left_out.is_empty() {
+        let header = "Some fields were left as they are, because the other version of the param doesn't have them:";
+        case.text += &format!("\n{header}\n- {}", left_out.join("\n- "));
+    }
+    let rows = rows.iter().map(|row| (*row).to_owned());
+    if is_merge {
+        // Behind the IDs. The rest was right, but for a field that got what was in the place of a part of it
+        case.params.get_mut("BuddyParam").unwrap().splice(1..1, rows);
+        let swords = case.params.get_mut("SwordArtsParam").unwrap();
+        swords[0] = swords[0].replace("|shieldIconType=-56", "");
+    } else {
+        case.params = BTreeMap::from([(left_out[0].to_owned(), rows.collect())]);
+        case.params.retain(|_, rows: &mut Vec<_>| !rows.is_empty());
+    }
+}
+
+/// Every script is tried first, which changes nothing and says the same.
+fn compare(Scripts { files, scripts }: Scripts, instead: impl Fn(&mut Case)) {
     let world = World::of(&files);
     let mut wrong = Vec::new();
     for mut case in scripts {
@@ -533,7 +613,9 @@ fn templates_are_read_like_in_csharp() {
     for case in fixture::<Vec<TemplateCase>>("templates") {
         let template = Template::parse("a", &case.text);
         assert_eq!((&template.preamble, &template.inputs), (&case.preamble, &case.inputs), "{:?}", case.text);
-        assert_eq!(template.script(), case.script);
+        // The first command of the C# is a comment, up to the first `;`
+        let script = case.script.replacen("\nclear;\nclearvars;\n", "\nclearvars;\n", 1);
+        assert_eq!(template.script(), script);
     }
 }
 
@@ -553,8 +635,8 @@ fn understands_the_scripts_of_smithbox() {
         let result = world.apply(&template.script());
         // Two of them look up armor and weapons, which this project doesn't have
         let missing = match &*name {
-            "ER/GenerateAlteration.txt" => "on line 22: Couldn't find param EquipParamProtector.",
-            "ER/GenerateAffinity.txt" => "on line 41: Couldn't find param EquipParamWeapon.",
+            "ER/GenerateAlteration.txt" => "on line 21: Couldn't find param EquipParamProtector.",
+            "ER/GenerateAffinity.txt" => "on line 40: Couldn't find param EquipParamWeapon.",
             _ => "",
         };
         let expected = if missing.is_empty() { Outcome::Success } else { Outcome::ParseError };
@@ -565,6 +647,15 @@ fn understands_the_scripts_of_smithbox() {
             result.text
         );
     }
+}
+
+#[test]
+fn a_template_can_use_what_is_copied() {
+    let world = World::new();
+    world.prepare("");
+    let text = "##Paste the copied rows 1000 further\n\nclipboard: ID: + 1000;\nclipboard: paste;";
+    assert_eq!(world.run(&Template::parse("a", text).script()).changed, 4);
+    assert_eq!(world.values("EquipMtrlSetParam", "ID"), ["100", "200", "300", "1100", "1200"]);
 }
 
 #[test]
@@ -689,6 +780,14 @@ fn says_what_is_wrong() {
         "the pattern has a [ without its ]. Write \\[ to search for one",
     );
     cell(&format!("{a}: id 200: ID: = x"), "ID", "\"x\" isn't a whole number");
+    // `operate` has only the value, so whoever writes it has to ask
+    world.read(|_, banks| {
+        let words = Localization::default();
+        let field = ParamField::of(banks.primary.get(a).unwrap().param(), "showDialogCondType").unwrap();
+        let one = ["1".to_owned()];
+        let more = |value| check_field(&field, &operate("+", &Value::U8(value), &one, &words).unwrap(), &words);
+        assert!(more(2).is_ok() && more(3).is_err());
+    });
     let bytes = "\"[1|2]\" isn't valid here. Write 3 numbers from 0 to 255 like [0|0].";
     cell(&format!("{a}: id 200: disableParamReserve2: = [1|2]"), "field disableParamReserve2", bytes);
 

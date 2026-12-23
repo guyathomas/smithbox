@@ -17,9 +17,12 @@
 //! that don't have its fields.
 //!
 //! Different from the C#, where the results were clearly not meant:
-//! - A `##` line in front of a command, without a `;` at its end, was taken for a part of the command, which then found
-//!   nothing; on the first line of a script it hid the command. The scripts that come with Smithbox have such lines.
-//! - A line break in front of `newvar`, `clear` or `clearvars`, or behind the name of a function, was an error.
+//! - A `##` is for its line. It went on to the next `;`, so without one it hid the command below, or was taken for a part of
+//!   it. The scripts that come with Smithbox have such lines. But of a command of several lines, each now needs its own `##`.
+//! - A template with a preamble has no `clear` behind it, which a `##` hid in the C#. It would empty what the user copied for
+//!   the script.
+//! - A space in front of `newvar`, `clear` or `clearvars` was an error, as was a line break behind `copyN` or the name of a
+//!   function.
 //! - After a script that failed, what it copied and its variables stayed.
 //! - A message says what is wrong, where it had the text of an exception with the place in the source. In those about the
 //!   number of arguments, those needed and those there were mixed up.
@@ -33,6 +36,8 @@
 //! - A function whose search failed said that there are no elements. Now that search says why.
 //! - `selection` and `clipboard` needed a param in the view, and `clipboard` used it for functions like `average`. The
 //!   latter works without one, and uses the param that the rows were copied from.
+//! - `vanilla` and `aux` leave out the fields that the other param doesn't have because it is of another game version, and the
+//!   result names the params. They took what was in this place of the row, of whatever field, or failed.
 //! - Fields of params of other projects were changed in memory, but never saved. They are left out; when a command is only
 //!   for those, it fails.
 //! - `modified` and the like compare with what the commands before made of the rows, not with how it was before the script.
@@ -40,6 +45,8 @@
 //! - A row counts once for a param, also when it was pasted over in between.
 //! - At most as many rows as a param can have are copied.
 //! - A `newvar` without a `:` at the start of a template ends its inputs. The template couldn't be loaded.
+//!
+//! Rows of a param of another version are cut off or filled with zeroes when they are copied or pasted, as in the C#.
 //!
 //! `search_engine/pattern.rs` has how the patterns of `replacex` differ from those of .NET.
 //!
@@ -65,6 +72,7 @@ use ts_rs::TS;
 
 pub use commands::{FilterKind, MassEditFilter, MassEditHelp, MassEditOperation, MassEditScript, MassEditVariable};
 pub use help::{help, OperationHelp, OperationKind};
+pub use operations::check_field;
 pub use template::Template;
 
 use crate::edit_core::{Clipboard, HISTORY};
@@ -105,7 +113,7 @@ pub struct ParamStats {
     /// Rows with a changed field.
     pub rows: usize,
     pub fields: usize,
-    /// New rows.
+    /// Rows that were pasted, new ones and those that replaced one with their ID.
     pub added: usize,
 }
 
@@ -153,7 +161,7 @@ pub fn preview(project: &mut Project, view: u32, script: &str) -> Result<MassEdi
 }
 
 /// What an operation makes of the value of a field. `name` is one of [`help`], such as `+` or `replace`. The answer has the
-/// type of `value`.
+/// type of `value`, of which a field can have fewer bits: ask [`check_field`] before writing it.
 pub fn operate(name: &str, value: &Value, args: &[String], texts: &Localization) -> Result<Value> {
     let operation = help::find(help::FIELD, name);
     let operation = operation.ok_or_else(|| AppError::invalid(format!("There is no operation {name}")))?;
@@ -205,12 +213,17 @@ fn success(done: Done, words: &Localization) -> MassEditResult {
     if done.params.len() > MOST_PARAMS {
         lines.push(format!("  ... (+{})", done.params.len() - MOST_PARAMS));
     }
-    if !done.warnings.is_empty() {
-        lines.push(words.get("PARAM_MassEdit_Result_Search_Warnings").to_owned());
-        lines.extend(done.warnings.iter().take(MOST_WARNINGS).map(|warning| format!("- {warning}")));
-    }
-    if done.warnings.len() > MOST_WARNINGS {
-        lines.push(format!("- ... (+{})", done.warnings.len() - MOST_WARNINGS));
+    for (header, details) in [
+        ("PARAM_MassEdit_Result_Search_Warnings", &done.warnings),
+        ("PARAM_ME_Result_Other_Versions", &done.other_versions),
+    ] {
+        if !details.is_empty() {
+            lines.push(words.get(header).to_owned());
+            lines.extend(details.iter().take(MOST_WARNINGS).map(|detail| format!("- {detail}")));
+        }
+        if details.len() > MOST_WARNINGS {
+            lines.push(format!("- ... (+{})", details.len() - MOST_WARNINGS));
+        }
     }
     MassEditResult { outcome: Outcome::Success, text: lines.join("\n"), changed: done.changed, params: done.params }
 }

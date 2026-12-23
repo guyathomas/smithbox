@@ -24,8 +24,8 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
 {
     public string Crate => "ed-param";
 
-    private const string A = "EquipParamAccessory", M = "EquipMtrlSetParam", S = "ShopLineupParam", G = "GrassTypeParam", P = "MenuPropertyLayoutParam";
-    private static readonly string[] Params = [A, M, S, G, P];
+    private const string A = "EquipParamAccessory", M = "EquipMtrlSetParam", S = "ShopLineupParam", G = "GrassTypeParam", P = "MenuPropertyLayoutParam", B = "BuddyParam", W = "SwordArtsParam";
+    private const int Old = 10061000, New = 11601000;
 
     public void Generate(Fixtures fixtures)
     {
@@ -47,17 +47,9 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
         var temp = Directory.CreateTempSubdirectory("ParamMassEditEngine").FullName;
         try
         {
-            var files = new Dictionary<string, string>();
-            foreach (var folder in new[] { "game", "project", "other" })
-            {
-                var bytes = Regulation(folder);
-                Directory.CreateDirectory(Path.Join(temp, folder));
-                File.WriteAllBytes(Path.Join(temp, folder, "regulation.bin"), bytes);
-                files[$"{folder}/regulation.bin"] = Convert.ToBase64String(bytes);
-            }
-            var view = View(temp);
-            fixtures.Json("mass_edit_engine/operations.json", Operations(view.MassEdit.FieldOps));
-            fixtures.Json("mass_edit_engine/scripts.json", new { Files = files, Scripts = Scripts.Concat(BundledScripts.Select(s => ("", Bundled(s)))).Select(s => Run(view, s.Item1, s.Item2)).ToArray() });
+            fixtures.Json("mass_edit_engine/operations.json", Operations(new(null)));
+            fixtures.Json("mass_edit_engine/scripts.json", RunAll(temp, [A, M, S, G, P], (New, New, New), Scripts.Concat(BundledScripts.Select(s => ("", Bundled(s))))));
+            fixtures.Json("mass_edit_engine/versions.json", VersionScripts.Select(v => RunAll(temp, [A, B, W], v.Versions, v.Texts.Select(t => ("param only", t)))).ToArray());
             fixtures.Json("mass_edit_engine/templates.json", Templates(temp).ToArray());
         }
         finally
@@ -67,6 +59,21 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
     }
 
     // ---- The project ----
+
+    /// <summary>Runs scripts in a project with these params, beside a game and another project.</summary>
+    private static object RunAll(string temp, string[] names, (int Game, int Project, int Other) versions, IEnumerable<(string Context, string Text)> scripts)
+    {
+        var files = new Dictionary<string, string>();
+        foreach (var (folder, version) in new[] { ("game", versions.Game), ("project", versions.Project), ("other", versions.Other) })
+        {
+            var bytes = Regulation(folder, names, version);
+            Directory.CreateDirectory(Path.Join(temp, folder));
+            File.WriteAllBytes(Path.Join(temp, folder, "regulation.bin"), bytes);
+            files[$"{folder}/regulation.bin"] = Convert.ToBase64String(bytes);
+        }
+        var view = View(temp);
+        return new { Files = files, Scripts = scripts.Select(s => Run(view, s.Context, s.Text)).ToArray() };
+    }
 
     private static ParamEditorView View(string temp)
     {
@@ -117,13 +124,13 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
         return view;
     }
 
-    /// <summary>Three versions of the same params, with fields of every type that a param of this game has.</summary>
-    private static byte[] Regulation(string folder)
+    /// <summary>What a game, a project and another one have in the same params, with fields of every type that a param of this game has.</summary>
+    private static byte[] Regulation(string folder, string[] names, int version)
     {
-        var files = Params.Select((name, index) =>
+        var files = names.Select((name, index) =>
         {
             var def = PARAMDEF.XmlDeserialize(Path.Join("Assets", "PARAM", "ER", "Defs", $"{name}.xml"), true);
-            var param = new Param(def, false, 11601000)
+            var param = new Param(def, false, (ulong)version)
             {
                 Format2D = Param.FormatFlags1.Flag01 | Param.FormatFlags1.LongDataOffset | Param.FormatFlags1.OffsetParamType,
                 Format2E = Param.FormatFlags2.UnicodeRowNames | Param.FormatFlags2.Flag02 | Param.FormatFlags2.Flag04,
@@ -132,7 +139,7 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
             Add(param, name, folder);
             return new BinderFile(Binder.FileFlags.Flag1, index, $"N:/GAME/data/param/{name}.param", param.Write());
         }).ToList();
-        var binder = new BND4 { Files = files, Version = "11601000", Compression = DCXType.DCX_ZSTD };
+        var binder = new BND4 { Files = files, Version = version.ToString(), Compression = DCXType.DCX_ZSTD };
         return SFUtil.EncryptERRegulation(binder, new byte[16]);
     }
 
@@ -143,7 +150,9 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
             var row = new Param.Row(id, rowName, param);
             foreach (var (field, value) in values)
             {
-                var column = param[field];
+                // Not every version has every field
+                if (param[field] is not { } column)
+                    continue;
                 column.SetValue(row, value is byte[] ? value : Convert.ChangeType(value, column.ValueType, CultureInfo.InvariantCulture));
             }
             param.AddRow(row);
@@ -177,6 +186,16 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
             case G:
                 Row(1, "grass", ("model0Name", "AEG001"), ("flatTextureName", "grass ü 鍵"), ("lodRange", 3), ("flatSlant", -5), ("baseDensity", 1.5));
                 Row(2, "reeds", ("model0Name", isProject ? "AEG002_0123456789" : "AEG002"), ("billboardTextureName", "a.b"));
+                break;
+            case B:
+                Row(1000, "wolf", ("npcParamId", isOther ? 7 : 5), ("x_offset", isProject ? 2 : 1), ("dopingSpEffect_lv0", isOther ? 100 : -1), ("arenaDopingSpEffect_1", 10), ("arenaHostileSpEffect_5", isProject ? 20 : 30));
+                Row(2000, "jar", ("npcParamId", 6), ("y_angle", isOther ? 0.5 : 0));
+                if (isOther)
+                    Row(3000, "knight", ("npcParamId", 8), ("arenaHostileSpEffect_5", 40));
+                break;
+            case W:
+                Row(100, "roar", ("textId", isProject ? 2 : 1), ("useMagicPoint_L1", isOther ? 9 : 4), ("shieldIconType", 3), ("swordArtsTypeNew", isProject ? 300 : 200), ("iconId", 60));
+                Row(200, "kick", ("useMagicPoint_L1", isOther ? 8 : 5), ("shieldIconType", 1), ("swordArtsTypeNew", 201));
                 break;
             default:
                 Row(10, "layout", ("LayoutPath", "Menu/Path"), ("PropertyID", 5));
@@ -232,23 +251,20 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
                 break;
         }
 
-        var before = Params.ToDictionary(p => p, p => Rows(bank.Params[p]));
+        var before = bank.Params.ToDictionary(p => p.Key, p => Rows(p.Value));
         string[] Clipboard() => bank.ClipboardRows.Select(r => Line(Read(r), before[bank.ClipboardParam])).Prepend(bank.ClipboardParam ?? "").ToArray();
         string[] Variables() => MassParamEdit.massEditVars.Select(v => $"{v.Key}:{v.Value.GetType().Name}={v.Value}").ToArray();
         string[] IfOther(string[] now, string[] then) => now.SequenceEqual(then) ? null : now;
         var (copied, defined) = (Clipboard(), Variables());
         view.Selection.SortSelection();
         var (result, child) = new MassParamEditRegex(view).PerformMassEdit(bank, script, view.Selection);
-        var changed = Params.Select(p => (Param: p, Lines: Changes(before[p], Rows(bank.Params[p])))).Where(p => p.Lines.Length > 0).ToDictionary(p => p.Param, p => p.Lines);
+        var changed = bank.Params.Select(p => (Param: p.Key, Lines: Changes(before[p.Key], Rows(p.Value)))).Where(p => p.Lines.Length > 0).ToDictionary(p => p.Param, p => p.Lines);
         var (clipboard, variables) = (IfOther(Clipboard(), copied), IfOther(Variables(), defined));
 
         if (child != null && child.CanUndo())
             child.UndoAllAction();
-        foreach (var param in Params)
-        {
-            if (Changes(before[param], Rows(bank.Params[param])).Length > 0)
-                throw new InvalidOperationException($"\"{script}\" wasn't undone");
-        }
+        if (bank.Params.Any(p => Changes(before[p.Key], Rows(p.Value)).Length > 0))
+            throw new InvalidOperationException($"\"{script}\" wasn't undone");
         return new(context, script, result.Type.ToString(), WithoutTraces(result.Information), changed, clipboard, variables);
     }
 
@@ -373,7 +389,20 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
         from text in entry.Texts
         select (entry.Context, text);
 
-    private static readonly string[] BundledScripts = ["Common/FieldMerge.txt", "Common/QuickMerge.txt", "DS2/Remove Names.txt"];
+    private const string FieldMerge = "Common/FieldMerge.txt", QuickMerge = "Common/QuickMerge.txt";
+    private static readonly string[] BundledScripts = [FieldMerge, QuickMerge, "DS2/Remove Names.txt"];
+
+    /// <summary>With params of different game versions. The rows of B are larger in the new one, and in W a field took the place of two others.</summary>
+    private static IEnumerable<((int Game, int Project, int Other) Versions, string[] Texts)> VersionScripts =>
+    [
+        ((New, New, Old),
+        [
+            Bundled(FieldMerge), Bundled(QuickMerge), $"auxparam other {B}: all: copyN 2", $"auxparam other {B}: added: copy; clipboard: arenaHostileSpEffect_5: = 9; clipboard: paste", $"auxparam other {W}: all: paste",
+            $"{B}: id 1000: npcParamId: = aux other", $"{B}: id 1000: arenaHostileSpEffect_5: = aux other", $"{W}: id 100: swordArtsTypeNew: = aux other", $"{W}: id 100: iconId|swordArtsTypeNew|useMagicPoint_L1: + aux other", $"{B}: id 1000: x_offset: = auxfield other arenaHostileSpEffect_5"
+        ]),
+        ((Old, Old, New), [Bundled(FieldMerge), Bundled(QuickMerge), $"auxparam other {B}: added: copy; clipboard: paste", $"auxparam other {W}: all: paste", $"{W}: id 100: .*: = aux other"]),
+        ((Old, New, New), [Bundled(FieldMerge), Bundled(QuickMerge), $"{B}: id 1000: modified: = vanilla", $"{W}: modified: modified: = vanilla", "param .*: modified: modified: = vanilla"])
+    ];
 
     // ---- Operations ----
 
@@ -384,7 +413,7 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
     {
         object[] values =
         [
-            (sbyte)5, sbyte.MinValue, (byte)0, (byte)7, byte.MaxValue, (short)-300, (short)2, ushort.MaxValue, (ushort)3, int.MaxValue, -7, 0, uint.MaxValue, 5u, 0f, 0.1f, -2.5f, 1e10f, 16777216f, float.NaN, float.PositiveInfinity,
+            (sbyte)5, sbyte.MinValue, (byte)0, (byte)7, byte.MaxValue, (short)-300, (short)2, ushort.MaxValue, (ushort)3, int.MaxValue, -7, 0, uint.MaxValue, 5u, 0f, 0.1f, -2.5f, 1e10f, 16777216f, -0f, float.NaN, float.PositiveInfinity,
             0.1, 2.5, -1e300, 1234.5678, 1e16, new byte[] { 1, 2, 3 }, new byte[] { 0 }, "", "abc", "12", "1.50", "a.b|a"
         ];
         var all = (Dictionary<string, (string[], string, Func<object, string[], object>)>)typeof(MEOperation<object, object>).GetField("operations", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(operations);
@@ -412,7 +441,7 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
         {
             ("=", ["5", "-1", "5.0", "2.5", "abc", "", " 7 ", "1e3", "[4|5|6]", "[4]", "300", "NaN", "1,000", "0x5", "+3", "4294967296"]), ("+", ["1", "0.5", "-0.5", "0.49", "abc", "e3", "1,000", "|9]", "1e400", ""]),
             ("-", ["1", "2.5", "-0.1", "x", ""]), ("*", ["2", "0.5", "-1", "1e300", "0.1"]), ("/", ["2", "3", "0", "-0.5", "x"]), ("%", ["3", "2.5", "0", "-2"]), ("scale", ["2:100", "0.5:1", "x:1", "1:x", "-1:0"]),
-            ("replace", ["1:2", "a:", ":x", "|:||", "2:9", ".:x", "0:00"]), ("replacex", [@"(\d):$1$1", "a|b:<$0>", "(:x", "[a:x", "^:1", @"\|:", @"(?<n>\d)\D:${n}|", ".*:7"]), ("max", ["10", "-3.5", "x", "NaN", "0.05"]), ("min", ["10", "-3.5", "x", "NaN", "0.05"]),
+            ("replace", ["1:2", "a:", ":x", "|:||", "2:9", ".:x", "0:00"]), ("replacex", [@"(\d):$1$1", "a|b:<$0>", "(:x", "[a:x", "^:1", @"\|:", @"(?<n>\d)\D:${n}|", ".*:7"]), ("max", ["10", "-3.5", "x", "NaN", "0.05", "-0"]), ("min", ["10", "-3.5", "x", "NaN", "0.05", "0"]),
             ("round", ["0", "1", "2", "15", "16", "-1", "x"]), ("ceil", ["0", "x"]), ("floor", ["0", ""]), ("prepend", ["1", "a", "-", "", "[0|"])
         }
         from args in entry.Args

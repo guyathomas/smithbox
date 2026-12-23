@@ -75,7 +75,7 @@ export type ParamStats = { param: string,
  */
 rows: number, fields: number, 
 /**
- * New rows.
+ * Rows that were pasted, new ones and those that replaced one with their ID.
  */
 added: number, };
 
