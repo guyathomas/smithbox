@@ -15,6 +15,7 @@ What the agent that checked it reported.
 
 ## Found and left
 
+- `cargo clippy -p ed-material --all-targets --locked -- -D warnings` stops at two warnings (needless parentheses) in crates/sb-texture/src/format.rs of this branch, which this check was to leave alone. With `--no-deps`, which looks at ed-material only, it passes.
 - **ed-param has the same fault with loading** (crates/ed-param/src/bank/loading.rs, load): params that were edited and saved while they are loaded again are shown as before the save. Read, not tried, and outside this piece.
 - Undoing the addition of an entry or file that another view removed since is refused until that view brings it back. If that view was closed, this can't happen any more, and the older steps of the first view can't be undone either.
 - When two views change the same thing and undo in another order than they did it, undoing everything doesn't lead back to the beginning, and the file stays modified. As in C#.
@@ -30,7 +31,7 @@ What the agent that checked it reported.
 - Saving: unchanged files keep their bytes, also with the same names, after renames, deletions, a failed save, undo across saves, and changes by another program. Demon's Souls gets both of its files. 40 random runs of 250 steps each, half of them edits, a fifth saves: what counts as unmodified is always what the disk has, a save writes what was shown when it began, and every history can be undone to its end.
 - Every edit command calls `take_back` before it builds its step.
 - JSON files with unknown keys, null, doubled keys and numbers written in other ways are read as C# reads them, or refused with a message where C# throws.
-- Undoing each fix makes a test fail, for steps in several views, loading, deleted files, closed views and their searches.
+- 24 single changes of the code, most of the fixes undone among them, each with the tests of its part. 21 make a test fail; the other three are under "Not verified". 13 of them were tried before the last fixes were in.
 
 ## Not verified
 
