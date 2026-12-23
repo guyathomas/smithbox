@@ -1,0 +1,7 @@
+/target
+/target-*
+node_modules/
+/ui/dist/
+/parity/bin/
+/parity/obj/
+/app/gen/schemas/

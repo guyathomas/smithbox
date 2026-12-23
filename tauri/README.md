@@ -1,0 +1,42 @@
+# Smithbox on Tauri 3
+
+A rewrite of Smithbox in Rust with a web interface, on Tauri 3. It lives beside the C# application (`src/`), which stays
+the released program and the reference for behaviour until the rewrite covers it.
+
+## Layout
+
+Crates arrive one milestone at a time: one listed here without a folder hasn't been ported yet.
+
+| Folder | What it is |
+|---|---|
+| `crates/sb-io` | Endian-aware reader and writer, and the text encodings. Every format builds on it |
+| `crates/sb-containers` | DCX compression, binders (BND/BXF), BHD5 archives, encryption |
+| `crates/sb-params` | PARAM, PARAMDEF, PARAMTDF |
+| `crates/sb-scripts` | EMEVD, ESD, TAE, FMG, GPARAM |
+| `crates/sb-assets` | FLVER, TPF, MTD, MATBIN |
+| `crates/sb-havok` | Havok packfiles and tagfiles |
+| `parity` | C# program that writes the test fixtures with the original libraries |
+
+## Building and testing
+
+```
+cargo test                     # in this folder; needs no .NET and no game files
+dotnet run --project parity -c Release-linux -- [generator]     # rewrite the fixtures (Release-win on Windows)
+```
+
+## Porting a format
+
+A save must never change data the user didn't edit, so a port is done when it writes the bytes the C# library writes.
+
+1. Port from the C# source in `src/Andre` or `src/Havok`, not from memory or other tools' documentation. Keep the read
+   and write order the same; that is what makes the output identical. Where the C# has a quirk that affects output, keep
+   it, with a comment. Where the C# is plainly wrong, keep its output and note it for the maintainers.
+2. Implement `sb_io::SoulsFile`. A file's fields are plain public Rust fields named after the C# ones in snake_case, so
+   both sources can be read side by side. Use enums with data for class hierarchies.
+3. Never panic on file contents: damaged files and mods with odd values are normal input. Return `sb_io::Error`. Check
+   counts and offsets before allocating or indexing. No `unwrap`, unchecked arithmetic on file values or `as` casts that
+   silently lose data, unless the C# truncates the same way.
+4. Keep unknown values (`unk04`) rather than dropping them, even when they are usually constant.
+5. Add a generator in `parity/Generators/<Name>.cs` that writes files with the C# library, together with JSON of the values it reads.
+   Cover every game version, both byte orders and the empty case. Then test in `crates/<crate>/tests/`: read the file,
+   compare the values with the JSON, write it, compare the bytes. Keep a crate's fixtures under about 2 MB.

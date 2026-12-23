@@ -1,0 +1,48 @@
+# Tests the Rust rewrite (tauri/). The C# application is built by dotnet-desktop.yml.
+
+name: Tauri
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tauri/**'
+      - '.github/workflows/tauri.yml'
+  pull_request:
+    paths:
+      - 'tauri/**'
+      - '.github/workflows/tauri.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tauri-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: "Test (${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    defaults:
+      run:
+        working-directory: tauri
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Rust
+        run: rustup toolchain install --no-self-update   # the version in rust-toolchain.toml
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
