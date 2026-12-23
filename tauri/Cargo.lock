@@ -3107,6 +3107,7 @@ dependencies = [
  "flate2",
  "rayon",
  "sb-containers",
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",
@@ -3285,6 +3286,7 @@ dependencies = [
 name = "sb-mapfiles"
 version = "3.0.0"
 dependencies = [
+ "sb-fields",
  "sb-io",
  "serde",
  "serde_json",

@@ -148,7 +148,7 @@ impl FieldType {
             Self::Enum(ty) => {
                 let value = json.as_str().and_then(|name| ty.value_of(name)).or_else(|| json.as_i64());
                 match value {
-                    Some(value) if ty.repr.contains(value) => EnumValue { ty: ty.clone(), value }.into(),
+                    Some(value) if ty.accepts(value) => EnumValue { ty: ty.clone(), value }.into(),
                     _ => return Err(invalid()),
                 }
             }
