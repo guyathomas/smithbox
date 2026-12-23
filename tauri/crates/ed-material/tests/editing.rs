@@ -667,3 +667,125 @@ fn a_drag_is_one_step() {
     world.undo();
     assert_eq!(value(), matbin::ParamValue::Float2([0.5, 2.0]));
 }
+
+/// Edits a param in a view, with a text or as another edit.
+fn edit_param(world: &World, view: u32, file: u32, edit: Json) {
+    let target = json!({ "source": PARAMETERS, "objects": [file], "view": view });
+    let history = json!({ "editor": "material", "view": view });
+    world.run("props/edit", json!({ "target": target, "history": history, "edit": edit }));
+}
+
+fn set_param(world: &World, view: u32, file: u32, index: usize, value: &str) {
+    let path = format!("Params[{index}].Value");
+    edit_param(world, view, file, json!({ "kind": "Set", "path": path, "text": [value] }));
+}
+
+fn undo_in(world: &World, view: u32) -> Result<Json> {
+    world.call("edit/undo", json!({ "editor": "material", "view": view }))
+}
+
+/// The params as `name=value`.
+fn values(world: &World, file: u32) -> String {
+    let params = matbin_of(world, file).params;
+    let text = |param: &matbin::Param| format!("{}={}", param.name, Value::from(&param.value).text());
+    params.iter().map(text).collect::<Vec<_>>().join(" ")
+}
+
+/// Each view undoes its own steps, whatever others did to the same material. In C# a step holds the param itself.
+#[test]
+fn a_step_finds_its_entry_after_steps_of_another_view() {
+    let world = project("er");
+    let int = matbin::ParamValue::Int;
+    let file = with_params(&world, &[("a", int(1)), ("b", int(2)), ("c", int(3)), ("d", int(4))]);
+    assert_eq!(world.get("material/view/open", json!(null)), json!(1));
+    let remove = |view, index: usize| {
+        edit_param(&world, view, file, json!({ "kind": "Remove", "path": "Params", "index": index }));
+    };
+    let begin = values(&world, file);
+
+    set_param(&world, 0, file, 2, "30");
+    remove(1, 0);
+    assert_eq!(values(&world, file), "b=2 c=30 d=4");
+    undo_in(&world, 0).unwrap();
+    assert_eq!(values(&world, file), "b=2 c=3 d=4");
+    world.redo();
+    assert_eq!(values(&world, file), "b=2 c=30 d=4");
+    undo_in(&world, 1).unwrap();
+    assert_eq!(values(&world, file), "a=1 b=2 c=30 d=4");
+    undo_in(&world, 0).unwrap();
+    assert_eq!(values(&world, file), begin);
+
+    // One that was removed in this view, and then others in the other view
+    remove(0, 3);
+    remove(1, 0);
+    remove(1, 0);
+    undo_in(&world, 0).unwrap();
+    assert_eq!(values(&world, file), "c=3 d=4");
+    world.redo();
+    assert_eq!(values(&world, file), "c=3");
+    undo_in(&world, 0).unwrap();
+    undo_in(&world, 1).unwrap();
+    undo_in(&world, 1).unwrap();
+    assert_eq!(values(&world, file), begin);
+
+    // One that was added goes, and not what is in its place now
+    let entry = world.get("material/entry/json", json!({ "file": file, "list": "Params", "index": 0 }));
+    let paste = |view: u32, index: usize, over: bool| {
+        let args = json!({ "view": view, "file": file, "list": "Params", "index": index, "over": over, "text": entry });
+        world.run("material/entry/paste", args);
+    };
+    paste(0, 2, false);
+    remove(1, 1);
+    assert_eq!(values(&world, file), "a=1 a=1 c=3 d=4");
+    undo_in(&world, 0).unwrap();
+    undo_in(&world, 1).unwrap();
+    assert_eq!(values(&world, file), begin);
+
+    // What the other view removed or replaced has to come back first
+    let material = world.get("material/file/json", json!({ "file": file }));
+    let others: [&dyn Fn(); 3] = [&|| remove(1, 1), &|| paste(1, 1, true), &|| {
+        world.run("material/file/paste", json!({ "view": 1, "file": file, "text": material }));
+    }];
+    for other in others {
+        set_param(&world, 0, file, 1, "20");
+        other();
+        let before = values(&world, file);
+        assert_eq!(code(undo_in(&world, 0)), ErrorCode::NotFound);
+        assert_eq!(values(&world, file), before);
+        undo_in(&world, 1).unwrap();
+        undo_in(&world, 0).unwrap();
+        assert_eq!(values(&world, file), begin);
+    }
+}
+
+#[test]
+fn a_deleted_file_comes_back_after_others_were_deleted() {
+    let world = project("er");
+    world.get("material/view/open", json!(null));
+    let files = world.read(|_, bank| {
+        let binder = bank.binders().iter().find(|binder| binder.name == "allmaterial").unwrap();
+        binder.files().iter().filter(|file| file.material().is_some()).map(|file| file.id).collect::<Vec<_>>()
+    });
+    let delete = |view: u32, file: u32| world.run("material/file/delete", json!({ "view": view, "file": file }));
+    let (last, others) = files.split_last().unwrap();
+    delete(0, *last);
+    others.iter().for_each(|file| delete(1, *file));
+    undo_in(&world, 0).unwrap();
+    world.material(*last);
+    others.iter().for_each(|_| drop(undo_in(&world, 1).unwrap()));
+    files.iter().for_each(|file| drop(world.material(*file)));
+}
+
+/// The view that gets the number of a closed one starts without its steps.
+#[test]
+fn the_steps_of_a_closed_view_are_gone() {
+    let world = project("er");
+    let file = matbin(&world, "Glow");
+    world.get("material/view/open", json!(null));
+    world.run("material/file/rename", json!({ "view": 1, "file": file, "name": "other" }));
+    world.get("material/view/close", json!({ "view": 1 }));
+    assert_eq!(world.get("material/view/open", json!(null)), json!(1));
+    assert!(undo_in(&world, 1).unwrap().is_null());
+    assert_eq!(key(&world, file).rsplit('\\').next(), Some("other.matbin"));
+    assert_eq!(world.unsaved().len(), 1);
+}

@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use rayon::prelude::*;
 use sb_contract::{
-    AppError, Availability, Descriptor, Editor, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
+    AppError, Availability, Descriptor, DocId, Editor, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
 };
 use sb_edit::{wait_for_saves, DocKey, Edit, UnsavedRule};
 use sb_project::project_model::FileKind;
@@ -41,11 +41,24 @@ struct Reading<'a> {
 /// Reads the materials of the project and the game. What can't be read is in the log. A second call replaces everything,
 /// also what is unsaved.
 pub fn load(cx: &TaskContext) -> Result<()> {
+    while !load_unless_saved(cx)? {}
+    cx.progress(3, 3)
+}
+
+/// Which binders are open, and how many times each was saved.
+fn saves(project: &Project) -> Vec<(DocId, u32)> {
+    let bank = project.parts.get::<MaterialBank>();
+    bank.into_iter().flat_map(|bank| bank.binders()).map(|binder| (binder.doc, binder.saves())).collect()
+}
+
+/// `false` when the open materials were saved meanwhile. What was read can be older than that, and the next save would write
+/// it over what the user saved.
+fn load_unless_saved(cx: &TaskContext) -> Result<bool> {
     wait_for_saves(cx)?;
-    let (model, settings, text) = cx.read(|project| {
+    let (model, settings, text, before) = cx.read(|project| {
         let shared = &project.shared;
         let model = project.parts.get::<ProjectModel>()?.clone();
-        Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
+        Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>()), saves(project)))
     })?;
     let game = model.descriptor.project_type;
     let containers = Containers::new(game, &settings)?;
@@ -90,8 +103,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         (MaterialMeta::load(&text), MaterialUsage::load(&model, &text), TextureIndex::load(&model, &text));
     let mut read = Some((MaterialBank::new(game, binders), VanillaMaterials::new(&vanilla)));
     cx.edit(|project| {
-        if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
+        if project.is_saving() || saves(project) != before {
+            return Ok(false);
         }
         let (mut bank, vanilla) = read.take().ok_or_else(|| AppError::internal("Materials were loaded twice"))?;
         let views = project.parts.remove::<MaterialViews>();
@@ -115,9 +128,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         project.parts.insert(TexturePreviews::default());
         project.parts.insert(LastSearches::default());
         MaterialViews::announce(project);
-        Ok(())
-    })?;
-    cx.progress(3, 3)
+        Ok(true)
+    })
 }
 
 impl Reading<'_> {

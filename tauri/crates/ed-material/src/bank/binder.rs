@@ -4,6 +4,7 @@ use std::sync::Arc;
 use sb_contract::DocId;
 use sb_project::vfs::VfsPath;
 
+use super::entries::{EntryIds, Touched};
 use crate::material::{Change, Material, MaterialSource};
 
 /// A binder with materials, such as `/material/allmaterial.matbinbnd.dcx`.
@@ -32,6 +33,8 @@ pub struct MaterialFile {
     content: Content,
     saved: Option<Saved>,
     is_modified: bool,
+    /// Made when the material is changed first.
+    entries: Option<Box<EntryIds>>,
 }
 
 #[derive(Debug, Clone)]
@@ -85,7 +88,7 @@ impl Content {
 impl MaterialFile {
     /// One that isn't in the binder on the disk yet.
     pub(crate) fn new(id: u32, key: Arc<str>, material: Material) -> Self {
-        Self { id, key, content: Content::Material(Arc::new(material)), saved: None, is_modified: true }
+        Self { id, key, content: Content::Material(Arc::new(material)), saved: None, is_modified: true, entries: None }
     }
 
     pub fn content(&self) -> &Content {
@@ -123,7 +126,7 @@ impl Binder {
         let mut places = Places::default();
         let file = |(key, content): (Arc<str>, Content)| {
             let saved = Saved { place: places.next(&key), content: content.clone(), saves: 0 };
-            MaterialFile { id: 0, key, content, saved: Some(saved), is_modified: false }
+            MaterialFile { id: 0, key, content, saved: Some(saved), is_modified: false, entries: None }
         };
         let files: Vec<_> = files.into_iter().map(file).collect();
         let names_on_disk = Arc::new(files.iter().map(|file| file.key.clone()).collect());
@@ -133,6 +136,11 @@ impl Binder {
     pub(super) fn set_ids(&mut self, doc: DocId, ids: std::ops::Range<u32>) {
         self.doc = doc;
         self.files.iter_mut().zip(ids).for_each(|(file, id)| file.id = id);
+    }
+
+    /// How many times it was saved since it was read.
+    pub(super) fn saves(&self) -> u32 {
+        self.saves
     }
 
     /// All files in their order, also those that aren't materials.
@@ -145,10 +153,11 @@ impl Binder {
         &self.names_on_disk
     }
 
-    pub(super) fn change(&mut self, index: usize, change: &Change) -> Option<Change> {
+    pub(super) fn change(&mut self, index: usize, change: &mut Change, touched: &mut Touched) -> Option<Change> {
         let file = &mut self.files[index];
         let Content::Material(material) = &mut file.content else { return None };
-        let back = Arc::make_mut(material).change(change)?;
+        let entries = file.entries.get_or_insert_with(|| Box::new(EntryIds::new(material)));
+        let back = entries.change(Arc::make_mut(material), change, touched)?;
         file.update(self.saves);
         Some(back)
     }

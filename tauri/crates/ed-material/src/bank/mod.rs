@@ -5,6 +5,7 @@
 //! material does so with an action of `edit`.
 
 mod binder;
+mod entries;
 mod loading;
 mod saving;
 mod vanilla;
@@ -22,6 +23,7 @@ use sb_settings::Localization;
 use crate::material::{name_key, short_name, Change, Material, MaterialSource};
 
 pub use binder::{Binder, Content, MaterialFile};
+pub(crate) use entries::Touched;
 pub use loading::{load, unload, MaterialEditor};
 pub use vanilla::VanillaMaterials;
 
@@ -154,11 +156,12 @@ impl MaterialBank {
         self.named(source, name).map_or(0, |named| named.binders.len())
     }
 
-    /// Changes a material and gives the change that takes it back. Only actions call this and the next ones; one that
-    /// fails has changed nothing.
-    pub(crate) fn change(&mut self, file: u32, change: &Change) -> Result<Change> {
+    /// Changes a material and gives the change that takes it back, for the same entry when that has moved since. Only
+    /// actions call this and the next ones; one that fails has changed nothing.
+    pub(crate) fn change(&mut self, file: u32, change: &mut Change, touched: &mut Touched) -> Result<Change> {
         let (binder, index) = *self.lookup().places.get(&file).ok_or_else(gone)?;
-        self.binders[binder].change(index, change).ok_or_else(gone)
+        let gone = || AppError::not_found("What this changes isn't in the material any more");
+        self.binders[binder].change(index, change, touched).ok_or_else(gone)
     }
 
     /// Gives a file another name and gives the old one.
@@ -168,12 +171,10 @@ impl MaterialBank {
         Ok(self.binders[binder].rename(index, key))
     }
 
+    /// Behind the end is the end: steps of other views can have removed files since the index was taken.
     pub(crate) fn insert(&mut self, doc: DocId, index: usize, file: MaterialFile) -> Result<()> {
         let binder = self.binders.iter_mut().find(|binder| binder.doc == doc).ok_or_else(gone)?;
-        if index > binder.files().len() {
-            return Err(gone());
-        }
-        binder.insert(index, file);
+        binder.insert(index.min(binder.files().len()), file);
         self.lookup = OnceLock::new();
         Ok(())
     }

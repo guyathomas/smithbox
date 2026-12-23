@@ -4,13 +4,15 @@ use std::sync::Arc;
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
 
 use super::MaterialViews;
-use crate::bank::{MaterialBank, MaterialFile, EDITOR};
+use crate::bank::{MaterialBank, MaterialFile, Touched, EDITOR};
 use crate::material::Change;
 
 /// One step of the Material Editor. Each of its changes takes the place of what it replaces, so that the action always
 /// holds the way back.
 pub struct EditMaterials {
     changes: Vec<FileChange>,
+    /// The entry of each change, once it was made.
+    touched: Vec<Touched>,
     description: Description,
     /// The view that selects these files whenever the step is done, not when it is undone.
     reveal: Option<(u32, Vec<u32>)>,
@@ -35,11 +37,11 @@ impl FileChange {
     }
 
     /// Makes the change and becomes the one that takes it back. After an error neither has happened.
-    fn flip(&mut self, bank: &mut MaterialBank) -> Result<DocId> {
+    fn flip(&mut self, bank: &mut MaterialBank, touched: &mut Touched) -> Result<DocId> {
         let doc = |bank: &MaterialBank, file| bank.find(file).map_or(DocId(0), |(binder, ..)| binder.doc);
         Ok(match self {
             Self::Content(file, change) => {
-                *change = bank.change(*file, change)?;
+                *change = bank.change(*file, change, touched)?;
                 doc(bank, *file)
             }
             Self::Rename(file, key) => {
@@ -68,7 +70,8 @@ impl FileChange {
 impl EditMaterials {
     /// The changes are made in this order. An index counts what those before it did.
     pub fn new(name: impl Into<String>, changes: Vec<FileChange>) -> Self {
-        Self { changes, description: Description::new(name), reveal: None }
+        let touched = vec![Touched::default(); changes.len()];
+        Self { changes, touched, description: Description::new(name), reveal: None }
     }
 
     /// Changes of one material. `None` when there are none.
@@ -82,19 +85,23 @@ impl EditMaterials {
         Self { reveal: Some((view, vec![file])), ..self }
     }
 
+    fn flip(&mut self, change: usize, bank: &mut MaterialBank) -> Result<DocId> {
+        self.changes[change].flip(bank, &mut self.touched[change])
+    }
+
     fn run(&mut self, project: &mut Project, backwards: bool) -> Result<Changes> {
         let bank = project.parts.get_mut::<MaterialBank>()?;
         let last = self.changes.len();
         let index = |step: usize| if backwards { last - 1 - step } else { step };
         let mut docs = BTreeSet::new();
         for step in 0..last {
-            match self.changes[index(step)].flip(bank) {
+            match self.flip(index(step), bank) {
                 Ok(doc) => {
                     docs.insert(doc);
                 }
                 Err(error) => {
                     for step in (0..step).rev() {
-                        if let Err(error) = self.changes[index(step)].flip(bank) {
+                        if let Err(error) = self.flip(index(step), bank) {
                             tracing::error!("A change of a material couldn't be taken back: {error}");
                         }
                     }
