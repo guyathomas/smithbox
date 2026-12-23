@@ -1,7 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
-use parking_lot::Mutex;
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, HistoryId, Project, Result, TaskContext};
 use sb_edit::{DocKey, Edit, UnsavedRule};
@@ -184,8 +183,7 @@ pub fn load_original(cx: &TaskContext, file: u32) -> Result<()> {
     cx.edit(|project| {
         let binder = project.parts.get_mut::<HavokBank>()?.binder_mut(&path)?;
         if binder.doc(file).is_some() {
-            let original = Original { document, comparison: Mutex::default() };
-            binder.originals.insert(file, original);
+            binder.originals.insert(file, Original::new(document));
         }
         Ok(())
     })

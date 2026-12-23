@@ -21,6 +21,7 @@ pub use action::HavokAction;
 pub use aliases::{Alias, FileAliases};
 pub use change::{Change, Edits};
 pub use classes::{class_of, Class};
+pub(crate) use compare::same_value;
 pub use compare::Comparison;
 pub use doc::{HavokDoc, HavokDocs};
 pub use draft::Draft;

@@ -163,7 +163,7 @@ fn same_float(a: f32, b: f32) -> bool {
     a == b || (a.is_nan() && b.is_nan())
 }
 
-fn same_value(a: &Value, b: &Value) -> bool {
+pub(crate) fn same_value(a: &Value, b: &Value) -> bool {
     let vectors = |a: &[sb_io::Vector4], b: &[sb_io::Vector4]| {
         let parts = |v: &sb_io::Vector4| [v.x, v.y, v.z, v.w];
         a.iter().flat_map(parts).zip(b.iter().flat_map(parts)).all(|(a, b)| same_float(a, b))

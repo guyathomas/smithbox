@@ -35,9 +35,9 @@ pub use category::{is_behavior_graph, Category};
 pub use changes::{export, Clipboard, FileChange};
 pub use editor::HavokEditor;
 pub use loading::{load_original, open_binder, open_file};
+pub(crate) use names::stem;
 pub use names::{file_name, is_dcx_name};
 pub use object_names::{set_object_name, ObjectNames};
-pub use saving::pending_files;
 pub use source::{From, Source};
 pub use status::{binder_status, refresh_statuses};
 

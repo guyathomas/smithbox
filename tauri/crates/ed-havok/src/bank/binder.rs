@@ -1,5 +1,5 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use parking_lot::Mutex;
 use sb_containers::binder::FileFlags;
@@ -11,6 +11,7 @@ use sb_project::vfs::VfsPath;
 use super::container::{is_loose, Container};
 use super::names::is_dcx_name;
 use super::Category;
+use crate::behavior_core::{Behavior, Symbols};
 use crate::doc_model::Comparison;
 
 /// A binder with Havok files, or a loose file, whose list was read. It has all files of the binder, also those of other
@@ -59,11 +60,26 @@ pub(super) enum Stored {
 
 /// The game's copy of an open file.
 #[derive(Debug)]
-pub(super) struct Original {
+pub(crate) struct Original {
     /// `None` when the game doesn't have the file.
     pub document: Option<Arc<HavokDocument>>,
     /// The last comparison, for the state of the document with this number.
     pub comparison: Mutex<Option<(u64, Arc<Comparison>)>>,
+    /// Its symbols, once they were needed. `None` when it is no behavior file.
+    symbols: OnceLock<Option<Symbols>>,
+}
+
+impl Original {
+    pub(super) fn new(document: Option<Arc<HavokDocument>>) -> Self {
+        Self { document, comparison: Mutex::default(), symbols: OnceLock::new() }
+    }
+
+    /// `None` when it is no behavior file.
+    pub fn behavior(&self) -> Option<Behavior<'_>> {
+        let document = self.document.as_deref()?;
+        let symbols = self.symbols.get_or_init(|| Symbols::new(document)).as_ref()?;
+        Some(Behavior::new(document, symbols))
+    }
 }
 
 /// The files of a container as entries, without ids of the project.
@@ -134,6 +150,11 @@ impl HavokBinder {
     /// Demon's Souls and Dark Souls: a file of its own instead of a binder.
     pub fn is_loose(&self) -> bool {
         is_loose(&self.path)
+    }
+
+    /// The game's copy of a file. `None` before [`load_original`](super::load_original).
+    pub(crate) fn original(&self, file: u32) -> Option<&Original> {
+        self.originals.get(&file)
     }
 
     pub(super) fn existing(&self, file: u32) -> Result<&BinderEntry> {
