@@ -1,6 +1,6 @@
 use super::ItemId;
 use sb_fx::fxr3::FxrCurve;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
 pub enum FxFormat {
@@ -10,6 +10,27 @@ pub enum FxFormat {
     Dlse,
     /// FXR 1 and 2: DS1, DS1R, BB.
     Fxr1,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
+pub enum FxItemKind {
+    Node,
+    /// Only in FXR3.
+    Config,
+    /// Also what is shown as one: see [`FxActionRole`].
+    Action,
+    State,
+    /// An [`FxTransition`].
+    Exit,
+}
+
+/// One of the whole effects that some files of DES hold.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct FxVariant {
+    /// The same for all of a file in the game.
+    pub effect_id: i32,
+    pub root: Option<ItemId>,
+    pub states: Vec<FxState>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -28,7 +49,8 @@ pub struct FxTransition {
     /// A state's index, or -1 to end the effect.
     pub target_state: i32,
     pub condition: FxExpression,
-    /// Whether the target and the condition's values can be changed. Its shape can't.
+    /// Whether the target can be changed, as well as what `is_editable` says of the parts of the condition, but not its
+    /// shape. Never in FXR3, whose exits are changed as a whole with [`FxrEffect::edit_exit`](super::FxrEffect::edit_exit).
     pub is_editable: bool,
 }
 
@@ -45,6 +67,8 @@ pub struct FxExpression {
     pub operands: Vec<FxExpression>,
     /// The operators it can be changed to, with its own. Empty if it can't be.
     pub operators: &'static [&'static str],
+    /// Whether its operator, its number or its argument can be changed.
+    pub is_editable: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
@@ -146,7 +170,7 @@ pub struct FxAction {
     pub has_layout: bool,
     /// Whether it fits its layout. Otherwise its values are the raw data.
     pub is_typed: bool,
-    /// The actions and effects that a DLSE action calls, in the order of its values.
+    /// DLSE and FXR1: the actions and effects it calls, in the order of its values, then the records it has.
     pub calls: Vec<ItemId>,
     /// The effect it plays, or -1 if it is made to play one but has none.
     pub target_effect: Option<i32>,
@@ -162,6 +186,21 @@ pub enum FxActionRole {
     ActionData,
     /// What changes an FXR1 container.
     Modifier,
+}
+
+/// Where a value is in its action. Made from an index, it is the value itself.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ValuePath {
+    pub index: usize,
+    /// How many [`FxContent::Wrapped`] to go into from there.
+    #[serde(default)]
+    pub inner: usize,
+}
+
+impl From<usize> for ValuePath {
+    fn from(index: usize) -> Self {
+        Self { index, inner: 0 }
+    }
 }
 
 /// A value of an action, as shown rather than as stored.
@@ -185,7 +224,7 @@ pub struct FxValue {
     /// Whether it is shown in another unit than it is stored in.
     pub is_converted: bool,
     pub is_color: bool,
-    /// DLSE: the type as the file has it.
+    /// DLSE and FXR1: the type as the file has it.
     pub file_type: Option<FxFileType>,
     pub content: FxContent,
 }
@@ -212,7 +251,7 @@ pub struct FxEnumMember {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct FxFileType {
-    /// DES has its own numbers.
+    /// DES has its own numbers. -1 for a plain number in a record of FXR1.
     pub id: i32,
     pub name: Option<String>,
 }
@@ -225,14 +264,14 @@ pub enum FxContent {
     Curve(FxCurveContent),
     /// None if the action's lists end before it.
     List(Option<Vec<i32>>),
-    /// DLSE: taken from the arguments that the effect was called with.
+    /// DLSE and FXR1: taken from the arguments that the effect was called with.
     Argument {
         index: i32,
         extra: Vec<i32>,
     },
-    /// DLSE: an action or effect that is called.
+    /// DLSE and FXR1: an action or effect that is called.
     Call(ItemId),
-    /// DLSE: another value, times a number or a colour.
+    /// DLSE and BB: another value, times a number or a colour.
     Wrapped {
         inner: Box<FxValue>,
         factor: Vec<f64>,
@@ -248,6 +287,6 @@ pub struct FxCurveContent {
     pub display_factors: [f32; 4],
     /// The format's numbers of the modifiers on it, such as 21 for FXR3's RandomDelta.
     pub modifier_types: Vec<i32>,
-    /// Whether its function, loop and number of components can't be changed, only its keys (DLSE).
+    /// Whether its function, loop and number of components can't be changed, only its keys: in DLSE and FXR1.
     pub is_shape_fixed: bool,
 }
