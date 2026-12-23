@@ -1,0 +1,14 @@
+[package]
+name = "sb-scripts"
+description = "Event, state, animation event, text and graphics param files (EMEVD, ESD, TAE, FMG, GPARAM)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap = { version = "2", features = ["serde"] }
+roxmltree = "0.20"

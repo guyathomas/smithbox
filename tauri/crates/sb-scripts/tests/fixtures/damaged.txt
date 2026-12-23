@@ -1,0 +1,4425 @@
+>fmg/DarkSouls1_be_sjis
+12 0 4FC3F486
+D5 4 98C26D1A
+DC 5E 54A2A9E8
+CB 1 33B92520
+8B 1 D4127EFE lenient
+6A 1 unreadable
+5 0 4FC3F486
+CC cut unreadable
+F4 5B 0A824C97
+1C 4 unreadable lenient
+63 ED 75FFF19B
+AB 52 549E8BE6
+6D 1 unreadable
+BD 1 B77FC245
+8E FF unreadable lenient
+45 cut unreadable
+85 FF unreadable
+86 8 unreadable
+4A 1 CF843E78
+AF 1 A41D5AA6 lenient
+65 2C unreadable
+EB 44 D2012D6A
+A9 FF FCBB07FE
+89 cut unreadable
+>fmg/DarkSouls1_be_utf16
+CE 1 B738E2F9
+174 1 81EA5951
+24 FF B39A8648
+87 0 E9AD312F
+13A 0 B39A8648 lenient
+15B B6 175E7D88
+8B 3A ABDEA410
+AF cut unreadable
+F8 4 48063E14
+67 0 E660A982 lenient
+1B 1 unreadable
+64 92 E660A982
+D0 4 2E11EABC
+1C 1 unreadable
+AE 0 6FD906C1 lenient
+176 cut unreadable
+68 FF 86A08B8F
+75 0 B39A8648
+61 FF B39A8648
+F6 FF 0124B9D7 lenient
+F5 0 215A4A53
+144 0 B39A8648
+166 1 32B06205
+1A cut unreadable
+>fmg/DarkSouls1_be_utf16_empty
+7 20 0A70FBEA
+1B 4 unreadable
+19 1 unreadable
+17 14 0A70FBEA
+14 1 0A70FBEA lenient
+17 1 0A70FBEA
+1 1 0A70FBEA
+16 cut unreadable
+4 5A 0A70FBEA
+F 0 0A70FBEA lenient
+11 FF 0A70FBEA
+18 4 unreadable
+16 8 0A70FBEA
+12 B3 0A70FBEA
+4 0 0A70FBEA lenient
+C cut unreadable
+1A 58 unreadable
+4 FF 0A70FBEA
+8 B6 unreadable
+A 4 0A70FBEA lenient
+A 0 0A70FBEA
+E 1 unreadable
+15 0 0A70FBEA
+2 cut unreadable
+>fmg/DarkSouls1_le_sjis
+8A 1 689E6AAD
+3 4 unreadable
+82 1 553E54AD
+45 0 unreadable
+3C 1A 1147DDFD lenient
+5B 2 unreadable
+65 DC unreadable
+29 cut unreadable
+96 1 E0C02FB6
+1B 17 75F4382D lenient
+2F 1 E220B006
+7E 1 unreadable
+13 E2 75F4382D
+66 2 unreadable
+1B FF 75F4382D lenient
+42 cut unreadable
+5 4 75F4382D
+9D 0 78FA6EFB
+8E 1 2FD6ABAD
+1B FF 75F4382D lenient
+67 FF 75F4382D
+57 1 unreadable
+2E 4 E220B006
+65 cut unreadable
+>fmg/DarkSouls1_le_utf16
+27 FF 263F1937
+9F 0 263F1937
+D0 7B 58667CA5
+10F EE 4E790249
+0 72 263F1937 lenient
+98 FF 27949129
+28 2 8945749F
+AC cut unreadable
+15 0 263F1937
+57 FF 5844A0E5 lenient
+1A FF unreadable
+C7 4 30B1CC80
+DE FF 269B44A9
+1B 4 unreadable
+11 1 263F1937 lenient
+12F cut unreadable
+133 0 263F1937
+A8 71 4A58BB05
+11A E5 46F570D4
+42 25 unreadable lenient
+13A FF F3FE8366
+7D 1 263F1937
+E FF unreadable
+C cut unreadable
+>fmg/DarkSouls1_le_utf16_empty
+4 0 99DFB99D
+1B 1 unreadable
+5 4 99DFB99D
+D 1 unreadable
+10 53 99DFB99D lenient
+B 1 unreadable
+E 4 unreadable
+17 cut unreadable
+10 2 99DFB99D
+A FF 99DFB99D lenient
+18 FF unreadable
+D 80 unreadable
+8 0 3B66302C
+1 1 0A70FBEA
+0 1 99DFB99D lenient
+15 cut unreadable
+1B 4 unreadable
+3 10 unreadable
+8 E2 unreadable
+10 7B 99DFB99D lenient
+19 4 unreadable
+7 0 99DFB99D
+15 1 99DFB99D
+1A cut unreadable
+>fmg/DarkSouls3_be_sjis
+2A B8 unreadable
+157 4 1465E3DC
+172 FF BCA2A888
+150 0 D4D94725
+90 0 5F17B533 lenient
+115 D7 46EE85FF
+3E 8 9122DDE3
+1C cut unreadable
+23 4 unreadable
+17D 4C 9C047703 lenient
+4C 0 5F17B533
+11B 2 50DED47C
+CC 4 unreadable
+1 DF unreadable
+146 69 B4289C67 lenient
+5A cut unreadable
+FA 1 D3B681CA
+147 1 B84784A6
+162 B3 B4DDCBB3
+117 0 7BF232D3 lenient
+85 1 unreadable
+34 FF unreadable
+108 0 B59195FF
+2E cut unreadable
+>fmg/DarkSouls3_be_utf16
+2D 8 5A8D2E81
+39 4 unreadable
+DC FF 8839D2C8
+91 20 41689CB3
+1C 4F unreadable lenient
+14 1 unreadable
+D5 46 3AABCD7B
+64 cut unreadable
+98 34 8E64EFFF
+6E 0 41689CB3 lenient
+3 20 unreadable
+36 40 unreadable
+50 3F 34074275
+B5 FF 589E0237
+89 8 41689CB3 lenient
+2C cut unreadable
+59 4 41689CB3
+28 0 41689CB3
+C8 40 476AFEF3
+43 0 66BD2004 lenient
+4B A unreadable
+69 80 41689CB3
+88 4 41689CB3
+41 cut unreadable
+>fmg/DarkSouls3_be_utf16_empty
+8 34 unreadable
+B E9 unreadable
+F FF unreadable
+8 5 unreadable
+1A 1 CF5FD3E4 lenient
+12 0 CF5FD3E4
+6 80 CF5FD3E4
+12 cut unreadable
+F 1 unreadable
+24 FF CF5FD3E4 lenient
+4 FF CF5FD3E4
+D 8 unreadable
+1E 1 CF5FD3E4
+22 1 unreadable
+14 1 CF5FD3E4 lenient
+A cut unreadable
+2 0 unreadable
+19 FF CF5FD3E4
+15 1 unreadable
+18 FF CF5FD3E4 lenient
+9 0 CF5FD3E4
+C 4 unreadable
+7 2C CF5FD3E4
+3 cut unreadable
+>fmg/DarkSouls3_le_sjis
+164 0 3D1A1990
+12D 1 22214152
+C7 4 3D1A1990
+B8 1 F08C3D01
+A5 FF 3D1A1990 lenient
+124 FF FA379434
+CF 1 3D1A1990
+139 cut unreadable
+10C 1 1F8B614A
+4E 80 80719C40 lenient
+10B 35 78E3FCD0
+FA 0 3D1A1990
+63 4 unreadable
+AC 4 863D2F41
+E5 8 3D1A1990 lenient
+DC cut unreadable
+5A 1 unreadable
+14B 1 A06CD4B8
+F8 0 488EA944
+28 0 3D1A1990 lenient
+125 59 5CC21B6B
+FE 8 3D1A1990
+A6 FF 3D1A1990
+71 cut unreadable
+>fmg/DarkSouls3_le_utf16
+171 1 20ECD1DA
+8C 0 unreadable
+C1 FF unreadable
+90 DC 560CE8F0
+14C 60 74AA8E00 lenient
+1BF FF 11A1FDAC
+E6 D4 9B5D0EB9
+20 cut unreadable
+E0 A0 AA132181
+1A5 9F B74B0BDD lenient
+AB FF unreadable
+34 0 9B5D0EB9
+29 1 unreadable
+194 1 6473D0CD
+F1 0 DEA61FB8 lenient
+1AF cut unreadable
+94 4 unreadable
+70 1 3140B8DF
+57 CF unreadable
+22 40 9B5D0EB9 lenient
+14E 4 93360191
+126 1 9B5D0EB9
+86 4 unreadable
+3A cut unreadable
+>fmg/DarkSouls3_le_utf16_empty
+F 0 93443CD9
+23 DC unreadable
+1F C1 93443CD9
+13 0 93443CD9
+1B FF 93443CD9 lenient
+27 4 unreadable
+1C FF 93443CD9
+B cut unreadable
+D 4 unreadable
+F 24 unreadable lenient
+15 20 unreadable
+9 FF unreadable
+12 0 93443CD9
+15 10 unreadable
+10 4 93443CD9 lenient
+4 cut unreadable
+20 FF unreadable
+11 FF 93443CD9
+12 FF 93443CD9
+1A FF 93443CD9 lenient
+F 2 unreadable
+21 1 unreadable
+25 0 93443CD9
+8 cut unreadable
+>fmg/DemonsSouls_be_sjis
+29 FF unreadable
+B7 1 7B984D79
+2D 1 04242499
+6C FF 0F5459FA
+38 FF unreadable lenient
+77 D4 unreadable
+72 0 0BB03A17
+72 cut unreadable
+87 2F 29A09520
+B5 FF F2EC6A3B lenient
+5B 0 AE9054A3
+42 1 unreadable
+78 1 unreadable
+1A FF unreadable
+67 30 1BF3A1E1 lenient
+11 cut unreadable
+23 FF E97F2C3A
+34 4 unreadable
+23 0 unreadable
+C FF unreadable lenient
+6C 1 unreadable
+12 1 0BB03A17
+32 FF unreadable
+5C cut unreadable
+>fmg/DemonsSouls_be_utf16
+88 1 unreadable
+C FF unreadable
+3F 6B unreadable
+C7 30 3B3617EB
+6A 1 DA34F600 lenient
+A2 65 unreadable
+8 FF unreadable
+123 cut unreadable
+17D 1 BE55915E
+11E FF 3C2FB79F lenient
+9A 41 unreadable
+D7 5A B82D2989
+4 4 6C7C2710
+157 1 95FA59C1
+E8 E 5746C506 lenient
+113 cut unreadable
+10C 60 399BBF87
+60 0 A300D45A
+137 3D 7ABEAFAB
+106 12 CD028A6B lenient
+14A 4 ACBAB724
+E1 0 6C7C2710
+7C 1 unreadable
+CF cut unreadable
+>fmg/DemonsSouls_be_utf16_empty
+C 0 75EFA0D2
+18 4 unreadable
+B 0 75EFA0D2
+11 FF 75EFA0D2
+5 1 75EFA0D2 lenient
+D AF unreadable
+14 1 75EFA0D2
+10 cut unreadable
+19 4 unreadable
+E 4 unreadable lenient
+14 0 75EFA0D2
+13 7E 75EFA0D2
+E 0 75EFA0D2
+17 6A 75EFA0D2
+A FF 75EFA0D2 lenient
+12 cut unreadable
+10 CC 75EFA0D2
+17 0 75EFA0D2
+5 FF 75EFA0D2
+16 FF 75EFA0D2 lenient
+A 0 75EFA0D2
+4 8 75EFA0D2
+D 4 unreadable
+1A cut unreadable
+>fmg/DemonsSouls_le_sjis
+71 1 unreadable
+22 7F unreadable
+73 4 unreadable
+76 1 unreadable
+C7 0 50422A6F lenient
+8D 0 8DC7B34D
+26 3 DFC9F2ED
+89 cut unreadable
+63 1 unreadable
+19 AF 8DC7B34D lenient
+53 7B unreadable
+B1 8C 5327C3A9
+29 0 8DC7B34D
+5E 1 unreadable
+28 98 unreadable lenient
+C6 cut unreadable
+D7 43 E5363181
+9D 7A 30137B9C
+85 1 unreadable
+76 0 8DC7B34D lenient
+8B 80 8295576D
+D1 1 B843BC11
+7E 5F unreadable
+BA cut unreadable
+>fmg/DemonsSouls_le_utf16
+DB 99 1CC50782
+CB 22 3388FDC3
+28 22 unreadable
+6E 4C unreadable
+111 54 6C027AB5 lenient
+2B 20 unreadable
+26 FF 8F2C1155
+1F cut unreadable
+46 1 9C8369B6
+2C 79 4C8ACA7A lenient
+4D DD unreadable
+64 95 ACCBF2DB
+4C 0 D685059E
+23 1 562F122F
+100 7D 0DC00995 lenient
+5B cut unreadable
+1C 1 93EEBAD2
+51 FD unreadable
+2B 0 8F2C1155
+D7 1 E4799A2E lenient
+40 FF unreadable
+38 C8 unreadable
+73 4 unreadable
+112 cut unreadable
+>fmg/DemonsSouls_le_utf16_empty
+18 40 unreadable
+1 0 0C30A541
+6 20 0C30A541
+11 D3 0C30A541
+17 1 0C30A541 lenient
+3 1 unreadable
+11 0 0C30A541
+19 cut unreadable
+9 0 unreadable
+19 0 0C30A541 lenient
+5 4 0C30A541
+14 0 0C30A541
+A FF unreadable
+19 FF unreadable
+16 1 0C30A541 lenient
+D cut unreadable
+12 0 0C30A541
+6 0 0C30A541
+3 FF unreadable
+F 1 unreadable lenient
+1A FF unreadable
+19 1 unreadable
+1A 0 0C30A541
+F cut unreadable
+>emevd/Bloodborne
+111 55 unreadable
+E34 C5 829A702A
+147 FF C6F03010
+9C1 C A9283D84
+78 1 F51457C5 lenient
+11F4 FF 154989B9
+9 0 C6F03010
+C5B cut unreadable
+175 0 C6F03010
+D3A 7F unreadable lenient
+14B 4 unreadable
+D9C 0 C6F03010
+146 4 C6F03010
+91A 0 C6F03010
+7E 63 C6F03010 lenient
+C45 cut unreadable
+116 1 C6F03010
+10C5 1 F2BF55A9
+112 4 unreadable
+8F4 0 C6F03010 lenient
+8E 1 C6F03010
+92C 1 C6F03010
+12F 4 unreadable
+F80 cut unreadable
+>emevd/Bloodborne_empty
+42 80 F43523E3
+3 FF unreadable
+18 0 F43523E3
+5C 0 F43523E3
+7B 0 F43523E3 lenient
+4A 4C F43523E3
+4E 29 F43523E3
+2A cut unreadable
+E F9 F43523E3
+22 FF F43523E3 lenient
+67 1 F43523E3
+40 4 F43523E3
+4E E0 F43523E3
+2D 1 F43523E3
+3C 4 F43523E3 lenient
+68 cut unreadable
+50 0 F43523E3
+21 1 F43523E3
+7B 4 F43523E3
+88 0 F43523E3 lenient
+A 20 unreadable
+15 FF unreadable
+61 FB unreadable
+55 cut unreadable
+>emevd/Bloodborne_wide
+D6 80 7245A73B
+20B 75 unreadable
+5 0 unreadable
+9B 80 unreadable
+177 0 5C3201AD lenient
+F1 5C 07F1A3B6
+129 A9 unreadable
+59 cut unreadable
+D5 0 7245A73B
+227 0 7245A73B lenient
+98 FF unreadable
+94 FF 0A502850
+67 20 7245A73B
+23 1 7245A73B
+EB 4 unreadable lenient
+13E cut unreadable
+121 5E 7F6950D6
+22F FF unreadable
+47 10 7245A73B
+270 E8 77E9149F lenient
+7A 0 7245A73B
+57 BA 7245A73B
+174 0 38CD9B56
+95 cut unreadable
+>emevd/DarkSouls1
+178 0 AF658F8C
+948 CF unreadable
+B2 0 B92A2432
+3A3 0 B92A2432
+E 1 B92A2432 lenient
+AC9 FF 49471EA2
+EF 47 unreadable
+4CA cut unreadable
+16A 7A unreadable
+7FE 80 unreadable lenient
+60 0 C8447FE8
+C97 13 964F95CD
+5B FF unreadable
+AA8 FF B38B7EE0
+64 2 65052944 lenient
+5B5 cut unreadable
+31 FF B92A2432
+68E 2 F49070B8
+D3 8 unreadable
+4A FF unreadable lenient
+F0 1 8602058D
+FD F8 D4F84C36
+C1 FF unreadable
+C36 cut unreadable
+>emevd/DarkSouls1BE
+D7 1 AA07B928
+23D 1 unreadable
+17A 80 unreadable
+20 5C unreadable
+53 0 4DE1B262 lenient
+D12 2A 5AFD2AB4
+138 4 unreadable
+26 cut unreadable
+7D FF unreadable
+93E 89 AEC93A92 lenient
+AC 57 unreadable
+C2D FF 1B5838FE
+123 1 4DE1B262
+452 1 9E885CC3
+8D BE 4852AECE lenient
+D90 cut unreadable
+B8 56 unreadable
+790 21 C0ABF169
+134 FF 64AC754F
+9B1 FF 2D677DB0 lenient
+15B 0 unreadable
+662 FF unreadable
+111 1 unreadable
+A91 cut unreadable
+>emevd/DarkSouls1BE_empty
+36 1 19E206CF
+3D 4 19E206CF
+45 4 19E206CF
+B FF unreadable
+32 0 19E206CF lenient
+42 4 19E206CF
+28 4 19E206CF
+46 cut unreadable
+2C 2 19E206CF
+42 4 19E206CF lenient
+2C 0 19E206CF
+F 44 19E206CF
+24 1 19E206CF
+16 FF 19E206CF
+53 4 19E206CF lenient
+16 cut unreadable
+28 29 19E206CF
+41 FF 19E206CF
+29 4 19E206CF
+41 4 19E206CF lenient
+6 62 unreadable
+13 0 19E206CF
+50 1B unreadable
+51 cut unreadable
+>emevd/DarkSouls1BE_wide
+2E 1 592DA880
+106 4 unreadable
+2E FF unreadable
+B2 FF unreadable
+CC 1 unreadable lenient
+63 5 unreadable
+3D 10 unreadable
+12E cut unreadable
+93 0 1DA1E243
+0 1 unreadable lenient
+EE 10 unreadable
+19 4 592DA880
+152 1 5DC77DF5
+10F 99 B77C5272
+11D 79 unreadable lenient
+1BC cut unreadable
+154 4 unreadable
+1D 0 592DA880
+49 1 unreadable
+16D 0 592DA880 lenient
+11A 11 unreadable
+9B FF unreadable
+6E 10 unreadable
+D6 cut unreadable
+>emevd/DarkSouls1_empty
+4D 1A D9E872CE
+37 0 D9E872CE
+40 FF D9E872CE
+2 EB unreadable
+25 FF D9E872CE lenient
+36 80 D9E872CE
+23 40 unreadable
+1B cut unreadable
+3 A3 unreadable
+49 1 unreadable lenient
+29 4 D9E872CE
+4E 1 D9E872CE
+11 0 D9E872CE
+18 10 D9E872CE
+53 0 D9E872CE lenient
+12 cut unreadable
+18 4 D9E872CE
+D 1 D9E872CE
+46 4 D9E872CE
+16 1 D9E872CE lenient
+20 FF unreadable
+50 4 unreadable
+4A 1 unreadable
+28 cut unreadable
+>emevd/DarkSouls1_wide
+152 0 0A7291F0
+DF 26 4CA94EC9
+69 19 unreadable
+148 9 unreadable
+40 20 64938749 lenient
+1AF FF 95D08E24
+C9 1 52F1E170
+11 cut unreadable
+F8 60 D35B60F2
+14 58 unreadable lenient
+174 0 2C2E9EEC
+3E BC unreadable
+7C 41 unreadable
+D4 80 unreadable
+E4 FF unreadable lenient
+150 cut unreadable
+107 0 64938749
+11E 0 64938749
+3F 0 64938749
+9D 1 unreadable lenient
+C9 CC 56FB7F1D
+8 CE unreadable
+35 5 unreadable
+3B cut unreadable
+>emevd/DarkSouls3
+A2 1 unreadable
+1320 0 B747630F
+135 0 944FC8F5
+13EB FF 2296EE2E
+102 FF unreadable lenient
+95D FF 944FC8F5
+174 1 944FC8F5
+A74 cut unreadable
+FB 4 unreadable
+34E E1 unreadable lenient
+BF 4 unreadable
+11F4 4 23F88681
+93 20 CB3EF1D5
+B2F 40 944FC8F5
+D3 2C unreadable lenient
+500 cut unreadable
+152 A6 1AE97A6E
+F85 FF DD016B05
+120 CD D2859FEA
+B9D 7F 8CCA93E1 lenient
+47 1 944FC8F5
+A2D 0 944FC8F5
+173 0 944FC8F5
+B64 cut unreadable
+>emevd/DarkSouls3_empty
+2C 1 28FFC40B
+6A 1 28FFC40B
+6B 0 28FFC40B
+61 4 unreadable
+82 0 28FFC40B lenient
+55 B4 28FFC40B
+19 20 28FFC40B
+49 cut unreadable
+38 D0 28FFC40B
+7 0 28FFC40B lenient
+4F 8 28FFC40B
+30 1 unreadable
+64 4 28FFC40B
+66 4 28FFC40B
+4E 4 28FFC40B lenient
+4E cut unreadable
+3C 59 28FFC40B
+A 1 unreadable
+81 FF unreadable
+21 0 28FFC40B lenient
+45 0 28FFC40B
+66 FF 28FFC40B
+42 0 28FFC40B
+16 cut unreadable
+>emevd/DarkSouls3_wide
+61 0 0DAB5BE8
+8C FF 0DAB5BE8
+71 8 0DAB5BE8
+2D9 1 3BFB2D60
+91 4F 3AFCC199 lenient
+8B 4 unreadable
+22 FF 0DAB5BE8
+43 cut unreadable
+F 10 0DAB5BE8
+75 4 0DAB5BE8 lenient
+7A 80 unreadable
+EC FF unreadable
+65 0 0DAB5BE8
+211 FF unreadable
+E8 0 63DB84BE lenient
+DA cut unreadable
+4 B2 unreadable
+19A 4 unreadable
+5F 4 0DAB5BE8
+3C 1 0DAB5BE8 lenient
+120 1 CD0683C2
+126 AE E770CC34
+17B FF unreadable
+284 cut unreadable
+>emevd/Sekiro
+66 19 B028A9E6
+9FF B1 unreadable
+7B FF unreadable
+2B 2 unreadable
+104 FF B028A9E6 lenient
+CCA 1 unreadable
+83 4 unreadable
+7DB cut unreadable
+B2 FF B028A9E6
+1A0 1 C4070D7C lenient
+DE 4 unreadable
+D7 AD B028A9E6
+162 46 unreadable
+DA4 5C B99352C2
+81 0 B028A9E6 lenient
+373 cut unreadable
+70 FF B028A9E6
+EB 4 unreadable
+D2 FF unreadable
+74B 1 unreadable lenient
+2C 0 B028A9E6
+14A 4 unreadable
+66 FF B028A9E6
+B30 cut unreadable
+>emevd/Sekiro_empty
+62 4 unreadable
+5 DF unreadable
+5C 4 15ED030A
+16 FF unreadable
+40 2 15ED030A lenient
+35 0 15ED030A
+15 4 unreadable
+29 cut unreadable
+40 4 15ED030A
+6B 1 15ED030A lenient
+F 1 15ED030A
+87 4 15ED030A
+7E 20 15ED030A
+45 FF 15ED030A
+6B 0 15ED030A lenient
+32 cut unreadable
+2E 4 15ED030A
+69 FF 15ED030A
+3C 0 15ED030A
+85 4 15ED030A lenient
+5E 80 15ED030A
+80 4 unreadable
+26 FF 15ED030A
+2B cut unreadable
+>emevd/Sekiro_past_end
+62 50 unreadable
+89 4 unreadable
+71 0 3FD7C1AE
+66 FF 3FD7C1AE
+68 5E 3FD7C1AE lenient
+38 1 3FD7C1AE
+75 FF 3FD7C1AE
+5B cut unreadable
+34 17 unreadable
+5C 1 3FD7C1AE lenient
+4F 4 3FD7C1AE
+27 4 3FD7C1AE
+91 1 D728A937
+43 0 3FD7C1AE
+17 4 unreadable lenient
+49 cut unreadable
+35 0 3FD7C1AE
+71 20 3FD7C1AE
+74 0 3FD7C1AE
+3D 34 3FD7C1AE lenient
+29 FF 3FD7C1AE
+1A FF 3FD7C1AE
+83 1 unreadable
+22 cut unreadable
+>emevd/Sekiro_wide
+DB 1 unreadable
+1A FF unreadable
+16F FF 86AD5469
+171 B3 653FD994
+60 36 unreadable lenient
+263 A3 8908AA41
+2E 4 86AD5469
+95 cut unreadable
+10F 1 unreadable
+1E 1 86AD5469 lenient
+76 FF 86AD5469
+F4 A8 22836851
+D9 FF unreadable
+71 2 86AD5469
+8B 18 unreadable lenient
+F4 cut unreadable
+136 1 86AD5469
+7A 0 86AD5469
+170 0 F193EADD
+17 78 unreadable lenient
+122 B5 DEEBF99D
+D7 0 86AD5469
+13E 1 unreadable
+15 cut unreadable
+>emeld/Bloodborne
+29 0 8B8EB86B
+18B 1 unreadable
+38 91 8B8EB86B
+5A 71 unreadable
+12E 1 8B8EB86B lenient
+1F0 63 8B8EB86B
+20 4 unreadable
+42 cut unreadable
+10 1 A4190249
+D5 A A48725C1 lenient
+EB 1 unreadable
+42 0 8B8EB86B
+170 56 EB941591
+F5 99 B6BEA9A8
+DA 1 unreadable lenient
+182 cut unreadable
+163 1 B941AE1D
+27 FF unreadable
+9 83 unreadable
+137 1 F8A316BC lenient
+113 5F 7624DA0B
+23F FF A2BB4A7A
+19 FF unreadable
+1BE cut unreadable
+>emeld/Bloodborne_empty
+25 97 unreadable
+4 1 unreadable
+1 0 unreadable
+1F 1 2340C14C
+F FF 2340C14C lenient
+11 FF unreadable
+24 1 unreadable
+41 cut unreadable
+1B 1 2340C14C
+8 25 2340C14C lenient
+1A 1 2340C14C
+17 FF 2340C14C
+4B 26 2340C14C
+44 FF 2340C14C
+4D 4 2340C14C lenient
+4 cut unreadable
+0 C5 unreadable
+49 4 2340C14C
+11 1 unreadable
+48 54 2340C14C lenient
+16 1 unreadable
+3B 4 2340C14C
+6 0 2340C14C
+1D cut unreadable
+>emeld/Bloodborne_wide
+3A 0 D3D46516
+7F 80 D3D46516
+73 F7 1723BC0E
+3B 0 D3D46516
+57 1A DB81A2A6 lenient
+86 0 F08BBBEF
+19 B0 unreadable
+39 cut unreadable
+8C FF 9AEA18D9
+8D B0 1BCD6296 lenient
+9 4 unreadable
+85 0 D3D46516
+4D FF D3D46516
+3C 1 D3D46516
+97 47 D3D46516 lenient
+75 cut unreadable
+23 0 D3D46516
+87 1 4D8D1C49
+39 40 D3D46516
+3E 4 D3D46516 lenient
+4B 0 D3D46516
+3A 0 D3D46516
+5 0 unreadable
+4D cut unreadable
+>emeld/DarkSouls1
+15F 8 3786EE36
+1A3 0 68777EDE
+31 4 unreadable
+25A 0 84649E6E
+90 0 67D8ADC8 lenient
+170 1 458DFCFC
+6F 80 unreadable
+3F cut unreadable
+B 1 unreadable
+14A 0 2647D948 lenient
+3C 1 65DD010A
+218 4E CC7F978E
+B5 FF unreadable
+B9 4 unreadable
+16D FF F90D1A6B lenient
+1B8 cut unreadable
+4C 50 unreadable
+BE 1 E386C9F4
+74 1 E6F3D15A
+1FF FF 1EA75231 lenient
+45 FF 076B3218
+104 56 2ECCAC7C
+112 FF 4FFA83E9
+104 cut unreadable
+>emeld/DarkSouls1BE
+122 FF unreadable
+25D 1 B6E266D3
+137 1 2A2363D7
+176 D4 A483C350
+136 56 943BEA0E lenient
+C8 1 041BCAF7
+C1 FF unreadable
+EB cut unreadable
+56 80 unreadable
+21F 77 DC9C3F30 lenient
+100 1 unreadable
+C5 4 unreadable
+1C 4 AC327A6C
+CB 8F 3524B807
+ED CA B37D8EDC lenient
+98 cut unreadable
+1C 4 AC327A6C
+20A 0 AC327A6C
+DA 1A unreadable
+61 FF unreadable lenient
+142 FF A0232EB7
+1D1 FF C804B483
+40 60 unreadable
+56 cut unreadable
+>emeld/DarkSouls1BE_empty
+22 4 unreadable
+33 0 E15ACC86
+31 1 unreadable
+1B C7 unreadable
+27 FF E15ACC86 lenient
+32 1 unreadable
+24 1 E15ACC86
+2F cut unreadable
+1C 40 E15ACC86
+3 2 unreadable lenient
+8 0 E15ACC86
+D 1 E15ACC86
+20 FF unreadable
+15 8 E15ACC86
+19 1B E15ACC86 lenient
+37 cut unreadable
+25 FF E15ACC86
+20 4 unreadable
+22 0 E15ACC86
+16 10 E15ACC86 lenient
+20 10 unreadable
+24 4 E15ACC86
+17 3C E15ACC86
+E cut unreadable
+>emeld/DarkSouls1BE_wide
+5D A7 32E526B0
+1 8B unreadable
+2F FE unreadable
+36 FF unreadable
+44 1 69558864 lenient
+54 D unreadable
+C FF 62617040
+38 cut unreadable
+37 4 unreadable
+50 3 9470D9A4 lenient
+7 20 unreadable
+24 2 62617040
+51 1 A9D3C67E
+54 FF unreadable
+62 10 5A756B70 lenient
+4B cut unreadable
+54 FF unreadable
+59 0 62617040
+1E 0 62617040
+26 CA 62617040 lenient
+2C 4 unreadable
+73 1 62617040
+40 1 unreadable
+1B cut unreadable
+>emeld/DarkSouls1_empty
+19 C9 unreadable
+23 4 unreadable
+E 2 6A9DE841
+1E 1 6A9DE841
+3 1 unreadable lenient
+1E 8 6A9DE841
+4 FF unreadable
+28 cut unreadable
+16 FF 6A9DE841
+2A 80 6A9DE841 lenient
+34 0 6A9DE841
+E 4B 6A9DE841
+9 0 6A9DE841
+1F 1 6A9DE841
+2B 1 6A9DE841 lenient
+2 cut unreadable
+2D 4 6A9DE841
+32 20 unreadable
+29 0 6A9DE841
+3 1 unreadable lenient
+17 22 6A9DE841
+20 4 unreadable
+21 0 6A9DE841
+5 cut unreadable
+>emeld/DarkSouls1_wide
+54 D C71B0F79
+7B 80 E84350EB
+2E 1 unreadable
+3C FF unreadable
+36 19 E84350EB lenient
+4 4 unreadable
+60 80 56C3CEFF
+79 cut E84350EB
+1B 1 unreadable
+6 FF E84350EB lenient
+2B 0 E84350EB
+3F 31 unreadable
+5 4 unreadable
+2D 5B unreadable
+64 80 114D548F lenient
+31 cut unreadable
+1E 4 E84350EB
+4D 1 unreadable
+27 75 E84350EB
+28 C3 E84350EB lenient
+44 0 A626DB20
+6F FF DC647376
+75 0 E84350EB
+75 cut E84350EB
+>emeld/DarkSouls3
+DE FF 60D5361B
+1F4 79 CC1BB6D7
+65 FF C1AFC116
+D3 19 3033D63B
+11C F8 60D5361B lenient
+3D 4 60D5361B
+DE 4 60D5361B
+2D1 cut unreadable
+AB 1 unreadable
+149 4 unreadable lenient
+46 0 60D5361B
+13C FF 60D5361B
+D8 FF D00A2529
+29D 52 CBA72FF1
+14C FF 60D5361B lenient
+125 cut unreadable
+13A 8 unreadable
+AF 7F 60D5361B
+58 8 AF2ABE8E
+28E 6F A8614C96 lenient
+CD 1 60D5361B
+15C 10 60D5361B
+2E 1 60D5361B
+60 cut unreadable
+>emeld/DarkSouls3_empty
+26 E5 unreadable
+39 FF 2340C14C
+3D 10 2340C14C
+8 64 unreadable
+29 4 2340C14C lenient
+3F 1 2340C14C
+45 4 2340C14C
+11 cut unreadable
+E 8 2340C14C
+2 0 unreadable lenient
+22 1 unreadable
+3A 1 2340C14C
+15 1 unreadable
+19 1 2340C14C
+2B FF 2340C14C lenient
+11 cut unreadable
+25 D7 unreadable
+3E E8 2340C14C
+0 49 unreadable
+E 60 2340C14C lenient
+13 4 unreadable
+49 BC 2340C14C
+17 0 2340C14C
+22 cut unreadable
+>emeld/DarkSouls3_wide
+34 4 unreadable
+87 FF 0A4D4BD6
+63 3D ED05D9F3
+49 0 C37B60B3
+27 A6 C37B60B3 lenient
+59 80 unreadable
+93 FF 3D83786E
+7D cut unreadable
+3 4 unreadable
+28 1 C37B60B3 lenient
+39 FF C37B60B3
+47 FF C37B60B3
+3A 4 C37B60B3
+90 FF A3521B34
+90 CC 5F33CE87 lenient
+6F cut unreadable
+44 6D C37B60B3
+36 0 C37B60B3
+7A 0 C37B60B3
+E 10 C37B60B3 lenient
+5F 0 C37B60B3
+1A 0 C37B60B3
+83 4C 05E66717
+8D cut unreadable
+>emeld/Duskbloods
+1C 1 8B8EB86B
+131 2C 0799BBD1
+C1 E1 32EB44A9
+74 80 436DE6EB
+2C 9D 8B8EB86B lenient
+122 F8 5E0EC787
+AB 4 unreadable
+9C cut unreadable
+3F 4 8B8EB86B
+212 5A 0C1C1C43 lenient
+49 FF unreadable
+1DC 0 CEC63424
+3F 0 8B8EB86B
+218 F D36569D1
+32 4 8B8EB86B lenient
+160 cut unreadable
+D2 2D E47FE533
+233 8B 26EDB54A
+B9 1 unreadable
+155 4 10D3BFCF lenient
+157 DA 69CE01ED
+EC FF 8B8EB86B
+71 C8 BF05B278
+18E cut unreadable
+>emeld/Sekiro
+78 10 D1F7AA35
+4C 1 A450170C
+EE 41 A450170C
+274 42 E031D3F0
+80 FF 3672219E lenient
+10A 1 unreadable
+16D FF A450170C
+D6 cut unreadable
+D9 1 unreadable
+10F 0 A450170C lenient
+F6 40 8C0A4ECC
+2E 1 A450170C
+F7 FF A3E7B3D9
+18B 0 A450170C
+85 99 F1BF4FFF lenient
+E2 cut unreadable
+87 0 A450170C
+1D6 1 CD543CC9
+E7 1 F0C42C2B
+B6 39 BEC93EB5 lenient
+B6 4 032FF408
+179 FF unreadable
+17 A6 2340C14C
+8E cut unreadable
+>emeld/Sekiro_empty
+2C 20 2340C14C
+3C 1 2340C14C
+9 1 unreadable
+17 4 unreadable
+20 8D 2340C14C lenient
+40 B7 2340C14C
+0 1 unreadable
+2B cut unreadable
+38 1 2340C14C
+42 4 2340C14C lenient
+2C FF 2340C14C
+2B 2 2340C14C
+1E 4 2340C14C
+28 0 2340C14C
+2A 0 2340C14C lenient
+33 cut unreadable
+2F 10 2340C14C
+1 1 unreadable
+20 98 unreadable
+13 B7 unreadable lenient
+33 1 unreadable
+38 0 2340C14C
+4D 4 2340C14C
+1C cut unreadable
+>emeld/Sekiro_wide
+21 91 unreadable
+5B 0 E2992D38
+46 80 E2992D38
+89 0 E2992D38
+79 1 unreadable lenient
+17 FF 2340C14C
+47 3A E2992D38
+3F cut unreadable
+8 1 unreadable
+4B 1 unreadable lenient
+50 1 D1F137BC
+94 FF 819BA797
+18 AF unreadable
+7A 4 unreadable
+3D 8 E2992D38 lenient
+46 cut unreadable
+99 1 E2992D38
+6F FF E2992D38
+8F 59 3A512057
+59 4 unreadable lenient
+28 0 E2992D38
+77 1 B523879A
+5C F7 E2992D38
+8F cut unreadable
+>luainfo/be_long_15
+11B FF B70FD51A
+182 0 88BF2E25
+130 FF 046A431A
+1D7 0 64D1534A
+1D 4 unreadable lenient
+195 0 ACC2036D
+BB C8 5A01EB03
+74 cut unreadable
+88 93 A7849BF2
+24B F4 AF426CA5 lenient
+108 2 88BF2E25
+112 1 88BF2E25
+135 5 unreadable
+146 4 unreadable
+70 A6 E0BC1FD3 lenient
+235 cut unreadable
+4D 40 unreadable
+24D F4 874EB3A5
+E6 4 unreadable
+286 0 88BF2E25 lenient
+121 1 88BF2E25
+19A CD 8F674800
+14B 40 563EAD45
+122 cut unreadable
+>luainfo/be_long_2
+1D 1 unreadable
+31 B8 687AA60F
+2 45 unreadable
+65 78 5CA894FB
+5C 4 BFBAF1DB lenient
+6D 1 2993F2C4
+11 1 04E5BB88
+58 cut unreadable
+6E 0 687AA60F
+65 72 2F2AEA99 lenient
+45 FF 7D65DE29
+3E 84 unreadable
+57 FF A71A9DEC
+19 0 687AA60F
+2D 1 687AA60F lenient
+69 cut unreadable
+26 1A unreadable
+68 0 687AA60F
+60 4 99650F3B
+F 4 687AA60F lenient
+56 74 62DC3083
+50 0 687AA60F
+61 55 6CEA882F
+26 cut unreadable
+>luainfo/be_long_3
+24 D3 unreadable
+4E 0 8B7224AE
+7 0 unreadable
+F 1 unreadable
+4C 4 unreadable lenient
+49 0 8B7224AE
+1B 73 8B7224AE
+B cut unreadable
+4 0 8B7224AE
+2B 1 8876C99B lenient
+A 4 unreadable
+4D 4 unreadable
+66 10 5785795E
+34 FF unreadable
+8 0 8B7224AE lenient
+53 cut unreadable
+41 1 8B7224AE
+78 5 8B7224AE
+5E FF 4BA70955
+45 0 8B7224AE lenient
+19 3D 8B7224AE
+6D 67 DFEA375A
+63 0 B6BE65A6
+4B cut unreadable
+>luainfo/be_short_1
+8 8A unreadable
+23 0 B7A81D93
+1A 4 unreadable
+B FF unreadable
+1D 1 F4029767 lenient
+6 4 unreadable
+2C 34 B3519B23
+F cut unreadable
+29 1 1F6D97F7
+0 1 unreadable lenient
+2A 31 685A0FEE
+12 51 94536DBB
+D 35 unreadable
+25 FF BE2275B5
+25 E1 4C7B6CE7 lenient
+22 cut unreadable
+25 1 27501B87
+12 1 1D59FF2B
+25 FF BE2275B5
+28 FF 19A3378B lenient
+2B 31 9CC3A944
+20 7C 801AD99B
+1D 21 unreadable
+13 cut unreadable
+>luainfo/be_short_15
+124 0 DCBEE7C7
+105 58 602FC995
+130 1 AD261515
+60 0 BA0F0B35
+118 4 AD1C3E00 lenient
+FE 0 BA0F0B35
+11E 1 6A0BB613
+37 cut unreadable
+A5 39 unreadable
+132 0 F9D76FBA lenient
+86 0 D7A0E860
+E9 4 unreadable
+C7 FF unreadable
+C4 4 unreadable
+7E FF BA0F0B35 lenient
+D cut unreadable
+4A 0 B33506A6
+CA FF unreadable
+10 4 FD88BA41
+51 0 BA0F0B35 lenient
+C2 E D0BAD891
+138 0 718FACF7
+115 1 B664BD49
+99 cut unreadable
+>luainfo/be_short_2
+28 4 unreadable
+4 8 unreadable
+18 4 unreadable
+3D 1 D6AFA6C8
+2B 8F unreadable lenient
+1 59 unreadable
+3D 1 D6AFA6C8
+3E cut D6AFA6C8
+6 0 D6AFA6C8
+3C 0 D6AFA6C8 lenient
+33 4C 39805028
+2 51 unreadable
+30 4B 5755F35C
+31 1 BF224F56
+8 FF unreadable lenient
+28 cut unreadable
+5 4 unreadable
+35 67 D30BA43C
+29 1 unreadable
+17 34 8AE1CB77 lenient
+2B 12 8BAC1A94
+26 4 unreadable
+2 45 unreadable
+7 cut unreadable
+>luainfo/le_long_1
+27 4 552D289F
+3B FF 49E02C9E
+17 0 552D289F
+2C 31 CB1AF46C
+34 B1 3123ECC2 lenient
+22 4 unreadable
+45 0 552D289F
+48 cut 552D289F
+14 5 unreadable
+17 8 552D289F lenient
+7 D unreadable
+3B 21 24357D7C
+2E 0 A3785DD7
+5 80 unreadable
+1 0 unreadable lenient
+3 cut unreadable
+16 4 unreadable
+23 4 unreadable
+23 3F unreadable
+19 1 unreadable lenient
+25 2 552D289F
+0 D5 unreadable
+10 F4 FB8A670B
+14 cut unreadable
+>luainfo/le_long_15
+16C 80 9F9ABFF4
+2E 0 9F9ABFF4
+125 4 9F9ABFF4
+1EB 40 C2181534
+18 19 3FAF51A2 lenient
+5 F5 unreadable
+144 1 711EC73C
+2CD cut 9F9ABFF4
+11B 10 56304484
+172 FF unreadable lenient
+AA 0 9F9ABFF4
+8B AC AE67EED0
+55 40 9F9ABFF4
+161 63 4C004580
+B7 4 78944A2C lenient
+115 cut unreadable
+106 1 unreadable
+197 4 1804DFC8
+85 FF 9F9ABFF4
+265 0 9F9ABFF4 lenient
+17D E0 BC338ED4
+FF 4 DD16CE16
+77 0 9F9ABFF4
+194 cut unreadable
+>luainfo/le_long_2
+15 FF unreadable
+34 4 65DA02B7
+30 FF unreadable
+3D 0 65DA02B7
+32 1 unreadable lenient
+7 4 unreadable
+1C FF 65DA02B7
+1C cut unreadable
+41 1 2029BAAC
+45 1 48846F4C lenient
+E 1 unreadable
+9 4 unreadable
+20 0 65DA02B7
+17 0 65DA02B7
+19 8 unreadable lenient
+37 cut unreadable
+11 0 98414173
+3A 12 unreadable
+44 70 DBC7B4DF
+39 0 65DA02B7 lenient
+3D FF 65DA02B7
+33 FF unreadable
+29 AF 32936EAF
+4F cut 65DA02B7
+>luainfo/le_short_1
+12 0 847667FC
+3 FF unreadable
+4 1 847667FC
+15 0 847667FC
+22 B1 BE25747C lenient
+28 FF 847667FC
+20 46 13201B2C
+A cut unreadable
+B 0 847667FC
+11 12 18284244 lenient
+0 CC unreadable
+18 86 unreadable
+14 0 unreadable
+16 FF unreadable
+19 FF unreadable lenient
+7 cut unreadable
+1D 4 unreadable
+22 0 E41FA7A5
+1F 4 unreadable
+11 3A ED7E16DC lenient
+6 1 unreadable
+7 40 unreadable
+A 0 847667FC
+D cut unreadable
+>luainfo/le_short_15
+84 1 A8D9CA1D
+79 44 unreadable
+4D FF unreadable
+19B FF DE94C512
+164 0 DDE0227C lenient
+F0 0 8DA62380
+AC 0 5D6E759C
+AC cut unreadable
+6F 1 unreadable
+28 30 DCD8810C lenient
+A2 1 5D6E759C
+171 63 DEDE5466
+66 1 unreadable
+148 1 CEBAC8BC
+C9 0 188007D9 lenient
+104 cut unreadable
+78 FF 389154F2
+13C FF E5A166E9
+14F 1 4552FC6D
+1A6 70 35A8DA8C lenient
+ED 1 E2E997E3
+4 D unreadable
+7F 0 5D6E759C
+1AD cut unreadable
+>luainfo/le_short_2
+47 4 91A09F34
+47 0 91A09F34
+B 4 unreadable
+4D 0 91A09F34
+2C 5 unreadable lenient
+36 24 A5039498
+20 3E 707C5128
+1 cut unreadable
+4B 6C 91A09F34
+3E 30 C2BC70F4 lenient
+4E 4 91A09F34
+2F 8 unreadable
+11 94 FCA94740
+1A 80 unreadable
+35 6D 0E63B21C lenient
+17 cut unreadable
+49 36 91A09F34
+1C 1 91A09F34
+3D 0 601BC0A1
+3F FF 8CCECCD5 lenient
+41 1 BDFC73D4
+18 1 118C2E9B
+6 1 unreadable
+21 cut unreadable
+>luagnl/be_long_0
+C 75 69691905
+8 10 69691905
+D 4 69691905
+1 FF unreadable
+C FF 69691905 lenient
+E 1 69691905
+5 8 unreadable
+E cut 69691905
+9 FF 69691905
+9 1 69691905 lenient
+9 4 69691905
+9 AE 69691905
+6 1 unreadable
+8 FF 69691905
+8 0 69691905 lenient
+8 cut 69691905
+1 FF unreadable
+5 2 unreadable
+6 1 unreadable
+4 4 unreadable lenient
+A 97 69691905
+C 0 69691905
+C B4 69691905
+2 cut unreadable
+>luagnl/be_long_1
+24 4 E7CFFA29
+2F E1 3601BAED
+21 0 022E29CD
+D 5D unreadable
+5 E1 unreadable lenient
+13 6D A40BD567
+B 4 unreadable
+16 cut unreadable
+17 EC 4B4FE16D
+3 0 3601BAED lenient
+1C 0 3601BAED
+23 34 59AF4661
+28 D4 3601BAED
+2E 1 3601BAED
+1D FF C5D366C3 lenient
+14 cut unreadable
+E 4E unreadable
+8 4 unreadable
+1 8 unreadable
+10 4 1A32C779 lenient
+1D 0 B3590722
+1F 7D 19D88CF6
+C 1 unreadable
+28 cut 3601BAED
+>luagnl/be_long_12
+2 4 unreadable
+3C 4 unreadable
+1E 0 B4724058
+A1 0 E99AF833
+24 40 unreadable lenient
+7F 0 9CAE0DB7
+57 FF unreadable
+1F cut unreadable
+46 0 B4724058
+43 1 B4724058 lenient
+84 0 B4724058
+8 4 B4724058
+A6 FF BB13F71F
+AC 49 782CC2A1
+65 0 B4724058 lenient
+3C cut unreadable
+40 A4 B4724058
+3E 0 B4724058
+8B 1 68ACE828
+17 30 332F0011 lenient
+3C 4 unreadable
+43 0 B4724058
+E 1 unreadable
+74 cut unreadable
+>luagnl/be_short_0
+E 1 69691905
+6 1 unreadable
+C 12 69691905
+7 1 88811F75
+5 4 unreadable lenient
+3 4 220E021D
+B 1 69691905
+1 cut unreadable
+F 0 69691905
+0 4 52EC2C55 lenient
+F 4 69691905
+5 1 unreadable
+6 4 unreadable
+8 FF 69691905
+E 4 69691905 lenient
+9 cut 69691905
+7 0 69691905
+F 4 69691905
+D FF 69691905
+F FF 69691905 lenient
+1 2 unreadable
+8 80 69691905
+2 DD unreadable
+3 cut unreadable
+>luagnl/be_short_1
+C 80 6D69DD5A
+A 0 6D69DD5A
+0 FF unreadable
+4 4 unreadable
+F 1 6D69DD5A lenient
+B 7A 6D69DD5A
+E 1 6D69DD5A
+2 cut unreadable
+8 0 220E021D
+9 0 5C696AA5 lenient
+3 DA unreadable
+1 20 unreadable
+B FF 6D69DD5A
+8 0 220E021D
+6 0 6D69DD5A lenient
+F cut 6D69DD5A
+6 9F unreadable
+8 1 290090E7
+6 FF unreadable
+C 0 6D69DD5A lenient
+5 0 6D69DD5A
+D 1 6D69DD5A
+C 1 6D69DD5A
+2 cut unreadable
+>luagnl/be_short_12
+73 69 8A1AD767
+4 80 unreadable
+35 73 335D1947
+58 0 36D88FA6
+48 1 8656EBDA lenient
+2B 82 E832AB32
+9F 40 F3494F13
+26 cut unreadable
+3D 34 52150DA7
+8A 0 E416ACD2 lenient
+7D 20 56DCC6E4
+86 0 D09C78B3
+38 7F 418A7933
+28 3F unreadable
+32 FF unreadable lenient
+64 cut unreadable
+8A 76 D6EB42DF
+30 8A unreadable
+80 FF 81A058B4
+5A FD 324F352E lenient
+2B 82 E832AB32
+3B 34 31EA3B07
+67 0 EAC22C50
+72 cut unreadable
+>luagnl/le_long_0
+2 40 unreadable
+8 20 69691905
+8 0 69691905
+F 1 69691905
+A 1 69691905 lenient
+1 1 unreadable
+A 20 69691905
+5 cut unreadable
+F FF 69691905
+1 2 unreadable lenient
+1 1 unreadable
+5 4 unreadable
+5 0 69691905
+9 4 69691905
+A 10 69691905 lenient
+0 cut unreadable
+8 1 69691905
+0 8 52EC2C55
+4 1 unreadable
+C 0 69691905 lenient
+4 80 unreadable
+E 40 69691905
+5 0 69691905
+C cut 69691905
+>luagnl/le_long_1
+28 4 7782240D
+21 4 2B7961C1
+8 FF unreadable
+1D 0 7782240D
+3 4 unreadable lenient
+17 FF 62B174C0
+2 4 unreadable
+1E cut unreadable
+1A 1 E03EBB9F
+2B 40 7782240D lenient
+B EF unreadable
+1D 4 0FA0C5E1
+13 FF 368569A0
+28 1 7782240D
+1D 0 7782240D lenient
+2E cut 7782240D
+1A 43 9FB6EBAD
+28 FF 7782240D
+28 1 7782240D
+4 0 7782240D lenient
+1F 20 0978B02D
+10 1 1EE72DCB
+2C 0 7782240D
+26 cut 7782240D
+>luagnl/le_long_12
+E6 0 BE67A7DF
+53 10 unreadable
+99 2 4D6A3C31
+B9 1 C4105D1C
+6D 68 29F0C8D4 lenient
+14 FF FA8E647B
+16 B FA8E647B
+C2 cut unreadable
+9A 73 692586E2
+48 0 311CA29B lenient
+FF 1 A104A979
+27 FF FA8E647B
+E1 FF 3B23D2DE
+DA 1 430A229B
+23 1 unreadable lenient
+45 cut unreadable
+24 1 FA8E647B
+A8 4 013ED1B8
+8E BE 10058138
+D8 FF 16F9D7C6 lenient
+A4 2F 01D23C1C
+FE 15 C652007B
+0 6C FA8E647B
+4E cut unreadable
+>luagnl/le_short_0
+8 FF 69691905
+9 FF 69691905
+1 1 unreadable
+6 F unreadable
+3 3C unreadable lenient
+D E8 69691905
+7 1 88811F75
+6 cut unreadable
+D FF 69691905
+7 4 88811F75 lenient
+6 8B unreadable
+D FF 69691905
+C FF 69691905
+D 8 69691905
+8 20 69691905 lenient
+2 cut unreadable
+5 FF unreadable
+C 2 69691905
+A 4 69691905
+F 0 69691905 lenient
+A 8 69691905
+3 FF unreadable
+E 0 69691905
+B cut 69691905
+>luagnl/le_short_12
+6 0 1659794A
+49 4 24E7E01F
+46 1 B5868A5F
+61 0 FE20B856
+25 8 unreadable lenient
+19 1 unreadable
+60 6D CEAE67F2
+40 cut unreadable
+4B 21 5AF33FDA
+3E 45 C315D8AA lenient
+6F 9C 1659794A
+34 0 CD9258A7
+37 5B FBAB2A8F
+C FF unreadable
+4B 23 BE4F34A8 lenient
+35 cut unreadable
+3F FF 69724CF5
+3E 69 B4DBB416
+5D C5 E0EEC196
+3B 4D 5DCA71D6 lenient
+3 1 unreadable
+22 1 unreadable
+44 FF E190AF28
+37 cut unreadable
+>luagnl/le_short_2
+24 42 73BEEADB
+2A FF 09923EE9
+29 4 09923EE9
+2C 1 09923EE9
+15 65 060082BE lenient
+2 FF unreadable
+14 1 11B7E7EA
+A cut unreadable
+12 0 7EEA74AC
+2F DC 09923EE9 lenient
+A FF unreadable
+4 FF unreadable
+29 1 09923EE9
+22 23 ECBAB8A9
+2E 4 09923EE9 lenient
+7 cut unreadable
+A FF unreadable
+3 FF unreadable
+2C 4 09923EE9
+1A FF AF3AC1C6 lenient
+28 0 09923EE9
+17 76 CE32D205
+29 0 09923EE9
+2F cut 09923EE9
+>gparam/V2
+16D FF 68EA7127
+AE 1 unreadable
+B FF unreadable
+2BA FF 8E65BED9
+12B 10 unreadable lenient
+4C6 0 9F8F0573
+A5 FF B20E0DD1
+23E cut unreadable
+E 1 unreadable
+63B 0 68EA7127 lenient
+87 FF unreadable
+328 FF CBC6E9CA
+7A 4 unreadable
+623 25 77BE31CC
+11E 1 unreadable lenient
+5A9 cut unreadable
+B6 FF 0BF04B6D
+108 1 F356259E
+175 1 unreadable
+102 FF 02350BA5 lenient
+10F 20 unreadable
+14 1 unreadable
+F9 0 68EA7127
+125 cut unreadable
+>gparam/V2_odd
+9 FF unreadable
+9B FF CAFC60E0
+7D 4 CAFC60E0
+18 54 unreadable
+A5 4 36127D2C lenient
+A8 FF unreadable
+43 FD unreadable
+C8 cut unreadable
+B0 57 0A8339A9
+B2 70 1406B10B lenient
+54 34 unreadable
+80 2 D34F51AC
+8B FF D86AD56D
+1B 4 unreadable
+9E 96 BBA65392 lenient
+97 cut unreadable
+70 E5 unreadable
+6B FF CAFC60E0
+44 1 4D324F29
+34 FF unreadable lenient
+A1 0 C8AC5240
+34 A8 unreadable
+22 1 unreadable
+1C cut unreadable
+>gparam/V3
+8D 1 B0C3E037
+DC0 F7 9AB557F5
+C0 1 F974A412
+BF3 FF unreadable
+AD 1 unreadable lenient
+9A1 C3 074FFF2B
+120 1 A315BDA5
+DE2 cut unreadable
+75 71 unreadable
+4B1 4 3ED182DB lenient
+2A 1 unreadable
+6EA 1 3D428F7F
+143 4 unreadable
+5D1 81 unreadable
+62 4 unreadable lenient
+835 cut unreadable
+177 10 240F21C7
+4E4 C9 68B9BDD7
+158 F5 unreadable
+7CE 6D DD579C32 lenient
+122 1 3F33F11D
+C5 54 unreadable
+109 C0 830332F7
+2BE cut unreadable
+>gparam/V3_empty
+34 4 unreadable
+31 FF unreadable
+37 FF unreadable
+4D 0 7CBF034E
+4C D6 7CBF034E lenient
+1 20 unreadable
+33 20 unreadable
+39 cut unreadable
+14 7A 35312514
+41 2 844F3C38 lenient
+38 0 unreadable
+4A BD 7CBF034E
+4 1 unreadable
+10 FF unreadable
+49 1 7CBF034E lenient
+11 cut unreadable
+1F 7E 7CBF034E
+45 0 7CBF034E
+49 1 7CBF034E
+11 0 7CBF034E lenient
+37 2C unreadable
+2 83 unreadable
+21 1 7CBF034E
+43 cut unreadable
+>gparam/V3_odd
+FF FF unreadable
+B 0 43D8EDBC
+37 9C unreadable
+D0 FF 3B5F1F6C
+CF AA 0FA1A762 lenient
+75 4 unreadable
+D5 1 0F4EAD17
+71 cut unreadable
+BC ED 0D6D7265
+7A 3C 42EB9934 lenient
+FB 4 293BCEB0
+4 1 unreadable
+B1 BD 42AC6912
+D9 1 unreadable
+F0 1 8BDE4DDD lenient
+6 cut unreadable
+A8 1 C7533676
+4E FF unreadable
+BA 1 9E51F961
+BE 1 267389E1 lenient
+B6 4 ECCF24D0
+22 1 unreadable
+FA 4 52810DD8
+1B cut unreadable
+>gparam/V5
+C7 FF 54993DBD
+D7F 0 5978EB30
+F9 5A 2E36F65E
+207 4 0F9CFB00
+1A 0 D22278BC lenient
+673 4 unreadable
+7D 5 unreadable
+173 cut unreadable
+E3 4 A00ADEA0
+C78 8B 6C9FAF38 lenient
+BC 40 2B6FE04B
+889 0 D22278BC
+AC 2C CAA1AA82
+C51 FF 6779ED33
+E1 20 6086C05C lenient
+236 cut unreadable
+2 1 unreadable
+FDE 1 B96E5F00
+3A 1 unreadable
+AC0 31 D22278BC lenient
+45 1 unreadable
+F43 9E 910659B6
+D3 1 90A800FF
+E1D cut unreadable
+>gparam/V5_empty
+1A FF D8E16754
+42 FF F6797E63
+13 20 unreadable
+4B FF D8E16754
+1 A6 unreadable lenient
+E 1 unreadable
+4A 42 D8E16754
+35 cut unreadable
+32 FF unreadable
+47 20 D8E16754 lenient
+1B 10 D8E16754
+4 70 unreadable
+F 0 D8E16754
+3E E6 D8E16754
+44 56 D8E16754 lenient
+4E cut unreadable
+2B FF D8E16754
+17 42 29A3B5DA
+2C 0 D8E16754
+3C 0 D8E16754 lenient
+38 1 unreadable
+38 58 unreadable
+E 1 unreadable
+27 cut unreadable
+>gparam/V5_odd
+22 0 D75040DE
+70 0 C3C77C6A
+9B FF unreadable
+2D 31 unreadable
+C4 1 6632C0B4 lenient
+64 0 186109FE
+C0 1 9AB8596B
+F2 cut unreadable
+15 0 DD9C031A
+94 67 772B241F lenient
+D3 4 B49BA592
+D6 0 D75040DE
+E6 65 F0B5AF6C
+1A 10 unreadable
+5A 0 D75040DE lenient
+15 cut unreadable
+80 2 DFCD53D2
+1D 11 unreadable
+D0 56 13F31B12
+E6 F6 C5852613 lenient
+C6 0 BDA2EBB5
+18 1 unreadable
+F0 50 15E8B4FE
+3E cut unreadable
+>gparam/V6
+D1 FF A8D64421
+47C 28 unreadable
+22 0 73328848
+B3B 0 73328848
+B 4 unreadable lenient
+701 4 3F1F8614
+23 0 73328848
+B0 cut unreadable
+17A FF 1A7BABCC
+2C 54 914DD55C lenient
+41 EE FC0CDB9C
+A5A 0 A173BF25
+F3 1 833CD763
+6F5 FF 01D3A31D
+87 4 unreadable lenient
+87E cut unreadable
+91 6 unreadable
+D63 FF 1FF0F269
+176 3E 034F5DB2
+4D6 4C unreadable lenient
+CA 0 EE570BAF
+F98 39 2A901A98
+B0 54 unreadable
+3A3 cut unreadable
+>gparam/V6_empty
+1F 4 DD3CBD37
+1D D DD3CBD37
+1F FF DD3CBD37
+32 4 unreadable
+19 1 DD3CBD37 lenient
+4E 10 DD3CBD37
+33 4 unreadable
+1E cut unreadable
+33 1 unreadable
+1B 4 DD3CBD37 lenient
+21 4 DD3CBD37
+5 1 unreadable
+51 4 E1A1F00B
+50 FF 148582B8
+2D 1 DD3CBD37 lenient
+0 cut unreadable
+27 64 DD3CBD37
+41 2 9C6BAA6D
+0 67 unreadable
+3 0 DD3CBD37 lenient
+3C 22 DD3CBD37
+2 5F unreadable
+38 0 unreadable
+4D cut unreadable
+>gparam/V6_odd
+113 4 D31C0BED
+B1 0 B87EECE1
+5E FF unreadable
+99 4 B7F662CD
+D7 3 5CB3D6E5 lenient
+25 0 B87EECE1
+7A D4 unreadable
+85 cut unreadable
+AF 4 B87EECE1
+83 0 B87EECE1 lenient
+96 FF C55EE82B
+24 78 unreadable
+104 FF B87EECE1
+2E 4 unreadable
+10C 0 1F7A5F94 lenient
+96 cut unreadable
+107 F7 11875959
+11 1 unreadable
+B9 FF B87EECE1
+8A FF 3A0C2530 lenient
+6D 1 unreadable
+C6 0 B87EECE1
+A5 0 B87EECE1
+98 cut unreadable
+>esd/long_1_0
+15C 1 C3775FDE
+77 F4 87556172
+38 80 unreadable
+CE FF unreadable
+15D FF unreadable lenient
+191 3B 6427B18C
+E5 0 D8D2D204
+CA cut unreadable
+89 FF D8D2D204
+186 41 unreadable lenient
+176 4 unreadable
+3B 0 D8D2D204
+A1 4 unreadable
+89 1 D8D2D204
+EF FF D8D2D204 lenient
+15 cut unreadable
+37 90 unreadable
+D4 4 8CC8D680
+101 1 D8D2D204
+C7 0 D8D2D204 lenient
+A6 4 unreadable
+13C 0 EE5D7F90
+169 0 D8D2D204
+5 cut unreadable
+>esd/long_1_1
+12D 54 unreadable
+9B 58 467EE311
+0 67 unreadable
+5 0 467EE311
+EC 48 467EE311 lenient
+BAB 4 467EE311
+87 82 467EE311
+8C8 cut unreadable
+6F 40 unreadable
+D55 1 94F4A777 lenient
+D9 FF E0D82B44
+4BF 4 unreadable
+5D 1 467EE311
+6B7 4 unreadable
+28 FF unreadable lenient
+325 cut unreadable
+F5 23 26D42035
+B0E FF unreadable
+101 1 unreadable
+D78 FF 467EE311 lenient
+151 1 unreadable
+BB7 0 467EE311
+E0 FF unreadable
+56A cut unreadable
+>esd/long_1_2
+EF 1 unreadable
+2D2 1 unreadable
+A6 FF unreadable
+18B7 FF unreadable
+13C FF unreadable lenient
+A53 A6 D160A130
+4C 0 D160A130
+170B cut unreadable
+2D FF unreadable
+13C6 3 D160A130 lenient
+156 4 unreadable
+979 2 D160A130
+D2 4 unreadable
+1505 15 B39F8875
+113 FF D160A130 lenient
+1A90 cut unreadable
+B3 0 D160A130
+8F7 2 unreadable
+8C 9 unreadable
+EE 2C D160A130 lenient
+163 4 unreadable
+9C6 8 unreadable
+59 4 unreadable
+13A cut unreadable
+>esd/long_1_bare
+92 4 unreadable
+2C2 2 A6490C64
+56 2A A6490C64
+196 1 unreadable
+48 1 A6490C64 lenient
+128 1 unreadable
+ED FF unreadable
+2C8 cut unreadable
+94 0 A6490C64
+11E FF unreadable lenient
+7C 4 9254D558
+101 3A unreadable
+16A FF A6490C64
+2B0 0 A6490C64
+9D 10 A6490C64 lenient
+1AA cut unreadable
+A7 0 A6490C64
+182 1 unreadable
+4C 0 A6490C64
+27E 80 unreadable lenient
+D6 FF A6490C64
+22C 1 unreadable
+D5 FF A6490C64
+2C9 cut unreadable
+>esd/long_1_empty
+AC 0 51B4D75A
+10 58 unreadable
+15 49 51B4D75A
+78 1 9C174A4B
+12 FF 51B4D75A lenient
+4 21 unreadable
+79 0 51B4D75A
+91 cut unreadable
+86 1 51B4D75A
+A 52 26285D0A lenient
+7C 4 249F68DE
+6C 11 unreadable
+61 4 unreadable
+97 FF 51B4D75A
+32 40 unreadable lenient
+5D cut unreadable
+8 1 51B4D75A
+27 1 unreadable
+76 ED CE7723EF
+48 2 51B4D75A lenient
+A4 10 unreadable
+5A 0 51B4D75A
+74 10 9E12BF6A
+1 cut unreadable
+>esd/long_2_0
+2 57 unreadable
+E1 2 unreadable
+E1 1 unreadable
+752 1 unreadable
+14F 0 BDE3BE86 lenient
+52E 2 unreadable
+CC 0 unreadable
+31F cut unreadable
+6E 8 unreadable
+6AA 80 BDE3BE86 lenient
+33 40 unreadable
+4A5 0 BDE3BE86
+124 A1 unreadable
+4F 1 BDE3BE86
+AB 3 BDE3BE86 lenient
+318 cut unreadable
+B7 0 EAB2BFD5
+12C 0 5B4F9528
+D9 BC unreadable
+7C0 0 54F667FD lenient
+108 1 unreadable
+47 1 unreadable
+2B 1 unreadable
+C9 cut unreadable
+>esd/long_2_1
+15F 1 14C3A691
+5A8 4 35636B42
+2B 0 35636B42
+ADD 0 35636B42
+82 4 35636B42 lenient
+90D 1 unreadable
+A3 4 unreadable
+AD0 cut unreadable
+117 40 unreadable
+361 4 35636B42 lenient
+0 FF unreadable
+95D 80 unreadable
+171 8 35636B42
+B7B 20 unreadable
+141 4 35636B42 lenient
+44D cut unreadable
+8B 47 35636B42
+B99 1 unreadable
+79 0 555674BA
+823 2 unreadable lenient
+80 FF unreadable
+759 1 35636B42
+A8 F7 unreadable
+832 cut unreadable
+>esd/long_2_2
+15 12 9C382979
+6E2 63 unreadable
+143 80 unreadable
+10D3 3 35E30EED
+9 4 E4544D05 lenient
+10FE 3 35E30EED
+AC FD unreadable
+1739 cut unreadable
+106 FF unreadable
+29B 0 35E30EED lenient
+125 4 unreadable
+726 9D unreadable
+93 5F unreadable
+1740 0 35E30EED
+153 FF 35E30EED lenient
+193E cut unreadable
+8E 4 unreadable
+A39 4 35E30EED
+2A 0 35E30EED
+290 0 35E30EED lenient
+138 80 B298196D
+16AB 4 35E30EED
+141 4 unreadable
+1083 cut unreadable
+>esd/long_2_bare
+102 8 unreadable
+18F 1 unreadable
+2D 16 unreadable
+1A3 FD unreadable
+38 FF unreadable lenient
+263 1 unreadable
+BF FF unreadable
+1F3 cut unreadable
+F9 0 unreadable
+DB 0 FB459BE5 lenient
+160 4 unreadable
+290 FF 0A7D35E4
+15F 40 unreadable
+18 2 unreadable
+FD 1 unreadable lenient
+21A cut unreadable
+25 0 0A7D35E4
+153 FF 0A7D35E4
+C8 4 unreadable
+CB F6 unreadable lenient
+AE 0 unreadable
+25F FF unreadable
+42 1 0A7D35E4
+CE cut unreadable
+>esd/long_2_empty
+48 4 40F6EC1A
+56 77 40F6EC1A
+77 0 40F6EC1A
+3A 4 unreadable
+84 FF 40F6EC1A lenient
+A0 10 unreadable
+67 3D 40F6EC1A
+5E cut unreadable
+62 40 unreadable
+6 4 40F6EC1A lenient
+46 0 40F6EC1A
+49 40 40F6EC1A
+5E 1 40F6EC1A
+29 1 unreadable
+D 1 40F6EC1A lenient
+70 cut unreadable
+23 84 unreadable
+50 0 40F6EC1A
+87 3 40F6EC1A
+1F FF 40F6EC1A lenient
+A7 FB unreadable
+8B B8 40F6EC1A
+8B FF 40F6EC1A
+1B cut unreadable
+>esd/long_3_0
+68 EA unreadable
+67B E8 C1443895
+EB FF unreadable
+515 A unreadable
+14D E7 unreadable lenient
+11C 4 C6E2F2A2
+11A 1 unreadable
+410 cut unreadable
+E9 FC unreadable
+6D7 4F 1692951D lenient
+47 4 unreadable
+266 0 9EE868A6
+6D 4 unreadable
+B2 3 unreadable
+B8 4 6BACF21A lenient
+1EB cut unreadable
+CF FF unreadable
+1EB DF 9EE868A6
+CF CA unreadable
+138 0 9EE868A6 lenient
+CB 76 unreadable
+5CE 4 unreadable
+C0 FF unreadable
+5EC cut unreadable
+>esd/long_3_1
+135 1 unreadable
+2E6 4 unreadable
+57 1 9A7ADC3F
+152A FF unreadable
+105 1 unreadable lenient
+1B2 20 9A7ADC3F
+14 0 F0EC0247
+7D8 cut unreadable
+7D FF DC426568
+13BC 1 FCBE64EC lenient
+3 FF unreadable
+13A2 0 9A7ADC3F
+13B 10 unreadable
+53 0 9A7ADC3F
+115 FF EA7C7987 lenient
+13B9 cut unreadable
+84 0 9A7ADC3F
+2BB FF 9A7ADC3F
+76 0 7B1CA7F2
+99A FF 07E23BBC lenient
+147 FF unreadable
+5EF 40 unreadable
+8D 1 unreadable
+69E cut unreadable
+>esd/long_3_2
+B2 FF D564F438
+A8A 20 unreadable
+73 8B 5A3814AC
+8EC FF unreadable
+79 FF 24F7B448 lenient
+D03 FF 5FC93E99
+111 EF unreadable
+523 cut unreadable
+17F 25 unreadable
+10D8 83 D564F438 lenient
+F1 FF unreadable
+12C4 0 04E89D1F
+17E 1 unreadable
+127D 17 unreadable
+157 FF 8434099C lenient
+6B9 cut unreadable
+114 8F 0E6CA2B0
+9C BE unreadable
+A 68 unreadable
+106E FF unreadable lenient
+136 4 F59FF1EC
+C15 0 3BFAD593
+6A 4 unreadable
+6F4 cut unreadable
+>esd/long_3_bare
+D4 1 A993C002
+325 B3 13BC26B4
+7D FF EEF81BAD
+5C C0 13BC26B4
+12A 1 unreadable lenient
+293 FF 13BC26B4
+F1 0 13BC26B4
+50 cut unreadable
+A8 48 unreadable
+11 9B 13BC26B4 lenient
+55 6 13BC26B4
+1A1 1 unreadable
+A7 3 unreadable
+2A4 4C 63FCE7B9
+D0 4 13BC26B4 lenient
+2CF cut unreadable
+115 DB unreadable
+235 FF unreadable
+F1 FF unreadable
+66 0 13BC26B4 lenient
+165 2E 13BC26B4
+15F FF unreadable
+109 C7 unreadable
+1B cut unreadable
+>esd/long_3_empty
+75 4 049F367E
+8B 1 35312CEA
+21 0 35312CEA
+1 FF unreadable
+7D 1 53D0D425 lenient
+81 1 unreadable
+62 36 unreadable
+43 cut unreadable
+68 0 35312CEA
+9B FF 35312CEA lenient
+49 FF 35312CEA
+D 10 unreadable
+F 0 35312CEA
+24 0 unreadable
+7D 10 1FE3173A lenient
+3B cut unreadable
+39 99 unreadable
+79 4 B5A4233E
+49 1 35312CEA
+8F 6E 35312CEA lenient
+7D FF 8A26789B
+36 1 unreadable
+D 1 unreadable
+2E cut unreadable
+>esd/short_1_0
+41 1 4FFCB85C
+FF 0 4FFCB85C
+10C E8 unreadable
+248 2 4FFCB85C
+63 4 4FFCB85C lenient
+232 B0 unreadable
+53 80 4FFCB85C
+1B8 cut unreadable
+C9 FF unreadable
+E7 4 unreadable lenient
+E5 4 unreadable
+3FB 1 A1F53D4D
+12D 2 unreadable
+366 FF unreadable
+39 FF unreadable lenient
+A4 cut unreadable
+5F 1B 4FFCB85C
+2B2 FF unreadable
+15C 1 unreadable
+15C FF 4FFCB85C lenient
+1 0 unreadable
+21E 1 unreadable
+F7 4 unreadable
+16D cut unreadable
+>esd/short_1_1
+114 A3 unreadable
+365 0 E0AFC4E6
+F8 1 unreadable
+13E 1 unreadable
+32 1 unreadable lenient
+560 1 FE5E7B40
+16 AD F9F18F87
+131 cut unreadable
+147 0 F9F18F87
+21C FF unreadable lenient
+63 0 F9F18F87
+692 0 64922DC4
+62 FF unreadable
+339 FF unreadable
+1F 0 F9F18F87 lenient
+45E cut unreadable
+51 2 F9F18F87
+218 7A 24AF73D3
+42 10 F9F18F87
+188 30 198716AC lenient
+1E 4 unreadable
+45D FF unreadable
+103 4 unreadable
+193 cut unreadable
+>esd/short_1_2
+69 1 unreadable
+1136 ED FB86B438
+44 C7 unreadable
+C81 FF unreadable
+9 20 9BAF3D7C lenient
+1046 80 unreadable
+17A 4 unreadable
+133B cut unreadable
+151 4 unreadable
+FEB 0 45DE30B4 lenient
+BD 1 unreadable
+E5 7 unreadable
+131 0 45DE30B4
+CC3 4 unreadable
+13B 96 unreadable lenient
+121D cut unreadable
+73 5B ABDB2E58
+C05 4 unreadable
+97 0 45DE30B4
+34B 1 unreadable lenient
+163 0 45DE30B4
+490 AF unreadable
+B8 0 7B39F3CE
+AD5 cut unreadable
+>esd/short_1_bare
+22 FF unreadable
+69 FF unreadable
+8C 0 unreadable
+82 A1 AEC84CF0
+10F 3 AEC84CF0 lenient
+1B8 D8 unreadable
+129 3 AEC84CF0
+145 cut unreadable
+139 FF AEC84CF0
+C2 4 unreadable lenient
+13C 4 unreadable
+81 40 AEC84CF0
+2A 4 unreadable
+EE F4 unreadable
+4B FF AEC84CF0 lenient
+E7 cut unreadable
+15A 1 unreadable
+E8 1 AEC84CF0
+9D FF unreadable
+DC 7F 2DED8470 lenient
+86 1D unreadable
+51 4 AEC84CF0
+48 0 AEC84CF0
+91 cut unreadable
+>esd/short_1_empty
+3C 11 unreadable
+31 4 unreadable
+84 0 C6BDE1FA
+1F 4 unreadable
+93 FF C6BDE1FA lenient
+73 1 8C5F9B3D
+2A 10 unreadable
+86 cut unreadable
+B 30 unreadable
+12 4 C6BDE1FA lenient
+8C 20 unreadable
+8E 2 unreadable
+76 E4 15980EBE
+7C 40 ED73DBBA
+B 1 A42F6EBE lenient
+19 cut unreadable
+3D 1 unreadable
+19 0 C6BDE1FA
+84 1 unreadable
+7E 3 67DA7B31 lenient
+6C 1 C6BDE1FA
+4E 1 C6BDE1FA
+75 4 0758A4CE
+29 cut unreadable
+>esd/short_2_0
+42 FF D2E50BF7
+158 5A unreadable
+17F 4D BDEDE574
+EA 98 unreadable
+A7 8 D2E50BF7 lenient
+11F 10 unreadable
+C2 F4 unreadable
+D7 cut unreadable
+E9 1 unreadable
+121 FF E4F66AFA lenient
+B5 FF D2E50BF7
+108 0 D2E50BF7
+20 5 unreadable
+145 0 D2E50BF7
+102 99 unreadable lenient
+13 cut unreadable
+9D 49 unreadable
+70 1 5E6D7880
+AF 1 unreadable
+84 5 D2E50BF7 lenient
+120 5 0E18132B
+10C 1 unreadable
+114 0 D2E50BF7
+162 cut unreadable
+>esd/short_2_1
+155 4 unreadable
+6F3 1 unreadable
+102 E4 307DD2AA
+705 E4 DD58196E
+8B 0 307DD2AA lenient
+BB8 74 307DD2AA
+103 3 307DD2AA
+7D8 cut unreadable
+DF 4 unreadable
+5B3 0 307DD2AA lenient
+154 5 D5CF47F5
+D5B 91 850F9922
+5F 0 307DD2AA
+C54 98 4EB397EA
+111 FF E5A7C333 lenient
+A4D cut unreadable
+71 FF 236EC889
+55A 10 unreadable
+A0 8A unreadable
+C4E B1 4B84996A lenient
+17D 2 unreadable
+4EE 4 unreadable
+B1 1 unreadable
+2F2 cut unreadable
+>esd/short_2_2
+98 0 4E5B500C
+C98 0 389C07F3
+26 4 unreadable
+A92 FF unreadable
+63 3A FEC80623 lenient
+80 6B FEC80623
+6A FF unreadable
+C61 cut unreadable
+17F 1 unreadable
+496 2 unreadable lenient
+176 FF unreadable
+640 8A unreadable
+55 FF FEC80623
+57C 1 E82E0F3F
+9C 78 unreadable lenient
+571 cut unreadable
+EF 9E unreadable
+6A4 1 C53328A8
+15C 5 unreadable
+A35 0 FEC80623 lenient
+88 F5 unreadable
+852 4 unreadable
+70 1 FE56FF1C
+1F8 cut unreadable
+>esd/short_2_bare
+6F 2 unreadable
+144 0 466A25F8
+147 9 unreadable
+116 40 unreadable
+C7 FE 466A25F8 lenient
+1D7 4 unreadable
+5B 0 466A25F8
+B4 cut unreadable
+140 FD 466A25F8
+A6 0 466A25F8 lenient
+1C 30 unreadable
+11B 1 unreadable
+17B 1 unreadable
+141 AF 466A25F8
+38 CF unreadable lenient
+16C cut unreadable
+5E 1 466A25F8
+14F 8C 466A25F8
+FE F7 unreadable
+1CF FF 466A25F8 lenient
+60 74 unreadable
+1D5 FF unreadable
+6 54 unreadable
+10 cut unreadable
+>esd/short_2_empty
+42 20 8BA952C2
+80 1 8BA952C2
+2 0 unreadable
+2E 4 unreadable
+2C 1 8BA952C2 lenient
+5D 0 8BA952C2
+7C 4 48FE1886
+0 cut unreadable
+79 FF 1021B283
+20 5 8BA952C2 lenient
+5E FF 8BA952C2
+84 0 8BA952C2
+7A 10 FB7DA252
+65 1 8BA952C2
+5C AC 8BA952C2 lenient
+23 cut unreadable
+1 0 unreadable
+2B 4 unreadable
+7B 4 EDFB5736
+47 0 8BA952C2 lenient
+3 1 unreadable
+33 1 unreadable
+8F 0 8BA952C2
+64 cut unreadable
+>esd/short_3_0
+E0 3 CB3F4594
+2F0 6 AA0A362D
+13C F7 CB3F4594
+154 3 unreadable
+F4 1 unreadable lenient
+2C5 FF unreadable
+F0 3 CB3F4594
+3EB cut unreadable
+C5 9 unreadable
+3DE 0 ADF27365 lenient
+8F ED unreadable
+1E3 4 unreadable
+DB 4 unreadable
+23F 0 CB3F4594
+49 FF CB3F4594 lenient
+20C cut unreadable
+47 FF unreadable
+359 1 unreadable
+6E 0 CB3F4594
+BA FF unreadable lenient
+DA 4 unreadable
+1D2 0 CB3F4594
+177 0 CB3F4594
+1F4 cut unreadable
+>esd/short_3_1
+12B 0 FCBEBC61
+7F5 80 unreadable
+177 80 unreadable
+85C FC unreadable
+119 4 unreadable lenient
+2B1 1 unreadable
+91 0 unreadable
+7EA cut unreadable
+107 FF unreadable
+12F F8 unreadable lenient
+17C 1 unreadable
+368 0 FCBEBC61
+8B 4 unreadable
+67B 0 FCBEBC61
+17 FF unreadable lenient
+2B5 cut unreadable
+59 1 unreadable
+673 82 FCBEBC61
+7F 0 4C15C335
+49B 4 F6631105 lenient
+97 0 unreadable
+155 1 unreadable
+54 D7 FCBEBC61
+308 cut unreadable
+>esd/short_3_2
+141 80 unreadable
+B66 FF unreadable
+176 FF unreadable
+5EA FF 402040FD
+FD 9 unreadable lenient
+DD7 A4 unreadable
+10F 4 7232EACA
+9AC cut unreadable
+146 C8 274D97E6
+E95 5D 5F18FAAA lenient
+51 EF 274D97E6
+F6D 1 0D3B2BBB
+93 FF 274D97E6
+615 1 unreadable
+52 9F 274D97E6 lenient
+42E cut unreadable
+47 10 unreadable
+FCB 49 7B1BC926
+58 FF unreadable
+765 FF D16EAD73 lenient
+A1 20 unreadable
+8CC FF unreadable
+79 1 96C9691F
+F64 cut unreadable
+>esd/short_3_bare
+125 10 18086398
+E 1 unreadable
+178 49 87FE8C48
+185 20 69723DA8
+11E 0 87FE8C48 lenient
+83 0 87FE8C48
+175 EA unreadable
+184 cut unreadable
+11C 82 unreadable
+E5 4 unreadable lenient
+138 BF 87FE8C48
+18C 1 FD770CD6
+134 F4 unreadable
+D9 FF unreadable
+12C 40 unreadable lenient
+195 cut unreadable
+BE FF unreadable
+15B 20 unreadable
+82 FF 87FE8C48
+104 50 87FE8C48 lenient
+BC FF unreadable
+D4 F7 unreadable
+12C 1 unreadable
+9 cut unreadable
+>esd/short_3_empty
+3C 1 unreadable
+1A FF unreadable
+57 C5 A83CA952
+78 4 F8BFA756
+77 1 6E375E65 lenient
+2C 0 unreadable
+9 8 unreadable
+25 cut unreadable
+76 40 AB955512
+48 1 A83CA952 lenient
+23 1 unreadable
+72 FF D5980395
+4D 1 A83CA952
+4 11 unreadable
+64 1 A83CA952 lenient
+45 cut unreadable
+6 CD unreadable
+91 B6 unreadable
+5D 1 A83CA952
+29 1 unreadable lenient
+33 4 unreadable
+26 1 unreadable
+20 FF unreadable
+28 cut unreadable
+>tae/des_0x10000
+174 2F unreadable
+4B8 4 unreadable
+65 4 31208D9E
+36F 0 191E1A82
+11B 94 unreadable lenient
+4DA 3 A82BB416
+2B 34 unreadable
+434 cut unreadable
+16E 25 unreadable
+5A7 6C 191E1A82 lenient
+19 F8 unreadable
+4DF FF 191E1A82
+2D FF unreadable
+3BA 4 191E1A82
+11D 4 191E1A82 lenient
+4E9 cut unreadable
+6B 4 191E1A82
+A8 4 191E1A82
+C3 6 0727ED60
+2CB 28 C5404B32 lenient
+7E 7B unreadable
+2AF FF 0519FC37
+113 0 191E1A82
+1A4 cut unreadable
+>tae/des_0x1000A
+98 FF unreadable
+1AA 75 5B3CFFE0
+120 4 unreadable
+2C1 1 unreadable
+4B 0 9F8260D4 lenient
+1A1 1 D93ADB7F
+85 2D unreadable
+71 cut unreadable
+F8 0 9F8260D4
+21C FF 8C439911 lenient
+167 FF unreadable
+1B0 4 A7704EC0
+14D 0 9F8260D4
+2E3 EE AF2B0D37
+8D FF 9F8260D4 lenient
+2EC cut unreadable
+ED 4 9F8260D4
+332 FF unreadable
+172 68 unreadable
+14A 6 unreadable lenient
+35 0 9F8260D4
+2CB 40 9F8260D4
+8E 0 9F8260D4
+247 cut unreadable
+>tae/des_be
+B9 76 5A4D26B4
+196 F3 5A4D26B4
+152 22 EB26DB5B
+D57 1 unreadable
+65 80 5BCE7F34 lenient
+8E4 1 unreadable
+14F 80 5A4D26B4
+3E4 cut unreadable
+E2 A5 50EFF373
+987 1 1292460D lenient
+EE 1 5A4D26B4
+367 8D unreadable
+147 50 unreadable
+26B 2 unreadable
+10F 1 5A4D26B4 lenient
+A8F cut unreadable
+9B 18 unreadable
+60 3A unreadable
+90 AC unreadable
+C55 34 CF058640 lenient
+3F 1 unreadable
+D4F E7 1F4C6360
+138 FF 5A4D26B4
+A5B cut unreadable
+>tae/des_be_empty
+7B 1 unreadable
+11 8 unreadable
+A4 4 unreadable
+5A EF FEAD86A6
+1F FF FEAD86A6 lenient
+1C 40 unreadable
+81 9E unreadable
+90 cut unreadable
+2F 1 unreadable
+6E F5 FEAD86A6 lenient
+84 4 unreadable
+42 1 FEAD86A6
+AF FF FEAD86A6
+36 4 unreadable
+53 16 773E769A lenient
+9E cut unreadable
+76 0 FEAD86A6
+7A 12 unreadable
+8D 2 unreadable
+3 FF unreadable lenient
+25 1 unreadable
+B 1 unreadable
+80 1 unreadable
+42 cut unreadable
+>tae/des_be_empty_names
+133 B8 6E722810
+223 1 6E722810
+16F 4 unreadable
+798 B5 unreadable
+170 40 6E722810 lenient
+462 0 FEEC80D5
+101 FF 6E722810
+2EE cut unreadable
+141 1 6E722810
+71B 2 6E722810 lenient
+39 0 6E722810
+756 0 unreadable
+ED 4 6E722810
+441 FF 75C51CCD
+115 4 6E722810 lenient
+7B5 cut unreadable
+113 0 6E722810
+141 40 6E722810
+75 FF unreadable
+46C FF 6E722810 lenient
+D4 1 unreadable
+897 FF 6E722810
+11E 0 6E722810
+7CD cut unreadable
+>tae/des_be_named
+13 0 unreadable
+DD 0 4C9AC1A8
+29 FF unreadable
+257 0 F6827385
+8A FF F6827385 lenient
+2F9 0 F6827385
+176 0 F6827385
+743 cut unreadable
+2A 8 unreadable
+511 FF 041E556E lenient
+115 4 unreadable
+60D 1 F6827385
+16F 4 F6827385
+41D 4 F6827385
+8E FF F6827385 lenient
+7B5 cut unreadable
+143 0 F6827385
+534 0 F6827385
+10D 4 F6827385
+1C5 1 unreadable lenient
+44 1 AA8ED6A2
+520 0 04606C59
+44 FF DFE821B4
+115 cut unreadable
+>tae/des_be_odd
+52 FF unreadable
+35B B4 AA1A9ECF
+B0 FF 7A30CD01
+6AD FF unreadable
+F6 9 unreadable lenient
+638 0 EB801CAF
+156 1 EB801CAF
+378 cut unreadable
+0 55 unreadable
+DC D0 EB801CAF lenient
+8E FF unreadable
+5EB FF unreadable
+A4 40 unreadable
+3A9 0 EB801CAF
+B9 FF EB801CAF lenient
+1E3 cut unreadable
+38 0 EB801CAF
+423 2 unreadable
+4B 1 unreadable
+7CA C unreadable lenient
+49 49 unreadable
+83F 0 EB801CAF
+139 1 EB801CAF
+59D cut unreadable
+>tae/des_be_same_names
+15C 1 0E80EBAA
+590 0 0E80EBAA
+65 4 51F27C4E
+8BF 0 0E80EBAA
+22 4 0E80EBAA lenient
+1BC 4 unreadable
+67 25 54E38C4A
+754 cut unreadable
+29 4 unreadable
+796 E8 C3AFBBA2 lenient
+128 C2 0E80EBAA
+1FF 2 unreadable
+A4 4 unreadable
+7B 1 unreadable
+9B FF 0E80EBAA lenient
+3F3 cut unreadable
+12B 0 0E80EBAA
+7CE D4 0E80EBAA
+2D 0 0E80EBAA
+542 1 unreadable lenient
+161 1 0E80EBAA
+573 0 unreadable
+153 9A 0E80EBAA
+71E cut unreadable
+>tae/des_be_uneven
+17F FF unreadable
+699 1 unreadable
+E 48 A2970168
+51C 4 unreadable
+D6 19 unreadable lenient
+785 1 6952CE02
+FD 0 A2970168
+164 cut unreadable
+E4 0 A2970168
+6BA 2 unreadable lenient
+2F 4 unreadable
+2A6 6 unreadable
+D3 1 CBD8F446
+5DB FF A2970168
+E4 4 unreadable lenient
+1D4 cut unreadable
+D2 0 2EF14172
+738 1D A2970168
+1 45 unreadable
+500 0 A2970168 lenient
+139 0 A2970168
+6C F6 unreadable
+28 8 unreadable
+AE cut unreadable
+>tae/des_le
+4C 1 unreadable
+9AF 4 DEB14C37
+117 0 DEB14C37
+42A 1 DEB14C37
+145 1 unreadable lenient
+510 BD C513B723
+FD 1 DEB14C37
+9D cut unreadable
+8A FF unreadable
+7A 1 DEB14C37 lenient
+54 0 C121AC4D
+4AB 4 unreadable
+63 10 unreadable
+26A DB unreadable
+C6 40 unreadable lenient
+3D9 cut unreadable
+90 1 unreadable
+1E9 BA unreadable
+4C 40 unreadable
+748 FF 8C582FD7 lenient
+95 0 DEB14C37
+CD3 0 DEB14C37
+98 0 DEB14C37
+913 cut unreadable
+>tae/des_le_empty
+BB 0 FC3577D1
+3F 78 unreadable
+4D 2 unreadable
+AB FF FC3577D1
+9D 40 unreadable lenient
+6E AA unreadable
+14 1 FC3577D1
+62 cut unreadable
+A FF unreadable
+39 2 FC3577D1 lenient
+A6 20 unreadable
+12 4 unreadable
+8B 11 unreadable
+7D 1 unreadable
+14 0 FC3577D1 lenient
+2F cut unreadable
+6B 0 FC3577D1
+5 79 unreadable
+7F 10 unreadable
+5B 66 FC3577D1 lenient
+37 15 unreadable
+55 0 FC3577D1
+5D 81 FC3577D1
+9D cut unreadable
+>tae/des_le_empty_names
+110 12 5F24E219
+24D 4 5F24E219
+15A 4 unreadable
+162 1 unreadable
+11C 4 5F24E219 lenient
+5F5 4 003C71B5
+16E 1 unreadable
+2C cut unreadable
+13C 0 unreadable
+26B 1 6ADD30F6 lenient
+53 20 unreadable
+1DB 40 unreadable
+EF 4 5F24E219
+57B 1 unreadable
+CF FF 5F24E219 lenient
+5E cut unreadable
+170 6 8F300944
+5DC 2 5F24E219
+81 1 unreadable
+1C7 8 unreadable lenient
+78 0 5F24E219
+144 0 5F24E219
+142 0 5F24E219
+25A cut unreadable
+>tae/des_le_named
+67 FF 25660777
+175 FF 80FA54EE
+18 51 unreadable
+5 4 unreadable
+C3 FF A2F639AB lenient
+97 FF unreadable
+CA 0 80FA54EE
+12D cut unreadable
+35 67 unreadable
+13F A 80FA54EE lenient
+BA D5 46F29CCD
+3B9 3B 4180C326
+BB 39 37179DE1
+16F C8 80FA54EE
+89 94 80FA54EE lenient
+331 cut unreadable
+107 1 unreadable
+4FE 4 80FA54EE
+127 1 unreadable
+5AA 0 98E2D069 lenient
+7 0 80FA54EE
+507 0 80FA54EE
+166 1 80FA54EE
+1F6 cut unreadable
+>tae/des_le_odd
+113 FF 51672FA2
+282 1 unreadable
+8F 4 unreadable
+1AC 4 unreadable
+65 79 598BB7D9 lenient
+820 5 unreadable
+BA 80 51672FA2
+7E0 cut unreadable
+73 FF unreadable
+7D9 1 unreadable lenient
+140 E7 51672FA2
+49F FF 57F23C4A
+60 1 unreadable
+2E9 4 D7D4F19E
+C4 2D unreadable lenient
+152 cut unreadable
+128 1 51672FA2
+6AF 4 unreadable
+29 4 unreadable
+8E6 4 unreadable lenient
+11 1 unreadable
+830 4 unreadable
+1 0 unreadable
+255 cut unreadable
+>tae/des_le_same_names
+174 0 B0F6A678
+70E 1 A1154DF3
+98 B4 0A225994
+4FA 0 253B5C29
+100 1 0116D11E lenient
+A3 4 unreadable
+138 1 B0F6A678
+5F3 cut unreadable
+8B FF unreadable
+122 FF B0F6A678 lenient
+95 4 unreadable
+182 FF unreadable
+75 8 unreadable
+4C2 3F F0C80E43
+15 0 B0F6A678 lenient
+292 cut unreadable
+13C 1 B0F6A678
+639 2 B0F6A678
+E8 FF B0F6A678
+62A EA DC964DD0 lenient
+4B 40 unreadable
+31A 34 DD9EBE9C
+3B 4 unreadable
+6C3 cut unreadable
+>tae/des_le_uneven
+51 C6 unreadable
+6A8 0 359344F9
+14B 1 581D3CD6
+3B6 1 unreadable
+D C 581D3CD6 lenient
+399 1 unreadable
+160 FF unreadable
+549 cut unreadable
+160 77 unreadable
+665 1 E90B042B lenient
+E3 F2 24D7968C
+27 20 unreadable
+25 1 unreadable
+3AA 1 unreadable
+3 FF unreadable lenient
+64 cut unreadable
+6F 0 581D3CD6
+15B 8 581D3CD6
+F3 1 AA9D1799
+F3 FF 1CC8428B lenient
+11B 40 581D3CD6
+29 0 581D3CD6
+17B 1 unreadable
+2CA cut unreadable
+>tae/desr
+BF 5E 781FA851
+765 57 unreadable
+167 1 F7686724
+107C FF unreadable
+3 24 unreadable lenient
+736 93 F7686724
+C5 B7 F7686724
+C10 cut unreadable
+DD 1 1C6E9C3D
+C87 4 6F6B96B8 lenient
+6C 0 F7686724
+E3C 0 F7686724
+5E FF unreadable
+12 4 unreadable
+9B FF F7686724 lenient
+3D8 cut unreadable
+161 7 unreadable
+49C FF F7686724
+AA 1 unreadable
+485 8 F7686724 lenient
+50 1 F7686724
+F82 FF 36629009
+BB 0 F7686724
+A16 cut unreadable
+>tae/desr_empty
+71 0 C46312F4
+21 1 unreadable
+A8 0 C46312F4
+96 FF unreadable
+AB 0 C46312F4 lenient
+68 FF C46312F4
+45 0 C46312F4
+1 cut unreadable
+76 FF unreadable
+57 1 C46312F4 lenient
+C3 1 C46312F4
+B 1D unreadable
+E EC C46312F4
+7F 8 unreadable
+4F 0 C46312F4 lenient
+A7 cut unreadable
+C 0 C46312F4
+F FF C46312F4
+69 96 C46312F4
+32 9 34F97F6C lenient
+C 0 C46312F4
+2E 1 unreadable
+2E BC unreadable
+21 cut unreadable
+>tae/desr_empty_names
+E2 1 unreadable
+22D 1 unreadable
+146 4 unreadable
+209 1 56F670DB
+32 4F 861ECB05 lenient
+298 4 56F670DB
+F5 0 56F670DB
+4B9 cut unreadable
+9E FF unreadable
+D 1 56F670DB lenient
+E8 0 B90C9F78
+905 20 56F670DB
+9A A7 unreadable
+21F 2 56F670DB
+E2 E5 unreadable lenient
+33F cut unreadable
+103 FF unreadable
+359 9E 56F670DB
+A5 40 unreadable
+58A 4 56F670DB lenient
+3D FF unreadable
+749 1 01C7D5DC
+153 1 unreadable
+734 cut unreadable
+>tae/desr_named
+102 0 56F670DB
+19E D1 unreadable
+AB FF unreadable
+6B9 A unreadable
+C 0 56F670DB lenient
+653 1 4C23E340
+3D 4 unreadable
+22F cut unreadable
+A 0 unreadable
+654 1 61533BBA lenient
+73 1 unreadable
+A4 0 56F670DB
+5D FF unreadable
+7E6 DB 6C4EBB0C
+13 2 56F670DB lenient
+26C cut unreadable
+C0 FF unreadable
+500 FF FE326518
+34 0 EE268149
+71D 4 56F670DB lenient
+15B 38 unreadable
+179 0 unreadable
+13D 1 unreadable
+69A cut unreadable
+>tae/desr_odd
+AF FF unreadable
+8EE 0 ED30D1D9
+129 4 ED30D1D9
+936 9E AF57D6CD
+121 81 ED30D1D9 lenient
+236 4 ED30D1D9
+15F FF unreadable
+41F cut unreadable
+B8 5 099DE065
+546 FF 68C27102 lenient
+2D FF unreadable
+4D1 1 3A5BF2C3
+65 1 A8694C96
+6B0 7 unreadable
+151 0 ED30D1D9 lenient
+41 cut unreadable
+66 FF 830E530A
+6CA 87 0B88420E
+C6 78 ED30D1D9
+795 FF ED30D1D9 lenient
+8A 0 ED30D1D9
+715 4 A1499E8D
+60 2 111B3B77
+568 cut unreadable
+>tae/desr_same_names
+CC 4 534DE0A9
+55B 1 56F670DB
+10D CA 56F670DB
+645 0 56F670DB
+37 5 EFB5357F lenient
+100 1 unreadable
+3E FF unreadable
+7F0 cut unreadable
+F 0 56F670DB
+4DB 4 56F670DB lenient
+E9 1 E5EE560D
+79F 1 56F670DB
+C8 AF 3586D8A4
+728 1 6F88BD7D
+168 FF unreadable lenient
+792 cut unreadable
+119 2 56F670DB
+601 15 unreadable
+3C 20 unreadable
+1BE F4 56F670DB lenient
+DA 4 4F76D0E1
+894 FF B84C753C
+43 0 56F670DB
+4E3 cut unreadable
+>tae/desr_uneven
+E9 6E 4802E32B
+539 0 49AF97A2
+44 1A unreadable
+644 34 unreadable
+15 1 BEE4D770 lenient
+D5 FF BEE4D770
+D3 40 unreadable
+175 cut unreadable
+8E EA unreadable
+6CB 3E unreadable lenient
+16E FF unreadable
+538 FF 66873FCC
+4 81 unreadable
+291 FF unreadable
+135 FF BEE4D770 lenient
+298 cut unreadable
+F9 B D7060A64
+5F C6 unreadable
+179 20 BEE4D770
+31B 0 BEE4D770 lenient
+93 4 unreadable
+232 18 unreadable
+1F 1 unreadable
+324 cut unreadable
+>tae/ds1_be
+56 4 unreadable
+34D 4 unreadable
+15B FF B0F73EE9
+135 AC B0F73EE9
+EF 1 unreadable lenient
+36C 1 unreadable
+D6 5 unreadable
+93E cut unreadable
+17E 1 unreadable
+56B 15 E16A7B85 lenient
+66 FF 70CBED0E
+6FE 8E 0A425B69
+13F 1 B0F73EE9
+69A AD 64D1BF69
+E9 8 06CB708F lenient
+F3 cut unreadable
+14E 28 B0F73EE9
+633 70 F65202A9
+C4 1 unreadable
+2B7 56 unreadable lenient
+76 40 unreadable
+832 FF unreadable
+D8 1 314EDC90
+6CC cut unreadable
+>tae/ds1_be_empty
+AC 2 BC62C6EC
+4D 1 unreadable
+6E D3 unreadable
+32 20 unreadable
+17 11 BC62C6EC lenient
+6B 1 BC62C6EC
+43 6 9E19C568
+90 cut unreadable
+1F FF unreadable
+7A 4 BC62C6EC lenient
+5C 4 BC62C6EC
+A4 72 unreadable
+7 FF unreadable
+7C 20 unreadable
+69 4 BC62C6EC lenient
+1E cut unreadable
+16 20 unreadable
+9F 4 unreadable
+3C 1 unreadable
+6D 0 BC62C6EC lenient
+1B 54 unreadable
+C 0 BC62C6EC
+53 86 unreadable
+8D cut unreadable
+>tae/ds1_be_empty_names
+C4 C5 unreadable
+74 0 4E2B1220
+158 B5 unreadable
+145 FF unreadable
+14C 2 unreadable lenient
+2C8 1 unreadable
+46 81 6E8D4EA0
+4F cut unreadable
+161 FF unreadable
+1CD 60 4E2B1220 lenient
+12A 1 4E2B1220
+1B7 0 120D5CE5
+158 4 unreadable
+433 1 89300C96
+39 1 4E2B1220 lenient
+2B1 cut unreadable
+121 1 unreadable
+3C2 0 0009758F
+128 4 4E2B1220
+AE DB unreadable lenient
+140 1 unreadable
+214 4 BC26D32C
+98 0 4E2B1220
+209 cut unreadable
+>tae/ds1_be_named
+65 4 62DB14EC
+22C 8 5C84A930
+111 6B 914D2F88
+492 8 914D2F88
+153 4 914D2F88 lenient
+31C 1 unreadable
+6B 1 914D2F88
+73 cut unreadable
+EE 0 914D2F88
+92 4 914D2F88 lenient
+83 12 unreadable
+E4 0 unreadable
+100 64 914D2F88
+42B E2 unreadable
+115 1 914D2F88 lenient
+24F cut unreadable
+E8 0 8AB1D185
+337 0 914D2F88
+48 1 914D2F88
+1FF 52 2603C104 lenient
+176 1 unreadable
+97 2D unreadable
+7C 1 unreadable
+412 cut unreadable
+>tae/ds1_be_odd
+E6 4 F450EE6A
+14B 7E unreadable
+68 0 F450EE6A
+426 4 unreadable
+142 FF unreadable lenient
+1 5A unreadable
+109 0 F450EE6A
+36F cut unreadable
+D7 D5 unreadable
+12C 10 unreadable lenient
+16B CC F450EE6A
+3D1 0 F450EE6A
+DF 0 F450EE6A
+55 0 F450EE6A
+10E FF F450EE6A lenient
+3CC cut unreadable
+9E 0 F450EE6A
+2AB F6 B6701D3A
+17 5F unreadable
+46C 1 unreadable lenient
+2E 4 unreadable
+177 1 4C221DE2
+124 8 unreadable
+25C cut unreadable
+>tae/ds1_be_same_names
+D2 1 A53463A3
+124 0 A53463A3
+C3 1 unreadable
+191 DD unreadable
+F9 F A53463A3 lenient
+459 1 E547F1C0
+4B 4 unreadable
+248 cut unreadable
+EE 18 A53463A3
+2A7 1 CB098382 lenient
+EE C A53463A3
+19A 1 unreadable
+14F AA unreadable
+45B FF 0E77617B
+E0 1 unreadable lenient
+73 cut unreadable
+128 FF unreadable
+EC 1 A53463A3
+115 0 A53463A3
+25C 0 A53463A3 lenient
+82 0 unreadable
+3A7 0 CC1E2624
+16 4 unreadable
+2F6 cut unreadable
+>tae/ds1_be_uneven
+13E 12 unreadable
+323 83 56333C44
+3E 0 D071A808
+256 0 D071A808
+EF B8 D071A808 lenient
+264 2 unreadable
+1B 51 unreadable
+4AB cut unreadable
+B F unreadable
+51 0 06AEBEB6 lenient
+6C FF unreadable
+2CE 1 unreadable
+138 0 D071A808
+4E3 1 unreadable
+EA 6E D071A808 lenient
+9B cut unreadable
+38 8 unreadable
+186 1 unreadable
+151 69 unreadable
+4A4 BD 02685A9C lenient
+2A 80 unreadable
+4C6 1 6CC09294
+110 4 D071A808
+32B cut unreadable
+>tae/ds1_corrected
+15E 57 unreadable
+10 44 unreadable
+13B 3 B42B78F3
+35 4 unreadable
+9D 10 unreadable lenient
+A5 0 8CE84A1F
+7 4 unreadable
+7E cut unreadable
+127 4 unreadable
+79 4 8CE84A1F lenient
+15A FF unreadable
+101 1 unreadable
+12D 5 unreadable
+40 1 8CE84A1F
+36 1 8CE84A1F lenient
+2E cut unreadable
+A4 FF unreadable
+19D 2 unreadable
+1 0 unreadable
+16 BA 8CE84A1F lenient
+173 1 F71BF3C8
+2A7 4E 9CE8634F
+14A 1A 49CD9C23
+1F2 cut unreadable
+>tae/ds1_le
+179 0 58AB93B0
+1C8 FF unreadable
+13C DD 58AB93B0
+92A 69 CA7B0BF4
+27 F3 58AB93B0 lenient
+935 1 ABD11135
+B2 4 E2E30B05
+1D0 cut unreadable
+102 1 3290D507
+9BE 4 unreadable lenient
+F9 CC EA0DCA56
+8D2 10 unreadable
+A6 4 unreadable
+553 4A 57650970
+120 1 58AB93B0 lenient
+6C cut unreadable
+8C 1 unreadable
+495 73 E3BD2870
+144 0 58AB93B0
+59F 4 9B4B0AFC lenient
+5 40 unreadable
+8CE 4 unreadable
+11D 1 58AB93B0
+681 cut unreadable
+>tae/ds1_le_empty
+1C 0 unreadable
+7 0 4B6DECB7
+90 4 unreadable
+47 1 4B6DECB7
+0 58 unreadable lenient
+22 FF unreadable
+42 0 BC20E2EA
+66 cut unreadable
+92 0 4B6DECB7
+8F 40 4B6DECB7 lenient
+34 0 4B6DECB7
+4A 4 unreadable
+81 0 unreadable
+16 0 4B6DECB7
+57 2 unreadable lenient
+90 cut unreadable
+19 1 unreadable
+A8 1 4B6DECB7
+4C 10 unreadable
+15 0 4B6DECB7 lenient
+5F 1 4B6DECB7
+83 1 unreadable
+19 28 unreadable
+87 cut unreadable
+>tae/ds1_le_empty_names
+14B 9E E06CB3E8
+312 0 10C53019
+142 1 unreadable
+4E6 0 E06CB3E8
+C1 1 E06CB3E8 lenient
+2F6 1 unreadable
+70 FF unreadable
+2F8 cut unreadable
+F3 FF unreadable
+23 80 E06CB3E8 lenient
+65 0 E06CB3E8
+232 7B 52B33227
+179 1 E06CB3E8
+1CD 40 unreadable
+10E 4 unreadable lenient
+2C5 cut unreadable
+82 43 unreadable
+311 0 3D9D5039
+FA 1 unreadable
+40E FF unreadable lenient
+15E 4 unreadable
+1E 0 E06CB3E8
+EF 0 E06CB3E8
+5C cut unreadable
+>tae/ds1_le_named
+D7 41 C2B33894
+148 0 3EDBE73F
+122 86 unreadable
+557 83 721E33B6
+177 44 unreadable lenient
+178 1 unreadable
+F9 1 3EDBE73F
+12F cut unreadable
+10F 5 unreadable
+32D 4 0E8E09BB lenient
+46 5 97466993
+44C 33 2944AB8B
+EB 5 unreadable
+E9 0 3EDBE73F
+4A FF 3EDBE73F lenient
+2A2 cut unreadable
+7E 0 3EDBE73F
+1D2 E7 9F73837A
+167 7C unreadable
+41D F9 3EDBE73F lenient
+13B 11 unreadable
+40E 6 3EDBE73F
+63 4 unreadable
+4E5 cut unreadable
+>tae/ds1_le_odd
+131 FF unreadable
+1B6 20 unreadable
+FC 67 B8156566
+5B5 1 FAF45359
+E2 FF B8156566 lenient
+444 64 BF5B2E8A
+8E 20 unreadable
+48D cut unreadable
+7E 4 unreadable
+6CB 4 unreadable lenient
+130 40 unreadable
+30B 1 unreadable
+41 1 5737DF85
+5DD 85 unreadable
+161 1 unreadable lenient
+70C cut unreadable
+6A 1 B8156566
+565 1 B8156566
+136 1 unreadable
+344 FF B8156566 lenient
+4D FF unreadable
+20A 4 unreadable
+B 10 unreadable
+612 cut unreadable
+>tae/ds1_le_same_names
+AB 67 6610C2D9
+13F FF unreadable
+15B 4 unreadable
+1E2 10 unreadable
+102 1 unreadable lenient
+219 0 4FB3BA82
+CD FF F36E6E6F
+4CA cut unreadable
+153 D8 unreadable
+306 FF unreadable lenient
+12B 1 unreadable
+447 A8 unreadable
+12E 0 4B4517E4
+177 0 4B4517E4
+A4 1 4B4517E4 lenient
+137 cut unreadable
+14F 0 4B4517E4
+197 F7 F9816ECC
+AF FF C7EE06C1
+515 80 926A2064 lenient
+24 1 unreadable
+3E 40 unreadable
+C F1 4B4517E4
+499 cut unreadable
+>tae/ds1_le_uneven
+EF 0 72CA717A
+30B 0 72CA717A
+159 7 unreadable
+34B 1 unreadable
+E6 1A 72CA717A lenient
+3DD 1 unreadable
+BA 4 D29D36C6
+82 cut unreadable
+94 0 unreadable
+24E 49 554062C0 lenient
+10C 11 72CA717A
+87 1 unreadable
+5B 0 72CA717A
+238 FF unreadable
+82 3F 72CA717A lenient
+5D cut unreadable
+121 4 AFFA1EA9
+41D 20 unreadable
+4C 0 72CA717A
+48A FF 3085B62F lenient
+130 1 unreadable
+494 FD 2DB478BA
+CA FF D9EFD7EB
+36C cut unreadable
+>tae/ds3
+114 59 6D3108AB
+627 FF 07A73A9C
+A3 0 0DF1C316
+A6E FF AF7D58E3
+102 4 3A6419FA lenient
+82D 1 565191CC
+115 4 284F32A6
+7A0 cut unreadable
+A7 40 unreadable
+412 4 0DF1C316 lenient
+13A 4B unreadable
+A6C 1 7829E9F0
+16E 98 0DF1C316
+147B 4 unreadable
+89 8 0DF1C316 lenient
+662 cut unreadable
+6A 20 unreadable
+FE2 1 8DC18EEE
+14F FF 0DF1C316
+144F 1 0DF1C316 lenient
+27 FF unreadable
+EEA 4F unreadable
+2A 87 unreadable
+56D cut unreadable
+>tae/ds3_empty
+69 4 unreadable
+1D 4 unreadable
+33 FF 7D0F4093
+9E 6C unreadable
+8D FF 34D8D122 lenient
+DB 87 34D8D122
+8 0 unreadable
+16 cut unreadable
+64 FF 34D8D122
+5D FF 34D8D122 lenient
+DB 0 34D8D122
+56 4 unreadable
+DD 1 34D8D122
+BD 40 5208CFAC
+5C FF 34D8D122 lenient
+B9 cut unreadable
+29 FF unreadable
+4D 4 unreadable
+D8 51 34D8D122
+CC 0 34D8D122 lenient
+79 0 34D8D122
+D1 0 34D8D122
+3 21 unreadable
+C0 cut unreadable
+>tae/ds3_empty_names
+17 4 unreadable
+CA 0 D3566B44
+B2 0 D3566B44
+502 4 unreadable
+DE 88 D3566B44 lenient
+3ED 3 1891D190
+10D 0 D3566B44
+15 cut unreadable
+27 8 unreadable
+2EC D3 8E4A8CC0 lenient
+28 1 unreadable
+18C 0 D3566B44
+13 0 D3566B44
+5C6 BF D3566B44
+D5 40 5BF4A789 lenient
+2B7 cut unreadable
+16 0 D3566B44
+169 59 unreadable
+9C FF unreadable
+2A2 4 unreadable lenient
+166 FF unreadable
+5C0 0 1B8B3D22
+27 1 unreadable
+6CB cut unreadable
+>tae/ds3_named
+48 5 unreadable
+652 0 BA4F66E1
+14B 1 unreadable
+5A 8 unreadable
+11E C9 BA4F66E1 lenient
+15 EF unreadable
+113 D9 76CBA7C3
+416 cut unreadable
+27 0 BA4F66E1
+1AF 20 BA4F66E1 lenient
+6F 4 unreadable
+197 BA BA4F66E1
+11F 8 BA4F66E1
+3B8 0 BA4F66E1
+C4 0 BA4F66E1 lenient
+169 cut unreadable
+51 A9 unreadable
+381 7 4EC3340D
+D0 0 BE57AF07
+3D0 0 BA4F66E1 lenient
+3D 1 unreadable
+48E 0 BA4F66E1
+40 0 ED542C44
+480 cut unreadable
+>tae/ds3_odd
+6D 0 B0A7822E
+75D FF B0A7822E
+AC FF unreadable
+20 1 unreadable
+6 4 B0A7822E lenient
+2FB 3D 276FEAC8
+16F 4 B0A7822E
+620 cut unreadable
+5C FF B0A7822E
+5C9 0 B0A7822E lenient
+40 1 B0A7822E
+BE 0 B0A7822E
+140 FF B0A7822E
+E4 4 3CF74134
+A5 4 B0A7822E lenient
+6B7 cut unreadable
+13D 40 B0A7822E
+2D9 4 CF0271E2
+72 4 CDAD1742
+1B 4 B0A7822E lenient
+116 33 2FD1DBD1
+49F 55 B0A7822E
+B6 46 2F48BD6F
+6F6 cut unreadable
+>tae/ds3_same_names
+179 5 BDCF1ED4
+268 8 65295D58
+CE 0 BDCF1ED4
+251 1 0F30904B
+16D 1 BDCF1ED4 lenient
+262 1 unreadable
+EA 3 BDCF1ED4
+691 cut unreadable
+AC 4 unreadable
+116 4 D5F424E4 lenient
+8E 1 unreadable
+477 45 unreadable
+87 96 unreadable
+199 95 unreadable
+17 0 BDCF1ED4 lenient
+2DD cut unreadable
+10F 0 BDCF1ED4
+195 1 BDCF1ED4
+133 8 168EDADC
+407 FC BDCF1ED4 lenient
+152 1 BDCF1ED4
+3DB 91 unreadable
+AC 4 unreadable
+5DD cut unreadable
+>tae/ds3_uneven
+16E 0 6E73E7C0
+2E 4 unreadable
+134 5F 6E73E7C0
+26F 0 6E73E7C0
+8D 4 6E73E7C0 lenient
+3AF 52 7ACFC6B0
+C3 0 6E73E7C0
+3FD cut unreadable
+74 FF BC5E56E7
+62A A1 1D719955 lenient
+FA 64 unreadable
+35 1 6C673B4B
+ED 4 6E73E7C0
+376 3A unreadable
+17 FF 6E73E7C0 lenient
+1DF cut unreadable
+A1 1 unreadable
+2D8 1 unreadable
+83 1 unreadable
+24B FF unreadable lenient
+15 1 unreadable
+55E 39 03DB3521
+73 FF CD5F9C75
+107 cut unreadable
+>tae/sdt
+C3 FF unreadable
+DEB FF unreadable
+16A 0 2220EEA2
+DA2 FF 2059840C
+146 4 726C745E lenient
+5E2 2 unreadable
+57 FF unreadable
+2A7 cut unreadable
+164 4 499B389D
+B21 FF unreadable lenient
+76 FF EF6BB6E9
+626 1 2220EEA2
+62 20 2220EEA2
+557 40 420765E2
+15C FF 2220EEA2 lenient
+E19 cut unreadable
+109 0 9BCE1DC2
+60D FF 2220EEA2
+E0 59 4483A9CC
+C88 0 2220EEA2 lenient
+6F 4 unreadable
+EC9 1 D545D3A5
+13E FF 2220EEA2
+4FF cut unreadable
+>tae/sdt_ac6
+D7 FF CD768B79
+DD 0 6FB7E93B
+72 0 6FB7E93B
+6AB 80 unreadable
+11B 4 unreadable lenient
+A69 E unreadable
+148 8 unreadable
+1EA cut unreadable
+130 9B F7EC37DD
+16 1 6FB7E93B lenient
+EF FF 6FB7E93B
+78 B8 6FB7E93B
+BF DE F9533DFD
+44F 1 B1F99E2F
+85 0 6FB7E93B lenient
+750 cut unreadable
+97 B3 unreadable
+583 17 D72267DF
+46 21 B0313A5B
+5CA FF C9C69988 lenient
+145 FF B6DBA2AA
+175 FF 6FB7E93B
+F2 4 CAD3ED85
+A40 cut unreadable
+>tae/sdt_empty
+9F 0 825CEDE2
+63 8 825CEDE2
+C2 FF unreadable
+60 B0 825CEDE2
+80 FF 825CEDE2 lenient
+71 4 D707988E
+AC F unreadable
+C0 cut unreadable
+4E 4 unreadable
+40 CD B721003E lenient
+88 19 unreadable
+51 FF unreadable
+35 2 73A1846C
+B2 FF unreadable
+99 8 825CEDE2 lenient
+C9 cut unreadable
+33 1 B17F36C1
+16 0 825CEDE2
+28 2F unreadable
+81 1 825CEDE2 lenient
+46 11 E3FDBD92
+C9 1 unreadable
+2E 10 unreadable
+20 cut unreadable
+>tae/sdt_empty_names
+16F 1 F64E2A67
+82 FF unreadable
+AE 1 unreadable
+564 1 86D0EE5F
+20 0 F64E2A67 lenient
+4A8 29 unreadable
+161 0 F64E2A67
+185 cut unreadable
+12F 4 F64E2A67
+522 10 unreadable lenient
+40 0 279E6E52
+387 1 DF73C28C
+82 4 unreadable
+FB 44 unreadable
+72 FF 2CCF2DF0 lenient
+69E cut unreadable
+158 4 F64E2A67
+2EB 0 119B23CD
+52 7E unreadable
+55 40 unreadable lenient
+A1 13 unreadable
+F 4 F64E2A67
+11A 4 unreadable
+5A2 cut unreadable
+>tae/sdt_movtae
+121 3D 6CA69B3E
+5EB FF unreadable
+12D 0 6CA69B3E
+127 0 6CA69B3E
+152 1 unreadable lenient
+2E3 1 unreadable
+14 4E unreadable
+33F cut unreadable
+D9 FF unreadable
+52B 0 6CA69B3E lenient
+2F FF unreadable
+3ED 4 unreadable
+C6 0 6CA69B3E
+2A6 D5 C1B4025A
+128 F0 6CA69B3E lenient
+B0 cut unreadable
+FB 4 unreadable
+559 1 5D1146B5
+24 8 unreadable
+F9 FF unreadable lenient
+7F 0 6CA69B3E
+58C 0 6CA69B3E
+10D 55 6CA69B3E
+5C0 cut unreadable
+>tae/sdt_named
+8E 40 unreadable
+615 1 3FF4FD3B
+FF FF 5EBC1963
+4B6 0 87F532D7
+102 FF AEDA275E lenient
+443 20 E0A4AAFE
+168 50 AEDA275E
+6E3 cut unreadable
+70 FF 99C25074
+17B 4 AEDA275E lenient
+170 0 AEDA275E
+286 8 AEDA275E
+9A FF unreadable
+38D 1 AEDA275E
+138 FF unreadable lenient
+21F cut unreadable
+B9 53 unreadable
+1C4 7E AEDA275E
+E7 40 AEDA275E
+687 4 AEDA275E lenient
+BC 69 AEDA275E
+67 0 AEDA275E
+13B 4 unreadable
+723 cut unreadable
+>tae/sdt_odd
+1A 20 unreadable
+12 FD unreadable
+4D 4 unreadable
+1CB 0 2DB0F460
+118 1 unreadable lenient
+30A 4 2DB0F460
+54 16 unreadable
+255 cut unreadable
+150 4D 2DB0F460
+7C6 0 2DB0F460 lenient
+5E 2 2DB0F460
+3AC 5E 2DB0F460
+86 FF unreadable
+139 5 2DB0F460
+22 1 2DB0F460 lenient
+576 cut unreadable
+7A 1 2DB0F460
+6FE 1 unreadable
+16D FF 2DB0F460
+56F 0 99ED46DC lenient
+6C 0 2DB0F460
+398 1 CC2255D5
+6A 4 unreadable
+463 cut unreadable
+>tae/sdt_same_names
+E 4 C066E38B
+EC 8 C066E38B
+66 10 C066E38B
+19C 1 C066E38B
+14D 10 C066E38B lenient
+5DA 1 unreadable
+56 4 unreadable
+494 cut unreadable
+A 5 unreadable
+47D 4 4B78EABF lenient
+B2 FF unreadable
+117 FF ECBB784B
+21 0 C066E38B
+626 0 C066E38B
+133 EF 9873672A lenient
+3D5 cut unreadable
+4D BA unreadable
+63 FF C066E38B
+77 0 C066E38B
+523 4 4F48B8FF lenient
+156 4 C066E38B
+402 36 4C2B307F
+F5 4 4FD442F7
+3E7 cut unreadable
+>tae/sdt_shared_bodies
+AE A7 unreadable
+156 1 unreadable
+136 10 539A36A9
+2F8 1 unreadable
+1A A6 539A36A9 lenient
+1E7 1 unreadable
+D4 2F C8E2B1C1
+3E1 cut unreadable
+C1 D9 unreadable
+448 E4 unreadable lenient
+167 1 539A36A9
+5C4 0 539A36A9
+9D FF unreadable
+26D 1 539A36A9
+11 4 539A36A9 lenient
+3F9 cut unreadable
+5C 40 539A36A9
+4DE FF E4BDF1D2
+D1 DF 6EED14AF
+1E0 0 8646BB9E lenient
+49 0 539A36A9
+5E6 0 1E955C2C
+175 FF unreadable
+6E5 cut unreadable
+>tae/sdt_uneven
+E3 40 DC265AA1
+2F2 2 503F412F
+12C 4 E260CE61
+414 FF 6706D32A
+53 1 CB4CA963 lenient
+343 8 BC8C4F59
+16A 10 E260CE61
+5B7 cut unreadable
+75 4 C464BA1D
+522 2 unreadable lenient
+E8 0 unreadable
+418 FF 20A4B93E
+8B 18 unreadable
+3CA 2 682F1C6B
+118 FF unreadable lenient
+2A8 cut unreadable
+A2 80 unreadable
+28E 3 40A05E9D
+F 20 E260CE61
+262 FF unreadable lenient
+45 1 CBA5726A
+5BA 0 E260CE61
+BF FF 73E1FDC6
+6A7 cut unreadable
+>tae/sotfs
+59 0 7CEA765A
+390 1 unreadable
+55 1 unreadable
+761 0 C2B4DF80
+109 12 unreadable lenient
+EAD 4 unreadable
+80 FF unreadable
+85F cut unreadable
+61 1 7CEA765A
+D0B FF 7CEA765A lenient
+154 2 5262BB7C
+3A6 0 7CEA765A
+36 D D744B36F
+512 1 15359BF7
+12F 1 7CEA765A lenient
+322 cut unreadable
+C3 2 A272669D
+3A5 1D 7CEA765A
+17A 20 unreadable
+C6C 5F 7CEA765A lenient
+111 7 C1D9D16A
+EA2 10 unreadable
+145 1 9A672A51
+923 cut unreadable
+>tae/sotfs_empty
+19 1 unreadable
+1F 4 unreadable
+64 1 EA30961F
+C0 FF EA30961F
+25 4 EA30961F lenient
+21 1 unreadable
+7C 0 EA30961F
+6 cut unreadable
+BB 94 EA30961F
+76 1 9F1069D6 lenient
+A0 1 unreadable
+49 0 unreadable
+70 0 EA30961F
+7F 1 EA30961F
+8A 10 EA30961F lenient
+91 cut unreadable
+C7 8 EA30961F
+68 A4 unreadable
+96 1 EA30961F
+99 10 EA30961F lenient
+56 4 unreadable
+7C 40 EA30961F
+78 FF EA30961F
+71 cut unreadable
+>tae/sotfs_empty_names
+B4 72 215E00C2
+6D0 1 B63437EA
+96 4D unreadable
+60E E3 60637959
+88 10 215E00C2 lenient
+B9 0 215E00C2
+16C 8 unreadable
+293 cut unreadable
+AE B6 unreadable
+737 4 215E00C2 lenient
+168 FF 1159B99F
+5F3 4 unreadable
+62 1 215E00C2
+1C0 0 EB1437C3
+C4 30 51A81EC9 lenient
+DE cut unreadable
+9F EE unreadable
+180 30 A9F0249C
+C2 4 E843822D
+6D7 D1 C4EF8942 lenient
+51 78 unreadable
+C9 FF unreadable
+BE 1 215E00C2
+2AD cut unreadable
+>tae/sotfs_named
+C4 0 215E00C2
+12F 4 215E00C2
+26 4 unreadable
+552 0 215E00C2
+D6 0 215E00C2 lenient
+4C2 1 unreadable
+BF F4 215E00C2
+4B6 cut unreadable
+C6 1 215E00C2
+6EA FF unreadable lenient
+117 F0 30201549
+2F1 0 unreadable
+F8 0 215E00C2
+4E5 0 215E00C2
+10F 40 215E00C2 lenient
+66 cut unreadable
+9A 4 unreadable
+C2 0 215E00C2
+17C 4 215E00C2
+8F 2 215E00C2 lenient
+FF 10 215E00C2
+12E 79 215E00C2
+FC 0 215E00C2
+7D8 cut unreadable
+>tae/sotfs_odd
+12D 0 08E73486
+23A 1 unreadable
+15 8B unreadable
+415 4 67C6C762
+8A 1 08E73486 lenient
+4B9 FA 23BDF6EA
+D4 A9 9986DCEF
+471 cut unreadable
+152 A8 unreadable
+AA 20 08E73486 lenient
+7F 0 08E73486
+A50 10 unreadable
+12 4 unreadable
+758 4F 5F1E6DE2
+68 A4 08E73486 lenient
+1B7 cut unreadable
+4B FF unreadable
+13A 4 08E73486
+B0 FF 08E73486
+6B6 1 08E73486 lenient
+150 94 08E73486
+A8A 2 unreadable
+168 0 F973C7A8
+47E cut unreadable
+>tae/sotfs_same_names
+19 FF unreadable
+3DA BD E85BB802
+DA 4 215E00C2
+7CF 1 unreadable
+17F 40 215E00C2 lenient
+B3 1 215E00C2
+92 FF unreadable
+2F7 cut unreadable
+138 0 215E00C2
+4B5 1 unreadable lenient
+1A 0 215E00C2
+1E7 FF unreadable
+11B 40 unreadable
+666 0 215E00C2
+67 FF 215E00C2 lenient
+19C cut unreadable
+101 1 1FA48FE0
+320 77 DA52B400
+CA 0 215E00C2
+35F 83 215E00C2 lenient
+12D 1 215E00C2
+4D1 1 unreadable
+149 AB 215E00C2
+4C8 cut unreadable
+>tae/sotfs_uneven
+36 FF 4DCEAE07
+5DB 4 81F95F0C
+48 45 unreadable
+475 1 A2B2D607
+E9 FF unreadable lenient
+5D2 0 53491D20
+83 1 unreadable
+4E6 cut unreadable
+85 4 unreadable
+409 33 53491D20 lenient
+D2 FF B167928F
+8E 0 53491D20
+9F D5 unreadable
+454 4 E767F2C4
+A7 80 53491D20 lenient
+22E cut unreadable
+145 18 53491D20
+24A 4 unreadable
+60 1 53491D20
+4B 0 53491D20 lenient
+5D 1 53491D20
+450 83 87B62658
+29 1 unreadable
+38A cut unreadable

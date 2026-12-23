@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- comment -->
+<event_template game="DES">
+  <bank id="1" name="One">
+    <event id="5"><s32/><s32 name="A"/><s32 name="A"/><u8 group="G" name="A"/></event>
+    <event id="6" name="Types">
+      <!-- comment -->
+      <b name="b"/><u8 name="u8" default="250"/><x8 name="x8" default="fA"/><s8 name="s8" default=" -3 "/>
+      <u16 name="u16"/><x16 name="x16"/><s16 name="s16"/><u32 name="u32"/><x32 name="x32"/><s32 name="s32"/>
+      <u64 name="u64" default="18446744073709551615"/><x64 name="x64" default="0123456789abcdef"/><s64 name="s64"/>
+      <f32 name="f32" default="1e-2"/><f32grad name="f32grad" default="0.5|1"/><f64 name="f64" default="-2.5"/>
+      <aob name="aob" length="3" default="01 2 fF"/><aob length="2"><assert>AB
+        CD</assert></aob>
+    </event>
+  </bank>
+  <bank id="2" basedon="1">
+    <event id="5" name="Own"><s16><entry name="None" value="-1"/><entry name="Some &amp; more" value="4"/><default>None</default></s16></event>
+    <event id="7"><x8 default="Sixteen"><entry name="Sixteen" value="10"/></x8><s32 assert="7"/></event>
+  </bank>
+  <bank id="3" basedon="2"/>
+</event_template>
