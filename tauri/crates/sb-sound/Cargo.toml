@@ -1,0 +1,17 @@
+[package]
+name = "sb-sound"
+description = "FMOD sample banks and event projects (FSB, FEV), Wwise banks (BNK) and sounds (WEM), and the names of sounds"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+# Names are shared between a table and what refers to them (Arc)
+serde = { workspace = true, features = ["rc"] }
+regex = "1"
+indexmap.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
