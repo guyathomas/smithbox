@@ -10,7 +10,7 @@ use crate::doc_model::{gone, Place};
 
 /// A name of an animation: `a000_003000` of the category 0 with the id 3000.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) struct AnimationName {
+pub struct AnimationName {
     pub category: i64,
     pub category_digits: usize,
     pub id_digits: usize,
@@ -28,6 +28,11 @@ impl AnimationName {
     pub fn of(game: ProjectType, category: i64) -> Self {
         let (category_digits, id_digits) = if has_short_ids(game) { (2, 4) } else { (3, 6) };
         Self { category, category_digits, id_digits }
+    }
+
+    /// The last category that the game has names for.
+    pub fn last_category(game: ProjectType) -> i64 {
+        10_i64.pow(Self::of(game, 0).category_digits as u32) - 1
     }
 
     pub fn with_id(&self, id: i64) -> String {

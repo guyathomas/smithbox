@@ -45,6 +45,22 @@
       "Text": "\uFEFF{ \"Name\": \"Bom\" }"
     },
     {
+      "Name": "Minus.json",
+      "Text": "{ \"Name\": \"Minus\", \"Kind\": \"State\", \"StateMachine\": \"Attack_SM\", \"TemplateMatch\": \"^Attack([0-9-[6]]+)$\" }"
+    },
+    {
+      "Name": "Nulls.json",
+      "Text": "{ \"Name\": \"Nulls\", \"OffsetTypes\": [ null, \"OffsetNone\" ], \"Category\": { \"Default\": 45 }, \"Groups\": [ { \"Ids\": [ 0, 3000, 40000 ] } ] }"
+    },
+    {
+      "Name": "Unknown.json",
+      "Text": "{ \"Name\": \"Unknown\", \"Other\": [ 1e999, \"\\ud800\", -0, 1e-0, -0.5 ], \"Id\": { \"Default\": -0, \"Max\": 5, \"Other\": \"\\udc00\" }, \"Groups\": [ { \"Ids\": [ -0,-0, 9000 ] } ] }"
+    },
+    {
+      "Name": "Again.json",
+      "Text": "{ \"Name\": \"Again\", \"Id\": { \"Default\": 5 }, \"ID\": null, \"Category\": { \"Default\": 3, \"default\": 4 }, \"category\": { \"Min\": 2 }, \"Notes\": [ \"a\" ], \"notes\": null, \"KIND\": null, \"Kind\": \"Category\", \"Description\": \"x\", \"description\": null }"
+    },
+    {
       "Name": "other.txt",
       "Text": "{ \"Name\": \"No template\" }"
     },
@@ -155,6 +171,30 @@
     {
       "Name": "bad-list-empty.json",
       "Text": "{ \"Name\": \"x\", \"Category\": [] }"
+    },
+    {
+      "Name": "bad-again.json",
+      "Text": "{ \"Name\": \"x\", \"name\": null }"
+    },
+    {
+      "Name": "bad-null-kind.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": null }"
+    },
+    {
+      "Name": "bad-long-s.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"ſtate\" }"
+    },
+    {
+      "Name": "bad-zero.json",
+      "Text": "{ \"Name\": \"x\", \"Id\": { \"Default\": -0.0 } }"
+    },
+    {
+      "Name": "bad-half.json",
+      "Text": "{ \"Name\": \"\\ud800\" }"
+    },
+    {
+      "Name": "bad-class.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"State\", \"StateMachine\": \"a\", \"TemplateMatch\": \"[a-[b]c](1)\" }"
     }
   ],
   "Templates": [
@@ -171,6 +211,25 @@
       "Notes": [],
       "StateMachine": "Event_SM",
       "TemplateMatch": "Event(?<id>[0-9]+)",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Again",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 2 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
       "Id": "0 0 999999 False",
       "Count": "1 1 100 False",
       "Step": "1 1 1000 False",
@@ -285,6 +344,25 @@
       "FromProject": false
     },
     {
+      "Name": "Minus",
+      "Description": "",
+      "Kind": "State",
+      "IsState": true,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "Attack_SM",
+      "TemplateMatch": "^Attack([0-9-[6]]+)$",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
       "Name": "New Idle",
       "Description": "Registers a new idle (basic motion) category, copying an existing one: every selector in c0000.hkx that plays an animation of the reference category gets the new category's clip, copied from the reference's. Idle categories cover standing, walking, guarding, item use and more (a010 has over 200 animations), so the preview lists everything the reference has. Vanilla idle categories are a000, a002, a003 and a010-a017.",
       "Kind": "Category",
@@ -330,6 +408,30 @@
       "FromProject": false
     },
     {
+      "Name": "Nulls",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [
+        "",
+        "OffsetNone"
+      ],
+      "Category": "45 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [
+        "||True|0,3000,40000"
+      ],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
       "Name": "Own Ash",
       "Description": "",
       "Kind": "category",
@@ -369,6 +471,27 @@
       "TemplateMatch": "",
       "Id": "0 0 999 False",
       "Count": "0 0 7 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Unknown",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [
+        "||True|0,0,9000"
+      ],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 5 False",
+      "Count": "1 1 100 False",
       "Step": "1 1 1000 False",
       "Snippet": "",
       "FromProject": true
@@ -509,8 +632,10 @@
     }
   ],
   "Errors": [
+    "Template bad-again.json has no Name.",
     "Template bad-behind.json ",
     "Template bad-blank.json has no Name.",
+    "Template bad-class.json ",
     "Template bad-comma.json ",
     "Template bad-commas.json ",
     "Template bad-comment.json ",
@@ -519,6 +644,7 @@
     "Template bad-first.json ",
     "Template bad-fraction.json ",
     "Template bad-groups.json ",
+    "Template bad-half.json ",
     "Template bad-ids.json ",
     "Template bad-kind.json: unknown Kind Other (Category or State).",
     "Template bad-large.json ",
@@ -526,16 +652,19 @@
     "Template bad-list-group.json ",
     "Template bad-list-number.json ",
     "Template bad-list.json ",
+    "Template bad-long-s.json: unknown Kind ſtate (Category or State).",
     "Template bad-machine.json: a State template needs StateMachine and TemplateMatch.",
     "Template bad-match.json: a State template needs StateMachine and TemplateMatch.",
     "Template bad-more.json ",
     "Template bad-name.json has no Name.",
+    "Template bad-null-kind.json: unknown Kind  (Category or State).",
     "Template bad-null-number.json ",
     "Template bad-null.json has no Name.",
     "Template bad-number.json ",
     "Template bad-pattern.json ",
     "Template bad-slash.json ",
-    "Template bad-text.json "
+    "Template bad-text.json ",
+    "Template bad-zero.json "
   ],
   "Names": [
     {
@@ -628,5 +757,430 @@
       "Id": 41,
       "Result": null
     }
+  ],
+  "Patterns": [
+    {
+      "Pattern": "^Attack(\\d+)$",
+      "Names": [
+        "Attack3000",
+        "attack3000",
+        "Attack",
+        "3Attack3000"
+      ],
+      "Ids": [
+        "3000",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "Pattern": "Event([0-9]+)",
+      "Names": [
+        "Event60000",
+        "AEvent5b"
+      ],
+      "Ids": [
+        "60000",
+        "5"
+      ]
+    },
+    {
+      "Pattern": "^a$",
+      "Names": [
+        "a"
+      ],
+      "Ids": [
+        null
+      ]
+    },
+    {
+      "Pattern": "^(?<kind>[A-Z][a-z]+)(\\d+)$",
+      "Names": [
+        "Attack3000"
+      ],
+      "Ids": [
+        "3000"
+      ]
+    },
+    {
+      "Pattern": "(?<id>[0-9]+)",
+      "Names": [
+        "a30"
+      ],
+      "Ids": [
+        "30"
+      ]
+    },
+    {
+      "Pattern": "^b(1)?",
+      "Names": [
+        "b",
+        "b1"
+      ],
+      "Ids": [
+        null,
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^Attack([0-9-[5]]+)$",
+      "Names": [
+        "Attack3500",
+        "Attack3000"
+      ],
+      "Ids": [
+        null,
+        "3000"
+      ]
+    },
+    {
+      "Pattern": "^([\\d-[3]]+)$",
+      "Names": [
+        "124",
+        "134"
+      ],
+      "Ids": [
+        "124",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[^a-z-[AEI]](\\d)",
+      "Names": [
+        "a1",
+        "b1",
+        "A1",
+        "B1",
+        "-1"
+      ],
+      "Ids": [
+        null,
+        null,
+        null,
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[a-z-[b-y-[m]]](\\d)",
+      "Names": [
+        "a1",
+        "b1",
+        "m1",
+        "z1",
+        "-1"
+      ],
+      "Ids": [
+        "1",
+        null,
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[-[a]](\\d)",
+      "Names": [
+        "-1",
+        "a1",
+        "-]1",
+        "a]1"
+      ],
+      "Ids": [
+        null,
+        null,
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "[[](\\d+)",
+      "Names": [
+        "[30",
+        "30"
+      ],
+      "Ids": [
+        "30",
+        null
+      ]
+    },
+    {
+      "Pattern": "\\[(\\d+)\\]",
+      "Names": [
+        "[12]",
+        "12"
+      ],
+      "Ids": [
+        "12",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[]a](\\d)",
+      "Names": [
+        "]1",
+        "a1",
+        "b1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[^]a](\\d)",
+      "Names": [
+        "]1",
+        "a1",
+        "b1"
+      ],
+      "Ids": [
+        null,
+        null,
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[[:alpha:]](\\d)",
+      "Names": [
+        "a1",
+        "a]1",
+        "b]1",
+        ":]1"
+      ],
+      "Ids": [
+        null,
+        "1",
+        null,
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[a-z&&[ae]](\\d)",
+      "Names": [
+        "a1",
+        "b]1",
+        "&]1",
+        "[]1"
+      ],
+      "Ids": [
+        null,
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[a&&b](\\d)",
+      "Names": [
+        "&1",
+        "a1",
+        "c1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[a~~b](\\d)",
+      "Names": [
+        "~1",
+        "a1",
+        "c1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[+--](\\d)",
+      "Names": [
+        "+1",
+        ",1",
+        "-1",
+        ".1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[--/](\\d)",
+      "Names": [
+        "-1",
+        ".1",
+        ",1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[a-](\\d)",
+      "Names": [
+        "a1",
+        "-1",
+        "b1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[a-c-e](\\d)",
+      "Names": [
+        "b1",
+        "d1",
+        "-1",
+        "e1"
+      ],
+      "Ids": [
+        "1",
+        null,
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[\\w-.](\\d)",
+      "Names": [
+        "x1",
+        "-1",
+        ".1",
+        ",1"
+      ],
+      "Ids": [
+        "1",
+        "1",
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "^[\\p{Lu}-.](\\d)",
+      "Names": [
+        "X1",
+        "x1",
+        "-1",
+        ".1"
+      ],
+      "Ids": [
+        "1",
+        null,
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[\\x41-\\x43\\-\\]\\&\\&](\\d)",
+      "Names": [
+        "B1",
+        "D1",
+        "-1",
+        "]1",
+        "&1"
+      ],
+      "Ids": [
+        "1",
+        null,
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "Pattern": "^[é-ü](\\d)",
+      "Names": [
+        "ê1",
+        "e1"
+      ],
+      "Ids": [
+        "1",
+        null
+      ]
+    },
+    {
+      "Pattern": "[a-[b]c](1)",
+      "Names": [
+        "a1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "[a-[b](1)",
+      "Names": [
+        "a1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "[z-a](1)",
+      "Names": [
+        "a1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "(1)[a",
+      "Names": [
+        "1a"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "(1)[",
+      "Names": [
+        "1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "(1)\\",
+      "Names": [
+        "1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "(1)[\\",
+      "Names": [
+        "1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "[\\p{L](1)",
+      "Names": [
+        "a1"
+      ],
+      "Ids": null
+    },
+    {
+      "Pattern": "^(a",
+      "Names": [
+        "a"
+      ],
+      "Ids": null
+    }
+  ],
+  "Categories": [
+    "DES 99 a00 a05 a20 a650 a-01",
+    "DS1 99 a00 a05 a20 a650 a-01",
+    "DS1R 99 a00 a05 a20 a650 a-01",
+    "BB 999 a000 a005 a020 a650 a-001",
+    "ER 999 a000 a005 a020 a650 a-001"
   ]
 }

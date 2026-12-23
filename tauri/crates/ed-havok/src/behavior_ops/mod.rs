@@ -17,12 +17,15 @@ mod name_deletion;
 mod paste;
 mod placement;
 mod registration;
+mod state_pattern;
 mod states;
 mod template_animations;
+mod template_file;
 mod template_states;
 mod templates;
 mod variables;
 
+pub use animations::AnimationName;
 pub use binding::BindableMember;
 pub use character::open_character_file;
 pub use cross_file::{GeneratorSnapshot, PastePlan, Pasted};
