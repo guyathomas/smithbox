@@ -21,7 +21,9 @@ mod undo;
 #[path = "fx_model/values.rs"]
 mod values;
 
-use sb_fx::fxr3::{Fxr, FxrAction, FxrConfig, FxrCurve, FxrGame, FxrProperty, FxrPropertyFunction as Function};
+use sb_fx::fxr3::{
+    Fxr, FxrAction, FxrConfig, FxrCurve, FxrGame, FxrNode, FxrProperty, FxrPropertyFunction as Function,
+};
 use sb_fxmodel::fx_model::{self, usage, FxEffect, FxNodeKind, FxrEffect, ItemId};
 use sb_io::SoulsFile;
 use std::path::Path;
@@ -313,6 +315,19 @@ fn tells_what_an_effect_plays() {
     let root = effect.node(effect.root().unwrap()).unwrap();
     assert_eq!(root.kind, FxNodeKind::Root);
     assert_eq!(root.target_effect, None);
+}
+
+#[test]
+fn a_proxy_can_play_nothing() {
+    let play = |actions| FxrNode { r#type: 2001, actions, ..FxrNode::default() };
+    let effect = |id: i32| FxrAction { r#type: 132, fields1: vec![id as u32], ..FxrAction::default() };
+    let mut fxr = Fxr::new(FxrGame::Er, 1);
+    fxr.root.children = [5, 0, -7, 3, 5].map(|id| play(vec![effect(id)])).to_vec();
+    fxr.root.children.extend([play(Vec::new()), play(vec![FxrAction { fields1: Vec::new(), ..effect(1) }])]);
+    // Only proxies play what this action says
+    fxr.root.children.push(FxrNode { r#type: 2200, ..play(vec![effect(9)]) });
+    let effect = FxrEffect::new(fxr, fxr_schema(), FxrGame::Er);
+    assert_eq!(usage::targets(&effect.into()), [5, 3]);
 }
 
 fn proxied(node: &sb_fx::fxr3::FxrNode) -> i32 {

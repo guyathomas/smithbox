@@ -419,3 +419,22 @@ fn every_file_has_an_id_for_each_item() {
 fn no_item() -> ItemId {
     serde_json::from_str("9999").unwrap()
 }
+
+#[test]
+fn a_group_that_fails_changes_nothing() {
+    let action = |r#type| FxrAction { r#type, ..FxrAction::default() };
+    let mut effect = open("empty_ER", FxrGame::Er);
+    let root = effect.node_ids().id;
+    let _ = effect.insert_actions(root, 0, vec![action(1), action(2)]).unwrap();
+    // It can't be applied twice, since the action is there again
+    let removed = effect.remove_actions(root, 0, 1).unwrap();
+    let _ = effect.apply(removed.clone()).unwrap();
+
+    let (_, first) = effect.insert_actions(root, 0, vec![action(3)]).unwrap();
+    let last = effect.node(root).unwrap().actions.len();
+    let (_, second) = effect.insert_actions(root, last, vec![action(4)]).unwrap();
+    let before = everything(&effect);
+    assert!(effect.apply(FxrChange::group(vec![removed, first.clone(), second.clone()])).is_err());
+    assert_eq!(everything(&effect), before);
+    let _ = effect.apply(FxrChange::group(vec![first, second])).unwrap();
+}
