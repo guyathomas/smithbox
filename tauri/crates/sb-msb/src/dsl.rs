@@ -491,10 +491,10 @@ macro_rules! read_op {
     };
     ($v:ident, $r:ident, $cx:ident; count($file:ident, $field:ident)) => {
         let count = <$file as $crate::file::FileValue>::read($r)?;
-        $cx.set_count(stringify!($field), count.into())?;
+        $cx.set_count(concat!("count of ", stringify!($field)), count.into())?;
     };
     ($v:ident, $r:ident, $cx:ident; items($field:ident)) => {
-        $v.$field = $crate::file::read_items(stringify!($field), $r, $cx)?
+        $v.$field = $crate::file::read_items(concat!("count of ", stringify!($field)), $r, $cx)?
     };
     ($v:ident, $r:ident, $cx:ident; nested($field:ident)) => {
         $crate::file::Layout::read(&mut $v.$field, $r, $cx)?

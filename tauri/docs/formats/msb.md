@@ -19,7 +19,6 @@ What the agents that wrote it reported: the engine, the field access crate, the 
 
 ## Not ported
 
-- **Item:** AC6, DS2 **Reason:** Each follows on its own, see "Adding a game". Their modules hold only a comment
 - **Item:** The `IMsb` interfaces and the C# Clone and DeepCopy methods **Reason:** `Msb`, `MsbParam`, `MsbEntry` and `Clone` do the same
 
 ## C# bugs
@@ -30,10 +29,8 @@ What the agents that wrote it reported: the engine, the field access crate, the 
 - **Where:** MSB_NR, GetEntries **Problem:** Leaves out Events.AutoDrawGroups and the regions StaticWaypoints, MapGridLayerConnections, EnemySpawnPoints, SoundStates, MapVisibilityOverrides and OpenCharacterActivateLimits, so saving loses them **Handled by:** The generated tables write them after all other kinds
 - **Where:** MSB_DB_NT, GetEntries **Problem:** The same for the regions EnemySpawnPoints, SoundStates and OpenCharacterActivateLimits **Handled by:** The same
 - **Where:** MSB_NR and MSB_DB_NT, the lists GetEntries leaves out **Problem:** They are null in a new map **Handled by:** Empty here
-- **Where:** MSB_AC6, Event.PatrolRoute **Problem:** A new one writes 64 region names where 24 are read, so what follows them is read from the wrong place **Handled by:** To be decided with that game
+- **Where:** MSB_AC6, Event.PatrolRoute **Problem:** A new one writes 64 region names where 24 are read, so what follows them is read from the wrong place **Handled by:** 24, as in the file
 - **Where:** MSB_DB_NT, enemies **Problem:** A new one has no SceneGparamData and can't be written **Handled by:** Always there in the generated tables
-
-The bugs of NR, DB_NT and AC6 were found with the generator; those games aren't ported yet.
 
 ## Deliberate differences
 
@@ -89,7 +86,6 @@ None in Rust. parity/MsbTables, which only the port uses, takes Microsoft.CodeAn
 ## Unverified
 
 - No real game file was tested. That C# keeps every byte of one is only its own claim
-- DS2 and AC6 have not been read or written with this engine
 - The exception for offsets beyond 32 bits covers any error that names such a number, so another fault with the same message would not be seen
 - Only run on Linux x64
 
@@ -104,10 +100,10 @@ Every game has its own folder, test, fixture generator and doc. Nothing shared h
 | Bloodborne | MSBB | `bb` | 4 | Done: `msb-bb.md` |
 | Demon's Souls | MSBD | `des` | 1 | Done: `msb-des.md` |
 | Dark Souls | MSB1 | `ds1` | 1 | Done: `msb-ds1.md` |
-| Dark Souls II | MSB2 | `ds2` | 4 | Hidden params, `Format` |
-| Nightreign | MSB_NR | `nr` | 8 | |
-| Armored Core VI | MSB_AC6 | `ac6` | 7 | |
-| The Duskbloods | MSB_DB_NT | `db_nt` | 4 | |
+| Dark Souls II | MSB2 | `ds2` | 4 | Done: `msb-ds2.md` |
+| Nightreign | MSB_NR | `nr` | 8 | Done: `msb-nr.md` |
+| Armored Core VI | MSB_AC6 | `ac6` | 7 | Done: `msb-ac6.md` |
+| The Duskbloods | MSB_DB_NT | `db_nt` | 4 | Done: `msb-db_nt.md` |
 
 1. Write the tables, from `tauri/parity/MsbTables`: `dotnet run -c Release-linux -- MSBS ../../crates/sb-msb/src/sdt`. It fills in the empty module. It doesn't overwrite a `mod.rs` or `hooks.rs` that has code. The other files are never edited by hand: change the generator and run it again.
 2. Read the report it prints. Each line is something the C# does that needs a look: a property that isn't in the file, a list that saving loses, a reader and writer that differ. "Isn't a param" is a value of the file itself: add it to `mod.rs` with `Format::DEFAULT, also { big_endian: bool = false } => {`, and use it in `set_format`.

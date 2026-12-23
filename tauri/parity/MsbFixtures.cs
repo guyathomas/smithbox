@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using SoulsFormats;
 
 namespace Smithbox.Parity;
@@ -111,6 +112,50 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
             List(msb, kind)[1] = Filled(kind, kinds);
         Lost(msb);
         return msb;
+    }
+
+    /// <summary>Gives the second entry of every kind other values in the private properties, which only the file has.</summary>
+    public T Hidden(T msb)
+    {
+        foreach (var kind in Kinds.Where(k => List(msb, k).Count == 2))
+            Hidden(msb, List(msb, kind)[1], kind.ToString());
+        return msb;
+    }
+
+    private void Hidden(T msb, object target, string path)
+    {
+        for (var type = target.GetType(); type != typeof(object); type = type.BaseType)
+            foreach (var property in type.GetProperties(All | BindingFlags.DeclaredOnly).OrderBy(p => p.MetadataToken))
+            {
+                if (property.GetIndexParameters().Length > 0 || Regex.IsMatch(property.Name, "^Type|Offset$|Ind(ex|ices)$|List"))
+                    continue;
+                var value = property.GetValue(target);
+                if (property.GetMethod.IsPublic)
+                {
+                    if (value != null && property.PropertyType is { IsClass: true, IsArray: false, IsGenericType: false } && property.PropertyType != typeof(string))
+                        Hidden(msb, value, $"{path}.{property.Name}");
+                }
+                else if (property.SetMethod != null && (value is Array ? property.PropertyType.GetElementType() : property.PropertyType) is { IsPrimitive: true } item)
+                {
+                    void Fill(Func<object> next)
+                    {
+                        if (value is not Array old)
+                        {
+                            property.SetValue(target, next());
+                            return;
+                        }
+                        var array = Array.CreateInstance(item, old.Length);
+                        for (var i = 0; i < array.Length; i++)
+                            array.SetValue(next(), i);
+                        property.SetValue(target, array);
+                    }
+                    Fill(() => Scalar(item));
+                    if (Problem(msb) is not { } problem)
+                        continue;
+                    property.SetValue(target, value);
+                    Note($"{path}.{property.Name} stays {value}: {problem}");
+                }
+            }
     }
 
     /// <summary>Says which properties aren't the same after reading.</summary>

@@ -1,0 +1,13 @@
+{"types": [
+["SoulsFormats.MSB_AC6+Route", "Name", "Unk08", "Unk0C"]],
+"params": [
+{"name": "Models", "version": 52, "lists": {}},
+{"name": "Events", "version": 52, "lists": {}},
+{"name": "Regions", "version": 52, "lists": {}},
+{"name": "Routes", "version": 52, "lists": {
+"Routes": [
+[0,null,1,2],
+[0,null,3,4],
+[0,null,0,0]]}},
+{"name": "Layers", "version": 52, "lists": {}},
+{"name": "Parts", "version": 52, "lists": {}}]}

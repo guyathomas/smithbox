@@ -106,17 +106,26 @@ pub fn check_except<M: MapFile>(name: &str, different: &[&str]) -> M {
             let entry = param.remove(i).unwrap();
             let json = serde_json::to_string(&entry).unwrap();
             let mut read = ObjectValue::from_json(&entry.ty, &serde_json::from_str(&json).unwrap()).unwrap();
-            // Hidden fields aren't in JSON
-            for (index, field) in entry.ty.fields.iter().enumerate().filter(|(_, field)| field.access == Access::Hidden)
-            {
-                assert_eq!(read.fields[index], field.default);
-                read.fields[index] = entry.fields[index].clone();
-            }
+            restore_hidden(&mut read, &entry);
             param.insert(i, &read).unwrap();
         }
     }
     assert!(rebuilt == msb, "{name}: JSON changes something");
     msb
+}
+
+/// Hidden fields aren't in JSON.
+fn restore_hidden(read: &mut ObjectValue, entry: &ObjectValue) {
+    for (index, field) in entry.ty.fields.iter().enumerate() {
+        match (&mut read.fields[index], &entry.fields[index]) {
+            (read, value) if field.access == Access::Hidden => {
+                assert_eq!(*read, field.default);
+                *read = value.clone();
+            }
+            (Value::Object(read), Value::Object(value)) => restore_hidden(read, value),
+            _ => {}
+        }
+    }
 }
 
 /// Compares new entries of every kind with those of the C#. `different` are properties that are deliberately other.

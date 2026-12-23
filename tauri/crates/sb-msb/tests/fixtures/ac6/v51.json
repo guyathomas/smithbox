@@ -1,0 +1,38 @@
+{"types": [
+["SoulsFormats.MSB_AC6+Model+Asset", "Name", "TypeIndex", "SourcePath"],
+["SoulsFormats.MSB_AC6+Region+EnvMapPoint", "Name", "TypeIndex", "Shape", "Position", "Rotation", "RegionID", "ParentRegionNames", "ChildRegionNames", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkC08", "EntityGroupIDs", "VoxelSizeBasis", "BounceNum", "LightID", "EnvMapPoint_UnkT0F", "DirLightScale", "SkyLightScale", "EnvMapPoint_UnkT1F", "EnvMapNumber"],
+["SoulsFormats.MSB+Shape+Point"],
+["SoulsFormats.MSB_AC6+Region+GarageCamera", "Name", "TypeIndex", "Shape", "Position", "Rotation", "RegionID", "ParentRegionNames", "ChildRegionNames", "ActivationPartName", "ActivationPartIndex", "EntityID", "UnkC08", "EntityGroupIDs", "GarageCamera_UnkT00", "GarageCamera_UnkT04"],
+["SoulsFormats.MSB+Shape+Circle", "Radius"],
+["SoulsFormats.MSB_AC6+Part+Asset", "Name", "TypeIndex", "ModelName", "LayoutPath", "Position", "Rotation", "Scale", "LayerIndex", "EntityID", "UsePartsDrawParamID", "PartsDrawParamID", "OverridePointLightShadowSrc", "IsPointLightShadowSrc", "OverrideDirLightShadowSrc", "IsDirLightShadowSrc", "OverrideShadowDest", "IsShadowDest", "OverrideShadowOnly", "IsShadowOnly", "OverrideDrawByReflectCam", "DrawByReflectCam", "OverrideDrawOnlyReflectCam", "DrawOnlyReflectCam", "EntityGroupIDs", "UnkE3C", "UnkE3E", "DisableRTAO", "DisplayDataStruct", "DisplayStruct", "GparamConfigStruct", "GrassConfigStruct", "UnkStruct88", "UnkStruct90", "UnkStruct98", "UnkStructA0", "Asset_Unk00", "CollisionTypeOverride", "Asset_Unk04", "Asset_Unk10", "ApplyDestructionToAdjacentAssets", "Asset_Unk12", "Asset_Unk13", "AnimIDs", "AssetSfxParamRelativeIDs", "DisplayGroupSourcePartNames", "PartNames", "HPOverride", "DefenseOverride", "Asset_Unk4C", "BreakAnimIDs", "Asset_Unk54", "UnkAssetStruct60", "UnkAssetStruct68", "UnkAssetStruct70", "UnkAssetStruct78"],
+["SoulsFormats.MSB_AC6+Part+DisplayDataStruct", "DisplayGroups", "DrawGroups", "Struct50_UnkC0", "Struct50_UnkC1", "Struct50_UnkC2", "Struct50_UnkC3", "Struct50_UnkC4"],
+["SoulsFormats.MSB_AC6+Part+DisplayStruct", "Condition", "DispGroups"],
+["SoulsFormats.MSB_AC6+Part+GparamConfigStruct", "LightId"],
+["SoulsFormats.MSB_AC6+Part+GrassConfigStruct", "GrassTypeParamIds"],
+["SoulsFormats.MSB_AC6+Part+UnkStruct88", "Struct88_Unk00", "Struct88_Unk01"],
+["SoulsFormats.MSB_AC6+Part+UnkStruct90", "Struct90_Unk00"],
+["SoulsFormats.MSB_AC6+Part+UnkStruct98"],
+["SoulsFormats.MSB_AC6+Part+UnkStructA0"],
+["SoulsFormats.MSB_AC6+Part+Asset+AssetUnkStruct60", "AssetStruct60_Unk00", "StartDisabled"],
+["SoulsFormats.MSB_AC6+Part+Asset+AssetUnkStruct68"],
+["SoulsFormats.MSB_AC6+Part+Asset+AssetUnkStruct70", "AssetStruct70_Unk00", "AssetStruct70_Unk04"],
+["SoulsFormats.MSB_AC6+Part+Asset+AssetUnkStruct78", "AssetStruct78_Unk00", "AssetStruct78_Unk01", "AssetStruct78_Unk02"]],
+"params": [
+{"name": "Models", "version": 52, "lists": {
+"Assets": [
+[0,"Assets a",0,""],
+[0,"Assets b",70002,"text 3 ä火"]]}},
+{"name": "Events", "version": 52, "lists": {}},
+{"name": "Regions", "version": 51, "lists": {
+"EnvMapPoints": [
+[1,"EnvMapPoints a",0,[2],[0,0,0],[0,0,0],-1,[],[],null,-1,0,0,[0,0,0,0,0,0,0,0],22,4,-1,1,1,1,1,0],
+[1,"EnvMapPoints b",70027,[2],[28.5,-28,28.75],[29.5,-29,29.75],-100030,[],[],"Assets b",1,3999999968,34,[-100034,70035,-100036,70037,-100038,70039,-100040,70041],42.25,70043,-100044,46,46.25,47.25,176,0]],
+"GarageCameras": [
+[3,"GarageCameras a",0,[2],[0,0,0],[0,0,0],-1,[],[],null,-1,0,0,[0,0,0,0,0,0,0,0],0,0],
+[3,"GarageCameras b",70067,[4,68.25],[69.5,-69,69.75],[70.5,-70,70.75],70071,[],[],"Assets b",1,70073,-75,[70075,-100076,70077,-100078,70079,-100080,70081,-100082],83.25,84.25]]}},
+{"name": "Routes", "version": 52, "lists": {}},
+{"name": "Layers", "version": 52, "lists": {}},
+{"name": "Parts", "version": 51, "lists": {
+"Assets": [
+[5,"Assets a",0,null,"",[0,0,0],[0,0,0],[1,1,1],-1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,[0,0,0,0,0,0,0,0],-1,0,false,[6,[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],0,0,0,0,-1],[7,-1,[0,0,0,0,0,0,0,0]],[8,-1],[9,[0,0,0,0,0,0]],[10,0,0],[11,0],[12],[13],false,0,-1,0,false,false,false,[-1,-1,-1,-1],[-1,-1,-1,-1],[null,null],[null,null,null,null],-1,-1,0,[-1,-1,-1],0,[14,0,false],[15],[16,0,0],[17,0,-1,-1]],
+[5,"Assets b",70185,"Assets b","text 186 ä火",[187.5,-187,187.75],[188.5,-188,188.75],[189.5,-189,189.75],70190,3999999809,67,-100193,69,196,71,198,73,200,75,202,77,204,79,206,[70206,3999999793,70208,3999999791,70210,3999999789,70212,3999999787],214,216,true,[6,[3999999783,70218,3999999781,70220,3999999779,70222,3999999777,70224],[3999999775,70226,3999999773,70228,3999999771,70230,3999999769,70232],234,109,236,111,-238],[7,70238,[3999999761,70240,3999999759,70242,3999999757,70244,3999999755,70246]],[8,-100247],[9,[70248,-100249,70250,-100251,70252,-100253]],[10,3,129],[11,70256],[12],[13],true,7,-100259,9,true,true,true,[264,-266,266,-268],[268,-270,270,-272],["Assets b",null],["Assets b",null,"Assets b","Assets b"],70272,-100273,23,[-276,276,-278],70278,[14,-280,true],[15],[16,-100281,282.25],[17,157,33,-30]]]}}]}

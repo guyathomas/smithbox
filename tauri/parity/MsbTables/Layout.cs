@@ -26,6 +26,9 @@ public sealed class Layout(Source source, Type game, Report report)
     /// <summary>Array lengths, which only the reader knows.</summary>
     public Dictionary<MemberInfo, int> Lengths { get; } = [];
 
+    /// <summary>Offsets the writer asks for again, which so are fields.</summary>
+    public HashSet<MemberInfo> Kept { get; } = [];
+
     /// <summary>Lists and arrays of any length.</summary>
     public HashSet<MemberInfo> Lists { get; } = [];
 
@@ -211,6 +214,12 @@ public sealed class Layout(Source source, Type game, Report report)
             if (Regex.IsMatch(text, @"^(long|var|int) \w+ = \(?(int\))?b[rw]\.Position;$"))
                 continue;
 
+            if (write && Regex.IsMatch(text, @"^int \w+Pad = bw\.VarintLong \? \w+ : \w+;$"))
+            {
+                report.Add(type, $"a hook needs this: {text}");
+                continue;
+            }
+
             if (statement is IfStatementSyntax check && text.StartsWith("if (!BinaryReaderEx.IgnoreAsserts)"))
             {
                 Checks(result, check.Statement);
@@ -222,6 +231,13 @@ public sealed class Layout(Source source, Type game, Report report)
             {
                 Used.Add(textMember);
                 var name = aside.Groups[3].Value;
+                // Right after a jump to the same place
+                if (result.LastOrDefault() is { Body.Count: 0 } same && same.Is("at") && same.Label == name)
+                {
+                    same.Body.Add(Text(textMember, aside.Groups[2].Value, text));
+                    current = result;
+                    continue;
+                }
                 result.Add(new Op { Text = $"at({name})", Key = "at", Label = name, Body = [Text(textMember, aside.Groups[2].Value, text)], Source = text });
                 continue;
             }
@@ -261,13 +277,19 @@ public sealed class Layout(Source source, Type game, Report report)
     {
         var text = Clean(statement);
         var match = write
-            ? Regex.Match(text, @"^bw\.Fill(Int64|Int32|Varint)\(""(\w+)"", (\(int\))?\(?bw\.Position - \w+\)?\);$")
+            ? Regex.Match(text, @"^bw\.Fill(Int64|Int32|Varint)\(""(\w+)"", (\(int\))?\(?(bw\.Position|nameStart) - \w+\)?\);$")
             : Regex.Match(text, @"^br\.()(Position) = \w+ \+ (\w+);$");
         return match.Success ? (write ? match.Groups[2].Value : match.Groups[3].Value) : null;
     }
 
     private List<Op> ConditionalJump(Type type, IfStatementSyntax statement, bool write)
     {
+        // Written only if it was read: a hook must know that, so the offset is kept
+        if (write && Regex.Match(Clean(statement.Condition), @"\b(\w*Offset\w*) != 0L?\b") is { Success: true } read && Member(type, read.Groups[1].Value) is { } offset)
+        {
+            Kept.Add(offset);
+            return null;
+        }
         var body = statement.Statement is BlockSyntax block ? block.Statements.ToList() : [statement.Statement];
         var first = body.FindIndex(s => Jump(s, write) != null);
         if (first < 0)
@@ -473,7 +495,7 @@ public sealed class Layout(Source source, Type game, Report report)
         return Container(others.Count < kinds.Count ? $"unless_kind({string.Join(", ", others)})" : $"when_kind({string.Join(", ", kinds)})", body, source);
     }
 
-    private static bool? Holds(Type type, ExpressionSyntax condition, long number, object instance)
+    public static bool? Holds(Type type, ExpressionSyntax condition, long number, object instance)
     {
         switch (condition)
         {
