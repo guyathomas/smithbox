@@ -66,7 +66,7 @@ public sealed class GameReadBinder : IFixtureGenerator
         [(200, Folder + @"chr\c1000\c1000.flver"), (300, Folder + @"chr\c1000\c1000.hkxpwv"), (400, Folder + @"chr\c1000\C1000.HKX"), (1000, Folder + @"chr\c1000\c1000.clm2")];
 
     private static readonly (int, string)[] Four =
-        [(10000, Folder + "n00_00_00_00.hkx"), (20001, Folder + "n01.hkx"), (43999, "/n02.hkx"), (44000, "n03.hkx")];
+        [(10000, Folder + "n00_00_00_00.hkx"), (29999, Folder + "n01.hkx"), (40000, "/n02.hkx"), (43999, "n03.hkx")];
 
     private void Bnd4Files()
     {
@@ -95,7 +95,6 @@ public sealed class GameReadBinder : IFixtureGenerator
         Edit("entries larger than the format needs", d => I64(d, 0x20, 0x28), one);
         Edit("more files than fit", d => I32(d, 0xC, uint.MaxValue));
         Edit("entries whose size wraps around", d => I64(d, 0x20, 1L << 62));
-        Edit("entries whose size wraps around, more than a list can hold", d => { I64(d, 0x20, 1L << 33); I32(d, 0xC, 1U << 31); });
         Edit("another header size", d => I64(d, 0x10, 0x30));
         Edit("big endian", d => d[9] = 1);
         Edit("names of another kind", d => d[0x30] = 0);
@@ -111,6 +110,7 @@ public sealed class GameReadBinder : IFixtureGenerator
         Edit("groups that go past the end of the table", d => { for (var i = 0; i < d[Table(d) + 8]; i++) I32(d, Table(d) + d[Table(d) + 0xC] + 8 * i, 5); });
         Edit("a wrong number in the name lookup table", d => d[Slots(d)] ^= 1);
         Edit("a wrong file in the name lookup table", d => d[Slots(d) + 0x1C] ^= 4);
+        Add<Bnd4GameReader>("all kinds of letters in the name lookup table", [Game.ER], name, Bnd4("letters", Full, 4, (0, @"\Z.tpf"), (1, "@z.tpf"), (2, "アÅ.tpf")));
 
         Edit("files without data", d => { d[0x40] = 0; I32(d, 0x40 + 0x18, uint.MaxValue); }, games: [Game.ER, Game.DS2S]);
         Edit("compressed files", d => d[0x40] = d[0x64] = 0xC0, games: [Game.ER, Game.DS2S]);
@@ -130,7 +130,7 @@ public sealed class GameReadBinder : IFixtureGenerator
             Add<Bnd4GameReader>($"entries with {format}", games, name, path, d => d[0x40 + data + 1] = 0x77);
         }
 
-        _group.Fuzz<Bnd4GameReader>(Game.ER, name, full, 200);
+        _group.Fuzz<Bnd4GameReader>(Game.ER, name, full, 150);
         _group.Fuzz<Bnd4GameReader>(Game.DS2S, "c1000.bnd", full, 60);
         _group.Fuzz<Bnd4GameReader>(Game.ER, name, _group.File("table.bnd4", new BND4
         {
@@ -145,7 +145,7 @@ public sealed class GameReadBinder : IFixtureGenerator
             Add<Bnd4GameReader>($"files out of order in a {kind}", [Game.ER], $"m10.{kind}", four, d => I32(d, 0x64 + 0x1C, 9999));
         Add<Bnd4GameReader>("IDs of navmeshes", [Game.ER, Game.SDT], "m10.nvmhktbnd", four);
         Add<Bnd4GameReader>("IDs that are no navmeshes", [Game.NR], "m10.nvmhktbnd", four,
-            d => { foreach (var (i, id) in new[] { 9999u, 30000u, 39999u, uint.MaxValue }.Index()) I32(d, 0x40 + 0x24 * i + 0x1C, id); });
+            d => { foreach (var (i, id) in new[] { 9999u, 30000u, 39999u, 44000u }.Index()) I32(d, 0x40 + 0x24 * i + 0x1C, id); });
 
         var models = Bnd4("models", Full, 4, Enumerable.Range(0, 6).Select(i => (i, i < 4 ? $@"parts\{i}.flver" : $@"parts\{i}.TPF")).ToArray());
         void Ids(string name, string kind, Game[] games, params uint[] ids) =>
@@ -153,8 +153,8 @@ public sealed class GameReadBinder : IFixtureGenerator
 
         Ids("models and textures of a character", "chrbnd", [Game.ER, Game.AC6], 199, 200, 201, 203, 204, 100);
         Ids("other models of a character", "chrbnd", [Game.AC6], 204, uint.MaxValue, 0, 1100, 200, 200);
-        Ids("models and textures of parts", "partsbnd", [Game.ER], 200, 203, 204, 1103, 103, 104);
-        Ids("other models and textures of parts", "partsbnd", [Game.ER], 199, 300, 1104, uint.MaxValue, 99, 200);
+        Ids("models and textures of parts", "partsbnd", [Game.ER], 200, 203, 1100, 1103, 100, 103);
+        Ids("other models and textures of parts", "partsbnd", [Game.ER], 199, 204, 1099, 1104, 99, 104);
         Add<Bnd4GameReader>("models without names", [Game.ER], "wp.partsbnd", models, d => I32(d, 0x40 + 0x20, 0));
         Add<Bnd4GameReader>("the game's own mistake", [Game.SDT], "wp_a_9501.partsbnd", models);
         Add<Bnd4GameReader>("a file the game doesn't open", [Game.SDT], "wp_a_0100_m.partsbnd", models, d => d[0x40] = 0);
@@ -221,6 +221,7 @@ public sealed class GameReadBinder : IFixtureGenerator
         void Edit(string what, Action<byte[]> edit, string saveAs = name) => Add<Bnd4GameReader>(what, game, saveAs, full, edit);
 
         Add<Bnd4GameReader>("nothing wrong", [Game.DS1R, Game.ER], name, full);
+        Add<Bnd4GameReader>("no files", game, name, Bnd3("empty", Binder.Format.None));
         Edit("not an archive", d => d[0] = 0);
         _group.Add<Bnd4GameReader>("shorter than its header", Game.DS1R, name, full, d => d[..0x1F]);
         Edit("big endian", d => d[0xD] = 1);

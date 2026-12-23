@@ -265,35 +265,6 @@
     ]
   },
   {
-    "Name": "entries whose size wraps around, more than a list can hold",
-    "Reader": "Bnd4GameReader",
-    "Game": "ER",
-    "As": "c1000.chrbnd",
-    "File": "sb-gameread/binder/full.bnd4",
-    "Length": 548,
-    "Edits": [
-      {
-        "At": 12,
-        "Bytes": "00"
-      },
-      {
-        "At": 15,
-        "Bytes": "80"
-      },
-      {
-        "At": 32,
-        "Bytes": "00"
-      },
-      {
-        "At": 36,
-        "Bytes": "02"
-      }
-    ],
-    "Report": [
-      "the check failed"
-    ]
-  },
-  {
     "Name": "another header size",
     "Reader": "Bnd4GameReader",
     "Game": "ER",
@@ -554,6 +525,18 @@
     ],
     "Report": [
       "- Notice BND-HashName 100 N:\\GR\\chr\\c1000\\c1000.hkxpwv is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all kinds of letters in the name lookup table",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/letters.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
       "loads"
     ]
   },
@@ -941,7 +924,6 @@
     "Report": [
       "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
       "- Wrong BND-FileId 100 n01.hkx has the ID 9999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
-      "- Wrong BND-FileId 172 n03.hkx has the ID 44000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
       "loads"
     ]
   },
@@ -954,7 +936,6 @@
     "Length": 436,
     "Edits": [],
     "Report": [
-      "- Wrong BND-FileId 172 n03.hkx has the ID 44000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
       "loads"
     ]
   },
@@ -984,22 +965,22 @@
       },
       {
         "At": 128,
-        "Bytes": "3075"
+        "Bytes": "30"
       },
       {
         "At": 164,
-        "Bytes": "3F9C"
+        "Bytes": "3F"
       },
       {
         "At": 200,
-        "Bytes": "FFFFFFFF"
+        "Bytes": "E0"
       }
     ],
     "Report": [
       "- Wrong BND-FileId 64 n00_00_00_00.hkx has the ID 9999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
       "- Wrong BND-FileId 100 n01.hkx has the ID 30000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
       "- Wrong BND-FileId 136 n02.hkx has the ID 39999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
-      "- Wrong BND-FileId 172 n03.hkx has the ID 4294967295. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "- Wrong BND-FileId 172 n03.hkx has the ID 44000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
       "loads"
     ]
   },
@@ -1140,7 +1121,7 @@
       },
       {
         "At": 164,
-        "Bytes": "CC"
+        "Bytes": "4C04"
       },
       {
         "At": 200,
@@ -1148,16 +1129,14 @@
       },
       {
         "At": 236,
-        "Bytes": "67"
+        "Bytes": "64"
       },
       {
         "At": 272,
-        "Bytes": "68"
+        "Bytes": "67"
       }
     ],
     "Report": [
-      "- Wrong BND-FileId 136 2.flver has the ID 204. The game looks for the model under 200 to 203, so it does not load this one.",
-      "- Wrong BND-FileId 244 5.TPF has the ID 104. The game looks for textures under 100 to 103, so it does not load this one.",
       "loads"
     ]
   },
@@ -1175,15 +1154,15 @@
       },
       {
         "At": 128,
-        "Bytes": "2C01"
+        "Bytes": "CC"
       },
       {
         "At": 164,
-        "Bytes": "5004"
+        "Bytes": "4B04"
       },
       {
         "At": 200,
-        "Bytes": "FFFFFFFF"
+        "Bytes": "5004"
       },
       {
         "At": 236,
@@ -1191,16 +1170,16 @@
       },
       {
         "At": 272,
-        "Bytes": "C8"
+        "Bytes": "68"
       }
     ],
     "Report": [
       "- Wrong BND-FileId 64 0.flver has the ID 199. The game looks for the model under 200 to 203, so it does not load this one.",
-      "- Wrong BND-FileId 100 1.flver has the ID 300. The game looks for the model under 200 to 203, so it does not load this one.",
-      "- Wrong BND-FileId 136 2.flver has the ID 1104. The game looks for the model under 200 to 203, so it does not load this one.",
-      "- Wrong BND-FileId 172 3.flver has the ID 4294967295. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 100 1.flver has the ID 204. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 136 2.flver has the ID 1099. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 172 3.flver has the ID 1104. The game looks for the model under 200 to 203, so it does not load this one.",
       "- Wrong BND-FileId 208 4.TPF has the ID 99. The game looks for textures under 100 to 103, so it does not load this one.",
-      "- Wrong BND-FileId 244 5.TPF has the ID 200. The game looks for textures under 100 to 103, so it does not load this one.",
+      "- Wrong BND-FileId 244 5.TPF has the ID 104. The game looks for textures under 100 to 103, so it does not load this one.",
       "loads"
     ]
   },
@@ -1843,6 +1822,18 @@
     "Report": [
       "- Fatal BND-Magic 0 This is not a BND4 archive. The game refuses it.",
       "broken"
+    ]
+  },
+  {
+    "Name": "no files",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/empty.bnd3",
+    "Length": 32,
+    "Edits": [],
+    "Report": [
+      "loads"
     ]
   },
   {

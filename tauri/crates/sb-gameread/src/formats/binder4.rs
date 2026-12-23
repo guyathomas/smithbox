@@ -169,9 +169,6 @@ fn check(file: GameFile, report: &mut GameReadReport, names_looked_up: bool) -> 
         );
     }
 
-    if i32::try_from(count).is_err() {
-        return Err(ReadError::Failed(format!("{count} files are too many for a list.")));
-    }
     let names = Names::new(file, is_unicode);
     let mut entries = Vec::new();
     for index in 0..count {
