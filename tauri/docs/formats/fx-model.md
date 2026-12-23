@@ -3,7 +3,7 @@
 One model over the effect files of every game, which the effect windows work on. Each format has its own section here. The first also has what all of them share.
 
 - [The core and FXR3](#the-core-and-fxr3): DS3, SDT, ER, AC6, NR. Done.
-- [DLSE](#dlse): DES, DS2, DS2S. A stub.
+- [DLSE](#dlse): DES, DS2, DS2S. Done.
 - [FXR1](#fxr1): DS1, DS1R, BB. A stub.
 - [How to add a format](#how-to-add-a-format)
 
@@ -21,7 +21,8 @@ sb-fxmodel (module fx_model). C#: `src/Smithbox.Program/Editors/FX Editor/`.
 | `fxr/` | FXR3: `places` (where an id is), `describe` and `values` (reading, and changing values), `snapshot`, `change` (nodes, configs, actions, modifiers), `states` |
 | `compare.rs`, `usage.rs`, `dotnet.rs` | Comparison, what an effect uses, numbers as .NET writes them |
 | `curves.rs`, `modifiers.rs` | The curve editor's changes, on `FxrCurve` and `FxrModifier` only |
-| `dlse/`, `fxr1/` | Stubs |
+| `dlse/` | See [DLSE](#dlse) |
+| `fxr1/` | A stub |
 
 ### Ported
 
@@ -116,13 +117,108 @@ modifiers::{modifier_types, modifier_name, is_random, create_modifier, ranges, s
 
 - No real game files were available. The effects are those that sb-fx made up with the C# library.
 - What C# rounds or leaves out (the first five of its bugs) is only tested in Rust.
-- `(shared)`, calls, variants, nodes with their own states and resource lists can't occur in FXR3, so the comparison has no test of them yet. The texts of the values and conditions that only the older formats have are tested one by one.
+- `(shared)` and nodes with their own states can't occur in FXR3 or DLSE, so the comparison has no test of them yet. Calls, variants and resource lists are tested with DLSE. The texts of the values and conditions that only the older formats have are tested one by one.
 - NaN becomes `null` in the JSON for the interface, as serde_json has no other way.
 - Only built and tested on Linux x64.
 
 ## DLSE
 
-A stub in `src/fx_model/dlse/`: a file can be opened and saved, but it has no items.
+DES, DS2 and DS2S. An effect has no nodes but the root. Its actions are in its states, and can call more actions and other effects. The effect's own two lists of values are shown as two actions of the root, with the types -1 and -2. A file of DES can hold several whole effects, the variants.
+
+### Crate
+
+`src/fx_model/dlse/`:
+
+| Files | What |
+|---|---|
+| `mod.rs` | `DlseEffect`, and what it does for `FxEffect` |
+| `ids.rs`, `walk.rs` | The ids, in the shape of the file, and the way from an id to its item; everything that a file has, in calls and wrapped values too |
+| `describe.rs`, `values.rs`, `exits.rs` | What is shown of the items, the values and the conditions |
+| `edit.rs`, `snapshot.rs` | Changes of values, and what undoes them |
+| `structure.rs`, `convert.rs`, `templates.rs` | Changes of structure, values of another type, and what new actions and exits start as |
+| `references.rs` | The lists of what an effect refers to, the ids of effects, and calls to another effect |
+
+### Ported
+
+- Model/FfxModel.cs: all adapters, with the changes they can make
+- Model/FfxStructure.cs: all of it but `Family`, which is part of `can_change_type`
+- Model/FfxResources.cs: `AppendMissing` (`complete_lists`, which `update_lists` calls)
+- Model/FfxEffectFile.cs, for DLSE: `GetId`, `SetId`, `Signature`, `RetargetCalls`, `Stem`
+
+### Not ported
+
+- **Item:** `FfxEffectFile.CalledIds`. **Reason:** `usage::targets` has them.
+- **Item:** `FfxEffectFile.Copy`, and `FfxStructure.Snapshot` and `Restore`. **Reason:** They are `Clone`, `to_bytes` and `restore_file`.
+- **Item:** `FfxEffectFile.Read`, `Write` and `FormatOf`. **Reason:** Each format has its own `from_bytes`, and `FxEffect` knows its format.
+- **Item:** What is about FXR1 in FfxEffectFile.cs. **Reason:** It belongs to the FXR1 part. `references.rs` has only DLSE in it, so nothing is shared.
+
+### C# bugs
+
+The generator fails if C# no longer has one of those that are handled in another way here.
+
+- **Where:** FfxActionAdapter.Snapshot **Problem:** It doesn't have what a wrapped value (types 82 and 84) has inside, so undo leaves such a change as it is. The windows of C# don't change those values, so it doesn't show there. **Handled by:** The snapshot has the values themselves.
+- **Where:** FfxValueAdapter.SetCurve, on sequences of ints (5 and 6) **Problem:** The curve has floats, so a change of one key rounds every int of the sequence from 16,777,217 on. Undo leaves them rounded. **Handled by:** A key that shows the same number keeps its int, and undo is exact.
+- **Where:** FfxStructure.ChangeType **Problem:** Ints of that size are rounded here too. **Handled by:** They aren't converted.
+- **Where:** FfxStructure.ChangeType in DES **Problem:** A number that only DS2 has as a type is accepted, and the file can't be read again. **Handled by:** It is refused.
+- **Where:** FfxEffectFile.RetargetCalls and CalledIds **Problem:** They don't look into wrapped values, so after an effect is copied to another ID, such a call still goes to the old one. **Handled by:** `retarget_calls` changes them too.
+- **Where:** FfxEffectAdapter.Adapt **Problem:** The adapters are kept by the object, and a call has two: the action it calls, and the value it is. Which one is found depends on whether the values were read before. **Handled by:** The value has no id of its own. It is found by its action and index.
+- **Where:** FfxModel.Adapt, for a file whose effects hold effects themselves, or that holds none **Problem:** It throws when the states or the root are asked for. **Handled by:** The innermost effects are the variants. A file without any has no root.
+- **Where:** FxModelCompare, which merging uses **Problem:** Besides calls and wrapped values (see the core), it doesn't see the unknown number of a list of values, what a file with several effects stores beside each, large ints of sequences, and pairs of ints (79) of more than nine digits. **Handled by:** They have lines of their own. See the next section.
+- **Where:** FfxValueAdapter.Resource **Problem:** Type 41 is taken for a model in DES too, where it is a reference to an argument. **Handled by:** Kept. It is not a number there, so nothing comes of it.
+- **Where:** FfxStructure.AllActions and FxModelUsage.Resources **Problem:** The first misses calls that are wrapped, the second textures that are. **Handled by:** Kept. It only matters for the counts of the templates and for what is suggested.
+- **Where:** FfxStructure.CanChangeType in DES **Problem:** Types 3 and 5 are stored in the same way, so neither can be changed to the other. **Handled by:** Kept.
+
+### Deliberate differences
+
+- The comparison has these lines that C# doesn't: `.../Header`, the unknown number of the list of an action; `.../3 name/Exact`, the ints of a value if one of them is shown rounded; and `Variant 0/Root/Variant`, the unknown number and the hash beside an effect. The class versions aren't compared, as in C#.
+- What C# ignores is an error: another count of numbers, a curve of another function, loop or number of components, an operator or an argument for a part that has none, and a target that isn't there.
+- Everything can be done with all effects of a file, by the id of the state or root. In C# the caller picks the effect.
+- `is_call_list` is also true for a call to an action in the effect's own lists. The tree of C# doesn't look there. Calls in the lists themselves, and in what an effect is called with, can't be added or removed, as in C#.
+- What is inserted is written and read back first. So it has the versions and types of the format, and is refused if the format can't have it or the file would be nested too deeply. Then the effect stays as it was.
+- The setters keep a number whose shown value stays the same, bit for bit.
+
+### Api
+
+```
+DlseEffect::new(file, Arc<FfxSchema>, game), from_bytes(bytes, schema, game)
+  file, schema, game, signature, file_stem(id)
+  place(id) -> Option<Place>                                             // of a call: the index of the value that is the call
+  state(id), exit(id), action(id), params(id), call(id) -> Option<&...>
+  add_state(root), duplicate_state(id), remove_state(id), swap_states(a, b), exits_into(state) -> usize
+  insert_exit(state, index, Trigger), duplicate_exit(id), remove_exit(id)
+  insert_action(state, index, Action), insert_call(action, index, Param), is_call_list(action)
+  duplicate_action(id), remove_action(id), move_action(id, to)           // actions of states, and calls in call lists
+  type_choices(action, index) -> Vec<FxFileType>, can_change_type(action, index, type), change_type(action, index, type)
+  complete_lists() -> usize, retarget_calls(from, to) -> usize
+DlseTemplates::new(format), add(&FfxDlse), actions() -> IndexMap<type, count>, new_action(type), new_exit(), exit_count()
+```
+
+- What adds an item gives its id. All other items keep theirs.
+- A change of structure is undone with the whole file: `to_bytes` before it, then `restore_file`, after which all ids are new. The undo of the changes of values before it then has to be by place, or with whole files too.
+- `restore_file` also reads what can only be read when asserts are ignored, since the file may have been opened so. `from_bytes` doesn't: use `FfxDlse::from_bytes_with` and `new` for that.
+- A snapshot of an action doesn't have the actions that it calls. They have their own.
+- The numbers of types are those of the file: DES has its own.
+- Call `update_lists` before saving. It only adds, since the lists of the games' files often have more than the effect uses.
+- Templates are made of all effects of a game, which takes a while. Make them once.
+
+### Tests
+
+`tests/fx_model_dlse.rs`: 26 tests. `tauri/parity-app/Generators/VisualFxModelDlse.cs` makes the fixtures (17 files, 100 KB), mostly hashes. Build it with `-p:Only=VisualFxModel*`.
+
+- Reading: 126 effects of sb-fx and 40 random ones, each as every game: all that the model tells, the comparison, and what they use. Three random ones are there in full. The random effects have every type of value, calls in calls and in wrapped values, conditions up to six levels deep, and three variants in some
+- Values: all 237 layouts of actions of the three games with random contents, each with a change of every value and with eight random ones, and up to 48 changes of values and exits in each of the files. The model and the bytes are those of C#. After `restore` the bytes are the first ones again, and all ids are the same
+- Structure: 60 rounds of 24 changes of every kind, compared with C# by bytes after each step. The items that stay keep their ids and contents. Every type changed to every other. Templates of all files together
+- Lists on save, new ids and calls to another effect, in every file
+- What C# does wrong or can't do, and everything that is refused, only in Rust
+- 4,000 damaged files are read, shown, compared, changed and written without a panic
+- 85 deliberate mistakes in the Rust code, one at a time: the tests found 76. Tests were added for six of the others, and one was in a check that wasn't needed and is gone. The last two change nothing: a type that no file can have, and a version that would be written anyway
+
+### Unverified
+
+- No real game files were available. The effects are those that sb-fx made up with the C# library, and random ones. The first thing to check with real ones: open an effect of DES, DS2 and DS2S, change a value and a state, save it, and look at it in the game.
+- The bytes are compared for what C# does right. For the bugs above there is nothing to compare with.
+- A file of DS2 can't hold several effects, as neither C# nor sb-fx can read one.
+- Only built and tested on Linux x64.
 
 ## FXR1
 
