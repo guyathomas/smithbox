@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use sb_anim::QsTransform;
 use sb_io::numerics::Matrix4x4;
-use sb_io::{Quaternion, Vector3};
+use sb_io::{Quaternion, Vector3, Vector4};
 
 use super::{BlendMode, Clip, ModelRig, SkeletonData};
 
@@ -154,10 +154,11 @@ impl ModelPose {
                 local = bone.apply_layers(local, layers);
             }
 
-            bone.rotation_translation = local.matrix();
+            let rotation = Matrix4x4::from_quaternion(local.rotation.normalize());
+            bone.rotation_translation = product(&rotation, &Matrix4x4::from_translation(local.translation));
             bone.scale = local.scale;
             if let Some(parent) = bone.parent {
-                bone.rotation_translation = bone.rotation_translation * above[parent].rotation_translation;
+                bone.rotation_translation = product(&bone.rotation_translation, &above[parent].rotation_translation);
                 bone.scale *= above[parent].scale;
             }
         }
@@ -167,9 +168,9 @@ impl ModelPose {
             self.node_world[index] = match (self.node_bones[index], node.parent) {
                 (Some(bone), _) => {
                     let bone = &self.bones[bone];
-                    Matrix4x4::from_scale(bone.scale) * bone.rotation_translation
+                    product(&Matrix4x4::from_scale(bone.scale), &bone.rotation_translation)
                 }
-                (None, Some(parent)) => node.local * self.node_world[parent],
+                (None, Some(parent)) => product(&node.local, &self.node_world[parent]),
                 (None, None) => node.local,
             };
         }
@@ -266,6 +267,30 @@ fn crossfade(from: &QsTransform, to: &QsTransform, weight: f32) -> QsTransform {
         rotation: from.rotation.slerp(to.rotation, weight),
         scale: from.scale.lerp(to.scale, weight),
     }
+}
+
+/// `a * b`, with the same bits. These products are most of the work of a pose, and `f32::mul_add` in them is a slow call
+/// of a function where the compiler can't count on the instruction for it. Nearly every x86 processor has it, though.
+fn product(a: &Matrix4x4, b: &Matrix4x4) -> Matrix4x4 {
+    #[cfg(target_arch = "x86_64")]
+    if is_x86_feature_detected!("fma") {
+        // SAFETY: the processor has the feature that the function needs.
+        return unsafe { product_fma(a, b) };
+    }
+    *a * *b
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "fma")]
+fn product_fma(a: &Matrix4x4, b: &Matrix4x4) -> Matrix4x4 {
+    let [first, second, third, fourth] = b.rows().map(|row| [row.x, row.y, row.z, row.w]);
+    Matrix4x4::from_rows(a.rows().map(|row| {
+        let column = |i: usize| {
+            let sum = second[i].mul_add(row.y, first[i] * row.x);
+            fourth[i].mul_add(row.w, third[i].mul_add(row.z, sum))
+        };
+        Vector4::new(column(0), column(1), column(2), column(3))
+    }))
 }
 
 /// NaN stays NaN, unlike with `f32::min`.

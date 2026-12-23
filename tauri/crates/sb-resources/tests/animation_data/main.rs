@@ -1,6 +1,7 @@
 //! Compares with what C# reads from the same files (`parity-app/Generators/RendererAnimationData.cs`), then what the C#
 //! can't show: damaged files, threads and sharing.
 
+mod allocations;
 mod clips;
 mod damaged;
 mod models;
