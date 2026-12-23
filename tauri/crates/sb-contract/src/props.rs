@@ -10,12 +10,13 @@ use crate::{AppError, Result};
 /// Gives the properties of one kind of object. Registered under the `source` of its targets.
 #[allow(unused_variables)]
 pub trait PropertyProvider: Send + Sync {
-    /// The rows for these objects. A group whose path isn't in `open` comes without its children, only with their
-    /// count. `NotFound` when an object is gone.
+    /// The rows for these objects. A closed group comes without its children, only with their count. `open` has the paths
+    /// of the groups the user opened; where groups start open, those he closed. `NotFound` when an object is gone.
     fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>>;
 
-    /// The one action that makes this edit on every object of the target. It checks the edit and changes nothing.
-    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Box<dyn Action>>;
+    /// The one action that makes this edit on every object of the target. It checks the edit and changes nothing. `None`
+    /// when everything has that value already: then there is no step to undo, as in C#.
+    fn action(&self, project: &Project, target: &Target, edit: &PropertyEdit) -> Result<Option<Box<dyn Action>>>;
 
     /// The documents that the rows come from. The grid asks again when one of them changes.
     fn docs(&self, project: &Project, target: &Target) -> Result<Vec<DocId>>;
@@ -49,6 +50,21 @@ pub struct Target {
 pub struct PropertyColumn {
     /// Empty for the only column.
     pub label: String,
+    pub kind: ColumnKind,
+}
+
+/// What a column is compared with, and so its colours.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, TS)]
+pub enum ColumnKind {
+    /// The first one. Compared with the game's own data.
+    #[default]
+    Edited,
+    /// The game's own data.
+    Vanilla,
+    /// Another project. Compared with the game's own data.
+    Other,
+    /// An object the user chose. Compared with the edited one.
+    Compared,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -96,13 +112,15 @@ pub struct Cell {
     pub text: Vec<String>,
     /// The objects of the target have different values. `text` is that of the first.
     pub mixed: bool,
-    /// The value isn't the one the column is compared with.
+    /// The value isn't the one its column is compared with ([`ColumnKind`]).
     pub differs: bool,
+    /// In the first column: several projects changed this value, each to another one.
+    pub conflict: bool,
 }
 
 impl Cell {
     pub fn new(text: impl Into<String>) -> Self {
-        Self { text: vec![text.into()], mixed: false, differs: false }
+        Self { text: vec![text.into()], mixed: false, differs: false, conflict: false }
     }
 }
 
@@ -138,6 +156,7 @@ pub enum Widget {
     },
     /// Hexadecimal.
     Bytes,
+    /// A heading. With `children` it can be opened and closed; without a label it is a line between rows.
     Group,
     /// A group whose rows can be added and removed.
     List {

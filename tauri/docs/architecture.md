@@ -152,7 +152,7 @@ files to show, and map-scene loads them.
 3. Microsoft plans to block pages from reaching 127.0.0.1 in WebView2 unless allowed. §9 has the permission and a fallback;
    neither has run on WebView2.
 4. No game files here: whole-file parity and the look of the viewport depend on the user's machine and checklists.
-5. The property contract was tried against a working copy of `sb-fields`; no provider has been written yet.
+5. The property contract was tried with a provider in the tests of core-props; no editor uses it yet.
 6. Text fields were tried in Chromium only, pointer lock not at all in WebView2.
 7. Until core-game-read-formats (wave 2), saves aren't checked the way the game reads them, as the C# program does.
 8. Two programs writing the same settings: re-reading narrows the race, it doesn't remove it.
