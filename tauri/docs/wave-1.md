@@ -135,6 +135,21 @@ file goes to `.bak`.
 | `drag` (pointer events), `VanillaMark`, `Alias`, `Icon` (Fork Awesome) | |
 | `t(key, ...args)` and the theme's CSS variables | all text and colours |
 
+Import from `$lib/kit`. The page calls `startKit()` once, before it shows anything; it gives back what couldn't be loaded.
+
+- `target` is what a value belongs to. Every input gives it back as it was when typing, a list or a picker began: `Select` and `Combo` in
+  `onselect(value, target)`, `Checkbox` in `onchange(checked, target)`, `ColorField` in `oncommit`, `onlive` and `oncancel(target)`.
+- `oncommit` may return the promise of the command. Then the field shows its text until the new value is there, and a refusal under it.
+  A failure that no field can show any more reaches the window's `unhandledrejection`: the shell has to log those.
+- `NumberField` has `onstep(steps, target, 'live' | 'done' | 'cancel')` for `PropertyEdit::Step` and `live/cancel`.
+- `finishEdits()` applies what is being typed: before a save by shortcut and before a panel closes. `isTextEntry(element)` and
+  `isDialogOpen()` are for the shell's shortcuts. A list takes the keys it uses, with Ctrl+A, and stops them.
+- `VirtualList` refreshes after `doc-changed` for one of its `docs`, after `view-changed` with `Filter`, and when `args` change; for any other
+  `view-changed` it asks only for the rows again. So a list that depends on the selection in another one needs that in its `args`, or `outdated`.
+- The contract has no command to open a branch: `ontoggle(row, open)` calls one of the editor's.
+- More than the table: `Popup`, `MenuBar`, `HelpButton`, `Rows` (rows of one height that are in the page, such as the log), `confirm()`,
+  `tooltip()`, `latest()`, and `fakeLists` in `kit/testing.ts` for component tests with lists.
+
 The filter syntax itself (`|`, `+`, `!`) runs in Rust: `sb-core::filter`, written by core-props, because lists filter there.
 **Used by** every interface package. **Tests**: the required cases of §10 in Chromium; keyboard use of list, menu and dialog. Also a page
 `ui/gallery.html` that shows every component, for the maintainer to look at (the test build finds it).
