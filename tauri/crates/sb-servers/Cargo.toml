@@ -1,0 +1,23 @@
+[package]
+name = "sb-servers"
+description = "The servers other programs reach Smithbox by: MCP, and later Soapstone"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-edit.workspace = true
+sb-core.workspace = true
+sb-params.workspace = true
+ed-param.workspace = true
+ed-text.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
