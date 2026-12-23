@@ -1,0 +1,5 @@
+{
+  "Entries": [
+    { "Key": "TAE_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library, or turn on \"Save KRAK as Deflate\" in the settings if the game is Elden Ring." }
+  ]
+}
