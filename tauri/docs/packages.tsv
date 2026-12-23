@@ -1,0 +1,263 @@
+package	crate	wave	depends
+map-msb-core	sb-msb	0	
+map-fmt-nav	sb-nav	0	
+map-fmt-light	sb-mapfiles	0	
+map-fmt-misc	sb-mapfiles	0	
+visual-fmt-fxr3	sb-fx	0	
+visual-fmt-ffxdlse	sb-fx	0	
+visual-fmt-fxr1	sb-fx	0	
+visual-fmt-gfx	sb-gfx	0	
+visual-fmt-facegen	sb-facegen	0	
+visual-fmt-sidecar	sb-mapfiles	0	
+script-mqb-format	sb-scripts	0	
+havok-fmt-misc	sb-assets	0	
+map-msb-nr	sb-msb	0b	map-msb-core
+map-msb-ac6	sb-msb	0b	map-msb-core
+map-msb-sdt-ds3	sb-msb	0b	map-msb-core
+map-msb-bb-des-ds1	sb-msb	0b	map-msb-core
+map-msb-ds2	sb-msb	0b	map-msb-core
+map-msb-dbnt	sb-msb	0b	map-msb-core map-msb-nr
+arch-scaffold	sb-contract	1	map-msb-core
+core-vfs	sb-project	1	arch-scaffold
+core-settings	sb-settings	1	arch-scaffold
+core-ui-kit	ui	1	arch-scaffold
+core-project-model	sb-project	1	core-vfs core-settings
+core-save-undo	sb-edit	1	core-vfs core-settings
+core-app-host	sb-core	1	core-project-model core-save-undo
+core-props	sb-core	1	core-save-undo core-ui-kit
+core-shell-ui	ui	1	core-app-host core-ui-kit
+core-project-ui	ed-project	1	core-shell-ui
+param-assets	ed-param	1	core-project-model
+param-bank	ed-param	1	param-assets core-save-undo
+param-edit-core	ed-param	1	param-bank
+param-search-engine	ed-param	1	param-edit-core
+param-ui-shell-lists	ed-param	1	param-edit-core param-search-engine core-shell-ui
+param-ui-fields	ed-param	1	param-edit-core core-props core-shell-ui
+visual-texture-codec	sb-texture	2	havok-fmt-misc
+visual-fx-model	sb-fxmodel	2	visual-fmt-fxr3 visual-fmt-ffxdlse visual-fmt-fxr1
+visual-fx-runtime	sb-fxmodel	2	visual-fx-model
+visual-fbx	sb-fbx	2	
+script-esd-dlse-edd	sb-fx	2	visual-fmt-ffxdlse havok-fmt-misc
+script-lua50-compiler	sb-lua	2	
+script-luadec-core	sb-lua	2	
+script-luadec-passes	sb-lua	2	script-luadec-core script-lua50-compiler
+script-luadec-hks	sb-lua	2	script-luadec-passes
+script-lua-lang	sb-lua	2	script-luadec-passes script-lua50-compiler
+script-sound-formats	sb-sound	2	
+havok-anim-codec	sb-anim	2	
+havok-geometry-read	sb-hkgeom	2	
+havok-geometry-build	sb-hkgeom	2	havok-geometry-read
+maptools-recast	sb-recast	2	
+maptools-nav-model	sb-navmesh	2	map-msb-core map-fmt-nav havok-geometry-build
+maptools-nav-rules	sb-navmesh	2	maptools-nav-model
+maptools-nav-nvm	sb-navmesh	2	maptools-nav-rules
+maptools-nav-ngp	sb-navmesh	2	maptools-nav-rules
+maptools-nav-generate	sb-navmesh	2	maptools-recast maptools-nav-rules
+maptools-collision-geometry	sb-collision	2	havok-geometry-build
+core-code-editor	ui	2	core-ui-kit
+core-timeline	ui	2	core-ui-kit
+core-reference-helpers	sb-core	2	core-app-host core-props
+core-preferences-ui	ed-project	2	core-shell-ui
+core-metadata-ui	ed-project	2	core-shell-ui param-assets
+core-game-link	sb-process	2	core-shell-ui
+core-game-read-formats	sb-gameread	2	core-save-undo core-shell-ui visual-fmt-sidecar map-fmt-misc
+core-game-read-havok	sb-gameread	2	core-game-read-formats map-fmt-nav script-mqb-format
+core-mcp-host	sb-servers	2	core-app-host
+script-text-core	ed-text	2	core-app-host
+renderer-gpu-core	sb-render	2	
+renderer-presenter	sb-render	2	renderer-gpu-core core-app-host
+renderer-math-camera	sb-viewport	2	core-settings
+renderer-undo-selection	sb-viewport	2	renderer-math-camera core-save-undo
+renderer-locators	sb-project	2	core-project-model
+renderer-material-definitions	sb-resources	2	core-project-model
+renderer-animation-data	sb-resources	2	havok-anim-codec renderer-locators
+renderer-textures	sb-render	2	renderer-gpu-core havok-fmt-misc
+renderer-scene-core	sb-render	2	renderer-gpu-core renderer-math-camera
+renderer-scene-pipeline	sb-render	2	renderer-scene-core
+renderer-resources	sb-render	2	renderer-locators renderer-textures
+param-references	ed-param	3	param-ui-fields core-reference-helpers script-text-core
+param-mass-edit-engine	ed-param	3	param-search-engine
+param-ui-mass-edit	ed-param	3	param-mass-edit-engine param-ui-shell-lists
+param-ui-tables	ed-param	3	param-ui-shell-lists
+param-finders-compare	ed-param	3	param-search-engine param-ui-shell-lists
+param-data-transfer	ed-param	3	param-ui-shell-lists
+param-delta-patcher	ed-param	3	param-ui-shell-lists
+param-upgrader	ed-param	3	param-ui-shell-lists
+param-weapon-generator	ed-param	3	param-references param-ui-shell-lists script-text-core
+param-ac-assembly	ed-param	3	param-ui-shell-lists
+param-reloader	ed-param	3	param-ui-shell-lists core-game-link
+core-composition	ed-preview	3	param-bank renderer-animation-data renderer-locators visual-fmt-facegen
+map-read	sb-maps	3	map-msb-core map-msb-nr map-msb-ac6 map-msb-sdt-ds3 map-msb-bb-des-ds1 map-msb-ds2 map-msb-dbnt core-project-model core-save-undo
+map-meta	sb-maps	3	map-msb-core core-project-model
+map-query-core	sb-maps	3	map-read map-meta
+script-emevd-core	ed-emevd	3	core-app-host map-read
+script-esd-core	ed-esd	3	script-esd-dlse-edd core-app-host
+script-tae-data	ed-tae	3	core-app-host
+script-tae-edit	ed-tae	3	script-tae-data
+script-gparam-core	ed-gparam	3	core-app-host
+script-cutscene-core	ed-cutscene	3	script-mqb-format havok-anim-codec map-read core-app-host
+script-sound-backend	ed-sound	3	script-sound-formats core-app-host
+script-lua-sim	ed-lua	3	script-lua-lang param-bank
+visual-material-core	ed-material	3	visual-texture-codec core-app-host
+visual-texture-core	ed-texture	3	visual-texture-codec core-app-host
+visual-fx-core	ed-fx	3	visual-fx-model core-app-host
+visual-fx-edits	ed-fx	3	visual-fx-core param-bank map-query-core
+visual-model-core	ed-model	3	visual-fmt-sidecar core-app-host
+visual-model-edits	ed-model	3	visual-model-core
+visual-facegen-core	ed-facegen	3	visual-fmt-facegen param-edit-core core-composition
+visual-projectile-sim	ed-projectile	3	param-bank
+havok-doc-model	ed-havok	3	core-app-host
+havok-bank	ed-havok	3	havok-doc-model
+havok-bhv-backend	ed-havok	3	core-app-host param-assets
+havok-behavior-core	ed-havok	3	havok-bank
+havok-behavior-ops	ed-havok	3	havok-behavior-core
+havok-anim-clip	sb-clip	3	havok-anim-codec renderer-animation-data
+havok-pose-layers	sb-clip	3	
+havok-anim-session	ed-animation	3	havok-anim-clip core-app-host renderer-animation-data
+map-session	ed-map	3	map-read map-meta core-app-host
+map-entities	ed-map	3	map-session
+map-actions	ed-map	3	map-entities
+map-ds2-generators	ed-map	3	map-entities param-edit-core
+map-placement-rules	ed-map	3	map-entities map-query-core param-bank
+map-check-search	ed-map	3	map-placement-rules map-actions
+map-havok-banks	ed-map	3	map-session maptools-collision-geometry
+map-companion-banks	ed-map	3	map-havok-banks map-fmt-nav map-fmt-light map-fmt-misc visual-fmt-sidecar maptools-nav-nvm maptools-nav-ngp
+havok-break-data	ed-map	3	havok-geometry-read map-fmt-misc map-session
+maptools-collision-world	ed-maptools	3	maptools-collision-geometry map-companion-banks map-havok-banks
+renderer-flver-materials	sb-render	3	renderer-material-definitions renderer-resources
+renderer-flver-geometry	sb-render	3	renderer-resources
+renderer-shaders-basic	sb-render	3	renderer-scene-pipeline
+renderer-shaders-flver-base	sb-render	3	renderer-shaders-basic renderer-flver-materials renderer-flver-geometry
+renderer-lighting	sb-render	3	renderer-scene-pipeline renderer-textures
+renderer-mesh-proxies	sb-render	3	renderer-scene-pipeline renderer-shaders-basic renderer-flver-geometry renderer-flver-materials
+renderer-debug-primitives	sb-render	3	renderer-mesh-proxies
+renderer-gizmos-grids	sb-render	3	renderer-debug-primitives renderer-undo-selection
+renderer-viewport-host	sb-render	3	core-app-host renderer-presenter renderer-mesh-proxies renderer-gizmos-grids
+renderer-viewport-ui	sb-render	3	renderer-viewport-host core-shell-ui
+core-file-browser	ed-files	4	core-shell-ui visual-texture-codec
+core-event-flags	sb-process	4	core-game-link
+core-preview-tools	ed-preview	4	core-composition renderer-animation renderer-viewport-ui renderer-preview-capture
+script-text-ui	ed-text	4	script-text-core core-code-editor core-shell-ui
+script-text-tools	ed-text	4	script-text-ui
+script-text-merge	ed-text	4	script-text-tools
+script-emevd-ui	ed-emevd	4	script-emevd-core script-text-core core-shell-ui core-reference-helpers
+script-emevd-code-tools	ed-emevd	4	script-emevd-ui core-code-editor core-event-flags
+script-esd-ui	ed-esd	4	script-esd-core script-text-core core-event-flags core-shell-ui core-reference-helpers
+script-esd-code	ed-esd	4	script-esd-ui core-code-editor
+script-tae-ui-lists	ed-tae	4	script-tae-edit core-shell-ui
+script-tae-ui-timeline	ed-tae	4	script-tae-ui-lists core-timeline core-reference-helpers
+script-tae-massedit-ui	ed-tae	4	script-tae-ui-lists
+script-lua-editor	ed-lua	4	script-lua-lang core-code-editor core-shell-ui
+script-gparam-ui	ed-gparam	4	script-gparam-core core-shell-ui core-props
+script-gparam-search-massedit	ed-gparam	4	script-gparam-ui
+script-gparam-transfer	ed-gparam	4	script-gparam-ui
+script-sound-ui	ed-sound	4	script-sound-backend core-shell-ui
+script-cutscene-ui	ed-cutscene	4	script-cutscene-core script-text-core map-session core-timeline core-shell-ui core-props
+visual-material-ui	ed-material	4	visual-material-core core-shell-ui core-props
+visual-texture-ui	ed-texture	4	visual-texture-core core-shell-ui
+visual-texture-layout	ed-texture	4	visual-texture-core param-bank core-shell-ui
+visual-texture-gfx-ui	ed-texture	4	visual-fmt-gfx visual-texture-layout
+renderer-icons	ed-texture	4	renderer-resources visual-texture-codec visual-texture-layout param-assets
+visual-model-ui-lists	ed-model	4	visual-model-edits core-shell-ui
+visual-model-ui-props	ed-model	4	visual-model-edits visual-texture-codec core-shell-ui core-props
+visual-model-check-diff	ed-model	4	visual-model-edits core-shell-ui
+visual-model-search-massedit	ed-model	4	visual-model-edits core-shell-ui
+visual-model-transfer-export	ed-model	4	visual-model-edits core-shell-ui map-query-core
+visual-fx-ui-list	ed-fx	4	visual-fx-edits core-shell-ui
+visual-fx-ui-tree	ed-fx	4	visual-fx-edits core-shell-ui core-props core-reference-helpers
+visual-facegen-ui	ed-facegen	4	visual-facegen-core core-shell-ui core-props
+havok-editor-ui	ed-havok	4	havok-bank core-shell-ui
+havok-properties-ui	ed-havok	4	havok-editor-ui havok-behavior-core core-props
+havok-bhv-ui	ed-havok	4	havok-bhv-backend core-shell-ui core-props
+havok-behavior-views-ui	ed-havok	4	havok-editor-ui havok-behavior-core
+havok-behavior-actions-ui	ed-havok	4	havok-behavior-views-ui havok-behavior-ops
+havok-behavior-scripts	ed-havok	4	havok-behavior-views-ui script-luadec-hks script-lua-lang core-code-editor
+havok-behavior-tools	ed-havok	4	havok-behavior-ops havok-editor-ui map-query-core
+havok-node-graph	ed-havok	4	havok-behavior-actions-ui havok-bhv-ui
+havok-anim-editor-ui	ed-animation	4	havok-anim-session core-shell-ui
+havok-anim-timeline-ui	ed-animation	4	havok-anim-editor-ui core-timeline
+havok-anim-tools-ui	ed-animation	4	havok-anim-editor-ui
+havok-anim-fbx	ed-animation	4	havok-anim-clip havok-anim-editor-ui visual-fbx
+map-shell-ui	ed-map	4	map-entities map-actions core-shell-ui
+map-list-ui	ed-map	4	map-shell-ui map-check-search
+map-content-ui	ed-map	4	map-shell-ui map-check-search
+map-properties-ui	ed-map	4	map-shell-ui map-check-search map-query-core core-props core-reference-helpers
+map-data-ui	ed-map	4	map-shell-ui map-check-search map-query-core
+param-map-links	ed-map	4	param-ui-fields param-references map-placement-rules
+maptools-query-massedit	ed-maptools	4	map-query-core map-actions map-shell-ui
+maptools-actions-selection	ed-maptools	4	maptools-query-massedit
+maptools-list-files	ed-maptools	4	map-shell-ui map-fmt-misc
+maptools-obj-export	ed-maptools	4	map-shell-ui visual-texture-codec
+maptools-asset-transfer	ed-maptools	4	map-actions map-list-ui
+maptools-world-map	ed-maptools	4	map-list-ui param-bank visual-texture-codec
+param-row-name-generator	ed-tools	4	param-references param-data-transfer script-tae-data havok-behavior-core
+renderer-animation	sb-render	4	renderer-animation-data renderer-mesh-proxies renderer-shaders-flver-base
+renderer-collision-navmesh	sb-render	4	renderer-mesh-proxies havok-geometry-read map-fmt-nav
+renderer-shadows-depth	sb-render	4	renderer-mesh-proxies renderer-lighting
+renderer-post-tonemap	sb-render	4	renderer-lighting
+renderer-post-screenspace	sb-render	4	renderer-shadows-depth renderer-post-tonemap
+renderer-fog	sb-render	4	renderer-shadows-depth
+renderer-fx	sb-render	4	renderer-debug-primitives renderer-mesh-proxies
+renderer-shaders-flver-surfaces	sb-render	4	renderer-shaders-flver-base
+renderer-preview-capture	sb-render	4	renderer-mesh-proxies renderer-viewport-host
+map-scene	ed-map	5	map-actions map-companion-banks map-havok-banks map-shell-ui renderer-viewport-ui renderer-collision-navmesh renderer-debug-primitives core-composition
+map-scene-dressing	ed-map	5	map-scene
+map-lighting	ed-map	5	map-scene-dressing map-fmt-light renderer-lighting renderer-fog renderer-post-tonemap
+renderer-rendering-tool	ed-map	5	renderer-viewport-ui renderer-lighting renderer-post-screenspace renderer-fog map-lighting
+script-gparam-viewport	ed-map	5	script-gparam-ui map-scene map-lighting renderer-viewport-ui
+visual-model-scene	ed-model	5	visual-model-ui-lists renderer-viewport-ui renderer-animation
+visual-model-collision	ed-model	5	visual-model-scene havok-geometry-build maptools-collision-ui
+visual-model-snapshots	ed-model	5	visual-model-scene renderer-preview-capture
+visual-model-edge-grass	ed-model	5	visual-model-scene maptools-edge-walls
+visual-model-preview-tools	ed-model	5	visual-model-scene core-preview-tools maptools-asset-variant
+visual-fx-viewport	ed-fx	5	visual-fx-runtime visual-fx-core renderer-fx renderer-viewport-ui renderer-animation
+visual-facegen-viewport	ed-facegen	5	visual-facegen-ui core-preview-tools renderer-viewport-ui
+visual-projectile-ui	ed-projectile	5	visual-projectile-sim visual-fx-viewport renderer-viewport-ui
+script-tae-playback	ed-tae	5	script-tae-ui-timeline renderer-animation renderer-viewport-ui renderer-debug-primitives core-composition core-preview-tools havok-pose-layers
+script-tae-effects-combo	ed-tae	5	script-tae-playback visual-fx-viewport visual-projectile-sim script-sound-backend havok-anim-clip
+havok-behavior-viewer	ed-havok	5	havok-behavior-core havok-pose-layers core-preview-tools renderer-viewport-ui
+havok-anim-viewport	ed-animation	5	havok-anim-editor-ui core-composition renderer-animation renderer-viewport-ui
+script-cutscene-viewport	ed-cutscene	5	script-cutscene-ui renderer-animation renderer-viewport-ui map-scene core-composition visual-fx-viewport script-sound-backend maptools-collision-world
+script-lua-viewport	ed-lua	5	script-lua-editor script-lua-sim script-tae-effects-combo core-preview-tools
+maptools-create-prefab	ed-maptools	5	map-scene param-bank
+maptools-display-groups	ed-maptools	5	maptools-collision-world map-scene
+maptools-transform	ed-maptools	5	map-scene maptools-collision-world renderer-shadows-depth
+maptools-visibility-overlays	ed-maptools	5	map-scene map-placement-rules
+maptools-nav-ui-view	ed-maptools	5	maptools-nav-rules map-scene
+maptools-nav-ui-edit	ed-maptools	5	maptools-nav-ui-view maptools-nav-nvm maptools-nav-generate maptools-collision-geometry
+maptools-nav-ui-nvm	ed-maptools	5	maptools-nav-ui-edit
+maptools-nav-ui-ngp	ed-maptools	5	maptools-nav-ui-edit maptools-nav-ngp
+maptools-collision-ui	ed-maptools	5	maptools-collision-geometry map-scene
+maptools-collision-create	ed-maptools	5	maptools-collision-ui core-preview-tools
+maptools-light-shell	ed-maptools	5	maptools-collision-create maptools-asset-transfer
+maptools-edge-walls	ed-maptools	5	map-scene-dressing
+maptools-forbidden-regions	ed-maptools	5	map-scene
+maptools-first-person-ui	ed-maptools	5	maptools-collision-world core-preview-tools map-scene
+maptools-asset-variant	ed-maptools	5	maptools-asset-transfer param-edit-core visual-material-core visual-texture-codec maptools-collision-geometry
+maptools-live-preview	ed-maptools	5	map-lighting visual-fx-viewport core-preview-tools
+maptools-browsers-validation	ed-maptools	5	map-list-ui maptools-asset-transfer maptools-asset-variant core-game-link core-preview-tools map-scene
+param-merge	ed-param	6	param-delta-patcher param-upgrader script-text-merge
+param-merge-full-mod	ed-tools	6	param-merge script-emevd-merge script-esd-merge script-tae-merge script-gparam-merge visual-fx-merge visual-material-merge
+script-emevd-merge	ed-emevd	6	script-emevd-code-tools script-text-merge
+script-esd-merge	ed-esd	6	script-esd-ui script-text-merge
+script-tae-merge	ed-tae	6	script-tae-ui-lists script-text-merge
+script-gparam-merge	ed-gparam	6	script-gparam-transfer script-text-merge
+visual-fx-merge	ed-fx	6	visual-fx-edits script-text-merge
+visual-material-merge	ed-material	6	visual-material-ui script-text-merge
+havok-behavior-merge	ed-havok	6	havok-behavior-ops havok-editor-ui script-text-merge
+maptools-port-core	ed-maptools	6	map-list-ui param-edit-core visual-texture-codec
+maptools-port-ds3	ed-maptools	6	maptools-port-core maptools-collision-geometry
+maptools-port-ernr	ed-maptools	6	maptools-port-core maptools-collision-geometry
+visual-character-scale	ed-model	6	visual-model-scene havok-anim-codec param-bank
+script-text-reloader	ed-text	6	script-text-ui core-game-link
+script-gparam-reloader	ed-gparam	6	script-gparam-ui core-game-link
+visual-material-reloader	ed-material	6	visual-material-ui core-game-link
+visual-fx-reloader	ed-fx	6	visual-fx-ui-list param-reloader
+visual-scaleform-reloader	ed-texture	6	visual-texture-gfx-ui core-game-link
+core-mcp-tools-data	sb-servers	6	core-mcp-host param-mass-edit-engine script-text-tools script-gparam-search-massedit visual-material-core visual-texture-core visual-facegen-core script-sound-backend visual-projectile-sim
+core-mcp-tools-scripts	sb-servers	6	core-mcp-host script-emevd-code-tools script-esd-code script-lua-editor script-tae-edit havok-behavior-ops havok-bhv-backend havok-anim-session script-cutscene-core visual-fx-edits
+core-mcp-tools-scene	sb-servers	6	core-mcp-host map-scene visual-model-scene renderer-preview-capture
+core-soapstone	sb-servers	6	core-app-host param-edit-core script-text-core map-actions
+core-updater-release	app	6	core-app-host core-shell-ui
+havok-dev-tools	ed-tools	6	core-shell-ui havok-behavior-core map-read
+renderer-native-surface	sb-render	6	renderer-viewport-host

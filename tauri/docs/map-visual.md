@@ -223,6 +223,9 @@ Param_Duplicate, Texture_Empty_Type, Texture_Duplicate, Stale_Key, Sampler_Empty
 
 ## 4. Work packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Every `.cs` file in the scope matches exactly one package (checked with a script against the file list). `Needs` lists
 package ids and crates; **S:** marks shared services of other areas:
 

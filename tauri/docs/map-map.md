@@ -40,7 +40,7 @@ MapEditorScreen (one per project)
 - `MapFileType` (`Enums/MapFileType.cs`, flags): MSB, BTL, AIP, BTAB, BTPB, ACB, NVA, Collision, Navmesh, Wall, MPW, NVVA, MSLD, FVB, NVC, Edge, MFR. `MapContainer.GetFileType(MsbEntityType)` maps an entity to the file an edit makes dirty. `MarkEntityDirty` sets the flag and records the map in the undo action's scope.
 - `MapTransformNode` is the wrapped object of `MapOffsetNode`. The map offset comes from the MSB's map offset event: DS2 (translation), BB, DS3, SDT (position and Y rotation), AC6 (translation and rotation). ER and NR open-world tiles get a root transform from `MapConnections_ER/NR.GetMapTransform` instead. The root transform is display-only: positions in files stay local to the map.
 
-**Rust shape to use.** An arena of entities with stable ids: `EntityId -> { map, kind, payload: enum, parent, children }`. Payloads are the ported format structs. The UI never holds an object: it holds `(map, EntityId)` and property paths. A change of type replaces the payload under the same id. Undo actions store ids and values, never references to objects.
+**Rust shape to use.** An arena of entities with stable ids: `EntityId -> { map, kind, payload: enum, parent, children }`. Payloads are the ported format structs. The UI never holds an object: it holds entity ids, which are unique in the whole project (architecture.md §4.6), and property paths. DS2 generators are the exception to the payloads: they hold ids of param rows (§5.4). A change of type replaces the payload under the same id. Undo actions store ids and values, never references to objects.
 
 ### 2.1 Transforms (`Common/Entity/Entity.cs` 1518-1684, `MsbEntity.cs` 1661)
 
@@ -148,7 +148,7 @@ Sort: severity, map ID (ordinal), kind, object order.
 
 - One `UndoStack` per view, wrapped by `ViewportActionManager` (`Editors/Viewport/Action`, viewport area). Each action has `Execute(isRedo)`, `Undo()`, a set of touched map names, and optionally `IMapHistoryItem.Describe()` for the History window (`Framework/MapHistory.cs`). `ActionEvent.ObjectAddedRemoved` tells the scene and lists to refresh.
 - Unloading a map drops the history steps that touched it, and only those. The unload dialog says how many.
-- A continuous edit (slider or gizmo drag) undoes and replaces its own last uncommitted action, so a drag is one step.
+- A drag is one step. A gizmo drag moves temporary transforms and commits once on release (`GizmoTargets.cs`); a slider undoes and replaces its own last uncommitted action, which in Rust is `project.live` (architecture.md §5.1).
 - Redo restores the very objects made on the first execute (same IDs, same random rotation). Do the same with stored payloads.
 
 | Action (`Actions/**`) | Behaviour to keep |

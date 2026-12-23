@@ -107,6 +107,9 @@ and the DES references.
 
 ## 10. Work packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Suggested crates: `sb-viewport` (camera, selection, gizmos, undo: no GPU), `sb-resources` (locators, pools, jobs, materials),
 `sb-render` (GPU). One module folder per package, so agents don't meet in one file. `renderer-scene-pipeline` defines the pass trait and
 **all** fields of `SceneParam`, `SceneLighting`, `Material` headers and bind group layouts at the start, with empty passes; later

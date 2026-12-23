@@ -1,0 +1,319 @@
+# Wave 1: foundation and Param Editor
+
+What each package of wave 1 does, owns and exports, so that agents can work side by side after `arch-scaffold`. The rules are in
+[architecture.md](architecture.md) and its parts (§ numbers below); what the C# does is in the maps named per package.
+
+**Goal: a Windows build the maintainer can run with real game files.** He can create or open a project, load the params of any
+supported game, search and select rows, edit fields, add, duplicate, delete and move rows, undo and redo, and save. The C# program
+opens the result, and the game accepts it.
+
+Games: DES, DS1, DS1R, DS2, DS2S, BB, DS3, SDT, ER, AC6, NR, DB_NT, DB.
+
+**Not in this wave**, and what the user sees instead:
+
+| Missing | Until then |
+|---|---|
+| References, icons, graphs and colour pickers beside a value (param-references, wave 3) | the plain value; enums and booleans are there |
+| Table params, mass edit, finders, CSV, delta patches, upgrade, merge, reload in the game (wave 3 and 6) | not shown. Table params are ordinary rows |
+| Settings and shortcut pages (core-preferences-ui, wave 2) | settings made in the C# program apply |
+| Row names from FMGs (`TextLookup`) | the row's own name |
+| Checking a file the way the game reads it (core-game-read-formats, wave 2) | saves aren't checked; `.prev` is kept |
+| Release, Aliases, Enums and Tools tabs of the Project Editor | not shown |
+
+## Order
+
+```
+arch-scaffold
+├ core-vfs ─────┬ core-project-model ┬ core-app-host ─ core-shell-ui ─ core-project-ui
+├ core-settings ┴ core-save-undo ────┘                      │
+│                                    ├ core-props ──────────┼─ param-ui-fields
+└ core-ui-kit                        └ param-assets ─ param-bank ─ param-edit-core ─ param-search-engine ─ param-ui-shell-lists
+```
+
+Exact dependencies: `packages.tsv`. An interface half may start against the mock as soon as the commands it calls are committed
+by their package, so param-ui-shell-lists, param-ui-fields and core-project-ui needn't wait for the logic behind them. At most
+three agents build at once (§12).
+
+## arch-scaffold
+
+Runs first and alone. It writes what two or more packages of this wave share, and nothing that belongs to only one.
+
+**Crates**, each with its modules, an empty `register` per module and its `Cargo.toml`: `sb-contract`, `sb-settings` (`settings`),
+`sb-project` (`vfs`, `project_model`), `sb-edit` (`save_undo`), `sb-core` (`app_host`, `props`), `ed-param` (`assets`, `bank`, `edit_core`,
+`search_engine`, `ui_shell_lists`, `ui_fields`), `ed-project` (`project_ui`), `app` and `headless` (in `tauri/`, not `tauri/crates/`). All
+third-party crates of §2 but those of later waves. `sb-fields` comes with map-msb-core, so that is merged first.
+
+**`sb-contract`**, complete, with tests:
+
+| File | Content |
+|---|---|
+| `error.rs` | `AppError`, `ErrorCode`, `Result`; from `sb_io::Error`, `io::Error`, `FieldError` |
+| `host.rs` | `Host`, `App`, `Project`, `Parts`, `Part`, `Shared`, `ProjectId`, id blocks (§4.1, §4.6) |
+| `registry.rs` | `Registry` with all six kinds of handler, `call`, bindings per module and `assert_bindings(module)` (§4.2, §4.3) |
+| `task.rs` | `TaskContext`: `read`, `edit`, `app`, `progress`, cancelling (§4.7) |
+| `event.rs` | `Event`, the queue inside a project or app, `EventSink` |
+| `editor.rs` | `Editor`, `Availability`, `UnsavedFile`, `SaveScope`, `SaveReport` (§4.4) |
+| `edit.rs` | `Action`, `Changes`, `ChangedIds`, `Reveal`, `HistoryId`, `StepId`, `DocId`, `Description` (§5) |
+| `props.rs` | `PropertyProvider`, `Decorator`, `Target`, `PropertyRow`, `Cell`, `Widget`, `Decoration`, `PropertyEdit` (§8) |
+| `game.rs` | `ProjectType` with the C# numbers and folder names (`GetGameDirectory`), `Descriptor` with unknown keys kept (map-core §4.1) |
+| `list.rs` | `ListId`, `ListWindow`, `ListRow` with formatted cells and a vanilla state |
+| `services/*.rs` | the traits of §2, one file each |
+
+**`ui/`**: package.json with every version of §3, lockfile, Vite, svelte-check, prettier, vitest browser mode, Playwright, an empty shell page,
+and `lib/api`: `call`, `callApp`, `useProject`, `bytes`, `events`, `resource`, `startTask`, the Tauri and HTTP transports, `mockBackend`, and `platform`
+(`pickFile`, `pickFiles`, `pickFolder`, `pickSavePath`, `openFolder`, `openLink`, `confirm`), which wraps tasks of core-app-host.
+
+**`app`**: the window made in Rust with the settings of §3 and §9, the commands `call` and `bytes`, tauri-plugin-dialog. **`headless`**: the
+registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
+
+**CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
+mode and uploads a folder `Smithbox-Tauri`: the program and the assets it reads (`PARAM`, `Aliases`, `File Dictionaries`, `UXM Dictionaries`,
+`Localization`, `Themes`, `Fonts`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
+workspace; the macOS check leaves out `app`.
+
+**Done when** one query, edit, task and app command of a test module go from a Svelte test component through the mock and through
+`headless`, with generated bindings, and the Windows job produces a program that shows the empty shell.
+
+## core-vfs
+
+`sb-project/src/vfs`. map-core §5, §9. C#: `src/Andre/Andre.IO/VFS`, `Andre.Core/Game.cs`, `ProjectVFS.cs`, `ProjectFileStatus.cs`.
+
+```rust
+pub struct ProjectFiles { /* project, game archives, game folder */ }
+ProjectFiles::open(descriptor, prefer_loose, on_progress) -> Result<(ProjectFiles, Vec<Warning>)>   // a bad archive is a warning
+files.fs() / files.vanilla() / files.project() -> &dyn FileSystem      // merged; game only; project only
+trait FileSystem { read(&VfsPath) -> Result<Arc<[u8]>>; exists; list(folder); source(&VfsPath) -> Option<Source> }
+files.reserve(&[VfsPath]) -> Reservation                               // readers wait until it is dropped
+files.write(&VfsPath, bytes, &WriteOptions) -> Result<()>              // .temp, .prev or .bak, .backup, rename, DES mirror
+files.write_pair(header, data, ..) -> Result<()>
+files.redirect_writes(folder)                                          // crash saves
+files.before_write(hook)                                               // for core-game-read-formats
+files.status(&VfsPath) -> FileStatus
+```
+
+`write` is in this package, not in core-save-undo, so that no other code touches project files. Paths that leave the root are refused.
+**Used by** core-project-model, core-save-undo, param-assets, param-bank, core-app-host.
+**Tests**: archives made with `sb-containers`; order of the four sources; a failed rename leaves the old file; case on Linux.
+
+## core-settings
+
+`sb-settings/src/settings`. map-core §3. C#: `Application/{CFG,ConfigFiles,Startup}.cs`, `Application/Settings/*`, `Interface/{UI,Localization}.cs`, `Keybinds/*` but
+`GUI`, `AppDataFolder.cs`.
+
+```rust
+pub mod json;                    // to_string(&T, Encoder::Default | Relaxed), and reading with unknown keys kept
+pub struct Settings { pub interface: InterfaceSettings, pub param_editor: ParamEditorSettings, .. }    // shared value
+pub struct Keybinds; pub struct Theme; pub struct Localization;                                       // shared values
+localization.get("PARAM_ROWS"), .format(key, &[..])           // language, English, key; .NET {0} arguments
+AppData::root(), AppData::projects()                          // first v3 start copies the older folder, as in C#
+Assets::path("PARAM/ER/Defs")                                 // SMITHBOX_ASSETS, `Assets` beside the program, then src/Smithbox.Data/Assets
+Startup::load(); load_all(&Shared); save_changed(&Shared)     // only changed keys, read again first
+```
+
+Commands: `settings/get`, `settings/set` (keys and values), `settings/keybinds`, `settings/theme`, `settings/localization` (the merged table).
+The 25 sections have hundreds of keys: write a `parity-app` generator that emits the Rust structs with names, types and defaults
+by reflection, then review and commit them.
+**Used by** everything. **Tests**: the C# writes each file, Rust reads it and writes the same bytes; unknown keys survive; a broken
+file goes to `.bak`.
+
+## core-ui-kit
+
+`ui/src/lib/kit`. map-core-2 §13.6, §10 here. C#: `Interface/{GUI,Icons,InterfaceUtils,VanillaMarkers,FilterStrings,...}.cs`, `Common/{EditorFilters,ToolSections,EditorQuickBar,EditorTableUtils}.cs`.
+
+| Component | For |
+|---|---|
+| `TextField`, `NumberField`, `TextArea` with `value`, `target`, `oncommit(text, target)`, `error`; `SearchField` with `onfilter` | all text entry (§10) |
+| `Checkbox`, `Select`, `Combo` (with filter), `Button` (with a reason when disabled), `IconButton`, `ColorField` | |
+| `VirtualList`: a list from `list/open`, fixed row height, selection, keyboard, type-ahead, a snippet per row; `Tree` over the same | rows, files |
+| `Table` with resizable columns | fields |
+| `Dialog`, `Confirm`, `Menu`, `ContextMenu`, `Tooltip`, `Tabs`, `Splitter`, `Toolbar`, `EmptyState`, `Progress`, `ErrorPanel` | |
+| `drag` (pointer events), `VanillaMark`, `Alias`, `Icon` (Fork Awesome) | |
+| `t(key, ...args)` and the theme's CSS variables | all text and colours |
+
+The filter syntax itself (`|`, `+`, `!`) runs in Rust: `sb-core::filter`, written by core-props, because lists filter there.
+**Used by** every interface package. **Tests**: the required cases of §10 in Chromium; keyboard use of list, menu and dialog. Also a page
+`ui/gallery.html` that shows every component, for the maintainer to look at.
+
+## core-project-model
+
+`sb-project/src/project_model`. map-core §4, §6, §7. C#: `ProjectFileLocator.cs` and its methods, `GameProfile.cs`, `EditorConditions.cs`, `ProjectData.cs` (aliases), `SteamUtils.cs`,
+`FilePathUtils.cs`, lookups in `AliasHelper.cs`, `ModEngineHandler.cs`.
+
+```rust
+Descriptors::load(), save(&Descriptor), remove(guid), import_legacy(path)
+pub struct ProjectModel { pub descriptor, pub files: ProjectFiles, pub locator: Locator, pub aliases: Aliases, pub profile: &'static GameProfile }  // a Part
+locator.list(FileKind::Maps) -> &[FileEntry]; locator.find(path)
+aliases.name(AliasType::Characters, "c0000") -> Option<&str>
+available(editor, project_type) -> Availability          // EditorConditions.cs
+detect_games() -> Vec<(ProjectType, PathBuf)>; validate(&Draft) -> Vec<Problem>
+```
+
+**Used by** core-app-host, param-assets, param-bank, core-project-ui. **Tests**: `ProjectFileLocator.golden.txt`, `EditorConditionsTests`, `GameProfileTests`; descriptors
+byte for byte with C#. `PathBuilder` isn't here: renderer-locators has it.
+
+## core-save-undo
+
+`sb-edit/src/save_undo`. §5, §6; map-core §8, §9. C#: `UndoStack.cs`, `ActionManager.cs`, `CompoundAction.cs`, `EditState.cs`, `UndoEditState.cs`, `BackgroundSave.cs`, `CrashRecovery.cs`, `ProjectUtils.cs`.
+
+```rust
+pub trait Edit { execute, undo, redo, live, take_back, trial, replace, group, push_done, drop_touching, count_touching,
+                 keep_only, take, restore, undo_to, redo_to, steps, docs_in_history, check_version }     // for Project
+pub struct Documents;                            // a Part: DocId -> key, version, DocState
+documents.open(DocKey) -> DocId; close(doc); is_unsaved(doc); version(doc)
+pub struct IdMap;                                // id <-> own index (§4.6)
+pub struct Compound(Vec<Box<dyn Action>>);
+save(&TaskContext, history, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
+recover(&Project)                                // .recovery
+pub mod testing { pub fn assert_undo(project, action) }
+```
+
+Commands: `edit/undo`, `edit/redo`, `edit/undo-to`, `edit/redo-to`, `edit/steps`, `live/cancel`, each with editor and view.
+**Used by** core-app-host, core-props, param-bank and every editor. **Tests**: `UndoStackTests` ported; each method of §5.2; a step over two
+documents with one closed; an edit during a save; a live value during a save.
+
+## core-app-host
+
+`sb-core/src/app_host` and the start-up code of `app` and `headless`. map-core §2, §4.3, §9, §10. C#: `Smithbox.cs`, `ProjectOrchestrator.cs`, `ProjectEntry.cs`, `ProjectEditorHandler.cs`,
+`EditorCommandQueue.cs`, `EditorFaults.cs`, `Logger/*` but GUI, `TaskManager.cs`, `Platforms`, `OodleSetup.cs`, `CrashLogFile.cs`.
+
+- Start and end in the C# order, panic hook, log ring and file, crash recovery, autosave.
+- `project/list`, `project/open` (a task with the C# phases), `project/select`, `project/close`, `project/reload`, `project/save-descriptor`, `project/remove`.
+  Closing asks through `files/unsaved` first and says `Refused` when something is unsaved and `discard` wasn't given.
+- `files/unsaved`, `files/save { editor, scope }`, `files/save-all`; `task/list`, `task/cancel`, `task/result`; `log/lines`; `page/alive`; `navigate`; `platform/*`.
+- `Platform` for `app`, and a scripted one for tests. Oodle: point `sb_containers::oodle::set_folder` at the game folder instead of copying the DLL.
+- `app`: closing the window, the watchdog of §6, the macOS menu of §3.
+
+**Used by** core-shell-ui, core-project-ui, all editors. **Tests**: open, edit, close with unsaved files, reload, on a synthetic project through
+`headless`; a panicking command leaves the project usable; a task whose project closes.
+
+## core-props
+
+`sb-core/src/props`, `sb-core/src/filter.rs`, `ui/src/lib/props`. §8. No single C# file: the common part of `ParamFieldWindow`, `HavokPropertyView`, `MapMsbPropertyView` and `EditorFilters.cs`.
+
+```rust
+props/rows { target, open } -> { rows, columns, version };  props/edit { target, history, edit };  props/live { .. }
+pub fn rows_of(object: &dyn sb_fields::Object, options) -> Vec<PropertyRow>     // providers build on these
+pub fn parse(field: &FieldType, text) -> Result<Value>;  pub fn format(value) -> String
+pub mod filter { pub struct Filter; Filter::parse(text, exact); filter.matches(&Candidate) }
+```
+
+`<PropertyGrid target history columns onnavigate />` with virtual rows, all widgets, columns that compare, decorations, context menu
+(copy value, copy name, copy path, revert), multi-edit and `mixed`.
+**Used by** param-ui-fields and param-ui-shell-lists (`filter`); later every property view. **Tests**: a test provider over a `fields!` struct with
+every field type; wrong text shows its message and changes nothing; an edit after the selection moved reaches the first object;
+`filter` against `EditorFilters.cs`.
+
+## core-shell-ui
+
+`ui/src/lib/shell`. map-core-2 §13.1, §13.2. C#: `EditorRail.cs`, `Logger/GUI`, `UnsavedChangesPrompt.cs`, popups and menus of `Smithbox.cs`.
+
+Exports `definePanels`, `defineTools`, `defineShortcuts([{ id, context, whileTyping?, run }])`, `<EditorHost>`, `openPanel`, `useView()`. The rail, menu bar, project switcher,
+docking with a layout per editor in `tauri-layout.json`, log lines and window, task progress, unsaved-changes prompt, and an error panel
+for each editor that fails. `whileTyping` as in §10.
+**Used by** core-project-ui and all editor interfaces. **Tests**: every default edit binding with a focused field; the layout survives a
+restart; closing with unsaved files; two projects open at once.
+
+## core-project-ui
+
+`ed-project/src/project_ui`, `ui/src/editors/project/project_ui`. map-core-2 §13.3 but Release, Aliases, Enums and Tools. C#: `ProjectScreen.cs`, `GUI/{ProjectSidebar,ProjectCreateView,ProjectConfigureMenu}.cs`.
+
+The project list with groups and filter, creating in four steps with the C# errors and warnings, import of a `project.json`, the overview with
+load, switch, unload, reload, editor toggles and removal, ME3 (make a profile, launch), and deleting backup files. The Param Editor is the only editor that can be switched on; the other toggles
+keep their value and say that they aren't ported.
+**Tests**: create, open and remove through `headless` with the scripted `Platform`; the descriptor equals the one C# writes.
+
+## param-assets
+
+`ed-param/src/assets`. map-param-2 §2 to §4. C#: `ParamData.cs` (loaders), `JSON/*`, `META/*`, `Enums/*`, `ParamLocator.cs`.
+
+```rust
+pub struct ParamAssets { pub defs, pub type_info, pub meta, pub annotations, pub enums, pub row_name_languages, pub categories, pub layouts, .. }   // a Part
+ParamAssets::load(&ProjectModel, &Settings) -> (ParamAssets, Vec<Warning>)
+assets.def(param_type), assets.meta(param_type).field("name") -> Option<&FieldMeta>, assets.annotation(type, field, language)
+FieldMeta { refs: Vec<ParamRef>, fmg_refs, ext_refs, enum_name, is_bool, .. }     // parsed, for param-references
+```
+
+**Used by** param-bank, param-edit-core, param-ui-fields, param-ui-shell-lists. **Tests**: every file of all 13 games loads; each META as normalised JSON
+against the C#; project files over the app's by the rules of §2 there.
+
+## param-bank
+
+`ed-param/src/bank`. map-param-2 §1, §5, §9; map-param §2. C#: `ParamBank.cs`, `StructParam.cs`, `ParamDirtyTracker.cs`, `RowNameHelper.cs` (strip and restore), `ParamVanillaStatus.cs`, parts of `ParamUtils.cs`.
+
+```rust
+pub struct ParamBanks { pub primary: Bank, pub vanilla: Bank, pub others: Vec<Bank> }      // a Part
+bank.get("NpcParam") -> Option<&ParamDoc>; bank.docs(); bank.version()
+ParamDoc { id: DocId, name, .. }; doc.param() -> &Param; doc.index(row: u32) -> Option<usize>; doc.row_uid(index) -> u32; doc.rows_with_id(i32)
+banks.find(row: u32) -> Option<(&ParamDoc, usize)>
+banks.edit(doc) -> Result<DocEdit>              // set, insert, remove, reorder with uids. Only actions call it
+banks.status(row) -> VanillaStatus; banks.field_differs(row, field); banks.refresh_diffs(&TaskContext, docs)
+bank.stay_params() -> &[StayParam]              // DS3
+load(&TaskContext), pending_files(&Project, SaveScope) -> Result<Vec<PendingFile>>
+```
+
+All games, all save rules, bug list §9 as written there. Vanilla rows get ids too, so that columns can compare. The six DS2 generator params of a
+map live here (§5.4). The AC6 design binder stays untouched until param-ac-assembly. It registers the `Editor` for `param`.
+**Used by** param-edit-core and, later, about 45 files of other areas; keep it small. **Tests**: `ParamBankSaveTests` on synthetic regulations
+and binders for every row of the table in §1 there, made and read back by C# through `parity-app`: load, change one value, save, load.
+The same over an installed game as an ignored test with `SMITHBOX_GAME_DATA`.
+
+## param-edit-core
+
+`ed-param/src/edit_core`. map-param §2, §4. C#: `Actions/*` but `ParamDeltaImportAction`, `ParamSelection.cs`, `ParamClipboard.cs`, `ParamCommandQueue.cs`, `ParamRowGroups.cs`, `ParamRow{Operations,Duplicate,Delete}.cs`, `ParamSortTool.cs`,
+`ParamFieldUtils.cs`, value parts of `ParamUtils.cs`.
+
+```rust
+pub struct SetFields, InsertRows, DeleteRows, ReorderRows, ResetToVanilla;        // Actions, public for other editors
+pub struct ParamViews;                                                            // a Part
+view.param(), view.rows() -> &[u32], view.active_row(), view.select(..), view.back()
+field_value(doc, row, field) -> Value; parse_field(..) -> Result<Value>           // ID and Name count as fields; map-param "Field input"
+```
+
+Commands: `param/view/{open,close,select-param,select-rows,back}`, `param/row/{add,duplicate,delete,copy,paste,move,sort,rename,set-id,reset}`, and the parser of
+`param/select/...` strings behind `navigate`. Views and slots as in `ParamViewHandler`.
+**Used by** param-search-engine, param-ui-shell-lists, param-ui-fields. **Tests**: `assert_undo` for every action with the written param bytes; duplicates and
+pasted rows against C#; undoing a delete brings the same id back; a row edited after the selection moved.
+
+## param-search-engine
+
+`ed-param/src/search_engine`. map-param-2 §7. C#: `Mass Edit/Search Engine/*`.
+
+```rust
+RowSearch::parse(text, lenient) -> Result<RowSearch>; search.run(&Project, view, doc) -> Vec<u32>     // row ids in order
+ParamSearch, FieldSearch, VarSearch; pub fn help() -> Vec<CommandHelp>
+```
+
+**Used by** param-ui-shell-lists now; mass edit, finders and MCP later. **Tests**: a table of (param, command) to rows and message, made by the C#
+engine: every filter, `!`, `&&`, quotes, regular expressions, wrong input.
+
+## param-ui-shell-lists
+
+`ed-param/src/ui_shell_lists`, `ui/src/editors/param/ui_shell_lists`. map-param §4 (Params, Rows). C#: `ParamEditorView.cs`, `ParamListWindow.cs`, `ParamRowWindow.cs`, `ParamFindMenu.cs`, `ParamPasteMenu.cs`, `ParamToolMenu.cs`, `ParamShortcuts.cs`, `ParamListCategories.cs`,
+`ParamPinGroups.cs`, `ParamEditHistoryTool.cs`. `ParamStatisticsMenu` goes with param-references.
+
+Panels `param/params`, `param/rows`, `param/history`; the lists behind them through `list/open`; categories, pins (in the descriptor), search, modified
+filter, colours for added and modified, context menus, all shortcuts of the table above that have a feature, several views.
+**Tests**: against `headless` with a synthetic project: search, select, duplicate, undo, save. A param with 100,000 rows scrolls.
+
+## param-ui-fields
+
+`ed-param/src/ui_fields`, `ui/src/editors/param/ui_fields`. map-param §2 "Field input", §4 (Fields). C#: `ParamFieldWindow.cs`, `ParamFieldInput.cs`, `ParamFieldSections.cs`, `StayParamFieldWindow.cs`.
+
+The provider for `param/row` and `param/stay`, with labels, help, order, layouts, enums and booleans from param-assets and columns for project, vanilla and the
+compared row; the panel `param/fields` with field search, pins, name mode, padding and offsets. It takes the selection from
+param-edit-core, so it doesn't wait for the lists.
+**Tests**: the rows of one param per game against what the C# shows (names, order, text); refused values and their messages; the
+commit rules through the real grid.
+
+## What the maintainer is asked to check
+
+The pull request ends with this list. No real game file has been read before it, so the first run is the test.
+
+1. Unpack the `Smithbox-Tauri` download from the pull request's checks and start it. Existing projects and the theme should appear.
+2. For each game you have: make a **new** project in an empty folder, open the Param Editor. Do the params load, and is anything listed as a
+   warning in the log?
+3. Change one value, undo it (the unsaved mark goes), redo it, save. Open the same project in the C# program: is that value the only difference?
+4. Add, duplicate, delete and move rows, save, and open it in the C# program again.
+5. Start the game with that project for ER, SDT, AC6 or NR: these use the real Oodle library for the first time.
+6. Type in a field and leave it by Tab, Enter, a click on another row, and Escape. Only Escape should drop the text.
+7. If something fails: the newest file in `Crash Logs` and the log window's Copy.

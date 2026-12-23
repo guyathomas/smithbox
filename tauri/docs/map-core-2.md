@@ -97,6 +97,9 @@ Rust: `rmcp` or a small axum handler. Each editor area registers its tools; the 
 
 ## 17. Work packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 "After" names packages of other areas in words, since their ids are in the other maps.
 
 | Id | C# | Lines | Depends on | After / notes |

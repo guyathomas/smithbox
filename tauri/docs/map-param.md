@@ -125,6 +125,9 @@ project and VFS (`TargetFS`, `VanillaFS`, write with backup), configuration stor
 
 ## 8. Packages
 
+Contents, notes and checks of each package are here. Where dependencies, order or crates differ, `packages.tsv` and
+`architecture.md` §14 are right.
+
 Lines are C# lines. Every package needs the shared parts of §7 that its files use. "Fixtures" means a new generator in `tauri/parity/Generators`, run against the C#. `parity` references only the format libraries today; `Smithbox.Tests` already references `Smithbox.Program`, so follow its `TestProjects.cs` and `ParamBankSaveTests.cs` for setup of a project without the UI.
 
 Order: assets → bank → edit-core → (search-engine, references) → ui-shell-lists → everything else in parallel. The backend half of each tool package needs only `param-edit-core`, so it can start before the shell exists.
