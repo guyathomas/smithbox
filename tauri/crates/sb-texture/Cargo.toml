@@ -11,8 +11,7 @@ sb-io.workspace = true
 sb-assets = { path = "../sb-assets" }
 rayon = "1.10"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "tga", "webp"] }
-# The encoder of BC6H and BC7, on the processor. Its GPU half needs another wgpu than ours
-block_compression = { version = "0.11", default-features = false, features = ["bc6h", "bc7"] }
+half = "2"
 
 [dev-dependencies]
 serde_json.workspace = true

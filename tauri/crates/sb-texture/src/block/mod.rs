@@ -4,6 +4,8 @@ pub(crate) mod bc1;
 pub(crate) mod bc4;
 pub mod bc6h;
 pub mod bc7;
+mod bptc;
+mod fit;
 
 /// The 16 pixels of a block, row by row, as RGBA.
 pub type Block<T> = [[T; 4]; 16];
