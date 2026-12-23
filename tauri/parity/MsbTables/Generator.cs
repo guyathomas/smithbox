@@ -173,8 +173,7 @@ public sealed class Generator
     private static bool? Has(Param param, Kind kind, string section)
     {
         var condition = param.Head.Sections[0].Ops.FirstOrDefault(op => op.Text == "at" && op.Body.Any(o => o.Text == $"section({section})"))?.Condition;
-        return condition != null && Layout.Member(kind.Type, condition) is PropertyInfo { SetMethod: null } property && property.PropertyType == typeof(bool)
-            ? (bool)property.GetValue(kind.New) : null;
+        return condition == null ? null : Layout.Holds(kind.Type, Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseExpression(condition), kind.Number, kind.New);
     }
 
     /// <summary>The type with everything a kind adds: the class itself, or an abstract one it takes all from.</summary>
@@ -263,7 +262,8 @@ public sealed class Generator
             "br.VarintSize" => "r.varint_size()",
             var number => Convert.ToInt32(number, number.StartsWith("0x") ? 16 : 10).ToString(),
         }));
-        return $" |r| u{match.Groups[1].Value} at {position}";
+        var sign = param.Kinds.Any(kind => kind.Number < 0) ? "i" : "u";
+        return $" |r| {sign}{match.Groups[1].Value} at {position}";
     }
 
     /// <summary>Writes the modules of the params. The file and the hooks are finished by hand, so these are only written once.</summary>

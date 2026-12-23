@@ -103,11 +103,11 @@ impl ReadCx {
     }
 
     #[doc(hidden)]
-    pub fn set_count(&mut self, field: &'static str, count: i64) -> Result<()> {
+    pub fn set_count(&mut self, label: &'static str, count: i64) -> Result<()> {
         if count < 0 {
             return Err(Error::invalid_data(format!("{count} is not a count")));
         }
-        self.offsets.push((field, count));
+        self.offsets.push((label, count));
         Ok(())
     }
 
@@ -287,8 +287,11 @@ impl<'a> WriteCx<'a> {
         let name = match name {
             Some(name) if !name.is_empty() || rule == Rule::Last => name,
             _ => {
-                // C# gives a bone without a name a blank one, but doesn't refer to it
-                if param == ParamId::BoneNames && !self.bone_names.iter().any(|bone| bone.is_empty()) {
+                // C# gives a bone without a name a blank one, but doesn't refer to it. In Dark Souls II it fails
+                if param == ParamId::BoneNames
+                    && rule != Rule::Last
+                    && !self.bone_names.iter().any(|bone| bone.is_empty())
+                {
                     self.bone_names.push(String::new());
                 }
                 return -1;
@@ -445,10 +448,10 @@ impl<T: FileValue + Copy + Default, const N: usize> FileValue for [T; N] {
     }
 }
 
-/// Reads as many structs as a `count` step before said.
-pub fn read_items<T: Layout + Default>(field: &str, r: &mut Reader, cx: &mut ReadCx) -> Result<Vec<T>> {
+/// Reads as many structs as a `count` step before said. The label of the count is other than that of an offset.
+pub fn read_items<T: Layout + Default>(count: &str, r: &mut Reader, cx: &mut ReadCx) -> Result<Vec<T>> {
     let mut items = Vec::new();
-    for _ in 0..cx.offset(field) {
+    for _ in 0..cx.offset(count) {
         let mut item = T::default();
         item.read(r, cx)?;
         items.push(item);

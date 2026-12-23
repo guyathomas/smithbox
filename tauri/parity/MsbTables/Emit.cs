@@ -22,6 +22,10 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     private readonly HashSet<string> _plain = [.. Generator.Flat(param.Head.Sections[0].Ops.Concat(param.Kinds.SelectMany(k => k.Layout.Sections.SelectMany(s => s.Ops))))
         .Where(op => op.Is("fields") || op.Is("cast")).SelectMany(op => op.Text[(op.Text.IndexOf('(') + 1)..^1].Split(", "))];
 
+    /// <summary>Enums whose values are checked when read.</summary>
+    private readonly HashSet<string> _named = [.. Generator.Flat(param.Kinds.SelectMany(k => k.Layout.Sections.SelectMany(s => s.Ops)))
+        .Where(op => op.Is("named")).Select(op => op.Text[(op.Text.IndexOf(',') + 2)..^1])];
+
     private static string FullName(Type type) => type.FullName;
 
     // ---- Fields ----
@@ -51,7 +55,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
                 continue;
             foreach (var member in layout.Used.Where(m => m.DeclaringType == t && m is FieldInfo or PropertyInfo { GetMethod.IsPublic: false }).ToList())
             {
-                if (layout.References(type).ContainsKey(member.Name) || member.Name is "InstanceCount" || (member.Name.Contains("Offset") && !_plain.Contains(Names.Snake(member.Name))))
+                if (layout.References(type).ContainsKey(member.Name) || member.Name is "InstanceCount" || (member.Name.Contains("Offset") && !layout.Kept.Contains(member) && !_plain.Contains(Names.Snake(member.Name))))
                     continue;
                 var (memberType, value) = member is PropertyInfo p ? (p.PropertyType, p.GetValue(instance)) : (((FieldInfo)member).FieldType, ((FieldInfo)member).GetValue(instance));
                 fields.Add(new(member, RustType(member, memberType, value), Value(member, memberType, value), " (hidden)"));
@@ -186,7 +190,16 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
                 return $"Color {{ r: {c.R}, g: {c.G}, b: {c.B}, a: {c.A} }}";
         }
         if (type.IsEnum)
+        {
+            // The reader refuses values that have no name
+            if (member != null && _named.Contains(Names.Snake(member.Name)) && !Enum.IsDefined(type, value))
+            {
+                var first = type.GetFields(BindingFlags.Public | BindingFlags.Static)[0].GetValue(null);
+                report.Add(member.DeclaringType, $"a new {member.Name} is {value}, which can't be read again. It is {first} here");
+                value = first;
+            }
             return $"{type.Name}({Convert.ToInt64(value)})";
+        }
         if (type.IsPrimitive)
             return ((IConvertible)value).ToString(CultureInfo.InvariantCulture);
         if (type.Name == "Shape")
@@ -361,8 +374,11 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             var steps = Generator.Flat(kind.Layout.Sections.SelectMany(s => s.Ops)).Select(op => op.Text).ToHashSet();
             // The reader leaves a struct null that it doesn't read, unless a hook has more to say
             bool IsNull(Field f) => f.Default == f.Type + "::default()" && !steps.Contains($"nested({Names.Snake(f.Member.Name)})") && !generator.Hooks.Any(h => h.Read.Contains(f.Member.Name));
+            // One that the writer can do without
+            bool CanBeNull(Field f) => generator.Hooks.Any(h => h.Write?.Contains($"if ({f.Member.Name} == null)") == true);
             var fields = Fields(kind.New, t => !t.IsAssignableFrom(param.Entry))
-                .Select(f => IsNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})", IsNull = true } : f).ToList();
+                .Select(f => IsNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})", IsNull = true } : f)
+                .Select(f => !f.IsNull && CanBeNull(f) ? f with { Type = $"Option<{f.Type}>", Default = $"Some({f.Default})" } : f).ToList();
             var own = new StringBuilder("\nstructs! {\n");
             Doc(own, "    ", source.Summary(data));
             own.Append($"    pub struct {data.Name} as {Names.Quote(FullName(data))} {{\n");
@@ -456,7 +472,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             });
             return "{}";
         });
-        return $"format!(\"{format}\", {string.Join(", ", args)})";
+        return format == "{}" ? $"{args[0]}.to_string()" : $"format!(\"{format}\", {string.Join(", ", args)})";
     }
 
     // ---- Steps ----
@@ -523,7 +539,9 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             {
                 var at = all.FirstOrDefault(o => o.Text == "at" && o.Label == op.Label);
                 // A reader that only skips what isn't there says nothing about whether it should be
-                var skipped = op.Condition == null && System.Text.RegularExpressions.Regex.IsMatch(at?.ReadCondition ?? "", @"^\w+ != 0L?$");
+                var skips = System.Text.RegularExpressions.Regex.Match(at?.ReadCondition ?? "", @"^(Has\w+ && )?\w+ != 0L?$");
+                // A hook beside it may have its own check
+                var skipped = op.Condition == null && skips.Success && !(skips.Groups[1].Success && all.Any(o => o.Is("hook")));
                 var presence = at == null || (op.Condition == null && !skipped) ? "any" : Presence(at).TrimEnd('?').Replace("any", "");
                 op = Op.Of(presence == "" ? $"offset({op.Label})" : $"offset({op.Label}: {presence})", "");
             }
