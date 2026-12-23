@@ -2,8 +2,8 @@
 //! (`SaveIndividualAlias` in `ProjectAliasMenu.cs`).
 
 use sb_contract::{DocId, Project, Result, SaveReport, TaskContext};
-use sb_io::encoding::to_lower_invariant;
-use sb_project::project_model::{AliasEntry, AliasType};
+use sb_edit::Edit;
+use sb_project::project_model::{AliasEntry, AliasType, ProjectModel};
 
 use super::actions::{SetEntry, Splice};
 use super::commands::{boxed, edit};
@@ -22,16 +22,16 @@ pub fn alias_doc(project: &Project, of: AliasType) -> Result<DocId> {
 /// as C# does: also those that were edited on the Aliases page. `tags` are for a new alias.
 ///
 /// It is a step in the history of the Aliases page. When the file can't be written, the report says so and the alias stays
-/// unsaved. Nothing is written when the name is that already.
+/// unsaved; the same name again tries once more. Nothing is written when that is the name in the file.
 pub fn save_alias(cx: &TaskContext, of: AliasType, id: &str, name: &str, tags: &[&str]) -> Result<SaveReport> {
     let name = name.trim();
-    let wanted = to_lower_invariant(id);
-    let changed = cx.edit(|project| {
+    let doc = cx.edit(|project| {
         let doc = alias_doc(project, of)?;
+        // The one that is shown for this id, also when there are more in other letters
+        let shown = project.parts.get::<ProjectModel>()?.aliases.find(of, id).map(|alias| alias.id.clone());
         let changes = Metadata::in_place(project, |project| {
             edit(project, doc, |project, list| {
-                // In any case, as they are looked up
-                let old = list.items.iter().find(|item| to_lower_invariant(item.entry.id()) == wanted);
+                let old = shown.and_then(|shown| list.items.iter().find(|item| item.entry.id() == shown));
                 Ok(match old {
                     None if name.is_empty() => None,
                     Some(old) if name.is_empty() => Some(boxed(Splice::delete(project, list, &[old.id]))),
@@ -48,8 +48,8 @@ pub fn save_alias(cx: &TaskContext, of: AliasType, id: &str, name: &str, tags: &
                 })
             })
         })?;
-        Ok(changes.map(|_| doc))
+        Ok((changes.is_some() || project.documents().is_unsaved(doc)).then_some(doc))
     })?;
-    let Some(doc) = changed else { return Ok(SaveReport::default()) };
+    let Some(doc) = doc else { return Ok(SaveReport::default()) };
     sb_edit::save(cx, |project| Ok(vec![pending_file(project, Metadata::of(project)?.list(doc)?)?]))
 }

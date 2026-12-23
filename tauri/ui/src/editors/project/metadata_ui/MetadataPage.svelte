@@ -85,9 +85,12 @@
   )
   const atTop = $derived(isAliases ? 'Project_Alias_Editor_Add_Insert_At_Top' : 'Project_Enum_Editor_Add_Insert_At_Top')
 
-  // What failed may have been saved another way since. The next edit isn't what failed
+  // What failed may have been saved another way since. It may also fail with nothing unsaved: C# always writes the shown type
+  let wasUnsaved = false
   $effect(() => {
-    if (info.value && !info.value.isUnsaved && !untrack(() => failedInBase)) failed = []
+    if (!info.value) return
+    if (wasUnsaved && !info.value.isUnsaved && !untrack(() => failedInBase)) failed = []
+    wasUnsaved = info.value.isUnsaved
   })
 
   const run = (work: Promise<unknown>) => void work.catch(report)
@@ -279,10 +282,7 @@
 
 <div class="page">
   <MenuBar {menus} label={t(words.lists)} />
-  <!-- Until they are saved some other way -->
-  {#if failedInBase || info.value?.isUnsaved}
-    {#each failed as { name, error }, at (at)}<ErrorPanel error={ApiError.from(error)} title={name} />{/each}
-  {/if}
+  {#each failed as { name, error }, at (at)}<ErrorPanel error={ApiError.from(error)} title={name} />{/each}
   {#if info.error && !info.value}
     <ErrorPanel error={info.error} onretry={info.refresh} />
   {:else if info.value?.isLoaded}

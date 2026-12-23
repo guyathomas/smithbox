@@ -13,6 +13,8 @@ use serde::Deserialize;
 use serde_json::{Map, Value};
 use ts_rs::TS;
 
+use super::saving::Shipped;
+
 pub const EDITOR: &str = "project";
 
 /// Aliases and enums are two pages, each with a history of its own, as in C#.
@@ -216,6 +218,7 @@ pub struct Metadata {
     /// By page.
     shown: [Option<DocId>; 2],
     keeps_view: bool,
+    pub shipped: Shipped,
 }
 
 impl Part for Metadata {}
@@ -257,14 +260,14 @@ impl Metadata {
         self.list(self.shown[page as usize]?).ok()
     }
 
-    pub fn open(project: &mut Project, aliases: Vec<(AliasType, Vec<Arc<Entry>>)>) -> Result<()> {
+    pub fn open(project: &mut Project, aliases: Vec<(AliasType, Vec<Arc<Entry>>)>, shipped: Shipped) -> Result<()> {
         let mut lists = Vec::with_capacity(aliases.len());
         for (alias_type, entries) in aliases {
             let doc = project
                 .open_doc(DocKey::new(EDITOR, format!("Aliases/{}", alias_type.name())), UnsavedRule::Differs)?;
             lists.push(EntryList::new(doc, ListKind::Aliases(alias_type), items(project, entries)?));
         }
-        project.parts.insert(Self { lists, ..Self::default() });
+        project.parts.insert(Self { lists, shipped, ..Self::default() });
         Ok(())
     }
 

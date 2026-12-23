@@ -221,7 +221,8 @@ fn add(project: &Project, list: &EntryList) -> Box<dyn Action> {
 
 /// Reads the aliases again, as the settings for their sources say. `regenerate` first removes those of the project.
 fn reload(cx: &TaskContext, discard: bool, regenerate: bool) -> Result<()> {
-    wait_for_saves(cx)?;
+    let mut cx = cx.clone();
+    wait_for_saves(&cx)?;
     let words = cx.shared().get::<Localization>();
     let check = |project: &Project| {
         let mut lists = Metadata::of(project)?.lists(Page::Aliases);
@@ -235,8 +236,16 @@ fn reload(cx: &TaskContext, discard: bool, regenerate: bool) -> Result<()> {
         Ok(project.parts.get::<ProjectModel>()?.clone())
     })?;
     let name = &model.descriptor.project_name;
-    let read = || {
+    let states = |project: &Project| -> Result<Vec<_>> {
+        let docs = project.documents();
+        let state = |list: &EntryList| (list.doc, docs.version(list.doc), docs.is_unsaved(list.doc));
+        Ok(Metadata::of(project)?.lists(Page::Aliases).map(state).collect())
+    };
+    let mut read = || loop {
+        let since = cx.read(states)?;
         if regenerate {
+            // Without the files, the project's aliases must go from the program too, whatever comes between
+            cx = cx.uncancellable();
             for alias_type in AliasType::ALL {
                 let path = VfsPath::new(&format!("/.smithbox/Assets/Aliases/{}.json", alias_type.name()))?;
                 match model.files.remove(&path) {
@@ -250,14 +259,20 @@ fn reload(cx: &TaskContext, discard: bool, regenerate: bool) -> Result<()> {
         let (aliases, warnings) = Aliases::load(&model.files, game, &settings.project, &app_host::text(cx.shared()));
         warnings.iter().for_each(log_warning);
         let entries = alias_entries(&aliases);
-        cx.uncancellable().edit(|project| {
-            // Somebody may have edited one meanwhile
-            check(project)?;
-            if project.is_saving() {
-                return Err(AppError::conflict(text(project, "META_Saving")));
+        let is_done = cx.uncancellable().edit(|project| {
+            if !regenerate {
+                check(project)?;
             }
-            Metadata::replace_aliases(project, aliases, entries)
-        })
+            // Another editor may have named something meanwhile, or saved it: that isn't in what was read
+            if project.is_saving() || states(project)? != since {
+                return Ok(false);
+            }
+            Metadata::replace_aliases(project, aliases, entries).map(|()| true)
+        })?;
+        if is_done {
+            return Ok(());
+        }
+        wait_for_saves(&cx)?;
     };
     match read() {
         Ok(()) => tracing::info!("{}", words.format("PROJECT_Data_Reload_Aliases_PASS", &[name])),

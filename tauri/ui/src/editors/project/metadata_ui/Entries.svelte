@@ -76,7 +76,8 @@
   const isTyping = () => document.activeElement instanceof HTMLInputElement && box.contains(document.activeElement)
   /** An entry that no longer matches the search stays while the user is in its fields: they would go with it. */
   function left({ relatedTarget }: FocusEvent) {
-    if (!waits || (relatedTarget instanceof HTMLInputElement && box.contains(relatedTarget))) return
+    // The field keeps the focus when the user goes to another program
+    if (!waits || isTyping() || (relatedTarget instanceof HTMLInputElement && box.contains(relatedTarget))) return
     waits = false
     rows?.refresh()
   }

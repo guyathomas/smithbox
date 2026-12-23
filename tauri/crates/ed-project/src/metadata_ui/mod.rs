@@ -68,9 +68,10 @@ impl Editor for ProjectEditor {
 
     fn load(&self, cx: &TaskContext) -> Result<()> {
         // The entries are copied without a lock: some games have tens of thousands
-        let aliases = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.aliases.clone()))?;
-        let entries = model::alias_entries(&aliases);
-        cx.edit(|project| Metadata::open(project, entries))
+        let model = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.clone()))?;
+        let entries = model::alias_entries(&model.aliases);
+        let shipped = saving::read_shipped(&model);
+        cx.edit(|project| Metadata::open(project, entries, shipped))
     }
 
     fn unload(&self, project: &mut Project) {

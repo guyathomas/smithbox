@@ -248,6 +248,29 @@ test('an entry that no longer matches the search stays while the user types in i
   await expect.element(field('Tags: c2000')).toBeVisible()
 })
 
+test('going to another program is not leaving the field', async () => {
+  await start('Aliases')
+  await field('Name: c1000').fill('Fox')
+  await userEvent.keyboard('{Tab}')
+  lists.rows['project/entries'] = lists.rows['project/entries']!.slice(1)
+  program.mock.emit({
+    kind: 'doc-changed',
+    project: 1,
+    cause: { kind: 'Edit', history: { editor: 'project', view: 1 } },
+    version: 50,
+    docs: [lists.doc],
+    ids: 'All',
+  })
+  await new Promise((resolve) => setTimeout(resolve, 60))
+  // As the browser says it when the window loses the focus: the element keeps it
+  const tags = field('Tags: c1000').element()
+  tags.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }))
+  await new Promise((resolve) => setTimeout(resolve, 60))
+  await expect.element(field('Tags: c1000')).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  await expect.element(field('Tags: c1000')).not.toBeInTheDocument()
+})
+
 test('entries that are only looked at have no fields', async () => {
   await start('Aliases')
   await expect.element(field('Name: c1000')).toBeVisible()
@@ -351,6 +374,19 @@ test('what could not be saved is shown until it is', async () => {
   info = metadata({ isUnsaved: true })
   program.setUnsaved(1, [{ editor: 'project', name: 'Characters', doc: 7 }])
   await new Promise((resolve) => setTimeout(resolve, 60))
+  await expect.element(screen.getByRole('alert')).not.toBeInTheDocument()
+})
+
+test('a save that fails with nothing unsaved says so at once', async () => {
+  const error = { code: 'Io' as const, message: 'Another program has the file open.', details: null }
+  let failed = [{ name: 'Characters', error }]
+  await start('Aliases', { more: { 'files/save': () => ({ saved: [], failed, warnings: [] }) } })
+  await expect.element(field('Name: c1000')).toBeVisible()
+  const save = () => menu('File', new RegExp(texts.META_AliasMenu_Menu_Save_Local_Aliases!))
+  await save()
+  await expect.element(screen.getByRole('alert').getByText('Another program has the file open.')).toBeVisible()
+  failed = []
+  await save()
   await expect.element(screen.getByRole('alert')).not.toBeInTheDocument()
 })
 

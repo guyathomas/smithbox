@@ -85,13 +85,14 @@ impl ListSource for Lists {
         let doc = DocId(id);
         let metadata = Metadata::of(project)?;
         let page = metadata.list(doc)?.page();
-        if metadata.shown(page).is_none_or(|list| list.doc != doc) {
-            // As in C#. Delete works from here too, and would be for entries that were selected long before
-            Metadata::select(
-                project,
-                doc,
-                &ListSelection { ids: Vec::new(), active: None, mode: SelectMode::Replace },
-            )?;
+        let shown = metadata.shown(page).map(|list| list.doc);
+        if shown != Some(doc) {
+            // As in C#. Delete works from here too, and would be for entries that were selected long before. One that comes
+            // right now may still name the other list
+            for doc in shown.into_iter().chain([doc]) {
+                let nothing = ListSelection { ids: Vec::new(), active: None, mode: SelectMode::Replace };
+                Metadata::select(project, doc, &nothing)?;
+            }
         }
         Metadata::show(project, doc)
     }

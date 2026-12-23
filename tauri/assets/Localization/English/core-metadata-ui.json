@@ -29,10 +29,6 @@
     { "Key": "META_Column_Name", "Text": "Name" },
     { "Key": "META_Column_Tags", "Text": "Tags" },
     { "Key": "META_Column_Tags_TT", "Text": "With commas between them." },
-    { "Key": "META_Column_Description", "Text": "Description" },
-    {
-      "Key": "META_Saving",
-      "Text": "Files are being saved. Try again when that is done."
-    }
+    { "Key": "META_Column_Description", "Text": "Description" }
   ]
 }

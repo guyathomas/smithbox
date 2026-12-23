@@ -2,9 +2,10 @@
 //! pages make of them.
 
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU32, Ordering::SeqCst};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::SeqCst};
 use std::sync::Arc;
-use std::{env, fs};
+use std::time::Duration;
+use std::{env, fs, thread};
 
 use ed_param::assets::{EnumOption, LanguageText, ParamAssets, ParamEnum};
 use ed_project::metadata_ui::{self, Entry, EntryField, EntryList, Metadata, Reorder, SetEntry, Splice};
@@ -450,6 +451,8 @@ fn the_lists_of_a_page() {
     choose(list.0);
     assert_eq!(program.selected(list), [1], "it is the one that is shown");
     choose(lists[0].0);
+    program.call("project/delete-entries", json!({ "list": list, "filter": "" }));
+    assert_eq!(program.ids(list).len(), 5, "one that was on its way when the other type was chosen");
     choose(list.0);
     assert!(program.selected(list).is_empty());
     // An undo shows what it is for, and selects it
@@ -625,7 +628,19 @@ fn a_file_that_cant_be_loaded_isnt_carried_on() {
     let keys = |file: Value| Vec::from_iter(file["Options"].as_array().unwrap().iter().map(|one| one["Key"].clone()));
     assert!(keys(program.json(&name)).iter().all(Value::is_string));
 
+    // An older copy may be of a better file. Opening the project keeps it, and so does the first save
+    let name = format!("{ALIASES}/Parts.json");
+    program.write(&format!("{name}.bak"), b"better");
+    program.write(&name, b"{ broken");
+    program.task("project/reload-aliases", json!({ "discard": true })).unwrap();
+    let parts = program.show("Aliases", "Parts");
+    program.call("project/add-entry", json!(parts));
+    assert_eq!(program.save(1)["failed"], json!([]));
+    assert_eq!(program.read(&format!("{name}.bak")), b"{ broken");
+    assert_eq!(program.read(&format!("{name}.bak.prev")), b"better");
+
     // A null is no such value
+    let name = format!("{ENUMS}/COLOR.json");
     program.write(&name, br#"{ "Key": "COLOR", "Names": null, "Options": [null, { "Key": "77", "Names": null }] }"#);
     program.call("project/add-entry", json!(colors));
     program.save(2);
@@ -721,10 +736,61 @@ fn other_editors_name_things_and_save_at_once() {
     assert_eq!(named("c0000").as_deref(), Some("Player"));
     assert_eq!(program.unsaved(), ["Project Aliases: Characters"]);
 
+    // The name is that already, but not in the file
+    assert_eq!(save("c0000", "Player")["saved"].as_array().unwrap().len(), 1);
+    assert!(program.unsaved().is_empty());
+
     // Nothing is written for nothing
     program.write(&name, b"[]");
     assert_eq!((&save("c0000", "Player")["saved"], &save("c7777", " ")["saved"]), (&json!([]), &json!([])));
     assert_eq!(program.read(&name), b"[]");
+}
+
+#[test]
+fn the_alias_that_is_shown_gets_the_name() {
+    // An id is found in any case. Of two, the one in lower case is first, wherever it is on the page
+    let (program, list) = with_characters();
+    let edit = |at: usize, field: &str, text: &str| {
+        let id = program.ids(list)[at];
+        program.call("project/edit-entry", json!({ "list": list, "id": id, "field": field, "text": text }));
+    };
+    edit(3, "Id", "C4000");
+    edit(3, "Name", "Wolf");
+    program.call("project/add-entry", json!(list));
+    edit(4, "Id", "c4000");
+    program.task("test/save-alias", json!(["C4000", "Owl"])).unwrap();
+    assert_eq!(program.entries(list, "c4000"), [["C4000", "Wolf", ""], ["c4000", "Owl", ""]]);
+    program.edit(|project| {
+        let aliases = &project.parts.get::<ProjectModel>().unwrap().aliases;
+        assert_eq!(aliases.name(AliasType::Characters, "C4000"), Some("Owl"));
+    });
+}
+
+#[test]
+fn what_is_saved_while_aliases_are_read_again_stays() {
+    let (program, _) = with_characters();
+    let is_done = AtomicBool::new(false);
+    thread::scope(|scope| {
+        let writer = scope.spawn(|| {
+            let mut wrong = Vec::new();
+            for at in 0..80 {
+                let name = format!("Player {at}");
+                program.task("test/save-alias", json!(["c0000", name])).unwrap();
+                thread::sleep(Duration::from_millis(3));
+                let shown = program.edit(|project| {
+                    let aliases = &project.parts.get::<ProjectModel>().unwrap().aliases;
+                    aliases.name(AliasType::Characters, "c0000").map(str::to_owned)
+                });
+                wrong.extend((shown.as_ref() != Some(&name)).then_some((name, shown)));
+            }
+            is_done.store(true, SeqCst);
+            wrong
+        });
+        while !is_done.load(SeqCst) {
+            program.task("project/reload-aliases", json!({ "discard": true })).unwrap();
+        }
+        assert_eq!(writer.join().unwrap(), []);
+    });
 }
 
 #[test]
@@ -766,9 +832,17 @@ fn developers_save_into_the_source() {
     assert_eq!(options, &json!([option("0", "Red"), option("NEW_ID", "New Option")]));
     assert_eq!(program.read(&format!("{data}/PARAM/ER/Param Enums/SIZE.json")), size, "nothing in it is different");
     assert!(!program.root.join(ENUMS).exists());
+}
 
-    // Of the options that come with the program, those that the page doesn't have were deleted in the project before
+#[test]
+fn options_deleted_in_the_project_go_from_the_source() {
+    // Of the options that come with the program, those that the project's file doesn't have were deleted there before
     const KEY: &str = "ACTION_BUTTON_REGION_TYPE";
+    let data = "repo/src/Smithbox.Data/Assets";
+    let own = json!({ "Key": KEY, "Names": [], "Options": [option("0", "None")] });
+    let program = start(&[(&format!("{ENUMS}/{KEY}.json"), own)]);
+    let folder = program.root.join("repo").display().to_string();
+    let save = || program.task("project/save-base", json!({ "page": "Enums", "folder": folder })).unwrap();
     program.enums(&[json!({ "Key": KEY, "Names": [], "Options": [option("0", "None")] })]);
     program.page("Enums");
     let name = format!("{data}/PARAM/ER/Param Enums/{KEY}.json");
@@ -778,7 +852,7 @@ fn developers_save_into_the_source() {
     assert!(options.len() > 1);
     options.push(option("9999", "Of a colleague"));
     program.write(&name, source.to_string().as_bytes());
-    save("Enums").unwrap();
+    save();
     let options = &program.json(&name)["Options"];
     assert_eq!(options, &json!([option("0", "None"), option("9999", "Of a colleague")]));
 }

@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use ed_param::assets::{read_json, ParamEnum};
-use sb_contract::{AppError, DocId, InFile, Project, Result, SaveReport, SaveScope, TaskContext};
+use sb_contract::{AppError, DocId, InFile, Project, ProjectType, Result, SaveReport, SaveScope, TaskContext};
 use sb_edit::{Edit, PendingFile, SaveFiles};
+use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{names, AliasEntry, ProjectModel};
 use sb_project::vfs::VfsPath;
 use sb_settings::settings::write_file;
@@ -19,13 +20,39 @@ use super::model::{text, Entry, EntryList, Item, ListKind, Metadata, Page, Place
 
 type Object = Map<String, Value>;
 
-/// The folder of a page's files, under that of the game's data in the project or in the source of the program.
-pub fn folder(project: &Project, page: Page) -> Result<String> {
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type.folder();
-    Ok(match page {
+/// The options of an enum in the file that comes with the program, by the name of that file in lower case.
+pub type Shipped = HashMap<String, Arc<HashSet<String>>>;
+
+/// For the enums that the project has a file of its own for: options that such a file lacks were deleted there, maybe long
+/// ago. It reads them when the project opens, not when it saves, since the program of a developer may have its data in the
+/// very folder that it saves to. Call it outside a lock.
+pub fn read_shipped(model: &ProjectModel) -> Shipped {
+    let folder = folder_of(model.descriptor.project_type, Page::Enums);
+    let files = VfsPath::new(&format!("/.smithbox/{folder}")).and_then(|path| model.files.project().list(&path));
+    let files = files.unwrap_or_else(|error| {
+        tracing::warn!("{error}");
+        Vec::new()
+    });
+    let options = |name: &str| {
+        let path = Assets::path(&format!("{}/{name}", folder.trim_start_matches("Assets/")));
+        let shipped: ParamEnum = read_json(&fs::read(path).ok()?).ok()?;
+        Some(Arc::new(shipped.options.into_iter().map(|option| option.key).collect()))
+    };
+    let files = files.into_iter().filter(|file| !file.is_folder);
+    files.filter_map(|file| Some((to_lower_invariant(&file.name), options(&file.name)?))).collect()
+}
+
+fn folder_of(game: ProjectType, page: Page) -> String {
+    let game = game.folder();
+    match page {
         Page::Aliases => format!("Assets/Aliases/{game}"),
         Page::Enums => format!("Assets/PARAM/{game}/Param Enums"),
-    })
+    }
+}
+
+/// The folder of a page's files, under that of the game's data in the project or in the source of the program.
+pub fn folder(project: &Project, page: Page) -> Result<String> {
+    Ok(folder_of(project.parts.get::<ProjectModel>()?.descriptor.project_type, page))
 }
 
 /// A project is for one game, so its aliases are in no folder for it.
@@ -90,7 +117,10 @@ pub(super) fn pending_file(project: &Project, list: &EntryList) -> Result<Pendin
         let old = files.files().project().try_read(&path)?;
         let (data, is_readable) = new.bytes(old.as_deref())?;
         if let Some(old) = old.filter(|_| !is_readable) {
-            files.write(&copy, &old)?;
+            // Loading may have made the copy, and kept an older one beside it that a second copy would push out
+            if files.files().project().try_read(&copy)?.as_deref() != Some(&*old) {
+                files.write(&copy, &old)?;
+            }
         }
         files.write(&path, &data)
     };
@@ -107,17 +137,15 @@ pub fn save_base(cx: &TaskContext, page: Page, repo: &Path) -> Result<SaveReport
     }
     let report = sb_edit::save(cx, |project| {
         let metadata = Metadata::of(project)?;
-        let place = folder(project, page)?;
-        let folder = data.join(&place);
+        let folder = data.join(folder(project, page)?);
         let lists: Vec<_> = match page {
             Page::Aliases => metadata.shown(page).into_iter().collect(),
             Page::Enums => metadata.lists(page).collect(),
         };
         let file = |list: &EntryList| match check_writable(project, list).and(file_name(list)) {
             Ok(name) => {
-                let own = (page == Page::Enums).then(|| place.strip_prefix("Assets/")).flatten();
-                let own = own.map(|place| Assets::path(&format!("{place}/{name}")));
-                Some(base_file(project, list, folder.join(name), own))
+                let shipped = metadata.shipped.get(&to_lower_invariant(&name)).cloned().unwrap_or_default();
+                Some(base_file(project, list, folder.join(name), shipped))
             }
             // What nobody changed isn't a failure
             Err(error) if project.documents().is_unsaved(list.doc) => {
@@ -131,8 +159,8 @@ pub fn save_base(cx: &TaskContext, page: Page, repo: &Path) -> Result<SaveReport
     Ok(report)
 }
 
-fn base_file(project: &Project, list: &EntryList, path: PathBuf, own: Option<PathBuf>) -> PendingFile {
-    let mut new = Content::new(list, Place::Base);
+fn base_file(project: &Project, list: &EntryList, path: PathBuf, shipped: Arc<HashSet<String>>) -> PendingFile {
+    let new = Content { shipped, ..Content::new(list, Place::Base) };
     let written = new.written(project, list.page());
     let name = path.display().to_string();
     let write = move |_: &SaveFiles| {
@@ -141,8 +169,6 @@ fn base_file(project: &Project, list: &EntryList, path: PathBuf, own: Option<Pat
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
             Err(error) => return Err(error).in_file(&path),
         };
-        let shipped = own.and_then(|own| fs::read(own).ok()).and_then(|data| read_json::<ParamEnum>(&data).ok());
-        new.shipped = shipped.into_iter().flat_map(|shipped| shipped.options).map(|option| option.key).collect();
         // That folder has its history in git, so there is no need for a copy
         let (data, _) = new.bytes(old.as_deref())?;
         if old.is_some_and(|old| is_same(&old, &data)) {
@@ -166,9 +192,8 @@ struct Content {
     was: Arc<Vec<Item>>,
     now: Arc<Vec<Item>>,
     unknown: UnknownKeys,
-    /// For the source: the options that come with this program. When the project has a file of its own, those that aren't on the
-    /// page were deleted there, maybe long ago. Any others in the source were added by somebody else.
-    shipped: HashSet<String>,
+    /// For the source: see [`read_shipped`]. Those that aren't on the page go. Any others were added by somebody else.
+    shipped: Arc<HashSet<String>>,
 }
 
 impl Content {
@@ -184,7 +209,7 @@ impl Content {
             was: list.written[place as usize].clone(),
             now: Arc::new(now),
             unknown: list.unknown.clone(),
-            shipped: HashSet::new(),
+            shipped: Arc::default(),
         }
     }
 
