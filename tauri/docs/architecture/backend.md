@@ -246,7 +246,8 @@ pub struct Reveal { pub editor: &'static str, pub view: u32, pub objects: Vec<u3
   per file). Actions act on the whole project, so one step can change params and text (weapon generator).
 - `execute`, `undo` and `redo` do everything around the action in one place: ask `Editor::refuse`, dirty state, version, moving
   the step, `doc-changed`, then `reveal` and `view-changed`. The order is that of `UndoStack.cs`.
-- Compound steps undo in reverse. A viewport compound undoes its children in **forward** order.
+- Compound steps undo in reverse, the viewport's too. C#'s `ViewportCompoundAction` undoes its children in forward order, which
+  leaves wrong data in some places. `../undo-order.md` lists them, and what has to change inside some actions.
 - **An action that fails leaves the data as it was.** Check everything first, then change. An action stores old values, not
   copies of files, unless the C# does.
 - **Stable ids** (§4.6). Undoing a delete gives the same id back, and redo inserts the very objects made the first time.
