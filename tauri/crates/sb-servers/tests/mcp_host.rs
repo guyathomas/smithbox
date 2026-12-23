@@ -1084,6 +1084,43 @@ fn the_bridge_passes_messages_on() {
     assert_eq!(bridge.end(), (Some(0), "This isn't a message: {\n".to_owned()));
 }
 
+#[test]
+fn the_bridge_keeps_the_order_of_calls() {
+    let odd = Arc::<Odd>::default();
+    let tools = OddTools(odd.clone());
+    let world = World::with(|r| r.service::<dyn ToolSource>(Arc::new(tools)));
+    world.open();
+    let mut bridge = Bridge::start(&["--port", &world.port.to_string()]);
+    let undo = |id: u32| message(id, "tools/call", json!({ "name": "undo", "arguments": { "editor": "params" } }));
+    // As a client that writes them all into a pipe. An undo without an edit before it fails
+    let mut lines = vec![message(0, "initialize", initialize_params("2025-06-18")), INITIALIZED.to_owned()];
+    for id in (1..40).step_by(2) {
+        lines.extend([revert_call(id), undo(id + 1)]);
+    }
+    bridge.write(&lines.join("\n"));
+    assert_eq!(bridge.read()["id"], 0);
+    for id in 1..=40 {
+        let answer = bridge.read();
+        assert_eq!((&answer["id"], &answer["result"]["isError"]), (&json!(id), &Value::Null), "{answer}");
+    }
+
+    // The rest passes by, and what is cancelled while it waits doesn't happen
+    bridge.write(&message(41, "tools/call", json!({ "name": "slow" })));
+    bridge.write(&revert_call(42));
+    bridge.write(&message(43, "tools/call", json!({ "name": "get_status" })));
+    wait_until("the tool runs", || odd.running.load(SeqCst) == 1);
+    let cancel =
+        |id: u32| json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": id } });
+    bridge.write(&cancel(42).to_string());
+    assert_eq!(bridge.ask(&message(44, "ping", Value::Null))["id"], 44);
+    bridge.write(&cancel(41).to_string());
+    let answer = bridge.read();
+    let status: Value = serde_json::from_str(answer["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!((&answer["id"], &status["unsaved"]), (&json!(43), &json!({})));
+    bridge.close_input();
+    assert_eq!(bridge.end(), (Some(0), String::new()));
+}
+
 const UNREACHABLE: &str = "Start Smithbox, open a project, and turn on Settings > System > MCP Server > Enable MCP \
     Server (the port must match).";
 

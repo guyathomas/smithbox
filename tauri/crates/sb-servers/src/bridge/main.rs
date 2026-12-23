@@ -81,8 +81,11 @@ async fn write_lines(mut lines: UnboundedReceiver<Option<String>>) {
 async fn forward(remote: Rc<Remote>, output: &Output) -> ExitCode {
     let mut input = BufReader::new(stdin());
     let (ended, mut end) = mpsc::unbounded_channel();
-    // Each request waits for its answer on its own, so that a client can cancel one, or ask something else meanwhile
+    // Each request waits for its answer on its own, so that a client can cancel one, or ask something else meanwhile. Only
+    // what works with the project goes one after the other: an undo that overtakes an edit would undo another
     let mut requests = JoinSet::new();
+    let (calls, waiting) = mpsc::unbounded_channel();
+    requests.spawn_local(send_calls(remote.clone(), waiting, output.clone(), ended.clone()));
     let mut line = Vec::new();
     let end = loop {
         tokio::select! {
@@ -98,6 +101,10 @@ async fn forward(remote: Rc<Remote>, output: &Output) -> ExitCode {
                     let Some(message) = message else { continue };
                     // The rest means something only in its order, and nothing works before `initialize`
                     let in_order = message.id.is_none() || message.is_initialize;
+                    if message.is_call {
+                        let _ = calls.send(message);
+                        continue;
+                    }
                     let sent = send(remote.clone(), message, output.clone(), ended.clone());
                     if in_order {
                         sent.await;
@@ -110,6 +117,7 @@ async fn forward(remote: Rc<Remote>, output: &Output) -> ExitCode {
             Some(_) = requests.join_next() => {}
         }
     };
+    drop(calls);
     match end {
         // The answers that are still to come. A client that only wrote its requests to a pipe reads them
         None => {
@@ -122,6 +130,20 @@ async fn forward(remote: Rc<Remote>, output: &Output) -> ExitCode {
             let _ = tokio::time::timeout(std::time::Duration::from_secs(1), rest).await;
             say(&text);
             ExitCode::FAILURE
+        }
+    }
+}
+
+async fn send_calls(
+    remote: Rc<Remote>,
+    mut waiting: UnboundedReceiver<Message>,
+    output: Output,
+    ended: UnboundedSender<String>,
+) {
+    while let Some(message) = waiting.recv().await {
+        // Meanwhile the client may not want it any more
+        if !remote.is_cancelled(&message) {
+            send(remote.clone(), message, output.clone(), ended.clone()).await;
         }
     }
 }

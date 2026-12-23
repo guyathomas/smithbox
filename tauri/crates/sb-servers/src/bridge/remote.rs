@@ -27,6 +27,8 @@ pub struct Message {
     /// Of a request, which is what gets an answer.
     pub id: Option<Value>,
     pub is_initialize: bool,
+    /// Works with the project.
+    pub is_call: bool,
     /// The request that the client doesn't wait for any more.
     cancels: Option<Value>,
     headers: Vec<(&'static str, HeaderValue)>,
@@ -54,6 +56,7 @@ impl Message {
             line: Bytes::copy_from_slice(line),
             id: message.get("id").filter(|_| method.is_some()).cloned(),
             is_initialize: method == Some("initialize"),
+            is_call: matches!(method, Some("tools/call" | "resources/read")),
             cancels: params
                 .filter(|_| method == Some("notifications/cancelled"))
                 .and_then(|p| p.get("requestId").cloned()),
