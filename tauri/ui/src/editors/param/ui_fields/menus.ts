@@ -84,6 +84,8 @@ export interface FieldActions {
   reset: (path: string) => void
   compare: (path: string | null) => void
   searchRows: (text: string) => void
+  /** `Add` writes the field into the command palette; the others open it. */
+  massEdit: (how: 'Add' | 'Palette' | 'Autofill', field: string) => void
 }
 
 /** What the menu of a field has above the entries of every grid. */
@@ -187,6 +189,26 @@ export function fieldMenu(row: PropertyRow, panel: FieldsPanel, act: FieldAction
         label: t('PARAM_FieldWindow_Context_Action_Clear_Compare_Field'),
         disabled: panel.compareField === null,
         onselect: () => act.compare(null),
+      },
+    ],
+  })
+  items.push({
+    label: t('PARAM_FieldWindow_Context_MassEdit_Header'),
+    items: [
+      {
+        label: t('PARAM_FieldWindow_Context_Action_Add_to_Palette'),
+        tip: t('PARAM_FieldWindow_Context_Action_Add_to_Palette_TT'),
+        onselect: () => act.massEdit('Add', name),
+      },
+      {
+        label: t('PARAM_FieldWindow_Context_Action_View_Command_Palette'),
+        tip: t('PARAM_FieldWindow_Context_Action_View_Command_Palette_TT'),
+        onselect: () => act.massEdit('Palette', name),
+      },
+      {
+        label: t('PARAM_FieldWindow_Context_AutoFill_Header'),
+        tip: t('PARAM_FieldWindow_Context_AutoFill_TT'),
+        onselect: () => act.massEdit('Autofill', name),
       },
     ],
   })

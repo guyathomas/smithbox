@@ -1,11 +1,12 @@
 import { expect, test, vi } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import type { Widget } from '$lib/api'
 import { mockBackend } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeProps, refusal, type FakeRow } from '$lib/props/testing'
 import type { FieldsPanel } from '../../../bindings/ed-param/ui_fields'
+import { pageOf } from '../ui_mass_edit/state.svelte'
 import { help } from '../ui_mass_edit/testing'
 import Panel from './Panel.test.svelte'
 
@@ -156,6 +157,31 @@ test('the menu of a field', async () => {
   await vi.waitFor(() => expect(sent('param/fields/reset')).toEqual([{ view: 0, param, path: 'weight' }]))
   await open('weight', 'Comparison_Header', 'Set_Compare_Field')
   await vi.waitFor(() => expect(sent('param/fields/compare')).toEqual([{ view: 0, param, path: 'weight' }]))
+})
+
+test('the menu of a field leads to the command palette', async () => {
+  const { page, mock } = await setup()
+  mock.use({ 'param/mass-edit/help': () => help })
+  const open = async (name: string, item: string) => {
+    await page.getByRole('rowheader', { name, exact: true }).click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_MassEdit_Header' }).click()
+    await page.getByRole('menuitem', { name: `PARAM_FieldWindow_Context_${item}`, exact: true }).click()
+  }
+  const popup = screen.getByRole('dialog', { name: 'PARAM_MassEdit_Header' })
+  const input = popup.getByRole('textbox', { name: 'PARAM_MassEdit_Menu_Input' })
+  await open('pad 1', 'Action_Add_to_Palette')
+  expect(pageOf(1, 0).input).toBe('selection: pad\\s1: ')
+  await expect.element(popup).not.toBeInTheDocument()
+  await open('ID', 'Action_View_Command_Palette')
+  await expect.element(input).toHaveValue('selection: ID: ')
+  await expect.element(input).toHaveFocus()
+  await userEvent.keyboard('{Escape}{Escape}')
+  await open('weight', 'AutoFill_Header')
+  await popup.getByRole('textbox', { name: '=: new value' }).fill('5')
+  await popup.getByRole('button', { name: '=', exact: true }).click()
+  await expect.element(input).toHaveValue('selection: weight: = 5;')
+  await userEvent.keyboard('{Escape}{Escape}')
+  await expect.element(popup).not.toBeInTheDocument()
 })
 
 test('a stay param has its own search and no pins', async () => {

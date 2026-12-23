@@ -152,6 +152,7 @@ export interface RowActions {
   compare: (row: number | null) => void
   copyText: (text: RowText) => void
   jump: () => void
+  massEdit: (how: 'Palette' | 'Autofill') => void
 }
 
 /** `row` is what the menu was opened at, and is selected by then, although `panel` may not say so yet. */
@@ -251,6 +252,21 @@ export function rowMenu(
         copyText('Ids', 'PARAM_RowWindow_Context_Action_Copy_ID'),
         copyText('Names', 'PARAM_RowWindow_Context_Action_Copy_Name'),
         copyText('IdsAndNames', 'PARAM_RowWindow_Context_Action_Copy_ID_And_Name'),
+      ],
+    },
+    {
+      label: t('PARAM_RowWindow_Context_MassEdit_Header'),
+      items: [
+        {
+          label: t('PARAM_RowWindow_Context_Action_Command_Palette'),
+          tip: t('PARAM_RowWindow_Context_Action_Command_Palette_TT'),
+          onselect: () => act.massEdit('Palette'),
+        },
+        {
+          label: t('PARAM_RowWindow_Context_Autofill_Header'),
+          tip: t('PARAM_RowWindow_Context_Autofill_Header_TT'),
+          onselect: () => act.massEdit('Autofill'),
+        },
       ],
     },
   ]

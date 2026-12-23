@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { userEvent } from 'vitest/browser'
+import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError, type ListRow } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
@@ -426,4 +426,24 @@ test('the autofill menus write the searches', async () => {
   await page.getByRole('button', { name: 'modified', exact: true }).click()
   await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'modified', fields: null }]))
   await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { search: 'modified' } }))
+})
+
+test('the menu of a row leads to the command palette', async () => {
+  const { page, row, lists } = await setup('rows', {}, { 'param/mass-edit/help': () => help })
+  const popup = screen.getByRole('dialog', { name: 'PARAM_MassEdit_Header' })
+  const input = popup.getByRole('textbox', { name: 'PARAM_MassEdit_Menu_Input' })
+  await row('Dog').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Context_MassEdit_Header').click()
+  await page.getByText('PARAM_RowWindow_Context_Action_Command_Palette').click()
+  await expect.element(input).toHaveValue('selection: ')
+  expect([...lists.selected]).toEqual([12])
+  await userEvent.keyboard('{Escape}{Escape}')
+
+  await row('Dog').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Context_MassEdit_Header').click()
+  await page.getByText('PARAM_RowWindow_Context_Autofill_Header').click()
+  await popup.getByRole('button', { name: 'clear', exact: true }).click()
+  await expect.element(input).toHaveValue('selection: clear;')
+  await userEvent.keyboard('{Escape}{Escape}')
+  await expect.element(popup).not.toBeInTheDocument()
 })

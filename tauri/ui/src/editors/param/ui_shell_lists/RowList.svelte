@@ -21,6 +21,7 @@
   import { defineMenus, defineShortcuts, keyText, openPanel, report, useView } from '$lib/shell'
   import type { ClipboardInfo } from '../../../bindings/ed-param/edit_core'
   import Autofill from '../ui_mass_edit/Autofill.svelte'
+  import { massEditRows } from '../ui_mass_edit/popup'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
@@ -143,6 +144,7 @@
     compare: (row) => run(api.call('param/rows/compare', { view: view.view, row })),
     copyText: (text) => onSelected(() => copyText(text)),
     jump,
+    massEdit: (how) => onSelected(async () => massEditRows(api, view.view, how)),
   }
 
   async function undoAll() {

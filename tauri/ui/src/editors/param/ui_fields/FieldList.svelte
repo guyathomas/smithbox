@@ -5,6 +5,7 @@
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
   import Autofill from '../ui_mass_edit/Autofill.svelte'
+  import { massEditField } from '../ui_mass_edit/popup'
   import { cogMenu, fieldMenu, settingKeys, type FieldActions, type PanelSettings } from './menus'
 
   /** Every view of the Param Editor writes into this one. */
@@ -54,6 +55,7 @@
     compare: (path) => void api.call('param/fields/compare', { view: view.view, param, path }).catch(report),
     searchRows: (text) =>
       void api.call('param/view/search', { view: view.view, rows: text, fields: null }).catch(report),
+    massEdit: (how, field) => massEditField(api, view.view, how, field),
   })
 
   defineShortcuts([
