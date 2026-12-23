@@ -70,6 +70,23 @@ fn a_gpu_system_has_a_limit() {
     assert_eq!(systems[0].1.dropped(), 6 * i32::MAX as u64 - FxGpuParticleDef::MAX_PARTICLES as u64);
 }
 
+#[test]
+fn many_forces_stop_at_the_limit() {
+    let force = |kind| appearance("Force", FxAppearance::Force(Arc::new(FxForceDef { kind, ..FxForceDef::default() })));
+    let mut config = FxConfigDef {
+        per_emission: value(1000.0),
+        particle_force_move: FxMoveKind::Acceleration,
+        particle_force_value: value(1.0),
+        ..particles(0.0, -1.0)
+    };
+    config.appearances = vec![force(FxForceKind::Wind), force(FxForceKind::Turbulence)];
+    let mut context = FxRuntimeContext::default();
+    run(effect(1, endless(), vec![basic(config)]), 2, &mut context);
+    // The first update has no particles yet
+    assert_eq!((context.max_forces, context.forces.volumes.len()), (256, 256));
+    assert_eq!(context.counts.force_cap_hits, 2 * 1000 - 256);
+}
+
 /// In C#, each emitted node with others below it counts as one that is still there, so its emitter stops for good.
 #[test]
 fn nodes_that_are_gone_make_room_for_others() {
@@ -110,11 +127,10 @@ fn times_that_make_no_sense_do_nothing() {
     let mut context = FxRuntimeContext::default();
     let mut effect = run(def, 30, &mut context);
     let (time, count) = (effect.time(), context.counts);
-    for dt in [0.0, -0.0, -1.0, f32::NAN, f32::NEG_INFINITY] {
+    for dt in [0.0, -0.0, -1.0, f32::NAN, f32::INFINITY, f32::NEG_INFINITY] {
         effect.update(dt, &mut context, &mut ());
         effect.simulate_to(dt, TICK, &mut context, &mut ());
     }
-    effect.simulate_to(f32::INFINITY, TICK, &mut context, &mut ());
     assert_eq!((effect.time(), context.counts), (time, count));
 
     // One step to the end, as these don't get there
@@ -123,10 +139,6 @@ fn times_that_make_no_sense_do_nothing() {
         effect.simulate_to(to, step, &mut context, &mut ());
         assert!((effect.time() - to).abs() < 1e-5, "{step}: {}", effect.time());
     }
-
-    effect.update(f32::INFINITY, &mut context, &mut ());
-    effect.update(TICK, &mut context, &mut ());
-    assert_eq!(context.counts.nodes, effect.nodes().count());
 }
 
 #[test]

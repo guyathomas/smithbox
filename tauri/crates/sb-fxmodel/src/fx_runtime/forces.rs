@@ -111,6 +111,22 @@ impl FxForceDef {
     }
 }
 
+impl Default for FxForceDef {
+    fn default() -> Self {
+        Self {
+            kind: FxForceKind::Wind,
+            shape: FxForceShape::Boundless,
+            force: None,
+            force_multiplier: 1.0,
+            random_min: 1.0,
+            random_max: 1.0,
+            noise_offset: [const { None }; 3],
+            noise_scale: 1.0,
+            soft_radius: None,
+        }
+    }
+}
+
 impl FxForceShape {
     /// Whether a point in the volume's own space is inside.
     pub fn contains(&self, p: Vector3) -> bool {

@@ -81,13 +81,9 @@ fn compare_force(line: &Value) {
     let def = FxForceDef {
         kind: kinds[numbers[0] as usize],
         shape,
-        force: None,
-        force_multiplier: 1.0,
-        random_min: 1.0,
-        random_max: 1.0,
-        noise_offset: [const { None }; 3],
         noise_scale: numbers[10],
         soft_radius: Some(numbers[11]).filter(|&radius| radius >= 0.0),
+        ..FxForceDef::default()
     };
     let [x, y, z, position] = [19, 22, 25, 28].map(vector);
     let world = Matrix4x4::from_rows([x.extend(0.0), y.extend(0.0), z.extend(0.0), position.extend(1.0)]);
@@ -98,7 +94,7 @@ fn compare_force(line: &Value) {
         strength,
         noise_offset: vector(13),
     };
-    let other = FxForceDef { kind: FxForceKind::Wind, shape: FxForceShape::Boundless, ..def.clone() };
+    let other = FxForceDef::default();
     let volumes = vec![volume(other, 1.0), volume(def, numbers[12])];
     // A small scale makes the errors of the position large
     let tolerance = 5e-6 / f64::from(numbers[10].clamp(1e-3, 1.0));

@@ -160,9 +160,9 @@ impl FxEffectInstance {
         }
     }
 
-    /// Does nothing unless the time is more than 0.
+    /// Does nothing unless the time is finite and more than 0.
     pub fn update(&mut self, dt: f32, context: &mut FxRuntimeContext, host: &mut dyn FxHost) {
-        let advances = dt > 0.0;
+        let advances = dt > 0.0 && dt.is_finite();
         if self.is_finished || !advances {
             return;
         }
@@ -206,10 +206,9 @@ impl FxEffectInstance {
 
     /// The forces around the particles of the nodes that have some, as they are before the update.
     fn gather_forces(&self, context: &mut FxRuntimeContext, host: &dyn FxHost) {
-        let forces = &mut context.forces;
-        forces.volumes.clear();
-        if forces.use_volumes {
-            self.nodes().for_each(|node| add_forces(node, self.time, host, &mut forces.volumes));
+        context.forces.volumes.clear();
+        if context.forces.use_volumes {
+            self.nodes().for_each(|node| add_forces(node, self.time, context, host));
         }
     }
 
@@ -320,21 +319,25 @@ impl FxEffectInstance {
     }
 }
 
-fn add_forces(node: FxNodeRef, time: f32, host: &dyn FxHost, volumes: &mut Vec<FxForceVolume>) {
+fn add_forces(node: FxNodeRef, time: f32, context: &mut FxRuntimeContext, host: &dyn FxHost) {
     let Some(config) = node.config().filter(|config| config.forces().next().is_some()) else { return };
     let rotation = without_translation(node.world());
     for at in node.particle_outputs() {
         let world = translate(&rotation, at.position);
         let Some(inverse) = world.invert() else { continue };
-        let context = &at.context(host);
+        let values = &at.context(host);
         for def in config.forces() {
-            let [x, y, z] = [0, 1, 2].map(|i| scalar(&def.noise_offset[i], context, 0.0));
+            if context.forces.volumes.len() >= context.max_forces {
+                context.counts.force_cap_hits += 1;
+                continue;
+            }
+            let [x, y, z] = [0, 1, 2].map(|i| scalar(&def.noise_offset[i], values, 0.0));
             let random = wander(def.random_min, def.random_max, time, at.particle.seed);
-            volumes.push(FxForceVolume {
+            context.forces.volumes.push(FxForceVolume {
                 def: Arc::clone(def),
                 world,
                 inverse,
-                strength: scalar(&def.force, context, 1.0) * def.force_multiplier * random * node.fade_alpha(),
+                strength: scalar(&def.force, values, 1.0) * def.force_multiplier * random * node.fade_alpha(),
                 noise_offset: Vector3::new(x, y, z),
             });
         }

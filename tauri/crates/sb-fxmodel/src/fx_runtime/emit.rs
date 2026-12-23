@@ -312,19 +312,18 @@ impl Node {
     /// A random direction in a cone or pyramid around another.
     fn spread(&mut self, config: &FxConfigDef, context: &FxEvalContext, direction: Vector3) -> Vector3 {
         let distribution = scalar(&config.spread_distribution, context, 0.0);
-        let (u, v) = perpendicular(direction);
-        let angle_x = scalar(&config.spread_angle_x, context, 30.0);
-        let angle_y = scalar(&config.spread_angle_y, context, 30.0);
+        let angle = |value| scalar(value, context, 30.0);
         match config.spread {
             FxSpreadKind::None => direction,
             FxSpreadKind::Circular | FxSpreadKind::Elliptical => {
                 let around = self.random.unit() * TAU;
                 let most = if config.spread == FxSpreadKind::Circular {
-                    scalar(&config.spread_angle, context, 30.0)
+                    angle(&config.spread_angle)
                 } else {
-                    ellipse(angle_x, angle_y, around)
+                    ellipse(angle(&config.spread_angle_x), angle(&config.spread_angle_y), around)
                 };
                 let tilt = most * RADIANS * distribute(self.random.unit().sqrt(), distribution);
+                let (u, v) = perpendicular(direction);
                 let side = u * around.cos() + v * around.sin();
                 normalize_or_z(direction * tilt.cos() + side * tilt.sin())
             }
@@ -334,7 +333,9 @@ impl Node {
                     let angle = most * sign(random) * distribute(random.abs(), distribution);
                     (angle.clamp(-89.0, 89.0) * RADIANS).tan()
                 };
-                normalize_or_z(direction + u * tilt(angle_x, x) + v * tilt(angle_y, y))
+                let (u, v) = perpendicular(direction);
+                let (tilt_x, tilt_y) = (tilt(angle(&config.spread_angle_x), x), tilt(angle(&config.spread_angle_y), y));
+                normalize_or_z(direction + u * tilt_x + v * tilt_y)
             }
         }
     }

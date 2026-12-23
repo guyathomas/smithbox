@@ -43,6 +43,8 @@ pub struct FxRuntimeContext {
     pub max_proxy_depth: usize,
     /// How often an emitter can emit in one update.
     pub max_emissions_per_update: u32,
+    /// How many forces act at a time. Each particle that has a force makes one, and each can reach all others.
+    pub max_forces: usize,
 
     pub counts: FxCounts,
 
@@ -59,6 +61,8 @@ pub struct FxCounts {
     /// How many particles and nodes weren't made because of a limit.
     pub particle_cap_hits: u64,
     pub node_cap_hits: u64,
+    /// How many forces were left out because of the limit, added up over the updates.
+    pub force_cap_hits: u64,
     /// How many proxies didn't find their effect.
     pub missing_proxies: u64,
     /// How often a proxy was too deep to start its effect. It tries again in each update.
@@ -77,6 +81,7 @@ impl Default for FxRuntimeContext {
             max_nodes: 4_000,
             max_proxy_depth: 6,
             max_emissions_per_update: 256,
+            max_forces: 256,
             counts: FxCounts::default(),
             node_tries: MAX_NODE_TRIES,
         }
