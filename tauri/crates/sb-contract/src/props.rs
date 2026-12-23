@@ -230,7 +230,9 @@ pub enum Decoration {
         /// Null for one that only says something. It is grey.
         command: Option<String>,
     },
-    /// An entry in the context menu that runs an edit command of the project, such as one that copies a name.
+    /// The value is of the kind that refers to something, also when it finds nothing. The grid writes it in their colour.
+    IsReference,
+    /// An entry in the context menu that runs an edit command or a task of the project, such as one that copies a name.
     Action {
         label: String,
         #[serde(skip_serializing_if = "Option::is_none")]
