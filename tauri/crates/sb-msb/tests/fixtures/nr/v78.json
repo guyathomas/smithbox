@@ -1,0 +1,12 @@
+{"types": [
+["SoulsFormats.MSB_NR+Event+TeamFight", "EventID", "EntityID", "SourceEventID", "PartName", "RegionName", "Name", "TargetEntityGroupID", "ItemLot_Standard", "ItemLot_Cataclysm", "LeaderEntityID", "ItemLot_DeepNight", "OverrideItemLotEventFlagID0", "OverrideItemLotParamID0", "OverrideItemLotEventFlagID1", "OverrideItemLotParamID1"]],
+"params": [
+{"name": "Models", "version": 78, "lists": {}},
+{"name": "Events", "version": 78, "lists": {
+"TeamFights": [
+[0,-1,0,-1,null,null,"TeamFights a",0,0,-1,0,-1,0,-1,0,-1],
+[0,-100013,70014,-100015,null,null,"TeamFights b",70016,-100017,70018,-100019,70020,0,-1,0,-1]]}},
+{"name": "Regions", "version": 78, "lists": {}},
+{"name": "Routes", "version": 73, "lists": {}},
+{"name": "Parts", "version": 78, "lists": {}},
+{"name": "Layers", "version": 35, "lists": {}}]}

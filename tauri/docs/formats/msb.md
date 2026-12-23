@@ -121,5 +121,5 @@ Things already found:
 - DS2 has routes, layers and bone names (`BoneNames::new(.., true)`) that C# doesn't show: params without a C# name in `msb!`. The size of offsets comes from the file. Its fixtures need arrays for lights and a valid collision enum.
 - DB_NT doesn't check the last offset. Fixtures need SceneGparamData, and the data of assets and map connections.
 - AC6 fixtures need `Complete` for patrol routes, sounds and routes.
-- DS1's new generators have empty lists where the file has 4 and 32 items: use `check_except` for SpawnPointIndices, SpawnPartIndices and their names. NR needs it for UnkA8Data.
+- DS1's new generators have empty lists where the file has 4 and 32 items: use `check_except` for SpawnPointIndices, SpawnPartIndices and their names.
 - A string block with a smallest size: take `cx.position_of("name")` in a hook and pad the rest.

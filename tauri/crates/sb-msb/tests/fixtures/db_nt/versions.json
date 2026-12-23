@@ -1,0 +1,13 @@
+{"types": [
+["SoulsFormats.MSB_DB_NT+Region+Other", "Name", "Shape", "Position", "Rotation", "RegionID", "Unk40_Region", "MapStudioLayer", "UnkA_Region", "UnkB_Region", "Unk80", "Unk84", "Common_EntityID", "Unk08_Common", "Unk09_Common", "Unk0A_Common", "Unk0C_Common", "Common_VariationID", "Unk14_Common", "Unk18_Common", "Unk1C_Common", "Stuct98_MapID", "Unk04_Struct98", "Unk08_Struct98", "Unk0C_Struct98", "Unk10_Struct98", "Unk14_Struct98", "Unk18_Struct98", "Unk1C_Struct98", "Common_PartName"],
+["SoulsFormats.MSB+Shape+Composite", "Children"],
+["SoulsFormats.MSB+Shape+Composite+Child", "RegionName", "unkShapeSubtractType"]],
+"params": [
+{"name": "Models", "version": 1, "lists": {}},
+{"name": "Parts", "version": 6, "lists": {}},
+{"name": "Events", "version": -2, "lists": {}},
+{"name": "Regions", "version": 3, "lists": {
+"Others": [
+[0,"Region: Other",[1,[[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0]]],[0,0,0],[0,0,0],0,0,4294967295,[],[],0,0,0,-1,0,0,0,-1,0,0,0,[0,0,0,0],0,0,-1,-1,0,0,0,null]]}},
+{"name": "Routes", "version": 4, "lists": {}},
+{"name": "Layers", "version": 5, "lists": {}}]}
