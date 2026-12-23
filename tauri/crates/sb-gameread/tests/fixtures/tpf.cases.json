@@ -1,0 +1,1964 @@
+[
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "NR",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "AC6",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "SDT",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "DS3",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "DS2S",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a pack without a problem",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "PC_13 of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_13.bin",
+    "Length": 873,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Format 260 texture_0 uses a pixel format the game does not know (code 0x35545844, 0 bits). The texture is not created.",
+      "- Fatal TPF-Format 468 表_n uses a pixel format the game does not know (code 0x35545844, 0 bits). The texture is not created.",
+      "- Fatal TPF-Format 660 texture_2 uses a pixel format the game does not know (code 0x35545844, 0 bits). The texture is not created.",
+      "- Fatal TPF-Format 788 texture_3 uses a pixel format the game does not know (code 0x35545844, 0 bits). The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "PS4_00 of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PS4_00.bin",
+    "Length": 401,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Header 12 The texture pack is for another platform (4). The game loads no textures from it.",
+      "- Fatal TPF-Header 13 Byte 0xD of the header is 0, and Elden Ring only accepts 3. It loads no textures from this pack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "PS3_00 of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PS3_00.bin",
+    "Length": 640,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Header 12 The texture pack is for another platform (2). The game loads no textures from it.",
+      "- Fatal TPF-Header 13 Byte 0xD of the header is 0, and Elden Ring only accepts 3. It loads no textures from this pack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "empty of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/empty.bin",
+    "Length": 16,
+    "Edits": [],
+    "Report": [
+      "- Notice TPF-Empty 8 The texture pack holds no textures.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "cubemap of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/cubemap.bin",
+    "Length": 772,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Format 156 cube uses a pixel format the game does not know (code 0x30315844, 0 bits). The texture is not created.",
+      "- Fatal TPF-Format 688 plain uses a pixel format the game does not know (code 0x31545844, 0 bits). The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "PC_12 of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_12.bin",
+    "Length": 873,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Pixels 392 表_n needs 896 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "- Fatal TPF-Type 85 texture_2 has the texture type 2. Dark Souls Remastered only creates types 0 and 1, and uses the missing texture anyway.",
+      "- Fatal TPF-Format 104 texture_3 has the format number 15 in the texture pack, which Dark Souls Remastered doesn't know. The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "cubemap of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/cubemap.bin",
+    "Length": 772,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Format 24 cube has the format number 102 in the texture pack, which Dark Souls Remastered doesn't know. The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "PC_21 of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/PC_21.bin",
+    "Length": 841,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Type 85 texture_2 has the texture type 2. Dark Souls II only creates types 0 and 1.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "cubemap of the format tests",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-assets/tpf/cubemap.bin",
+    "Length": 772,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "too short",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 15,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Header 0 This is not a texture pack (TPF). The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too short for its magic",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.TPF",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal TPF-Header 0 This is not a texture pack (TPF). The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file with another name",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.bin",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.bin",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing right in the header",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 12,
+        "Bytes": "0100"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Header 12 The texture pack is for another platform (1). The game loads no textures from it.",
+      "- Fatal TPF-Header 13 Byte 0xD of the header is 0, and Elden Ring only accepts 3. It loads no textures from this pack.",
+      "- Fatal TPF-Header 4 The texture pack says its data takes 0 bytes. The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing right in the header",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 12,
+        "Bytes": "0100"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Header 12 The texture pack is for another platform (1). The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing right in the header",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 12,
+        "Bytes": "0100"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Header 12 The texture pack is for another platform (1). The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with two problems, for the newer games only",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 13,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Header 13 Byte 0xD of the header is 2, and Elden Ring only accepts 3. It loads no textures from this pack.",
+      "- Fatal TPF-Header 4 The texture pack says its data takes 0 bytes. The game loads no textures from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with two problems, for the newer games only",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 13,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a header with two problems, for the newer games only",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0000"
+      },
+      {
+        "At": 13,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more textures than there are",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 6422645 The file points to data outside itself: 0x2 bytes at 0x620075 are outside the file (0x3C7 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the long header",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/long.tpf",
+    "Length": 206,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "blocks without an end",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "E803"
+      },
+      {
+        "At": 112,
+        "Bytes": "F8FFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "many blocks",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 8135091 The file points to data outside itself: 0x4 bytes at 0x7C21B3 are outside the file (0x3C7 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no names",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "05"
+      },
+      {
+        "At": 48,
+        "Bytes": "05"
+      },
+      {
+        "At": 68,
+        "Bytes": "05"
+      },
+      {
+        "At": 100,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Notice TPF-Name 48 \u0003Ѐ is in the texture pack more than once.",
+      "- Notice TPF-Name 68 \u0003Ѐ is in the texture pack more than once.",
+      "- Notice TPF-Name 100 \u0003Ѐ is in the texture pack more than once.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name past the end",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 2147483647 The file points to data outside itself: 0x2 bytes at 0x7FFFFFFF are outside the file (0x3C7 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name without an end",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "C503"
+      },
+      {
+        "At": 965,
+        "Bytes": "4141"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 967 The file points to data outside itself: 0x2 bytes at 0x3C7 are outside the file (0x3C7 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "encoding 0",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 14,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "encoding 2",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 14,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "letters in two cases",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/names.tpf",
+    "Length": 478,
+    "Edits": [],
+    "Report": [
+      "- Notice TPF-Name 48 ä is in the texture pack more than once.",
+      "- Notice TPF-Name 148 Σ is in the texture pack more than once.",
+      "- Notice TPF-Name 208 i is in the texture pack more than once.",
+      "- Notice TPF-Name 308 Μ is in the texture pack more than once.",
+      "- Notice TPF-Name 348 Ж is in the texture pack more than once.",
+      "- Notice TPF-Name 388 \uD801\uDC00 is in the texture pack more than once.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no DDS file",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 342,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game cannot load it, nor the 2 textures after it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no DDS file",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 332,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game reads its size from whatever is there and cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no DDS file",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 332,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game cannot load it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a DDS file without the size of its header",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 346,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game cannot load it, nor the 2 textures after it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a DDS file without the size of its header",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 336,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a DDS file without the size of its header",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 336,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a DDS file past the end",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game cannot load it, nor the 2 textures after it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a DDS file past the end",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game reads its size from whatever is there and cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a DDS file past the end",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 36 cube (0xE0 bytes at 0x7FFFFFFF) is outside the texture pack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DDS files of other sizes",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "B7"
+      },
+      {
+        "At": 40,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Pixels 158 flat needs 184 bytes for its size, format and mip levels, but only has 183. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "DDS files of other sizes",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "B7"
+      },
+      {
+        "At": 40,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Pixels 148 flat needs 184 bytes for its size, format and mip levels, but only has 183. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "DDS files of other sizes",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "B7"
+      },
+      {
+        "At": 40,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 184 bytes for its size, format and mip levels, but only has 183. The game cannot create it.",
+      "- Fatal TPF-Pixels 36 cube (0x7FFFFFFF bytes at 0x14C) is outside the texture pack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "one compressed on its own, and one that only looks so",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 47,
+        "Bytes": "02"
+      },
+      {
+        "At": 67,
+        "Bytes": "01"
+      },
+      {
+        "At": 342,
+        "Bytes": "00"
+      },
+      {
+        "At": 586,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 36 cube is not a DDS file (it may still be compressed). The game cannot load it, nor the 2 textures after it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "one compressed on its own, and one that only looks so",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 47,
+        "Bytes": "02"
+      },
+      {
+        "At": 67,
+        "Bytes": "01"
+      },
+      {
+        "At": 332,
+        "Bytes": "00"
+      },
+      {
+        "At": 556,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 56 colour is not a DDS file (it may still be compressed). The game reads its size from whatever is there and cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "one compressed on its own, and one that only looks so",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 47,
+        "Bytes": "02"
+      },
+      {
+        "At": 67,
+        "Bytes": "01"
+      },
+      {
+        "At": 332,
+        "Bytes": "00"
+      },
+      {
+        "At": 556,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 56 colour is not a DDS file (it may still be compressed). The game cannot load it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a PNG, a BMP, a JPG and no known file",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 148,
+        "Bytes": "89504E47"
+      },
+      {
+        "At": 332,
+        "Bytes": "424D3412"
+      },
+      {
+        "At": 556,
+        "Bytes": "FFD8FFE0"
+      },
+      {
+        "At": 716,
+        "Bytes": "FFFF424D"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Dds 104 packed is not a DDS file (it may still be compressed). The game cannot load it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header for DX10 past the end",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "01"
+      },
+      {
+        "At": 16,
+        "Bytes": "3703"
+      },
+      {
+        "At": 823,
+        "Bytes": "444453207C"
+      },
+      {
+        "At": 835,
+        "Bytes": "04"
+      },
+      {
+        "At": 839,
+        "Bytes": "04"
+      },
+      {
+        "At": 851,
+        "Bytes": "01"
+      },
+      {
+        "At": 867,
+        "Bytes": "00"
+      },
+      {
+        "At": 871,
+        "Bytes": "00000000"
+      },
+      {
+        "At": 903,
+        "Bytes": "04"
+      },
+      {
+        "At": 907,
+        "Bytes": "44583130"
+      },
+      {
+        "At": 915,
+        "Bytes": "00"
+      },
+      {
+        "At": 919,
+        "Bytes": "00"
+      },
+      {
+        "At": 927,
+        "Bytes": "00"
+      },
+      {
+        "At": 936,
+        "Bytes": "FE"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 951 The file points to data outside itself: 0x14 bytes at 0x3B7 are outside the file (0x3C7 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 0",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 45,
+        "Bytes": "00"
+      },
+      {
+        "At": 65,
+        "Bytes": "00"
+      },
+      {
+        "At": 97,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Cube 45 cube is a cubemap, but the texture pack lists it as a flat texture. Shaders that expect a cubemap cannot use it.",
+      "- Wrong TPF-Type 65 volume is a 3D texture, but the texture pack does not say so (type 0). The game only loads its first slice.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all of type 0",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 45,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Cube 45 cube is a cubemap, but the texture pack lists it as a flat texture. Shaders that expect a cubemap cannot use it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all of type 0",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 45,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Cube 45 cube is a cubemap, but the texture pack lists it as a flat texture. Shaders that expect a cubemap cannot use it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all of type 1",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "01"
+      },
+      {
+        "At": 65,
+        "Bytes": "01"
+      },
+      {
+        "At": 97,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Cube 25 flat is listed as a cubemap, but its DDS file has 1 image(s) instead of 6. The game cannot create it.",
+      "- Wrong TPF-Type 65 volume is a 3D texture, but the texture pack does not say so (type 1). The game only loads its first slice.",
+      "- Fatal TPF-Cube 97 Liste 表 is listed as a cubemap, but its DDS file has 2 image(s) instead of 6. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 1",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "01"
+      },
+      {
+        "At": 65,
+        "Bytes": "01"
+      },
+      {
+        "At": 113,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Cube 25 flat is listed as a cubemap, but its DDS file is not one. The game reads six images from it.",
+      "- Wrong TPF-Pixels 148 flat needs 464 bytes for its size, format and mip levels, but only has 184. The game shows data of the next texture in its smallest levels.",
+      "- Wrong TPF-Cube 65 colour is listed as a cubemap, but its DDS file is not one. The game reads six images from it.",
+      "- Fatal TPF-Pixels 556 colour needs 320 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "- Wrong TPF-Cube 113 packed is listed as a cubemap, but its DDS file is not one. The game reads six images from it.",
+      "- Fatal TPF-Pixels 716 packed needs 272 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 1",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "01"
+      },
+      {
+        "At": 65,
+        "Bytes": "01"
+      },
+      {
+        "At": 113,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Cube 25 flat is listed as a cubemap, but its DDS file is not one. The game cannot create it.",
+      "- Fatal TPF-Cube 65 colour is listed as a cubemap, but its DDS file is not one. The game cannot create it.",
+      "- Fatal TPF-Cube 113 packed is listed as a cubemap, but its DDS file is not one. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 2",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "02"
+      },
+      {
+        "At": 45,
+        "Bytes": "02"
+      },
+      {
+        "At": 97,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Type 25 flat is listed as a 3D texture, but its DDS file is not one.",
+      "- Wrong TPF-Type 45 cube is listed as a 3D texture, but its DDS file is not one.",
+      "- Wrong TPF-Type 97 Liste 表 is listed as a 3D texture, but its DDS file is not one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all of type 2",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "02"
+      },
+      {
+        "At": 45,
+        "Bytes": "02"
+      },
+      {
+        "At": 65,
+        "Bytes": "02"
+      },
+      {
+        "At": 113,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Type 25 flat has the texture type 2. Dark Souls Remastered only creates types 0 and 1, and uses the missing texture anyway.",
+      "- Fatal TPF-Type 45 cube has the texture type 2. Dark Souls Remastered only creates types 0 and 1, and uses the missing texture anyway.",
+      "- Fatal TPF-Type 65 colour has the texture type 2. Dark Souls Remastered only creates types 0 and 1, and uses the missing texture anyway.",
+      "- Fatal TPF-Type 113 packed has the texture type 2. Dark Souls Remastered only creates types 0 and 1, and uses the missing texture anyway.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 2",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "02"
+      },
+      {
+        "At": 45,
+        "Bytes": "02"
+      },
+      {
+        "At": 65,
+        "Bytes": "02"
+      },
+      {
+        "At": 113,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Type 25 flat has the texture type 2. Dark Souls II only creates types 0 and 1.",
+      "- Fatal TPF-Type 45 cube has the texture type 2. Dark Souls II only creates types 0 and 1.",
+      "- Fatal TPF-Type 65 colour has the texture type 2. Dark Souls II only creates types 0 and 1.",
+      "- Fatal TPF-Type 113 packed has the texture type 2. Dark Souls II only creates types 0 and 1.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all of type 3",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "03"
+      },
+      {
+        "At": 45,
+        "Bytes": "03"
+      },
+      {
+        "At": 65,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Type 65 volume is a 3D texture, but the texture pack does not say so (type 3). The game only loads its first slice.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "all of type 4",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 25,
+        "Bytes": "04"
+      },
+      {
+        "At": 45,
+        "Bytes": "04"
+      },
+      {
+        "At": 65,
+        "Bytes": "04"
+      },
+      {
+        "At": 97,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Type 25 flat has the texture type 4. The game only creates types 0 to 3.",
+      "- Fatal TPF-Type 45 cube has the texture type 4. The game only creates types 0 to 3.",
+      "- Fatal TPF-Type 65 volume has the texture type 4. The game only creates types 0 to 3.",
+      "- Fatal TPF-Type 97 Liste 表 has the texture type 4. The game only creates types 0 to 3.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a cubemap of 0 images",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 455,
+        "Bytes": "00"
+      },
+      {
+        "At": 482,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Cube 45 cube is listed as a cubemap, but its DDS file has 0 image(s) instead of 6. The game cannot create it.",
+      "- Fatal TPF-Layers 482 cube says it has 0 images (DX10 array size). The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a cubemap of 7 images",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 455,
+        "Bytes": "00"
+      },
+      {
+        "At": 482,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Cube 45 cube is listed as a cubemap, but its DDS file has 7 image(s) instead of 6. The game cannot create it.",
+      "- Wrong TPF-Pixels 342 cube needs 260 bytes for its size, format and mip levels, but only has 244. The game shows data of the next texture in its smallest levels.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a cubemap of 12 images",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 455,
+        "Bytes": "00"
+      },
+      {
+        "At": 482,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Pixels 342 cube needs 340 bytes for its size, format and mip levels, but only has 244. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a list without images",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 927,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Layers 927 Liste 表 says it has 0 images (DX10 array size). The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a 3D texture with the newer header",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 919,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Type 97 Liste 表 is a 3D texture, but the texture pack does not say so (type 3). The game only loads its first slice.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a cubemap that is a 3D texture too",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 456,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no width, and no height",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 174,
+        "Bytes": "00"
+      },
+      {
+        "At": 354,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Size 170 flat is 0 x 8 pixels. The game cannot create it.",
+      "- Fatal TPF-Size 354 cube is 4 x 0 pixels. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no width, and no height",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 164,
+        "Bytes": "00"
+      },
+      {
+        "At": 344,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Size 160 flat is 0 x 8 pixels. The game cannot create it.",
+      "- Fatal TPF-Size 344 cube is 4 x 0 pixels. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no width, and no height",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 164,
+        "Bytes": "00"
+      },
+      {
+        "At": 344,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Size 160 flat is 0 x 8 pixels. The game cannot create it.",
+      "- Fatal TPF-Size 344 cube is 4 x 0 pixels. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "9 x 8 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 174,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Pixels 158 flat needs 200 bytes for its size, format and mip levels, but only has 184. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "9 x 8 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 164,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Pixels 148 flat needs 200 bytes for its size, format and mip levels, but only has 184. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "9 x 8 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 164,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 200 bytes for its size, format and mip levels, but only has 184. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 x 4294967295 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 170,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 158 flat needs 12249790986447700000 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 x 4294967295 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 160,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 12249790986447700000 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 x 4294967295 pixels",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 160,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 12249790986447700000 bytes for its size, format and mip levels, but only has 184. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "0 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 186,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "5 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 186,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Mips 186 flat says it has 5 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "5 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Mips 176 flat says it has 5 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "5 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 192 bytes for its size, format and mip levels, but only has 184. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 186,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Mips 186 flat says it has 4294967295 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Mips 176 flat says it has 4294967295 mip levels, more than a 8 x 8 texture can have. It cannot be created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "4294967295 mip levels",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 148 flat needs 408 bytes for its size, format and mip levels, but only has 184. The game cannot create it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a 3D texture whose depth is its largest side",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 610,
+        "Bytes": "10"
+      },
+      {
+        "At": 614,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 586 volume needs 423 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the largest texture there is",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 598,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      },
+      {
+        "At": 610,
+        "Bytes": "FFFFFFFF20"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 586 volume needs 90546471371086500000000000000 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "rows that are filled up",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 728,
+        "Bytes": "03"
+      },
+      {
+        "At": 732,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Pixels 716 packed needs 176 bytes for its size, format and mip levels, but the texture pack ends before that. The game reads past the end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DXGI format 0",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 915,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Format 915 Liste 表 uses DXGI format 0, which the game does not know. The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DXGI format 100",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 915,
+        "Bytes": "64"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Format 915 Liste 表 uses DXGI format 100, which the game does not know. The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "letters that are not known",
+    "Reader": "TpfGameReader",
+    "Game": "ER",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/new.tpf",
+    "Length": 967,
+    "Edits": [
+      {
+        "At": 242,
+        "Bytes": "585432"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Format 234 flat uses a pixel format the game does not know (code 0x31325458, 0 bits). The texture is not created.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "letters that are not known",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 232,
+        "Bytes": "585432"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "letters that are not known",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 232,
+        "Bytes": "585432"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the newer header, which Direct3D 9 does not have",
+    "Reader": "TpfGameReader",
+    "Game": "DS2",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 234,
+        "Bytes": "3130"
+      }
+    ],
+    "Report": [
+      "- Fatal TPF-Format 232 flat is a DDS file of the newer kind (DX10 header), as BC7 textures are. Dark Souls II uses Direct3D 9, which cannot read it. Save it as DXT1, DXT5 or uncompressed instead.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the number of another format",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Format 24 The texture pack gives flat the format number 5, which stands for BC3 (DXT5), but the DDS file holds BC1 (DXT1). Dark Souls Remastered goes by the number, so the texture will be garbled.",
+      "- Wrong TPF-Pixels 148 flat needs 240 bytes for its size, format and mip levels, but only has 184. The game shows data of the next texture in its smallest levels.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "24-bit colour that is not",
+    "Reader": "TpfGameReader",
+    "Game": "DS1R",
+    "As": "a.tpf",
+    "File": "sb-gameread/tpf/old.tpf",
+    "Length": 868,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "07"
+      },
+      {
+        "At": 112,
+        "Bytes": "00"
+      },
+      {
+        "At": 636,
+        "Bytes": "40"
+      }
+    ],
+    "Report": [
+      "- Wrong TPF-Format 64 colour has 32 bits to a pixel and no alpha, which the game always reads as 24-bit colour. It will be garbled.",
+      "- Wrong TPF-Format 112 packed has 24 bits to a pixel and no alpha, which the game always reads as 24-bit colour. It will be garbled.",
+      "loads"
+    ]
+  }
+]
