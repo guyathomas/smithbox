@@ -29,6 +29,8 @@ pub struct HavokBinder {
     /// The document that is unsaved when files were added, removed, renamed or compressed in another way.
     pub id: DocId,
     pub(super) entries: Arc<Vec<BinderEntry>>,
+    /// How many steps keep a file out of the list: those that deleted it, and that which added it when that is undone.
+    pub(super) hidden: HashMap<u32, u32>,
     /// Where the contents of the files are, also of files that were deleted.
     pub(super) stored: HashMap<u32, Stored>,
     pub(super) open: BTreeMap<u32, DocId>,

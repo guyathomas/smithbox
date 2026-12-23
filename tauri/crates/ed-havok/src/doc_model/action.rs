@@ -15,7 +15,8 @@ use super::steps::Steps;
 ///
 /// Each view of an editor has its own history, so another view can have changed the same lists before a step is undone. The
 /// step still changes the same records then, as in C#. It also adds and removes the same elements of a list, where C# only
-/// remembers their index and takes the wrong one or fails.
+/// remembers their index and takes the wrong one or fails. A redo right after the undo leads back to what was there before the
+/// undo. In C# it sets the step's own values, also where another view had set others since.
 pub struct HavokAction {
     description: Description,
     files: Vec<File>,
@@ -54,9 +55,20 @@ impl States {
 impl File {
     fn run(&mut self, docs: &mut HavokDocs, is_first: bool) -> Result<()> {
         let doc = docs.get_mut(self.doc)?;
+        let is_exact = doc.state() == self.states.after;
         match is_first {
             true => self.steps = Steps::first(&self.edits.changes, &mut doc.target(&mut self.edits.new))?,
-            false => self.steps.run(&mut doc.target(&mut self.edits.new))?,
+            false => self.steps.run(&mut doc.target(&mut self.edits.new), is_exact)?,
+        }
+        Ok(())
+    }
+
+    /// Takes back what `run` did.
+    fn run_back(&mut self, docs: &mut HavokDocs, is_first: bool) -> Result<()> {
+        let mut target = docs.get_mut(self.doc)?.target(&mut self.edits.new);
+        self.steps.run(&mut target, true)?;
+        if is_first {
+            target.parts.forget_from(target.graph.len());
         }
         Ok(())
     }
@@ -145,7 +157,7 @@ fn run_all<'a>(
     let mut done: Vec<&mut File> = Vec::new();
     for file in files {
         if let Err(error) = file.run(docs, is_first) {
-            done.into_iter().rev().try_for_each(|file| file.run(docs, false))?;
+            done.into_iter().rev().try_for_each(|file| file.run_back(docs, is_first))?;
             return Err(error);
         }
         done.push(file);

@@ -273,6 +273,7 @@ impl HavokBank {
                     editors: BTreeSet::new(),
                     id,
                     entries: Arc::default(),
+                    hidden: HashMap::new(),
                     stored: HashMap::new(),
                     open: BTreeMap::new(),
                     version: 0,
