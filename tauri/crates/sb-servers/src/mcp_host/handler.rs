@@ -211,7 +211,10 @@ impl ServerHandler for Handler {
     }
 
     async fn on_initialized(&self, context: NotificationContext<RoleServer>) {
-        self.0.clients.lock().push(context.peer);
+        // Without those that are gone
+        let mut clients = self.clients();
+        clients.push(context.peer);
+        *self.0.clients.lock() = clients;
     }
 
     async fn list_tools(

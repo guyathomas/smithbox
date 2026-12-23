@@ -145,12 +145,20 @@ impl World {
         Self::logging(LOGGING.write(), |_| {}).start()
     }
 
-    fn start(self) -> Self {
-        let world = self;
-        sb_servers::mcp_host::start(&world.host, "3.0.0");
-        world.set(json!({ "Mcp_Port": world.port, "Mcp_Enable_Server": true }));
-        world.wait_for(true);
-        world
+    fn start(mut self) -> Self {
+        sb_servers::mcp_host::start(&self.host, "3.0.0");
+        loop {
+            self.set(json!({ "Mcp_Port": self.port, "Mcp_Enable_Server": true }));
+            let is_there = |key: &str| ![Value::Null, false.into()].contains(&self.status()[key]);
+            wait_until("the server runs", || is_there("running") || is_there("error"));
+            if is_there("running") {
+                return self;
+            }
+            // Another program was faster
+            self.set(json!({ "Mcp_Enable_Server": false }));
+            wait_until("the server gives up", || !is_there("error"));
+            self.port = free_port();
+        }
     }
 
     pub fn call(&self, name: &str, args: Value) -> Result<Value> {

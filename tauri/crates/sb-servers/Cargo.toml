@@ -37,6 +37,3 @@ tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net"] }
 tokio-util.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
-
-[dev-dependencies]
-sb-project.workspace = true

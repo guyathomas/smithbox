@@ -100,12 +100,7 @@ pub(super) fn launch(host: &Arc<Host>, version: &str) -> Server {
     }));
     let (weak, version) = (Arc::downgrade(host), version.to_owned());
     let run = move || {
-        let runtime = tokio::runtime::Builder::new_current_thread()
-            .enable_all()
-            // Tools wait for the project, so more at once would not be faster
-            .max_blocking_threads(16)
-            .thread_name("mcp tool")
-            .build();
+        let runtime = tokio::runtime::Builder::new_current_thread().enable_all().thread_name("mcp tool").build();
         match runtime {
             Ok(runtime) => {
                 runtime.block_on(follow_settings(weak, &version, changed));
