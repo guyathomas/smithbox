@@ -57,6 +57,7 @@ pub fn new_entry(project: &mut Project, new: NewEntry) -> Result<DocId> {
         is_list_replaced: false,
         record: new.record,
         record_requests: 0,
+        has_record: false,
         alias: new.alias,
     };
     project.parts.get_mut::<FxBank>()?.entries.insert(id, entry);
@@ -114,8 +115,25 @@ impl FxBank {
             entry.request_record();
         }
         self.settle(main);
+        self.take_over_record(main, effect_id);
         self.touch();
         Ok(())
+    }
+
+    /// The record in the tables is that of the id, so another effect that had the id before leaves it to this one.
+    fn take_over_record(&mut self, main: DocId, effect_id: i32) {
+        let is_other = |entry: &&FxEntry| entry.effect_id == effect_id && entry.id != main && entry.has_record;
+        let Some(other) = self.entries.values().find(is_other).map(|entry| entry.id) else { return };
+        self.set_has_record(other, false);
+        self.set_has_record(main, true);
+    }
+
+    /// Notes whether the tables may have a record for a main version.
+    pub(super) fn set_has_record(&mut self, main: DocId, has_record: bool) {
+        if let Ok(entry) = self.entry_mut(main) {
+            entry.has_record = has_record;
+            self.settle(main);
+        }
     }
 
     /// Takes an effect out of the bank with all its versions. The next save removes its files. Undone by
@@ -131,10 +149,10 @@ impl FxBank {
         Ok(())
     }
 
-    /// An effect that isn't in the bank is a deleted one for as long as a binder has it.
+    /// An effect that isn't in the bank is a deleted one for as long as a binder has a file or record of it.
     pub(super) fn settle(&mut self, main: DocId) {
-        let is_left = !self.has(main)
-            && self.entry(main).is_ok_and(|entry| self.versions_of(entry).any(|version| !version.on_disk.is_empty()));
+        let is_there = |version: &FxEntry| !version.on_disk.is_empty() || version.has_record;
+        let is_left = !self.has(main) && self.entry(main).is_ok_and(|entry| self.versions_of(entry).any(is_there));
         match self.deleted.iter().position(|deleted| *deleted == main) {
             Some(index) if !is_left => _ = self.deleted.remove(index),
             None if is_left => self.deleted.push(main),

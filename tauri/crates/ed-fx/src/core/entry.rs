@@ -92,6 +92,8 @@ pub struct FxEntry {
     pub(super) record: RecordState,
     /// Goes up when `record` is set, so that a save that is running doesn't take a new request for the one it did.
     pub(super) record_requests: u32,
+    /// Whether the tables may have a record for it. Only one entry with an id has that.
+    pub(super) has_record: bool,
     pub(super) alias: String,
 }
 

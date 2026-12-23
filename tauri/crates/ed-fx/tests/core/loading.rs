@@ -310,10 +310,62 @@ fn a_binder_that_comes_later() {
     assert!(world.unsaved().is_empty());
 
     // An effect with unsaved changes is compared with those
-    world.put(world.main(300), &sample("rich_ER.fxr"));
-    let is_same = world.read(|bank| bank.source(bank.get(300).unwrap().id()).unwrap().to_bytes().unwrap())
-        == sample("rich_ER.fxr");
-    assert_eq!(index_binder(&world.cx(), &new).unwrap().is_empty(), is_same);
+    let main = world.main(300);
+    world.put(main, &sample("rich_ER.fxr"));
+    let now = world.read(|bank| bank.source(main).unwrap().to_bytes().unwrap());
+    for (bytes, left_out) in [(sample("small_ER.fxr"), vec!["f300".to_owned()]), (now, vec![])] {
+        world.write("project/sfx/sfxbnd_c7777.ffxbnd.dcx", &bnd4(&[(0, "f000000300.fxr", &bytes)]));
+        assert_eq!(index_binder(&world.cx(), &new).unwrap(), left_out);
+    }
+}
+
+#[test]
+fn a_binder_with_tables_that_comes_later() {
+    let world = World::of("ds2_files");
+    let old = world.read(|bank| bank.table_binders().len());
+    let new = entry("/sfx/sfx7777.ffxbnd.dcx");
+    let table = [b"sfxd\x01\0\0\0\x01\0\0\0\x20\0\0\0".to_vec(), vec![0; 16], vec![10, 0, 0, 0, 9, 9, 9, 9]].concat();
+    world.write("project/sfx/sfx7777.ffxbnd.dcx", &bnd4(&[(0, "sfxDebugParameter.sfxparam", &table)]));
+    for _ in 0..2 {
+        assert!(index_binder(&world.cx(), &new).unwrap().is_empty());
+        assert_eq!(world.read(|bank| bank.table_binders().len()), old + 1);
+    }
+    world.presence(&[world.main(10)], false);
+    world.save_all();
+    let left = world.bytes_in("project/sfx/sfx7777.ffxbnd.dcx", "sfxDebugParameter.sfxparam");
+    assert_eq!(left.len(), 32, "the record of the deleted effect is gone");
+}
+
+#[test]
+fn a_reload_doesnt_make_a_move_or_a_deletion_saved() {
+    let world = World::of("er_change");
+    let [moved, deleted, plain] = [310, 301, 300].map(|id| world.main(id));
+    world.move_to(moved, &[&format!("/{MAP}")]);
+    world.put(plain, &sample("rich_ER.fxr"));
+    world.presence(&[deleted], false);
+    [moved, deleted, plain].map(|doc| world.edit(|project| reload(project, doc)));
+    assert_eq!([moved, deleted, plain].map(|doc| world.is_unsaved(doc)), [true, true, false]);
+    assert!(world.edit(|project| project.undo(HISTORY)).is_none(), "the steps are dropped");
+    world.save_all();
+
+    // A new effect has nothing to go back to
+    let new = world.make(5, &sample("rich_ER.fxr"), &[&format!("/{MAP}")]);
+    world.presence(&[new], true);
+    let before = world.read(|bank| bank.source(new).unwrap().to_bytes().unwrap());
+    world.edit(|project| reload(project, new));
+    assert_eq!(world.read(|bank| bank.source(new).unwrap().to_bytes().unwrap()), before);
+    assert_eq!(world.save_all().len(), 1);
+}
+
+#[test]
+fn free_ids_and_names() {
+    let world = World::of("er_files");
+    let free = |from| world.read(|bank| bank.free_id(from));
+    assert_eq!([free(300), free(-5), free(10_000_000)], [Some(302), Some(0), Some(10_000_001)]);
+    let last = world.make(i32::MAX, &sample("small_ER.fxr"), &[&format!("/{COMMON}")]);
+    world.presence(&[last], true);
+    assert_eq!(free(i32::MAX), None);
+    assert_eq!(world.read(|bank| bank.stem_for(-7)), "f-000000007", "as D9 of .NET");
 }
 
 #[test]

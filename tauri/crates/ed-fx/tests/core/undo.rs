@@ -8,7 +8,7 @@ use sb_contract::*;
 use sb_edit::testing::assert_undo;
 use sb_edit::Edit;
 use sb_fxmodel::fx_model::FxEffect;
-use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::Arc;
 
 /// Everything of the bank that an undo has to bring back.
@@ -111,6 +111,7 @@ fn what_cant_be_done_changes_nothing() {
     assert_eq!(execute(Box::new(Presence { main: same_id, add: true })), ErrorCode::Refused);
     assert_eq!(execute(Box::new(exchange(other, same_id))), ErrorCode::Refused, "the first half is undone");
     assert_eq!(edit(&|bank| bank.remove(same_id)), ErrorCode::NotFound);
+    world.edit(|project| project.parts.get_mut::<FxBank>()?.add(main));
     assert_eq!(edit(&|bank| bank.set_binders(main, vec![]).map(drop)), ErrorCode::Refused);
     assert_eq!(edit(&|bank| bank.edit(other).map(drop)), ErrorCode::NotLoaded);
     let gone = DocId(99_999);
@@ -175,29 +176,20 @@ struct Session {
     /// Whether a new effect may take the id of a deleted one.
     reuses_ids: bool,
     next_id: i32,
-    fails: Arc<AtomicBool>,
-    has_failed: bool,
+    /// Which of the places can't be written, from 1 up.
+    fails: Arc<AtomicUsize>,
 }
 
 impl Session {
     fn new(name: &str, seed: u32, samples: &'static [&'static str], places: &'static [&'static str]) -> Self {
         let world = World::of(name);
-        let fails = Arc::new(AtomicBool::new(false));
+        let fails = Arc::new(AtomicUsize::new(0));
         let switch = fails.clone();
-        world.before_write(move |path| match switch.load(Relaxed) && path == places[1] {
-            true => Err(AppError::internal("The disk is full")),
-            false => Ok(()),
+        world.before_write(move |path| match places.get(switch.load(Relaxed).wrapping_sub(1)) {
+            Some(place) if *place == path => Err(AppError::internal("The disk is full")),
+            _ => Ok(()),
         });
-        Self {
-            world,
-            random: seed,
-            samples,
-            places,
-            reuses_ids: name.starts_with("er"),
-            next_id: 1000,
-            fails,
-            has_failed: false,
-        }
+        Self { world, random: seed, samples, places, reuses_ids: name.starts_with("er"), next_id: 1000, fails }
     }
 
     fn next(&mut self, limit: usize) -> usize {
@@ -241,13 +233,12 @@ impl Session {
             }
             14 => _ = self.world.edit(close_unused),
             15 => {
-                let fails = self.next(3) == 0;
+                let fails = self.next(2 * self.places.len() + 1);
                 self.fails.store(fails, Relaxed);
                 let report = self.world.save();
                 let is_saved = self.world.unsaved().is_empty();
                 assert_eq!(report.failed.is_empty(), is_saved, "{report:?} {:?}", self.world.unsaved());
-                self.fails.store(false, Relaxed);
-                self.has_failed |= !is_saved;
+                self.fails.store(0, Relaxed);
             }
             _ => {}
         }
@@ -290,8 +281,7 @@ impl Session {
         self.check_tables(what);
     }
 
-    /// All that had a record before or asked for one have it. Others have none, but for a new effect whose binder failed
-    /// when the table was written already, and which was undone then.
+    /// All that had a record before or asked for one have it, and no others do.
     fn check_tables(&self, what: &str) {
         if self.places[0] != DS2[0] {
             return;
@@ -306,10 +296,7 @@ impl Session {
             // Effect 20 has none in the second table, and gets one when a save removed it before an undo, as in C#
             let is_known = |id: &i32| *id != 20 || name == "sfxParameter.sfxparam";
             let expected: Vec<_> = ids.iter().copied().filter(is_known).collect();
-            let mut found: Vec<_> = table.records().keys().copied().filter(is_known).collect();
-            if self.has_failed {
-                found.retain(|id| ids.contains(id));
-            }
+            let found: Vec<_> = table.records().keys().copied().filter(is_known).collect();
             assert_eq!(found, expected, "{what}: {name}");
         }
     }

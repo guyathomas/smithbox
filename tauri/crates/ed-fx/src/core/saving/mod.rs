@@ -28,7 +28,7 @@ use std::sync::Arc;
 pub fn unsaved_entries(project: &Project) -> Vec<DocId> {
     let Ok(bank) = project.parts.get::<FxBank>() else { return Vec::new() };
     let unsaved: HashSet<_> = project.documents().unsaved(EDITOR).map(|(doc, _)| doc).collect();
-    bank.all().filter(|entry| unsaved.contains(&entry.id) || entry.is_moved()).map(FxEntry::id).collect()
+    bank.all().map(FxEntry::id).filter(|doc| unsaved.contains(doc)).collect()
 }
 
 /// What a save would write, for the question before the project is closed: each effect in each binder, the files to remove
@@ -44,6 +44,11 @@ pub(super) fn unsaved(project: &Project) -> Vec<UnsavedFile> {
     for Removal { doc, stem, place } in bank.removals() {
         let what = (bank.text)("FX_Unsaved_Removal", &[&stem]);
         add(format!("{} ({what})", place.path()), Some(doc));
+    }
+    // Those whose files are gone, but not their records
+    for entry in bank.deleted().filter(|entry| entry.has_record && entry.on_disk.is_empty()) {
+        let what = (bank.text)("FX_Unsaved_Removal", &[&entry.stem]);
+        bank.table_binders.iter().for_each(|binder| add(format!("{} ({what})", binder.path), Some(entry.id)));
     }
     for resource in bank.pending_resources() {
         resource.binders().for_each(|binder| add(format!("{} ({})", binder.path, resource.file_name), None));
@@ -108,6 +113,7 @@ struct Progress {
     resources: HashMap<usize, usize>,
     /// The binders with tables.
     tables: usize,
+    has_unread_tables: bool,
 }
 
 impl Progress {
@@ -250,7 +256,7 @@ impl Jobs {
     /// Dark Souls II: every table gets the records of new effects and loses those of deleted ones, whose id no other has.
     fn add_records(&mut self, bank: &FxBank, saved: &HashSet<DocId>) {
         let added: Vec<_> = bank.all().filter(|entry| entry.record.is_needed).collect();
-        let removed: Vec<_> = bank.deleted().filter(|entry| bank.get(entry.effect_id).is_none()).collect();
+        let removed: Vec<_> = bank.deleted().filter(|entry| entry.has_record).collect();
         if added.is_empty() && removed.is_empty() {
             return;
         }

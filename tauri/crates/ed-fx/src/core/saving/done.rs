@@ -24,7 +24,7 @@ impl Save {
         for removal in &job.removals {
             set_on_disk(bank, removal.doc, job, Vec::new());
         }
-        self.note_new_records(bank, job, &outcome);
+        self.note_tables(bank, job, &outcome);
         self.note_resources(bank, job, &outcome);
         bank.touch();
         // Their documents count as saved, because the file was written
@@ -63,11 +63,19 @@ impl Save {
         }
     }
 
-    fn note_new_records(&self, bank: &mut FxBank, job: &Job, outcome: &Outcome) {
-        if !job.has_records() || outcome.has_unread_tables || !count_down(Some(&mut self.progress.lock().tables)) {
+    fn note_tables(&self, bank: &mut FxBank, job: &Job, outcome: &Outcome) {
+        if !job.has_records() {
             return;
         }
-        for record in &job.add_records {
+        job.add_records.iter().for_each(|record| bank.set_has_record(record.doc, true));
+        let mut progress = self.progress.lock();
+        progress.has_unread_tables |= outcome.has_unread_tables;
+        if !count_down(Some(&mut progress.tables)) {
+            return;
+        }
+        // A damaged table is never without a record, but nothing can be done about that
+        job.remove_records.iter().for_each(|(doc, _)| bank.set_has_record(*doc, false));
+        for record in job.add_records.iter().filter(|_| !progress.has_unread_tables) {
             if let Ok(entry) = bank.entry_mut(record.doc) {
                 entry.record.is_needed &= entry.record_requests != record.request;
             }

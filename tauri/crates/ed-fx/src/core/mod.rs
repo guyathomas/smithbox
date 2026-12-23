@@ -236,8 +236,8 @@ impl FxBank {
     // ---- Changes ----
 
     fn entry_mut(&mut self, doc: DocId) -> Result<&mut FxEntry> {
-        let gone = self.gone();
-        self.entries.get_mut(&doc).ok_or(gone)
+        let text = &self.text;
+        self.entries.get_mut(&doc).ok_or_else(|| gone(text))
     }
 
     /// The entries changed.
@@ -252,8 +252,12 @@ impl FxBank {
     }
 
     fn gone(&self) -> AppError {
-        AppError::not_found((self.text)("FX_Data_Effect_Gone", &[]))
+        gone(&self.text)
     }
+}
+
+fn gone(text: &Text) -> AppError {
+    AppError::not_found(text("FX_Data_Effect_Gone", &[]))
 }
 
 /// `D9` of .NET: the sign isn't one of the nine digits.

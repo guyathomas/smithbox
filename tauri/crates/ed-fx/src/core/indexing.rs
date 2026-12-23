@@ -313,6 +313,7 @@ fn place(project: &mut Project, found: Found, binders: &[FileEntry]) -> Result<(
     }
     (bank.textures, bank.models, bank.animations) = (found.textures, found.models, found.animations);
     bank.table_binders = found.table_binders;
+    bank.expect_records();
     bank.binders = binders.to_vec();
     bank.is_indexed = true;
     bank.touch();
@@ -359,6 +360,7 @@ fn open_versions(
             is_list_replaced: false,
             record: RecordState::default(),
             record_requests: 0,
+            has_record: false,
             alias: alias.cloned().unwrap_or_default(),
         });
     }
@@ -374,6 +376,15 @@ impl FxBank {
             self.effects.insert(entry.effect_id, entry.id);
         }
         self.entries.insert(entry.id, entry);
+    }
+
+    /// After new files were found: with tables, every effect may have a record. Not all do, but looking for one costs
+    /// nothing.
+    fn expect_records(&mut self) {
+        if !self.table_binders.is_empty() {
+            let mains: Vec<_> = self.effects.values().copied().collect();
+            mains.into_iter().for_each(|main| self.set_has_record(main, true));
+        }
     }
 }
 
@@ -430,6 +441,7 @@ fn add_binder(project: &mut Project, found: InBinder, is_in_game: bool) -> Resul
     }
     if has_table && bank.table_binders.iter().all(|known| known.path != binder.path) {
         bank.table_binders.push(binder.clone());
+        bank.expect_records();
     }
     if bank.binders.iter().all(|known| known.path != binder.path) {
         bank.binders.push(binder);

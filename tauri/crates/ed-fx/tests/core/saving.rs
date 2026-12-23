@@ -183,6 +183,51 @@ fn an_import_during_a_save_waits_for_the_next() {
     assert_eq!(is_there(), Some(1));
 }
 
+/// Without folders in the names, the one that waits is called as the one that was written.
+#[test]
+fn an_import_with_a_plain_name_during_a_save() {
+    let effect = sample("small_ER.fxr");
+    let files: [(i32, &str, &[u8]); 2] = [(0, "f000000300.fxr", &effect), (100_000, "s00001_a.tpf", b"TPF\0")];
+    let world = World::new(ProjectType::ER, &[(format!("game{COMMON}"), bnd4(&files))].into());
+    let main = world.main(300);
+    let kind = ResourceKind::Texture;
+    world.stage(main, 2, kind, None, b"first".to_vec());
+    world.during_the_save(move |project| {
+        let bank = project.parts.get_mut::<FxBank>()?;
+        bank.stage(main, 2, kind, None, b"second".to_vec(), None).map(drop)
+    });
+    assert!(world.save().failed.is_empty());
+    let second = world.read(|bank| bank.pending_resource(kind, "s00002_a").unwrap().clone());
+    assert!(world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(&second))));
+    assert!(world.read(|bank| bank.resources(kind).get("s00002_a").is_some()), "the binder has it");
+}
+
+#[test]
+fn samples_are_files_of_the_game() {
+    let world = World::of("er_files");
+    let [map, common] = [10_000_000, 310].map(|id| world.main(id));
+    let kind = ResourceKind::Texture;
+    let known = |binder: &str| world.sample_of(kind, &world.binder(binder)).unwrap().bytes.clone();
+    let before = known(MAP);
+    assert_eq!(before, known(COMMON), "the binder has no textures of its own");
+    world.stage(map, 9, kind, None, b"new".to_vec());
+    assert_eq!(known(MAP), before, "one that waits is in no file yet");
+    world.save_all();
+    assert_eq!(known(MAP), b"new");
+
+    // One that an import kept isn't used any more after a save
+    let bytes = crate::import::texture(crate::import::BC3).1;
+    assert_ne!(known(COMMON), bytes);
+    let path = world.folder.join("a.tpf");
+    std::fs::write(&path, &bytes).unwrap();
+    let new = NewImport { doc: common, kind, id: 300, texture_type: None, path };
+    let codec = crate::import::Codec::default();
+    let import = import_resource(&world.cx(), &new, &codec).unwrap();
+    assert!(import.is_replacing);
+    world.save_all();
+    assert_eq!(known(COMMON), *import.bytes);
+}
+
 // ---- What fails ----
 
 #[test]
@@ -329,6 +374,15 @@ fn only_what_is_chosen_is_written() {
     assert_eq!(chosen(vec![]), SaveReport::default());
     assert_eq!(chosen(vec![map]).saved, [MAP]);
     assert!(world.unsaved().is_empty());
+
+    // As in C#, the file in the binder that an effect leaves goes at once. The effect stays unsaved until it is chosen
+    world.move_to(common, &[MAP]);
+    world.put(map, &sample("small_ER.fxr"));
+    assert_eq!(chosen(vec![map]).saved, [MAP, COMMON]);
+    assert!(!has(&world, COMMON, 301) && !has(&world, MAP, 301));
+    assert!(world.is_unsaved(common));
+    assert_eq!(world.save_all(), [MAP]);
+    assert!(has(&world, MAP, 301));
 }
 
 #[test]
@@ -383,6 +437,59 @@ fn records_that_a_save_removes_come_back() {
     world.save_all();
     assert_eq!(tables.map(|table| records(&world, table)), before);
     assert!(!world.read(|bank| bank.entry(main).unwrap().record().is_needed));
+}
+
+/// C# forgets the record, because the files of the effect are gone.
+#[test]
+fn a_table_that_couldnt_be_written_is_written_by_the_next_save() {
+    let world = World::of("ds2_tables");
+    let main = world.main(5000);
+    let is_full = refuse(&world, TABLES);
+    world.presence(&[main], false);
+    assert_eq!(world.save().failed.len(), 1);
+    let left = || world.read(|bank| bank.deleted().map(FxEntry::id).collect::<Vec<_>>());
+    assert!(world.is_unsaved(main) && left() == [main]);
+    assert_eq!(world.unsaved(), [format!("{TABLES} (remove f0005000)")]);
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all(), [TABLES]);
+    assert!(left().is_empty() && !world.is_unsaved(main));
+    assert!(records(&world, "sfxParameter.sfxparam").iter().all(|(id, _)| *id != 5000));
+
+    // The table has the record of a new effect, but its own binder failed, and it is taken back
+    let other = "/sfx/sfx5035.ffxbnd.dcx";
+    let is_full = refuse(&world, other);
+    let new = world.make(31, &sample("ds2_random8.bin"), &[other]);
+    world.execute(SetRecord { doc: new, record: RecordState::needed(Some(30)) });
+    world.presence(&[new], true);
+    assert_eq!(world.save().failed.len(), 1);
+    world.undo();
+    is_full.store(false, Relaxed);
+    assert_eq!(world.unsaved(), [format!("{TABLES} (remove f0000031)")]);
+    assert_eq!(world.save_all(), [TABLES]);
+    assert!(records(&world, "sfxParameter.sfxparam").iter().all(|(id, _)| *id != 31));
+}
+
+#[test]
+fn a_record_stays_with_the_id() {
+    let world = World::of("ds2_tables");
+    let main = world.main(30);
+    let new = world.make(30, &sample("ds2_random8.bin"), &[TABLES]);
+    world.put(world.main(10), &sample("ds2_random8.bin"));
+    world.save_all();
+    let before = records(&world, "sfxParameter.sfxparam");
+    // The new one asks for no record, because there is one
+    world.execute(exchange(main, new));
+    world.save_all();
+    assert_eq!(records(&world, "sfxParameter.sfxparam"), before);
+    assert!(world.read(|bank| bank.deleted().next().is_none()));
+    world.undo();
+    world.save_all();
+    assert_eq!(records(&world, "sfxParameter.sfxparam"), before);
+    // It goes with whoever had the id last
+    world.edit(|project| project.redo(HISTORY));
+    world.presence(&[new], false);
+    world.save_all();
+    assert!(records(&world, "sfxParameter.sfxparam").iter().all(|(id, _)| *id != 30));
 }
 
 #[test]

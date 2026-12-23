@@ -242,6 +242,7 @@ mod tests {
             is_list_replaced: false,
             record: RecordState::default(),
             record_requests: 0,
+            has_record: false,
             alias: String::new(),
         };
         bank.entries.insert(DOC, entry);

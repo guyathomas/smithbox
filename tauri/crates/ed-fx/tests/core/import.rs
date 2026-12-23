@@ -11,12 +11,12 @@ use serde::Deserialize;
 use std::fs;
 use std::sync::{Arc, Mutex};
 
-const BC3: DxgiFormat = DxgiFormat(77);
+pub const BC3: DxgiFormat = DxgiFormat(77);
 const BC7: DxgiFormat = DxgiFormat(98);
 
 /// A codec that gives this file for every image, and notes what it was asked for.
 #[derive(Default)]
-struct Codec {
+pub struct Codec {
     encoded: Option<Vec<u8>>,
     asked: Mutex<Vec<(usize, String, DxgiFormat)>>,
 }
@@ -122,7 +122,7 @@ fn files_become_what_the_game_has() {
 }
 
 /// The first texture of a fixture with this format, as a DDS file, and its TPF.
-fn texture(format: DxgiFormat) -> (Vec<u8>, Vec<u8>) {
+pub fn texture(format: DxgiFormat) -> (Vec<u8>, Vec<u8>) {
     let cases: Vec<ImportCase> = fixture("imports");
     let files = cases.iter().filter(|case| case.kind == "texture").flat_map(|case| &case.samples);
     let read = |file: Vec<u8>| {
@@ -171,9 +171,39 @@ fn textures_in_other_formats_are_encoded_again() {
     console.tpf = Some(Tpf::from_bytes(&from_base64(&case("DES").samples[0])).unwrap());
     assert_eq!(check(&dds, ".dds", Some(&console), Some(BC3)), 5);
 
+    console.formats.clear();
+    assert_eq!(check(b"image", ".png", Some(&console), Some(BC3)), 5, "consoles have no other");
+
     let codec = Codec::default();
     let error = build(ResourceKind::Texture, b"x", ".png", None, ProjectType::ER, &codec).unwrap_err();
     assert_eq!(error, ImportError::Other(AppError::unsupported("This isn't an image")));
+}
+
+#[test]
+fn a_texture_has_the_header_of_the_games() {
+    let cases: Vec<ImportCase> = fixture("imports");
+    let options = ReadOptions::default();
+    for game in ["DES", "BB"] {
+        let case = cases.iter().find(|case| case.game == game && case.kind == "texture").unwrap();
+        let samples: Vec<_> = case.samples.iter().map(|file| from_base64(file)).collect();
+        let mut sample = sample_from(ResourceKind::Texture, &samples, DcxType::None).unwrap();
+        let file = from_base64(&case.bytes);
+        let mut build = |mipmaps| {
+            let like = &mut sample.tpf.as_mut().unwrap().textures[0];
+            like.mipmaps = mipmaps;
+            let header = like.header.as_mut().unwrap();
+            (header.unk1, header.unk2) = (1, 9);
+            let codec = Codec::default();
+            let tpf = texture_from(&file, ".dds", "s1", Some(&sample), ProjectType::DES, &codec, &options).unwrap();
+            Tpf::from_bytes(&tpf).unwrap().textures.remove(0)
+        };
+        let texture = build(5);
+        let header = texture.header.unwrap();
+        assert_eq!(texture.mipmaps, 1, "{game}");
+        // Each platform stores one of them
+        assert_eq!(if game == "DES" { (header.unk1, 9) } else { (1, header.unk2) }, (1, 9), "{game}");
+        assert_eq!(build(0).mipmaps, 0, "{game}");
+    }
 }
 
 #[test]
