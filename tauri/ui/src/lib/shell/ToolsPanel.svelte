@@ -1,21 +1,23 @@
 <!-- The tools of an editor: a list of them beside the chosen one, as `ToolSections.cs`. -->
 <script lang="ts">
   import { SvelteSet } from 'svelte/reactivity'
+  import { getScope } from '$lib/api/scope'
   import { ErrorPanel, IconButton, Menu, SearchField, Select, t } from '$lib/kit'
-  import { toolsOf, type Tool } from './define'
+  import type { Tool } from './define'
   import { groupBy } from './group'
   import { crash } from './report'
-  import { openTools, setSetting, settings } from './state.svelte'
+  import { openTools, setSetting, settings, shell } from './state.svelte'
   import { useView } from './view'
 
   const view = useView()
+  const project = getScope()?.id
 
   let width = $state(0)
   let filter = $state('')
   let exact = $state(false)
   const closed = new SvelteSet<string>()
 
-  const all = $derived(toolsOf(view.editor))
+  const all = $derived(shell.toolsOf(view.editor, project))
   const current = $derived(all.find(([id]) => id === openTools.get(view.editor)) ?? all[0])
   /** In rem: below this the tool needs the width for itself. */
   const NARROW = 30
@@ -35,9 +37,11 @@
   const toggle = (category: string) => (closed.has(category) ? closed.delete(category) : closed.add(category))
 
   let round = $state(0)
+  // The same function when only the list is another one, or the tool would be made anew and lose what is in it
+  const load = $derived(current?.[1].load)
   const component = $derived.by(() => {
     void round
-    return current?.[1].load()
+    return load?.()
   })
 </script>
 

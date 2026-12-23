@@ -6,10 +6,6 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
-[lints.cargo]
-# Until its packages are written
-unused_dependencies = "allow"
-
 [dependencies]
 sb-contract.workspace = true
 sb-settings.workspace = true
@@ -19,6 +15,7 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
 sb-msb.workspace = true
+sb-params.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 roxmltree.workspace = true

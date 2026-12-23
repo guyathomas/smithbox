@@ -1,0 +1,34 @@
+{
+  "SoulsFormats.NVM": [
+    "fileName",
+    "BigEndian",
+    "Vertices",
+    "Triangles",
+    "RootBox",
+    "Entities",
+    "TrailingData"
+  ],
+  "SoulsFormats.NVM+Triangle": [
+    "VertexIndex1",
+    "VertexIndex2",
+    "VertexIndex3",
+    "EdgeIndex1",
+    "EdgeIndex2",
+    "EdgeIndex3",
+    "ObstacleCount",
+    "Flags"
+  ],
+  "SoulsFormats.NVM+Box": [
+    "MinValueCorner",
+    "MaxValueCorner",
+    "TriangleIndices",
+    "ChildBox1",
+    "ChildBox2",
+    "ChildBox3",
+    "ChildBox4"
+  ],
+  "SoulsFormats.NVM+Entity": [
+    "EntityID",
+    "TriangleIndices"
+  ]
+}

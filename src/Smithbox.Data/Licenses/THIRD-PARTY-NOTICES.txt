@@ -142,8 +142,28 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   typenum                                        MIT OR Apache-2.0  Paho Lurie-Gregg, Andre Bogus
   windows-* (Windows)                            MIT OR Apache-2.0  Microsoft Corporation
   aho-corasick, memchr                           MIT           Copyright (c) 2015 Andrew Gallant
+  jiff, jiff-core, jiff-static                   MIT           Copyright (c) 2015 Andrew Gallant
   generic-array                                  MIT           Copyright (c) 2015 Bartłomiej Kamiński
   quick-xml                                      MIT           Copyright (c) 2016 Johann Tuffe
+  wgpu, wgpu-*, naga, naga-types, range-alloc    MIT OR Apache-2.0  Copyright (c) 2026 The gfx-rs developers
+  ash                                            MIT OR Apache-2.0  Copyright (c) 2016 ASH
+  gpu-allocator (Windows)                        MIT OR Apache-2.0  Copyright (c) 2021 Traverse Research B.V.
+  presser                                        MIT OR Apache-2.0  Copyright (c) 2019 Embark Studios
+  renderdoc-sys                                  MIT OR Apache-2.0  Copyright (c) 2022 Eyal Kalderon
+  codespan-reporting                             Apache-2.0    Brendan Zabarauskas
+  spirv                                          Apache-2.0    Lei Zhang
+  bytemuck, bytemuck_derive                      Zlib OR Apache-2.0 OR MIT  Copyright (c) 2019 Daniel "Lokathor" Gee
+  zerocopy, zerocopy-derive                      BSD-2-Clause OR Apache-2.0 OR MIT  Copyright 2019 The Fuchsia Authors
+  libm                                           MIT           Copyright (c) 2018 Jorge Aparicio; 2005-2020 Rich Felker, et al.
+  ordered-float                                  MIT           Copyright (c) 2015 Jonathan Reem
+  crunchy                                        MIT           Copyright 2017-2023 Eira Fransham
+  cfg_aliases                                    MIT           Copyright (c) 2020 Katharos Technology
+  tracing-attributes                             MIT           Copyright (c) 2019 Tokio Contributors
+  objc2-encode, objc2-foundation (macOS)         MIT           Mads Marquart
+  redox_syscall (Redox)                          MIT           Copyright (c) 2017 Redox OS Developers
+  allocator-api2, arrayvec, document-features, half, litrs, macro_rules_attribute, macro_rules_attribute-proc_macro,
+  pastey, portable-atomic, portable-atomic-util, profiling, raw-window-metal, static_assertions, unicode-width
+                                                 MIT OR Apache-2.0  Their authors on https://crates.io
   libloading                                     ISC           Copyright © 2015, Simonas Kazlauskas
   zlib-rs                                        Zlib          (C) 2024 Trifecta Tech Foundation
   zstd, zstd-safe, zstd-sys                      BSD-3-Clause  Copyright (c) 2026, Alexandre Bury (with libzstd, above)
@@ -153,7 +173,11 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   gtk, gdk, glib, gio, cairo, pango, atk, gobject, webkit2gtk, javascriptcore-rs, soup3 and their -sys crates (Linux)
                                                  MIT           The gtk-rs Project Developers, Antoni Boucher, Tauri Programme
   objc2, objc2-*, block2, dispatch2 (macOS)      MIT, or Zlib OR Apache-2.0 OR MIT  Mads Marquart
-  tokio, tracing, tracing-core                   MIT           Copyright (c) Tokio Contributors
+  tokio, tokio-macros, tokio-stream, tokio-util, tracing, tracing-core
+                                                 MIT           Copyright (c) Tokio Contributors, Yoshua Wuyts
+  rmcp                                           Apache-2.0    The Model Context Protocol contributors. https://github.com/modelcontextprotocol/rust-sdk
+  unicode-general-category                       Apache-2.0    YesLogic Pty. Ltd.
+  unicode-normalization                          (MIT OR Apache-2.0) AND Unicode-3.0  kwantam, Manish Goregaokar; Unicode, Inc.
   ts-rs, ts-rs-macros                            MIT           Moritz Bischof
   fancy-regex                                    MIT           Copyright 2015 The Fancy Regex Authors
   arboard                                        MIT OR Apache-2.0  Copyright (c) 2022 The Arboard contributors
@@ -170,19 +194,23 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   foldhash                                       Zlib          Copyright (c) 2024 Orson Peters
   MIT OR Apache-2.0, by their authors on https://crates.io:
     adler2, anyhow, async-broadcast, async-channel, async-recursion, async-trait, atomic-waker, bit-set, bit-vec,
-    camino, cargo-platform, concurrent-queue, cookie, core-foundation, core-graphics, core-graphics-types, crc32fast,
+    camino, cargo-platform, chacha20, concurrent-queue, cookie, core-foundation, core-graphics, core-graphics-types,
+    crc32fast,
     ctor, dbus, deranged, dirs, dirs-sys, displaydoc, downcast-rs, dpi, dtoa, dunce, dyn-clone, embed_plist,
     enumflags2, enumflags2_derive, equivalent, erased-serde, errno, event-listener, event-listener-strategy, fastrand,
     fdeflate, field-offset, fnv, foreign-types, foreign-types-macros, foreign-types-shared, form_urlencoded,
-    futures-channel, futures-core, futures-executor, futures-io, futures-lite, futures-macro, futures-sink,
-    futures-task, futures-util, glob, hashbrown, heck, hex, html5ever, http, httparse, hybrid-array, ident_case, idna,
+    futures, futures-channel, futures-core, futures-executor, futures-io, futures-lite, futures-macro, futures-sink,
+    futures-task, futures-util, glob, hashbrown, heck, hex, html5ever, http, httparse, httpdate,
+    hybrid-array, ident_case, idna,
     idna_adapter, indexmap, ipnet, itoa, json-patch, jsonptr, keyboard-types, libdbus-sys, linux-raw-sys, lock_api,
     markup5ever, mime, miniz_oxide, notify-types, num-conv, once_cell, ordered-stream, parking, parking_lot,
-    parking_lot_core, percent-encoding, pin-project-lite, png, pollster, powerfmt, ppv-lite86, proc-macro-crate, rand,
+    parking_lot_core, pastey, percent-encoding, pin-project-lite, png, pollster, portable-atomic,
+    portable-atomic-util, powerfmt, ppv-lite86, proc-macro-crate, rand,
     rand_chacha, rand_core, raw-window-handle, ref-cast, ref-cast-impl, reqwest, rustc-hash, rustix, scoped-tls,
     scopeguard, semver, serde-untagged, serde_derive_internals, serde_json, serde_repr, serde_spanned, serde_with,
     serde_with_macros, serialize-to-javascript, serialize-to-javascript-impl, servo_arc, sha2, signal-hook-registry,
-    siphasher, smallvec, socket2, stable_deref_trait, string_cache, tendril, time, time-core, time-macros, toml,
+    siphasher, smallvec, socket2, sse-stream, stable_deref_trait, string_cache, tendril, time, time-core,
+    time-macros, tinyvec, toml,
     toml_datetime, toml_edit, toml_parser, toml_writer, typeid, unicode-segmentation, url, utf16_iter, utf8_iter,
     utf_types, uuid, web-time, web_atoms, window-vibrancy, write16, x11rb, x11rb-protocol, zerocopy
   MIT, by their authors on https://crates.io:

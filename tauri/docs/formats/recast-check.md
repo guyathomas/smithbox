@@ -1,7 +1,8 @@
 # Check: recast
 
 What the agents that checked it reported. Four looked at it separately: one at the first half of the steps, one at the
-second half, one from outside with its own fuzzer, and one at the API, the report and the repository's rules. Everything
+second half, one at the API, the report and the repository's rules, and one from outside with its own fuzzer. The last one was
+stopped before it wrote its report. Its cases had shown no difference, and its deliberate mistakes are among those below. Everything
 marked as fixed is in the crate.
 
 ## Problems
@@ -36,6 +37,7 @@ difference was found in any mesh. The faults were at other settings, in memory u
 - .NET's sort: 40,500 lists in the same order, among them ones made to reach its heap sort.
 - 3,000,000 random settings give the same whole numbers, and 4,000,000 slopes the same cosine.
 - More than 32,767 regions, more than 65,535 edges, corridors of more than 40,000 steps, and exactly 65,533 and 65,534 corners.
+- About 370,000 cases compared by the checkers' own programs, apart from sorting and settings.
 - Regenerating the fixtures gives the same bytes.
 
 ## Remaining risks
