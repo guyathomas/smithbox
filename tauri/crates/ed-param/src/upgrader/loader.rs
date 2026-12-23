@@ -13,7 +13,7 @@ use sb_settings::{Localization, Settings};
 
 use crate::assets::source::in_parallel;
 use crate::assets::{ParamAssets, ParamTypeInfo};
-use crate::bank::expand_rows;
+use crate::bank::{expand_rows, param_name};
 
 /// The params of a version, by name, in the order of the file.
 pub type Params = IndexMap<String, Arc<Param>>;
@@ -142,11 +142,4 @@ impl Regulation {
         }
         Ok(regulation)
     }
-}
-
-/// `EquipParamWeapon` for `N:\...\EquipParamWeapon.param`. `None` when it is no param.
-fn param_name(path: &str) -> Option<&str> {
-    let name = path.rsplit(['/', '\\']).next()?;
-    let (stem, extension) = name.rsplit_once('.')?;
-    extension.eq_ignore_ascii_case("param").then_some(stem)
 }

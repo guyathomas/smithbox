@@ -12,9 +12,9 @@ use sb_io::encoding::to_lower_invariant;
 use sb_params::Param;
 
 use super::doc::Origin;
-use super::files::{Kind, ParamFile};
+use super::files::{has_extension, stem, Kind, ParamFile};
 use super::{Bank, ParamBanks, ParamDoc, Which};
-use crate::edit_core::{Clipboard, ParamViews, HISTORY};
+use crate::edit_core::{Clipboard, ParamView, ParamViews, HISTORY};
 
 impl Bank {
     /// The params that are in its regulation, each with a copy that stays as it is. None for a game without one.
@@ -23,6 +23,11 @@ impl Bank {
         let docs = self.docs().filter(move |doc| self.files.get(doc.origin.file).is_some_and(is_regulation));
         docs.map(|doc| (doc, doc.shared().clone()))
     }
+}
+
+/// `EquipParamWeapon` for `N:\...\EquipParamWeapon.param`, the name of a file in a regulation. `None` when it is no param.
+pub fn param_name(path: &str) -> Option<&str> {
+    has_extension(path, ".param").then(|| stem(path))
 }
 
 /// Puts these params in the place of all that are in the project's regulation, which gets this version. Params of other
@@ -87,29 +92,48 @@ pub fn replace_regulation(project: &mut Project, params: IndexMap<String, Arc<Pa
     project.parts.remove::<Clipboard>();
     ParamViews::deselect(project, &removed_rows);
     if !gone.is_empty() {
-        close(project, gone.into_iter().map(|(_, doc)| doc.id))?;
-        forget_gone(project)?;
+        let gone: Vec<_> = gone.into_iter().map(|(_, doc)| doc.id).collect();
+        close(project, gone.iter().copied())?;
+        forget(project, &gone)?;
     }
     Ok(())
 }
 
-/// No view may lead to a param that is gone. What is selected in the others stays.
-fn forget_gone(project: &mut Project) -> Result<()> {
-    let Some(views) = project.parts.remove::<ParamViews>() else { return Ok(()) };
-    let selected: Vec<_> =
-        views.open_views().map(|(number, view)| (number, view.rows().to_vec(), view.active_row())).collect();
+/// No view may lead to a param that is gone. One that does forgets what is selected, but for the param it shows. The others
+/// stay as they are.
+fn forget(project: &mut Project, gone: &[DocId]) -> Result<()> {
+    let Ok(views) = project.parts.get::<ParamViews>() else { return Ok(()) };
+    let leading = views.open_views().filter(|(_, view)| leads_to(view, gone));
+    let leading: Vec<_> = leading.map(|(number, _)| number).collect();
+    if leading.is_empty() {
+        return Ok(());
+    }
     let banks = project.parts.get::<ParamBanks>()?;
-    let views = views.moved(banks, banks);
-    project.parts.insert(views);
-    for (number, rows, active) in selected {
+    let without = views.clone().moved(banks, banks);
+    for number in leading {
+        let new = without.get(number)?.clone();
         ParamViews::update(project, number, |view| {
-            if view.param().is_some() && !rows.is_empty() {
-                view.select(&rows, SelectMode::Replace, active);
-            }
+            let old = std::mem::replace(view, new);
+            view.select(old.rows(), SelectMode::Replace, old.active_row());
+            view.set_compare_row(old.compare_row());
         })?;
     }
     ParamViews::announce(project);
     Ok(())
+}
+
+/// Whether a view shows one of these params, or did and Back goes there.
+fn leads_to(view: &ParamView, docs: &[DocId]) -> bool {
+    let mut view = view.clone();
+    loop {
+        if view.param().is_some_and(|param| docs.contains(&param)) {
+            return true;
+        }
+        if !view.can_go_back() {
+            return false;
+        }
+        view.back(|_| true);
+    }
 }
 
 /// All of them or none.
