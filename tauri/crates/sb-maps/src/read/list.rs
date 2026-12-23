@@ -1,6 +1,6 @@
-use sb_containers::{DcxType, Game, ReadOptions};
+use sb_containers::{Game, ReadOptions};
 use sb_contract::ProjectType;
-use sb_project::project_model::{AliasType, FileEntry, FileKind, ProjectModel};
+use sb_project::project_model::{self, containers_game, AliasType, FileEntry, FileKind, ProjectModel};
 use sb_project::vfs::VfsPath;
 use sb_settings::Settings;
 
@@ -47,21 +47,6 @@ pub fn map_alias<'a>(project: &'a ProjectModel, name: &str) -> &'a str {
 
 /// How strictly the user wants files to be read.
 pub fn read_options(game: ProjectType, settings: &Settings) -> ReadOptions {
-    let game = match game {
-        ProjectType::DS1 => Some(Game::Ds1),
-        ProjectType::DS1R => Some(Game::Ds1r),
-        ProjectType::DS2 => Some(Game::Ds2),
-        ProjectType::DS2S => Some(Game::Ds2s),
-        ProjectType::BB => Some(Game::Bb),
-        ProjectType::DS3 => Some(Game::Ds3),
-        ProjectType::SDT => Some(Game::Sdt),
-        ProjectType::ER => Some(Game::Er),
-        // The C# has no compression to try for the others
-        _ => None,
-    };
-    let game = game.filter(|_| settings.program.System_Apply_DCX_Heuristic);
-    ReadOptions {
-        ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-        dcx_fallback: game.and_then(DcxType::fallback_for),
-    }
+    // Without a game there is no compression to try, as for the last one
+    project_model::read_options(containers_game(game).unwrap_or(Game::Db), settings)
 }
