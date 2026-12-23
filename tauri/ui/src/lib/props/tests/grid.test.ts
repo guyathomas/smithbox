@@ -304,6 +304,68 @@ test('decorations: hints, references and parts of an editor', async () => {
   await expect.element(page.getByText('PROPS_Unknown_Part')).toBeVisible()
 })
 
+test('what a value leads to: labels, links, and entries of the menu', async () => {
+  const onnavigate = vi.fn()
+  const link = { kind: 'Effect' }
+  const { page, mock, edits, field } = await setup(
+    [
+      {
+        path: 'Ref',
+        widget: number,
+        value: ['5'],
+        decorations: [
+          { kind: 'Label', text: '<Npc', active: true },
+          { kind: 'Label', text: '!Bullet>', active: false },
+          { kind: 'Reference', text: 'Row 5', command: 'param/select/-1/Npc/5', newView: 'param/select/new/Npc/5' },
+          { kind: 'Menu', label: 'Go to Row 5', command: 'param/select/-1/Npc/5' },
+          { kind: 'Pick', label: 'Pick', link },
+        ],
+      },
+      {
+        path: 'Lost',
+        widget: number,
+        value: ['7'],
+        decorations: [
+          { kind: 'Reference', text: '---', tip: 'no such script', command: null },
+          { kind: 'Menu', label: 'No such script', command: null },
+          { kind: 'Search', label: 'Search everything', link, id: 7 },
+        ],
+      },
+    ],
+    { onnavigate },
+  )
+  await expect.element(page.getByText('<Npc')).toBeVisible()
+  await expect.element(page.getByText('!Bullet>')).toBeVisible()
+  await expect.element(page.getByRole('button', { name: '---' })).not.toBeInTheDocument()
+  const name = (text: string) => page.getByText(text, { exact: true })
+
+  // The link, and the value itself with Ctrl
+  await page.getByRole('button', { name: 'Row 5' }).click()
+  await page.getByRole('button', { name: 'Row 5' }).click({ modifiers: ['Control', 'Shift'] })
+  await field('Ref').click({ modifiers: ['Control'] })
+  await field('Ref').click({ modifiers: ['Control', 'Shift'] })
+  await field('Lost').click({ modifiers: ['Control'] })
+  await field('Ref').click()
+  const [here, there] = ['param/select/-1/Npc/5', 'param/select/new/Npc/5']
+  expect(onnavigate.mock.calls.flat()).toEqual([here, there, here, there])
+
+  await name('Ref').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Go to Row 5' }).click()
+  await vi.waitFor(() => expect(onnavigate).toHaveBeenCalledTimes(5))
+  await name('Ref').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Pick' }).click()
+  await page.getByRole('option', { name: '12: Smoke' }).click()
+  await vi.waitFor(() => expect(edits().at(-1)?.edit).toEqual({ kind: 'Set', path: 'Ref', text: ['12'] }))
+  await expect.element(field('Ref')).toHaveValue('12')
+
+  await name('Lost').click({ button: 'right' })
+  const nothing = page.getByRole('menuitem', { name: 'No such script' })
+  await expect.element(nothing).toHaveAttribute('aria-disabled', 'true')
+  await page.getByRole('menuitem', { name: 'Search everything' }).click()
+  await vi.waitFor(() => expect(onnavigate).toHaveBeenLastCalledWith('esd/select/all/t7'))
+  expect(mock.calls.find((call) => call.name === 'references/search')?.args).toEqual({ link, id: 7 })
+})
+
 test('only the rows on screen exist, and the one that is edited', async () => {
   const rows = Array.from({ length: 2000 }, (_, at) => ({ path: `F${at}`, widget: text, value: [String(at)] }))
   const { page, field, edits } = await setup(rows, { frozen: (row) => row.path === 'F0' })

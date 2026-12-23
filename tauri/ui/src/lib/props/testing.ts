@@ -100,6 +100,8 @@ export function fakeProps(
         fake.sent.push({ command: 'cancel', objects: [], history })
         return null
       },
+      'references/choices': () => [{ value: '12', label: '12: Smoke', help: '' }],
+      'references/search': ({ id }) => `esd/select/all/t${id}`,
       'platform/write-clipboard': () => null,
     },
   }
