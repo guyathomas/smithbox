@@ -50,8 +50,9 @@ pub struct DeleteObjects {
 pub struct ReorderObject {
     doc: DocId,
     object: u32,
+    to: Move,
+    /// Where it was.
     from: usize,
-    to: usize,
     remapped: IndexChanges,
     description: Description,
 }
@@ -294,27 +295,36 @@ impl ReorderObject {
     /// `None` when it is there already.
     pub fn new(project: &Project, doc: DocId, object: u32, to: Move) -> Result<Option<Self>> {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;
-        let (kind, from) = model.place(object).filter(|(kind, _)| kind.is_listed()).ok_or_else(gone)?;
-        let last = model.objects(kind).len() - 1;
-        let to = match to {
-            Move::Up => from.saturating_sub(1),
-            Move::Down => last.min(from + 1),
-            Move::Top => 0,
-            Move::Bottom => last,
-        };
+        let (from, new) = way(model, object, to)?;
         let description = of_objects(project, "MODEL_History_Reorder", model, &[object]);
-        Ok((to != from).then(|| Self { doc, object, from, to, remapped: IndexChanges::default(), description }))
+        Ok((new != from).then(|| Self { doc, object, to, from, remapped: IndexChanges::default(), description }))
     }
+}
+
+/// The index of an object, and the one it moves to.
+fn way(model: &ModelDoc, object: u32, to: Move) -> Result<(usize, usize)> {
+    let (kind, from) = model.place(object).filter(|(kind, _)| kind.is_listed()).ok_or_else(gone)?;
+    let last = model.objects(kind).len() - 1;
+    let new = match to {
+        Move::Up => from.saturating_sub(1),
+        Move::Down => last.min(from + 1),
+        Move::Top => 0,
+        Move::Bottom => last,
+    };
+    Ok((from, new))
 }
 
 impl Action for ReorderObject {
     fn apply(&mut self, project: &mut Project, _redo: bool) -> Result<Changes> {
         let model = model(project, self.doc)?;
-        model.reorder(self.object, self.to)?;
+        // As the list is now: what was done before it in the same step can have moved the object
+        let (from, to) = way(model, self.object, self.to)?;
+        model.reorder(self.object, to)?;
+        self.from = from;
         let order = |len: usize| {
             let mut order: Vec<_> = (0..len).map(Some).collect();
-            let moved = order.remove(self.from);
-            order.insert(self.to, moved);
+            let moved = order.remove(from);
+            order.insert(to, moved);
             ListOrder::new(len, order)
         };
         let (materials, nodes) = match model.place(self.object) {

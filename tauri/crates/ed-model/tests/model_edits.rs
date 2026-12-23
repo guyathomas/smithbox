@@ -2,7 +2,7 @@
 
 mod world;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use ed_model::model_core::pose::{bone_world_matrices, Pose};
 use ed_model::model_core::*;
@@ -13,7 +13,7 @@ use sb_assets::flver::{Dummy, Node};
 use sb_contract::list::SelectMode;
 use sb_contract::*;
 use sb_edit::testing::{assert_undo, Reports};
-use sb_edit::Edit;
+use sb_edit::{Compound, Edit};
 use sb_fields::{FieldPath, Value};
 use sb_io::{Matrix4x4, Quaternion, SoulsFile, Vector3};
 use sb_settings::Localization;
@@ -275,6 +275,24 @@ fn an_object_moves_with_what_refers_to_it() {
             }
         }
     }
+}
+
+#[test]
+fn objects_move_one_after_another_in_one_step() {
+    let (world, model) = World::with_model();
+    let before = flver(&world, model);
+    let nodes = world.objects(model, ObjectKind::Node);
+    // Each is made while no other has moved yet
+    let bottom = |node: usize| -> Box<dyn Action> {
+        let action = world.read(|project| ReorderObject::new(project, model, nodes[node], Move::Bottom));
+        Box::new(action.unwrap().unwrap())
+    };
+    let moves = Compound::new(Description::new("Move two"), vec![bottom(0), bottom(1)]);
+    check(&world, moves);
+    let expected = [2, 3, 4, 5, 6, 0, 1].map(|node: usize| nodes[node]);
+    assert_eq!(world.objects(model, ObjectKind::Node), expected);
+    assert_same_model(&before, &flver(&world, model));
+    assert_linked(&flver(&world, model), "after both");
 }
 
 /// The same bones, meshes and dummies by their names, whatever their indices are.
@@ -702,4 +720,117 @@ fn commands_edit_what_is_selected() {
     assert_eq!(steps["undo"], json!([]));
     // As in C#: only a save makes it clean
     assert!(world.is_unsaved(model));
+}
+
+/// The objects that each object names, and no index.
+fn references(doc: &ModelDoc) -> BTreeMap<u32, Vec<Option<u32>>> {
+    let flver = doc.flver();
+    let id = |kind: ObjectKind, index: i32| Some(doc.objects(kind)[usize::try_from(index).ok()?]);
+    let bone = |index: i32| id(ObjectKind::Node, index);
+    let mut all = BTreeMap::new();
+    let nodes = doc.objects(ObjectKind::Node).iter().zip(&flver.nodes);
+    all.extend(nodes.map(|(object, node)| (*object, vec![bone(node.parent_index.into())])));
+    let of_dummy = |dummy: &Dummy| vec![bone(dummy.parent_bone_index.into()), bone(dummy.attach_bone_index.into())];
+    let dummies = doc.objects(ObjectKind::Dummy).iter().zip(&flver.dummies);
+    all.extend(dummies.map(|(object, dummy)| (*object, of_dummy(dummy))));
+    for (object, mesh) in doc.objects(ObjectKind::Mesh).iter().zip(&flver.meshes) {
+        let mut named = vec![id(ObjectKind::Material, mesh.material_index), bone(mesh.node_index)];
+        named.extend(mesh.bone_indices.iter().map(|index| bone(*index)));
+        for vertex in &mesh.vertices {
+            if mesh.use_bone_weights {
+                let weights = vertex.bone_weights.iter().zip(vertex.bone_indices);
+                named.extend(weights.filter(|(weight, _)| **weight != 0.0).map(|(_, index)| bone(index)));
+            } else {
+                named.push(bone(vertex.normal_w));
+            }
+        }
+        all.insert(*object, named);
+    }
+    let skeletons = flver.skeletons.as_ref().unwrap();
+    let bones = skeletons.base_skeleton.iter().chain(&skeletons.all_skeletons).map(|b| bone(b.node_index));
+    all.insert(doc.objects(ObjectKind::Skeletons)[0], bones.collect());
+    all
+}
+
+/// An xorshift, so that a failure comes again.
+struct Random(u64);
+
+impl Random {
+    fn below(&mut self, count: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 >> 11) as usize % count
+    }
+
+    fn some(&mut self, of: &[u32]) -> Vec<u32> {
+        (0..=self.below(4)).map(|_| of[self.below(of.len())]).collect()
+    }
+}
+
+/// Edits that build on each other: every bone stays linked, adding, removing and moving objects changes no reference of the
+/// others, and all of it is undone and redone.
+#[test]
+fn edits_in_any_order_keep_the_model_whole() {
+    let mut done = BTreeMap::new();
+    for seed in 1..=30 {
+        let (world, model) = World::with_model();
+        let mut random = Random(seed * 0x9E37_79B9);
+        let mut steps = vec![world.read(snapshot)];
+        for _ in 0..25 {
+            let all: Vec<u32> = world.doc(model, |doc| doc.all_objects().collect());
+            let nodes = world.objects(model, ObjectKind::Node);
+            let (chosen, node) = (random.some(&all), random.some(&nodes)[0]);
+            let bone = (random.below(4) > 0).then_some(node);
+            let to = [Move::Up, Move::Down, Move::Top, Move::Bottom][random.below(4)];
+            let mut parents = Vec::new();
+            for node in random.some(&nodes) {
+                parents.push((node, random.below(nodes.len() + 1) as i16 - 1));
+            }
+            let kind = random.below(9);
+            let make = |project: &Project| -> Result<Option<Box<dyn Action>>> {
+                fn boxed(action: impl Action + 'static) -> Box<dyn Action> {
+                    Box::new(action)
+                }
+                Ok(match kind {
+                    0 => Some(boxed(new_bone(project, model, &chosen)?)),
+                    1 => Some(boxed(new_dummy(project, model, &chosen, Vector3::ONE)?)),
+                    2 => DuplicateObjects::new(project, model, &chosen)?.map(boxed),
+                    3 | 4 => DeleteObjects::new(project, model, &chosen)?.map(boxed),
+                    5 => ReorderObject::new(project, model, chosen[0], to)?.map(boxed),
+                    6 => {
+                        let edit = |(node, parent)| FieldEdit::set_field(node, "ParentIndex", parent);
+                        EditFields::new(project, model, parents.iter().copied().map(edit).collect())?.map(boxed)
+                    }
+                    7 => reparent(project, model, chosen[0], bone)?.map(boxed),
+                    _ => attach(project, model, chosen[0], bone)?.map(boxed),
+                })
+            };
+            // Some are refused, or aren't for such an object
+            let Ok(Some(action)) = world.read(make) else { continue };
+            let what = format!("seed {seed}, step {}: {}", steps.len(), action.describe().name);
+            let before = world.doc(model, references);
+            if world.try_edit(|project| project.execute(history(VIEW), action)).is_err() {
+                assert_eq!(world.read(snapshot), steps[steps.len() - 1], "{what}");
+                continue;
+            }
+            *done.entry(kind).or_insert(0) += 1;
+            assert_linked(&flver(&world, model), &what);
+            if kind < 6 {
+                let after = world.doc(model, references);
+                let stayed = before.iter().filter(|(object, _)| after.contains_key(object));
+                stayed.for_each(|(object, named)| assert_eq!(after[object], *named, "{what}"));
+            }
+            steps.push(world.read(snapshot));
+        }
+        for step in steps.iter().rev().skip(1) {
+            undo(&world);
+            assert_eq!(world.read(snapshot), *step, "seed {seed}");
+        }
+        for step in &steps[1..] {
+            world.edit(|project| project.redo(history(VIEW)));
+            assert_eq!(world.read(snapshot), *step, "seed {seed}");
+        }
+    }
+    assert!(done.len() == 9 && done.values().all(|count| *count > 10), "{done:?}");
 }
