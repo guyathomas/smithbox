@@ -10,9 +10,12 @@ use std::sync::Arc;
 use base64::engine::general_purpose::STANDARD;
 use base64::Engine;
 use ed_material::bank::{MaterialBank, MaterialEditor};
-use ed_material::material::{short_name, Entry, EntryList, EntryRef, Material, MaterialSource, Value, ValueType};
+use ed_material::material::{
+    key_of, short_name, Entry, EntryList, EntryRef, Material, MaterialSource, Value, ValueType,
+};
 use ed_material::props::{PARAMETERS, TEXTURES};
 use parking_lot::Mutex;
+use sb_assets::matbin;
 use sb_containers::DcxType;
 use sb_contract::*;
 use sb_params::format_f32;
@@ -307,4 +310,9 @@ pub fn project(name: &str) -> World {
 pub fn files_of(case: &Json) -> BTreeMap<String, Vec<u8>> {
     let files = case["Files"].as_object().unwrap().iter();
     files.map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap()))).collect()
+}
+
+/// With the key that fits its name.
+pub fn matbin_param(name: &str, value: matbin::ParamValue) -> matbin::Param {
+    matbin::Param { name: name.to_owned(), key: key_of(name), value }
 }
