@@ -20,8 +20,8 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 | Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
 | Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | Merged, PR #3 |
 | `parity-app`: reference data from the C# application itself | The project is there, no generator yet |
-| Milestone 4: `sb-msb` (Elden Ring), `sb-fields`, `sb-nav`, `sb-mapfiles`, `sb-fx`, `sb-gfx`, `sb-facegen`, MQB, EDD, BHV, console textures | Done, each checked by a second agent |
-| Maps of the other games (wave 0b) | Next. `docs/formats/msb.md`, "Adding a game" |
+| Milestone 4: `sb-msb` (Elden Ring), `sb-fields`, `sb-nav`, `sb-mapfiles`, `sb-fx`, `sb-gfx`, `sb-facegen`, MQB, EDD, BHV, console textures | Merged, PR #6 |
+| Maps of the other nine games (wave 0b) | Done, checked by a second agent: `docs/formats/msb-games-check.md` |
 | Shared design (`docs/architecture.md`), order of work (`docs/waves.md`, `docs/packages.tsv`) | Settled. The critics' findings are worked in: `docs/design-findings.md` |
 | The application, every editor, the 3D view | Not started. There is nothing to run yet |
 
@@ -47,12 +47,10 @@ checked it. Where the two differ, the check is right.
 
 ### Next, in this order
 
-1. The map formats of the other games, in parallel: Nightreign and Duskbloods; AC6 and
-   Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.
-2. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
+1. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
    from end to end. `arch-scaffold` runs first and alone: it writes the shared types and the crates of this wave (`wave-1.md`). This is the first thing the maintainer can run, on Windows with real game files.
-3. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
-4. The later waves. A package starts when those it depends on are merged.
+2. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
+3. The later waves. A package starts when those it depends on are merged.
 
 The 3D view: draw in Rust with wgpu and send finished frames to the page (`map-renderer.md`). How fast that is hasn't been
 measured. Do that before building on it (`renderer-presenter`).

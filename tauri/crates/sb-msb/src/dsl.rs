@@ -80,6 +80,7 @@ macro_rules! sections {
 }
 
 /// Declares the entries of a param: the struct with what they have in common, and the enum with what each kind adds.
+/// `names Utf16 unique offset 1` is for entries that begin with another offset than that of the name.
 ///
 /// ```text
 /// entries! {
@@ -98,7 +99,7 @@ macro_rules! sections {
 #[macro_export]
 macro_rules! entries {
     (
-        $param:ident $param_name:literal version $version:literal, names $encoding:ident $unique:ident,
+        $param:ident $param_name:literal version $version:literal, names $encoding:ident $unique:ident $(offset $name_at:literal)?,
         kind $(|$reader:ident| $kind_type:ident at $kind_at:expr)?;
         label |$label_self:ident| $label:expr;
         $(#[$meta:meta])*
@@ -220,6 +221,7 @@ macro_rules! entries {
                 const VERSION: i32 = $version;
                 const NAME_ENCODING: $crate::Encoding = $crate::Encoding::$encoding;
                 const NAMES: $crate::Names = $crate::names!($unique);
+                $(const NAME_AT: i64 = $name_at;)?
                 const KINDS: &'static [Kind] = KINDS;
 
                 fn new_of(kind: usize) -> Self {
@@ -267,6 +269,12 @@ macro_rules! entries {
             }
 
             impl Sections<Section> for $type {
+                fn can_have(&self, section: Section) -> bool {
+                    match &self.data {
+                        $($data::$kind(data) => data.can_have(section),)*
+                    }
+                }
+
                 fn has(&self, section: Section) -> bool {
                     match &self.data {
                         $($data::$kind(data) => data.has(section),)*
@@ -326,6 +334,15 @@ macro_rules! entry_fields {
             Some(&self.shape)
         }
     };
+    (missing_blocks) => {
+        fn missing_blocks(&self) -> i64 {
+            self.missing_blocks
+        }
+
+        fn set_missing_blocks(&mut self, blocks: i64) {
+            self.missing_blocks = blocks;
+        }
+    };
     ($field:ident) => {};
 }
 
@@ -342,12 +359,23 @@ macro_rules! entry_fields {
 ///     }
 /// }
 /// ```
+///
+/// `at(gparam: gparam_config or missing) { .. }` keeps that the file lacks a section its kind has. A section that is only
+/// in the file if there is something in an `Option` field is written `gparam_config if gparam_config { .. }`.
 #[macro_export]
 macro_rules! layout {
-    ($type:ident in Section { $($section:ident { $($ops:tt)* })* }) => {
+    ($type:ident in Section { $($section:ident $(if $extra:ident)? { $($ops:tt)* })* }) => {
         impl $crate::file::Sections<Section> for $type {
-            fn has(&self, section: Section) -> bool {
+            fn can_have(&self, section: Section) -> bool {
                 [$(Section::$section),*].contains(&section)
+            }
+
+            #[allow(unreachable_patterns)]
+            fn has(&self, section: Section) -> bool {
+                match section {
+                    $(Section::$section => true $(&& self.$extra.is_some())?,)*
+                    _ => false,
+                }
             }
 
             #[allow(unused_variables, unreachable_patterns)]
@@ -470,8 +498,9 @@ macro_rules! read_op {
     ($v:ident, $r:ident, $cx:ident; refs($file:ident, $param:ident, $($field:ident),+)) => {
         $($crate::file::read_names::<$file>(&mut $v.$field, $r, $cx, $crate::ParamId::$param, None)?;)+
     };
-    ($v:ident, $r:ident, $cx:ident; refs_in($($args:tt)*)) => {
-        $crate::read_op!($v, $r, $cx; refs($($args)*))
+    // C# has another search for these, which prefers an earlier name in other case to the exact one
+    ($v:ident, $r:ident, $cx:ident; refs_in($file:ident, $param:ident.$kind:ident, $($field:ident),+)) => {
+        $($crate::file::read_names_in::<$file>(&mut $v.$field, $r, $cx, $crate::ParamId::$param, Some(stringify!($kind)))?;)+
     };
     ($v:ident, $r:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
         $crate::file::read_shown_names::<$file>(
@@ -488,13 +517,19 @@ macro_rules! read_op {
     };
     ($v:ident, $r:ident, $cx:ident; count($file:ident, $field:ident)) => {
         let count = <$file as $crate::file::FileValue>::read($r)?;
-        $cx.set_count(stringify!($field), count.into())?;
+        $cx.set_count(concat!("count of ", stringify!($field)), count.into())?;
     };
     ($v:ident, $r:ident, $cx:ident; items($field:ident)) => {
-        $v.$field = $crate::file::read_items(stringify!($field), $r, $cx)?
+        $v.$field = $crate::file::read_items(concat!("count of ", stringify!($field)), $r, $cx)?
     };
     ($v:ident, $r:ident, $cx:ident; nested($field:ident)) => {
         $crate::file::Layout::read(&mut $v.$field, $r, $cx)?
+    };
+    ($v:ident, $r:ident, $cx:ident; some($field:ident)) => {
+        $crate::file::Layout::read($v.$field.insert(Default::default()), $r, $cx)?
+    };
+    ($v:ident, $r:ident, $cx:ident; rest($field:ident)) => {
+        $v.$field = $cx.rest($r)?
     };
     ($v:ident, $r:ident, $cx:ident; color(RGBA, $field:ident)) => { $v.$field = $r.read_rgba()? };
     ($v:ident, $r:ident, $cx:ident; color(ARGB, $field:ident)) => { $v.$field = $r.read_argb()? };
@@ -542,9 +577,22 @@ macro_rules! read_op {
     ($v:ident, $r:ident, $cx:ident; section($section:ident)) => {
         $crate::file::Sections::read_section($v, Section::$section, $r, $cx)?
     };
+    ($v:ident, $r:ident, $cx:ident; offset($label:ident: $section:ident or missing)) => {
+        let can_have = $crate::file::Sections::can_have($v, Section::$section);
+        $cx.read_offset($r, stringify!($label), if can_have { None } else { Some(false) })?;
+    };
     ($v:ident, $r:ident, $cx:ident; offset($label:ident $(: $($presence:tt)+)?)) => {
         let expected = $crate::expected!($v $($($presence)+)?);
         $cx.read_offset($r, stringify!($label), expected)?;
+    };
+    ($v:ident, $r:ident, $cx:ident; at($label:ident: $section:ident or missing) { $($body:tt)* }) => {
+        let offset = $cx.offset(stringify!($label));
+        if offset == 0 {
+            $crate::param::note_missing($v, Section::$section, Section::$section as u32);
+        } else if $crate::file::Sections::can_have($v, Section::$section) {
+            $r.set_position($cx.start().checked_add(offset).unwrap_or(-1));
+            $crate::read_ops!($v, $r, $cx; $($body)*);
+        }
     };
     ($v:ident, $r:ident, $cx:ident; at($label:ident $(: $presence:ident $($optional:tt)?)?) { $($body:tt)* }) => {
         let offset = $cx.offset(stringify!($label));
@@ -639,19 +687,8 @@ macro_rules! write_op {
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
-    ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident.$kind:ident, $($field:ident),+)) => {
-        $($crate::file::NameField::for_names(&$v.$field, |name| {
-            let index = $cx.index_in($crate::ParamId::$param, Some(stringify!($kind)), name);
-            $cx.check_index::<$file>(index);
-            $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
-        });)+
-    };
-    ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident, $($field:ident),+)) => {
-        $($crate::file::NameField::for_names(&$v.$field, |name| {
-            let index = $cx.index_in($crate::ParamId::$param, None, name);
-            $cx.check_index::<$file>(index);
-            $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
-        });)+
+    ($v:ident, $w:ident, $cx:ident; refs_in($($args:tt)*)) => {
+        $crate::write_op!($v, $w, $cx; refs($($args)*))
     };
     ($v:ident, $w:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
         $crate::write_op!($v, $w, $cx; refs($file, $param $(.$kind)?, $field))
@@ -673,6 +710,10 @@ macro_rules! write_op {
     ($v:ident, $w:ident, $cx:ident; nested($field:ident)) => {
         $crate::file::Layout::write(&$v.$field, $w, $cx)?
     };
+    ($v:ident, $w:ident, $cx:ident; some($field:ident)) => {
+        $v.$field.as_ref().map_or(Ok(()), |value| $crate::file::Layout::write(value, $w, $cx))?
+    };
+    ($v:ident, $w:ident, $cx:ident; rest($field:ident)) => { $w.write_bytes(&$v.$field) };
     ($v:ident, $w:ident, $cx:ident; color(RGBA, $field:ident)) => { $w.write_rgba($v.$field) };
     ($v:ident, $w:ident, $cx:ident; color(ARGB, $field:ident)) => { $w.write_argb($v.$field) };
     ($v:ident, $w:ident, $cx:ident; color(BGRA, $field:ident)) => { $w.write_bgra($v.$field) };
@@ -719,6 +760,14 @@ macro_rules! write_op {
     };
     ($v:ident, $w:ident, $cx:ident; offset($label:ident $(: $($presence:tt)+)?)) => {
         $cx.reserve_offset($w, stringify!($label))?
+    };
+    ($v:ident, $w:ident, $cx:ident; at($label:ident: $section:ident or missing) { $($body:tt)* }) => {
+        let present = $crate::file::Sections::has($v, Section::$section)
+            && !$crate::param::is_missing($v, Section::$section, Section::$section as u32, $w, $cx)?;
+        $cx.fill_offset($w, stringify!($label), present)?;
+        if present {
+            $crate::write_ops!($v, $w, $cx; $($body)*);
+        }
     };
     ($v:ident, $w:ident, $cx:ident; at($label:ident $(: $presence:ident $($optional:tt)?)?) { $($body:tt)* }) => {
         let present = $crate::present!($v $($presence)?);
