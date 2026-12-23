@@ -270,7 +270,8 @@ impl Parser<'_> {
     }
 
     fn switch(&self, start: usize, end: usize, ends: &mut Vec<usize>) -> Option<(Node, usize)> {
-        goto_of(&self.lines[start])?;
+        // Without a label here there is no switch. To look at that first keeps many gotos in a row from being read again for each
+        self.find_label(start + 1, end, goto_of(&self.lines[start])?)?;
         let mut selectors = self.selectors(start, end);
         if selectors.len() < 2 {
             return None;

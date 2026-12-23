@@ -63,16 +63,17 @@ pub fn search(layouts: Layouts, event: &Event, query: &Query) -> Vec<Hit> {
     script.lines.iter().filter_map(hit).collect()
 }
 
-/// Lines by the key of their instruction, or a part of its name, in any case.
+/// Lines by the key of their instruction, or a part of its name, in any case. The layouts name them in ASCII, and `ß` or `ı` are
+/// no other case of an ASCII letter in C#, which they are for `to_uppercase`.
 pub(super) struct InstructionFilter(String);
 
 impl InstructionFilter {
     /// Without a text, or with an empty one, every line matches.
     pub fn new(text: Option<&str>) -> Self {
-        Self(text.unwrap_or_default().trim().to_uppercase())
+        Self(text.unwrap_or_default().trim().to_ascii_uppercase())
     }
 
     pub fn matches(&self, line: &Line) -> bool {
-        self.0.is_empty() || line.key() == self.0 || line.name().to_uppercase().contains(&self.0)
+        self.0.is_empty() || line.key() == self.0 || line.name().to_ascii_uppercase().contains(&self.0)
     }
 }

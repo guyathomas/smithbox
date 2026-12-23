@@ -3,6 +3,7 @@
 //! nested view on top.
 
 use std::cmp::Reverse;
+use std::collections::{BTreeMap, HashMap};
 
 use indexmap::IndexSet;
 use sb_scripts::emevd::{
@@ -168,7 +169,9 @@ pub fn arg_name(arg: &DecodedArg) -> String {
 
 /// `2003[66]`
 pub fn key_of(bank: i32, id: i32) -> String {
-    format!("{bank}[{id:02}]")
+    // Two digits without the sign, as `D2` in C#
+    let sign = if id < 0 { "-" } else { "" };
+    format!("{bank}[{sign}{:02}]", id.unsigned_abs())
 }
 
 impl<'a> Line<'a> {
@@ -349,20 +352,27 @@ impl<'a> Script<'a> {
     /// Skips cover the next lines, gotos run to the first label of theirs after them.
     fn find_spans(&self) -> Vec<Span> {
         let end = self.lines.len();
-        let span = |line: &Line| match line.kind {
+        // From the last line on, to have the nearest label after each
+        let mut labels: HashMap<i32, usize> = HashMap::new();
+        let span = |line: &Line<'a>| match line.kind {
             BlockKind::Skip if !line.flow_is_param() => {
                 let to = line.index.saturating_add(line.skip_count.filter(|count| *count > 0)?);
                 Some(Span { from: line.index, to: to.min(end - 1), lane: 0, is_goto: false, broken: to >= end })
             }
             BlockKind::Goto => {
-                line.goto_label?;
-                let label = self.landing(line);
+                let label = labels.get(&line.goto_label?).copied();
                 let to = label.unwrap_or(end - 1);
                 Some(Span { from: line.index, to, lane: 0, is_goto: true, broken: label.is_none() })
             }
+            BlockKind::Label => {
+                labels.insert(line.label?, line.index);
+                None
+            }
             _ => None,
         };
-        self.lines.iter().filter_map(span).collect()
+        let mut spans: Vec<_> = self.lines.iter().rev().filter_map(span).collect();
+        spans.reverse();
+        spans
     }
 }
 
@@ -376,17 +386,29 @@ pub fn slots(event: &Event) -> Vec<Slot> {
 
 /// Gives each bracket the lowest lane that is free over its lines, the longest first. The answer is how many lanes there are.
 pub fn assign_lanes(spans: &mut [Span]) -> usize {
+    const BLOCK: usize = 64;
     let mut order: Vec<usize> = (0..spans.len()).collect();
     order.sort_by_key(|&index| (Reverse(spans[index].to as i64 - spans[index].from as i64), spans[index].from));
-    let mut lanes: Vec<Vec<(usize, usize)>> = Vec::new();
+    // The brackets of each lane, which don't overlap: the last line of each by its first one
+    let mut lanes: Vec<BTreeMap<usize, usize>> = Vec::new();
+    // For each block of lanes the lines that the first bracket of every lane covers. What overlaps them fits in none of the lanes,
+    // so that many brackets in each other don't have to be compared one by one
+    let mut covered: Vec<(usize, usize)> = Vec::new();
     for index in order {
         let (from, to) = (spans[index].from, spans[index].to);
-        let is_free = |lane: &Vec<(usize, usize)>| !lane.iter().any(|other| other.0 <= to && from <= other.1);
-        let lane = lanes.iter().position(is_free).unwrap_or_else(|| {
-            lanes.push(Vec::new());
+        let is_free = |lane: &BTreeMap<usize, usize>| lane.range(..=to).next_back().is_none_or(|(_, end)| *end < from);
+        let is_open = |(first, last): (usize, usize)| first > last || last < from || to < first;
+        let blocks = lanes.chunks(BLOCK).zip(&covered).enumerate().filter(|(_, (_, covered))| is_open(**covered));
+        let lane = blocks.filter_map(|(at, (lanes, _))| Some(at * BLOCK + lanes.iter().position(is_free)?)).next();
+        let lane = lane.unwrap_or_else(|| {
+            lanes.push(BTreeMap::new());
+            match covered.get_mut((lanes.len() - 1) / BLOCK) {
+                Some((first, last)) => (*first, *last) = ((*first).max(from), (*last).min(to)),
+                None => covered.push((from, to)),
+            }
             lanes.len() - 1
         });
-        lanes[lane].push((from, to));
+        lanes[lane].insert(from, to);
         spans[index].lane = lane;
     }
     lanes.len()

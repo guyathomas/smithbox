@@ -123,16 +123,27 @@ impl ClipLine {
         Self { bank: def.bank, id: def.id, args, ..Self::default() }
     }
 
-    fn of(script: &Script, line: usize) -> Self {
-        let Instruction { bank, id, arg_data, layer } = script.lines[line].instruction.clone();
-        let is_here = |param: &&Parameter| param.instruction_index == line as i64;
-        let params = script.event.parameters.iter().filter(is_here).map(ClipParam::of).collect();
-        Self { bank, id, args: arg_data, layer, params }
+    /// `None` for a line that is new itself.
+    fn of(script: &Script, params: &ParamsOf, line: usize) -> Option<Self> {
+        let Instruction { bank, id, arg_data, layer } = script.lines.get(line)?.instruction.clone();
+        let params = params.get(&(line as i64)).cloned().unwrap_or_default();
+        Some(Self { bank, id, args: arg_data, layer, params })
     }
 
     pub fn instruction(&self) -> Instruction {
         Instruction { bank: self.bank, id: self.id, arg_data: self.args.clone(), layer: self.layer }
     }
+}
+
+/// The parameters of each line.
+type ParamsOf = HashMap<i64, Vec<ClipParam>>;
+
+fn params_of(event: &Event) -> ParamsOf {
+    let mut params = ParamsOf::new();
+    for param in &event.parameters {
+        params.entry(param.instruction_index).or_default().push(ClipParam::of(param));
+    }
+    params
 }
 
 fn required_args(def: &InstrDef) -> Vec<&ArgDef> {
@@ -155,7 +166,8 @@ fn put(data: &mut [u8], offset: usize, bytes: &[u8]) {
 fn find_block(nodes: &[Node], line: usize) -> Option<&Node> {
     nodes.iter().find_map(|node| match node.line == line {
         true => Some(node),
-        false => node.parts().find_map(|(_, nodes)| find_block(nodes, line)),
+        false if node.is_block() => node.parts().find_map(|(_, nodes)| find_block(nodes, line)),
+        false => None,
     })
 }
 
@@ -163,6 +175,9 @@ fn find_block_mut(nodes: &mut [Node], line: usize) -> Option<&mut Node> {
     for node in nodes {
         if node.line == line {
             return Some(node);
+        }
+        if !node.is_block() {
+            continue;
         }
         let parts = [&mut node.body, &mut node.else_part, &mut node.default].into_iter().chain(&mut node.cases);
         for nodes in parts {
@@ -182,6 +197,9 @@ pub fn find(tree: &[Node], line: usize) -> Option<(ListOf, usize)> {
             if node.line == line || node.else_line == Some(line) || node.conditions.contains(&line) {
                 return Some((list, index));
             }
+            if !node.is_block() {
+                return None;
+            }
             node.parts().find_map(|(part, nodes)| find_in(nodes, ListOf { block: Some((node.line, part)) }, line))
         })
     }
@@ -192,16 +210,18 @@ pub fn find(tree: &[Node], line: usize) -> Option<(ListOf, usize)> {
 /// the else of one. For a goto's block also the label that closes it, when nothing else jumps there.
 pub fn unit_of(script: &Script, tree: &[Node], line: usize) -> Option<Unit> {
     let (list, index) = find(tree, line)?;
-    let nodes = list.get(tree)?;
-    let unit = Unit { list, index, count: 1 };
+    Some(Unit { list, index, count: 1 + usize::from(takes_label(script, list.get(tree)?, index)) })
+}
+
+/// Whether the node after another one is the label that closes its block, and nothing else jumps there.
+fn takes_label(script: &Script, nodes: &[Node], index: usize) -> bool {
     let label = nodes.get(index + 1).filter(|next| nodes[index].kind == NodeKind::Goto && !next.is_block());
     let Some(label) = label.and_then(|next| script.lines.get(next.line)).filter(|line| line.label.is_some()) else {
-        return Some(unit);
+        return false;
     };
     let inside: HashSet<_> = lines_of(&nodes[index..=index]).into_iter().collect();
     let mut landing = landing_on(script, label).peekable();
-    let is_closed = landing.peek().is_some() && landing.all(|goto| inside.contains(&goto));
-    Some(Unit { count: 1 + usize::from(is_closed), ..unit })
+    landing.peek().is_some() && landing.all(|goto| inside.contains(&goto))
 }
 
 /// The gotos that land on a label: those before it, back to the last label with the same ID.
@@ -210,31 +230,65 @@ fn landing_on<'a>(script: &'a Script, label: &'a Line) -> impl Iterator<Item = u
     before.filter(|line| line.kind == BlockKind::Goto && line.goto_label == label.label).map(|line| line.index)
 }
 
+/// The nodes of the unit of each line, found at once for many lines.
+struct Units<'t> {
+    script: &'t Script<'t>,
+    /// The list that a line's node is in, and its index there.
+    nodes: HashMap<usize, (&'t [Node], usize)>,
+}
+
+impl<'t> Units<'t> {
+    fn new(script: &'t Script, tree: &'t [Node]) -> Self {
+        fn add<'t>(nodes: &'t [Node], found: &mut HashMap<usize, (&'t [Node], usize)>) {
+            for (index, node) in nodes.iter().enumerate() {
+                let lines = node.conditions.iter().copied().chain([node.line]).chain(node.else_line);
+                found.extend(lines.map(|line| (line, (nodes, index))));
+                if node.is_block() {
+                    node.parts().for_each(|(_, nodes)| add(nodes, found));
+                }
+            }
+        }
+        let mut nodes = HashMap::new();
+        add(tree, &mut nodes);
+        Self { script, nodes }
+    }
+
+    fn lead(&self, line: usize) -> Option<usize> {
+        let (nodes, index) = self.nodes.get(&line)?;
+        Some(nodes.get(*index)?.line)
+    }
+
+    fn of(&self, line: usize) -> &'t [Node] {
+        let Some(&(nodes, index)) = self.nodes.get(&line) else { return &[] };
+        let count = 1 + usize::from(takes_label(self.script, nodes, index));
+        nodes.get(index..index + count).unwrap_or_default()
+    }
+}
+
 /// The units that some lines are about, each named by its own line, in the order of the file. One in another one is left out, as
 /// it goes with that.
 pub fn unit_leads(script: &Script, tree: &[Node], lines: &[usize]) -> Vec<usize> {
-    struct Found {
+    struct Found<'t> {
         lead: usize,
         first: usize,
-        lines: HashSet<usize>,
+        size: usize,
+        nodes: &'t [Node],
     }
+    let all = Units::new(script, tree);
     let mut units: Vec<Found> = Vec::new();
     let mut seen = HashSet::new();
-    for unit in lines.iter().filter_map(|line| unit_of(script, tree, *line)) {
-        let nodes = unit.of(tree);
+    for lead in lines.iter().filter_map(|line| all.lead(*line)).filter(|lead| seen.insert(*lead)) {
+        let nodes = all.of(lead);
         let lines = lines_of(nodes);
-        let (Some(lead), Some(first)) = (nodes.first().map(|node| node.line), lines.iter().min()) else { continue };
-        if seen.insert(lead) {
-            units.push(Found { lead, first: *first, lines: lines.into_iter().collect() });
-        }
+        units.extend(lines.iter().min().map(|first| Found { lead, first: *first, size: lines.len(), nodes }));
     }
     // The biggest first, so that a block is there before what is in it
-    units.sort_by_key(|unit| Reverse(unit.lines.len()));
+    units.sort_by_key(|unit| Reverse(unit.size));
     let mut covered: HashSet<usize> = HashSet::new();
     units.retain(|unit| {
         let is_outer = !covered.contains(&unit.lead);
         if is_outer {
-            covered.extend(&unit.lines);
+            covered.extend(lines_of(unit.nodes));
         }
         is_outer
     });
@@ -244,8 +298,9 @@ pub fn unit_leads(script: &Script, tree: &[Node], lines: &[usize]) -> Vec<usize>
 
 /// The lines of some units with their parameters, in the order of the file.
 pub fn copy(script: &Script, tree: &[Node], leads: &[usize]) -> Vec<ClipLine> {
-    let units = leads.iter().filter_map(|lead| unit_of(script, tree, *lead));
-    units.flat_map(|unit| lines_of(unit.of(tree))).map(|line| ClipLine::of(script, line)).collect()
+    let (units, params) = (Units::new(script, tree), params_of(script.event));
+    let lines = leads.iter().flat_map(|lead| lines_of(units.of(*lead)));
+    lines.filter_map(|line| ClipLine::of(script, &params, line)).collect()
 }
 
 /// An edit of an event in the making: its lines, a copy of its tree, and the lines that are new. Their numbers go on after those
@@ -287,10 +342,11 @@ impl<'a> TreeEdit<'a> {
 
     /// Puts a copy of each unit right after it.
     pub fn duplicate(&mut self, leads: &[usize]) -> bool {
+        let params = params_of(self.script.event);
         for lead in leads {
             let Some(unit) = self.unit(*lead) else { continue };
-            let copy = copy(self.script, &self.tree, &[*lead]);
-            let nodes = self.add(copy);
+            let lines = lines_of(unit.of(&self.tree)).into_iter();
+            let nodes = self.add(lines.filter_map(|line| ClipLine::of(self.script, &params, line)).collect());
             insert(&mut self.tree, unit.list, Some(unit.index + unit.count), nodes);
         }
         !self.added.is_empty()
@@ -422,16 +478,17 @@ impl<'a> TreeEdit<'a> {
     /// Whether a line outside of some lines jumps to one of them. Skips in blocks don't count, as they get new counts.
     fn is_entered(&self, inside: &HashSet<usize>) -> bool {
         let structured = structured_lines(&self.tree);
-        self.script.lines.iter().filter(|line| !inside.contains(&line.index)).any(|line| {
-            let target = match line.kind {
-                BlockKind::Goto => self.script.landing(line),
-                BlockKind::Skip if !structured.contains(&line.index) && !line.flow_is_param() => {
-                    line.skip_count.map(|count| line.index.saturating_add(1).saturating_add(count))
-                }
-                _ => None,
-            };
-            target.is_some_and(|target| inside.contains(&target))
-        })
+        let gotos = self.script.spans.iter().filter(|span| span.is_goto && !span.broken);
+        let is_free = |line: &&Line| !structured.contains(&line.index) && !line.flow_is_param();
+        let skips = self
+            .script
+            .lines
+            .iter()
+            .filter(|line| line.kind == BlockKind::Skip)
+            .filter(is_free)
+            .filter_map(|line| Some((line.index, line.index.saturating_add(1).saturating_add(line.skip_count?))));
+        let mut jumps = gotos.map(|span| (span.from, span.to)).chain(skips);
+        jumps.any(|(from, to)| !inside.contains(&from) && inside.contains(&to))
     }
 
     fn free_label(&self) -> Option<&'a InstrDef> {
