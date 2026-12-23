@@ -7,6 +7,8 @@ export interface Report {
   refresh: number
   results: (Result | { setup: Setup; error: string })[]
   tables: TableSpeed[]
+  /** Of a picture with many textures in one draw. `null` if it could not be drawn. */
+  wrongPixels?: number | null
   strict: string | null
   /** The window was hidden for a time, so the numbers are too low. */
   wasHidden: boolean
@@ -34,8 +36,14 @@ export function isFastEnough({ results, refresh }: Report): boolean {
   return Math.max(0, ...best) >= Math.min(45, refresh * 0.9)
 }
 
+function mixed(wrongPixels: number | null | undefined): string {
+  if (wrongPixels === undefined) return 'not tried'
+  if (wrongPixels === null) return 'could NOT be drawn'
+  return wrongPixels === 0 ? 'right' : `WRONG in ${wrongPixels} pixels`
+}
+
 export function write(report: Report): string {
-  const { opened, refresh, results, tables, strict, wasHidden, failure } = report
+  const { opened, refresh, results, tables, wrongPixels, strict, wasHidden, failure } = report
   const line = (name: string, cells: string[]) => name.padEnd(48) + cells.map((cell) => cell.padStart(9)).join('')
   return [
     'Smithbox: speed of the 3D view',
@@ -47,6 +55,7 @@ export function write(report: Report): string {
     `Screen    ${screen.width} x ${screen.height} at ${devicePixelRatio}, ${refresh.toFixed(0)} Hz`,
     ...(opened ? [`Scene     ${opened.objects} objects, ${opened.triangles} triangles`] : []),
     `Socket with the browser's checks of the local network: ${strict ?? 'no answer'}`,
+    `Many textures in one draw: ${mixed(wrongPixels)}`,
     ...(wasHidden ? ['The window was hidden for a time, so the numbers are too low.'] : []),
     ...(failure ? [`It ended early: ${failure}`] : []),
     '',
