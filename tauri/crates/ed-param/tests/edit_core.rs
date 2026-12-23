@@ -552,6 +552,78 @@ fn views_and_back() {
 }
 
 #[test]
+fn views_without_params_that_are_gone() {
+    let world = World::sekiro();
+    let bullet = world.doc("Bullet");
+    let attacks = world.doc("AtkParam_Npc");
+    let bullets = world.select("Bullet", &[2]);
+    world.select("BehaviorParam", &[1]);
+    world.select("AtkParam_Npc", &[0]);
+    let gone = [world.doc("BehaviorParam")];
+    let other: u32 = world.call("param/view/open", json!(null)).unwrap();
+    world.call::<()>("param/view/select-param", json!({ "view": other, "param": gone[0] })).unwrap();
+    let third: u32 = world.call("param/view/open", json!(null)).unwrap();
+    world.call::<()>("param/view/select-param", json!({ "view": third, "param": bullet })).unwrap();
+    world.events();
+
+    world
+        .edit(|project| {
+            ParamViews::forget(project, &gone);
+            Ok(())
+        })
+        .unwrap();
+    let told = world.events().into_iter().map(|event| match event {
+        Event::ViewChanged(event) => (event.view, event.change),
+        event => panic!("{event:?}"),
+    });
+    assert_eq!(told.collect::<Vec<_>>(), [(0, ViewChange::Active), (other, ViewChange::Active)]);
+    // The first view goes on where it was, and Back passes over the param
+    let shown = || world.view(0, |view| (view.param(), view.active_row()));
+    assert_eq!(shown().0, Some(attacks));
+    world.call::<()>("param/view/back", json!({ "view": 0 })).unwrap();
+    assert_eq!(shown(), (Some(bullet), Some(bullets[0])));
+    assert_eq!(world.view(other, |view| (view.param(), view.can_go_back())), (None, false));
+    assert_eq!(world.view(third, |view| view.param()), Some(bullet));
+}
+
+/// Back must do something each time.
+#[test]
+fn back_after_a_param_between_two_others_is_gone() {
+    let world = World::sekiro();
+    let (bullet, gone) = (world.doc("Bullet"), world.doc("BehaviorParam"));
+    let select = |param: DocId| {
+        world.call::<()>("param/view/select-param", json!({ "view": 0, "param": param })).unwrap();
+    };
+    let forget = || {
+        let forget = |project: &mut Project| {
+            ParamViews::forget(project, &[gone]);
+            Ok(())
+        };
+        world.edit(forget).unwrap();
+    };
+    let state = || world.view(0, |view| (view.param(), view.rows().to_vec(), view.can_go_back()));
+    let back = || {
+        world.call::<()>("param/view/back", json!({ "view": 0 })).unwrap();
+        state()
+    };
+    let rows = world.select("Bullet", &[2, 3]);
+    world.select("BehaviorParam", &[1]);
+    select(bullet);
+    forget();
+    assert_eq!(state(), (Some(bullet), rows.clone(), true));
+    assert_eq!(back(), (Some(bullet), Vec::new(), false));
+
+    world.select("Bullet", &[2]);
+    world.select("BehaviorParam", &[1]);
+    select(bullet);
+    let attacks = world.doc("AtkParam_Npc");
+    select(attacks);
+    forget();
+    assert_eq!(back(), (Some(bullet), vec![rows[0]], true));
+    assert_eq!(back(), (Some(bullet), Vec::new(), false));
+}
+
+#[test]
 fn views_stay_when_the_params_are_read_again() {
     let world = World::sekiro();
     world.select("Bullet", &[2]);

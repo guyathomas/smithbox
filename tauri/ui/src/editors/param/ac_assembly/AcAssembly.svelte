@@ -47,7 +47,7 @@
 
   // Also after the params were loaded again, which closes the designs
   $effect(() => {
-    if (panel?.isAvailable && !panel.isLoaded && !loadError) void load()
+    if (panel && !panel.isLoaded && !loadError) void load()
   })
 
   let isSaving = $state(false)
@@ -78,8 +78,6 @@
 
 {#if answer.error && !panel}
   <ErrorPanel error={answer.error} onretry={answer.refresh} />
-{:else if panel && !panel.isAvailable}
-  <EmptyState title={t('PARAM_AcAssembly_Other_Game')} />
 {:else if panel && !panel.isLoaded}
   {#if loadError}
     <ErrorPanel error={loadError} onretry={load} />

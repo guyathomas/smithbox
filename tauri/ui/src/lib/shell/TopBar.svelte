@@ -6,6 +6,7 @@
   import { menus as defined, panelsOf, type Context } from './define'
   import { groupBy } from './group'
   import LogLine from './LogLine.svelte'
+  import Notice from './Notice.svelte'
   import ProjectSwitcher from './ProjectSwitcher.svelte'
   import { report } from './report'
   import { activeContext, redo, saveAll, saveCurrent, settings, shell, undo } from './state.svelte'
@@ -17,6 +18,9 @@
   const more = $derived(
     [...defined.values()].filter((one) => one.editor === shell.editor && (!one.owner || one.owner.current)),
   )
+
+  const project = $derived(context?.api?.id)
+  const notices = $derived(more.flatMap(({ notice }) => notice ?? []))
 
   /** Of the active history, for the names in the menu. */
   let steps = $state.raw<Steps>()
@@ -178,6 +182,11 @@
 <header class="bar">
   <ProjectSwitcher />
   <MenuBar label={t('SHELL_Menu')} {menus} />
+  {#if project !== undefined}
+    {#key project}
+      {#each notices as load (load)}<Notice {load} {project} />{/each}
+    {/key}
+  {/if}
   <div class="logs">
     {#if settings.Logger_Enable_Action_Log}<LogLine name="actions" />{/if}
     {#if settings.Logger_Enable_Warning_Log}<LogLine name="warnings" />{/if}
@@ -200,7 +209,7 @@
 
   .logs {
     display: flex;
-    flex: 1;
+    flex: 1 100 16rem;
     align-items: center;
     min-width: 0;
     margin-left: 0.8rem;
