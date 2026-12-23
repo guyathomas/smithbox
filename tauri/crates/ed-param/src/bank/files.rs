@@ -1,10 +1,9 @@
 //! Which files have the params of each game, and what is particular to them.
 
 use sb_containers::{Bnd3, Bnd4, DcxType, Game, ReadOptions};
-use sb_contract::{AppError, ProjectType, Result};
+use sb_contract::{ProjectType, Result};
 use sb_params::Param;
 use sb_project::vfs::VfsPath;
-use sb_settings::{ParamSaveCompressionType, Settings};
 
 /// A file with params that was read.
 #[derive(Debug, Clone)]
@@ -119,56 +118,6 @@ pub(super) fn wanted(game: ProjectType) -> Vec<Wanted> {
 /// Whether params can have a type that isn't theirs or none, so that `Param Type Info.json` has it.
 pub(super) fn has_tentative_types(game: ProjectType) -> bool {
     matches!(game, ProjectType::AC6 | ProjectType::SDT | ProjectType::DS3)
-}
-
-pub(super) fn containers_game(game: ProjectType) -> Result<Game> {
-    Ok(match game {
-        ProjectType::DES => Game::Des,
-        ProjectType::DS1 => Game::Ds1,
-        ProjectType::DS1R => Game::Ds1r,
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        ProjectType::Undefined => return Err(AppError::unsupported("The project has no game")),
-    })
-}
-
-pub(super) fn read_options(game: Game, settings: &Settings) -> ReadOptions {
-    let dcx_fallback = settings.program.System_Apply_DCX_Heuristic.then(|| DcxType::fallback_for(game)).flatten();
-    ReadOptions { ignore_asserts: settings.program.System_Ignore_Read_Asserts, dcx_fallback }
-}
-
-/// The compression that the user wants for all saved params (`ParamSaveCompression`). `None` for that of each file.
-/// Elden Ring and Sekiro can't read KRAK_MAX, and the setting may have been made for another game.
-pub(super) fn compression_override(game: ProjectType, settings: &Settings) -> Option<DcxType> {
-    use ParamSaveCompressionType as Setting;
-    let setting = settings.param_editor.ParamEditor_CompressionOverride;
-    Some(match setting {
-        Setting::Default => return None,
-        Setting::None => DcxType::None,
-        Setting::Zlib => DcxType::Zlib,
-        Setting::DCP_EDGE => DcxType::DcpEdge,
-        Setting::DCP_DFLT => DcxType::DcpDflt,
-        Setting::DCX_ZSTD => DcxType::DcxZstd,
-        Setting::DCX_EDGE => DcxType::DcxEdge,
-        Setting::DCX_DFLT_10000_24_9 => DcxType::DcxDflt10000_24_9,
-        Setting::DCX_DFLT_10000_44_9 => DcxType::DcxDflt10000_44_9,
-        Setting::DCX_DFLT_11000_44_8 => DcxType::DcxDflt11000_44_8,
-        Setting::DCX_DFLT_11000_44_9 => DcxType::DcxDflt11000_44_9,
-        Setting::DCX_DFLT_11000_44_9_15 => DcxType::DcxDflt11000_44_9_15,
-        Setting::DCX_KRAK => DcxType::DcxKrak,
-        Setting::DCX_KRAK_MAX if matches!(game, ProjectType::ER | ProjectType::SDT) => return None,
-        Setting::DCX_KRAK_MAX => DcxType::DcxKrakMax,
-        // One of a newer program
-        _ => return None,
-    })
 }
 
 /// Rows that a patch of Elden Ring made longer, in params of mods that were only half brought to that version. The new

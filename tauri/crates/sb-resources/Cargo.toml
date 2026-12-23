@@ -1,0 +1,7 @@
+[package]
+name = "sb-resources"
+description = "What the renderer needs to know about the game's data before it draws it. No GPU"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true

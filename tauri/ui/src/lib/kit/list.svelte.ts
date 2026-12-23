@@ -58,6 +58,8 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   let because: 'args' | 'change' = 'change'
   let rowsStale = false
   let sourceStale = false
+  /** How often the rows of this very range were asked for and didn't come. */
+  let tries = 0
   /** Changes that came while the list was being made, when it wasn't known yet which documents it is made from. */
   let early: DocChanged[] | undefined
 
@@ -111,7 +113,7 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
   async function work() {
     pumping = true
     let retried = false
-    let tries = 0
+    tries = 0
     while (!ended) {
       try {
         if (sourceStale) {
@@ -223,6 +225,8 @@ export function listOf({ api, source, args, view, outdated, onrebuilt }: ListOpt
     row: (index: number): ListRow | undefined => loaded.rows[index - loaded.first],
 
     setRange(first: number, last: number) {
+      // Answers for where the list was before are no reason to give up on where it is now
+      if (first !== range.first || last !== range.last) tries = 0
       range = { first, last }
       pump()
     },
