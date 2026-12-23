@@ -752,6 +752,7 @@ struct Actions {
     start: Vec<FmgState>,
     cases: Vec<ActionCase>,
     groups: Vec<GroupCase>,
+    views: Vec<Vec<String>>,
 }
 
 /// The ID, the entries as they are listed, and the hash of the bytes that a save writes.
@@ -920,6 +921,44 @@ fn actions_do_what_those_of_csharp_do() {
         assert_eq!(ids(), done_ids, "{at}");
         for _ in 0..steps {
             world.edit(|project| project.undo(HISTORY)).unwrap();
+        }
+    }
+}
+
+/// Two views change the same entries, each with undo and redo. What one of them finds removed or changed by the other never
+/// stops it.
+#[test]
+fn two_views_do_what_those_of_csharp_do() {
+    let actions: Actions = fixture("actions");
+    assert!(actions.views.iter().map(Vec::len).sum::<usize>() > 1000);
+    let world = World::edited();
+    for (number, lines) in actions.views.iter().enumerate() {
+        load(&world.cx()).unwrap();
+        for (step, line) in lines.iter().enumerate() {
+            let at = format!("sequence {number}, step {step}: {line}");
+            let parts: Vec<_> = line.split(' ').collect();
+            let part = |index: usize| parts[index].parse::<i32>().unwrap();
+            let history = HistoryId { editor: "text", view: part(0) as u32 };
+            world.edit(|project| {
+                match parts[1] {
+                    "Undo" => assert!(project.undo(history)?.is_some(), "{at}"),
+                    "Redo" => assert!(project.redo(history)?.is_some(), "{at}"),
+                    kind => {
+                        let (kind, file, text) = (kind.to_owned(), ITEM.to_owned(), Some(format!("text {}", parts[5])));
+                        let edit = EditOf { kind, file, fmg: part(2), index: part(3), id: part(4), text };
+                        let action = action_for(project, &edit)?.unwrap();
+                        project.execute(history, action)?;
+                    }
+                }
+                let mut now = String::new();
+                for (fmg, entries, _) in state(project, ITEM).iter().filter(|fmg| [10, 20].contains(&fmg.0)) {
+                    for (id, text) in entries {
+                        now.push_str(&format!("{fmg} {id} {}\n", text.as_deref().unwrap_or("null")));
+                    }
+                }
+                assert_eq!(hash(now.as_bytes()), parts[6], "{at}\n{now}");
+                Ok(())
+            });
         }
     }
 }
@@ -1360,15 +1399,16 @@ fn actions_keep_the_rules() {
                 })
             };
         }
+        // With the entry that each leads to: of an entry that is given twice only the last one counts
         let all: [(u32, Make<'_>); 6] = [
             (
-                entries[1],
+                entries[0],
                 make!(|project, entries, _, _| {
                     SetTexts::new(project, [1, 0, 2, 3, 1].map(|i| (entries[i], Some(format!("text {i}")))).to_vec())
                 }),
             ),
             (
-                entries[2],
+                entries[0],
                 make!(|project, entries, _, _| {
                     SetIds::new(
                         project,
@@ -1445,28 +1485,132 @@ fn an_action_that_does_nothing_is_no_step() {
     });
 }
 
-/// Two views edit the same entries, so that an undo in one finds them otherwise than it left them.
+/// One view deletes entries that steps of another one are about. Those steps go on being undone and redone, so that the
+/// older ones can be reached, also when the other view is closed.
 #[test]
-fn an_undo_after_an_edit_in_another_view() {
+fn steps_about_entries_that_are_gone() {
+    let world = World::edited();
+    let other = HistoryId { editor: "text", view: 4 };
+    let start = fixture::<Actions>("actions").start;
+    let read = |project: &Project, entry: u32| {
+        let banks = project.parts.get::<TextBanks>().unwrap();
+        banks.find(entry).map(|(doc, index)| doc.entries()[index].text.clone().unwrap_or_default())
+    };
+    for is_closed in [false, true] {
+        world.edit(|project| {
+            let entries = uids(project, ITEM).concat();
+            let set = |entry: u32, text: &str| vec![(entry, Some(text.to_owned()))];
+            let kept = entries[0];
+            let old = read(project, kept);
+            project.execute(HISTORY, Box::new(SetTexts::new(project, set(kept, "older"))?.unwrap()))?;
+            // Several actions on several entries, some of which stay
+            let texts = [set(entries[1], "a"), set(entries[2], "b"), set(entries[3], "c")].concat();
+            project.execute(HISTORY, Box::new(SetTexts::new(project, texts)?.unwrap()))?;
+            let ids = vec![(entries[1], 5000), (entries[2], 5001), (entries[4], 5002)];
+            project.execute(HISTORY, Box::new(SetIds::new(project, ids)?.unwrap()))?;
+            let copies = AddEntries::copies(project, &[(entries[1], 6000), (entries[5], 6001)])?.unwrap();
+            let copied = copies.entries();
+            project.execute(HISTORY, Box::new(copies))?;
+            let delete = DeleteEntries::new(project, vec![entries[6], entries[7]])?.unwrap();
+            project.execute(HISTORY, Box::new(delete))?;
+            let done = state(project, ITEM);
+
+            let gone = vec![entries[1], entries[2], copied[0]];
+            project.execute(other, Box::new(DeleteEntries::new(project, gone)?.unwrap()))?;
+            if is_closed {
+                project.forget(other)?;
+            }
+            for _ in 0..5 {
+                assert!(project.undo(HISTORY)?.is_some());
+            }
+            assert_eq!((read(project, kept), read(project, entries[1])), (old, None));
+            assert_eq!(project.undo(HISTORY)?, None);
+            if is_closed {
+                let left: Vec<_> = uids(project, ITEM).concat();
+                assert_eq!(
+                    left,
+                    entries
+                        .iter()
+                        .filter(|entry| ![entries[1], entries[2]].contains(entry))
+                        .copied()
+                        .collect::<Vec<_>>()
+                );
+                return Ok(());
+            }
+            for _ in 0..5 {
+                assert!(project.redo(HISTORY)?.is_some());
+            }
+            // What was done to them meanwhile is in them
+            project.undo(other)?.unwrap();
+            let sorted = |mut state: Vec<FmgState>| {
+                state.iter_mut().for_each(|fmg| fmg.1.sort());
+                state.into_iter().map(|(id, entries, _)| (id, entries)).collect::<Vec<_>>()
+            };
+            assert_eq!(sorted(state(project, ITEM)), sorted(done));
+            for _ in 0..5 {
+                project.undo(HISTORY)?.unwrap();
+            }
+            assert_eq!(sorted(state(project, ITEM)), sorted(start.clone()));
+            Ok(())
+        });
+        load(&world.cx()).unwrap();
+    }
+}
+
+/// One view adds an entry and another deletes it. Whatever is undone and redone then, it is there once; in C# it can be in the
+/// list twice.
+#[test]
+fn an_entry_is_there_once() {
     let world = World::edited();
     let other = HistoryId { editor: "text", view: 4 };
     world.edit(|project| {
-        let entry = {
-            let banks = project.parts.get::<TextBanks>()?;
-            uid(banks, doc(banks, ITEM, 10), 2)
-        };
-        let set = SetTexts::new(project, vec![(entry, Some("first".to_owned()))])?.unwrap();
-        project.execute(HISTORY, Box::new(set))?;
-        let delete = DeleteEntries::new(project, vec![entry])?.unwrap();
-        project.execute(other, Box::new(delete))?;
-        let before = state(project, ITEM);
-        assert_eq!(project.undo(HISTORY).unwrap_err().code, ErrorCode::NotFound);
-        assert_eq!(state(project, ITEM), before);
-        project.undo(other)?.unwrap();
+        let fmg = doc(project.parts.get::<TextBanks>()?, ITEM, 10);
+        let add = AddEntries::new(project, vec![NewEntry { fmg, id: 103, text: None }])?.unwrap();
+        let entry = add.entries()[0];
+        let count = |project: &Project| uids(project, ITEM).concat().iter().filter(|uid| **uid == entry).count();
+        project.execute(HISTORY, Box::new(add))?;
+        project.execute(other, Box::new(DeleteEntries::new(project, vec![entry])?.unwrap()))?;
         project.undo(HISTORY)?.unwrap();
-        assert_eq!(state(project, ITEM), fixture::<Actions>("actions").start);
+        project.undo(other)?.unwrap();
+        assert_eq!(count(project), 1);
+        project.redo(HISTORY)?.unwrap();
+        assert_eq!(count(project), 1);
+        project.undo(HISTORY)?.unwrap();
+        assert_eq!(count(project), 0);
+        project.redo(other)?.unwrap();
+        project.redo(HISTORY)?.unwrap();
+        project.undo(other)?.unwrap();
+        assert_eq!(count(project), 1);
+        assert_eq!(uids(project, ITEM)[0].len(), 10);
         Ok(())
     });
+}
+
+/// As if they were made one after another, so the last one counts, also when it is what was there.
+#[test]
+fn the_same_entry_twice_in_one_edit() {
+    let world = World::edited();
+    let entry = world.read(|_, banks| uid(banks, doc(banks, ITEM, 10), 0));
+    let old = |world: &World| world.read(|project, _| state(project, ITEM));
+    let start = old(&world);
+    let text = start[0].1[0].1.clone().unwrap();
+    let set = |texts: &[&str]| {
+        let changes: Vec<_> = texts.iter().map(|text| json!({ "entry": entry, "text": text })).collect();
+        world.call("text/entry/set-text", json!({ "view": 3, "changes": changes })).unwrap()
+    };
+    assert_eq!(set(&["x", &text]), json!(null));
+    assert_eq!(old(&world), start);
+    assert_eq!(set(&["x", &text, "y"])["ids"], json!({ "These": [entry] }));
+    assert_eq!(old(&world)[0].1[0].1.as_deref(), Some("y"));
+    world.edit(|project| {
+        project.undo(HISTORY)?;
+        assert!(SetIds::new(project, vec![(entry, 5), (entry, 100)])?.is_none());
+        let action = SetIds::new(project, vec![(entry, 5), (entry, 150)])?.unwrap();
+        project.execute(HISTORY, Box::new(action))?;
+        assert_eq!(state(project, ITEM)[0].1[5].0, 150);
+        project.undo(HISTORY)
+    });
+    assert_eq!(old(&world), start);
 }
 
 // Saving

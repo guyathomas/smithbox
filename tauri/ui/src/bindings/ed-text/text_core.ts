@@ -96,7 +96,7 @@ grouped: boolean | null, };
 
 export type SetEntryTexts = { view: number, 
 /**
- * All of them are one step to undo. Those that change nothing are left out.
+ * All of them are one step to undo. Of several for one entry the last one counts. Those that change nothing are left out.
  */
 changes: Array<TextChange>, };
 
