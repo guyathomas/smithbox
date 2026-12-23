@@ -15,10 +15,6 @@ default = ["built-page"]
 # Shows the page that is built into the program. Without it the page comes from `pnpm dev`
 built-page = ["tauri/custom-protocol"]
 
-[lints.cargo]
-# Until core-app-host is written
-unused_dependencies = "allow"
-
 [build-dependencies]
 tauri-build.workspace = true
 
@@ -45,4 +41,4 @@ tauri-plugin-dialog.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 webview2-com = "0.39" # as wry
-windows = { workspace = true, features = ["Win32_Foundation"] }
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
