@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use sb_io::numerics::Plane;
 use sb_io::{Matrix4x4, Quaternion, Vector2, Vector3, Vector4};
 
 struct Outputs<'a> {
@@ -189,4 +190,26 @@ fn matches_dotnet() {
     let report: Vec<String> =
         out.wrong.iter().map(|(name, cases)| format!("{name}: {} cases, {}", cases.len(), cases[0])).collect();
     assert!(report.is_empty(), "{} functions differ:\n{}", report.len(), report.join("\n"));
+}
+
+/// NumericsPlaneFixtures.cs
+#[test]
+fn planes_match_dotnet() {
+    let data = std::fs::read(format!("{}/tests/fixtures/numerics_plane.bin", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    let floats: Vec<f32> = data.as_chunks::<4>().0.iter().map(|&w| f32::from_le_bytes(w)).collect();
+
+    let mut out = Outputs { expected: [].iter(), case: 0, wrong: BTreeMap::new() };
+    let cases = floats.as_chunks::<13>().0;
+    assert_eq!(cases.len(), 160);
+    for (case, values) in cases.iter().enumerate() {
+        let (f, expected) = values.split_at(7);
+        (out.case, out.expected) = (case, expected.iter());
+
+        let (plane, point) = (Plane::new(vector4(f).xyz(), f[3]), Vector3::new(f[4], f[5], f[6]));
+        let normalized = plane.normalize();
+        out.exact("Plane.Normalize", normalized.normal.extend(normalized.d));
+        out.exact("Plane.DotCoordinate", plane.dot_coordinate(point));
+        out.exact("Plane.DotCoordinate, normalized", normalized.dot_coordinate(point));
+    }
+    assert!(out.wrong.is_empty(), "{:#?}", out.wrong);
 }
