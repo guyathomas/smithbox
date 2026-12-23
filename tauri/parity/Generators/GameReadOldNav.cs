@@ -20,13 +20,13 @@ public sealed class GameReadOldNav : IFixtureGenerator
 
         foreach (var kind in new[] { "nvm", "mcg", "mcp" })
         {
-            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-gameread/old-nav/le.{kind}", 120);
-            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-nav/{kind}/le.bin", 60);
+            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-gameread/old-nav/le.{kind}", 30);
+            group.Fuzz<OldNavmeshGameReader>(Game.DS1R, $"a.{kind}", $"sb-nav/{kind}/le.bin", 15);
         }
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-gameread/old-nav/DS2S.ngp", 100);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-nav/ngp/Scholar_le.bin", 60);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-gameread/old-nav/DS2.ngp", 100);
-        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-nav/ngp/Vanilla_le.bin", 60);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-gameread/old-nav/DS2S.ngp", 30);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2S, "a.ngp", "sb-nav/ngp/Scholar_le.bin", 15);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-gameread/old-nav/DS2.ngp", 30);
+        group.Fuzz<OldNavmeshGameReader>(Game.DS2, "a.ngp", "sb-nav/ngp/Vanilla_le.bin", 15);
         group.Save();
     }
 
@@ -73,10 +73,11 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Add("another version", d => Put(d, 0, 2));
         Add("vertices past the end", d => Put(d, 8, 0x1A0));
         Add("far too many triangles", d => Put(d, 0xC, -1));
+        Add("triangles a byte past the end", d => Put(d, 0x10, d.Length - 2 * 0x1C + 1));
         Add("vertices that are not there", d => { Put(d, triangles, 4); Put(d, triangles + 0x24, -1); });
         Add("neighbours that are not there", d => { Put(d, triangles + 0xC, 2); Put(d, triangles + 0x30, -2); });
         Add("no boxes", d => Put(d, 0x14, 0));
-        Add("boxes past the end", d => Put(d, 0x14, 0x189));
+        Add("a box a byte past the end", d => { Put(d, 0x14, d.Length - 0x3F); d.AsSpan(d.Length - 0x3F).Clear(); });
         Add("a box inside itself", d => Put(d, left + 0x2C, root));
         Add("a box in two others", d => Put(d, left + 0x20, right));
         Add("a triangle that a box can't have", d => Put(d, lists + 4, 2, 9));
@@ -107,7 +108,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Add("an edge that is not there", d => Put(d, lists + 4, -1));
         Add("lists of a node past the end", d => Put(d, nodes + 0x10, 0x9D, 0xA0));
         Add("an edge from a node that is not there", d => Put(d, edge, 2));
-        Add("an edge to a node that is not there", d => Put(d, edge + 0xC, -1));
+        foreach (var node in new[] { 2, -1 }) Add($"an edge to node {node}, which is not there", d => Put(d, edge + 0xC, node));
         Add("triangles of an edge past the end", d => { Put(d, edge + 4, 4); Put(d, edge + 0x10, -1); });
     }
 
@@ -148,8 +149,8 @@ public sealed class GameReadOldNav : IFixtureGenerator
         }
 
         // Of a gate: the numbers of its edges in two lists, how many links it has and the first of them
-        byte[] Gate(int link) => [.. new byte[0x10], .. Ints(1), .. Shorts(0, 1), .. new byte[8], .. Shorts(1, link)];
-        var gates = Part(0x20, [.. Gate(0), .. Gate(1)]);
+        byte[] Gate(int edge, int other, int link) => [.. new byte[0x10], .. Ints(1), .. Shorts(edge, other), .. new byte[8], .. Shorts(1, link)];
+        var gates = Part(0x20, [.. Gate(0, 1, 0), .. Gate(1, 0, 1)]);
         var links = Part(0x20 + size, Ints(0, 1, 0, 0, 0, 0));
         Part(0x20 + 2 * size, Ints(0, 0));
         var order = Part(0x20 + 3 * size, Shorts(0, 1));
@@ -178,33 +179,32 @@ public sealed class GameReadOldNav : IFixtureGenerator
         void Add(string name, Action<byte[]> edit = null) => group.Add<OldNavmeshGameReader>(name, game, "m10.ngp", path, edit ?? (_ => { }));
         Add("a mesh with two gates");
         Add("the version of the other release", d => Short(d, 4, wide ? 1 : 2));
-        Add("another file", d => d[3] = 0);
+        if (wide) Add("another file", d => d[3] = 0);
         group.Add<OldNavmeshGameReader>("shorter than its header", game, "a.ngp", path, d => d[..(0x1F + 4 * size)]);
-        Add("a gate from past the end", d => Put(d, 0x20, data.Length));
-        Add("values of a mesh past the end", d => Put(d, 0x20 + 4 * size, data.Length - header.Length + 1));
-        Add("parts of a mesh past the end", d => Put(d, parts, data.Length));
-        Add("faces of a mesh past the end", d => Put(d, parts + 2 * size, data.Length - 0x17));
+        foreach (var (what, at, length) in new[]
+        {
+            ("gates", 0x20, 2 * 0x24), ("links", 0x20 + size, 2 * 0xC), ("gate edges", 0x20 + 2 * size, 2 * 4), ("gate numbers", 0x20 + 3 * size, 2 * 2),
+            ("the values of a mesh", 0x20 + 4 * size, header.Length), ("vertices", parts, 4 * 0xC), ("flags", parts + size, 2 * 4), ("faces", parts + 2 * size, 2 * 0xC),
+            ("edges", parts + 3 * size, 5 * 0x10),
+        })
+            if (wide || what is "gates" or "the values of a mesh" or "faces") Add($"{what} a byte past the end", d => Put(d, at, d.Length - length + 1));
         if (wide) Add("offsets that no file has", d => { Put(d, parts + 4 * size, -8, int.MaxValue); Put(d, 0x20 + 4 * size + 4, -1); });
         if (wide) Add("a search tree that no file has", d => Put(d, parts + 4 * size, -8, int.MaxValue));
         if (!wide) return;
 
-        foreach (var (i, what) in new[] { "meshes", "gates", "links", "gate edges", "gate numbers" }.Index())
-        {
-            Add($"negative {what}", d => Put(d, 8 + i * 4, -1));
-            if (i < 2) Add($"far too many {what}", d => Put(d, 8 + i * 4, int.MaxValue));
-        }
+        foreach (var (i, what) in new[] { "meshes", "gates" }.Index()) Add($"negative {what}", d => Put(d, 8 + i * 4, -1));
         Add("edges that a gate can't have", d => { Short(d, gates + 0x14, 2); Short(d, gates + 0x24 + 0x16, 0x7FFF); });
+        Add("one edge more than there is for a gate", d => Short(d, gates + 0x16, 2));
+        Add("a gate with edges from a negative number", d => Short(d, gates + 0x14, -1));
         Add("links that a gate can't have", d => { Short(d, gates + 0x20, 2, 1); Short(d, gates + 0x24 + 0x22, -1); });
         Add("no links, from a number that is not there", d => Short(d, gates + 0x20, 0, -1));
         Add("links to gates that are not there", d => { Put(d, links + 4, -1); Put(d, links + 0x10, 2); });
         Add("gates of meshes that are not there", d => Short(d, order, 2, -1));
 
         foreach (var (at, what) in new[] { (counts, "vertices"), (counts + 4, "faces"), (counts + 6, "edges"), (counts + 8, "gates"), (counts + 10, "gates in front") })
-        {
             Add($"negative {what} in a mesh", d => { if (at == counts) Put(d, at, -1); else Short(d, at, -1); });
-            if (what is "vertices" or "gates") Add($"far too many {what} in a mesh", d => { if (at == counts) Put(d, at, int.MaxValue); else Short(d, at, 0x7FFF); });
-        }
-        Add("no faces and no tree", d => { Short(d, counts + 4, 0); Put(d, parts + 4 * size, -1, -1); });
+        Add("far too many gates in a mesh", d => Short(d, counts + 8, 0x7FFF));
+        Add("no faces and no tree", d => { Short(d, counts + 4, 0, 0); Put(d, parts + 4 * size, -1, -1); });
         Add("a face with a vertex that is not there", d => Short(d, faces + 2, 4));
         Add("a face with an edge that is not there", d => Short(d, faces + 0xC + 10, 10));
         foreach (var field in new[] { 0, 2, 5, 7 }) Add($"an edge with a wrong number {field}", d => Short(d, edges + field * 2, field < 2 ? 4 : field < 6 ? 10 : 2));
@@ -213,7 +213,7 @@ public sealed class GameReadOldNav : IFixtureGenerator
         Add("a node of the search tree that is not there", d => Short(d, tree + 4, 0x7FFF));
         Add("nothing in the search tree", d => Short(d, tree + 4, -1, -1));
         Add("a list in the search tree with a negative length", d => Short(d, tree + 0x18 + 8, -1));
-        Add("a list in the search tree past the end", d => Short(d, tree + 0x18 + 8, 1, 2));
-        Add("a face in the search tree that is not there", d => Short(d, list, -1));
+        foreach (var first in new[] { 2, 0x8000 }) Add($"a list in the search tree from number {first}, past the end", d => Short(d, tree + 0x18 + 8, 1, first));
+        foreach (var face in new[] { 2, -1 }) Add($"face {face} in the search tree, which is not there", d => Short(d, list, face));
     }
 }

@@ -5,6 +5,7 @@ use indexmap::IndexMap;
 
 use crate::checker::without_end;
 use crate::formats::binder3::AnibndFile;
+use crate::havok::SLOW_STEP;
 use crate::reader::GameFileReader;
 use crate::{GameFile, GameReadReport, GameReadSeverity, ReadError};
 
@@ -35,8 +36,7 @@ impl GameFileReader for AnibndTaeReader {
         let contents = Contents::of(&files, report.game.first_generation);
         let animations = find_animations(file, report, &contents)?;
         if !report.game.first_generation {
-            check_imports(report, &animations, &contents.motions);
-            return Ok(());
+            return check_imports(file, report, &animations, &contents.motions);
         }
 
         // The player's motions are spread over many archives, and others can name more archives too (1405217E0, 140521680)
@@ -150,6 +150,7 @@ fn find_animations(file: GameFile, report: &mut GameReadReport, contents: &Conte
     }
 
     for (slot, id, tae, animation) in strays {
+        file.count(tae.len())?;
         if slot != 0 {
             report.wrong(
                 "TAE-IdRange",
@@ -194,13 +195,20 @@ fn check_old_imports(report: &mut GameReadReport, animations: &Animations, motio
     }
 }
 
-fn check_imports(report: &mut GameReadReport, animations: &Animations, motions: &HashSet<u32>) {
+fn check_imports(
+    file: GameFile,
+    report: &mut GameReadReport,
+    animations: &Animations,
+    motions: &HashSet<u32>,
+) -> Result<(), ReadError> {
     for (id, animation) in animations {
         let Some(mut at) = animation.import else { continue };
         let mut target = animations.get(&at);
         // 1401B51B0 follows at most 30
         for _ in 0..30 {
             let Some(next) = target.and_then(|target| target.import) else { break };
+            // Each step is a look into a table that can be large
+            file.count(8)?;
             at = next;
             target = animations.get(&at);
         }
@@ -234,6 +242,7 @@ fn check_imports(report: &mut GameReadReport, animations: &Animations, motions: 
             );
         }
     }
+    Ok(())
 }
 
 /// The animations the game would find in a time act. Stops quietly at bad data: the reader of time acts reports that.
@@ -272,6 +281,7 @@ fn animations_of(file: GameFile) -> Result<Animations, ReadError> {
             }
             let has_events = file.u16(body + 0x20)? > 0 && file.u32(body + 0x24)? > 0;
             let animation = Animation { import: import_of(file, body)?, has_events, offset: entry };
+            file.count(SLOW_STEP)?;
             found.entry((first + n) as u32).or_insert(animation);
         }
     }
@@ -321,6 +331,7 @@ fn old_animations(file: GameFile) -> Result<Animations, ReadError> {
                 continue;
             }
             let animation = Animation { import: old_import_of(file, body)?, has_events: true, offset: entry };
+            file.count(SLOW_STEP)?;
             found.entry((first + n) as u32).or_insert(animation);
         }
     }

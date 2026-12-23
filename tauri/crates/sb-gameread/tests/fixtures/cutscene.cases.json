@@ -5,7 +5,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -17,7 +17,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -34,7 +34,7 @@
     "Game": "NR",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -46,7 +46,7 @@
     "Game": "NR",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -64,7 +64,7 @@
     "Game": "AC6",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -76,7 +76,7 @@
     "Game": "AC6",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -93,7 +93,7 @@
     "Game": "SDT",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -105,7 +105,7 @@
     "Game": "SDT",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -122,7 +122,7 @@
     "Game": "DS3",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -134,7 +134,7 @@
     "Game": "DS3",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -151,7 +151,7 @@
     "Game": "DS2S",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -163,7 +163,7 @@
     "Game": "DS2S",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 0,
@@ -180,7 +180,7 @@
     "Game": "DS1R",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -192,7 +192,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -209,7 +209,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -227,7 +227,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 33,
@@ -244,7 +244,7 @@
     "Game": "NR",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -262,7 +262,7 @@
     "Game": "NR",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 5,
@@ -280,7 +280,7 @@
     "Game": "NR",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 33,
@@ -298,7 +298,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 8,
@@ -316,7 +316,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 8,
@@ -333,7 +333,7 @@
     "Game": "ER",
     "As": "s10.MQB",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "loads"
@@ -345,7 +345,7 @@
     "Game": "ER",
     "As": "mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "not for this reader"
@@ -357,7 +357,7 @@
     "Game": "ER",
     "As": "s10.mqb.bak",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [],
     "Report": [
       "not for this reader"
@@ -382,7 +382,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 3,
@@ -400,7 +400,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 4,
@@ -418,7 +418,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 6,
@@ -436,7 +436,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 12,
@@ -454,7 +454,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 20,
@@ -567,11 +567,11 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 1650,
+    "Length": 1802,
     "Edits": [],
     "Report": [
       "- Fatal MQB-Sequence 848 The animation of Number of cut0010 is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Data 1611 The timelines of cut0010 run past the end of the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Data 1763 The timelines of cut0010 run past the end of the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -581,12 +581,12 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 1655,
+    "Length": 1807,
     "Edits": [],
     "Report": [
       "- Fatal MQB-Sequence 848 The animation of Number of cut0010 is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Data 1655 The parameters of timeline 0 of cut0010 run past the end of the file. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Timeline 1631 The list of events of timeline 1 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Data 1807 The parameters of timeline 0 of cut0010 run past the end of the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1783 The list of events of timeline 1 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
       "- Fatal MQB-Path 16 The list of file paths is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
@@ -597,7 +597,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 1847,
+    "Length": 1999,
     "Edits": [],
     "Report": [
       "- Fatal MQB-Path 16 The list of file paths is outside the file. The game doesn't check this and will likely crash.",
@@ -610,10 +610,10 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2009,
+    "Length": 2161,
     "Edits": [],
     "Report": [
-      "- Fatal MQB-Path 1835 The file path of resource 1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Path 1987 The file path of resource 1 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -623,7 +623,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 112,
@@ -631,11 +631,9 @@
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1652 The animation of parameter 15 of the file is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Sequence 1844 The animation of parameter 17 of the file is not where the file says. The game doesn't check this and will likely crash.",
-      "- Wrong MQB-Name 1860 The name of parameter 18 is longer than 31 characters. The game reads on into the data after it, so it doesn't find the name.",
-      "- Fatal MQB-Sequence 1940 The animation of parameter 18 of the file is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Data 1956 The parameters of the file run past the end of the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 2036 The animation of parameter 19 of the file is not where the file says. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 2132 The animation of 甀琀\u3000\u3000\u3100\u3000尀愀\u3000\u3000\u3000\u3000⸀栀欀琀 of the file is not where the file says. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Data 2148 The parameters of the file run past the end of the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -645,7 +643,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 104,
@@ -653,10 +651,9 @@
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1668 The animation of parameter 7 of resource 4 is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Sequence 1860 The animation of \u0003 of resource 4 is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Sequence 1956 The animation of \u3100\u3000开\u3000\u3000开\u3000\u3000\u3000\u3000尀挀甀琀\u3000\u3000\u3100\u3000尀愀\u3000\u3000\u3000\u3000⸀栀欀琀 of resource 4 is not where the file says. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Data 1972 The parameters of resource 4 run past the end of the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 1764 The animation of parameter 8 of resource 4 is not where the file says. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 2052 The animation of parameter 11 of resource 4 is not where the file says. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Data 2068 The parameters of resource 4 run past the end of the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -666,7 +663,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 108,
@@ -674,7 +671,7 @@
       }
     ],
     "Report": [
-      "- Fatal MQB-Data 1779 The value of parameter 0 of ٳ takes 840 bytes, which does not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Data 1931 The value of parameter 0 of ܋ takes 840 bytes, which does not fit in the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -684,7 +681,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 732,
@@ -702,7 +699,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 732,
@@ -715,16 +712,20 @@
     ]
   },
   {
-    "Name": "a type without data of its own",
+    "Name": "a length of -1 in type 9",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 832,
-        "Bytes": "14"
+        "Bytes": "09"
+      },
+      {
+        "At": 840,
+        "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
@@ -732,23 +733,58 @@
     ]
   },
   {
-    "Name": "names of 31 characters",
+    "Name": "a length of -1 in type 19",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 228,
-        "Bytes": "7795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795"
+        "At": 832,
+        "Bytes": "13"
       },
+      {
+        "At": 840,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal MQB-Data 840 The value of Number of cut0010 takes -1 bytes, which does not fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a length of -1 in type 20",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 832,
+        "Bytes": "14"
+      },
+      {
+        "At": 840,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name of 31 characters",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
       {
         "At": 564,
-        "Bytes": "7795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795"
-      },
-      {
-        "At": 660,
         "Bytes": "7795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795779577957795"
       }
     ],
@@ -762,7 +798,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 228,
@@ -790,7 +826,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 564,
@@ -817,28 +853,8 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
-      {
-        "At": 756,
-        "Bytes": "78"
-      },
-      {
-        "At": 758,
-        "Bytes": "78"
-      },
-      {
-        "At": 760,
-        "Bytes": "78"
-      },
-      {
-        "At": 762,
-        "Bytes": "78"
-      },
-      {
-        "At": 764,
-        "Bytes": "78"
-      },
       {
         "At": 766,
         "Bytes": "78"
@@ -855,7 +871,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 108,
@@ -871,12 +887,12 @@
     ]
   },
   {
-    "Name": "a resource that is not there",
+    "Name": "resource 3, which is not there",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 868,
@@ -889,12 +905,30 @@
     ]
   },
   {
+    "Name": "resource -1, which is not there",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 868,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal MQB-Resource 868 Event 0 of cut0010 uses resource -1, but the cutscene has 3. The game crashes on this.",
+      "broken"
+    ]
+  },
+  {
     "Name": "a timeline that is not there",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 872,
@@ -912,7 +946,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 872,
@@ -925,12 +959,12 @@
     ]
   },
   {
-    "Name": "an event under a negative timeline",
+    "Name": "an event under timeline -2, which is not there",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 904,
@@ -943,20 +977,55 @@
     ]
   },
   {
+    "Name": "an event under timeline 2, which is not there",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 904,
+        "Bytes": "02000000"
+      }
+    ],
+    "Report": [
+      "- Fatal MQB-Timeline 872 Event 0 of cut0010 is on timeline 0 under 2, but the cut has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event on no timeline",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 872,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "nothing to repeat",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1459,
+        "At": 1611,
         "Bytes": "00"
       }
     ],
     "Report": [
-      "- Wrong MQB-Loop 1459 Event 1 of cut0010 repeats, but the part to repeat has no length, so the game can't work out the time in it.",
+      "- Wrong MQB-Loop 1611 Event 1 of cut0010 repeats, but the part to repeat has no length, so the game can't work out the time in it.",
       "loads"
     ]
   },
@@ -966,7 +1035,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 16,
@@ -984,15 +1053,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1831,
-        "Bytes": "DB"
+        "At": 1983,
+        "Bytes": "7308"
       }
     ],
     "Report": [
-      "- Fatal MQB-Path 1831 The file path of resource 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Path 1983 The file path of resource 0 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1002,15 +1071,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1842,
+        "At": 1994,
         "Bytes": "80"
       }
     ],
     "Report": [
-      "- Fatal MQB-Path 1839 The file path of resource 2 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Path 1991 The file path of resource 2 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1020,14 +1089,14 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1831,
+        "At": 1983,
         "Bytes": "0000"
       },
       {
-        "At": 1835,
+        "At": 1987,
         "Bytes": "0000"
       }
     ],
@@ -1041,11 +1110,11 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 848,
-        "Bytes": "C007"
+        "Bytes": "5808"
       }
     ],
     "Report": [
@@ -1059,7 +1128,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 848,
@@ -1077,10 +1146,10 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1755,
+        "At": 1907,
         "Bytes": "20"
       }
     ],
@@ -1095,7 +1164,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 852,
@@ -1112,7 +1181,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 852,
@@ -1120,7 +1189,7 @@
       }
     ],
     "Report": [
-      "- Wrong MQB-Sequence 1783 The animation of Number of cut0010 has value type 0 and curve 0. The game can't play that, so the value stays the same.",
+      "- Wrong MQB-Sequence 1935 The animation of Number of cut0010 has value type 0 and curve 0. The game can't play that, so the value stays the same.",
       "loads"
     ]
   },
@@ -1130,37 +1199,41 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1759,
+        "At": 1911,
         "Bytes": "FFFFFFFF"
       },
       {
-        "At": 1771,
+        "At": 1923,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1755 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 1907 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
   {
-    "Name": "keys that are too small",
+    "Name": "a key that is too small",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1771,
+        "At": 1911,
+        "Bytes": "01"
+      },
+      {
+        "At": 1923,
         "Bytes": "0F"
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1755 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 1907 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1170,14 +1243,14 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1759,
+        "At": 1911,
         "Bytes": "00"
       },
       {
-        "At": 1771,
+        "At": 1923,
         "Bytes": "00"
       }
     ],
@@ -1191,15 +1264,19 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1767,
+        "At": 1919,
         "Bytes": "02"
+      },
+      {
+        "At": 1923,
+        "Bytes": "17"
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1755 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Sequence 1907 The keys of the animation of Number of cut0010 are outside the file, or too small. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1209,22 +1286,22 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1759,
+        "At": 1911,
         "Bytes": "02"
       },
       {
-        "At": 1767,
+        "At": 1919,
         "Bytes": "02"
       },
       {
-        "At": 1771,
+        "At": 1923,
         "Bytes": "18"
       },
       {
-        "At": 1815,
+        "At": 1967,
         "Bytes": "01"
       }
     ],
@@ -1238,33 +1315,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1767,
+        "At": 1919,
         "Bytes": "03"
       }
     ],
     "Report": [
-      "- Wrong MQB-Sequence 1755 The animation of Number of cut0010 has value type 7 and curve 3. The game can't play that, so the value stays the same.",
-      "loads"
-    ]
-  },
-  {
-    "Name": "values of type 0",
-    "Reader": "CutsceneGameReader",
-    "Game": "ER",
-    "As": "s10.mqb",
-    "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
-    "Edits": [
-      {
-        "At": 1763,
-        "Bytes": "00"
-      }
-    ],
-    "Report": [
-      "- Wrong MQB-Sequence 1755 The animation of Number of cut0010 has value type 0 and curve 0. The game can't play that, so the value stays the same.",
+      "- Wrong MQB-Sequence 1907 The animation of Number of cut0010 has value type 7 and curve 3. The game can't play that, so the value stays the same.",
       "loads"
     ]
   },
@@ -1274,10 +1333,10 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1763,
+        "At": 1915,
         "Bytes": "01"
       }
     ],
@@ -1291,10 +1350,10 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1763,
+        "At": 1915,
         "Bytes": "04"
       }
     ],
@@ -1308,28 +1367,11 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1763,
+        "At": 1915,
         "Bytes": "06"
-      }
-    ],
-    "Report": [
-      "loads"
-    ]
-  },
-  {
-    "Name": "values of type 9",
-    "Reader": "CutsceneGameReader",
-    "Game": "ER",
-    "As": "s10.mqb",
-    "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
-    "Edits": [
-      {
-        "At": 1763,
-        "Bytes": "09"
       }
     ],
     "Report": [
@@ -1342,15 +1384,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1763,
+        "At": 1915,
         "Bytes": "0A"
       }
     ],
     "Report": [
-      "- Wrong MQB-Sequence 1755 The animation of Number of cut0010 has value type 10 and curve 0. The game can't play that, so the value stays the same.",
+      "- Wrong MQB-Sequence 1907 The animation of Number of cut0010 has value type 10 and curve 0. The game can't play that, so the value stays the same.",
       "loads"
     ]
   },
@@ -1360,15 +1402,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1779,
-        "Bytes": "D807"
+        "At": 1931,
+        "Bytes": "7008"
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1779 The animation of Number of cut0010 changes a value outside the file. The game would overwrite other memory, and likely crash.",
+      "- Fatal MQB-Sequence 1931 The animation of Number of cut0010 changes a value outside the file. The game would overwrite other memory, and likely crash.",
       "broken"
     ]
   },
@@ -1378,15 +1420,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1779,
+        "At": 1931,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal MQB-Sequence 1779 The animation of Number of cut0010 changes a value outside the file. The game would overwrite other memory, and likely crash.",
+      "- Fatal MQB-Sequence 1931 The animation of Number of cut0010 changes a value outside the file. The game would overwrite other memory, and likely crash.",
       "broken"
     ]
   },
@@ -1396,15 +1438,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1779,
+        "At": 1931,
         "Bytes": "44"
       }
     ],
     "Report": [
-      "- Wrong MQB-Sequence 1779 The animation of Number of cut0010 changes something else than its own value.",
+      "- Wrong MQB-Sequence 1931 The animation of Number of cut0010 changes something else than its own value.",
       "loads"
     ]
   },
@@ -1414,15 +1456,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1779,
+        "At": 1931,
         "Bytes": "5D"
       }
     ],
     "Report": [
-      "- Wrong MQB-Sequence 1779 The animation of Number of cut0010 changes something else than its own value.",
+      "- Wrong MQB-Sequence 1931 The animation of Number of cut0010 changes something else than its own value.",
       "loads"
     ]
   },
@@ -1432,14 +1474,143 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1779,
+        "At": 1931,
         "Bytes": "5C"
       }
     ],
     "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the last value of type 3 that fits",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "03"
+      },
+      {
+        "At": 1931,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the first value of type 3 that does not fit",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "03"
+      },
+      {
+        "At": 1931,
+        "Bytes": "60"
+      }
+    ],
+    "Report": [
+      "- Wrong MQB-Sequence 1931 The animation of Number of cut0010 changes something else than its own value.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the last value of type 5 that fits",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "05"
+      },
+      {
+        "At": 1931,
+        "Bytes": "5E"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the first value of type 5 that does not fit",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "05"
+      },
+      {
+        "At": 1931,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Wrong MQB-Sequence 1931 The animation of Number of cut0010 changes something else than its own value.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the last value of type 9 that fits",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "09"
+      },
+      {
+        "At": 1931,
+        "Bytes": "58"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the first value of type 9 that does not fit",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1915,
+        "Bytes": "09"
+      },
+      {
+        "At": 1931,
+        "Bytes": "59"
+      }
+    ],
+    "Report": [
+      "- Wrong MQB-Sequence 1931 The animation of Number of cut0010 changes something else than its own value.",
       "loads"
     ]
   },
@@ -1449,19 +1620,41 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1791,
+        "At": 1943,
         "Bytes": "19"
       },
       {
-        "At": 1823,
+        "At": 1975,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Wrong MQB-KeyOrder 1799 The keys of the animation of Number of cut0010 are not in the order of their frames. The game stops at the first later key, so it plays wrong.",
+      "- Wrong MQB-KeyOrder 1951 The keys of the animation of Number of cut0010 are not in the order of their frames. The game stops at the first later key, so it plays wrong.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a key after a step back",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1943,
+        "Bytes": "19"
+      },
+      {
+        "At": 1975,
+        "Bytes": "0F"
+      }
+    ],
+    "Report": [
+      "- Wrong MQB-KeyOrder 1951 The keys of the animation of Number of cut0010 are not in the order of their frames. The game stops at the first later key, so it plays wrong.",
       "loads"
     ]
   },
@@ -1471,7 +1664,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1011,
@@ -1489,7 +1682,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1015,
@@ -1507,7 +1700,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1031,
@@ -1525,7 +1718,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1173,
@@ -1548,7 +1741,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1155,
@@ -1570,7 +1763,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1157,
@@ -1584,12 +1777,34 @@
     ]
   },
   {
+    "Name": "a key after a step back",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1045,
+        "Bytes": "F041"
+      },
+      {
+        "At": 1157,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Wrong MQB-KeyOrder 1155 Key 1 of the placement of event 0 of cut0010 is at frame 15, before the key in front of it. The game stops at the first later key, so it moves wrong.",
+      "loads"
+    ]
+  },
+  {
     "Name": "a key at no time",
     "Reader": "CutsceneGameReader",
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1157,
@@ -1607,7 +1822,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 1157,
@@ -1624,7 +1839,7 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
         "At": 648,
@@ -1642,15 +1857,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1627,
+        "At": 1779,
         "Bytes": "02000000"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1627 Timeline 0 of cut0010 is under timeline 2, but the cut has 2. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1779 Timeline 0 of cut0010 is under timeline 2, but the cut has 2. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1660,15 +1875,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1627,
+        "At": 1779,
         "Bytes": "00000000"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1627 Timeline 0 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
+      "- Fatal MQB-Timeline 1779 Timeline 0 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
       "broken"
     ]
   },
@@ -1678,15 +1893,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1647,
+        "At": 1799,
         "Bytes": "01"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1647 Timeline 1 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
+      "- Fatal MQB-Timeline 1799 Timeline 1 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
       "broken"
     ]
   },
@@ -1696,15 +1911,37 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1627,
+        "At": 1779,
         "Bytes": "01000000"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1627 Timeline 0 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
+      "- Fatal MQB-Timeline 1779 Timeline 0 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a timeline under one that is under itself",
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Length": 2163,
+    "Edits": [
+      {
+        "At": 1779,
+        "Bytes": "01000000"
+      },
+      {
+        "At": 1799,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal MQB-Timeline 1799 Timeline 1 of cut0010 is under itself, through the timelines above it. The game would never stop looking for the top, and freeze.",
       "broken"
     ]
   },
@@ -1714,15 +1951,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1611,
+        "At": 1763,
         "Bytes": "FCFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1611 The list of events of timeline 0 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1763 The list of events of timeline 0 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1732,15 +1969,15 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1615,
+        "At": 1767,
         "Bytes": "FFFFFFFF"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1611 The list of events of timeline 0 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1763 The list of events of timeline 0 of cut0010 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1750,20 +1987,20 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1651,
+        "At": 1803,
         "Bytes": "F3"
       },
       {
-        "At": 1655,
+        "At": 1807,
         "Bytes": "F303"
       }
     ],
     "Report": [
-      "- Fatal MQB-Timeline 1651 Timeline 0 of cut0010 lists an event that is not in the cut. The game doesn't check this and will likely crash.",
-      "- Fatal MQB-Timeline 1655 Timeline 1 of cut0010 lists an event that is not in the cut. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1803 Timeline 0 of cut0010 lists an event that is not in the cut. The game doesn't check this and will likely crash.",
+      "- Fatal MQB-Timeline 1807 Timeline 1 of cut0010 lists an event that is not in the cut. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -1773,11 +2010,11 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1651,
-        "Bytes": "9B05"
+        "At": 1803,
+        "Bytes": "3306"
       }
     ],
     "Report": [
@@ -1790,10 +2027,10 @@
     "Game": "ER",
     "As": "s10.mqb",
     "File": "sb-gameread/cutscene/scene.mqb",
-    "Length": 2011,
+    "Length": 2163,
     "Edits": [
       {
-        "At": 1619,
+        "At": 1771,
         "Bytes": "FFFFFFFF"
       }
     ],
@@ -1808,7 +2045,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1826,7 +2063,7 @@
     "Game": "NR",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1844,7 +2081,7 @@
     "Game": "DS3",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1862,7 +2099,7 @@
     "Game": "DS2S",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1879,7 +2116,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [],
     "Report": [
       "loads"
@@ -1891,7 +2128,7 @@
     "Game": "ER",
     "As": "S10_00_0000.REMOBND",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1909,7 +2146,7 @@
     "Game": "ER",
     "As": "s10_00_0000.objbnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1926,7 +2163,7 @@
     "Game": "ER",
     "As": "s10_00_0001.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
@@ -1943,7 +2180,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 92,
@@ -1968,7 +2205,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 164,
@@ -1986,7 +2223,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 169,
@@ -2004,33 +2241,118 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 160,
-        "Bytes": "5A09"
+        "Bytes": "F209"
       }
     ],
     "Report": [
-      "- Fatal BND-Data 136 s10.mqb (0x7DB bytes at 0x95A) is outside the archive.",
+      "- Fatal BND-Data 136 s10.mqb (0x873 bytes at 0x9F2) is outside the archive.",
       "broken"
     ]
   },
   {
-    "Name": "a cutscene that is too short",
+    "Name": "a cutscene that is too short, with a path",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "x.cutscenebnd",
+    "File": "sb-gameread/cutscene/scene.cutscenebnd",
+    "Length": 2547,
+    "Edits": [
+      {
+        "At": 144,
+        "Bytes": "8300"
+      },
+      {
+        "At": 400,
+        "Bytes": "2000"
+      },
+      {
+        "At": 416,
+        "Bytes": "30"
+      },
+      {
+        "At": 432,
+        "Bytes": "2F"
+      },
+      {
+        "At": 434,
+        "Bytes": "78"
+      },
+      {
+        "At": 436,
+        "Bytes": "2F"
+      },
+      {
+        "At": 438,
+        "Bytes": "63"
+      },
+      {
+        "At": 440,
+        "Bytes": "75"
+      },
+      {
+        "At": 442,
+        "Bytes": "74"
+      },
+      {
+        "At": 444,
+        "Bytes": "31"
+      },
+      {
+        "At": 446,
+        "Bytes": "2F"
+      },
+      {
+        "At": 448,
+        "Bytes": "61"
+      },
+      {
+        "At": 450,
+        "Bytes": "31"
+      },
+      {
+        "At": 452,
+        "Bytes": "2E"
+      },
+      {
+        "At": 454,
+        "Bytes": "68"
+      },
+      {
+        "At": 456,
+        "Bytes": "6B"
+      },
+      {
+        "At": 458,
+        "Bytes": "74"
+      },
+      {
+        "At": 488,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more paths than fit",
     "Reader": "Bnd4GameReader",
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 128,
         "Bytes": "A2"
       },
       {
-        "At": 144,
-        "Bytes": "8300"
+        "At": 488,
+        "Bytes": "2E"
       }
     ],
     "Report": [
@@ -2043,7 +2365,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2395,
+    "Length": 2547,
     "Edits": [
       {
         "At": 49,
@@ -2075,7 +2397,7 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/paths.cutscenebnd",
-    "Length": 3075,
+    "Length": 3227,
     "Edits": [],
     "Report": [
       "- Wrong MQB-Havok 136 The cutscene uses A7.HKT of cut10, but the archive has no file with the ID 100007. What it animates will not move.",
@@ -2092,38 +2414,38 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2313,
+    "Length": 2465,
     "Edits": [
       {
         "At": 144,
-        "Bytes": "89"
+        "Bytes": "21"
       },
       {
         "At": 152,
-        "Bytes": "89"
+        "Bytes": "21"
       },
       {
-        "At": 2219,
+        "At": 2371,
         "Bytes": "0000"
       },
       {
-        "At": 2301,
+        "At": 2453,
         "Bytes": "61062E"
       },
       {
-        "At": 2305,
+        "At": 2457,
         "Bytes": "68"
       },
       {
-        "At": 2307,
+        "At": 2459,
         "Bytes": "6B"
       },
       {
-        "At": 2309,
+        "At": 2461,
         "Bytes": "74"
       },
       {
-        "At": 2311,
+        "At": 2463,
         "Bytes": "00"
       }
     ],
@@ -2137,42 +2459,87 @@
     "Game": "ER",
     "As": "s10_00_0000.cutscenebnd",
     "File": "sb-gameread/cutscene/scene.cutscenebnd",
-    "Length": 2313,
+    "Length": 2465,
     "Edits": [
       {
         "At": 144,
-        "Bytes": "89"
+        "Bytes": "21"
       },
       {
         "At": 152,
-        "Bytes": "89"
+        "Bytes": "21"
       },
       {
-        "At": 2219,
+        "At": 2371,
         "Bytes": "0000"
       },
       {
-        "At": 2279,
+        "At": 2431,
         "Bytes": "31"
       },
       {
-        "At": 2301,
+        "At": 2453,
         "Bytes": "61062E"
       },
       {
-        "At": 2305,
+        "At": 2457,
         "Bytes": "68"
       },
       {
-        "At": 2307,
+        "At": 2459,
         "Bytes": "6B"
       },
       {
-        "At": 2309,
+        "At": 2461,
         "Bytes": "74"
       },
       {
-        "At": 2311,
+        "At": 2463,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a number in digits over U+FFFF",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "s10_00_0000.cutscenebnd",
+    "File": "sb-gameread/cutscene/scene.cutscenebnd",
+    "Length": 2467,
+    "Edits": [
+      {
+        "At": 144,
+        "Bytes": "23"
+      },
+      {
+        "At": 152,
+        "Bytes": "23"
+      },
+      {
+        "At": 2371,
+        "Bytes": "0000"
+      },
+      {
+        "At": 2453,
+        "Bytes": "35D8D8DF2E"
+      },
+      {
+        "At": 2459,
+        "Bytes": "68"
+      },
+      {
+        "At": 2461,
+        "Bytes": "6B"
+      },
+      {
+        "At": 2463,
+        "Bytes": "74"
+      },
+      {
+        "At": 2465,
         "Bytes": "00"
       }
     ],
