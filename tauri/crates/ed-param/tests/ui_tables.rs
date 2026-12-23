@@ -2,6 +2,7 @@
 //! param. The project here is made up from its rows.
 
 use std::fs;
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
@@ -10,6 +11,7 @@ use std::time::{Duration, Instant};
 use ed_param::assets::ParamAssets;
 use ed_param::bank::{ParamBanks, ParamEditor};
 use ed_param::edit_core::{navigate, ParamViews};
+use flate2::read::GzDecoder;
 use sb_containers::binder::FileFlags;
 use sb_containers::{encrypt_regulation, BinderFile, Bnd4, DcxType, Game};
 use sb_contract::*;
@@ -80,7 +82,11 @@ struct Case {
 
 fn fixture<T: serde::de::DeserializeOwned>(name: &str) -> T {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ui_tables").join(name);
-    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
+    let mut text = Vec::new();
+    let file = fs::File::open(&path).unwrap();
+    if name.ends_with(".gz") { GzDecoder::new(file).read_to_end(&mut text) } else { (&file).read_to_end(&mut text) }
+        .unwrap();
+    serde_json::from_slice(&text).unwrap()
 }
 
 fn row(id: i32, name: &str, weight: u16) -> Row {
@@ -130,7 +136,7 @@ struct World {
 impl World {
     /// With the rows of the fixture, and the names that it has for the groups.
     fn new() -> Self {
-        let edits: Edits = fixture("edits.json");
+        let edits: Edits = fixture("edits.json.gz");
         let world = Self::of(&edits.rows);
         world.name(&edits);
         world
@@ -354,7 +360,7 @@ fn bindings() {
 /// Every edit that C# made of the same rows, with the names and the file it wrote of them, and its undo.
 #[test]
 fn edits_as_in_the_csharp() {
-    let edits: Edits = fixture("edits.json");
+    let edits: Edits = fixture("edits.json.gz");
     let (named, unnamed) = (World::new(), World::of(&edits.rows));
     for case in &edits.cases {
         let world = if case.is_named { &named } else { &unnamed };
@@ -476,7 +482,7 @@ fn an_offset_that_cannot_be_free_is_given_up() {
 fn chances_as_in_the_csharp() {
     let world = World::new();
     world.settings(|settings| settings.ParamEditor_Row_List_Pinned_Stay_Visible = true);
-    let edits: Edits = fixture("edits.json");
+    let edits: Edits = fixture("edits.json.gz");
     for GroupChances { group, rows } in edits.chances {
         world.choose(group);
         // Those of a group without a weight have none either
@@ -502,7 +508,7 @@ fn the_groups_of_a_param() {
     let world = World::new();
     assert_eq!(world.chosen(), None);
     let (_, groups) = world.groups("");
-    let first = &fixture::<Edits>("edits.json").names[1].name;
+    let first = &fixture::<Edits>("edits.json.gz").names[1].name;
     assert_eq!(cells(&groups[0]), ["100", first, "", "4", "40"]);
     let all: Vec<_> = groups.iter().map(cells).collect();
     assert_eq!(all[1], ["101", "", "", "2", "0"]);

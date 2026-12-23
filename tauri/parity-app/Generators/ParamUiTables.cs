@@ -6,6 +6,7 @@ using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using System.Collections;
 using System.Globalization;
+using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -56,7 +57,7 @@ public sealed class ParamUiTables : IFixtureGenerator
         CFG.Current ??= new CFG();
         StudioCore.Smithbox.SbLoggerFactory ??= Microsoft.Extensions.Logging.LoggerFactory.Create(_ => { });
 
-        fixtures.Json("ui_tables/edits.json", new
+        Packed(fixtures, "ui_tables/edits.json", new
         {
             Rows = Rows.Select(r => new { r.Id, r.Name, r.Weight }).ToArray(),
             Names = Names.Select(n => new { n.Id, n.Name }).ToArray(),
@@ -64,6 +65,18 @@ public sealed class ParamUiTables : IFixtureGenerator
             Cases = Cases().Select(Run).ToArray()
         });
         fixtures.Json("ui_tables/numbers.json", new { Offsets = Offsets(), Percents = Percents() });
+    }
+
+    /// <summary>A crate's fixtures stay under 2 MB, and these repeat themselves a lot.</summary>
+    private static void Packed(Fixtures fixtures, string name, object value)
+    {
+        fixtures.Json(name, value);
+        var path = Path.Join(fixtures.Directory, name);
+        using var packed = new MemoryStream();
+        using (var gzip = new GZipStream(packed, CompressionLevel.SmallestSize, true))
+            gzip.Write(System.IO.File.ReadAllBytes(path));
+        System.IO.File.Delete(path);
+        fixtures.Bytes(name + ".gz", packed.ToArray());
     }
 
     private static IEnumerable<Case> Cases()

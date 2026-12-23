@@ -13,6 +13,7 @@ use ed_param::bank::{load_other, ParamBanks, ParamDoc, ParamEditor};
 use ed_param::edit_core::{Clipboard, IfTaken, InsertRows, NewNames, ParamField, ParamViews, Place, HISTORY};
 use ed_param::mass_edit_engine::*;
 use ed_param::search_engine::Variables;
+use flate2::read::GzDecoder;
 use parking_lot::Mutex;
 use sb_contract::list::SelectMode;
 use sb_contract::*;
@@ -56,8 +57,8 @@ struct Case {
 
 fn fixture<T: DeserializeOwned>(name: &str) -> T {
     let path =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/mass_edit_engine").join(format!("{name}.json"));
-    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/mass_edit_engine").join(format!("{name}.json.gz"));
+    serde_json::from_reader(GzDecoder::new(fs::File::open(path).unwrap())).unwrap()
 }
 
 fn from_base64(text: &str) -> Vec<u8> {

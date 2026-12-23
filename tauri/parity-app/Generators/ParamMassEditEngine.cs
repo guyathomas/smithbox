@@ -8,6 +8,7 @@ using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Interface;
 using System.Globalization;
+using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -47,15 +48,27 @@ public sealed class ParamMassEditEngine : IFixtureGenerator
         var temp = Directory.CreateTempSubdirectory("ParamMassEditEngine").FullName;
         try
         {
-            fixtures.Json("mass_edit_engine/operations.json", Operations(new(null)));
-            fixtures.Json("mass_edit_engine/scripts.json", RunAll(temp, [A, M, S, G, P], (New, New, New), Scripts.Concat(BundledScripts.Select(s => ("", Bundled(s))))));
-            fixtures.Json("mass_edit_engine/versions.json", VersionScripts.Select(v => RunAll(temp, [A, B, W], v.Versions, v.Texts.Select(t => ("param only", t)))).ToArray());
-            fixtures.Json("mass_edit_engine/templates.json", Templates(temp).ToArray());
+            Packed(fixtures, "mass_edit_engine/operations.json", Operations(new(null)));
+            Packed(fixtures, "mass_edit_engine/scripts.json", RunAll(temp, [A, M, S, G, P], (New, New, New), Scripts.Concat(BundledScripts.Select(s => ("", Bundled(s))))));
+            Packed(fixtures, "mass_edit_engine/versions.json", VersionScripts.Select(v => RunAll(temp, [A, B, W], v.Versions, v.Texts.Select(t => ("param only", t)))).ToArray());
+            Packed(fixtures, "mass_edit_engine/templates.json", Templates(temp).ToArray());
         }
         finally
         {
             Directory.Delete(temp, true);
         }
+    }
+
+    /// <summary>A crate's fixtures stay under 2 MB, and these repeat themselves a lot.</summary>
+    private static void Packed(Fixtures fixtures, string name, object value)
+    {
+        fixtures.Json(name, value);
+        var path = Path.Join(fixtures.Directory, name);
+        using var packed = new MemoryStream();
+        using (var gzip = new GZipStream(packed, CompressionLevel.SmallestSize, true))
+            gzip.Write(File.ReadAllBytes(path));
+        File.Delete(path);
+        fixtures.Bytes(name + ".gz", packed.ToArray());
     }
 
     // ---- The project ----
