@@ -1,0 +1,72 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [
+      {
+        "name": "/c1070/c107000000",
+        "property_index": 0,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "N:\\FRPG\\c107000000.wav",
+            "bank": -1,
+            "bank_name": "frpg_c1070",
+            "index": 0,
+            "length_ms": 484,
+            "file_stem": "c107000000"
+          },
+          {
+            "weight": 100,
+            "path": "c1070/x.wav",
+            "bank": -1,
+            "bank_name": "frpg_main",
+            "index": 7,
+            "length_ms": 1586,
+            "file_stem": "x"
+          }
+        ]
+      },
+      {
+        "name": "/b",
+        "property_index": 1,
+        "waveforms": [
+          {
+            "weight": 100,
+            "path": "plain",
+            "bank": -1,
+            "bank_name": "frpg_main",
+            "index": 3,
+            "length_ms": 3134,
+            "file_stem": "plain"
+          }
+        ]
+      },
+      {
+        "name": "/c",
+        "property_index": 2,
+        "waveforms": []
+      }
+    ],
+    "events": [],
+    "error": null,
+    "legacy": true,
+    "bank_names": [
+      "frpg_c1070",
+      "frpg_main",
+      "frpg_x"
+    ],
+    "events_for_bank": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "frpg_c1070",
+    "frpg_main",
+    "frpg_x"
+  ],
+  "strings": []
+}

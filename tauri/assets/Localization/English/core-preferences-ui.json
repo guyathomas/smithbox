@@ -1,0 +1,36 @@
+{
+  "Entries": [
+    {
+      "Key": "INPUT_Unknown_Key",
+      "Text": "The key {0} can't be used for a shortcut"
+    },
+    {
+      "Key": "PREF_Theme_Own_Colors",
+      "Text": "Your own colours"
+    },
+    {
+      "Key": "PREF_Theme_Reset_TT",
+      "Text": "Back to your own colours, as they were before a theme was chosen."
+    },
+    {
+      "Key": "PREF_Theme_Name",
+      "Text": "Name of the theme"
+    },
+    {
+      "Key": "PREF_Theme_Saved",
+      "Text": "The theme {0} was saved."
+    },
+    {
+      "Key": "PREF_Font_Not_Used_Yet",
+      "Text": "This version doesn't use it yet: the program has its own fonts."
+    },
+    {
+      "Key": "PREF_Load_Log_Not_Used_Yet",
+      "Text": "This version doesn't write that file yet. The steps of loading are in Smithbox.log, in the Logs folder."
+    },
+    {
+      "Key": "PREF_DPI_Always",
+      "Text": "This version always follows your monitor's DPI setting."
+    }
+  ]
+}
