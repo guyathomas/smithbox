@@ -119,9 +119,9 @@ impl<'a> Inputs<'a> {
     }
 
     /// How many ways to fill a shader's material in. The few recipes of characters have parts that seldom come together,
-    /// so those get more. So does Bloodborne's unlit shader, which has a rule of its own for its color.
+    /// so those get more. So do two of Bloodborne's shaders, whose rules need several textures or params of an MTD.
     pub fn variants(&self, shader: &str) -> usize {
-        if self.game == "BB" && shader == "GXFlver_Col" {
+        if self.game == "BB" && matches!(shader, "GXFlver_Col" | "GXFlver_ColDifSpcMulMask") {
             400
         } else if self.hints.get(shader).is_some_and(|hints| hints.by_name) {
             40
