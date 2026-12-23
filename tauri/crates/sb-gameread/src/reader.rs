@@ -1,4 +1,4 @@
-use crate::formats::{binder4, dcx};
+use crate::formats::{binder4, dcx, fmg, param};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -14,8 +14,13 @@ pub(crate) trait GameFileReader: Sync {
 }
 
 /// All readers, by [`GameFileReader::name`].
-pub(crate) static READERS: &[&dyn GameFileReader] =
-    &[&binder4::Bhf4GameReader, &binder4::Bnd4GameReader, &dcx::DcxGameReader];
+pub(crate) static READERS: &[&dyn GameFileReader] = &[
+    &binder4::Bhf4GameReader,
+    &binder4::Bnd4GameReader,
+    &dcx::DcxGameReader,
+    &fmg::FmgGameReader,
+    &param::ParamGameReader,
+];
 
 #[cfg(test)]
 mod tests {
