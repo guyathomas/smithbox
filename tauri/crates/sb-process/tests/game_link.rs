@@ -495,13 +495,13 @@ fn an_action_needs_code_that_is_there_once_and_fits_together() {
     };
     assert_eq!(is_there(&|_| {}), (true, true));
 
-    // The same code once more
+    // The same code once more, behind the right one
     let double = |aob: &Field| {
         let aob = aob.as_str().to_owned();
         move |game: &FakeGame| {
             let code = game.process.peek::<0x20>(common::place(game, &aob));
             let length = aob.split_whitespace().count();
-            game.process.poke(FakeProgram::CODE + 0x10, &code[..length]);
+            game.process.poke(FakeProgram::CODE + 0x300, &code[..length]);
         }
     };
     assert_eq!(is_there(&double(&offsets.world_load_slot_aob)), (false, true));
