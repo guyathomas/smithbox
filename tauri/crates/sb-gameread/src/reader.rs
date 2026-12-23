@@ -1,4 +1,5 @@
 use crate::formats::dcx;
+use crate::havok::{navmesh, old_navmesh};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -14,7 +15,8 @@ pub(crate) trait GameFileReader: Sync {
 }
 
 /// All readers, by [`GameFileReader::name`].
-pub(crate) static READERS: &[&dyn GameFileReader] = &[&dcx::DcxGameReader];
+pub(crate) static READERS: &[&dyn GameFileReader] =
+    &[&dcx::DcxGameReader, &navmesh::NavmeshGameReader, &old_navmesh::OldNavmeshGameReader];
 
 #[cfg(test)]
 mod tests {
