@@ -19,8 +19,8 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 11 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 2 of 59 | |
+| 2 | Engines, shared services, renderer core | 12 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 3 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -64,11 +64,11 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
-| References between params, texts and events (wave 3) | core-reference-helpers, param-references | started |
+| References between params, texts and events (wave 3) | core-reference-helpers, param-references | core-reference-helpers merged, #32 |
 | ESD (wave 3) | script-esd-dlse-edd, script-esd-core | started |
 | Time act (wave 3) | script-tae-data, script-tae-edit | started |
 | GPARAM (wave 3) | script-gparam-core | started |
@@ -129,6 +129,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G20 | Every text file of each installed game loads and saves: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-text --test text_core -- --ignored --nocapture installed` | Text Editor, the names beside IDs in all editors |
 | G21 | A project whose texts were saved here opens in the C# program, and the game shows the changed text; one each of Demon's Souls, Dark Souls, Dark Souls II and Elden Ring | every save of texts |
 | G22 | Dark Souls II: the names in the list of text files are right, and with Portuguese as the primary language its texts load | text list and lookups of Dark Souls II |
+| G23 | Once the editors answer for their data: names under fields, Ctrl+click and Ctrl+Shift+click on them, the menu of a value by right click and by Shift+F10, and picking a value from a list | all links between editors |
+| G24 | A mass edit and a mass delete on maps that aren't open give the same files as the C# program does for the same inputs. For Armored Core VI this needs the real Oodle library | map mass edit, every tool that edits closed maps |
 
 ### With the real Oodle library
 
