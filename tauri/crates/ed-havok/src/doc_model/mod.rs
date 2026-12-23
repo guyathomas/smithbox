@@ -12,9 +12,9 @@ mod compare;
 mod doc;
 mod draft;
 mod meta;
-mod moves;
 mod outline;
 mod place;
+mod steps;
 mod walk;
 
 pub use action::HavokAction;

@@ -11,7 +11,7 @@ use sb_havok::{HavokDocument, ObjectGraph, ObjectId, Record};
 
 use super::action::States;
 use super::draft::Draft;
-use super::moves::{Moves, Target};
+use super::steps::{Parts, Target};
 
 /// An open Havok file, with an id of the project for each object.
 #[derive(Debug, Clone)]
@@ -22,7 +22,7 @@ pub struct HavokDoc {
     changes: u64,
     structure: u64,
     state: u64,
-    moves: Moves,
+    pub(super) parts: Parts,
     made: Made,
 }
 
@@ -110,7 +110,7 @@ impl HavokDoc {
     }
 
     pub(super) fn target<'a>(&'a mut self, new: &'a mut [Record]) -> Target<'a> {
-        Target { graph: &mut Arc::make_mut(&mut self.document).objects, new, moves: &mut self.moves }
+        Target { graph: &mut Arc::make_mut(&mut self.document).objects, new, parts: &mut self.parts }
     }
 
     /// A number for what is in the document. After an undo it is the one from before the step again, unless another step came
@@ -159,7 +159,7 @@ impl HavokDocs {
                 changes: 0,
                 structure: 0,
                 state: 0,
-                moves: Moves::default(),
+                parts: Parts::default(),
                 made: Made::default(),
             },
         );

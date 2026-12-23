@@ -1,11 +1,12 @@
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use sb_contract::{AppError, Result};
 use sb_havok::reflection::{ArrayShape, Type, TypeKind};
 use sb_havok::{Array, HavokDocument, Items, ObjectGraph, ObjectId, Record, Value};
 
-use super::moves::{Move, Moves, Steps, Taken, Target};
 use super::place::{is_fixed, item, Objects, Place, Step};
+use super::steps::{Parts, Steps, Taken, Target};
 
 /// The smallest edits, of which all others are made. [`Draft`](super::Draft) makes them and
 /// [`HavokAction`](super::HavokAction) does and undoes them.
@@ -56,13 +57,12 @@ impl Change {
 
     /// What it does to the places in the document. `None` when they all stay right.
     pub(super) fn as_move(&self) -> Option<Move> {
-        let (at, enters, leaves) = match self {
-            Self::Set { at, value: Value::Record(_) | Value::Array(_) } => (at.clone(), Some(NEW), Some(GONE)),
-            Self::Set { .. } => return None,
-            Self::Insert { list, index, .. } => (list.item(*index), Some(NEW), None),
-            Self::Remove { list, index } => (list.item(*index), None, Some(GONE)),
-        };
-        Some(Move { at, enters, leaves })
+        match self {
+            Self::Set { at, value: Value::Record(_) | Value::Array(_) } => Some(Move::Replaced(at.clone())),
+            Self::Set { .. } => None,
+            Self::Insert { list, index, .. } => Some(Move::Added(list.item(*index))),
+            Self::Remove { list, index } => Some(Move::Removed(list.item(*index))),
+        }
     }
 
     fn object_mut(&mut self) -> &mut ObjectId {
@@ -74,20 +74,46 @@ impl Change {
     }
 }
 
-/// What a change that isn't done yet puts in or takes out, for which no id is needed.
-const NEW: ObjectId = ObjectId(u32::MAX - 1);
-const GONE: ObjectId = ObjectId(u32::MAX);
+/// What a change does to the places in a document, with the element of the list. For `Replaced` it can be a field too.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum Move {
+    Added(Place),
+    Removed(Place),
+    /// Another record or list. The place itself stays right, but not those in it.
+    Replaced(Place),
+}
+
+impl Move {
+    /// Where a place is afterwards. `None` when what was there is gone.
+    fn carry(&self, mut place: Place) -> Option<Place> {
+        let (Self::Added(at) | Self::Removed(at) | Self::Replaced(at)) = self;
+        if place.object != at.object {
+            return Some(place);
+        }
+        let depth = at.steps.len();
+        if let Self::Replaced(_) = self {
+            let is_in_it = place.steps.len() > depth && place.steps.starts_with(&at.steps);
+            return (!is_in_it).then_some(place);
+        }
+        let (Step::Item(moved), list) = at.steps.split_last()? else { return Some(place) };
+        if !place.steps.starts_with(list) {
+            return Some(place);
+        }
+        if let Some(Step::Item(item)) = place.steps.get_mut(depth - 1) {
+            match (self, (*item).cmp(moved)) {
+                (_, Ordering::Less) => {}
+                (Self::Added(_), _) => *item += 1,
+                (_, Ordering::Equal) => return None,
+                (_, Ordering::Greater) => *item -= 1,
+            }
+        }
+        Some(place)
+    }
+}
 
 /// Where a place is after some moves. `None` when what was there is gone.
 pub(crate) fn carry<'a>(moves: impl IntoIterator<Item = &'a Move>, place: &Place) -> Option<Place> {
-    let mut place = place.clone();
-    for step in moves {
-        step.carry(&mut place);
-        if place.object == GONE {
-            return None;
-        }
-    }
-    Some(place)
+    moves.into_iter().try_fold(place.clone(), |place, step| step.carry(place))
 }
 
 /// What an edit does to one document: the objects that it adds, and the changes to those that are there. A
@@ -148,7 +174,7 @@ impl Edits {
         self.check(&document.objects)?;
         let mut new = self.new.clone();
         let graph = &mut document.objects;
-        Steps::first(&self.changes, &mut Target { graph, new: &mut new, moves: &mut Moves::default() })?;
+        Steps::first(&self.changes, &mut Target { graph, new: &mut new, parts: &mut Parts::default() })?;
         for record in new {
             document.objects.add(record);
         }
