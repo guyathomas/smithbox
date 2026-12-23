@@ -24,10 +24,8 @@
       void [job.round, cleared]
       return api.call('param/find/state', { finder })
     },
-    // The results are gone when the params are loaded again
-    {
-      outdated: (event) => event.kind === 'doc-changed' && event.project === api.id && event.cause.kind === 'Replace',
-    },
+    // They are gone when the params are loaded again, and some of them when rows are deleted
+    { outdated: (event) => event.kind === 'doc-changed' && event.project === api.id && event.cause.kind !== 'Live' },
   )
 
   const search = $derived(searchOf(finder, form))

@@ -172,6 +172,8 @@
   .list {
     display: flex;
     flex: 1 0 14rem;
+    /* Or it grows with its rows, and then every one of them is made */
+    min-height: 0;
   }
 
   .more {

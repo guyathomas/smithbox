@@ -86,6 +86,7 @@
       : `${t('PARAM_DataFinder_No_Results')} ${t('PARAM_Find_Params_Searched', state.params)}`}
   </p>
   {#if state.listed < state.total}<p class="warning">{t('PARAM_Find_Results_Cut', state.listed)}</p>{/if}
+  {#if state.gone}<p class="warning">{t('PARAM_Find_Results_Gone', state.gone)}</p>{/if}
   {#if state.total}
     <div class="line header" style:grid-template-columns={columns}>
       {#each info.columns as column (column.cell)}<span class="kit-cut">{t(column.title)}</span>{/each}
@@ -123,6 +124,7 @@
 
   .header {
     flex: none;
+    overflow: hidden;
     padding: 0 0.4rem;
     color: var(--kit-muted);
   }
@@ -130,5 +132,13 @@
   .list {
     display: flex;
     flex: 1 0 14rem;
+    /* Or it grows with its rows, and then every one of them is made */
+    min-height: 0;
+  }
+
+  /* The headings stay above their columns when there is a scrollbar */
+  .header,
+  .list :global(.kit-list) {
+    scrollbar-gutter: stable;
   }
 </style>

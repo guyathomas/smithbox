@@ -50,7 +50,7 @@
               <span class="kit-cut about">{project.path}</span>
             </span>
             <Button
-              disabled={kept.loading.running}
+              disabled={kept.loading.get(project.guid)?.running}
               onclick={() => void loadOther(api, project.guid)}
               tip={t(project.loaded ? 'PARAM_Compare_Load_Again_TT' : 'PARAM_Compare_Load_TT')}
             >
@@ -61,15 +61,17 @@
           <li class="none">{t('PARAM_Compare_None_Available')}</li>
         {/each}
       </ul>
-      {#if kept.loading.running}
-        <Progress
-          value={kept.loading.info?.progress ?? null}
-          label={kept.loading.info?.title || t('KIT_Loading')}
-          message={kept.loading.info?.message}
-          oncancel={() => kept.loading.cancel()}
-        />
-      {/if}
-      {#if kept.loading.error}<ErrorPanel error={kept.loading.error} compact />{/if}
+      {#each kept.loading as [guid, job] (guid)}
+        {#if job.running}
+          <Progress
+            value={job.info?.progress ?? null}
+            label={job.info?.title || t('KIT_Loading')}
+            message={job.info?.message}
+            oncancel={() => job.cancel()}
+          />
+        {/if}
+        {#if job.error}<ErrorPanel error={job.error} compact />{/if}
+      {/each}
     </Section>
     <Section title={t('PARAM_Comparison_Header_Options')}><NameOptions /></Section>
     <Section title={t('PARAM_Comparison_Header_Actions')}>

@@ -2,6 +2,7 @@
  * What the tools of this package keep for a project, such as what was typed. Their pages go away whenever another tool or
  * tab is shown, while a search or a report goes on.
  */
+import { SvelteMap } from 'svelte/reactivity'
 import {
   ApiError,
   onAnyEvent,
@@ -105,7 +106,8 @@ class Kept {
   importOtherNames = $state(false)
   targets = $state.raw<string[]>([])
   readonly report = new Job()
-  readonly loading = new Job()
+  /** Those that load other projects, by guid. */
+  readonly loading = new SvelteMap<string, Job>()
 }
 
 export const keptOf = perProject(() => new Kept())
@@ -143,7 +145,13 @@ class Others {
 
 export const othersOf = perProject((api) => new Others(api))
 
-/** Loads the params of another project, or loads them again. */
-export function loadOther(api: ProjectApi, guid: string): Promise<ApiError | undefined> {
-  return keptOf(api).loading.run((options) => api.startTask('param/compare/load', { guid }, options))
+/** Loads the params of another project, or loads them again. Several can be loaded at once. */
+export async function loadOther(api: ProjectApi, guid: string): Promise<ApiError | undefined> {
+  const { loading } = keptOf(api)
+  if (loading.get(guid)?.running) return undefined
+  // Those that ended, with the errors they showed
+  for (const [other, job] of loading) if (!job.running) loading.delete(other)
+  const job = new Job()
+  loading.set(guid, job)
+  return job.run((options) => api.startTask('param/compare/load', { guid }, options))
 }

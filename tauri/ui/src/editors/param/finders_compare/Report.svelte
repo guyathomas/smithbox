@@ -173,5 +173,7 @@
   .lines {
     display: flex;
     flex: 1 0 18rem;
+    /* Or it grows with its rows, and then every one of them is made */
+    min-height: 0;
   }
 </style>

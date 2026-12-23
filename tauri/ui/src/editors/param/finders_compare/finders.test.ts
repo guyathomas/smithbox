@@ -6,7 +6,7 @@ import { ApiError, projectApi, type ListRow } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { isAction, type MenuItem } from '$lib/kit/menu'
-import { fakeLists } from '$lib/kit/testing'
+import { fakeLists, type FakeRow } from '$lib/kit/testing'
 import type {
   CompareProjects,
   FilterMarks,
@@ -21,11 +21,12 @@ import Finders from './Finders.svelte'
 import { comparisonMenu } from './menus'
 import ModifiedFilter from './ModifiedFilter.svelte'
 import Page from './Page.test.svelte'
-import { keptOf } from './state.svelte'
+import { keptOf, loadOther } from './state.svelte'
 
 setTexts({
   PARAM_Find_Result_Count: '{0} in {1}',
   PARAM_Find_Results_Cut: 'first {0}',
+  PARAM_Find_Results_Gone: '{0} deleted',
   PARAM_Find_Unknown_Targets: 'no {0}',
   PARAM_Find_Target_Remove: 'Remove {0}',
   PARAM_ModifiedFilter_Rule_Title: 'Rule {0}',
@@ -42,6 +43,7 @@ const found: FindState = {
   params: 2,
   total: 2,
   listed: 2,
+  gone: 0,
 }
 const panel: FilterPanel = {
   loaded: true,
@@ -81,7 +83,7 @@ const report: ReportState = {
 
 let project = 100
 
-async function setup(page: Component, more: MockHandlers = {}) {
+async function setup(page: Component, more: MockHandlers = {}, rows: Record<string, FakeRow[]> = {}) {
   const id = ++project
   const lists = fakeLists({
     'param/find': [
@@ -96,6 +98,7 @@ async function setup(page: Component, more: MockHandlers = {}) {
       { id: 0, cells: ['[Bullet]'] },
       { id: 1, cells: ['    [hp]: 1 -> 2'] },
     ],
+    ...rows,
   })
   const mock = mockBackend({
     ...lists.handlers,
@@ -165,6 +168,40 @@ test('results that are left out and params that are missing are told', async () 
   await expect.element(view.getByText('no Nothing')).toBeVisible()
 })
 
+test('results whose rows are deleted are told', async () => {
+  let gone = 0
+  const { view, mock, api } = await setup(Finders, { 'param/find/state': () => ({ ...found, gone }) })
+  await expect.element(view.getByRole('status')).toHaveTextContent('2 in 2')
+  await expect.element(view.getByText(/deleted/)).not.toBeInTheDocument()
+  gone = 1
+  const history = { editor: 'param', view: 0 }
+  const changed = (kind: 'Edit' | 'Undo') =>
+    mock.emit({ kind: 'doc-changed', project: api.id, version: 9, docs: [7], ids: 'All', cause: { kind, history } })
+  changed('Edit')
+  await expect.element(view.getByText('1 deleted')).toBeVisible()
+  gone = 0
+  changed('Undo')
+  await expect.element(view.getByText('1 deleted')).not.toBeInTheDocument()
+})
+
+test('of a long list only the rows on screen are made', async () => {
+  const rows = Array.from({ length: 3000 }, (_, id) => ({ id, cells: ['row'] }))
+  const pages: [Component, string, MockHandlers][] = [
+    [Finders, 'param/find', { 'param/find/state': () => ({ ...found, total: 3000, listed: 3000 }) }],
+    [ModifiedFilter, 'param/filter/results', { 'param/filter/panel': () => ({ ...panel, rows: 3000 }) }],
+    [Comparison, 'param/report', { 'param/report/state': () => ({ ...report, lines: 3000 }) }],
+  ]
+  for (const [page, source, more] of pages) {
+    const { view } = await setup(page, more, { [source]: rows })
+    const list = () => view.container.querySelector(`[data-list="${source}"] .kit-list`)!
+    await vi.waitFor(() => expect(list().querySelectorAll('[data-index]').length).toBeGreaterThan(5))
+    expect(list().querySelectorAll('[data-index]').length, source).toBeLessThan(100)
+    // It scrolls by itself
+    expect(list().scrollHeight, source).toBeGreaterThan(list().clientHeight * 10)
+    await view.unmount()
+  }
+})
+
 test('target params are picked from those there are', async () => {
   const { view, sent } = await setup(Finders)
   await view.getByRole('combobox').click()
@@ -231,13 +268,14 @@ test('a search for references shows itself in the finder of field values', async
     'param/find/value': () => (state = found),
     'param/find/state': () => state,
   })
-  const form = keptOf(api).forms.FieldValues
-  Object.assign(form, { range: true, targets: ['Bullet'] })
+  // The rest is as the user has set it
+  Object.assign(keptOf(api).forms.FieldValues, { range: true, start: '5', firstOnly: true, targets: ['Bullet'] })
   findValue(api, '100')
   await expect.element(view.getByRole('textbox', { name: 'PARAM_FieldValueFinder_Value' })).toHaveValue('100')
   await expect.element(view.getByRole('status')).toHaveTextContent('2 in 2')
-  expect(sent('param/find/value')).toEqual([{ value: '100' }])
-  expect(keptOf(api).forms.FieldValues).toMatchObject({ range: false, targets: [] })
+  expect(sent('param/find/value')).toEqual([{ value: '100', firstOnly: true, targets: ['Bullet'] }])
+  const form = { range: false, start: '5', firstOnly: true, targets: ['Bullet'] }
+  expect(keptOf(api).forms.FieldValues).toMatchObject(form)
 })
 
 test('a rule is changed when its field is left, and shows why it failed', async () => {
@@ -345,6 +383,38 @@ test('other projects are loaded and unloaded, and the page follows', async () =>
   await expect.element(view.getByText('PARAM_Compare_None_Loaded')).toBeVisible()
   await button(view, 'PARAM_Compare_Load').click()
   await vi.waitFor(() => expect(sent('param/compare/load')).toEqual([{ guid: 'more' }]))
+})
+
+test('several projects are loaded at once', async () => {
+  const ends = new Map<string, () => void>()
+  const { view, sent, mock, api } = await setup(Comparison, {
+    'param/compare/load': ({ guid }, { progress }) => {
+      progress(0.5, guid)
+      return new Promise((resolve, reject) => {
+        const failure = new ApiError({ code: 'NotFound', message: `no ${guid}`, details: null })
+        ends.set(guid, () => (guid === 'other' ? resolve(projects) : reject(failure)))
+      })
+    },
+  })
+  await tab(view, 'PARAM_Comparison_Tab_Param_Compare').click()
+  // From the menu, whose entries are there while a project is loading
+  void loadOther(api, 'other')
+  void loadOther(api, 'more')
+  void loadOther(api, 'more')
+  await vi.waitFor(() => expect(sent('param/compare/load')).toEqual([{ guid: 'other' }, { guid: 'more' }]))
+  await expect.element(view.getByRole('progressbar').nth(1)).toBeVisible()
+  const load = button(view, 'PARAM_Compare_Load')
+  await expect.element(load).toHaveAttribute('aria-disabled', 'true')
+  ends.get('other')!()
+  await expect.element(view.getByRole('progressbar').nth(1)).not.toBeInTheDocument()
+  await expect.element(view.getByRole('progressbar')).toBeVisible()
+  ends.get('more')!()
+  await expect.element(view.getByRole('alert').getByText('no more')).toBeVisible()
+  await expect.element(load).not.toHaveAttribute('aria-disabled', 'true')
+  expect(mock.calls.filter((call) => call.name === 'task/cancel')).toEqual([])
+  // The next one takes the error away
+  void loadOther(api, 'other')
+  await expect.element(view.getByRole('alert')).not.toBeInTheDocument()
 })
 
 test('the row and the field that others are compared with can be cleared', async () => {
