@@ -5,11 +5,12 @@ use std::borrow::Cow;
 
 use sb_containers::binder::{BinderFileHeader, Bnd3Reader, Bnd4Reader, Bxf3Reader, Bxf4Reader};
 use sb_containers::{
-    decompress, read_file_with, write_file, Binder, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType, Game, ReadOptions,
+    decompress, read_file_with, write_file, Binder, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType, ReadOptions,
 };
 use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
 use sb_io::SoulsFile;
+use sb_project::project_model::{containers_game, is_kraken, read_options};
 use sb_project::vfs::{FileSystem, VfsPath};
 use sb_settings::Settings;
 
@@ -29,34 +30,10 @@ impl BinderFormat {
     }
 
     pub fn new(game: ProjectType, settings: &Settings) -> Self {
-        let heuristic = settings.program.System_Apply_DCX_Heuristic;
-        Self {
-            is_early: matches!(game, ProjectType::DES | ProjectType::DS1 | ProjectType::DS1R),
-            options: ReadOptions {
-                ignore_asserts: settings.program.System_Ignore_Read_Asserts,
-                dcx_fallback: containers_game(game).filter(|_| heuristic).and_then(DcxType::fallback_for),
-            },
-        }
+        let options =
+            containers_game(game).map_or_else(|_| ReadOptions::default(), |game| read_options(game, settings));
+        Self { is_early: matches!(game, ProjectType::DES | ProjectType::DS1 | ProjectType::DS1R), options }
     }
-}
-
-fn containers_game(game: ProjectType) -> Option<Game> {
-    Some(match game {
-        ProjectType::DES => Game::Des,
-        ProjectType::DS1 => Game::Ds1,
-        ProjectType::DS1R => Game::Ds1r,
-        ProjectType::DS2 => Game::Ds2,
-        ProjectType::DS2S => Game::Ds2s,
-        ProjectType::DS3 => Game::Ds3,
-        ProjectType::BB => Game::Bb,
-        ProjectType::SDT => Game::Sdt,
-        ProjectType::ER => Game::Er,
-        ProjectType::AC6 => Game::Ac6,
-        ProjectType::NR => Game::Nr,
-        ProjectType::DB_NT => Game::DbNt,
-        ProjectType::DB => Game::Db,
-        ProjectType::Undefined => return None,
-    })
 }
 
 /// The files of a path that is a binder.
@@ -237,11 +214,11 @@ impl AnyBinder {
         // The type that Elden Ring's own files use, which it reads as well as KRAK
         const DEFLATE: DcxType = DcxType::DcxDflt11000_44_9_15;
         if let Self::Bnd3(_, compression) | Self::Bnd4(_, compression) = self {
-            if is_krak(*compression) {
+            if is_kraken(*compression) {
                 *compression = DEFLATE;
             }
         }
-        for file in self.files().iter_mut().filter(|file| is_krak(file.compression_type)) {
+        for file in self.files().iter_mut().filter(|file| is_kraken(file.compression_type)) {
             file.compression_type = DEFLATE;
         }
     }
@@ -264,14 +241,10 @@ impl AnyBinder {
     }
 }
 
-fn is_krak(compression: DcxType) -> bool {
-    matches!(compression, DcxType::DcxKrak | DcxType::DcxKrakMax)
-}
-
 /// KRAK is made by another program's library, so the result is read back.
 fn write_checked<T: SoulsFile>(binder: &T, compression: DcxType, damaged: &dyn Fn() -> AppError) -> Result<Vec<u8>> {
     let data = write_file(binder, compression)?;
-    if is_krak(compression) && decompress(&data)?.0 != write_file(binder, DcxType::None)? {
+    if is_kraken(compression) && decompress(&data)?.0 != write_file(binder, DcxType::None)? {
         return Err(damaged());
     }
     Ok(data)
