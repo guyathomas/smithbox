@@ -301,7 +301,7 @@ impl Host {
     }
 
     /// Queues events. For those of a command its lock is still held, which keeps two commands' events in order.
-    fn post(&self, events: Vec<Event>) {
+    pub(crate) fn post(&self, events: Vec<Event>) {
         if !events.is_empty() {
             self.outbox.lock().extend(events);
         }
@@ -309,7 +309,7 @@ impl Host {
 
     /// Hands the queued events to the sinks. While this thread still holds a lock, that waits for its end; while any
     /// thread is doing it, that one takes the new events along. So a command can return just before its events arrive.
-    fn deliver(&self) {
+    pub(crate) fn deliver(&self) {
         if HELD.get() != 0 {
             return;
         }
@@ -320,7 +320,11 @@ impl Host {
             let sinks = self.sinks.read().clone();
             while let Some(event) = self.next_event() {
                 for sink in &sinks {
-                    sink.send(&event);
+                    // One that panics costs neither the command its answer nor the other sinks the event
+                    let _ = catch(|| {
+                        sink.send(&event);
+                        Ok(())
+                    });
                 }
             }
         }

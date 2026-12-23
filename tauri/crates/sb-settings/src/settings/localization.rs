@@ -104,7 +104,8 @@ impl Localization {
         Self::load_from(&folders, startup, ui_culture)
     }
 
-    /// Of the folders the first one wins.
+    /// Of the folders the first one wins. A language that isn't there leaves `startup` as it is, where C# puts English: the
+    /// choice may be of a newer version, or the assets out of reach for once.
     fn load_from(folders: &[PathBuf], startup: &mut Startup, culture: impl FnOnce() -> String) -> Self {
         let languages = read_languages(folders);
         if !startup.SetProgramLanguage {
@@ -117,7 +118,6 @@ impl Localization {
 
         let known = |name: &str| languages.iter().find(|l| l.name == name && !l.folder.is_empty());
         let language = known(&startup.Program_Language).or_else(|| known(ENGLISH)).cloned().unwrap_or_else(english);
-        startup.Program_Language = language.name.clone();
 
         Self {
             texts: read_texts(folders, &language.folder),
@@ -536,7 +536,7 @@ mod tests {
         // Only the first start looks at the system
         startup.Program_Language = "Klingon".to_owned();
         assert_eq!(load(&mut startup, "de-AT").get("one"), "1");
-        assert_eq!(startup.Program_Language, "English");
+        assert_eq!(startup.Program_Language, "Klingon");
 
         // As C#: the parent of zh-CN is zh-Hans
         let mut startup = Startup::default();

@@ -512,3 +512,42 @@ fn the_commands_answer() {
     let texts = call("settings/localization", json!(null)).unwrap();
     assert_eq!((&texts["language"], &texts["texts"]["KEY_Modifier_Ctrl_Plus"]), (&json!("English"), &json!("Ctrl+")));
 }
+
+#[test]
+fn a_language_only_a_newer_version_has_stays_chosen() {
+    let text =
+        r#"{ "SetProgramLanguage": true, "Program_Language": "Klingon", "System_Enable_Soapstone_Server": true }"#;
+    let folder = Folder::with(&[("Startup.json", text)]);
+    let shared = folder.load();
+    assert_eq!(shared.get::<Localization>().language, "English");
+    save_changed(&shared).unwrap();
+    assert_eq!(folder.text("Startup.json"), text);
+    select_language(&shared, "Romulan");
+    save_changed(&shared).unwrap();
+    assert_eq!(folder.json("Startup.json")["Program_Language"], json!("English"));
+}
+
+#[test]
+fn two_programs_that_save_at_once_leave_a_whole_file() {
+    let folder = Folder::new();
+    let programs = [folder.load(), folder.load()];
+    std::thread::scope(|scope| {
+        for (n, shared) in programs.iter().enumerate() {
+            scope.spawn(move || {
+                for i in 1..=20 {
+                    shared.update(|settings: &mut Settings| match n {
+                        0 => settings.program.Mcp_Port = i,
+                        _ => settings.viewport.Viewport_Frame_Rate = i as f32,
+                    });
+                    save_changed(shared).unwrap();
+                }
+            });
+        }
+    });
+    assert_eq!(
+        folder.json("Configuration.json").as_object().unwrap().len(),
+        json_keys("configuration/default.json"),
+        "whole"
+    );
+    assert_eq!(folder.names().len(), 5, "no temporary file, and none taken for broken: {:?}", folder.names());
+}

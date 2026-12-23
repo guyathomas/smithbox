@@ -277,9 +277,12 @@ impl TaskContext {
         self.host.edit_app(edit)
     }
 
-    /// `Err(Cancelled)` once the user cancelled the task or closed its project. Every other method checks this too.
+    /// `Err(Cancelled)` once the user cancelled the task or closed the project it works on. Every other method checks this
+    /// too.
     pub fn check(&self) -> Result<()> {
-        match self.entry.cancelled.load(Relaxed) && !self.uncancellable {
+        // Also asked of the host: a task can start while its project closes, and one that opened a project isn't in its list
+        let is_over = || self.entry.cancelled.load(Relaxed) || self.is_project_closed();
+        match !self.uncancellable && is_over() {
             true => Err(AppError::cancelled()),
             false => Ok(()),
         }
@@ -326,12 +329,16 @@ impl TaskContext {
         self.host.emit(event);
     }
 
-    /// A project task whose project was closed was cancelled by that.
+    fn is_project_closed(&self) -> bool {
+        self.project.is_some_and(|project| !self.host.is_open(project))
+    }
+
+    /// A task whose project was closed was cancelled by that.
     fn explain(&self, error: AppError) -> AppError {
-        let own = self.entry.info.lock().project;
-        match own.is_some_and(|project| Some(project) == self.project && !self.host.is_open(project)) {
-            true => AppError::cancelled(),
-            false => error,
+        if self.is_project_closed() {
+            AppError::cancelled()
+        } else {
+            error
         }
     }
 
@@ -341,9 +348,10 @@ impl TaskContext {
         let mut sent = self.entry.sent.lock();
         if info.id.0 != 0 && (always || sent.is_none_or(|at| at.elapsed() >= EVENT_INTERVAL)) {
             *sent = Some(Instant::now());
-            let event = Event::Task(info.clone());
-            drop((info, sent));
-            self.host.emit(event);
+            // Before the unlock, or another thread's newer state could get there first
+            self.host.post(vec![Event::Task(info.clone())]);
+            drop((sent, info));
+            self.host.deliver();
         }
     }
 

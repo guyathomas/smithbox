@@ -100,10 +100,8 @@ impl Journal {
         let folder = root.join(FOLDER);
         fs::create_dir_all(&folder)?;
         let path = folder.join(format!("{PREFIX}{id}.json"));
-        let mut file = OpenOptions::new().write(true).create_new(true).open(&path)?;
+        let mut file = Self::create(&path)?;
         let written = (|| {
-            // Some network drives have no locks
-            let _ = file.try_lock();
             operations::fault::step()?;
             file.write_all(&serde_json::to_vec_pretty(entries)?)?;
             file.sync_all()
@@ -114,6 +112,22 @@ impl Journal {
         }
         operations::sync_folder(&folder);
         Ok(Self { path, _lock: file })
+    }
+
+    /// Locks it while it is still empty. A project that is opened at this moment can be faster: it finds an empty list, takes
+    /// it away, and must not come back to it once it is full.
+    fn create(path: &Path) -> io::Result<File> {
+        loop {
+            let file = OpenOptions::new().write(true).create_new(true).open(path)?;
+            // Some network drives have no locks
+            if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
+                file.lock()?;
+                if !path.try_exists()? {
+                    continue;
+                }
+            }
+            return Ok(file);
+        }
     }
 
     pub fn remove(self) {
@@ -188,7 +202,11 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
         recovered.extend(result);
         // A file may only be locked now, so a broken save is tried again next time, unless something else changed
         if !is_broken {
-            operations::remove(&path)?;
+            match operations::remove(&path) {
+                // Its save was only just done, and took it away
+                Err(error) if !is_missing(&error) => return Err(error),
+                _ => {}
+            }
         }
     }
     Ok(recovered)

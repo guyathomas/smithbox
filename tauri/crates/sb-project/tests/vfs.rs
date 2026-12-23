@@ -562,3 +562,29 @@ fn a_status_follows_writes_and_removals() {
     files.status_against(&path("sub/y.bin"), &path("a.bin"));
     assert_eq!(files.status_against(&path("sub/y.bin"), &path("a.bin")), VanillaStatus::Unchanged);
 }
+
+#[test]
+fn a_project_opened_during_saves_leaves_them_alone() {
+    let folder = empty();
+    let files = open(&folder);
+    let is_done = AtomicBool::new(false);
+    std::thread::scope(|scope| {
+        for _ in 0..3 {
+            scope.spawn(|| {
+                while !is_done.load(Relaxed) {
+                    let (_, warnings) = open_with(&folder, ProjectType::BB, false);
+                    assert_eq!(warnings, []);
+                }
+            });
+        }
+        for n in 0..150 {
+            let text = n.to_string();
+            let pair = |name| (path(name), text.as_bytes());
+            let ((header, a), (data, b)) = (pair("a.bhd"), pair("a.bdt"));
+            files.write_pair((&header, a), (&data, b), &WriteOptions::default()).unwrap();
+            assert_eq!((read(files.fs(), "a.bhd"), read(files.fs(), "a.bdt")), (Some(text.clone()), Some(text)));
+        }
+        is_done.store(true, Relaxed);
+    });
+    assert_eq!(folder.names("project"), ["a.bdt", "a.bdt.prev", "a.bhd", "a.bhd.prev"]);
+}

@@ -52,13 +52,27 @@ pub fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {
         io::Write::write_all(&mut file, bytes)?;
         file.sync_all()?;
         drop(file);
-        fs::rename(&temp, path)
+        replace(&temp, path)
     };
     write()
         .inspect_err(|_| {
             let _ = fs::remove_file(&temp);
         })
         .in_file(path)
+}
+
+/// On Windows a file that another program reads can't be replaced at that moment. The last save, when the program ends, has no
+/// later one that would make up for it.
+fn replace(from: &Path, to: &Path) -> io::Result<()> {
+    for _ in 0..3 {
+        match fs::rename(from, to) {
+            Err(error) if cfg!(windows) && matches!(error.raw_os_error(), Some(5 | 32 | 33)) => {
+                thread::sleep(Duration::from_millis(50));
+            }
+            result => return result,
+        }
+    }
+    fs::rename(from, to)
 }
 
 struct ConfigFile {
@@ -360,7 +374,7 @@ pub(super) fn select_language(shared: &Shared, name: &str) {
     let localization = Localization::load(&mut startup);
     shared.update(|value: &mut Startup| {
         value.SetProgramLanguage = true;
-        value.Program_Language = startup.Program_Language;
+        value.Program_Language.clone_from(&localization.language);
     });
     shared.update(|value| *value = localization);
 }

@@ -212,8 +212,12 @@ struct State {
 
 impl Lists {
     fn get(&self, list: ListId) -> Result<Arc<State>> {
-        self.0.lock().get(&list).cloned().ok_or_else(|| AppError::not_found("The list is closed"))
+        self.0.lock().get(&list).cloned().ok_or_else(closed)
     }
+}
+
+fn closed() -> AppError {
+    AppError::not_found("The list is closed")
 }
 
 impl State {
@@ -224,7 +228,7 @@ impl State {
 
 pub fn register(r: &mut Registry) {
     r.query("list/open", |project, args: OpenList| {
-        build(project, ListId(project.new_id()), args.source, args.args) //
+        build(project, ListId(project.new_id()), args.source, args.args, true)
     });
     r.query("list/refresh", refresh);
     r.query("list/window", window);
@@ -237,14 +241,18 @@ pub fn register(r: &mut Registry) {
     r.edit("list/select", select);
 }
 
-fn build(project: &Project, list: ListId, source: String, args: Json) -> Result<ListInfo> {
+fn build(project: &Project, list: ListId, source: String, args: Json, is_new: bool) -> Result<ListInfo> {
     // Before building: a change that comes in between leads to one refresh too many, not one too few
     let version = project.next_version();
     let content = project.shared.list_source(&source)?.build(project, &args)?;
     let info = ListInfo { list, version, count: content.rows.len(), docs: content.docs.clone() };
     let mut lists = project.lists.0.lock();
+    let old = lists.get(&list).map(|old| old.version);
+    if old.is_none() && !is_new {
+        return Err(closed()); // while it was built, and nobody would close it again
+    }
     // Two refreshes can overtake each other; the later one wins
-    if lists.get(&list).is_none_or(|old| old.version < version) {
+    if old.is_none_or(|old| old < version) {
         lists.insert(list, Arc::new(State { source, args, version, content }));
     }
     Ok(info)
@@ -253,7 +261,7 @@ fn build(project: &Project, list: ListId, source: String, args: Json) -> Result<
 fn refresh(project: &Project, args: RefreshList) -> Result<ListInfo> {
     let old = project.lists.get(args.list)?;
     let new_args = if args.args.is_null() { old.args.clone() } else { args.args };
-    build(project, args.list, old.source.clone(), new_args)
+    build(project, args.list, old.source.clone(), new_args, false)
 }
 
 fn window(project: &Project, args: WindowOfList) -> Result<ListWindow> {

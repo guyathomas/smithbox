@@ -445,3 +445,81 @@ fn events_as_json() {
     );
     assert_eq!(serde_json::to_value(Event::LocaleChanged).unwrap(), json!({ "kind": "locale-changed" }));
 }
+
+/// Tasks for the tests below, beside those of `setup`.
+fn setup_with(register: impl FnOnce(&mut Registry)) -> (Arc<Host>, Arc<Mutex<Vec<Event>>>) {
+    let mut registry = Registry::default();
+    sb_contract::register(&mut registry);
+    registry.module("sb-contract/more", register);
+    let host = Host::new(Shared::default(), registry);
+    let events = Arc::new(Mutex::new(Vec::new()));
+    let sink = events.clone();
+    host.subscribe(Arc::new(move |event: &Event| sink.lock().push(event.clone())));
+    (host, events)
+}
+
+fn start_app_task(host: &Arc<Host>, name: &str) -> TaskId {
+    let answer = host.call(Call { name: name.to_owned(), project: None, args: Value::Null });
+    serde_json::from_value(json_of(answer.unwrap())).unwrap()
+}
+
+#[test]
+fn no_older_state_of_a_task_follows_its_end() {
+    let (host, events) = setup_with(|r| {
+        r.app_task("test/busy", |cx, (): ()| {
+            for _ in 0..4 {
+                let cx = cx.clone();
+                std::thread::spawn(move || (0..50).for_each(|n| cx.title(n.to_string())));
+            }
+            Ok(())
+        });
+    });
+    for _ in 0..100 {
+        let task = start_app_task(&host, "test/busy");
+        host.shared.tasks().wait(task).unwrap();
+    }
+    let mut ended = std::collections::HashSet::new();
+    for event in events.lock().iter() {
+        let Event::Task(info) = event else { continue };
+        if info.state.is_finished() {
+            ended.insert(info.id);
+        }
+        assert!(info.state.is_finished() || !ended.contains(&info.id), "{info:?}");
+    }
+}
+
+#[test]
+fn a_task_that_opened_a_project_ends_with_it() {
+    let (sender, receiver) = channel();
+    let sender = Mutex::new(sender);
+    let (host, _) = setup_with(|r| {
+        r.app_task("test/open-and-load", move |cx, (): ()| -> Result<()> {
+            let project = cx.host().add_project(|_| Ok(()))?;
+            sender.lock().send(project).unwrap();
+            let loading = cx.for_project(project);
+            loop {
+                // As a loader that parses for long, without asking for the project
+                loading.check()?;
+                std::thread::yield_now();
+            }
+        });
+    });
+    let task = start_app_task(&host, "test/open-and-load");
+    host.close_project(receiver.recv().unwrap(), |_| Ok(())).unwrap();
+    assert_eq!(host.shared.tasks().wait(task).unwrap_err().code, ErrorCode::Cancelled);
+}
+
+#[test]
+fn a_sink_that_panics_costs_only_itself() {
+    let t = setup();
+    t.host.subscribe(Arc::new(|_: &Event| panic!("in a sink")));
+    let after = Arc::new(Mutex::new(0));
+    let counted = after.clone();
+    t.host.subscribe(Arc::new(move |_: &Event| *counted.lock() += 1));
+    assert_eq!(t.call("test/set", json!({ "newValue": 5 })).unwrap(), 1);
+    assert_eq!(*after.lock(), 1);
+    // More than there are workers: none of them is lost
+    for _ in 0..40 {
+        t.task("test/add", json!(0)).unwrap();
+    }
+}
