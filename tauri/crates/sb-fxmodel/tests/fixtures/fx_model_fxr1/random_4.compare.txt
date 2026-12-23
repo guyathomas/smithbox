@@ -1,0 +1,17 @@
+States = 1
+State 0/Exits = 0
+State 0/Actions = 1
+State 0/Action 1 NodeAcceleration/0 speedZ = [Int] 0
+Root/Type = Root 133
+Root/Actions = -1 -2
+Root/Action -1/0 unk00 = [SoundRef] argument 53 (80)
+Root/Action -1/1 unk01 = [IntArray] -2147483648
+Root/Action -2/0 effect00 = [IntArray] -2147483648
+Root/Action -2/1 param01 = [Tick2] -56.7734375 0
+Root/Action -2/2 param02 = [Color32LinearCyclicSequence] Linear loop [2] 53.3828125:-48.390625,1,0,57.4140625 44.1640625:-62.25,9.84375,0.71875,65.28125
+Root/Action -2/Call 5/0 Unk = [-1] 0
+Root/States = 1
+Root/State 0/Exits = 0
+Root/State 0/Actions = 1
+Root/State 0/Action 1 NodeAcceleration = (shared)
+Root/Children = 0
