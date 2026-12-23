@@ -6,6 +6,7 @@ import { mockBackend } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeProps, refusal, type FakeRow } from '$lib/props/testing'
 import type { FieldsPanel } from '../../../bindings/ed-param/ui_fields'
+import { help } from '../ui_mass_edit/testing'
 import Panel from './Panel.test.svelte'
 
 setTexts({})
@@ -162,6 +163,7 @@ test('a stay param has its own search and no pins', async () => {
   await page.getByRole('textbox', { name: 'PARAM_FieldWindow_Search_Label' }).fill('wei')
   await vi.waitFor(() => expect(sent('param/fields/search-stay')).toEqual([{ view: 0, text: 'wei' }]))
   expect(page.getByRole('button', { name: 'PARAM_FieldWindow_CogMenu_Filter_By_Modified' }).query()).toBeNull()
+  expect(page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Fields' }).query()).toBeNull()
   await page.getByRole('rowheader', { name: 'weight', exact: true }).click({ button: 'right' })
   await expect.element(page.getByRole('menuitem').first()).toBeVisible()
   expect(page.getByRole('menuitem', { name: 'PARAM_FieldWindow_Context_Pin_Header' }).query()).toBeNull()
@@ -173,4 +175,14 @@ test('the options are settings', async () => {
   await page.getByRole('menuitem', { name: 'PARAM_FieldWindow_CogMenu_Name_Display' }).click()
   await page.getByText('PARAM_FieldWindow_CogMenu_Name_Display_Internal', { exact: true }).click()
   await vi.waitFor(() => expect(sent('settings/set')).toEqual([{ values: { ParamEditor_FieldNameMode: 0 } }]))
+})
+
+test('the autofill menu writes the search', async () => {
+  const { page, mock, panel } = await setup()
+  mock.use({ 'param/mass-edit/help': () => help })
+  await page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Fields' }).click()
+  await page.getByRole('textbox', { name: 'prop: field', exact: true }).fill('weight')
+  await page.getByRole('textbox', { name: 'prop: value', exact: true }).fill('2.5')
+  await page.getByRole('button', { name: 'prop', exact: true }).click()
+  await vi.waitFor(() => expect(panel.search).toBe('prop weight 2.5'))
 })

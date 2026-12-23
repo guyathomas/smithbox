@@ -20,6 +20,7 @@
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, keyText, openPanel, report, useView } from '$lib/shell'
   import type { ClipboardInfo } from '../../../bindings/ed-param/edit_core'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
@@ -358,6 +359,7 @@
           tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
         />
       </div>
+      <Autofill {api} part="Rows" onfill={(text) => void search(text).catch(report)} />
       <IconButton
         icon="AngleDoubleLeft"
         label={t('PARAM_RowWindow_CogMenu_GoTo_Action')}

@@ -4,6 +4,7 @@
   import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
   import { cogMenu, fieldMenu, settingKeys, type FieldActions, type PanelSettings } from './menus'
 
   /** Every view of the Param Editor writes into this one. */
@@ -86,6 +87,7 @@
         tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
       />
       {#if !panel.isStay}
+        <Autofill {api} part="Fields" onfill={(text) => void search(text).catch(report)} />
         <IconButton
           icon="Filter"
           label={t('PARAM_FieldWindow_CogMenu_Filter_By_Modified')}

@@ -7,6 +7,7 @@ import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { shortcuts } from '$lib/shell/define'
 import type { ParamsPanel, RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
+import { help } from '../ui_mass_edit/testing'
 import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
 import Panel from './Panel.test.svelte'
@@ -409,4 +410,20 @@ test('keys that are for the rows work in the list of table groups too', async ()
   await setup('rows')
   const keys = [...shortcuts.values()].filter((shortcut) => shortcut.context?.includes('param/tables'))
   expect(keys.map((shortcut) => shortcut.id)).toEqual(['SelectAll', 'Copy', 'Paste', 'Jump'])
+})
+
+test('the autofill menus write the searches', async () => {
+  const more = { 'param/mass-edit/help': () => help }
+  const params = await setup('params', {}, more)
+  await params.page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Params' }).click()
+  await params.page.getByRole('textbox', { name: 'param: param name' }).fill('Npc.*')
+  await params.page.getByRole('button', { name: 'param', exact: true }).click()
+  await vi.waitFor(() => expect(params.sent('param/params/search')).toEqual([{ view: 0, text: 'param Npc.*' }]))
+  await params.page.unmount()
+
+  const { page, sent } = await setup('rows', {}, more)
+  await page.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Select_Rows' }).click()
+  await page.getByRole('button', { name: 'modified', exact: true }).click()
+  await vi.waitFor(() => expect(sent('param/view/search')).toEqual([{ view: 0, rows: 'modified', fields: null }]))
+  await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { search: 'modified' } }))
 })
