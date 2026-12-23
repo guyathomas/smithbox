@@ -1,0 +1,83 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 3237998215,
+    "in_bank_media": [
+      {
+        "id": 100,
+        "offset": 120,
+        "size": 100,
+        "data": 1325526961
+      },
+      {
+        "id": 200,
+        "offset": 232,
+        "size": 200,
+        "data": 1154610363
+      },
+      {
+        "id": 300,
+        "offset": 440,
+        "size": 10,
+        "data": 277912649
+      },
+      {
+        "id": 400,
+        "offset": 456,
+        "size": 10,
+        "data": 627061874
+      },
+      {
+        "id": 500,
+        "offset": 472,
+        "size": 199,
+        "data": 3948187946
+      },
+      {
+        "id": 600,
+        "offset": 680,
+        "size": 3,
+        "data": 823851908
+      }
+    ],
+    "sounds": [],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": null
+  },
+  "hirc": "none",
+  "written": [
+    {
+      "size": 683,
+      "hash": 1955851041,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 619,
+      "hash": 1701147505,
+      "media_replaced": 1,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": true
+    },
+    {
+      "size": 763,
+      "hash": 4249945047,
+      "media_replaced": 2,
+      "prefixes_replaced": 1,
+      "sources_patched": 0,
+      "changed": true
+    },
+    {
+      "size": 590,
+      "hash": 3312662500,
+      "media_replaced": 4,
+      "prefixes_replaced": 2,
+      "sources_patched": 0,
+      "changed": true
+    }
+  ]
+}

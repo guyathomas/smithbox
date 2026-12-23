@@ -239,7 +239,7 @@ port .NET's seeded generator (the subtractive one that a seed selects) or record
 
 - `CharacterCopy`: chrbnd, anibnds, behbnd, `/action/script/{id}.hks`, sound and effect banks, renamed inside (binder names,
   Havok strings, TAE id and names; `.compendium` handled). ER Wwise banks store FNV-1 of `cs_cXXXX` at BKHD + 12; BB
-  `.fev/.fsb/.itl` names are replaced at equal length. ER's TAE id is 200000 + the character number.
+  `.fev/.itl` names are replaced at equal length, `.fsb` files are copied unchanged. ER's TAE id is 200000 + the character number.
 - `CharacterScale`: every FLVER, skeleton reference pose, clip translation and root motion (exactly by stored ranges where the
   compression allows, else re-encoded), ragdoll, cloth (`ClothFrame`), behavior character files, TAE distance fields.
   `HavokFieldScale` holds each Havok field's power of length. Mass scales with s^3, inertia with s^5, or inertia only s^2.

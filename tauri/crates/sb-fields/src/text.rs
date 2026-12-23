@@ -1,4 +1,4 @@
-use crate::{EnumRepr, EnumValue, FieldError, FieldType, Result, Value};
+use crate::{EnumValue, FieldError, FieldType, Result, Value};
 use sb_io::{Color, Quaternion, Vector2, Vector3, Vector4};
 use std::fmt;
 use std::str::FromStr;
@@ -43,7 +43,7 @@ impl FieldType {
             Self::String => Value::String(text.to_string()),
             Self::Enum(ty) => {
                 let value = ty.value_of(trimmed).or_else(|| plain.parse().ok()).ok_or_else(invalid)?;
-                if !EnumRepr::contains(ty.repr, value) {
+                if !ty.accepts(value) {
                     return Err(invalid());
                 }
                 EnumValue { ty: ty.clone(), value }.into()
