@@ -118,6 +118,7 @@ public class Fxr1Fixtures : IFixtureGenerator
         Loops();
         Shared();
         Damaged();
+        Unusual();
     }
 
     #region Made-up effects
@@ -716,6 +717,117 @@ public class Fxr1Fixtures : IFixtureGenerator
             }
         }
         _fixtures.Bytes("fxr1_damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    #endregion
+
+    #region Unusual effects
+
+    /// <summary>What an unusual effect is changed to: objects are moved to places they are never in.</summary>
+    private static readonly (string Name, Action<FXR1> Change)[] Moves =
+    [
+        ("none", f => { }),
+        ("big_endian", f => f.BigEndian ^= true),
+        ("wide", f => f.Wide ^= true),
+        ("version", f => f.Version = 3 - f.Version),
+        ("unpacked", f => f.AllFXContainers.ForEach(c => c.V2PackedRead = -1)),
+        ("packed", f => f.AllFXContainers.ForEach(c => c.V2PackedRead = 2)),
+        ("last_root", f => f.RootFXNode = f.AllFXNodes[^1]),
+        ("no_root", f => f.RootFXNode = null),
+        ("reversed", f =>
+        {
+            f.AllFXContainers.ForEach(c => c.FXNodes.Reverse());
+            f.AllStates.ForEach(s => { s.Actions.Reverse(); s.Transitions.Reverse(); });
+        }),
+        ("one_v2_node", f => Roots(f).ForEach(r => r.V2Node = f.AllFXNodes[^1])),
+        ("v2_nodes", f => Roots(f).Select((r, i) => r.V2Node = f.AllFXNodes[i]).ToList()),
+        ("all_states", f => Roots(f).ForEach(r => r.States = f.AllStates.ToList())),
+    ];
+
+    private static List<FXNode.EffectCreateNode133> Roots(FXR1 file) => file.AllFXNodes.OfType<FXNode.EffectCreateNode133>().ToList();
+
+    /// <summary>
+    /// Any object refers to any other of the right kind: roots in containers and conditions, roots that share states or
+    /// a container node, a container node that leads to its own root. Only what C# writes for each change is kept.
+    /// </summary>
+    private void Unusual()
+    {
+        var text = new StringBuilder();
+        void Add(string name, FXR1 file)
+        {
+            var bytes = file.Write();
+            _fixtures.Bytes($"fxr1_unusual/{name}.bin", bytes);
+            foreach (var (change, apply) in Moves)
+            {
+                var other = FXR1.Read(bytes);
+                apply(other);
+                text.Append($"{name} {change} {Written(other)}\n");
+            }
+        }
+
+        foreach (var (name, version, wide, bigEndian) in Layouts)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                _random = new Random(100 * version + i);
+                _v2 = version == 2;
+                Add($"{name}_{i}", new FXR1 { Version = version, Wide = wide, BigEndian = bigEndian, RootFXNode = Tangle() });
+            }
+            if (version == 1)
+                continue;
+            FXContainer Of(params FXNode[] nodes) => new() { FXNodes = nodes.ToList() };
+            var root = new FXNode.EffectCreateNode133 { Container1 = Of(new FXNode.IntNode()), States = [] };
+            root.V2Node = new FXNode.ContainerNode { NodeType = 141, Container = Of(root) };
+            var outer = new FXNode.EffectCreateNode133 { Container1 = Of(root.V2Node), States = [] };
+            Add($"{name}_root_in_own_node", new FXR1 { Version = 2, Wide = wide, RootFXNode = outer });
+        }
+        _fixtures.Bytes("fxr1_unusual.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    private FXNode Tangle()
+    {
+        _nodes = [];
+        _containers = [];
+        // So nothing that is made has more in it: all of it is linked below
+        _depth = 9;
+        T Pick<T>(List<T> list) => list[_random.Next(list.Count)];
+        T Maybe<T>(List<T> list) where T : class => _random.Next(6) == 0 ? null : Pick(list);
+        List<T> Some<T>(List<T> list) where T : class => Enumerable.Range(0, _random.Next(4)).Select(_ => Pick(list)).ToList();
+        List<T> Many<T>(int count, Func<T> make) => Enumerable.Range(0, count).Select(_ => make()).ToList();
+
+        var linked = NodeTypes.Where(t => t.GetFields().Any(f => f.FieldType == typeof(FXNode) || f.FieldType == typeof(FXContainer))).ToArray();
+        var nodes = Many(14, () => (FXNode)Make(_random.Next(4) switch
+        {
+            0 => NodeTypes[_random.Next(NodeTypes.Length)],
+            1 => typeof(FXNode.EffectCreateNode133),
+            2 when _v2 => typeof(FXNode.ContainerNode),
+            _ => linked[_random.Next(linked.Length)],
+        }));
+        // Not equal to themselves, and the bits must still be kept
+        nodes.Add(new FXNode.Float2Node { X = BitConverter.UInt32BitsToSingle(0x7FA00001), Y = BitConverter.UInt32BitsToSingle(0xFFC12345) });
+        var containers = Many(8, () => Container());
+        var actions = Many(5, () => new FXAction { ActionType = V2ActionTypes[_random.Next(V2ActionTypes.Length)], Container = Pick(containers) });
+        var states = Many(5, () => new FXState { Actions = Some(actions) });
+        var transitions = Many(6, () => new FXTransition { TargetState = Maybe(states), EvaluatorNode = Maybe(nodes) });
+        states.ForEach(s => s.Transitions = Some(transitions));
+        containers.ForEach(c => c.FXNodes = Many(_random.Next(5), () => Maybe(nodes)));
+        FXNode.EffectCreateNode133 first = new() { Container1 = Pick(containers), Container2 = Pick(containers), States = states, V2Node = Maybe(nodes) };
+        nodes.Add(first);
+        foreach (var node in nodes)
+        {
+            foreach (var field in node.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (field.FieldType == typeof(FXNode))
+                    field.SetValue(node, Maybe(nodes));
+                else if (field.FieldType == typeof(FXContainer))
+                    field.SetValue(node, node is FXNode.EffectCallNode or FXNode.ActionCallNode ? Maybe(containers) : Pick(containers));
+                else if (field.FieldType == typeof(List<FXNode>))
+                    field.SetValue(node, Many(3, () => Maybe(nodes)));
+                else if (field.FieldType == typeof(List<FXState>) && node != first)
+                    field.SetValue(node, Some(states));
+            }
+        }
+        return _random.Next(3) == 0 ? new FXNode.EffectCreateNode134 { Nodes = [Maybe(nodes), first, .. nodes.OfType<FXNode.EffectCreateNode133>()] } : first;
     }
 
     #endregion

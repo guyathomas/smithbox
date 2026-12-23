@@ -7,7 +7,6 @@
 
 use super::action_data::field_data_order;
 use super::*;
-use sb_io::Error;
 use std::collections::{HashMap, VecDeque};
 use std::mem::take;
 
@@ -504,7 +503,15 @@ impl<'a> Unit<'a> {
                 modifier.write(self)
             }
             Target::Object(ObjectId::Record(id)) => {
-                self.bw.write_bytes(&self.fxr.records.find(id)?.data);
+                let record = self.fxr.records.find(id)?;
+                if Record::size(record.kind()) != Some(record.data.len()) {
+                    return Err(Error::invalid_operation(format!(
+                        "{} bytes isn't the size of a record of kind {}",
+                        record.data.len(),
+                        record.kind()
+                    )));
+                }
+                self.bw.write_bytes(&record.data);
                 Ok(())
             }
             // These are written as a part of a list
@@ -586,6 +593,9 @@ struct Layout<'a> {
     found: HashSet<Target>,
     stack: Vec<Frame>,
     transitions: VecDeque<Target>,
+    /// Container nodes of v2 roots that were met before their root was done. Most are written with it, but not if the
+    /// root itself is only reached from there.
+    late_roots_141: VecDeque<Target>,
     in_transitions: bool,
     /// How many of the first nodes of a container are packed.
     packed_counts: HashMap<ContainerId, i32>,
@@ -783,7 +793,9 @@ impl<'a> Layout<'a> {
                 if let Target::Transitions(_) = target {
                     self.transitions.push_back(target);
                 // A root writes its container node itself, last
-                } else if !self.v2_roots_141.contains(&target) {
+                } else if self.v2_roots_141.contains(&target) {
+                    self.late_roots_141.push_back(target);
+                } else {
                     self.start(target, Some((parent, at)))?;
                 }
                 continue;
@@ -863,6 +875,7 @@ pub(super) fn write(fxr: &Fxr1, bw: &mut Writer) -> Result<()> {
         found: HashSet::new(),
         stack: Vec::new(),
         transitions: VecDeque::new(),
+        late_roots_141: VecDeque::new(),
         in_transitions: false,
         packed_counts: HashMap::new(),
         v2_roots_141: HashSet::new(),
@@ -877,6 +890,10 @@ pub(super) fn write(fxr: &Fxr1, bw: &mut Writer) -> Result<()> {
     }
     layout.in_transitions = true;
     while let Some(target) = layout.transitions.pop_front() {
+        layout.write_all(target)?;
+    }
+    layout.in_transitions = false;
+    while let Some(target) = layout.late_roots_141.pop_front() {
         layout.write_all(target)?;
     }
     let Layout { mut units, shared, .. } = layout;

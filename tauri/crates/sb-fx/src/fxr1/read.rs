@@ -1,6 +1,5 @@
 use super::links::Links;
 use super::*;
-use sb_io::Error;
 use std::collections::HashMap;
 use std::mem::{size_of, take};
 
@@ -470,11 +469,9 @@ impl Source<'_, '_> {
     }
 
     fn read_record(&mut self) -> Result<Record> {
-        let size = match self.br.get_i32(self.br.position())? {
-            0 => 8,
-            1 => 48,
-            kind => return Err(Error::unsupported(format!("FXR v2 record kind {kind} isn't known"))),
-        };
+        let kind = self.br.get_i32(self.br.position())?;
+        let size =
+            Record::size(kind).ok_or_else(|| Error::unsupported(format!("FXR v2 record kind {kind} isn't known")))?;
         Ok(Record { data: self.br.read_bytes(size)?.to_vec() })
     }
 }

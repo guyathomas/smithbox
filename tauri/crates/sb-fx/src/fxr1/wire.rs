@@ -113,7 +113,13 @@ macro_rules! wire_enum {
             pub(super) fn write<'a>(&'a self, w: &mut $crate::fxr1::write::Unit<'a>) -> sb_io::Result<()> {
                 match self {
                     $(Self::$variant { $($field),* } => { $(w.$wire($field)?; $(w.$pad()?;)*)* })*
-                    $($(Self::$ranged { node_type: _, $($ranged_field),* } => { $(w.$ranged_wire($ranged_field)?;)* })*)?
+                    $($(Self::$ranged { node_type, $($ranged_field),* } => {
+                        if !matches!(*node_type, $ids) {
+                            let kind = stringify!($ranged);
+                            return Err(sb_io::Error::invalid_operation(format!("{node_type} isn't a type of {kind}")));
+                        }
+                        $(w.$ranged_wire($ranged_field)?;)*
+                    })*)?
                 }
                 Ok(())
             }
