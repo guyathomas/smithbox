@@ -3,7 +3,7 @@ use std::collections::HashSet;
 use sb_io::encoding::decode_ascii;
 
 use super::builds::{Compendium, HavokBuild};
-use super::{Effort, HkxObjects, Item};
+use super::{HkxObjects, Item};
 use crate::{GameFile, GameReadReport, ReadError};
 
 type SectionId = [u8; 4];
@@ -688,7 +688,6 @@ impl<'a> Loader<'a, '_> {
             return Ok(Vec::new());
         }
 
-        let mut effort = Effort::default();
         let mut items = Vec::with_capacity((section.size() / 12) as usize);
         for index in 0..section.size() / 12 {
             let at = section.start + index * 12;
@@ -722,7 +721,7 @@ impl<'a> Loader<'a, '_> {
             let bytes = i64::from(size.max(0)) * i64::from(count);
             let left = data.size() - i64::from(offset);
             if offset < 0 || count < 0 || left < 0 || bytes > left {
-                effort.spend(class.len())?;
+                self.file.count(class.len())?;
                 self.refuse(
                     "HKX-ItemRange",
                     at,

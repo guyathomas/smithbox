@@ -1,5 +1,7 @@
 use sb_io::encoding;
 
+use crate::work::Work;
+
 /// Why a file couldn't be read to its end.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ReadError {
@@ -20,9 +22,13 @@ impl From<sb_io::Error> for ReadError {
 
 /// The bytes of a decompressed file, read the way the game does: by absolute offset, little endian. Offsets and sizes
 /// have a sign because the ones in files can be anything.
+///
+/// Every number and every unit of a text that is read counts as work, and too much of it is an error ([`Work`]). Code that
+/// goes through the bytes of [`GameFile::span`] or [`GameFile::rest`] itself says so with [`GameFile::count`].
 #[derive(Debug, Clone, Copy)]
 pub struct GameFile<'a> {
-    pub data: &'a [u8],
+    data: &'a [u8],
+    work: &'a Work,
 }
 
 macro_rules! numbers {
@@ -30,14 +36,25 @@ macro_rules! numbers {
         pub fn $name(self, offset: i64) -> Result<$type, ReadError> {
             const SIZE: usize = size_of::<$type>();
             let bytes = self.span(offset, SIZE as i64)?;
+            self.work.take(1)?;
             Ok(<$type>::from_le_bytes(bytes.try_into().expect("a span has the size that was asked for")))
         }
     )*};
 }
 
 impl<'a> GameFile<'a> {
-    pub fn new(data: &'a [u8]) -> Self {
-        Self { data }
+    pub fn new(data: &'a [u8], work: &'a Work) -> Self {
+        Self { data, work }
+    }
+
+    /// A file inside this one, whose positions count from its own start.
+    pub fn inner(self, data: &'a [u8]) -> Self {
+        Self { data, ..self }
+    }
+
+    /// Before this many values are looked at without a call for each.
+    pub fn count(self, values: usize) -> Result<(), ReadError> {
+        self.work.take(values as i64)
     }
 
     pub fn len(self) -> i64 {
@@ -57,6 +74,20 @@ impl<'a> GameFile<'a> {
             return Err(ReadError::OutOfBounds { offset, size, length: self.len() });
         }
         Ok(&self.data[offset as usize..][..size as usize])
+    }
+
+    /// Everything from here on, or nothing when that is outside the file.
+    pub fn rest(self, offset: i64) -> &'a [u8] {
+        usize::try_from(offset).ok().and_then(|offset| self.data.get(offset..)).unwrap_or_default()
+    }
+
+    /// The bytes of a zero-terminated text whose characters take `unit` bytes each, without its end. `None` when it doesn't end in
+    /// the file.
+    pub fn text(self, offset: i64, unit: usize) -> Result<Option<&'a [u8]>, ReadError> {
+        let rest = self.rest(offset);
+        let length = rest.chunks_exact(unit).position(|unit| unit.iter().all(|byte| *byte == 0));
+        self.count(length.unwrap_or(rest.len() / unit))?;
+        Ok(length.map(|length| &rest[..length * unit]))
     }
 
     numbers!(u8: u8, u16: u16, i16: i16, u32: u32, i32: i32, i64: i64, f32: f32);

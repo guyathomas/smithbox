@@ -5,7 +5,6 @@ use super::tae_first;
 use crate::checker::without_end;
 use crate::reader::GameFileReader;
 use crate::text::decimals;
-use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 const TAE: u32 = 0x20454154;
@@ -57,12 +56,11 @@ pub(super) struct TimeAct<'a> {
     wide: bool,
     /// Fields the game has already turned into a pointer. It keeps no record of this, so a second time breaks them.
     bound: HashSet<i64>,
-    pub work: Work,
 }
 
 impl<'a> TimeAct<'a> {
     pub fn new(file: GameFile<'a>, report: &'a mut GameReadReport, wide: bool) -> Self {
-        Self { file, report, wide, bound: HashSet::new(), work: Work::new(file) }
+        Self { file, report, wide, bound: HashSet::new() }
     }
 
     /// The offset in this field, as it is stored.
@@ -308,7 +306,6 @@ impl<'a> Pass<'a> {
     /// Whether a list is inside the file.
     fn array(&mut self, start: i64, count: i64, size: i64, what: impl Display) -> Result<bool, ReadError> {
         if self.act.file.has(start, count * size) {
-            self.act.work.take(count)?;
             return Ok(true);
         }
         self.act.report.fatal(

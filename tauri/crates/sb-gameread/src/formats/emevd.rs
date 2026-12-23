@@ -2,7 +2,6 @@ use std::collections::HashSet;
 
 use crate::checker::without_end;
 use crate::reader::GameFileReader;
-use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 const EVD: u32 = 0x00445645;
@@ -87,7 +86,6 @@ struct Instructions {
 struct EventFile<'a> {
     file: GameFile<'a>,
     report: &'a mut GameReadReport,
-    work: Work,
     wide: bool,
     /// How many bytes an offset takes
     size: i64,
@@ -107,7 +105,6 @@ impl<'a> EventFile<'a> {
         Ok(Self {
             file,
             report,
-            work: Work::new(file),
             wide,
             size,
             event_size,
@@ -164,8 +161,8 @@ impl<'a> EventFile<'a> {
         let (table, strings) = (self.header(11)?, self.header(15)?);
         // A name ends at the next terminator, so there is one unless the last of the even or the odd places is before it
         let last_ends = [0, 1].map(|odd| {
-            let places = (odd..file.data.len().saturating_sub(1)).step_by(2);
-            places.rev().find(|at| file.data[*at..at + 2] == [0, 0]).map(|at| at as i64)
+            let last = file.rest(odd).as_chunks().0.iter().rposition(|unit| *unit == [0, 0]);
+            last.map(|last| odd + last as i64 * 2)
         });
         let ends = |at: i64| at >= 0 && last_ends[(at & 1) as usize].is_some_and(|last| at <= last);
 
@@ -199,7 +196,6 @@ impl<'a> EventFile<'a> {
             );
             return Ok(());
         }
-        self.work.take(count)?;
         for line in 0..count {
             let at = lines.start + line * self.instruction_size;
             let length = i64::from(file.u32(at + 8)?);
@@ -220,7 +216,6 @@ impl<'a> EventFile<'a> {
             self.report.fatal("EMEVD-Parameters", event, format!("The parameters of event {id} are outside the file."));
             return Ok(());
         }
-        self.work.take(count)?;
         for i in 0..count {
             self.parameter(start + i * self.parameter_size, id, lines)?;
         }

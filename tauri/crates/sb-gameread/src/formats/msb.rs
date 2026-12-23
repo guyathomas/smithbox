@@ -171,12 +171,10 @@ impl<'a> Map<'a, '_> {
     }
 
     /// `None` when it is not in the file or has no end.
-    fn name(&self, at: i64) -> Option<Name<'a>> {
+    fn name(&self, at: i64) -> Result<Option<Name<'a>>, ReadError> {
         let utf16 = self.layout.utf16;
-        let size = if utf16 { 2 } else { 1 };
-        let rest = self.file.data.get(usize::try_from(at).ok()?..)?;
-        let length = rest.chunks_exact(size).position(|unit| unit.iter().all(|byte| *byte == 0))?;
-        Some(Name { bytes: &rest[..length * size], utf16 })
+        let bytes = self.file.text(at, if utf16 { 2 } else { 1 })?;
+        Ok(bytes.map(|bytes| Name { bytes, utf16 }))
     }
 
     /// The block that a field of an entry points to, if there is one and this much of it is in the file.
@@ -214,7 +212,7 @@ impl<'a> Map<'a, '_> {
                 self.report.fatal("MSB-Sections", at, message);
                 return Ok(false);
             }
-            let Some(name) = self.name(self.offset(at + name_at)?) else {
+            let Some(name) = self.name(self.offset(at + name_at)?)? else {
                 self.report.fatal("MSB-Sections", at, "The name of a section is outside the file.");
                 return Ok(false);
             };
@@ -277,7 +275,7 @@ impl<'a> Map<'a, '_> {
             self.report.fatal("MSB-Entry", slot, message);
             return Ok(None);
         }
-        let Some(name) = self.name(at.wrapping_add(self.offset(at)?)) else {
+        let Some(name) = self.name(at.wrapping_add(self.offset(at)?))? else {
             let message = format!("The name of entry {index} of {} is outside the file.", section.name);
             self.report.fatal("MSB-Name", at, message);
             return Ok(None);

@@ -1,13 +1,11 @@
 use std::ops::Range;
 
-use super::Effort;
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// The curves of one block of a spline compressed animation, stepped through as 1416756B0 does.
 pub(super) struct Curves<'a, 'r> {
     pub file: GameFile<'a>,
     pub report: &'r mut GameReadReport,
-    pub effort: &'r mut Effort,
     /// Where the data of all blocks starts in the file
     pub origin: i64,
     /// How much there is of it
@@ -112,7 +110,6 @@ impl Curves<'_, '_> {
     /// Reads the curves of a bone and gives the position after them. `head` is where its four bytes in the block's header
     /// are.
     fn bone_track(&mut self, at: i64, head: i64, track: i64) -> Result<i64, Stop> {
-        self.effort.spend(16)?;
         let quantization = self.file.u8(head)?;
         let (position, rotation, scale) = (quantization & 3, quantization >> 2 & 0xF, quantization >> 6);
         // 1416758FD, 141675972, 141675AEA: any other number skips the track part without reading its data
@@ -127,7 +124,6 @@ impl Curves<'_, '_> {
     }
 
     fn float_track(&mut self, at: i64, head: i64, track: i64) -> Result<i64, Stop> {
-        self.effort.spend(16)?;
         let mask = self.file.u8(head)?;
         // 141675BD0
         if mask >> 1 & 3 > 1 {
@@ -257,7 +253,7 @@ impl Curves<'_, '_> {
 
         let count = last + degree + 2;
         self.take(at, count, what, track)?;
-        self.effort.spend(count as usize)?;
+        self.file.count(count as usize)?;
         let backwards = self.file.span(at, count)?.windows(2).position(|pair| pair[1] < pair[0]);
         if let Some(index) = backwards {
             self.report.wrong(

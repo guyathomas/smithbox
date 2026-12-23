@@ -80,10 +80,8 @@ impl LightFile<'_, '_> {
     }
 
     /// Whether there is a name with an end. `offset` counts from the end of the header.
-    fn has_name(&self, offset: i64) -> bool {
-        let start = usize::try_from(offset).ok().and_then(|offset| offset.checked_add(HEADER as usize));
-        let rest = start.and_then(|start| self.file.data.get(start..));
-        rest.is_some_and(|rest| rest.as_chunks().0.contains(&[0, 0]))
+    fn has_name(&self, offset: i64) -> Result<bool, ReadError> {
+        Ok(offset >= 0 && self.file.text(offset.wrapping_add(HEADER), 2)?.is_some())
     }
 
     /// Where each record starts. They follow the names, whose length is in the header. `None` when the game would read
@@ -155,7 +153,7 @@ impl LightFile<'_, '_> {
         }
 
         for (index, at) in records.enumerate() {
-            if !self.has_name(self.offset(at + 0x10)?) {
+            if !self.has_name(self.offset(at + 0x10)?)? {
                 let message = format!(
                     "The name of light {index} is not in the file. The game doesn't check this and will likely crash."
                 );
@@ -188,7 +186,7 @@ impl LightFile<'_, '_> {
                      or turn the projection off."
                 );
                 self.report.fatal("BTL-Texture", at + 0xA8, message);
-            } else if texture != 0 && !self.has_name(texture) {
+            } else if texture != 0 && !self.has_name(texture)? {
                 let message = format!(
                     "The texture name of light {index} is not in the file. The game doesn't check this and will likely \
                      crash."
@@ -213,7 +211,7 @@ impl LightFile<'_, '_> {
         let Some(records) = self.records("BTAB-Data", "entries", size)? else { return Ok(()) };
         for (index, at) in records.enumerate() {
             let (part, material) = (self.offset(at)?, self.offset(at + width)?);
-            if !self.has_name(part) || !self.has_name(material) {
+            if !self.has_name(part)? || !self.has_name(material)? {
                 let message = format!(
                     "The part or material name of entry {index} is not in the file. The game doesn't check this and will \
                      likely crash."
@@ -254,7 +252,7 @@ impl LightFile<'_, '_> {
 
         let (kind_at, count_at, probes_at) = if wide { (8, 0xC, 0x40) } else { (4, 8, 0x3C) };
         for (index, at) in records.enumerate() {
-            if self.file.i32(at + kind_at)? == 1 && !self.has_name(self.offset(at)?) {
+            if self.file.i32(at + kind_at)? == 1 && !self.has_name(self.offset(at)?)? {
                 let message = format!(
                     "The name of probe group {index} is not in the file. The game doesn't check this and will likely crash."
                 );

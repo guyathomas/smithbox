@@ -99,7 +99,6 @@ fn find_animations(file: GameFile, report: &mut GameReadReport, contents: &Conte
     // 1401B4F45: the TAE is chosen by ID / 1,000,000, in DSR (140444350) by ID / 10,000
     let (ids_per_tae, last_id) = if report.game.first_generation { (10_000, "9,999") } else { (1_000_000, "999,999") };
     let (first, slots) = (contents.first_tae, report.game.tae_slots);
-    let mut budget = Budget::new(file);
     let mut animations = Animations::new();
     let mut strays = Vec::new();
 
@@ -137,12 +136,8 @@ fn find_animations(file: GameFile, report: &mut GameReadReport, contents: &Conte
         if data.len() < 0x38 {
             continue;
         }
-        let act = GameFile::new(data);
-        let found = if report.game.first_generation {
-            old_animations(act, &mut budget)?
-        } else {
-            animations_of(act, &mut budget)?
-        };
+        let act = file.inner(data);
+        let found = if report.game.first_generation { old_animations(act)? } else { animations_of(act)? };
         for (id, mut animation) in found {
             animation.offset += tae.data;
             // The first time act is tried with the whole ID after that
@@ -241,26 +236,8 @@ fn check_imports(report: &mut GameReadReport, animations: &Animations, motions: 
     }
 }
 
-/// How many animations are read before the check gives up. In a damaged file many ranges can have the same ones.
-struct Budget(i64);
-
-impl Budget {
-    /// Each animation takes at least 8 bytes.
-    fn new(file: GameFile) -> Self {
-        Self(0x10000 + file.len() / 8)
-    }
-
-    fn take(&mut self, count: i64) -> Result<(), ReadError> {
-        self.0 = self.0.saturating_sub(count);
-        if self.0 < 0 {
-            return Err(ReadError::Failed("The time acts name the same animations too often.".to_owned()));
-        }
-        Ok(())
-    }
-}
-
 /// The animations the game would find in a time act. Stops quietly at bad data: the reader of time acts reports that.
-fn animations_of(file: GameFile, budget: &mut Budget) -> Result<Animations, ReadError> {
+fn animations_of(file: GameFile) -> Result<Animations, ReadError> {
     let mut found = Animations::new();
     let block = file.i64(0x20)?;
     if file.u32(0x18)? == 0 || block <= 0 || !file.has(block, 0x30) {
@@ -283,7 +260,6 @@ fn animations_of(file: GameFile, budget: &mut Budget) -> Result<Animations, Read
         if !is_readable(file, size, &mut left, start, 0x10) {
             continue;
         }
-        budget.take(size)?;
         for n in 0..size {
             let entry = start + n * 0x10;
             // In another time act
@@ -316,7 +292,7 @@ fn import_of(file: GameFile, body: i64) -> Result<Option<u32>, ReadError> {
 }
 
 /// The same for the 32-bit offsets of the first generation.
-fn old_animations(file: GameFile, budget: &mut Budget) -> Result<Animations, ReadError> {
+fn old_animations(file: GameFile) -> Result<Animations, ReadError> {
     let mut found = Animations::new();
     let block = i64::from(file.u32(0x18)?);
     if file.u32(0x14)? == 0 || block == 0 || !file.has(block, 0x20) {
@@ -338,7 +314,6 @@ fn old_animations(file: GameFile, budget: &mut Budget) -> Result<Animations, Rea
         if !is_readable(file, size, &mut left, start, 8) {
             continue;
         }
-        budget.take(size)?;
         for n in 0..size {
             let entry = start + n * 8;
             let body = i64::from(file.u32(entry + 4)?);

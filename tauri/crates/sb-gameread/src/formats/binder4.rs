@@ -55,19 +55,15 @@ fn has_end(name: &str, end: &str) -> bool {
 pub(super) struct Names<'a> {
     file: GameFile<'a>,
     is_unicode: bool,
-    length: usize,
 }
 
 impl<'a> Names<'a> {
-    /// More bytes than an archive has. In a damaged one every entry can name the same long text.
-    const MOST: usize = 1 << 26;
-
     pub fn new(file: GameFile<'a>, is_unicode: bool) -> Self {
-        Self { file, is_unicode, length: 0 }
+        Self { file, is_unicode }
     }
 
     /// The name to which the offset at `field` leads. `index` is the number of the file.
-    pub fn read(&mut self, field: i64, index: i64, report: &mut GameReadReport) -> Result<Option<String>, ReadError> {
+    pub fn read(&self, field: i64, index: i64, report: &mut GameReadReport) -> Result<Option<String>, ReadError> {
         let at = i64::from(self.file.u32(field)?);
         if at == 0 {
             report.wrong(
@@ -77,12 +73,7 @@ impl<'a> Names<'a> {
             );
             return Ok(None);
         }
-        let name = if self.is_unicode { self.file.utf16(at)? } else { self.file.ascii(at)? };
-        self.length += name.len();
-        if self.length > Self::MOST {
-            return Err(ReadError::Failed("The archive's entries all have the same long name.".to_owned()));
-        }
-        Ok(Some(name))
+        Ok(Some(if self.is_unicode { self.file.utf16(at)? } else { self.file.ascii(at)? }))
     }
 }
 
@@ -181,11 +172,11 @@ fn check(file: GameFile, report: &mut GameReadReport, names_looked_up: bool) -> 
     if i32::try_from(count).is_err() {
         return Err(ReadError::Failed(format!("{count} files are too many for a list.")));
     }
-    let mut names = Names::new(file, is_unicode);
+    let names = Names::new(file, is_unicode);
     let mut entries = Vec::new();
     for index in 0..count {
         let entry = 0x40_i64.wrapping_add(index.wrapping_mul(stride));
-        entries.push(read_entry(file, entry, index, &layout, &mut names, report)?);
+        entries.push(read_entry(file, entry, index, &layout, &names, report)?);
     }
     check_hashes(file, &entries, names_looked_up, report)?;
     Ok(Some(entries))
@@ -227,7 +218,7 @@ fn read_entry(
     entry: i64,
     index: i64,
     layout: &Layout,
-    names: &mut Names,
+    names: &Names,
     report: &mut GameReadReport,
 ) -> Result<Entry, ReadError> {
     let field = |at: i64| entry.wrapping_add(at);
@@ -309,6 +300,7 @@ fn check_hashes(
             return Ok(());
         }
         let bucket = file.span(slots + first * 8, in_bucket * 8)?;
+        file.count(bucket.len() / 8)?;
         let slot = ((index as u64) << 32 | u64::from(hash)).to_le_bytes();
         if !bucket.as_chunks::<8>().0.contains(&slot) {
             report.add(

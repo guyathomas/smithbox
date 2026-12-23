@@ -1,21 +1,33 @@
-use crate::{GameFile, ReadError};
+use std::cell::Cell;
 
-/// Ends the check of a file whose lists lie over each other so often that reading all of them would take minutes.
-pub(crate) struct Work {
-    left: i64,
+use crate::ReadError;
+
+/// How much of a file is still read before the check gives up. In a damaged file many lists can lie over each other, and
+/// reading each of them could take hours.
+#[derive(Debug)]
+pub struct Work {
+    left: Cell<i64>,
 }
 
 impl Work {
-    /// Far more than is needed for a file whose lists share no data.
-    pub fn new(file: GameFile) -> Self {
-        Self { left: 0x10000 + 16 * file.len() }
+    /// What even an empty file may need.
+    pub const LEAST: i64 = 1 << 24;
+
+    /// For a file of this many bytes. An undamaged one needs less than one read for each byte.
+    pub fn new(length: usize) -> Self {
+        Self { left: Cell::new(Self::LEAST + 16 * length as i64) }
     }
 
-    /// Before this many items are read.
-    pub fn take(&mut self, count: i64) -> Result<(), ReadError> {
-        self.left = self.left.saturating_sub(count);
-        if self.left < 0 {
-            return Err(ReadError::Failed("The same data is used in too many places to check all of them".to_owned()));
+    /// Before this many values are read.
+    pub fn take(&self, count: i64) -> Result<(), ReadError> {
+        self.left.set(self.left.get().saturating_sub(count));
+        self.check()
+    }
+
+    /// An error once there was too much to read, also when a reader took the failed read for something else.
+    pub fn check(&self) -> Result<(), ReadError> {
+        if self.left.get() < 0 {
+            return Err(ReadError::Failed("the file leads to the same data too often to follow it all".to_owned()));
         }
         Ok(())
     }

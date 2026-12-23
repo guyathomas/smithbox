@@ -4,6 +4,7 @@ use sb_containers::{decompress_with, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, ReadOpt
 use sb_io::{Reader, SoulsFile};
 
 use crate::reader::{GameFileReader, READERS};
+use crate::work::Work;
 use crate::{regulation, GameFile, GameReadProfile, GameReadReport, ReadError};
 
 /// Binders nest (a chrbnd holds a tpf, an anibnd another anibnd), but never deeply.
@@ -130,14 +131,17 @@ pub(crate) fn run_reader(
     name: &str,
     data: &[u8],
 ) -> Result<Option<GameReadReport>, ReadError> {
-    let file = GameFile::new(data);
+    let work = Work::new(data.len());
+    let file = GameFile::new(data, &work);
     // A compressed file isn't always named .dcx: Dark Souls II's sound archives
     let is_packed = data.starts_with(b"DCX\0");
     if is_packed && reader.name() != "DcxGameReader" || !reader.handles(name, file)? {
         return Ok(None);
     }
     let mut report = GameReadReport::new(name, game, saved);
-    match reader.check(name, file, &mut report) {
+    let result = reader.check(name, file, &mut report);
+    work.check()?;
+    match result {
         Err(error @ ReadError::OutOfBounds { offset, .. }) => report.fatal(
             "OutOfBounds",
             offset,

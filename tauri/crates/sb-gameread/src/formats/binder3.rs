@@ -78,7 +78,7 @@ fn check(file: GameFile, report: &mut GameReadReport) -> Result<Option<Vec<Entry
         );
     }
 
-    let mut names = Names::new(file, false);
+    let names = Names::new(file, false);
     let mut entries = Vec::with_capacity(count as usize);
     for index in 0..count {
         let entry = 0x20 + index * stride;
@@ -105,9 +105,6 @@ pub(crate) struct AnibndFile {
 }
 
 impl AnibndFile {
-    /// More bytes of names than an archive has. In a damaged one every entry can name the same long text.
-    const MOST_NAMES: usize = 1 << 26;
-
     /// The name without its folder.
     pub fn name(&self) -> &str {
         file_name(&self.path)
@@ -139,7 +136,6 @@ impl AnibndFile {
             return Ok(Vec::new());
         }
 
-        let mut names = 0;
         let mut files = Vec::with_capacity(count as usize);
         for index in 0..count {
             let entry = entries + index * stride;
@@ -160,10 +156,6 @@ impl AnibndFile {
                     path: if file.has(name, 1) { file.ascii(name)? } else { format!("File {index}") },
                 }
             };
-            names += found.path.len();
-            if names > Self::MOST_NAMES {
-                return Err(ReadError::Failed("The archive's entries all have the same long name.".to_owned()));
-            }
             files.push(found);
         }
         Ok(files)

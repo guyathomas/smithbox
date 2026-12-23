@@ -3,7 +3,6 @@ use std::fmt::{self, Display, Formatter};
 
 use crate::checker::without_end;
 use crate::reader::GameFileReader;
-use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Values an expression can hold at once: ER 14208A4E0
@@ -92,7 +91,6 @@ struct Links {
 struct StateMachines<'a> {
     file: GameFile<'a>,
     report: &'a mut GameReadReport,
-    work: Work,
     wide: bool,
     /// How many bytes a number or an offset takes
     size: i64,
@@ -113,7 +111,6 @@ impl<'a> StateMachines<'a> {
         Self {
             file,
             report,
-            work: Work::new(file),
             wide,
             size: if wide { 8 } else { 4 },
             lists: Default::default(),
@@ -259,7 +256,6 @@ impl<'a> StateMachines<'a> {
         let into = at.wrapping_sub(list.start);
         let index = into / list.size;
         if count > 0 && into >= 0 && into % list.size == 0 && index < list.count && count <= list.count - index {
-            self.work.take(count)?;
             return Ok(Some(at));
         }
         self.report.fatal(
@@ -331,7 +327,6 @@ impl<'a> StateMachines<'a> {
             let from = links.next;
             links.next = links.next.wrapping_add(self.size);
             links.left -= 1;
-            self.work.take(1)?;
             open.extend(self.condition(from, name)?);
         }
         Ok(())
@@ -505,7 +500,6 @@ impl<'a> StateMachines<'a> {
             depth = (depth - take).max(0) + give;
             most = most.max(depth);
             at += more;
-            self.work.take(1 + more)?;
         }
 
         if too_few || depth == 0 {

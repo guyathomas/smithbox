@@ -1,8 +1,9 @@
 use std::collections::HashSet;
 
-use super::hkx::{Effort, PACKFILE_MAGIC};
+use super::hkx::PACKFILE_MAGIC;
 use crate::formats::binder3::AnibndFile;
 use crate::reader::GameFileReader;
+use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 const COMPENDIUM_FILE_ID: i32 = 7_000_000;
@@ -24,7 +25,6 @@ impl GameFileReader for AnibndHkxReader {
         if !report.game.havok_animations {
             return Ok(());
         }
-        let mut effort = Effort::default();
         let mut known: Option<HashSet<u64>> = None;
         let mut needs = Vec::new();
 
@@ -69,10 +69,10 @@ impl GameFileReader for AnibndHkxReader {
                 );
             } else if inner.id == COMPENDIUM_FILE_ID {
                 if known.is_none() {
-                    known = section(file.span(at, size)?, b"TCM0", b"TCID", &mut effort)?
+                    known = section(file.inner(file.span(at, size)?), b"TCM0", b"TCID")?
                         .map(|ids| compendium_ids(&ids).collect());
                 }
-            } else if let Some(reference) = section(file.span(at, size)?, b"TAG0", b"TCRF", &mut effort)? {
+            } else if let Some(reference) = section(file.inner(file.span(at, size)?), b"TAG0", b"TCRF")? {
                 if let Some(id) = compendium_ids(&reference).next() {
                     needs.push((id, inner.name(), at + reference.at as i64));
                 }
@@ -100,14 +100,16 @@ impl GameFileReader for AnibndHkxReader {
 
 /// The ID of the compendium a Havok file takes its types from, or `None` if it has its own.
 pub fn compendium_needed(hkx: &[u8]) -> Option<u64> {
-    let reference = section(hkx, b"TAG0", b"TCRF", &mut Effort::default()).ok()??;
+    let work = Work::new(hkx.len());
+    let reference = section(GameFile::new(hkx, &work), b"TAG0", b"TCRF").ok()??;
     let id = compendium_ids(&reference).next();
     id
 }
 
 /// Whether the compendium has the types that go by the ID.
 pub fn compendium_has(compendium: &[u8], id: u64) -> bool {
-    match section(compendium, b"TCM0", b"TCID", &mut Effort::default()) {
+    let work = Work::new(compendium.len());
+    match section(GameFile::new(compendium, &work), b"TCM0", b"TCID") {
         Ok(Some(ids)) => compendium_ids(&ids).any(|known| known == id),
         _ => false,
     }
@@ -124,18 +126,13 @@ fn compendium_ids<'a>(section: &Section<'a>) -> impl Iterator<Item = u64> + 'a {
 }
 
 /// Sizes are big endian, with two flag bits.
-fn section<'a>(
-    hkx: &'a [u8],
-    root: &[u8; 4],
-    id: &[u8; 4],
-    effort: &mut Effort,
-) -> Result<Option<Section<'a>>, ReadError> {
-    if hkx.get(4..8) != Some(root) {
+fn section<'a>(hkx: GameFile<'a>, root: &[u8; 4], id: &[u8; 4]) -> Result<Option<Section<'a>>, ReadError> {
+    if !hkx.rest(4).starts_with(root) {
         return Ok(None);
     }
     let mut at = 8;
-    while let Some((size, rest)) = hkx.get(at..).and_then(|rest| rest.split_first_chunk::<4>()) {
-        effort.spend(8)?;
+    while let Some((size, rest)) = hkx.rest(at as i64).split_first_chunk::<4>() {
+        hkx.count(1)?;
         let size = (u32::from_be_bytes(*size) & 0x3FFF_FFFF) as usize;
         // HkxGameReader reports it
         let Some(content) = size.checked_sub(8).and_then(|size| rest.get(4..)?.get(..size)) else { return Ok(None) };

@@ -9,10 +9,6 @@ const TYPE_FORMATS: [u8; 0x30] = [
     0, 0x19, 0, 0x18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x22, 0x0A, 0x1E,
 ];
 
-/// How many names, indices and vertices are looked at. The largest models have a few million, but a damaged list that
-/// names one buffer again and again would take minutes.
-const MAX_STEPS: i64 = 1 << 30;
-
 /// Marks a vertex buffer that uses the data of another.
 const SHARED: u32 = 0x1000_0000;
 
@@ -69,8 +65,6 @@ struct Model<'a, 'r> {
     layouts: Table,
     textures: Table,
     bone_ranges: Table,
-    /// How much may still be looked at
-    steps_left: i64,
 }
 
 impl<'a, 'r> Model<'a, 'r> {
@@ -185,7 +179,6 @@ impl<'a, 'r> Model<'a, 'r> {
             layouts,
             textures,
             bone_ranges,
-            steps_left: MAX_STEPS,
         }))
     }
 
@@ -214,14 +207,6 @@ impl<'a, 'r> Model<'a, 'r> {
         Ok(())
     }
 
-    fn step(&mut self, count: i64) -> Result<(), ReadError> {
-        self.steps_left = self.steps_left.saturating_sub(count);
-        if self.steps_left < 0 {
-            return Err(ReadError::Failed("the model's lists name the same data too often".to_owned()));
-        }
-        Ok(())
-    }
-
     /// The game copies names up to their terminator, so there must be one in the file.
     fn check_name(&mut self, field: i64) -> Result<(), ReadError> {
         let start = i64::from(self.file.u32(field)?);
@@ -229,7 +214,7 @@ impl<'a, 'r> Model<'a, 'r> {
         while self.file.u16(end)? != 0 {
             end += 2;
         }
-        self.step(end - start)
+        Ok(())
     }
 
     fn check_nodes(&mut self) -> Result<(), ReadError> {
@@ -418,7 +403,6 @@ impl<'a, 'r> Model<'a, 'r> {
                 return Ok(());
             }
             at += i64::from(size);
-            self.step(1)?;
         }
     }
 
@@ -427,7 +411,6 @@ impl<'a, 'r> Model<'a, 'r> {
         let types = game.flver_types.unwrap_or(&TYPE_FORMATS);
         let members = self.members(i)?;
         self.file.span(members.start, i64::from(members.count) * members.size)?;
-        self.step(members.count.into())?;
 
         for m in 0..members.count {
             let o = members.at(m);
@@ -523,7 +506,7 @@ impl<'a, 'r> Model<'a, 'r> {
             return Ok(None);
         }
 
-        self.step(count.into())?;
+        self.file.count(count as usize)?;
         let indices = self.file.span(data + at, length)?;
         // The restart marker splits strips
         Ok(if bytes == 2 {
@@ -716,7 +699,6 @@ impl<'a, 'r> Model<'a, 'r> {
     fn check_mesh_buffers(&mut self, mesh: u32, list: Table, bone_count: u32) -> Result<Option<u32>, ReadError> {
         let mut vertices: Option<u32> = None;
         for b in 0..list.count {
-            self.step(1)?;
             let i = self.file.u32(list.at(b))?;
             if i >= self.buffers.count {
                 let message = format!(
@@ -742,7 +724,6 @@ impl<'a, 'r> Model<'a, 'r> {
         largest: &[Option<u32>],
     ) -> Result<(), ReadError> {
         for s in 0..list.count {
-            self.step(1)?;
             let set = self.file.u32(list.at(s))?;
             let Some(largest) = largest.get(set as usize) else {
                 let message = format!(
@@ -785,7 +766,6 @@ impl<'a, 'r> Model<'a, 'r> {
 
         let members = self.members(buffer.layout)?;
         for m in 0..members.count {
-            self.step(1)?;
             let o = members.at(m);
             let (kind, offset) = (self.file.u32(o + 8)?, self.file.u32(o + 4)?);
             let is_wide = kind == 0x18;
@@ -795,7 +775,7 @@ impl<'a, 'r> Model<'a, 'r> {
             }
 
             let vertices = self.file.span(self.data.0 + at, buffer.length())?;
-            self.step(buffer.count.into())?;
+            self.file.count(buffer.count as usize)?;
             let (mut bad, mut largest) = (0_u32, 0);
             for vertex in vertices.chunks_exact(buffer.stride as usize) {
                 let slots = &vertex[offset as usize..];
@@ -862,6 +842,7 @@ fn check_count(count: u32) -> Result<(), ReadError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::work::Work;
     use crate::GameReadProfile;
     use sb_containers::Game;
 
@@ -872,15 +853,16 @@ mod tests {
         let end = data.len() as u32;
         data.resize(data.len() + 0xFFFF * 4, 0);
         let mut report = GameReadReport::new("a.flver", GameReadProfile::of(Game::Er).unwrap(), "");
-        let mesh = Model::open(GameFile::new(&data), &mut report).unwrap().unwrap().meshes.at(0) as usize;
+        let work = Work::new(data.len());
+        let mesh = Model::open(GameFile::new(&data, &work), &mut report).unwrap().unwrap().meshes.at(0) as usize;
         data[mesh + 0x28..][..4].copy_from_slice(&0xFFFF_u32.to_le_bytes());
         data[mesh + 0x2C..][..4].copy_from_slice(&end.to_le_bytes());
 
-        let mut model = Model::open(GameFile::new(&data), &mut report).unwrap().unwrap();
-        assert_eq!(model.check(), Ok(()));
+        let work = Work::new(data.len());
+        let mut check = || Model::open(GameFile::new(&data, &work), &mut report).unwrap().unwrap().check();
+        assert_eq!(check(), Ok(()));
         // As if the buffer had a million vertices, which would take a while here
-        let mut model = Model::open(GameFile::new(&data), &mut report).unwrap().unwrap();
-        model.steps_left = 0x2_0000;
-        assert!(matches!(model.check(), Err(ReadError::Failed(_))));
+        work.take(Work::LEAST).unwrap();
+        assert!(matches!(check(), Err(ReadError::Failed(_))));
     }
 }

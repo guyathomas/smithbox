@@ -117,7 +117,6 @@ fn list(act: &mut TimeAct, field: i64, count: i64, size: i64, what: impl Display
             ),
         );
     } else if start != 0 {
-        act.work.take(count)?;
         return Ok(start);
     }
     Ok(0)

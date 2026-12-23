@@ -134,7 +134,7 @@ fn check_groups(
         for id in first..=last {
             let at = start + (id - first) * layout.offset_size;
             let text = layout.offset(file, at)?;
-            if text != 0 && !has_terminator(file, text) {
+            if text != 0 && file.text(text, 2)?.is_none() {
                 report.fatal(
                     "FMG-Text",
                     at,
@@ -147,9 +147,4 @@ fn check_groups(
         }
     }
     Ok(())
-}
-
-fn has_terminator(file: GameFile, text: i64) -> bool {
-    let rest = usize::try_from(text).ok().and_then(|text| file.data.get(text..));
-    rest.is_some_and(|rest| rest.as_chunks::<2>().0.contains(&[0, 0]))
 }

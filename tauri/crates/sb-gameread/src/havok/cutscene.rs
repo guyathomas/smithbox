@@ -194,9 +194,10 @@ fn text_length(data: &[u8]) -> Option<usize> {
 }
 
 /// Whether the text that starts here ends in this many bytes.
-fn ends(file: GameFile, at: i64, size: i64) -> bool {
+fn ends(file: GameFile, at: i64, size: i64) -> Result<bool, ReadError> {
     let end = (at + size).min(file.len());
-    file.span(at, end - at).is_ok_and(|text| text_length(text).is_some())
+    let Ok(rest) = file.span(at, end - at) else { return Ok(false) };
+    Ok(file.inner(rest).text(0, 2)?.is_some())
 }
 
 /// Goes through a list of parameters like all code of the games does: only types 10 to 19 have data of their own (ER
@@ -226,7 +227,7 @@ fn check_parameters(
             return Ok(None);
         }
 
-        if kind == 10 && !ends(file, data, size) {
+        if kind == 10 && !ends(file, data, size)? {
             report.wrong(
                 "MQB-Name",
                 data,
@@ -560,7 +561,7 @@ fn find_loop(parents: &[Option<usize>]) -> Option<usize> {
 fn check_paths(file: GameFile, report: &mut GameReadReport, resources: u32) -> Result<(), ReadError> {
     let table = i64::from(file.i32(0x10)?);
     let size = i64::from(resources) * 4;
-    if !file.has(table, size + 2) || !ends(file, table + size, file.len()) {
+    if !file.has(table, size + 2) || !ends(file, table + size, file.len())? {
         report.fatal("MQB-Path", 0x10, format!("The list of file paths is outside the file. {NO_CHECK}"));
         return Ok(());
     }
@@ -568,7 +569,7 @@ fn check_paths(file: GameFile, report: &mut GameReadReport, resources: u32) -> R
     for i in 0..resources {
         let at = table + i64::from(i) * 4;
         let path = i64::from(file.i32(at)?);
-        if path != 0 && !ends(file, path, file.len()) {
+        if path != 0 && !ends(file, path, file.len())? {
             report.fatal("MQB-Path", at, format!("The file path of resource {i} is outside the file. {NO_CHECK}"));
         }
     }
@@ -622,7 +623,7 @@ pub(crate) fn check_archive(
 
     let scene = to_lower_invariant(file_name(name).split('.').next().unwrap_or_default());
     let ids: HashSet<u32> = entries.iter().filter_map(|entry| entry.id).collect();
-    for path in paths(GameFile::new(data)) {
+    for path in paths(file.inner(data)) {
         let Ok(Some(parts)) = HAVOK_PATH.captures(path.as_str()) else { continue };
         if to_lower_invariant(&parts[1]) != scene {
             continue;
@@ -655,7 +656,7 @@ fn paths(file: GameFile<'_>) -> impl Iterator<Item = String> + '_ {
     let is_readable = file.has(0, HEAD) && file.has(table, resources * 4);
     (0..if is_readable { resources } else { 0 }).filter_map(move |i| {
         let path = i64::from(file.i32(table + i * 4).ok()?);
-        if path > 0 && ends(file, path, file.len()) {
+        if path > 0 {
             file.utf16(path).ok()
         } else {
             None

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use sb_io::encoding::decode_ascii;
 
 use super::classes_2014::CLASSES;
-use super::{Effort, HkxObjects, Item};
+use super::{HkxObjects, Item};
 use crate::{GameFile, GameReadReport, ReadError};
 
 pub(crate) const MAGIC: u32 = 0x57E0_E057;
@@ -159,11 +159,10 @@ impl<'a> Loader<'a, '_> {
             return Ok(None);
         }
 
-        let mut effort = Effort::default();
         for index in 0..self.sections.len() {
             self.local_pointers(index)?;
             self.global_pointers(index)?;
-            self.object_classes(index, &mut effort)?;
+            self.object_classes(index)?;
         }
         if !self.usable {
             return Ok(None);
@@ -395,7 +394,7 @@ impl<'a> Loader<'a, '_> {
     }
 
     // 141571B00
-    fn object_classes(&mut self, index: usize, effort: &mut Effort) -> Result<(), ReadError> {
+    fn object_classes(&mut self, index: usize) -> Result<(), ReadError> {
         let section = self.sections[index];
         for entry in section.entries(self.file, section.r#virtual, section.exports, 12) {
             let Some(from) = self.source(entry, section, "objects")? else { return Ok(()) };
@@ -413,7 +412,7 @@ impl<'a> Loader<'a, '_> {
                 return Ok(());
             };
 
-            let name = super::text(self.file, names.start + i64::from(to), effort)?;
+            let name = super::text(self.file, names.start + i64::from(to))?;
             // 141571C15: a class it doesn't find leaves the object without its functions
             if !self.other_version && CLASSES.binary_search_by_key(&name, |known| known.as_bytes()).is_err() {
                 self.report.fatal(

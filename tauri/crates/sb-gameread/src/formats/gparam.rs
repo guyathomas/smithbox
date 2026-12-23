@@ -8,12 +8,6 @@ use crate::{text, GameFile, GameReadReport, ReadError};
 /// Bytes the game steps for each value, by type (ER 141C112C8), or 0 for a type it doesn't know. It has no use for type 16.
 const SIZES: [i64; 16] = [0, 1, 2, 4, 8, 1, 2, 4, 8, 4, 8, 1, 16, 16, 16, 4];
 
-/// How much is read before the check gives up, in values. Real files have thousands. Groups of a damaged one can share their
-/// fields and fields their values, so that a small file would take minutes.
-const MAX_WORK: i64 = 1 << 22;
-/// What a field counts for by itself.
-const FIELD_WORK: i64 = 16;
-
 /// Graphics settings (GPARAM) as the games read them. Elden Ring: 140B60770 (copies the file), 141A52390 (reads it when it is
 /// first used), the reader's methods at 143052448, 141C10460 (fills in the settings).
 /// Whether a group or field is one the game knows is not checked: it skips the others.
@@ -67,7 +61,7 @@ impl GameFileReader for GparamGameReader {
             return Ok(());
         }
 
-        Settings { file, narrow, version, work: 0, fields: Vec::new(), report }.check()
+        Settings { file, narrow, version, fields: Vec::new(), report }.check()
     }
 }
 
@@ -76,7 +70,6 @@ struct Settings<'a, 'r> {
     /// Text of one byte for each character, and a header without the gap after the magic
     narrow: bool,
     version: i32,
-    work: i64,
     fields: Vec<Field<'a>>,
     report: &'r mut GameReadReport,
 }
@@ -115,19 +108,9 @@ impl<'a> Settings<'a, '_> {
     }
 
     /// `None` when it is not in the file or has no end.
-    fn key(&self, at: i64) -> Option<Key<'a>> {
-        let size = if self.narrow { 1 } else { 2 };
-        let rest = self.file.data.get(usize::try_from(at).ok()?..)?;
-        let length = rest.chunks_exact(size).position(|unit| unit.iter().all(|byte| *byte == 0))?;
-        Some(Key { bytes: &rest[..length * size], narrow: self.narrow })
-    }
-
-    fn count_work(&mut self, work: i64) -> Result<(), ReadError> {
-        self.work += work;
-        if self.work > MAX_WORK {
-            return Err(ReadError::Failed("The groups of the file share too many fields and values.".to_owned()));
-        }
-        Ok(())
+    fn key(&self, at: i64) -> Result<Option<Key<'a>>, ReadError> {
+        let bytes = self.file.text(at, if self.narrow { 1 } else { 2 })?;
+        Ok(bytes.map(|bytes| Key { bytes, narrow: self.narrow }))
     }
 
     fn check(mut self) -> Result<(), ReadError> {
@@ -206,7 +189,7 @@ impl<'a> Settings<'a, '_> {
         names: &mut HashSet<String>,
     ) -> Result<(), ReadError> {
         let file = self.file;
-        let Some(key) = file.has(at, 8).then(|| self.key(at + 8)).flatten() else {
+        let Some(key) = (if file.has(at, 8) { self.key(at + 8)? } else { None }) else {
             let message =
                 format!("Group {index} is outside the file. The game doesn't check this and will likely crash.");
             self.report.fatal("GPARAM-Data", at, message);
@@ -228,7 +211,7 @@ impl<'a> Settings<'a, '_> {
         // A value counts only if its ID is in the group's list (ER 141C10460)
         let list: Option<HashSet<i32>> = match list {
             Some(list) => {
-                self.count_work(list.len() as i64 / 4)?;
+                file.count(list.len() / 4)?;
                 Some(list.as_chunks().0.iter().map(|id| i32::from_le_bytes(*id)).collect())
             }
             None => None,
@@ -255,9 +238,8 @@ impl<'a> Settings<'a, '_> {
 
     /// The field at `at` and where its IDs are, or `None` when the game can't use it.
     fn check_field(&mut self, group: Key, index: i32, at: i64) -> Result<Option<(Field<'a>, i64)>, ReadError> {
-        self.count_work(FIELD_WORK)?;
         let file = self.file;
-        let Some(key) = file.has(at, 12).then(|| self.key(at + 12)).flatten() else {
+        let Some(key) = (if file.has(at, 12) { self.key(at + 12)? } else { None }) else {
             let message = format!(
                 "Field {index} of the group {group} is outside the file. The game doesn't check this and will likely crash."
             );
@@ -307,7 +289,6 @@ impl<'a> Settings<'a, '_> {
         list: Option<&HashSet<i32>>,
         unlisted: &mut BTreeSet<i32>,
     ) -> Result<(), ReadError> {
-        self.count_work(field.count.into())?;
         let (has_times, size) = (self.version >= 4, self.id_size());
         let mut seen = HashSet::new();
         for at in (0..i64::from(field.count)).map(|index| start + index * size) {
@@ -334,13 +315,13 @@ impl<'a> Settings<'a, '_> {
 
     /// Before version 6 the count is one byte, so 256 values are written as none.
     ///
-    /// A field without values can begin at the same place as the next one, and must stay before it. C#'s sort may turn the two
-    /// around when there are more than 16 fields. It then takes the values of the next one for uncounted ones of the empty one.
+    /// A field without values can begin at the same place as another one and must come before it, or the values of the other one
+    /// would be taken for uncounted ones of the empty one. C# only sorts by the start, so it sometimes says that.
     fn check_counts(mut self) -> Result<(), ReadError> {
         if self.version >= 6 {
             return Ok(());
         }
-        self.fields.sort_by_key(|field| field.at);
+        self.fields.sort_by_key(|field| (field.at, field.end));
         let last = self.header(0x2C)?;
         let nexts = self.fields.iter().skip(1).map(|field| field.at).chain([last]);
         for (field, next) in self.fields.iter().zip(nexts) {

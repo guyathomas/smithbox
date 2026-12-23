@@ -1,7 +1,7 @@
 use sb_io::encoding::decode_ascii;
 
 use super::curves::Curves;
-use super::{text, Effort, HkxObjects, Item};
+use super::{text, HkxObjects, Item};
 use crate::text::{decimals, float};
 use crate::{GameFile, GameReadReport, ReadError};
 
@@ -10,7 +10,6 @@ pub(super) struct Walk<'a, 'r> {
     file: GameFile<'a>,
     report: &'r mut GameReadReport,
     objects: &'r dyn HkxObjects<'a>,
-    effort: Effort,
     /// Size of hkReferencedObject
     base: i32,
     /// Where the objects start
@@ -75,7 +74,7 @@ impl<'a, 'r> Walk<'a, 'r> {
     ) -> Self {
         let base = report.game.havok.build().base_size;
         let data = objects.start();
-        Self { file, report, objects, effort: Effort::default(), base, data, is_animation, is_skeleton }
+        Self { file, report, objects, base, data, is_animation, is_skeleton }
     }
 
     pub fn run(&mut self) -> Result<(), ReadError> {
@@ -235,7 +234,7 @@ impl<'a, 'r> Walk<'a, 'r> {
                 continue;
             }
             if let Some(name) = self.follow(at.wrapping_add(VARIANT_CLASS))? {
-                if text(self.file, self.data + i64::from(name.offset), &mut self.effort)? == CONTAINER {
+                if text(self.file, self.data + i64::from(name.offset))? == CONTAINER {
                     return Ok(Some(object));
                 }
             }
@@ -444,7 +443,6 @@ impl<'a, 'r> Walk<'a, 'r> {
         }
         for index in 0..samples.count.wrapping_mul(4) {
             let at = self.data + i64::from(samples.offset) + i64::from(index) * 4;
-            self.effort.spend(4)?;
             if !self.file.f32(at)?.is_finite() {
                 self.report.wrong(
                     "HKX-RootMotionValue",
@@ -569,7 +567,6 @@ impl<'a, 'r> Walk<'a, 'r> {
         let origin = self.data + i64::from(bytes.offset);
         let size = i64::from(bytes.count);
         for block in 0..blocks {
-            self.effort.spend(16)?;
             let at = self.data + i64::from(offsets.offset) + i64::from(block) * 4;
             let start = i64::from(self.file.u32(at)?);
             let end = if block + 1 < offsets.count { size.min(self.file.u32(at + 4)?.into()) } else { size };
@@ -583,7 +580,7 @@ impl<'a, 'r> Walk<'a, 'r> {
             }
 
             let float_start = self.file.u32(self.data + i64::from(float_offsets.offset) + i64::from(block) * 4)?.into();
-            let curves = Curves { file: self.file, report: self.report, effort: &mut self.effort, origin, size, block };
+            let curves = Curves { file: self.file, report: self.report, origin, size, block };
             if !curves.read(start..end, tracks, floats, mask_size, float_start)? {
                 return Ok(());
             }

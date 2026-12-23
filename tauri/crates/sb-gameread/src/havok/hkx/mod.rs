@@ -61,34 +61,10 @@ trait HkxObjects<'a> {
     fn array(&self, at: i32, size: i32, report: &mut GameReadReport) -> Result<Item<'a>, ReadError>;
 }
 
-/// Ends the check of a damaged file whose lists lead to the same bytes again and again, which could take hours. The game's own
-/// files are far from the limit.
-#[derive(Default)]
-pub(super) struct Effort(usize);
-
-impl Effort {
-    const MOST: usize = 1 << 26;
-
-    pub fn spend(&mut self, bytes: usize) -> Result<(), ReadError> {
-        self.0 = self.0.saturating_add(bytes);
-        if self.0 > Self::MOST {
-            return Err(ReadError::Failed("The file leads to the same data too often to follow it all.".to_owned()));
-        }
-        Ok(())
-    }
-}
-
 /// A zero-terminated string. The game reads until the terminator, so one must be in the file.
-fn text<'a>(file: GameFile<'a>, at: i64, effort: &mut Effort) -> Result<&'a [u8], ReadError> {
+fn text<'a>(file: GameFile<'a>, at: i64) -> Result<&'a [u8], ReadError> {
     file.u8(at)?;
-    let rest = file.span(at, file.len() - at)?;
-    let length = rest.iter().position(|byte| *byte == 0);
-    effort.spend(length.unwrap_or(rest.len()))?;
-    length.map(|length| &rest[..length]).ok_or(ReadError::OutOfBounds {
-        offset: file.len(),
-        size: 1,
-        length: file.len(),
-    })
+    file.text(at, 1)?.ok_or(ReadError::OutOfBounds { offset: file.len(), size: 1, length: file.len() })
 }
 
 impl GameFileReader for HkxGameReader {
