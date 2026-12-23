@@ -77,7 +77,7 @@ use sb_mapfiles::{Acb, Aip, Aith, BreakGeom, BreakObj, BreakObj2, BreakPieces, B
 
 Btpb { version: btpb::BtpbVersion, unk1c, unk28, groups: Vec<btpb::Group> }   // Group { name: Option<String>, flags08, .., probes: Vec<Probe> }
 Fvb { version, volumes: Vec<fvb::Volume> }    // Volume { guid: [u8; 16], name, unk1c, fog_id, height_map_name: Option<String>, color_map_name, texture_name3, position, rotation, scale, properties }
-fvb::Property { id, type: fvb::PropertyType, int_value, float_value, byte_value }   // Int | Enum | Float | Bool. Only the value of the type is written
+fvb::Property { id, r#type: fvb::PropertyType, int_value, float_value, byte_value }   // Int | Enum | Float | Bool. Only the value of the type is written
 IvInfo { version, sh_luminance: Vector4, unk18 }
 Grass { bounding_volume_hierarchy: Vec<grass::Volume>, vertices: Vec<grass::Vertex>, faces: Vec<grass::Face> }
 Acb { big_endian, assets: Vec<acb::Asset> }   // Asset { absolute_path, relative_path, kind: acb::AssetKind }

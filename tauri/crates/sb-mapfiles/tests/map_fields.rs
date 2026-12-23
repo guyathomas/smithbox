@@ -160,3 +160,16 @@ fn a_fog_property_is_saved_with_the_value_of_its_type() {
         assert_eq!(read.to_bytes().unwrap(), written);
     }
 }
+
+#[test]
+fn a_bool_can_be_the_last_byte_of_a_file() {
+    let mut file = fog(Property { r#type: PropertyType::Bool, byte_value: 1, ..Property::default() });
+    let mut data = file.to_bytes().unwrap();
+    // The value offset comes after the header, the name, and the property's ID and type, and counts from the header's end
+    let offset = 0x3C + 0x10 + 8;
+    let last = data.len() as i32 - 1 - 0x3C;
+    assert_eq!(data[offset..offset + 4], 0x20i32.to_le_bytes());
+    data[offset..offset + 4].copy_from_slice(&last.to_le_bytes());
+    file.volumes[0].properties[0] = Property { int_value: 0, byte_value: 0, ..file.volumes[0].properties[0] };
+    assert_eq!(Fvb::from_bytes(&data).unwrap(), file);
+}
