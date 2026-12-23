@@ -16,6 +16,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-assets` | FLVER, TPF, MTD, MATBIN |
 | `crates/sb-havok` | Havok packfiles and tagfiles |
 | `parity` | C# program that writes the test fixtures with the original libraries |
+| `parity-app` | The same for behaviour that is in the C# application rather than its libraries |
 
 ## Building and testing
 
