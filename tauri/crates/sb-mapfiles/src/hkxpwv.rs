@@ -201,7 +201,7 @@ impl Hkxpwv {
         assert_zeros(br, 2)?;
 
         let sum: u32 = des_group_counts.iter().copied().map(u32::from).sum();
-        if sum != entry_count.into() || br.length() != 0x20 + i64::from(entry_count) * 4 {
+        if sum != u32::from(entry_count) || br.length() != 0x20 + i64::from(entry_count) * 4 {
             return Err(wrong_size());
         }
         let game = GameType::Des;

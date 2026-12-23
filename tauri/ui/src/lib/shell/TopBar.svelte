@@ -107,7 +107,7 @@
     if (!dock) return []
     const all = panelsOf(dock.editor)
     const shown = all.length > 1 ? all.filter(([, panel]) => panel.closable !== false) : []
-    return [
+    const items: MenuItem[] = [
       ...shown.map(([id, panel]): MenuItem => ({
         label: t(panel.title),
         checked: dock.isOpen(id),
@@ -128,6 +128,8 @@
       ...own('view'),
       ...(all.length > 1 ? (['-', { label: t('SHELL_Reset_Layout'), onselect: () => dock.reset() }] as const) : []),
     ]
+    // There may be nothing before the first line
+    return items[0] === '-' ? items.slice(1) : items
   }
 
   const link = (key: string) => () => void platform.openLink(t(key)).catch(report)

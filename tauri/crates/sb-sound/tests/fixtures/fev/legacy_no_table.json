@@ -1,0 +1,58 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [],
+    "events": [
+      {
+        "name": "c107000000",
+        "offset": 120,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "s123456789",
+        "offset": 743,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      },
+      {
+        "name": "c1070000001",
+        "offset": 1126,
+        "layer_count": 0,
+        "first_layer_instances": 0,
+        "def_indices": [],
+        "layers_found": 0,
+        "partial": false,
+        "complete": false
+      }
+    ],
+    "error": "Sound definitions: table not found",
+    "legacy": true,
+    "bank_names": [
+      "frpg_c1070",
+      "frpg_main",
+      "frpg_x"
+    ],
+    "events_for_bank": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "frpg_c1070",
+    "frpg_main",
+    "frpg_x"
+  ],
+  "strings": []
+}

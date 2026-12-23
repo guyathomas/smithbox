@@ -16,9 +16,11 @@ pub fn register(r: &mut Registry) {
     sb_project::register(r);
     sb_edit::register(r);
     sb_core::register(r);
+    ed_text::register(r);
     ed_param::register(r);
     ed_project::register(r);
     ed_tae::register(r);
+    sb_servers::register(r);
 }
 
 /// The whole program, before anything is loaded.

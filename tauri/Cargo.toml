@@ -11,6 +11,7 @@ rust-version = "1.95"
 license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
+sb-assets = { path = "crates/sb-assets" }
 sb-containers = { path = "crates/sb-containers" }
 sb-contract = { path = "crates/sb-contract" }
 sb-core = { path = "crates/sb-core" }
@@ -22,10 +23,12 @@ sb-msb = { path = "crates/sb-msb" }
 sb-params = { path = "crates/sb-params" }
 sb-project = { path = "crates/sb-project" }
 sb-scripts = { path = "crates/sb-scripts" }
+sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-tae = { path = "crates/ed-tae" }
+ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
 
 arboard = { version = "3.7", default-features = false }
