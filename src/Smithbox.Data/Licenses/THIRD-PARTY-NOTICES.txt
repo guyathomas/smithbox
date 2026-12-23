@@ -130,18 +130,34 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   chrono, iana-time-zone                         MIT OR Apache-2.0  Kang Seonghoon and contributors; Andrew Straw, René Kijewski
   cfg-if, flate2                                 MIT OR Apache-2.0  Alex Crichton, Josh Triplett
   core-foundation-sys (macOS)                    MIT OR Apache-2.0  The Servo Project Developers
+  fdeflate, image, image-webp, png, tiff (MIT), weezl
+                                                 MIT OR Apache-2.0  The image-rs Developers, PistonDevelopers, nwin, HeroicKatora
+  half                                           MIT OR Apache-2.0  Kathryn Long
+  adler2, crc32fast, miniz_oxide                 MIT OR Apache-2.0  Jonas Schievink; Sam Rijs, Alex Crichton; Frommi, oyvindln, Rich Geldreich
   memmap2, roxmltree                             MIT OR Apache-2.0  Dan Burkert, Yevhenii Reizner
+  quick-error                                    MIT OR Apache-2.0  Copyright (c) 2015 The quick-error Developers
   rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers
   serde, serde_core, serde_derive, thiserror, thiserror-impl, proc-macro2, quote, syn, unicode-ident
                                                  MIT OR Apache-2.0  Erick Tryzelaar, David Tolnay
   typenum                                        MIT OR Apache-2.0  Paho Lurie-Gregg, Andre Bogus
   windows-* (Windows)                            MIT OR Apache-2.0  Microsoft Corporation
+  bytemuck, bytemuck_derive                      Zlib OR Apache-2.0 OR MIT  Copyright (c) 2019 Daniel "Lokathor" Gee
+  zune-core, zune-jpeg                           MIT OR Apache-2.0 OR Zlib  Copyright (c) zune-image developers
+  zerocopy, zerocopy-derive                      BSD-2-Clause OR Apache-2.0 OR MIT  Copyright 2023 The Fuchsia Authors
+  moxcms, pxfm                                   BSD-3-Clause OR Apache-2.0  Copyright (c) Radzivon Bartoshyk
   aho-corasick, memchr                           MIT           Copyright (c) 2015 Andrew Gallant
+  block_compression                              MIT           Copyright (c) 2016-2024, Intel Corporation; 2025, Nils Hasenbanck
+  byteorder-lite                                 Unlicense OR MIT  Copyright (c) 2015 Andrew Gallant
+  crunchy                                        MIT           Copyright 2017-2023 Eira Fransham
+  fax                                            MIT           Copyright © 2021 The pdf-rs contributers
   generic-array                                  MIT           Copyright (c) 2015 Bartłomiej Kamiński
   quick-xml                                      MIT           Copyright (c) 2016 Johann Tuffe
+  simd-adler32                                   MIT           Copyright (c) 2021 Marvin Countryman
   libloading                                     ISC           Copyright © 2015, Simonas Kazlauskas
   zlib-rs                                        Zlib          (C) 2024 Trifecta Tech Foundation
   zstd, zstd-safe, zstd-sys                      BSD-3-Clause  Copyright (c) 2026, Alexandre Bury (with libzstd, above)
+  sb-texture (tauri/crates/sb-texture) has code ported from DirectXTex and DirectXMath (MIT, Copyright (c) Microsoft
+  Corporation), and scales images the way SixLabors.ImageSharp does, after its source (its license is below).
 
 
 
