@@ -6,6 +6,7 @@ use sb_contract::{AppError, DocId, Event, Part, Project, Result};
 use sb_params::DetachedRow;
 
 use crate::bank::ParamBanks;
+use crate::ui_mass_edit::Structured;
 
 /// How many places Back remembers.
 const PAST: usize = 5;
@@ -355,6 +356,7 @@ impl ParamViews {
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
+        Structured::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
