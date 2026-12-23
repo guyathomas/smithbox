@@ -269,30 +269,34 @@ fn extern_geometry<'a>(graph: &'a ObjectGraph, shape: &Record) -> Result<Triangl
 }
 
 fn mesh_storages<'a>(graph: &'a ObjectGraph, shape: &Record) -> Result<Vec<TriangleMesh<'a>>> {
+    let mut points = 0;
+    let mesh = |id| {
+        let mesh = storage_mesh(object(graph, id)?)?;
+        points += 3 * mesh.triangles.len();
+        within(points, POINT_LIMIT)?;
+        Ok(mesh)
+    };
+    pointers(shape, "meshstorage")?.map(mesh).collect()
+}
+
+/// The mesh of an hkpStorageExtendedMeshShape's storage.
+pub(crate) fn storage_mesh(storage: &Record) -> Result<TriangleMesh<'_>> {
     /// A triangle is four indices; the fourth is padding.
     fn triangles<T: Element + Copy>(indices: &[T], as_int: impl Fn(T) -> i32) -> Vec<[i32; 3]> {
         indices.as_chunks::<4>().0.iter().map(|&[a, b, c, _]| [as_int(a), as_int(b), as_int(c)]).collect()
     }
 
-    let mut points = 0;
-    pointers(shape, "meshstorage")?
-        .map(|id| {
-            let storage = object(graph, id)?;
-            // The narrowest index list that has any. Havok 5.5 has none of bytes
-            let bytes = if storage.get("indices8").is_some() { storage.list::<u8>("indices8")? } else { &[] };
-            let shorts = storage.list::<u16>("indices16")?;
-            let triangles = if !bytes.is_empty() {
-                triangles(bytes, i32::from)
-            } else if !shorts.is_empty() {
-                triangles(shorts, i32::from)
-            } else {
-                triangles(storage.list::<u32>("indices32")?, |i| i as i32)
-            };
-            points += 3 * triangles.len();
-            within(points, POINT_LIMIT)?;
-            Ok(TriangleMesh { vertices: storage.list("vertices")?, triangles })
-        })
-        .collect()
+    // The narrowest index list that has any. Havok 5.5 has none of bytes
+    let bytes = if storage.get("indices8").is_some() { storage.list::<u8>("indices8")? } else { &[] };
+    let shorts = storage.list::<u16>("indices16")?;
+    let triangles = if !bytes.is_empty() {
+        triangles(bytes, i32::from)
+    } else if !shorts.is_empty() {
+        triangles(shorts, i32::from)
+    } else {
+        triangles(storage.list::<u32>("indices32")?, |i| i as i32)
+    };
+    Ok(TriangleMesh { vertices: storage.list("vertices")?, triangles })
 }
 
 /// The points of hkpConvexVerticesShape: blocks of four, their x, y and z in a vector each.

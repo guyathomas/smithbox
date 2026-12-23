@@ -193,7 +193,7 @@ impl Action for Change {
 struct Hint;
 impl Decorator for Hint {
     fn decorate(&self, _: &Project, _: &Target, rows: &mut [PropertyRow]) -> Result<()> {
-        rows[0].decorations.push(Decoration::Hint { text: "a hint".to_owned() });
+        rows[0].decorations.push(Decoration::hint("a hint"));
         Ok(())
     }
 }

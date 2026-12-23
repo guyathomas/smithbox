@@ -1,0 +1,2420 @@
+{
+  "Categories": [
+    {
+      "Path": "/msg/ENGLISH/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/english/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/engus/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/enggb/item.msgbnd.dcx",
+      "Language": "EnglishUK",
+      "InDemonsSouls": "EnglishUK",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/FRENCH/item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/french/item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/fraus/item.msgbnd.dcx",
+      "Language": "FrenchCanadian",
+      "InDemonsSouls": "FrenchCanadian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/GERMAN/item.msgbnd.dcx",
+      "Language": "German",
+      "InDemonsSouls": "German",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/germany/item.msgbnd.dcx",
+      "Language": "German",
+      "InDemonsSouls": "German",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/deude/item.msgbnd.dcx",
+      "Language": "German",
+      "InDemonsSouls": "German",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/ITALIAN/item.msgbnd.dcx",
+      "Language": "Italian",
+      "InDemonsSouls": "Italian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/italian/item.msgbnd.dcx",
+      "Language": "Italian",
+      "InDemonsSouls": "Italian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/itait/item.msgbnd.dcx",
+      "Language": "Italian",
+      "InDemonsSouls": "Italian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/JAPANESE/item.msgbnd.dcx",
+      "Language": "Japanese",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/japanese/item.msgbnd.dcx",
+      "Language": "Japanese",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/jpnjp/item.msgbnd.dcx",
+      "Language": "Japanese",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/KOREAN/item.msgbnd.dcx",
+      "Language": "Korean",
+      "InDemonsSouls": "Korean",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/korean/item.msgbnd.dcx",
+      "Language": "Korean",
+      "InDemonsSouls": "Korean",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/korkr/item.msgbnd.dcx",
+      "Language": "Korean",
+      "InDemonsSouls": "Korean",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/POLISH/item.msgbnd.dcx",
+      "Language": "Polish",
+      "InDemonsSouls": "Polish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/polish/item.msgbnd.dcx",
+      "Language": "Polish",
+      "InDemonsSouls": "Polish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/polpl/item.msgbnd.dcx",
+      "Language": "Polish",
+      "InDemonsSouls": "Polish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/RUSSIAN/item.msgbnd.dcx",
+      "Language": "Russian",
+      "InDemonsSouls": "Russian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/russian/item.msgbnd.dcx",
+      "Language": "Russian",
+      "InDemonsSouls": "Russian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/rusru/item.msgbnd.dcx",
+      "Language": "Russian",
+      "InDemonsSouls": "Russian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/SPANISH/item.msgbnd.dcx",
+      "Language": "Spanish",
+      "InDemonsSouls": "Spanish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/spanish/item.msgbnd.dcx",
+      "Language": "Spanish",
+      "InDemonsSouls": "Spanish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/spaes/item.msgbnd.dcx",
+      "Language": "Spanish",
+      "InDemonsSouls": "Spanish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/neutralspanish/item.msgbnd.dcx",
+      "Language": "SpanishNeutral",
+      "InDemonsSouls": "SpanishNeutral",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/NSPANISH/item.msgbnd.dcx",
+      "Language": "SpanishLatin",
+      "InDemonsSouls": "SpanishLatin",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/spaar/item.msgbnd.dcx",
+      "Language": "SpanishLatin",
+      "InDemonsSouls": "SpanishLatin",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/TCHINESE/item.msgbnd.dcx",
+      "Language": "TraditionalChinese",
+      "InDemonsSouls": "TraditionalChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/chinese/item.msgbnd.dcx",
+      "Language": "TraditionalChinese",
+      "InDemonsSouls": "TraditionalChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/zhotw/item.msgbnd.dcx",
+      "Language": "TraditionalChinese",
+      "InDemonsSouls": "TraditionalChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/SCHINESE/item.msgbnd.dcx",
+      "Language": "SimplifiedChinese",
+      "InDemonsSouls": "SimplifiedChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/zhocn/item.msgbnd.dcx",
+      "Language": "SimplifiedChinese",
+      "InDemonsSouls": "SimplifiedChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/dandk/item.msgbnd.dcx",
+      "Language": "Danish",
+      "InDemonsSouls": "Danish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/finfi/item.msgbnd.dcx",
+      "Language": "Finnish",
+      "InDemonsSouls": "Finnish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/nldnl/item.msgbnd.dcx",
+      "Language": "Dutch",
+      "InDemonsSouls": "Dutch",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/norno/item.msgbnd.dcx",
+      "Language": "Norwegian",
+      "InDemonsSouls": "Norwegian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/swese/item.msgbnd.dcx",
+      "Language": "Swedish",
+      "InDemonsSouls": "Swedish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/turtr/item.msgbnd.dcx",
+      "Language": "Turkish",
+      "InDemonsSouls": "Turkish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/PORTUGUESE/item.msgbnd.dcx",
+      "Language": "PortugueseLatin",
+      "InDemonsSouls": "PortugueseLatin",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/portuguese/item.msgbnd.dcx",
+      "Language": "PortugueseLatin",
+      "InDemonsSouls": "PortugueseLatin",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/porbr/item.msgbnd.dcx",
+      "Language": "PortugueseLatin",
+      "InDemonsSouls": "PortugueseLatin",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/porpt/item.msgbnd.dcx",
+      "Language": "Portuguese",
+      "InDemonsSouls": "Portuguese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/araae/item.msgbnd.dcx",
+      "Language": "Arabic",
+      "InDemonsSouls": "Arabic",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/thath/item.msgbnd.dcx",
+      "Language": "Thai",
+      "InDemonsSouls": "Thai",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/na_english/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/as/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/eu/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/common/item.msgbnd.dcx",
+      "Language": "Common",
+      "InDemonsSouls": "Common",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/Common/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/Engus/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/Lang/EN/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/US/item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/LANG/uk/item.msgbnd.dcx",
+      "Language": "EnglishUK",
+      "InDemonsSouls": "EnglishUK",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/fr/item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/ge/item.msgbnd.dcx",
+      "Language": "German",
+      "InDemonsSouls": "German",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/it/item.msgbnd.dcx",
+      "Language": "Italian",
+      "InDemonsSouls": "Italian",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/jp/item.msgbnd.dcx",
+      "Language": "Japanese",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/kr/item.msgbnd.dcx",
+      "Language": "Korean",
+      "InDemonsSouls": "Korean",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/es/item.msgbnd.dcx",
+      "Language": "Spanish",
+      "InDemonsSouls": "Spanish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/sp/item.msgbnd.dcx",
+      "Language": "Spanish",
+      "InDemonsSouls": "Spanish",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/lang/cn/item.msgbnd.dcx",
+      "Language": "TraditionalChinese",
+      "InDemonsSouls": "TraditionalChinese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/x_menu/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/menu.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item_dlc01.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/menu_dlc01.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item_dlc02.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/menu_dlc02.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item_dlc1.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/menu_dlc1.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/item_dlc2.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/menu_dlc2.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/sample.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/ngword.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/sellregion.msgbnd.dcx",
+      "Language": "SellRegion",
+      "InDemonsSouls": "SellRegion",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/common.msgbnd.dcx",
+      "Language": "Common",
+      "InDemonsSouls": "Common",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/Item.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/talk_menu.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "talk"
+    },
+    {
+      "Path": "/msg/bloodmessageword.msgbnd.dcx",
+      "Language": "None",
+      "InDemonsSouls": "Japanese",
+      "Sub": "bloodmes"
+    },
+    {
+      "Path": "/msg/frafr/item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/menu.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/item_dlc01.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc01.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/item_dlc02.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc02.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/item_dlc1.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc1.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/item_dlc2.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/menu_dlc2.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/sample.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/ngword.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/sellregion.msgbnd.dcx",
+      "Language": "SellRegion",
+      "InDemonsSouls": "SellRegion",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/common.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/Item.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "common"
+    },
+    {
+      "Path": "/msg/frafr/talk_menu.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "talk"
+    },
+    {
+      "Path": "/msg/frafr/bloodmessageword.msgbnd.dcx",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "bloodmes"
+    },
+    {
+      "Path": "\\msg\\engus\\item.msgbnd.dcx",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    },
+    {
+      "Path": "/menu/text/english/bloodmes/m10_02_00_00.fmg",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "bloodmes"
+    },
+    {
+      "Path": "/menu/text/french/talk/m10_02_00_00.fmg",
+      "Language": "French",
+      "InDemonsSouls": "French",
+      "Sub": "talk"
+    },
+    {
+      "Path": "/menu/text/english/common.fmg",
+      "Language": "English",
+      "InDemonsSouls": "English",
+      "Sub": "common"
+    }
+  ],
+  "Containers": [
+    {
+      "Game": "Undefined",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DES",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "Sample",
+          "Long": "Sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DS1",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DS1R",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DS2S",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DS3",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "BB",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "SDT",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "ER",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": true,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "AC6",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DS2",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "NR",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": true,
+          "IsObsolete": true
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": true,
+          "IsObsolete": true
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DB_NT",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    },
+    {
+      "Game": "DB",
+      "Files": [
+        {
+          "Name": "item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc01",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc01",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc02",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc02",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc1",
+          "Short": "Item",
+          "Long": "Item - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc1",
+          "Short": "Menu",
+          "Long": "Menu - DLC 1",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "item_dlc2",
+          "Short": "Item",
+          "Long": "Item - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "menu_dlc2",
+          "Short": "Menu",
+          "Long": "Menu - DLC 2",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sample",
+          "Short": "sample",
+          "Long": "sample",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "ngword",
+          "Short": "Blocked Words",
+          "Long": "Blocked Words",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "sellregion",
+          "Short": "Sell Region",
+          "Long": "Sell Region",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "common",
+          "Short": "common",
+          "Long": "common",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "Item",
+          "Short": "Item",
+          "Long": "Item",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "talk_menu",
+          "Short": "Menu",
+          "Long": "Menu",
+          "IsUnused": false,
+          "IsObsolete": false
+        },
+        {
+          "Name": "bloodmessageword",
+          "Short": "bloodmessageword",
+          "Long": "bloodmessageword",
+          "IsUnused": false,
+          "IsObsolete": false
+        }
+      ]
+    }
+  ],
+  "FileNames": [
+    [
+      "a.json",
+      "a"
+    ],
+    [
+      " b.JSON ",
+      "b"
+    ],
+    [
+      "x<y>:z",
+      "x_y__z"
+    ],
+    [
+      "dots...",
+      "dots"
+    ],
+    [
+      "",
+      ""
+    ],
+    [
+      "  ",
+      ""
+    ],
+    [
+      "a/b\\c",
+      "a_b_c"
+    ],
+    [
+      ".json",
+      ""
+    ],
+    [
+      "名 前.txt",
+      "名 前.txt"
+    ],
+    [
+      "end. .",
+      "end"
+    ]
+  ]
+}
