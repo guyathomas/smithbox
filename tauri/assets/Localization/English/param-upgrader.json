@@ -7,9 +7,8 @@
     },
     {
       "Key": "PARAM_Upgrader_Status_Applied",
-      "Text": "The upgrade was applied and saved. Check the rows below: your values were kept in all of them."
+      "Text": "The upgrade was applied. Check the rows below: your values were kept in all of them."
     },
-    { "Key": "PARAM_Upgrader_Conflicts_Label", "Text": "Conflicts by param" },
     { "Key": "PARAM_Upgrader_Error_Empty_Diff", "Text": "The diff file is empty." },
     {
       "Key": "PARAM_Upgrader_Error_Newer_Diff",
