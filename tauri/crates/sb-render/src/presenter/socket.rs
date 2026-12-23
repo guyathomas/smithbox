@@ -41,6 +41,8 @@ pub struct SocketAddress {
 pub struct Hello {
     pub token: String,
     pub viewport: ViewportId,
+    /// The page had the viewport before. Then it doesn't take it from another one.
+    pub again: bool,
 }
 
 struct Server {
@@ -105,7 +107,9 @@ impl Server {
         }
         let viewport = self.viewports.upgrade().and_then(|viewports| viewports.get(hello.viewport));
         let viewport = viewport.ok_or("there is no such viewport")?;
-        let connection = viewport.connect(Arc::new(SocketPresenter(writer)));
+        let presenter = Arc::new(SocketPresenter(writer));
+        let connection = if hello.again { viewport.reconnect(presenter) } else { Some(viewport.connect(presenter)) };
+        let connection = connection.ok_or("another page has the viewport")?;
         // It is not to be kept open by its page
         drop(viewport);
         socket.get_ref().set_read_timeout(None).map_err(text)?;

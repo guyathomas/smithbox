@@ -356,14 +356,14 @@ fn pictures_go_over_the_socket() {
     let Ok(Answer::Json(address)) = setup.call("viewport/socket", json!(null)) else { panic!() };
     let address: serde_json::Value = serde_json::from_str(&address).unwrap();
     let port = address["port"].as_u64().unwrap() as u16;
-    let hello = |viewport: u32| json!({ "token": address["token"], "viewport": viewport });
+    let hello = |viewport: u32, again| json!({ "token": address["token"], "viewport": viewport, "again": again });
     assert_eq!(setup.viewports.socket().unwrap().port, port, "there is only one");
 
     let mut sockets: Vec<_> = viewports
         .iter()
         .map(|(viewport, _)| {
             let mut socket = connect(port, Some(PAGE)).unwrap();
-            say(&mut socket, &hello(viewport.id.0));
+            say(&mut socket, &hello(viewport.id.0, false));
             socket
         })
         .collect();
@@ -380,10 +380,25 @@ fn pictures_go_over_the_socket() {
 
     // A page that is loaded again takes its viewport back
     let mut again = connect(port, Some(PAGE)).unwrap();
-    say(&mut again, &hello(viewports[0].0.id.0));
+    say(&mut again, &hello(viewports[0].0.id.0, false));
     say(&mut again, &request([100, 100], 1));
     assert_eq!(receive(&mut again).unwrap().size, [100, 100]);
     assert!(receive(&mut sockets[0]).is_none());
+
+    // The one that lost it doesn't, until it is free
+    let mut before = connect(port, Some(PAGE)).unwrap();
+    say(&mut before, &hello(viewports[0].0.id.0, true));
+    assert!(receive(&mut before).is_none());
+    drop(again);
+    let begun = Instant::now();
+    let picture = std::iter::from_fn(|| {
+        assert!(begun.elapsed() < TIMEOUT);
+        let mut before = connect(port, Some(PAGE)).unwrap();
+        say(&mut before, &hello(viewports[0].0.id.0, true));
+        say(&mut before, &request([90, 90], 1));
+        Some(receive(&mut before))
+    });
+    assert_eq!(picture.flatten().next().unwrap().size, [90, 90]);
 
     let (other, _) = &viewports[1];
     setup.viewports.close(other.id);
@@ -403,13 +418,13 @@ fn strangers_get_nothing() {
     assert!(address.token.len() >= 32);
     for (token, viewport) in [("", viewport.id), ("0", viewport.id), (address.token.as_str(), ViewportId(99))] {
         let mut socket = connect(address.port, Some(PAGE)).unwrap();
-        say(&mut socket, &json!({ "token": token, "viewport": viewport }));
+        say(&mut socket, &json!({ "token": token, "viewport": viewport, "again": false }));
         say(&mut socket, &json!({ "size": [10, 10], "pictures": 1, "input": 0, "events": [] }));
         assert!(receive(&mut socket).is_none(), "{token}");
     }
     // A message that makes no sense ends the connection, not the viewport
     let mut socket = connect(address.port, Some(PAGE)).unwrap();
-    say(&mut socket, &json!({ "token": address.token, "viewport": viewport.id }));
+    say(&mut socket, &json!({ "token": address.token, "viewport": viewport.id, "again": false }));
     say(&mut socket, &json!({ "size": "large" }));
     assert!(receive(&mut socket).is_none());
     assert!(viewport.is_open());
@@ -419,11 +434,12 @@ fn strangers_get_nothing() {
 fn a_page_without_the_socket_asks_for_each_picture() {
     let Some(setup) = Setup::new() else { return };
     let (viewport, script) = setup.open();
-    let picture = |first: bool, pictures: u32| {
+    let ask = |first: bool, again: bool, pictures: u32| {
         let request = json!({ "size": [60, 40], "pictures": pictures, "input": 1, "events": [] });
-        let args = json!({ "viewport": viewport.id, "first": first, "request": request });
+        let args = json!({ "viewport": viewport.id, "first": first, "again": again, "request": request });
         setup.call("viewport/picture", args).map(|answer| answer.into_bytes().unwrap())
     };
+    let picture = |first: bool, pictures: u32| ask(first, false, pictures);
     let wait = |pictures: u32| {
         let begun = Instant::now();
         loop {
@@ -446,6 +462,11 @@ fn a_page_without_the_socket_asks_for_each_picture() {
     // Loaded again
     picture(true, 0).unwrap();
     assert_eq!(wait(1).number, 1);
+    // The page that had it before doesn't get it back
+    assert!(ask(true, true, 0).is_err());
+    script.lock().changes.push_back(Change::Still);
+    viewport.changed();
+    assert_eq!(wait(2).number, 2);
     setup.viewports.close(viewport.id);
     assert!(picture(true, 0).is_err() && picture(false, 9).is_err());
 }

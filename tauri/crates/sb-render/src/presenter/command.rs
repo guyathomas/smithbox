@@ -27,6 +27,8 @@ pub struct PictureArgs {
     pub viewport: ViewportId,
     /// The page has just begun to ask, so its counts start again
     pub first: bool,
+    /// It had the viewport before. Then it doesn't take it from another page.
+    pub again: bool,
     pub request: FrameRequest,
 }
 
@@ -56,7 +58,9 @@ fn picture(app: &App, args: PictureArgs) -> Result<Bytes> {
     if args.first {
         let viewport = viewports.get(args.viewport).ok_or_else(gone)?;
         let (send, pictures) = mpsc::channel();
-        asked.insert(args.viewport, Asked { connection: viewport.connect(Arc::new(Answers(send))), pictures });
+        let answers = Arc::new(Answers(send));
+        let connection = if args.again { viewport.reconnect(answers) } else { Some(viewport.connect(answers)) };
+        asked.insert(args.viewport, Asked { connection: connection.ok_or_else(gone)?, pictures });
     }
     let page = asked.get(&args.viewport).ok_or_else(gone)?;
     let is_connected = page.connection.request(args.request);

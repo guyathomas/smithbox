@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
-use parking_lot::{Condvar, Mutex};
+use parking_lot::{Condvar, Mutex, MutexGuard};
 use sb_core::app_host::crash::guarded;
 
 use super::pictures::{Converter, Copier, Layout, Readback, Target};
@@ -165,7 +165,17 @@ impl Viewport {
 
     /// Lets a page have the pictures, instead of the one that had them. It gets the first at once.
     pub fn connect(&self, presenter: Arc<dyn FramePresenter>) -> Connection {
-        let mut state = self.shared.state.lock();
+        self.join(self.shared.state.lock(), presenter)
+    }
+
+    /// For a page that lost its connection. Not when another one has the pictures now, or the two would take them from
+    /// each other without end.
+    pub fn reconnect(&self, presenter: Arc<dyn FramePresenter>) -> Option<Connection> {
+        let state = self.shared.state.lock();
+        state.page.is_none().then(|| self.join(state, presenter))
+    }
+
+    fn join(&self, mut state: MutexGuard<State>, presenter: Arc<dyn FramePresenter>) -> Connection {
         state.connections += 1;
         let number = state.connections;
         state.request = FrameRequest::default();

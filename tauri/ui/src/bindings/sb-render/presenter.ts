@@ -29,7 +29,11 @@ export type PictureArgs = { viewport: ViewportId,
 /**
  * The page has just begun to ask, so its counts start again
  */
-first: boolean, request: FrameRequest, };
+first: boolean, 
+/**
+ * It had the viewport before. Then it doesn't take it from another page.
+ */
+again: boolean, request: FrameRequest, };
 
 /**
  * What the page needs to connect
