@@ -1,10 +1,70 @@
-//! Damaged clips fail where they do in C#, and otherwise give the same. Neither takes long or much memory.
+//! Damaged clips fail where they do in C#, and otherwise give the same. None of them takes much memory.
 
 use crate::numbers::Numbers;
 use crate::quantized::{hash_of, QuantizedCase};
 use crate::spline::SplineCase;
 use crate::{hash, items, Values};
-use sb_anim::spline::{layout, SplineBlocks};
+
+use sb_anim::quantized::Poses;
+use sb_anim::spline::layout::{self, Written};
+use sb_anim::spline::SplineBlocks;
+use sb_io::Result;
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::cell::Cell;
+
+/// Counts the memory each thread has in use, and the most it had.
+struct Counting;
+
+thread_local! {
+    static IN_USE: Cell<isize> = const { Cell::new(0) };
+    static PEAK: Cell<isize> = const { Cell::new(0) };
+}
+
+fn track(change: isize) {
+    let in_use = IN_USE.get() + change;
+    IN_USE.set(in_use);
+    PEAK.set(PEAK.get().max(in_use));
+}
+
+// SAFETY: only passes on to the system allocator, and the counters don't allocate.
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        track(layout.size() as isize);
+        System.alloc(layout)
+    }
+
+    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
+        track(-(layout.size() as isize));
+        System.dealloc(pointer, layout);
+    }
+}
+
+#[global_allocator]
+static ALLOCATOR: Counting = Counting;
+
+/// Does something that may not take more memory than given.
+fn within<T>(limit: usize, action: impl FnOnce() -> T) -> T {
+    let before = IN_USE.get();
+    PEAK.set(before);
+    let result = action();
+    let used = (PEAK.get() - before) as usize;
+    assert!(used <= limit, "{used} bytes used, more than {limit}");
+    result
+}
+
+fn read(case: &SplineCase) -> Result<SplineBlocks> {
+    let size = case.data.len() + (case.block_offsets.len() + case.float_block_offsets.len()) * 4;
+    within((1 << 21) + size * 64, || SplineBlocks::read(&case.animation(), case.big_endian))
+}
+
+fn read_layout(case: &SplineCase) -> Result<Written> {
+    within((1 << 23) + case.data.len() * 512, || layout::write(&layout::read(&case.animation())?))
+}
+
+/// These can have frames without any data, so the limit isn't a matter of size.
+fn decode(case: &QuantizedCase) -> Result<Poses> {
+    within(1 << 24, || case.decode())
+}
 
 /// Compares with C#'s hashes of the damaged copies of each case, which are 0 for what fails.
 fn compare<C, const N: usize>(
@@ -53,10 +113,8 @@ fn damaged_splines_match() {
             float_block_offsets: shift(&case.float_block_offsets, numbers),
             times: vec![0.0, 0.5, 1.0, 6.25, 300.0],
         };
-        let animation = damaged.animation();
-        let values = SplineBlocks::read(&animation, case.big_endian).map(|blocks| damaged.hash(&blocks));
-        let written = layout::read(&animation).and_then(|blocks| layout::write(&blocks));
-        [values.ok(), written.ok().map(|written| hash(&written.data))]
+        let values = read(&damaged).map(|blocks| damaged.hash(&blocks));
+        [values.ok(), read_layout(&damaged).ok().map(|written| hash(&written.data))]
     });
 }
 
@@ -71,6 +129,87 @@ fn damaged_quantized_clips_match() {
             }
             (codec, fields)
         });
-        [QuantizedCase { des, data }.decode().ok().map(|poses| hash_of(&poses))]
+        [decode(&QuantizedCase { des, data }).ok().map(|poses| hash_of(&poses))]
     });
+}
+
+const OVERLAP: &str = "The clip's blocks overlap too much. It is likely damaged.";
+
+#[test]
+fn counts_beyond_the_data_are_refused() {
+    let all: Vec<_> = SplineCase::all().filter(|case| case.track_count > 0 && case.float_count > 0).collect();
+    let changes: [fn(&mut SplineCase, i32); 3] =
+        [|case, n| case.track_count = n, |case, n| case.float_count = n, |case, n| case.block_count = n];
+    for mut case in all {
+        let (tracks, floats, blocks) = (case.track_count, case.float_count, case.block_count);
+        for change in changes {
+            for count in [i32::MIN, 1 << 16, 1 << 24, 1 << 29, 1 << 30, i32::MAX] {
+                change(&mut case, count);
+                // No float tracks or blocks are none to read
+                assert!(read(&case).is_err() || count < 0, "{tracks}, {floats} and {blocks}, then {count}");
+                assert!(read_layout(&case).is_err() || case.block_count == count, "{count}");
+            }
+            (case.track_count, case.float_count, case.block_count) = (tracks, floats, blocks);
+        }
+    }
+
+    for mut case in QuantizedCase::all() {
+        let Some((codec, fields)) = case.des else { continue };
+        for field in 0..fields.len() {
+            for value in [i32::MIN, -1, 1 << 16, 1 << 24, i32::MAX - 1, i32::MAX] {
+                let mut fields = fields;
+                fields[field] = value;
+                case.des = Some((codec, fields));
+                let result = decode(&case);
+                // The numbers of tracks, frames and dynamic values
+                if value > 0 && matches!(field, 0 | 1 | 4) {
+                    assert!(result.is_err() || (field, value) == (1, 1 << 16), "field {field} at {value}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn blocks_that_share_their_data_are_refused() {
+    let size = 1 << 16;
+    let mut case = SplineCase {
+        big_endian: false,
+        track_count: size / 8,
+        float_count: size / 8,
+        block_count: 1,
+        data: vec![0; size as usize],
+        block_offsets: vec![0],
+        float_block_offsets: vec![0],
+        times: Vec::new(),
+    };
+    read(&case).unwrap();
+    read_layout(&case).unwrap();
+    case.block_count = 10_000;
+    case.block_offsets = vec![0; 10_000];
+    case.float_block_offsets = vec![0; 10_000];
+    assert_eq!(read(&case).unwrap_err().to_string(), OVERLAP);
+    assert_eq!(read_layout(&case).unwrap_err().to_string(), OVERLAP);
+    case.track_count = 0;
+    assert_eq!(read(&case).unwrap_err().to_string(), OVERLAP);
+    assert_eq!(read_layout(&case).unwrap_err().to_string(), OVERLAP);
+}
+
+#[test]
+fn quantized_clips_have_a_largest_size() {
+    // Frames without any data, all of them the same: 28 values of 65535 frames are fine, a thousand times more aren't
+    let mut data = vec![0; 0x100];
+    data[0x06..0x08].copy_from_slice(&u16::MAX.to_le_bytes());
+    data[0x02] = 2;
+    data[0x04] = 4;
+    let poses = QuantizedCase { des: None, data: data.clone() }.decode().unwrap();
+    assert_eq!((poses.transforms.len(), poses.floats.len()), (2 * 65535, 4 * 65535));
+    data[0x03] = 0xFF;
+    let error = decode(&QuantizedCase { des: None, data: data.clone() }).unwrap_err().to_string();
+    assert!(error.contains("65535 frames"), "{error}");
+
+    let error = QuantizedCase { des: None, data: data[..0x27].to_vec() }.decode().unwrap_err();
+    assert_eq!(error.to_string(), "hkaQuantizedAnimation data is shorter than its header.");
+    let error = QuantizedCase { des: None, data: data[..0x28].to_vec() }.decode().unwrap_err();
+    assert!(error.to_string().contains("more than any clip needs"), "{error}");
 }

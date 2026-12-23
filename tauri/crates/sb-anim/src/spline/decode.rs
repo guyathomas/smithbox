@@ -317,7 +317,7 @@ pub enum FloatTrack {
     /// No data: the slot the track drives keeps its reference value.
     Absent,
     Static(f32),
-    Spline(FloatSpline),
+    Spline(Box<FloatSpline>),
 }
 
 impl FloatTrack {
@@ -328,7 +328,7 @@ impl FloatTrack {
             let bounds = (br.read_f32()?, br.read_f32()?);
             let quantization = u8::from(mask & FLOAT_BITS16 != 0);
             let values = (0..count).map(|_| read_scalar(br, bounds, quantization)).collect::<Result<_>>()?;
-            Ok(Self::Spline(FloatSpline { knots, values }))
+            Ok(Self::Spline(Box::new(FloatSpline { knots, values })))
         } else if mask & FLOAT_STATIC != 0 {
             Ok(Self::Static(br.read_f32()?))
         } else {
