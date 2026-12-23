@@ -1,0 +1,862 @@
+[
+  {
+    "Game": "DES",
+    "Map": "Part|Object|h_28\nPart|Enemy|名26|CollisionName=r 04|MovePointNames[0]=missing|MovePointNames[1]=c1_24|MovePointNames[2]=名19\nPart|Protoboss|h_13\nPart|Protoboss|名08\nPart|Protoboss|r 16\nPart|Protoboss|c1_24\nPart|Navmesh|c1_38\nPart|DummyObject|r 04\nPart|DummyObject|c1_17\nPart|DummyEnemy|c1_01|CollisionName=missing|MovePointNames[0]=名36|MovePointNames[2]=h_38\nPart|ConnectCollision|h_35|CollisionName=h_13\nPart|ConnectCollision|名27|CollisionName=c1_24\nRegion|Region|名28\nRegion|Region|c1_38\nRegion|Region|h_39\nRegion|Region|名36\nRegion|Region|h_22\nRegion|Region|名14\nRegion|Region|r 30\nRegion|Region|h_35\nRegion|Region|h_38\nRegion|Region|名19\nRegion|Region|c1_24\nRegion|Region|名21\nRegion|Region|名35\nRegion|Region|h_34\nEvent|Light|名15|RegionName=名26\nEvent|Light|h_30|PartName=名08|RegionName=h_22\nEvent|Light|h_34|PartName=名08|RegionName=missing\nEvent|Light|r 02|PartName=名08|RegionName=名15\nEvent|Sound|c1_18|PartName=c1_24|RegionName=missing\nEvent|SFX|名24|PartName=c1_38|RegionName=c1_24\nEvent|Wind|r 12|PartName=h_35|RegionName=h_34\nEvent|Wind|c1_33|PartName=名26\nEvent|Treasure|r 15|TreasurePartName=h_28|PartName=r 04|RegionName=h_22\nEvent|Treasure|h_16|TreasurePartName=名26|PartName=missing|RegionName=h_38\nEvent|Generator|r 18|SpawnPointNames[0]=名21|SpawnPointNames[1]=h_34|SpawnPointNames[2]=h_39|SpawnPartNames[0]=h_28|SpawnPartNames[1]=r 16|SpawnPartNames[2]=h_13|PartName=名27\nEvent|Generator|h_01|SpawnPointNames[0]=h_35|SpawnPointNames[1]=c1_24|SpawnPointNames[2]=h_35|SpawnPartNames[0]=h_35|SpawnPartNames[1]=c1_38|SpawnPartNames[2]=c1_24|PartName=c1_01|RegionName=h_39\nEvent|Generator|h_18|SpawnPointNames[0]=h_39|SpawnPointNames[2]=名21|SpawnPartNames[0]=名08|SpawnPartNames[1]=r 04|SpawnPartNames[2]=h_13|PartName=h_18|RegionName=名28\nEvent|Message|c1_26|PartName=missing|RegionName=h_34",
+    "To": [
+      {
+        "Of": "2",
+        "Found": "10.CollisionName>2\n36.SpawnPartNames[2]>2\n38.SpawnPartNames[2]>2",
+        "Text": "h_35.CollisionName → h_13\nr 18.SpawnPartNames[2] → h_13\nh_18.SpawnPartNames[2] → h_13"
+      },
+      {
+        "Of": "2",
+        "Found": "10.CollisionName>2\n36.SpawnPartNames[2]>2\n38.SpawnPartNames[2]>2",
+        "Text": "h_35.CollisionName → h_13\nr 18.SpawnPartNames[2] → h_13\nh_18.SpawnPartNames[2] → h_13"
+      },
+      {
+        "Of": "22 26 16 0 10",
+        "Found": "1.MovePointNames[1]>22\n27.RegionName>16\n31.RegionName>22\n32.PartName>10\n34.TreasurePartName>0\n34.RegionName>16\n36.SpawnPartNames[0]>0\n37.SpawnPointNames[1]>22\n37.SpawnPartNames[0]>10",
+        "Text": "名26.MovePointNames[1] → c1_24\nh_30.RegionName → h_22\n名24.RegionName → c1_24\nr 12.PartName → h_35\nr 15.TreasurePartName → h_28\nr 15.RegionName → h_22\nr 18.SpawnPartNames[0] → h_28\nh_01.SpawnPointNames[1] → c1_24\nh_01.SpawnPartNames[0] → h_35"
+      },
+      {
+        "Of": "36 30 1 22 32 5 31 10 11 2 37 33 21 24 34 14 3 29 18 7 28 39 15 26 27 17 13 25 38 8 23 35 9 0 4 16 12 19 6 20",
+        "Found": "1.CollisionName>7\n1.MovePointNames[1]>22\n1.MovePointNames[2]>21\n9.MovePointNames[0]>15\n9.MovePointNames[2]>20\n10.CollisionName>2\n11.CollisionName>5\n27.PartName>3\n27.RegionName>16\n28.PartName>3\n29.PartName>3\n30.PartName>5\n31.PartName>6\n31.RegionName>22\n32.PartName>10\n32.RegionName>25\n33.PartName>1\n34.TreasurePartName>0\n34.PartName>7\n34.RegionName>16\n35.TreasurePartName>1\n35.RegionName>20\n36.SpawnPointNames[0]>23\n36.SpawnPointNames[1]>25\n36.SpawnPointNames[2]>14\n36.SpawnPartNames[0]>0\n36.SpawnPartNames[1]>4\n36.SpawnPartNames[2]>2\n36.PartName>11\n37.SpawnPointNames[0]>19\n37.SpawnPointNames[1]>22\n37.SpawnPointNames[2]>19\n37.SpawnPartNames[0]>10\n37.SpawnPartNames[1]>6\n37.SpawnPartNames[2]>5\n37.PartName>9\n37.RegionName>14\n38.SpawnPointNames[0]>14\n38.SpawnPointNames[2]>23\n38.SpawnPartNames[0]>3\n38.SpawnPartNames[1]>7\n38.SpawnPartNames[2]>2\n38.RegionName>12\n39.RegionName>25",
+        "Text": "名26.CollisionName → r 04\n名26.MovePointNames[1] → c1_24\n名26.MovePointNames[2] → 名19\nc1_01.MovePointNames[0] → 名36\nc1_01.MovePointNames[2] → h_38\nh_35.CollisionName → h_13\n名27.CollisionName → c1_24\nh_30.PartName → 名08\nh_30.RegionName → h_22\nh_34.PartName → 名08\n… (+34)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "39",
+        "Found": "39.RegionName>25",
+        "Text": "c1_26.RegionName → h_34"
+      },
+      {
+        "Of": "32 22 36 21 8",
+        "Found": "32.PartName>10\n32.RegionName>25\n36.SpawnPointNames[0]>23\n36.SpawnPointNames[1]>25\n36.SpawnPointNames[2]>14\n36.SpawnPartNames[0]>0\n36.SpawnPartNames[1]>4\n36.SpawnPartNames[2]>2\n36.PartName>11",
+        "Text": "r 12.PartName → h_35\nr 12.RegionName → h_34\nr 18.SpawnPointNames[0] → 名21\nr 18.SpawnPointNames[1] → h_34\nr 18.SpawnPointNames[2] → h_39\nr 18.SpawnPartNames[0] → h_28\nr 18.SpawnPartNames[1] → r 16\nr 18.SpawnPartNames[2] → h_13\nr 18.PartName → 名27"
+      },
+      {
+        "Of": "3 15 27 10 33 34 32 6 31 29 5 23 7 26 35 2 11 20 25 16 13 30 17 18 9 19 28 36 24 8 38 1 14 12 0 4 39 21 37 22",
+        "Found": "27.PartName>3\n27.RegionName>16\n10.CollisionName>2\n33.PartName>1\n34.TreasurePartName>0\n34.PartName>7\n34.RegionName>16\n32.PartName>10\n32.RegionName>25\n31.PartName>6\n31.RegionName>22\n29.PartName>3\n35.TreasurePartName>1\n35.RegionName>20\n11.CollisionName>5\n30.PartName>5\n9.MovePointNames[0]>15\n9.MovePointNames[2]>20\n28.PartName>3\n36.SpawnPointNames[0]>23\n36.SpawnPointNames[1]>25\n36.SpawnPointNames[2]>14\n36.SpawnPartNames[0]>0\n36.SpawnPartNames[1]>4\n36.SpawnPartNames[2]>2\n36.PartName>11\n38.SpawnPointNames[0]>14\n38.SpawnPointNames[2]>23\n38.SpawnPartNames[0]>3\n38.SpawnPartNames[1]>7\n38.SpawnPartNames[2]>2\n38.RegionName>12\n1.CollisionName>7\n1.MovePointNames[1]>22\n1.MovePointNames[2]>21\n39.RegionName>25\n37.SpawnPointNames[0]>19\n37.SpawnPointNames[1]>22\n37.SpawnPointNames[2]>19\n37.SpawnPartNames[0]>10\n37.SpawnPartNames[1]>6\n37.SpawnPartNames[2]>5\n37.PartName>9\n37.RegionName>14",
+        "Text": "h_30.PartName → 名08\nh_30.RegionName → h_22\nh_35.CollisionName → h_13\nc1_33.PartName → 名26\nr 15.TreasurePartName → h_28\nr 15.PartName → r 04\nr 15.RegionName → h_22\nr 12.PartName → h_35\nr 12.RegionName → h_34\n名24.PartName → c1_38\n… (+34)"
+      }
+    ],
+    "Clashes": "23|名27|\n12|h_34|25\n24|h_16|\n32|h_35|\n6|c1_38|\n36|h_28|\n37|名26|\n28|h_13|\n26|r 15|34\n25|h_28|\n34|c1_38|\n29|名28|",
+    "Incoming": "Region|Region|c1_11\nRegion|Region|h_06\nEvent|Wind|r 23|RegionName=missing\nEvent|Generator|c1_19|SpawnPointNames[0]=c1_11|SpawnPointNames[1]=c1_12|SpawnPointNames[2]=名23|SpawnPartNames[0]=名17|SpawnPartNames[1]=名17|SpawnPartNames[2]=missing|PartName=c1_01|RegionName=c1_00\nRegion|Region|名03\nRegion|Region|r 16\nRegion|Region|c1_23\nEvent|Treasure|r 15|TreasurePartName=missing|PartName=c1_01\nRegion|Region|名23\nRegion|Region|r 21\nRegion|Region|名08\nRegion|Region|名18\nRegion|Region|c1_00\nPart|Navmesh|名11\nRegion|Region|h_19\nRegion|Region|h_21\nEvent|Message|h_00|PartName=c1_01|RegionName=c1_09\nPart|MapPiece|c1_01\nPart|Navmesh|c1_18\nPart|Protoboss|名17\nRegion|Region|c1_09\nRegion|Region|c1_12\nRegion|Region|h_08\nEvent|Sound|r 09|PartName=c1_18|RegionName=h_21",
+    "Unique": {
+      "Count": 2,
+      "Changed": "3|Event|Generator|c1_19|SpawnPointNames[0]=c1_11|SpawnPointNames[1]=c1_12|SpawnPointNames[2]=名23|SpawnPartNames[0]=名17|SpawnPartNames[1]=名17|SpawnPartNames[2]=missing|PartName=c1_02|RegionName=c1_00\n7|Event|Treasure|r 15_0001|TreasurePartName=missing|PartName=c1_02\n16|Event|Message|h_00|PartName=c1_02|RegionName=c1_09\n17|Part|MapPiece|c1_02"
+    },
+    "Prefixed": "0|Region|Region|x_c1_11\n1|Region|Region|x_h_06\n2|Event|Wind|x_r 23|RegionName=missing\n3|Event|Generator|x_c1_19|SpawnPointNames[0]=x_c1_11|SpawnPointNames[1]=x_c1_12|SpawnPointNames[2]=x_名23|SpawnPartNames[0]=x_名17|SpawnPartNames[1]=x_名17|SpawnPartNames[2]=missing|PartName=x_c1_01|RegionName=x_c1_00\n4|Region|Region|x_名03\n5|Region|Region|x_r 16\n6|Region|Region|x_c1_23\n7|Event|Treasure|x_r 15|TreasurePartName=missing|PartName=x_c1_01\n8|Region|Region|x_名23\n9|Region|Region|x_r 21\n10|Region|Region|x_名08\n11|Region|Region|x_名18\n12|Region|Region|x_c1_00\n13|Part|Navmesh|x_名11\n14|Region|Region|x_h_19\n15|Region|Region|x_h_21\n16|Event|Message|x_h_00|PartName=x_c1_01|RegionName=x_c1_09\n17|Part|MapPiece|x_c1_01\n18|Part|Navmesh|x_c1_18\n19|Part|Protoboss|x_名17\n20|Region|Region|x_c1_09\n21|Region|Region|x_c1_12\n22|Region|Region|x_h_08\n23|Event|Sound|x_r 09|PartName=x_c1_18|RegionName=x_h_21",
+    "Renamed": [
+      {
+        "Target": 0,
+        "Changed": "0|Region|Region|a new name\n3|Event|Generator|c1_19|SpawnPointNames[0]=a new name|SpawnPointNames[1]=c1_12|SpawnPointNames[2]=名23|SpawnPartNames[0]=名17|SpawnPartNames[1]=名17|SpawnPartNames[2]=missing|PartName=c1_01|RegionName=c1_00"
+      },
+      {
+        "Target": 10,
+        "Changed": "10|Region|Region|a new name"
+      },
+      {
+        "Target": 10,
+        "Changed": "10|Region|Region|a new name"
+      },
+      {
+        "Target": 20,
+        "Changed": "16|Event|Message|h_00|PartName=c1_01|RegionName=a new name\n20|Region|Region|a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "1 4 7 10 13 14 15 17 19 20 22",
+        "Changed": "2|Event|Wind|r 23\n3|Event|Generator|c1_19|SpawnPartNames[0]=名17|SpawnPartNames[1]=名17|PartName=c1_01\n7|Event|Treasure|r 15|PartName=c1_01\n23|Event|Sound|r 09|RegionName=h_21"
+      },
+      {
+        "Kept": "0 1 2 3 9 17 20 21",
+        "Changed": "2|Event|Wind|r 23\n3|Event|Generator|c1_19|SpawnPointNames[0]=c1_11|SpawnPointNames[1]=c1_12|PartName=c1_01\n7|Event|Treasure|r 15|PartName=c1_01\n23|Event|Sound|r 09"
+      },
+      {
+        "Kept": "1 10 12 13 17 18 20 23",
+        "Changed": "2|Event|Wind|r 23\n3|Event|Generator|c1_19|PartName=c1_01|RegionName=c1_00\n7|Event|Treasure|r 15|PartName=c1_01\n23|Event|Sound|r 09|PartName=c1_18"
+      },
+      {
+        "Kept": "0 3 4 11 14 16 17 19 21 22",
+        "Changed": "2|Event|Wind|r 23\n3|Event|Generator|c1_19|SpawnPointNames[0]=c1_11|SpawnPointNames[1]=c1_12|SpawnPartNames[0]=名17|SpawnPartNames[1]=名17|PartName=c1_01\n7|Event|Treasure|r 15|PartName=c1_01\n16|Event|Message|h_00|PartName=c1_01\n23|Event|Sound|r 09"
+      }
+    ]
+  },
+  {
+    "Game": "DS1R",
+    "Map": "Part|MapPiece|c1_27\nPart|MapPiece|r 27\nPart|MapPiece|名26\nPart|Enemy|r 02|CollisionName=c1_16|MovePointNames[0]=r 28|MovePointNames[1]=名27|MovePointNames[2]=r 14\nPart|Enemy|r 05|CollisionName=名04|MovePointNames[1]=名27|MovePointNames[2]=r 34\nPart|Enemy|h_24|CollisionName=c1_27|MovePointNames[0]=h_18|MovePointNames[1]=c1_21|MovePointNames[2]=h_09\nPart|Player|r 16\nPart|Player|名04\nPart|Navmesh|c1_34\nPart|DummyObject|名36|CollisionName=c1_36\nPart|DummyObject|c1_36|CollisionName=r 27\nPart|DummyEnemy|c1_16|CollisionName=h_24|MovePointNames[1]=h_06|MovePointNames[2]=r 28\nRegion|Region|h_14\nRegion|Region|r 28\nRegion|Region|h_30\nRegion|Region|h_18\nRegion|Region|c1_20\nRegion|Region|c1_21\nRegion|Region|r 14\nRegion|Region|r 12\nRegion|Region|h_06\nRegion|Region|c1_01\nRegion|Region|h_25\nRegion|Region|c1_31\nRegion|Region|r 34\nRegion|Region|名27\nRegion|Region|r 31\nRegion|Region|h_03\nEvent|Light|h_09|PartName=c1_36|RegionName=r 14\nEvent|Sound|名06|PartName=c1_25\nEvent|Sound|r 36|PartName=missing\nEvent|Sound|r 38|PartName=r 27|RegionName=c1_31\nEvent|Sound|c1_38|PartName=c1_16|RegionName=r 12\nEvent|Wind|c1_25\nEvent|Wind|名29|PartName=c1_16|RegionName=r 14\nEvent|ObjAct|名24|ObjActPartName=r 27|PartName=missing|RegionName=h_30\nEvent|ObjAct|h_25|ObjActPartName=c1_16|PartName=c1_16|RegionName=h_03\nEvent|MapOffset|c1_01|PartName=r 02|RegionName=h_14\nEvent|Environment|名28|PartName=r 05|RegionName=c1_31\nEvent|PseudoMultiplayer|c1_31|PartName=名26|RegionName=c1_31",
+    "To": [
+      {
+        "Of": "25",
+        "Found": "3.MovePointNames[1]>25\n4.MovePointNames[1]>25",
+        "Text": "r 02.MovePointNames[1] → 名27\nr 05.MovePointNames[1] → 名27"
+      },
+      {
+        "Of": "36",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "28 15 39 8 9",
+        "Found": "5.MovePointNames[0]>15",
+        "Text": "h_24.MovePointNames[0] → h_18"
+      },
+      {
+        "Of": "16 4 31 8 19 28 30 17 5 15 0 13 23 9 3 26 32 22 38 20 10 27 21 34 12 2 11 6 33 18 36 14 37 35 25 39 29 1 24 7",
+        "Found": "3.CollisionName>11\n3.MovePointNames[0]>13\n3.MovePointNames[1]>25\n3.MovePointNames[2]>18\n4.CollisionName>7\n4.MovePointNames[1]>25\n4.MovePointNames[2]>24\n5.CollisionName>0\n5.MovePointNames[0]>15\n5.MovePointNames[1]>17\n9.CollisionName>10\n10.CollisionName>1\n11.CollisionName>5\n11.MovePointNames[1]>20\n11.MovePointNames[2]>13\n28.PartName>10\n28.RegionName>18\n31.PartName>1\n31.RegionName>23\n32.PartName>11\n32.RegionName>19\n34.PartName>11\n34.RegionName>18\n35.ObjActPartName>1\n35.RegionName>14\n36.ObjActPartName>11\n36.PartName>11\n36.RegionName>27\n37.PartName>3\n37.RegionName>12\n38.PartName>4\n38.RegionName>23\n39.PartName>2\n39.RegionName>23",
+        "Text": "r 02.CollisionName → c1_16\nr 02.MovePointNames[0] → r 28\nr 02.MovePointNames[1] → 名27\nr 02.MovePointNames[2] → r 14\nr 05.CollisionName → 名04\nr 05.MovePointNames[1] → 名27\nr 05.MovePointNames[2] → r 34\nh_24.CollisionName → c1_27\nh_24.MovePointNames[0] → h_18\nh_24.MovePointNames[1] → c1_21\n… (+24)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "36",
+        "Found": "36.ObjActPartName>11\n36.PartName>11\n36.RegionName>27",
+        "Text": "h_25.ObjActPartName → c1_16\nh_25.PartName → c1_16\nh_25.RegionName → h_03"
+      },
+      {
+        "Of": "20 37 6 2 15",
+        "Found": "37.PartName>3\n37.RegionName>12",
+        "Text": "c1_01.PartName → r 02\nc1_01.RegionName → h_14"
+      },
+      {
+        "Of": "5 26 29 37 13 35 12 0 24 15 25 10 34 7 31 22 17 20 14 36 2 11 4 3 6 28 23 27 9 8 1 38 18 19 33 21 32 30 39 16",
+        "Found": "5.CollisionName>0\n5.MovePointNames[0]>15\n5.MovePointNames[1]>17\n37.PartName>3\n37.RegionName>12\n35.ObjActPartName>1\n35.RegionName>14\n10.CollisionName>1\n34.PartName>11\n34.RegionName>18\n31.PartName>1\n31.RegionName>23\n36.ObjActPartName>11\n36.PartName>11\n36.RegionName>27\n11.CollisionName>5\n11.MovePointNames[1]>20\n11.MovePointNames[2]>13\n4.CollisionName>7\n4.MovePointNames[1]>25\n4.MovePointNames[2]>24\n3.CollisionName>11\n3.MovePointNames[0]>13\n3.MovePointNames[1]>25\n3.MovePointNames[2]>18\n28.PartName>10\n28.RegionName>18\n9.CollisionName>10\n38.PartName>4\n38.RegionName>23\n32.PartName>11\n32.RegionName>19\n39.PartName>2\n39.RegionName>23",
+        "Text": "h_24.CollisionName → c1_27\nh_24.MovePointNames[0] → h_18\nh_24.MovePointNames[1] → c1_21\nc1_01.PartName → r 02\nc1_01.RegionName → h_14\n名24.ObjActPartName → r 27\n名24.RegionName → h_30\nc1_36.CollisionName → r 27\n名29.PartName → c1_16\n名29.RegionName → r 14\n… (+24)"
+      }
+    ],
+    "Clashes": "5|c1_31|\n38|名36|\n0|h_30|\n29|r 28|\n2|名04|7\n24|r 27|\n18|名28|\n21|r 27|\n32|c1_31|39\n17|r 31|26\n14|h_30|\n8|c1_01|",
+    "Incoming": "Part|Player|h_22\nRegion|Region|名23\nPart|Collision|名00|EnvLightMapSpotName=名09\nEvent|Message|名21|PartName=h_04|RegionName=c1_13\nRegion|Region|r 23\nRegion|Region|c1_22\nEvent|SpawnPoint|名15|SpawnPointName=missing|PartName=h_04|RegionName=c1_13\nEvent|SFX|h_15|PartName=h_04|RegionName=c1_22\nEvent|Wind|h_09|PartName=h_04|RegionName=r 23\nEvent|Message|r 20|PartName=h_23|RegionName=r 23\nEvent|Navmesh|名09|NavmeshRegionName=h_17|PartName=missing|RegionName=名23\nRegion|Region|名01\nPart|Enemy|h_14|CollisionName=名12|MovePointNames[1]=r 23|MovePointNames[2]=c1_22\nRegion|Region|r 20\nRegion|Region|c1_13\nPart|DummyEnemy|h_04|CollisionName=missing|MovePointNames[0]=r 16|MovePointNames[1]=r 23|MovePointNames[2]=h_17\nPart|Collision|名12|EnvLightMapSpotName=名15\nRegion|Region|r 16\nEvent|Environment|h_23|PartName=名12|RegionName=c1_13\nEvent|Environment|c1_08|RegionName=missing\nEvent|Generator|名12|SpawnPointNames[0]=c1_22|SpawnPointNames[1]=h_19|SpawnPointNames[2]=h_19|SpawnPartNames[0]=h_04|SpawnPartNames[1]=h_22|SpawnPartNames[2]=名00|PartName=h_04|RegionName=h_17\nRegion|Region|h_19\nRegion|Region|h_17\nEvent|Generator|c1_05|SpawnPointNames[0]=r 23|SpawnPointNames[1]=h_17|SpawnPointNames[2]=名23|SpawnPartNames[0]=missing|SpawnPartNames[1]=h_04|SpawnPartNames[2]=名12",
+    "Unique": {
+      "Count": 1,
+      "Changed": "8|Event|Wind|h_10|PartName=h_04|RegionName=r 23"
+    },
+    "Prefixed": "0|Part|Player|x_h_22\n1|Region|Region|x_名23\n2|Part|Collision|x_名00|EnvLightMapSpotName=x_名09\n3|Event|Message|x_名21|PartName=x_h_04|RegionName=x_c1_13\n4|Region|Region|x_r 23\n5|Region|Region|x_c1_22\n6|Event|SpawnPoint|x_名15|SpawnPointName=missing|PartName=x_h_04|RegionName=x_c1_13\n7|Event|SFX|x_h_15|PartName=x_h_04|RegionName=x_c1_22\n8|Event|Wind|x_h_09|PartName=x_h_04|RegionName=x_r 23\n9|Event|Message|x_r 20|PartName=h_23|RegionName=x_r 23\n10|Event|Navmesh|x_名09|NavmeshRegionName=x_h_17|PartName=missing|RegionName=x_名23\n11|Region|Region|x_名01\n12|Part|Enemy|x_h_14|CollisionName=x_名12|MovePointNames[1]=x_r 23|MovePointNames[2]=x_c1_22\n13|Region|Region|x_r 20\n14|Region|Region|x_c1_13\n15|Part|DummyEnemy|x_h_04|CollisionName=missing|MovePointNames[0]=x_r 16|MovePointNames[1]=x_r 23|MovePointNames[2]=x_h_17\n16|Part|Collision|x_名12|EnvLightMapSpotName=x_名15\n17|Region|Region|x_r 16\n18|Event|Environment|x_h_23|PartName=x_名12|RegionName=x_c1_13\n19|Event|Environment|x_c1_08|RegionName=missing\n20|Event|Generator|x_名12|SpawnPointNames[0]=x_c1_22|SpawnPointNames[1]=x_h_19|SpawnPointNames[2]=x_h_19|SpawnPartNames[0]=x_h_04|SpawnPartNames[1]=x_h_22|SpawnPartNames[2]=x_名00|PartName=x_h_04|RegionName=x_h_17\n21|Region|Region|x_h_19\n22|Region|Region|x_h_17\n23|Event|Generator|x_c1_05|SpawnPointNames[0]=x_r 23|SpawnPointNames[1]=x_h_17|SpawnPointNames[2]=x_名23|SpawnPartNames[0]=missing|SpawnPartNames[1]=x_h_04|SpawnPartNames[2]=x_名12",
+    "Renamed": [
+      {
+        "Target": 6,
+        "Changed": "6|Event|SpawnPoint|a new name|SpawnPointName=missing|PartName=h_04|RegionName=c1_13\n16|Part|Collision|名12|EnvLightMapSpotName=a new name"
+      },
+      {
+        "Target": 9,
+        "Changed": "9|Event|Message|a new name|PartName=h_23|RegionName=r 23"
+      },
+      {
+        "Target": 11,
+        "Changed": "11|Region|Region|a new name"
+      },
+      {
+        "Target": 6,
+        "Changed": "6|Event|SpawnPoint|a new name|SpawnPointName=missing|PartName=h_04|RegionName=c1_13\n16|Part|Collision|名12|EnvLightMapSpotName=a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "0 3 4 5 6 8 10 11 12 14 15 23",
+        "Changed": "6|Event|SpawnPoint|名15|PartName=h_04|RegionName=c1_13\n9|Event|Message|r 20|RegionName=r 23\n10|Event|Navmesh|名09\n12|Part|Enemy|h_14|MovePointNames[1]=r 23|MovePointNames[2]=c1_22\n15|Part|DummyEnemy|h_04|MovePointNames[1]=r 23\n18|Event|Environment|h_23|RegionName=c1_13\n19|Event|Environment|c1_08\n20|Event|Generator|名12|SpawnPointNames[0]=c1_22|SpawnPartNames[0]=h_04|SpawnPartNames[1]=h_22|PartName=h_04\n23|Event|Generator|c1_05|SpawnPointNames[0]=r 23|SpawnPartNames[1]=h_04"
+      },
+      {
+        "Kept": "1 7 8 9 11 16 17 18 19 21 22",
+        "Changed": "2|Part|Collision|名00\n3|Event|Message|名21\n6|Event|SpawnPoint|名15\n7|Event|SFX|h_15\n8|Event|Wind|h_09\n9|Event|Message|r 20\n10|Event|Navmesh|名09|NavmeshRegionName=h_17|RegionName=名23\n12|Part|Enemy|h_14|CollisionName=名12\n15|Part|DummyEnemy|h_04|MovePointNames[0]=r 16|MovePointNames[2]=h_17\n16|Part|Collision|名12\n18|Event|Environment|h_23|PartName=名12\n19|Event|Environment|c1_08\n20|Event|Generator|名12|SpawnPointNames[1]=h_19|SpawnPointNames[2]=h_19|RegionName=h_17\n23|Event|Generator|c1_05|SpawnPointNames[1]=h_17|SpawnPointNames[2]=名23|SpawnPartNames[2]=名12"
+      },
+      {
+        "Kept": "2 3 6 7 8 9 10 12 13 15 16 18 20 22",
+        "Changed": "3|Event|Message|名21|PartName=h_04\n6|Event|SpawnPoint|名15|PartName=h_04\n7|Event|SFX|h_15|PartName=h_04\n8|Event|Wind|h_09|PartName=h_04\n9|Event|Message|r 20\n10|Event|Navmesh|名09|NavmeshRegionName=h_17\n12|Part|Enemy|h_14|CollisionName=名12\n15|Part|DummyEnemy|h_04|MovePointNames[2]=h_17\n18|Event|Environment|h_23|PartName=名12\n19|Event|Environment|c1_08\n20|Event|Generator|名12|SpawnPartNames[0]=h_04|SpawnPartNames[2]=名00|PartName=h_04|RegionName=h_17\n23|Event|Generator|c1_05|SpawnPointNames[1]=h_17|SpawnPartNames[1]=h_04|SpawnPartNames[2]=名12"
+      },
+      {
+        "Kept": "0 1 3 5 8 9 11 13 18 22",
+        "Changed": "2|Part|Collision|名00\n3|Event|Message|名21\n6|Event|SpawnPoint|名15\n7|Event|SFX|h_15|RegionName=c1_22\n8|Event|Wind|h_09\n9|Event|Message|r 20\n10|Event|Navmesh|名09|NavmeshRegionName=h_17|RegionName=名23\n12|Part|Enemy|h_14|MovePointNames[2]=c1_22\n15|Part|DummyEnemy|h_04|MovePointNames[2]=h_17\n16|Part|Collision|名12\n18|Event|Environment|h_23\n19|Event|Environment|c1_08\n20|Event|Generator|名12|SpawnPointNames[0]=c1_22|SpawnPartNames[1]=h_22|RegionName=h_17\n23|Event|Generator|c1_05|SpawnPointNames[1]=h_17|SpawnPointNames[2]=名23"
+      }
+    ]
+  },
+  {
+    "Game": "DS2S",
+    "Map": "Part|MapPiece|h_22\nPart|MapPiece|r 35\nPart|Object|r 02\nPart|Object|r 10\nPart|Object|h_07\nPart|Object|r 16\nPart|Navmesh|r 24\nPart|Navmesh|r 15\nPart|Navmesh|名06\nPart|Navmesh|r 03\nPart|Navmesh|名34\nPart|ConnectCollision|c1_22|CollisionName=r 24\nPart|ConnectCollision|名04|CollisionName=名34\nPart|ConnectCollision|h_27\nPart|ConnectCollision|c1_04\nPart|ConnectCollision|h_12|CollisionName=c1_04\nPart|WarpCollision|c1_28|CollisionName=r 02\nPart|WarpCollision|h_16|CollisionName=名36\nRegion|Region0|名17\nRegion|Sound|名35\nRegion|Sound|h_05\nRegion|SFX|h_33\nRegion|Wind|名09\nRegion|Wind|h_22\nRegion|EnvLight|名32\nRegion|EnvLight|c1_04\nRegion|EnvLight|名33\nRegion|EnvLight|名15\nEvent|Light|r 01\nEvent|Shadow|h_16\nEvent|Shadow|r 29\nEvent|Shadow|名36\nEvent|Shadow|r 12\nEvent|Fog|c1_33\nEvent|MapOffset|r 10\nEvent|Warp|r 15\nEvent|Warp|c1_17\nEvent|Warp|c1_19\nEvent|CheapMode|c1_25\nEvent|CheapMode|h_22",
+    "To": [
+      {
+        "Of": "6",
+        "Found": "11.CollisionName>6",
+        "Text": "c1_22.CollisionName → r 24"
+      },
+      {
+        "Of": "23",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "5 25 3 17 13",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "5 33 0 10 2 1 34 29 20 15 11 27 39 14 31 21 26 28 13 37 30 7 16 24 4 36 18 35 25 38 19 32 8 23 17 3 22 9 12 6",
+        "Found": "11.CollisionName>6\n12.CollisionName>10\n15.CollisionName>14\n16.CollisionName>2",
+        "Text": "c1_22.CollisionName → r 24\n名04.CollisionName → 名34\nh_12.CollisionName → c1_04\nc1_28.CollisionName → r 02"
+      }
+    ],
+    "From": [
+      {
+        "Of": "31",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "25 29 7 16 12",
+        "Found": "16.CollisionName>2\n12.CollisionName>10",
+        "Text": "c1_28.CollisionName → r 02\n名04.CollisionName → 名34"
+      },
+      {
+        "Of": "24 39 2 19 30 17 31 22 27 15 9 16 7 26 4 32 11 5 1 8 20 25 18 37 36 12 23 3 21 34 38 0 28 6 29 33 13 10 14 35",
+        "Found": "15.CollisionName>14\n16.CollisionName>2\n11.CollisionName>6\n12.CollisionName>10",
+        "Text": "h_12.CollisionName → c1_04\nc1_28.CollisionName → r 02\nc1_22.CollisionName → r 24\n名04.CollisionName → 名34"
+      }
+    ],
+    "Clashes": "31|r 10|34\n32|h_16|29\n20|h_07|\n2|h_07|4\n0|h_16|17\n5|名06|8\n15|名36|\n14|h_16|17\n11|c1_04|14\n24|h_07|\n3|r 24|6\n37|r 15|35",
+    "Incoming": "Event|CheapMode|名09\nPart|WarpCollision|h_18\nRegion|Light|名09\nEvent|Light|c1_11\nEvent|Fog|h_23\nRegion|Wind|名02\nRegion|Region0|名14\nEvent|CheapMode|名21\nPart|Collision|名19\nPart|WarpCollision|名10\nRegion|Wind|h_21\nRegion|SFX|c1_01\nRegion|Wind|c1_03\nPart|WarpCollision|r 04|CollisionName=missing\nEvent|Shadow|r 11\nEvent|Warp|r 22\nEvent|Warp|r 00\nRegion|EnvLight|c1_02\nEvent|Shadow|名19\nPart|Object|h_02\nEvent|MapOffset|c1_10\nEvent|MapOffset|c1_16\nEvent|Fog|名13\nEvent|Warp|h_03",
+    "Unique": {
+      "Count": 1,
+      "Changed": "2|Region|Light|名09_0001"
+    },
+    "Prefixed": "0|Event|CheapMode|x_名09\n1|Part|WarpCollision|x_h_18\n2|Region|Light|x_名09\n3|Event|Light|x_c1_11\n4|Event|Fog|x_h_23\n5|Region|Wind|x_名02\n6|Region|Region0|x_名14\n7|Event|CheapMode|x_名21\n8|Part|Collision|x_名19\n9|Part|WarpCollision|x_名10\n10|Region|Wind|x_h_21\n11|Region|SFX|x_c1_01\n12|Region|Wind|x_c1_03\n13|Part|WarpCollision|x_r 04|CollisionName=missing\n14|Event|Shadow|x_r 11\n15|Event|Warp|x_r 22\n16|Event|Warp|x_r 00\n17|Region|EnvLight|x_c1_02\n18|Event|Shadow|x_名19\n19|Part|Object|x_h_02\n20|Event|MapOffset|x_c1_10\n21|Event|MapOffset|x_c1_16\n22|Event|Fog|x_名13\n23|Event|Warp|x_h_03",
+    "Renamed": [
+      {
+        "Target": 3,
+        "Changed": "3|Event|Light|a new name"
+      },
+      {
+        "Target": 11,
+        "Changed": "11|Region|SFX|a new name"
+      },
+      {
+        "Target": 15,
+        "Changed": "15|Event|Warp|a new name"
+      },
+      {
+        "Target": 14,
+        "Changed": "14|Event|Shadow|a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "0 1 2 8 9 10 11 12 13 16 20 22",
+        "Changed": "13|Part|WarpCollision|r 04"
+      },
+      {
+        "Kept": "0 4 6 7 8 13 14 15 16 17 19 20 23",
+        "Changed": "13|Part|WarpCollision|r 04"
+      },
+      {
+        "Kept": "1 5 6 7 8 9 12 16 17 22",
+        "Changed": "13|Part|WarpCollision|r 04"
+      },
+      {
+        "Kept": "0 1 2 6 7 8 9 11 13 14 15 16 17 19 21 22",
+        "Changed": "13|Part|WarpCollision|r 04"
+      }
+    ]
+  },
+  {
+    "Game": "BB",
+    "Map": "Part|MapPiece|r 15\nPart|Object|名18\nPart|Object|名15|CollisionName=r 15\nPart|Enemy|h_32|CollisionName=r 04|PatrolInfoName=c1_08|MovePointNames[0]=r 24|MovePointNames[2]=名00\nPart|Collision|名05\nPart|DummyObject|r 04|CollisionName=h_30\nPart|DummyObject|h_35|CollisionName=r 04\nPart|ConnectCollision|r 06|CollisionName=h_30\nPart|ConnectCollision|h_30|CollisionName=名01\nPart|Other|名01\nRegion|Region|c1_30\nRegion|Region|c1_03\nRegion|Region|c1_15\nRegion|Region|r 39\nRegion|Region|h_02\nRegion|Region|h_32\nRegion|Region|r 29\nRegion|Region|名00\nRegion|Region|h_11\nRegion|Region|c1_04\nRegion|Region|r 24\nRegion|Region|名04\nRegion|Region|r 38\nRegion|Region|c1_38\nRegion|Region|r 31\nRegion|Region|h_03\nEvent|Sound|c1_14|PartName=r 15|RegionName=名00\nEvent|SFX|r 02|RegionName=r 38\nEvent|SFX|r 15|RegionName=r 29\nEvent|Treasure|c1_24|TreasurePartName=r 06|PartName=r 15|RegionName=h_32\nEvent|Treasure|r 14|TreasurePartName=missing|RegionName=h_11\nEvent|Generator|r 24|SpawnPointNames[0]=名04|SpawnPointNames[1]=名10|SpawnPartNames[0]=r 06|SpawnPartNames[1]=h_30|SpawnPartNames[2]=h_30|PartName=名13\nEvent|ObjAct|h_26|ObjActPartName=名05|RegionName=r 24\nEvent|MapOffset|名10|PartName=名05|RegionName=c1_04\nEvent|Navmesh|名19|NavmeshRegionName=h_11|RegionName=c1_38\nEvent|Environment|c1_08|PartName=r 04|RegionName=名05\nEvent|Environment|c1_23|PartName=名15|RegionName=名04\nEvent|WindSFX|h_21|WindRegionName=c1_15|PartName=h_07|RegionName=missing\nEvent|PlatoonInfo|名13|GroupPartsNames[0]=r 15|GroupPartsNames[1]=h_35|GroupPartsNames[2]=missing|RegionName=missing\nEvent|MultiSummon|h_07|SpawnRegionName_00=missing|SpawnRegionName_01=r 24|SpawnRegionName_02=r 38|SpawnRegionName_03=r 24|PartName=r 04|RegionName=c1_15",
+    "To": [
+      {
+        "Of": "23",
+        "Found": "34.RegionName>23",
+        "Text": "名19.RegionName → c1_38"
+      },
+      {
+        "Of": "18",
+        "Found": "30.RegionName>18\n34.NavmeshRegionName>18",
+        "Text": "r 14.RegionName → h_11\n名19.NavmeshRegionName → h_11"
+      },
+      {
+        "Of": "11 3 18 8 25",
+        "Found": "5.CollisionName>8\n7.CollisionName>8\n30.RegionName>18\n31.SpawnPartNames[1]>8\n31.SpawnPartNames[2]>8\n34.NavmeshRegionName>18",
+        "Text": "r 04.CollisionName → h_30\nr 06.CollisionName → h_30\nr 14.RegionName → h_11\nr 24.SpawnPartNames[1] → h_30\nr 24.SpawnPartNames[2] → h_30\n名19.NavmeshRegionName → h_11"
+      },
+      {
+        "Of": "14 28 38 20 9 17 19 34 16 4 29 24 33 30 5 18 21 23 32 3 2 22 36 25 6 39 0 10 1 13 31 8 26 12 7 11 27 35 37 15",
+        "Found": "2.CollisionName>0\n3.CollisionName>5\n3.PatrolInfoName>35\n3.MovePointNames[0]>20\n3.MovePointNames[2]>17\n5.CollisionName>8\n6.CollisionName>5\n7.CollisionName>8\n8.CollisionName>9\n26.PartName>0\n26.RegionName>17\n27.RegionName>22\n28.RegionName>16\n29.TreasurePartName>7\n29.PartName>0\n29.RegionName>15\n30.RegionName>18\n31.SpawnPointNames[0]>21\n31.SpawnPartNames[0]>7\n31.SpawnPartNames[1]>8\n31.SpawnPartNames[2]>8\n32.ObjActPartName>4\n32.RegionName>20\n33.PartName>4\n33.RegionName>19\n34.NavmeshRegionName>18\n34.RegionName>23\n35.PartName>5\n36.PartName>2\n36.RegionName>21\n37.WindRegionName>12\n38.GroupPartsNames[0]>0\n38.GroupPartsNames[1]>6\n39.SpawnRegionName_01>20\n39.SpawnRegionName_02>22\n39.SpawnRegionName_03>20\n39.PartName>5\n39.RegionName>12",
+        "Text": "名15.CollisionName → r 15\nh_32.CollisionName → r 04\nh_32.PatrolInfoName → c1_08\nh_32.MovePointNames[0] → r 24\nh_32.MovePointNames[2] → 名00\nr 04.CollisionName → h_30\nh_35.CollisionName → r 04\nr 06.CollisionName → h_30\nh_30.CollisionName → 名01\nc1_14.PartName → r 15\n… (+28)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "17",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "28 17 38 21 16",
+        "Found": "28.RegionName>16\n38.GroupPartsNames[0]>0\n38.GroupPartsNames[1]>6",
+        "Text": "r 15.RegionName → r 29\n名13.GroupPartsNames[0] → r 15\n名13.GroupPartsNames[1] → h_35"
+      },
+      {
+        "Of": "35 10 0 5 18 12 2 34 20 31 24 29 30 26 1 4 28 9 6 3 39 11 7 37 15 16 27 14 23 25 8 17 13 38 22 36 32 33 21 19",
+        "Found": "35.PartName>5\n5.CollisionName>8\n2.CollisionName>0\n34.NavmeshRegionName>18\n34.RegionName>23\n31.SpawnPointNames[0]>21\n31.SpawnPartNames[0]>7\n31.SpawnPartNames[1]>8\n31.SpawnPartNames[2]>8\n29.TreasurePartName>7\n29.PartName>0\n29.RegionName>15\n30.RegionName>18\n26.PartName>0\n26.RegionName>17\n28.RegionName>16\n6.CollisionName>5\n3.CollisionName>5\n3.PatrolInfoName>35\n3.MovePointNames[0]>20\n3.MovePointNames[2]>17\n39.SpawnRegionName_01>20\n39.SpawnRegionName_02>22\n39.SpawnRegionName_03>20\n39.PartName>5\n39.RegionName>12\n7.CollisionName>8\n37.WindRegionName>12\n27.RegionName>22\n8.CollisionName>9\n38.GroupPartsNames[0]>0\n38.GroupPartsNames[1]>6\n36.PartName>2\n36.RegionName>21\n32.ObjActPartName>4\n32.RegionName>20\n33.PartName>4\n33.RegionName>19",
+        "Text": "c1_08.PartName → r 04\nr 04.CollisionName → h_30\n名15.CollisionName → r 15\n名19.NavmeshRegionName → h_11\n名19.RegionName → c1_38\nr 24.SpawnPointNames[0] → 名04\nr 24.SpawnPartNames[0] → r 06\nr 24.SpawnPartNames[1] → h_30\nr 24.SpawnPartNames[2] → h_30\nc1_24.TreasurePartName → r 06\n… (+28)"
+      }
+    ],
+    "Clashes": "15|h_03|25\n39|h_32|\n37|c1_38|\n22|h_07|\n12|名10|\n19|c1_03|11\n31|名18|\n1|c1_15|\n35|c1_38|\n3|c1_24|\n36|r 15|28\n33|c1_24|29",
+    "Incoming": "Region|Region|c1_21\nEvent|DarkLock|h_11|PartName=h_23|RegionName=missing\nEvent|Treasure|c1_19|TreasurePartName=missing|PartName=c1_13|RegionName=r 02\nRegion|Region|r 02\nPart|Enemy|名23|CollisionName=r 21|PatrolInfoName=名18|MovePointNames[0]=c1_12|MovePointNames[1]=missing|MovePointNames[2]=名17\nPart|Collision|名20\nPart|DummyEnemy|r 21|CollisionName=h_23|PatrolInfoName=名18|MovePointNames[0]=c1_12|MovePointNames[1]=r 20|MovePointNames[2]=r 20\nPart|DummyObject|h_02|CollisionName=h_15\nRegion|Region|名17\nPart|Player|h_23\nPart|Player|h_18\nRegion|Region|c1_14\nRegion|Region|r 20\nPart|Collision|r 14\nPart|Player|h_15\nRegion|Region|名14\nPart|ConnectCollision|c1_13\nEvent|WindSFX|名18|WindRegionName=名17|PartName=c1_13\nPart|DummyEnemy|r 02|CollisionName=r 21|PatrolInfoName=r 03|MovePointNames[0]=missing|MovePointNames[2]=h_04\nPart|Object|h_01|CollisionName=missing\nEvent|WindSFX|r 03|WindRegionName=h_04|PartName=h_02\nRegion|Region|c1_12\nPart|DummyEnemy|h_04|CollisionName=h_23|MovePointNames[2]=名14\nEvent|SpawnPoint|r 22|SpawnPointName=名17|PartName=h_01",
+    "Unique": {
+      "Count": 0,
+      "Changed": ""
+    },
+    "Prefixed": "0|Region|Region|x_c1_21\n1|Event|DarkLock|x_h_11|PartName=x_h_23|RegionName=missing\n2|Event|Treasure|x_c1_19|TreasurePartName=missing|PartName=x_c1_13|RegionName=x_r 02\n3|Region|Region|x_r 02\n4|Part|Enemy|x_名23|CollisionName=x_r 21|PatrolInfoName=x_名18|MovePointNames[0]=x_c1_12|MovePointNames[1]=missing|MovePointNames[2]=x_名17\n5|Part|Collision|x_名20\n6|Part|DummyEnemy|x_r 21|CollisionName=x_h_23|PatrolInfoName=x_名18|MovePointNames[0]=x_c1_12|MovePointNames[1]=x_r 20|MovePointNames[2]=x_r 20\n7|Part|DummyObject|x_h_02|CollisionName=x_h_15\n8|Region|Region|x_名17\n9|Part|Player|x_h_23\n10|Part|Player|x_h_18\n11|Region|Region|x_c1_14\n12|Region|Region|x_r 20\n13|Part|Collision|x_r 14\n14|Part|Player|x_h_15\n15|Region|Region|x_名14\n16|Part|ConnectCollision|x_c1_13\n17|Event|WindSFX|x_名18|WindRegionName=x_名17|PartName=x_c1_13\n18|Part|DummyEnemy|x_r 02|CollisionName=x_r 21|PatrolInfoName=x_r 03|MovePointNames[0]=missing|MovePointNames[2]=h_04\n19|Part|Object|x_h_01|CollisionName=missing\n20|Event|WindSFX|x_r 03|WindRegionName=h_04|PartName=x_h_02\n21|Region|Region|x_c1_12\n22|Part|DummyEnemy|x_h_04|CollisionName=x_h_23|MovePointNames[2]=x_名14\n23|Event|SpawnPoint|x_r 22|SpawnPointName=x_名17|PartName=x_h_01",
+    "Renamed": [
+      {
+        "Target": 21,
+        "Changed": "4|Part|Enemy|名23|CollisionName=r 21|PatrolInfoName=名18|MovePointNames[0]=a new name|MovePointNames[1]=missing|MovePointNames[2]=名17\n6|Part|DummyEnemy|r 21|CollisionName=h_23|PatrolInfoName=名18|MovePointNames[0]=a new name|MovePointNames[1]=r 20|MovePointNames[2]=r 20\n21|Region|Region|a new name"
+      },
+      {
+        "Target": 18,
+        "Changed": "18|Part|DummyEnemy|a new name|CollisionName=r 21|PatrolInfoName=r 03|MovePointNames[0]=missing|MovePointNames[2]=h_04"
+      },
+      {
+        "Target": 4,
+        "Changed": "4|Part|Enemy|a new name|CollisionName=r 21|PatrolInfoName=名18|MovePointNames[0]=c1_12|MovePointNames[1]=missing|MovePointNames[2]=名17"
+      },
+      {
+        "Target": 10,
+        "Changed": "10|Part|Player|a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "3 4 5 9 11 13 14 18 19 20 23",
+        "Changed": "1|Event|DarkLock|h_11|PartName=h_23\n2|Event|Treasure|c1_19|RegionName=r 02\n4|Part|Enemy|名23\n6|Part|DummyEnemy|r 21|CollisionName=h_23\n17|Event|WindSFX|名18\n18|Part|DummyEnemy|r 02|PatrolInfoName=r 03\n19|Part|Object|h_01\n20|Event|WindSFX|r 03\n22|Part|DummyEnemy|h_04|CollisionName=h_23\n23|Event|SpawnPoint|r 22|PartName=h_01"
+      },
+      {
+        "Kept": "3 5 6 7 9 10 11 12 13 15 16 18 21 22",
+        "Changed": "1|Event|DarkLock|h_11|PartName=h_23\n2|Event|Treasure|c1_19|PartName=c1_13|RegionName=r 02\n4|Part|Enemy|名23|CollisionName=r 21|MovePointNames[0]=c1_12\n6|Part|DummyEnemy|r 21|CollisionName=h_23|MovePointNames[0]=c1_12|MovePointNames[1]=r 20|MovePointNames[2]=r 20\n7|Part|DummyObject|h_02\n17|Event|WindSFX|名18|PartName=c1_13\n18|Part|DummyEnemy|r 02|CollisionName=r 21\n19|Part|Object|h_01\n20|Event|WindSFX|r 03|PartName=h_02\n23|Event|SpawnPoint|r 22"
+      },
+      {
+        "Kept": "0 1 2 3 6 8 11 12 15 16 18 19 20 23",
+        "Changed": "1|Event|DarkLock|h_11\n2|Event|Treasure|c1_19|PartName=c1_13|RegionName=r 02\n4|Part|Enemy|名23|CollisionName=r 21|MovePointNames[2]=名17\n6|Part|DummyEnemy|r 21|MovePointNames[1]=r 20|MovePointNames[2]=r 20\n7|Part|DummyObject|h_02\n18|Part|DummyEnemy|r 02|CollisionName=r 21|PatrolInfoName=r 03\n19|Part|Object|h_01\n20|Event|WindSFX|r 03\n22|Part|DummyEnemy|h_04|MovePointNames[2]=名14"
+      },
+      {
+        "Kept": "0 4 6 7 8 9 12 13 15 16 17 18 19 21 22",
+        "Changed": "1|Event|DarkLock|h_11|PartName=h_23\n2|Event|Treasure|c1_19|PartName=c1_13\n4|Part|Enemy|名23|CollisionName=r 21|PatrolInfoName=名18|MovePointNames[0]=c1_12|MovePointNames[2]=名17\n7|Part|DummyObject|h_02\n18|Part|DummyEnemy|r 02|CollisionName=r 21\n19|Part|Object|h_01\n20|Event|WindSFX|r 03|PartName=h_02"
+      }
+    ]
+  },
+  {
+    "Game": "DS3",
+    "Map": "Part|MapPiece|h_06\nPart|MapPiece|h_13\nPart|MapPiece|h_09\nPart|MapPiece|h_14\nPart|MapPiece|r 09\nPart|Enemy|r 38|CollisionName=h_06|WalkRouteName=c1_06\nPart|Enemy|r 12|CollisionName=名19|WalkRouteName=r 01\nPart|Collision|h_20\nPart|Collision|名19|UnkHitName=h_14\nPart|Collision|c1_21|UnkHitName=c1_09\nPart|DummyObject|r 00|CollisionName=h_14\nPart|DummyObject|r 37|CollisionName=r 00\nPart|DummyEnemy|h_18|CollisionName=h_13|WalkRouteName=名07\nPart|DummyEnemy|名23|CollisionName=名00\nPart|DummyEnemy|c1_09|CollisionName=r 09|WalkRouteName=h_13\nPart|ConnectCollision|r 31|CollisionName=c1_21\nPart|ConnectCollision|h_04|CollisionName=名00\nRegion|InvasionPoint|r 24|ActivationPartName=h_09\nRegion|EnvironmentMapPoint|h_20|ActivationPartName=c1_09\nRegion|EnvironmentMapPoint|c1_14|ActivationPartName=r 09\nRegion|Sound|名00|ChildRegionNames[0]=名00|ChildRegionNames[2]=c1_38|ActivationPartName=h_09\nRegion|SpawnPoint|r 32|ActivationPartName=r 38\nRegion|Message|h_22|ActivationPartName=r 31\nRegion|PatrolRoute|名25|ActivationPartName=missing\nRegion|ActivationArea|h_19|ActivationPartName=r 12\nRegion|MufflingPortal|c1_28|ActivationPartName=r 12\nRegion|Other|h_36|ActivationPartName=h_06\nRegion|Other|c1_38\nEvent|Treasure|h_28|TreasurePartName=h_20|PointName=c1_34\nEvent|Generator|h_13|SpawnPointNames[0]=c1_28|SpawnPointNames[1]=r 32|SpawnPointNames[2]=r 24|SpawnPartNames[0]=r 09|SpawnPartNames[1]=r 10|SpawnPartNames[2]=h_06|PartName=c1_21\nEvent|ObjAct|h_32|PartName=h_04|PointName=c1_38\nEvent|ObjAct|c1_06|ObjActPartName=h_36|PartName=h_20|PointName=c1_28\nEvent|ObjAct|h_09|ObjActPartName=r 00|PointName=r 32\nEvent|MapOffset|名07|PartName=h_09\nEvent|PseudoMultiplayer|r 24|PointName=r 24\nEvent|PatrolInfo|r 36|WalkPointNames[0]=c1_14|WalkPointNames[1]=r 32|WalkPointNames[2]=h_22|PartName=h_20|PointName=h_22\nEvent|PatrolInfo|c1_34|WalkPointNames[0]=h_22|WalkPointNames[1]=名00|WalkPointNames[2]=missing|PartName=名19|PointName=missing\nEvent|PatrolInfo|r 01|WalkPointNames[0]=h_36|WalkPointNames[1]=h_36|PartName=h_14\nEvent|PlatoonInfo|r 10|GroupPartsNames[0]=missing|GroupPartsNames[1]=h_20|GroupPartsNames[2]=missing|PartName=r 24|PointName=h_22\nEvent|Other|h_39|PartName=r 00|PointName=missing",
+    "To": [
+      {
+        "Of": "22",
+        "Found": "35.WalkPointNames[2]>22\n35.PointName>22\n36.WalkPointNames[0]>22\n38.PointName>22",
+        "Text": "r 36.WalkPointNames[2] → h_22\nr 36.PointName → h_22\nc1_34.WalkPointNames[0] → h_22\nr 10.PointName → h_22"
+      },
+      {
+        "Of": "18",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "12 38 30 14 35",
+        "Found": "9.UnkHitName>14\n18.ActivationPartName>14",
+        "Text": "c1_21.UnkHitName → c1_09\nh_20.ActivationPartName → c1_09"
+      },
+      {
+        "Of": "3 10 4 20 25 13 1 35 33 9 21 19 28 24 14 2 0 8 26 16 7 15 27 18 22 38 30 37 5 23 11 34 12 17 39 6 31 32 36 29",
+        "Found": "5.CollisionName>0\n5.WalkRouteName>31\n6.CollisionName>8\n6.WalkRouteName>37\n8.UnkHitName>3\n9.UnkHitName>14\n10.CollisionName>3\n11.CollisionName>10\n12.CollisionName>1\n12.WalkRouteName>33\n14.CollisionName>4\n14.WalkRouteName>29\n15.CollisionName>9\n17.ActivationPartName>2\n18.ActivationPartName>14\n19.ActivationPartName>4\n20.ChildRegionNames[2]>27\n20.ActivationPartName>2\n21.ActivationPartName>5\n22.ActivationPartName>15\n24.ActivationPartName>6\n25.ActivationPartName>6\n26.ActivationPartName>0\n28.TreasurePartName>7\n29.SpawnPointNames[0]>25\n29.SpawnPointNames[1]>21\n29.SpawnPointNames[2]>17\n29.SpawnPartNames[0]>4\n29.SpawnPartNames[2]>0\n29.PartName>9\n30.PartName>16\n30.PointName>27\n31.PartName>7\n31.PointName>25\n32.ObjActPartName>10\n32.PointName>21\n33.PartName>2\n34.PointName>17\n35.WalkPointNames[0]>19\n35.WalkPointNames[1]>21\n35.WalkPointNames[2]>22\n35.PartName>7\n35.PointName>22\n36.WalkPointNames[0]>22\n36.WalkPointNames[1]>20\n36.PartName>8\n37.WalkPointNames[0]>26\n37.WalkPointNames[1]>26\n37.PartName>3\n38.GroupPartsNames[1]>7\n38.PointName>22\n39.PartName>10",
+        "Text": "r 38.CollisionName → h_06\nr 38.WalkRouteName → c1_06\nr 12.CollisionName → 名19\nr 12.WalkRouteName → r 01\n名19.UnkHitName → h_14\nc1_21.UnkHitName → c1_09\nr 00.CollisionName → h_14\nr 37.CollisionName → r 00\nh_18.CollisionName → h_13\nh_18.WalkRouteName → 名07\n… (+42)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "39",
+        "Found": "39.PartName>10",
+        "Text": "h_39.PartName → r 00"
+      },
+      {
+        "Of": "25 22 23 7 1",
+        "Found": "25.ActivationPartName>6\n22.ActivationPartName>15",
+        "Text": "c1_28.ActivationPartName → r 12\nh_22.ActivationPartName → r 31"
+      },
+      {
+        "Of": "16 8 18 5 9 20 39 21 11 2 12 10 19 27 33 25 28 17 0 29 30 4 37 24 7 34 35 3 32 15 38 14 6 36 22 1 26 23 31 13",
+        "Found": "8.UnkHitName>3\n18.ActivationPartName>14\n5.CollisionName>0\n5.WalkRouteName>31\n9.UnkHitName>14\n20.ChildRegionNames[2]>27\n20.ActivationPartName>2\n39.PartName>10\n21.ActivationPartName>5\n11.CollisionName>10\n12.CollisionName>1\n12.WalkRouteName>33\n10.CollisionName>3\n19.ActivationPartName>4\n33.PartName>2\n25.ActivationPartName>6\n28.TreasurePartName>7\n17.ActivationPartName>2\n29.SpawnPointNames[0]>25\n29.SpawnPointNames[1]>21\n29.SpawnPointNames[2]>17\n29.SpawnPartNames[0]>4\n29.SpawnPartNames[2]>0\n29.PartName>9\n30.PartName>16\n30.PointName>27\n37.WalkPointNames[0]>26\n37.WalkPointNames[1]>26\n37.PartName>3\n24.ActivationPartName>6\n34.PointName>17\n35.WalkPointNames[0]>19\n35.WalkPointNames[1]>21\n35.WalkPointNames[2]>22\n35.PartName>7\n35.PointName>22\n32.ObjActPartName>10\n32.PointName>21\n15.CollisionName>9\n38.GroupPartsNames[1]>7\n38.PointName>22\n14.CollisionName>4\n14.WalkRouteName>29\n6.CollisionName>8\n6.WalkRouteName>37\n36.WalkPointNames[0]>22\n36.WalkPointNames[1]>20\n36.PartName>8\n22.ActivationPartName>15\n26.ActivationPartName>0\n31.PartName>7\n31.PointName>25",
+        "Text": "名19.UnkHitName → h_14\nh_20.ActivationPartName → c1_09\nr 38.CollisionName → h_06\nr 38.WalkRouteName → c1_06\nc1_21.UnkHitName → c1_09\n名00.ChildRegionNames[2] → c1_38\n名00.ActivationPartName → h_09\nh_39.PartName → r 00\nr 32.ActivationPartName → r 38\nr 37.CollisionName → r 00\n… (+42)"
+      }
+    ],
+    "Clashes": "30|h_13|29\n19|h_36|26\n0|h_14|3\n27|r 36|\n26|h_04|\n37|名00|\n1|r 01|\n39|c1_28|\n11|c1_28|\n36|h_04|\n24|r 10|\n33|h_20|",
+    "Incoming": "Part|Player|c1_18\nEvent|PlatoonInfo|c1_03|GroupPartsNames[0]=missing\nPart|DummyObject|h_04|CollisionName=名00\nEvent|Other|h_07|PartName=missing\nPart|Player|h_15\nEvent|Other|c1_12|PartName=c1_09\nEvent|MapOffset|h_21|PartName=名17|PointName=r 18\nPart|Collision|名00|UnkHitName=c1_18\nPart|DummyEnemy|r 20|CollisionName=名00\nPart|Collision|名17|UnkHitName=missing\nPart|Player|名12\nEvent|Other|h_18|PartName=c1_09|PointName=c1_12\nEvent|MapOffset|名02|PointName=r 10\nPart|Object|c1_09|CollisionName=名15\nRegion|PatrolRoute|名12|ActivationPartName=r 15\nPart|Player|r 15\nRegion|Message|r 10|ActivationPartName=名17\nRegion|SpawnPoint|r 18|ActivationPartName=c1_18\nEvent|PlatoonInfo|c1_06|GroupPartsNames[1]=h_15|GroupPartsNames[2]=名00|PartName=h_05|PointName=名12\nRegion|MovementPoint|c1_04|ActivationPartName=名12\nEvent|MapOffset|名15|PointName=c1_04\nEvent|Generator|r 06|SpawnPointNames[0]=名12|SpawnPointNames[1]=r 10|SpawnPartNames[0]=名00|SpawnPartNames[1]=c1_09|SpawnPartNames[2]=missing|PartName=r 05|PointName=h_05\nPart|Enemy|r 05|CollisionName=missing|WalkRouteName=missing\nRegion|MovementPoint|h_05",
+    "Unique": {
+      "Count": 3,
+      "Changed": "2|Part|DummyObject|h_05|CollisionName=名00\n5|Event|Other|c1_12|PartName=c1_10\n11|Event|Other|h_18|PartName=c1_10|PointName=c1_12\n13|Part|Object|c1_10|CollisionName=名15\n18|Event|PlatoonInfo|c1_07|GroupPartsNames[1]=h_15|GroupPartsNames[2]=名00|PartName=h_05|PointName=名12\n21|Event|Generator|r 06|SpawnPointNames[0]=名12|SpawnPointNames[1]=r 10|SpawnPartNames[0]=名00|SpawnPartNames[1]=c1_10|SpawnPartNames[2]=missing|PartName=r 05|PointName=h_05"
+    },
+    "Prefixed": "0|Part|Player|x_c1_18\n1|Event|PlatoonInfo|x_c1_03|GroupPartsNames[0]=missing\n2|Part|DummyObject|x_h_04|CollisionName=x_名00\n3|Event|Other|x_h_07|PartName=missing\n4|Part|Player|x_h_15\n5|Event|Other|x_c1_12|PartName=x_c1_09\n6|Event|MapOffset|x_h_21|PartName=x_名17|PointName=x_r 18\n7|Part|Collision|x_名00|UnkHitName=x_c1_18\n8|Part|DummyEnemy|x_r 20|CollisionName=x_名00\n9|Part|Collision|x_名17|UnkHitName=missing\n10|Part|Player|x_名12\n11|Event|Other|x_h_18|PartName=x_c1_09|PointName=c1_12\n12|Event|MapOffset|x_名02|PointName=x_r 10\n13|Part|Object|x_c1_09|CollisionName=名15\n14|Region|PatrolRoute|x_名12|ActivationPartName=x_r 15\n15|Part|Player|x_r 15\n16|Region|Message|x_r 10|ActivationPartName=x_名17\n17|Region|SpawnPoint|x_r 18|ActivationPartName=x_c1_18\n18|Event|PlatoonInfo|x_c1_06|GroupPartsNames[1]=x_h_15|GroupPartsNames[2]=x_名00|PartName=h_05|PointName=x_名12\n19|Region|MovementPoint|x_c1_04|ActivationPartName=x_名12\n20|Event|MapOffset|x_名15|PointName=x_c1_04\n21|Event|Generator|x_r 06|SpawnPointNames[0]=x_名12|SpawnPointNames[1]=x_r 10|SpawnPartNames[0]=x_名00|SpawnPartNames[1]=x_c1_09|SpawnPartNames[2]=missing|PartName=x_r 05|PointName=x_h_05\n22|Part|Enemy|x_r 05|CollisionName=missing|WalkRouteName=missing\n23|Region|MovementPoint|x_h_05",
+    "Renamed": [
+      {
+        "Target": 8,
+        "Changed": "8|Part|DummyEnemy|a new name|CollisionName=名00"
+      },
+      {
+        "Target": 3,
+        "Changed": "3|Event|Other|a new name|PartName=missing"
+      },
+      {
+        "Target": 11,
+        "Changed": "11|Event|Other|a new name|PartName=c1_09|PointName=c1_12"
+      },
+      {
+        "Target": 5,
+        "Changed": "5|Event|Other|a new name|PartName=c1_09"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "1 2 4 6 11 12 13 14 15 16 17 18 21",
+        "Changed": "1|Event|PlatoonInfo|c1_03\n2|Part|DummyObject|h_04\n3|Event|Other|h_07\n6|Event|MapOffset|h_21|PointName=r 18\n7|Part|Collision|名00\n8|Part|DummyEnemy|r 20\n9|Part|Collision|名17\n11|Event|Other|h_18|PartName=c1_09\n13|Part|Object|c1_09\n16|Region|Message|r 10\n17|Region|SpawnPoint|r 18\n18|Event|PlatoonInfo|c1_06|GroupPartsNames[1]=h_15|PointName=名12\n19|Region|MovementPoint|c1_04\n20|Event|MapOffset|名15\n21|Event|Generator|r 06|SpawnPointNames[0]=名12|SpawnPointNames[1]=r 10|SpawnPartNames[1]=c1_09\n22|Part|Enemy|r 05"
+      },
+      {
+        "Kept": "0 1 7 10 11 12 13 14 16 18 21 23",
+        "Changed": "1|Event|PlatoonInfo|c1_03\n3|Event|Other|h_07\n6|Event|MapOffset|h_21\n9|Part|Collision|名17\n11|Event|Other|h_18|PartName=c1_09\n13|Part|Object|c1_09\n14|Region|PatrolRoute|名12\n16|Region|Message|r 10\n18|Event|PlatoonInfo|c1_06|GroupPartsNames[2]=名00|PointName=名12\n20|Event|MapOffset|名15\n21|Event|Generator|r 06|SpawnPointNames[0]=名12|SpawnPointNames[1]=r 10|SpawnPartNames[0]=名00|SpawnPartNames[1]=c1_09|PointName=h_05\n22|Part|Enemy|r 05"
+      },
+      {
+        "Kept": "0 7 9 10 16 19 23",
+        "Changed": "1|Event|PlatoonInfo|c1_03\n3|Event|Other|h_07\n5|Event|Other|c1_12\n6|Event|MapOffset|h_21|PartName=名17\n9|Part|Collision|名17\n11|Event|Other|h_18\n13|Part|Object|c1_09\n14|Region|PatrolRoute|名12\n18|Event|PlatoonInfo|c1_06|GroupPartsNames[2]=名00\n21|Event|Generator|r 06|SpawnPointNames[1]=r 10|SpawnPartNames[0]=名00|PointName=h_05\n22|Part|Enemy|r 05"
+      },
+      {
+        "Kept": "0 2 4 6 7 10 11 12 14 16 17 21",
+        "Changed": "1|Event|PlatoonInfo|c1_03\n3|Event|Other|h_07\n5|Event|Other|c1_12\n6|Event|MapOffset|h_21|PointName=r 18\n9|Part|Collision|名17\n11|Event|Other|h_18\n13|Part|Object|c1_09\n14|Region|PatrolRoute|名12\n16|Region|Message|r 10\n18|Event|PlatoonInfo|c1_06|GroupPartsNames[1]=h_15|GroupPartsNames[2]=名00|PointName=名12\n20|Event|MapOffset|名15\n21|Event|Generator|r 06|SpawnPointNames[0]=名12|SpawnPointNames[1]=r 10|SpawnPartNames[0]=名00\n22|Part|Enemy|r 05"
+      }
+    ]
+  },
+  {
+    "Game": "SDT",
+    "Map": "Part|MapPiece|h_02\nPart|MapPiece|h_22\nPart|Object|名07|ObjPartName2=名16\nPart|Object|r 36|ObjPartName1=r 39|ObjPartName3=名12\nPart|Object|名16|ObjPartName1=c1_13|ObjPartName2=名07|ObjPartName3=missing\nPart|Enemy|c1_22|CollisionPartName=missing\nPart|Enemy|r 39|CollisionPartName=c1_13|WalkRouteName=c1_23\nPart|Player|c1_13\nPart|Player|c1_34\nPart|Collision|名12\nPart|Collision|名04\nPart|DummyEnemy|名00|CollisionPartName=h_22|WalkRouteName=c1_04\nPart|ConnectCollision|c1_20|CollisionName=h_22\nRegion|InvasionPoint|c1_24|ActivationPartName=c1_13\nRegion|InvasionPoint|h_39|ActivationPartName=missing\nRegion|Sound|h_38|ChildRegionNames[0]=h_31|ChildRegionNames[1]=h_39|ChildRegionNames[2]=r 17|ActivationPartName=c1_20\nRegion|Sound|r 38|ChildRegionNames[0]=missing|ChildRegionNames[2]=h_13|ActivationPartName=missing\nRegion|Sound|r 15|ChildRegionNames[0]=missing|ChildRegionNames[1]=r 15|ChildRegionNames[2]=missing|ActivationPartName=r 39\nRegion|PatrolRoute|r 12|ActivationPartName=名08\nRegion|ActivationArea|h_13|ActivationPartName=r 39\nRegion|Event|名30|ActivationPartName=名16\nRegion|Event|h_31|ActivationPartName=名07\nRegion|Logic|名22|ActivationPartName=h_22\nRegion|Logic|h_10|ActivationPartName=c1_34\nRegion|MufflingPortal|r 17|ActivationPartName=r 39\nRegion|Other|r 06\nEvent|Treasure|c1_23|TreasurePartName=名00|PartName=r 12|RegionName=h_10\nEvent|Treasure|c1_18|TreasurePartName=r 36|PartName=c1_34|RegionName=r 38\nEvent|Generator|h_34|SpawnRegionNames[0]=r 38|SpawnRegionNames[1]=c1_34|SpawnRegionNames[2]=h_10|SpawnPartNames[0]=c1_24|SpawnPartNames[1]=名16|PartName=r 06|RegionName=名22\nEvent|Generator|c1_11|SpawnRegionNames[0]=r 12|SpawnRegionNames[1]=名22|SpawnRegionNames[2]=h_13|SpawnPartNames[0]=h_22|SpawnPartNames[2]=c1_22|PartName=h_22|RegionName=h_13\nEvent|ResourceItemInfo|名25|PartName=c1_22|RegionName=h_13\nEvent|ResourceItemInfo|c1_37|PartName=名16\nEvent|ResourceItemInfo|c1_32|RegionName=名30\nEvent|GrassLodParam|h_39|PartName=名00|RegionName=c1_24\nEvent|SkitInfo|c1_19|PartName=名08\nEvent|PlacementGroup|r 29|PlacementGroupEnemyNames[0]=c1_20|PlacementGroupEnemyNames[1]=h_31|PlacementGroupEnemyNames[2]=h_02|PartName=h_02|RegionName=missing\nEvent|PartsGroup|c1_08|PartName=c1_34|RegionName=missing\nEvent|AutoDrawGroupCollision|名34|AutoDrawGroupPointName=h_39|OwningCollisionName=r 38\nEvent|Other|名08|RegionName=r 06\nEvent|Other|c1_04|PartName=h_02|RegionName=missing",
+    "To": [
+      {
+        "Of": "0",
+        "Found": "35.PlacementGroupEnemyNames[2]>0\n35.PartName>0\n39.PartName>0",
+        "Text": "r 29.PlacementGroupEnemyNames[2] → h_02\nr 29.PartName → h_02\nc1_04.PartName → h_02"
+      },
+      {
+        "Of": "5",
+        "Found": "29.SpawnPartNames[2]>5\n30.PartName>5",
+        "Text": "c1_11.SpawnPartNames[2] → c1_22\n名25.PartName → c1_22"
+      },
+      {
+        "Of": "14 19 7 22 28",
+        "Found": "4.ObjPartName1>7\n6.CollisionPartName>7\n13.ActivationPartName>7\n15.ChildRegionNames[1]>14\n16.ChildRegionNames[2]>19\n28.RegionName>22\n29.SpawnRegionNames[1]>22\n29.SpawnRegionNames[2]>19\n29.RegionName>19\n30.RegionName>19\n37.AutoDrawGroupPointName>14",
+        "Text": "名16.ObjPartName1 → c1_13\nr 39.CollisionPartName → c1_13\nc1_24.ActivationPartName → c1_13\nh_38.ChildRegionNames[1] → h_39\nr 38.ChildRegionNames[2] → h_13\nh_34.RegionName → 名22\nc1_11.SpawnRegionNames[1] → 名22\nc1_11.SpawnRegionNames[2] → h_13\nc1_11.RegionName → h_13\n名25.RegionName → h_13\n… (+1)"
+      },
+      {
+        "Of": "24 27 37 15 31 19 33 26 1 20 39 16 35 34 12 25 0 32 23 21 10 14 2 29 18 4 8 7 9 28 38 22 30 17 36 5 13 6 11 3",
+        "Found": "2.ObjPartName2>4\n3.ObjPartName1>6\n3.ObjPartName3>9\n4.ObjPartName1>7\n4.ObjPartName2>2\n6.CollisionPartName>7\n6.WalkRouteName>26\n11.CollisionPartName>1\n11.WalkRouteName>39\n12.CollisionName>1\n13.ActivationPartName>7\n15.ChildRegionNames[0]>21\n15.ChildRegionNames[1]>14\n15.ChildRegionNames[2]>24\n15.ActivationPartName>12\n16.ChildRegionNames[2]>19\n17.ActivationPartName>6\n19.ActivationPartName>6\n20.ActivationPartName>4\n21.ActivationPartName>2\n22.ActivationPartName>1\n23.ActivationPartName>8\n24.ActivationPartName>6\n26.TreasurePartName>11\n26.RegionName>23\n27.TreasurePartName>3\n27.PartName>8\n27.RegionName>16\n28.SpawnRegionNames[0]>16\n28.SpawnRegionNames[2]>23\n28.SpawnPartNames[1]>4\n28.RegionName>22\n29.SpawnRegionNames[0]>18\n29.SpawnRegionNames[1]>22\n29.SpawnRegionNames[2]>19\n29.SpawnPartNames[0]>1\n29.SpawnPartNames[2]>5\n29.PartName>1\n29.RegionName>19\n30.PartName>5\n30.RegionName>19\n31.PartName>4\n32.RegionName>20\n33.PartName>11\n33.RegionName>13\n35.PlacementGroupEnemyNames[0]>12\n35.PlacementGroupEnemyNames[2]>0\n35.PartName>0\n36.PartName>8\n37.AutoDrawGroupPointName>14\n38.RegionName>25\n39.PartName>0",
+        "Text": "名07.ObjPartName2 → 名16\nr 36.ObjPartName1 → r 39\nr 36.ObjPartName3 → 名12\n名16.ObjPartName1 → c1_13\n名16.ObjPartName2 → 名07\nr 39.CollisionPartName → c1_13\nr 39.WalkRouteName → c1_23\n名00.CollisionPartName → h_22\n名00.WalkRouteName → c1_04\nc1_20.CollisionName → h_22\n… (+42)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "7",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "34 0 10 3 12",
+        "Found": "3.ObjPartName1>6\n3.ObjPartName3>9\n12.CollisionName>1",
+        "Text": "r 36.ObjPartName1 → r 39\nr 36.ObjPartName3 → 名12\nc1_20.CollisionName → h_22"
+      },
+      {
+        "Of": "11 12 4 34 0 29 17 19 39 6 25 24 23 38 27 7 5 32 10 2 20 9 22 30 1 37 18 31 16 13 28 36 26 14 8 33 21 35 15 3",
+        "Found": "11.CollisionPartName>1\n11.WalkRouteName>39\n12.CollisionName>1\n4.ObjPartName1>7\n4.ObjPartName2>2\n29.SpawnRegionNames[0]>18\n29.SpawnRegionNames[1]>22\n29.SpawnRegionNames[2]>19\n29.SpawnPartNames[0]>1\n29.SpawnPartNames[2]>5\n29.PartName>1\n29.RegionName>19\n17.ActivationPartName>6\n19.ActivationPartName>6\n39.PartName>0\n6.CollisionPartName>7\n6.WalkRouteName>26\n24.ActivationPartName>6\n23.ActivationPartName>8\n38.RegionName>25\n27.TreasurePartName>3\n27.PartName>8\n27.RegionName>16\n32.RegionName>20\n2.ObjPartName2>4\n20.ActivationPartName>4\n22.ActivationPartName>1\n30.PartName>5\n30.RegionName>19\n37.AutoDrawGroupPointName>14\n31.PartName>4\n16.ChildRegionNames[2]>19\n13.ActivationPartName>7\n28.SpawnRegionNames[0]>16\n28.SpawnRegionNames[2]>23\n28.SpawnPartNames[1]>4\n28.RegionName>22\n36.PartName>8\n26.TreasurePartName>11\n26.RegionName>23\n33.PartName>11\n33.RegionName>13\n21.ActivationPartName>2\n35.PlacementGroupEnemyNames[0]>12\n35.PlacementGroupEnemyNames[2]>0\n35.PartName>0\n15.ChildRegionNames[0]>21\n15.ChildRegionNames[1]>14\n15.ChildRegionNames[2]>24\n15.ActivationPartName>12\n3.ObjPartName1>6\n3.ObjPartName3>9",
+        "Text": "名00.CollisionPartName → h_22\n名00.WalkRouteName → c1_04\nc1_20.CollisionName → h_22\n名16.ObjPartName1 → c1_13\n名16.ObjPartName2 → 名07\nc1_11.SpawnRegionNames[0] → r 12\nc1_11.SpawnRegionNames[1] → 名22\nc1_11.SpawnRegionNames[2] → h_13\nc1_11.SpawnPartNames[0] → h_22\nc1_11.SpawnPartNames[2] → c1_22\n… (+42)"
+      }
+    ],
+    "Clashes": "39|h_38|\n13|r 36|\n24|r 29|\n38|h_02|\n8|名34|\n4|c1_19|\n10|c1_19|\n31|名04|\n37|h_13|\n26|名07|\n0|h_34|\n21|r 39|",
+    "Incoming": "Region|AutoDrawGroupPoint|c1_02|ActivationPartName=r 06\nPart|MapPiece|名23\nPart|Player|r 16\nEvent|MapOffset|名23|PartName=r 10|RegionName=名19\nRegion|PartsGroupArea|h_22|ActivationPartName=h_01\nEvent|Talk|名08|EnemyNames[0]=名23|EnemyNames[1]=r 10|PartName=r 10|RegionName=r 17\nRegion|SpawnPoint|r 17|ActivationPartName=c1_02\nEvent|GrassLodParam|名21|PartName=h_01|RegionName=c1_02\nEvent|ResourceItemInfo|c1_11|PartName=c1_23\nPart|Enemy|名05|CollisionPartName=r 06|WalkRouteName=名21\nRegion|Sound|名17|ChildRegionNames[0]=h_13|ChildRegionNames[1]=r 03|ChildRegionNames[2]=名17|ActivationPartName=r 16\nEvent|Other|c1_18|PartName=名09\nRegion|Other|h_17|ActivationPartName=h_01\nPart|Collision|r 15\nEvent|PartsGroup|h_13\nPart|Object|r 06|ObjPartName1=名05|ObjPartName2=名05|ObjPartName3=h_17\nEvent|Talk|c1_10|EnemyNames[0]=r 15|EnemyNames[1]=c1_23|EnemyNames[2]=r 15|PartName=名23|RegionName=名17\nRegion|WindArea|r 03\nPart|MapPiece|r 10\nPart|Object|c1_23|ObjPartName1=missing|ObjPartName3=名05\nEvent|PatrolInfo|名18|WalkRegionNames[1]=c1_02|PartName=名23|RegionName=h_22\nPart|Player|名09\nRegion|MufflingPlane|名19|ActivationPartName=r 16\nPart|DummyObject|h_01|ObjPartName1=名23|ObjPartName2=名09|ObjPartName3=r 10",
+    "Unique": {
+      "Count": 4,
+      "Changed": "5|Event|Talk|名08_0001|EnemyNames[0]=名23|EnemyNames[1]=r 10|PartName=r 10|RegionName=r 17_0001\n6|Region|SpawnPoint|r 17_0001|ActivationPartName=c1_02\n8|Event|ResourceItemInfo|c1_12|PartName=c1_23\n11|Event|Other|c1_20|PartName=名09"
+    },
+    "Prefixed": "0|Region|AutoDrawGroupPoint|x_c1_02|ActivationPartName=x_r 06\n1|Part|MapPiece|x_名23\n2|Part|Player|x_r 16\n3|Event|MapOffset|x_名23|PartName=x_r 10|RegionName=x_名19\n4|Region|PartsGroupArea|x_h_22|ActivationPartName=x_h_01\n5|Event|Talk|x_名08|EnemyNames[0]=x_名23|EnemyNames[1]=x_r 10|PartName=x_r 10|RegionName=x_r 17\n6|Region|SpawnPoint|x_r 17|ActivationPartName=c1_02\n7|Event|GrassLodParam|x_名21|PartName=x_h_01|RegionName=x_c1_02\n8|Event|ResourceItemInfo|x_c1_11|PartName=x_c1_23\n9|Part|Enemy|x_名05|CollisionPartName=x_r 06|WalkRouteName=x_名21\n10|Region|Sound|x_名17|ChildRegionNames[0]=h_13|ChildRegionNames[1]=x_r 03|ChildRegionNames[2]=x_名17|ActivationPartName=x_r 16\n11|Event|Other|x_c1_18|PartName=x_名09\n12|Region|Other|x_h_17|ActivationPartName=x_h_01\n13|Part|Collision|x_r 15\n14|Event|PartsGroup|x_h_13\n15|Part|Object|x_r 06|ObjPartName1=x_名05|ObjPartName2=x_名05|ObjPartName3=h_17\n16|Event|Talk|x_c1_10|EnemyNames[0]=x_r 15|EnemyNames[1]=x_c1_23|EnemyNames[2]=x_r 15|PartName=x_名23|RegionName=x_名17\n17|Region|WindArea|x_r 03\n18|Part|MapPiece|x_r 10\n19|Part|Object|x_c1_23|ObjPartName1=missing|ObjPartName3=x_名05\n20|Event|PatrolInfo|x_名18|WalkRegionNames[1]=x_c1_02|PartName=x_名23|RegionName=x_h_22\n21|Part|Player|x_名09\n22|Region|MufflingPlane|x_名19|ActivationPartName=x_r 16\n23|Part|DummyObject|x_h_01|ObjPartName1=x_名23|ObjPartName2=x_名09|ObjPartName3=x_r 10",
+    "Renamed": [
+      {
+        "Target": 10,
+        "Changed": "10|Region|Sound|a new name|ChildRegionNames[0]=h_13|ChildRegionNames[1]=r 03|ChildRegionNames[2]=a new name|ActivationPartName=r 16\n16|Event|Talk|c1_10|EnemyNames[0]=r 15|EnemyNames[1]=c1_23|EnemyNames[2]=r 15|PartName=名23|RegionName=a new name"
+      },
+      {
+        "Target": 8,
+        "Changed": "8|Event|ResourceItemInfo|a new name|PartName=c1_23"
+      },
+      {
+        "Target": 18,
+        "Changed": "3|Event|MapOffset|名23|PartName=a new name|RegionName=名19\n5|Event|Talk|名08|EnemyNames[0]=名23|EnemyNames[1]=a new name|PartName=a new name|RegionName=r 17\n18|Part|MapPiece|a new name\n23|Part|DummyObject|h_01|ObjPartName1=名23|ObjPartName2=名09|ObjPartName3=a new name"
+      },
+      {
+        "Target": 18,
+        "Changed": "3|Event|MapOffset|名23|PartName=a new name|RegionName=名19\n5|Event|Talk|名08|EnemyNames[0]=名23|EnemyNames[1]=a new name|PartName=a new name|RegionName=r 17\n18|Part|MapPiece|a new name\n23|Part|DummyObject|h_01|ObjPartName1=名23|ObjPartName2=名09|ObjPartName3=a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "0 1 3 4 5 7 8 9 10 11 12 13 23",
+        "Changed": "0|Region|AutoDrawGroupPoint|c1_02\n3|Event|MapOffset|名23\n5|Event|Talk|名08|EnemyNames[0]=名23\n6|Region|SpawnPoint|r 17\n8|Event|ResourceItemInfo|c1_11\n9|Part|Enemy|名05|WalkRouteName=名21\n10|Region|Sound|名17|ChildRegionNames[2]=名17\n11|Event|Other|c1_18\n15|Part|Object|r 06|ObjPartName1=名05|ObjPartName2=名05\n16|Event|Talk|c1_10|EnemyNames[0]=r 15|EnemyNames[2]=r 15|PartName=名23|RegionName=名17\n19|Part|Object|c1_23|ObjPartName3=名05\n22|Region|MufflingPlane|名19\n23|Part|DummyObject|h_01|ObjPartName1=名23"
+      },
+      {
+        "Kept": "2 3 5 7 10 11 12 13 14 16 17 18 19 20",
+        "Changed": "0|Region|AutoDrawGroupPoint|c1_02\n3|Event|MapOffset|名23|PartName=r 10\n4|Region|PartsGroupArea|h_22\n5|Event|Talk|名08|EnemyNames[1]=r 10|PartName=r 10\n6|Region|SpawnPoint|r 17\n7|Event|GrassLodParam|名21\n9|Part|Enemy|名05|WalkRouteName=名21\n10|Region|Sound|名17|ChildRegionNames[1]=r 03|ChildRegionNames[2]=名17|ActivationPartName=r 16\n11|Event|Other|c1_18\n12|Region|Other|h_17\n15|Part|Object|r 06\n16|Event|Talk|c1_10|EnemyNames[0]=r 15|EnemyNames[1]=c1_23|EnemyNames[2]=r 15|RegionName=名17\n19|Part|Object|c1_23\n20|Event|PatrolInfo|名18\n23|Part|DummyObject|h_01|ObjPartName3=r 10"
+      },
+      {
+        "Kept": "1 5 7 11 14 17 18 19 22 23",
+        "Changed": "0|Region|AutoDrawGroupPoint|c1_02\n5|Event|Talk|名08|EnemyNames[0]=名23|EnemyNames[1]=r 10|PartName=r 10\n6|Region|SpawnPoint|r 17\n7|Event|GrassLodParam|名21|PartName=h_01\n9|Part|Enemy|名05|WalkRouteName=名21\n10|Region|Sound|名17|ChildRegionNames[1]=r 03\n11|Event|Other|c1_18\n15|Part|Object|r 06\n16|Event|Talk|c1_10|EnemyNames[1]=c1_23|PartName=名23\n19|Part|Object|c1_23\n20|Event|PatrolInfo|名18|PartName=名23\n22|Region|MufflingPlane|名19\n23|Part|DummyObject|h_01|ObjPartName1=名23|ObjPartName3=r 10"
+      },
+      {
+        "Kept": "1 2 4 10 11 13 14 16 20",
+        "Changed": "0|Region|AutoDrawGroupPoint|c1_02\n3|Event|MapOffset|名23\n4|Region|PartsGroupArea|h_22\n5|Event|Talk|名08|EnemyNames[0]=名23\n6|Region|SpawnPoint|r 17\n7|Event|GrassLodParam|名21\n8|Event|ResourceItemInfo|c1_11\n9|Part|Enemy|名05\n10|Region|Sound|名17|ChildRegionNames[2]=名17|ActivationPartName=r 16\n11|Event|Other|c1_18\n12|Region|Other|h_17\n15|Part|Object|r 06\n16|Event|Talk|c1_10|EnemyNames[0]=r 15|EnemyNames[2]=r 15|PartName=名23|RegionName=名17\n19|Part|Object|c1_23\n20|Event|PatrolInfo|名18|PartName=名23|RegionName=h_22\n23|Part|DummyObject|h_01|ObjPartName1=名23"
+      }
+    ]
+  },
+  {
+    "Game": "ER",
+    "Map": "Part|MapPiece|名14\nPart|Enemy|名34|CollisionPartName=名34\nPart|Enemy|h_15|CollisionPartName=missing|WalkRouteName=名12\nPart|Enemy|h_21|CollisionPartName=h_19\nPart|Enemy|c1_06|CollisionPartName=missing|WalkRouteName=missing\nPart|Enemy|名31|WalkRouteName=missing\nPart|Enemy|h_25|CollisionPartName=h_25|WalkRouteName=c1_30\nPart|Player|r 02\nPart|Player|名03\nPart|DummyAsset|c1_16\nPart|DummyAsset|名33\nPart|DummyEnemy|c1_31|CollisionPartName=名33\nPart|DummyEnemy|h_19|WalkRouteName=r 19\nPart|DummyEnemy|h_24|WalkRouteName=r 19\nPart|DummyEnemy|c1_15|WalkRouteName=r 26\nPart|ConnectCollision|c1_12|CollisionName=h_19\nPart|Asset|r 10|PartNames[0]=missing|PartNames[1]=名31|PartNames[2]=missing|UnkT54PartName=h_19\nPart|Asset|r 33|PartNames[0]=missing|PartNames[1]=h_24|UnkT54PartName=名14\nPart|Asset|r 09|PartNames[0]=c1_31|PartNames[1]=名33|PartNames[2]=h_15|UnkT54PartName=h_21\nRegion|SpawnPoint|c1_21\nRegion|WindArea|r 07|ActivationPartName=h_15\nRegion|Connection|c1_16\nRegion|OcclusionPortal|r 21|ActivationPartName=c1_15\nRegion|OcclusionPortal|r 19\nRegion|WeatherLotRegion|名16|ActivationPartName=名34\nRegion|AutoDrawGroupPoint|c1_29|ActivationPartName=名34\nRegion|Hitset|h_36|ActivationPartName=r 09\nRegion|RideJump|r 33|ActivationPartName=名03\nRegion|RideJumpoff|h_03|ActivationPartName=h_24\nEvent|Treasure|名36|TreasurePartName=missing|RegionName=r 33\nEvent|Treasure|c1_08|PartName=名33|RegionName=名16\nEvent|Generator|r 19|SpawnRegionNames[0]=c1_16|SpawnRegionNames[1]=名16|SpawnRegionNames[2]=r 21|SpawnPartNames[0]=c1_31|SpawnPartNames[2]=名33|PartName=missing|RegionName=missing\nEvent|Generator|c1_16|SpawnRegionNames[0]=r 33|SpawnRegionNames[1]=名16|SpawnPartNames[0]=h_21|SpawnPartNames[2]=c1_31|PartName=h_24|RegionName=r 21\nEvent|ObjAct|名12|PartName=h_15|RegionName=r 26\nEvent|Navmesh|c1_30|RegionName=c1_16\nEvent|PseudoMultiplayer|h_12|PartName=r 09\nEvent|PseudoMultiplayer|r 26|PartName=h_25\nEvent|PlatoonInfo|c1_11|GroupPartsNames[1]=r 10|GroupPartsNames[2]=名34|PartName=c1_16|RegionName=c1_21\nEvent|PlatoonInfo|名22|GroupPartsNames[1]=c1_31|GroupPartsNames[2]=h_24|PartName=名14|RegionName=名16\nEvent|OnlinePseudoMultiplayer|名15",
+    "To": [
+      {
+        "Of": "24",
+        "Found": "30.RegionName>24\n31.SpawnRegionNames[1]>24\n32.SpawnRegionNames[1]>24\n38.RegionName>24",
+        "Text": "c1_08.RegionName → 名16\nr 19.SpawnRegionNames[1] → 名16\nc1_16.SpawnRegionNames[1] → 名16\n名22.RegionName → 名16"
+      },
+      {
+        "Of": "8",
+        "Found": "27.ActivationPartName>8",
+        "Text": "r 33.ActivationPartName → 名03"
+      },
+      {
+        "Of": "25 31 24 21 15",
+        "Found": "12.WalkRouteName>31\n13.WalkRouteName>31\n30.RegionName>24\n31.SpawnRegionNames[0]>21\n31.SpawnRegionNames[1]>24\n32.SpawnRegionNames[1]>24\n34.RegionName>21\n38.RegionName>24",
+        "Text": "h_19.WalkRouteName → r 19\nh_24.WalkRouteName → r 19\nc1_08.RegionName → 名16\nr 19.SpawnRegionNames[0] → c1_16\nr 19.SpawnRegionNames[1] → 名16\nc1_16.SpawnRegionNames[1] → 名16\nc1_30.RegionName → c1_16\n名22.RegionName → 名16"
+      },
+      {
+        "Of": "37 27 24 9 23 36 38 15 8 0 7 26 1 30 34 20 17 18 39 29 16 25 4 5 22 3 31 12 33 28 10 6 19 13 11 21 35 2 14 32",
+        "Found": "2.WalkRouteName>33\n3.CollisionPartName>12\n6.WalkRouteName>34\n11.CollisionPartName>10\n12.WalkRouteName>31\n13.WalkRouteName>31\n14.WalkRouteName>36\n15.CollisionName>12\n16.PartNames[1]>5\n16.UnkT54PartName>12\n17.PartNames[1]>13\n17.UnkT54PartName>0\n18.PartNames[0]>11\n18.PartNames[1]>10\n18.PartNames[2]>2\n18.UnkT54PartName>3\n20.ActivationPartName>2\n22.ActivationPartName>14\n24.ActivationPartName>1\n25.ActivationPartName>1\n26.ActivationPartName>18\n27.ActivationPartName>8\n28.ActivationPartName>13\n29.RegionName>27\n30.PartName>10\n30.RegionName>24\n31.SpawnRegionNames[0]>21\n31.SpawnRegionNames[1]>24\n31.SpawnRegionNames[2]>22\n31.SpawnPartNames[0]>11\n31.SpawnPartNames[2]>10\n32.SpawnRegionNames[0]>27\n32.SpawnRegionNames[1]>24\n32.SpawnPartNames[0]>3\n32.SpawnPartNames[2]>11\n32.PartName>13\n32.RegionName>22\n33.PartName>2\n34.RegionName>21\n35.PartName>18\n36.PartName>6\n37.GroupPartsNames[1]>16\n37.GroupPartsNames[2]>1\n37.PartName>9\n37.RegionName>19\n38.GroupPartsNames[1]>11\n38.GroupPartsNames[2]>13\n38.PartName>0\n38.RegionName>24",
+        "Text": "h_15.WalkRouteName → 名12\nh_21.CollisionPartName → h_19\nh_25.WalkRouteName → c1_30\nc1_31.CollisionPartName → 名33\nh_19.WalkRouteName → r 19\nh_24.WalkRouteName → r 19\nc1_15.WalkRouteName → r 26\nc1_12.CollisionName → h_19\nr 10.PartNames[1] → 名31\nr 10.UnkT54PartName → h_19\n… (+39)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "30",
+        "Found": "30.PartName>10\n30.RegionName>24",
+        "Text": "c1_08.PartName → 名33\nc1_08.RegionName → 名16"
+      },
+      {
+        "Of": "22 14 9 13 26",
+        "Found": "22.ActivationPartName>14\n14.WalkRouteName>36\n13.WalkRouteName>31\n26.ActivationPartName>18",
+        "Text": "r 21.ActivationPartName → c1_15\nc1_15.WalkRouteName → r 26\nh_24.WalkRouteName → r 19\nh_36.ActivationPartName → r 09"
+      },
+      {
+        "Of": "13 26 33 6 38 7 34 27 24 12 18 17 0 10 28 23 29 9 3 32 31 37 30 11 22 39 16 2 5 35 25 4 36 14 20 15 19 8 1 21",
+        "Found": "13.WalkRouteName>31\n26.ActivationPartName>18\n33.PartName>2\n6.WalkRouteName>34\n38.GroupPartsNames[1]>11\n38.GroupPartsNames[2]>13\n38.PartName>0\n38.RegionName>24\n34.RegionName>21\n27.ActivationPartName>8\n24.ActivationPartName>1\n12.WalkRouteName>31\n18.PartNames[0]>11\n18.PartNames[1]>10\n18.PartNames[2]>2\n18.UnkT54PartName>3\n17.PartNames[1]>13\n17.UnkT54PartName>0\n28.ActivationPartName>13\n29.RegionName>27\n3.CollisionPartName>12\n32.SpawnRegionNames[0]>27\n32.SpawnRegionNames[1]>24\n32.SpawnPartNames[0]>3\n32.SpawnPartNames[2]>11\n32.PartName>13\n32.RegionName>22\n31.SpawnRegionNames[0]>21\n31.SpawnRegionNames[1]>24\n31.SpawnRegionNames[2]>22\n31.SpawnPartNames[0]>11\n31.SpawnPartNames[2]>10\n37.GroupPartsNames[1]>16\n37.GroupPartsNames[2]>1\n37.PartName>9\n37.RegionName>19\n30.PartName>10\n30.RegionName>24\n11.CollisionPartName>10\n22.ActivationPartName>14\n16.PartNames[1]>5\n16.UnkT54PartName>12\n2.WalkRouteName>33\n35.PartName>18\n25.ActivationPartName>1\n36.PartName>6\n14.WalkRouteName>36\n20.ActivationPartName>2\n15.CollisionName>12",
+        "Text": "h_24.WalkRouteName → r 19\nh_36.ActivationPartName → r 09\n名12.PartName → h_15\nh_25.WalkRouteName → c1_30\n名22.GroupPartsNames[1] → c1_31\n名22.GroupPartsNames[2] → h_24\n名22.PartName → 名14\n名22.RegionName → 名16\nc1_30.RegionName → c1_16\nr 33.ActivationPartName → 名03\n… (+39)"
+      }
+    ],
+    "Clashes": "13|h_19|12\n7|r 09|18\n19|r 26|\n12|名33|10\n17|c1_29|\n21|r 33|27\n14|c1_31|11\n33|r 07|\n26|名22|\n39|c1_21|\n22|h_24|\n20|r 26|",
+    "Incoming": "Part|Collision|名11\nEvent|Navmesh|名16|NavmeshRegionName=名20|RegionName=missing\nEvent|Treasure|c1_23|TreasurePartName=名13\nRegion|WorldMapPoint|名10|DiscoveryRegionName=c1_18|ReentryRegionName=名10\nPart|Player|h_02\nRegion|EnvironmentMapEffectBox|c1_12|ActivationPartName=missing\nEvent|OnlinePseudoMultiplayer|c1_12|RegionName=h_21\nRegion|Hitset|h_09|ActivationPartName=h_20\nPart|MapPiece|h_21\nPart|Enemy|h_20|CollisionPartName=c1_14|WalkRouteName=名13\nPart|ConnectCollision|h_00|CollisionName=名13\nRegion|Sound|名23|ChildRegionNames[0]=名20|ChildRegionNames[1]=missing|ChildRegionNames[2]=h_09|ActivationPartName=h_09\nRegion|GroupPlacementPoint|名20|PlatoonEventNames[1]=名13|PlatoonEventNames[2]=c1_12|PartNames[0]=h_07|PartNames[1]=h_00|PartNames[2]=missing|LinkedAssetNames[0]=c1_14|LinkedAssetNames[1]=h_00|ActivationPartName=h_04\nPart|Enemy|c1_14|CollisionPartName=h_21|WalkRouteName=名13\nRegion|Hitset|h_17|ActivationPartName=名13\nRegion|AutoDrawGroupPoint|名21|ActivationPartName=c1_14\nRegion|EnvironmentMapEffectBox|h_21|ActivationPartName=h_00\nPart|Asset|h_04|PartNames[1]=名01|PartNames[2]=missing|UnkT54PartName=c1_14\nRegion|OcclusionPortal|名01|ActivationPartName=h_07\nPart|ConnectCollision|名13|CollisionName=h_09\nPart|Collision|h_07\nRegion|EnvironmentMapPoint|名14|ActivationPartName=名11\nEvent|Other|名13|PartName=名11|RegionName=名20\nRegion|OcclusionPortal|c1_18|ActivationPartName=名01",
+    "Unique": {
+      "Count": 1,
+      "Changed": "8|Part|MapPiece|h_22\n13|Part|Enemy|c1_14|CollisionPartName=h_22|WalkRouteName=名13"
+    },
+    "Prefixed": "0|Part|Collision|x_名11\n1|Event|Navmesh|x_名16|NavmeshRegionName=x_名20|RegionName=missing\n2|Event|Treasure|x_c1_23|TreasurePartName=x_名13\n3|Region|WorldMapPoint|x_名10|DiscoveryRegionName=x_c1_18|ReentryRegionName=x_名10\n4|Part|Player|x_h_02\n5|Region|EnvironmentMapEffectBox|x_c1_12|ActivationPartName=missing\n6|Event|OnlinePseudoMultiplayer|x_c1_12|RegionName=x_h_21\n7|Region|Hitset|x_h_09|ActivationPartName=x_h_20\n8|Part|MapPiece|x_h_21\n9|Part|Enemy|x_h_20|CollisionPartName=x_c1_14|WalkRouteName=x_名13\n10|Part|ConnectCollision|x_h_00|CollisionName=x_名13\n11|Region|Sound|x_名23|ChildRegionNames[0]=x_名20|ChildRegionNames[1]=missing|ChildRegionNames[2]=x_h_09|ActivationPartName=h_09\n12|Region|GroupPlacementPoint|x_名20|PlatoonEventNames[1]=x_名13|PlatoonEventNames[2]=x_c1_12|PartNames[0]=x_h_07|PartNames[1]=x_h_00|PartNames[2]=missing|LinkedAssetNames[0]=x_c1_14|LinkedAssetNames[1]=x_h_00|ActivationPartName=x_h_04\n13|Part|Enemy|x_c1_14|CollisionPartName=x_h_21|WalkRouteName=x_名13\n14|Region|Hitset|x_h_17|ActivationPartName=x_名13\n15|Region|AutoDrawGroupPoint|x_名21|ActivationPartName=x_c1_14\n16|Region|EnvironmentMapEffectBox|x_h_21|ActivationPartName=x_h_00\n17|Part|Asset|x_h_04|PartNames[1]=名01|PartNames[2]=missing|UnkT54PartName=x_c1_14\n18|Region|OcclusionPortal|x_名01|ActivationPartName=x_h_07\n19|Part|ConnectCollision|x_名13|CollisionName=h_09\n20|Part|Collision|x_h_07\n21|Region|EnvironmentMapPoint|x_名14|ActivationPartName=x_名11\n22|Event|Other|x_名13|PartName=x_名11|RegionName=x_名20\n23|Region|OcclusionPortal|x_c1_18|ActivationPartName=名01",
+    "Renamed": [
+      {
+        "Target": 11,
+        "Changed": "11|Region|Sound|a new name|ChildRegionNames[0]=名20|ChildRegionNames[1]=missing|ChildRegionNames[2]=h_09|ActivationPartName=h_09"
+      },
+      {
+        "Target": 22,
+        "Changed": "9|Part|Enemy|h_20|CollisionPartName=c1_14|WalkRouteName=a new name\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[1]=a new name|PlatoonEventNames[2]=c1_12|PartNames[0]=h_07|PartNames[1]=h_00|PartNames[2]=missing|LinkedAssetNames[0]=c1_14|LinkedAssetNames[1]=h_00|ActivationPartName=h_04\n13|Part|Enemy|c1_14|CollisionPartName=h_21|WalkRouteName=a new name\n22|Event|Other|a new name|PartName=名11|RegionName=名20"
+      },
+      {
+        "Target": 22,
+        "Changed": "9|Part|Enemy|h_20|CollisionPartName=c1_14|WalkRouteName=a new name\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[1]=a new name|PlatoonEventNames[2]=c1_12|PartNames[0]=h_07|PartNames[1]=h_00|PartNames[2]=missing|LinkedAssetNames[0]=c1_14|LinkedAssetNames[1]=h_00|ActivationPartName=h_04\n13|Part|Enemy|c1_14|CollisionPartName=h_21|WalkRouteName=a new name\n22|Event|Other|a new name|PartName=名11|RegionName=名20"
+      },
+      {
+        "Target": 21,
+        "Changed": "21|Region|EnvironmentMapPoint|a new name|ActivationPartName=名11"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "1 2 3 4 6 7 9 11 12 13 14 15 22 23",
+        "Changed": "1|Event|Navmesh|名16|NavmeshRegionName=名20\n2|Event|Treasure|c1_23\n5|Region|EnvironmentMapEffectBox|c1_12\n6|Event|OnlinePseudoMultiplayer|c1_12\n10|Part|ConnectCollision|h_00\n11|Region|Sound|名23|ChildRegionNames[0]=名20|ChildRegionNames[2]=h_09\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[1]=名13|PlatoonEventNames[2]=c1_12|LinkedAssetNames[0]=c1_14\n13|Part|Enemy|c1_14|WalkRouteName=名13\n14|Region|Hitset|h_17\n16|Region|EnvironmentMapEffectBox|h_21\n17|Part|Asset|h_04|UnkT54PartName=c1_14\n18|Region|OcclusionPortal|名01\n19|Part|ConnectCollision|名13\n21|Region|EnvironmentMapPoint|名14\n22|Event|Other|名13|RegionName=名20\n23|Region|OcclusionPortal|c1_18"
+      },
+      {
+        "Kept": "1 2 3 4 6 8 12 15 16 17 19 20 22 23",
+        "Changed": "1|Event|Navmesh|名16|NavmeshRegionName=名20\n5|Region|EnvironmentMapEffectBox|c1_12\n7|Region|Hitset|h_09\n9|Part|Enemy|h_20|WalkRouteName=名13\n11|Region|Sound|名23|ChildRegionNames[0]=名20\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[1]=名13|PlatoonEventNames[2]=c1_12|PartNames[0]=h_07|ActivationPartName=h_04\n15|Region|AutoDrawGroupPoint|名21\n16|Region|EnvironmentMapEffectBox|h_21\n17|Part|Asset|h_04\n19|Part|ConnectCollision|名13\n21|Region|EnvironmentMapPoint|名14\n22|Event|Other|名13|RegionName=名20\n23|Region|OcclusionPortal|c1_18"
+      },
+      {
+        "Kept": "0 1 4 5 6 8 9 10 11 13 14 16 17 18 21",
+        "Changed": "1|Event|Navmesh|名16\n2|Event|Treasure|c1_23\n3|Region|WorldMapPoint|名10\n5|Region|EnvironmentMapEffectBox|c1_12\n9|Part|Enemy|h_20|CollisionPartName=c1_14\n10|Part|ConnectCollision|h_00\n11|Region|Sound|名23\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[2]=c1_12|PartNames[1]=h_00|LinkedAssetNames[0]=c1_14|LinkedAssetNames[1]=h_00|ActivationPartName=h_04\n13|Part|Enemy|c1_14|CollisionPartName=h_21\n14|Region|Hitset|h_17\n17|Part|Asset|h_04|UnkT54PartName=c1_14\n18|Region|OcclusionPortal|名01\n19|Part|ConnectCollision|名13\n22|Event|Other|名13|PartName=名11\n23|Region|OcclusionPortal|c1_18"
+      },
+      {
+        "Kept": "0 1 2 6 11 19 20 23",
+        "Changed": "1|Event|Navmesh|名16\n3|Region|WorldMapPoint|名10|DiscoveryRegionName=c1_18\n5|Region|EnvironmentMapEffectBox|c1_12\n6|Event|OnlinePseudoMultiplayer|c1_12\n7|Region|Hitset|h_09\n9|Part|Enemy|h_20\n11|Region|Sound|名23\n12|Region|GroupPlacementPoint|名20|PlatoonEventNames[2]=c1_12|PartNames[0]=h_07\n13|Part|Enemy|c1_14\n15|Region|AutoDrawGroupPoint|名21\n16|Region|EnvironmentMapEffectBox|h_21\n17|Part|Asset|h_04\n19|Part|ConnectCollision|名13\n22|Event|Other|名13|PartName=名11\n23|Region|OcclusionPortal|c1_18"
+      }
+    ]
+  },
+  {
+    "Game": "NR",
+    "Map": "Part|MapPiece|r 04\nPart|MapPiece|r 07\nPart|MapPiece|c1_33\nPart|Enemy|c1_29|HitPartName=c1_03|PatrolRouteName=r 08\nPart|Enemy|c1_08|PatrolRouteName=h_02\nPart|Player|c1_19\nPart|Player|c1_06\nPart|Player|h_14\nPart|Collision|c1_03\nPart|Collision|r 00\nPart|Collision|r 31\nPart|Collision|名34\nPart|DummyEnemy|h_27|HitPartName=c1_08|PatrolRouteName=r 04\nPart|ConnectCollision|c1_35|ParentHitName=h_37\nPart|Asset|h_37|PartName1=h_37|PartName5=h_27|PartName6=c1_35\nPart|Asset|名00|PartName1=missing|PartName3=h_27|PartName4=名00|PartName5=missing|PartName6=h_14\nRegion|SFX|r 34|Common_PartName=h_14\nRegion|SFX|名27|Common_PartName=r 07\nRegion|WindSFX|c1_33|WindAreaName=h_33\nRegion|EnvMapEffectBox|c1_19\nRegion|WindPlacement|名13|Common_PartName=c1_19\nRegion|MapConnection|c1_37|Common_PartName=名00\nRegion|BuddySummonPoint|h_19|Common_PartName=c1_19\nRegion|RollingObjectOverride|c1_11|Common_PartName=r 31\nRegion|OcclusionPortal|r 30|Common_PartName=h_37\nRegion|MufflingPlane|c1_22\nRegion|MufflingPlane|h_13|Common_PartName=r 31\nRegion|MufflingPlane|名16|Common_PartName=c1_35\nRegion|WorldMapDiscoveryPoint|h_24|Common_PartName=c1_19\nRegion|PlayRegion|h_09|Common_PartName=r 31\nRegion|RideJump|r 08|Common_PartName=r 00\nRegion|FallPreventionOverride|h_26|Common_PartName=missing\nRegion|NavmeshCutting|c1_18|Common_PartName=h_37\nRegion|UserEdgeRemovalOuter|h_33|Common_PartName=h_14\nEvent|Treasure|h_02|PartName=名34|RegionName=h_24\nEvent|Generator|h_34|SpawnRegionNames[0]=h_33|SpawnRegionNames[1]=h_13|SpawnRegionNames[2]=h_26|SpawnPartNames[2]=h_14|PartName=h_14|RegionName=c1_11\nEvent|MapOffset|h_29\nEvent|MapOffset|h_31\nEvent|BirdRoute|h_22|RegionNames[0]=r 34|RegionNames[1]=名27|RegionNames[2]=r 34|PartName=c1_29|RegionName=missing\nEvent|TalkInfo|c1_28|EnemyPartNames[0]=c1_33|EnemyPartNames[1]=r 07|EnemyPartNames[2]=c1_08|PartName=c1_35|RegionName=r 31",
+    "To": [
+      {
+        "Of": "6",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "17",
+        "Found": "38.RegionNames[1]>17",
+        "Text": "h_22.RegionNames[1] → 名27"
+      },
+      {
+        "Of": "15 31 23 3 17",
+        "Found": "21.Common_PartName>15\n35.SpawnRegionNames[2]>31\n35.RegionName>23\n38.RegionNames[1]>17\n38.PartName>3",
+        "Text": "c1_37.Common_PartName → 名00\nh_34.SpawnRegionNames[2] → h_26\nh_34.RegionName → c1_11\nh_22.RegionNames[1] → 名27\nh_22.PartName → c1_29"
+      },
+      {
+        "Of": "26 6 19 35 5 15 21 10 9 16 25 23 7 30 14 20 39 38 36 24 13 34 22 29 17 3 2 8 1 27 12 28 4 33 18 37 11 0 31 32",
+        "Found": "3.HitPartName>8\n4.PatrolRouteName>34\n12.HitPartName>4\n13.ParentHitName>14\n14.PartName5>12\n14.PartName6>13\n15.PartName3>12\n15.PartName6>7\n16.Common_PartName>7\n17.Common_PartName>1\n18.WindAreaName>33\n20.Common_PartName>5\n21.Common_PartName>15\n22.Common_PartName>5\n23.Common_PartName>10\n24.Common_PartName>14\n26.Common_PartName>10\n27.Common_PartName>13\n28.Common_PartName>5\n29.Common_PartName>10\n30.Common_PartName>9\n32.Common_PartName>14\n33.Common_PartName>7\n34.PartName>11\n34.RegionName>28\n35.SpawnRegionNames[0]>33\n35.SpawnRegionNames[1]>26\n35.SpawnRegionNames[2]>31\n35.SpawnPartNames[2]>7\n35.PartName>7\n35.RegionName>23\n38.RegionNames[0]>16\n38.RegionNames[1]>17\n38.RegionNames[2]>16\n38.PartName>3\n39.EnemyPartNames[0]>2\n39.EnemyPartNames[1]>1\n39.EnemyPartNames[2]>4\n39.PartName>13",
+        "Text": "c1_29.HitPartName → c1_03\nc1_08.PatrolRouteName → h_02\nh_27.HitPartName → c1_08\nc1_35.ParentHitName → h_37\nh_37.PartName5 → h_27\nh_37.PartName6 → c1_35\n名00.PartName3 → h_27\n名00.PartName6 → h_14\nr 34.Common_PartName → h_14\n名27.Common_PartName → r 07\n… (+29)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "5",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "27 24 11 2 29",
+        "Found": "27.Common_PartName>13\n24.Common_PartName>14\n29.Common_PartName>10",
+        "Text": "名16.Common_PartName → c1_35\nr 30.Common_PartName → h_37\nh_09.Common_PartName → r 31"
+      },
+      {
+        "Of": "1 15 27 22 9 38 35 16 14 19 11 33 29 4 26 2 39 36 21 8 6 23 3 7 20 37 32 5 17 0 28 10 24 31 30 34 18 13 12 25",
+        "Found": "15.PartName3>12\n15.PartName6>7\n27.Common_PartName>13\n22.Common_PartName>5\n38.RegionNames[0]>16\n38.RegionNames[1]>17\n38.RegionNames[2]>16\n38.PartName>3\n35.SpawnRegionNames[0]>33\n35.SpawnRegionNames[1]>26\n35.SpawnRegionNames[2]>31\n35.SpawnPartNames[2]>7\n35.PartName>7\n35.RegionName>23\n16.Common_PartName>7\n14.PartName5>12\n14.PartName6>13\n33.Common_PartName>7\n29.Common_PartName>10\n4.PatrolRouteName>34\n26.Common_PartName>10\n39.EnemyPartNames[0]>2\n39.EnemyPartNames[1]>1\n39.EnemyPartNames[2]>4\n39.PartName>13\n21.Common_PartName>15\n23.Common_PartName>10\n3.HitPartName>8\n20.Common_PartName>5\n32.Common_PartName>14\n17.Common_PartName>1\n28.Common_PartName>5\n24.Common_PartName>14\n30.Common_PartName>9\n34.PartName>11\n34.RegionName>28\n18.WindAreaName>33\n13.ParentHitName>14\n12.HitPartName>4",
+        "Text": "名00.PartName3 → h_27\n名00.PartName6 → h_14\n名16.Common_PartName → c1_35\nh_19.Common_PartName → c1_19\nh_22.RegionNames[0] → r 34\nh_22.RegionNames[1] → 名27\nh_22.RegionNames[2] → r 34\nh_22.PartName → c1_29\nh_34.SpawnRegionNames[0] → h_33\nh_34.SpawnRegionNames[1] → h_13\n… (+29)"
+      }
+    ],
+    "Clashes": "34|名13|\n14|c1_19|5\n13|c1_19|5\n24|r 04|\n8|r 31|10\n3|r 34|\n16|名27|17\n35|r 04|\n22|h_02|\n30|h_13|26\n27|c1_06|\n21|c1_18|32",
+    "Incoming": "Event|RetryPoint|c1_16|PartName=r 06|RegionName=missing\nRegion|RespawnPoint|名05|Common_PartName=h_02\nEvent|Other|名08|PartName=名22|RegionName=名08\nEvent|Generator|r 22|SpawnRegionNames[0]=名18|SpawnRegionNames[1]=c1_01|SpawnRegionNames[2]=名08|SpawnPartNames[0]=missing|SpawnPartNames[2]=h_02|RegionName=c1_01\nEvent|MapOffset|c1_21|PartName=h_22|RegionName=名05\nEvent|Other|r 20|PartName=missing|RegionName=c1_01\nPart|Player|h_03\nPart|Asset|c1_01|PartName2=missing|PartName3=c1_01|PartName4=h_22|PartName5=h_22\nPart|MapPiece|h_02\nEvent|MapOffset|名12|PartName=c1_01|RegionName=名08\nEvent|PlatoonInfo|名18|GroupPartsNames[2]=r 06|PartName=missing|RegionName=名05\nRegion|SFX|c1_16|Common_PartName=h_03\nEvent|Treasure|名03|TreasurePartName=c1_16|PartName=missing|RegionName=名08\nPart|Player|h_17\nPart|ConnectCollision|名22|ParentHitName=名22\nEvent|TeamFight|名10|PartName=c1_01\nPart|Player|r 20\nRegion|BuddySummonPoint|c1_01|Common_PartName=h_03\nPart|MapPiece|h_22\nRegion|WindPlacement|名18|Common_PartName=r 20\nRegion|DlcRideJump|名08|Common_PartName=missing\nEvent|RetryPoint|h_19|PartName=r 20|RegionName=名05\nPart|MapPiece|名16\nPart|MapPiece|r 06",
+    "Unique": {
+      "Count": 0,
+      "Changed": ""
+    },
+    "Prefixed": "0|Event|RetryPoint|x_c1_16|PartName=x_r 06|RegionName=missing\n1|Region|RespawnPoint|x_名05|Common_PartName=x_h_02\n2|Event|Other|x_名08|PartName=x_名22|RegionName=x_名08\n3|Event|Generator|x_r 22|SpawnRegionNames[0]=x_名18|SpawnRegionNames[1]=x_c1_01|SpawnRegionNames[2]=x_名08|SpawnPartNames[0]=missing|SpawnPartNames[2]=x_h_02|RegionName=x_c1_01\n4|Event|MapOffset|x_c1_21|PartName=x_h_22|RegionName=x_名05\n5|Event|Other|x_r 20|PartName=missing|RegionName=x_c1_01\n6|Part|Player|x_h_03\n7|Part|Asset|x_c1_01|PartName2=missing|PartName3=x_c1_01|PartName4=x_h_22|PartName5=x_h_22\n8|Part|MapPiece|x_h_02\n9|Event|MapOffset|x_名12|PartName=x_c1_01|RegionName=x_名08\n10|Event|PlatoonInfo|x_名18|GroupPartsNames[2]=x_r 06|PartName=missing|RegionName=x_名05\n11|Region|SFX|x_c1_16|Common_PartName=x_h_03\n12|Event|Treasure|x_名03|TreasurePartName=c1_16|PartName=missing|RegionName=x_名08\n13|Part|Player|x_h_17\n14|Part|ConnectCollision|x_名22|ParentHitName=x_名22\n15|Event|TeamFight|x_名10|PartName=x_c1_01\n16|Part|Player|x_r 20\n17|Region|BuddySummonPoint|x_c1_01|Common_PartName=x_h_03\n18|Part|MapPiece|x_h_22\n19|Region|WindPlacement|x_名18|Common_PartName=x_r 20\n20|Region|DlcRideJump|x_名08|Common_PartName=missing\n21|Event|RetryPoint|x_h_19|PartName=x_r 20|RegionName=x_名05\n22|Part|MapPiece|x_名16\n23|Part|MapPiece|x_r 06",
+    "Renamed": [
+      {
+        "Target": 2,
+        "Changed": "2|Event|Other|a new name|PartName=名22|RegionName=名08"
+      },
+      {
+        "Target": 20,
+        "Changed": "2|Event|Other|名08|PartName=名22|RegionName=a new name\n3|Event|Generator|r 22|SpawnRegionNames[0]=名18|SpawnRegionNames[1]=c1_01|SpawnRegionNames[2]=a new name|SpawnPartNames[0]=missing|SpawnPartNames[2]=h_02|RegionName=c1_01\n9|Event|MapOffset|名12|PartName=c1_01|RegionName=a new name\n12|Event|Treasure|名03|TreasurePartName=c1_16|PartName=missing|RegionName=a new name\n20|Region|DlcRideJump|a new name|Common_PartName=missing"
+      },
+      {
+        "Target": 14,
+        "Changed": "2|Event|Other|名08|PartName=a new name|RegionName=名08\n14|Part|ConnectCollision|a new name|ParentHitName=a new name"
+      },
+      {
+        "Target": 15,
+        "Changed": "15|Event|TeamFight|a new name|PartName=c1_01"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "0 2 9 11 15 16 17 19 20",
+        "Changed": "0|Event|RetryPoint|c1_16\n1|Region|RespawnPoint|名05\n2|Event|Other|名08|RegionName=名08\n3|Event|Generator|r 22|SpawnRegionNames[0]=名18|SpawnRegionNames[1]=c1_01|SpawnRegionNames[2]=名08|RegionName=c1_01\n4|Event|MapOffset|c1_21\n5|Event|Other|r 20|RegionName=c1_01\n7|Part|Asset|c1_01\n9|Event|MapOffset|名12|RegionName=名08\n10|Event|PlatoonInfo|名18\n11|Region|SFX|c1_16\n12|Event|Treasure|名03|RegionName=名08\n14|Part|ConnectCollision|名22\n15|Event|TeamFight|名10\n17|Region|BuddySummonPoint|c1_01\n20|Region|DlcRideJump|名08\n21|Event|RetryPoint|h_19|PartName=r 20"
+      },
+      {
+        "Kept": "0 1 5 6 9 10 11 13 14 16 17 18 19 21 22",
+        "Changed": "0|Event|RetryPoint|c1_16\n1|Region|RespawnPoint|名05\n2|Event|Other|名08|PartName=名22\n3|Event|Generator|r 22|SpawnRegionNames[0]=名18|SpawnRegionNames[1]=c1_01|RegionName=c1_01\n5|Event|Other|r 20|RegionName=c1_01\n7|Part|Asset|c1_01|PartName4=h_22|PartName5=h_22\n9|Event|MapOffset|名12\n10|Event|PlatoonInfo|名18|RegionName=名05\n12|Event|Treasure|名03\n15|Event|TeamFight|名10\n20|Region|DlcRideJump|名08"
+      },
+      {
+        "Kept": "4 5 6 7 9 12 13 14 15 16 17 21 22 23",
+        "Changed": "0|Event|RetryPoint|c1_16|PartName=r 06\n1|Region|RespawnPoint|名05\n2|Event|Other|名08|PartName=名22\n3|Event|Generator|r 22|SpawnRegionNames[1]=c1_01|RegionName=c1_01\n4|Event|MapOffset|c1_21\n5|Event|Other|r 20|RegionName=c1_01\n7|Part|Asset|c1_01|PartName3=c1_01\n9|Event|MapOffset|名12|PartName=c1_01\n10|Event|PlatoonInfo|名18|GroupPartsNames[2]=r 06\n12|Event|Treasure|名03\n20|Region|DlcRideJump|名08\n21|Event|RetryPoint|h_19|PartName=r 20"
+      },
+      {
+        "Kept": "3 5 6 9 13 14 15 16 18 20 23",
+        "Changed": "0|Event|RetryPoint|c1_16|PartName=r 06\n1|Region|RespawnPoint|名05\n3|Event|Generator|r 22|SpawnRegionNames[2]=名08\n4|Event|MapOffset|c1_21|PartName=h_22\n5|Event|Other|r 20\n7|Part|Asset|c1_01|PartName4=h_22|PartName5=h_22\n9|Event|MapOffset|名12|RegionName=名08\n10|Event|PlatoonInfo|名18|GroupPartsNames[2]=r 06\n12|Event|Treasure|名03|RegionName=名08\n15|Event|TeamFight|名10\n20|Region|DlcRideJump|名08\n21|Event|RetryPoint|h_19|PartName=r 20"
+      }
+    ]
+  },
+  {
+    "Game": "AC6",
+    "Map": "Part|Enemy|名24|CollisionPartName=missing|WalkRouteName=h_38\nPart|Enemy|名02|CollisionPartName=h_28|WalkRouteName=h_28\nPart|Enemy|名22|CollisionPartName=名02|WalkRouteName=c1_39\nPart|Enemy|h_20|CollisionPartName=h_28|WalkRouteName=h_28\nPart|Player|r 09\nPart|Player|c1_39\nPart|Collision|h_28\nPart|DummyAsset|r 10\nPart|DummyAsset|名31\nPart|ConnectCollision|h_09|CollisionName=名22\nPart|ConnectCollision|h_32\nPart|ConnectCollision|r 00|CollisionName=h_20\nPart|ConnectCollision|c1_23\nPart|Asset|h_13|DisplayGroupSourcePartNames[0]=missing|DisplayGroupSourcePartNames[1]=h_28|PartNames[1]=名24|PartNames[2]=r 27\nRegion|EnvMapPoint|r 37|ActivationPartName=h_13\nRegion|WindSFX|名14|WindAreaName=名33|ActivationPartName=h_13\nRegion|MufflingBox|名33|ActivationPartName=h_20\nRegion|MufflingBox|r 27|ActivationPartName=missing\nRegion|MufflingPortal|c1_32\nRegion|Patrol|h_16|ActivationPartName=c1_39\nRegion|OperationalArea|名04|ActivationPartName=missing\nRegion|OperationalArea|c1_28|ActivationPartName=r 14\nRegion|AiInformationSharing|r 36|ActivationPartName=名24\nRegion|AiTarget|c1_24|ActivationPartName=c1_23\nRegion|WwiseEnvironmentSound|r 08\nRegion|ArenaAppearance|c1_34|ActivationPartName=h_20\nRegion|FallPreventionWallRemoval|c1_02|ActivationPartName=h_13\nRegion|FallPreventionWallRemoval|名25|ActivationPartName=名22\nEvent|Treasure|r 34|TreasurePartName=h_13\nEvent|Generator|名03|SpawnRegionNames[0]=c1_02|SpawnRegionNames[1]=h_16|SpawnRegionNames[2]=名14|SpawnPartNames[0]=c1_23|SpawnPartNames[2]=r 10|RegionName=名14\nEvent|MapOffset|h_38|RegionName=missing\nEvent|MapOffset|名14\nEvent|PlatoonInfo|r 23|GroupPartsNames[0]=c1_39|GroupPartsNames[2]=h_32|RegionName=missing\nEvent|PlatoonInfo|r 14|GroupPartsNames[0]=名02|GroupPartsNames[1]=名24|GroupPartsNames[2]=r 09|RegionName=名25\nEvent|PlatoonInfo|h_25|GroupPartsNames[0]=r 00|GroupPartsNames[1]=h_32|GroupPartsNames[2]=r 00|RegionName=c1_02\nEvent|PatrolRoute|名11|WalkRegionNames[0]=名04|WalkRegionNames[1]=名33|WalkRegionNames[2]=h_16|RegionName=r 36\nEvent|PatrolRoute|名39|WalkRegionNames[0]=missing|WalkRegionNames[1]=c1_24|WalkRegionNames[2]=名04|RegionName=名14\nEvent|MapGimmick|c1_26|StartPointName=名04|ControllerPartName=名02|PartNames[0]=h_28|PartNames[2]=r 00|RoutePointNames[0]=名33|RoutePointNames[1]=r 08|RoutePointNames[2]=missing|RegionName=r 27\nEvent|MapGimmick|名35|StartPointName=r 37|ControllerPartName=missing|PartNames[0]=r 00|PartNames[1]=c1_02|PartNames[2]=c1_39|RoutePointNames[0]=名14|RegionName=r 36\nEvent|MapGimmick|h_28|ControllerPartName=名22|PartNames[0]=c1_39|PartNames[2]=c1_34|RoutePointNames[1]=名04|RegionName=r 27",
+    "To": [
+      {
+        "Of": "36",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "30",
+        "Found": "0.WalkRouteName>30",
+        "Text": "名24.WalkRouteName → h_38"
+      },
+      {
+        "Of": "19 20 1 34 33",
+        "Found": "2.CollisionPartName>1\n29.SpawnRegionNames[1]>19\n33.GroupPartsNames[0]>1\n35.WalkRegionNames[0]>20\n35.WalkRegionNames[2]>19\n36.WalkRegionNames[2]>20\n37.StartPointName>20\n37.ControllerPartName>1\n39.RoutePointNames[1]>20",
+        "Text": "名22.CollisionPartName → 名02\n名03.SpawnRegionNames[1] → h_16\nr 14.GroupPartsNames[0] → 名02\n名11.WalkRegionNames[0] → 名04\n名11.WalkRegionNames[2] → h_16\n名39.WalkRegionNames[2] → 名04\nc1_26.StartPointName → 名04\nc1_26.ControllerPartName → 名02\nh_28.RoutePointNames[1] → 名04"
+      },
+      {
+        "Of": "2 26 31 13 23 10 6 4 35 7 22 17 32 19 24 21 12 29 3 0 18 33 30 5 27 38 34 8 15 11 28 20 37 14 16 25 1 36 39 9",
+        "Found": "0.WalkRouteName>30\n1.CollisionPartName>6\n1.WalkRouteName>39\n2.CollisionPartName>1\n3.CollisionPartName>6\n3.WalkRouteName>39\n9.CollisionName>2\n11.CollisionName>3\n13.DisplayGroupSourcePartNames[1]>6\n13.PartNames[1]>0\n14.ActivationPartName>13\n15.WindAreaName>16\n15.ActivationPartName>13\n16.ActivationPartName>3\n19.ActivationPartName>5\n22.ActivationPartName>0\n23.ActivationPartName>12\n25.ActivationPartName>3\n26.ActivationPartName>13\n27.ActivationPartName>2\n28.TreasurePartName>13\n29.SpawnRegionNames[0]>26\n29.SpawnRegionNames[1]>19\n29.SpawnRegionNames[2]>15\n29.SpawnPartNames[0]>12\n29.SpawnPartNames[2]>7\n29.RegionName>15\n32.GroupPartsNames[0]>5\n32.GroupPartsNames[2]>10\n33.GroupPartsNames[0]>1\n33.GroupPartsNames[1]>0\n33.GroupPartsNames[2]>4\n33.RegionName>27\n34.GroupPartsNames[0]>11\n34.GroupPartsNames[1]>10\n34.GroupPartsNames[2]>11\n34.RegionName>26\n35.WalkRegionNames[0]>20\n35.WalkRegionNames[1]>16\n35.WalkRegionNames[2]>19\n35.RegionName>22\n36.WalkRegionNames[1]>23\n36.WalkRegionNames[2]>20\n36.RegionName>15\n37.StartPointName>20\n37.ControllerPartName>1\n37.PartNames[0]>6\n37.PartNames[2]>11\n37.RoutePointNames[0]>16\n37.RoutePointNames[1]>24\n37.RegionName>17\n38.StartPointName>14\n38.PartNames[0]>11\n38.PartNames[2]>5\n38.RoutePointNames[0]>15\n38.RegionName>22\n39.ControllerPartName>2\n39.PartNames[0]>5\n39.RoutePointNames[1]>20\n39.RegionName>17",
+        "Text": "名24.WalkRouteName → h_38\n名02.CollisionPartName → h_28\n名02.WalkRouteName → h_28\n名22.CollisionPartName → 名02\nh_20.CollisionPartName → h_28\nh_20.WalkRouteName → h_28\nh_09.CollisionName → 名22\nr 00.CollisionName → h_20\nh_13.DisplayGroupSourcePartNames[1] → h_28\nh_13.PartNames[1] → 名24\n… (+50)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "37",
+        "Found": "37.StartPointName>20\n37.ControllerPartName>1\n37.PartNames[0]>6\n37.PartNames[2]>11\n37.RoutePointNames[0]>16\n37.RoutePointNames[1]>24\n37.RegionName>17",
+        "Text": "c1_26.StartPointName → 名04\nc1_26.ControllerPartName → 名02\nc1_26.PartNames[0] → h_28\nc1_26.PartNames[2] → r 00\nc1_26.RoutePointNames[0] → 名33\nc1_26.RoutePointNames[1] → r 08\nc1_26.RegionName → r 27"
+      },
+      {
+        "Of": "11 15 30 28 16",
+        "Found": "11.CollisionName>3\n15.WindAreaName>16\n15.ActivationPartName>13\n28.TreasurePartName>13\n16.ActivationPartName>3",
+        "Text": "r 00.CollisionName → h_20\n名14.WindAreaName → 名33\n名14.ActivationPartName → h_13\nr 34.TreasurePartName → h_13\n名33.ActivationPartName → h_20"
+      },
+      {
+        "Of": "35 3 8 34 10 33 21 4 14 39 15 12 26 19 18 24 7 6 22 27 17 29 23 38 2 13 28 16 30 5 9 0 25 36 1 32 31 11 20 37",
+        "Found": "35.WalkRegionNames[0]>20\n35.WalkRegionNames[1]>16\n35.WalkRegionNames[2]>19\n35.RegionName>22\n3.CollisionPartName>6\n3.WalkRouteName>39\n34.GroupPartsNames[0]>11\n34.GroupPartsNames[1]>10\n34.GroupPartsNames[2]>11\n34.RegionName>26\n33.GroupPartsNames[0]>1\n33.GroupPartsNames[1]>0\n33.GroupPartsNames[2]>4\n33.RegionName>27\n14.ActivationPartName>13\n39.ControllerPartName>2\n39.PartNames[0]>5\n39.RoutePointNames[1]>20\n39.RegionName>17\n15.WindAreaName>16\n15.ActivationPartName>13\n26.ActivationPartName>13\n19.ActivationPartName>5\n22.ActivationPartName>0\n27.ActivationPartName>2\n29.SpawnRegionNames[0]>26\n29.SpawnRegionNames[1]>19\n29.SpawnRegionNames[2]>15\n29.SpawnPartNames[0]>12\n29.SpawnPartNames[2]>7\n29.RegionName>15\n23.ActivationPartName>12\n38.StartPointName>14\n38.PartNames[0]>11\n38.PartNames[2]>5\n38.RoutePointNames[0]>15\n38.RegionName>22\n2.CollisionPartName>1\n13.DisplayGroupSourcePartNames[1]>6\n13.PartNames[1]>0\n28.TreasurePartName>13\n16.ActivationPartName>3\n9.CollisionName>2\n0.WalkRouteName>30\n25.ActivationPartName>3\n36.WalkRegionNames[1]>23\n36.WalkRegionNames[2]>20\n36.RegionName>15\n1.CollisionPartName>6\n1.WalkRouteName>39\n32.GroupPartsNames[0]>5\n32.GroupPartsNames[2]>10\n11.CollisionName>3\n37.StartPointName>20\n37.ControllerPartName>1\n37.PartNames[0]>6\n37.PartNames[2]>11\n37.RoutePointNames[0]>16\n37.RoutePointNames[1]>24\n37.RegionName>17",
+        "Text": "名11.WalkRegionNames[0] → 名04\n名11.WalkRegionNames[1] → 名33\n名11.WalkRegionNames[2] → h_16\n名11.RegionName → r 36\nh_20.CollisionPartName → h_28\nh_20.WalkRouteName → h_28\nh_25.GroupPartsNames[0] → r 00\nh_25.GroupPartsNames[1] → h_32\nh_25.GroupPartsNames[2] → r 00\nh_25.RegionName → c1_02\n… (+50)"
+      }
+    ],
+    "Clashes": "25|名35|\n13|r 34|\n14|r 27|17\n17|h_16|19\n10|h_13|13\n15|r 34|\n19|名04|20\n28|r 23|32\n30|r 10|\n23|名14|15\n7|c1_26|\n33|r 37|",
+    "Incoming": "Region|WindPlacement|h_01|ActivationPartName=c1_12\nPart|Collision|r 04\nPart|DummyAsset|h_12\nEvent|MapOffset|h_23|RegionName=r 19\nEvent|MapGimmick|名01|StartPointName=r 16|ControllerPartName=missing|PartNames[0]=h_08|PartNames[2]=r 19|RoutePointNames[0]=r 16|RoutePointNames[1]=名05|RoutePointNames[2]=r 05|RegionName=r 16\nRegion|Other|名05|ActivationPartName=missing\nPart|DummyAsset|c1_12\nRegion|TopdownView|r 19|ActivationPartName=c1_12\nPart|Player|名11\nEvent|PlatoonInfo|r 08|GroupPartsNames[0]=c1_12|GroupPartsNames[1]=c1_08|RegionName=h_01\nPart|Enemy|r 19|CollisionPartName=c1_12|WalkRouteName=missing\nPart|MapPiece|r 18\nPart|Player|r 05\nEvent|MapGimmick|h_15|ControllerPartName=名04|PartNames[0]=r 19|PartNames[2]=c1_12|RoutePointNames[0]=h_01|RoutePointNames[1]=名04|RoutePointNames[2]=missing\nPart|Enemy|c1_01|CollisionPartName=r 21|WalkRouteName=r 08\nPart|DummyAsset|r 21\nRegion|Sound|名04|ChildRegionNames[1]=missing|ChildRegionNames[2]=r 19|ActivationPartName=r 04\nEvent|Generator|r 16|SpawnRegionNames[0]=h_01|SpawnRegionNames[2]=h_01|SpawnPartNames[1]=名11|SpawnPartNames[2]=h_12|RegionName=r 19\nRegion|Other|r 16\nEvent|PlatoonInfo|c1_17|GroupPartsNames[0]=r 01|GroupPartsNames[1]=名11|GroupPartsNames[2]=r 18|RegionName=r 15\nPart|MapPiece|h_08\nRegion|JumpEdgeRestriction|r 15|ActivationPartName=missing\nPart|DummyEnemy|r 01|CollisionPartName=名11|WalkRouteName=r 08\nRegion|NaviGeneration|c1_08|ActivationPartName=c1_01",
+    "Unique": {
+      "Count": 1,
+      "Changed": "13|Event|MapGimmick|h_15|ControllerPartName=名04|PartNames[0]=r 19|PartNames[2]=c1_12|RoutePointNames[0]=h_01|RoutePointNames[1]=名04_0001|RoutePointNames[2]=missing\n16|Region|Sound|名04_0001|ChildRegionNames[1]=missing|ChildRegionNames[2]=r 19|ActivationPartName=r 04"
+    },
+    "Prefixed": "0|Region|WindPlacement|x_h_01|ActivationPartName=x_c1_12\n1|Part|Collision|x_r 04\n2|Part|DummyAsset|x_h_12\n3|Event|MapOffset|x_h_23|RegionName=x_r 19\n4|Event|MapGimmick|x_名01|StartPointName=x_r 16|ControllerPartName=missing|PartNames[0]=x_h_08|PartNames[2]=x_r 19|RoutePointNames[0]=x_r 16|RoutePointNames[1]=x_名05|RoutePointNames[2]=r 05|RegionName=x_r 16\n5|Region|Other|x_名05|ActivationPartName=missing\n6|Part|DummyAsset|x_c1_12\n7|Region|TopdownView|x_r 19|ActivationPartName=x_c1_12\n8|Part|Player|x_名11\n9|Event|PlatoonInfo|x_r 08|GroupPartsNames[0]=x_c1_12|GroupPartsNames[1]=c1_08|RegionName=x_h_01\n10|Part|Enemy|x_r 19|CollisionPartName=x_c1_12|WalkRouteName=missing\n11|Part|MapPiece|x_r 18\n12|Part|Player|x_r 05\n13|Event|MapGimmick|x_h_15|ControllerPartName=名04|PartNames[0]=x_r 19|PartNames[2]=x_c1_12|RoutePointNames[0]=x_h_01|RoutePointNames[1]=x_名04|RoutePointNames[2]=missing\n14|Part|Enemy|x_c1_01|CollisionPartName=x_r 21|WalkRouteName=x_r 08\n15|Part|DummyAsset|x_r 21\n16|Region|Sound|x_名04|ChildRegionNames[1]=missing|ChildRegionNames[2]=x_r 19|ActivationPartName=x_r 04\n17|Event|Generator|x_r 16|SpawnRegionNames[0]=x_h_01|SpawnRegionNames[2]=x_h_01|SpawnPartNames[1]=x_名11|SpawnPartNames[2]=x_h_12|RegionName=x_r 19\n18|Region|Other|x_r 16\n19|Event|PlatoonInfo|x_c1_17|GroupPartsNames[0]=x_r 01|GroupPartsNames[1]=x_名11|GroupPartsNames[2]=x_r 18|RegionName=x_r 15\n20|Part|MapPiece|x_h_08\n21|Region|JumpEdgeRestriction|x_r 15|ActivationPartName=missing\n22|Part|DummyEnemy|x_r 01|CollisionPartName=x_名11|WalkRouteName=x_r 08\n23|Region|NaviGeneration|x_c1_08|ActivationPartName=x_c1_01",
+    "Renamed": [
+      {
+        "Target": 0,
+        "Changed": "0|Region|WindPlacement|a new name|ActivationPartName=c1_12\n9|Event|PlatoonInfo|r 08|GroupPartsNames[0]=c1_12|GroupPartsNames[1]=c1_08|RegionName=a new name\n13|Event|MapGimmick|h_15|ControllerPartName=名04|PartNames[0]=r 19|PartNames[2]=c1_12|RoutePointNames[0]=a new name|RoutePointNames[1]=名04|RoutePointNames[2]=missing\n17|Event|Generator|r 16|SpawnRegionNames[0]=a new name|SpawnRegionNames[2]=a new name|SpawnPartNames[1]=名11|SpawnPartNames[2]=h_12|RegionName=r 19"
+      },
+      {
+        "Target": 12,
+        "Changed": "12|Part|Player|a new name"
+      },
+      {
+        "Target": 3,
+        "Changed": "3|Event|MapOffset|a new name|RegionName=r 19"
+      },
+      {
+        "Target": 10,
+        "Changed": "4|Event|MapGimmick|名01|StartPointName=r 16|ControllerPartName=missing|PartNames[0]=h_08|PartNames[2]=a new name|RoutePointNames[0]=r 16|RoutePointNames[1]=名05|RoutePointNames[2]=r 05|RegionName=r 16\n10|Part|Enemy|a new name|CollisionPartName=c1_12|WalkRouteName=missing\n13|Event|MapGimmick|h_15|ControllerPartName=名04|PartNames[0]=a new name|PartNames[2]=c1_12|RoutePointNames[0]=h_01|RoutePointNames[1]=名04|RoutePointNames[2]=missing"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "1 2 3 5 6 12 13 15 16 20 21 22 23",
+        "Changed": "3|Event|MapOffset|h_23\n4|Event|MapGimmick|名01|PartNames[0]=h_08|RoutePointNames[1]=名05\n5|Region|Other|名05\n9|Event|PlatoonInfo|r 08|GroupPartsNames[0]=c1_12\n10|Part|Enemy|r 19|CollisionPartName=c1_12\n13|Event|MapGimmick|h_15|PartNames[2]=c1_12|RoutePointNames[1]=名04\n14|Part|Enemy|c1_01|CollisionPartName=r 21\n16|Region|Sound|名04|ActivationPartName=r 04\n17|Event|Generator|r 16|SpawnPartNames[2]=h_12\n19|Event|PlatoonInfo|c1_17|GroupPartsNames[0]=r 01|RegionName=r 15\n21|Region|JumpEdgeRestriction|r 15\n22|Part|DummyEnemy|r 01\n23|Region|NaviGeneration|c1_08"
+      },
+      {
+        "Kept": "1 2 5 6 7 8 9 11 12 13 15 16 18 20",
+        "Changed": "4|Event|MapGimmick|名01|StartPointName=r 16|PartNames[0]=h_08|RoutePointNames[0]=r 16|RoutePointNames[1]=名05|RegionName=r 16\n5|Region|Other|名05\n9|Event|PlatoonInfo|r 08|GroupPartsNames[0]=c1_12\n10|Part|Enemy|r 19|CollisionPartName=c1_12\n13|Event|MapGimmick|h_15|PartNames[2]=c1_12|RoutePointNames[1]=名04\n16|Region|Sound|名04|ChildRegionNames[2]=r 19|ActivationPartName=r 04\n17|Event|Generator|r 16|SpawnPartNames[1]=名11|SpawnPartNames[2]=h_12|RegionName=r 19\n19|Event|PlatoonInfo|c1_17|GroupPartsNames[1]=名11|GroupPartsNames[2]=r 18\n21|Region|JumpEdgeRestriction|r 15\n23|Region|NaviGeneration|c1_08"
+      },
+      {
+        "Kept": "0 1 3 6 8 9 12 17 19 20 21 22 23",
+        "Changed": "3|Event|MapOffset|h_23\n4|Event|MapGimmick|名01|PartNames[0]=h_08\n5|Region|Other|名05\n9|Event|PlatoonInfo|r 08|GroupPartsNames[0]=c1_12|RegionName=h_01\n10|Part|Enemy|r 19|CollisionPartName=c1_12\n13|Event|MapGimmick|h_15|PartNames[2]=c1_12|RoutePointNames[0]=h_01\n14|Part|Enemy|c1_01|WalkRouteName=r 08\n16|Region|Sound|名04|ActivationPartName=r 04\n17|Event|Generator|r 16|SpawnRegionNames[0]=h_01|SpawnRegionNames[2]=h_01|SpawnPartNames[1]=名11\n19|Event|PlatoonInfo|c1_17|GroupPartsNames[0]=r 01|GroupPartsNames[1]=名11|RegionName=r 15\n21|Region|JumpEdgeRestriction|r 15\n23|Region|NaviGeneration|c1_08"
+      },
+      {
+        "Kept": "0 2 3 4 5 7 10 12 13 15 17 18 19 22 23",
+        "Changed": "0|Region|WindPlacement|h_01\n4|Event|MapGimmick|名01|StartPointName=r 16|PartNames[2]=r 19|RoutePointNames[0]=r 16|RoutePointNames[1]=名05|RegionName=r 16\n5|Region|Other|名05\n7|Region|TopdownView|r 19\n9|Event|PlatoonInfo|r 08|RegionName=h_01\n10|Part|Enemy|r 19\n13|Event|MapGimmick|h_15|PartNames[0]=r 19|RoutePointNames[0]=h_01\n14|Part|Enemy|c1_01|CollisionPartName=r 21\n16|Region|Sound|名04|ChildRegionNames[2]=r 19\n17|Event|Generator|r 16|SpawnRegionNames[0]=h_01|SpawnRegionNames[2]=h_01|SpawnPartNames[2]=h_12|RegionName=r 19\n19|Event|PlatoonInfo|c1_17|GroupPartsNames[0]=r 01\n21|Region|JumpEdgeRestriction|r 15\n22|Part|DummyEnemy|r 01\n23|Region|NaviGeneration|c1_08"
+      }
+    ]
+  },
+  {
+    "Game": "DB_NT",
+    "Map": "Part|Enemy|r 16|PatrolRouteName=missing\nPart|Player|名23\nPart|Player|名02\nPart|Player|c1_31\nPart|Player|r 12\nPart|Collision|r 31\nPart|DummyAsset|r 28\nPart|DummyAsset|名25\nPart|DummyEnemy|名19|HitPartName=r 28|PatrolRouteName=h_31\nPart|ConnectCollision|c1_32|ParentHitName=c1_33\nPart|Asset|r 00|PartName1=r 28|PartName3=r 28|PartName5=名25\nPart|PrefabAsset|h_28\nPart|PrefabAsset|r 10\nRegion|EntryPoint|h_26|Common_PartName=r 16\nRegion|ReturnPoint|c1_11\nRegion|ReturnPoint|r 24|Common_PartName=h_28\nRegion|ReturnPoint|c1_03|Common_PartName=r 28\nRegion|Message|名29|Common_PartName=h_28\nRegion|Unknown14|c1_26|Common_PartName=r 31\nRegion|EnvMapEffectBox|c1_00|Common_PartName=r 28\nRegion|MapConnection|名17|Common_PartName=c1_32\nRegion|MapConnection|名16|Common_PartName=r 02\nRegion|BuddySummonPoint|r 25\nRegion|HitSetting|c1_17|Common_PartName=名02\nRegion|HitSetting|c1_19|Common_PartName=r 10\nRegion|FallPreventionOverride|h_23|Common_PartName=missing\nRegion|FallPreventionOverride|r 35|Common_PartName=名23\nRegion|NavmeshCutting|c1_33|Common_PartName=h_28\nRegion|RespawnOverride|c1_08|Common_PartName=r 12\nEvent|Generator|r 00|SpawnRegionNames[1]=c1_33|SpawnPartNames[0]=r 12|SpawnPartNames[2]=r 16|PartName=名19|RegionName=c1_11\nEvent|TeamFight|c1_20|PartName=名25|RegionName=missing\nEvent|Unknown28|r 25|RegionName=h_26\nEvent|Unknown32|h_23|RegionName=r 37\nEvent|Unknown34|h_31|PartName=missing|RegionName=r 25\nEvent|Unknown34|r 12|RegionName=c1_19\nEvent|Unknown34|r 37|PartName=h_28\nEvent|Unknown35|名38|PartName=r 02|RegionName=c1_03\nEvent|Unknown35|r 02|PartName=名29|RegionName=c1_11\nEvent|Unknown35|c1_17|PartName=r 10\nEvent|Unknown35|h_17|PartName=r 12|RegionName=名17",
+    "To": [
+      {
+        "Of": "3",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "17",
+        "Found": "",
+        "Text": ""
+      },
+      {
+        "Of": "16 34 33 2 13",
+        "Found": "8.PatrolRouteName>33\n23.Common_PartName>2\n31.RegionName>13\n36.RegionName>16",
+        "Text": "名19.PatrolRouteName → h_31\nc1_17.Common_PartName → 名02\nr 25.RegionName → h_26\n名38.RegionName → c1_03"
+      },
+      {
+        "Of": "38 12 24 20 7 28 19 4 26 39 22 31 13 29 37 16 3 14 35 34 2 23 15 27 1 6 32 8 18 9 33 5 30 36 0 25 11 10 21 17",
+        "Found": "8.HitPartName>6\n8.PatrolRouteName>33\n10.PartName1>6\n10.PartName3>6\n10.PartName5>7\n13.Common_PartName>0\n15.Common_PartName>11\n16.Common_PartName>6\n17.Common_PartName>11\n18.Common_PartName>5\n19.Common_PartName>6\n20.Common_PartName>9\n23.Common_PartName>2\n24.Common_PartName>12\n26.Common_PartName>1\n27.Common_PartName>11\n28.Common_PartName>4\n29.SpawnRegionNames[1]>27\n29.SpawnPartNames[0]>4\n29.SpawnPartNames[2]>0\n29.PartName>8\n29.RegionName>14\n30.PartName>7\n31.RegionName>13\n33.RegionName>22\n34.RegionName>24\n35.PartName>11\n36.RegionName>16\n37.RegionName>14\n38.PartName>12\n39.PartName>4\n39.RegionName>20",
+        "Text": "名19.HitPartName → r 28\n名19.PatrolRouteName → h_31\nr 00.PartName1 → r 28\nr 00.PartName3 → r 28\nr 00.PartName5 → 名25\nh_26.Common_PartName → r 16\nr 24.Common_PartName → h_28\nc1_03.Common_PartName → r 28\n名29.Common_PartName → h_28\nc1_26.Common_PartName → r 31\n… (+22)"
+      }
+    ],
+    "From": [
+      {
+        "Of": "31",
+        "Found": "31.RegionName>13",
+        "Text": "r 25.RegionName → h_26"
+      },
+      {
+        "Of": "20 12 10 1 8",
+        "Found": "20.Common_PartName>9\n10.PartName1>6\n10.PartName3>6\n10.PartName5>7\n8.HitPartName>6\n8.PatrolRouteName>33",
+        "Text": "名17.Common_PartName → c1_32\nr 00.PartName1 → r 28\nr 00.PartName3 → r 28\nr 00.PartName5 → 名25\n名19.HitPartName → r 28\n名19.PatrolRouteName → h_31"
+      },
+      {
+        "Of": "6 8 11 1 28 17 26 33 34 25 39 2 7 13 23 3 24 9 27 32 15 0 21 30 5 20 16 31 18 14 38 12 29 36 10 35 22 4 37 19",
+        "Found": "8.HitPartName>6\n8.PatrolRouteName>33\n28.Common_PartName>4\n17.Common_PartName>11\n26.Common_PartName>1\n33.RegionName>22\n34.RegionName>24\n39.PartName>4\n39.RegionName>20\n13.Common_PartName>0\n23.Common_PartName>2\n24.Common_PartName>12\n27.Common_PartName>11\n15.Common_PartName>11\n30.PartName>7\n20.Common_PartName>9\n16.Common_PartName>6\n31.RegionName>13\n18.Common_PartName>5\n38.PartName>12\n29.SpawnRegionNames[1]>27\n29.SpawnPartNames[0]>4\n29.SpawnPartNames[2]>0\n29.PartName>8\n29.RegionName>14\n36.RegionName>16\n10.PartName1>6\n10.PartName3>6\n10.PartName5>7\n35.PartName>11\n37.RegionName>14\n19.Common_PartName>6",
+        "Text": "名19.HitPartName → r 28\n名19.PatrolRouteName → h_31\nc1_08.Common_PartName → r 12\n名29.Common_PartName → h_28\nr 35.Common_PartName → 名23\nh_31.RegionName → r 25\nr 12.RegionName → c1_19\nh_17.PartName → r 12\nh_17.RegionName → 名17\nh_26.Common_PartName → r 16\n… (+22)"
+      }
+    ],
+    "Clashes": "6|r 10|12\n5|名38|\n26|c1_00|19\n21|名29|17\n22|c1_26|18\n0|r 28|6\n7|r 24|\n31|c1_03|\n8|c1_33|\n4|c1_31|3\n34|r 00|29\n38|名38|36",
+    "Incoming": "Event|MapOffset|c1_08|PartName=h_12|RegionName=h_03\nRegion|Unknown64|c1_11|Common_PartName=c1_13\nPart|ConnectCollision|h_03|ParentHitName=r 00\nPart|Collision|h_21\nRegion|HitSetting|h_01|Common_PartName=c1_13\nPart|DummyEnemy|名14|PatrolRouteName=h_00\nRegion|SFX|名16|Common_PartName=missing\nEvent|Treasure|h_00|PartName=h_03|RegionName=名11\nPart|Asset|r 00|PartName1=h_12|PartName2=h_12|PartName4=r 00|PartName6=r 17\nEvent|Treasure|r 17|TreasurePartName=c1_13|PartName=c1_10|RegionName=h_01\nRegion|Other|r 18\nEvent|Unknown35|h_09|PartName=h_12|RegionName=missing\nRegion|Unknown16|h_09|Common_PartName=名14\nEvent|MapOffset|c1_21|RegionName=h_01\nRegion|HitSetting|名15\nRegion|Unknown20|h_03|Common_PartName=missing\nPart|ConnectCollision|c1_10|ParentHitName=名14\nPart|ConnectCollision|c1_13|ParentHitName=名14\nEvent|Unknown31|c1_23|PartName=c1_10|RegionName=名11\nPart|Enemy|r 17|PatrolRouteName=c1_08\nRegion|MapPoint|名11|Common_PartName=r 17\nEvent|Other|c1_03|PartName=c1_13\nRegion|EnvMapPoint|名05|Common_PartName=名14\nPart|MapPiece|h_12",
+    "Unique": {
+      "Count": 3,
+      "Changed": "1|Region|Unknown64|c1_12|Common_PartName=c1_13\n2|Part|ConnectCollision|h_03|ParentHitName=r 00_0001\n6|Region|SFX|名16_0001|Common_PartName=missing\n8|Part|Asset|r 00_0001|PartName1=h_12|PartName2=h_12|PartName4=r 00_0001|PartName6=r 17"
+    },
+    "Prefixed": "0|Event|MapOffset|x_c1_08|PartName=x_h_12|RegionName=x_h_03\n1|Region|Unknown64|x_c1_11|Common_PartName=x_c1_13\n2|Part|ConnectCollision|x_h_03|ParentHitName=x_r 00\n3|Part|Collision|x_h_21\n4|Region|HitSetting|x_h_01|Common_PartName=x_c1_13\n5|Part|DummyEnemy|x_名14|PatrolRouteName=x_h_00\n6|Region|SFX|x_名16|Common_PartName=missing\n7|Event|Treasure|x_h_00|PartName=x_h_03|RegionName=x_名11\n8|Part|Asset|x_r 00|PartName1=x_h_12|PartName2=x_h_12|PartName4=x_r 00|PartName6=x_r 17\n9|Event|Treasure|x_r 17|TreasurePartName=x_c1_13|PartName=x_c1_10|RegionName=x_h_01\n10|Region|Other|x_r 18\n11|Event|Unknown35|x_h_09|PartName=x_h_12|RegionName=missing\n12|Region|Unknown16|x_h_09|Common_PartName=x_名14\n13|Event|MapOffset|x_c1_21|RegionName=x_h_01\n14|Region|HitSetting|x_名15\n15|Region|Unknown20|x_h_03|Common_PartName=missing\n16|Part|ConnectCollision|x_c1_10|ParentHitName=x_名14\n17|Part|ConnectCollision|x_c1_13|ParentHitName=x_名14\n18|Event|Unknown31|x_c1_23|PartName=x_c1_10|RegionName=x_名11\n19|Part|Enemy|x_r 17|PatrolRouteName=x_c1_08\n20|Region|MapPoint|x_名11|Common_PartName=x_r 17\n21|Event|Other|x_c1_03|PartName=x_c1_13\n22|Region|EnvMapPoint|x_名05|Common_PartName=x_名14\n23|Part|MapPiece|x_h_12",
+    "Renamed": [
+      {
+        "Target": 3,
+        "Changed": "3|Part|Collision|a new name"
+      },
+      {
+        "Target": 9,
+        "Changed": "9|Event|Treasure|a new name|TreasurePartName=c1_13|PartName=c1_10|RegionName=h_01"
+      },
+      {
+        "Target": 11,
+        "Changed": "11|Event|Unknown35|a new name|PartName=h_12|RegionName=missing"
+      },
+      {
+        "Target": 19,
+        "Changed": "8|Part|Asset|r 00|PartName1=h_12|PartName2=h_12|PartName4=r 00|PartName6=a new name\n19|Part|Enemy|a new name|PatrolRouteName=c1_08\n20|Region|MapPoint|名11|Common_PartName=a new name"
+      }
+    ],
+    "Stripped": [
+      {
+        "Kept": "1 2 5 7 9 12 18 19 21",
+        "Changed": "0|Event|MapOffset|c1_08\n1|Region|Unknown64|c1_11\n2|Part|ConnectCollision|h_03\n4|Region|HitSetting|h_01\n6|Region|SFX|名16\n7|Event|Treasure|h_00|PartName=h_03\n8|Part|Asset|r 00|PartName6=r 17\n9|Event|Treasure|r 17\n11|Event|Unknown35|h_09\n13|Event|MapOffset|c1_21\n15|Region|Unknown20|h_03\n18|Event|Unknown31|c1_23\n19|Part|Enemy|r 17\n21|Event|Other|c1_03"
+      },
+      {
+        "Kept": "0 4 7 8 9 10 11 12 15 18 19 20 21",
+        "Changed": "0|Event|MapOffset|c1_08|RegionName=h_03\n1|Region|Unknown64|c1_11\n4|Region|HitSetting|h_01\n6|Region|SFX|名16\n7|Event|Treasure|h_00|RegionName=名11\n8|Part|Asset|r 00|PartName4=r 00|PartName6=r 17\n9|Event|Treasure|r 17|RegionName=h_01\n11|Event|Unknown35|h_09\n12|Region|Unknown16|h_09\n15|Region|Unknown20|h_03\n16|Part|ConnectCollision|c1_10\n17|Part|ConnectCollision|c1_13\n18|Event|Unknown31|c1_23|RegionName=名11\n21|Event|Other|c1_03\n22|Region|EnvMapPoint|名05"
+      },
+      {
+        "Kept": "0 1 4 5 8 9 10 12 13 15 16 19 20",
+        "Changed": "0|Event|MapOffset|c1_08|RegionName=h_03\n1|Region|Unknown64|c1_11\n4|Region|HitSetting|h_01\n5|Part|DummyEnemy|名14\n6|Region|SFX|名16\n7|Event|Treasure|h_00|RegionName=名11\n8|Part|Asset|r 00|PartName4=r 00|PartName6=r 17\n9|Event|Treasure|r 17|PartName=c1_10|RegionName=h_01\n11|Event|Unknown35|h_09\n15|Region|Unknown20|h_03\n21|Event|Other|c1_03"
+      },
+      {
+        "Kept": "1 2 3 4 5 6 8 11 13 14 16 20",
+        "Changed": "0|Event|MapOffset|c1_08\n1|Region|Unknown64|c1_11\n4|Region|HitSetting|h_01\n5|Part|DummyEnemy|名14\n6|Region|SFX|名16\n8|Part|Asset|r 00|PartName4=r 00\n9|Event|Treasure|r 17|PartName=c1_10|RegionName=h_01\n11|Event|Unknown35|h_09\n15|Region|Unknown20|h_03\n19|Part|Enemy|r 17\n20|Region|MapPoint|名11\n21|Event|Other|c1_03"
+      }
+    ]
+  }
+]
