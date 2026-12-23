@@ -116,6 +116,10 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W23 | Arabic game text with tags: caret, selection and wrapping | Text Editor |
 | W24 | With the first timeline: drag with Alt and with the middle button; Alt+Tab during a drag takes it back; no window menu or scrolling starts. Sharp at a display scale of 125 % and 150 %. An animation with tens of thousands of keys pans and zooms smoothly | Time Act, Animation and Cutscene Editor |
 | W25 | `cargo test -p sb-process -p ed-projectile` passes on Windows | the link to the running game; the Projectile Editor and casts in time acts |
+| W26 | Typing in a CSV of nearly 2 MB in the import window stays fluid. A CSV saved by Excel as "CSV UTF-8" comes back without a change, except floats that Excel rounds; with a decimal comma in Windows the import says that the delimiter seems to be `;` | CSV import |
+| W27 | Exporting to a folder while Excel has one of the files open lists that file as left out and writes the others | export to folders |
+| W28 | A comparison report pasted into Notepad has proper line breaks. Rules of the Modified Filter made in the C# program give the same matches here, and the other way round | comparison, the shared rules file |
+| W29 | Once there is a Sound Editor: a sound plays, pauses, seeks, loops and stops, also after the headphones were unplugged. Needs `vgmstream-cli.exe` in the folder `vgmstream` beside the program | Sound Editor |
 
 ### With real game files, for each game you have
 
@@ -178,6 +182,14 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G55 | Event scripts: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-emevd --test emevd_core -- --ignored --nocapture installed` | EMEVD Editor |
 | G56 | With their pages: a project whose GPARAM, talk scripts or event scripts were saved here opens in the C# program with the same change and comments, and the game shows it. The games to try are in `handover/` | every save of these files |
 | G57 | With the Projectile Editor's page: one bullet and one spell of each game beside the C# program have the same tracks, hits and times. Dark Souls III differs on purpose | Projectile Editor |
+| G58 | With the first Map Editor window: an object and a light changed in a map of each game, saved, open in the C# program | everything that edits maps |
+| G59 | Dark Souls II: after changing one light, only the file with that light changes. C# writes the lights of all matching files into each | saving lights of that game |
+| G60 | Elden Ring, Tools > Search, field value 0 in all params: how long it takes, Cancel, scrolling the results | the search in one thread, the limit of 100,000 results |
+| G61 | All params of a real mod exported to a folder and imported again: 0 cells affected, 0 rows added. The same for `ThrustersLocomotionParam_PC` of Armored Core VI | every CSV import |
+| G62 | A report against another project, also one with another regulation version. The program's row names imported for a project with names of its own, with and without "Replace Empty Names Only", then undone | comparison, row names |
+| G63 | Nightreign, `ItemTableParam`: Tables lists the groups, Rows shows only the chosen one, and its chances add up to about 100 %. Rename a group (Alt+click), save, and compare the project's `Param Table Names/English/ItemTableParam.json` with one written by the C# program. Closing without saving asks. Undo of a deleted group brings it back | table groups |
+| G64 | An edited navmesh of Demon's Souls or Dark Souls (NVM, MCP, MCG) and of Dark Souls II (NGP) opens in the C# program, and characters walk on it. One generated from a real map's collision looks like that of the C# program | Navigation tool, once it has pages |
+| G65 | Once there is a Sound Editor: sounds of each game play and export as in the C# program (FMOD: Dark Souls to Sekiro, Wwise: Elden Ring and later) | Sound Editor |
 
 ### With the real Oodle library
 
@@ -226,4 +238,4 @@ Last run on Windows that passed: 2026-12-23, #10.
 | A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |
 | The npm package `codemirror` is no longer imported and can go | core-code-editor |
 | The Character Reloader is finished, but no package names it for the pages of the Time Act and Havok Editor, which have it in C# | script-tae-ui-lists, havok pages |
-| References to a renamed map event must follow the new name | map-entities, wave 3 |
+| References to a renamed map event must follow the new name: `follow_names` in `ed-map` gives the changes, the rename step itself is in map-actions | map-actions |

@@ -12,4 +12,5 @@ for branch in "$@"; do
   echo "$branch $(git rev-parse FETCH_HEAD)"
   git merge --no-edit -q FETCH_HEAD || { git merge --abort; echo "$branch conflicts with main or with a branch before it." >&2; exit 1; }
 done
+(cd tauri/ui && pnpm install --frozen-lockfile)
 sh tauri/ci/check.sh

@@ -8,7 +8,7 @@ Written for someone who knows nothing of the earlier sessions. Paths are from `t
 |---|---|---|---|
 | Groundwork for both (marks for automatic saves, components over every editor, data files in the Windows package) | several | 12 and 15, merged | `docs/architecture/` |
 | core-game-link | `sb-process`, `ui/src/lib/game-link` | 47, all checks passed for 226b5ac7 | `docs/packages/core-game-link.md` |
-| core-game-read-formats, core-game-read-havok | `sb-gameread`, `ui/src/editors/project/game_file_check` | 60 | `docs/packages/core-game-read.md` |
+| core-game-read-formats, core-game-read-havok | `sb-gameread`, `ui/src/editors/project/game_file_check` | 60, all checks passed for 3ded513c | `docs/packages/core-game-read.md` |
 
 - Each package was ported by one agent and checked by another. All findings are fixed.
 - Each page says what the package exports, what an editor has to do, how it differs from the C#, and what only Windows or real files can show.
@@ -26,7 +26,8 @@ Written for someone who knows nothing of the earlier sessions. Paths are from `t
 
 ## Next steps
 
-1. Merge PR 47, then PR 60. Both add a line to `Cargo.toml` and to `headless/src/lib.rs`; keep both lines.
+1. If they aren't merged yet: merge PR 47, then PR 60. The second conflicts in `headless/Cargo.toml` and `Cargo.lock`, where each adds one line
+   (`sb-gameread`, `sb-process`). Keep both, in this order.
 2. No editor shows the game link yet. The packages that need it: core-event-flags (also in `sb-process`), param-reloader, script-text-reloader,
    script-gparam-reloader, visual-material-reloader, visual-scaleform-reloader, visual-fx-reloader and maptools-browsers-validation (Reload World).
    - The Character Reloader is a finished tool without props: `CharacterReloader` from `$lib/game-link`. In C# the Time Act Editor and the

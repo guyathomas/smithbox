@@ -43,11 +43,10 @@ commands.
 - The reference data comes from the C# classes: `parity-app/Generators/ScriptGparamCore.cs`. For a larger comparison raise the number
   of seeds there for a moment, and put the fixtures back afterwards.
 - Bloodborne has `x.gparam` and `x.gparambnd` with the same name in its list.
-- In `ed-param/src/bank/loading.rs` and `ed-text/src/text_core/loading.rs`, `load` reads the files and then puts them in place if no save
-  runs at that moment. A save that begins and ends while it reads goes unnoticed, and the old content would be shown as saved. Found by
-  reading, not by a test. `reload` in `gparam_core/files.rs` counts the writes of a file to notice it.
-- `open` in `gparam_core/files.rs` has a last gap of that kind: when another task opens, edits, saves and closes the same file while it
-  reads. `ed-model` (`model_core/loading.rs`, `read_then`) shows how to close it.
+- In `ed-param/src/bank/loading.rs` and `ed-text/src/text_core/loading.rs`, `load` reads the files and then puts them in place if
+  no save runs at that moment. A save that begins and ends while it reads goes unnoticed, and the old content would be shown as
+  saved. Found by reading, not by a test, and not fixed. `gparam_core/files.rs` and `ed-model` (`model_core/loading.rs`,
+  `read_then`) count the saves of each file and read it again.
 
 ## Not verified
 

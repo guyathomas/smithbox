@@ -213,7 +213,7 @@ visual-model-preview-tools	ed-model	5	visual-model-scene core-preview-tools mapt
 visual-fx-viewport	ed-fx	5	visual-fx-runtime visual-fx-core renderer-fx renderer-viewport-ui renderer-animation
 visual-facegen-viewport	ed-facegen	5	visual-facegen-ui core-preview-tools renderer-viewport-ui
 visual-projectile-ui	ed-projectile	5	visual-projectile-sim visual-fx-viewport renderer-viewport-ui
-script-tae-playback	ed-tae	5	script-tae-ui-timeline renderer-animation renderer-viewport-ui renderer-debug-primitives core-composition core-preview-tools havok-pose-layers
+script-tae-playback	ed-tae	5	script-tae-ui-timeline renderer-animation renderer-viewport-ui renderer-debug-primitives core-composition core-preview-tools havok-pose-layers visual-projectile-sim
 script-tae-effects-combo	ed-tae	5	script-tae-playback visual-fx-viewport visual-projectile-sim script-sound-backend havok-anim-clip
 havok-behavior-viewer	ed-havok	5	havok-behavior-core havok-pose-layers core-preview-tools renderer-viewport-ui
 havok-anim-viewport	ed-animation	5	havok-anim-editor-ui core-composition renderer-animation renderer-viewport-ui
