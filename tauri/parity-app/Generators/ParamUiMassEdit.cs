@@ -7,6 +7,7 @@ using StudioCore.Application;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Interface;
 using System.Globalization;
+using System.IO.Compression;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Binder = SoulsFormats.Binder;
@@ -15,8 +16,7 @@ using DCXType = SoulsFormats.DCX.Type;
 namespace Smithbox.Parity.ParamUiMassEditFixtures;
 
 /// <summary>
-/// What the planner of the structured mass edit finds and plans in a small Elden Ring project, and what each operation of the
-/// script engine gave it, so that the plans can be compared without the engine.
+/// What the planner of the structured mass edit finds and plans in a small Elden Ring project.
 /// </summary>
 public sealed class ParamUiMassEdit : IFixtureGenerator
 {
@@ -50,12 +50,24 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
                 File.WriteAllBytes(Path.Join(temp, folder, "regulation.bin"), bytes);
                 files[$"{folder}/regulation.bin"] = Convert.ToBase64String(bytes);
             }
-            fixtures.Json("ui_mass_edit/planner.json", Run(temp, files));
+            Packed(fixtures, "ui_mass_edit/planner.json", Run(temp, files));
         }
         finally
         {
             Directory.Delete(temp, true);
         }
+    }
+
+    /// <summary>A crate's fixtures stay under 2 MB, and these repeat themselves a lot.</summary>
+    private static void Packed(Fixtures fixtures, string name, object value)
+    {
+        fixtures.Json(name, value);
+        var path = Path.Join(fixtures.Directory, name);
+        using var packed = new MemoryStream();
+        using (var gzip = new GZipStream(packed, CompressionLevel.SmallestSize, true))
+            gzip.Write(File.ReadAllBytes(path));
+        File.Delete(path);
+        fixtures.Bytes(name + ".gz", packed.ToArray());
     }
 
     private static object Run(string temp, Dictionary<string, string> files)
@@ -81,28 +93,6 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
         view.Project = project;
         view.MassEdit = (MassEdit)RuntimeHelpers.GetUninitializedObject(typeof(MassEdit));
         view.MassEdit.FieldOps = new MEValueOperation(view);
-        // The operation, the type and text of the value, and the arguments, with the result or, after a !, why there is none
-        var calls = new Dictionary<string, string>();
-        var operations = (Dictionary<string, (string[], string, Func<object, string[], object>)>)typeof(MEValueOperation)
-            .GetField("operations", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(view.MassEdit.FieldOps);
-        foreach (var (name, (arguments, help, run)) in operations.ToArray())
-        {
-            operations[name] = (arguments, help, (value, args) =>
-            {
-                var call = $"{name}\n{value.GetType().Name}\n{Text(value)}\n{string.Join("\n", args)}";
-                try
-                {
-                    var result = run(value, args);
-                    calls[call] = "=" + Text(result);
-                    return result;
-                }
-                catch (Exception e)
-                {
-                    calls[call] = "!" + (e.InnerException?.Message ?? e.Message);
-                    throw;
-                }
-            });
-        }
 
         var planner = new ParamStructuredMassEditPlanner(view);
         var bank = data.PrimaryBank;
@@ -148,12 +138,9 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
                     plan.Unchanged
                 };
             }).ToArray(),
-            Labels = All([Bones, Sets, Materials]).Select(m => m.Label),
-            Calls = calls.Select(c => $"{c.Key}\n{c.Value}")
+            Labels = All([Bones, Sets, Materials]).Select(m => m.Label)
         };
     }
-
-    private static string Text(object value) => value.ToParamEditorString();
 
     private static string Field(ParamMassEditFieldInfo f) => string.Join("\t", f.Field, f.DisplayName, f.Kind, f.ValueType.Name, f.Count);
 
@@ -246,6 +233,9 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
         yield return ([Materials], [Step("materialParamValue0", Round, "1")]);
         yield return ([Materials], [Step("materialParamValue0", Suffix, "5")]);
         yield return ([Sets], [Step("materialId01", Divide, "0")]);
+        // More than the one bit of the field holds
+        yield return ([Sets], [Step("isDisableDispNum01", Set, "2")]);
+        yield return ([Sets], [Step("isDisableDispNum01", Copy, "itemNum01")]);
         // One random number is left when both ends are the same
         yield return ([Materials], [Step("materialParamValue0", Random, "0.25", " 0.25")]);
         yield return ([Sets], [Step("materialId01", RandomInteger, "7", "7.9")]);

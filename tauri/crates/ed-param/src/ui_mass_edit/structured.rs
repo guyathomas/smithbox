@@ -15,11 +15,10 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 use ts_rs::TS;
 
-use super::planner::{self, Change, FieldInfo, FieldKind, Filter, Match, Operate, Operator, Plan, Step};
+use super::planner::{self, Change, FieldInfo, FieldKind, Filter, Match, Operator, Plan, Step};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{DeleteRows, FieldEdit, ParamView, ParamViews, SetFields, HISTORY};
-use crate::mass_edit_engine;
 
 pub fn register(r: &mut Registry) {
     r.list("param/structured/matches", Arc::new(MatchList));
@@ -33,10 +32,7 @@ pub fn register(r: &mut Registry) {
         project.parts.get_or_default::<Structured>().0.remove(&args.view);
         Ok(())
     });
-    r.edit("param/structured/plan", |project, args: Steps| {
-        let words = project.shared.get::<Localization>();
-        plan_with(project, args, &|name, value, arguments| mass_edit_engine::operate(name, value, arguments, &words))
-    });
+    r.edit("param/structured/plan", plan);
     r.edit("param/structured/apply", |project, args: Of| apply(project, args.view));
     r.edit("param/structured/delete", |project, args: Of| delete(project, args.view));
 }
@@ -396,7 +392,7 @@ pub struct Steps {
 }
 
 /// Works out what the steps do to the rows found. There is no plan without a step, and none after one was applied.
-pub fn plan_with(project: &mut Project, args: Steps, operate: Operate) -> Result<State> {
+fn plan(project: &mut Project, args: Steps) -> Result<State> {
     let Steps { view, steps } = args;
     let (infos, _) = infos(project, &FieldsIn { view, of: FieldsOf::Found })?;
     let kind = |step: &Step| infos.iter().find(|info| info.field == step.field).map(|info| info.kind);
@@ -406,7 +402,7 @@ pub fn plan_with(project: &mut Project, args: Steps, operate: Operate) -> Result
     let banks = project.parts.get::<ParamBanks>()?;
     let planned = match work(project, view) {
         Some(Work { found: Some(found), applied: None, .. }) if !complete.is_empty() => {
-            let plan = planner::plan(banks, &words, operate, &found.matches, &complete)?;
+            let plan = planner::plan(banks, &words, &found.matches, &complete)?;
             Some(Planned { ids: project.ids(plan.changes.len().max(1) as u32), steps, plan })
         }
         _ => None,

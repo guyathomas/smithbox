@@ -1,7 +1,7 @@
 //! `tests/fixtures/ui_mass_edit` is made by `parity-app/Generators/ParamUiMassEdit.cs`: what the planner of the C# finds and
-//! plans in a small project, and what each operation of its engine gave it. The operations here answer from that list.
+//! plans in a small project.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
@@ -9,9 +9,10 @@ use std::sync::Arc;
 
 use ed_param::assets::ParamAssets;
 use ed_param::bank::{ParamBanks, ParamDoc, ParamEditor};
+use ed_param::edit_core::{integer_range, ParamField};
 use ed_param::ui_mass_edit::*;
+use flate2::read::GzDecoder;
 use sb_contract::*;
-use sb_params::{DefType, Value};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
 use sb_settings::{Localization, Settings};
@@ -29,8 +30,6 @@ struct Fixture {
     finds: Vec<FindCase>,
     plans: Vec<PlanCase>,
     labels: Vec<String>,
-    /// The operation, the type of the value, its text, the arguments, and `=` with the result or `!` with the error.
-    calls: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -105,8 +104,8 @@ struct SkipsCase {
 const KINDS: [FieldKind; 3] = [FieldKind::Number, FieldKind::Text, FieldKind::Unsupported];
 
 fn fixture() -> Fixture {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ui_mass_edit/planner.json");
-    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/ui_mass_edit/planner.json.gz");
+    serde_json::from_reader(GzDecoder::new(fs::File::open(path).unwrap())).unwrap()
 }
 
 fn from_base64(text: &str) -> Vec<u8> {
@@ -143,43 +142,6 @@ impl FilterCase {
             modified_only: self.modified_only,
             conditions: self.conditions.iter().map(condition).collect(),
         }
-    }
-}
-
-/// The operations of the C#, as far as the fixture has them.
-struct Operations(HashMap<String, Result<String, String>>);
-
-impl Operations {
-    fn new(calls: &[String]) -> Self {
-        let call = |call: &String| {
-            let (call, result) = call.rsplit_once('\n').unwrap();
-            let is_result = result.starts_with('=');
-            let result = result[1..].to_owned();
-            (call.to_owned(), if is_result { Ok(result) } else { Err(result) })
-        };
-        Self(calls.iter().map(call).collect())
-    }
-
-    fn run(&self, name: &str, value: &Value, args: &[String]) -> Result<Value> {
-        let (type_name, to) = match value {
-            Value::I8(_) => ("SByte", DefType::S8),
-            Value::U8(_) => ("Byte", DefType::U8),
-            Value::I16(_) => ("Int16", DefType::S16),
-            Value::U16(_) => ("UInt16", DefType::U16),
-            Value::I32(_) => ("Int32", DefType::S32),
-            Value::U32(_) => ("UInt32", DefType::U32),
-            Value::F32(_) => ("Single", DefType::F32),
-            Value::F64(_) => ("Double", DefType::F64),
-            Value::Bytes(_) => ("Byte[]", DefType::Dummy8),
-            Value::Text(_) => ("String", DefType::FixStrW),
-        };
-        let call = format!("{name}\n{type_name}\n{value}\n{}", args.join("\n"));
-        let result = self.0.get(&call).unwrap_or_else(|| panic!("the C# didn't run {call:?}"));
-        let text = result.clone().map_err(AppError::invalid)?;
-        Ok(match value {
-            Value::Bytes(old) => Value::parse_bytes(&text, old.len())?,
-            _ => Value::Text(text).convert(to, false)?,
-        })
     }
 }
 
@@ -265,17 +227,9 @@ impl World {
         self.call("param/structured/state", json!({ "view": 0 }))
     }
 
-    /// Plans with operations that put the operation and its arguments behind a text, and add to a number.
-    fn plan(&self, steps: &[&str]) -> State {
-        let steps = Steps { view: 0, steps: steps.iter().map(|text| step(text)).collect() };
-        let operate = |name: &str, value: &Value, args: &[String]| match value {
-            Value::Text(text) => Ok(Value::Text(format!("{text}{name}{}", args.join(",")))),
-            Value::I32(value) => {
-                Value::Text(args[0].clone()).to_i32().map(|by| Value::I32(value + by)).map_err(Into::into)
-            }
-            _ => Err(AppError::invalid("no")),
-        };
-        self.host.edit_project(self.id, |project| plan_with(project, steps, &operate)).unwrap()
+    fn plan(&self, steps: &[&str]) -> Json {
+        let steps: Vec<_> = steps.iter().map(|text| step(text)).collect();
+        self.call("param/structured/plan", json!({ "view": 0, "steps": steps }))
     }
 
     /// The list, and its texts.
@@ -381,30 +335,102 @@ fn finding() {
     });
 }
 
+/// Without the engine's part of a reason. In the C# that is the text of an exception.
+fn shortened(reason: &str) -> &str {
+    let is_ours = ["the random range needs two numbers", "to copy from"].iter().any(|end| reason.ends_with(end));
+    reason.split_once(": ").filter(|_| !is_ours).map_or(reason, |(start, _)| start)
+}
+
 #[test]
 fn planning() {
     let world = World::new();
     let fixture = fixture();
-    let operations = Operations::new(&fixture.calls);
     world.read(|project, banks| {
         let words = project.shared.get::<Localization>();
+        let mut too_large = 0;
         for case in &fixture.plans {
             let steps: Vec<_> = case.steps.iter().map(|text| step(text)).collect();
-            let run = |name: &str, value: &Value, args: &[String]| operations.run(name, value, args);
-            let plan = plan(banks, &words, &run, &all(banks, &case.params), &steps).unwrap();
-            let change = |change: &Change| {
-                format!("{} {}: {} -> {}", name(banks, &change.found), change.name, change.old, change.new)
-            };
-            assert_eq!(plan.changes.iter().map(change).collect::<Vec<_>>(), case.changes, "{:?}", case.steps);
-            let skips: Vec<_> = plan.skips.iter().map(|(reason, rows)| (reason.clone(), names(banks, rows))).collect();
-            let wanted: Vec<_> = case.skips.iter().map(|skips| (skips.reason.clone(), skips.rows.clone())).collect();
-            assert_eq!(skips, wanted, "{:?}", case.steps);
-            assert_eq!((plan.rows, plan.params, plan.unchanged), (case.row_count, case.param_count, case.unchanged));
+            let plan = plan(banks, &words, &all(banks, &case.params), &steps).unwrap();
+            let changes: Vec<_> = plan
+                .changes
+                .iter()
+                .map(|change| {
+                    format!("{} {}: {} -> {}", name(banks, &change.found), change.name, change.old, change.new)
+                })
+                .collect();
+            let mut skips: Vec<_> = plan
+                .skips
+                .iter()
+                .flat_map(|(reason, rows)| rows.iter().map(|found| (shortened(reason).to_owned(), name(banks, found))))
+                .collect();
+
+            let mut wanted_skips: Vec<_> = case
+                .skips
+                .iter()
+                .flat_map(|skips| {
+                    skips.rows.split(' ').map(|row| (shortened(&skips.reason).to_owned(), row.to_owned()))
+                })
+                .collect();
+            let mut wanted = Vec::new();
+            for change in &case.changes {
+                let (row, rest) = change.split_once(' ').unwrap();
+                let (field, values) = rest.split_once(": ").unwrap();
+                let param = banks.primary.get(row.split_once('/').unwrap().0).unwrap().param();
+                let range = integer_range(&ParamField::of(param, field).unwrap());
+                let new = values.split_once(" -> ").unwrap().1.parse::<i64>();
+                match range.zip(new.ok()) {
+                    // The C# writes only the lower bits
+                    Some(((min, max), new)) if !(min..=max).contains(&new) => {
+                        wanted_skips.push((format!("{field} can't take the new value"), row.to_owned()));
+                        too_large += 1;
+                    }
+                    _ => wanted.push(change.clone()),
+                }
+            }
+            assert_eq!(changes, wanted, "{:?}", case.steps);
+            skips.sort();
+            wanted_skips.sort();
+            assert_eq!(skips, wanted_skips, "{:?}", case.steps);
+            assert_eq!(plan.unchanged, case.unchanged, "{:?}", case.steps);
+            if changes.len() == case.changes.len() {
+                assert_eq!((plan.rows, plan.params), (case.row_count, case.param_count));
+            }
         }
+        assert_eq!(too_large, 14);
         let params = ["RuntimeBoneControlParam", "EquipMtrlSetParam", "MaterialEx"].map(str::to_owned);
         let labels: Vec<_> = all(banks, &params).iter().map(|found| found.label(banks).unwrap()).collect();
         assert_eq!(labels, fixture.labels);
     });
+}
+
+#[test]
+fn reasons_why_a_value_is_skipped() {
+    let world = World::new();
+    world.find("ChosenParams", &["EquipMtrlSetParam"], "100-200");
+    let reasons = |text: &str| -> Vec<_> {
+        let plan = world.plan(&[text])["plan"].clone();
+        assert_eq!(plan["changes"], 0, "{text}");
+        let skips = plan["skips"].as_array().unwrap();
+        skips.iter().map(|skips| skips["reason"].as_str().unwrap().to_owned()).collect()
+    };
+    for (text, reason) in [
+        (
+            "isDisableDispNum01\tSet\t2\t",
+            "isDisableDispNum01 can't take the new value: 2 doesn't fit here. It has to be from 0 to 1",
+        ),
+        (
+            "itemNum01\tSet\t128\t",
+            "itemNum01 can't take the new value: 128 doesn't fit here. It has to be from -128 to 127",
+        ),
+        ("materialId01\tAdd\tx\t", "materialId01 can't take the new value: \"100x\" isn't a whole number"),
+        ("materialId01\tSubtract\tx\t", "materialId01 can't take the new value: \"x\" isn't a number"),
+        ("Name\tAtLeast\t2\t", "Name can't take the new value: \"first\" isn't a number, so this can't be computed"),
+    ] {
+        assert_eq!(reasons(text)[0], reason);
+    }
+    // There is nothing to round, where the C# fails
+    let plan = world.plan(&["materialId01\tRound\t1\t"])["plan"].clone();
+    assert_eq!((&plan["unchanged"], &plan["skipped"]), (&json!(2), &json!(0)));
 }
 
 #[test]
@@ -413,14 +439,7 @@ fn random_values_stay_between_the_ends() {
     world.read(|project, banks| {
         let words = project.shared.get::<Localization>();
         let found = all(banks, &["MaterialEx".to_owned()]);
-        let given = |text: &str| {
-            let set = |name: &str, value: &Value, args: &[String]| {
-                assert_eq!((name, args.len()), ("=", 1));
-                Ok(Value::Text(args[0].clone())
-                    .convert(if matches!(value, Value::F32(_)) { DefType::F32 } else { DefType::S32 }, false)?)
-            };
-            plan(banks, &words, &set, &found, &[step(text)]).unwrap()
-        };
+        let given = |text: &str| plan(banks, &words, &found, &[step(text)]).unwrap();
         let mut seen = HashSet::new();
         for _ in 0..100 {
             for change in given("materialId\tSetRandomInteger\t2.9\t-1.5").changes {
@@ -474,21 +493,24 @@ fn finding_and_changing_in_a_view() {
     assert_eq!((shown("ex  200"), shown("")), (json!(1), json!(5)));
 
     // Steps that aren't filled in are left out
-    assert!(world.plan(&["materialId\tAdd\t\t", "\tSet\t1\t"]).plan.is_none());
+    assert_eq!(world.plan(&["materialId\tAdd\t\t", "\tSet\t1\t"])["plan"], Json::Null);
     let state =
         world.plan(&["materialId\tAdd\t2\t", "Name\tSet\tx\t", "materialId01\tAdd\t0\t", "materialId\tAdd\t\t"]);
-    let plan = state.plan.unwrap();
-    assert_eq!((plan.steps.len(), plan.changes, plan.rows, plan.params, plan.unchanged), (4, 7, 5, 2, 3));
-    let skips: Vec<_> = plan.skips.iter().map(|skips| (skips.reason.as_str(), skips.count)).collect();
+    let plan = &state["plan"];
+    assert_eq!(plan["steps"].as_array().unwrap().len(), 4);
+    assert_eq!(["changes", "rows", "params", "unchanged", "skipped"].map(|name| &plan[name]), [7, 5, 2, 3, 5]);
     assert_eq!(
-        skips,
-        [("The row's param has no field materialId", 3), ("The row's param has no field materialId01", 2)]
+        plan["skips"],
+        json!([
+            { "reason": "The row's param has no field materialId", "count": 3 },
+            { "reason": "The row's param has no field materialId01", "count": 2 }
+        ])
     );
     assert_eq!(texts(json!({ "view": 0, "skipped": 1 })), ["MaterialEx  200", "MaterialEx  300  3"]);
     let changes = || world.texts("param/structured/changes", json!({ "view": 0 }));
     assert_eq!(
         changes()[..2],
-        ["EquipMtrlSetParam  200  Second  Name: Second -> Second=x", "EquipMtrlSetParam  300  Name:  -> =x"]
+        ["EquipMtrlSetParam  200  Second  Name: Second -> x", "EquipMtrlSetParam  300  Name:  -> x"]
     );
     assert_eq!(changes()[3], "MaterialEx  200  materialId: 0 -> 2");
     assert_eq!(world.texts("param/structured/changes", json!({ "view": 0, "search": "materialid" })).len(), 2);
@@ -496,11 +518,11 @@ fn finding_and_changing_in_a_view() {
     let state = world.call("param/structured/apply", json!({ "view": 0 }));
     assert_eq!(state["applied"], json!({ "action": "Edit", "count": 7 }));
     assert_eq!((&state["plan"], &state["found"]["stale"]), (&Json::Null, &json!(true)));
-    assert_eq!(texts(json!({ "view": 0 }))[1], "EquipMtrlSetParam  300  =x");
+    assert_eq!(texts(json!({ "view": 0 }))[1], "EquipMtrlSetParam  300  x");
     let steps = world.call("edit/steps", json!({ "editor": "param", "view": 0 }));
     assert_eq!(steps["undo"][0]["name"], "Structured Mass Edit: 7 fields in 5 rows", "{steps}");
     // Not again on top of it
-    assert!(world.plan(&["materialId\tAdd\t2\t"]).plan.is_none());
+    assert_eq!(world.plan(&["materialId\tAdd\t2\t"])["plan"], Json::Null);
     let error = world.try_call("param/structured/apply", json!({ "view": 0 })).unwrap_err();
     assert_eq!(error.code, ErrorCode::Refused);
 

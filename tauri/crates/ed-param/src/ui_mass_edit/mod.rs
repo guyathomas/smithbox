@@ -9,6 +9,7 @@
 //! Different from the C#, where the results were clearly not meant:
 //! - A random whole number between two numbers without one between them, such as 1.2 and 1.8, was the 2 above them. Now the
 //!   row is skipped, with the reason.
+//! - A number that is too large for a field of a few bits lost its upper bits. Now the row is skipped, with the reason.
 //! - A field that a param has twice counted twice in "in 1 of 3".
 //! - A script that couldn't be read left a hole in the list of templates, which then failed whenever it was opened.
 //! - The filter of the quick commands looked only at those on the page, and a page of 0 commands failed.

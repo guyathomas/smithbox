@@ -1,7 +1,6 @@
 //! The scripts to load into the input, called templates (`MassEditToolMenu.cs`, `MassEditTemplate.cs`): those that come with the
 //! program, for all games and for this one, and those of the project.
 
-use std::fmt::Write;
 use std::path::Path;
 
 use sb_contract::{AppError, InFile, Registry, Result, TaskContext};
@@ -11,6 +10,8 @@ use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
 use sb_settings::{Assets, Localization};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+
+use crate::mass_edit_engine::Template;
 
 pub fn register(r: &mut Registry) {
     r.task("param/scripts/list", |cx, (): ()| list(&cx));
@@ -76,8 +77,11 @@ fn add(
     files.sort_by(|a, b| culture_order(a, b));
     for file in files {
         let stem = file.rsplit_once('.').map_or(file.as_str(), |(stem, _)| stem);
-        match read(&file).and_then(|data| ready(&text_of(&data))) {
-            Ok(text) => scripts.push(Script { name: format!("{prefix}{stem}"), file: stem.to_owned(), text }),
+        match read(&file) {
+            Ok(data) => {
+                let template = Template::parse(format!("{prefix}{stem}"), &String::from_utf8_lossy(&data));
+                scripts.push(Script { text: template.script(), name: template.name, file: stem.to_owned() });
+            }
             Err(error) => failed(cx, "PARAM_MassEdit_Log_Failed_Template_Load", stem, &error),
         }
     }
@@ -85,40 +89,6 @@ fn add(
 
 fn failed(cx: &TaskContext, key: &str, name: &str, error: &dyn std::error::Error) {
     tracing::error!("{}: {error}", cx.shared().get::<Localization>().format(key, &[&name]));
-}
-
-fn text_of(data: &[u8]) -> String {
-    String::from_utf8_lossy(data.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(data)).into_owned()
-}
-
-/// What a script begins with is for people: a comment, then the variables to fill in. When there is a comment, what an
-/// earlier script left is cleared first (`GenerateMassedit`).
-fn ready(text: &str) -> Result<String> {
-    let mut comment = Vec::new();
-    let mut variables = String::new();
-    let mut lines = text.lines().peekable();
-    let mut has_variables = false;
-    while let Some(line) = lines.peek() {
-        if line.starts_with("##") && !has_variables {
-            comment.push(*line);
-        } else if let Some(variable) = line.strip_prefix("newvar ") {
-            let (name, value) = variable
-                .split_once(':')
-                .ok_or_else(|| AppError::invalid(format!("\"{line}\" gives the variable no value")))?;
-            let _ = write!(variables, "{}newvar {name}:{};", if has_variables { "\n" } else { "" }, end(value));
-            has_variables = true;
-        } else {
-            break;
-        }
-        lines.next();
-    }
-    let clear = if comment.is_empty() { "" } else { "\nclear;\nclearvars;\n" };
-    Ok(format!("{}{clear}{variables}\n{}", comment.join("\n"), lines.collect::<Vec<_>>().join("\n")))
-}
-
-/// Without one `;` at the end.
-fn end(value: &str) -> &str {
-    value.strip_suffix(';').unwrap_or(value)
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -159,21 +129,4 @@ fn folder(cx: &TaskContext) -> Result<String> {
     let folder = files.root().join(FOLDER);
     std::fs::create_dir_all(&folder).in_file(&folder)?;
     Ok(folder.display().to_string())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_script_is_made_ready() {
-        assert_eq!(ready("param .*: id .*: Name: = ;").unwrap(), "\nparam .*: id .*: Name: = ;");
-        assert_eq!(
-            ready("##Fill in\r\n##both\r\nnewvar a:1;\r\nnewvar b:x:y\r\n##work\r\nparam $a: id $b: ID: = 1;\r\n")
-                .unwrap(),
-            "##Fill in\n##both\nclear;\nclearvars;\nnewvar a:1;\nnewvar b:x:y;\n##work\nparam $a: id $b: ID: = 1;"
-        );
-        assert_eq!(ready("newvar a:1;;").unwrap(), "newvar a:1;;\n");
-        assert!(ready("newvar a;").is_err());
-    }
 }

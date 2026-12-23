@@ -16,6 +16,7 @@ use ts_rs::TS;
 use crate::assets::ParamAssets;
 use crate::bank::{Against, ParamBanks, ParamDoc};
 use crate::edit_core::ParamField;
+use crate::mass_edit_engine::{check_field, operate};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(rename = "MassEditComparison")]
@@ -189,10 +190,6 @@ pub struct Plan {
     /// Fields that have the new value already.
     pub unchanged: usize,
 }
-
-/// Does an operation of the mass edit language: its name, the value and the arguments. A step gives the same as the command
-/// that has the operation.
-pub type Operate<'a> = &'a dyn Fn(&str, &Value, &[String]) -> Result<Value>;
 
 pub fn kind_of(field: &ParamField) -> FieldKind {
     match field {
@@ -396,13 +393,7 @@ type Pending = IndexMap<Arc<str>, (ParamField, Value)>;
 
 /// Works out what the steps change in each row. They run in their order, each on what the last one left. One that can't
 /// change a row is left out for that row.
-pub fn plan(
-    banks: &ParamBanks,
-    words: &Localization,
-    operate: Operate,
-    found: &[Match],
-    steps: &[Step],
-) -> Result<Plan> {
+pub fn plan(banks: &ParamBanks, words: &Localization, found: &[Match], steps: &[Step]) -> Result<Plan> {
     let mut plan = Plan::default();
     let names: Vec<Arc<str>> = steps.iter().map(|step| step.field.as_str().into()).collect();
     for matches in found.chunk_by(|a, b| a.doc == b.doc) {
@@ -424,7 +415,8 @@ pub fn plan(
                     None => field.value(doc.param(), index)?,
                 };
                 let source = |field: &str| source_text(words, &pending, doc, index, field);
-                match compute(words, operate, step, &current, &source) {
+                let new = compute(words, step, &current, &source);
+                match new.and_then(|new| check_field(&field, &new, words).map(|()| new)) {
                     Ok(value) => drop(pending.insert(name.clone(), (field, value))),
                     Err(error) => {
                         let key = "PARAM_StructuredMassEdit_Skip_Failed";
@@ -457,14 +449,14 @@ fn source_text(words: &Localization, pending: &Pending, doc: &ParamDoc, index: u
     Ok(source.value(doc.param(), index)?.to_string())
 }
 
+/// With the operations of the mass edit language, so that a step gives the same as the command that has its operation.
 fn compute(
     words: &Localization,
-    operate: Operate,
     step: &Step,
     current: &Value,
     source: &dyn Fn(&str) -> Result<String>,
 ) -> Result<Value> {
-    let run = |name: &str, value: &str| operate(name, current, &[value.to_owned()]);
+    let run = |name: &str, value: &str| operate(name, current, &[value.to_owned()], words);
     let (value, trimmed) = (step.value.as_str(), step.value.trim());
     match step.operator {
         Operator::Set => run("=", value),
@@ -483,7 +475,7 @@ fn compute(
             Value::Text(text) => Ok(Value::Text(format!("{text}{value}"))),
             number => run("=", &format!("{number}{value}")),
         },
-        Operator::Replace => operate("replace", current, &[value.to_owned(), step.value2.clone()]),
+        Operator::Replace => operate("replace", current, &[value.to_owned(), step.value2.clone()], words),
     }
 }
 
