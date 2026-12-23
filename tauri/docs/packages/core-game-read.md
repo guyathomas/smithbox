@@ -71,6 +71,16 @@ The guard and the window:
 - **Save Anyway also makes the timestamped backups**, if they are turned on.
 - **The place and the size of the window last until the program ends.** It is resized at the right edge, the lower edge and the corner between them.
 
+## What is left
+
+Both packages are complete: all 24 readers of the C# are here, and nothing in the code waits for more. Two things could still be done:
+
+- **The tests of the Havok readers were only partly searched for gaps.** Lines were broken on purpose to see whether a test notices. That was done for
+  all other readers, and here for `hkx/curves.rs` and the first 300 lines of `hkx/walk.rs`. The rest of `walk.rs`, `packfile.rs`, `tagfile.rs` and
+  `hkx/mod.rs` had only chosen lines broken, all of which were noticed.
+- **The test files of most groups are full:** each takes just under 250 KB. A new case needs room, for example fewer seeds in `Fuzz`. In
+  `cutscene.rs`, `navmesh.rs`, `old_navmesh.rs` and `anibnd_tae.rs` some lines are only covered by those damaged files, so fewer seeds can lose them.
+
 ## What only real game files can show
 
 The readers were compared with the C# ones, but not with an installed game. For each game, save one of each of these files without a change, or
