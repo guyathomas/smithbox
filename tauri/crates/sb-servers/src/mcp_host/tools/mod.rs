@@ -2,6 +2,7 @@
 
 mod checks;
 mod container;
+mod data;
 mod files;
 mod logs;
 mod status;

@@ -1,7 +1,7 @@
 //! The files of the project and the game, how the project is set up, and its aliases (`McpFileTools.cs`).
 
-use sb_containers::{unwrap_dcx, DcxType, Game, ReadOptions};
-use sb_contract::{Descriptor, VanillaStatus};
+use sb_containers::{is_dcx, DcxType, Game, ReadOptions};
+use sb_contract::{AppError, Descriptor, VanillaStatus};
 use sb_core::app_host;
 use sb_project::project_model::{AliasType, ProjectModel};
 use sb_project::vfs::{FileSystem, Listed, Source, VfsPath};
@@ -9,7 +9,8 @@ use sb_settings::Settings;
 use serde_json::{json, Map, Value};
 
 use super::super::tool::{Kind, Tool, ToolCall, ToolError, ToolResult};
-use super::container::Container;
+use super::container::{unpacked, Container};
+use super::data::Data;
 
 /// Of a file, in one answer.
 const MAX_READ: usize = 65536;
@@ -200,7 +201,10 @@ struct Opened {
     /// How the answer names it.
     path_text: String,
     entry: Option<String>,
-    data: Vec<u8>,
+    /// As it is stored.
+    size: u64,
+    compression: DcxType,
+    data: Data,
     options: ReadOptions,
 }
 
@@ -213,21 +217,33 @@ impl Opened {
         let path_text = if path_text.starts_with('/') { path_text } else { format!("/{path_text}") };
         let missing = || ToolError::new(format!("No file '{path_text}'. Use list_files or find_files."));
         let path = VfsPath::new(&path_text).map_err(|_| missing())?;
-        let data = model.files.fs().try_read(&path)?.ok_or_else(missing)?;
+        let data = Data::find(model.files.fs(), &path)?.ok_or_else(missing)?;
         let options = read_options(call, &model);
-        let mut opened = Self { model, path, path_text, entry: None, data: data.to_vec(), options };
+        let (size, compression) = (data.size(), DcxType::None);
+        let mut opened = Self { model, path, path_text, entry: None, size, compression, data, options };
+        opened.unpack()?;
         if let Some(entry) = call.trimmed("entry") {
-            let path = &opened.path_text;
+            let path = opened.path_text.clone();
             let not_container = || ToolError::new(format!("{path} is not a container."));
             let container = opened.container()?.ok_or_else(not_container)?;
             let data = container.read(entry, &opened.options)?.ok_or_else(|| {
                 let given = call.text("entry");
                 ToolError::new(format!("{path} has no entry '{given}' (nest with |)."))
             })?;
-            opened.data = data;
+            opened.data = Data::Read(data.into());
             opened.entry = Some(entry.to_owned());
+            opened.unpack()?;
         }
         Ok(opened)
+    }
+
+    fn unpack(&mut self) -> ToolResult<()> {
+        (self.size, self.compression) = (self.data.size(), DcxType::None);
+        if is_dcx(&self.data.part(0, 4)?) {
+            let (data, compression) = unpacked(std::mem::take(&mut self.data).whole()?, &self.options)?;
+            (self.data, self.compression) = (Data::Read(data), compression);
+        }
+        Ok(())
     }
 
     fn name(&self) -> &str {
@@ -235,14 +251,15 @@ impl Opened {
         entry.unwrap_or(&self.path_text)
     }
 
-    /// `None` when it isn't one.
-    fn container(&self) -> sb_contract::Result<Option<Container>> {
+    /// `None` when it isn't one. Takes the data, which would otherwise be there twice.
+    fn container(&mut self) -> ToolResult<Option<Container>> {
+        if !Container::is_one(&self.data.part(0, 4)?) {
+            return Ok(None);
+        }
+        let data = std::mem::take(&mut self.data).whole()?;
         let files = self.model.files.fs();
-        let sibling = |path: &str| {
-            let path = VfsPath::new(path)?;
-            Ok(files.try_read(&path)?.map(|data| data.to_vec()))
-        };
-        Container::open(&self.data, self.name(), &sibling, &self.options)
+        let sibling = |path: &str| Data::find(files, &VfsPath::new(path)?)?.map(|data| data.whole()).transpose();
+        Container::open(data, self.name(), &sibling, &self.options)
     }
 }
 
@@ -256,12 +273,15 @@ fn read_options(call: &ToolCall, model: &ProjectModel) -> ReadOptions {
 }
 
 fn get_file_info(call: &ToolCall) -> ToolResult<Value> {
-    let file = Opened::new(call)?;
-    let (data, compression) = unwrap_dcx(&file.data, &file.options)?;
-    let is_compressed = compression != DcxType::None;
+    let mut file = Opened::new(call)?;
+    let (uncompressed_size, magic) = (file.data.size(), magic(&file.data.part(0, 4)?));
+    let source = file.entry.is_none().then(|| source_text(&file.model, &file.path)).flatten();
+    // To compare the project's copy, both would be read as a whole
+    let is_comparable = source.as_deref() != Some("project") || !file.data.is_too_large();
+    let is_compressed = file.compression != DcxType::None;
     let (container, error) = match file.container() {
         Ok(container) => (container, None),
-        Err(error) => (None, Some(error.message)),
+        Err(ToolError::Told(message) | ToolError::Failed(AppError { message, .. })) => (None, Some(message)),
     };
     let container = container.map(|container| {
         let shown: Vec<_> = container.names.iter().take(call.limit("limit", 2000)).collect();
@@ -269,36 +289,35 @@ fn get_file_info(call: &ToolCall) -> ToolResult<Value> {
             "kind": container.kind, "format": container.format, "count": container.names.len(), "files": shown
         })
     });
-    let is_whole = file.entry.is_none();
     let status = || match file.model.files.status(&file.path) {
         VanillaStatus::None => "unknown (being compared; ask again)".to_owned(),
         status => format!("{status:?}"),
     };
+    let status = || if is_comparable { status() } else { "unknown (larger than 2 GB)".to_owned() };
     Ok(json!({
         "path": file.path_text,
         "entry": file.entry,
-        "source": is_whole.then(|| source_text(&file.model, &file.path)),
-        "status": is_whole.then(status),
-        "size": file.data.len(),
-        "compression": is_compressed.then_some(compression),
-        "uncompressedSize": is_compressed.then_some(data.len()),
-        "magic": magic(&data),
+        "source": source,
+        "status": file.entry.is_none().then(status),
+        "size": file.size,
+        "compression": is_compressed.then_some(file.compression),
+        "uncompressedSize": is_compressed.then_some(uncompressed_size),
+        "magic": magic,
         "container": container,
         "containerError": error
     }))
 }
 
 /// The first four bytes, if they are a text.
-fn magic(data: &[u8]) -> Option<&str> {
+fn magic(data: &[u8]) -> Option<String> {
     let magic = data.get(..4).filter(|magic| magic.iter().all(|byte| (0x20..=0x7E).contains(byte)))?;
-    std::str::from_utf8(magic).ok()
+    String::from_utf8(magic.to_vec()).ok()
 }
 
 const TEXT_EXTENSIONS: [&str; 11] = ["lua", "xml", "txt", "json", "csv", "ini", "hks", "py", "md", "fx", "hlsl"];
 
 fn read_file(call: &ToolCall) -> ToolResult<Value> {
     let file = Opened::new(call)?;
-    let (data, _) = unwrap_dcx(&file.data, &file.options)?;
     let name = file.name().to_lowercase();
     let name = name.strip_suffix(".dcx").unwrap_or(&name);
     let is_text = match call.text("mode").trim().to_lowercase().as_str() {
@@ -307,23 +326,24 @@ fn read_file(call: &ToolCall) -> ToolResult<Value> {
         "" => name.rsplit_once('.').is_some_and(|(_, extension)| TEXT_EXTENSIONS.contains(&extension)),
         _ => return Err(ToolError::new("mode must be 'text' or 'hex'.")),
     };
-    let start = usize::try_from(call.integer("offset")).unwrap_or_default().min(data.len());
+    let size = file.data.size();
+    let start = u64::try_from(call.integer("offset")).unwrap_or_default().min(size);
     let count = match call.given_integer("length") {
         Some(length) => usize::try_from(length).unwrap_or_default(),
         None if is_text => MAX_READ,
         None => 4096,
     };
-    let count = count.min(MAX_READ).min(data.len() - start);
-    let part = &data[start..start + count];
+    let part = file.data.part(start, count.min(MAX_READ))?;
+    let end = start + part.len() as u64;
     Ok(json!({
         "path": file.path_text,
         "entry": file.entry,
-        "size": data.len(),
+        "size": size,
         "offset": start,
-        "length": count,
-        "more": (start + count < data.len()).then_some(true),
+        "length": part.len(),
+        "more": (end < size).then_some(true),
         "mode": if is_text { "text" } else { "hex" },
-        "content": if is_text { text_of(part, start == 0) } else { hex_of(part, start) }
+        "content": if is_text { text_of(&part, start == 0) } else { hex_of(&part, start) }
     }))
 }
 
@@ -342,12 +362,12 @@ fn text_of(data: &[u8], is_start: bool) -> String {
     String::from_utf8_lossy(data).into_owned()
 }
 
-fn hex_of(data: &[u8], start: usize) -> String {
+fn hex_of(data: &[u8], start: u64) -> String {
     use std::fmt::Write;
     let mut text = String::with_capacity(data.len() * 4);
     for (index, bytes) in data.chunks(16).enumerate() {
         // Writing to a string can't fail
-        let _ = write!(text, "{}{:08X}: ", if index == 0 { "" } else { "\n" }, start + index * 16);
+        let _ = write!(text, "{}{:08X}: ", if index == 0 { "" } else { "\n" }, start + index as u64 * 16);
         for byte in bytes {
             let _ = write!(text, "{byte:02X} ");
         }

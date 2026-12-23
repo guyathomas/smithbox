@@ -244,6 +244,58 @@ fn tools_answer_like_those_of_the_c_sharp_program() {
 }
 
 #[test]
+fn a_file_of_many_gigabytes() {
+    use std::io::{Seek, Write};
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let path = world.folder.0.join("game/Big.bdt");
+    let mut file = fs::File::create(&path).unwrap();
+    // Takes no time, because nothing is written
+    let size = i64::from(i32::MAX) + 17;
+    file.set_len(size as u64).unwrap();
+    let mut starts_with = |head: &[u8; 4]| {
+        file.rewind().unwrap();
+        file.write_all(head).unwrap();
+    };
+
+    starts_with(b"TEST");
+    let read = |offset: i32| session.value("read_file", json!({ "path": "/Big.bdt", "offset": offset, "length": 4 }));
+    // An offset can't be larger, as in the C# program
+    for (offset, content) in [(0, "00000000: 54 45 53 54 "), (i32::MAX, "7FFFFFFF: 00 00 00 00 ")] {
+        let expected = json!({
+            "path": "/Big.bdt", "size": size, "offset": offset, "length": 4, "more": true, "mode": "hex",
+            "content": content
+        });
+        assert_eq!(read(offset), expected);
+    }
+    let info = || session.value("get_file_info", json!({ "path": "/Big.bdt" }));
+    let expected = json!({
+        "path": "/Big.bdt", "source": "loose", "status": "Unchanged", "size": size, "magic": "TEST"
+    });
+    assert_eq!(info(), expected);
+
+    // Only what has to be read as a whole is refused
+    let too_large = "/Big.bdt is larger than 2 GB, which is too much to read at once.";
+    let refused = |tool: &str| (format!("An error occurred invoking '{tool}': {too_large}"), true);
+    let entry = json!({ "path": "/Big.bdt", "entry": "a" });
+    starts_with(b"BND4");
+    assert_eq!(read(0)["content"], "00000000: 42 4E 44 34 ");
+    assert_eq!(info()["containerError"], too_large);
+    assert_eq!(session.tool("read_file", entry.clone()), refused("read_file"));
+    starts_with(b"DCX\0");
+    for tool in ["read_file", "get_file_info"] {
+        assert_eq!(session.tool(tool, entry.clone()), refused(tool));
+        assert_eq!(session.tool(tool, json!({ "path": "/Big.bdt" })), refused(tool));
+    }
+
+    starts_with(b"TEST");
+    fs::rename(&path, world.folder.0.join("project/Big.bdt")).unwrap();
+    let info = info();
+    assert_eq!((&info["source"], &info["status"]), (&json!("project"), &json!("unknown (larger than 2 GB)")));
+}
+
+#[test]
 fn texts_of_other_languages_and_with_the_same_id() {
     let world = World::new();
     // Damaged, which shows when somebody asks for it
