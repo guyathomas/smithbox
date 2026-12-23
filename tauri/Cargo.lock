@@ -3369,6 +3369,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-viewport"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "sb-msb",
+ "sb-settings",
+ "serde_json",
+]
+
+[[package]]
 name = "schemars"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
