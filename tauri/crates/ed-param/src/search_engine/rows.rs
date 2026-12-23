@@ -187,8 +187,8 @@ fn other<'a>(given: &Given<'a>) -> Outcome<&'a Bank> {
     Ok(bank.ok_or_else(|| given.cx.invalid("PARAM_RSE_AuxProp_Error_Missing_AuxBank", &[&given.args[0]]))?)
 }
 
-fn find_field(cx: &SearchContext, doc: &ParamDoc, field: &str) -> Outcome<SearchField> {
-    Ok(SearchField::find(doc.param(), field).ok_or_else(|| cx.unknown_field(field))?)
+fn find_field(cx: &SearchContext, doc: &ParamDoc, field: &str, error: &str) -> Outcome<SearchField> {
+    Ok(SearchField::find(doc.param(), field).ok_or_else(|| cx.invalid(error, &[&field]))?)
 }
 
 /// So that equal values have equal texts: 0 and -0 are.
@@ -249,7 +249,7 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
         "negative" => field_is(&given, doc, 0, |value| value < 0.0),
         "propref" => refers_to(&given, doc)?,
         "propwhere" => {
-            let field = find_field(cx, doc, &given.args[0])?;
+            let field = find_field(cx, doc, &given.args[0], "PARAM_SE_Error_Unknown_Field")?;
             let search = nested(FieldSearch::parse(&given.args[1], given.lenient).prepare(cx, doc))?;
             Box::new(move |row| nested(search.matches(*row, field)))
         }
@@ -270,13 +270,13 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
             let rows = search.run_on(cx, target, RowRef::all(target));
             cx.depth.fetch_sub(1, Relaxed);
             let rows = nested(rows)?;
-            let field = find_field(cx, target, &given.args[2])?;
+            let field = find_field(cx, target, &given.args[2], "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field")?;
             let values = rows.iter().map(|row| Ok(field.value(row)?.to_string())).collect::<Outcome<HashSet<_>>>()?;
-            let field = find_field(cx, doc, &given.args[0])?;
+            let field = find_field(cx, doc, &given.args[0], "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field")?;
             Box::new(move |row| Ok(values.contains(&field.value(row)?.to_string())))
         }
         "unique" => {
-            let field = find_field(cx, doc, &given.args[0])?;
+            let field = find_field(cx, doc, &given.args[0], "PARAM_RSE_Unique_Error_Cannot_Find_Field")?;
             // Among all rows, not only those that are left
             let mut counts = HashMap::<_, usize>::new();
             for row in RowRef::all(doc) {
