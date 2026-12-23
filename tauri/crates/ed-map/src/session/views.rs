@@ -178,7 +178,8 @@ fn closed() -> AppError {
     AppError::not_found("The view is closed")
 }
 
-fn emit(project: &Project, view: u32, change: ViewChange) {
+/// Tells the page that something of a view is another now.
+pub(super) fn emit(project: &Project, view: u32, change: ViewChange) {
     let (editor, project_id) = (EDITOR.to_owned(), project.id);
     project.emit(Event::ViewChanged(ViewChanged { project: project_id, editor, view, change }));
 }
