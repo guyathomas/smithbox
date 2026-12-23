@@ -1,0 +1,492 @@
+[
+  [
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 7,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "-9.64967 3.062266 32.40582",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          },
+          "Rotation": {
+            "Flags": 0,
+            "Quantization": 0,
+            "Degree": 0,
+            "Knots": "",
+            "Points": ""
+          },
+          "Scale": {
+            "Flags": 35,
+            "Bits16": false,
+            "Degree": 4,
+            "Knots": "00000000001212121212",
+            "StaticValues": "-25.80254 0 0",
+            "Min": "0 17.110788 0",
+            "Max": "0 -9.559899 0",
+            "Values": "0 6 0 0 144 0 0 219 0 0 181 0 0 174 0"
+          }
+        },
+        {
+          "Position": {
+            "Flags": 0,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "0 0 0",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          },
+          "Rotation": {
+            "Flags": 0,
+            "Quantization": 5,
+            "Degree": 0,
+            "Knots": "",
+            "Points": ""
+          },
+          "Scale": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 3,
+            "Knots": "0000000012121212",
+            "StaticValues": "0 0 0",
+            "Min": "-35.6902 0 0",
+            "Max": "43.339516 0 0",
+            "Values": "48286 0 0 32495 0 0 50824 0 0 17727 0 0"
+          }
+        }
+      ],
+      "Floats": []
+    },
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 67,
+            "Bits16": false,
+            "Degree": 1,
+            "Knots": "0000111212",
+            "StaticValues": "-21.164154 6.8582416 0",
+            "Min": "0 0 -18.424856",
+            "Max": "0 0 16.541481",
+            "Values": "0 0 241 0 0 180 0 0 90"
+          },
+          "Rotation": {
+            "Flags": 206,
+            "Quantization": 1,
+            "Degree": 1,
+            "Knots": "0000040C0D1212",
+            "Points": "362C8E1165DD085563AD5E1EA6C6E1BF0155DD0BD8E919D399"
+          },
+          "Scale": {
+            "Flags": 19,
+            "Bits16": true,
+            "Degree": 3,
+            "Knots": "000000000012121212",
+            "StaticValues": "0 -9.682322 0",
+            "Min": "16.127104 0 0",
+            "Max": "-46.46603 0 0",
+            "Values": "25864 0 0 44194 0 0 40421 0 0 52920 0 0 11549 0 0"
+          }
+        },
+        {
+          "Position": {
+            "Flags": 50,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "000002060B0E12",
+            "StaticValues": "0 0 0",
+            "Min": "-35.552906 3.4591973 0",
+            "Max": "14.628256 -45.400272 0",
+            "Values": "8086 13145 0 3298 1307 0 18228 19732 0 8276 4588 0 12430 38544 0 3640 32740 0"
+          },
+          "Rotation": {
+            "Flags": 49,
+            "Quantization": 1,
+            "Degree": 3,
+            "Knots": "000000000001040C0E12121212",
+            "Points": "EE9820677206ECB85A62EDE286D651D5E07050D73417E18536729DF0B2D7D7CDC404CC8B7A77E5376F59C5DFF7"
+          },
+          "Scale": {
+            "Flags": 0,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "0 0 0",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          }
+        }
+      ],
+      "Floats": []
+    },
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 103,
+            "Bits16": false,
+            "Degree": 1,
+            "Knots": "00001212",
+            "StaticValues": "25.435226 0 0",
+            "Min": "0 36.361504 25.160397",
+            "Max": "0 -4.352391 -33.88085",
+            "Values": "0 101 131 0 179 80"
+          },
+          "Rotation": {
+            "Flags": 247,
+            "Quantization": 5,
+            "Degree": 3,
+            "Knots": "000000000001070A0B1112121212",
+            "Points": "26947FBF04BBFE3E78D924BF3C4069BFB871573FD20B513F20CB293E5E3A673FE0CF0FBFE2F407BF3EA854BFAEB2193F44EA86BE482E903E5091B9BE6C5B393FB834F23E8841A8BEE6C2243F3038893DFEE915BF785CB63E88BA67BF3AB1323FE86B643FF8583F3EA4A300BF801E633E585849BF20518EBE583B4BBF00CDF83B78AABDBE303D0E3F848E583F82ED713F766F2EBF146CA5BE887919BFECA0F9BE"
+          },
+          "Scale": {
+            "Flags": 0,
+            "Bits16": false,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "0 0 0",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          }
+        },
+        {
+          "Position": {
+            "Flags": 96,
+            "Bits16": true,
+            "Degree": 4,
+            "Knots": "000000000006090C121212121212",
+            "StaticValues": "0 0 0",
+            "Min": "0 -26.406622 45.560467",
+            "Max": "0 -34.135937 -19.747084",
+            "Values": "0 16364 60358 0 38699 30818 0 55687 4246 0 14047 11100 0 50769 40545 0 40994 5650 0 10588 55565 0 26897 48746 0 47867 64344"
+          },
+          "Rotation": {
+            "Flags": 6,
+            "Quantization": 2,
+            "Degree": 0,
+            "Knots": "",
+            "Points": "E0EF611DA9B9"
+          },
+          "Scale": {
+            "Flags": 34,
+            "Bits16": false,
+            "Degree": 1,
+            "Knots": "0000010101090A0B101212",
+            "StaticValues": "0 0 0",
+            "Min": "0 -34.772884 0",
+            "Max": "0 -22.05143 0",
+            "Values": "0 61 0 0 58 0 0 209 0 0 10 0 0 152 0 0 101 0 0 247 0 0 28 0 0 234 0"
+          }
+        }
+      ],
+      "Floats": []
+    }
+  ],
+  [
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 86,
+            "Bits16": false,
+            "Degree": 0,
+            "Knots": "000102030305050505",
+            "StaticValues": "0 -8.765757 0",
+            "Min": "20.89343 0 3.0162752",
+            "Max": "-41.024845 0 -36.702473",
+            "Values": "208 0 8 76 0 72 79 0 114 201 0 71 3 0 210 36 0 72 180 0 168 232 0 128"
+          },
+          "Rotation": {
+            "Flags": 28,
+            "Quantization": 5,
+            "Degree": 0,
+            "Knots": "000002020203040405",
+            "Points": "B828873E780440BF122112BF7816C23E76D23A3F48A50D3EA05A4DBFB0287EBE20DBD93EC29C083F3059B3BD96CE2F3FF6FD7BBFD04A803DE0AA31BED080553F205C49BF20CA66BFFC14D5BE0062023EB426023F00DB323C0C5EF1BE48D4F2BE7031FA3EB8CD4B3FAE000B3FD688783F443E95BE906B223FC8B8613EE673363F"
+          },
+          "Scale": {
+            "Flags": 17,
+            "Bits16": true,
+            "Degree": 1,
+            "Knots": "00000001040505",
+            "StaticValues": "0 0 0",
+            "Min": "9.789628 0 0",
+            "Max": "37.04196 0 0",
+            "Values": "54226 0 0 39897 0 0 24122 0 0 38188 0 0 47140 0 0"
+          }
+        }
+      ],
+      "Floats": [
+        {
+          "Mask": 16,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": false,
+            "Degree": 3,
+            "Knots": "000000000001020204040505050505",
+            "StaticValues": "0 0 0",
+            "Min": "3.4300625 0 0",
+            "Max": "35.675037 0 0",
+            "Values": "254 0 0 212 0 0 17 0 0 5 0 0 165 0 0 176 0 0 29 0 0 81 0 0 203 0 0 193 0 0 228 0 0"
+          }
+        }
+      ]
+    },
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 84,
+            "Bits16": false,
+            "Degree": 1,
+            "Knots": "00000001050505",
+            "StaticValues": "0 0 0",
+            "Min": "-26.274002 0 0.77102184",
+            "Max": "17.68633 0 42.634098",
+            "Values": "119 0 212 33 0 225 113 0 187 201 0 102 31 0 32"
+          },
+          "Rotation": {
+            "Flags": 254,
+            "Quantization": 1,
+            "Degree": 4,
+            "Knots": "0000000000000001010203050505050505",
+            "Points": "E77F809288962A656CE6A5FFE7A2765E86FB03501E10B2AABED8889386F26C613FBF9B1B5900406C03DC354A9711967F1504DF26B1BBA679A7DD2DF4"
+          },
+          "Scale": {
+            "Flags": 0,
+            "Bits16": false,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "0 0 0",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          }
+        }
+      ],
+      "Floats": [
+        {
+          "Mask": 2,
+          "StaticValue": 0,
+          "Spline": null
+        }
+      ]
+    },
+    {
+      "Transforms": [
+        {
+          "Position": {
+            "Flags": 0,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "",
+            "StaticValues": "0 0 0",
+            "Min": "0 0 0",
+            "Max": "0 0 0",
+            "Values": ""
+          },
+          "Rotation": {
+            "Flags": 57,
+            "Quantization": 2,
+            "Degree": 3,
+            "Knots": "0000000003040405050505",
+            "Points": "F9710B698799480B10937DB7DFE820754B8B4BF11D5A666F6D5D917562A6358B6E44DE4E41EC05315EDD"
+          },
+          "Scale": {
+            "Flags": 86,
+            "Bits16": true,
+            "Degree": 2,
+            "Knots": "00000003050505",
+            "StaticValues": "0 -6.243062 0",
+            "Min": "45.96497 0 17.567074",
+            "Max": "40.184486 0 -4.601568",
+            "Values": "30031 0 62880 11334 0 5651 41257 0 42531 441 0 51535"
+          }
+        }
+      ],
+      "Floats": [
+        {
+          "Mask": 3,
+          "StaticValue": -0.3670771,
+          "Spline": null
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "Transforms": [],
+      "Floats": []
+    },
+    {
+      "Transforms": [],
+      "Floats": []
+    },
+    {
+      "Transforms": [],
+      "Floats": []
+    }
+  ],
+  [
+    {
+      "Transforms": [],
+      "Floats": []
+    }
+  ],
+  [
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 0,
+          "StaticValue": 0,
+          "Spline": null
+        },
+        {
+          "Mask": 18,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 2,
+            "Knots": "0000000000000001020202",
+            "StaticValues": "0 0 0",
+            "Min": "24.904663 0 0",
+            "Max": "41.12072 0 0",
+            "Values": "22474 0 0 21987 0 0 50209 0 0 28611 0 0 30810 0 0 33872 0 0 55668 0 0 20171 0 0"
+          }
+        }
+      ]
+    },
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 18,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 0,
+            "Knots": "00000202020202",
+            "StaticValues": "0 0 0",
+            "Min": "-28.032906 0 0",
+            "Max": "-28.269423 0 0",
+            "Values": "22913 0 0 2435 0 0 8778 0 0 14494 0 0 21801 0 0 38475 0 0"
+          }
+        },
+        {
+          "Mask": 0,
+          "StaticValue": 0,
+          "Spline": null
+        }
+      ]
+    },
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 16,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": false,
+            "Degree": 3,
+            "Knots": "000000000000010101020202020202",
+            "StaticValues": "0 0 0",
+            "Min": "25.063229 0 0",
+            "Max": "-2.601713 0 0",
+            "Values": "85 0 0 221 0 0 171 0 0 117 0 0 140 0 0 193 0 0 156 0 0 179 0 0 155 0 0 49 0 0 179 0 0"
+          }
+        },
+        {
+          "Mask": 0,
+          "StaticValue": 0,
+          "Spline": null
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 3,
+          "StaticValue": 0.51568747,
+          "Spline": null
+        },
+        {
+          "Mask": 3,
+          "StaticValue": -0.52756834,
+          "Spline": null
+        }
+      ]
+    },
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 18,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 3,
+            "Knots": "00000000030606060606",
+            "StaticValues": "0 0 0",
+            "Min": "26.264107 0 0",
+            "Max": "-49.81008 0 0",
+            "Values": "22921 0 0 42724 0 0 60230 0 0 19017 0 0 7091 0 0 47965 0 0"
+          }
+        },
+        {
+          "Mask": 18,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 2,
+            "Knots": "00000006060606",
+            "StaticValues": "0 0 0",
+            "Min": "5.154854 0 0",
+            "Max": "-3.062147 0 0",
+            "Values": "5111 0 0 13554 0 0 34141 0 0 13772 0 0"
+          }
+        }
+      ]
+    },
+    {
+      "Transforms": [],
+      "Floats": [
+        {
+          "Mask": 2,
+          "StaticValue": 0,
+          "Spline": null
+        },
+        {
+          "Mask": 18,
+          "StaticValue": 0,
+          "Spline": {
+            "Flags": 16,
+            "Bits16": true,
+            "Degree": 2,
+            "Knots": "000000000003060606",
+            "StaticValues": "0 0 0",
+            "Min": "-21.632517 0 0",
+            "Max": "0.217098 0 0",
+            "Values": "3587 0 0 21820 0 0 58725 0 0 29280 0 0 9895 0 0 57824 0 0"
+          }
+        }
+      ]
+    }
+  ]
+]

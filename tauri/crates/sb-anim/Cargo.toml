@@ -1,0 +1,14 @@
+[package]
+name = "sb-anim"
+description = "Havok animation clips: reading, playing, encoding and replacing them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+sb-havok = { path = "../sb-havok" }
+
+[dev-dependencies]
+serde_json.workspace = true

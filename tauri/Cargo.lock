@@ -602,6 +602,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
+name = "sb-anim"
+version = "3.0.0"
+dependencies = [
+ "sb-havok",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-assets"
 version = "3.0.0"
 dependencies = [
