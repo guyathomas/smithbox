@@ -32,6 +32,7 @@ sb-render = { path = "crates/sb-render" }
 sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
+sb-sound = { path = "crates/sb-sound" }
 ed-map = { path = "crates/ed-map" }
 ed-emevd = { path = "crates/ed-emevd" }
 ed-esd = { path = "crates/ed-esd" }
@@ -43,7 +44,6 @@ ed-havok = { path = "crates/ed-havok" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-projectile = { path = "crates/ed-projectile" }
-sb-sound = { path = "crates/sb-sound" }
 ed-sound = { path = "crates/ed-sound" }
 ed-tae = { path = "crates/ed-tae" }
 ed-text = { path = "crates/ed-text" }
