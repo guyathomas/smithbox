@@ -192,8 +192,7 @@ fn number_at(doc: &ParamDoc, index: usize, field: &str) -> Option<i32> {
 fn new_design(designs: &Designs, is_linked: bool, id: String, template: i32, words: &Localization) -> AcNewDesign {
     let checked = design_id(&id, words);
     let existing = checked.as_ref().ok().filter(|id| designs.has(**id)).map(|id| designs.label(*id));
-    let template = Some(template).filter(|id| designs.has(*id)).or_else(|| designs.ids().next());
-    let template = template.map(|id| AcTemplate {
+    let template = designs.template(template).map(|id| AcTemplate {
         id,
         label: designs.label(id),
         error: designs.get(id, words).err().map(|error| error.message),
@@ -254,7 +253,7 @@ fn row_of(project: &Project, row: u32) -> Result<(&ParamDoc, usize)> {
 pub struct Create {
     /// The row that the design is for, by its id in the project.
     pub row: u32,
-    /// The ID of the design to copy.
+    /// The design to copy. If there is none with this ID, the first one is.
     pub template: i32,
     pub id: String,
 }
@@ -268,7 +267,8 @@ fn create(project: &mut Project, args: Create) -> Result<Changes> {
     if designs.has(id) {
         return Err(AppError::conflict(words.format("PARAM_AcAssembly_New_ID_Exists", &[&designs.label(id)])));
     }
-    let mut design = designs.get(args.template, &words)?.design.clone();
+    let template = designs.template(args.template).unwrap_or(args.template);
+    let mut design = designs.get(template, &words)?.design.clone();
     let (doc, index) = row_of(project, args.row)?;
     fill_from(&mut design, doc, index, &words)?;
     let link = linking(project, args.row, id)?;
@@ -386,7 +386,10 @@ fn set_part(project: &mut Project, args: SetPart) -> Result<Option<Changes>> {
 }
 
 fn stored(slot: &Slot, id: i32, words: &Localization) -> Result<i32> {
-    let too_great = || AppError::invalid(words.format("PARAM_AcAssembly_Part_Too_Great", &[&id, &Slot::MAX_ID]));
+    let too_great = || {
+        let name = words.get(slot.key);
+        AppError::invalid(words.format("PARAM_AcAssembly_Part_Too_Great", &[&name, &id, &Slot::MAX_ID]))
+    };
     slot.stored(id).ok_or_else(too_great)
 }
 
@@ -405,9 +408,10 @@ fn fill(project: &mut Project, args: Fill) -> Result<Option<Changes>> {
     })
 }
 
-/// Takes the parts from the fields of a row that mean the same.
+/// Takes the parts from the fields of a row that mean the same, for the slots that the design has.
 fn fill_from(design: &mut Design, doc: &ParamDoc, index: usize, words: &Localization) -> Result<()> {
-    for slot in &Slot::KNOWN {
+    let count = design.slots().len();
+    for slot in Slot::KNOWN.iter().filter(|slot| slot.index < count) {
         if let Some(id) = number_at(doc, index, slot.field) {
             design.set_slot(slot.index, stored(slot, if id == 0 { -1 } else { id }, words)?);
         }

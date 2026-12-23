@@ -13,8 +13,9 @@
 //! - The binder is read again for a save, and only designs with changes are replaced in it.
 //! - Designs that couldn't be read can be loaded again, without opening the project again.
 //! - A name has at most 64 characters; C# measures its field in bytes.
-//! - A design that is said to have more than 64 MB is damaged. What can't be decompressed gets one message, where C# shows
-//!   those of .NET. The compressed bytes are those of another zlib.
+//! - The designs of a binder may have 64 MB together. One that would need more is damaged.
+//! - What can't be decompressed gets one message, where C# shows those of .NET. The compressed bytes are those of another
+//!   zlib.
 //! - The page is there for every game and says that only Armored Core VI has designs. C# leaves it out.
 //! - The designs can also be saved while none is shown. All records of the paint are on the page, not in a box that opens,
 //!   and beside a part is a button to its row.

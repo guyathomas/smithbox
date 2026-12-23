@@ -7,7 +7,7 @@ use std::sync::Arc;
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Part, Project, Result};
 use sb_settings::Localization;
 
-use super::design::{Design, DesignError, AC_NAME, DATA_NAME};
+use super::design::{Design, DesignError, AC_NAME, DATA_NAME, ROOM};
 
 /// All designs of the binder. There once the tool has loaded them, as long as the params are.
 #[derive(Debug)]
@@ -66,9 +66,10 @@ pub(super) struct Change {
 /// Of entries with the same ID the first one counts.
 pub(super) fn read_all(files: impl Iterator<Item = (i32, String, Vec<u8>)>) -> Entries {
     let mut entries = BTreeMap::new();
+    let mut room = ROOM;
     for (id, name, bytes) in files {
         entries.entry(id).or_insert_with(|| {
-            let versions = Design::read(&bytes).map(|design| {
+            let versions = Design::read(&bytes, &mut room).map(|design| {
                 let stored = Arc::new(Stored { design, read: Some(bytes) });
                 Versions { saved: Some(stored.clone()), current: Some(stored) }
             });
@@ -103,6 +104,11 @@ impl Designs {
                 Err(AppError::refused(words.format("PARAM_AcAssembly_Error_Read_Design", &[&entry.name, &reason])))
             }
         }
+    }
+
+    /// The design that a new one is a copy of: the wanted one, or else the first. `None` when there is no design at all.
+    pub fn template(&self, wanted: i32) -> Option<i32> {
+        Some(wanted).filter(|id| self.has(*id)).or_else(|| self.ids().next())
     }
 
     /// The ID if no design has it, or the next free one.

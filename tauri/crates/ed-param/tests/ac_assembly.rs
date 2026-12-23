@@ -3,13 +3,15 @@
 
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 
-use ed_param::ac_assembly::design::{Design, Slot, AC_NAME, DATA_NAME};
+use ed_param::ac_assembly::design::{Design, DesignError, Slot, AC_NAME, DATA_NAME, ROOM};
 use ed_param::ac_assembly::Designs;
 use ed_param::bank::{unload, ParamBanks, ParamEditor};
+use ed_param::edit_core::{FieldEdit, ParamField, SetFields};
 use sb_containers::{BinderFile, Bnd4, DcxType};
 use sb_contract::*;
 use sb_edit::Edit;
@@ -40,6 +42,10 @@ fn from_base64(text: &str) -> Vec<u8> {
         data.extend_from_slice(&bits.to_be_bytes()[1..group.len()]);
     }
     data
+}
+
+fn read(design: &[u8]) -> std::result::Result<Design, DesignError> {
+    Design::read(design, &mut { ROOM })
 }
 
 /// In base 64 it would be longer, and as numbers nobody could read a failure.
@@ -80,7 +86,7 @@ fn designs_as_csharp_reads_and_writes_them() {
     let words = shared.get::<Localization>();
     for file in fixture::<Vec<File>>("designs.json") {
         let (name, data) = (&file.name, from_base64(&file.file));
-        let design = match (Design::read(&data), &file.error) {
+        let design = match (read(&data), &file.error) {
             (Ok(design), None) => design,
             (Err(error), Some(message)) => {
                 let is_dotnets = matches!(name.as_str(), "damaged" | "more than it holds");
@@ -108,7 +114,7 @@ fn designs_as_csharp_reads_and_writes_them() {
         }
         assert_eq!(design.plain().unwrap(), from_base64(&file.plain), "{name}");
         let written = design.to_bytes().unwrap();
-        assert_eq!(Design::read(&written).as_ref(), Ok(&design), "{name}");
+        assert_eq!(read(&written).as_ref(), Ok(&design), "{name}");
         // The compression is another one, but the sizes and what is before them are the same
         match design.is_compressed() {
             true => assert_eq!(written[..8], data[..8], "{name}"),
@@ -123,14 +129,14 @@ fn damaged_designs() {
     for file in fixture::<Vec<File>>("designs.json").iter().take(4) {
         let data = from_base64(&file.file);
         for end in 0..data.len() {
-            let _ = Design::read(&data[..end]);
+            let _ = read(&data[..end]);
         }
         for at in 0..data.len().min(600) {
             for byte in [0, 0xFF] {
                 let mut data = data.clone();
                 data[at] = byte;
-                if let Ok(design) = Design::read(&data) {
-                    assert_eq!(Design::read(&design.to_bytes().unwrap()), Ok(design), "{} at {at}", file.name);
+                if let Ok(design) = read(&data) {
+                    assert_eq!(read(&design.to_bytes().unwrap()), Ok(design), "{} at {at}", file.name);
                 }
             }
         }
@@ -242,6 +248,16 @@ impl World {
         })
     }
 
+    /// Gives a row of `CharaInitParam` another part.
+    fn equip(&self, row: i32, field: &str, id: i32) {
+        let row = self.row(row);
+        self.edit(|project| {
+            let field = ParamField::of(project.parts.get::<ParamBanks>()?.find(row).unwrap().0.param(), field).unwrap();
+            let action = SetFields::new(project, vec![FieldEdit { row, field, value: Value::I32(id) }])?.unwrap();
+            project.execute(HISTORY, Box::new(action))
+        });
+    }
+
     fn show(&self, row: i32) {
         self.show_param("CharaInitParam");
         let rows = [self.row(row)];
@@ -260,6 +276,11 @@ impl World {
 
     fn panel_with(&self, typed: Json, template: i32) -> Json {
         self.tool("panel", json!({ "view": 0, "typed": typed, "template": template })).unwrap()
+    }
+
+    /// How a design is listed.
+    fn label(&self, id: i32) -> String {
+        self.read(|project| project.parts.get::<Designs>().unwrap().label(id))
     }
 
     fn history(&self, what: &str) {
@@ -388,7 +409,7 @@ fn edits_and_the_saved_binder_as_in_csharp() {
         let steps = world.steps().len();
         let what = format!("{} {}", step.command, step.arguments);
         world.tool(&step.command, args).unwrap();
-        let file = content(&Design::read(&from_base64(&step.file)).unwrap());
+        let file = content(&read(&from_base64(&step.file)).unwrap());
         assert_eq!(world.design(step.design), file, "{what}");
         assert_eq!(world.steps().len() - steps, usize::from(step.is_step), "{what}");
         expected.insert(step.design, file);
@@ -423,7 +444,7 @@ fn edits_and_the_saved_binder_as_in_csharp() {
         let name = entry.name.as_deref().unwrap().rsplit('\\').next().unwrap();
         let id = name.strip_suffix(".design").and_then(|id| id.parse::<i32>().ok());
         match id.and_then(|id| expected.get(&id)).filter(|_| !name.starts_with('0')) {
-            Some(file) => assert_eq!(content(&Design::read(&entry.bytes).unwrap()), *file, "{name}"),
+            Some(file) => assert_eq!(content(&read(&entry.bytes).unwrap()), *file, "{name}"),
             None => {
                 let old = before.iter().find(|old| old.name == entry.name).unwrap();
                 assert_eq!(entry.bytes, old.bytes, "{name} was changed by nobody");
@@ -555,6 +576,10 @@ fn creating_and_linking() {
     assert_eq!(world.steps().len(), 1);
     assert_eq!(world.unsaved(), ["CharaInitParam"]);
     assert_eq!(link(1100, "5").unwrap_err().code, ErrorCode::NotFound);
+
+    // Instead of a template that isn't there, the first one, as the panel shows it
+    world.tool("create", json!({ "row": world.row(1499), "template": 77, "id": "1499" })).unwrap();
+    assert_eq!(world.label(1499), "1499: ナイトフォール");
 }
 
 #[test]
@@ -568,12 +593,11 @@ fn what_is_refused_changes_nothing() {
     assert!(create(row, 1200, "1200").message.starts_with("This ID already has a design: 1200: LOADER 4 / Rookie."));
     assert_eq!(create(row, 1200, "0").message, "The design ID must be above 0.");
     assert_eq!(create(row, 1300, "2").message, "Couldn't read 01300.design: ASMC sizes are out of range.");
-    assert_eq!(create(row, 3, "2").code, ErrorCode::NotFound);
     assert_eq!(create(0, 1200, "2").code, ErrorCode::NotFound);
 
     let part =
         |value: &str| world.tool("part", json!({ "design": 1200, "slot": 0, "value": value })).unwrap_err().message;
-    assert_eq!(part("268435456"), "A design has no room for the ID 268435456. The greatest is 268435455.");
+    assert_eq!(part("268435456"), "Head: a design has no room for the ID 268435456. The greatest is 268435455.");
     assert!(part("1.5").starts_with("Not a valid Int32 value"));
     assert!(part("").starts_with("Not a valid Int32 value"));
     assert_eq!(world.rename(1200, &"名".repeat(65)).unwrap_err().message, "A name can have at most 64 characters.");
@@ -595,6 +619,19 @@ fn what_is_refused_changes_nothing() {
     }
     world.rename(1200, &"名".repeat(64)).unwrap();
     assert_eq!(world.steps().len(), 1);
+}
+
+/// The row can have parts for slots that a design doesn't have.
+#[test]
+fn filling_a_design_with_fewer_slots() {
+    let world = World::showing(1100);
+    world.equip(1100, "equip_Helm", 0x1000_0000);
+    let fill = |design: i32| world.tool("fill", json!({ "design": design, "row": world.row(1100) }));
+    let too_great = "Head: a design has no room for the ID 268435456. The greatest is 268435455.";
+    assert_eq!(fill(1200).unwrap_err().message, too_great);
+    // It has no slots at all
+    assert_eq!(fill(1500).unwrap(), Json::Null);
+    world.tool("create", json!({ "row": world.row(1100), "template": 1500, "id": "1100" })).unwrap();
 }
 
 /// What is shown while a colour is picked is one step in the end, or none.
@@ -721,7 +758,7 @@ fn a_binder_that_changed_since() {
     world.task("save").unwrap();
     let saved = world.saved();
     assert_eq!(saved[2].bytes, b"another");
-    assert_eq!(Design::read(&saved[3].bytes).unwrap().text(AC_NAME).unwrap(), "Mine");
+    assert_eq!(read(&saved[3].bytes).unwrap().text(AC_NAME).unwrap(), "Mine");
 
     world.rename(1200, "Mine again").unwrap();
     binder.files.remove(3);
@@ -785,6 +822,50 @@ fn a_binder_that_cannot_be_read() {
         assert!(error.starts_with("Couldn't read asmparam.designbnd: "), "{error}");
         assert_eq!(world.panel()["isLoaded"], false);
     }
+}
+
+/// A design in the container that has this many zeros in it. Compressed there is little left of them.
+fn design_of_zeros(size: usize) -> Vec<u8> {
+    let mut plain = b"---- begin ----".to_vec();
+    plain.resize(32, 0);
+    plain.extend(b"Zeros\0\0\0\0\0\0\0\0\0\0\0");
+    plain.extend((size as u32).to_le_bytes());
+    plain.resize(plain.len() + 12 + size, 0);
+    plain.extend(b"----  end  ----\0");
+    let mut zlib = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::best());
+    zlib.write_all(&plain).unwrap();
+    let compressed = zlib.finish().unwrap();
+    let mut file = b"ASMC\x22\x12\x29\0".to_vec();
+    file.extend((compressed.len() as u32).to_le_bytes());
+    file.extend((plain.len() as u32).to_le_bytes());
+    file.extend(compressed);
+    file
+}
+
+/// Each of them would be small enough.
+#[test]
+fn designs_that_would_fill_the_memory_together() {
+    let mut binder =
+        sb_containers::read_file::<Bnd4>(&fs::read(folder().join("project/game").join(BINDER)).unwrap()).unwrap().0;
+    let large = design_of_zeros(40 << 20);
+    for id in [1, 2] {
+        let entry = BinderFile::new(binder.files[0].flags, id, Some(format!("{id}.design")), large.clone());
+        binder.files.insert(0, entry);
+    }
+    let data = sb_containers::write_file(&binder, DcxType::DcxDflt10000_44_9).unwrap();
+    let regulation = fs::read(folder().join("project/game/regulation.bin")).unwrap();
+    let files = [("game/regulation.bin".to_owned(), regulation), (format!("game/{BINDER}"), data)];
+    let world = World::of(ProjectType::AC6, files.into());
+    world.load_params();
+    world.task("load").unwrap();
+    // The second one isn't read, but all others are
+    let readable: Vec<_> = world.read(|project| {
+        let (designs, words) = (project.parts.get::<Designs>().unwrap(), project.shared.get::<Localization>());
+        designs.ids().filter(|id| designs.get(*id, &words).is_ok()).collect()
+    });
+    assert_eq!(readable, [2, 1000, 1200, 1500, 9_990_004]);
+    let error = world.rename(1, "x").unwrap_err().message;
+    assert_eq!(error, "Couldn't read 1.design: ASMC sizes are out of range.");
 }
 
 #[test]

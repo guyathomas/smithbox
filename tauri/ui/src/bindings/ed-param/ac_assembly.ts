@@ -129,7 +129,7 @@ export type CreateAcDesign = {
  */
 row: number, 
 /**
- * The ID of the design to copy.
+ * The design to copy. If there is none with this ID, the first one is.
  */
 template: number, id: string, };
 

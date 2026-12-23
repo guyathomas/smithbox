@@ -12,8 +12,9 @@ use sb_settings::Localization;
 const CONTAINER: &[u8] = b"ASMC";
 /// What the header and the trailer begin with, and no section.
 const MARK: &[u8] = b"----";
-/// Far more than a design has. What is said to be larger isn't read, so that it can't fill the memory.
-const MAX_SIZE: usize = 0x400_0000;
+/// For the content of all designs of a binder: far more than they have. A few bytes of zlib can have a thousand times as many
+/// zeros in them, and the designs stay in the memory.
+pub const ROOM: usize = 0x400_0000;
 
 /// The sections with a text.
 pub const AC_NAME: &str = "AcName";
@@ -129,19 +130,21 @@ fn size(size: usize) -> IoResult<[u8; 4]> {
 
 /// What sets something does nothing when the design has no place for it.
 impl Design {
-    pub fn read(file: &[u8]) -> Result<Self, DesignError> {
+    /// Takes what is decompressed off the `room`. What is said to need more isn't read.
+    pub fn read(file: &[u8], room: &mut usize) -> Result<Self, DesignError> {
         let Some(mut rest) = file.strip_prefix(CONTAINER).filter(|rest| rest.len() >= 12) else {
             return Self::read_plain(file, None);
         };
         let container = take(&mut rest).map(i32::from_le_bytes);
         let (compressed, size) = (take_size(&mut rest), take_size(&mut rest));
         let compressed = compressed.and_then(|size| rest.get(..size)).ok_or(DesignError::Sizes)?;
-        let size = size.filter(|size| *size <= MAX_SIZE).ok_or(DesignError::Sizes)?;
+        let size = size.filter(|size| *size <= *room).ok_or(DesignError::Sizes)?;
         let mut plain = Vec::new();
         let read = ZlibDecoder::new(compressed).take(size as u64).read_to_end(&mut plain);
         if read.is_err() || plain.len() != size {
             return Err(DesignError::Compression);
         }
+        *room -= size;
         Self::read_plain(&plain, container)
     }
 
