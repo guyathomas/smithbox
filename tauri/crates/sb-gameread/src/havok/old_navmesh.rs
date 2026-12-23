@@ -2,6 +2,7 @@ use std::collections::HashSet;
 use std::fmt::Display;
 
 use crate::checker::without_end;
+use crate::havok::SLOW_STEP;
 use crate::reader::GameFileReader;
 use crate::{GameFile, GameReadReport, ReadError};
 
@@ -387,6 +388,7 @@ fn check_mesh(graph: Graph, report: &mut GameReadReport, mesh: i64, at: i64, ord
         let face = face_at + i * 0xC;
         for corner in 0..3 {
             if !is_vertex(face + corner * 2)? || !is_edge(face + 6 + corner * 2)? {
+                file.count(SLOW_STEP)?;
                 report.fatal(
                     "NGP-Index",
                     face,
@@ -407,6 +409,7 @@ fn check_mesh(graph: Graph, report: &mut GameReadReport, mesh: i64, at: i64, ord
             is_fine &= file.u16(at)? == NOTHING || is_face(at)?;
         }
         if !is_fine {
+            file.count(SLOW_STEP)?;
             report.fatal(
                 "NGP-Index",
                 edge,

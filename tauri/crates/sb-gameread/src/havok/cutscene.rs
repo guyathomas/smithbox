@@ -7,6 +7,7 @@ use sb_io::encoding::to_lower_invariant;
 
 use crate::checker::{file_name, without_end};
 use crate::formats::binder4::Entry;
+use crate::havok::SLOW_STEP;
 use crate::reader::GameFileReader;
 use crate::text::decimals;
 use crate::{GameFile, GameReadReport, ReadError};
@@ -160,8 +161,8 @@ impl<'a> Name<'a> {
         number: u32,
     ) -> Result<Self, ReadError> {
         let places = file.span(at, NAME_SIZE)?;
-        let text = match text_length(places) {
-            Some(length) => &places[..length],
+        let text = match file.inner(places).text(0, 2)? {
+            Some(text) => text,
             None => {
                 report.wrong(
                     "MQB-Name",
@@ -188,11 +189,6 @@ impl Display for Name<'_> {
     }
 }
 
-/// How many bytes of UTF-16 there are in front of the zero that ends it, if it does.
-fn text_length(data: &[u8]) -> Option<usize> {
-    data.as_chunks().0.iter().position(|unit| *unit == [0, 0]).map(|units| units * 2)
-}
-
 /// Whether the text that starts here ends in this many bytes.
 fn ends(file: GameFile, at: i64, size: i64) -> Result<bool, ReadError> {
     let end = (at + size).min(file.len());
@@ -210,6 +206,7 @@ fn check_parameters(
     owner: &dyn Display,
 ) -> Result<Option<i64>, ReadError> {
     for i in 0..count {
+        file.count(SLOW_STEP)?;
         if !has_records(file, report, at, 1, PARAMETER_SIZE, format_args!("parameters of {owner}")) {
             return Ok(None);
         }
@@ -263,6 +260,7 @@ fn check_sequences(
     }
 
     for at in (0..count).map(|i| first + i * SEQUENCE_SIZE) {
+        file.count(SLOW_STEP)?;
         let (points, point_size) = (i64::from(file.u32(at + 4)?), i64::from(file.u32(at + 0x10)?));
         let (points_at, target) = (i64::from(file.i32(at + 0x14)?), i64::from(file.i32(at + 0x18)?));
         let (kind, curve) = (file.u32(at + 8)?, file.u8(at + 0xC)?);
@@ -489,6 +487,7 @@ fn check_timelines(
     // if there is one
     let mut parents = Vec::with_capacity(count as usize);
     for i in 0..count {
+        file.count(SLOW_STEP)?;
         let at = first + i * TIMELINE_SIZE;
         let (list, events) = (i64::from(file.i32(at)?), i64::from(file.u32(at + 4)?));
         let parent = file.i32(at + 0x10)?;
@@ -579,9 +578,11 @@ fn check_paths(file: GameFile, report: &mut GameReadReport, resources: u32) -> R
 /// The ID of the MQB in the archive of a cutscene. Those below are Havok files, those above are not looked at (ER 140AB76B4).
 const BINDER_ID: u32 = 100000000;
 
-/// A path to the Havok file of a cut: its scene, cut and own number. A line break at the end is what a `$` in C# lets pass.
+/// A path to the Havok file of a cut: its scene, cut and own number. As in C#, a line break can follow, and digits are those up
+/// to U+FFFF.
 static HAVOK_PATH: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"(?i)[\\/]([^\\/]+)[\\/]cut(\d{1,4})[\\/](?:[^\\/]+[\\/])*a(\d{1,4})\.hkt\n?$")
+    const NUMBER: &str = r"([\d&&[\x{0}-\x{FFFF}]]{1,4})";
+    Regex::new(&format!(r"(?i)[\\/]([^\\/]+)[\\/]cut{NUMBER}[\\/](?:[^\\/]+[\\/])*a{NUMBER}\.hkt\n?$"))
         .expect("the pattern is right")
 });
 
@@ -624,6 +625,7 @@ pub(crate) fn check_archive(
     let scene = to_lower_invariant(file_name(name).split('.').next().unwrap_or_default());
     let ids: HashSet<u32> = entries.iter().filter_map(|entry| entry.id).collect();
     for path in paths(file.inner(data)) {
+        file.count(SLOW_STEP)?;
         let Ok(Some(parts)) = HAVOK_PATH.captures(path.as_str()) else { continue };
         if to_lower_invariant(&parts[1]) != scene {
             continue;
