@@ -83,7 +83,7 @@ fn link_of(cx: &TaskContext) -> Result<GameLink> {
     cx.read(|project| project.parts.get::<GameLink>().cloned())
 }
 
-/// How it ends is in the state. It isn't stopped halfway: the game would be left with a request.
+/// How it ends is in the state. Only the end of the project stops it halfway, which withdraws what the game was asked for.
 fn reload_world(cx: TaskContext, (): ()) -> Result<()> {
     let operation = link_of(&cx)?.begin(Activity::ReloadingWorld)?;
     let _ = operation.reload_world();
