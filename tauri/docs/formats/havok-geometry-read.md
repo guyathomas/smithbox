@@ -15,8 +15,8 @@ parity/Generators/HavokGeometryRead.cs, tests in tests/geometry_read.rs. `sb-hav
   and DS1R, hknp shapes of DS3, SDT, ER, NR and AC6
 - The physics views of each SDK (`Physics.cs`, `Primitives.cs`) as one enum, `shapes::Shape`. It goes by class, since a
   registry only has the classes C# has views for
-- `ConvexHullBuilder.Build` as `hull::convex_hull`, because reading a convex shape needs it. The rest of that file goes
-  with havok-geometry-build
+- `CollisionGeometry.ConvexHull` as `hull::convex_hull`. `ConvexHullBuilder` is another algorithm, for making shapes, and
+  goes with havok-geometry-build
 - The compressed mesh codecs that are used: packed and shared vertices, shape keys
 - `IHavokNavMesh`, `IHavokNavMeshEdit`, `NavMeshEdit` and the views behind them: faces, edges, vertices, clearance
   caches, face trees, query mediators, user edge setups, cost graphs, and the named variants of the root
