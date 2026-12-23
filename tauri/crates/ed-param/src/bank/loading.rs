@@ -16,6 +16,7 @@ use super::reading::{read_bank, Reading};
 use super::{names, pending_files, text_of, Bank, ParamBanks, ParamDoc, Which};
 use crate::assets::ParamAssets;
 use crate::edit_core::{navigate, reveal, Clipboard, ParamViews};
+use crate::ui_tables;
 
 /// The editor's id, also for the keys of its documents.
 const EDITOR: &str = "param";
@@ -144,6 +145,7 @@ fn close(project: &mut Project) -> Result<Option<ParamBanks>> {
     for doc in open {
         project.close_doc(doc)?;
     }
+    ui_tables::close(project)?;
     project.parts.remove::<Clipboard>();
     project.parts.remove::<ParamAssets>();
     Ok(project.parts.remove::<ParamBanks>())
@@ -231,7 +233,11 @@ impl Editor for ParamEditor {
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        sb_edit::save(cx, |project| pending_files(project, scope))
+        sb_edit::save(cx, |project| {
+            let mut files = pending_files(project, scope)?;
+            files.extend(ui_tables::pending_files(project));
+            Ok(files)
+        })
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
