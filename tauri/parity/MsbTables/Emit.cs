@@ -339,7 +339,11 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var names = Generator.Flat(head).FirstOrDefault(op => op.Is("name") || op.Is("raw_name"))?.Text ?? "name(utf16)";
         var encoding = names.Contains("shift_jis") ? "ShiftJis" : names.Contains("ascii") ? "Ascii" : "Utf16";
         var (paramName, version) = generator.ParamName(param.Type);
-        text.Append($"    {generator.ParamId(param)} {Names.Quote(paramName)} version {version}, names {encoding} {(!named ? "none" : unique.Contains(param.Property) ? "unique" : "as_is")},\n");
+        // Entries begin with offsets. Mostly the first is that of the name
+        var before = head.TakeWhile(op => op.Is("offset") && op.Label != "name").Count();
+        if (named && !(head.ElementAtOrDefault(before) is { Label: "name" } first && first.Is("offset")))
+            throw new NotSupportedException($"{param.Entry} doesn't begin with offsets up to that of the name");
+        text.Append($"    {generator.ParamId(param)} {Names.Quote(paramName)} version {version}, names {encoding} {(!named ? "none" : unique.Contains(param.Property) ? "unique" : "as_is")}{(named && before > 0 ? $" offset {before}" : "")},\n");
         text.Append($"    kind{generator.KindAt(param)};\n");
         text.Append($"    label |v| {Label()};\n\n");
         Doc(text, "    ", source.Summary(param.Entry));
@@ -456,6 +460,8 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             });
             return "{}";
         });
+        if (format == "{}")
+            return $"{args[0]}.to_string()";
         return $"format!(\"{format}\", {string.Join(", ", args)})";
     }
 

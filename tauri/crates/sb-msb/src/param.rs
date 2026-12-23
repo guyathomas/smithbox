@@ -80,6 +80,8 @@ pub trait Entry: Object + Layout + Clone + Debug + PartialEq {
     const VERSION: i32;
     const NAME_ENCODING: Encoding;
     const NAMES: Names;
+    /// How many offsets come before that of the name.
+    const NAME_AT: i64 = 0;
     /// In the order they are written.
     const KINDS: &'static [Kind];
 
@@ -321,8 +323,8 @@ impl<E: Entry> FileParam for Param<E> {
                 names.push(String::new());
                 continue;
             }
-            // Every entry with a name begins with its offset
-            r.set_position(start);
+            // Every entry with a name begins with offsets, one of which is that of the name
+            r.set_position(start.checked_add(E::NAME_AT * r.varint_size()).unwrap_or(-1));
             let name = r.read_varint()?;
             r.set_position(start.checked_add(name).unwrap_or(-1));
             names.push(cx.text(r, E::NAME_ENCODING)?);
@@ -331,6 +333,9 @@ impl<E: Entry> FileParam for Param<E> {
             disambiguate(&mut names);
         }
         cx.set_names(E::PARAM, names.iter().cloned().zip(kinds.iter().map(|&kind| E::KINDS[kind].name)).collect());
+        if E::NAMES == Names::AsIs && !format.last_name_wins {
+            cx.tell_apart(E::PARAM);
+        }
         r.set_position(next);
         Ok(header.entries.into_iter().zip(kinds).zip(names).map(|((start, kind), name)| (start, kind, name)).collect())
     }
@@ -354,6 +359,9 @@ impl<E: Entry> FileParam for Param<E> {
             E::PARAM,
             self.ordered().into_iter().map(|(_, entry)| (entry.name(), entry.kind().name)).collect(),
         );
+        if E::NAMES == Names::AsIs {
+            cx.tell_apart(E::PARAM);
+        }
         cx.count_instances(self.entries.iter().filter_map(|entry| entry.model_name()));
     }
 

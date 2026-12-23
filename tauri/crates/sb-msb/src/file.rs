@@ -66,6 +66,10 @@ impl ReadCx {
         self.names[param as usize] = NameList::new(names);
     }
 
+    pub(crate) fn tell_apart(&mut self, param: ParamId) {
+        self.names[param as usize].tell_apart();
+    }
+
     pub fn begin_entry(&mut self, name: String) {
         self.name = name;
     }
@@ -199,6 +203,12 @@ impl<'a> WriteCx<'a> {
         self.names[param as usize] = NameIndex::new(names);
     }
 
+    pub(crate) fn tell_apart(&mut self, param: ParamId) {
+        if !self.last_name_wins {
+            self.names[param as usize].tell_apart();
+        }
+    }
+
     pub(crate) fn count_instances(&mut self, models: impl Iterator<Item = &'a str>) {
         for model in models {
             *self.instances.entry(model).or_default() += 1;
@@ -276,11 +286,6 @@ impl<'a> WriteCx<'a> {
     /// which fails the entry later.
     pub fn index_of(&mut self, param: ParamId, kind: Option<&'static str>, name: Option<&str>) -> i32 {
         self.find(param, kind, name, if self.last_name_wins { Rule::Last } else { Rule::Exact })
-    }
-
-    /// Like `index_of`, but takes the first entry of the kind that has the name in any case (`FindIndexOfSubType`).
-    pub fn index_in(&mut self, param: ParamId, kind: Option<&'static str>, name: Option<&str>) -> i32 {
-        self.find(param, kind, name, Rule::AnyCase)
     }
 
     fn find(&mut self, param: ParamId, kind: Option<&'static str>, name: Option<&str>, rule: Rule) -> i32 {

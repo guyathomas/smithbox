@@ -75,12 +75,19 @@ fn is_digit(c: char) -> bool {
 #[derive(Debug, Default)]
 pub(crate) struct NameList {
     entries: Vec<(String, &'static str)>,
+    tell_apart: bool,
     by_kind: HashMap<&'static str, Vec<usize>>,
 }
 
 impl NameList {
     pub fn new(entries: Vec<(String, &'static str)>) -> Self {
-        Self { entries, by_kind: HashMap::new() }
+        Self { entries, tell_apart: false, by_kind: HashMap::new() }
+    }
+
+    /// For a param with duplicate names. References to one kind then say which entry they mean, as in `a {2}`, unless it
+    /// is the first with the name. C# always refers to the first, and not at all to one without a name.
+    pub fn tell_apart(&mut self) {
+        self.tell_apart = true;
     }
 
     /// The name an index stands for, or the index among entries of one kind.
@@ -90,18 +97,25 @@ impl NameList {
         }
         let index =
             usize::try_from(index).map_err(|_| Error::invalid_data(format!("{index} is not the index of an entry")))?;
-        let index = match kind {
-            None => Some(index),
-            Some(kind) => {
-                let entries = &self.entries;
-                let of_kind = self.by_kind.entry(kind).or_insert_with(|| {
-                    entries.iter().enumerate().filter(|(_, (_, k))| *k == kind).map(|(index, _)| index).collect()
-                });
-                of_kind.get(index).copied()
-            }
-        };
         // An index past the end is as good as none
-        Ok(index.and_then(|index| self.entries.get(index)).map(|(name, _)| name.clone()))
+        let Some(kind) = kind else { return Ok(self.entries.get(index).map(|(name, _)| name.clone())) };
+        let entries = &self.entries;
+        let of_kind = self.by_kind.entry(kind).or_insert_with(|| {
+            entries.iter().enumerate().filter(|(_, (_, k))| *k == kind).map(|(index, _)| index).collect()
+        });
+        let Some(name) = of_kind.get(index).map(|&index| &entries[index].0) else { return Ok(None) };
+        if self.tell_apart {
+            let earlier = of_kind[..index].iter().filter(|&&other| entries[other].0 == *name).count();
+            if earlier > 0 || name.is_empty() {
+                let numbered = format!("{name} {{{}}}", earlier + 1);
+                let lower = to_lower_invariant(&numbered);
+                // Not if an entry really has that name
+                if !of_kind.iter().any(|&other| to_lower_invariant(&entries[other].0) == lower) {
+                    return Ok(Some(numbered));
+                }
+            }
+        }
+        Ok(Some(name.clone()))
     }
 }
 
@@ -109,6 +123,7 @@ impl NameList {
 #[derive(Debug, Default)]
 pub(crate) struct NameIndex<'a> {
     entries: Vec<(&'a str, &'static str)>,
+    told_apart: bool,
     all: Option<Lookup<'a>>,
     by_kind: HashMap<&'static str, Lookup<'a>>,
 }
@@ -125,15 +140,18 @@ struct Lookup<'a> {
 pub(crate) enum Rule {
     /// The first entry with the name, or else the first whose name only differs by case.
     Exact,
-    /// The first entry whose name is the same but for case, even if a later one has the exact name.
-    AnyCase,
     /// The last entry with the exact name.
     Last,
 }
 
 impl<'a> NameIndex<'a> {
     pub fn new(entries: Vec<(&'a str, &'static str)>) -> Self {
-        Self { entries, all: None, by_kind: HashMap::new() }
+        Self { entries, told_apart: false, all: None, by_kind: HashMap::new() }
+    }
+
+    /// References can have the numbers that `NameList::tell_apart` gives.
+    pub fn tell_apart(&mut self) {
+        self.told_apart = true;
     }
 
     pub fn find(&mut self, kind: Option<&'static str>, name: &str, rule: Rule) -> Option<i32> {
@@ -144,7 +162,7 @@ impl<'a> NameIndex<'a> {
                 Lookup::new(entries.iter().filter(|(_, k)| *k == kind).map(|(name, _)| *name), rule)
             }),
         };
-        lookup.find(name, rule)
+        lookup.find(name, rule).or_else(|| if self.told_apart { lookup.find_numbered(name) } else { None })
     }
 }
 
@@ -176,6 +194,14 @@ impl<'a> Lookup<'a> {
             lower
         });
         lower.get(&to_lower_invariant(name)).copied()
+    }
+
+    /// The entry that a name such as `a {2}` means, if several are called `a`.
+    fn find_numbered(&self, name: &str) -> Option<i32> {
+        let (name, number) = name.strip_suffix('}')?.rsplit_once(" {")?;
+        let number: usize = number.parse().ok()?;
+        let mut same = self.names.iter().enumerate().filter(|(_, other)| **other == name);
+        same.nth(number.checked_sub(1)?).map(|(index, _)| index as i32)
     }
 }
 
@@ -213,13 +239,31 @@ mod tests {
     }
 
     #[test]
+    fn tells_duplicates_apart() {
+        let entries = ["a", "", "b", "a", "a", "a {2}", "", "A"].map(|name| (name, "X"));
+        let mut list = NameList::new(entries.map(|(name, kind)| (name.to_string(), kind)).into());
+        let names = |list: &mut NameList| (0..8).map(|i| list.find(Some("X"), i).unwrap().unwrap()).collect::<Vec<_>>();
+        assert_eq!(names(&mut list), entries.map(|(name, _)| name));
+        list.tell_apart();
+        let names = names(&mut list);
+        // The second "a" has to stay as in C#, because of the one that is really called "a {2}"
+        assert_eq!(names, ["a", " {1}", "b", "a", "a {3}", "a {2}", " {2}", "A"]);
+        let mut index = NameIndex::new(entries.into());
+        index.tell_apart();
+        let found = names.iter().map(|name| index.find(Some("X"), name, Rule::Exact).unwrap());
+        assert_eq!(found.collect::<Vec<_>>(), [0, 1, 2, 0, 4, 5, 6, 7]);
+    }
+
+    #[test]
     fn looks_names_up() {
         let mut index = NameIndex::new(vec![("a", "X"), ("A", "Y"), ("b", "Y"), ("A", "X")]);
         assert_eq!(index.find(None, "A", Rule::Exact), Some(1));
         assert_eq!(index.find(None, "B", Rule::Exact), Some(2));
         assert_eq!(index.find(None, "c", Rule::Exact), None);
         assert_eq!(index.find(Some("Y"), "b", Rule::Exact), Some(1));
-        assert_eq!(index.find(Some("X"), "A", Rule::AnyCase), Some(0));
+        index.tell_apart();
+        assert_eq!(index.find(Some("Y"), "A {1}", Rule::Exact), Some(0));
+        assert_eq!(index.find(Some("Y"), "A {2}", Rule::Exact), None);
         let mut last = NameIndex::new(vec![("a", ""), ("a", "")]);
         assert_eq!((last.find(None, "a", Rule::Last), last.find(None, "A", Rule::Last)), (Some(1), None));
     }

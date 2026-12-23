@@ -80,6 +80,7 @@ macro_rules! sections {
 }
 
 /// Declares the entries of a param: the struct with what they have in common, and the enum with what each kind adds.
+/// `names Utf16 unique offset 1` is for entries that begin with another offset than that of the name.
 ///
 /// ```text
 /// entries! {
@@ -98,7 +99,7 @@ macro_rules! sections {
 #[macro_export]
 macro_rules! entries {
     (
-        $param:ident $param_name:literal version $version:literal, names $encoding:ident $unique:ident,
+        $param:ident $param_name:literal version $version:literal, names $encoding:ident $unique:ident $(offset $name_at:literal)?,
         kind $(|$reader:ident| $kind_type:ident at $kind_at:expr)?;
         label |$label_self:ident| $label:expr;
         $(#[$meta:meta])*
@@ -220,6 +221,7 @@ macro_rules! entries {
                 const VERSION: i32 = $version;
                 const NAME_ENCODING: $crate::Encoding = $crate::Encoding::$encoding;
                 const NAMES: $crate::Names = $crate::names!($unique);
+                $(const NAME_AT: i64 = $name_at;)?
                 const KINDS: &'static [Kind] = KINDS;
 
                 fn new_of(kind: usize) -> Self {
@@ -470,6 +472,7 @@ macro_rules! read_op {
     ($v:ident, $r:ident, $cx:ident; refs($file:ident, $param:ident, $($field:ident),+)) => {
         $($crate::file::read_names::<$file>(&mut $v.$field, $r, $cx, $crate::ParamId::$param, None)?;)+
     };
+    // C# has another search for these, which prefers an earlier name in other case to the exact one
     ($v:ident, $r:ident, $cx:ident; refs_in($($args:tt)*)) => {
         $crate::read_op!($v, $r, $cx; refs($($args)*))
     };
@@ -639,19 +642,8 @@ macro_rules! write_op {
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
-    ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident.$kind:ident, $($field:ident),+)) => {
-        $($crate::file::NameField::for_names(&$v.$field, |name| {
-            let index = $cx.index_in($crate::ParamId::$param, Some(stringify!($kind)), name);
-            $cx.check_index::<$file>(index);
-            $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
-        });)+
-    };
-    ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident, $($field:ident),+)) => {
-        $($crate::file::NameField::for_names(&$v.$field, |name| {
-            let index = $cx.index_in($crate::ParamId::$param, None, name);
-            $cx.check_index::<$file>(index);
-            $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
-        });)+
+    ($v:ident, $w:ident, $cx:ident; refs_in($($args:tt)*)) => {
+        $crate::write_op!($v, $w, $cx; refs($($args)*))
     };
     ($v:ident, $w:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
         $crate::write_op!($v, $w, $cx; refs($file, $param $(.$kind)?, $field))

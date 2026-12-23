@@ -1,0 +1,7 @@
+{"types": [
+],
+"params": [
+{"name": "Models", "version": 3, "lists": {}},
+{"name": "Events", "version": 3, "lists": {}},
+{"name": "Regions", "version": 3, "lists": {}},
+{"name": "Parts", "version": 3, "lists": {}}]}
