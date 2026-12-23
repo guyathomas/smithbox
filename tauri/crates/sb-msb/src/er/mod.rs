@@ -6,13 +6,13 @@ pub mod parts;
 pub mod regions;
 pub mod routes;
 
-use crate::{msb, EmptyParam, Format, Param};
+use crate::{check_end, msb, read_file_header, write_file_header, EmptyParam, Format, Param};
 use events::Event;
 use models::Model;
 use parts::Part;
 use regions::Region;
 use routes::Route;
-use sb_io::{Error, Reader, Result, SoulsFile, Writer};
+use sb_io::{Reader, Result, SoulsFile, Writer};
 
 msb! {
     /// A map of Elden Ring.
@@ -40,32 +40,15 @@ impl SoulsFile for MapFile {
     }
 
     fn read_from(r: &mut Reader) -> Result<Self> {
-        r.big_endian = false;
-        r.varint_long = true;
-        r.assert_ascii(&["MSB "])?;
-        r.assert_i32(&[1])?;
-        r.assert_i32(&[0x10])?;
-        r.assert_bool(false)?;
-        r.assert_bool(false)?;
-        r.assert_u8(&[1])?;
-        r.assert_u8(&[0xFF])?;
-
+        read_file_header(r)?;
         let mut msb = Self::default();
-        if msb.read_params(r)? != 0 {
-            return Err(Error::invalid_data("The next param offset of the final param should be 0, but it wasn't."));
-        }
+        check_end(msb.read_params(r)?)?;
         Ok(msb)
     }
 
     fn write_to(&self, w: &mut Writer) -> Result<()> {
         self.set_format(w);
-        w.write_ascii("MSB ", false);
-        w.write_i32(1);
-        w.write_i32(0x10);
-        w.write_bool(false);
-        w.write_bool(false);
-        w.write_u8(1);
-        w.write_u8(0xFF);
+        write_file_header(w);
         self.write_params(w, false)?;
         Ok(())
     }

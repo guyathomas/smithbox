@@ -78,6 +78,10 @@ public sealed class Source
         return null;
     }
 
+    /// <summary>The declaration of a property.</summary>
+    public string Text(Type type, string property) =>
+        Members<PropertyDeclarationSyntax>(type).FirstOrDefault(p => p.Identifier.Text == property)?.ToString() ?? "";
+
     public bool HasInitializer(Type type, string property) =>
         Members<PropertyDeclarationSyntax>(type).Any(p => p.Identifier.Text == property && p.Initializer != null);
 }

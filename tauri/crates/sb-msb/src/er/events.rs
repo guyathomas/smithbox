@@ -1,4 +1,4 @@
-//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `PORTING.md`.
+//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `docs/formats/msb.md`.
 
 use crate::{entries, enums, layout, sections, structs, NoData};
 

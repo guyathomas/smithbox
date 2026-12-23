@@ -48,7 +48,8 @@ pub struct Scope<T> {
 }
 
 impl ReadCx {
-    pub(crate) fn new(length: i64) -> Self {
+    #[doc(hidden)]
+    pub fn new(length: i64) -> Self {
         Self {
             version: 0,
             names: Default::default(),
@@ -167,13 +168,14 @@ pub struct WriteCx<'a> {
     depth: usize,
     bone_names: Vec<String>,
     unresolved: Vec<String>,
-    /// Keep going when names are missing, to find all of them.
-    pub(crate) collect_missing: bool,
-    pub(crate) missing: Vec<MissingReference>,
+    collect_missing: bool,
+    missing: Vec<MissingReference>,
 }
 
 impl<'a> WriteCx<'a> {
-    pub(crate) fn new(last_name_wins: bool) -> Self {
+    /// With `collect_missing`, names that no entry has don't fail an entry, but are all noted.
+    #[doc(hidden)]
+    pub fn new(last_name_wins: bool, collect_missing: bool) -> Self {
         Self {
             version: 0,
             id: 0,
@@ -185,7 +187,7 @@ impl<'a> WriteCx<'a> {
             depth: 0,
             bone_names: Vec::new(),
             unresolved: Vec::new(),
-            collect_missing: false,
+            collect_missing,
             missing: Vec::new(),
         }
     }
@@ -211,6 +213,11 @@ impl<'a> WriteCx<'a> {
             self.missing.push(missing);
         }
         Ok(())
+    }
+
+    #[doc(hidden)]
+    pub fn into_missing(self) -> Vec<MissingReference> {
+        self.missing
     }
 
     #[doc(hidden)]
@@ -485,6 +492,41 @@ impl<const N: usize> NameField for [Option<String>; N] {
     }
 }
 
+impl NameField for Vec<Option<String>> {
+    fn set_names(&mut self, mut next: impl FnMut() -> Result<Option<String>>) -> Result<()> {
+        self.iter_mut().try_for_each(|name| name.set_names(&mut next))
+    }
+
+    fn for_names(&self, mut each: impl FnMut(Option<&str>)) {
+        self.iter().for_each(|name| each(name.as_deref()));
+    }
+}
+
+/// An index that stays visible beside the name it stands for, or an array of them.
+pub trait IndexField {
+    fn put(&mut self, position: usize, index: i32);
+}
+
+macro_rules! index_field {
+    ($($type:ty),*) => {
+        $(impl IndexField for $type {
+            fn put(&mut self, _position: usize, index: i32) {
+                *self = index as Self;
+            }
+        })*
+    };
+}
+
+index_field!(i8, u8, i16, u16, i32);
+
+impl<T: IndexField, const N: usize> IndexField for [T; N] {
+    fn put(&mut self, position: usize, index: i32) {
+        if let Some(slot) = self.get_mut(position) {
+            slot.put(0, index);
+        }
+    }
+}
+
 /// Text that may be absent, which is written as if it were empty.
 pub trait TextField: From<String> {
     fn as_text(&self) -> &str;
@@ -514,4 +556,32 @@ pub fn read_names<I: FileIndex>(
         let index = I::read(r)?.to_index();
         cx.name_at(param, kind, index)
     })
+}
+
+/// Reads indices as the names they stand for, and keeps the indices as well.
+pub fn read_shown_names<I: FileIndex>(
+    field: &mut impl NameField,
+    indices: &mut impl IndexField,
+    r: &mut Reader,
+    cx: &mut ReadCx,
+    param: ParamId,
+    kind: Option<&'static str>,
+) -> Result<()> {
+    let mut position = 0;
+    field.set_names(|| {
+        let index = I::read(r)?.to_index();
+        indices.put(position, index);
+        position += 1;
+        cx.name_at(param, kind, index)
+    })
+}
+
+/// Reads a count, then that many indices, as the names they stand for.
+pub fn read_name_list<C: FileValue + Into<i64>, I: FileIndex>(
+    r: &mut Reader,
+    cx: &mut ReadCx,
+    param: ParamId,
+) -> Result<Vec<Option<String>>> {
+    let indices = read_list::<C, I>(r)?;
+    indices.into_iter().map(|index| cx.name_at(param, None, index.to_index())).collect()
 }

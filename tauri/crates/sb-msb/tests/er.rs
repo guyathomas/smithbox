@@ -88,3 +88,26 @@ fn edits_by_name() {
     let dummy = msb.parts.of_kind("Enemy").next().unwrap().change_kind(5);
     assert_eq!((dummy.kind().name, dummy.name.as_str(), dummy.entity_group_ids[3]), ("DummyEnemy", "copy", 99));
 }
+
+#[test]
+fn damage_does_what_it_does_in_csharp() {
+    common::check_damaged_like_csharp::<MapFile>("er", |_, _| false);
+}
+
+#[test]
+fn describes_attributes() {
+    let msb = MapFile::default();
+    let attribute = |param: &str, kind: &str, field: &str, name: &str| {
+        let param = msb.param(param).unwrap();
+        let index = param.kinds().iter().position(|k| k.name == kind).unwrap();
+        param.describe_kind(index).unwrap().field(field).unwrap().attribute(name).cloned()
+    };
+    let part = attribute("Parts", "Asset", "UnkT54PartName", "MSBReference").unwrap();
+    assert_eq!(part.arg("ReferenceType"), Some("SoulsFormats.MSBE+Part"));
+    let goods = attribute("Events", "PseudoMultiplayer", "ActivateGoodsID", "MSBParamReference").unwrap();
+    assert_eq!(goods.arg("ParamName"), Some("EquipParamGoods"));
+    assert!(attribute("Routes", "MufflingPortalLink", "PortalA", "MSBRegionIDReference").is_some());
+    assert!(attribute("Parts", "ConnectCollision", "CollisionName", "NoRenderGroupInheritence").is_some());
+    assert!(attribute("Parts", "Asset", "UnkModelMaskAndAnimID", "EldenRingAssetMask").is_some());
+    assert_eq!(attribute("Parts", "Asset", "UnkT5C", "EldenRingAssetMask"), None);
+}

@@ -130,20 +130,59 @@ public sealed class Generator
         param.Head = new(entry, [("", Merged(entry, Names.Snake(entry.Name), _layout.Body(entry, _source.Reader(entry), false), _layout.Body(entry, write, true)))]);
         foreach (var kind in param.Kinds)
         {
+            // Kinds that take everything from the same class have one layout
+            var data = DataType(param, kind.Type) ?? kind.Type;
+            if (param.Kinds.FirstOrDefault(k => k.Layout?.Type == data) is { } same)
+            {
+                kind.Layout = same.Layout;
+                continue;
+            }
             var sections = new List<(string, List<Op>)>();
             foreach (var name in SectionNames(param))
             {
                 var method = Section(kind.Type, name, "Read");
                 var writer = Section(kind.Type, name, "Write");
-                if (method.Item2 == null && writer.Item2 == null)
+                var written = method.Item2 != null || writer.Item2 != null;
+                // A kind can have a section that it says it doesn't have
+                if (Has(param, kind, name) is { } has && has != written)
+                {
+                    Report.Add(kind.Type, has ? $"has no way to read and write {name}, so the C# fails" : $"says it has no {name}, so that isn't in the file");
                     continue;
-                var ops = Merged(kind.Type, $"{Names.Snake(kind.Type.Name)}_{name}",
+                }
+                if (!written)
+                    continue;
+                var ops = Merged(data, $"{Names.Snake(data.Name)}_{name}",
                     method.Item2 == null ? [] : _layout.Body(method.Item1, method.Item2, false),
                     writer.Item2 == null ? [] : _layout.Body(writer.Item1, writer.Item2, true));
                 sections.Add((name, ops));
             }
-            kind.Layout = new(kind.Type, sections);
+            kind.Layout = new(data, sections);
         }
+    }
+
+    /// <summary>What a kind answers when it is asked for a section, if it is.</summary>
+    private static bool? Has(Param param, Kind kind, string section)
+    {
+        var condition = param.Head.Sections[0].Ops.FirstOrDefault(op => op.Text == "at" && op.Body.Any(o => o.Text == $"section({section})"))?.Condition;
+        return condition != null && Layout.Member(kind.Type, condition) is PropertyInfo { SetMethod: null } property && property.PropertyType == typeof(bool)
+            ? (bool)property.GetValue(kind.New) : null;
+    }
+
+    /// <summary>The type with everything a kind adds: the class itself, or an abstract one it takes all from.</summary>
+    public Type DataType(Param param, Type kind)
+    {
+        for (var type = kind; type != param.Entry; type = type.BaseType)
+        {
+            var own = type.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly).Any(p => p.GetIndexParameters().Length == 0)
+                || _source.Methods(type).Any(m => m.Identifier.Text.StartsWith("Read") || m.Identifier.Text.StartsWith("Write"));
+            if (own)
+            {
+                // Kinds that don't have the same sections can't share a layout
+                var differ = param.Kinds.Where(k => k.Type.IsSubclassOf(type)).Select(k => string.Join(" ", SectionNames(param).Select(s => Has(param, k, s)))).Distinct().Count() > 1;
+                return differ ? kind : type;
+            }
+        }
+        return null;
     }
 
     /// <summary>The sections the entry reads itself, and those for its hooks.</summary>
@@ -197,7 +236,7 @@ public sealed class Generator
         }
     }
 
-    public string ParamId(Param param) => param.Property switch { "PartPoses" => "PartsPoses", var name => name };
+    public string ParamId(Param param) => param.Property switch { "PartPoses" => "PartsPoses", "Trees" => "MapStudioTree", var name => name };
 
     /// <summary>Where the number of the kind is, from ReadEntry.</summary>
     public string KindAt(Param param)
@@ -218,7 +257,7 @@ public sealed class Generator
         return $" |r| u{match.Groups[1].Value} at {position}";
     }
 
-    /// <summary>Writes the modules of the params. The file and the hooks are written by hand, so these only get a start.</summary>
+    /// <summary>Writes the modules of the params. The file and the hooks are finished by hand, so these are only written once.</summary>
     public void Write(string directory)
     {
         Directory.CreateDirectory(directory);
@@ -237,7 +276,8 @@ public sealed class Generator
 
     private static void Start(string path, string text)
     {
-        if (!File.Exists(path))
+        // A module without code only holds the place
+        if (!File.Exists(path) || File.ReadAllLines(path).All(l => l.Trim() == "" || l.StartsWith("//!")))
             File.WriteAllText(path, text);
     }
 
@@ -248,19 +288,66 @@ public sealed class Generator
         var fields = Params.Select(p => (p.Property, Type: $"Param<{p.Entry.Name}>", New: "Param::default()"))
             .Concat(Empty.Select(e => (e.Property, Type: "EmptyParam", New: $"EmptyParam::new({e.Item2.Version}, {Names.Quote(e.Item2.Name)})")))
             .OrderBy(f => Position(f.Property));
-        var text = new System.Text.StringBuilder();
+        var modules = Params.Select(p => "pub mod " + Names.Snake(p.Property)).Concat(Hooks.Count > 0 ? ["mod hooks"] : []).OrderBy(m => m.Split(' ')[^1], StringComparer.Ordinal);
+        var text = new System.Text.StringBuilder(string.Join(";\n", modules) + ";\n\n");
+        text.Append($"use crate::{{check_end, msb, read_file_header, write_file_header, {(Empty.Count > 0 ? "EmptyParam, " : "")}{(FileFormat().Contains("Encoding") ? "Encoding, " : "")}Format, Param}};\n");
         foreach (var param in Params.OrderBy(p => p.Property, StringComparer.Ordinal))
-            text.Append($"pub mod {Names.Snake(param.Property)};\n");
-        if (Hooks.Count > 0)
-            text.Append("mod hooks;\n");
-        text.Append($"\nuse crate::{{msb, {(Empty.Count > 0 ? "EmptyParam, " : "")}Format, Param}};\n");
-        foreach (var param in Params)
             text.Append($"use {Names.Snake(param.Property)}::{param.Entry.Name};\n");
-        text.Append("\nmsb! {\n    pub struct MapFile: Format::DEFAULT => {\n");
+        text.Append("use sb_io::{Reader, Result, SoulsFile, Writer};\n\nmsb! {\n    pub struct MapFile: " + FileFormat() + " => {\n");
         foreach (var (property, type, start) in fields)
             text.Append($"        {Names.Snake(property)} {Names.Quote(property)}: {type} = {start},\n");
-        return text.Append("    }\n}\n").ToString();
+        return text.Append("    }\n}\n").Append(Around).ToString();
     }
+
+    /// <summary>How the params are stored, from the class they all derive from.</summary>
+    private string FileFormat()
+    {
+        var param = _game.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic).First(t => t.Name.StartsWith("Param`"));
+        var (read, write) = (_source.Method(param, "Read")?.ToString() ?? "", _source.Method(param, "Write")?.ToString() ?? "");
+        var fields = new List<string>();
+        if (read.Contains("GetASCII"))
+            fields.Add("encoding: Encoding::Ascii");
+        if (read.Contains("br.AssertInt32("))
+            fields.Add("fixed_versions: true");
+        if (Regex.IsMatch(write, @"entries\[i\]\.Write\(bw, \w+\);\s*bw\.Pad\("))
+            fields.Add("align_entries: true");
+        if (_source.Method(_game, "MakeNameLookup") != null)
+            fields.Add("last_name_wins: true");
+        return fields.Count == 0 ? "Format::DEFAULT" : $"Format {{ {string.Join(", ", fields)}, ..Format::DEFAULT }}";
+    }
+
+    /// <summary>What most games have around the params.</summary>
+    private const string Around = """
+
+        impl MapFile {
+            /// The byte order and the size of offsets.
+            fn set_format(&self, w: &mut Writer) {
+                w.big_endian = false;
+                w.varint_long = true;
+            }
+        }
+
+        impl SoulsFile for MapFile {
+            fn matches(r: &mut Reader) -> Result<bool> {
+                Ok(r.data().starts_with(b"MSB "))
+            }
+
+            fn read_from(r: &mut Reader) -> Result<Self> {
+                read_file_header(r)?;
+                let mut msb = Self::default();
+                check_end(msb.read_params(r)?)?;
+                Ok(msb)
+            }
+
+            fn write_to(&self, w: &mut Writer) -> Result<()> {
+                self.set_format(w);
+                write_file_header(w);
+                self.write_params(w, false)?;
+                Ok(())
+            }
+        }
+
+        """;
 
     private string HookModule()
     {

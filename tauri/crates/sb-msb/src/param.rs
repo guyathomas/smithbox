@@ -15,8 +15,6 @@ pub enum Encoding {
 /// How the lists of a game's files are stored. The width of offsets is the reader's and writer's varint.
 #[derive(Debug, Clone, Copy)]
 pub struct Format {
-    /// The offset of the param's name comes before the number of entries.
-    pub name_first: bool,
     /// The encoding of the param's name.
     pub encoding: Encoding,
     /// The version of each param is always the same. If not, it is kept.
@@ -28,13 +26,8 @@ pub struct Format {
 }
 
 impl Format {
-    pub const DEFAULT: Self = Self {
-        name_first: false,
-        encoding: Encoding::Utf16,
-        fixed_versions: false,
-        align_entries: false,
-        last_name_wins: false,
-    };
+    pub const DEFAULT: Self =
+        Self { encoding: Encoding::Utf16, fixed_versions: false, align_entries: false, last_name_wins: false };
 }
 
 /// One of the types of entry a param can have.
@@ -204,6 +197,40 @@ pub trait FileParam {
     fn write(&self, format: &Format, w: &mut Writer, cx: &mut WriteCx) -> Result<()>;
 }
 
+/// Reads the header all games but Demon's Souls and Dark Souls have, and sets how the rest is stored.
+pub fn read_file_header(r: &mut Reader) -> Result<()> {
+    r.big_endian = false;
+    r.varint_long = true;
+    r.assert_ascii(&["MSB "])?;
+    r.assert_i32(&[1])?;
+    r.assert_i32(&[0x10])?;
+    r.assert_bool(false)?;
+    r.assert_bool(false)?;
+    r.assert_u8(&[1])?;
+    r.assert_u8(&[0xFF])?;
+    Ok(())
+}
+
+pub fn write_file_header(w: &mut Writer) {
+    w.write_ascii("MSB ", false);
+    w.write_i32(1);
+    w.write_i32(0x10);
+    w.write_bool(false);
+    w.write_bool(false);
+    w.write_u8(1);
+    w.write_u8(0xFF);
+}
+
+/// Checks what the last param gives as the offset of the next.
+pub fn check_end(offset: i64) -> Result<()> {
+    if offset != 0 {
+        return Err(Error::invalid_data(format!(
+            "There should be nothing after the last param, but it points to {offset:#X}"
+        )));
+    }
+    Ok(())
+}
+
 /// The header of a param.
 #[derive(Debug)]
 pub struct Header {
@@ -214,7 +241,8 @@ pub struct Header {
 /// Reads the header of a param with the given name, leaving the reader at the next param.
 pub fn read_header(format: &Format, r: &mut Reader, version: i32, name: &str) -> Result<Header> {
     let version = if format.fixed_versions { r.assert_i32(&[version])? } else { r.read_i32()? };
-    let (name_offset, count) = if format.name_first {
+    // The two change places with the size of offsets
+    let (name_offset, count) = if !r.varint_long {
         (r.read_varint()?, r.read_i32()?)
     } else {
         let count = r.read_i32()?;
@@ -239,7 +267,7 @@ pub fn read_header(format: &Format, r: &mut Reader, version: i32, name: &str) ->
 /// Writes the header of a param. Fill in `EntryOffset0` and so on before each entry.
 pub fn write_header(format: &Format, w: &mut Writer, version: i32, name: &str, count: usize) -> Result<()> {
     w.write_i32(version);
-    if format.name_first {
+    if !w.varint_long {
         w.reserve_varint("ParamNameOffset")?;
         w.write_i32(count as i32 + 1);
     } else {
@@ -260,7 +288,7 @@ pub fn write_header(format: &Format, w: &mut Writer, version: i32, name: &str, c
 fn min_size<E: Entry>() -> usize {
     let size = |kind| {
         let mut w = Writer::new(false);
-        let written = E::new_of(kind).write(&mut w, &mut WriteCx::new(false));
+        let written = E::new_of(kind).write(&mut w, &mut WriteCx::new(false, false));
         written.ok().map(|()| w.data().len() / 2)
     };
     (0..E::KINDS.len()).filter_map(size).min().unwrap_or_default()

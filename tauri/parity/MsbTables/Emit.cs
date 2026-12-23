@@ -18,6 +18,10 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     private readonly HashSet<Type> _done = [];
     private readonly HashSet<string> _imports = [];
 
+    /// <summary>Fields that steps read and write as they are, so not the offsets that only say where something is.</summary>
+    private readonly HashSet<string> _plain = [.. Generator.Flat(param.Head.Sections[0].Ops.Concat(param.Kinds.SelectMany(k => k.Layout.Sections.SelectMany(s => s.Ops))))
+        .Where(op => op.Is("fields") || op.Is("cast")).SelectMany(op => op.Text[(op.Text.IndexOf('(') + 1)..^1].Split(", "))];
+
     private static string FullName(Type type) => type.FullName;
 
     // ---- Fields ----
@@ -47,7 +51,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
                 continue;
             foreach (var member in layout.Used.Where(m => m.DeclaringType == t && m is FieldInfo or PropertyInfo { GetMethod.IsPublic: false }).ToList())
             {
-                if (layout.References(type).ContainsKey(member.Name) || member.Name is "InstanceCount" || member.Name.Contains("Offset"))
+                if (layout.References(type).ContainsKey(member.Name) || member.Name is "InstanceCount" || (member.Name.Contains("Offset") && !_plain.Contains(Names.Snake(member.Name))))
                     continue;
                 var (memberType, value) = member is PropertyInfo p ? (p.PropertyType, p.GetValue(instance)) : (((FieldInfo)member).FieldType, ((FieldInfo)member).GetValue(instance));
                 fields.Add(new(member, RustType(member, memberType, value), Value(member, memberType, value), " (hidden)"));
@@ -59,6 +63,9 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     private static MemberInfo Declared(PropertyInfo property) => property.DeclaringType.GetProperty(property.Name, Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
 
     private bool IsReference(MemberInfo member) => layout.References(member.DeclaringType).Values.Any(r => r.Member == member.Name);
+
+    /// <summary>Whether an array has a length of its own in every object.</summary>
+    private bool IsList(MemberInfo member, object value) => layout.Lists.Contains(member) || (value == null && !layout.Lengths.ContainsKey(member));
 
     private int Length(MemberInfo member, object value)
     {
@@ -78,7 +85,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
     {
         if (type == typeof(string))
             return value == null || IsReference(member) ? "Option<String>" : "String";
-        if (type.IsArray && !layout.Lists.Contains(member))
+        if (type.IsArray && !IsList(member, value))
             return $"[{Element(member, type.GetElementType())}; {Length(member, value)}]";
         if (type.IsArray)
             return $"Vec<{Element(member, type.GetElementType())}>";
@@ -133,7 +140,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             var optional = value == null || IsReference(member);
             return value == null ? "None" : optional ? $"Some({Text((string)value)})" : Text((string)value);
         }
-        if (type.IsArray && !layout.Lists.Contains(member))
+        if (type.IsArray && !IsList(member, value))
         {
             var length = layout.Lengths.GetValueOrDefault(member, (value as Array)?.Length ?? 0);
             var element = type.GetElementType();
@@ -291,19 +298,6 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         return ops;
     }
 
-    /// <summary>The type with everything a kind adds: the class itself, or an abstract one it takes all from.</summary>
-    private Type DataType(Type kind)
-    {
-        for (var type = kind; type != param.Entry; type = type.BaseType)
-        {
-            var own = type.GetProperties(Public | BindingFlags.DeclaredOnly).Any(p => p.GetIndexParameters().Length == 0)
-                || source.Methods(type).Any(m => m.Identifier.Text.StartsWith("Read") || m.Identifier.Text.StartsWith("Write"));
-            if (own)
-                return type;
-        }
-        return null;
-    }
-
     public string Module()
     {
         var name = param.Entry.Name;
@@ -334,7 +328,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var kinds = new StringBuilder();
         foreach (var kind in param.Kinds)
         {
-            var data = DataType(kind.Type);
+            var data = generator.DataType(param, kind.Type);
             Doc(text, "        ", source.Summary(kind.Type));
             var defaultName = kind.Type.GetProperty("Name")?.GetValue(kind.New) as string ?? "";
             var entry = $"        {kind.Type.Name}({data?.Name ?? "NoData"}) = {kind.Number}, {Names.Quote(kind.List)},";
@@ -372,7 +366,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         layoutText.Append("    }\n}\n");
 
         var body = text.ToString() + layoutText + _structs + kinds;
-        var result = new StringBuilder("//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `PORTING.md`.\n\n");
+        var result = new StringBuilder("//! Generated from the C# format by `parity/MsbTables`. Change that or the hooks instead: see `docs/formats/msb.md`.\n\n");
         if ((body.Contains("hook(") || body.Contains("hooks::")))
             result.Append("use super::hooks;\n");
         var macros = new List<string> { "entries", "layout", "sections" };
@@ -417,7 +411,7 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
         var body = method == null ? "" : string.Join(" ", Source.Statements(method).Select(s => s.WithoutTriviaText()));
         var match = System.Text.RegularExpressions.Regex.Match(body, "^return \\$\"(.*)\";$");
         if (method == null)
-            return $"String::from({Names.Quote(FullName(param.Entry))})";
+            return "v.kind().type_name.to_string()";
         if (!match.Success)
         {
             var name = Names.Snake(param.Entry.Name);
@@ -425,11 +419,13 @@ public sealed class Emit(Source source, Layout layout, Generator generator, Gene
             return $"hooks::{name}_label(v)";
         }
         var args = new List<string>();
-        var format = System.Text.RegularExpressions.Regex.Replace(match.Groups[1].Value, "\\{([\\w.]+)\\}", m =>
+        var format = System.Text.RegularExpressions.Regex.Replace(match.Groups[1].Value, "\\{([\\w.?]+)\\}", m =>
         {
             args.Add(m.Groups[1].Value switch
             {
-                "Type" => "v.kind().name", "Shape.Type" => "v.shape.name()", var member => "v." + Names.Snake(member),
+                "Type" => "v.kind().name", "Shape.Type" => "v.shape.name()",
+                var member when member.EndsWith(".Count") => $"v.{Names.Snake(member[..^6].TrimEnd('?'))}.len()", var member when Layout.Member(param.Entry, member) is { } name && Layout.TypeOf(name) == typeof(string) && IsReference(name) => $"v.{Names.Snake(member)}.as_deref().unwrap_or_default()",
+                var member => "v." + Names.Snake(member),
             });
             return "{}";
         });

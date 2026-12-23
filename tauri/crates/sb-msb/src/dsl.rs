@@ -1,4 +1,4 @@
-//! The macros the types of a game are declared with. `PORTING.md` describes every step of `layout!`.
+//! The macros the types of a game are declared with. `docs/formats/msb.md` says how to add a game.
 
 /// Declares structs with their C# names, attributes and default values. Fields can be `(private_set)` or `(hidden)`.
 ///
@@ -129,7 +129,7 @@ macro_rules! entries {
         const _: () = {
             use $crate::file::Sections;
             use $crate::private::{
-                Arc, FieldError, FieldResult, LazyLock, Node, NodeMut, Object, Reader, Result, TypeDesc, TypeRef, Value, Writer,
+                Access, Arc, FieldDesc, FieldError, FieldResult, LazyLock, Node, NodeMut, Object, Reader, Result, TypeDesc, TypeRef, Value, Writer,
             };
             use $crate::{Entry, Kind, ReadCx, WriteCx};
 
@@ -139,9 +139,14 @@ macro_rules! entries {
                 (0..KINDS.len())
                     .map(|kind| {
                         let new = $type::new_of(kind);
-                        let mut fields =
+                        let mut fields: Vec<FieldDesc> =
                             vec![$($crate::private::field_desc!(new.$field, $field_name $(($access))? $([$($attribute)*])?)),*];
-                        fields.extend(new.data.object().object_type().fields.iter().cloned());
+                        let own = new.data.object().object_type();
+                        // C# has only one property where a kind declares one again that all entries have
+                        for field in fields.iter_mut().filter(|field| own.position(&field.name).is_some()) {
+                            field.access = Access::Hidden;
+                        }
+                        fields.extend(own.fields.iter().cloned());
                         Arc::new(TypeDesc {
                             name: KINDS[kind].type_name.into(),
                             variant_of: (KINDS[kind].type_name != $name).then(|| $name.into()),
@@ -469,9 +474,17 @@ macro_rules! read_op {
         $crate::read_op!($v, $r, $cx; refs($($args)*))
     };
     ($v:ident, $r:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
-        let index = $crate::file::FileIndex::to_index(<$file as $crate::file::FileValue>::read($r)?);
-        $v.$index = index as _;
-        $v.$field = $cx.name_at($crate::ParamId::$param, $crate::kind_name!($($kind)?), index)?;
+        $crate::file::read_shown_names::<$file>(
+            &mut $v.$field,
+            &mut $v.$index,
+            $r,
+            $cx,
+            $crate::ParamId::$param,
+            $crate::kind_name!($($kind)?),
+        )?
+    };
+    ($v:ident, $r:ident, $cx:ident; ref_list($count:ident, $file:ident, $param:ident, $field:ident)) => {
+        $v.$field = $crate::file::read_name_list::<$count, $file>($r, $cx, $crate::ParamId::$param)?
     };
     ($v:ident, $r:ident, $cx:ident; count($file:ident, $field:ident)) => {
         let count = <$file as $crate::file::FileValue>::read($r)?;
@@ -518,6 +531,10 @@ macro_rules! read_op {
     };
     ($v:ident, $r:ident, $cx:ident; shape_kind($file:ident, $field:ident)) => {
         $v.$field = $crate::Shape::read_kind(<$file as $crate::file::FileValue>::read($r)?.into())?
+    };
+    ($v:ident, $r:ident, $cx:ident; simple_shape_kind($file:ident, $field:ident)) => {
+        $crate::read_op!($v, $r, $cx; shape_kind($file, $field));
+        $v.$field.refuse_composite()?;
     };
     ($v:ident, $r:ident, $cx:ident; shape_data($field:ident)) => {
         $crate::file::Layout::read(&mut $v.$field, $r, $cx)?
@@ -634,6 +651,10 @@ macro_rules! write_op {
     ($v:ident, $w:ident, $cx:ident; shown_refs($file:ident, $param:ident $(.$kind:ident)?, $field:ident, $index:ident)) => {
         $crate::write_op!($v, $w, $cx; refs($file, $param $(.$kind)?, $field))
     };
+    ($v:ident, $w:ident, $cx:ident; ref_list($count:ident, $file:ident, $param:ident, $field:ident)) => {
+        $crate::file::FileValue::write(&($v.$field.len() as $count), $w);
+        $crate::write_op!($v, $w, $cx; refs($file, $param, $field));
+    };
     ($v:ident, $w:ident, $cx:ident; count($file:ident, $field:ident)) => {
         $crate::file::FileValue::write(&($v.$field.len() as $file), $w)
     };
@@ -678,6 +699,10 @@ macro_rules! write_op {
     };
     ($v:ident, $w:ident, $cx:ident; shape_kind($file:ident, $field:ident)) => {
         <$file as $crate::file::FileValue>::write(&($v.$field.number() as $file), $w)
+    };
+    ($v:ident, $w:ident, $cx:ident; simple_shape_kind($file:ident, $field:ident)) => {
+        $v.$field.refuse_composite()?;
+        $crate::write_op!($v, $w, $cx; shape_kind($file, $field));
     };
     ($v:ident, $w:ident, $cx:ident; shape_data($field:ident)) => {
         $crate::file::Layout::write(&$v.$field, $w, $cx)?
@@ -763,6 +788,9 @@ macro_rules! present {
     ($v:ident) => {
         true
     };
+    ($v:ident any) => {
+        true
+    };
     ($v:ident shape) => {
         $v.shape.has_data()
     };
@@ -815,7 +843,8 @@ macro_rules! is_kind {
 
 /// Declares the file of a game: a struct with its params in the order of the file, their reading and writing, and
 /// [`Msb`](crate::Msb), which only shows the params with a C# name. What is around the params is up to the game's
-/// `SoulsFile` implementation.
+/// `SoulsFile` implementation. Fields for anything else the file says come before the params:
+/// `Format::DEFAULT, also { big_endian: bool = false } => {`.
 ///
 /// ```text
 /// msb! {
@@ -827,18 +856,21 @@ macro_rules! is_kind {
 /// ```
 #[macro_export]
 macro_rules! msb {
-    ($(#[$meta:meta])* pub struct $type:ident: $format:expr => {
+    ($(#[$meta:meta])* pub struct $type:ident: $format:expr $(, also {
+        $($(#[$other_meta:meta])* $other:ident: $other_type:ty = $other_default:expr),* $(,)?
+    })? => {
         $($(#[$field_meta:meta])* $field:ident $($label:literal)?: $field_type:ty = $default:expr),* $(,)?
     }) => {
         $(#[$meta])*
         #[derive(Debug, Clone, PartialEq)]
         pub struct $type {
             $($(#[$field_meta])* pub $field: $field_type,)*
+            $($($(#[$other_meta])* pub $other: $other_type,)*)?
         }
 
         impl Default for $type {
             fn default() -> Self {
-                Self { $($field: $default),* }
+                Self { $($field: $default,)* $($($other: $other_default,)*)? }
             }
         }
 
@@ -864,8 +896,7 @@ macro_rules! msb {
             ) -> $crate::private::Result<Vec<$crate::MissingReference>> {
                 use $crate::file::WriteCx;
                 use $crate::FileParam;
-                let mut cx = WriteCx::new(Self::FORMAT.last_name_wins);
-                cx.collect_missing = collect_missing;
+                let mut cx = WriteCx::new(Self::FORMAT.last_name_wins, collect_missing);
                 $(self.$field.prepare(&mut cx);)*
                 let mut first = true;
                 $(
@@ -876,7 +907,7 @@ macro_rules! msb {
                     self.$field.write(&Self::FORMAT, w, &mut cx)?;
                 )*
                 w.fill_varint("NextParamOffset", 0)?;
-                Ok(cx.missing)
+                Ok(cx.into_missing())
             }
         }
 

@@ -18,14 +18,21 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
 {
     private const BindingFlags All = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-    /// <summary>A list of entries of one kind.</summary>
-    public sealed record Kind(PropertyInfo Param, PropertyInfo List, Type Entry)
+    /// <summary>A list of entries of one kind, in a param or, with no <c>InParam</c>, instead of one.</summary>
+    public sealed record Kind(PropertyInfo Param, PropertyInfo InParam, Type Entry)
     {
-        public override string ToString() => $"{Param.Name}.{List.Name}";
+        public string List => (InParam ?? Param).Name;
+
+        public object In(object msb) => InParam == null ? Param.GetValue(msb) : InParam.GetValue(Param.GetValue(msb));
+
+        public override string ToString() => $"{Param.Name}.{List}";
     }
 
     /// <summary>Whether text can be anything, or only ASCII.</summary>
     public bool Unicode { get; init; } = true;
+
+    /// <summary>Whether a region can be made of others. The older games refuse that.</summary>
+    public bool CompositeShapes { get; init; } = true;
 
     /// <summary>Makes an empty map with the version and flags to try values with.</summary>
     public Func<T> New { get; init; } = () => new T();
@@ -38,7 +45,7 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
 
     public List<Kind> Kinds { get; }
 
-    /// <summary>The kinds a new list of which is null, which the map doesn't write.</summary>
+    /// <summary>The kinds that the map doesn't write: a new list of them is null, or GetEntries leaves it out.</summary>
     public List<Kind> Missing { get; } = [];
 
     private readonly HashSet<string> _notes = [];
@@ -53,29 +60,45 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         var msb = new T();
         foreach (var param in Properties(typeof(T)))
         {
+            if (Items(param.PropertyType) is { } item && item.DeclaringType == typeof(T))
+            {
+                Kinds.Add(new(param, null, item));
+                continue;
+            }
             foreach (var list in param.PropertyType.GetProperties(BindingFlags.Instance | BindingFlags.Public).OrderBy(p => p.MetadataToken))
             {
-                if (list.PropertyType is not { IsGenericType: true } type || type.GetGenericTypeDefinition() != typeof(List<>)
-                    || !type.GetGenericArguments()[0].IsAssignableTo(typeof(IMsbEntry)))
+                if (Items(list.PropertyType) is not { } type || !type.IsAssignableTo(typeof(IMsbEntry)))
                     continue;
-                var kind = new Kind(param, list, type.GetGenericArguments()[0]);
-                (list.GetValue(param.GetValue(msb)) == null ? Missing : Kinds).Add(kind);
+                var kind = new Kind(param, list, type);
+                (IsWritten(kind) ? Kinds : Missing).Add(kind);
             }
         }
         foreach (var kind in Missing)
-            Note($"{kind} is null in a new map");
+            Note($"{kind} isn't written");
+    }
+
+    private static Type Items(Type type) => type.IsGenericType && type.GetGenericTypeDefinition() == typeof(List<>) ? type.GetGenericArguments()[0] : null;
+
+    private static bool IsWritten(Kind kind)
+    {
+        var msb = new T();
+        var param = kind.Param.GetValue(msb);
+        if (kind.In(msb) is not IList list || param.GetType().GetMethod("GetEntries") is not { } entries)
+            return kind.In(msb) != null;
+        list.Add(Activator.CreateInstance(kind.Entry, true));
+        return ((IList)entries.Invoke(param, null)).Count > 0;
     }
 
     // ---- Maps ----
 
-    public static IList List(T msb, Kind kind) => (IList)kind.List.GetValue(kind.Param.GetValue(msb));
+    public static IList List(T msb, Kind kind) => (IList)kind.In(msb);
 
     public object Create(Kind kind, string name = null)
     {
         var entry = Activator.CreateInstance(kind.Entry, true);
         Complete(entry);
-        if (name != null)
-            ((IMsbEntry)entry).Name = name;
+        if (name != null && entry is IMsbEntry named)
+            named.Name = name;
         return entry;
     }
 
@@ -106,8 +129,8 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         var msb = New();
         foreach (var kind in Kinds.Where(k => kinds?.Invoke(k) != false))
         {
-            List(msb, kind).Add(Create(kind, $"{kind.List.Name} a"));
-            List(msb, kind).Add(Create(kind, $"{kind.List.Name} b"));
+            List(msb, kind).Add(Create(kind, $"{kind.List} a"));
+            List(msb, kind).Add(Create(kind, $"{kind.List} b"));
         }
         return msb;
     }
@@ -117,10 +140,14 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
     {
         var msb = Base(kinds);
         var list = List(msb, kind);
-        var entry = Create(kind, $"{kind.List.Name} b");
+        var entry = Create(kind, $"{kind.List} b");
         list[1] = entry;
         if (Problem(msb) is { } broken)
-            throw new InvalidOperationException($"A new entry of {kind} can't be written: {broken}");
+            {
+            // Every kind on its own, to find those to complete or leave out
+            var alone = Kinds.Where(k => kinds?.Invoke(k) != false).Select(k => (Kind: k, Problem: Problem(Base(other => other == k)))).Where(k => k.Problem != null);
+            throw new InvalidOperationException($"New entries can't be written: {string.Join("; ", alone.Select(k => $"{k.Kind}: {k.Problem}").DefaultIfEmpty(broken))}");
+        }
 
         var slots = new List<Slot>();
         Slots(slots, entry, kind.ToString(), msb);
@@ -221,8 +248,10 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         public Func<int, object> Small;
     }
 
+    /// <summary>The properties that hold something, so not those that are worked out from others.</summary>
     private static IEnumerable<PropertyInfo> Properties(Type type) => type.GetProperties(BindingFlags.Instance | BindingFlags.Public)
-        .Where(p => p.GetIndexParameters().Length == 0 && p.GetSetMethod(true) != null).OrderBy(p => p.MetadataToken);
+        .Where(p => p.GetIndexParameters().Length == 0 && (p.GetSetMethod(true) != null || p.DeclaringType.GetField($"<{p.Name}>k__BackingField", All) != null))
+        .OrderBy(p => p.MetadataToken);
 
     private void Slots(List<Slot> slots, object target, string path, T msb)
     {
@@ -241,7 +270,7 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
                     Slots(slots, property, array.GetType().GetElementType(), array.GetValue(i), v => array.SetValue(v, index), $"{here}[{i}]", msb);
                 }
             }
-            else
+            else if (property.GetSetMethod(true) != null || value is not (null or string or ValueType or IList))
                 Slots(slots, property, property.PropertyType, value, v => property.SetValue(target, v), here, msb);
         }
     }
@@ -273,7 +302,7 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
             {
                 var list = (IList)Activator.CreateInstance(type);
                 for (var i = 0; i < 3; i++)
-                    list.Add(Scalar(type.GetGenericArguments()[0]) ?? Activator.CreateInstance(type.GetGenericArguments()[0]));
+                    list.Add(Scalar(type.GetGenericArguments()[0]) ?? Item(type.GetGenericArguments()[0]));
                 return list;
             } });
         }
@@ -293,6 +322,15 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         }
     }
 
+    /// <summary>An object in a list, with other numbers but the names of a new one.</summary>
+    private object Item(Type type)
+    {
+        var item = Activator.CreateInstance(type);
+        foreach (var property in Properties(type).Where(p => p.GetSetMethod(true) != null && Scalar(p.PropertyType) != null))
+            property.SetValue(item, Scalar(property.PropertyType));
+        return item;
+    }
+
     /// <summary>The name of an entry that a property accepts.</summary>
     private string Target(MemberInfo member, Action<object> set, T msb)
     {
@@ -302,23 +340,23 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         {
             if (List(msb, kind).Count < 2)
                 continue;
-            set($"{kind.List.Name} b");
+            set($"{kind.List} b");
             if (Problem(msb) == null)
-                return $"{kind.List.Name} b";
+                return $"{kind.List} b";
         }
         return null;
     }
 
     private MSB.Shape Shape(T msb)
     {
-        var types = typeof(MSB.Shape).GetNestedTypes().Where(t => t.IsAssignableTo(typeof(MSB.Shape))).OrderBy(t => t.MetadataToken).ToList();
+        var types = typeof(MSB.Shape).GetNestedTypes().Where(t => t.IsAssignableTo(typeof(MSB.Shape)) && (CompositeShapes || t != typeof(MSB.Shape.Composite))).OrderBy(t => t.MetadataToken).ToList();
         var shape = (MSB.Shape)Activator.CreateInstance(types[_shape++ % types.Count]);
         if (shape is MSB.Shape.Composite composite)
         {
             var regions = Kinds.Where(k => k.Param.Name is "Regions").ToList();
             for (var i = 1; i < composite.Children.Length; i += 2)
             {
-                composite.Children[i].RegionName = List(msb, regions[i % regions.Count]).Count < 2 ? null : $"{regions[i % regions.Count].List.Name} b";
+                composite.Children[i].RegionName = List(msb, regions[i % regions.Count]).Count < 2 ? null : $"{regions[i % regions.Count].List} b";
                 composite.Children[i].unkShapeSubtractType = ++_next;
             }
             return shape;
@@ -388,7 +426,7 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
             {
                 if (List(read, kind) is not { Count: > 0 } list)
                     continue;
-                text.Append($"{separator}\n{Quote(kind.List.Name)}: [\n{string.Join(",\n", list.Cast<object>().Select(e => Text(types, e)))}]");
+                text.Append($"{separator}\n{Quote(kind.List)}: [\n{string.Join(",\n", list.Cast<object>().Select(e => Text(types, e)))}]");
                 separator = ",";
             }
             text.Append("}}");
@@ -397,11 +435,74 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         Write(fixtures, name, types, $"\"params\": [{text}]");
     }
 
+    /// <summary>
+    /// Writes what becomes of maps after a change, as <c>folder/damaged.txt</c>: a hash of what the C# writes after reading
+    /// them, if it can. Damage it doesn't notice has to do the same in Rust.
+    /// </summary>
+    public static void WriteDamaged(Fixtures fixtures, string folder, int times, params string[] names)
+    {
+        // A list gets the capacity that a damaged count says. Running out of memory counts as unreadable
+        AppContext.SetData("GCHeapHardLimit", 1UL << 30);
+        GC.RefreshMemoryLimit();
+        var random = new Random(times);
+        var text = new StringBuilder();
+        foreach (var name in names)
+        {
+            var bytes = File.ReadAllBytes(Path.Join(fixtures.Directory, folder, name + ".msb"));
+            text.Append($">{folder}/{name}\n");
+            for (var i = 0; i < times; i++)
+            {
+                var position = random.Next(bytes.Length / 4) * 4;
+                var damaged = bytes.ToArray();
+                // Mostly small changes, which can lead to another map that is fine
+                var change = random.Next(8) switch
+                {
+                    0 => [0xFF, 0xFF, 0xFF, 0xFF],
+                    1 => BitConverter.GetBytes(0),
+                    2 => BitConverter.GetBytes(random.Next(0x100)),
+                    3 => BitConverter.GetBytes(BitConverter.ToInt32(bytes, position) + random.Next(-3, 4)),
+                    4 => bytes.AsSpan(random.Next(bytes.Length / 4) * 4, 4).ToArray(),
+                    _ => new[] { (byte)random.Next(0x100) },
+                };
+                var cut = i % 16 == 15;
+                if (cut)
+                    damaged = damaged[..position];
+                else
+                    change.CopyTo(damaged, position);
+                BinaryReaderEx.IgnoreAsserts = i % 5 == 4;
+                text.Append($"{position:X} {(cut ? "cut" : Convert.ToHexString(change))} {Outcome(damaged)}{(BinaryReaderEx.IgnoreAsserts ? " lenient" : "")}\n");
+                BinaryReaderEx.IgnoreAsserts = false;
+            }
+        }
+        fixtures.Bytes($"{folder}/damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    private static string Outcome(byte[] bytes)
+    {
+        T map;
+        try
+        {
+            map = SoulsFile<T>.Read(bytes);
+        }
+        catch (Exception)
+        {
+            return "unreadable";
+        }
+        try
+        {
+            return map.Write().Aggregate(2166136261, (hash, b) => (hash ^ b) * 16777619).ToString("X8");
+        }
+        catch (Exception)
+        {
+            return "unwritable";
+        }
+    }
+
     /// <summary>Writes the values of new entries of every kind.</summary>
     public void WriteNew(Fixtures fixtures, string name)
     {
         var types = new List<Type>();
-        var entries = Kinds.Concat(Missing).Select(k => $"{Quote($"{k.Param.Name}.{k.List.Name}")}: {Text(types, Activator.CreateInstance(k.Entry, true))}");
+        var entries = Kinds.Concat(Missing).Select(k => $"{Quote($"{k.Param.Name}.{k.List}")}: {Text(types, Activator.CreateInstance(k.Entry, true))}");
         Write(fixtures, name, types, $"\"new\": {{\n{string.Join(",\n", entries.ToList())}}}");
     }
 
