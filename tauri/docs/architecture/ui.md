@@ -80,7 +80,7 @@ pub trait PropertyProvider: Send + Sync {
     fn columns(&self, ..) -> Result<Vec<PropertyColumn>>;                         // one unless it is overridden
     fn options(&self, project: &Project, name: &str) -> Result<Vec<Choice>>;      // for `Options::Named`
 }
-pub struct Target { pub source: String, pub objects: Vec<u32> }     // "map/entity", "param/row", "hkx/object"
+pub struct Target { pub source: String, pub objects: Vec<u32>, pub view: Option<u32> }     // view: when the rows depend on it; "map/entity", "param/row", "hkx/object"
 pub struct PropertyRow {
     pub path: String,             // sb-fields path: "EntityData.EntityID", "EntityGroupIDs[3]"
     pub name: String,             // the C# name, for search, mass edit and copying

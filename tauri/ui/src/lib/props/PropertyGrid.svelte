@@ -510,7 +510,12 @@
     color: var(--ImGui_Vanilla_Modified_Text);
   }
 
-  [data-mark='modified-back'] :global(:is(.kit-input, .kit-combo)) {
+  /* A mark is all a checkbox has */
+  [data-mark='modified'] :global(.kit-check) {
+    border-color: var(--ImGui_Vanilla_Modified_Text);
+  }
+
+  [data-mark='modified-back'] :global(:is(.kit-input, .kit-combo, .kit-check)) {
     background: var(--ParamDiffBackgroundColor);
   }
 

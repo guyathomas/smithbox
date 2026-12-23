@@ -530,7 +530,7 @@ fn lists_grow_and_shrink() {
 #[test]
 fn changes_undo_and_redo() {
     let world = World::new();
-    let target = Target { source: "test/object".to_owned(), objects: world.ids.clone() };
+    let target = Target { source: "test/object".to_owned(), objects: world.ids.clone(), view: None };
     let path = || "Children".to_owned();
     for edit in [
         PropertyEdit::Remove { path: path(), index: 0 },
