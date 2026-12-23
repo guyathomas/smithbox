@@ -52,7 +52,7 @@ pub use commands::{
 };
 pub use containers::{
     display_name, export_file_name, export_folder, folder_of, is_obsolete, is_unused, language_key, language_name,
-    language_named, language_of, languages_of, primary_language, stored_text_folder, TextFolder,
+    language_named, language_of, languages_of, primary_language, primary_language_of, stored_text_folder, TextFolder,
 };
 pub use diff::FmgDiff;
 pub use doc::{DocEdit, FmgDoc};

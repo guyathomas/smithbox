@@ -1,11 +1,12 @@
 //! What the path of a container says about it: its language, its name, whether the game uses it (`TextUtils.cs`,
 //! `TextContainerWrapper.cs`).
 
-use sb_contract::{Descriptor, ProjectType};
+use sb_contract::{Descriptor, Project, ProjectType, Result};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::names::to_file_name;
+use sb_project::project_model::ProjectModel;
 use sb_settings::settings::TextEditorSettings;
-use sb_settings::TextContainerCategory;
+use sb_settings::{Settings, TextContainerCategory};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 use ts_rs::TS;
@@ -126,6 +127,12 @@ pub fn primary_language(
     };
     let chosen = language_named(chosen, assets).filter(|language| *language != TextContainerCategory::English);
     chosen.unwrap_or(settings.TextEditor_Primary_Category)
+}
+
+/// [`primary_language`] of an open project.
+pub fn primary_language_of(project: &Project) -> Result<TextContainerCategory> {
+    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+    Ok(primary_language(game, &project.shared.get::<Settings>().text_editor, project.parts.get::<TextAssets>()?))
 }
 
 /// Dark Souls II: the folder that a file is in.

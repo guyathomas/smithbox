@@ -8,7 +8,7 @@ use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::{is_unused, primary_language, Container, FmgDoc, TextAssets, TextBanks};
+use super::{is_unused, primary_language_of, Container, FmgDoc, TextBanks};
 
 /// `SearchFilterType`
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -31,14 +31,13 @@ pub enum SearchMatch {
 /// The containers of the project to look in. A search goes through all; `for_replacement` leaves out those that aren't used
 /// while the list hides them (`TextEditor_Container_List_Hide_Unused_Containers`), so that nothing changes unseen.
 pub fn searched(project: &Project, wanted: SearchIn, for_replacement: bool) -> Result<Vec<&Container>> {
-    let (banks, assets) = (project.parts.get::<TextBanks>()?, project.parts.get::<TextAssets>()?);
-    let settings = &project.shared.get::<Settings>().text_editor;
+    let banks = project.parts.get::<TextBanks>()?;
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-    let language = primary_language(game, settings, assets);
-    let without_unused = for_replacement && settings.TextEditor_Container_List_Hide_Unused_Containers;
+    let language = primary_language_of(project)?;
+    let hides_unused = project.shared.get::<Settings>().text_editor.TextEditor_Container_List_Hide_Unused_Containers;
     let is_wanted = |container: &&Container| {
         (wanted == SearchIn::AllLanguages || container.language == language)
-            && !(without_unused && is_unused(game, &container.file.name))
+            && !(for_replacement && hides_unused && is_unused(game, &container.file.name))
     };
     Ok(banks.primary.containers().iter().filter(is_wanted).collect())
 }

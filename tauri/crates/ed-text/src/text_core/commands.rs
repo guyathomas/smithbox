@@ -6,6 +6,7 @@ use sb_contract::{
 };
 use sb_edit::Edit;
 use sb_project::project_model::ProjectModel;
+use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -278,21 +279,19 @@ pub struct DeleteArgs {
 const MOST_ENTRIES: usize = 1000;
 
 fn containers(project: &Project, (): ()) -> Result<TextContainers> {
-    let (banks, assets) = (project.parts.get::<TextBanks>()?, project.parts.get::<TextAssets>()?);
+    let banks = project.parts.get::<TextBanks>()?;
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
-    let primary = primary_language(game, &project.shared.get::<sb_settings::Settings>().text_editor, assets);
     let containers = banks.primary.containers().iter().map(|container| info(project, game, container));
     Ok(TextContainers {
         version: project.version(),
-        primary_language: language_name(primary).to_owned(),
+        primary_language: language_name(primary_language_of(project)?).to_owned(),
         containers: containers.collect::<Result<_>>()?,
     })
 }
 
 fn info(project: &Project, game: ProjectType, container: &Container) -> Result<TextContainerInfo> {
     let assets = project.parts.get::<TextAssets>()?;
-    let hides_unused =
-        project.shared.get::<sb_settings::Settings>().text_editor.TextEditor_Container_List_Hide_Unused_Containers;
+    let hides_unused = project.shared.get::<Settings>().text_editor.TextEditor_Container_List_Hide_Unused_Containers;
     // C# has no names for these files and shows "Unknown"
     let of_file = container.folder.and_then(|_| assets.file_descriptor(&container.file.name)?.display_name.clone());
     let documents = project.documents();

@@ -8,9 +8,9 @@ use parking_lot::Mutex;
 use sb_contract::services::TextLookup;
 use sb_contract::{DocId, Project, ProjectType};
 use sb_project::project_model::ProjectModel;
-use sb_settings::{Settings, TextContainerCategory};
+use sb_settings::TextContainerCategory;
 
-use super::{is_unused, primary_language, Container, FmgDoc, TextAssets, TextBanks};
+use super::{is_unused, primary_language_of, Container, FmgDoc, TextBanks};
 
 /// An entry, with where it is, so that a link can go there.
 #[derive(Debug, Clone, Copy)]
@@ -69,11 +69,7 @@ struct Known {
 
 impl Roles {
     fn of(&self, project: &Project, banks: &TextBanks, role: &str) -> Arc<[DocId]> {
-        let (Ok(model), Ok(assets)) = (project.parts.get::<ProjectModel>(), project.parts.get::<TextAssets>()) else {
-            return Arc::default();
-        };
-        let game = model.descriptor.project_type;
-        let language = primary_language(game, &project.shared.get::<Settings>().text_editor, assets);
+        let Ok(language) = primary_language_of(project) else { return Arc::default() };
         let mut known = self.0.lock();
         if (known.reads, known.language) != (banks.reads, language) || known.docs.len() > MOST_ROLES {
             *known = Known { reads: banks.reads, language, docs: HashMap::new() };
@@ -81,13 +77,15 @@ impl Roles {
         if let Some(docs) = known.docs.get(role) {
             return docs.clone();
         }
-        let docs = docs_for(game, banks, language, role);
+        let docs = docs_for(project, banks, language, role);
         known.docs.insert(role.to_owned(), docs.clone());
         docs
     }
 }
 
-fn docs_for(game: ProjectType, banks: &TextBanks, language: TextContainerCategory, role: &str) -> Arc<[DocId]> {
+fn docs_for(project: &Project, banks: &TextBanks, language: TextContainerCategory, role: &str) -> Arc<[DocId]> {
+    let Ok(model) = project.parts.get::<ProjectModel>() else { return Arc::default() };
+    let game = model.descriptor.project_type;
     let by_file = matches!(game, ProjectType::DS2 | ProjectType::DS2S);
     let of = |unused: bool| {
         let containers = banks.primary.of_language(language);
