@@ -93,6 +93,86 @@
       "Text": "Its delimiter seems to be {0}, but the CSV settings have {1}."
     },
     {
+      "Key": "PARAM_DataTransfer_Import_Into",
+      "Text": "Import into {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Input",
+      "Text": "Enter or paste a CSV first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Input_Too_Long",
+      "Text": "The CSV is too long to show here ({0}). It can be imported as it is."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Clear_Input",
+      "Text": "Clear"
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Folder",
+      "Text": "Set the folder first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Field",
+      "Text": "Choose the field first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Fields",
+      "Text": "Choose at least one field to include."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Modified_Rows",
+      "Text": "No row differs from the game's."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Output_Size",
+      "Text": "{0}: {1} rows, {2}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Output_Too_Long",
+      "Text": "This is too long to show here. Copy it to the clipboard or export it to a file."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Files_Left_Out",
+      "Text": "Files that were left out: {0}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Ignore_Missing_Rows",
+      "Text": "Ignore Missing Rows"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Ignore_Missing_Rows_TT",
+      "Text": "Leave out lines whose row the param doesn't have. Otherwise nothing is imported when there is one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Skip_Invalid_Lines",
+      "Text": "Skip Invalid Lines"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Skip_Invalid_Lines_TT",
+      "Text": "Leave out lines that aren't complete or valid. Otherwise nothing is imported when there is one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Only_Vanilla_Names",
+      "Text": "Replace Unchanged Names Only"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Only_Vanilla_Names_TT",
+      "Text": "When enabled, only rows that are called as in the game get the imported name."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Comma",
+      "Text": "Comma (,)"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Semicolon",
+      "Text": "Semicolon (;)"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Tab",
+      "Text": "Tab (\\t)"
+    },
+    {
       "Key": "PARAM_RowNames_Step_Import",
       "Text": "Import Row Names"
     },
@@ -135,6 +215,38 @@
     {
       "Key": "PARAM_RowNames_No_Aliases",
       "Text": "The values of {0} have no aliases."
+    },
+    {
+      "Key": "PARAM_RowNames_Unchanged",
+      "Text": "No names changed."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Languages",
+      "Text": "Smithbox has no row names for this game."
+    },
+    {
+      "Key": "PARAM_RowNames_Delimiter_TT",
+      "Text": "Separates the ID from the name in a file without a header. One with a header is read like an exported CSV."
+    },
+    {
+      "Key": "PARAM_RowNames_Enter_Text",
+      "Text": "Enter a text first."
+    },
+    {
+      "Key": "PARAM_RowNames_Invalid_Index",
+      "Text": "The insertion index has to be a whole number from 0 up."
+    },
+    {
+      "Key": "PARAM_RowNames_Text_To_Remove",
+      "Text": "Text to Remove"
+    },
+    {
+      "Key": "PARAM_RowNames_Inherit_Alias_Hint",
+      "Text": "Fill in the names of the selected rows from the aliases of a field's values, such as the names of particles."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Alias_Fields",
+      "Text": "This param has no field whose values have aliases."
     }
   ]
 }
