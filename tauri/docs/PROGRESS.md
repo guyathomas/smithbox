@@ -4,10 +4,11 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Now:** wave 1, the first version that runs, is complete. The maintainer tests it on Windows with real game files; what to check is at
-the end of [wave-1.md](wave-1.md).
+**Now:** wave 1 is complete: the Param Editor works from end to end. Wave 2 and the first part of wave 3 are being written in threads that
+run side by side.
 
-**Next:** the faults that this test finds, and wave 2, of which the parts below already run side by side.
+**Next:** all waves of `waves.md` in order, to the finished port without .NET. The maintainer's checks on Windows come later and hold up
+nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
 
 ## Waves
 
@@ -73,13 +74,37 @@ Shared by several streams:
 - The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: #12
 
-## Never tried yet
+## To verify by the maintainer
 
-- A real game file. Everything is compared with what the C# writes from made-up data.
-- A real Oodle library (Kraken compression: Sekiro, Elden Ring, Armored Core VI, Nightreign).
-- The program in its Windows window. A run of `tauri.yml` builds it and runs the tests on Windows, without opening it.
+Nothing here holds up the work. Everything was compared with what the C# writes from made-up data, on Linux. "Rests on it" is
+what would have to change if the check fails. Each pull request adds its own lines.
 
-The maintainer tests these with the first usable Windows build. What to check is at the end of [wave-1.md](wave-1.md).
+### On Windows, with the program
+
+| # | What to try | Rests on it |
+|---|---|---|
+| W1 | The program starts, shows the existing projects and the theme, and closes with the question about unsaved changes | every editor |
+| W2 | In a text field: Tab, Enter and a click elsewhere keep the text, Escape drops it. A button pressed right after typing works at the first click | every editor |
+| W3 | Fast keys in a large param: arrows then Delete, search then Ctrl+A. Copy and paste rows | param tools, later lists |
+| W4 | The program minimised for some minutes with unsaved changes, then closed from the taskbar: does it still ask? | app-host |
+| W5 | Saving while another program has the file open, and while the C# Smithbox has the same project open | every save |
+
+### With real game files, for each game you have
+
+| # | What to try | Rests on it |
+|---|---|---|
+| G1 | A new project in an empty folder loads its params without warnings in the log | everything that reads the game |
+| G2 | Change one value and save: the C# program shows that value as the only difference | every save of params |
+| G3 | Add, duplicate, delete and move rows, save, open in the C# program | param tools |
+| G4 | The game starts with that project and shows the change | every save |
+| G5 | The games' own maps, effects, nav meshes, face files and textures survive a save byte for byte. The formats are tested with made-up files only (`formats/`). There is no editor for them yet; a test that reads an installed game is planned | wave 3 and later |
+
+### With the real Oodle library
+
+| # | What to try | Rests on it |
+|---|---|---|
+| O1 | Elden Ring, Sekiro, Armored Core VI and Nightreign open: Kraken is read | all editors for these games |
+| O2 | The same games accept a saved file: Kraken is written | all saves for these games |
 
 ## What the local checks can't show
 
