@@ -36,6 +36,8 @@
   .shown {
     flex: 1;
     min-width: 0;
+    /* An empty text has no line */
+    min-height: var(--kit-control);
     max-height: 9rem;
     padding: 0.15rem 0.4rem;
     border: 1px solid var(--kit-line);
