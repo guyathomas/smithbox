@@ -1,0 +1,65 @@
+effect Dlse 68
+state 0
+exit 1 4 Compare[< - 0 ==,!=,<,<=,>,>= EmittersStopped[- - 0 ] ParentExists[- - 0 ]]
+action 2147483647|-|-||-|-|35,18,92|-
+  param00|Other|1|usf|37=EffectCall|-|-|-|-||-|call 35
+  param01|Other|1|usf|37=EffectCall|-|-|-|-||-|call 18
+  param02|Other|1|usf|38=ActionCall|-|-|-|-||-|call 92
+action 35|-|-||-|35||-
+action 18|-|-||-|18||-
+  param00|Int|1|usf|68=Sound|-|-|-|-||-|0
+action 92|Action92|-||-|-|-2147483648,9,43|-
+  param00|Other|1|usf|38=ActionCall|-|-|-|-||-|call -2147483648
+  param01|Other|1|usf|38=ActionCall|-|-|-|-||-|call 9
+  param02|Other|1|usf|38=ActionCall|-|-|-|-||-|call 43
+action -2147483648|-|-||-|-|2147483647,2147483647,4342|-
+  param00|Other|1|usf|37=EffectCall|-|-|-|-||-|call 2147483647
+  param01|Other|1|usf|37=EffectCall|-|-|-|-||-|call 2147483647
+  param02|Other|1|usf|37=EffectCall|-|-|-|-||-|call 4342
+action 2147483647|-|-||-|2147483647||-
+  param00|Other|1|usf|46=IntSequenceRef|-|-|-|-||-|argument 92 306
+  param01|IntList|1|usf|2=IntArray|-|-|-|-||-|[32,-2147483648,-1]
+  param02|Int|1|usf|40=Texture|texture|-|-|-||-|40a7f80000000000
+action 2147483647|-|-||-|2147483647||-
+  param00|Curve|1|usf|9=FloatSequence|-|-|-|-||-|3.0 - [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+action 4342|-|-||-|4342||-
+  param00|Other|1|usf|66=SoundRef|-|-|-|-||-|argument 45750 0
+action 9|Action9|-|l|-|-||-
+  unk00|Curve|4|uskf|18=RGBACyclicSequence|-|-|-|-||-|3.3loop - [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk01|Vector|2|usf|79=Int2|-|-|-|-||-|4036000000000000,0
+  unk02|Int|1|usf|68=Sound|-|-|-|-||-|bff0000000000000
+action 43|ParticleAppearance_Distortion|Appearance|al|-|-|2147483647,79,8679|-
+  distortionMode|Other|1|sf|38=ActionCall|-|-|-|DistortionMode_DS2|Stir=0=Confirmed in DS2: the plain distortion shader. DarkSoulsII.exe's a43 resources function (140FE3000) switches on this slot (block+3C): 0 (and any value it has no case for, e.g. 4) picks SfxDistortion, or SfxDistortion_Textured when the a43 [18] texture (block+34) loads (sprite techniques 12 / 16) (FX.md S7f). Not used in vanilla DS2.,NormalMap=1=Confirmed in DS2: normal map (Bump): DarkSoulsII.exe picks SfxDistortion_Bump, or SfxDistortion_Textured_Bump with the [18] texture (techniques 13 / 17); and DS2's a43 uses mode 1 with textureID2 s000101, f0000132's normal map (FFX plan §20.20; FX.md S7f).,Twist=2=Confirmed in DS2: twist: DarkSoulsII.exe picks SfxDistortion_Rotation (technique 15) (FX.md S7f). Not used in vanilla DS2.,Reflection=3=Confirmed in DS2: reflection: DarkSoulsII.exe picks SfxDistortion_Reflection (technique 14); FXR3 has no name for 3 (Unk3) (FX.md S7f). Not used in vanilla DS2.,Unk4=4=Confirmed in DS2: no case of its own: DarkSoulsII.exe treats it as 0, the plain distortion shader (FX.md S7f). Not used in vanilla DS2.|DarkSoulsII.exe compiles it to block +3C, DS1 ActionData 43's DistortionMode in DS1R's wide layout; values: 1 (normal map) (FFX plan §20.20).|call 2147483647
+  shapeMode|Other|1|sf|38=ActionCall|-|-|-|DistortionShape_DS2|Rectangle=0=FXR3: A flat rectangle. Not confirmed in DS2.,Hemiellipsoid=1=FXR3: Half of an ellipsoid. Not confirmed in DS2. Not used in vanilla DS2.,Ellipsoid=2=FXR3: An ellipsoid. Not confirmed in DS2. Not used in vanilla DS2.|DarkSoulsII.exe compiles it to block +40, DS1 ActionData 43's ShapeMode in DS1R's wide layout; values: 0 (FFX plan §20.20).|call 79
+  orientationMode|Other|1|sf|37=EffectCall|-|-|-|OrientationMode_DS2|South=0=FXR3: Faces global south. Not confirmed in DS2.,CameraPlane=1=FXR3: Faces the camera plane. Not confirmed in DS2.,LocalSouth=2=FXR3: Faces the -Z direction of the parent node. Not confirmed in DS2.,UnkSouth=3=FXR3: Faces global south. Not confirmed in DS2.,GlobalYaw=4=FXR3: Tries to face the camera, but is limited to rotation around the vertical global Y-axis. Not confirmed in DS2.,East=5=FXR3: Faces global east. Not confirmed in DS2. Not used in vanilla DS2.,Camera=6=FXR3: Faces the camera. Not confirmed in DS2.,LocalYaw=7=FXR3: Tries to face the camera, but is limited to rotation around the Y-axis of the parent node. Not confirmed in DS2. Not used in vanilla DS2.,Unk11=11=FXR3: Not yet tested. Not confirmed in DS2. Not used in vanilla DS2.|DarkSoulsII.exe compiles it to block +44, DS1 ActionData 43's OrientationMode in DS1R's wide layout; values: 0 / 1 (FFX plan §20.20).|call 8679
+action 2147483647|-|-||-|-||-
+action 79|ChildList1|Children|l|-|-||A child list of one: its slot is an effect call (a child node). Used as a node's children and as a state's active nodes (FFX plan §20.1); the preview reads it by type id (FfxEffectDefBuilder.ChildLists).
+action 8679|-|-||-|8679||-
+  param00|Curve|1|usf|13=FloatCubicSequence|-|-|-|-||-|6.0 - [0:0:c2554000:42090000 40517e4b:420ae000:0:42964000] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param01|Curve|4|uskf|19=RGBALinearSequence|-|-|-|-||-|4.3 - [] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  param02|Vector|2|usf|85=Tick2|-|-|-|-||-|c0456f0000000000,404e730000000000
+state 1
+action 11|Action11|-||-|-||-
+  param00|Vector|4|uskf|15=RGBA|-|-|-|-||-|c022180000000000,4052780000000000,4046fa0000000000,0
+action 0|EmptyAction|Empty|lt|-|-||No params. Fills an optional action slot that holds nothing, e.g. a node's sound or movement slot (FFX plan §20.1: 'a0 / a75 (sound)'); an effect call with id 0 is the node-level equivalent.
+action 2147483647|-|-||-|-||-
+  param00|Vector|4|uskf|15=RGBA|-|-|-|-||-|4052150000000000,c043340000000000,4052a70000000000,c04e970000000000
+  param01|Other|1|usf|59=EffectRef|-|-|-|-||-|argument -1 5
+state 2
+state 3
+exit 2 4 Compare[== - 0 ==,!=,<,<=,>,>= Compare[>= - 0 ==,!=,<,<=,>,>= ParentExists[- - 0 ] ArgumentA[- 74 3 ]] Compare[<= - 0 ==,!=,<,<=,>,>= DistanceFromCamera[- - 0 ] ArgumentB[- 23 30054 ]]]
+exit 0 4 EmittersStopped[- - 0 ]
+exit 1 4 ArgumentB[- 24 12 ]
+node Root 0 0
+list Models 
+list Textures 
+list Unknown3 39,27,2147483647
+list Actions 86
+list Effects 39487,-2147483648,31327
+action -1|-|-|l|1|-||-
+  unk00|Float|1|usf|7=Float|-|-|-|-||The same value as the effect's .sfxparam record at +0x04 (float) in 2,065 / 2,065 DS2 effects (13 distinct values: −1, 25, 40, 50, 100, 120, 200 …), FFX plan §22.8. Meaning unknown (a distance?); no 0/1 slot follows its −1 (FfxSurvey --sfxmatch, FX.md S6).|0
+  unk01|Int|1|usf|68=Sound|-|-|-|-||The same value as the effect's .sfxparam record's flag byte +0x10 in every DS2 effect (0 / 1). Meaning unknown (FfxSurvey --sfxmatch, FX.md S6).|0
+action -2|-|-|l|2|-||-
+  unk00|Other|1|usf|47=FloatRef|-|-|-|-||-|argument 18 0
+  unk01|Curve|4|uskf|18=RGBACyclicSequence|-|-|-|-||-|3.3loop - [0:c1a59000,c2115800,41bf2000,c2880400:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+  unk02|Other|1|usf|87=Tick2Ref|-|-|-|-||-|argument 7876 84

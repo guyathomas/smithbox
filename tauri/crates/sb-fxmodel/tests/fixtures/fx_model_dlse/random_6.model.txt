@@ -1,0 +1,82 @@
+effect Dlse -1
+state 0
+exit 0 2 ArgumentB[- 18 43 ]
+state 1
+action 36|RandomNodeTransform|NodeTransform|l|-|-||FXR3's RandomNodeTransform, same id: offset, rotation, then their variances (twelve floats). DS2: rotation variance 180 in about half the instances, a random full turn (FFX plan Â§20.23).
+node Root 0 0
+list Models 41643,-1,96
+list Textures -2147483648,-2147483648
+list Unknown3 2147483647
+list Actions 0
+list Effects 6
+action -1|-|-|l|1|-|92397,0|-
+  effect00|Other|1|sf|31=EffectCall|-|-|-|-||-|call 92397
+  effect01|Other|1|sf|31=EffectCall|-|-|-|-||-|call 0
+action 92397|-|-||-|92397||-
+action 0|-|-||-|0||-
+  param00|Other|1|usf|54=ActionRef|-|-|-|-||-|argument 0 -2147483648
+  param01|Other|1|usf|65=TickRef|-|-|-|-||-|argument 0 29967
+action -2|-|-|l|2|-||-
+  unk00|Float|1|usf|64=Tick|-|-|-|-||-|40448a0000000000
+  param01|Curve|1|usf|5=IntLinearSequence|-|-|-|-||-|4.0 - [0:0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+variant 84
+state 0
+exit 0 2 ArgumentB[- 18 43 ]
+state 1
+action 36|RandomNodeTransform|NodeTransform|l|-|-||FXR3's RandomNodeTransform, same id: offset, rotation, then their variances (twelve floats). DS2: rotation variance 180 in about half the instances, a random full turn (FFX plan Â§20.23).
+node Root 0 0
+list Models 41643,-1,96
+list Textures -2147483648,-2147483648
+list Unknown3 2147483647
+list Actions 0
+list Effects 6
+action -1|-|-|l|1|-|92397,0|-
+  effect00|Other|1|sf|31=EffectCall|-|-|-|-||-|call 92397
+  effect01|Other|1|sf|31=EffectCall|-|-|-|-||-|call 0
+action 92397|-|-||-|92397||-
+action 0|-|-||-|0||-
+  param00|Other|1|usf|54=ActionRef|-|-|-|-||-|argument 0 -2147483648
+  param01|Other|1|usf|65=TickRef|-|-|-|-||-|argument 0 29967
+action -2|-|-|l|2|-||-
+  unk00|Float|1|usf|64=Tick|-|-|-|-||-|40448a0000000000
+  param01|Curve|1|usf|5=IntLinearSequence|-|-|-|-||-|4.0 - [0:0:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+variant 88
+state 0
+node Root 0 0
+list Models 
+list Textures 93
+list Unknown3 
+list Actions 0,88253
+list Effects 
+action -1|-|-|l|1|-||-
+  effect00|Other|1|sf|38=IntRef|-|-|-|-||-|argument -1 2147483647
+  effect01|Curve|1|sf|5=IntLinearSequence|-|-|-|-||-|4.0 - [0:40400000:-:- 40117e4b:42640000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+action -2|-|-|lt|2|-||-
+variant 30
+state 0
+exit 0 1 Compare[!= - 0 ==,!=,<,<=,>,>= Or[|| - 0 &&,|| TotalTick[- - 0 ] Constant[- -2147483648 0 ]] Compare[>= - 0 ==,!=,<,<=,>,>= ArgumentB[- -2147483648 0 ] CurrentTick[- - 0 ]]]
+exit 62 1 ParentExists[- - 0 ]
+exit 0 1 Compare[<= - 0 ==,!=,<,<=,>,>= Constant[- -1 0 ] Compare[> - 0 ==,!=,<,<=,>,>= EmittersStopped[- - 0 ] Compare[>= - 0 ==,!=,<,<=,>,>= ParentExists[- - 0 ] Not[- - 0  ParentExists[- - 0 ]]]]]
+action 22|-|-||-|-||-
+  param00|Float|1|usf|7=Float|-|-|-|-||-|c052fc0000000000
+action 22|-|-||-|-||-
+  param00|Curve|1|usf|3=IntSequence|-|-|-|-||-|3.0 - [0:42180000:-:- 3f317e4b:42600000:-:-] - 0 - - factors=3f800000,3f800000,3f800000,3f800000 modifiers=
+node Root 0 0
+list Models 
+list Textures 
+list Unknown3 2147483647
+list Actions 
+list Effects 41485
+action -1|-|-|l|1|-||-
+  effect00|Int|1|sf|1=Int|-|-|-|-||-|bff0000000000000
+action -2|-|-|l|2|-|-1,85681,93|-
+  unk00|Other|1|usf|31=EffectCall|-|-|-|-||-|call -1
+  param01|Other|1|usf|31=EffectCall|-|-|-|-||-|call 85681
+  param02|Other|1|usf|32=ActionCall|-|-|-|-||-|call 93
+action -1|-|-||-|-1||-
+  param00|Int|1|usf|62=Sound|-|-|-|-||-|c1e0000000000000
+  param01|Other|1|usf|39=IntArrayRef|-|-|-|-||-|argument 41287 -2147483648
+  param02|Float|1|usf|7=Float|-|-|-|-||-|0
+action 85681|-|-||-|85681||-
+action 93|Action93|-|l|-|-||-
+  unk00|Int|1|usf|35=Model|model|-|-|-||-|c1e0000000000000
