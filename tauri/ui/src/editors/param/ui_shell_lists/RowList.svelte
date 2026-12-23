@@ -225,6 +225,8 @@
   )
 
   const lists = ['param/params', 'param/rows', 'param/fields']
+  // Duplicate and Delete are for the groups there
+  const withTables = [...lists, 'param/tables']
   /** False when there are no rows, so that a key can be for something else. */
   const withRows = (act: () => void) => () => (param === null ? false : act())
   const step = (down: boolean) =>
@@ -235,14 +237,14 @@
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/rows', run: () => (field ? field.focus() : false) },
     {
       id: 'SelectAll',
-      context: lists,
+      context: withTables,
       run: withRows(() => run(api.call('param/rows/select-all', { view: view.view }))),
     },
-    { id: 'Copy', context: lists, run: withRows(actions.copy) },
-    { id: 'Paste', context: lists, run: withRows(actions.paste) },
+    { id: 'Copy', context: withTables, run: withRows(actions.copy) },
+    { id: 'Paste', context: withTables, run: withRows(actions.paste) },
     { id: 'Duplicate', context: lists, run: withRows(actions.duplicate) },
     { id: 'Delete', context: lists, run: withRows(actions.remove) },
-    { id: 'Jump', context: lists, run: withRows(actions.jump) },
+    { id: 'Jump', context: withTables, run: withRows(actions.jump) },
     { id: 'Find', context: 'param', run: withRows(() => void (finding = !isDialogOpen())) },
     { id: 'Reorder_Up', context: 'param/rows', repeat: true, run: step(false) },
     { id: 'Reorder_Down', context: 'param/rows', repeat: true, run: step(true) },

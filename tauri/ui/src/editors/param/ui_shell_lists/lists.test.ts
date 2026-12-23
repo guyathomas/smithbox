@@ -5,6 +5,7 @@ import { ApiError, type ListRow } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import { shortcuts } from '$lib/shell/define'
 import type { ParamsPanel, RowsPanel } from '../../../bindings/ed-param/ui_shell_lists'
 import FindDialog from './FindDialog.svelte'
 import { rowMenu } from './menus'
@@ -402,4 +403,10 @@ test('without a table group the list says that one has to be chosen', async () =
   lists.rows['param/rows'] = []
   lists.changed(mock)
   await expect.element(page.getByText('PARAM_RowWindow_Select_Table_Group_Hint')).toBeVisible()
+})
+
+test('keys that are for the rows work in the list of table groups too', async () => {
+  await setup('rows')
+  const keys = [...shortcuts.values()].filter((shortcut) => shortcut.context?.includes('param/tables'))
+  expect(keys.map((shortcut) => shortcut.id)).toEqual(['SelectAll', 'Copy', 'Paste', 'Jump'])
 })
