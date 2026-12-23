@@ -756,6 +756,15 @@ fn texts_of_other_fields() {
 
     assert_eq!(parse("float", "75", percent).unwrap(), Value::F32(0.25));
     assert_eq!(format_field(&Value::F32(0.25), percent), "75");
+    for tenths in -1000..=1000 {
+        // All that the games have are of a few decimals. In C# they show no more than that either
+        let shown = sb_params::format_f64(f64::from(tenths) / 10.0);
+        let value = parse("float", &shown, percent).unwrap();
+        assert_eq!(format_field(&value, percent), shown);
+        assert_eq!(parse("float", &format_field(&value, percent), percent).unwrap(), value);
+    }
+    // More decimals than C# shows
+    assert_eq!(format_field(&Value::F32(0.123_456_7), percent), "87.65433");
     for (value, text) in [(0.1, "0.1"), (1e-7, "0.0000001"), (-2.5e-6, "-0.0000025"), (1e-20, "1E-20"), (1e10, "1E+10")]
     {
         assert_eq!(format_field(&Value::F32(value), plain), text);
@@ -766,6 +775,16 @@ fn texts_of_other_fields() {
         );
     }
     assert!(parse("float", "1.x", plain).is_err());
+    // A decimal point, and never 15 without a word
+    for (text, value) in [("1,5", 1.5), ("-0,25", -0.25), ("1,000", 1.0), (",5", 0.5)] {
+        assert_eq!(parse("float", text, plain).unwrap(), Value::F32(value), "{text}");
+        assert_eq!(parse("double", text, plain).unwrap(), Value::F64(value.into()), "{text}");
+    }
+    assert_eq!(parse("float", "12,5", percent).unwrap(), Value::F32(0.875));
+    for wrong in ["1,000.5", "1.000,5", "1,000,000", ","] {
+        assert_eq!(parse("float", wrong, plain).unwrap_err().code, ErrorCode::Invalid, "{wrong}");
+        assert_eq!(parse("double", wrong, plain).unwrap_err().code, ErrorCode::Invalid, "{wrong}");
+    }
 
     let step = |name: &str, value: Value, steps| {
         step_field(&ParamField::of(&param, name).unwrap(), &value, steps, plain, &words)
@@ -822,4 +841,207 @@ fn rows_with_one_id() {
     }
     let world = World::sekiro();
     world.read(|project, _| assert!(!is_table_param(project.parts.get::<ParamAssets>().unwrap(), "Bullet")));
+}
+
+#[test]
+fn back_after_a_deletion() {
+    let world = World::sekiro();
+    let can_go_back = || {
+        world.call::<serde_json::Value>("param/view/state", json!({ "view": 0 })).unwrap()["canGoBack"] == json!(true)
+    };
+    world.select("Bullet", &[4]);
+    let before = can_go_back();
+    world.run("param/row/delete", json!({ "view": 0, "rows": null }));
+    assert_eq!(can_go_back(), before);
+    assert!(world.undo());
+    assert_eq!(world.view(0, ParamView::active_row), Some(world.rows("Bullet")[4]));
+}
+
+#[test]
+fn many_rows_can_be_replaced() {
+    let world = World::sekiro();
+    let doc = world.doc("BehaviorParam");
+    let size = world.read(|_, banks| banks.doc(doc).unwrap().param().row_size().unwrap() as usize);
+    let rows = |byte: u8| (0..20_000).map(|id| DetachedRow { id, name: None, data: vec![byte; size] }).collect();
+    let insert = |byte: u8| InsertRows::new(doc, rows(byte), Place::ById(IfTaken::Replace), NewNames::Keep);
+    world.edit(|project| project.execute(HISTORY, Box::new(insert(1)))).unwrap();
+    let (before, start) = (world.dump("BehaviorParam"), std::time::Instant::now());
+    world.edit(|project| project.execute(HISTORY, Box::new(insert(2)))).unwrap();
+    // It took far longer when each row was looked for among all others
+    assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
+    assert_ne!(world.dump("BehaviorParam"), before);
+    assert!(world.undo());
+    assert_eq!(world.dump("BehaviorParam"), before);
+}
+
+#[test]
+fn a_reference_that_is_no_id_stays() {
+    let world = World::sekiro();
+    let (doc, column) = world.read(|_, banks| {
+        let float = |doc: &ed_param::bank::ParamDoc| {
+            let columns = doc.param().columns();
+            columns.iter().find(|column| column.display_type() == sb_params::paramdef::DefType::F32).copied()
+        };
+        banks.primary.docs().find_map(|doc| Some((doc.id, float(doc)?))).unwrap()
+    });
+    for (value, moved) in [(f32::NAN, f32::NAN), (1e30, 1e30), (-1.0, -1.0), (20.0, 27.0)] {
+        let uid = world
+            .edit(|project| {
+                let banks = project.parts.get::<ParamBanks>()?;
+                let param = banks.doc(doc).unwrap().param();
+                let mut row = param.copy_row(0).unwrap();
+                row.id = param.rows()[0].id;
+                column.write(&mut row.data, param.big_endian, &Value::F32(value))?;
+                let action = InsertRows::new(doc, vec![row], Place::ById(IfTaken::Next(7)), NewNames::Keep);
+                let changes = project.execute(HISTORY, Box::new(action.moving(vec![column])))?;
+                let ChangedIds::These(ids) = changes.ids else { panic!() };
+                Ok(ids[0])
+            })
+            .unwrap();
+        let found = world.read(|_, banks| field_value(banks.doc(doc).unwrap(), uid, &ParamField::Column(column)));
+        assert_eq!(found.unwrap(), Value::F32(moved));
+        assert!(world.undo());
+    }
+}
+
+/// xorshift, so that a failure comes again.
+struct Dice(u32);
+
+impl Dice {
+    fn below(&mut self, count: usize) -> usize {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 17;
+        self.0 ^= self.0 << 5;
+        self.0 as usize % count.max(1)
+    }
+}
+
+/// Edits, saves in between, and goes back and forth. Many rows have an ID that others have too.
+#[test]
+fn any_order_of_edits_can_be_undone_also_after_saving() {
+    let world = World::sekiro();
+    let name = "BehaviorParam";
+    let doc = world.doc(name);
+    let state = || world.read(|project, _| snapshot(project).0);
+    let is_unsaved = || world.read(|project, _| project.documents().unsaved("param").next().is_some());
+    let save = || {
+        let cx = TaskContext::detached(&world.host, Some(world.id));
+        let report = ParamEditor.save(&cx, SaveScope::All).unwrap();
+        assert!(report.failed.is_empty(), "{report:?}");
+        assert!(!is_unsaved());
+    };
+    let mut dice = Dice(0x5EED);
+    let mut states = vec![state()];
+    let mut kinds = [0; 9];
+    let mut saved = 0;
+    for round in 0..250 {
+        let count = world.rows(name).len();
+        let mut picked: Vec<_> = (0..1 + dice.below(4)).map(|_| dice.below(count)).collect();
+        picked.sort_unstable();
+        picked.dedup();
+        world.select(name, &picked);
+        let all = world.rows(name);
+        let ids: Vec<_> = world.read(|_, banks| banks.doc(doc).unwrap().param().rows().iter().map(|r| r.id).collect());
+        let target = all[dice.below(count)];
+        let mut kind = dice.below(9);
+        if count < 8 && kind == 3 {
+            kind = 0;
+        }
+        let view = json!({ "view": 0, "rows": null });
+        let paste = |place: serde_json::Value| {
+            world.call::<serde_json::Value>("param/row/copy", view.clone()).unwrap();
+            ("param/row/paste", json!({ "view": 0, "place": place, "select": true }))
+        };
+        let (command, args) = match kind {
+            0 => ("param/row/duplicate", view.clone()),
+            1 => paste(json!({ "kind": "AfterSelection" })),
+            2 => paste(json!({ "kind": "Offset", "offset": "0" })),
+            3 => ("param/row/delete", view.clone()),
+            4 => {
+                let args = json!({ "view": 0, "rows": null, "target": target, "after": dice.below(2) == 0 });
+                ("param/row/move", args)
+            }
+            // The ID of another row
+            5 => {
+                let id: i32 = ids[dice.below(count)];
+                ("param/row/set-id", json!({ "view": 0, "rows": null, "id": id.to_string() }))
+            }
+            6 => ("param/row/rename", json!({ "view": 0, "rows": null, "name": format!("name {round}") })),
+            7 if dice.below(5) == 0 => ("param/row/sort", json!({ "view": 0 })),
+            _ => ("param/row/reset", view.clone()),
+        };
+        let changes = world.call::<Option<serde_json::Value>>(command, args);
+        // A row that the game doesn't have can't be reset
+        let did = match changes {
+            Ok(changes) => changes.is_some(),
+            Err(error) if command == "param/row/reset" => {
+                assert_eq!(error.code, ErrorCode::NotFound);
+                false
+            }
+            Err(error) => panic!("{command}: {error}"),
+        };
+        if did {
+            kinds[kind] += 1;
+            states.push(state());
+        }
+        assert!(state() == *states.last().unwrap(), "{command} changed something and says it didn't");
+        if round == 120 {
+            save();
+            saved = states.len() - 1;
+        }
+    }
+    assert!(kinds.iter().take(7).all(|count| *count > 5), "{kinds:?}");
+
+    let redo = || world.edit(|project| project.redo(HISTORY)).unwrap().is_some();
+    // Fewer steps than the history keeps
+    let steps = states.len() - 1;
+    for at in (0..steps).rev() {
+        assert!(world.undo(), "{at}");
+        assert!(state() == states[at], "undo to {at}");
+        assert_eq!(is_unsaved(), at != saved, "{at}");
+    }
+    assert!(!world.undo());
+    // What was undone behind a save is what the next one writes
+    save();
+    for (at, expected) in states.iter().enumerate().skip(1) {
+        assert!(redo(), "{at}");
+        assert!(state() == *expected, "redo to {at}");
+        assert!(is_unsaved() || *expected == states[0], "{at}");
+    }
+    assert!(!redo());
+    for _ in 0..steps {
+        assert!(world.undo());
+    }
+    assert!(!is_unsaved());
+    let start = world.dump(name);
+    world.load();
+    assert_eq!(world.dump(name), start);
+}
+
+#[test]
+fn commands_after_the_params_were_closed() {
+    let world = World::sekiro();
+    let (doc, other) = (world.doc("Bullet"), world.doc("BehaviorParam"));
+    let row = world.select("Bullet", &[4])[0];
+    world.run("param/row/rename", json!({ "view": 0, "rows": null, "name": "first" }));
+    world.edit(ed_param::bank::unload).unwrap();
+    let rows = json!({ "view": 0, "rows": [row] });
+    for (name, args) in [
+        ("param/row/duplicate", rows.clone()),
+        ("param/row/duplicate-to", json!({ "view": 0, "rows": [row], "target": other })),
+        ("param/row/delete", rows.clone()),
+        ("param/row/copy", rows.clone()),
+        ("param/row/paste", json!({ "view": 0, "place": { "kind": "AfterSelection" }, "select": true })),
+        ("param/row/set-id", json!({ "view": 0, "rows": [row], "id": "1" })),
+        ("param/row/rename", json!({ "view": 0, "rows": [row], "name": "a" })),
+        ("param/row/move", json!({ "view": 0, "rows": [row], "target": row, "after": true })),
+        ("param/row/sort", json!({ "view": 0 })),
+        ("param/row/reset", rows),
+        ("param/reset", json!({ "param": doc })),
+        ("param/view/select-param", json!({ "view": 0, "param": doc })),
+    ] {
+        let error = world.call::<serde_json::Value>(name, args).unwrap_err();
+        assert!(!matches!(error.code, ErrorCode::Internal), "{name}: {error:?}");
+    }
+    assert!(!world.undo());
 }

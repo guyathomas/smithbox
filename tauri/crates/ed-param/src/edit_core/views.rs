@@ -184,7 +184,7 @@ impl ParamView {
         self.set_active(row);
     }
 
-    fn set_active(&mut self, row: Option<u32>) {
+    pub(super) fn set_active(&mut self, row: Option<u32>) {
         if let Some(state) = self.state_mut() {
             state.set_active(row);
             self.changed.selection = true;
