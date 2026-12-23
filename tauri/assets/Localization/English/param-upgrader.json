@@ -1,0 +1,65 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Upgrader_Status_Applying", "Text": "Applying the upgrade..." },
+    {
+      "Key": "PARAM_Upgrader_Status_Outdated",
+      "Text": "The params were changed after the check. Check for conflicts again."
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_Applied",
+      "Text": "The upgrade was applied and saved. Check the rows below: your values were kept in all of them."
+    },
+    { "Key": "PARAM_Upgrader_Conflicts_Label", "Text": "Conflicts by param" },
+    { "Key": "PARAM_Upgrader_Error_Empty_Diff", "Text": "The diff file is empty." },
+    {
+      "Key": "PARAM_Upgrader_Error_Newer_Diff",
+      "Text": "The diff file is format {0}; this version of Smithbox reads up to {1}."
+    },
+    { "Key": "PARAM_Upgrader_Error_Diff_Name", "Text": "The diff file isn't for the versions in its name." },
+    { "Key": "PARAM_Upgrader_Error_Version", "Text": "The regulation version \"{0}\" is not a number." },
+    {
+      "Key": "PARAM_Upgrader_Error_Param_Not_In_Diff",
+      "Text": "{0} is in the {1} regulation but not in the {2} -> {1} diff."
+    },
+    { "Key": "PARAM_Upgrader_Error_Param_Not_In_Regulation", "Text": "{0} is missing from the {1} regulation." },
+    { "Key": "PARAM_Upgrader_Error_Removed_Param", "Text": "{0} (removed in {1}) could not be loaded." },
+    {
+      "Key": "PARAM_Upgrader_Error_Hash",
+      "Text": "{0} does not match the version the diff was made from (the game's regulation.bin may be modified)."
+    },
+    { "Key": "PARAM_Upgrader_Error_No_ParamDef", "Text": "{0}: no paramdef for {1}." },
+    {
+      "Key": "PARAM_Upgrader_Error_Row_Size",
+      "Text": "{0}: the paramdef gives {1} byte rows for {2}, the diff expects {3}."
+    },
+    { "Key": "PARAM_Upgrader_Error_Order", "Text": "{0}: row {1} [{2}] in Order does not exist." },
+    { "Key": "PARAM_Upgrader_Error_No_Field", "Text": "Field {0} is not in the {1} row's layout." },
+    { "Key": "PARAM_Upgrader_Error_Rebuilt_Params", "Text": "Rebuilt params differ: missing {0}; extra {1}." },
+    {
+      "Key": "PARAM_Upgrader_Error_Rebuilt_Param",
+      "Text": "{0}: the older version can't be rebuilt from the diff exactly."
+    },
+    { "Key": "PARAM_Upgrader_Note_Unreadable", "Text": "{0}: could not be read ({1})." },
+    { "Key": "PARAM_Upgrader_Note_No_ParamDef", "Text": "{0}: no paramdef for param type \"{1}\"." },
+    { "Key": "PARAM_Upgrader_Note_ParamDef_Not_Fitting", "Text": "{0}: the paramdef does not fit ({1})." },
+    {
+      "Key": "PARAM_Upgrader_Note_Stored_Whole",
+      "Text": "{0}: can't be loaded in {1} (the paramdef doesn't fit); stored whole."
+    },
+    {
+      "Key": "PARAM_Upgrader_Note_Type_Changed",
+      "Text": "{0}: param type changed from {1} to {2}; the older type is used to rebuild."
+    },
+    { "Key": "PARAM_Upgrader_Note_Reordered", "Text": "{0}: rows were reordered; the full older order is stored." },
+    {
+      "Key": "PARAM_Upgrader_Note_Several_Targets",
+      "Text": "{0}: {1} matches several newer fields ({2}); no move stored."
+    },
+    { "Key": "PARAM_Upgrader_Note_Several_Sources", "Text": "{0}: {1} all match {2}; no move stored." },
+    { "Key": "PARAM_Upgrader_Note_Moved", "Text": "{0}: field moved {1} -> {2}." },
+    {
+      "Key": "PARAM_Upgrader_Note_Remapped",
+      "Text": "{0}: {1} changed from {2} to {3} on {4} of {5} rows; rows the mod added follow."
+    }
+  ]
+}
