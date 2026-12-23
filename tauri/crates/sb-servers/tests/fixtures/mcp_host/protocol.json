@@ -826,6 +826,82 @@
     "Text": null
   },
   {
+    "Name": "newest list",
+    "Method": "POST",
+    "Path": null,
+    "With": null,
+    "Headers": {
+      "MCP-Protocol-Version": "2026-07-28",
+      "Mcp-Method": "prompts/list"
+    },
+    "Body": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"prompts/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"test\",\"version\":\"1\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+    "Status": 200,
+    "ContentType": "text/event-stream",
+    "NewSession": false,
+    "Messages": [
+      {
+        "result": {
+          "prompts": [
+            {
+              "name": "edit_params",
+              "title": "Change param values",
+              "description": "Plan and make a param change (e.g. 'make every dagger 20% lighter'), checking the fields first and the result after.",
+              "arguments": [
+                {
+                  "name": "goal",
+                  "description": "What to change, in your words.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "review_changes",
+              "title": "Review the unsaved changes",
+              "description": "Summarise every unsaved change in the project and check it for problems.",
+              "arguments": []
+            },
+            {
+              "name": "place_enemy",
+              "title": "Place an enemy in a map",
+              "description": "Add an enemy to a map by copying a similar one, then show it in the map.",
+              "arguments": [
+                {
+                  "name": "map",
+                  "description": "Map ID, e.g. m10_00_00_00.",
+                  "required": true
+                },
+                {
+                  "name": "what",
+                  "description": "What to place and where, e.g. 'a c3000 soldier near the first bonfire'.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "check_project",
+              "title": "Check the project for problems",
+              "description": "Run every editor's checks and report the problems, most serious first.",
+              "arguments": []
+            }
+          ],
+          "ttlMs": 0,
+          "cacheScope": "private",
+          "resultType": "complete",
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "Smithbox",
+              "title": "Smithbox",
+              "version": "3.0.0"
+            }
+          }
+        },
+        "id": 2,
+        "jsonrpc": "2.0"
+      }
+    ],
+    "Text": null
+  },
+  {
     "Name": "newest call",
     "Method": "POST",
     "Path": null,

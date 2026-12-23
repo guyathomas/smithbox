@@ -47,5 +47,17 @@
       "code": -32002,
       "message": "Unknown resource URI: 'smithbox://nothing'"
     }
+  },
+  "WithoutProject": {
+    "error": {
+      "code": -32603,
+      "message": "No project is open in Smithbox. Ask the user to open or create a project."
+    }
+  },
+  "TemplateWithoutProject": {
+    "error": {
+      "code": -32603,
+      "message": "No project is open in Smithbox. Ask the user to open or create a project."
+    }
   }
 }

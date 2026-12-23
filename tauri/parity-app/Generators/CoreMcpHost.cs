@@ -86,7 +86,9 @@ public sealed class CoreMcpHost : IFixtureGenerator
             {
                 List = session.Request("resources/list")["result"],
                 Templates = session.Request("resources/templates/list")["result"],
-                Unknown = session.Request("resources/read", new { uri = "smithbox://nothing" })
+                Unknown = session.Request("resources/read", new { uri = "smithbox://nothing" }),
+                WithoutProject = session.Request("resources/read", new { uri = "smithbox://timeacts/events" }),
+                TemplateWithoutProject = session.Request("resources/read", new { uri = "smithbox://params/Bullet" })
             });
             fixtures.Json("mcp_host/groups.json", McpToolGroups.Groups.Select(g => new
             {
@@ -387,6 +389,7 @@ public sealed class CoreMcpHost : IFixtureGenerator
             }
             Post("newest discover", Client.Message(1, "server/discover", new { _meta = meta }), Newest("server/discover"));
             Post("newest prompts", Client.Message(2, "prompts/get", new { _meta = meta, name = "review_changes" }), Newest("prompts/get", "review_changes"));
+            Post("newest list", Client.Message(2, "prompts/list", new { _meta = meta }), Newest("prompts/list"));
             Post("newest call", Client.Message(3, "tools/call", new { _meta = meta, name = "get_status", arguments = new { } }), Newest("tools/call", "get_status"));
             Post("newest without headers", Client.Message(4, "tools/call", new { _meta = meta, name = "get_status", arguments = new { } }));
             Post("newest without meta", Client.Message(5, "tools/call", new { name = "get_status", arguments = new { } }), Newest("tools/call", "get_status"));
