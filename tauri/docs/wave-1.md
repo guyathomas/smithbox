@@ -270,10 +270,21 @@ keep their value and say that they aren't ported.
 
 ```rust
 pub struct ParamAssets { pub defs, pub type_info, pub meta, pub annotations, pub enums, pub row_name_languages, pub categories, pub layouts, .. }   // a Part
-ParamAssets::load(&ProjectModel, &Settings) -> (ParamAssets, Vec<Warning>)
-assets.def(param_type), assets.meta(param_type).field("name") -> Option<&FieldMeta>, assets.annotation(type, field, language)
+ParamAssets::load(&ProjectModel, &Settings, &Text) -> (ParamAssets, Vec<Warning>)      // reads files: in a task, outside any lock
+ParamAssets::load_from(game, assets_folder, Option<&ProjectFiles>, &ParamEditorSettings, &Text)       // for tests
+assets.def(param_type) -> Option<&Arc<ParamDef>>; assets.meta(param_type).field("name") -> Option<&FieldMeta>
+assets.annotation(type, field, language), assets.param_annotation(type, language)       // language: ParamEditor_Annotation_Language
+assets.enums.get(key)?.option("1")?.name(language); categories, layouts and their groups have .name(language) too, empty when there is none
 FieldMeta { refs: Vec<ParamRef>, fmg_refs, ext_refs, enum_name, is_bool, .. }     // parsed, for param-references
+ParamAssets::read_row_names(game, assets_folder, language_folder, Option<param>, &Text) -> (by param, Vec<Warning>)
+read_json::<RowNames>(bytes)                             // also OldRowNames; as System.Text.Json reads: null and repeated keys are fine
 ```
+
+- `meta.fields` has one entry for each field of the paramdef, in its order, also when there is no META file. A name can be there twice, for different
+  versions of the game; `field(name)` gives the first, `sb_params::Column::field_index` the right one.
+- A null text in a file is an empty one here.
+- META of the project counts only with `Param_Editor_Enable_Param_Meta_Override`, as in C#; `.._Addition` does nothing there. Turning it on copies the app's files
+  into the project at the next load. After a change of these settings or of `ParamEditor_Import_Language`, load again.
 
 **Used by** param-bank, param-edit-core, param-ui-fields, param-ui-shell-lists. **Tests**: every file of all 13 games loads; each META as normalised JSON
 against the C#; project files over the app's by the rules of §2 there.

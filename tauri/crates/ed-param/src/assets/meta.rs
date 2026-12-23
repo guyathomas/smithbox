@@ -66,7 +66,7 @@ pub struct ParamMeta {
     pub color_editors: Vec<ColorEditor>,
     /// Names for params that share this type.
     pub display_names: Vec<DisplayName>,
-    /// One for each field of the paramdef, in its order. [`Column::field`](sb_params::Column) can be the index.
+    /// One for each field of the paramdef, in its order. [`Column::field_index`](sb_params::Column::field_index) is the index.
     pub fields: Vec<FieldMeta>,
     #[serde(skip)]
     by_name: HashMap<String, usize>,

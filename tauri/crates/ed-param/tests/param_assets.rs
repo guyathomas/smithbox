@@ -9,8 +9,9 @@ use std::time::Instant;
 use ed_param::assets::{ParamAssets, ParamMeta};
 use sb_contract::{Descriptor, ProjectType};
 use sb_params::ParamDef;
+use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{english, OpenOptions, ProjectFiles, Warning};
-use sb_settings::{Assets, ParamEditorSettings};
+use sb_settings::{Assets, ParamEditorSettings, Settings};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
@@ -375,4 +376,26 @@ fn damaged_files_leave_the_others() {
     assert_eq!(assets.meta("A").unwrap().fields.len(), 1);
     assert!(assets.meta("C").unwrap().field("y").unwrap().is_bool);
     assert!(assets.meta("C").unwrap().field("x").unwrap().refs.is_empty());
+}
+
+#[test]
+fn an_open_project_loads() {
+    let folder = TempProject::new();
+    folder.put("game/a.txt", "");
+    folder.put(
+        "project/.smithbox/Assets/PARAM/DES/Param Categories/new.json",
+        "{\"Key\":\"NEW\",\"DisplayNames\":[{\"Language\":\"English\",\"Name\":\"New\"}],\"Params\":[\"Bullet\"]}",
+    );
+    let descriptor = Descriptor {
+        project_type: ProjectType::DES,
+        project_path: folder.0.join("project").display().to_string(),
+        data_path: folder.0.join("game").display().to_string(),
+        ..Descriptor::default()
+    };
+    let (settings, text) = (Settings::default(), english());
+    let (model, _) = ProjectModel::open(&descriptor, &settings, &text, |_| Ok(())).unwrap();
+    let (assets, warnings) = ParamAssets::load(&model, &settings, &text);
+    assert_eq!(warnings, []);
+    assert_eq!(assets.categories.get_index(0).unwrap().1.name("English"), "New");
+    assert!(!assets.defs.is_empty());
 }
