@@ -1,0 +1,141 @@
+{
+  "Types": {
+    "SoulsFormats.MSLD": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "Hash",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Areas",
+          "Type": "List<SoulsFormats.MSLD+Area>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.MSLD+Area": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "EntityID",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "CollisionNumber",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundsMin",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundsMax",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "CollisionPosition",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Edges",
+          "Type": "List<SoulsFormats.MSLD+Edge>",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.MSLD+Edge": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Start",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-5, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "End",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "5, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Height",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "10",
+          "Attributes": []
+        },
+        {
+          "Name": "UnkVector",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 1, 0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}
