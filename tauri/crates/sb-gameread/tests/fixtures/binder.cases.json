@@ -1,0 +1,2262 @@
+[
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND3 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no files",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/empty.bnd4",
+    "Length": 64,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "found by its content",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a split archive's name",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.TPFBHD",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.bin",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "not an archive, by its name",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND4 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 63,
+    "Edits": [],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND4 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than any archive",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND4 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "byte 4 is set",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Closed 4 Bytes 4 and 5 of the archive header must be 0. The game refuses to open this archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "byte 5 is set",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 5,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Closed 4 Bytes 4 and 5 of the archive header must be 0. The game refuses to open this archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries too small for the format",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-EntrySize 32 The archive says each file entry takes 0x20 bytes, but its format (0x74) needs 0x24. The game would read parts of other entries.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries of a negative size",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-EntrySize 32 The archive says each file entry takes 0xFFFFFFFFFFFFFFFF bytes, but its format (0x74) needs 0x24. The game would read parts of other entries.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries larger than the format needs",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/one.bnd4",
+    "Length": 164,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "28"
+      }
+    ],
+    "Report": [
+      "- Notice BND-EntrySize 32 Each file entry takes 0x28 bytes, more than the 0x24 its format needs. The game skips the rest.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more files than fit",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Entries 12 The archive says it holds 4294967295 files, but their entries do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries whose size wraps around",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "00"
+      },
+      {
+        "At": 39,
+        "Bytes": "40"
+      }
+    ],
+    "Report": [
+      "- Notice BND-EntrySize 32 Each file entry takes 0x4000000000000000 bytes, more than the 0x24 its format needs. The game skips the rest.",
+      "- Fatal OutOfBounds 4611686018427388000 The file points to data outside itself: 0x4 bytes at 0x4000000000000060 are outside the file (0x224 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries whose size wraps around, more than a list can hold",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "00"
+      },
+      {
+        "At": 15,
+        "Bytes": "80"
+      },
+      {
+        "At": 32,
+        "Bytes": "00"
+      },
+      {
+        "At": 36,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "the check failed"
+    ]
+  },
+  {
+    "Name": "another header size",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "30"
+      }
+    ],
+    "Report": [
+      "- Notice BND-HeaderSize 16 The header size is 0x30. The game ignores this and always reads the entries from 0x40.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "big endian",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 9,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Endian 9 The archive is written in big-endian order (console files). The game reads every archive as little endian, so all values are garbage.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "names of another kind",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Format 48 The archive has no Unicode file names. Where the game looks its files up by name, it finds none.",
+      "- Notice BND-HashName 64 N is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "- Notice BND-HashName 100 N is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "- Notice BND-HashName 136 N is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "- Notice BND-HashName 172 N is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file without a name",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 132,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 132 File 1 has no name. The game would read the archive header as its name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name outside the file",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 132,
+        "Bytes": "000001"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 65536 The file points to data outside itself: 0x2 bytes at 0x10000 are outside the file (0x224 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no name lookup table where it should be",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 56,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 56 The archive says it has a name lookup table, but it points at the wrong place. The game reads it when it opens the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name lookup table outside the file",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 56,
+        "Bytes": "1502"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 56 The archive says it has a name lookup table, but it points at the wrong place. The game reads it when it opens the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name lookup table that starts in the header",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "3F00"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 56 The archive says it has a name lookup table, but it points at the wrong place. The game reads it when it opens the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name lookup table with its list outside the file",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "0502"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 56 The archive says it has a name lookup table, but it points at the wrong place. The game reads it when it opens the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name lookup table without groups",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 440 The name lookup table has 0 groups, which the game cannot use. Looking up a file by name would crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a name lookup table with too many groups",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "00"
+      },
+      {
+        "At": 442,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 440 The name lookup table has 65536 groups, which the game cannot use. Looking up a file by name would crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups that go past the end of the table",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 448,
+        "Bytes": "05"
+      },
+      {
+        "At": 456,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-HashTable 448 A group in the name lookup table points past its end. The game would read outside the table.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a wrong number in the name lookup table",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 464,
+        "Bytes": "CF"
+      }
+    ],
+    "Report": [
+      "- Notice BND-HashName 64 N:\\GR\\chr\\c1000\\c1000.flver is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a wrong file in the name lookup table",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 492,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Notice BND-HashName 100 N:\\GR\\chr\\c1000\\c1000.hkxpwv is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files without data",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "00"
+      },
+      {
+        "At": 88,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-NoData 64 c1000.flver is marked as having no data (flags 0x00), so the game gets nothing when it opens it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "files without data",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "00"
+      },
+      {
+        "At": 88,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 64 c1000.flver (0x4 bytes at 0xFFFFFFFF) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "compressed files",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "C0"
+      },
+      {
+        "At": 100,
+        "Bytes": "C0"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Compressed 64 c1000.flver is compressed inside the archive. The game passes it on without unpacking it, so it cannot be read.",
+      "- Wrong BND-Compressed 100 c1000.hkxpwv is compressed inside the archive. The game passes it on without unpacking it, so it cannot be read.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "compressed files",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "C0"
+      },
+      {
+        "At": 100,
+        "Bytes": "C0"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file outside the archive",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "2402"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 64 c1000.flver (0x4 bytes at 0x224) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file of a negative size",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "FEFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 64 c1000.flver (0xFFFFFFFFFFFFFFFE bytes at 0x1F0) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file of a negative size",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd4",
+    "Length": 548,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "FEFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 64 c1000.flver (0xFFFFFFFFFFFFFFFE bytes at 0x1F0) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with None",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/nothing.bnd4",
+    "Length": 136,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 49 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Notice BND-Format 48 The archive has no Unicode file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 64 File  (0x4 bytes at 0x7770) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with None",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/nothing.bnd4",
+    "Length": 136,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 49 The archive has no file names. The game picks the files in it by name, so it finds none.",
+      "- Fatal BND-Data 64 File  (0x4 bytes at 0x7770) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/ids.bnd4",
+    "Length": 136,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Format 48 The archive has no Unicode file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 64 File 200 (0x4 bytes at 0x7770) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with Names1",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/names.bnd4",
+    "Length": 280,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-EntrySize 32 Each file entry takes 0x20 bytes, more than the 0x18 its format needs. The game skips the rest.",
+      "- Wrong BND-Format 49 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Fatal BND-Data 64 c1000.flver (0x4 bytes at 0x7700) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with Names1",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/names.bnd4",
+    "Length": 280,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-EntrySize 32 Each file entry takes 0x20 bytes, more than the 0x18 its format needs. The game skips the rest.",
+      "- Fatal BND-Data 64 c1000.flver (0x4 bytes at 0x7700) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with LongOffsets",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/long.bnd4",
+    "Length": 136,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 49 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Notice BND-Format 48 The archive has no Unicode file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 64 File  (0x4 bytes at 0x7770) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs, Names1, Names2, LongOffsets, Compression",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/all.bnd4",
+    "Length": 296,
+    "Edits": [
+      {
+        "At": 89,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 64 c1000.flver (0x4 bytes at 0x7710) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs, LongOffsets",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/ids_long.bnd4",
+    "Length": 152,
+    "Edits": [
+      {
+        "At": 81,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Format 48 The archive has no Unicode file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 64 File 200 (0x4 bytes at 0x7780) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "files out of order in a anibnd",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.anibnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "0F27"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files out of order in a behbnd",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.behbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "0F27"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files out of order in a mapbnd",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.mapbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "0F27"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files out of order in a GEOMBND",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.GEOMBND",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "0F27"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files out of order in a nvmhktbnd",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.nvmhktbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "0F27"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 9999 comes after 10000. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-FileId 100 n01.hkx has the ID 9999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "- Wrong BND-FileId 172 n03.hkx has the ID 44000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "IDs of navmeshes",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.nvmhktbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [],
+    "Report": [
+      "- Wrong BND-FileId 172 n03.hkx has the ID 44000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "IDs of navmeshes",
+    "Reader": "Bnd4GameReader",
+    "Game": "SDT",
+    "As": "m10.nvmhktbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "IDs that are no navmeshes",
+    "Reader": "Bnd4GameReader",
+    "Game": "NR",
+    "As": "m10.nvmhktbnd",
+    "File": "sb-gameread/binder/four.bnd4",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "0F"
+      },
+      {
+        "At": 128,
+        "Bytes": "3075"
+      },
+      {
+        "At": 164,
+        "Bytes": "3F9C"
+      },
+      {
+        "At": 200,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 64 n00_00_00_00.hkx has the ID 9999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "- Wrong BND-FileId 100 n01.hkx has the ID 30000. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "- Wrong BND-FileId 136 n02.hkx has the ID 39999. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "- Wrong BND-FileId 172 n03.hkx has the ID 4294967295. The game looks for navmeshes under 10000 to 29999 and 40000 to 43999, so it does not use this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "models and textures of a character",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "wp_a_0100.chrbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "C7"
+      },
+      {
+        "At": 128,
+        "Bytes": "C8"
+      },
+      {
+        "At": 164,
+        "Bytes": "C9"
+      },
+      {
+        "At": 200,
+        "Bytes": "CB"
+      },
+      {
+        "At": 236,
+        "Bytes": "CC"
+      },
+      {
+        "At": 272,
+        "Bytes": "64"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 64 0.flver has the ID 199. The game looks for the model under 200, so it does not load this one.",
+      "- Wrong BND-FileId 136 2.flver has the ID 201. The game looks for the model under 200, so it does not load this one.",
+      "- Wrong BND-FileId 172 3.flver has the ID 203. The game looks for the model under 200, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "models and textures of a character",
+    "Reader": "Bnd4GameReader",
+    "Game": "AC6",
+    "As": "wp_a_0100.chrbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "C7"
+      },
+      {
+        "At": 128,
+        "Bytes": "C8"
+      },
+      {
+        "At": 164,
+        "Bytes": "C9"
+      },
+      {
+        "At": 200,
+        "Bytes": "CB"
+      },
+      {
+        "At": 236,
+        "Bytes": "CC"
+      },
+      {
+        "At": 272,
+        "Bytes": "64"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 64 0.flver has the ID 199. The game looks for the model under 200 to 203, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "other models of a character",
+    "Reader": "Bnd4GameReader",
+    "Game": "AC6",
+    "As": "wp_a_0100.chrbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "CC"
+      },
+      {
+        "At": 128,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 164,
+        "Bytes": "00"
+      },
+      {
+        "At": 200,
+        "Bytes": "4C04"
+      },
+      {
+        "At": 236,
+        "Bytes": "C8"
+      },
+      {
+        "At": 272,
+        "Bytes": "C8"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 64 0.flver has the ID 204. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 100 1.flver has the ID 4294967295. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 136 2.flver has the ID 0. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 172 3.flver has the ID 1100. The game looks for the model under 200 to 203, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "models and textures of parts",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "wp_a_0100.partsbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "C8"
+      },
+      {
+        "At": 128,
+        "Bytes": "CB"
+      },
+      {
+        "At": 164,
+        "Bytes": "CC"
+      },
+      {
+        "At": 200,
+        "Bytes": "4F04"
+      },
+      {
+        "At": 236,
+        "Bytes": "67"
+      },
+      {
+        "At": 272,
+        "Bytes": "68"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 136 2.flver has the ID 204. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 244 5.TPF has the ID 104. The game looks for textures under 100 to 103, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "other models and textures of parts",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "wp_a_0100.partsbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "C7"
+      },
+      {
+        "At": 128,
+        "Bytes": "2C01"
+      },
+      {
+        "At": 164,
+        "Bytes": "5004"
+      },
+      {
+        "At": 200,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 236,
+        "Bytes": "63"
+      },
+      {
+        "At": 272,
+        "Bytes": "C8"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-FileId 64 0.flver has the ID 199. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 100 1.flver has the ID 300. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 136 2.flver has the ID 1104. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 172 3.flver has the ID 4294967295. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 208 4.TPF has the ID 99. The game looks for textures under 100 to 103, so it does not load this one.",
+      "- Wrong BND-FileId 244 5.TPF has the ID 200. The game looks for textures under 100 to 103, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "models without names",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "wp.partsbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 96 File 0 has no name. The game would read the archive header as its name.",
+      "- Wrong BND-FileId 100 1.flver has the ID 1. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 136 2.flver has the ID 2. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 172 3.flver has the ID 3. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Wrong BND-FileId 208 4.TPF has the ID 4. The game looks for textures under 100 to 103, so it does not load this one.",
+      "- Wrong BND-FileId 244 5.TPF has the ID 5. The game looks for textures under 100 to 103, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the game's own mistake",
+    "Reader": "Bnd4GameReader",
+    "Game": "SDT",
+    "As": "wp_a_9501.partsbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [],
+    "Report": [
+      "- Notice BND-FileId 64 0.flver has the ID 0. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 100 1.flver has the ID 1. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 136 2.flver has the ID 2. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 172 3.flver has the ID 3. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 208 4.TPF has the ID 4. The game looks for textures under 100 to 103, so it does not load this one.",
+      "- Notice BND-FileId 244 5.TPF has the ID 5. The game looks for textures under 100 to 103, so it does not load this one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file the game doesn't open",
+    "Reader": "Bnd4GameReader",
+    "Game": "SDT",
+    "As": "wp_a_0100_m.partsbnd",
+    "File": "sb-gameread/binder/models.bnd4",
+    "Length": 620,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice BND-NoData 64 0.flver is marked as having no data (flags 0x00), so the game gets nothing when it opens it.",
+      "- Notice BND-FileId 64 0.flver has the ID 0. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 100 1.flver has the ID 1. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 136 2.flver has the ID 2. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 172 3.flver has the ID 3. The game looks for the model under 200 to 203, so it does not load this one.",
+      "- Notice BND-FileId 208 4.TPF has the ID 4. The game looks for textures under 100 to 103, so it does not load this one.",
+      "- Notice BND-FileId 244 5.TPF has the ID 5. The game looks for textures under 100 to 103, so it does not load this one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "many files out of order",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "m10.mapbnd",
+    "File": "sb-gameread/binder/many.bnd4",
+    "Length": 1316,
+    "Edits": [],
+    "Report": [
+      "- Wrong BND-IdOrder 100 File ID 99 comes after 100. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 136 File ID 98 comes after 99. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 172 File ID 97 comes after 98. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 208 File ID 96 comes after 97. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 244 File ID 95 comes after 96. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 280 File ID 94 comes after 95. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 316 File ID 93 comes after 94. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 352 File ID 92 comes after 93. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 388 File ID 91 comes after 92. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 424 File ID 90 comes after 91. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 460 File ID 89 comes after 90. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 496 File ID 88 comes after 89. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 532 File ID 87 comes after 88. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 568 File ID 86 comes after 87. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 604 File ID 85 comes after 86. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 640 File ID 84 comes after 85. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 676 File ID 83 comes after 84. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 712 File ID 82 comes after 83. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 748 File ID 81 comes after 82. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "- Wrong BND-IdOrder 784 File ID 80 comes after 81. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "21 of BND-IdOrder",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model with the archive's name",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "O19_1001.bnd",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model with another name",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "o19_1002.BND",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
+      "- Wrong BND-ModelName 64 The archive holds o19_1001.FLV, but the game looks for o19_1002.flv, named after the archive. The model will be missing in game.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model with another name, the game's own mistake",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "o19_1010.bnd",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
+      "- Notice BND-ModelName 64 The archive holds o19_1001.FLV, but the game looks for o19_1010.flv, named after the archive. The model will be missing in game.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model with another name, the game's own mistake",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "o19_1010.bnd",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
+      "- Wrong BND-ModelName 64 The archive holds o19_1001.FLV, but the game looks for o19_1010.flv, named after the archive. The model will be missing in game.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model with another name, in another kind of archive",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "o19_1002.mapbnd",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no model",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2",
+    "As": "o19_1002.bnd",
+    "File": "sb-gameread/binder/model.bnd4",
+    "Length": 316,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "C6"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a model in a folder",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "o19_1001.bnd",
+    "File": "sb-gameread/binder/model_in_folder.bnd4",
+    "Length": 232,
+    "Edits": [],
+    "Report": [
+      "- Wrong BND-ModelName 64 The archive holds o19_1001.flv, but the game looks for o19_1001.flv, named after the archive. The model will be missing in game.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the second model has the archive's name",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS2S",
+    "As": "o19_1003.bnd",
+    "File": "sb-gameread/binder/model_in_folder.bnd4",
+    "Length": 232,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS2S",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF3 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "found by its content",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "a",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10.bhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "the header of a whole archive",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 1,
+        "Bytes": "4E44"
+      }
+    ],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF4 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the header of a whole archive",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS2",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 1,
+        "Bytes": "4E44"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no archive",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF4 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no archive",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS2",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF4 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 63,
+    "Edits": [],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF4 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "byte 4 is set",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Closed 4 Bytes 4 and 5 of the archive header must be 0. The game refuses to open this archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a wrong number in the name lookup table",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "91"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-HashName 136 /n02.hkx is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a wrong number in the name lookup table",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS2",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "91"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-HashName 136 /n02.hkx is not in the name lookup table under the number the game works out for it. Looking it up by name fails.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files that start in the header of the data",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "10"
+      },
+      {
+        "At": 88,
+        "Bytes": "2F"
+      },
+      {
+        "At": 108,
+        "Bytes": "10"
+      },
+      {
+        "At": 124,
+        "Bytes": "30"
+      },
+      {
+        "At": 144,
+        "Bytes": "00"
+      },
+      {
+        "At": 160,
+        "Bytes": "00"
+      },
+      {
+        "At": 180,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      },
+      {
+        "At": 196,
+        "Bytes": "10"
+      }
+    ],
+    "Report": [
+      "- Wrong BHD-Data 64 N:\\GR\\n00_00_00_00.hkx starts at 0x2F, inside the header of the BDT file. The game would load the wrong bytes.",
+      "- Wrong BHD-Data 100 N:\\GR\\n01.hkx and N:\\GR\\n00_00_00_00.hkx overlap in the BDT file, so one of them is damaged.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files that overlap",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "0001"
+      },
+      {
+        "At": 88,
+        "Bytes": "0001"
+      },
+      {
+        "At": 108,
+        "Bytes": "81"
+      },
+      {
+        "At": 124,
+        "Bytes": "80"
+      },
+      {
+        "At": 144,
+        "Bytes": "01"
+      },
+      {
+        "At": 160,
+        "Bytes": "FF01"
+      },
+      {
+        "At": 180,
+        "Bytes": "01"
+      },
+      {
+        "At": 196,
+        "Bytes": "0002"
+      }
+    ],
+    "Report": [
+      "- Wrong BHD-Data 64 N:\\GR\\n00_00_00_00.hkx and N:\\GR\\n01.hkx overlap in the BDT file, so one of them is damaged.",
+      "- Wrong BHD-Data 136 /n02.hkx and N:\\GR\\n00_00_00_00.hkx overlap in the BDT file, so one of them is damaged.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files that share their data",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "0001"
+      },
+      {
+        "At": 88,
+        "Bytes": "0001"
+      },
+      {
+        "At": 108,
+        "Bytes": "80"
+      },
+      {
+        "At": 124,
+        "Bytes": "0001"
+      },
+      {
+        "At": 144,
+        "Bytes": "10"
+      },
+      {
+        "At": 160,
+        "Bytes": "8001"
+      },
+      {
+        "At": 180,
+        "Bytes": "10"
+      },
+      {
+        "At": 196,
+        "Bytes": "0002"
+      }
+    ],
+    "Report": [
+      "- Wrong BHD-Data 136 /n02.hkx and N:\\GR\\n00_00_00_00.hkx overlap in the BDT file, so one of them is damaged.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file that goes on for longer than there are numbers",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      },
+      {
+        "At": 88,
+        "Bytes": "0001"
+      },
+      {
+        "At": 108,
+        "Bytes": "10"
+      },
+      {
+        "At": 124,
+        "Bytes": "8001"
+      },
+      {
+        "At": 144,
+        "Bytes": "10"
+      },
+      {
+        "At": 160,
+        "Bytes": "0002"
+      },
+      {
+        "At": 180,
+        "Bytes": "10"
+      },
+      {
+        "At": 196,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "- Wrong BHD-Data 172 n03.hkx and /n02.hkx overlap in the BDT file, so one of them is damaged.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file without a name in the header of the data",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf4",
+    "Length": 384,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "00"
+      },
+      {
+        "At": 96,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 96 File 0 has no name. The game would read the archive header as its name.",
+      "- Wrong BHD-Data 64  starts at 0x0, inside the header of the BDT file. The game would load the wrong bytes.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND4 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "not an archive",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND3 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 31,
+    "Edits": [],
+    "Report": [
+      "- Fatal BND-Magic 0 This is not a BND3 archive. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "big endian",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 13,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Endian 13 The archive is written in the byte order of console files. The game refuses to open it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "big endian in another way",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 14,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Endian 13 The archive is written in the byte order of console files. The game refuses to open it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "big endian, the game's own mistake",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "m99_99_97_00.nvmbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 13,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Endian 13 The archive is written in the byte order of console files. The game refuses to open it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more files than fit",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Entries 16 The archive says it holds 4294967295 files, but their entries do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file without a name",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 48 File 0 has no name. The game would read the archive header as its name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name outside the file",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "00"
+      },
+      {
+        "At": 50,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 65536 The file points to data outside itself: 0x1 bytes at 0x10000 are outside the file (0x124 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file outside the archive",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "2401"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 32 c1000.flver (0x4 bytes at 0x124) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a compressed file",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "C0"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Compressed 32 c1000.flver is compressed inside the archive. The game passes it on without unpacking it, so it cannot be read.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "files out of order",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/binder/full.bnd3",
+    "Length": 292,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "9101"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-IdOrder 56 File ID 300 comes after 401. The game searches this archive as if the IDs were in rising order, so it can miss files.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "entries with None",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/nothing.bnd3",
+    "Length": 88,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 12 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Notice BND-Format 12 The archive has no file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 32 File  (0x4 bytes at 0x7740) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/ids.bnd3",
+    "Length": 88,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Format 12 The archive has no file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 32 File 200 (0x4 bytes at 0x7740) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with Names1",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/names.bnd3",
+    "Length": 152,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 12 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Fatal BND-Data 32 c1000.flver (0x4 bytes at 0x7780) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with LongOffsets",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/long.bnd3",
+    "Length": 88,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Wrong BND-Format 12 The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds none.",
+      "- Notice BND-Format 12 The archive has no file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 32 File  (0x4 bytes at 0x7740) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs, Names1, Names2, LongOffsets, Compression",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/all.bnd3",
+    "Length": 184,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Data 32 c1000.flver (0x4 bytes at 0x77A0) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries with IDs, LongOffsets",
+    "Reader": "Bnd4GameReader",
+    "Game": "DS1R",
+    "As": "c1000.chrbnd",
+    "File": "sb-gameread/binder/ids_long.bnd3",
+    "Length": 104,
+    "Edits": [
+      {
+        "At": 41,
+        "Bytes": "77"
+      }
+    ],
+    "Report": [
+      "- Notice BND-Format 12 The archive has no file names. Where the game looks its files up by name, it finds none.",
+      "- Fatal BND-Data 32 File 200 (0x4 bytes at 0x7750) is outside the archive.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 182,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "Bhf4GameReader",
+    "Game": "ER",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 182,
+    "Edits": [],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF4 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no archive",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 182,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF3 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 31,
+    "Edits": [],
+    "Report": [
+      "- Fatal BHD-Magic 0 This is not a BHF3 archive header. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "big endian",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 182,
+    "Edits": [
+      {
+        "At": 13,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BND-Endian 13 The archive is written in the byte order of console files. The game refuses to open it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "files that start in the header of the data, and overlap",
+    "Reader": "Bhf4GameReader",
+    "Game": "DS1R",
+    "As": "m10_00.tpfbhd",
+    "File": "sb-gameread/binder/four.bhf3",
+    "Length": 182,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "0F"
+      },
+      {
+        "At": 64,
+        "Bytes": "10"
+      },
+      {
+        "At": 88,
+        "Bytes": "12"
+      }
+    ],
+    "Report": [
+      "- Wrong BHD-Data 32 N:\\GR\\n00_00_00_00.hkx starts at 0xF, inside the header of the BDT file. The game would load the wrong bytes.",
+      "- Wrong BHD-Data 56 N:\\GR\\n01.hkx and N:\\GR\\n00_00_00_00.hkx overlap in the BDT file, so one of them is damaged.",
+      "- Wrong BHD-Data 80 /n02.hkx and N:\\GR\\n01.hkx overlap in the BDT file, so one of them is damaged.",
+      "loads"
+    ]
+  }
+]

@@ -1,0 +1,921 @@
+[
+  {
+    "Name": "empty",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/fxr1/ds1r_empty.bin",
+    "Length": 48,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "be_small",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/fxr1/ds1r_be_small.bin",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "loop",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/fxr1/ds1r_loop.bin",
+    "Length": 568,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "garbage",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/fxr1/ds1r_garbage.bin",
+    "Length": 1224,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong, with more nodes",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/graph1.ffx",
+    "Length": 1008,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the original Dark Souls",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/fxr1/ds1_small.bin",
+    "Length": 400,
+    "Edits": [],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a game without these files",
+    "Reader": "FfxGameReader",
+    "Game": "DS3",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.fxr",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.FFX",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 31,
+    "Edits": [],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another start",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a newer version",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 6,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "not marked as 64-bit",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "0B"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "data that starts in the header",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "data that starts after its end",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "F901"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "data that starts behind every number",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 520 The list of links has one outside the data. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more nodes than fit",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 8 The file is cut short, or its header is damaged. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a link outside the data",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 520,
+        "Bytes": "F901"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 520 The list of links has one outside the data. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a link behind every number",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 520,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 9223372036854775807 The file points to data outside itself: 0x8 bytes at 0x7FFFFFFFFFFFFFFF are outside the file (0x2C0 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a link to something outside the data",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "FEFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 128 A part of the effect is said to be at 0xFFFFFFFFFFFFFFFE, which is outside the data. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node outside the data",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 648,
+        "Bytes": "1F"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 648 The list of nodes has one outside the data. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nodes of unknown types",
+    "Reader": "FfxGameReader",
+    "Game": "DS1R",
+    "As": "f0000001.ffx",
+    "File": "sb-gameread/ffx/small.ffx",
+    "Length": 704,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "8D"
+      },
+      {
+        "At": 344,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-NodeType 48 A node has type 141, but the game only has types 0 to 140. The game doesn't check this and will crash.",
+      "- Fatal FFX-NodeType 344 A node has type -1, but the game only has types 0 to 140. The game doesn't check this and will crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "empty",
+    "Reader": "FfxGameReader",
+    "Game": "DS2",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_empty.bin",
+    "Length": 258,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "all_types",
+    "Reader": "FfxGameReader",
+    "Game": "DS2",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_all_types.bin",
+    "Length": 3931,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "triggers",
+    "Reader": "FfxGameReader",
+    "Game": "DS2",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_triggers.bin",
+    "Length": 5941,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "Demon's Souls",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/des_random1.bin",
+    "Length": 1363,
+    "Edits": [],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game can't load it, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 22,
+    "Edits": [],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game can't load it, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another start",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Format 0 This is not an effect file of this game. The game can't load it, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 5,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Version 5 The file has format version 2, but the effects of this game have 3. The game can't load it, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fewer class names than it says",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 22,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 375 The list of class names is cut short. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a class name without an end",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 23,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 23 The list of class names is cut short. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fewer classes than are used",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 375,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 375 There is nothing known where there should be a FXSerializableEffect. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another class",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 599,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 599 There is a FXSerializableEffect where there should be a FXSerializableStateMap. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a class with another name",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 27,
+        "Bytes": "FF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 375 There is a ?XSerializableEffect where there should be a FXSerializableEffect. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an object shorter than its header",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 437,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 437 A FXSerializableParamList says it takes 9 bytes, which doesn't fit. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an object longer than the one around it",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 437,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 437 A FXSerializableParamList says it takes 4294967295 bytes, which doesn't fit. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version of each object",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 377,
+        "Bytes": "07"
+      },
+      {
+        "At": 415,
+        "Bytes": "07"
+      },
+      {
+        "At": 433,
+        "Bytes": "07"
+      },
+      {
+        "At": 451,
+        "Bytes": "07"
+      },
+      {
+        "At": 601,
+        "Bytes": "07"
+      },
+      {
+        "At": 615,
+        "Bytes": "07"
+      },
+      {
+        "At": 633,
+        "Bytes": "07"
+      },
+      {
+        "At": 647,
+        "Bytes": "07"
+      },
+      {
+        "At": 783,
+        "Bytes": "07"
+      },
+      {
+        "At": 797,
+        "Bytes": "07"
+      },
+      {
+        "At": 1043,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Wrong FFX-ObjectVersion 377 A FXSerializableEffect has version 7, but the game's own is 5. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 415 A FXSerializableParamList has version 7, but the game's own is 2. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 433 A FXSerializableParamList has version 7, but the game's own is 2. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 451 A FXSerializableParam has version 7, but the game's own is 2. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 601 A FXSerializableStateMap has version 7, but the game's own is 1. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 615 A FXSerializableState has version 7, but the game's own is 1. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 633 A FXSerializableAction has version 7, but the game's own is 1. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 647 A FXSerializableParamList has version 7, but the game's own is 2. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 783 A FXSerializableTrigger has version 7, but the game's own is 1. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 797 A FXSerializableEvaluatable<dl_int32> has version 7, but the game's own is 1. The game may read it wrong.",
+      "- Wrong FFX-ObjectVersion 1043 A FXResourceSet has version 7, but the game's own is 1. The game may read it wrong.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing after the effect's own values",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 381,
+        "Bytes": "2F00"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 413 The file ends, or the part around it, where there should be a FXSerializableParamList. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no lists in the effect",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 381,
+        "Bytes": "3800"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 431 The file ends, or the part around it, where there should be a FXSerializableParamList. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no resources in the effect",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 381,
+        "Bytes": "A3"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 1041 The file ends, or the part around it, where there should be a FXResourceSet. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a parameter without a type",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 455,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 459 A parameter has no type. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "parameters of unknown types",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 459,
+        "Bytes": "00"
+      },
+      {
+        "At": 477,
+        "Bytes": "60"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-ParameterType 459 A parameter has type 0, but the game only has types 1 to 95. The game can't load the effect, and will likely crash.",
+      "- Fatal FFX-ParameterType 477 A parameter has type 96, but the game only has types 1 to 95. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more parameters than fit",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 441,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 441 A list says it has more in it than fits. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more states than fit",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 609,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 609 A list says it has more in it than fits. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another object instead of an action",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 631,
+        "Bytes": "0B"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 631 There is a FXSerializableTrigger where there should be a FXSerializableAction. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more actions than fit",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 623,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 623 A list says it has more in it than fits. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a trigger without a condition",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 787,
+        "Bytes": "1700"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 795 The file ends, or the part around it, where there should be a FXSerializableEvaluatable<dl_int32>. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another object instead of a condition",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 795,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 795 There is a FXSerializableEffect where there should be a FXSerializableEvaluatable<dl_int32>. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no list of resources",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 1051,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 1051 One of the five resource lists is missing. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more resources than fit",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 1053,
+        "Bytes": "00"
+      },
+      {
+        "At": 1055,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 1053 A list says it has more in it than fits. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fewer lists of resources",
+    "Reader": "FfxGameReader",
+    "Game": "DS2S",
+    "As": "f0000001.ffx",
+    "File": "sb-fx/ffxdlse/ds2_random0.bin",
+    "Length": 1114,
+    "Edits": [
+      {
+        "At": 1047,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal FFX-Data 1069 One of the five resource lists is missing. The game can't load the effect, and will likely crash.",
+      "broken"
+    ]
+  }
+]

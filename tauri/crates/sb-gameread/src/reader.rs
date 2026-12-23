@@ -1,4 +1,4 @@
-use crate::formats::{dcx, emevd, esd, tae};
+use crate::formats::{binder4, dcx, emevd, esd, ffx, fmg, fxr, param, tae};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -14,8 +14,19 @@ pub(crate) trait GameFileReader: Sync {
 }
 
 /// All readers, by [`GameFileReader::name`].
-pub(crate) static READERS: &[&dyn GameFileReader] =
-    &[&dcx::DcxGameReader, &emevd::EmevdGameReader, &esd::EsdGameReader, &tae::TaeGameReader];
+pub(crate) static READERS: &[&dyn GameFileReader] = &[
+    &binder4::Bhf4GameReader,
+    &binder4::Bnd4GameReader,
+    &dcx::DcxGameReader,
+    &emevd::EmevdGameReader,
+    &esd::EsdGameReader,
+    &ffx::FfxGameReader,
+    &fxr::FfxbndGameReader,
+    &fmg::FmgGameReader,
+    &fxr::FxrGameReader,
+    &param::ParamGameReader,
+    &tae::TaeGameReader,
+];
 
 #[cfg(test)]
 mod tests {

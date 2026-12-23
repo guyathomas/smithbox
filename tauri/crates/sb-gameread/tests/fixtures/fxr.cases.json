@@ -1,0 +1,2581 @@
+[
+  {
+    "Name": "nothing wrong",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of other games",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 6,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Version 6 The file has format version 4, but Elden Ring only takes 5. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an action with too few values",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Elden Ring needs at least 14, 0 and 17. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a curve with keys for each channel",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1376,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property has type 0x70, which Elden Ring doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the newest modifier",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xD080 has 2 values and 0 properties, but needs at least 3 and 0. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another modifier",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "70E0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE070 has 2 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an effect with nothing in it",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f1.fxr",
+    "File": "sb-fx/fxr3/empty_ER.fxr",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "- Notice FXR-Id 12 The file is named for effect 1, but says it is effect 1002. The game goes by the name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an action with too few values",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Nightreign needs at least 14, 0 and 17. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a curve with keys for each channel",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1376,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property of type 0x70 has 34 values, but 8 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the newest modifier",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another modifier",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "70E0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE070 has 9 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FxrGameReader",
+    "Game": "AC6",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an action with too few values",
+    "Reader": "FxrGameReader",
+    "Game": "AC6",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Armored Core VI needs at least 14, 0 and 17. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a curve with keys for each channel",
+    "Reader": "FxrGameReader",
+    "Game": "AC6",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1376,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property of type 0x70 has 34 values, but 8 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the newest modifier",
+    "Reader": "FxrGameReader",
+    "Game": "AC6",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another modifier",
+    "Reader": "FxrGameReader",
+    "Game": "AC6",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "70E0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE070 has 9 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an action with too few values",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Sekiro needs at least 12, 0 and 17. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a curve with keys for each channel",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1376,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property has type 0x70, which Sekiro doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the newest modifier",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier has type 0xD080, which Sekiro doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another modifier",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "70E0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE070 has 2 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of other games",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 6,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Version 6 The file has format version 5, but Dark Souls III only takes 4. The game would refuse it, and the effect wouldn't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an action with too few values",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 896,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 896 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Dark Souls III needs at least 13, 0 and 16. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a curve with keys for each channel",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 1344,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1344 A property has type 0x70, which Dark Souls III doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the newest modifier",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 1792,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1792 A modifier has type 0xD080, which Dark Souls III doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another modifier",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 1792,
+        "Bytes": "70E0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1792 A modifier has type 0xE070, which Dark Souls III doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an effect with nothing in it",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f1.fxr",
+    "File": "sb-fx/fxr3/empty_DS3.fxr",
+    "Length": 192,
+    "Edits": [],
+    "Report": [
+      "- Notice FXR-Id 12 The file is named for effect 1, but says it is effect 1000. The game goes by the name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a game without these files",
+    "Reader": "FxrGameReader",
+    "Game": "DS2S",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.ffx",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "F000000001.FXR",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 135,
+    "Edits": [],
+    "Report": [
+      "- Fatal FXR-Format 0 This is not an effect file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 111,
+    "Edits": [],
+    "Report": [
+      "- Fatal FXR-Format 0 This is not an effect file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "only a header",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 112,
+    "Edits": [],
+    "Report": [
+      "- Fatal FXR-Data 16 The list of state lists doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another start",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Format 0 This is not an effect file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another kind of file",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Format 0 This is not an effect file of this game. The game would refuse it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 0",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 16 The list of state lists doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 24 The list of states doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 2",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 32 The list of conditions doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 3",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 40 The list of nodes doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 4",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 52,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 48 The list of configs doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 5",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 60,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 56 The list of actions doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 6",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 68,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 64 The list of properties doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 7",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 76,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 72 The list of modifiers doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 8",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 80 The list of modifier properties doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 9",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 88 The list of value blocks doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than fit in list 10",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 96 The list of values doesn't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the last lists are cut off",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 116,
+        "Bytes": "00"
+      },
+      {
+        "At": 118,
+        "Bytes": "01"
+      },
+      {
+        "At": 120,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 132,
+        "Bytes": "00"
+      },
+      {
+        "At": 134,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-End 112 The file is cut short: one of its last lists doesn't fit. The game doesn't seem to use it.",
+      "- Notice FXR-End 120 The file is cut short: one of its last lists doesn't fit. The game doesn't seem to use it.",
+      "- Notice FXR-End 128 The file is cut short: one of its last lists doesn't fit. The game doesn't seem to use it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no last lists",
+    "Reader": "FxrGameReader",
+    "Game": "DS3",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/DS3.fxr",
+    "Length": 2496,
+    "Edits": [
+      {
+        "At": 116,
+        "Bytes": "00"
+      },
+      {
+        "At": 118,
+        "Bytes": "01"
+      },
+      {
+        "At": 126,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 120 A list of states points to 65536 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more versions of the effect than there are",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 104 The effect has no first node or no list of states. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two versions of the effect",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      },
+      {
+        "At": 104,
+        "Bytes": "02"
+      },
+      {
+        "At": 168,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 168 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two versions of the effect that share their nodes",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      },
+      {
+        "At": 104,
+        "Bytes": "02"
+      },
+      {
+        "At": 432,
+        "Bytes": "D007"
+      },
+      {
+        "At": 440,
+        "Bytes": "00"
+      },
+      {
+        "At": 448,
+        "Bytes": "03"
+      },
+      {
+        "At": 456,
+        "Bytes": "0000"
+      },
+      {
+        "At": 464,
+        "Bytes": "E002"
+      },
+      {
+        "At": 472,
+        "Bytes": "B001"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 168 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no nodes",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 104 The effect has no first node or no list of states. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "f000000002.fxr with the ID 1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000002.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "- Notice FXR-Id 12 The file is named for effect 2, but says it is effect 1. The game goes by the name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "F1.x.fxr with the ID 2",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "F1.x.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-Id 12 The file is named for effect 1, but says it is effect 2. The game goes by the name.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "f2000.fxr with the ID 2000",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f2000.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "D007"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-Id 12 The effect has the ID 2000. The game doesn't play the IDs 0 and 2000 to 2999 on their own, only as part of another effect.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "f3000.fxr with the ID 3000",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f3000.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "B80B"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "sfx.fxr with the ID 0",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "sfx.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-Id 12 The effect has the ID 0. The game doesn't play the IDs 0 and 2000 to 2999 on their own, only as part of another effect.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "sfx.fxr with the ID 2999",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "sfx.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "B70B"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-Id 12 The effect has the ID 2999. The game doesn't play the IDs 0 and 2000 to 2999 on their own, only as part of another effect.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "f+5.fxr with the ID 1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f+5.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "f2147483648.fxr with the ID 1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f2147483648.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "s5.fxr with the ID 1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "s5.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "sfx\\f7.fxr with the ID 7",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "sfx\\f7.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "too many states",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 150,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 152 A list of states points to 65538 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many values of a property",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1386,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 1392 A property points to 65536 values that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many modifiers",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1410,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 1400 A property points to 65536 modifiers that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many values of a modifier",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1834,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 1840 A modifier points to 65538 values that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many properties of a modifier",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1838,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 1848 A modifier points to 65536 modifier properties that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many values of a modifier's property",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1962,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 1968 A property points to 65536 values that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many configs",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 394,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 408 A node points to 65536 configs that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many actions",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 398,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 416 A node points to 65537 actions that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many nodes",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 402,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 424 A node points to 65539 nodes that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many configs of a config",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 682,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 688 A config points to 65536 configs that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many actions of a config",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 686,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 696 A config points to 65538 actions that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many values of an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 758,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 768 An action of type 199 points to 65536 values that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many blocks",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 762,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 776 An action of type 199 points to 65536 value blocks that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many properties",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 766,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 784 An action of type 199 points to 65536 properties that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many conditions",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 166,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 168 A state points to 65538 conditions that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many values of a block",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 2010,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 2000 A value block points to 65538 values that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "states without an offset",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 152 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "states from the middle of one",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "A8"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 152 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "states before the list",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "90"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 152 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no states at the end of the list",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 148,
+        "Bytes": "00"
+      },
+      {
+        "At": 152,
+        "Bytes": "C0"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-NoState 144 The effect has no states. The game ends it as soon as it starts.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "states behind the list",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "B0"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Data 152 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "states that end behind every number",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 152,
+        "Bytes": "F0FFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 9223372036854775796 The file points to data outside itself: 0x4 bytes at 0x7FFFFFFFFFFFFFF4 are outside the file (0xA10 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values of a curve that end behind every number",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1792,
+        "Bytes": "FCFFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal OutOfBounds 9223372036854775804 The file points to data outside itself: 0x4 bytes at 0x7FFFFFFFFFFFFFFC are outside the file (0xA10 bytes). The game doesn't check this, so it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "few values and properties for an unknown action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "62"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "too few values of an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 872,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 864 An action of type 35 has 5 values, 0 value blocks and 0 properties, but Elden Ring needs at least 6, 0 and 0. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few blocks of an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "C900"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 201 has 5 values, 0 value blocks and 6 properties, but Elden Ring needs at least 0, 1 and 0. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few properties of an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 944,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Action 928 An action of type 600 has 5 values, 0 value blocks and 5 properties, but Elden Ring needs at least 5, 0 and 6. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an action without a type",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the game's own mistake",
+    "Reader": "FxrGameReader",
+    "Game": "SDT",
+    "As": "f000800043.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "5F"
+      }
+    ],
+    "Report": [
+      "- Notice FXR-Action 928 An action of type 607 has 5 values, 0 value blocks and 6 properties, but Sekiro needs at least 12, 0 and 17. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a modifier with too many channels",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "54"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier has type 0xD054, which Elden Ring doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values or properties of modifier D051",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "51"
+      },
+      {
+        "At": 1832,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xD051 has 1 values and 0 properties, but needs at least 4 and 0. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values or properties of modifier D083",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "83"
+      },
+      {
+        "At": 1832,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xD083 has 1 values and 0 properties, but needs at least 12 and 0. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values or properties of modifier E073",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "73E0"
+      },
+      {
+        "At": 1832,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE073 has 1 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no values of a modifier with a property",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1824,
+        "Bytes": "60E0"
+      },
+      {
+        "At": 1832,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Modifier 1824 A modifier of type 0xE060 has 0 values and 0 properties, but needs at least 1 and 1. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "type 4",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1776,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property has type 0x4, which Nightreign doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "type 1020",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1776,
+        "Bytes": "2010"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property has type 0x1020, which Nightreign doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "type 2030",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1777,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property has type 0x2030, which Nightreign doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "type 80",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1776,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property has type 0x80, which Nightreign doesn't know. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values for type 30",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1784,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property of type 0x30 has 2 values, but needs at least 3. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another number of values than keys for type 30",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1784,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property of type 0x30 has 4 values, but 5 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "very many keys for type 30",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 2672,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1776 A property of type 0x30 has 5 values, but 8589934593 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values for type 40",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1544,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1536 A property of type 0x40 has 2 values, but needs at least 3. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another number of values than keys for type 40",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1544,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1536 A property of type 0x40 has 6 values, but 7 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "very many keys for type 40",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 2408,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1536 A property of type 0x40 has 7 values, but 8589934593 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values for type 51",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1584,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1576 A property of type 0x51 has 2 values, but needs at least 5. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another number of values than keys for type 51",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1584,
+        "Bytes": "12"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1576 A property of type 0x51 has 18 values, but 19 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "very many keys for type 51",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 2436,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1576 A property of type 0x51 has 19 values, but 30064771070 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too few values for type 72",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1384,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property of type 0x72 has 2 values, but needs at least 10. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another number of values than keys for type 72",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 1384,
+        "Bytes": "21"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property of type 0x72 has 33 values, but 34 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "very many keys for type 72",
+    "Reader": "FxrGameReader",
+    "Game": "NR",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/NR.fxr",
+    "Length": 2784,
+    "Edits": [
+      {
+        "At": 2152,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Property 1376 A property of type 0x72 has 34 values, but 17179869210 go with its number of keys. The game refuses the whole file, or crashes, and the effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another first node",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 384,
+        "Bytes": "9808"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Root 384 The first node has type 2200, but the game only plays an effect that starts with a node of type 2000. The effect won't show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node that is below itself",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 472,
+        "Bytes": "8001"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-SharedNode 384 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node in two places",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 496,
+        "Bytes": "01"
+      },
+      {
+        "At": 520,
+        "Bytes": "4002"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-SharedNode 576 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "all nodes below the first two",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 400,
+        "Bytes": "06"
+      },
+      {
+        "At": 424,
+        "Bytes": "80"
+      },
+      {
+        "At": 448,
+        "Bytes": "06"
+      },
+      {
+        "At": 472,
+        "Bytes": "8001"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-SharedNode 384 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 384 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 432 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 624 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 480 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 528 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 576 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "- Fatal FXR-SharedNode 624 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node of an unknown type",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "99"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-NodeType 432 A node has type 2201, which the game doesn't know. The node and everything below it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a first node below another",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 480,
+        "Bytes": "D007"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a reference without an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 588,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Reference 576 A node that shows another effect doesn't say which. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a reference without a value",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1128,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Reference 576 A node that shows another effect doesn't say which. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node without an action",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 540,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-StateMap 528 A node of type 2002 doesn't say which config each state uses. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node without configs for its states",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 1196,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-StateMap 480 A node of type 2202 doesn't say which config each state uses. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node with an empty list of configs for its states",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 2008,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-StateMap 432 A node of type 2200 has an empty list of configs for its states. The node and everything below it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a config that the node doesn't have",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-StateMap 2492 State 1 of a node uses config 1, but the node has 1. The game doesn't check this, and reads whatever follows.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "configs with numbers no less than the number of states",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 440,
+        "Bytes": "01"
+      },
+      {
+        "At": 2488,
+        "Bytes": "02"
+      },
+      {
+        "At": 2492,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no states",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 148,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-NoState 144 The effect has no states. The game ends it as soon as it starts.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "the last known comparison",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 192,
+        "Bytes": "0B"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "unknown comparisons",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 192,
+        "Bytes": "0C"
+      },
+      {
+        "At": 289,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong FXR-Condition 192 A condition of state 0 compares in a way the game doesn't know (12). It is never true.",
+      "- Wrong FXR-Condition 288 A condition of state 0 compares in a way the game doesn't know (264). It is never true.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a value at -1",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 264,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      },
+      {
+        "At": 320,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Condition 248 A condition of state 0 needs a value, but has none. The game will likely crash when it plays this effect.",
+      "- Fatal FXR-Condition 304 A condition of state 0 needs a value, but has none. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a value at 65536",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 264,
+        "Bytes": "000001"
+      },
+      {
+        "At": 320,
+        "Bytes": "000001"
+      }
+    ],
+    "Report": [
+      "- Fatal FXR-Condition 248 A condition of state 0 needs a value, but has none. The game will likely crash when it plays this effect.",
+      "- Fatal FXR-Condition 304 A condition of state 0 needs a value, but has none. The game will likely crash when it plays this effect.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an unknown kind of value",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f000000001.fxr",
+    "File": "sb-gameread/fxr/ER.fxr",
+    "Length": 2576,
+    "Edits": [
+      {
+        "At": 248,
+        "Bytes": "FB"
+      },
+      {
+        "At": 264,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/one.ffxbnd",
+    "Length": 340,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 336 f000523001.fxr has no resource list (f000523001.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "NR",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/one.ffxbnd",
+    "Length": 340,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 336 f000523001.fxr has no resource list (f000523001.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "AC6",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/one.ffxbnd",
+    "Length": 340,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 336 f000523001.fxr has no resource list (f000523001.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "SDT",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/one.ffxbnd",
+    "Length": 340,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "DS3",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/one.ffxbnd",
+    "Length": 340,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "effects of any name without a resource list",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/some.ffxbnd",
+    "Length": 1124,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 1008 F000000002.fxr has no resource list (f000000002.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "- Wrong FXR-ResourceList 1024 f2147483647.fxr has no resource list (f2147483647.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "- Wrong FXR-Name 1072 f2147483648.fxr is not named like an effect (\"f\", then the ID as digits). The game can't load it.",
+      "- Wrong FXR-Name 1088 s5.fxr is not named like an effect (\"f\", then the ID as digits). The game can't load it.",
+      "- Wrong FXR-Name 1104 f.fxr is not named like an effect (\"f\", then the ID as digits). The game can't load it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "nothing wrong",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/full.ffxbnd",
+    "Length": 804,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a game without these files",
+    "Reader": "FfxbndGameReader",
+    "Game": "DS2S",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/some.ffxbnd",
+    "Length": 1124,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another archive",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/fxr/full.ffxbnd",
+    "Length": 804,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another kind of entries",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/full.ffxbnd",
+    "Length": 804,
+    "Edits": [
+      {
+        "At": 49,
+        "Bytes": "54"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "more files than fit",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/some.ffxbnd",
+    "Length": 1124,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an effect with its name outside the file",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/full.ffxbnd",
+    "Length": 804,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "00"
+      },
+      {
+        "At": 98,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  }
+]
