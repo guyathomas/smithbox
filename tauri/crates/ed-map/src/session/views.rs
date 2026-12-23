@@ -138,13 +138,19 @@ impl MapViews {
         Ok(free as u32)
     }
 
+    /// Fails for the last view, which stays open.
+    pub(super) fn check_close(&self, view: u32) -> Result<()> {
+        self.get(view)?;
+        match self.open_views().count() {
+            0 | 1 => Err(AppError::refused("The last view stays open")),
+            _ => Ok(()),
+        }
+    }
+
     /// The last one can't be closed. Its maps have to be closed before.
     pub fn close(project: &mut Project, view: u32) -> Result<()> {
         let views = project.parts.get_mut::<Self>()?;
-        views.get(view)?;
-        if views.open_views().count() < 2 {
-            return Err(AppError::refused("The last view stays open"));
-        }
+        views.check_close(view)?;
         views.views[view as usize] = None;
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);

@@ -194,6 +194,11 @@ impl OpenMap {
         &self.files
     }
 
+    /// The documents of its MSB and of the files beside it.
+    pub fn docs(&self) -> impl Iterator<Item = DocId> + '_ {
+        [self.id].into_iter().chain(self.files.iter().map(|file| file.doc))
+    }
+
     /// The object that parts, regions, events and nodes are under.
     pub fn root(&self) -> u32 {
         self.root

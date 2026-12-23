@@ -205,6 +205,7 @@ fn a_file_beside_the_msb_is_a_document_of_its_own() {
     assert_eq!(map.objects().len(), 7);
     assert_eq!(map.doc_of(light), Ok(doc));
     assert_eq!(map.changes_of(&[light, map.objects()[0]]).unwrap().docs, [doc, id]);
+    assert_eq!(map.docs().collect::<Vec<_>>(), [id, doc]);
     let node = map.files()[0].node.unwrap();
     assert_eq!((map.entity(node).unwrap().parent(), map.below(node).len()), (Some(map.offset()), 3));
     assert_eq!((map.name_of(node), map.name_of(light)), ("m10_00_00_00_0000".into(), "inside".into()));
@@ -233,7 +234,10 @@ fn views_keep_what_is_selected_until_it_is_gone() {
     MapViews::deselect(&mut project, &[objects[2]]);
     assert_eq!((selected(&project, 0), selected(&project, second)), (vec![objects[1]], vec![objects[0]]));
 
+    assert!(project.parts.get::<MapViews>().unwrap().check_close(0).is_ok());
     MapViews::close(&mut project, second).unwrap();
     assert_eq!(project.parts.get::<MapViews>().unwrap().active(), 0);
+    let last = project.parts.get::<MapViews>().unwrap().check_close(0);
+    assert_eq!(last.unwrap_err().code, ErrorCode::Refused);
     assert_eq!(MapViews::close(&mut project, 0).unwrap_err().code, ErrorCode::Refused);
 }
