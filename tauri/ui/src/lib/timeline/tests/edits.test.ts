@@ -415,12 +415,49 @@ test('a held arrow key is one edit, at its release', async () => {
   // Broken off while it is down
   await it.user.keys('{ArrowLeft>2}{Escape}{/ArrowLeft}')
   expect(at()).toEqual([33])
+  expect(oncommit).toHaveBeenCalledTimes(2)
+  // What was done before the keyboard goes elsewhere is done
   await it.user.keys('{ArrowLeft>2}')
   it.root.blur()
   await it.user.keys('{/ArrowLeft}')
-  expect(at()).toEqual([33])
-  expect(oncommit).toHaveBeenCalledTimes(2)
+  expect(oncommit).toHaveBeenCalledTimes(3)
+  expect(oncommit).toHaveBeenLastCalledWith(move('x', -2), 'one')
+  expect(at()).toEqual([31])
   expect(step).not.toHaveBeenCalled()
+})
+
+test('a held arrow key ends with the next key, which acts after it', async () => {
+  const said: unknown[] = []
+  const it = await stage({
+    marks: [mark('x', 0, 20, { selected: true })],
+    oncommit: (drag) => void said.push(drag),
+    actions: { play: () => said.push('play') },
+    nudge: () => 'x',
+  })
+  const shortcut = ({ key }: KeyboardEvent) => void (key === 'Delete' && said.push('delete'))
+  addEventListener('keydown', shortcut)
+  onTestFinished(() => removeEventListener('keydown', shortcut))
+  it.handle().focus()
+  await it.user.keys('{ArrowRight>}{Delete}{/ArrowRight}')
+  expect(said).toEqual([move('x', 1), 'delete'])
+  await it.user.keys('{ArrowRight>}[Space]{/ArrowRight}')
+  expect(said.slice(2)).toEqual([move('x', 1), 'play'])
+  // Shift is no key of its own
+  await it.user.keys('{ArrowRight>}{Shift>}{/Shift}')
+  expect(said).toHaveLength(4)
+  await it.user.keys('{/ArrowRight}')
+  expect(said).toHaveLength(5)
+})
+
+test('another target doesn’t take back what a held arrow key has done', async () => {
+  const oncommit = vi.fn()
+  const it = await stage({ marks: [mark('x', 0, 20, { selected: true })], oncommit, nudge: () => 'x' })
+  it.handle().focus()
+  await it.user.keys('{ArrowRight>}')
+  it.set({ target: 'two' })
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith(move('x', 1), 'one')
+  await it.user.keys('{/ArrowRight}')
+  expect(oncommit).toHaveBeenCalledOnce()
 })
 
 test('a range and a pin', async () => {
