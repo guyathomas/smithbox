@@ -4,6 +4,7 @@
 mod support;
 
 use std::collections::HashMap;
+use std::ffi::OsString;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering::SeqCst};
@@ -892,9 +893,9 @@ fn the_bridge_reads_a_pipe() {
 /// The capture mode with these arguments, in a folder of its own.
 fn capture_in(folder: &TempFolder, arguments: &[&str]) -> Option<u8> {
     let _log = LOGGING.read_recursive();
-    let mut arguments: Vec<_> = arguments.iter().map(|argument| (*argument).to_owned()).collect();
-    arguments.extend(["--mcp-root".to_owned(), folder.0.join("capture").display().to_string()]);
-    capture(&arguments, "3.0.0", |shared| Host::new(shared, registry(|_| {})))
+    let root = ["--mcp-root".into(), folder.0.join("capture").into()];
+    let arguments = arguments.iter().map(OsString::from).chain(root);
+    capture(arguments, "3.0.0", |shared| Host::new(shared, registry(|_| {})))
 }
 
 #[test]
@@ -939,7 +940,7 @@ fn the_capture_mode() {
 #[test]
 fn the_capture_mode_that_can_t_start() {
     let folder = TempFolder::new();
-    assert_eq!(capture(&["--port".to_owned(), "5".to_owned()], "", |_| unreachable!()), None);
+    assert_eq!(capture(["--port", "5"].map(OsString::from).into_iter(), "", |_| unreachable!()), None);
     assert_eq!(capture_in(&folder, &["--mcp-capture", "SDT", "--mcp-port", "x"]), Some(2));
     let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let port = taken.local_addr().unwrap().port().to_string();

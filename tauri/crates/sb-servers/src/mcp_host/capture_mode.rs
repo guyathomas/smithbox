@@ -4,6 +4,7 @@
 //! `--mcp-capture <GAME> --game-data <file> [--mcp-port <port>] [--mcp-root <folder>] [--mcp-idle-minutes <n>]
 //! [--mcp-allow-file-access]`
 
+use std::ffi::OsString;
 use std::fs::{self, File};
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -165,11 +166,16 @@ fn say(text: &str) {
     let _ = writeln!(std::io::stderr(), "{text}");
 }
 
-/// Runs the capture mode if the command line (without the program's name) asks for it, and gives the exit code of the
+/// Runs the capture mode if the command line, `env::args_os().skip(1)`, asks for it, and gives the exit code of the
 /// program at its end. Call it before anything of the user is loaded: it writes no settings and no project list. `host`
 /// makes the host with all commands.
-pub fn capture(arguments: &[String], version: &str, host: impl FnOnce(Shared) -> Arc<Host>) -> Option<u8> {
-    let options = match parse(arguments)? {
+pub fn capture(
+    arguments: impl Iterator<Item = OsString>,
+    version: &str,
+    host: impl FnOnce(Shared) -> Arc<Host>,
+) -> Option<u8> {
+    let arguments: Vec<_> = arguments.map(|argument| argument.to_string_lossy().into_owned()).collect();
+    let options = match parse(&arguments)? {
         Ok(options) => options,
         Err(message) => {
             say(&message);
