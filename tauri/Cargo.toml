@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["crates/*"]
+members = ["crates/*", "headless", "app"]
+# `app` needs the libraries of the web view, so it is only built when it is named
+default-members = ["crates/*", "headless"]
 
 [workspace.package]
 version = "3.0.0"
@@ -10,15 +12,45 @@ license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
 sb-containers = { path = "crates/sb-containers" }
+sb-contract = { path = "crates/sb-contract" }
+sb-core = { path = "crates/sb-core" }
+sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
 sb-io = { path = "crates/sb-io" }
-thiserror = "2"
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sb-params = { path = "crates/sb-params" }
+sb-project = { path = "crates/sb-project" }
+sb-settings = { path = "crates/sb-settings" }
+ed-param = { path = "crates/ed-param" }
+ed-project = { path = "crates/ed-project" }
+headless = { path = "headless" }
 
+arboard = { version = "3.7", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+fancy-regex = "0.22"
+icu_collator = "2.4"
+indexmap = { version = "2", features = ["serde"] }
+notify = "9"
+parking_lot = "0.12"
+roxmltree = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "raw_value"] }
+tauri = "=3.0.0-alpha.7"
+tauri-build = "=3.0.0-alpha.5"
+tauri-plugin-dialog = { version = "=3.0.0-alpha.4", default-features = false }
+tauri-runtime-wry = "=3.0.0-alpha.7"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
+ts-rs = { version = "12", features = ["indexmap-impl", "no-serde-warnings"] }
+uuid = { version = "1", features = ["v4"] }
+windows = "0.62"
+
+# Lightly optimised: it takes longer to build, but the tests run in a quarter of the time
 [profile.dev]
+opt-level = 1
 debug = "line-tables-only"
 
 # Game archives are far too slow to decompress or decrypt unoptimized
 [profile.dev.package."*"]
 opt-level = 2
+debug = false

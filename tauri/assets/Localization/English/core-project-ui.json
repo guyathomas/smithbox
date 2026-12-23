@@ -1,0 +1,68 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Warning_No_Oodle",
+      "Text": "There is no Oodle library (oo2core_*_win64.dll) in {0}. It belongs to the game, and most of its files can't be read without it. Check that this is the game folder, or verify the game's files in Steam."
+    },
+    {
+      "Key": "PROJECT_Import_No_Game",
+      "Text": "{0} doesn't say which game it is for, so it can't be imported. Create a new project with its folder instead."
+    },
+    {
+      "Key": "PROJECT_Import_Failed",
+      "Text": "The project wasn't imported"
+    },
+    {
+      "Key": "PROJECT_Create_Failed",
+      "Text": "The project wasn't created"
+    },
+    {
+      "Key": "PROJECT_Action_Failed",
+      "Text": "That didn't work"
+    },
+    {
+      "Key": "PROJECT_Folder_Gone",
+      "Text": "The project folder isn't there. It may have been moved or renamed, or its drive isn't connected. Select where it is now, then click Update Project."
+    },
+    {
+      "Key": "PROJECT_Data_Folder_Gone",
+      "Text": "The game's data folder isn't there. The game may have been moved or uninstalled, or its drive isn't connected. Select where it is now, then click Update Project."
+    },
+    {
+      "Key": "PROJECT_Editor_Not_Written",
+      "Text": "This version of Smithbox doesn't have this editor yet. The setting is kept for the version that has it."
+    },
+    {
+      "Key": "PROJECT_No_Me3_Profile",
+      "Text": "There is no profile for this project yet. Create one first."
+    },
+    {
+      "Key": "PROJECT_Has_Me3_Profile",
+      "Text": "This project has a profile already:\n{0}"
+    },
+    {
+      "Key": "PROJECT_Backups_Deleted",
+      "Text": "{0} deleted."
+    },
+    {
+      "Key": "PROJECT_List",
+      "Text": "Projects"
+    },
+    {
+      "Key": "PROJECT_List_Width",
+      "Text": "Width of the project list"
+    },
+    {
+      "Key": "PROJECT_Field_Ready",
+      "Text": "Ready"
+    },
+    {
+      "Key": "PROJECT_Field_Warning",
+      "Text": "Worth a look"
+    },
+    {
+      "Key": "PROJECT_Field_Problem",
+      "Text": "Not ready"
+    }
+  ]
+}

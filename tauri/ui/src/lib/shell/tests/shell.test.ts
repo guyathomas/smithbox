@@ -1,0 +1,595 @@
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { page, userEvent, type Locator } from 'vitest/browser'
+import { render } from 'vitest-browser-svelte'
+import { tick } from 'svelte'
+import { ApiError } from '$lib/api'
+import { fakeLists } from '$lib/kit/testing'
+import { setTexts, startKit } from '$lib/kit'
+import type { KeybindId } from '../../../bindings/sb-settings/settings'
+import {
+  defineMenus,
+  defineOverlays,
+  definePanels,
+  defineShortcuts,
+  navigate,
+  openTool,
+  Shell,
+  shell,
+  startShell,
+  undo,
+} from '..'
+import { clearLog, log } from '../log.svelte'
+import { texts } from '../demo/assets'
+import { overlays, panels, views } from '../define'
+import { demoViews, defineDemo } from '../demo/panels'
+import { inOrder, moved, editors } from '../editors'
+import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
+import { unsaved } from '../state.svelte'
+import { answerPrompt, closeProject, exitProgram, prompt } from '../unsaved.svelte'
+
+let program: FakeProgram
+let stops: (() => void)[] = []
+
+async function start(prepare?: (program: FakeProgram) => void, reload = false) {
+  if (!reload) {
+    sessionStorage.clear()
+    defineDemo()
+    program = fakeProgram({ 'settings/localization': () => ({ language: 'English', texts }) })
+    const npcs = Array.from({ length: 50 }, (_, at) => ({ id: at + 1, cells: [`${at} npc`] }))
+    program.mock.use(fakeLists({ npcs }, program.mock.emit).handlers)
+  }
+  prepare?.(program)
+  const kit = await startKit()
+  stops = [kit.stop, await startShell()]
+  const { container, unmount } = await render(Shell)
+  Object.assign((container as HTMLElement).style, { width: '1200px', height: '700px' })
+  stops.push(() => void unmount())
+}
+
+const stop = () =>
+  stops
+    .splice(0)
+    .reverse()
+    .forEach((stop) => stop())
+beforeEach(async () => {
+  await page.viewport(1200, 700)
+})
+afterEach(async () => {
+  answerPrompt('cancel')
+  await vi.waitFor(() => expect(prompt.action).toBeUndefined())
+  stop()
+  // What is open belongs to one test
+  shell.docks.clear()
+  shell.logOpen = undefined
+  unsaved.failed = []
+  panels.delete('param/newer')
+  overlays.clear()
+})
+
+const shown = () => document.querySelector<HTMLElement>('[data-editor-shown]')!
+const panel = (id: string) => shown()?.querySelector<HTMLElement>(`[data-panel="${id}"]`)
+const rail = () => [...document.querySelectorAll<HTMLElement>('[data-rail]')].map((one) => one.dataset.rail)
+const show = async (editor: string, first: string) => {
+  shell.activate(editor)
+  await vi.waitFor(() => expect(panel(first)?.childElementCount).toBeGreaterThan(0))
+}
+const button = (name: string) => page.getByRole('button', { name, exact: true })
+
+const contains = (locator: Locator, text: string) =>
+  // The component may still be loading, which takes long beside a build
+  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
+
+function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
+  const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })
+  target.dispatchEvent(event)
+  return event
+}
+
+test('while a text has the focus, no key of an edit leaves it but Save and the tools', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/fields@0')
+  const fields = panel('param/fields@0')!
+  await vi.waitFor(() => expect(fields.querySelector('input')).not.toBeNull())
+  const input = fields.querySelector('input')!
+
+  const keys = Object.entries(defaultKeys).filter(([, bindings]) => bindings?.some((one) => one.code))
+  expect(keys.length).toBeGreaterThan(100)
+  const typing: string[] = []
+  const missed: string[] = []
+  for (const [id, bindings] of keys) {
+    const { code, ctrl, shift, alt } = bindings.find((one) => one.code)!
+    const how = { ctrlKey: ctrl, shiftKey: shift, altKey: alt }
+    // Save and the tools are the shell's own
+    if (id === 'Save' || id === 'Toggle_Tools_Menu') continue
+    const run = vi.fn()
+    const remove = defineShortcuts([{ id: id as KeybindId, context: 'param/fields', run }])
+    input.focus()
+    press(input, code!, how)
+    if (run.mock.calls.length) typing.push(id)
+    fields.focus()
+    press(fields, code!, how)
+    if (run.mock.calls.length !== 1) missed.push(id)
+    remove()
+  }
+  expect(typing).toEqual([])
+  expect(missed).toEqual([])
+
+  // The text that is being typed is part of what is saved
+  input.focus()
+  input.select()
+  await userEvent.keyboard('Radahn')
+  await userEvent.keyboard('{Control>}s{/Control}')
+  await vi.waitFor(() =>
+    expect(program.saved).toEqual([{ project: 1, editor: 'param', scope: { kind: 'Current', view: 1 } }]),
+  )
+  expect(input.value).toBe('Radahn')
+
+  const [tools] = defaultKeys.Toggle_Tools_Menu!
+  const how = { ctrlKey: tools!.ctrl, shiftKey: tools!.shift, altKey: tools!.alt }
+  expect(panel('param/tools')).not.toBeNull()
+  press(input, tools!.code!, how)
+  await vi.waitFor(() => expect(panel('param/tools')).toBeNull())
+})
+
+test('a key goes to the closest of its actions, in the active view', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  const said: string[] = []
+  const add = (name: string, context: string | undefined, result?: false) =>
+    defineShortcuts([{ id: 'Copy', context, run: () => (said.push(name), result) }])
+  const rows = panel('param/rows@0')!
+  const copy = () => {
+    said.length = 0
+    press(document.activeElement!, 'KeyC', { ctrlKey: true })
+    return said.join()
+  }
+  const removes = [add('all', undefined), add('rows', 'param/rows'), add('param', 'param'), add('text', 'text')]
+  rows.focus()
+  expect(copy()).toBe('rows')
+  panel('param/fields@0')!.focus()
+  expect(copy()).toBe('param')
+  // One that says it wasn't meant passes it on
+  removes.push(add('no', 'param', false))
+  expect(copy()).toBe('no,param')
+  removes.forEach((remove) => remove())
+
+  // The page can't be loaded again or searched by the browser
+  expect(press(rows, 'F5').defaultPrevented).toBe(true)
+  expect(press(rows, 'KeyF', { ctrlKey: true }).defaultPrevented).toBe(true)
+  expect(press(rows, 'KeyX').defaultPrevented).toBe(false)
+})
+
+test('the layout survives a restart', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  shell.dock!.close('param/params')
+  await shell.dock!.addView()
+  shell.dock!.show('param/history')
+  await vi.waitFor(() => expect(panel('param/history@1')).not.toBeNull())
+  // dockview puts what is in a panel into its place a frame later
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  const group = panel('param/rows@0')!.getBoundingClientRect()
+  await vi.waitFor(() => expect(program.layout).toContain('param/history@1'))
+  const keys = [...shell.dock!.open].sort()
+  expect(keys).not.toContain('param/params@0')
+
+  stop()
+  shell.docks.clear()
+  demoViews.open = []
+  await start(undefined, true)
+  await show('param', 'param/rows@0')
+  expect([...shell.dock!.open].sort()).toEqual(keys)
+  // The views are new ones, in the old places
+  expect(shell.dock!.views.map((view) => [view.slot, view.view])).toEqual([
+    [0, 3],
+    [1, 4],
+  ])
+  await vi.waitFor(() => {
+    const after = panel('param/rows@0')!.getBoundingClientRect()
+    expect(Math.abs(after.width - group.width)).toBeLessThan(3)
+    expect(Math.abs(after.left - group.left)).toBeLessThan(3)
+  })
+
+  // A panel that came with a newer version is there, one that the user closed isn't
+  stop()
+  shell.docks.clear()
+  definePanels({ 'param/newer': { title: 'Newer', dock: 'bottom', load: () => import('../demo/Note.svelte') } })
+  await start(undefined, true)
+  await show('param', 'param/newer@0')
+  expect(panel('param/params@0')).toBeNull()
+  expect(panel('param/newer@0')!.clientHeight).toBeLessThan(300)
+  shell.dock!.reset()
+  await vi.waitFor(() => expect(panel('param/params@0')).not.toBeNull())
+})
+
+test('the views of an editor can share a history', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  await shell.dock!.addView()
+  const view = shell.dock!.view
+  expect(view).toBeGreaterThan(0)
+  expect(shell.dock!.context.history).toEqual({ editor: 'param', view })
+  const own = views.get('param')!
+  views.set('param', { ...own, sharedHistory: true })
+  expect(shell.dock!.context).toMatchObject({ view, history: { editor: 'param', view: 0 } })
+  await undo()
+  expect(program.mock.calls.findLast((call) => call.name === 'edit/undo')?.args).toEqual({ editor: 'param', view: 0 })
+})
+
+test('a damaged layout gives the one it begins with', async () => {
+  await start((program) => {
+    program.addProject('One')
+    program.layout = JSON.stringify({ version: 1, editors: { param: { grid: { grid: 1 }, slots: [0] } } })
+  })
+  await show('param', 'param/rows@0')
+  expect(shell.dock!.open.size).toBe(4)
+})
+
+test('panels keep their widths when one is put in or taken out', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  const width = (id: string) => Math.round(panel(id)?.getBoundingClientRect().width ?? 0)
+  const before = ['param/params@0', 'param/rows@0', 'param/fields@0'].map(width)
+  expect(before[1]).toBeGreaterThan(before[0]! + 30)
+  for (let round = 0; round < 3; round++) {
+    shell.dock!.toggle('param/tools')
+    shell.dock!.toggle('param/tools')
+  }
+  await vi.waitFor(() => expect(['param/params@0', 'param/rows@0', 'param/fields@0'].map(width)).toEqual(before))
+})
+
+test('it asks about unsaved files before a project is closed and before it ends', async () => {
+  await start((program) => {
+    const one = program.addProject('One')
+    // Projects may have the same name
+    const two = program.addProject('One')
+    program.setUnsaved(one.id, [{ editor: 'param', name: 'NpcParam', doc: 1 }])
+    program.setUnsaved(two.id, [
+      { editor: 'param', name: 'Bullet', doc: 2 },
+      { editor: 'param', name: 'Magic', doc: 3 },
+    ])
+  })
+  await expect.element(page.getByRole('button', { name: 'Param Editor' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: 'Unsaved Changes' })
+  const [one, two] = shell.open
+
+  let done = closeProject(two!)
+  await contains(dialog, 'Bullet')
+  await userEvent.keyboard('{Escape}')
+  expect(await done).toBe(false)
+  expect(program.open.length).toBe(2)
+
+  // One file can't be saved: it asks again and says why
+  program.broken.add('Magic')
+  done = closeProject(two!)
+  await button('Save All').click()
+  await contains(dialog, 'Magic')
+  await vi.waitFor(() => expect(dialog.element().textContent).not.toContain('Bullet'))
+  await expect.element(dialog.getByRole('alert')).toBeVisible()
+  await dialog.getByRole('button', { name: /Without Saving/ }).click()
+  expect(await done).toBe(true)
+  expect(program.open.map(({ id }) => id)).toEqual([one!.id])
+
+  // The window's own button
+  program.broken.clear()
+  program.mock.emit({ kind: 'close-requested' })
+  await contains(dialog, 'NpcParam')
+  // Again while it asks: still one question
+  program.mock.emit({ kind: 'close-requested' })
+  expect(await exitProgram()).toBe(false)
+  await button('Save All').click()
+  await vi.waitFor(() => expect(program.exited).toBe(true))
+  expect(program.unsaved[one!.id]).toEqual([])
+})
+
+test('nothing unsaved needs no question, and an edit between question and answer isn’t lost', async () => {
+  await start((program) => program.addProject('One'))
+  const late = [{ editor: 'param', name: 'Late', doc: 1 }]
+  let rounds = 0
+  program.mock.use({
+    'files/unsaved': () => {
+      const files = rounds++ ? program.unsaved[1]! : []
+      program.unsaved[1] = late
+      return { files, saving: false }
+    },
+  })
+  rounds = 0
+  program.unsaved[1] = late
+  const done = closeProject(shell.open[0]!)
+  await contains(page.getByRole('dialog', { name: 'Unsaved Changes' }), 'Late')
+  await button('Cancel').click()
+  expect(await done).toBe(false)
+  expect(program.open.length).toBe(1)
+})
+
+test('a check that fails doesn’t keep the program open', async () => {
+  await start((program) => program.addProject('One'))
+  program.mock.use({
+    'files/unsaved': () => {
+      throw new ApiError({ code: 'Internal', message: 'No answer', details: null })
+    },
+  })
+  const dialog = page.getByRole('dialog', { name: 'Exit' })
+  program.mock.emit({ kind: 'close-requested' })
+  await contains(dialog, 'No answer')
+  // Still one question
+  expect(await exitProgram()).toBe(false)
+  await button('Cancel').click()
+  await expect.element(dialog).not.toBeInTheDocument()
+  expect(program.exited).toBe(false)
+  const exited = exitProgram()
+  await dialog.getByRole('button', { name: texts.UNSAVED_Action_Discard_Exit }).click()
+  expect(await exited).toBe(true)
+  expect(program.exited).toBe(true)
+})
+
+test('an older list of projects doesn’t close what was opened meanwhile', async () => {
+  await start()
+  const answers: (() => void)[] = []
+  const old = { projects: [], open: [], selected: null, loading: null }
+  program.mock.use({
+    'project/list': () =>
+      new Promise((resolve) => {
+        const now = answers.length ? { ...old, open: program.open, selected: program.selected } : old
+        answers.push(() => resolve(now))
+      }),
+  })
+  const first = shell.refreshProjects()
+  await vi.waitFor(() => expect(answers).toHaveLength(1))
+  const { id } = program.addProject('One')
+  program.changed()
+  await vi.waitFor(() => expect(answers).toHaveLength(2))
+  answers[1]!()
+  await vi.waitFor(() => expect(shell.available).toHaveLength(1))
+  await show('param', 'param/rows@0')
+  answers[0]!()
+  await first
+  expect(shell.open.map((project) => project.id)).toEqual([id])
+  expect(panel('param/rows@0')).not.toBeNull()
+})
+
+test('two projects are open at once, each with its own panels', async () => {
+  await start((program) => {
+    program.addProject('One', ['param', 'text'])
+    program.addProject('Two')
+  })
+  const [one, two] = shell.open
+  expect(shell.selected).toBe(two!.id)
+  await show('param', 'param/rows@0')
+  await vi.waitFor(() => expect(panel('param/rows@0')!.querySelector('[role=listbox]')).not.toBeNull())
+  panel('param/rows@0')!.focus()
+  press(document.activeElement!, 'KeyD', { ctrlKey: true })
+  await vi.waitFor(() => expect(panel('param/rows@0')!.textContent).toContain(`of ${two!.id}`))
+  const first = panel('param/rows@0')
+
+  // The Text Editor is only in the first
+  expect(rail()).toEqual(['param'])
+  await shell.select(one!.id)
+  await vi.waitFor(() => expect(rail()).toEqual(['param', 'text']))
+  await vi.waitFor(() => expect(panel('param/rows@0')?.querySelector('[role=listbox]')).toBeTruthy())
+  expect(panel('param/rows@0')).not.toBe(first)
+  panel('param/rows@0')!.focus()
+  press(document.activeElement!, 'KeyD', { ctrlKey: true })
+  await vi.waitFor(() => expect(panel('param/rows@0')!.textContent).toContain(`of ${one!.id}`))
+
+  await shell.select(two!.id)
+  await vi.waitFor(() => expect(panel('param/rows@0')).toBe(first))
+  expect(first!.isConnected).toBe(true)
+
+  // A link into the other one shows it
+  await navigate('text/select/1', one!.id)
+  await vi.waitFor(() => expect([shell.selected, shell.editor]).toEqual([one!.id, 'text']))
+  // One without the editor shows the projects, and going back finds the editor again
+  await shell.select(two!.id)
+  expect(shell.editor).toBe('project')
+  await shell.select(one!.id)
+  expect(shell.editor).toBe('text')
+
+  await closeProject(two!)
+  await vi.waitFor(() => expect(first!.isConnected).toBe(false))
+})
+
+test('views have their own panels, and the tools follow the active one', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  await shell.dock!.addView()
+  await vi.waitFor(() => expect(panel('param/rows@1')?.querySelector('[role=listbox]')).toBeTruthy())
+  await vi.waitFor(() => expect(panel('param/tools')!.textContent).toContain('View 2'))
+  panel('param/rows@0')!.focus()
+  await vi.waitFor(() => expect(panel('param/tools')!.textContent).toContain('View 1'))
+  // Only the active view's component gets the key
+  press(document.activeElement!, 'KeyD', { ctrlKey: true })
+  await vi.waitFor(() => expect(panel('param/rows@0')!.textContent).toContain('duplicate in 1'))
+  expect(panel('param/rows@1')!.textContent).not.toContain('duplicate')
+  // Rust may open and close them too
+  program.mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 2, change: 'Closed' })
+  await vi.waitFor(() => expect(panel('param/rows@1')).toBeNull())
+  program.mock.emit({ kind: 'view-changed', project: 1, editor: 'param', view: 9, change: 'Opened' })
+  await vi.waitFor(() => expect(shell.dock!.view).toBe(9))
+
+  expect(openTool('param/csv')).toBe(true)
+  await vi.waitFor(() => expect(panel('param/tools')!.querySelector('input')).toBeTruthy())
+  expect(openTool('param/none')).toBe(false)
+})
+
+test('a panel that fails leaves the others alone', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/fields@0')
+  await page.elementLocator(panel('param/fields@0')!).getByRole('button', { name: 'Break this panel' }).click()
+  await expect.element(page.getByText('The Param Editor stopped because of an error')).toBeVisible()
+  await vi.waitFor(() => expect(panel('param/fields@0')!.textContent).toContain('Crash Logs'))
+  expect(log.warnings.at(-1)?.text).toContain('behaviorVariationId')
+  expect(panel('param/rows@0')!.querySelector('[role=listbox]')).not.toBeNull()
+  await button('Retry').click()
+  await vi.waitFor(() => expect(panel('param/fields@0')!.querySelector('input')).not.toBeNull())
+})
+
+test('the rail follows the order, the state and the unsaved files', async () => {
+  const ids = (all: { id: string }[]) => all.map(({ id }) => id).join()
+  const known = editors.slice(0, 3)
+  expect(ids(inOrder(known, []))).toBe(ids(known))
+  const order = moved([], known[2]!.id, known[0]!.id)
+  expect(ids(inOrder(known, order))).toBe([known[2]!.id, known[0]!.id, known[1]!.id].join())
+
+  await start((program) => {
+    const { id } = program.addProject('One', ['param', 'text'])
+    program.editors[id]!.text = { kind: 'Loading' }
+  })
+  expect(rail()).toEqual(['param', 'text'])
+  await button('Text Editor').click()
+  await expect.element(page.getByText('Entries')).not.toBeInTheDocument()
+  program.editors[1]!.text = { kind: 'Loaded' }
+  program.changed()
+  await vi.waitFor(() => expect(panel('text/entries@0')).not.toBeNull())
+  program.setUnsaved(1, [{ editor: 'param', name: 'NpcParam', doc: 1 }])
+  await vi.waitFor(() => expect(document.querySelector('[data-rail=param] .mark')).not.toBeNull())
+
+  // With Ctrl it moves, and that isn't a press
+  const [first, second] = [...document.querySelectorAll<HTMLElement>('[data-rail]')].map((one) =>
+    one.getBoundingClientRect(),
+  )
+  const target = document.querySelector('[data-rail=text]')!
+  const at = (type: string, y: number) =>
+    target.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        isPrimary: true,
+        button: 0,
+        buttons: 1,
+        ctrlKey: true,
+        clientX: 20,
+        clientY: y,
+      }),
+    )
+  at('pointerdown', second!.top + 5)
+  at('pointermove', first!.top + 20)
+  await tick()
+  at('pointermove', first!.top + 5)
+  at('pointerup', first!.top + 5)
+  await vi.waitFor(() => expect(rail()).toEqual(['text', 'param']))
+  const saved = program.settings.Interface_Editor_Rail_Order as string[]
+  expect(saved.indexOf('text')).toBeLessThan(saved.indexOf('param'))
+})
+
+test('the log', async () => {
+  await start((program) => {
+    program.log({ text: 'Started' })
+    program.log({ level: 'Error', priority: 'High', text: 'The project couldn’t be opened' })
+  })
+  // Also one from before the page was there
+  const box = page.getByRole('dialog')
+  await contains(box, 'couldn’t be opened')
+  await userEvent.keyboard('{Escape}')
+  await expect.element(box).not.toBeInTheDocument()
+
+  program.log({ text: 'Same' })
+  program.log({ text: 'Same' })
+  program.log({ level: 'Debug', text: 'Hidden' })
+  program.log({ level: 'Warning', text: 'Careful' })
+  await vi.waitFor(() => expect(log.warnings.map((entry) => entry.text)).toContain('Careful'))
+  expect(log.actions.map((entry) => [entry.text, entry.count])).toEqual([
+    ['Started', 1],
+    ['Same', 2],
+  ])
+  await expect.element(page.getByText('Same (x2)')).toBeVisible()
+  await page.getByRole('button', { name: /Error Log/ }).click()
+  await contains(page.getByRole('log'), 'Careful')
+  clearLog('warnings')
+  await vi.waitFor(() => expect(page.getByRole('log').element().textContent).not.toContain('Careful'))
+
+  // A page that is loaded again doesn't show the box again
+  stop()
+  await start(undefined, true)
+  await vi.waitFor(() => expect(log.warnings.length).toBe(2))
+  expect(document.querySelector('dialog[open]')).toBeNull()
+})
+
+test('files that can’t be saved are shown', async () => {
+  await start((program) => {
+    program.addProject('One')
+    program.setUnsaved(1, [{ editor: 'param', name: 'NpcParam', doc: 1 }])
+    program.broken.add('NpcParam')
+  })
+  await show('param', 'param/rows@0')
+  await page.getByRole('menuitem', { name: 'File' }).click()
+  await page.getByRole('menuitem', { name: 'Save All Modified' }).click()
+  await contains(page.getByRole('dialog'), 'Another program has the file open.')
+})
+
+test('tasks and the menus of an editor', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  const cancelled = vi.fn(() => null)
+  program.mock.use({ 'task/cancel': cancelled })
+  program.task({ id: 4, title: 'Loading the map', progress: 0.5 })
+  program.task({ id: 5, title: '', progress: 0.5 })
+  await page.getByRole('button', { name: 'Running tasks' }).click()
+  await page.getByRole('dialog', { name: 'Running tasks' }).getByRole('button', { name: 'Cancel' }).click()
+  await vi.waitFor(() => expect(cancelled).toHaveBeenCalledWith({ task: 4 }, expect.anything()))
+  program.task({ id: 4, title: 'Loading the map', state: 'Cancelled' })
+  await expect.element(page.getByRole('button', { name: 'Running tasks' })).not.toBeInTheDocument()
+
+  setTexts({ ...texts, Extra: 'Extra' })
+  const run = vi.fn()
+  const remove = defineMenus({
+    editor: 'param',
+    more: [{ label: 'Extra', items: ({ view }) => [{ label: `Item ${view}`, onselect: run }] }],
+  })
+  await page.getByRole('menuitem', { name: 'Extra' }).click()
+  await page.getByRole('menuitem', { name: 'Item 1' }).click()
+  expect(run).toHaveBeenCalledOnce()
+  shell.activate('project')
+  await expect.element(page.getByRole('menuitem', { name: 'Extra' })).not.toBeInTheDocument()
+  remove()
+})
+
+test('an overlay lies over every editor and leaves it the keyboard', async () => {
+  let arrive = () => {}
+  const arrived = new Promise<void>((resolve) => (arrive = resolve))
+  await start((program) => {
+    program.addProject('One', ['param', 'text'])
+    defineOverlays({
+      'project/findings': {
+        load: async () => {
+          await arrived
+          return import('../demo/Floating.svelte')
+        },
+      },
+      'project/broken': { load: () => Promise.reject(new Error('An overlay that is missing')) },
+    })
+  })
+  await show('param', 'param/rows@0')
+  const rows = panel('param/rows@0')!
+  const copy = vi.fn()
+  stops.push(defineShortcuts([{ id: 'Copy', context: 'param/rows', run: copy }]))
+  rows.focus()
+
+  arrive()
+  const overlay = page.getByRole('region', { name: 'Findings' })
+  await contains(overlay, 'Project 1')
+  expect(document.activeElement).toBe(rows)
+
+  // It gets the mouse, and what is beside it isn't covered
+  await button('Look').click()
+  press(document.activeElement!, 'KeyC', { ctrlKey: true })
+  expect(copy).toHaveBeenCalledTimes(1)
+  await page.getByRole('textbox', { name: 'Search', exact: true }).last().click()
+  press(document.activeElement!, 'KeyC', { ctrlKey: true })
+  expect(copy).toHaveBeenCalledTimes(1)
+  const box = rows.getBoundingClientRect()
+  const under = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+  expect(rows.contains(under)).toBe(true)
+
+  await show('text', 'text/entries@0')
+  await contains(overlay, 'Project 1')
+  program.addProject('Two')
+  program.changed()
+  await contains(overlay, 'Project 2')
+  program.open = []
+  program.selected = null
+  program.changed()
+  await expect.element(overlay).not.toBeInTheDocument()
+  expect(log.warnings.some(({ text }) => text.includes('An overlay that is missing'))).toBe(true)
+})

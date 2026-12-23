@@ -1,0 +1,256 @@
+//! A save that replaces several files can be cut off between two of them, and a header then belongs to other data. So it
+//! first writes a list of what it is about to do, and the next start finishes the save.
+
+use std::fs::{self, File, Metadata, OpenOptions, TryLockError};
+use std::io::{self, Read, Write};
+use std::path::{Path, PathBuf};
+use std::time::{Duration, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize};
+
+use super::disk::is_missing;
+use super::{operations, VfsPath};
+
+const FOLDER: &str = ".smithbox";
+const PREFIX: &str = "unfinished-save-";
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Entry {
+    /// From the project's folder, spelled as on disk.
+    pub path: VfsPath,
+    /// The file that was there.
+    pub before: Option<Stamp>,
+    /// The new file, which is complete and waits under the name of [`temporary`].
+    pub after: Stamp,
+}
+
+/// Tells whether a file is still the one that was written.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Stamp {
+    pub size: u64,
+    /// Nanoseconds since 1970.
+    pub time: u64,
+}
+
+impl Stamp {
+    pub fn new(metadata: &Metadata) -> io::Result<Self> {
+        let time = metadata.modified()?.duration_since(UNIX_EPOCH).unwrap_or_default();
+        Ok(Self { size: metadata.len(), time: u64::try_from(time.as_nanos()).unwrap_or(u64::MAX) })
+    }
+
+    fn of(path: &Path) -> io::Result<Option<Self>> {
+        match fs::metadata(path) {
+            Ok(metadata) => Self::new(&metadata).map(Some),
+            Err(error) if is_missing(&error) => Ok(None),
+            Err(error) => Err(error),
+        }
+    }
+}
+
+/// The new file until it takes the place of `file`. The C# program ignores this extension.
+pub fn temporary(file: &Path, id: &str) -> PathBuf {
+    with_suffix(file, &format!(".{id}.temp"))
+}
+
+/// The old file, until the save is done.
+pub fn old(file: &Path, id: &str) -> PathBuf {
+    with_suffix(file, &format!(".{id}.old"))
+}
+
+pub fn with_suffix(file: &Path, suffix: &str) -> PathBuf {
+    let mut name = file.as_os_str().to_owned();
+    name.push(suffix);
+    name.into()
+}
+
+/// Files that saves left behind when the program ended, once they are of no use. Younger ones may be those of another
+/// Smithbox that is saving now.
+pub fn remove_leftovers(file: &Path, older_than: Duration) {
+    let (Some(folder), Some(name)) = (file.parent(), file.file_name().and_then(|name| name.to_str())) else { return };
+    for entry in fs::read_dir(folder).into_iter().flatten().flatten() {
+        let other = entry.file_name();
+        let id = other.to_str().and_then(|other| other.strip_prefix(name)?.strip_prefix('.')?.split_once('.'));
+        let is_leftover = id.is_some_and(|(id, rest)| is_id(id) && matches!(rest, "temp" | "old"));
+        // When it was made: the copy of an old file has that file's time
+        let made = || entry.metadata().and_then(|metadata| metadata.created()).ok();
+        let is_aged = || made().and_then(|time| time.elapsed().ok()).is_some_and(|age| age >= older_than);
+        if is_leftover && is_aged() {
+            let _ = operations::remove(&entry.path());
+        }
+    }
+}
+
+pub fn new_id() -> String {
+    uuid::Uuid::new_v4().simple().to_string()[..8].to_owned()
+}
+
+fn is_id(id: &str) -> bool {
+    id.len() == 8 && id.bytes().all(|byte| byte.is_ascii_hexdigit())
+}
+
+/// Locked while the save runs, so that another Smithbox with the same project doesn't take it for a save that was cut off.
+pub struct Journal {
+    path: PathBuf,
+    _lock: File,
+}
+
+impl Journal {
+    pub fn write(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Self> {
+        let folder = root.join(FOLDER);
+        fs::create_dir_all(&folder)?;
+        let path = folder.join(format!("{PREFIX}{id}.json"));
+        let mut file = Self::create(&path)?;
+        let written = (|| {
+            operations::fault::step()?;
+            file.write_all(&serde_json::to_vec_pretty(entries)?)?;
+            file.sync_all()
+        })();
+        if let Err(error) = written {
+            let _ = operations::remove(&path);
+            return Err(error);
+        }
+        operations::sync_folder(&folder);
+        Ok(Self { path, _lock: file })
+    }
+
+    /// Locks it while it is still empty. A project that is opened at this moment can be faster: it finds an empty list, takes
+    /// it away, and must not come back to it once it is full.
+    fn create(path: &Path) -> io::Result<File> {
+        loop {
+            let file = OpenOptions::new().write(true).create_new(true).open(path)?;
+            // Some network drives have no locks
+            if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
+                file.lock()?;
+                if !path.try_exists()? {
+                    continue;
+                }
+            }
+            return Ok(file);
+        }
+    }
+
+    pub fn remove(self) {
+        if let Err(error) = operations::remove(&self.path) {
+            // The next start sees that there is nothing left to do
+            tracing::warn!("Couldn't remove {}: {error}", self.path.display());
+        }
+    }
+}
+
+/// What became of a save that was cut off.
+#[derive(Debug, PartialEq)]
+pub enum Recovered {
+    Finished {
+        files: Vec<VfsPath>,
+    },
+    /// Something else changed the files since, or one couldn't be replaced.
+    Broken {
+        files: Vec<VfsPath>,
+        id: String,
+    },
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum State {
+    /// The new file is in place.
+    Replaced,
+    /// The new file is there and the old one still in place.
+    Waiting,
+    /// The old file is in place and the new one gone.
+    Old,
+    /// The new file is there, but something else changed the old one.
+    Overtaken,
+    /// The save got it done, and it was changed since.
+    Other,
+}
+
+/// Finishes the saves that were cut off. `reserve` keeps others in this program away from the files meanwhile.
+pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<Vec<Recovered>> {
+    let entries = match fs::read_dir(root.join(FOLDER)) {
+        Ok(entries) => entries,
+        Err(error) if is_missing(&error) => return Ok(Vec::new()),
+        Err(error) => return Err(error),
+    };
+    let mut recovered = Vec::new();
+    for entry in entries {
+        let path = entry?.path();
+        let name = path.file_name().and_then(|name| name.to_str()).unwrap_or_default();
+        let id = name.strip_prefix(PREFIX).and_then(|name| name.strip_suffix(".json")).filter(|id| is_id(id));
+        let Some(id) = id.map(str::to_owned) else { continue };
+        let mut file = match operations::open(&path) {
+            Ok(file) => file,
+            // Its save is done
+            Err(error) if is_missing(&error) => continue,
+            Err(error) => return Err(error),
+        };
+        if matches!(file.try_lock(), Err(TryLockError::WouldBlock)) {
+            continue;
+        }
+        let mut text = Vec::new();
+        file.read_to_end(&mut text)?;
+        let result = match serde_json::from_slice::<Vec<Entry>>(&text) {
+            Ok(entries) => {
+                let files: Vec<_> = entries.iter().map(|entry| entry.path.clone()).collect();
+                let _reservation = reserve(&files);
+                finish(root, &id, &entries)?
+            }
+            // It was cut off while it wrote the list, so before it touched any file
+            Err(_) => None,
+        };
+        let is_broken = matches!(result, Some(Recovered::Broken { .. }));
+        recovered.extend(result);
+        // A file may only be locked now, so a broken save is tried again next time, unless something else changed
+        if !is_broken {
+            match operations::remove(&path) {
+                // Its save was only just done, and took it away
+                Err(error) if !is_missing(&error) => return Err(error),
+                _ => {}
+            }
+        }
+    }
+    Ok(recovered)
+}
+
+fn finish(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Option<Recovered>> {
+    let mut states = Vec::new();
+    for entry in entries {
+        let file = root.join(entry.path.relative());
+        let (current, waiting) = (Stamp::of(&file)?, Stamp::of(&temporary(&file, id))?);
+        states.push(match waiting {
+            None if current == Some(entry.after) => State::Replaced,
+            None if current == entry.before => State::Old,
+            Some(stamp) if stamp == entry.after && current == entry.before => State::Waiting,
+            Some(_) => State::Overtaken,
+            None => State::Other,
+        });
+    }
+    let has = |state| states.contains(&state);
+    let files = || entries.iter().map(|entry| entry.path.clone()).collect::<Vec<_>>();
+
+    let mut result = None;
+    if has(State::Waiting) && states.iter().all(|state| matches!(state, State::Waiting | State::Replaced)) {
+        for entry in entries.iter().zip(&states).filter(|(_, state)| **state == State::Waiting).map(|(entry, _)| entry)
+        {
+            let file = root.join(entry.path.relative());
+            if let Err(error) = operations::replace(&temporary(&file, id), &file) {
+                tracing::error!("Couldn't finish the save of {}: {error}", file.display());
+                return Ok(Some(Recovered::Broken { files: files(), id: id.to_owned() }));
+            }
+            operations::sync_folder(file.parent().unwrap_or(root));
+        }
+        result = Some(Recovered::Finished { files: files() });
+    } else if has(State::Replaced) && [State::Waiting, State::Old, State::Overtaken].into_iter().any(has) {
+        return Ok(Some(Recovered::Broken { files: files(), id: id.to_owned() }));
+    }
+    for entry in entries {
+        let file = root.join(entry.path.relative());
+        for leftover in [temporary(&file, id), old(&file, id)] {
+            match operations::remove(&leftover) {
+                Err(error) if !is_missing(&error) => tracing::warn!("Couldn't remove {}: {error}", leftover.display()),
+                _ => {}
+            }
+        }
+    }
+    Ok(result)
+}

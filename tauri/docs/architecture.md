@@ -44,7 +44,7 @@ checks one against the other.
 | Shared logic | `sb-settings` core-settings · `sb-project` core-vfs, core-project-model, renderer-locators · `sb-edit` core-save-undo · `sb-core` core-app-host, core-props, core-reference-helpers · `sb-gameread` core-game-read-* · `sb-process` core-game-link, core-event-flags · `sb-maps` map-read, map-meta, map-query-core |
 | Renderer | `sb-viewport` renderer-math-camera, -undo-selection (no GPU) · `sb-resources` renderer-material-definitions, -animation-data · `sb-clip` havok-anim-clip, havok-pose-layers · `sb-render` every other renderer-* but -icons and -rendering-tool |
 | Editors | `ed-text ed-param ed-project ed-files ed-preview ed-texture ed-material ed-fx ed-facegen ed-projectile ed-sound ed-gparam ed-emevd ed-esd ed-tae ed-animation ed-havok ed-map ed-maptools ed-model ed-cutscene ed-lua ed-tools`, in that order |
-| Top | `sb-servers` MCP and Soapstone · `app` the Tauri host · `headless` the same registry over HTTP and WebSocket, for development and browser tests |
+| Top | `sb-servers` MCP and Soapstone · `headless` puts the registry together (`headless::register`) and serves it over HTTP, later also WebSocket, for development and browser tests · `app` the Tauri host with the same registry |
 
 A package goes in the crate of its editor. The ones that don't follow from their name:
 
@@ -64,7 +64,8 @@ comes through the `OpenMaps` service.
 
 **Services: against the order.** When a lower crate needs something from a higher one, it uses a trait in
 `sb-contract/src/services/`, one file each. The higher crate registers the implementation at start-up. A missing service is
-normal: the feature hides itself.
+normal: the feature hides itself. `service` gives the one registered last, so a test can put its own in place; `services` gives all, for
+`UsedBy`, `Thumbnails`, `FullModMerger` and `ProjectExtension`.
 
 | Trait | Gives | Implemented by | First used by |
 |---|---|---|---|
@@ -75,23 +76,24 @@ normal: the feature hides itself.
 | `UsedBy` | what uses a param row, file or effect. Several can register; the results are joined | each editor's core package | param-references |
 | `Thumbnails` | a small picture of a texture, icon or model | visual-texture-core, renderer-icons, renderer-preview-capture | core-file-browser |
 | `FullModMerger` | merges one file type, bytes in and bytes out. One per extension | the `-merge` packages | param-merge-full-mod |
+| `ProjectExtension` | puts a part, a document or a hook on written files into each project that opens, before its editors load. Several can register | sb-gameread, sb-process | core-game-read-formats |
 
 A new service is the integrator's change, not a package's.
 
 **Third-party crates** (all entered once, by `arch-scaffold`): tokio, parking_lot, serde, serde_json, ts-rs 12, tracing,
-thiserror, fancy-regex, icu_collator, notify, arboard, tungstenite, windows (Windows only), and in `app`
+thiserror, fancy-regex, icu_collator, notify, arboard, chrono, indexmap, roxmltree, uuid, windows (Windows only), and in `app`
 tauri-plugin-dialog 3.0.0-alpha.4 (on Linux with `default-features = false, features = ["xdg-portal"]`). The later waves add
-wgpu 31, bytemuck, glam, image, cpal, rmcp and tonic. Ruled out: tauri-specta (its release candidate needs Tauri below
+tungstenite (with the socket for frames), wgpu 31, bytemuck, glam, image, cpal, rmcp and tonic. Ruled out: tauri-specta (its release candidate needs Tauri below
 3.0.0-beta and is itself unfinished).
 
 ## 13. Waves
 
 [packages.tsv](packages.tsv) is the plan: one line per package with its crate, its wave and what it waits for.
-[waves.md](waves.md) lists the same packages by pull request.
+[waves.md](waves.md) lists the same packages in the order of the work.
 
 - **A package starts when the packages it depends on are merged into the wave's branch.** Waves don't hold anything back: a
   package of a later wave may start early if its dependencies are there, on its own branch.
-- Waves group packages into pull requests. No package depends on one of a later wave.
+- Waves are the order of the work. What goes into one pull request is decided as it is ready (waves.md). No package depends on one of a later wave.
 - When more can start than there are agents, take the package the most others wait for. The check script prints that number:
   after wave 1 it is map-read, renderer-locators, renderer-gpu-core, map-meta and renderer-textures.
 - The longest chain is 16 packages. It runs through the renderer, so the renderer starts as early as it can.
@@ -151,7 +153,7 @@ files to show, and map-scene loads them.
 3. Microsoft plans to block pages from reaching 127.0.0.1 in WebView2 unless allowed. §9 has the permission and a fallback;
    neither has run on WebView2.
 4. No game files here: whole-file parity and the look of the viewport depend on the user's machine and checklists.
-5. The property contract was tried against a working copy of `sb-fields`; no provider has been written yet.
+5. The property contract was tried with a provider in the tests of core-props; no editor uses it yet.
 6. Text fields were tried in Chromium only, pointer lock not at all in WebView2.
 7. Until core-game-read-formats (wave 2), saves aren't checked the way the game reads them, as the C# program does.
 8. Two programs writing the same settings: re-reading narrows the race, it doesn't remove it.

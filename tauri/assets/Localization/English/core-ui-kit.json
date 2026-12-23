@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    { "Key": "KIT_Search", "Text": "Search..." },
+    { "Key": "KIT_Exact", "Text": "Exact match" },
+    { "Key": "KIT_No_Matches", "Text": "No matches." },
+    { "Key": "KIT_Loading", "Text": "Loading..." },
+    { "Key": "KIT_Multiple_Values", "Text": "Multiple values" },
+    { "Key": "KIT_Apply", "Text": "Apply" },
+    { "Key": "KIT_Close", "Text": "Close" },
+    { "Key": "KIT_Details", "Text": "Details" },
+    { "Key": "KIT_Unsaved", "Text": "Unsaved" },
+    { "Key": "KIT_Color_Hue", "Text": "Hue" },
+    { "Key": "KIT_Color_Alpha", "Text": "Opacity" },
+    {
+      "Key": "KIT_Color_Saturation_Brightness",
+      "Text": "Saturation and brightness"
+    },
+    { "Key": "KIT_Color_Hex", "Text": "Colour as #RRGGBB" }
+  ]
+}

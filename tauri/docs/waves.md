@@ -1,7 +1,7 @@
 # The order of the work
 
 Made from [packages.tsv](packages.tsv), which also has the crate and the dependencies of each package. A package starts when
-what it depends on is there; the waves only say which pull request it goes into (architecture.md §13). Lines inside a wave are
+what it depends on is there; the waves are the order of the work, not pull requests. Lines inside a wave are
 the areas, in no order.
 
 After changing `packages.tsv`, run `sh tauri/ci/check-packages.sh` and correct this file.
@@ -81,8 +81,7 @@ Ends with the measurement of the viewport (`renderer-presenter`). What needs no 
 - **core** (5): core-mcp-tools-data, core-mcp-tools-scripts, core-mcp-tools-scene, core-soapstone, core-updater-release
 - **renderer** (1): renderer-native-surface
 
-## The size of waves 3 to 5
+## Pull requests
 
-They hold 59, 66 and 36 packages. One pull request each is too much to review, and would keep finished editors off main for a
-long time. The areas above are independent enough to be pull requests of their own: each would be a milestone, so there is still
-one pull request per milestone. **The maintainer hasn't decided this yet.** Until then it stays one per wave. Wave 1 and 2 aren't affected.
+The maintainer wants changes merged in small steps (2026-12-23). A package, or a few that belong together, is a pull request of its
+own as soon as it is checked and main still builds with it. Each one updates [PROGRESS.md](PROGRESS.md).

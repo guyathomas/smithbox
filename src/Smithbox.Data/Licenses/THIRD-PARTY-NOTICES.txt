@@ -143,6 +143,62 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   libloading                                     ISC           Copyright © 2015, Simonas Kazlauskas
   zlib-rs                                        Zlib          (C) 2024 Trifecta Tech Foundation
   zstd, zstd-safe, zstd-sys                      BSD-3-Clause  Copyright (c) 2026, Alexandre Bury (with libzstd, above)
+  tauri, tauri-*, wry, muda, softbuffer          MIT OR Apache-2.0  Copyright (c) 2017 - Present Tauri Apps Contributors
+  tao, tao-macros                                Apache-2.0    Copyright 2014-2021 The winit contributors, 2021-2023 Tauri Programme within The Commons Conservancy
+  webview2-com, webview2-com-*                   MIT           The webview2-rs contributors
+  gtk, gdk, glib, gio, cairo, pango, atk, gobject, webkit2gtk, javascriptcore-rs, soup3 and their -sys crates (Linux)
+                                                 MIT           The gtk-rs Project Developers, Antoni Boucher, Tauri Programme
+  objc2, objc2-*, block2, dispatch2 (macOS)      MIT, or Zlib OR Apache-2.0 OR MIT  Mads Marquart
+  tokio, tracing, tracing-core                   MIT           Copyright (c) Tokio Contributors
+  ts-rs, ts-rs-macros                            MIT           Moritz Bischof
+  fancy-regex                                    MIT           Copyright 2015 The Fancy Regex Authors
+  arboard                                        MIT OR Apache-2.0  Copyright (c) 2022 The Arboard contributors
+  rfd                                            MIT           Copyright (c) 2022 Bartłomiej Maryńczak
+  notify                                         CC0-1.0       The notify contributors
+  icu_*, litemap, potential_utf, tinystr, writeable, yoke, zerofrom, zerotrie, zerovec
+                                                 Unicode-3.0   Copyright © 2020-2024 Unicode, Inc.
+  brotli, brotli-decompressor, alloc-*           BSD-3-Clause  Copyright (c) 2016 Dropbox, Inc., The Brotli Authors
+  cssparser, cssparser-macros, dtoa-short, selectors, option-ext
+                                                 MPL-2.0       Used unchanged. Source: https://crates.io
+  clipboard-win, error-code, xxhash-rust         BSL-1.0       Douman
+  gethostname, sync_wrapper                      Apache-2.0    Sebastian Wiesner, Actyx AG
+  inotify, inotify-sys (Linux)                   ISC           Hanno Braun and contributors
+  foldhash                                       Zlib          Copyright (c) 2024 Orson Peters
+  MIT OR Apache-2.0, by their authors on https://crates.io:
+    adler2, anyhow, async-broadcast, async-channel, async-recursion, async-trait, atomic-waker, bit-set, bit-vec,
+    camino, cargo-platform, concurrent-queue, cookie, core-foundation, core-graphics, core-graphics-types, crc32fast,
+    ctor, dbus, deranged, dirs, dirs-sys, displaydoc, downcast-rs, dpi, dtoa, dunce, dyn-clone, embed_plist,
+    enumflags2, enumflags2_derive, equivalent, erased-serde, errno, event-listener, event-listener-strategy, fastrand,
+    fdeflate, field-offset, fnv, foreign-types, foreign-types-macros, foreign-types-shared, form_urlencoded,
+    futures-channel, futures-core, futures-executor, futures-io, futures-lite, futures-macro, futures-sink,
+    futures-task, futures-util, glob, hashbrown, heck, hex, html5ever, http, httparse, hybrid-array, ident_case, idna,
+    idna_adapter, indexmap, ipnet, itoa, json-patch, jsonptr, keyboard-types, libdbus-sys, linux-raw-sys, lock_api,
+    markup5ever, mime, miniz_oxide, notify-types, num-conv, once_cell, ordered-stream, parking, parking_lot,
+    parking_lot_core, percent-encoding, pin-project-lite, png, pollster, powerfmt, ppv-lite86, proc-macro-crate, rand,
+    rand_chacha, rand_core, raw-window-handle, ref-cast, ref-cast-impl, reqwest, rustc-hash, rustix, scoped-tls,
+    scopeguard, semver, serde-untagged, serde_derive_internals, serde_json, serde_repr, serde_spanned, serde_with,
+    serde_with_macros, serialize-to-javascript, serialize-to-javascript-impl, servo_arc, sha2, signal-hook-registry,
+    siphasher, smallvec, socket2, stable_deref_trait, string_cache, tendril, time, time-core, time-macros, toml,
+    toml_datetime, toml_edit, toml_parser, toml_writer, typeid, unicode-segmentation, url, utf16_iter, utf8_iter,
+    utf_types, uuid, web-time, web_atoms, window-vibrancy, write16, x11rb, x11rb-protocol, zerocopy
+  MIT, by their authors on https://crates.io:
+    ashpd, byteorder, bytes, cargo_metadata, cfb, darling, darling_core, darling_macro, derive_more, derive_more-impl,
+    dlib, dlopen2, dlopen2_derive, dom_query, endi, http-body, http-body-util, hyper, hyper-util, ico, infer,
+    memoffset, mio, new_debug_unreachable, phf, phf_generator, phf_macros, phf_shared, plist, precomputed-hash,
+    same-file, schemars, schemars_derive, simd-adler32, slab, strsim, synstructure, termcolor, tower, tower-http,
+    tower-layer, tower-service, try-lock, urlencoding, walkdir, want, wayland-backend, wayland-client,
+    wayland-protocols, wayland-scanner, wayland-sys, winapi-util, winnow, x11, x11-dl, zbus, zbus_macros, zbus_names,
+    zcheapstr, zmij, zvariant, zvariant_derive, zvariant_utils
+Its page is built from these npm packages and those they need:
+  svelte                                         MIT           Copyright (c) 2016-2026 Svelte Contributors
+  @tauri-apps/api                                MIT OR Apache-2.0  Tauri Programme within The Commons Conservancy
+  dockview-core                                  MIT           Copyright (c) 2022 mathuo
+  @tanstack/virtual-core                         MIT           Copyright (c) 2021-present Tanner Linsley
+  codemirror, @codemirror/*, @lezer/*            MIT           Copyright (C) by Marijn Haverbeke and others
+  @xyflow/svelte, @xyflow/system                 MIT           Copyright (c) 2019-2025 webkid GmbH
+  d3-* (with @xyflow/svelte)                     ISC, d3-ease BSD-3-Clause  Copyright 2010-2023 Mike Bostock
+  uplot                                          MIT           Copyright (c) 2022 Leon Sorokin
+  elkjs                                          EPL-2.0 OR GPL-3.0-or-later (used under GPL-3.0)  Kiel University and others
 
 
 

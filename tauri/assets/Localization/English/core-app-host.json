@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "APP_Project_Has_Unsaved_Files",
+      "Text": "The project \"{0}\" has unsaved changes: {1}"
+    },
+    {
+      "Key": "APP_Page_Gone",
+      "Text": "The window of Smithbox doesn't respond any more. Your work is still there. Close Smithbox? You are asked about unsaved changes first."
+    },
+    {
+      "Key": "APP_Close_Program",
+      "Text": "Close Smithbox"
+    },
+    {
+      "Key": "APP_Keep_Waiting",
+      "Text": "Keep Waiting"
+    },
+    {
+      "Key": "APP_Do_Not_Save",
+      "Text": "Don't Save..."
+    },
+    {
+      "Key": "APP_Editor_Not_Ready",
+      "Text": "This can't be shown, because the {0} isn't available in this project."
+    },
+    {
+      "Key": "APP_Quit",
+      "Text": "Quit Smithbox"
+    },
+    {
+      "Key": "APP_Menu_Edit",
+      "Text": "Edit"
+    },
+    {
+      "Key": "APP_Menu_Window",
+      "Text": "Window"
+    }
+  ]
+}
