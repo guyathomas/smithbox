@@ -5,6 +5,7 @@
 //! its symbols, which most questions are asked of.
 
 mod bindings;
+mod copier;
 mod events;
 mod names;
 mod outline;
@@ -12,6 +13,7 @@ mod states;
 mod symbols;
 
 pub use bindings::PathProblem;
+pub use copier::Copier;
 pub use events::{EventUse, EventUseKind};
 pub use names::Names;
 pub use outline::is_outline_node;

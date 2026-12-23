@@ -202,7 +202,7 @@ fn changed() -> AppError {
     AppError::conflict("The file was changed in the meantime")
 }
 
-pub(super) fn gone() -> AppError {
+pub(crate) fn gone() -> AppError {
     AppError::not_found("The object isn't there any more")
 }
 
@@ -350,7 +350,7 @@ fn check_pointers(objects: &impl Objects, ty: Type, value: &Value) -> Result<()>
 }
 
 /// The objects that a record and those stored in it point to.
-pub(super) fn pointers(record: &Record) -> Vec<ObjectId> {
+pub(crate) fn pointers(record: &Record) -> Vec<ObjectId> {
     fn of_value(value: &Value, found: &mut Vec<ObjectId>) {
         match value {
             Value::Pointer(Some(id)) => found.push(*id),

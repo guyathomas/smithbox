@@ -47,7 +47,7 @@ public sealed class HavokBehaviorFiles : IFixtureGenerator
                 if (variant == "_mod") maker.Change();
                 var bytes = maker.Write(root);
                 fixtures.Bytes($"behavior/{name}{variant}.hkx", bytes);
-                if (variant != "_mod") fixtures.Json($"behavior/{name}{variant}.json", new Answers(HavokFile.Read(bytes, profile), profile, project).All());
+                if (variant != "_mod") fixtures.Json($"behavior/{name}{variant}.json", new Answers(HavokFile.Read(bytes, profile), profile, project).All(() => HavokFile.Read(bytes, profile)));
             }
         }
     }
@@ -401,7 +401,7 @@ public sealed class HavokBehaviorFiles : IFixtureGenerator
 
         private string Number(object found) => found == null ? "-" : _numbers.TryGetValue(found, out var number) ? number.ToString() : "?";
 
-        public object All() => new
+        public object All(Func<HavokDocument> again) => new
         {
             Lists = new[] { List([_symbols.StringData, _symbols.GraphData]), List(_symbols.BindingSets), List(_symbols.Selectors), List(_symbols.Clips), List(_symbols.Modifiers), List(_symbols.BehaviorGraphs) },
             Names = Enum.GetValues<HavokIndexRole>().Select(Names).ToList(),
@@ -412,8 +412,53 @@ public sealed class HavokBehaviorFiles : IFixtureGenerator
             Variables = Enumerable.Range(-1, 15).Select(i => List([_symbols.GetVariableInfo(i), _symbols.GetVariableBounds(i), _symbols.GetVariableInitialValue(i)])).ToList(),
             // In the order of a set of objects, so sorted
             Events = _symbols.BuildEventUses(_project).Select(uses => uses.OrderBy(u => _numbers[u.Owner]).ThenBy(u => u.Field.Name, StringComparer.Ordinal).Select(u =>
-                $"{Number(u.Owner)}.{u.Field.Name} {u.Kind} {List([u.StateMachine, u.FromState])} {u.ToStateId} {HavokBehaviorSymbols.DescribeEventUse(u)}").ToList()).ToList()
+                $"{Number(u.Owner)}.{u.Field.Name} {u.Kind} {List([u.StateMachine, u.FromState])} {u.ToStateId} {HavokBehaviorSymbols.DescribeEventUse(u)}").ToList()).ToList(),
+            Copies = Copies(again).ToList()
         };
+
+        /// <summary>
+        /// The file with a copy in it of a state, a generator or a transition: with what is shared kept, with the selectors copied
+        /// also when they are shared, with all copied, and with all copied as for another file.
+        /// </summary>
+        private IEnumerable<string> Copies(Func<HavokDocument> again)
+        {
+            var wanted = _objects.Where(o => o.GetType().Name is "StateInfo" or "TransitionInfo" || HavokBehaviorSymbols.IsOutlineNode(o)).Select(Number).ToList();
+            var left = 96;
+            foreach (var number in wanted.Where((_, i) => i % Math.Max(1, wanted.Count / 24) == 0))
+            foreach (var mode in new[] { "shared", "selectors", "all", "other" })
+            {
+                if (left-- <= 0) yield break;
+                var document = again();
+                var objects = HavokTreeSearch.FindAll<object>(document.Root, _saved).Where(IsHavok).ToList();
+                var symbols = HavokBehaviorSymbols.Build(document.Root, _saved);
+                var original = objects[int.Parse(number)];
+                var selectors = new HashSet<object>(symbols.Selectors, ReferenceEqualityComparer.Instance);
+                var copy = mode switch
+                {
+                    "other" => HavokBehaviorCloner.CloneAll(original, out _),
+                    "selectors" => HavokBehaviorCloner.Clone(original, symbols, true, selectors, out _),
+                    _ => HavokBehaviorCloner.Clone(original, symbols, mode == "shared")
+                };
+                // A transition goes to the end of its list, and all else to the objects that the file begins with
+                if (original.GetType().Name == "TransitionInfo") ((IList)HavokBehaviorSymbols.GetValue(symbols.GetParents(original)[0], "m_transitions")).Add(copy);
+                else
+                {
+                    var variants = (IList)HavokBehaviorSymbols.GetValue(document.Root, "m_namedVariants");
+                    var variant = HavokBehaviorCloner.Clone(variants[0], symbols, true);
+                    HavokBehaviorSymbols.GetField(variant.GetType(), "m_variant").SetValue(variant, copy);
+                    variants.Add(variant);
+                }
+
+                yield return $"{number} {mode} {Hash(HavokFile.Write(document))}";
+            }
+        }
+
+        private static string Hash(byte[] data)
+        {
+            var hash = 2166136261;
+            foreach (var b in data) hash = (hash ^ b) * 16777619;
+            return hash.ToString("x8");
+        }
 
         /// <summary>Each name with its occurrence, and where the first four copies of it are looked up.</summary>
         private List<string> Names(HavokIndexRole role)

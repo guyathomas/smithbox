@@ -4,8 +4,8 @@ use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Arc;
 
-use ed_havok::behavior_core::{is_modifier, Behavior, EventUseKind, Symbols};
-use ed_havok::doc_model::{class_of, HavokMeta, IndexRole, Order, Place, Walk};
+use ed_havok::behavior_core::{is_modifier, Behavior, Copier, EventUseKind, Symbols};
+use ed_havok::doc_model::{class_of, Draft, HavokMeta, IndexRole, Order, Place, Walk};
 use sb_contract::Shared;
 use sb_havok::{profile, HavokDocument, HavokProfile};
 use sb_settings::{Assets, Localization};
@@ -16,6 +16,11 @@ const GAMES: [(&str, &HavokProfile); 3] = [("er", &profile::ER), ("ds3", &profil
 fn fixture(name: &str) -> Vec<u8> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/behavior").join(name);
     std::fs::read(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()))
+}
+
+fn hash_of(data: &[u8]) -> String {
+    let hash = data.iter().fold(2_166_136_261u32, |hash, byte| (hash ^ u32::from(*byte)).wrapping_mul(16_777_619));
+    format!("{hash:08x}")
 }
 
 #[derive(Deserialize)]
@@ -29,6 +34,7 @@ struct Answers {
     bound_to: Vec<String>,
     variables: Vec<String>,
     events: Vec<Vec<String>>,
+    copies: Vec<String>,
 }
 
 /// A file with what C# says about it. Objects have the numbers that the fixtures call them by.
@@ -43,21 +49,22 @@ struct File {
 
 impl File {
     fn all() -> impl Iterator<Item = Self> {
-        GAMES.into_iter().flat_map(|(game, profile)| {
-            ["", "_odd"].map(|variant| {
-                let name = format!("{game}{variant}");
-                let document = HavokDocument::read(&fixture(&format!("{name}.hkx")), profile, None).unwrap();
-                let objects: Vec<_> = Walk::new(&document, document.root, Order::Shown).map(|found| found.0).collect();
-                Self {
-                    symbols: Symbols::new(&document).expect("a behavior file"),
-                    answers: serde_json::from_slice(&fixture(&format!("{name}.json"))).unwrap(),
-                    numbers: objects.iter().cloned().zip(0..).collect(),
-                    name,
-                    document,
-                    objects,
-                }
-            })
-        })
+        GAMES
+            .into_iter()
+            .flat_map(|(game, profile)| ["", "_odd"].map(|kind| Self::read(format!("{game}{kind}"), profile)))
+    }
+
+    fn read(name: String, profile: &'static HavokProfile) -> Self {
+        let document = HavokDocument::read(&fixture(&format!("{name}.hkx")), profile, None).unwrap();
+        let objects: Vec<_> = Walk::new(&document, document.root, Order::Shown).map(|found| found.0).collect();
+        Self {
+            symbols: Symbols::new(&document).expect("a behavior file"),
+            answers: serde_json::from_slice(&fixture(&format!("{name}.json"))).unwrap(),
+            numbers: objects.iter().cloned().zip(0..).collect(),
+            name,
+            document,
+            objects,
+        }
     }
 
     fn behavior(&self) -> Behavior<'_> {
@@ -233,6 +240,36 @@ fn uses_of_events() {
             uses.sort();
             let found: Vec<_> = uses.into_iter().map(|(_, _, line)| line).collect();
             assert_eq!(found, *expected, "{} {index}", file.name);
+        }
+    }
+}
+
+#[test]
+fn copies_of_objects() {
+    for file in File::all() {
+        let behavior = file.behavior();
+        for expected in &file.answers.copies {
+            let [number, mode, hash] = expected.split(' ').collect::<Vec<_>>()[..] else { panic!("{expected}") };
+            let original = &file.objects[number.parse::<usize>().unwrap()];
+            let selectors = file.symbols.selectors.iter().filter_map(Place::as_object);
+            let mut copier = match mode {
+                "other" => Copier::to_other_file(&file.document, |_| None),
+                "selectors" => Copier::new(behavior, true).always(selectors),
+                _ => Copier::new(behavior, mode == "shared"),
+            };
+            let mut draft = Draft::new(&file.document);
+            let copy = copier.copy(&mut draft, original).unwrap();
+            if let Some((list, _)) = original.split_last() {
+                draft.push(&list, copy).unwrap();
+            } else {
+                let list = Place::from(file.document.root).field(&file.document, "namedVariants").unwrap();
+                let mut variant = list.item(0).record(&file.document).unwrap().clone();
+                variant.set("variant", copy).unwrap();
+                draft.push(&list, variant).unwrap();
+            }
+            let mut document = file.document.clone();
+            draft.finish().unwrap().apply_to(&mut document).unwrap();
+            assert_eq!(hash_of(&document.write().unwrap()), hash, "{} {number} {mode}", file.name);
         }
     }
 }
