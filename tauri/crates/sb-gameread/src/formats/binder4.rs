@@ -5,6 +5,8 @@ use std::borrow::Cow;
 
 use crate::checker::{file_name, without_end};
 use crate::formats::binder3;
+use crate::havok::cutscene;
+use crate::havok::navmesh::is_binder_id;
 use crate::reader::GameFileReader;
 use crate::{GameFile, GameReadReport, GameReadSeverity, ReadError};
 
@@ -374,6 +376,9 @@ impl GameFileReader for Bnd4GameReader {
             check_not_compressed(entry, report);
         }
         check_ids(name, &entries, report);
+        if report.game.cutscenes.is_some() && (has_end(name, ".cutscenebnd") || has_end(name, ".remobnd")) {
+            cutscene::check_archive(name, file, &entries, report)?;
+        }
         Ok(())
     }
 }
@@ -441,7 +446,7 @@ pub(super) fn check_ids(name: &str, entries: &[Entry], report: &mut GameReadRepo
 
     if has_end(name, ".nvmhktbnd") && report.game.nav.as_ref().is_some_and(|nav| nav.binder_ids) {
         for entry in entries {
-            let Some(id) = entry.id.filter(|id| !is_navmesh_id(*id)) else { continue };
+            let Some(id) = entry.id.filter(|id| !is_binder_id(*id)) else { continue };
             report.wrong(
                 "BND-FileId",
                 entry.offset,
@@ -460,11 +465,6 @@ pub(super) fn check_ids(name: &str, entries: &[Entry], report: &mut GameReadRepo
             check_model_id(entry, is_character, report);
         }
     }
-}
-
-/// ER 140BF08B8, NR 140D30E01: the ID of a file says which navmeshes it has. Others are not registered.
-fn is_navmesh_id(id: u32) -> bool {
-    matches!(id, 10000..30000 | 40000..44000)
 }
 
 /// The model or the textures of a character, or else of armor and weapons.

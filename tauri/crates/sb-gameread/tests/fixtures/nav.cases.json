@@ -1,0 +1,2351 @@
+[
+  {
+    "Name": "three navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 6, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 7",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 1",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 0 has version 1, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 5",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 0 has version 5, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "gates of version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 732,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 732 Section 8 has version 2, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 0, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 248 Navmesh 200 uses gates 1 to 1, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 392 Navmesh 300 uses gates 2 to 2, but the file has 0. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "section 12 in place of 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 504,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more gates than fit, not all of them in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Gates 106 Navmesh 100 has 17 gates, but the game only has room for 16. The rest would overwrite other memory, and the game will likely crash.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 16, but the file has 3. Enemies would not find a way through the missing ones.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "edges of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 604,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 604 Section 5 has version 7, which this game doesn't know. The game skips the section with its 2 records.",
+      "- Wrong NVA-Connector 536 Connector 0 uses 1 edges from 0 on, but the file has 0. The game skips them, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 uses 1 edges from 1 on, but the file has 0. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "section 14 in place of 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 504,
+        "Bytes": "0E"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 520 Section 4 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 600 Section 5 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 648 Section 6 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 680 Section 7 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 728 Section 8 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 0, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 248 Navmesh 200 uses gates 1 to 1, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 392 Navmesh 300 uses gates 2 to 2, but the file has 0. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section missing",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 680,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Data 12 The file should have 3 more sections, but it ends. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 532,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 520 Section 4 says it has 3 records in 64 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an empty section of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 492,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "two sections of navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 680,
+        "Bytes": "00"
+      },
+      {
+        "At": 684,
+        "Bytes": "04"
+      },
+      {
+        "At": 692,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section cut off in its data",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 712,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Data 680 Section 7 says it has 1 records in 32 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two sections changed places",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "01"
+      },
+      {
+        "At": 464,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 1 has version 4, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Section 468 Section 0 has version 1, which this game doesn't know. The game skips the section with its 1 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a length past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "F8FFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 16 Section 0 says it has 3 records in 4294967288 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Format 0 This is not a NVA file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than the header",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 15,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Format 0 This is not a NVA file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a section cut off in its header",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 695,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Data 12 The file should have 3 more sections, but it ends. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no sections",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "two navmeshes of the same name",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 368,
+        "Bytes": "6400"
+      }
+    ],
+    "Report": [
+      "- Notice NVA-Name 368 Two navmeshes have the name ID 100. The game only finds the first by that ID.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "sixteen gates",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "10"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 15, but the file has 3. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "gates that are not in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 248,
+        "Bytes": "02"
+      },
+      {
+        "At": 250,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Gates 248 Navmesh 200 uses gates 2 to 3, but the file has 3. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no gates, from a number that is not in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "FFFF00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a gate to a navmesh that is not in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 3, but the file has 3. Enemies would not use it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a connector of another navmesh",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 536,
+        "Bytes": "65"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 101, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a connector with edges and nodes past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 576,
+        "Bytes": "02"
+      },
+      {
+        "At": 580,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Connector 568 Connector 1 uses 2 edges from 1 on, but the file has 2. The game would read past them and likely crash.",
+      "- Fatal NVA-Connector 568 Connector 1 uses 4294967295 graph nodes from 1 on, but the file has 2. The game would read past them and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a connector with edges from past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 584,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Connector 568 Connector 1 uses 1 edges from 2 on, but the file has 2. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a connector with nodes from past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 592,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Connector 568 Connector 1 uses 1 graph nodes from 4294967295 on, but the file has 2. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a connector without edges or nodes",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 576,
+        "Bytes": "00"
+      },
+      {
+        "At": 580,
+        "Bytes": "00"
+      },
+      {
+        "At": 584,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 592,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the unknown section before the others",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 336,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "06"
+      },
+      {
+        "At": 16,
+        "Bytes": "63"
+      },
+      {
+        "At": 20,
+        "Bytes": "01"
+      },
+      {
+        "At": 24,
+        "Bytes": "1000"
+      },
+      {
+        "At": 28,
+        "Bytes": "01"
+      },
+      {
+        "At": 48,
+        "Bytes": "04"
+      },
+      {
+        "At": 52,
+        "Bytes": "01"
+      },
+      {
+        "At": 56,
+        "Bytes": "20"
+      },
+      {
+        "At": 60,
+        "Bytes": "01"
+      },
+      {
+        "At": 64,
+        "Bytes": "05"
+      },
+      {
+        "At": 80,
+        "Bytes": "00"
+      },
+      {
+        "At": 96,
+        "Bytes": "05"
+      },
+      {
+        "At": 100,
+        "Bytes": "01"
+      },
+      {
+        "At": 106,
+        "Bytes": "00"
+      },
+      {
+        "At": 112,
+        "Bytes": "09"
+      },
+      {
+        "At": 116,
+        "Bytes": "01"
+      },
+      {
+        "At": 120,
+        "Bytes": "20"
+      },
+      {
+        "At": 124,
+        "Bytes": "01"
+      },
+      {
+        "At": 164,
+        "Bytes": "04"
+      },
+      {
+        "At": 168,
+        "Bytes": "90"
+      },
+      {
+        "At": 172,
+        "Bytes": "01"
+      },
+      {
+        "At": 224,
+        "Bytes": "00"
+      },
+      {
+        "At": 248,
+        "Bytes": "00"
+      },
+      {
+        "At": 250,
+        "Bytes": "00"
+      },
+      {
+        "At": 324,
+        "Bytes": "09"
+      },
+      {
+        "At": 332,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 48 Section 4 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 160 Section 0 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 320 Section 0 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "unknown sections, one with a wrong length",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "02"
+      },
+      {
+        "At": 16,
+        "Bytes": "63"
+      },
+      {
+        "At": 20,
+        "Bytes": "01"
+      },
+      {
+        "At": 24,
+        "Bytes": "1000"
+      },
+      {
+        "At": 28,
+        "Bytes": "01"
+      },
+      {
+        "At": 48,
+        "Bytes": "62"
+      },
+      {
+        "At": 52,
+        "Bytes": "01"
+      },
+      {
+        "At": 56,
+        "Bytes": "11"
+      },
+      {
+        "At": 60,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 48 Section 98 says it has 1 records in 17 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "three navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 7",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 7, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 9",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 9, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 0 has version 3, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more gates than fit, not all of them in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Gates 106 Navmesh 100 has 17 gates, but the game only has room for 16. The rest would overwrite other memory, and the game will likely crash.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 16, but the file has 3. Enemies would not find a way through the missing ones.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "three navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 4, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 8",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 8, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 0 has version 4, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "section 12 in place of 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 504,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 520 Section 4 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 600 Section 5 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 648 Section 6 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 680 Section 7 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Section 728 Section 8 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 0, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 248 Navmesh 200 uses gates 1 to 1, but the file has 0. Enemies would not find a way through the missing ones.",
+      "- Wrong NVA-Gates 392 Navmesh 300 uses gates 2 to 2, but the file has 0. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more gates than fit, not all of them in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Gates 106 Navmesh 100 has 17 gates, but the game only has room for 16. The rest would overwrite other memory, and the game will likely crash.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 16, but the file has 3. Enemies would not find a way through the missing ones.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "three navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 3, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 6",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "06"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 6, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 16 Section 0 says it has 3 records in 288 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 5",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 16 The game expects section 0 here, but finds section 0 of version 5. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "gates of version 1",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 588,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 584 Section 8 says it has 3 records in 96 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more gates than fit, not all of them in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 16, but the file has 3. Enemies would not find a way through the missing ones.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "edges of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 460,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 456 The game expects section 5 here, but finds section 5 of version 7. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "section 14 in place of 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 360,
+        "Bytes": "0E"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 360 The game expects section 3 here, but finds section 14 of version 1. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a section missing",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 536,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Data 536 The file ends where section 7 should be. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more records than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 388,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 376 Section 4 says it has 3 records in 64 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an empty section of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 348,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 344 The game expects section 2 here, but finds section 2 of version 7. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two sections of navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 536,
+        "Bytes": "00"
+      },
+      {
+        "At": 540,
+        "Bytes": "04"
+      },
+      {
+        "At": 548,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 536 The game expects section 7 here, but finds section 0 of version 4. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a section cut off in its data",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 568,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Data 536 Section 7 says it has 1 records in 32 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "three navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 2, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 5",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 5, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 1",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 16 The game expects section 0 here, but finds section 0 of version 1. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 16 The game expects section 0 here, but finds section 0 of version 4. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "gates of version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 732,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Section 728 The game expects section 8 here, but finds section 8 of version 2. It would read the rest of the file wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more gates than fit, not all of them in the file",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 888,
+    "Edits": [
+      {
+        "At": 106,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Gates 106 Navmesh 100 has 17 gates, but the game only has room for 16. The rest would overwrite other memory, and the game will likely crash.",
+      "- Wrong NVA-Gates 104 Navmesh 100 uses gates 0 to 16, but the file has 3. Enemies would not find a way through the missing ones.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "connected navmeshes at the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "02"
+      },
+      {
+        "At": 112,
+        "Bytes": "B002"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "connected navmeshes past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "02"
+      },
+      {
+        "At": 112,
+        "Bytes": "B402"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 112 The list of navmeshes connected to 100 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "far too many connected navmeshes",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 112 The list of navmeshes connected to 100 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "costs of a gate at the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 616,
+        "Bytes": "02"
+      },
+      {
+        "At": 624,
+        "Bytes": "B402"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "costs of a gate past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 648,
+        "Bytes": "03"
+      },
+      {
+        "At": 656,
+        "Bytes": "B402"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 656 The 3 costs of gate 1 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 4 that are cut off",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m11_00_00_00.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Length": 696,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVA-Data 16 Section 0 says it has 4 records in 288 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3 without gates",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m30.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Length": 728,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more broken than is shown",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/many.nva",
+    "Length": 1088,
+    "Edits": [],
+    "Report": [
+      "- Wrong NVA-Gates 44 Gate 0 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 92 Gate 1 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 140 Gate 2 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 188 Gate 3 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 236 Gate 4 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 284 Gate 5 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 332 Gate 6 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 380 Gate 7 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 428 Gate 8 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 476 Gate 9 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 524 Gate 10 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 572 Gate 11 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 620 Gate 12 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 668 Gate 13 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 716 Gate 14 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 764 Gate 15 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 812 Gate 16 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 860 Gate 17 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 908 Gate 18 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 956 Gate 19 leads to navmesh 0, but the file has 0. Enemies would not use it.",
+      "22 of NVA-Gates",
+      "loads"
+    ]
+  },
+  {
+    "Name": "connections between maps",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 0",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 0, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 4, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "41"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Format 0 This is not a NVC file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a section of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVC-Section 20 Section 0 has version 2, which this game doesn't know. The game skips the section with its 2 records.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section of an unknown type in front",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "05"
+      }
+    ],
+    "Report": [
+      "- Wrong NVC-Section 96 Section 1 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVC-Section 144 Section 2 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVC-Section 176 Section 3 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more records than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Data 16 Section 0 says it has 3 records in 64 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more sections than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Data 12 The file should have 2 more sections, but it ends. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "edges past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 72,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Connector 64 Connector 1 uses 2 edges from 1 on, but the file has 2. The game would read past them and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "edges from past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVC-Connector 64 Connector 1 uses 1 edges from 2 on, but the file has 2. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "nodes past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 76,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Connector 64 Connector 1 uses 2 graph nodes from 1 on, but the file has 2. The game would read past them and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nodes from past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVC-Connector 64 Connector 1 uses 1 graph nodes from 2 on, but the file has 2. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "connections between maps",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 0",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 0, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 4, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "connections between maps",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 0",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 0, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 4",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NVC-Version 4 The file has version 4, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "connections between maps",
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "connections between maps",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "m60.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "volumes to fly in",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "their edges",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVA-Format 0 This is not a NVVA file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVA-Version 4 The file has version 2, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "navmeshes of version 2",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVVA-Section 20 Section 0 has version 2, which this game doesn't know. The game skips the section with its 2 records.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section of an unknown type in front",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "- Wrong NVVA-Section 320 Section 4 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVVA-Section 368 Section 5 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVVA-Section 400 Section 6 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "- Wrong NVVA-Section 424 Section 8 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more records than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVA-Data 16 Section 0 says it has 3 records in 288 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two of the same name",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Notice NVVA-Name 224 Two navmeshes have the name ID 2. The game only finds the first by that ID.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "many gates, which are not looked at",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "09"
+      },
+      {
+        "At": 106,
+        "Bytes": "63"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "connectors past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 344,
+        "Bytes": "02"
+      },
+      {
+        "At": 348,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVA-Connector 336 Connector 0 uses 2 edges from 0 on, but the file has 1. The game would read past them and likely crash.",
+      "- Fatal NVVA-Connector 336 Connector 0 uses 2 graph nodes from 0 on, but the file has 1. The game would read past them and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "connectors from past the end",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "02"
+      },
+      {
+        "At": 360,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVVA-Connector 336 Connector 0 uses 1 edges from 2 on, but the file has 1. The game skips them, so enemies would not cross there.",
+      "- Wrong NVVA-Connector 336 Connector 0 uses 1 graph nodes from 2 on, but the file has 1. The game skips them, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a connector of another one",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [
+      {
+        "At": 336,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVE-Format 0 This is not a NVVE file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 1",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVE-Version 4 The file has version 1, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 3",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVE-Version 4 The file has version 3, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a section of an unknown version",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong NVVE-Section 20 Section 0 has version 1, which this game doesn't know. The game skips the section with its 1 records.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a section of an unknown type in front",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong NVVE-Section 48 Section 1 comes after one of a kind this game doesn't know. The game stops reading there, so this section is lost.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "more records than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVE-Data 16 Section 0 says it has 2 records in 16 bytes, which don't fit. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more sections than there are",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVVE-Data 12 The file should have 1 more sections, but it ends. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "volumes to fly in",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m01.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Length": 536,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "their edges",
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "m01.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Length": 80,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a game without these files",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a game without these files",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 8, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 0 in a game without these files",
+    "Reader": "NavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong NVA-Section 20 Section 0 has version 4, which this game doesn't know. The game skips the section with its 3 records.",
+      "- Wrong NVA-Gates 756 Gate 0 leads to navmesh 1, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Gates 804 Gate 1 leads to navmesh 2, but the file has 0. Enemies would not use it.",
+      "- Wrong NVA-Connector 536 Connector 0 belongs to navmesh 100, which is not in the file. The game skips it, so enemies would not cross there.",
+      "- Wrong NVA-Connector 568 Connector 1 belongs to navmesh 300, which is not in the file. The game skips it, so enemies would not cross there.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "saved as nva",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "saved as M10.NvA",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "M10.NvA",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVA-Version 4 The file has version 8, which this game doesn't take. It would ignore the file, and enemies would not find their way.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "saved as m10.nvva",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nvva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVVA-Format 0 This is not a NVVA file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "saved as m10.nvc",
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "m10.nvc",
+    "File": "sb-gameread/nav/ER.nva",
+    "Length": 936,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVC-Format 0 This is not a NVC file. The game ignores it, so the map would have no navigation from it.",
+      "broken"
+    ]
+  }
+]

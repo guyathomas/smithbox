@@ -1,0 +1,1638 @@
+[
+  {
+    "Name": "too short for a.nvm",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVM-Format 0 This is not a navmesh of this game. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too short for a.mcg",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcg",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal MCG-Format 0 This is not a navigation graph of this game. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too short for a.mcp",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcp",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal MCP-Format 0 This is not a list of navigation rooms of this game. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too short for a.ngp",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "a.ngp",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 2. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a.nvm in a game that has another kind",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "a.nvm",
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a.ngp in a game that has another kind",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.ngp",
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "saved as A.NVM",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "A.NVM",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 128,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVM-Data 128 The vertices are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "saved as nvm",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "nvm",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 128,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "saved as a.nvm.bak",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm.bak",
+    "File": "sb-nav/nvm/le.bin",
+    "Length": 128,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "two triangles",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 127,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVM-Format 0 This is not a navmesh of this game. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a console file",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm",
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
+    "Edits": [],
+    "Report": [
+      "- Fatal NVM-Format 0 The navmesh is in the byte order of the consoles. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a console file that is known to be one",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n1200B0A99.nvm",
+    "File": "sb-nav/nvm/be.bin",
+    "Length": 1412,
+    "Edits": [],
+    "Report": [
+      "- Notice NVM-Format 0 The navmesh is in the byte order of the consoles. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Format 0 This is not a navmesh of this game. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "vertices past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "A001"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Data 416 The vertices are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "far too many triangles",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Data 176 The triangles are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "vertices that are not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "04"
+      },
+      {
+        "At": 212,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 176 Triangle 0 uses vertex 4, but the navmesh has 4. The game doesn't check this and will likely crash.",
+      "- Fatal NVM-Index 204 Triangle 1 uses vertex -1, but the navmesh has 4. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "neighbours that are not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 188,
+        "Bytes": "02000000"
+      },
+      {
+        "At": 224,
+        "Bytes": "FEFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 188 Triangle 0 lies next to triangle 2, but the navmesh has 2. The game doesn't check this and will likely crash.",
+      "- Fatal NVM-Index 216 Triangle 1 lies next to triangle -2, but the navmesh has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no boxes",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "boxes past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "8901"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Data 20 A box of the navmesh is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a box inside itself",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 340,
+        "Bytes": "E8"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Boxes 232 A box of the navmesh is inside itself or in two others. The game would change its offsets twice and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a box in two others",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 328,
+        "Bytes": "6801"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Boxes 360 A box of the navmesh is inside itself or in two others. The game would change its offsets twice and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a triangle that a box can't have",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 444,
+        "Bytes": "02"
+      },
+      {
+        "At": 448,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 444 The triangles of a box include 2, but the file has 2 triangles. The game doesn't check this and will likely crash.",
+      "- Fatal NVM-Index 448 The triangles of entity 1100 include 9, but the file has 2 triangles. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "triangles of a box past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 324,
+        "Bytes": "C5"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 453 The triangles of a box are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entities past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "B9"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Data 441 The event entities are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a triangle that an entity can't have",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 452,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 452 The triangles of entity 1100 include -1, but the file has 2 triangles. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "triangles of an entity past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 432,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal NVM-Index 448 The triangles of entity 1100 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing in it",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "n0.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Length": 456,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "00"
+      },
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF00"
+      },
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF00"
+      },
+      {
+        "At": 28,
+        "Bytes": "00"
+      },
+      {
+        "At": 32,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "two nodes",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a console file",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcg",
+    "File": "sb-nav/mcg/be.bin",
+    "Length": 352,
+    "Edits": [],
+    "Report": [
+      "- Fatal MCG-Format 0 This is not a navigation graph of this game. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nodes past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "61"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Data 97 The nodes are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "edges past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "7D"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Data 125 The edges are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 132,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Index 132 The nodes next to node 0 include 2, but the file has 2 nodes. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 136,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Index 136 The edges of node 0 include -1, but the file has 1 edges. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "lists of a node past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "9D"
+      },
+      {
+        "At": 52,
+        "Bytes": "A0"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Index 157 The nodes next to node 0 are not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal MCG-Index 160 The edges of node 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge from a node that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Index 96 Edge 0 goes from node 2 to 1, but the graph has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge to a node that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 108,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Index 96 Edge 0 goes from node 0 to -1, but the graph has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "triangles of an edge past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Length": 160,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "04"
+      },
+      {
+        "At": 112,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal MCG-Data 148 The triangles of edge 0 are not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal MCG-Data 156 The triangles of edge 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two rooms",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcp",
+    "File": "sb-gameread/old-nav/le.mcp",
+    "Length": 104,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a console file",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcp",
+    "File": "sb-nav/mcp/be.bin",
+    "Length": 200,
+    "Edits": [],
+    "Report": [
+      "- Fatal MCP-Format 0 This is not a list of navigation rooms of this game. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "rooms past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcp",
+    "File": "sb-gameread/old-nav/le.mcp",
+    "Length": 104,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "19"
+      }
+    ],
+    "Report": [
+      "- Fatal MCP-Data 25 The rooms are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a room that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcp",
+    "File": "sb-gameread/old-nav/le.mcp",
+    "Length": 104,
+    "Edits": [
+      {
+        "At": 100,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal MCP-Index 100 The rooms next to room 1 include 2, but the file has 2 rooms. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "rooms next to a room past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "m10.mcp",
+    "File": "sb-gameread/old-nav/le.mcp",
+    "Length": 104,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal MCP-Index 96 The rooms next to room 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a mesh with two gates",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of the other release",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 2. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 2. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "a.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 63,
+    "Edits": [],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 2. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a gate from past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "EC01"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 492 The gates are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "7D01"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 381 The values of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "parts of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 244,
+        "Bytes": "EC"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 492 The vertices of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "faces of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 260,
+        "Bytes": "D5"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 469 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "offsets that no file has",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 68,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 276,
+        "Bytes": "F8FFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data -4294967116 The values of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a search tree that no file has",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 276,
+        "Bytes": "F8FFFFFFFFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 9223372036854775800 The search tree of mesh 0 is broken. The game would search without end or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative meshes",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 64 The meshes are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "far too many meshes",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 64 The meshes are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative gates",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 72 The gates are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "far too many gates",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 72 The gates are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative links",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 144 The links are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative gate edges",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 168 The gate edges are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative gate numbers",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 176 The gate numbers are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "edges that a gate can't have",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "02"
+      },
+      {
+        "At": 130,
+        "Bytes": "FF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 88 Gate 0 uses edges the file doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 124 Gate 1 uses edges the file doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "links that a gate can't have",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "02"
+      },
+      {
+        "At": 106,
+        "Bytes": "01"
+      },
+      {
+        "At": 142,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 104 Gate 0 uses links the file doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 140 Gate 1 uses links the file doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no links, from a number that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "00"
+      },
+      {
+        "At": 106,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "links to gates that are not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 148,
+        "Bytes": "FFFFFFFF"
+      },
+      {
+        "At": 160,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 148 Link 0 goes to gate -1, but the file has 2. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 160 Link 1 goes to gate 2, but the file has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "gates of meshes that are not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 176,
+        "Bytes": "02"
+      },
+      {
+        "At": 178,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 176 A mesh uses gate 2, but the file has 2. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 178 A mesh uses gate -1, but the file has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative vertices in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 292 The vertices of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "far too many vertices in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "FFFFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 292 The vertices of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative faces in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 224,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 340 The flags of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative edges in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 226,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 372 The edges of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative gates in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 228,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "far too many gates in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 228,
+        "Bytes": "FF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 228 Mesh 0 uses gates the file doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "negative gates in front in a mesh",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 230,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 228 Mesh 0 uses gates the file doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no faces and no tree",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 224,
+        "Bytes": "00"
+      },
+      {
+        "At": 276,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 388 Edge 1 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 404 Edge 2 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 420 Edge 3 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "- Fatal NGP-Index 436 Edge 4 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a face with a vertex that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 350,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 348 Face 0 of mesh 0 uses a vertex or an edge the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a face with an edge that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 370,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 360 Face 1 of mesh 0 uses a vertex or an edge the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge with a wrong number 0",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 372,
+        "Bytes": "04"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge with a wrong number 2",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 376,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge with a wrong number 5",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 382,
+        "Bytes": "0A00"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an edge with a wrong number 7",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 386,
+        "Bytes": "0200"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Index 372 Edge 0 of mesh 0 uses a vertex, an edge or a face the mesh doesn't have. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node of the search tree under itself",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 458,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 452 The search tree of mesh 0 is broken. The game would search without end or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a node of the search tree that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 456,
+        "Bytes": "FF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 452 The search tree of mesh 0 is broken. The game would search without end or crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "nothing in the search tree",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 456,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a list in the search tree with a negative length",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 484,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 490 The faces in the search tree of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a list in the search tree past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 486,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 492 The faces in the search tree of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a face in the search tree that is not there",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Length": 492,
+    "Edits": [
+      {
+        "At": 488,
+        "Bytes": "FFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Tree 488 The search tree of mesh 0 names face -1, but the mesh has 2. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a mesh with two gates",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the version of the other release",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 1. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 3,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 1. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "a.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 47,
+    "Edits": [],
+    "Report": [
+      "- Fatal NGP-Format 0 This is not a navigation file of this game, which takes version 1. The game would leave its offsets as they are, and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a gate from past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "B401"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 436 The gates are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "values of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "6901"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 361 The values of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "parts of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 212,
+        "Bytes": "B401"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 436 The vertices of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "faces of a mesh past the end",
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "m10.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Length": 436,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "9D"
+      }
+    ],
+    "Report": [
+      "- Fatal NGP-Data 413 The faces of mesh 0 are not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  }
+]

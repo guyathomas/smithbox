@@ -1,6 +1,7 @@
 use crate::formats::{
     binder4, dcx, emevd, esd, ffx, flver, fmg, fxr, gparam, light, matbin, msb, mtd, param, tae, tpf,
 };
+use crate::havok::{anibnd_tae, cutscene, navmesh, old_navmesh};
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Reads one format the way the game's executable does. Has no state.
@@ -17,8 +18,10 @@ pub(crate) trait GameFileReader: Sync {
 
 /// All readers, by [`GameFileReader::name`].
 pub(crate) static READERS: &[&dyn GameFileReader] = &[
+    &anibnd_tae::AnibndTaeReader,
     &binder4::Bhf4GameReader,
     &binder4::Bnd4GameReader,
+    &cutscene::CutsceneGameReader,
     &dcx::DcxGameReader,
     &emevd::EmevdGameReader,
     &esd::EsdGameReader,
@@ -32,6 +35,8 @@ pub(crate) static READERS: &[&dyn GameFileReader] = &[
     &matbin::MatbinGameReader,
     &msb::MsbGameReader,
     &mtd::MtdGameReader,
+    &navmesh::NavmeshGameReader,
+    &old_navmesh::OldNavmeshGameReader,
     &param::ParamGameReader,
     &tae::TaeGameReader,
     &tpf::TpfGameReader,
