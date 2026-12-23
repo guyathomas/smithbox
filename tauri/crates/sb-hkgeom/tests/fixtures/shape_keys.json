@@ -1,0 +1,282 @@
+[
+  {
+    "Bits": 0,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 0,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 0,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 0,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 1,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 2147483647
+  },
+  {
+    "Bits": 1,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 1,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 1,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 2147483647
+  },
+  {
+    "Bits": 8,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 16777215
+  },
+  {
+    "Bits": 8,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 603979775
+  },
+  {
+    "Bits": 8,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 8,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 3372220415
+  },
+  {
+    "Bits": 17,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 32767
+  },
+  {
+    "Bits": 17,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 26345471
+  },
+  {
+    "Bits": 17,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 2533359615
+  },
+  {
+    "Bits": 17,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 3093594111
+  },
+  {
+    "Bits": 20,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 4095
+  },
+  {
+    "Bits": 20,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 3293183
+  },
+  {
+    "Bits": 20,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 316669951
+  },
+  {
+    "Bits": 20,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 386699263
+  },
+  {
+    "Bits": 31,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 1
+  },
+  {
+    "Bits": 31,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 1607
+  },
+  {
+    "Bits": 31,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 154623
+  },
+  {
+    "Bits": 31,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 35840401
+  },
+  {
+    "Bits": 32,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 0
+  },
+  {
+    "Bits": 32,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 803
+  },
+  {
+    "Bits": 32,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 77311
+  },
+  {
+    "Bits": 32,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 17920200
+  },
+  {
+    "Bits": 33,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 33,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 33,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 33,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 40,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 40,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 40,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": 40,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": -3,
+    "Section": 0,
+    "Primitive": 0,
+    "Half": 0,
+    "Key": 4294967295
+  },
+  {
+    "Bits": -3,
+    "Section": 3,
+    "Primitive": 17,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": -3,
+    "Section": 300,
+    "Primitive": 255,
+    "Half": 1,
+    "Key": 4294967295
+  },
+  {
+    "Bits": -3,
+    "Section": 70000,
+    "Primitive": 100,
+    "Half": 0,
+    "Key": 4294967295
+  }
+]
