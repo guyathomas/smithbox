@@ -17,7 +17,7 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 
 ## Where things stand
 
-[PROGRESS.md](PROGRESS.md) has the state of every wave and package, what was never tried, and what is still open.
+[PROGRESS.md](PROGRESS.md) has the state of every wave and package, what the maintainer still has to verify, and what is still open.
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
 Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a stand-in for Oodle.
