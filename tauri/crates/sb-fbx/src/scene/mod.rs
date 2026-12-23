@@ -7,9 +7,8 @@ mod properties;
 mod read;
 
 use crate::dotnet;
-use crate::numerics::Matrix4x4;
 use indexmap::IndexMap;
-use sb_io::Vector3;
+use sb_io::{Matrix4x4, Vector3, Vector4};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -146,20 +145,20 @@ impl FbxScene {
     /// Turns the file's space into Y up, Z front, X across, in metres.
     pub fn to_canonical(&self) -> Matrix4x4 {
         let FbxAxes { up, front, coord } = self.axes;
-        let mut axes = Matrix4x4::IDENTITY;
+        let mut axes = Matrix4x4::IDENTITY.rows();
         let mut used = [false; 3];
         for (from, to) in [(up, [0.0, 1.0, 0.0]), (front, [0.0, 0.0, 1.0]), (coord, [1.0, 0.0, 0.0])] {
             let Some(axis) = usize::try_from(from.axis).ok().filter(|&axis| axis < 3 && !used[axis]) else {
                 // Not three axes: as if they were the usual ones
-                axes = Matrix4x4::IDENTITY;
+                axes = Matrix4x4::IDENTITY.rows();
                 break;
             };
             used[axis] = true;
             let sign = if from.is_negative() { -1.0 } else { 1.0 };
             let [x, y, z] = to.map(|v: f32| v * sign);
-            axes.rows[axis] = [x, y, z, 0.0];
+            axes[axis] = Vector4::new(x, y, z, 0.0);
         }
         let metres = (self.unit_scale_factor / 100.0) as f32;
-        axes * Matrix4x4::from_scale(Vector3::new(metres, metres, metres))
+        Matrix4x4::from_rows(axes) * Matrix4x4::from_scale(Vector3::splat(metres))
     }
 }

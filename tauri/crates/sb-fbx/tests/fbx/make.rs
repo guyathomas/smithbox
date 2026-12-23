@@ -5,8 +5,7 @@ use sb_fbx::interchange::{
     InterchangeClip, InterchangeHandedness, InterchangeJoint, InterchangeMesh, InterchangeSkeleton,
     InterchangeTransform,
 };
-use sb_fbx::Matrix4x4;
-use sb_io::{Quaternion, Vector2, Vector3};
+use sb_io::{Matrix4x4, Quaternion, Vector2, Vector3};
 
 /// No turn, and half a turn about each axis.
 const HALF_TURNS: [[f32; 4]; 4] =
@@ -130,7 +129,7 @@ fn make_unusual(rng: &mut Rng, input: &mut Input) {
         // A matrix of zeros has no inverse
         for bind in &mut mesh.joint_bind {
             if rng.one_in(3) {
-                *bind = Some(Matrix4x4 { rows: [[0.0; 4]; 4] });
+                *bind = Some(Matrix4x4::ZERO);
             }
         }
     }

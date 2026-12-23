@@ -15,10 +15,9 @@ use crate::interchange::{
     InterchangeTransform,
 };
 use crate::node::{FbxNode, FbxProperty, FbxValue};
-use crate::numerics::Matrix4x4;
 use crate::{frame_ticks, FLOATS_NODE, ROOT_MOTION_NODE};
 use indexmap::{IndexMap, IndexSet};
-use sb_io::{Error, Result, Vector3};
+use sb_io::{Error, Matrix4x4, Result, Vector3};
 
 #[derive(Debug, Clone)]
 pub struct FbxExportSettings<'a> {
@@ -320,7 +319,7 @@ impl Builder {
 
 /// The numbers of a matrix, row by row.
 fn numbers(matrix: Matrix4x4) -> Vec<f64> {
-    matrix.rows.into_iter().flatten().map(f64::from).collect()
+    matrix.rows().into_iter().flat_map(|row| [row.x, row.y, row.z, row.w]).map(f64::from).collect()
 }
 
 /// The start of a property, which its values follow.

@@ -2,9 +2,8 @@
 
 use sb_fbx::{
     root_motion_candidates, FbxDocument, FbxExportResult, FbxImportedTake, FbxNode, FbxProperty, FbxScene, FbxValue,
-    Matrix4x4,
 };
-use sb_io::{Quaternion, Vector3};
+use sb_io::{Matrix4x4, Quaternion, Vector3};
 use std::fmt::Write;
 
 pub fn document(doc: &FbxDocument) -> String {
@@ -118,7 +117,11 @@ pub fn quaternion(q: Quaternion) -> String {
 }
 
 pub fn matrix(m: &Matrix4x4) -> String {
-    singles(m.rows.into_iter().flatten())
+    singles(numbers(m))
+}
+
+pub fn numbers(m: &Matrix4x4) -> Vec<f32> {
+    m.rows().into_iter().flat_map(|row| [row.x, row.y, row.z, row.w]).collect()
 }
 
 pub fn scene(scene: &FbxScene) -> String {

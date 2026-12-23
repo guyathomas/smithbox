@@ -7,9 +7,8 @@ use super::{
 };
 use crate::document::FbxDocument;
 use crate::node::{FbxNode, FbxProperty};
-use crate::numerics::Matrix4x4;
 use indexmap::IndexMap;
-use sb_io::{Error, Result};
+use sb_io::{Error, Matrix4x4, Result, Vector4};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -318,7 +317,11 @@ fn read_matrix(node: &FbxNode) -> Matrix4x4 {
     match numbers.first_chunk::<16>() {
         Some(numbers) => {
             let (rows, _) = numbers.as_chunks::<4>();
-            Matrix4x4 { rows: std::array::from_fn(|row| rows[row].map(|v| v as f32)) }
+            let row = |i: usize| {
+                let [x, y, z, w] = rows[i].map(|v| v as f32);
+                Vector4::new(x, y, z, w)
+            };
+            Matrix4x4::from_rows([row(0), row(1), row(2), row(3)])
         }
         None => Matrix4x4::IDENTITY,
     }

@@ -2,8 +2,7 @@
 
 use super::{FbxAnimationStack, FbxCurve, FbxScene};
 use crate::euler;
-use crate::numerics::{conjugate, negate, Matrix4x4};
-use sb_io::Vector3;
+use sb_io::{Matrix4x4, Vector3};
 
 const ZERO: Vector3 = Vector3::new(0.0, 0.0, 0.0);
 const ONE: Vector3 = Vector3::new(1.0, 1.0, 1.0);
@@ -55,7 +54,7 @@ impl<'a> ModelTransform<'a> {
             scale: channel("Lcl Scaling", ONE),
             rotation_order: if is_active { model.properties.number("RotationOrder", 0.0) as i32 } else { 0 },
             pre_rotation: Matrix4x4::from_quaternion(extra_rotation("PreRotation")),
-            post_rotation_inverse: Matrix4x4::from_quaternion(conjugate(extra_rotation("PostRotation"))),
+            post_rotation_inverse: Matrix4x4::from_quaternion(extra_rotation("PostRotation").conjugate()),
             rotation_offset: vector("RotationOffset"),
             rotation_pivot: vector("RotationPivot"),
             scale_offset: vector("ScalingOffset"),
@@ -66,11 +65,11 @@ impl<'a> ModelTransform<'a> {
     fn at(&self, time: i64) -> Matrix4x4 {
         let translation = Matrix4x4::from_translation;
         let rotation = euler::from_degrees(self.rotation.at(time), self.rotation_order);
-        translation(negate(self.scale_pivot))
+        translation(-self.scale_pivot)
             * Matrix4x4::from_scale(self.scale.at(time))
             * translation(self.scale_pivot)
             * translation(self.scale_offset)
-            * translation(negate(self.rotation_pivot))
+            * translation(-self.rotation_pivot)
             * self.post_rotation_inverse
             * Matrix4x4::from_quaternion(rotation)
             * self.pre_rotation

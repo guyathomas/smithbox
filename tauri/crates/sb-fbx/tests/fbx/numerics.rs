@@ -2,9 +2,9 @@
 
 use crate::common::{assert_same_text, has_same_math, parse_f32, text, Rng};
 use crate::dump;
+use sb_fbx::euler;
 use sb_fbx::interchange::{InterchangeHandedness, InterchangeJoint, InterchangeSkeleton, InterchangeTransform};
-use sb_fbx::{euler, Matrix4x4};
-use sb_io::{Quaternion, Vector3};
+use sb_io::{Matrix4x4, Quaternion, Vector3, Vector4};
 
 struct Tokens<'a>(std::str::Split<'a, char>);
 
@@ -38,7 +38,7 @@ impl<'a> Tokens<'a> {
 
 /// As C# gives it: all NaN where there is none.
 fn inverse(matrix: &Matrix4x4) -> Matrix4x4 {
-    matrix.invert().unwrap_or(Matrix4x4 { rows: [[f32::NAN; 4]; 4] })
+    matrix.invert().unwrap_or(Matrix4x4::from_rows([Vector4::splat(f32::NAN); 4]))
 }
 
 /// These need no function of the system, so they are exact everywhere.
@@ -58,7 +58,12 @@ fn matrices_have_the_same_bits() {
 fn matrices_of_any_numbers_have_the_same_bits() {
     let mut rng = Rng(4);
     for line in text("matrices.txt").lines() {
-        let [a, b] = [(); 2].map(|()| Matrix4x4 { rows: [(); 4].map(|()| [(); 4].map(|()| rng.float(2.0))) });
+        let [a, b] = [(); 2].map(|()| {
+            Matrix4x4::from_rows([(); 4].map(|()| {
+                let [x, y, z, w] = [(); 4].map(|()| rng.float(2.0));
+                Vector4::new(x, y, z, w)
+            }))
+        });
         assert_eq!([a * b, inverse(&a)].map(|m| dump::matrix(&m)).join(" "), line);
     }
 }
@@ -110,7 +115,7 @@ fn joint(parent: Option<usize>, x: f32) -> InterchangeJoint {
 fn rest_poses_follow_parents_in_any_order() {
     let x_of = |joints: Vec<InterchangeJoint>| {
         let world = InterchangeSkeleton { joints, ..Default::default() }.rest_world();
-        world.map(|world| world.iter().map(|m| m.rows[3][0]).collect::<Vec<_>>()).ok()
+        world.map(|world| world.iter().map(|m| m.m41).collect::<Vec<_>>()).ok()
     };
     assert_eq!(x_of(vec![]), Some(vec![]));
     assert_eq!(x_of(vec![joint(Some(2), 1.0), joint(None, 2.0), joint(Some(1), 4.0)]), Some(vec![7.0, 2.0, 6.0]));

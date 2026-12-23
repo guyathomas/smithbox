@@ -4,8 +4,7 @@ use super::{numbers, property, Builder};
 use crate::interchange::{InterchangeMesh, InterchangeTransform};
 use crate::inverse;
 use crate::node::{FbxNode, FbxProperty};
-use crate::numerics::Matrix4x4;
-use sb_io::{Error, Result, Vector3};
+use sb_io::{Error, Matrix4x4, Result, Vector3};
 use std::collections::BTreeMap;
 
 /// The vertices that a joint moves, with its share of each.

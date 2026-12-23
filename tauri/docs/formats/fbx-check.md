@@ -5,7 +5,7 @@ What the agent that checked it reported. No fault was found in reading files or 
 ## Found and fixed
 
 - **Where:** src/dotnet.rs **Problem:** Where two texts of the same length are equally close to a number, .NET writes the one that ends in an even digit and Rust the larger: `-22.545242309570312` and `-22.545242309570313`. Of 5,000 sets of random numbers, 367 had one. It shows where a number is read as text. **Fix:** The even one is taken. The texts in the unit test are .NET's.
-- **Where:** src/numerics.rs, src/export/mesh.rs **Problem:** A bind matrix without an inverse gave Rust's NaN in the file, which has another sign than .NET's. **Fix:** .NET's NaN is written. Test: exports_have_the_same_bytes, with the new inputs.
+- **Where:** src/export/mesh.rs **Problem:** A bind matrix without an inverse gave Rust's NaN in the file, which has another sign than .NET's. **Fix:** .NET's NaN is written. Test: exports_have_the_same_bytes, with the new inputs.
 - **Where:** src/import.rs **Problem:** `is_leaf_bone` was private, but HavokInterchange.FromImport needs it to name the joints that a skeleton doesn't have. **Fix:** It is public and takes a name, as in C#. Test: leaf_bones_are_known_by_their_name.
 - **Where:** src/scene/read.rs **Problem:** Takes that share a layer each had a copy of what it drives. A file of 637 KB with 3,000 takes and 3,000 curve nodes on one layer used 690 MB and 1.9 seconds. **Fix:** They share it, too: 0.04 seconds. Test: takes_can_share_a_layer.
 - **Where:** src/import.rs, read_skeleton **Problem:** The time grew with the square of the models above joints: 7 seconds for 40,000 models. **Fix:** The nearest joint above each model is found in one pass: 0.2 seconds.
@@ -18,7 +18,7 @@ What the agent that checked it reported. No fault was found in reading files or 
 
 All older fixtures are byte-identical after regenerating. Only lines were added.
 
-For the later swap to `sb_io::numerics`, functions of numerics.rs are now named as there (`from_quaternion`, and `invert`, which gives an Option), and what only this crate needs has moved out.
+After the check, the private numerics.rs was replaced by `sb_io::numerics`. All fixtures still match bit for bit.
 
 ## Found and left
 
@@ -30,8 +30,7 @@ For the later swap to `sb_io::numerics`, functions of numerics.rs are now named 
 - 3,000 clips of one name take 1.5 seconds, as the names get one more `_` each. C# does the same.
 - A compressed array may grow to 1,032 times its size, up to 2 GB, as deflate can do that. Only what is larger is refused at once.
 - Neither Smithbox nor its tools have C# tests for FBX that could be run beside these.
-- HavokInterchange also needs `Matrix4x4.Decompose`. This crate has no use for it, so it should come with `sb_io::numerics`.
-- README's crate table still has no row for sb-fbx.
+- README's crate table has no row for sb-fbx.
 
 ## Checked and right
 

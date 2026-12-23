@@ -1,13 +1,12 @@
 //! FBX's rotations: Euler angles in degrees.
 
-use crate::numerics::{distance_squared, multiply, normalize};
 use sb_io::{Quaternion, Vector3};
 
 const DEGREES: f64 = 180.0 / std::f64::consts::PI;
 
 /// The angles of a rotation that is applied about X first, then Y, then Z. Y is from -90 to 90.
 pub fn to_degrees(rotation: Quaternion) -> Vector3 {
-    let q = normalize(rotation);
+    let q = rotation.normalize();
     let (x, y, z, w) = (f64::from(q.x), f64::from(q.y), f64::from(q.z), f64::from(q.w));
 
     // The rotation's matrix for column vectors
@@ -40,7 +39,7 @@ pub fn to_degrees_near(rotation: Quaternion, previous: Vector3) -> Vector3 {
     let angles = to_degrees(rotation);
     let same_rotation = near(Vector3::new(angles.x + 180.0, 180.0 - angles.y, angles.z + 180.0));
     let angles = near(angles);
-    if distance_squared(angles, previous) <= distance_squared(same_rotation, previous) {
+    if angles.distance_squared(previous) <= same_rotation.distance_squared(previous) {
         angles
     } else {
         same_rotation
@@ -64,5 +63,5 @@ pub fn from_degrees(degrees: Vector3, order: i32) -> Quaternion {
         5 => [x, y, z],
         _ => [z, y, x],
     };
-    normalize(multiply(multiply(last, middle), first))
+    (last * middle * first).normalize()
 }

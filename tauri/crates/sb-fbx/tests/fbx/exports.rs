@@ -1,17 +1,16 @@
 //! Exports compared with C#'s, and round trips.
 
 use crate::common::{assert_same_text, bytes, has_same_math, hash, text};
-use crate::dump;
+use crate::dump::{self, numbers};
 use crate::make::{input, Input};
 use sb_fbx::interchange::{
     InterchangeClip, InterchangeHandedness, InterchangeJoint, InterchangeMesh, InterchangeSkeleton,
     InterchangeTransform,
 };
 use sb_fbx::{
-    export, FbxDocument, FbxExportResult, FbxExportSettings, FbxImportSettings, FbxImportedTake, FbxScene,
-    FbxTimestamp, Matrix4x4,
+    export, FbxDocument, FbxExportResult, FbxExportSettings, FbxImportSettings, FbxImportedTake, FbxScene, FbxTimestamp,
 };
-use sb_io::Vector3;
+use sb_io::{Matrix4x4, Vector3};
 
 fn export_input(input: &Input) -> (FbxDocument, FbxExportResult) {
     let settings = FbxExportSettings {
@@ -63,7 +62,6 @@ fn exports_have_the_same_bytes() {
 }
 
 fn assert_near(actual: &Matrix4x4, expected: &Matrix4x4, what: &str) {
-    let numbers = |m: &Matrix4x4| m.rows.concat();
     let size = numbers(expected).iter().fold(1f32, |size, v| size.max(v.abs()));
     let is_near = numbers(actual).iter().zip(numbers(expected)).all(|(a, b)| (a - b).abs() < 2e-5 * size);
     assert!(is_near, "{what}:\n  is {actual:?}\n not {expected:?}");

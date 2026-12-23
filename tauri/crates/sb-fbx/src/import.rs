@@ -2,11 +2,10 @@
 
 use crate::dotnet::rounded_text;
 use crate::interchange::InterchangeHandedness;
-use crate::numerics::Matrix4x4;
 use crate::scene::{Channel, FbxAnimationStack, FbxModel, FbxScene};
 use crate::{frame_ticks, inverse, FLOATS_NODE, ROOT_MOTION_NODE};
 use indexmap::{IndexMap, IndexSet};
-use sb_io::{Error, Result, Vector3};
+use sb_io::{Error, Matrix4x4, Result, Vector3};
 use std::collections::{HashMap, HashSet};
 
 /// The most matrices of a take, 1 GB of them: half an hour of 300 joints. A damaged file can ask for any number.

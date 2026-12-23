@@ -161,7 +161,7 @@ fn the_last_curve_node_of_a_property_counts() {
     drive(&mut document, 31, "Lcl Translation");
     drive(&mut document, 30, "Lcl Translation");
     let scene = FbxScene::read(&document).unwrap();
-    assert_eq!(scene.world_at(scene.stacks.first(), 0)[0].rows[3][0], 2.0);
+    assert_eq!(scene.world_at(scene.stacks.first(), 0)[0].m41, 2.0);
 }
 
 #[test]

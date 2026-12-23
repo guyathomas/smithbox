@@ -1,9 +1,8 @@
 //! Skeletons, clips and skinned meshes as they are exchanged with other programs. They are in game space (left-handed,
 //! Y up, metres); the writer of a file mirrors them into its own.
 
-use crate::numerics::Matrix4x4;
 use indexmap::IndexMap;
-use sb_io::{Error, Quaternion, Result, Vector2, Vector3};
+use sb_io::{Error, Matrix4x4, Quaternion, Result, Vector2, Vector3};
 use serde::{Deserialize, Serialize};
 
 /// A transform relative to a parent: scale, then rotate, then translate.

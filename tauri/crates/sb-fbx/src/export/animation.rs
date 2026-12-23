@@ -3,7 +3,6 @@
 use super::{property, root_motion_of, stop_of, Builder, Models};
 use crate::interchange::{InterchangeClip, InterchangeSkeleton, InterchangeTransform};
 use crate::node::{FbxNode, FbxProperty};
-use crate::numerics::distance_squared;
 use crate::{euler, frame_ticks};
 use sb_io::Vector3;
 
@@ -82,7 +81,7 @@ impl Builder {
             ("R", "Lcl Rotation", rotations),
         ];
         // C# doesn't look at the rest pose. Its files then have the rest pose's scale where the clip has none
-        let is_scaled = |scale| distance_squared(scale, InterchangeTransform::IDENTITY.scale) > 1e-12;
+        let is_scaled = |scale: Vector3| scale.distance_squared(InterchangeTransform::IDENTITY.scale) > 1e-12;
         if is_scaled(rest_scale) || frames.iter().any(|frame| is_scaled(frame.scale)) {
             channels.push(("S", "Lcl Scaling", frames.iter().map(|frame| frame.scale).collect()));
         }

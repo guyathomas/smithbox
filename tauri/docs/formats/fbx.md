@@ -20,7 +20,7 @@ From `src/Smithbox.Program/Utilities/Fbx/`:
 
 From `src/Smithbox.Program/Utilities/Interchange/Interchange.cs`: interchange.rs, with the transform, joint, skeleton (RestWorld is `rest_world`), clip, mesh, handedness and InterchangeConvert (now methods of `InterchangeHandedness`).
 
-numerics.rs has the matrix and quaternion methods of System.Numerics that these use, with the same bits as .NET 10 on x64. dotnet.rs writes numbers as .NET does. Both are private, except for the type `Matrix4x4`.
+Matrices and quaternions are those of `sb_io::numerics`. dotnet.rs, which is private, writes numbers as .NET does.
 
 ## Not ported
 

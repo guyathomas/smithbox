@@ -13,7 +13,6 @@ mod export;
 mod import;
 pub mod interchange;
 mod node;
-mod numerics;
 mod scene;
 mod zlib;
 
@@ -24,10 +23,12 @@ pub use import::{
     FbxImportedTake,
 };
 pub use node::{FbxNode, FbxProperty, FbxValue};
-pub use numerics::Matrix4x4;
+
 pub use scene::{
     FbxAnimationStack, FbxAxes, FbxAxis, FbxCurve, FbxKey, FbxModel, FbxProperties, FbxPropertyValue, FbxScene,
 };
+
+use sb_io::{Matrix4x4, Vector4};
 
 /// FBX's units of time per second.
 pub const TICKS_PER_SECOND: i64 = 46_186_158_000;
@@ -45,5 +46,5 @@ fn frame_ticks(frame_rate: f64) -> i64 {
 
 /// The inverse of a matrix. Where there is none, it is .NET's NaN, which has the other sign than Rust's.
 fn inverse(matrix: &Matrix4x4) -> Matrix4x4 {
-    matrix.invert().unwrap_or(Matrix4x4 { rows: [[f32::from_bits(0xFFC0_0000); 4]; 4] })
+    matrix.invert().unwrap_or(Matrix4x4::from_rows([Vector4::splat(f32::from_bits(0xFFC0_0000)); 4]))
 }
