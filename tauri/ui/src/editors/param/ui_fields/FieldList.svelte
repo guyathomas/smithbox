@@ -1,0 +1,154 @@
+<!-- The fields of the row that is active in this view, or of the stay param it shows. -->
+<script lang="ts">
+  import { callApp, resource, useProject, type Event, type HistoryId } from '$lib/api'
+  import { EmptyState, ErrorPanel, Icon, IconButton, Menu, SearchField, t } from '$lib/kit'
+  import { PropertyGrid } from '$lib/props'
+  import { defineShortcuts, keyText, navigate, report, useView } from '$lib/shell'
+  import { cogMenu, fieldMenu, settingKeys, type FieldActions, type PanelSettings } from './menus'
+
+  /** Every view of the Param Editor writes into this one. */
+  const history: HistoryId = { editor: 'param', view: 0 }
+  const modified = 'modified'
+
+  const api = useProject()
+  const view = useView()
+
+  const mine = (event: Event) =>
+    event.kind === 'view-changed' && event.project === api.id && event.editor === 'param' && event.view === view.view
+
+  const answer = resource(() => api.call('param/fields/panel', { view: view.view }), {
+    outdated: (event, value) =>
+      mine(event) ||
+      event.kind === 'settings-changed' ||
+      event.kind === 'locale-changed' ||
+      (event.kind === 'doc-changed' &&
+        event.project === api.id &&
+        (!value || event.docs.some((doc) => value.docs.includes(doc)))),
+  })
+  const panel = $derived(answer.value)
+  const target = $derived(panel?.target)
+
+  const stored = resource<PanelSettings>(() => callApp('settings/get', { keys: [...settingKeys] }), {
+    outdated: (event) => event.kind === 'settings-changed',
+  })
+  const settings = $derived(stored.value ?? {})
+  const set = (values: PanelSettings) => void callApp('settings/set', { values }).catch(report)
+
+  /** The groups that the user closed, by param: they have the same names in many. */
+  let closed = $state<Record<string, string[]>>({})
+
+  let field = $state<SearchField>()
+  const isModified = $derived(panel?.search === modified)
+
+  const search = (text: string) =>
+    panel?.isStay
+      ? api.call('param/fields/search-stay', { view: view.view, text })
+      : api.call('param/view/search', { view: view.view, rows: null, fields: text })
+  const toggleModified = () => void search(isModified ? '' : modified).catch(report)
+
+  /** For the param that is shown when the menu opens. */
+  const actions = (param: string): FieldActions => ({
+    pin: (change) => void api.call('param/fields/pin', { param, change }).catch(report),
+    reset: (path) => void api.call('param/fields/reset', { view: view.view, param, path }).catch(report),
+    compare: (path) => void api.call('param/fields/compare', { view: view.view, param, path }).catch(report),
+    searchRows: (text) =>
+      void api.call('param/view/search', { view: view.view, rows: text, fields: null }).catch(report),
+  })
+
+  defineShortcuts([
+    { id: 'ParamEditor_Focus_Searchbar', context: 'param/fields', run: () => (field ? field.focus() : false) },
+  ])
+</script>
+
+{#if answer.error && !panel}
+  <ErrorPanel error={answer.error} onretry={answer.refresh} />
+{:else if panel && !target}
+  <EmptyState title={t('PARAM_FieldWindow_SelectRow_Hint')} />
+{:else if panel && target && panel.param !== null}
+  {const param = $derived(panel.param)}
+  {const error = $derived(
+    panel.searchError === null ? undefined : `${t('PARAM_SE_Error_Search_Header')} ${panel.searchError}`,
+  )}
+  <div class="fields">
+    <div class="top">
+      <Menu
+        icon="Cogs"
+        label={t('PARAM_FieldWindow_Options')}
+        items={() => cogMenu(settings, panel.isStay, set, { modified: isModified, toggle: toggleModified })}
+      />
+      <SearchField
+        bind:this={field}
+        value={panel.search}
+        onfilter={search}
+        {error}
+        label={t('PARAM_FieldWindow_Search_Label')}
+        placeholder={t('PARAM_FieldWindow_Search_Hint')}
+        tip={error ?? t('PARAM_FieldWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
+      />
+      {#if !panel.isStay}
+        <IconButton
+          icon="Filter"
+          label={t('PARAM_FieldWindow_CogMenu_Filter_By_Modified')}
+          tip={t('PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT')}
+          pressed={isModified}
+          onclick={toggleModified}
+        />
+      {/if}
+      {#if panel.search}
+        <span class="count" role="status">{t('PARAM_FieldWindow_Search_Match_Count', panel.found, panel.total)}</span>
+      {/if}
+    </div>
+    {#if panel.notice}
+      <p class="notice"><Icon name="ExclamationTriangle" /> {panel.notice}</p>
+    {/if}
+    <div class="grid">
+      <PropertyGrid
+        {target}
+        {history}
+        label={t('PARAM_FieldWindow_Title')}
+        background={settings.ParamEditor_Field_List_Display_Modified_Field_Bg}
+        outdated={mine}
+        frozen={!panel.isStay && settings.ParamEditor_Field_List_Pinned_Stay_Visible
+          ? (row) => row.widget.kind !== 'Group'
+          : undefined}
+        menu={(row) => fieldMenu(row, panel, actions(param))}
+        onnavigate={(command) => void navigate(command, api.id).catch(report)}
+        bind:open={() => closed[param] ?? [], (paths) => (closed[param] = paths)}
+      />
+    </div>
+  </div>
+{/if}
+
+<style>
+  .fields {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.3rem;
+  }
+
+  .count {
+    line-height: var(--kit-control);
+    white-space: nowrap;
+    color: var(--kit-muted);
+  }
+
+  .notice {
+    margin: 0 0.3rem 0.3rem;
+    color: var(--ImGui_Warning_Text_Color);
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+</style>

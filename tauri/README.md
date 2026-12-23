@@ -25,6 +25,16 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
 | `crates/sb-fields` | Access to the fields of any object by name, for the property editors |
 | `crates/sb-msb` | Maps (MSB) |
+| `crates/sb-contract` | What all editors share: projects, commands, tasks, events, edits, properties, lists. Start here for anything above the formats |
+| `crates/sb-settings` | Settings, shortcuts, themes, texts |
+| `crates/sb-project` | Project files over the game's files, and what is known about a project |
+| `crates/sb-edit` | Undo and saving |
+| `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
+| `crates/ed-param` | Param Editor |
+| `crates/ed-project` | Project Editor |
+| `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |
+| `app` | The Tauri program |
+| `ui` | The interface (Svelte) |
 | `parity` | C# program that writes the test fixtures with the original libraries |
 | `parity-app` | The same for behaviour that is in the C# application rather than its libraries |
 
@@ -34,6 +44,19 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 cargo test                     # in this folder; needs no .NET and no game files
 dotnet run --project parity -c Release-linux -- [generator]     # rewrite the fixtures (Release-win on Windows)
 ```
+
+The interface needs Node 22 and pnpm (`corepack enable`), and the program the libraries in
+[docs/HANDOVER.md](docs/HANDOVER.md) on Linux.
+
+```
+cd ui && pnpm install && pnpm build
+pnpm check && pnpm format:check && pnpm test && pnpm e2e       # set PLAYWRIGHT_CHROMIUM if Playwright has no browser of its own
+cargo run -p headless          # the interface in a browser, http://127.0.0.1:1430. With `pnpm dev` beside it: port 5173, reloads by itself
+cargo run -p app               # the program, with the page from ui/dist
+UPDATE_BINDINGS=1 cargo test   # after a change to a command or its types: rewrites ui/src/bindings
+```
+
+A download that runs on Windows is attached to each CI run as `Smithbox-Tauri`.
 
 CI runs the tests on Windows and Linux. For macOS it only type-checks (`ci/no-cc.sh` explains how), so linking, packaging
 and running there need a real Mac.

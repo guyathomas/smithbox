@@ -1,0 +1,121 @@
+{
+  "Game": "DES",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/drawparam/a01_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAAWsAAADpRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAABawAAADQAAAABABAAAAAAAAAAAAAAAAAA6QAAAAFz8nMxNjB3MQ8yY2AoYWBgYGJgYJjIgAAODAwM2xkYGBZA+QFQPkicm4GBIYGRgeE5M0QviO9npe/u6Ouqn5JYkqhfkFiUmKufa2AY75yfk19UrAcWwKYmvyQjtUgvKTMPyWoYaGDIYWBgYGRg9XX1C40PcAxy9I139vfxD4oPcXTycY0PDoEq/A+hUhgYwDoaoOwCBgaGXgYGhhMMEGfOYmBg1GFgYKhgYGBYzsDA+IWBgaGGgYFhxbnvSzf+3PX0yDmHdqNznZmbz8vobkM4XsGAAYljiMwxYkDmmSA7Pi+/RCFRAexvAAAAAAAAAAA=",
+    "game/param/gameparam/gameparamna.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABFsAAAJ0RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEWwAAADQAAAABABAAAAAAAAAAAAAAAAACdAAAAAGFk11IU3EYxp+jSwkrLV2FkIygFhmebY1WRrmjzlWb8+yjRfQxj23VUM9sTDZkkEQRqBcadBOrq+XS9CIxtFoEeZH2daEFln1Zo2FoBYXMJIqzzlY7JP6v3ud53//F++N5Sw3lW2WqcpVpG+ABIAKwjEDyqQFICSCH95p5zfm/uH4awLVCCQ0gm+unA2kAniY0gCwAtAiIpgNfeG0oJrVUpYa0Mx6GbGDcTD2pZeodlNvB0Jwqinv/GzPXOuocHhe7yNh+tpZ1edmFB1yekw53UY2TTawcQR24pZZwkzbKpKFsNGWiKm1mC1Iety8AOxD/EeHrswC+AxgGEAAIEUBsAdAPEHkAwfUeA4SYVts/DTk7e/p81OUM6eg+5JrpGutkvl8U/NnZetV7aXJiRVO3U9t4jNy7e7DrrrGloi4QdG2e31V1XXU+b+5NR8Xt6oGVU8axTTON77ZfK0s7fOtE1BoKZ+/YcGRN6aDx+PRXqXUk+KzN93wk9FLkyyr4cWA8aE0BLJEhVcsFWgGBoUylgHCCl1mn0WssVYYFcAl5hfna/4dHnFcbgFc8rwCAaZ5XD4AZIS8hJyEfIRchj5QESWRI1XKBVkBgKIV5MVRZbJTNcpDWCBZfPC+f/+YFsX/ywl1XIi/put6PXvZKV3RPRmiOXlV2tIQs9BYvlVV4Gza2GO919ZEutXPo4sShm6czT62ujU3pZodj2hduR/uj/sxm97nl63oL3quc1WJ9SXeTJG/nh/H2++Ibow/uzBfmVCofdkT0o6x/rPXJW2f+a3nuBd3aAenserL12xn+hCQyJCp5slIgWcZ5sC6PhJHEj+03AAAAAAAAAAAAAAAA"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "GameAreaParam",
+        "Type": "GAME_AREA_PARAM_ST",
+        "Rows": [
+          "100:GameAreaParam 0",
+          "100:GameAreaParam 1",
+          "200:GameAreaParam 2",
+          "300:",
+          "500:GameAreaParam 4"
+        ],
+        "Data": "a3ad80fccdb04ad4",
+        "Changed": []
+      },
+      {
+        "Name": "SkeletonParam",
+        "Type": "SKELETON_PARAM_ST",
+        "Rows": [
+          "100:SkeletonParam 0",
+          "100:SkeletonParam 1",
+          "200:SkeletonParam 2",
+          "300:",
+          "500:SkeletonParam 4"
+        ],
+        "Data": "50e4a4a03d08316e",
+        "Changed": []
+      },
+      {
+        "Name": "m01_Colors",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:m01_Colors 0",
+          "100:m01_Colors 1",
+          "200:m01_Colors 2",
+          "300:",
+          "500:m01_Colors 4"
+        ],
+        "Data": "3551fec688da4194",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 3
+  },
+  "Edits": [
+    {
+      "Param": "GameAreaParam",
+      "Data": "508A466C9CA46F2AFB3D4FAB378714F9DE9146BA60B711E9",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "m01_Colors",
+      "Data": "CF408732",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/drawparam/a01_drawparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAAWsAAADxRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAABawAAADQAAAABABAAAAAAAAAAAAAAAAAA8QAAAAFz8nMxNjB3MQ8yY2AoYWBgYGJgYJjIgAAODAwMWxkYGBZA+QFQPkicm4GBIYGRgeE5M0QviO9npe/u6Ouqn5JYkqhfkFiUmKufa2AY75yfk19UrAcWwKYmvyQjtUgvKTMPyWoYaGDIYWBgYGRg9XX1C40PcAxy9I139vfxD4oPcXTycY0PDoEq/A+hUhgYwDoaoOwCBgaGbgYGhhMMEGfOYGBg1GFgYKhgYGBYysDA+IWBgaGGgYFh2bnvSzf+3PX0yHmHdqNznZmbz8vobitKzUvMTU1RmLaHAeEPBUNkjhEDMs8E1fF5+SUKiQpgfwMAAAAAAAAAAAAAAAAAAAAA",
+    "project/param/gameparam/gameparam.parambnd": "Qk5EMzA3RDdSNgAAdAAAAAQAAAAMAQAAAAAAAAAAAABAAAAAIgEAABABAAAAAAAAgAAAACIBAABAAAAA/wAAAEACAAABAAAApwAAAP8AAABAAAAADwEAAEADAAACAAAAzgAAAA8BAABAAAAACwAAAFAEAADnAwAA7wAAAAsAAABOOi9HQU1FL2RhdGEvcGFyYW0vR2FtZUFyZWFQYXJhbS5wYXJhbQBOOi9HQU1FL2RhdGEvcGFyYW0vU2tlbGV0b25QYXJhbS5wYXJhbQBOOi9HQU1FL2RhdGEvcGFyYW0vVW5rbm93bi5wYXJhbQBOOi9HQU1FL2RhdGEvcGFyYW0vb3RoZXIuYmluAAAAAAAAAADkAGwAAAABAAVHQU1FX0FSRUFfUEFSQU1fU1QAAAAAAAAAAAAAAAAAAP8AAAAAAABkAAAAbAAAAOQAAABkAAAAhAAAAO8AAADIAAAAnAAAAP8AAAEsAAAAtAAAAQ8AAAH0AAAAzAAAARBQQGTqw2mmrLJ4QZ0GJ9JKABNTUGJW4Rp8BKT9pould5rh2w56qmlHdWMvST64qb1QikZsnKRvKvs9T6s3hxT53pFGumC3EelR0yjtdeA4qEMCXLln51anvA85JV0XQrhRZuzwJ1bJpNSMeNXJp9oEeAse+lfYpFZyZW5hbWVkIJa8AEdhbWVBcmVhUGFyYW0gMQBHYW1lQXJlYVBhcmFtIDIAAEdhbWVBcmVhUGFyYW0gNAAAAAAAAAAAAAAAAAAAAAAAAAAAvABsAAAAAQAFU0tFTEVUT05fUEFSQU1fU1QAAAAAAAAAAAAAAAAAAAD/AAAAAAAAZAAAAGwAAAC8AAAAZAAAAHwAAADMAAAAyAAAAIwAAADcAAABLAAAAJwAAADsAAAB9AAAAKwAAADtUEBk6sNppqyyeEGdBifSSnwEpP2mi6V3muHbDnqqaUdRikZsnKRvKvs9T6s3hxT5UdMo7XXgOKhDAly5Z+dWp1Fm7PAnVsmk1Ix41cmn2gRTa2VsZXRvblBhcmFtIDAAU2tlbGV0b25QYXJhbSAxAFNrZWxldG9uUGFyYW0gMgAAU2tlbGV0b25QYXJhbSA0AAAAAAAAAOQAbAAAAAEABU5PVF9BX1RZUEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAGQAAABsAAAA5AAAAGQAAACEAAAA7gAAAMgAAACcAAAA+AAAASwAAAC0AAABAgAAAfQAAADMAAABA0ut5ndunqnnSAan+VASQ14/Lyt3OgkwRndwJopRv6myL29AacOV21u1fwdxFmv46Uv2yPhH2XJlkMu0B4ByhQ0drR7iN2lgFUw/qnogFDvj2JDCFbHSx7v7KxBNNMqR5EzSbnzTi83faRrdMROSSxi3J/YiL4vzglVua25vd24gMABVbmtub3duIDEAVW5rbm93biAyAABVbmtub3duIDQAAAAAbm90IGEgcGFyYW0=",
+    "project/param/gameparam/gameparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABFsAAAJ3RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEWwAAADQAAAABABAAAAAAAAAAAAAAAAACdwAAAAFz8nMxNjB3MQ8yY2AoYWBgYGFgYOBhZIADBwYGBiVGBgYBqFgDlA8S/w+SZ2JgAEkth/EZGBj4QfLMDAxMDAwM52B8BgYGbgYGhgAWBobnzAwM76F8Pyt9d0dfV/2UxJJE/YLEosRcfffE3FTHotTEABBPDyyGTVlwdmpOakl+HgFloXnZefnlebgV5JdkpBbpJWXmwbz8hCGHAeQpVpDKeMcgV8f4AMcgR9/44BAGFADyLwMDQwoDA1jHEyi7hQHivRMMDAxzIMoYdRgYGLYwMDDyMzAwfmFgYDjDwMAoEOCQ8upw5rI1myoc57KpX/JiEA4OSAp7KFXDsuTvsu6l5bMe3uarWpXpXpqs72m3Y+XegC63nDlL8rV+2/qvNm8X+XlvotuuhO2CLwMva7wtfWCxwpkpZmf687Dle/gtVWPFnXYEpr35oB52csmVnoqrJ5ffYqnglvsVfmNJWFFqXmJuaorCtD0MKGGtYIjGN2JAEzBhwAL2wMIr2NvVxzXE3w9HcKGH1x4ouwYSHuDw6mFgYLgDDS9Q2L2BhtcaBgaGt+jhhR5OgWjhgx4u6OGBkoIUDBhQ+YZofCMGNAET9PTi5x8S7xgfEhngii2Y8KaXd0jp5QdSegHlLlh6YfZe+6w8b97K5x5sy38GCDnH2etrl1txGriVF6h1Be5fuUk/3yHz8NTb0Vvr2QvFsn+89P524of7zaLUCae3sDcUtfLKrpV7ZJ6ZIOpjv6pKQcT68Y0Jh0Q3Xjq++7e2gK/JqYlPfC7l1VzuPns/U+quofAkb4nt6t+U9Ls/N0GzkIIBA4xlCGcZMcCZ4PDIyy9RSFQAZzYAAAAAAAAAAAAA",
+    "project/param/gameparam/gameparamna.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABFsAAAJ3RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAEWwAAADQAAAABABAAAAAAAAAAAAAAAAACdwAAAAFz8nMxNjB3MQ8yY2AoYWBgYGFgYOBhZIADBwYGBiVGBgYBqFgDlA8S/w+SZ2JgAEkth/EZGBj4QfLMDAxMDAwM52B8BgYGbgYGhgAWBobnzAwM76F8Pyt9d0dfV/2UxJJE/YLEosRcfffE3FTHotTEABBPDyyGTVlwdmpOakl+HgFloXnZefnlebgV5JdkpBbpJWXmwbz8hCGHAeQpVpDKeMcgV8f4AMcgR9/44BAGFADyLwMDQwoDA1jHEyi7hQHivRMMDAxzIMoYdRgYGLYwMDDyMzAwfmFgYDjDwMAoEOCQ8upw5rI1myoc57KpX/JiEA4OSAp7KFXDsuTvsu6l5bMe3uarWpXpXpqs72m3Y+XegC63nDlL8rV+2/qvNm8X+XlvotuuhO2CLwMva7wtfWCxwpkpZmf687Dle/gtVWPFnXYEpr35oB52csmVnoqrJ5ffYqnglvsVfmNJWFFqXmJuaorCtD0MKGGtYIjGN2JAEzBhwAL2wMIr2NvVxzXE3w9HcKGH1x4ouwYSHuDw6mFgYLgDDS9Q2L2BhtcaBgaGt+jhhR5OgWjhgx4u6OGBkoIUDBhQ+YZofCMGNAET9PTi5x8S7xgfEhngii2Y8KaXd0jp5QdSegHlLlh6YfZe+6w8b97K5x5sy38GCDnH2etrl1txGriVF6h1Be5fuUk/3yHz8NTb0Vvr2QvFsn+89P524of7zaLUCae3sDcUtfLKrpV7ZJ6ZIOpjv6pKQcT68Y0Jh0Q3Xjq++7e2gK/JqYlPfC7l1VzuPns/U+quofAkb4nt6t+U9Ls/N0GzkIIBA4xlCGcZMcCZ4PDIyy9RSFQAZzYAAAAAAAAAAAAA"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "GameAreaParam",
+        "Type": "GAME_AREA_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:GameAreaParam 1",
+          "200:GameAreaParam 2",
+          "300:",
+          "500:GameAreaParam 4"
+        ],
+        "Data": "178a25e23cdc17ad",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "SkeletonParam",
+        "Type": "SKELETON_PARAM_ST",
+        "Rows": [
+          "100:SkeletonParam 0",
+          "100:SkeletonParam 1",
+          "200:SkeletonParam 2",
+          "300:",
+          "500:SkeletonParam 4"
+        ],
+        "Data": "50e4a4a03d08316e",
+        "Changed": []
+      },
+      {
+        "Name": "m01_Colors",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:m01_Colors 1",
+          "200:m01_Colors 2",
+          "300:",
+          "500:m01_Colors 4"
+        ],
+        "Data": "d05429a281396901",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 3
+  }
+}
