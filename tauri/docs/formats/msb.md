@@ -19,7 +19,7 @@ What the agents that wrote it reported: the engine, the field access crate, the 
 
 ## Not ported
 
-- **Item:** NR, AC6, DB_NT, SDT, DS3, BB, DES, DS1, DS2 **Reason:** Each follows on its own, see "Adding a game". Their modules hold only a comment
+- **Item:** NR, AC6, DB_NT, BB, DES, DS1, DS2 **Reason:** Each follows on its own, see "Adding a game". Their modules hold only a comment
 - **Item:** The `IMsb` interfaces and the C# Clone and DeepCopy methods **Reason:** `Msb`, `MsbParam`, `MsbEntry` and `Clone` do the same
 
 ## C# bugs
@@ -98,8 +98,8 @@ Every game has its own folder, test, fixture generator and doc. Nothing shared h
 
 | Game | C# class | Module | Hooks | To know |
 |---|---|---|---|---|
-| Sekiro | MSBS | `sdt` | 0 | Works as generated |
-| Dark Souls III | MSB3 | `ds3` | 6 | Bone names |
+| Sekiro | MSBS | `sdt` | 0 | Done: `msb-sdt.md` |
+| Dark Souls III | MSB3 | `ds3` | 6 | Done: `msb-ds3.md` |
 | Bloodborne | MSBB | `bb` | 4 | |
 | Demon's Souls | MSBD | `des` | 1 | Big-endian, 32-bit |
 | Dark Souls | MSB1 | `ds1` | 1 | 32-bit, `BigEndian` |
@@ -119,9 +119,10 @@ Every game has its own folder, test, fixture generator and doc. Nothing shared h
 Things already found:
 
 - DS1 and DES: `varint_long` is false, and there is no file header, so leave out `read_file_header` and `write_file_header`.
-- DS3 needs `bone_names: BoneNames = BoneNames::new("MAPSTUDIO_BONE_NAME_STRING", false)` after `parts_poses`. Fixtures need `SibPath = ""`; null writes no padding.
+- DS3 has `bone_names: BoneNames` after `parts_poses`. `BoneNames` keeps the names that nothing uses, which C# loses: see `msb-ds3.md`. Fixtures need `SibPath = ""`; null writes no padding.
 - DS2 has routes, layers and bone names (`BoneNames::new(.., true)`) that C# doesn't show: params without a C# name in `msb!`. The size of offsets comes from the file. Its fixtures need arrays for lights and a valid collision enum.
 - DB_NT doesn't check the last offset. Fixtures need SceneGparamData, and the data of assets and map connections.
 - AC6 fixtures need `Complete` for patrol routes, sounds and routes.
 - DS1's new generators have empty lists where the file has 4 and 32 items: use `check_except` for SpawnPointIndices, SpawnPartIndices and their names. NR needs it for UnkA8Data.
+- A value that C# reads, forgets and writes as a constant becomes a hidden field, `ignored1` and so on. Its damage test needs `check_damaged_with`, which first takes out what C# loses.
 - A string block with a smallest size: take `cx.position_of("name")` in a hook and pad the rest.

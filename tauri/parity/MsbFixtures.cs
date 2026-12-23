@@ -477,7 +477,8 @@ public sealed class MsbFixtures<T> where T : SoulsFile<T>, new()
         fixtures.Bytes($"{folder}/damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
     }
 
-    private static string Outcome(byte[] bytes)
+    /// <summary>A hash of what a map becomes when read and written, or why it can't be.</summary>
+    public static string Outcome(byte[] bytes)
     {
         T map;
         try

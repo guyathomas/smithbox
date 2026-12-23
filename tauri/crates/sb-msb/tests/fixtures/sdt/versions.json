@@ -1,0 +1,15 @@
+{"types": [
+["SoulsFormats.MSBS+Region+Other", "Name", "Shape", "Position", "Rotation", "Unk2C", "MapStudioLayer", "UnkA", "UnkB", "ActivationPartName", "ActivationPartIndex", "EntityID"],
+["SoulsFormats.MSB+Shape+Composite", "Children"],
+["SoulsFormats.MSB+Shape+Composite+Child", "RegionName", "unkShapeSubtractType"]],
+"params": [
+{"name": "Models", "version": 1, "lists": {}},
+{"name": "Events", "version": -2, "lists": {}},
+{"name": "Regions", "version": 3, "lists": {
+"Others": [
+[0,"Region: Other",[1,[[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0],[2,null,0]]],[0,0,0],[0,0,0],0,4294967295,[],[],null,-1,-1]]}},
+{"name": "Routes", "version": 4, "lists": {}},
+{"name": "Parts", "version": 6, "lists": {}},
+{"name": "Layers", "version": 5, "lists": {}},
+{"name": "PartsPoses", "version": 7, "lists": {}},
+{"name": "BoneNames", "version": 8, "lists": {}}]}

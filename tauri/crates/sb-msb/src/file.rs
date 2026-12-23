@@ -286,7 +286,13 @@ impl<'a> WriteCx<'a> {
     fn find(&mut self, param: ParamId, kind: Option<&'static str>, name: Option<&str>, rule: Rule) -> i32 {
         let name = match name {
             Some(name) if !name.is_empty() || rule == Rule::Last => name,
-            _ => return -1,
+            _ => {
+                // C# gives a bone without a name a blank one, but doesn't refer to it
+                if param == ParamId::BoneNames && !self.bone_names.iter().any(|bone| bone.is_empty()) {
+                    self.bone_names.push(String::new());
+                }
+                return -1;
+            }
         };
         if param == ParamId::BoneNames {
             // Written after everything that refers to them, so they are made as needed
