@@ -7,11 +7,12 @@ use std::{env, fs, thread};
 use parking_lot::Mutex;
 use sb_contract::event::LoadState;
 use sb_contract::services::platform::Platform;
+use sb_contract::services::ProjectExtension;
 use sb_contract::*;
 use sb_core::app_host::page::{Beat, Remedy, Watchdog, Window, SILENCE};
 use sb_core::app_host::testing::{auto_save, start_in, PlatformAnswer, ScriptedPlatform};
 use sb_core::app_host::{self, crash, log, page};
-use sb_edit::{save, DocKey, Edit, PendingFile, UnsavedRule};
+use sb_edit::{is_automatic_save, save, DocKey, Edit, PendingFile, UnsavedRule};
 use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_settings::Settings;
 use serde_json::{json, Value};
@@ -107,6 +108,8 @@ struct Behaviour {
     save_is_late: AtomicBool,
     save_warns: AtomicBool,
     saves: AtomicU32,
+    /// Of each file that was written, whether the program saved it by itself.
+    automatic: Mutex<Vec<bool>>,
     unloaded: AtomicU32,
 }
 
@@ -169,6 +172,7 @@ impl Editor for NoteEditor {
                 if behaviour.save_warns.load(SeqCst) {
                     files.warn("a warning of the save");
                 }
+                behaviour.automatic.lock().push(is_automatic_save());
                 files.write(&path, text.as_bytes())
             })])
         })
@@ -413,6 +417,45 @@ fn an_editor_that_fails_to_load_is_unavailable() {
     }
 }
 
+/// Notes whether the files and the data of the editor were there.
+struct Extra(Arc<Mutex<Vec<(bool, bool)>>>);
+impl Part for Extra {}
+impl ProjectExtension for Extra {
+    fn opened(&self, _: &Arc<Host>, project: &mut Project) -> Result<()> {
+        self.0.lock().push((project.parts.get::<ProjectFiles>().is_ok(), project.parts.get::<Note>().is_ok()));
+        project.parts.insert(Extra(self.0.clone()));
+        Ok(())
+    }
+}
+
+struct BadExtra(bool);
+impl ProjectExtension for BadExtra {
+    fn opened(&self, _: &Arc<Host>, _: &mut Project) -> Result<()> {
+        assert!(!self.0, "a panic in an extension");
+        Err(AppError::invalid("an extension that fails"))
+    }
+}
+
+#[test]
+fn a_crate_without_an_editor_adds_to_each_project() {
+    let folder = TempFolder::new();
+    let (a, b) = (folder.project(1, "a", json!({})), folder.project(2, "b", json!({})));
+    let program = start(&folder);
+    let seen = Arc::new(Mutex::new(Vec::new()));
+    let shared = &program.host.shared;
+    shared.provide::<dyn ProjectExtension>(Arc::new(BadExtra(true)));
+    shared.provide::<dyn ProjectExtension>(Arc::new(BadExtra(false)));
+    shared.provide::<dyn ProjectExtension>(Arc::new(Extra(seen.clone())));
+    for guid in [&a, &b] {
+        let id = program.open(guid).unwrap();
+        assert_eq!(program.get(id).unwrap(), 1);
+        program.host.read_project(id, |project| project.parts.get::<Extra>().map(drop)).unwrap();
+    }
+    assert_eq!(*seen.lock(), [(true, false); 2], "after the files, before the editors");
+    let missing = "A part of Smithbox is missing in this project: ";
+    assert!(was_logged(&format!("{missing}an extension that fails")) && was_logged(&format!("{missing}It crashed")));
+}
+
 #[test]
 fn loading_can_be_stopped() {
     let folder = TempFolder::new();
@@ -612,6 +655,15 @@ fn the_shown_editor_is_saved_by_itself() {
     allow(true);
     auto_save(&program.host);
     assert_eq!((folder.note("a"), program.unsaved(id)), ("4".to_owned(), json!([])));
+
+    program.set(id, 5);
+    program.behaviour.save_fails.store(true, SeqCst);
+    auto_save(&program.host);
+    assert!(!is_automatic_save(), "the mark ends with a save that fails");
+    program.behaviour.save_fails.store(false, SeqCst);
+    program.task("files/save-all", Some(id), Value::Null).unwrap();
+    assert_eq!(folder.note("a"), "5");
+    assert_eq!(*program.behaviour.automatic.lock(), [true, false]);
 }
 
 #[test]

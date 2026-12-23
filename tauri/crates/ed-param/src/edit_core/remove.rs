@@ -41,7 +41,7 @@ impl Action for DeleteRows {
         let mut doc = project.parts.get_mut::<ParamBanks>()?.edit(self.doc)?;
         self.removed = doc.remove(&self.rows)?;
         let next = next_row(doc.doc(), &self.removed);
-        ParamViews::deselect(project, &self.rows);
+        ParamViews::deselect(project, &self.removed);
         self.active = shown.and_then(|(_, active)| active);
         let reveal = shown.zip(next).map(|((view, _), next)| Reveal { editor: "param", view, objects: vec![next] });
         Ok(Changes { docs: vec![self.doc], ids: ChangedIds::These(self.rows.clone()), reveal })

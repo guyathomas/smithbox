@@ -6,10 +6,11 @@ use ts_rs::TS;
 use super::add::{enabled_references, IfTaken, InsertRows, NewNames, Place};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
+use crate::ui_tables::has_groups;
 
 /// The copies that Duplicate makes of these rows, with the offset, amount and references of the settings
-/// (`ParamRowDuplicate.DuplicateRows`). Without an offset they keep their ID and go behind the last of the rows. `None`
-/// when there is nothing to copy.
+/// (`ParamRowDuplicate.DuplicateRows`). Without an offset they keep their ID and go behind the last of the rows, as they always
+/// do in a table param that is listed by groups. `None` when there is nothing to copy.
 pub fn duplicate(project: &Project, doc: &ParamDoc, rows: &[u32]) -> Result<Option<InsertRows>> {
     let settings = project.shared.get::<Settings>();
     let offset = settings.param_editor.Param_Toolbar_Duplicate_Offset;
@@ -28,6 +29,10 @@ pub fn duplicate(project: &Project, doc: &ParamDoc, rows: &[u32]) -> Result<Opti
     }
     let once = indices.iter().map(|index| Ok(doc.param().copy_row(*index)?)).collect::<Result<Vec<_>>>()?;
     let copies = std::iter::repeat_n(once, amount).flatten().collect();
+    // Rows with one ID are one group there, so the copies stay in it, and nothing refers to one of them
+    if has_groups(project, doc)? {
+        return Ok(Some(InsertRows::new(doc.id, copies, Place::At(last + 1), NewNames::Keep)));
+    }
     let place = match offset {
         0 => Place::At(last + 1),
         offset => Place::ById(IfTaken::Next(offset)),

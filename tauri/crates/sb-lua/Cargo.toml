@@ -1,0 +1,15 @@
+[package]
+name = "sb-lua"
+description = "Lua 5.0 compiler, Lua 5.0 and Havok Script decompiler, and the parser behind the Lua editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+sb-scripts = { path = "../sb-scripts" }
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

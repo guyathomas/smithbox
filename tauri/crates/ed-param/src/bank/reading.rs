@@ -10,13 +10,14 @@ use sb_contract::{AppError, ProjectType, Result};
 use sb_io::encoding::to_lower_invariant;
 use sb_io::SoulsFile;
 use sb_params::{Param, ParamDef};
+use sb_project::project_model::{containers_game, read_options};
 use sb_project::vfs::{FileSystem, Text, VfsPath, Warning};
 use sb_settings::Settings;
 
 use super::doc::Origin;
 use super::files::{
-    containers_game, expand_rows, has_extension, has_tentative_types, read_options, stem, wanted, AnyBinder, Kind,
-    ParamFile, Role, DS2_REGULATION, DS3_LOOSE, DS3_REGULATION,
+    expand_rows, has_extension, has_tentative_types, stem, wanted, AnyBinder, Kind, ParamFile, Role, DS2_REGULATION,
+    DS3_LOOSE, DS3_REGULATION,
 };
 use super::{Bank, ParamDoc, StayParam};
 use crate::assets::ParamTypeInfo;

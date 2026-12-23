@@ -1,0 +1,20 @@
+{
+  "version": "FSB4",
+  "codec": "PCM8",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "one",
+      "sample_rate": 22050,
+      "channels": 1,
+      "sample_count": 84034,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "PCM8",
+      "data_size": 48619,
+      "has_data": true,
+      "seconds": 4615764175967510657
+    }
+  ],
+  "bytes": 41742845
+}

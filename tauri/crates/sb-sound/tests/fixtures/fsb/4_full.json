@@ -1,0 +1,116 @@
+{
+  "version": "FSB4",
+  "codec": "MPEG",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "s000000000",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 25847,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "MPEG",
+      "data_size": 26052,
+      "has_data": true,
+      "seconds": 4607957936613401797
+    },
+    {
+      "name": "s000000001",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 68703,
+      "loop_start": 1,
+      "loop_end": 100,
+      "codec": "IMA ADPCM",
+      "data_size": 29334,
+      "has_data": true,
+      "seconds": 4614198536831746097
+    },
+    {
+      "name": "s000000002",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 5125,
+      "loop_start": 2,
+      "loop_end": 200,
+      "codec": "XMA",
+      "data_size": 45327,
+      "has_data": true,
+      "seconds": 4597542060413990768
+    },
+    {
+      "name": "s000000003",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 3526,
+      "loop_start": 0,
+      "loop_end": 300,
+      "codec": "GC ADPCM",
+      "data_size": 47427,
+      "has_data": true,
+      "seconds": 4594929359895472701
+    },
+    {
+      "name": "s000000004",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 23196,
+      "loop_start": 1,
+      "loop_end": 0,
+      "codec": "PCM8",
+      "data_size": 77727,
+      "has_data": true,
+      "seconds": 4607416483433712038
+    },
+    {
+      "name": "s000000005",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 70682,
+      "loop_start": 2,
+      "loop_end": 100,
+      "codec": "PCM16",
+      "data_size": 34604,
+      "has_data": true,
+      "seconds": 4614400637141554855
+    },
+    {
+      "name": "s000000006",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 90704,
+      "loop_start": 0,
+      "loop_end": 200,
+      "codec": "MPEG",
+      "data_size": 47201,
+      "has_data": true,
+      "seconds": 4616317475350301889
+    },
+    {
+      "name": "s000000007",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 23883,
+      "loop_start": 1,
+      "loop_end": 300,
+      "codec": "XMA",
+      "data_size": 33278,
+      "has_data": true,
+      "seconds": 4607556799667000180
+    },
+    {
+      "name": "s000000008",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 42942,
+      "loop_start": 2,
+      "loop_end": 0,
+      "codec": "IMA ADPCM",
+      "data_size": 79404,
+      "has_data": true,
+      "seconds": 4611449502855120556
+    }
+  ],
+  "bytes": 829442613
+}

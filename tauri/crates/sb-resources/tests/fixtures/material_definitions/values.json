@@ -1,0 +1,430 @@
+{
+  "Params": {
+    "snp_0_float_3": [
+      2.5
+    ],
+    "snp_0_float2_1": [
+      3,
+      4
+    ],
+    "snp_0_color_2": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      8
+    ],
+    "empty": [],
+    "a_1": [
+      7
+    ],
+    "a": [
+      5,
+      6
+    ],
+    "Infinite": [
+      1E+30
+    ]
+  },
+  "Floats": {
+    "": [
+      null,
+      null
+    ],
+    " ": [
+      null,
+      null
+    ],
+    "0": [
+      "00000000",
+      "00000000"
+    ],
+    "-0": [
+      "80000000",
+      "80000000"
+    ],
+    "1": [
+      "3f800000",
+      "3f800000"
+    ],
+    "+1": [
+      "3f800000",
+      "3f800000"
+    ],
+    "1.5": [
+      "3fc00000",
+      "3fc00000"
+    ],
+    " 1.5 ": [
+      "3fc00000",
+      "3fc00000"
+    ],
+    "1.": [
+      "3f800000",
+      "3f800000"
+    ],
+    ".5": [
+      "3f000000",
+      "3f000000"
+    ],
+    ".": [
+      null,
+      null
+    ],
+    "-": [
+      null,
+      null
+    ],
+    "+-1": [
+      null,
+      null
+    ],
+    "1e3": [
+      "447a0000",
+      "447a0000"
+    ],
+    "1E-3": [
+      "3a83126f",
+      "3a83126f"
+    ],
+    "1e": [
+      null,
+      null
+    ],
+    "1e+": [
+      null,
+      null
+    ],
+    "e5": [
+      null,
+      null
+    ],
+    "1,000": [
+      "447a0000",
+      null
+    ],
+    "1,0,0.5": [
+      "42c90000",
+      null
+    ],
+    ",1": [
+      null,
+      null
+    ],
+    "1,": [
+      "3f800000",
+      null
+    ],
+    "1.0,0": [
+      null,
+      null
+    ],
+    "(1)": [
+      null,
+      null
+    ],
+    "-(1)": [
+      null,
+      null
+    ],
+    "1-": [
+      null,
+      null
+    ],
+    "NaN": [
+      "NaN",
+      "NaN"
+    ],
+    "nan": [
+      "NaN",
+      "NaN"
+    ],
+    "-NaN": [
+      "NaN",
+      "NaN"
+    ],
+    "+nan": [
+      "NaN",
+      "NaN"
+    ],
+    "Infinity": [
+      "7f800000",
+      "7f800000"
+    ],
+    "-infinity": [
+      "ff800000",
+      "ff800000"
+    ],
+    "+Infinity": [
+      "7f800000",
+      "7f800000"
+    ],
+    "inf": [
+      null,
+      null
+    ],
+    "∞": [
+      null,
+      null
+    ],
+    "-∞": [
+      null,
+      null
+    ],
+    "1e39": [
+      "7f800000",
+      "7f800000"
+    ],
+    "-1e39": [
+      "ff800000",
+      "ff800000"
+    ],
+    "1e-50": [
+      "00000000",
+      "00000000"
+    ],
+    "3.4028236e38": [
+      "7f800000",
+      "7f800000"
+    ],
+    "16777217": [
+      "4b800000",
+      "4b800000"
+    ],
+    "0.1": [
+      "3dcccccd",
+      "3dcccccd"
+    ],
+    "0.30000001192092896": [
+      "3e99999a",
+      "3e99999a"
+    ],
+    "123456789012345678901234567890": [
+      "6fc77488",
+      "6fc77488"
+    ],
+    "0x10": [
+      null,
+      null
+    ],
+    "1_000": [
+      null,
+      null
+    ],
+    "1 0": [
+      null,
+      null
+    ],
+    "\t1\n": [
+      "3f800000",
+      "3f800000"
+    ],
+    "\u00A01": [
+      null,
+      null
+    ],
+    "1\u0000": [
+      "3f800000",
+      "3f800000"
+    ],
+    "1\u0000 ": [
+      null,
+      null
+    ],
+    "１": [
+      null,
+      null
+    ],
+    "1f": [
+      null,
+      null
+    ],
+    "1d": [
+      null,
+      null
+    ],
+    "$1": [
+      null,
+      null
+    ],
+    "snp_0": [
+      null,
+      null
+    ],
+    "00012": [
+      "41400000",
+      "41400000"
+    ],
+    "1e0005": [
+      "47c35000",
+      "47c35000"
+    ],
+    "1e99999999999": [
+      "7f800000",
+      "7f800000"
+    ],
+    "0e99999999999": [
+      "00000000",
+      "00000000"
+    ],
+    "1 e5": [
+      null,
+      null
+    ]
+  },
+  "Products": {
+    "": "00000000",
+    " ": "00000000",
+    "1": "3f800000",
+    "snp_0_float_3": "40200000",
+    "snp_0_float_3_0": "40200000",
+    "snp_0_float_3_1": "00000000",
+    "snp_0_float2_1": "40400000",
+    "snp_0_float2_1_1": "40800000",
+    "snp_0_float2_1_2": "00000000",
+    "snp_0_color_2_4": "41000000",
+    "snp_0_color_2_-1": "00000000",
+    "2*snp_0_float_3_0": "40a00000",
+    "2*snp_0_float_3_0 + -1": "00000000",
+    "snp_0_float2_1_0*snp_0_float2_1_1*0.1": "3f99999a",
+    "a_1": "40c00000",
+    "a_0": "40a00000",
+    "a_01": "40c00000",
+    "a_2": "00000000",
+    "empty": "00000000",
+    "empty_0": "00000000",
+    "missing": "00000000",
+    "missing + 1": "00000000",
+    "nan": "NaN",
+    "nan*0": "NaN",
+    "nan*missing": "00000000",
+    "Infinite*Infinite": "7f800000",
+    "Infinite*Infinite*0": "NaN",
+    "Infinite*Infinite + -1*Infinite*Infinite": "00000000",
+    "0.1 + 0.2 + 0.3": "00000000",
+    "16777216 + 1 + 1": "00000000",
+    "1 + 2 +3": "00000000",
+    "1+2": "00000000",
+    "2* 3": "40c00000",
+    "2 *3": "40c00000",
+    "2 *a_1": "41400000",
+    "1 +  2": "00000000",
+    "1 + ": "00000000",
+    "*": "00000000",
+    "2*": "00000000",
+    "-a_1": "00000000",
+    "0*-1": "80000000",
+    "0*-1 + 0*-1": "00000000",
+    "1,000*2": "44fa0000",
+    "_1": "00000000",
+    "a_": "00000000",
+    "a__1": "00000000"
+  },
+  "Sums": {
+    "": "00000000",
+    " ": "00000000",
+    "1": "3f800000",
+    "snp_0_float_3": "40200000",
+    "snp_0_float_3_0": "40200000",
+    "snp_0_float_3_1": "00000000",
+    "snp_0_float2_1": "40400000",
+    "snp_0_float2_1_1": "40800000",
+    "snp_0_float2_1_2": "00000000",
+    "snp_0_color_2_4": "41000000",
+    "snp_0_color_2_-1": "00000000",
+    "2*snp_0_float_3_0": "40a00000",
+    "2*snp_0_float_3_0 + -1": "40800000",
+    "snp_0_float2_1_0*snp_0_float2_1_1*0.1": "3f99999a",
+    "a_1": "40c00000",
+    "a_0": "40a00000",
+    "a_01": "40c00000",
+    "a_2": "00000000",
+    "empty": "00000000",
+    "empty_0": "00000000",
+    "missing": "00000000",
+    "missing + 1": "3f800000",
+    "nan": "NaN",
+    "nan*0": "NaN",
+    "nan*missing": "00000000",
+    "Infinite*Infinite": "7f800000",
+    "Infinite*Infinite*0": "NaN",
+    "Infinite*Infinite + -1*Infinite*Infinite": "NaN",
+    "0.1 + 0.2 + 0.3": "3f19999a",
+    "16777216 + 1 + 1": "4b800001",
+    "1 + 2 +3": "3f800000",
+    "1+2": "00000000",
+    "2* 3": "40c00000",
+    "2 *3": "40c00000",
+    "2 *a_1": "41400000",
+    "1 +  2": "40400000",
+    "1 + ": "3f800000",
+    "*": "00000000",
+    "2*": "00000000",
+    "-a_1": "00000000",
+    "0*-1": "00000000",
+    "0*-1 + 0*-1": "00000000",
+    "1,000*2": "44fa0000",
+    "_1": "00000000",
+    "a_": "00000000",
+    "a__1": "00000000"
+  },
+  "Routes": [
+    "g_Diffuse Albedo 0 here unknown ",
+    "g_Diffuse_2 Albedo 1 here unknown ",
+    "g_Diffuse_3 Albedo 2 here unknown ",
+    "g_DiffuseTexture Albedo 0 here unknown ",
+    "g_DiffuseTexture2 Albedo 1 here unknown ",
+    "g_DiffuseTexture3 Albedo 2 here unknown ",
+    "g_DiffuseTexture5 Dropped 0 here unknown no sampler of the material has this type",
+    "g_diffusetexture2 Albedo 1 here unknown ",
+    "g_Bumpmap Normal 0 here unknown ",
+    "g_Bumpmap_2 Normal 1 here unknown ",
+    "g_Bumpmap_3 Normal 2 here unknown ",
+    "g_BumpmapTexture Normal 0 here unknown ",
+    "g_BumpmapTexture2 Normal 1 here unknown ",
+    "g_DetailBumpmapTexture Dropped 0 here unknown no sampler of the material has this type",
+    "g_Specular Specular 0 here unknown ",
+    "g_Specular Shininess 0 here unknown ",
+    "g_Specular_2 Specular 1 here unknown ",
+    "g_Specular_2 Shininess 1 here unknown ",
+    "g_SpecularTexture Specular 0 here unknown ",
+    "g_SpecularTexture Shininess 0 here unknown ",
+    "g_SpecularTexture2 Specular 1 here unknown ",
+    "g_SpecularTexture2 Shininess 1 here unknown ",
+    "g_Shininess Shininess 0 here unknown ",
+    "g_ShininessTexture Shininess 0 here unknown ",
+    "g_ShininessTexture2 Shininess 1 here unknown ",
+    "g_BlendMaskTexture BlendMask 0 here unknown ",
+    "g_BlendMask BlendMask 0 here unknown ",
+    "g_Lightmap Dropped 0 here unknown no sampler of the material has this type",
+    "g_DOLTexture Lightmap 0 elsewhere unknown ",
+    "g_DOLTexture2 Lightmap 0 elsewhere unknown ",
+    "g_EmissiveTexture Emissive 0 here unknown ",
+    "g_DisplacementTexture Dropped 0 here unknown no sampler of the material has this type",
+    "g_Envmap Dropped 0 here unknown no sampler of the material has this type",
+    "Albedo_2 Albedo 1 here unknown ",
+    "Normal_4 Normal 3 here unknown ",
+    "Specular_3 Specular 2 here unknown ",
+    "Specular_3 Shininess 2 here unknown ",
+    "Shininess2 Shininess 1 here unknown ",
+    "ALBEDO_2_3 Albedo 1 here unknown ",
+    "AlbedoMap Albedo 0 here unknown ",
+    " Dropped 0 here unknown no sampler of the material has this type",
+    "g_doltexture Lightmap 0 elsewhere unknown ",
+    "g_bumpmap Normal 0 here unknown ",
+    "G_Bumpmap_2 Normal 1 here unknown ",
+    "snp_Texture2D_8_myBLENDMASK BlendMask 0 here unknown ",
+    "SAT_Equip_snp_Texture2D_3_ReflectanceMap_0 Dropped 0 here unknown no sampler of the material has this type",
+    "SAT_Equip_snp_Texture2D_4_ReflectanceMap_1 Dropped 0 here unknown no sampler of the material has this type",
+    "SAT_Equip_snp_Texture2D_5_ReflectanceMap_4 Dropped 0 here unknown no sampler of the material has this type",
+    "SAT_Equip_snp_Texture2D_6_SYSTEX_DummyDamagedNormal Dropped 0 here unknown the hit damage effect's normal",
+    "SAT_snp_Texture2D_7_DamageNormal Dropped 0 here unknown the hit damage effect's normal",
+    "M_Ov_N_AlbedoMask_Emissive__snp_Texture2D_9_BlendMask_1 BlendMask 0 here unknown ",
+    "Fujir_snp_Texture2D_0_OpacityTexture1 Opacity 0 here unknown ",
+    "Fujir_snp_Texture2D_1_OpacityTexture2 Opacity 1 here unknown ",
+    "C_Fur_Albedo_FallOff__snp_Texture2D_2_Noise Dropped 0 here unknown no sampler of the material has this type",
+    "snp_Texture2D_1_EmissiveMap_0 Emissive 0 here unknown ",
+    "snp_Texture2DArray_0_AlbedoMap_1 Albedo 0 here unknown ",
+    "null Albedo 0 here unknown "
+  ]
+}

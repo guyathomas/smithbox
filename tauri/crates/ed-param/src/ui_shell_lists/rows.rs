@@ -19,6 +19,7 @@ use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{format_field, InputRules, ParamView, ParamViews, ReorderRows, HISTORY};
 use crate::search_engine::RowSearch;
 use crate::ui_fields::fields::Fields;
+use crate::ui_tables::{self, Chances};
 
 pub fn register(r: &mut Registry) {
     r.list("param/rows", Arc::new(RowList));
@@ -72,6 +73,12 @@ pub struct RowsPanel {
     pub has_pins: bool,
     pub version: u32,
     pub docs: Vec<DocId>,
+    /// Whether the list has only the rows of one table group.
+    pub in_groups: bool,
+    /// The ID of that group. Null while none is chosen.
+    pub group: Option<i32>,
+    /// Whether the list has a column for how likely a row is rolled in its group.
+    pub has_chances: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -116,6 +123,11 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     let ids = |row: &u32| doc.param().rows()[doc.index(*row)?].id.into();
     panel.pins = pinned(project, doc)?.iter().filter_map(ids).collect();
     panel.has_pins = app_host::descriptor(project)?.pinned_rows.values().any(|pins| !pins.is_empty());
+    panel.in_groups = ui_tables::has_groups(project, doc)?;
+    if panel.in_groups {
+        panel.group = ui_tables::shown_group(project, args.view, doc)?;
+        panel.has_chances = Chances::of(project, args.view, doc)?.is_some();
+    }
     Ok(panel)
 }
 
@@ -125,15 +137,19 @@ fn shown<'a>(project: &'a Project, view: &ParamView) -> Result<Option<&'a ParamD
     Ok(view.param().filter(|_| view.stay().is_none()).and_then(|param| banks.doc(param)))
 }
 
-/// The rows that pass a search, in their order. All of them when it doesn't work.
+/// The rows that pass a search, in their order. All of them when it doesn't work. Of a table param only those of the group that
+/// the view shows.
 fn found(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<(Vec<u32>, Option<String>)> {
-    if search.trim().is_empty() {
-        return Ok((doc.rows().to_vec(), None));
-    }
-    Ok(match RowSearch::parse(search, true).run(project, view, doc.id) {
-        Ok(rows) => (rows, None),
-        Err(error) => (doc.rows().to_vec(), Some(error.message)),
-    })
+    let all = || doc.rows().to_vec();
+    let (mut rows, error) = match search.trim().is_empty() {
+        true => (all(), None),
+        false => match RowSearch::parse(search, true).run(project, view, doc.id) {
+            Ok(rows) => (rows, None),
+            Err(error) => (all(), Some(error.message)),
+        },
+    };
+    ui_tables::only_shown_group(project, view, doc, &mut rows)?;
+    Ok((rows, error))
 }
 
 /// The rows of the main list, in their order. The pinned ones are in a list of their own unless the setting is off; then they
@@ -311,7 +327,7 @@ fn step(project: &mut Project, args: StepRows) -> Result<Option<Changes>> {
 }
 
 /// The arguments of the list `param/rows`. The cells of a row are its ID, its name and the value of the field to compare,
-/// when there is one.
+/// when there is one. In a table group whose rows have a weight, its chance and what that is made of come last.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
 struct ListArgs {
@@ -354,6 +370,7 @@ impl ListSource for RowList {
             true => compared(project, doc, view, &settings, &words)?,
             false => None,
         };
+        let chances = Chances::of(project, args.view, doc)?;
         let row = |id: &u32| {
             let Some(index) = doc.index(*id) else { return ListRow::gone(*id) };
             let row = &doc.param().rows()[index];
@@ -363,6 +380,7 @@ impl ListSource for RowList {
                 let value = doc.param().value(index, &doc.param().columns()[*column]);
                 cells.push(value.map(|value| format_field(&value, rules)).unwrap_or_default());
             }
+            cells.extend(chances.iter().flat_map(|chances| chances.cells(index, &words)));
             ListRow {
                 vanilla: banks.status(*id),
                 selected: is_shown && view.is_selected(*id),

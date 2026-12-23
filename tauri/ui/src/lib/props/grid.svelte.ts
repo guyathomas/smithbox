@@ -6,8 +6,10 @@ import type { Place } from './parts'
 export type Texts = (string | null)[]
 
 export class GridEdits {
-  /** Why a drag was refused, by path. The fields show what else is refused by themselves. */
+  /** Why something was refused, by path. The fields show by themselves why a typed text was. */
   problems = $state<Record<string, string>>({})
+  /** The target on screen as text. The problems are those of its rows. */
+  shown?: string
   /** The lists that `Options::Named` means, as far as they were asked for. */
   #named = $state.raw<Record<string, Choice[]>>({})
   readonly #asked = new Set<string>()
@@ -32,7 +34,10 @@ export class GridEdits {
     return call
   }
 
-  edit = (text: Texts, place: Place) => this.#send('props/edit', place, { kind: 'Set', path: place.path, text })
+  edit = async (text: Texts, place: Place) => {
+    await this.#send('props/edit', place, { kind: 'Set', path: place.path, text })
+    if (this.#isShown(place)) delete this.problems[place.path]
+  }
   live = (text: Texts, place: Place) => this.#send('props/live', place, { kind: 'Set', path: place.path, text })
   cancel = async (place: Place) => {
     if (this.#running) await this.#running
@@ -49,13 +54,18 @@ export class GridEdits {
     })
   }
 
+  #isShown = ({ target }: Pick<Place, 'path'> & Partial<Place>) =>
+    !target || this.shown === undefined || this.shown === JSON.stringify(target)
+
   /** Shows a failure at the row. False when there was one. */
-  attempt = async (place: Pick<Place, 'path'>, run: () => Promise<unknown>): Promise<boolean> => {
+  attempt = async (place: Pick<Place, 'path'> & Partial<Place>, run: () => Promise<unknown>): Promise<boolean> => {
     try {
       await run()
-      delete this.problems[place.path]
+      if (this.#isShown(place)) delete this.problems[place.path]
       return true
     } catch (error) {
+      // The rows are those of something else by now, so the failure goes to the window's unhandledrejection
+      if (!this.#isShown(place)) throw error
       this.problems[place.path] = ApiError.from(error).message
       return false
     }
@@ -80,11 +90,18 @@ export class GridEdits {
     this.fetch(source, name).catch(() => this.#asked.delete(`${source}\n${name}`))
   }
 
-  /** The texts are in another language now. */
-  forget() {
-    for (const key of this.#asked) {
-      const [source, name] = key.split('\n') as [string, string]
-      void this.fetch(source, name).catch(() => {})
+  #renewing = false
+  #again = false
+  /** The options may have other names now. One round at a time, however often this comes. */
+  async renew() {
+    this.#again = true
+    if (this.#renewing) return
+    this.#renewing = true
+    while (this.#again) {
+      this.#again = false
+      const lists = [...this.#asked].map((key) => key.split('\n') as [string, string])
+      await Promise.allSettled(lists.map(([source, name]) => this.fetch(source, name)))
     }
+    this.#renewing = false
   }
 }

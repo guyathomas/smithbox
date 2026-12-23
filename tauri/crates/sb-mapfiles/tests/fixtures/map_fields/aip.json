@@ -1,0 +1,101 @@
+{
+  "Types": {
+    "SoulsFormats.AIP": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "BlockId",
+          "Type": "SoulsFormats.AIP+BlockIdStruct",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Points",
+          "Type": "List<SoulsFormats.AIP+AutoInvadePointInstance>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.AIP+AutoInvadePointInstance": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "RotationY",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.AIP+BlockIdStruct": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Index",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Region",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Block",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Area",
+          "Type": "byte",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}

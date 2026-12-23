@@ -14,8 +14,11 @@ use sb_settings::{Localization, Settings};
 use super::files::Role;
 use super::reading::{read_bank, Reading};
 use super::{names, pending_files, text_of, Bank, ParamBanks, ParamDoc, Which};
+use crate::ac_assembly;
 use crate::assets::ParamAssets;
 use crate::edit_core::{navigate, reveal, Clipboard, ParamViews};
+use crate::ui_tables;
+use crate::upgrader::keep_regulation;
 
 /// The editor's id, also for the keys of its documents.
 const EDITOR: &str = "param";
@@ -90,6 +93,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
     if let Err(error) = ParamBanks::refresh_diffs(cx, &docs) {
         tracing::debug!("Params weren't compared: {error}");
     }
+    keep_regulation(cx);
     cx.progress(4, 4)
 }
 
@@ -144,6 +148,8 @@ fn close(project: &mut Project) -> Result<Option<ParamBanks>> {
     for doc in open {
         project.close_doc(doc)?;
     }
+    ac_assembly::close(project)?;
+    ui_tables::close(project)?;
     project.parts.remove::<Clipboard>();
     project.parts.remove::<ParamAssets>();
     Ok(project.parts.remove::<ParamBanks>())
@@ -231,10 +237,15 @@ impl Editor for ParamEditor {
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        sb_edit::save(cx, |project| pending_files(project, scope))
+        sb_edit::save(cx, |project| {
+            let mut files = pending_files(project, scope)?;
+            files.extend(ui_tables::pending_files(project));
+            Ok(files)
+        })
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
+        ac_assembly::mark_unsaved(project);
         let Ok(banks) = project.parts.get::<ParamBanks>() else { return };
         for doc in banks.primary.ids() {
             project.mark_unsaved(doc);
