@@ -10,13 +10,16 @@ use super::file::{count_in_state, BhvFile, Ids, ParentIds, StateIds};
 use super::layout::body_animation_slots;
 use super::records::{data, data_mut, BhvPlace, BhvRecordKind};
 use super::remap::{count_state_refs, RefChange, Remap, Renumber};
-use super::{BhvBank, EDITOR, HISTORY};
+use super::{BhvBank, BhvSelection, EDITOR, HISTORY};
 
-/// Makes a [`BhvEdit`] (`BhvValueChange.cs`, `BhvBytesChange.cs`, `BhvStructureChange.cs`). After it and after a redo the view
-/// shows what it made, moved or left in the place of what it deleted.
+/// Makes a [`BhvEdit`] (`BhvValueChange.cs`, `BhvBytesChange.cs`, `BhvStructureChange.cs`).
+///
+/// When its file is shown, what it made, moved or left in the place of what it deleted is selected after it and after a redo. An
+/// undo only keeps the selection inside of the lists.
 pub struct BhvChange {
     doc: DocId,
     edit: BhvEdit,
+    is_selecting: bool,
     /// What it comes down to, which is found out when it is done for the first time.
     plan: Option<Plan>,
     description: Description,
@@ -25,8 +28,8 @@ pub struct BhvChange {
 struct Plan {
     steps: Vec<Step>,
     ids: ChangedIds,
-    /// The object to show when it was done, and the one when it was undone.
-    shown: Option<(u32, u32)>,
+    /// What to select when it was done.
+    made: Option<u32>,
 }
 
 impl BhvChange {
@@ -38,13 +41,19 @@ impl BhvChange {
             return Ok(None);
         }
         let description = edit.describe(file.bhv(), place, &words);
-        Ok(Some(Self { doc: file.id, edit, plan: None, description }))
+        Ok(Some(Self { doc: file.id, edit, is_selecting: true, plan: None, description }))
     }
 
     /// How the history calls it, instead of the name of the menu item or the field.
     #[must_use]
     pub fn described(self, description: Description) -> Self {
         Self { description, ..self }
+    }
+
+    /// Leaves the selection where it is, for an edit that doesn't come from the windows of the editor.
+    #[must_use]
+    pub fn without_selecting(self) -> Self {
+        Self { is_selecting: false, ..self }
     }
 
     fn first(&mut self, project: &mut Project) -> Result<Changes> {
@@ -69,7 +78,7 @@ impl BhvChange {
         if let Some(log) = log {
             tracing::info!("{log}");
         }
-        let changes = plan.changes(self.doc, false);
+        let changes = plan.changes(project, self.doc, self.is_selecting);
         self.plan = Some(plan);
         Ok(changes)
     }
@@ -77,7 +86,7 @@ impl BhvChange {
     fn again(&mut self, project: &mut Project, backwards: bool) -> Result<Changes> {
         let Some(plan) = &mut self.plan else { return Err(gone()) };
         run(&mut plan.steps, project.parts.get_mut::<BhvBank>()?.file_mut(self.doc)?, backwards)?;
-        Ok(plan.changes(self.doc, backwards))
+        Ok(plan.changes(project, self.doc, self.is_selecting && !backwards))
     }
 }
 
@@ -121,7 +130,7 @@ impl Plan {
         let new = free.start;
         let parent = file.object(place.parent()).ok_or_else(gone)?;
         let mut ids = ChangedIds::These(vec![object]);
-        let mut shown = None;
+        let mut made = None;
         let steps = match (edit, place) {
             (BhvEdit::Value { value, to, .. }, _) => vec![Step::Value { object, value: *value, to: *to }],
             (BhvEdit::Field { record, field, to, .. }, _) => {
@@ -141,7 +150,7 @@ impl Plan {
             (BhvEdit::Move { by, .. }, _) => {
                 let to = moved_to(bhv, place, *by)?.ok_or_else(gone)?;
                 ids = ChangedIds::These(vec![object, parent]);
-                shown = Some((object, object));
+                made = Some(object);
                 match place {
                     BhvPlace::Transition { transition, .. } => {
                         vec![Step::MoveTransition { state: parent, from: transition, to }]
@@ -153,17 +162,15 @@ impl Plan {
                 }
             }
             (BhvEdit::Delete { .. }, _) => {
-                shown = Some((next_to(file, place).unwrap_or(parent), object));
-                ids = match place {
-                    BhvPlace::Transition { .. } | BhvPlace::Condition { .. } => ChangedIds::These(vec![object, parent]),
-                    // Everything behind it has another index
-                    _ => ChangedIds::All,
-                };
+                let is_in_state = matches!(place, BhvPlace::Transition { .. } | BhvPlace::Condition { .. });
+                made = next_to(file, place).or(is_in_state.then_some(parent));
+                // Behind a state or an animation record everything gets another index
+                ids = if is_in_state { ChangedIds::These(vec![object, parent]) } else { ChangedIds::All };
                 deletion(file, place, parent)?
             }
             (BhvEdit::Duplicate { .. }, _) => {
                 ids = ChangedIds::These(vec![new, parent]);
-                shown = Some((new, parent));
+                made = Some(new);
                 vec![duplicate(bhv, place, parent, free).ok_or_else(gone)?]
             }
             (BhvEdit::AddState { .. }, _) => {
@@ -200,14 +207,17 @@ impl Plan {
                 | BhvEdit::AddCondition { .. }
         ) {
             ids = ChangedIds::These(vec![new, object]);
-            shown = Some((new, object));
+            made = Some(new);
         }
-        Ok(Self { steps, ids, shown })
+        Ok(Self { steps, ids, made })
     }
 
-    fn changes(&self, doc: DocId, is_undone: bool) -> Changes {
-        let shown = self.shown.map(|(done, undone)| if is_undone { undone } else { done });
-        let reveal = shown.map(|object| Reveal { editor: EDITOR, view: HISTORY.view, objects: vec![object] });
+    /// What there is to say after the steps ran.
+    fn changes(&self, project: &mut Project, doc: DocId, is_selecting: bool) -> Changes {
+        BhvSelection::keep(project, doc);
+        let is_shown = project.parts.get_or_default::<BhvSelection>().file() == Some(doc);
+        let made = self.made.filter(|_| is_selecting && is_shown);
+        let reveal = made.map(|object| Reveal { editor: EDITOR, view: HISTORY.view, objects: vec![object] });
         Changes { docs: vec![doc], ids: self.ids.clone(), reveal }
     }
 }
@@ -484,4 +494,36 @@ fn shift<T, I>(items: &mut [T], ids: &mut [I], from: &mut usize, to: &mut usize)
     }
     std::mem::swap(from, to);
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use sb_containers::DcxType;
+
+    use super::super::file::Entry;
+    use super::*;
+
+    /// The steps of a real edit are made for the file as it is, so all of them work.
+    #[test]
+    fn a_step_that_fails_takes_those_before_it_back() {
+        let bhv = Bhv { states: vec![State::default(), State::default()], ..Bhv::default() };
+        let ids = Ids::new(&bhv, &mut (10..12));
+        let entry = Entry { name: "w001.bhv".to_owned(), id: 1, nth: 0, compression: DcxType::None };
+        let mut file =
+            BhvFile { id: DocId(1), entry, bhv: Arc::new(bhv), ids: Arc::new(ids), saved: Arc::from(Vec::new()) };
+        let before = file.clone();
+        let mut steps = [
+            Step::Value { object: 11, value: BhvValue::StateId, to: 7 },
+            Step::State { at: 0, item: None },
+            Step::Animation { at: 3, item: None },
+        ];
+        for _ in 0..2 {
+            assert!(run(&mut steps, &mut file, false).is_err());
+            assert_eq!((&file.bhv, &file.ids), (&before.bhv, &before.ids));
+        }
+        run(&mut steps[..2], &mut file, false).unwrap();
+        assert_eq!((file.bhv.states[0].id, file.ids.states[0].id, file.bhv.states.len()), (7, 11, 1));
+        run(&mut steps[..2], &mut file, true).unwrap();
+        assert_eq!((&file.bhv, &file.ids), (&before.bhv, &before.ids));
+    }
 }

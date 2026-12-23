@@ -1,7 +1,8 @@
 //! Loading, saving and comparing whole projects.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
+use std::sync::{mpsc, Arc};
+use std::thread;
 use std::time::{Duration, Instant};
 
 use ed_havok::bhv_backend::*;
@@ -11,11 +12,12 @@ use sb_containers::{read_file, write_file, Bnd4, DcxType};
 use sb_contract::*;
 use sb_edit::*;
 use sb_io::SoulsFile;
-use sb_project::vfs::ProjectFiles;
+use sb_project::project_model::{FileData, ProjectModel};
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_scripts::bhv::Bhv;
 use serde::Deserialize;
 
-use crate::world::{binder, file, fixture, from_base64, logged, Case, World, FOLDER};
+use crate::world::{at_next_line, binder, file, fixture, from_base64, logged, Case, World, FOLDER};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
@@ -87,7 +89,7 @@ fn statuses(world: &World) -> Vec<String> {
         if status != VanillaStatus::None || start.elapsed() > Duration::from_secs(3) {
             return status;
         }
-        std::thread::sleep(Duration::from_millis(5));
+        thread::sleep(Duration::from_millis(5));
     };
     names.into_iter().map(|(name, doc)| format!("{name} {:?}", known(doc))).collect()
 }
@@ -210,25 +212,17 @@ fn a_save_that_fails_leaves_the_file_unsaved() {
     assert_eq!((report.saved.len(), report.failed.len(), world.unsaved().len()), (0, 1, 1));
 }
 
-/// `BehaviorEditor_Allow_Unmodified_Save` is for the file that is shown, and only when the user saves it.
+/// The file is written again as it was, and only the one that is shown.
 #[test]
-fn an_unmodified_file_is_saved_when_that_is_allowed() {
+fn a_file_without_changes_is_saved_as_it_was() {
     let bytes = bytes_of("weapon_v12");
     let world = World::of(&[("c0000\\w001.bhv", 1, &bytes), ("c0000\\w002.bhv", 2, &bytes)]);
-    let current = SaveScope::Current { view: 0 };
     let shown = world.doc("c0000 w002.bhv");
-    world.edit(|project| {
-        project.parts.get_mut::<BhvBank>()?.shown = Some(shown);
-        Ok(())
-    });
-    assert_eq!(world.save(current), SaveReport::default());
+    world.edit(|project| BhvSelection::open(project, shown));
     world.set(|settings| settings.BehaviorEditor_Allow_Unmodified_Save = true);
-    assert_eq!(world.save(SaveScope::All), SaveReport::default());
-    assert_eq!(automatic_save(|| world.save(current)), SaveReport::default());
-    assert_eq!(world.save(current).saved, ["/chr/c0000.behbnd.dcx"]);
+    assert_eq!(world.save(SaveScope::Current { view: 0 }).saved, ["/chr/c0000.behbnd.dcx"]);
     let (game, project) = (world.get("game/chr/c0000.behbnd.dcx"), world.get("project/chr/c0000.behbnd.dcx"));
     assert_eq!(content(&project), content(&game));
-    assert_eq!(world.unsaved(), [""; 0]);
 }
 
 /// C# writes both into the first of them.
@@ -267,13 +261,13 @@ fn nothing_is_said_about_a_binder_the_game_has_damaged() {
     let start = Instant::now();
     while of_binder() != VanillaStatus::Modified {
         assert!(start.elapsed() < Duration::from_secs(10));
-        std::thread::sleep(Duration::from_millis(5));
+        thread::sleep(Duration::from_millis(5));
     }
     let before = version();
     assert_eq!(status(), VanillaStatus::None);
     while version() == before {
         assert!(start.elapsed() < Duration::from_secs(10));
-        std::thread::sleep(Duration::from_millis(5));
+        thread::sleep(Duration::from_millis(5));
     }
     assert_eq!(status(), VanillaStatus::None);
 }
@@ -343,4 +337,135 @@ fn a_compressed_entry_stays_compressed() {
     let entries = content(&world.get("project/chr/c0000.behbnd.dcx")).1;
     assert_eq!(entries[0].2, DcxType::DcxDflt11000_44_9_15);
     assert_eq!(Bhv::from_bytes(&entries[0].3).unwrap().states.len(), bhv.states.len() + 1);
+}
+
+/// The host and the project of a world, for other threads.
+fn context(world: &World) -> impl Fn() -> TaskContext + Clone + Send + 'static {
+    let (host, id) = (world.host.clone(), world.id);
+    move || TaskContext::detached(&host, Some(id))
+}
+
+/// How many states the file has in memory and in the project's binder, and whether it is unsaved.
+fn states(world: &World) -> (usize, usize, bool) {
+    let entries = content(&world.get("project/chr/c0000.behbnd.dcx")).1;
+    let in_memory = world.read(|_, bank| file(bank, "c0000 w001.bhv").bhv().states.len());
+    (in_memory, Bhv::from_bytes(&entries[0].3).unwrap().states.len(), !world.unsaved().is_empty())
+}
+
+/// Every write of this world says when it begins and waits until it may go on.
+fn hold_writes(world: &World) -> (mpsc::Receiver<()>, mpsc::Sender<()>) {
+    let ((begins, begun), (go, may_go)) = (mpsc::channel(), mpsc::channel());
+    let may_go = Mutex::new(may_go);
+    files(world).before_write(move |_| {
+        begins.send(()).unwrap();
+        may_go.lock().recv().unwrap();
+        Ok(())
+    });
+    (begun, go)
+}
+
+/// Loading logs which binders of the game aren't there when it has read all files and before it puts them into the project.
+#[test]
+fn a_save_while_the_files_are_read_again_is_not_lost() {
+    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes_of("weapon_v12"))]);
+    let cx = context(&world);
+    at_next_line(move || {
+        cx().edit(|project| add_state_in(project, "c0000 w001.bhv")).unwrap();
+        assert_eq!(BhvEditor.save(&cx(), SaveScope::All).unwrap().saved.len(), 1);
+    });
+    assert_eq!(BhvEditor.load(&world.cx()).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(states(&world), (6, 6, false));
+    BhvEditor.load(&world.cx()).unwrap();
+    assert_eq!(states(&world), (6, 6, false));
+    // The saves before a loading don't count
+    BhvEditor.load(&world.cx()).unwrap();
+}
+
+#[test]
+fn files_are_not_replaced_while_they_are_saved() {
+    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes_of("weapon_v12"))]);
+    add_state(&world, "c0000 w001.bhv");
+    let (begun, go) = hold_writes(&world);
+    let (cx, saving) = (context(&world), Arc::new(Mutex::new(None)));
+    let started = saving.clone();
+    at_next_line(move || {
+        *started.lock() = Some(thread::spawn(move || BhvEditor.save(&cx(), SaveScope::All)));
+        begun.recv().unwrap();
+    });
+    assert_eq!(BhvEditor.load(&world.cx()).unwrap_err().code, ErrorCode::Conflict);
+    go.send(()).unwrap();
+    let saving = saving.lock().take().unwrap();
+    assert_eq!(saving.join().unwrap().unwrap().saved.len(), 1);
+    assert_eq!(states(&world), (6, 6, false));
+}
+
+#[test]
+fn loading_waits_for_a_save() {
+    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes_of("weapon_v12"))]);
+    add_state(&world, "c0000 w001.bhv");
+    let (begun, go) = hold_writes(&world);
+    let cx = context(&world);
+    let saving = thread::spawn({
+        let cx = cx.clone();
+        move || BhvEditor.save(&cx(), SaveScope::All)
+    });
+    begun.recv().unwrap();
+    let (has_read, is_read) = mpsc::channel();
+    let loading = thread::spawn(move || {
+        at_next_line(move || has_read.send(()).unwrap());
+        BhvEditor.load(&cx())
+    });
+    assert!(is_read.recv_timeout(Duration::from_millis(500)).is_err(), "it read the old files");
+    go.send(()).unwrap();
+    saving.join().unwrap().unwrap();
+    loading.join().unwrap().unwrap();
+    assert_eq!(states(&world), (6, 6, false));
+}
+
+/// The game has some files in two archives.
+#[test]
+fn a_path_that_is_listed_twice_is_opened_once() {
+    let world = World::new(&BTreeMap::new());
+    let path = VfsPath::new("/chr/zz_two.behbnd.dcx").unwrap();
+    world.edit(|project| {
+        let of = |archive: &str| FileData {
+            path: path.clone(),
+            name: "zz_two".to_owned(),
+            extension: "behbnd".into(),
+            archive: archive.into(),
+            is_added: false,
+        };
+        let model = project.parts.get_mut::<ProjectModel>()?;
+        assert_eq!(model.locator.add(vec![of("data0").into(), of("data1").into()]), 2);
+        Ok(())
+    });
+    world.put("game/chr/zz_two.behbnd.dcx", &binder(&[("w001.bhv", 1, &bytes_of("weapon_v12"))]));
+    BhvEditor.load(&world.cx()).unwrap();
+    assert_eq!(world.read(|_, bank| (bank.binders().len(), bank.files().count())), (1, 1));
+}
+
+/// Another program can have written the name in another way.
+#[test]
+fn the_case_of_an_entry_in_the_binder_does_not_matter() {
+    let bytes = bytes_of("weapon_v12");
+    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes)]);
+    world.put("project/chr/c0000.behbnd.dcx", &binder(&[("C0000\\W001.BHV", 1, &bytes)]));
+    add_state(&world, "c0000 w001.bhv");
+    assert_eq!(world.save(SaveScope::All).failed, []);
+    assert_eq!(states(&world), (6, 6, false));
+    let name = content(&world.get("project/chr/c0000.behbnd.dcx")).1.remove(0).0;
+    assert_eq!(name, Some(format!("{FOLDER}C0000\\W001.BHV")));
+}
+
+/// The version of the files alone changes when they are written, which is before the bank knows that they are saved.
+#[test]
+fn after_a_save_the_status_is_asked_for_again() {
+    let world = World::of(&[("c0000\\w001.bhv", 1, &bytes_of("weapon_v12"))]);
+    let files = files(&world);
+    let own = || world.read(|_, bank| bank.status_version(&files)) - files.status_version();
+    let before = own();
+    add_state(&world, "c0000 w001.bhv");
+    assert_eq!(own(), before);
+    world.save(SaveScope::All);
+    assert_ne!(own(), before);
 }

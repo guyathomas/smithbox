@@ -13,7 +13,7 @@ namespace Smithbox.Parity.HavokBhvBackendFixtures;
 
 /// <summary>
 /// The backend of the Behavior Editor for Armored Core VI, with made-up files: what is known about their records, the
-/// checks, the renumbering, every edit with its undo, and loading, saving and comparing a small project.
+/// checks, the renumbering, every edit with its undo, what is selected, and loading, saving and comparing a small project.
 /// </summary>
 public sealed class HavokBhvBackend : IFixtureGenerator
 {
@@ -40,6 +40,7 @@ public sealed class HavokBhvBackend : IFixtureGenerator
         foreach (var (name, file) in Files())
             fixtures.Json($"bhv_backend/{name}.json", Facts(name, file));
         fixtures.Json("bhv_backend/project.json", Project());
+        fixtures.Json("bhv_backend/screen.json", Screen());
     }
 
     private static string Hash(byte[] data) => data.Aggregate(0xcbf29ce484222325UL, (hash, b) => (hash ^ b) * 0x100000001b3UL).ToString("x16");
@@ -246,6 +247,8 @@ public sealed class HavokBhvBackend : IFixtureGenerator
             Editor.Selection.SelectFile(File);
         }
 
+        public View(BhvEditorView editor, BhvFileWrapper file) => (Editor, File) = (editor, file);
+
         /// <summary>What the Properties window shows</summary>
         public string Shown
         {
@@ -258,39 +261,47 @@ public sealed class HavokBhvBackend : IFixtureGenerator
                     BhvTarget.Transition => $"Transition {s.StateIndex} {s.TransitionIndex}",
                     BhvTarget.Condition => $"Condition {s.StateIndex} {s.TransitionIndex} {s.ConditionIndex}",
                     BhvTarget.Animation => $"Animation {s.AnimationIndex}",
+                    BhvTarget.StructC or BhvTarget.StructD => $"{s.Target} {s.StructIndex}",
                     _ => s.Target.ToString(),
                 };
             }
         }
+
+        /// <summary>The state whose transitions are shown, too</summary>
+        public string Selected => $"{Editor.Selection.StateIndex} {Shown}";
 
         public (string Message, bool IsWarning) Question;
 
         private T Private<T>(string name) =>
             (T)typeof(BhvStructureEdits).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Editor.Structure);
 
-        /// <summary>Runs an edit as the windows do, and says yes when asked</summary>
-        public void Run(string edit)
+        /// <summary>
+        /// Runs an edit as the windows do, and says yes when asked. Their menus select an object first; an edit from elsewhere doesn't.
+        /// </summary>
+        public void Run(string edit, bool selects = true)
         {
             var words = edit.Split(' ');
             int N(int i) => int.Parse(words[i]);
-            var (structure, selection) = (Editor.Structure, Editor.Selection);
+            var structure = Editor.Structure;
             Question = default;
+            if (selects && Place(edit) is { } place)
+                Select(place);
             switch (words[0])
             {
                 case "AddState": structure.AddState(File); break;
-                case "DuplicateState": selection.SelectState(N(1)); structure.DuplicateState(File, N(1)); break;
-                case "DeleteState": selection.SelectState(N(1)); structure.DeleteState(File, N(1)); break;
+                case "DuplicateState": structure.DuplicateState(File, N(1)); break;
+                case "DeleteState": structure.DeleteState(File, N(1)); break;
                 case "AddAnimation": structure.AddAnimation(File); break;
-                case "DuplicateAnimation": selection.SelectAnimation(N(1)); structure.DuplicateAnimation(File, N(1)); break;
-                case "DeleteAnimation": selection.SelectAnimation(N(1)); structure.DeleteAnimation(File, N(1)); break;
-                case "AddTransition": selection.SelectState(N(1)); structure.AddTransition(File, N(1), N(2)); break;
-                case "DuplicateTransition": Select(N(1), N(2)); structure.DuplicateTransition(File, N(1), N(2)); break;
-                case "DeleteTransition": Select(N(1), N(2)); structure.DeleteTransition(File, N(1), N(2)); break;
-                case "MoveTransition": Select(N(1), N(2)); structure.MoveTransition(File, N(1), N(2), N(3)); break;
-                case "AddCondition": Select(N(1), N(2)); structure.AddCondition(File, N(1), N(2)); break;
-                case "DuplicateCondition": Select(N(1), N(2), N(3)); structure.DuplicateCondition(File, N(1), N(2), N(3)); break;
-                case "DeleteCondition": Select(N(1), N(2), N(3)); structure.DeleteCondition(File, N(1), N(2), N(3)); break;
-                case "MoveCondition": Select(N(1), N(2), N(3)); structure.MoveCondition(File, N(1), N(2), N(3), N(4)); break;
+                case "DuplicateAnimation": structure.DuplicateAnimation(File, N(1)); break;
+                case "DeleteAnimation": structure.DeleteAnimation(File, N(1)); break;
+                case "AddTransition": structure.AddTransition(File, N(1), N(2)); break;
+                case "DuplicateTransition": structure.DuplicateTransition(File, N(1), N(2)); break;
+                case "DeleteTransition": structure.DeleteTransition(File, N(1), N(2)); break;
+                case "MoveTransition": structure.MoveTransition(File, N(1), N(2), N(3)); break;
+                case "AddCondition": structure.AddCondition(File, N(1), N(2)); break;
+                case "DuplicateCondition": structure.DuplicateCondition(File, N(1), N(2), N(3)); break;
+                case "DeleteCondition": structure.DeleteCondition(File, N(1), N(2), N(3)); break;
+                case "MoveCondition": structure.MoveCondition(File, N(1), N(2), N(3), N(4)); break;
                 case "ResizeState":
                     var state = Bhv.States[N(1)];
                     structure.Resize(File, () => state.Data, v => state.Data = v, N(2));
@@ -309,6 +320,7 @@ public sealed class HavokBhvBackend : IFixtureGenerator
                     Editor.Edit(new BhvBytesChange(File, () => BhvRecords.Enumerate(Bhv).ElementAt(N(1)).Blob, field.Offset,
                         field.Encode(double.Parse(words[3], System.Globalization.CultureInfo.InvariantCulture))));
                     break;
+                case "Select": Select(edit["Select ".Length..]); break;
                 case "Undo": Editor.ActionManager.UndoAction(); break;
                 case "Redo": Editor.ActionManager.RedoAction(); break;
                 default: Value(words[0], words.Skip(1).SkipLast(1).Select(int.Parse).ToArray(), N(words.Length - 1)); break;
@@ -323,13 +335,37 @@ public sealed class HavokBhvBackend : IFixtureGenerator
             structure.Flush();
         }
 
-        private void Select(int state, int transition, int condition = -1)
+        /// <summary>What the menu with this edit belongs to</summary>
+        private static string Place(string edit)
         {
-            Editor.Selection.SelectState(state);
-            if (condition < 0)
-                Editor.Selection.SelectTransition(transition);
-            else
-                Editor.Selection.SelectCondition(transition, condition);
+            var words = edit.Split(' ');
+            return words[0] switch
+            {
+                "DuplicateState" or "DeleteState" or "AddTransition" => $"State {words[1]}",
+                "DuplicateAnimation" or "DeleteAnimation" => $"Animation {words[1]}",
+                "DuplicateTransition" or "DeleteTransition" or "MoveTransition" or "AddCondition" => $"Transition {words[1]} {words[2]}",
+                "DuplicateCondition" or "DeleteCondition" or "MoveCondition" => $"Condition {words[1]} {words[2]} {words[3]}",
+                _ => null
+            };
+        }
+
+        /// <summary>Selects something as the lists do, where a transition belongs to the state that is shown</summary>
+        private void Select(string place)
+        {
+            var words = place.Split(' ');
+            int N(int i) => int.Parse(words[i]);
+            var selection = Editor.Selection;
+            switch (words[0])
+            {
+                case "File": selection.ShowFile(); break;
+                case "State": selection.SelectState(N(1)); break;
+                case "Transition": selection.SelectState(N(1)); selection.SelectTransition(N(2)); break;
+                case "Condition": selection.SelectState(N(1)); selection.SelectCondition(N(2), N(3)); break;
+                case "Animation": selection.SelectAnimation(N(1)); break;
+                case "StructC": selection.SelectStructC(N(1)); break;
+                case "StructD": selection.SelectStructD(N(1)); break;
+                default: throw new Exception(place);
+            }
         }
 
         private void Value(string name, int[] at, int to)
@@ -398,7 +434,7 @@ public sealed class HavokBhvBackend : IFixtureGenerator
         return edits;
     }
 
-    /// <summary>Edit, the bytes after it (or - when nothing happened), what is shown then, the question before</summary>
+    /// <summary>Edit, the bytes after it (or - when nothing happened), what is selected then and after undoing it, the question before</summary>
     private static string Edit(byte[] bytes, string edit)
     {
         var view = new View(bytes);
@@ -410,28 +446,50 @@ public sealed class HavokBhvBackend : IFixtureGenerator
                 throw new Exception($"{edit} has no step");
             return $"{edit}|-";
         }
-        var (after, shown) = (Hash(view.Bhv.Write()), view.Shown);
+        var (after, selected) = (Hash(view.Bhv.Write()), view.Selected);
         if (!view.File.IsDirty)
             throw new Exception($"{edit} isn't unsaved");
         view.Editor.ActionManager.UndoAction();
         if (view.File.IsDirty || Hash(view.Bhv.Write()) != before)
             throw new Exception($"{edit} isn't undone");
+        var undone = view.Selected;
         view.Editor.ActionManager.RedoAction();
-        if (Hash(view.Bhv.Write()) != after || view.Shown != shown)
+        if (Hash(view.Bhv.Write()) != after || view.Selected != selected)
             throw new Exception($"{edit} isn't redone");
-        return $"{edit}|{after}|{shown}|{(view.Question.Message is { } message ? $"{view.Question.IsWarning} {message}" : "")}";
+        return $"{edit}|{after}|{selected}|{undone}|{(view.Question.Message is { } message ? $"{view.Question.IsWarning} {message}" : "")}";
     }
 
-    /// <summary>Random edits in a row with undo, redo and saves between them; each with the bytes and whether it is unsaved</summary>
+    /// <summary>Something to select, which sometimes isn't there</summary>
+    private static string Place(BHV b, Random random)
+    {
+        var s = random.Next(b.States.Count + 1);
+        var transitions = s < b.States.Count ? b.States[s].Transitions : [];
+        var t = random.Next(transitions.Count + 1);
+        var conditions = t < transitions.Count ? transitions[t].Conditions.Count : 0;
+        return random.Next(s == b.States.Count ? 5 : 7) switch
+        {
+            0 => $"Animation {random.Next(b.Animations.Count + 1)}",
+            1 => "File",
+            2 => $"StructC {random.Next(b.StructCs.Count + 1)}",
+            3 => $"StructD {random.Next(b.StructDs.Count + 1)}",
+            4 => $"State {s}",
+            5 => $"Transition {s} {t}",
+            _ => $"Condition {s} {t} {random.Next(conditions + 1)}"
+        };
+    }
+
+    /// <summary>
+    /// Random edits in a row with undo, redo, saves and clicks between them; each with the bytes, whether it is unsaved and what is selected
+    /// </summary>
     private static string[] Session(byte[] bytes, int seed)
     {
         var random = new Random(seed);
         var view = new View(bytes);
         var steps = new List<string>();
-        for (var n = 0; n < 120; n++)
+        for (var n = 0; n < 150; n++)
         {
             string step;
-            var choice = random.Next(10);
+            var choice = random.Next(13);
             if (choice == 0)
             {
                 step = "Save";
@@ -440,10 +498,10 @@ public sealed class HavokBhvBackend : IFixtureGenerator
             else
             {
                 var edits = Edits(view.Bhv).Where(e => !e.StartsWith("StateId")).ToList();
-                step = choice switch { 1 or 2 or 3 => "Undo", 4 or 5 => "Redo", _ => edits[random.Next(edits.Count)] };
+                step = choice switch { 1 or 2 or 3 => "Undo", 4 or 5 => "Redo", 6 or 7 or 8 => $"Select {Place(view.Bhv, random)}", _ => edits[random.Next(edits.Count)] };
                 view.Run(step);
             }
-            steps.Add($"{step}|{Hash(view.Bhv.Write())}|{view.File.IsDirty}");
+            steps.Add($"{step}|{Hash(view.Bhv.Write())}|{view.File.IsDirty}|{view.Selected}");
         }
         return steps.ToArray();
     }
@@ -546,6 +604,133 @@ public sealed class HavokBhvBackend : IFixtureGenerator
         {
             Directory.Delete(temp, true);
         }
+    }
+
+    /// <summary>
+    /// The whole editor with three files in two binders: links, clicks, results of tools, edits of the file that is shown and of others,
+    /// undo and redo, each with what is selected then. And saves of files without changes
+    /// </summary>
+    private static object Screen()
+    {
+        var temp = Directory.CreateTempSubdirectory("HavokBhvBackend").FullName;
+        try
+        {
+            var path = Path.Join(temp, "game/chr/c0000.behbnd.dcx");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            Directory.CreateDirectory(Path.Join(temp, "project"));
+            byte[] left = Make(4, 12, Weapon).Write(), right = Make(6, 12, Base).Write(), old = Make(3, 10, Weapon).Write();
+            File.WriteAllBytes(path, Binder(("c0000\\w001.bhv", 1, left), ("c0000\\W002.bhv", 2, right)));
+            File.WriteAllBytes(path.Replace("c0000", "c0200"), Binder(("c0200\\w001.bhv", 1, old)));
+            return new { Saves = Saves(Open(temp), path), Steps = Steps(Open(temp)) };
+        }
+        finally
+        {
+            Directory.Delete(temp, true);
+        }
+    }
+
+    private static object[] Saves(ProjectEntry project, string path)
+    {
+        var screen = new BehaviorEditorScreen(project);
+        var bank = project.Handler.BehaviorData.PrimaryBank;
+        var settings = CFG.Current.BehaviorEditor;
+        settings.BehaviorEditor_Allow_Automatic_Save = true;
+        var results = new List<object>();
+        void Save(string step, bool isAutomatic = false)
+        {
+            Logged.Lines.Clear();
+            try
+            {
+                screen.Save(isAutomatic, true);
+                throw new InvalidOperationException("The settings were saved");
+            }
+            catch (NullReferenceException)
+            {
+                // The settings are saved last, by the program, which isn't there
+            }
+            results.Add(new { Step = step, Log = Logged.Lines.ToArray(), Unsaved = bank.GetDirtyFiles() });
+        }
+
+        Save("nothing is shown");
+        Save("automatic", true);
+        screen.View.Selection.SelectFile(bank.Binders[0].Files[0]);
+        Save("shown");
+        settings.BehaviorEditor_Allow_Unmodified_Save = true;
+        Save("allowed but automatic", true);
+        var data = File.ReadAllBytes(path);
+        File.Delete(path);
+        Save("allowed but failed");
+        settings.BehaviorEditor_Allow_Unmodified_Save = false;
+        Save("failed again");
+        File.WriteAllBytes(path, data);
+        Save("saved");
+        Save("shown");
+        return results.ToArray();
+    }
+
+    private static string[] Steps(ProjectEntry project)
+    {
+        var random = new Random(5);
+        var screen = new BehaviorEditorScreen(project);
+        var bank = project.Handler.BehaviorData.PrimaryBank;
+        var files = bank.Binders.SelectMany(b => b.Files).ToArray();
+        var follow = typeof(BehaviorEditorScreen).GetMethod("ParseCommands", BindingFlags.NonPublic | BindingFlags.Instance);
+        var selection = screen.View.Selection;
+        string[] links = ["c0000/w001.bhv", "C0000/w002.BHV/3", "c0200/w001.bhv/1", "c0000/W002.bhv/99", "c0000/w001.bhv/-1", "c0200/w001.bhv/x",
+            "c0000/w001.bhv/2/5", "c0001/w001.bhv", "c0000/w009.bhv/1", "c0000"];
+        var steps = new List<string>();
+        for (var n = 0; n < 400; n++)
+        {
+            var file = files[random.Next(files.Length)];
+            string step;
+            switch (random.Next(14))
+            {
+                case 0:
+                    step = $"Link {links[random.Next(links.Length)]}";
+                    follow.Invoke(screen, [("select/" + step["Link ".Length..]).Split('/')]);
+                    break;
+                case 1:
+                    step = $"Open {file.Binder.Name} {file.Name}";
+                    selection.SelectFile(file);
+                    break;
+                case 2 or 3:
+                    // The file of a result can have changed since. States that aren't there are left out: C# then takes a transition of another
+                    var place = Place(file.BHV, random);
+                    step = $"Jump {file.Binder.Name} {file.Name} {place}";
+                    var at = place.Split(' ').Skip(1).Select(int.Parse).Concat([-1, -1, -1]).ToArray();
+                    var kind = place.Split(' ')[0] switch
+                    {
+                        "File" => BhvRecordKind.Preamble, "State" => BhvRecordKind.StateData, "Transition" => BhvRecordKind.TransitionParams,
+                        "Condition" => BhvRecordKind.ConditionData, "Animation" => BhvRecordKind.Animation, "StructC" => BhvRecordKind.StructC,
+                        _ => BhvRecordKind.StructDA
+                    };
+                    selection.JumpTo(file, kind, at[0], at[1], at[2], at[0]);
+                    break;
+                case 4 or 5 when selection.SelectedFile != null:
+                    step = $"Select {Place(selection.SelectedFile.BHV, random)}";
+                    new View(screen.View, selection.SelectedFile).Run(step);
+                    break;
+                case 6 or 7 or 8 when screen.View.ActionManager.CanUndo():
+                    step = "Undo";
+                    screen.View.ActionManager.UndoAction();
+                    break;
+                case 9 or 10 when screen.View.ActionManager.CanRedo():
+                    step = "Redo";
+                    screen.View.ActionManager.RedoAction();
+                    break;
+                default:
+                    string[] kinds = ["Add", "Duplicate", "Delete", "Delete", "Move"];
+                    var word = kinds[random.Next(kinds.Length)];
+                    var edits = Edits(file.BHV).Where(e => e.StartsWith(word)).ToList();
+                    step = $"Edit {file.Binder.Name} {file.Name} {edits[random.Next(edits.Count)]}";
+                    // From a menu of the file that is shown, or from elsewhere
+                    new View(screen.View, file).Run(string.Join(' ', step.Split(' ').Skip(3)), false);
+                    break;
+            }
+            var shown = selection.SelectedFile;
+            steps.Add($"{step}|{(shown == null ? "-" : $"{shown.Binder.Name} {shown.Name} {new View(screen.View, shown).Selected}")}");
+        }
+        return steps.ToArray();
     }
 
     private static string[] Statuses(BhvBank bank)

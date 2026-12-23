@@ -1,9 +1,10 @@
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Once};
 
 use ed_havok::bhv_backend::{BhvBank, BhvEditor, BhvFile};
 use sb_containers::{write_file, BinderFile, Bnd4, DcxType};
@@ -77,6 +78,7 @@ pub fn hash(data: &[u8]) -> String {
 pub fn words() -> Arc<Localization> {
     static TEXTS: std::sync::OnceLock<Arc<Localization>> = std::sync::OnceLock::new();
     let load = || {
+        listen();
         let shared = Shared::default();
         sb_settings::load_from(&shared, &std::env::temp_dir().join("bhv-backend-no-settings"));
         shared.get::<Localization>()
@@ -112,9 +114,11 @@ impl World {
         for part in ["game", "project"] {
             fs::create_dir_all(folder.join(part)).unwrap();
         }
+        listen();
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         registry.module("ed-havok/bhv_backend", ed_havok::bhv_backend::register);
+        registry.editor(Arc::new(OtherEditor));
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -201,16 +205,50 @@ fn put(folder: &Path, path: &str, data: &[u8]) {
     fs::write(path, data).unwrap();
 }
 
-/// Runs something and gives what it logged on this thread, as the generator does.
-pub fn logged(run: impl FnOnce()) -> Vec<String> {
-    let log = Log::default();
-    tracing::subscriber::with_default(log.clone(), run);
-    let lines = log.0.lock().unwrap();
-    lines.clone()
+thread_local! {
+    static LINES: RefCell<Option<Vec<String>>> = const { RefCell::new(None) };
+    static NEXT_LINE: RefCell<Option<Box<dyn FnOnce()>>> = const { RefCell::new(None) };
+    pub static OTHER_PANICS: Cell<bool> = const { Cell::new(false) };
 }
 
-#[derive(Clone, Default)]
-struct Log(Arc<Mutex<Vec<String>>>);
+/// Another editor of the project, which can panic when it is asked for its files.
+struct OtherEditor;
+
+impl Editor for OtherEditor {
+    fn id(&self) -> &'static str {
+        "test"
+    }
+    fn available(&self, _: &Descriptor) -> Availability {
+        Availability::Available
+    }
+    fn unsaved(&self, _: &Project) -> Vec<UnsavedFile> {
+        assert!(!OTHER_PANICS.get(), "as the test wants it");
+        Vec::new()
+    }
+}
+
+/// Runs something and gives what it logged on this thread, as the generator does.
+pub fn logged(run: impl FnOnce()) -> Vec<String> {
+    listen();
+    LINES.set(Some(Vec::new()));
+    run();
+    LINES.take().unwrap()
+}
+
+/// Runs something as soon as this thread logs a line.
+pub fn at_next_line(run: impl FnOnce() + 'static) {
+    listen();
+    NEXT_LINE.set(Some(Box::new(run)));
+}
+
+/// There is one subscriber for all tests. `tracing` remembers of each line in the code whether anyone wants it, and with
+/// subscribers for single threads it is right only for the thread that gets there first.
+fn listen() {
+    static START: Once = Once::new();
+    START.call_once(|| tracing::subscriber::set_global_default(Log).unwrap());
+}
+
+struct Log;
 
 impl tracing::Subscriber for Log {
     fn enabled(&self, metadata: &tracing::Metadata<'_>) -> bool {
@@ -237,7 +275,10 @@ impl tracing::Subscriber for Log {
         };
         let mut message = Message(format!("{level}: "));
         event.record(&mut message);
-        self.0.lock().unwrap().push(message.0);
+        LINES.with_borrow_mut(|lines| lines.iter_mut().for_each(|lines| lines.push(message.0.clone())));
+        if let Some(run) = NEXT_LINE.take() {
+            run();
+        }
     }
     fn enter(&self, _: &tracing::span::Id) {}
     fn exit(&self, _: &tracing::span::Id) {}

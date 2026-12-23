@@ -9,10 +9,11 @@ use sb_edit::*;
 use sb_io::SoulsFile;
 
 use crate::facts::without_negative_targets;
-use crate::world::{fixture, from_base64, from_hex, hash, Case, World, CASES};
+use crate::screen::{place, selected};
+use crate::world::{fixture, from_base64, from_hex, hash, words, Case, World, CASES};
 
 /// The edit that a line such as `MoveTransition 0 2 -1` means in the file as it is now.
-fn parse(file: &BhvFile, line: &str) -> BhvEdit {
+pub fn parse(file: &BhvFile, line: &str) -> BhvEdit {
     let words: Vec<_> = line.split(' ').collect();
     let number = |at: usize| words[at].parse::<i32>().unwrap_or_else(|_| panic!("{line}"));
     let index = |at| number(at) as usize;
@@ -113,19 +114,77 @@ fn content(project: &Project) -> BTreeMap<u32, String> {
     file.places().into_iter().map(|(id, place)| (id, of(place))).collect()
 }
 
-/// As the generator tells what is selected.
-fn shown(project: &Project, changes: &Changes) -> Option<String> {
-    let reveal = changes.reveal.as_ref()?;
-    assert_eq!((reveal.editor, reveal.view, reveal.objects.len()), ("behavior", 0, 1));
-    let (_, place) = bank(project).find(reveal.objects[0]).unwrap();
-    Some(match place {
-        BhvPlace::File => "File".to_owned(),
-        BhvPlace::State { state } => format!("State {state}"),
-        BhvPlace::Transition { state, transition } => format!("Transition {state} {transition}"),
-        BhvPlace::Condition { state, transition, condition } => format!("Condition {state} {transition} {condition}"),
-        BhvPlace::Animation { animation } => format!("Animation {animation}"),
-        _ => panic!("{place:?}"),
-    })
+/// What is in an object and where, and the objects that it is in.
+#[derive(PartialEq)]
+struct Known {
+    place: BhvPlace,
+    data: String,
+    parents: Vec<u32>,
+}
+
+fn known(project: &Project) -> BTreeMap<u32, Known> {
+    let file = only(project);
+    let bhv = file.bhv();
+    let data = |place: BhvPlace| match place {
+        BhvPlace::File => format!("{} {:?}", bhv.unk02, bhv.preamble),
+        BhvPlace::State { state } => {
+            let state = &bhv.states[state];
+            format!("{} {} {:?} {:?}", state.id, state.kind, state.body, state.data)
+        }
+        BhvPlace::Transition { .. } => {
+            let transition = place.transition(bhv).unwrap();
+            format!("{} {:?}", transition.target_state_index, transition.params)
+        }
+        BhvPlace::Condition { .. } => format!("{:?}", place.condition(bhv).unwrap()),
+        BhvPlace::Animation { animation } => format!("{:?}", bhv.animations[animation]),
+        BhvPlace::StructC { index } => format!("{:?}", bhv.struct_cs[index]),
+        BhvPlace::StructD { index } => format!("{}", bhv.struct_ds[index].unk10),
+        BhvPlace::StructDA { index, da } => format!("{:?}", bhv.struct_ds[index].struct_das[da]),
+    };
+    let parents = |place: BhvPlace| {
+        let parents = std::iter::successors(Some(place.parent()), |place| Some(place.parent()));
+        parents.take_while(|place| *place != BhvPlace::File).map(|place| file.object(place).unwrap()).collect()
+    };
+    let known = |(object, place)| (object, Known { place, data: data(place), parents: parents(place) });
+    file.places().into_iter().map(known).collect()
+}
+
+/// Every object that came, went, moved or has other data is one of those that the change names, or in one of them.
+fn check_named(text: &str, ids: &ChangedIds, before: &BTreeMap<u32, Known>, after: &BTreeMap<u32, Known>) {
+    let ChangedIds::These(ids) = ids else { return };
+    for object in before.keys().chain(after.keys()) {
+        let states = [before.get(object), after.get(object)];
+        if states[0] != states[1] {
+            let parents = states.into_iter().flatten().flat_map(|known| &known.parents);
+            let is_named = parents.chain([object]).any(|object| ids.contains(object));
+            assert!(is_named, "{text} changes {:?}", states.map(|known| known.map(|known| known.place)));
+        }
+    }
+}
+
+/// The object whose menu has this edit, which is selected with it.
+fn menu(text: &str) -> Option<BhvPlace> {
+    let words: Vec<_> = text.split(' ').collect();
+    let place_with = |kind: &str, count: usize| Some(place(&format!("{kind} {}", words[1..=count].join(" "))));
+    match words[0] {
+        "DuplicateState" | "DeleteState" | "AddTransition" => place_with("State", 1),
+        "DuplicateAnimation" | "DeleteAnimation" => place_with("Animation", 1),
+        "DuplicateTransition" | "DeleteTransition" | "MoveTransition" | "AddCondition" => place_with("Transition", 2),
+        "DuplicateCondition" | "DeleteCondition" | "MoveCondition" => place_with("Condition", 3),
+        _ => None,
+    }
+}
+
+/// What the menus call a move. The game tries the last transition first, but runs the first condition first.
+fn move_key(text: &str) -> Option<&'static str> {
+    let (word, by) = (text.split(' ').next()?, text.rsplit(' ').next()?);
+    match (word, by.starts_with('-')) {
+        ("MoveTransition", false) => Some("BHV_Edit_Try_Sooner"),
+        ("MoveTransition", true) => Some("BHV_Edit_Try_Later"),
+        ("MoveCondition", false) => Some("BHV_Edit_Run_Later"),
+        ("MoveCondition", true) => Some("BHV_Edit_Run_Sooner"),
+        _ => None,
+    }
 }
 
 fn open(case: &Case) -> World {
@@ -144,9 +203,9 @@ fn check_edits(name: &str) {
 }
 
 fn check_edit(project: &mut Project, name: &str, line: &str) {
-    let mut parts = line.splitn(4, '|');
+    let mut parts = line.splitn(5, '|');
     let mut part = || parts.next().unwrap_or_default();
-    let (text, after, selected, question) = (part(), part(), part(), part());
+    let (text, after, selected_after, selected_undone, question) = (part(), part(), part(), part(), part());
     let edit = parse(only(project), text);
     let asked = match edit {
         BhvEdit::Delete { object } => delete_question(project, object).unwrap(),
@@ -158,16 +217,23 @@ fn check_edit(project: &mut Project, name: &str, line: &str) {
     });
     assert_eq!(asked, question, "{name}: {text}");
 
+    // The generator has a new editor for each edit
+    let doc = only(project).id;
+    project.parts.insert(BhvSelection::default());
+    BhvSelection::jump(project, doc, menu(text).unwrap_or(BhvPlace::File)).unwrap();
     let change = BhvChange::new(project, edit).unwrap_or_else(|error| panic!("{name}: {text}: {error}"));
     let Some(change) = change else {
         assert_eq!(after, "-", "{name}: {text} has no effect here");
         return;
     };
     let description = change.describe();
+    if let Some(key) = move_key(text) {
+        assert_eq!(description.name, words().get(key), "{name}: {text}");
+    }
     assert!(!description.name.contains("BHV_") && !description.name.ends_with('.'), "{description:?}");
     assert!(description.details.is_some_and(|details| !details.contains("BHV_")), "{name}: {text}");
 
-    let (before, old) = (snapshot(project), content(project));
+    let (before, old, known_before) = (snapshot(project), content(project), known(project));
     let reports = assert_undo(project, HISTORY, Box::new(change), snapshot);
     let mut bhv = (**only(project).bhv()).clone();
     if name.starts_with("damaged") && text.starts_with("DeleteState") {
@@ -175,23 +241,23 @@ fn check_edit(project: &mut Project, name: &str, line: &str) {
     }
     assert_eq!(hash(&bhv.to_bytes().unwrap()), after, "{name}: {text}");
     let is_structure = ["Add", "Duplicate", "Delete", "Move"].iter().any(|kind| text.starts_with(kind));
-    let shown_after = shown(project, &reports.applied);
-    assert_eq!(shown_after.as_deref(), is_structure.then_some(selected), "{name}: {text}");
+    assert_eq!(selected(project), selected_after, "{name}: {text}");
     if is_structure {
         let new = content(project);
         for (object, content) in &old {
             assert!(new.get(object).is_none_or(|new| new == content), "{name}: {text} gave {object} to another");
         }
     }
+    let known_after = known(project);
     if let ChangedIds::These(ids) = &reports.applied.ids {
-        let known = snapshot(project).1;
-        assert!(ids.iter().all(|id| known.contains_key(id) || before.1.contains_key(id)), "{name}: {text}: {ids:?}");
-        assert!(!ids.is_empty(), "{name}: {text}");
+        let is_known = |id| known_after.contains_key(id) || known_before.contains_key(id);
+        assert!(ids.iter().all(is_known), "{name}: {text}: {ids:?}");
     }
+    check_named(text, &reports.applied.ids, &known_before, &known_after);
     let undone = project.undo(HISTORY).unwrap().unwrap();
     assert_eq!(snapshot(project), before, "{name}: {text}");
-    assert_eq!(undone.reveal.is_some(), reports.applied.reveal.is_some());
-    shown(project, &undone);
+    assert_eq!((selected(project), undone.reveal), (selected_undone.to_owned(), None), "{name}: {text}");
+    check_named(text, &undone.ids, &known_after, &known_before);
 }
 
 #[test]
@@ -210,6 +276,7 @@ fn sessions_are_those_of_csharp() {
     for name in CASES {
         let case: Case = fixture(name);
         let world = open(&case);
+        world.edit(|project| BhvSelection::open(project, only(project).id));
         for (n, line) in case.session.iter().enumerate() {
             let parts: Vec<_> = line.split('|').collect();
             if parts[0] == "Save" {
@@ -218,18 +285,27 @@ fn sessions_are_those_of_csharp() {
                 world.edit(|project| match parts[0] {
                     "Undo" => project.undo(HISTORY).map(drop),
                     "Redo" => project.redo(HISTORY).map(drop),
-                    text => match BhvChange::new(project, parse(only(project), text))? {
-                        Some(change) => project.execute(HISTORY, Box::new(change)).map(drop),
-                        None => Ok(()),
-                    },
+                    text if text.starts_with("Select ") => {
+                        BhvSelection::jump(project, only(project).id, place(&text["Select ".len()..]))
+                    }
+                    text => {
+                        if let Some(place) = menu(text) {
+                            BhvSelection::jump(project, only(project).id, place)?;
+                        }
+                        match BhvChange::new(project, parse(only(project), text))? {
+                            Some(change) => project.execute(HISTORY, Box::new(change)).map(drop),
+                            None => Ok(()),
+                        }
+                    }
                 });
             }
-            let (bytes, is_unsaved) = world.read(|project, _| {
+            let (bytes, is_unsaved, selected) = world.read(|project, _| {
                 let file = only(project);
-                (snapshot(project).0, project.documents().is_unsaved(file.id))
+                (snapshot(project).0, project.documents().is_unsaved(file.id), selected(project))
             });
             assert_eq!(hash(&bytes), parts[1], "{name}: step {n}, {}", parts[0]);
             assert_eq!(is_unsaved.to_string(), parts[2].to_lowercase(), "{name}: step {n}, {}", parts[0]);
+            assert_eq!(selected, parts[3], "{name}: step {n}, {}", parts[0]);
         }
     }
 }
@@ -329,6 +405,29 @@ fn a_copy_of_a_file_stays_as_it_was() {
         assert_eq!(held.to_bytes().unwrap(), bytes);
         assert_ne!(project.documents().version(only(project).id), version);
         assert_eq!(project.steps(HISTORY).undo[0].name, "mine");
+        Ok(())
+    });
+}
+
+/// C# takes them away, too, and says nothing about it.
+#[test]
+fn a_deleted_state_leaves_transitions_that_led_nowhere() {
+    let world = open(&fixture("damaged_v12"));
+    world.edit(|project| {
+        let targets = |project: &Project, without: usize| {
+            let states = only(project).bhv().states.iter().enumerate().filter(|(state, _)| *state != without);
+            let targets = states.flat_map(|(_, state)| &state.transitions).map(|item| item.target_state_index);
+            targets.filter(|target| *target < 0).collect::<Vec<_>>()
+        };
+        assert_eq!(targets(project, usize::MAX), [-1, -7]);
+        for state in 0..only(project).bhv().states.len() {
+            let left = targets(project, state);
+            let object = only(project).object(BhvPlace::State { state }).unwrap();
+            let change = BhvChange::new(project, BhvEdit::Delete { object })?.unwrap();
+            project.execute(HISTORY, Box::new(change))?;
+            assert_eq!(targets(project, usize::MAX), left, "{state}");
+            project.undo(HISTORY)?;
+        }
         Ok(())
     });
 }

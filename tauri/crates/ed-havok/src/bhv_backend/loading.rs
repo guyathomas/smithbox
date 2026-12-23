@@ -2,6 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::Arc;
 use std::thread;
@@ -18,17 +19,18 @@ use sb_scripts::bhv::Bhv;
 use sb_settings::{Assets, Localization, Settings};
 
 use super::file::{BhvFile, Entry, Ids};
+use super::saving::save;
 use super::status::GameEntries;
-use super::{pending_files, BhvBank, BhvBinder, BhvEnums, EDITOR};
+use super::{BhvBank, BhvBinder, BhvEnums, BhvSelection, EDITOR};
 
 /// Reads every binder with behaviors. What can't be read is in the log and left out. A second call replaces everything, also
-/// what is unsaved.
+/// what is unsaved and selected. It fails with `Conflict` when something was saved meanwhile, as it may have read the old file.
 pub fn load(cx: &TaskContext) -> Result<()> {
     wait_for_saves(cx)?;
-    let (model, settings, words) = cx.read(|project| {
+    let (model, settings, words, saves) = cx.read(|project| {
         let shared = &project.shared;
         let model = project.parts.get::<ProjectModel>()?.clone();
-        Ok((model, shared.get::<Settings>(), shared.get::<Localization>()))
+        Ok((model, shared.get::<Settings>(), shared.get::<Localization>(), saves(project)))
     })?;
     let options = ReadOptions { ignore_asserts: settings.program.System_Ignore_Read_Asserts, dcx_fallback: None };
 
@@ -68,16 +70,22 @@ pub fn load(cx: &TaskContext) -> Result<()> {
 
     let count = binders.len();
     cx.edit(|project| {
-        if project.is_saving() {
-            return Err(AppError::conflict("The project is being saved"));
+        if project.is_saving() || self::saves(project) != saves {
+            return Err(AppError::conflict("The project was saved while its behaviors were read"));
         }
         close(project)?;
         let bank = open(project, binders, blocks, enums)?;
-        project.parts.insert(bank);
+        project.parts.insert(BhvBank { saves, ..bank });
+        project.parts.insert(BhvSelection::default());
         Ok(())
     })?;
     tracing::info!("{}", words.format("BHV_Data_Setup_Primary_Bank_PASS", &[&count]));
     Ok(())
+}
+
+/// How often behaviors of the project were saved.
+fn saves(project: &Project) -> u32 {
+    project.parts.get::<BhvBank>().map_or(0, |bank| bank.saves)
 }
 
 /// Closes the files with all that is unsaved in them. Undo steps that touched them are dropped.
@@ -90,10 +98,16 @@ fn close(project: &mut Project) -> Result<()> {
         Ok(bank) => bank.files().map(|file| file.id).collect(),
         Err(_) => return Ok(()),
     };
+    // Takes back a live value, for which the bank must be there
+    for doc in &open {
+        project.drop_touching(*doc)?;
+    }
+    // Before they are closed: `sb-edit` announces the unsaved files after each one, and now there are none
+    project.parts.remove::<BhvBank>();
+    project.parts.remove::<BhvSelection>();
     for doc in open {
         project.close_doc(doc)?;
     }
-    project.parts.remove::<BhvBank>();
     Ok(())
 }
 
@@ -112,7 +126,7 @@ fn open(project: &mut Project, mut binders: Vec<BhvBinder>, ids: Vec<Range<u32>>
             blocks.insert(ids.next().unwrap_or_default(), file.id);
         }
     }
-    Ok(BhvBank { binders, enums: Arc::new(enums), shown: None, places, blocks })
+    Ok(BhvBank { binders, enums: Arc::new(enums), places, blocks, saves: 0 })
 }
 
 pub(super) fn is_bhv(name: &str) -> bool {
@@ -201,8 +215,7 @@ fn in_parallel<T: Sync, R: Send>(cx: &TaskContext, items: &[T], work: impl Fn(&T
     Ok(results.into_iter().map(|(_, result)| result).collect())
 }
 
-/// The behaviors of Armored Core VI, as the host knows an editor. `navigate` and `reveal` select something, so they belong to
-/// the package of the user interface; [`BhvBank::linked`] and [`BhvBank::find`] are for them.
+/// The behaviors of Armored Core VI, as the host knows an editor.
 pub struct BhvEditor;
 
 impl Editor for BhvEditor {
@@ -241,14 +254,28 @@ impl Editor for BhvEditor {
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        sb_edit::save(cx, |project| pending_files(project, scope))
+        save(cx, scope)
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
-        let Ok(bank) = project.parts.get::<BhvBank>() else { return };
-        let docs: Vec<_> = bank.files().map(|file| file.id).collect();
-        for doc in docs {
-            project.mark_unsaved(doc);
+        // While the bank is away there is nothing unsaved to announce. `sb-edit` would do that for each of the thousands of
+        // files, every time with the whole list
+        let Some(bank) = project.parts.remove::<BhvBank>() else { return };
+        let mark = || bank.files().for_each(|file| project.mark_unsaved(file.id));
+        // Another editor can panic when it is asked for its files. The bank has to come back all the same
+        let result = catch_unwind(AssertUnwindSafe(mark));
+        project.parts.insert(bank);
+        if let Err(panic) = result {
+            resume_unwind(panic);
         }
+        project.update_unsaved();
+    }
+
+    fn reveal(&self, project: &mut Project, _view: u32, objects: &[u32]) {
+        BhvSelection::reveal(project, objects);
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        BhvSelection::navigate(project, command)
     }
 }

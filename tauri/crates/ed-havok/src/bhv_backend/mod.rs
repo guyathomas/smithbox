@@ -3,6 +3,7 @@
 //!
 //! [`BhvBank`] is a part of the project. A file is changed by a [`BhvChange`], which is made from a [`BhvEdit`]; what a
 //! deletion does to the rest of the file is asked before with [`delete_question`]. Objects go by their ids, see [`BhvFile`].
+//! [`BhvSelection`] is the other part: what the windows show.
 
 mod change;
 mod checks;
@@ -15,6 +16,7 @@ mod loading;
 mod records;
 mod remap;
 mod saving;
+mod selection;
 mod status;
 
 use std::collections::HashMap;
@@ -34,6 +36,7 @@ pub use loading::{load, unload, BhvEditor};
 pub use records::{data, find_bytes, records, BhvPlace, BhvRecord, BhvRecordKind};
 pub use remap::{count_animation_refs, count_state_refs, RefChange, RefSlot, Remap, Renumber};
 pub use saving::pending_files;
+pub use selection::BhvSelection;
 
 use status::GameEntries;
 
@@ -53,13 +56,12 @@ pub fn register(r: &mut Registry) {
 pub struct BhvBank {
     binders: Vec<BhvBinder>,
     enums: Arc<BhvEnums>,
-    /// The file that the editor shows, which the user interface sets. With `BehaviorEditor_Allow_Unmodified_Save` it is
-    /// saved without changes, too.
-    pub shown: Option<DocId>,
     /// The binder and the file in it.
     places: HashMap<DocId, (usize, usize)>,
     /// The file of each object, by blocks of ids.
     blocks: IdBlocks<DocId>,
+    /// How often binders were saved, for [`load`], which reads them without a lock.
+    saves: u32,
 }
 
 impl Part for BhvBank {}

@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_containers::{read_file_with, write_file, Bnd4, ReadOptions};
-use sb_contract::{AppError, DocId, Project, Result, SaveScope};
+use sb_contract::{AppError, DocId, Project, Result, SaveReport, SaveScope, TaskContext};
 use sb_edit::{is_automatic_save, Edit, PendingFile, SaveFiles};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::VfsPath;
@@ -13,7 +13,35 @@ use sb_scripts::bhv::Bhv;
 use sb_settings::{Localization, Settings};
 
 use super::file::Entry;
-use super::{BhvBank, BhvBinder, BhvFile};
+use super::{BhvBank, BhvBinder, BhvFile, BhvSelection};
+
+/// Saves the [`pending_files`].
+pub(super) fn save(cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
+    let mut unchanged = None;
+    let report = sb_edit::save(cx, |project| {
+        let pending = pending_files(project, scope)?;
+        let bank = project.parts.get::<BhvBank>()?;
+        unchanged = unchanged_file(project, scope).and_then(|doc| Some((doc, bank.binder_of(doc).ok()?.path.clone())));
+        if pending.is_empty() && is_asked_for(scope) {
+            let words = project.shared.get::<Localization>();
+            let shown = shown(project).and_then(|doc| bank.file(doc).ok());
+            let name = shown.map_or(words.get("BHV_Editor_Stub"), BhvFile::key);
+            tracing::info!("{}", words.format("EDITOR_Data_Skip_File_Save", &[&name]));
+        }
+        Ok(pending)
+    })?;
+    // The next save tries it again, also when the setting is off by then
+    if let Some((doc, path)) = unchanged {
+        if report.failed.iter().any(|failed| failed.name == path.as_str()) {
+            // The project can be closed by now
+            let _ = cx.uncancellable().edit(|project| {
+                project.mark_unsaved(doc);
+                Ok(())
+            });
+        }
+    }
+    Ok(report)
+}
 
 /// The binders with unsaved files. `SaveScope::Current` has all of them, too, and with
 /// `BehaviorEditor_Allow_Unmodified_Save` also the file that is shown, unless it is an automatic save.
@@ -21,11 +49,8 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
     let bank = project.parts.get::<BhvBank>()?;
     let documents = project.documents();
     let settings = project.shared.get::<Settings>();
-    let is_unmodified_allowed = matches!(scope, SaveScope::Current { .. })
-        && !is_automatic_save()
-        && settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save;
-    let shown = bank.shown.filter(|_| is_unmodified_allowed);
-    let is_due = |file: &&BhvFile| documents.is_unsaved(file.id) || shown == Some(file.id);
+    let unchanged = unchanged_file(project, scope);
+    let is_due = |file: &&BhvFile| documents.is_unsaved(file.id) || unchanged == Some(file.id);
     let options = ReadOptions { ignore_asserts: settings.program.System_Ignore_Read_Asserts, dcx_fallback: None };
 
     let mut pending = Vec::new();
@@ -36,6 +61,22 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         }
     }
     Ok(pending)
+}
+
+/// The file to save although nothing changed in it.
+fn unchanged_file(project: &Project, scope: SaveScope) -> Option<DocId> {
+    let settings = project.shared.get::<Settings>();
+    let is_allowed = is_asked_for(scope) && settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save;
+    shown(project).filter(|doc| is_allowed && !project.documents().is_unsaved(*doc))
+}
+
+fn shown(project: &Project) -> Option<DocId> {
+    project.parts.get::<BhvSelection>().ok()?.file()
+}
+
+/// Whether the user saves in this editor. Else it is a save of everything, or an automatic one.
+fn is_asked_for(scope: SaveScope) -> bool {
+    matches!(scope, SaveScope::Current { .. }) && !is_automatic_save()
 }
 
 /// A file as it was when the save began.
@@ -70,6 +111,7 @@ fn pending_binder(
     };
     PendingFile::new(binder.path.as_str(), docs, vec![path], write).on_saved(move |project| {
         let Ok(bank) = project.parts.get_mut::<BhvBank>() else { return };
+        bank.saves = bank.saves.wrapping_add(1);
         for (doc, bytes) in saved.lock().drain(..) {
             // It can be closed in the meantime
             if let Ok(file) = bank.file_mut(doc) {
