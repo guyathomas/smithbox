@@ -77,6 +77,35 @@ fn links(flver: &Flver2) -> Vec<[i16; 4]> {
     flver.nodes.iter().map(links).collect()
 }
 
+/// Every bone is once in the chain of its parent, or of those without one, and none is under itself.
+#[track_caller]
+fn assert_linked(flver: &Flver2, what: &str) {
+    let nodes = &flver.nodes;
+    let get = |index: i16| usize::try_from(index).ok().map(|index| &nodes[index]);
+    for parent in -1..nodes.len() as i16 {
+        let children: Vec<i16> =
+            (0..nodes.len() as i16).filter(|index| get(*index).unwrap().parent_index == parent).collect();
+        let is_first = |index: &&i16| get(**index).unwrap().previous_sibling_index == -1;
+        let firsts: Vec<i16> = children.iter().filter(is_first).copied().collect();
+        assert!(firsts.len() == usize::from(!children.is_empty()), "{firsts:?} are first under {parent}, {what}");
+        if let Some(parent) = get(parent) {
+            assert_eq!(parent.first_child_index, firsts.first().copied().unwrap_or(-1), "{what}");
+        }
+        let (mut chain, mut next) = (Vec::new(), firsts.first().copied().unwrap_or(-1));
+        while let Some(node) = get(next) {
+            assert_eq!(node.previous_sibling_index, chain.last().copied().unwrap_or(-1), "before {next}, {what}");
+            chain.push(next);
+            next = node.next_sibling_index;
+        }
+        chain.sort_unstable();
+        assert_eq!(chain, children, "under {parent}, {what}");
+    }
+    for start in nodes {
+        let above = std::iter::successors(get(start.parent_index), |node| get(node.parent_index));
+        assert!(above.take(nodes.len() + 1).count() <= nodes.len(), "{} is under itself, {what}", start.name);
+    }
+}
+
 fn close(a: Vector3, b: Vector3) -> bool {
     (a - b).length() < 1e-4
 }
@@ -348,6 +377,41 @@ fn a_bone_cannot_be_under_itself() {
     check(&world, set(vec![(nodes[1], 3), (nodes[6], 4)]));
     let after = links(&flver(&world, model));
     assert_eq!((after[1][0], after[6]), (0, [4, -1, -1, -1]));
+}
+
+/// C# checks and links each bone while the others have their new parents already.
+#[test]
+fn several_bones_get_new_parents_together() {
+    let (world, model) = World::with_model();
+    let nodes = world.objects(model, ObjectKind::Node);
+    let set = |edits: &[(usize, i16)]| {
+        let edit = |(node, parent): &(usize, i16)| FieldEdit::set_field(nodes[*node], "ParentIndex", *parent);
+        let edits = edits.iter().map(edit).collect();
+        world.read(|project| EditFields::new(project, model, edits)).unwrap().unwrap()
+    };
+    let parents = || flver(&world, model).nodes.iter().map(|node| node.parent_index).collect::<Vec<_>>();
+
+    // Spine can't be under itself. It stays under Pelvis, which so can't go under Spine
+    let (before, both) = (world.read(snapshot), Box::new(set(&[(1, 2), (2, 2)])));
+    let refused = world.try_edit(|project| project.execute(history(VIEW), both)).err().unwrap();
+    assert!(refused.code == ErrorCode::Refused && refused.message.contains("Pelvis"), "{refused}");
+    assert_eq!(world.read(snapshot), before);
+
+    // The first one at the top goes under another
+    check(&world, set(&[(5, -1), (0, 6)]));
+    assert_eq!(parents(), [6, 0, 1, 2, 0, -1, -1]);
+    assert_linked(&flver(&world, model), "with a new first one");
+
+    // Two that change places
+    check(&world, set(&[(1, 2), (2, 0)]));
+    assert_eq!(parents(), [6, 2, 0, 2, 0, -1, -1]);
+    assert_linked(&flver(&world, model), "after the change of places");
+
+    // Two that come before the only one at the top
+    check(&world, set(&[(5, 6)]));
+    check(&world, set(&[(0, -1), (4, -1)]));
+    assert_eq!(parents(), [-1, 2, 0, 2, -1, 6, -1]);
+    assert_linked(&flver(&world, model), "with two more at the top");
 }
 
 #[test]

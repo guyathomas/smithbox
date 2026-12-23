@@ -326,20 +326,27 @@ pub fn link_new_nodes(flver: &mut Flver2, nodes: &[usize]) -> IndexChanges {
 ///
 /// `None`, with nothing changed, if there is no such parent, or if it is the node itself or a descendant.
 pub fn relink_node(flver: &mut Flver2, index: usize, old_parent: i16, new_parent: i16) -> Option<IndexChanges> {
-    let count = flver.nodes.len();
-    if index >= count || i16::try_from(index).is_err() || old_parent == new_parent {
-        return None;
+    let is_moved = old_parent != new_parent && can_be_under(&flver.nodes, index, new_parent);
+    is_moved.then(|| move_to_chain(flver, index, old_parent, new_parent))
+}
+
+/// Whether a node can have this parent: there is one, or it is -1, and it is neither the node itself nor a descendant.
+pub(super) fn can_be_under(nodes: &[Node], index: usize, parent: i16) -> bool {
+    if index >= nodes.len() || i16::try_from(index).is_err() {
+        return false;
     }
-    let parent = find(new_parent, count);
-    if new_parent != -1 && is_self_or_descendant(&flver.nodes, index, parent?) {
-        return None;
-    }
+    parent == -1 || find(parent, nodes.len()).is_some_and(|parent| !is_self_or_descendant(nodes, index, parent))
+}
+
+/// [`relink_node`] for a parent that is known to be fine.
+pub(super) fn move_to_chain(flver: &mut Flver2, index: usize, old_parent: i16, new_parent: i16) -> IndexChanges {
     let mut changes = IndexChanges::default();
     unlink(flver, index, old_parent, &mut changes);
     changes.set(flver, Place::NodeNextSibling(index), -1);
     changes.set(flver, Place::NodePreviousSibling(index), -1);
+    let parent = find(new_parent, flver.nodes.len());
     link_under(flver, index, parent, &mut changes);
-    Some(changes)
+    changes
 }
 
 /// Puts a node without links to the end of the chain under a parent, or of the nodes without one.
