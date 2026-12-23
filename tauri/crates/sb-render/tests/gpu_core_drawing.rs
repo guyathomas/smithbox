@@ -4,6 +4,7 @@ mod common;
 
 use common::{gpu, TestGpu};
 use sb_render::gpu_core::*;
+use wgpu::util::DeviceExt;
 use wgpu::{ShaderStages, TextureDimension, TextureFormat, TextureViewDimension};
 
 fn pipelines(gpu: &TestGpu, files: &'static [ShaderFile]) -> Pipelines {
@@ -73,6 +74,67 @@ fn a_pipeline_has_all_of_its_description() {
     desc.primitive.cull_mode = None;
     desc.vertex = "vs_nothing";
     assert_eq!(drawn(&desc), [[0; 4]; 2]);
+}
+
+/// As shadows and decals are drawn: no colour, the depth moved, and here one vertex buffer element for each instance
+#[test]
+fn depth_can_be_drawn_alone_and_moved() {
+    let Some(gpu) = gpu() else { return };
+    const FILES: ShaderFiles = &[(
+        "Depth.wgsl",
+        "@vertex fn vs_main(@location(0) place: vec2<f32>, @builtin(vertex_index) index: u32) -> @builtin(position) vec4<f32> {
+            var corners = array<vec2<f32>, 3>(vec2<f32>(-0.4, -4.0), vec2<f32>(0.4, -4.0), vec2<f32>(0.0, 4.0));
+            return vec4<f32>(corners[index] + vec2<f32>(place.x, 0.0), place.y, 1.0);
+        }",
+    )];
+    let pipelines = pipelines(&gpu, FILES);
+    let format = TextureFormat::Depth32Float;
+    let mut desc = RenderPipelineDesc::new(ShaderKey::new("Depth"), vec![], TextureFormat::Rgba8Unorm);
+    desc.fragment = None;
+    desc.targets.clear();
+    desc.vertices = Some(VertexLayout {
+        stride: 8,
+        step: wgpu::VertexStepMode::Instance,
+        attributes: wgpu::vertex_attr_array![0 => Float32x2].to_vec(),
+    });
+    desc.depth = Some(wgpu::DepthStencilState {
+        format,
+        depth_write_enabled: Some(true),
+        depth_compare: Some(wgpu::CompareFunction::Always),
+        stencil: Default::default(),
+        bias: Default::default(),
+    });
+    let places = gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+        label: None,
+        contents: bytemuck::cast_slice(&[-0.5f32, 0.25, 0.5, 0.5]),
+        usage: wgpu::BufferUsages::VERTEX,
+    });
+    let drawn = |desc: &RenderPipelineDesc| -> Vec<f32> {
+        let target = gpu.target(2, 1, format);
+        let pipeline = pipelines.render(desc).unwrap();
+        let mut encoder = gpu.encoder();
+        {
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: &target.create_view(&Default::default()),
+                    depth_ops: Some(wgpu::Operations { load: wgpu::LoadOp::Clear(0.0), store: wgpu::StoreOp::Store }),
+                    stencil_ops: None,
+                }),
+                ..Default::default()
+            });
+            pass.set_pipeline(&pipeline);
+            pass.set_vertex_buffer(0, places.slice(..));
+            pass.draw(0..3, 0..2);
+        }
+        gpu.submit(encoder);
+        bytemuck::pod_collect_to_vec(&read_texture(&gpu, &target).unwrap().bytes)
+    };
+    assert_eq!(drawn(&desc), [0.25, 0.5]);
+
+    // Counted in the smallest steps that a depth of this size can have, here 2^-25 and 2^-24
+    desc.depth.as_mut().unwrap().bias.constant = 1 << 21;
+    let moved = drawn(&desc);
+    assert!((moved[0] - 0.3125).abs() < 0.001 && (moved[1] - 0.625).abs() < 0.001, "{moved:?}");
 }
 
 /// Each sampler, in a volume and in a texture whose levels have other colours

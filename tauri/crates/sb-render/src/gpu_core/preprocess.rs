@@ -336,6 +336,13 @@ mod tests {
     }
 
     #[test]
+    fn what_is_not_used_does_nothing() {
+        const SOURCE: &str = "#ifdef A\nenable f16;\n#if broken\na\n#elif broken too\n#endif\n#endif\nend";
+        assert_eq!(one(SOURCE, &[]).unwrap(), "end\n");
+        assert!(one(SOURCE, &["A"]).unwrap_err().contains(":3: "));
+    }
+
+    #[test]
     fn nested_parts_need_all_around_them() {
         const SOURCE: &str =
             "#ifdef A\n#ifdef B\nab\n#else\na\n#endif\n#else\n#ifndef B\nneither\n#else\nb\n#endif\n#endif";
