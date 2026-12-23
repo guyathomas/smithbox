@@ -124,21 +124,31 @@ impl<'a> Reader<'a> {
         Ok(())
     }
 
-    /// Advances to the next multiple of the alignment.
-    pub fn pad(&mut self, align: i64) {
-        self.pad_relative(0, align);
+    /// A reader for other data, such as a decompressed block, that treats asserts the same way.
+    pub fn nested<'b>(&self, big_endian: bool, data: &'b [u8]) -> Reader<'b> {
+        Reader { ignore_asserts: self.ignore_asserts, ..Reader::new(big_endian, data) }
+    }
+
+    /// Advances to the next multiple of the alignment. Fails if the alignment is zero.
+    pub fn pad(&mut self, align: i64) -> Result<()> {
+        self.pad_relative(0, align)
     }
 
     /// Advances to the next multiple of the alignment, counted from the start position.
-    pub fn pad_relative(&mut self, start: i64, align: i64) {
-        let remainder = (self.position - start) % align;
-        if remainder > 0 {
-            self.position += align - remainder;
+    pub fn pad_relative(&mut self, start: i64, align: i64) -> Result<()> {
+        if align == 0 {
+            return Err(Error::invalid_data(format!("Alignment of zero at 0x{:X}", self.position)));
         }
+        let remainder = self.position.wrapping_sub(start).wrapping_rem(align);
+        if remainder > 0 {
+            self.skip(align.wrapping_sub(remainder));
+        }
+        Ok(())
     }
 
+    /// Any position is allowed: a position outside the data makes the next read fail.
     pub fn skip(&mut self, count: i64) {
-        self.position += count;
+        self.position = self.position.wrapping_add(count);
     }
 
     fn assert_hex<T: PartialEq + Copy + UpperHex>(&self, value: T, name: &str, options: &[T]) -> Result<T> {
@@ -150,7 +160,10 @@ impl<'a> Reader<'a> {
     }
 
     fn assert_plain<T: PartialEq + Copy + Debug>(&self, value: T, name: &str, options: &[T]) -> Result<T> {
-        if self.ignore_asserts || options.contains(&value) {
+        // Only NaN isn't equal to itself. An asserted NaN matches any NaN, as in .NET.
+        #[allow(clippy::eq_op)]
+        let is_nan = |v: T| v != v;
+        if self.ignore_asserts || options.iter().any(|&o| o == value || (is_nan(o) && is_nan(value))) {
             return Ok(value);
         }
         let expected: Vec<String> = options.iter().map(|o| format!("{o:?}")).collect();
@@ -211,6 +224,10 @@ impl<'a> Reader<'a> {
     }
 
     pub fn read_i8s(&mut self, count: usize) -> Result<Vec<i8>> {
+        // Like the other arrays, an empty one can be read anywhere
+        if count == 0 {
+            return Ok(Vec::new());
+        }
         Ok(self.take(count)?.iter().map(|&b| b as i8).collect())
     }
 
@@ -360,10 +377,11 @@ impl<'a> Reader<'a> {
         Ok(encoding::decode_shift_jis(&bytes[..end]))
     }
 
-    /// Reads a null-terminated UTF-16 string in a fixed-size field.
+    /// Reads a null-terminated UTF-16 string in a fixed-size field. Without a terminator the whole field is read, with
+    /// a last odd byte as U+FFFD.
     pub fn read_fix_str_w(&mut self, size: usize) -> Result<String> {
         let bytes = self.take(size)?;
-        let end = bytes.as_chunks().0.iter().position(|c| c == &[0, 0]).map_or(size & !1, |i| i * 2);
+        let end = bytes.as_chunks().0.iter().position(|c| c == &[0, 0]).map_or(size, |i| i * 2);
         Ok(encoding::decode_utf16(&bytes[..end], self.big_endian))
     }
 
@@ -453,5 +471,29 @@ mod tests {
         assert_eq!(br.read_fix_str(7).unwrap(), "ab");
         br.skip(1);
         assert_eq!(br.read_fix_str_w(5).unwrap(), "a");
+    }
+
+    #[test]
+    fn extreme_positions_fail_on_the_next_read() {
+        for (position, start, align) in
+            [(i64::MAX, 0, 16), (-2, i64::MAX, 16), (i64::MIN, 0, -1), (i64::MIN, 1, i64::MIN), (i64::MAX, -1, 3)]
+        {
+            let mut br = Reader::new(false, &[0; 4]);
+            br.set_position(position);
+            br.pad_relative(start, align).unwrap();
+            assert!(br.read_u8().is_err());
+        }
+        let mut br = Reader::new(false, &[0; 4]);
+        br.set_position(i64::MAX);
+        br.skip(1);
+        assert!(br.read_u8().is_err());
+        assert!(Reader::new(false, &[0; 4]).pad(0).is_err());
+    }
+
+    #[test]
+    fn nested_readers_keep_ignoring_asserts() {
+        let mut br = Reader::new(false, &[]);
+        br.ignore_asserts = true;
+        assert_eq!(br.nested(true, &[0, 5]).assert_u16(&[1]).unwrap(), 5);
     }
 }

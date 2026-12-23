@@ -1,6 +1,9 @@
 use crate::{encoding, Color, Error, Quaternion, Result, Vector2, Vector3, Vector4};
 use std::collections::HashMap;
 
+/// The most a file can hold: 2 GiB, as in .NET.
+const MAX_LENGTH: u64 = i32::MAX as u64;
+
 /// Writes binary data in either byte order, with reserved values that are filled in later.
 #[derive(Debug, Default)]
 pub struct Writer {
@@ -49,9 +52,14 @@ impl Writer {
         self.position as i64
     }
 
-    /// Moving past the end leaves a gap of zeroes once something is written there.
-    pub fn set_position(&mut self, position: i64) {
-        self.position = usize::try_from(position).expect("writer position is never negative");
+    /// Moving past the end leaves a gap of zeroes once something is written there. Fails for
+    /// a negative position, or one past the 2 GiB a file can hold.
+    pub fn set_position(&mut self, position: i64) -> Result<()> {
+        match u64::try_from(position) {
+            Ok(position) if position <= MAX_LENGTH => self.position = position as usize,
+            _ => return Err(Error::invalid_operation(format!("Can't write at position {position}"))),
+        }
+        Ok(())
     }
 
     pub fn length(&self) -> i64 {
@@ -104,9 +112,11 @@ impl Writer {
         self.position = position;
     }
 
-    pub fn step_in(&mut self, offset: i64) {
-        self.steps.push(self.position);
-        self.set_position(offset);
+    pub fn step_in(&mut self, offset: i64) -> Result<()> {
+        let position = self.position;
+        self.set_position(offset)?;
+        self.steps.push(position);
+        Ok(())
     }
 
     pub fn step_out(&mut self) -> Result<()> {
@@ -115,24 +125,31 @@ impl Writer {
         Ok(())
     }
 
-    /// Writes zeroes up to the next multiple of the alignment.
-    pub fn pad(&mut self, align: i64) {
-        self.pad_relative(0, align);
+    /// Writes zeroes up to the next multiple of the alignment. Fails if the alignment is zero.
+    pub fn pad(&mut self, align: i64) -> Result<()> {
+        self.pad_relative(0, align)
     }
 
     /// Writes zeroes up to the next multiple of the alignment, counted from the start position.
-    pub fn pad_relative(&mut self, start: i64, align: i64) {
-        while (self.position() - start) % align > 0 {
-            self.write_u8(0);
+    pub fn pad_relative(&mut self, start: i64, align: i64) -> Result<()> {
+        if align == 0 {
+            return Err(Error::invalid_operation("Can't pad to an alignment of zero"));
         }
+        let remainder = self.position().wrapping_sub(start).wrapping_rem(align);
+        if remainder > 0 {
+            let count = align.unsigned_abs() - remainder as u64;
+            if count > MAX_LENGTH.saturating_sub(self.position as u64) {
+                return Err(Error::invalid_operation(format!("Can't pad to an alignment of {align}")));
+            }
+            self.write_pattern(count as usize, 0);
+        }
+        Ok(())
     }
 
     // ---- Booleans and bytes ----
 
+    /// Fills any gap before the position, also when there are no bytes to write.
     pub fn write_bytes(&mut self, bytes: &[u8]) {
-        if bytes.is_empty() {
-            return;
-        }
         let end = self.position + bytes.len();
         if self.position == self.data.len() {
             self.data.extend_from_slice(bytes);
@@ -201,14 +218,14 @@ impl Writer {
 
     /// Writes a map ID backwards, with its last part as binary-coded decimal when it fits.
     pub fn write_map_id_bytes(&mut self, bytes: &[i8]) {
-        let mut bytes = bytes.to_vec();
+        let mut bytes: Vec<u8> = bytes.iter().map(|&b| b as u8).collect();
         if let Some(last) = bytes.last_mut() {
-            if (0..=99).contains(last) {
-                *last = (((*last / 10) << 4) as u8 | (*last % 10) as u8) as i8;
+            if *last <= 99 {
+                *last = ((*last / 10) << 4) | (*last % 10);
             }
         }
         bytes.reverse();
-        self.write_i8s(&bytes);
+        self.write_bytes(&bytes);
     }
 
     // ---- Numbers ----
@@ -361,6 +378,21 @@ mod tests {
         bw.write_fix_str("ab", 5, 0x20);
         bw.write_fix_str("abcdef", 3, 0);
         assert_eq!(bw.finish().unwrap(), b"ab\0  abc");
+    }
+
+    #[test]
+    fn unusable_positions_and_alignments_fail() {
+        let mut bw = Writer::new(false);
+        bw.write_u8(1);
+        for position in [-1, i64::MIN, i64::MAX, 1 << 32] {
+            assert!(bw.set_position(position).is_err());
+            assert!(bw.step_in(position).is_err());
+        }
+        assert!(bw.step_out().is_err());
+        for align in [0, i64::MAX, i64::MIN, 1 << 40] {
+            assert!(bw.pad(align).is_err());
+        }
+        assert_eq!(bw.finish().unwrap(), [1]);
     }
 
     #[test]

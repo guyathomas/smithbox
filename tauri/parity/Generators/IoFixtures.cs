@@ -55,6 +55,8 @@ public sealed class IoFixtures : IFixtureGenerator
             Utf16LoneSurrogate = Encoding.Unicode.GetString([0x00, 0xD8, 0x41, 0])
         });
 
+        EdgeCases(fixtures);
+
         foreach (var bigEndian in new[] { false, true })
         {
             var bw = new BinaryWriterEx(bigEndian);
@@ -83,6 +85,73 @@ public sealed class IoFixtures : IFixtureGenerator
             bw.PadRelative(3, 16);
             fixtures.Bytes(bigEndian ? "writer_be.bin" : "writer_le.bin", bw.FinishBytes());
         }
+    }
+
+    /// <summary>Reader and writer cases that are easy to get wrong: odd fields, padding and gaps past the end.</summary>
+    private static void EdgeCases(Fixtures fixtures)
+    {
+        byte[] field = [0x61, 0, 0x62, 0, 0x63, 0x30, 0, 0, 0x64, 0];
+        var fixStrW = new List<object>();
+        for (int start = 0; start < field.Length; start++)
+        {
+            for (int size = 0; size <= field.Length - start; size++)
+            {
+                foreach (var bigEndian in new[] { false, true })
+                {
+                    var br = new BinaryReaderEx(bigEndian, field) { Position = start };
+                    fixStrW.Add(new { start, size, bigEndian, text = br.ReadFixStrW(size), end = br.Position });
+                }
+            }
+        }
+
+        var pads = new List<object>();
+        foreach (var position in new long[] { 0, 1, 15, 16, 17 })
+        {
+            foreach (var start in new long[] { 0, 3, 20 })
+            {
+                foreach (var align in new[] { 1, 4, 16, -4 })
+                {
+                    var br = new BinaryReaderEx(false, field) { Position = position };
+                    br.PadRelative(start, align);
+                    pads.Add(new { position, start, align, end = br.Position });
+                }
+            }
+        }
+
+        var gaps = new Dictionary<string, int[]>();
+        void Gap(string name, Action<BinaryWriterEx> write)
+        {
+            var bw = new BinaryWriterEx(false);
+            bw.WriteByte(1);
+            bw.Position = 8;
+            write(bw);
+            gaps[name] = bw.FinishBytes().Select(b => (int)b).ToArray();
+        }
+
+        Gap("nothing", _ => { });
+        Gap("byte", bw => bw.WriteByte(2));
+        Gap("bytes", bw => bw.WriteBytes(Array.Empty<byte>()));
+        Gap("sbytes", bw => bw.WriteSBytes(Array.Empty<sbyte>()));
+        Gap("ascii", bw => bw.WriteASCII(""));
+        Gap("shiftJis", bw => bw.WriteShiftJIS(""));
+        Gap("utf16", bw => bw.WriteUTF16(""));
+        Gap("fixStr", bw => bw.WriteFixStr("", 0));
+        Gap("pattern", bw => bw.WritePattern(0, 0));
+        Gap("mapId", bw => bw.WriteMapIDBytes([]));
+
+        var nan = new BinaryWriterEx(false);
+        nan.WriteSingle(float.NaN);
+        var asserted = new BinaryReaderEx(false, nan.FinishBytes()).AssertSingle(float.NaN);
+
+        fixtures.Json("edge_cases.json", new
+        {
+            field = field.Select(b => (int)b).ToArray(),
+            fixStrW,
+            pads,
+            gaps,
+            nanAssertPasses = float.IsNaN(asserted),
+            emptySBytesPastTheEnd = new BinaryReaderEx(false, field).GetSBytes(100, 0).Length
+        });
     }
 
     private static void Append(BinaryWriter writer, string text)

@@ -1,6 +1,7 @@
 //! Compares with fixtures written by the C# library (tauri/parity).
 
-use sb_io::{encoding, Writer};
+use sb_io::{encoding, Reader, Writer};
+use serde_json::Value;
 
 fn fixture(name: &str) -> Vec<u8> {
     std::fs::read(format!("{}/tests/fixtures/{name}", env!("CARGO_MANIFEST_DIR"))).unwrap()
@@ -57,7 +58,7 @@ fn shift_jis_encoding_matches_dotnet() {
 
 #[test]
 fn text_edge_cases_match_dotnet() {
-    let json: serde_json::Value = serde_json::from_slice(&fixture("text.json")).unwrap();
+    let json: Value = serde_json::from_slice(&fixture("text.json")).unwrap();
     let bytes =
         |key: &str| -> Vec<u8> { json[key].as_array().unwrap().iter().map(|v| v.as_u64().unwrap() as u8).collect() };
     assert_eq!(encoding::decode_ascii(&[0x41, 0x80, 0xFF]), json["AsciiDecode"]);
@@ -72,7 +73,7 @@ fn writer_matches_dotnet() {
     for (big_endian, name) in [(false, "writer_le.bin"), (true, "writer_be.bin")] {
         let mut bw = Writer::new(big_endian);
         bw.write_u8(0xAB);
-        bw.pad(4);
+        bw.pad(4).unwrap();
         bw.reserve_i32("a").unwrap();
         bw.varint_long = true;
         bw.reserve_varint("v").unwrap();
@@ -93,7 +94,58 @@ fn writer_matches_dotnet() {
         bw.fill_i32("a", 0x01020304).unwrap();
         bw.varint_long = true;
         bw.fill_varint("v", 0x0102030405060708).unwrap();
-        bw.pad_relative(3, 16);
+        bw.pad_relative(3, 16).unwrap();
         assert_eq!(bw.finish().unwrap(), fixture(name), "{name}");
     }
+}
+
+/// A write past the end of the data, by its name in the fixture.
+type GapWrite = (&'static str, fn(&mut Writer));
+
+#[test]
+fn edge_cases_match_dotnet() {
+    let json: Value = serde_json::from_slice(&fixture("edge_cases.json")).unwrap();
+    let int = |v: &Value| v.as_i64().unwrap();
+    let bytes = |v: &Value| -> Vec<u8> { v.as_array().unwrap().iter().map(|b| int(b) as u8).collect() };
+    let field = bytes(&json["field"]);
+
+    for case in json["fixStrW"].as_array().unwrap() {
+        let mut br = Reader::new(case["bigEndian"].as_bool().unwrap(), &field);
+        br.set_position(int(&case["start"]));
+        assert_eq!(br.read_fix_str_w(int(&case["size"]) as usize).unwrap(), case["text"], "{case}");
+        assert_eq!(br.position(), int(&case["end"]), "{case}");
+    }
+
+    for case in json["pads"].as_array().unwrap() {
+        let mut br = Reader::new(false, &field);
+        br.set_position(int(&case["position"]));
+        br.pad_relative(int(&case["start"]), int(&case["align"])).unwrap();
+        assert_eq!(br.position(), int(&case["end"]), "{case}");
+    }
+
+    let writes: [GapWrite; 10] = [
+        ("nothing", |_| {}),
+        ("byte", |bw| bw.write_u8(2)),
+        ("bytes", |bw| bw.write_bytes(&[])),
+        ("sbytes", |bw| bw.write_i8s(&[])),
+        ("ascii", |bw| bw.write_ascii("", false)),
+        ("shiftJis", |bw| bw.write_shift_jis("", false)),
+        ("utf16", |bw| bw.write_utf16("", false)),
+        ("fixStr", |bw| bw.write_fix_str("", 0, 0)),
+        ("pattern", |bw| bw.write_pattern(0, 0)),
+        ("mapId", |bw| bw.write_map_id_bytes(&[])),
+    ];
+    let gaps = json["gaps"].as_object().unwrap();
+    assert_eq!(gaps.len(), writes.len());
+    for (name, write) in writes {
+        let mut bw = Writer::new(false);
+        bw.write_u8(1);
+        bw.set_position(8).unwrap();
+        write(&mut bw);
+        assert_eq!(bw.finish().unwrap(), bytes(&gaps[name]), "{name}");
+    }
+
+    let nan = f32::NAN.to_le_bytes();
+    assert_eq!(Reader::new(false, &nan).assert_f32(&[f32::NAN]).is_ok(), json["nanAssertPasses"]);
+    assert_eq!(Reader::new(false, &field).get_i8s(100, 0).unwrap().len() as i64, int(&json["emptySBytesPastTheEnd"]));
 }

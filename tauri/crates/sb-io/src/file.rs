@@ -20,7 +20,14 @@ pub trait SoulsFile: Sized {
 
     /// Reads uncompressed data.
     fn from_bytes(data: &[u8]) -> Result<Self> {
-        Self::read_from(&mut Reader::new(false, data))
+        Self::from_bytes_with(data, false)
+    }
+
+    /// Reads uncompressed data, accepting unexpected values if the "Ignore asserts" setting is on.
+    fn from_bytes_with(data: &[u8], ignore_asserts: bool) -> Result<Self> {
+        let mut br = Reader::new(false, data);
+        br.ignore_asserts = ignore_asserts;
+        Self::read_from(&mut br)
     }
 
     /// Writes uncompressed data.
