@@ -225,3 +225,27 @@ fn effects_that_cannot_be_written_fail() {
     missing_state.transitions[transition].target_state = Some(id);
     assert!(missing_state.to_bytes().is_ok());
 }
+
+/// A container is written for each list of actions it is in, so this one would take 100 MB. The games have no such effects.
+#[test]
+fn effects_that_would_grow_out_of_hand_fail() {
+    let mut file = Fxr1::default();
+    let node = file.nodes.push(Node::IntNode { value: 1 });
+    let empty = file.containers.push(Container::default());
+    let large = file.containers.push(Container { nodes: vec![Some(node); 5000], ..Container::default() });
+    let action = file.actions.push(Action { action_type: 1, container: large });
+    let states =
+        (0..5000).map(|_| file.states.push(State { transitions: Vec::new(), actions: vec![action] })).collect();
+    file.root = Some(file.nodes.push(Node::EffectCreateNode133 {
+        effect_id: 1,
+        v2_unk10: 0,
+        v2_unk18: 0,
+        v2_unk20: 0,
+        unk: 0,
+        container1: empty,
+        container2: Some(empty),
+        states,
+        v2_node: None,
+    }));
+    assert!(file.to_bytes().is_err());
+}

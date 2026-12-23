@@ -76,6 +76,11 @@ public sealed class Generator
             if (type.IsAbstract || !type.IsAssignableTo(param.Entry))
                 continue;
             lists[type] = property.Name;
+            if (property.GetValue(instance) == null)
+            {
+                Report.Add(param.Type, $"a new one has no {property.Name}");
+                property.SetValue(instance, Activator.CreateInstance(property.PropertyType));
+            }
             ((System.Collections.IList)property.GetValue(instance)).Add(Activator.CreateInstance(type));
         }
         var entries = (System.Collections.IEnumerable)param.Type.GetMethod("GetEntries").Invoke(instance, null);
@@ -93,6 +98,7 @@ public sealed class Generator
     private void Layouts(Param param)
     {
         var entry = param.Entry;
+        _layout.Kinds = [.. param.Kinds.Select(k => (k.Type.Name, k.Number, k.New))];
         var write = _source.Method(entry, "Write");
         param.Head = new(entry, [("", Merged(entry, Names.Snake(entry.Name), _layout.Body(entry, _source.Reader(entry), false), _layout.Body(entry, write, true)))]);
         foreach (var kind in param.Kinds)

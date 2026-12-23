@@ -18,10 +18,10 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 |---|---|
 | Milestone 1: `sb-io`, C# reference data (`parity`) | Merged, PR #1 |
 | Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
-| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open. It is also on this branch |
+| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open: CI is green, its review was still running. It is also on this branch |
 | `parity-app`: reference data from the C# application itself | On this branch only |
 | Remaining file formats | Being written: `unfinished/` |
-| Shared design (`docs/architecture.md`) | Being written. Missing here means it wasn't finished |
+| Shared design (`docs/architecture.md`) and order of work (`docs/waves.md`) | First version. Critics were still checking it |
 | The application, every editor, the 3D view | Not started. There is nothing to run yet |
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
@@ -48,6 +48,8 @@ root).
 - `map-<area>.md`: what the C# does in each area, with file names, formats and rules that existing projects depend on.
 - `packages/<area>.md`: the work split into pieces that one agent can finish, with their dependencies and how to check
   them. 257 in total.
+- `architecture.md`: the design all pieces share. Read it before writing anything above the file formats.
+- `waves.md`: every package in the order to do them, and the pull request each group becomes.
 - `decisions.md`: choices the design has to fit.
 
 ### Next, in this order
@@ -59,9 +61,9 @@ root).
 4. These need nothing but the crates above, so they can all run at once: `core-vfs`, `core-settings`, `param-assets`,
    `maptools-recast`, `havok-anim-codec`, `havok-geometry-read`, `visual-texture-codec`, `visual-fbx`,
    `renderer-gpu-core`, `script-luadec-core`, `script-lua50-compiler`, `script-sound-formats`.
-5. The foundation: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor from
-   end to end. This is the first thing the maintainer can run, on Windows with real game files.
-6. The other editors, in parallel.
+5. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
+   from end to end. `arch-scaffold` runs first and alone, since it creates every crate and folder. This is the first thing the maintainer can run, on Windows with real game files.
+6. The later waves, in parallel.
 
 The 3D view: draw in Rust with wgpu and send finished frames to the page (`map-renderer.md`). How fast that is hasn't been
 measured. Do that before building on it (`renderer-presenter`).

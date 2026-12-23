@@ -23,7 +23,7 @@ impl SoulsFile for NoJumpWall {
         br.set_position(list_offset);
         let keys_offset = br.read_i64()?;
         let count = br.read_i64()?;
-        let count = usize::try_from(count).map_err(|_| Error::invalid_data(format!("Bad count: {count}")))?;
+        let count = usize::try_from(count).map_err(|_| Error::invalid_data(format!("Bad count: 0x{count:X}")))?;
 
         br.set_position(keys_offset);
         Ok(Self { shape_keys: br.read_u32s(count)? })

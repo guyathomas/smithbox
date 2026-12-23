@@ -50,7 +50,8 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
             }
         }
         (Value::Number(a), Value::Number(b)) if a.is_f64() || b.is_f64() => {
-            if a.as_f64().map(|v| v as f32) != b.as_f64().map(|v| v as f32) {
+            // By their bits, to tell 0 and -0 apart
+            if a.as_f64().map(|v| (v as f32).to_bits()) != b.as_f64().map(|v| (v as f32).to_bits()) {
                 differences.push(format!("{path}: {a} in C#, {b} here"));
             }
         }
@@ -137,7 +138,7 @@ fn mpw() {
 
 #[test]
 fn msld() {
-    check_files::<Msld>("msld", 3, |file| {
+    check_files::<Msld>("msld", 4, |file| {
         let expand = |area: &sb_mapfiles::msld::Area| {
             let mut area = area.clone();
             area.expand_bounds_to_edges(0.01);
@@ -224,7 +225,7 @@ fn clm2() {
 
 #[test]
 fn hkxpwv() {
-    check_files::<Hkxpwv>("hkxpwv", 22, no_extra);
+    check_files::<Hkxpwv>("hkxpwv", 23, no_extra);
 }
 
 #[test]

@@ -382,6 +382,10 @@ public sealed class MapFilesFixtures : IFixtureGenerator
             Version = Int(), Hash = UInt(), Areas = [Area(3), Area(0), Area(1), close, Area(2)]
         }, Expanded);
         File("msld/no_edges", new MSLD { Areas = [Area(0)] }, Expanded);
+        // -0 is lower than 0. The heights keep it apart in the upper bound as well
+        var zeros = new MSLD.Area { BoundsMin = Vector3.One, BoundsMax = -Vector3.One };
+        zeros.Edges.Add(new MSLD.Edge { Start = new Vector3(0, -0f, 0), End = new Vector3(-0f, 0, -0f), Height = -0f });
+        File("msld/zeros", new MSLD { Areas = [zeros] }, Expanded);
     }
 
     private void MfrFiles()
@@ -632,6 +636,9 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         ambiguous.RagdollBoneEntries[0].Unk10 = 0;
         File("hkxpwv/ds3_like_bb", ambiguous);
         File("hkxpwv/new", new HKXPWV());
+        var unknown2 = new HKXPWV();
+        Set(unknown2, "UnkC", 2u);
+        File("hkxpwv/unk_c_2", unknown2);
     }
 
     #region Damaged files

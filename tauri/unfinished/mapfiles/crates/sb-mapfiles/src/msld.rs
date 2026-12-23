@@ -83,6 +83,19 @@ impl Default for Edge {
     }
 }
 
+/// Like .NET's, unlike Rust's: NaN if either is, and -0 is lower than 0.
+fn min(a: f32, b: f32) -> f32 {
+    if a.is_nan() || !b.is_nan() && a.total_cmp(&b).is_le() {
+        a
+    } else {
+        b
+    }
+}
+
+fn max(a: f32, b: f32) -> f32 {
+    -min(-a, -b)
+}
+
 /// Returns the count of the section.
 fn read_section_header(br: &mut Reader, r#type: i32) -> Result<i32> {
     br.assert_i32(&[r#type])?;
@@ -194,15 +207,13 @@ impl Area {
     /// wider than the edges, so they are never shrunk, and a tolerance (0.01 in the Map Editor) keeps edges that are
     /// outside them by a rounding error from changing them.
     pub fn expand_bounds_to_edges(&mut self, tolerance: f32) {
-        // Neither changes the bound for a NaN
         let lower = |bound: &mut f32, a: f32, b: f32| {
-            let value = if a.is_nan() || b.is_nan() { f32::NAN } else { a.min(b) };
-            if value < *bound - tolerance {
-                *bound = value;
+            if min(a, b) < *bound - tolerance {
+                *bound = min(a, b);
             }
         };
         let higher = |bound: &mut f32, a: f32, b: f32, height: f32| {
-            let value = if a.is_nan() || b.is_nan() { f32::NAN } else { a.max(b) } + height;
+            let value = max(a, b) + height;
             if value > *bound + tolerance {
                 *bound = value;
             }

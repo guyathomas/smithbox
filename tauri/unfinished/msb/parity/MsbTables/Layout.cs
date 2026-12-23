@@ -85,7 +85,7 @@ public sealed class Layout(Source source, Type game, Report report)
         // Loops fill an array made just before; nested objects have their own GetNames
         if (Regex.IsMatch(text, @"^\w+ = new string\[|^base\.GetNames\(|^\w+\.GetNames\(|is MSB\.Shape\.Composite"))
             return;
-        var match = Regex.Match(text, @"^(?<name>\w+)(\[\w+\])? = (MSB\.)?FindNames?(?<sub>InSubType)?\((?<list>[\w.]+), (typeof\((?<of>[\w.]+)\), )?(?<index>\w+)(\[\w+\])?\);$");
+        var match = Regex.Match(text, @"^(?<name>\w+)(\[\w+\])? = (MSB\.)?FindNames?(?<sub>InSubType)?\((?<list>[\w.]+(\.FindAll\(e => .*?\)\))?), (typeof\((?<of>[\w.]+)\), )?(?<index>\w+)(\[\w+\])?\);$");
         if (match.Success && List(match.Groups["list"].Value, match.Groups["of"].Value) is { } list)
             result[match.Groups["index"].Value] = new(match.Groups["name"].Value, list, match.Groups["sub"].Success, false);
         else
@@ -97,7 +97,7 @@ public sealed class Layout(Source source, Type game, Report report)
         var text = Clean(statement);
         if (Regex.IsMatch(text, @"^\w+ = new \w+\[|^base\.GetIndices\(|^\w+\.GetIndices\(|is MSB\.Shape\.Composite"))
             return;
-        var match = Regex.Match(text, @"^(?<index>\w+)(\[\w+\])? = (\(\w+\))?(MSB\.)?Find(Index|Indices|ShortIndices)(?<sub>OfSubType)?\((?<this>this, )?(?<list>[\w.]+), (typeof\((?<of>[\w.]+)\), )?(?<name>\w+)(\[\w+\])?\);$");
+        var match = Regex.Match(text, @"^(?<index>\w+)(\[\w+\])? = (\(\w+\))?(MSB\.)?Find(Index|Indices|ShortIndices)(?<sub>OfSubType)?\((?<this>this, )?(?<list>[\w.]+(\.FindAll\(e => .*?\)\))?), (typeof\((?<of>[\w.]+)\), )?(?<name>\w+)(\[\w+\])?\);$");
         if (!match.Success)
         {
             report.Add(type, $"GetIndices has a statement that needs a hook: {text}");
@@ -120,6 +120,8 @@ public sealed class Layout(Source source, Type game, Report report)
     /// <summary><c>entries.Parts</c> is Parts, <c>msb.Events.PatrolInfo</c> the kind of that list: Events.PatrolInfo.</summary>
     private string List(string text, string of)
     {
+        if (Regex.Match(text, @"^entries\.(\w+)\.FindAll\(e => e\.GetType\(\) == typeof\(([\w.]+)\)\)$") is { Success: true } all)
+            return $"{all.Groups[1].Value}.{all.Groups[2].Value.Split('.')[^1]}";
         var parts = text.Split('.');
         if (parts[0] == "entries" && parts.Length == 2)
             return of == "" ? parts[1] : $"{parts[1]}.{of.Split('.')[^1]}";
@@ -207,6 +209,15 @@ public sealed class Layout(Source source, Type game, Report report)
                 Checks(result, check.Statement);
                 continue;
             }
+            // X = br.GetUTF16(start + xOffset)
+            if (!write && Regex.Match(text, @"^(\w+) = br\.Get(UTF16|ShiftJIS|ASCII)\(\w+ \+ (\w+)\);$") is { Success: true } aside
+                && Member(type, aside.Groups[1].Value) is { } textMember)
+            {
+                Used.Add(textMember);
+                var name = aside.Groups[3].Value;
+                result.Add(new Op { Text = $"at({name})", Key = "at", Label = name, Body = [Text(textMember, aside.Groups[2].Value, text)], Source = text });
+                continue;
+            }
             if (Jump(statement, write) is { } label)
             {
                 var at = new Op { Text = $"at({label})", Key = "at", Label = label, Body = [], Source = text };
@@ -216,7 +227,7 @@ public sealed class Layout(Source source, Type game, Report report)
             }
             if (statement is IfStatementSyntax conditional && ConditionalJump(type, conditional, write) is { } jump)
             {
-                result.Add(jump);
+                result.AddRange(jump);
                 current = result;
                 continue;
             }
@@ -242,17 +253,28 @@ public sealed class Layout(Source source, Type game, Report report)
         return match.Success ? (write ? match.Groups[2].Value : match.Groups[3].Value) : null;
     }
 
-    private Op ConditionalJump(Type type, IfStatementSyntax statement, bool write)
+    private List<Op> ConditionalJump(Type type, IfStatementSyntax statement, bool write)
     {
         var body = statement.Statement is BlockSyntax block ? block.Statements.ToList() : [statement.Statement];
-        if (body.Count == 0 || Jump(body[0], write) is not { } label)
+        var first = body.FindIndex(s => Jump(s, write) != null);
+        if (first < 0)
             return null;
+        var label = Jump(body[first], write);
+        // Padding before the jump, for the same kinds
+        var before = Block(type, body[..first], write);
+        if (before.Any(op => !op.WriteOnly))
+            return null;
+        if (before.Count > 0)
+        {
+            var kinds = Kinds.Where(k => Holds(type, statement.Condition, k.Number, k.New) == true).Select(k => k.Name).ToList();
+            before = [KindContainer(kinds, before, Clean(statement))];
+        }
         var elseText = statement.Else == null ? null : Regex.Replace(Clean(statement.Else.Statement), @"^\{ | \}$", "");
         var op = new Op { Text = $"at({label})", Key = "at", Label = label, Condition = Clean(statement.Condition), Source = Clean(statement) };
         if (write ? !Regex.IsMatch(elseText ?? "", $@"^bw\.Fill\w+\(""{label}"", 0L?\);$") : elseText != null)
             return null;
-        op.Body = Block(type, body[1..], write);
-        return op;
+        op.Body = Block(type, body[(first + 1)..], write);
+        return [.. before, op];
     }
 
     /// <summary>Notes which offsets must be there, from the checks after them.</summary>
@@ -327,7 +349,10 @@ public sealed class Layout(Source source, Type game, Report report)
         if (write && Regex.IsMatch(Clean(statement), @"^if \(OtherID != -1\) bw\.WriteInt32\(OtherID\); else bw\.WriteInt32\(id\);$"))
             return [Op.Of("own_id(i32, other_id)", Clean(statement), "f:OtherID:4")];
 
-        var match = Regex.Match(condition, @"^\w*[Vv]ersion (>=|>|<|<=|==) (\w+)$");
+        if (Regex.IsMatch(condition, @"\bType |^Has\w+$"))
+            return KindIf(type, statement, write, []) is { } kinds ? kinds : [Op.UnknownOf(Clean(statement))];
+
+        var match = Regex.Match(condition, @"^[\w.]*[Vv]ersion (>=|>|<|<=|==) (\w+)$");
         var varint = Regex.Match(condition, @"^(!?)b[rw]\.VarintLong$");
         var test = match.Success ? $"version {match.Groups[1].Value} {match.Groups[2].Value}" : varint.Success ? varint.Groups[1].Value + "long" : null;
         if (test == null)
@@ -343,7 +368,64 @@ public sealed class Layout(Source source, Type game, Report report)
         return ops;
     }
 
-    private static Op Container(string text, List<Op> body, string source) => new() { Text = text, Key = text, Body = body, Source = source };
+    /// <summary>The kinds of the param being parsed, for conditions on them.</summary>
+    public List<(string Name, long Number, object New)> Kinds { get; set; } = [];
+
+    /// <summary>Steps that depend on the kind, as one container for each branch.</summary>
+    private List<Op> KindIf(Type type, IfStatementSyntax statement, bool write, List<string> earlier)
+    {
+        var matching = Kinds.Where(k => !earlier.Contains(k.Name)).ToDictionary(k => k.Name, k => Holds(type, statement.Condition, k.Number, k.New));
+        if (matching.Values.Any(v => v == null))
+            return null;
+        var kinds = matching.Where(k => k.Value == true).Select(k => k.Key).ToList();
+        var ops = new List<Op> { KindContainer(kinds, Block(type, [statement.Statement], write), Clean(statement)) };
+        earlier = [.. earlier, .. kinds];
+        if (statement.Else?.Statement is IfStatementSyntax next)
+        {
+            if (KindIf(type, next, write, earlier) is not { } rest)
+                return null;
+            ops.AddRange(rest);
+        }
+        else if (statement.Else != null)
+            ops.Add(KindContainer([.. Kinds.Select(k => k.Name).Except(earlier)], Block(type, [statement.Else.Statement], write), Clean(statement)));
+        return ops;
+    }
+
+    private Op KindContainer(List<string> kinds, List<Op> body, string source)
+    {
+        var others = Kinds.Select(k => k.Name).Except(kinds).ToList();
+        return Container(others.Count < kinds.Count ? $"unless_kind({string.Join(", ", others)})" : $"when_kind({string.Join(", ", kinds)})", body, source);
+    }
+
+    private static bool? Holds(Type type, ExpressionSyntax condition, long number, object instance)
+    {
+        switch (condition)
+        {
+            case ParenthesizedExpressionSyntax p:
+                return Holds(type, p.Expression, number, instance);
+            case BinaryExpressionSyntax b when b.OperatorToken.Text is "||" or "&&":
+                if (Holds(type, b.Left, number, instance) is not { } left || Holds(type, b.Right, number, instance) is not { } right)
+                    return null;
+                return b.OperatorToken.Text == "||" ? left || right : left && right;
+            case IdentifierNameSyntax name when Member(type, name.Identifier.Text) is PropertyInfo { SetMethod: null } property && property.PropertyType == typeof(bool):
+                return (bool)property.GetValue(instance);
+            case BinaryExpressionSyntax b when Clean(b.Left) == "Type":
+                var kindType = type.GetProperty("Type", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).PropertyType;
+                if (!Enum.TryParse(kindType, Clean(b.Right).Split('.')[^1], out var other))
+                    return null;
+                var value = Convert.ToInt64(other);
+                return b.OperatorToken.Text switch
+                {
+                    "==" => number == value, "!=" => number != value, "<" => number < value, "<=" => number <= value,
+                    ">" => number > value, ">=" => number >= value, _ => null,
+                };
+            default:
+                return null;
+        }
+    }
+
+    private static Op Container(string text, List<Op> body, string source) => 
+        new() { Text = text, Key = text, Body = body, Source = source, WriteOnly = body.Count > 0 && body.All(op => op.WriteOnly) };
 
     private IEnumerable<Op> Loop(Type type, ForStatementSyntax loop, bool write)
     {
@@ -355,6 +437,10 @@ public sealed class Layout(Source source, Type game, Report report)
         // A loop over one array is that array
         if (match.Success && ops is [{ Unknown: false } op1] && op1.Label == "item:" + match.Groups[1].Value)
             return [new Op { Text = op1.Text, Key = op1.Key, Source = Clean(loop) }];
+        // Items between constants
+        var variable = "item:" + match.Groups[1].Value;
+        if (match.Success && int.TryParse(match.Groups[2].Value, out count) && ops.All(op => op.Const != null || (op.Label == variable && op.Is("fields"))))
+            return [Container($"repeat(i in {count})", [.. ops.Select(op => op.Const != null ? op : Op.Of($"item({op.Text[7..^1]}, i)", op.Source))], Clean(loop))];
         return [Op.UnknownOf(Clean(loop))];
     }
 
@@ -362,9 +448,11 @@ public sealed class Layout(Source source, Type game, Report report)
 
     private Op Local(Type type, string name, ExpressionSyntax value)
     {
+        if (Regex.Match(Clean(value), @"^\(MSB\.ShapeType\)br\.Read(\w+)\(\)$") is { Success: true } shape)
+            return Op.Of($"shape_kind({Scalars[shape.Groups[1].Value].Rust}, shape)", Clean(value));
         var op = value is InvocationExpressionSyntax or CastExpressionSyntax ? ReadCall(type, new() { Local = name }, Uncast(value, out _)) : null;
         // The offsets of the head, which the jumps after it use
-        if (op?.Ignored is { } ignored && ignored is "i64" or "i32" or "varint" && name.EndsWith("offset", StringComparison.OrdinalIgnoreCase))
+        if (op?.Ignored is { } ignored && ignored is "i64" or "i32" or "varint" && name.Contains("offset", StringComparison.OrdinalIgnoreCase))
             return new Op { Text = $"offset({name})", Key = "offset", Label = name, Source = op.Source };
         return op;
     }
@@ -394,6 +482,10 @@ public sealed class Layout(Source source, Type game, Report report)
             return null;
         if (target.Member != null)
             Used.Add(target.Member);
+
+        if (target.Member != null && target.Member.Name.Contains("Offset") && Clean(right) is "br.ReadInt64()" or "br.ReadInt32()" or "br.ReadVarint()"
+            && target.Member is FieldInfo or PropertyInfo { GetMethod.IsPublic: false })
+            return new Op { Text = $"offset({target.Member.Name})", Key = "offset", Label = target.Member.Name, Source = text };
 
         // X = br.AssertInt32([0, 1]) == 1
         if (right is BinaryExpressionSyntax { RawKind: (int)SyntaxKind.EqualsExpression } equals && Clean(equals.Right) == "1" && target.Member != null)
@@ -441,7 +533,7 @@ public sealed class Layout(Source source, Type game, Report report)
         {
             var generic = Clean(((GenericNameSyntax)access.Name).TypeArgumentList.Arguments[0]);
             if (generic.EndsWith("ShapeType"))
-                return Op.Of("shape_kind(shape)", source);
+                return Op.Of($"shape_kind(u{match.Groups[1].Value}, shape)", source);
             var rust = "u" + match.Groups[1].Value;
             return target?.Member != null ? Op.Of($"named({rust}, {Names.Snake(target.Member.Name)})", source, FieldKey(target.Member, int.Parse(match.Groups[1].Value) / 8)) : null;
         }
@@ -518,6 +610,8 @@ public sealed class Layout(Source source, Type game, Report report)
 
     private Op Assert(Type type, Value target, string name, List<ExpressionSyntax> args, string source)
     {
+        if (name == "Varint" && args is [{ } only] && Parse(type, only) is { Constant: { } varint })
+            return Op.Of($"consts(varint: {varint})", source);
         if (!Scalars.TryGetValue(name, out var scalar))
             return null;
         var options = new List<string>();
@@ -634,6 +728,8 @@ public sealed class Layout(Source source, Type game, Report report)
         var value = Parse(type, args[0]);
         if (value == null)
             return null;
+        if (name == "Varint" && value.Constant != null)
+            return Op.Of($"consts(varint: {value.Constant})", source);
 
         if (value.Member != null && value.Item == null && name.EndsWith('s') && Scalars.TryGetValue(name[..^1], out var element))
             return Field(type, value.Member, element.Rust, element.Size, source);
@@ -650,7 +746,7 @@ public sealed class Layout(Source source, Type game, Report report)
         if (value.Id)
             return Op.Of($"id({scalar.Rust})", source);
         if (value.Local == "shapeType")
-            return Op.Of("shape_kind(shape)", source);
+            return Op.Of($"shape_kind({scalar.Rust}, shape)", source);
         if (value.Member == null)
             return null;
         if (value.Flag)

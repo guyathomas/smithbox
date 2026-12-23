@@ -89,10 +89,10 @@ public class Fxr1Fixtures : IFixtureGenerator
                 Write($"{name}_actions", actions);
             }
 
-            for (int i = 0; i < 150; i++)
+            for (int i = 0; i < 3; i++)
             {
                 var graph = New($"graph{i}");
-                graph.RootFXNode = Graph(i % 5);
+                graph.RootFXNode = Graph(i);
                 Write($"{name}_graph{i}", graph);
             }
 
@@ -580,7 +580,7 @@ public class Fxr1Fixtures : IFixtureGenerator
                 return file.BigEndian ? System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(at) : at;
             }
 
-            for (int i = 0; i < 40; i++)
+            for (int i = 0; i < 90; i++)
             {
                 var damaged = bytes.ToArray();
                 string change;

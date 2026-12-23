@@ -106,7 +106,7 @@ impl FxEffect {
             effect.param_list2 = ParamList::read(br, classes)?;
             effect.state_map = StateMap::read(br, classes)?;
             effect.resource_set = ResourceSet::read(br, classes)?;
-            if version >= 4 {
+            if version >= 5 {
                 br.assert_u8(&[0])?;
             }
             Ok(effect)
