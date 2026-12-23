@@ -1,38 +1,96 @@
 //! What the page calls. The work is in the other modules.
 
-use sb_contract::event::{LoadState, LogLine, OpenProjectInfo};
+use sb_contract::event::{LoadState, Navigate, OpenProjectInfo};
 use sb_contract::*;
+use sb_edit::Edit;
+use sb_settings::Localization;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use super::keep::{self, Layout};
+use super::page::{self, Heartbeat};
+use super::projects::{self, Editors};
+use super::{crash, files, log, Version};
+
 pub fn register(r: &mut Registry) {
-    r.app_query("project/list", |_, (): ()| todo::<ProjectList>());
-    r.app_task("project/open", |_, _: OpenProject| todo::<ProjectId>());
-    r.app_edit("project/select", |_, _: ProjectArgs| todo::<()>());
-    r.app_task("project/close", |_, _: CloseProject| todo::<()>());
-    r.app_task("project/reload", |_, _: CloseProject| todo::<ProjectId>());
-    r.app_task("project/save-descriptor", |_, _: ProjectConfiguration| todo::<()>());
-    r.app_task("project/remove", |_, _: RemoveProject| todo::<()>());
-    r.query("project/editors", |_, (): ()| todo::<Vec<EditorInfo>>());
-    r.edit("project/editor-shown", |_, _: EditorShown| todo::<()>());
-    r.edit("project/navigate", |_, _: String| todo::<()>());
+    r.app_query("project/list", |app, (): ()| Ok(projects::list(&app.shared)));
+    r.app_task("project/open", |cx, args: OpenProject| {
+        projects::open(&cx, &args.guid, args.at_start.unwrap_or_default())
+    });
+    r.app_edit("project/select", |app, args: ProjectArgs| projects::select(app, args.project));
+    r.app_task("project/close", |cx, args: CloseProject| {
+        projects::close(&cx, args.project, args.discard.unwrap_or_default())
+    });
+    r.app_task("project/reload", |cx, args: CloseProject| {
+        projects::reload(&cx, args.project, args.discard.unwrap_or_default())
+    });
+    r.app_task("project/save-descriptor", |cx, args: ProjectConfiguration| projects::save_configuration(&cx, &args));
+    r.app_task("project/remove", |cx, args: RemoveProject| {
+        projects::remove(&cx, &args.guid, args.discard.unwrap_or_default())
+    });
+    r.query("project/editors", |project, (): ()| Ok(project.parts.get::<Editors>()?.all.clone()));
+    r.edit("project/editor-shown", editor_shown);
+    r.edit("project/navigate", navigate);
 
-    r.query("files/unsaved", |_, (): ()| todo::<UnsavedFiles>());
-    r.task("files/save", |_, _: SaveFiles| todo::<SaveReport>());
-    r.task("files/save-all", |_, (): ()| todo::<SaveReport>());
+    r.query("files/unsaved", |project, (): ()| {
+        Ok(UnsavedFiles { files: files::unsaved(project), saving: project.is_saving() })
+    });
+    r.task("files/save", |cx, args: SaveFiles| files::save(&cx, &args.editor, args.scope));
+    r.task("files/save-all", |cx, (): ()| files::save_all(&cx));
 
-    r.app_query("log/lines", |_, _: LogLines| todo::<Vec<LogLine>>());
-    r.app_query("app/info", |_, (): ()| todo::<AppInfo>());
-    r.app_task("app/exit", |_, _: Exit| todo::<()>());
+    r.app_query("log/lines", |_, args: LogLines| Ok(log::lines(args.after.unwrap_or_default())));
+    r.app_query("app/info", |app, (): ()| {
+        Ok(AppInfo {
+            version: app.shared.get::<Version>().0.clone(),
+            crash_logs: crash::folder().display().to_string(),
+            log_file: log::file().map(|file| file.display().to_string()),
+        })
+    });
+    r.app_task("app/exit", |cx, args: Exit| page::exit(&cx, args.discard.unwrap_or_default()));
 
-    r.app_query("page/alive", |_, _: PageAlive| todo::<()>());
-    r.app_task("page/error", |_, _: PageError| todo::<Option<String>>());
-    r.app_query("page/layout", |_, (): ()| todo::<Option<String>>());
-    r.app_edit("page/save-layout", |_, _: String| todo::<()>());
+    r.app_query("page/alive", |app, args: PageAlive| {
+        app.shared.get::<Heartbeat>().beat(args.visible);
+        Ok(())
+    });
+    r.app_task("page/error", |cx, args: PageError| {
+        let file = crash::of_page(cx.shared(), &args.place, &args.message, args.stack.as_deref());
+        Ok(file.map(|file| file.display().to_string()))
+    });
+    r.app_query("page/layout", |app, (): ()| Ok(app.shared.get::<Layout>().0.as_deref().map(str::to_owned)));
+    r.app_edit("page/save-layout", |app, layout: String| keep::set_layout(&app.shared, &layout));
 }
 
-fn todo<R>() -> Result<R> {
-    Err(AppError::unsupported("Not written yet"))
+fn editor_shown(project: &mut Project, args: EditorShown) -> Result<()> {
+    let id = editor::editor_id(&args.editor);
+    let id = id.ok_or_else(|| AppError::invalid(format!("There is no editor \"{}\"", args.editor)))?;
+    // Neither has files of its own, so the editor before stays the one that is saved
+    if !["project", "settings"].contains(&id) {
+        project.parts.get_mut::<Editors>()?.shown = Some((id, args.view));
+    }
+    Ok(())
+}
+
+/// Follows a link in the form of the C# program: `param/select/new/NpcParam/100`. The page then shows that editor.
+fn navigate(project: &mut Project, command: String) -> Result<()> {
+    let mut parts = command.split('/');
+    let name = parts.next().unwrap_or_default();
+    let id = editor::editor_id(name).ok_or_else(|| AppError::invalid(format!("There is no editor \"{name}\"")))?;
+    let shared = project.shared.clone();
+    if let Some(editor) = shared.editor(id) {
+        let editors = &project.parts.get::<Editors>()?.all;
+        if !editors.iter().any(|editor| editor.id == id && editor.state == Some(EditorState::Loaded)) {
+            let message = shared.get::<Localization>().format("APP_Editor_Not_Ready", &[&id]);
+            return Err(AppError::not_loaded(message));
+        }
+        let rest: Vec<_> = parts.collect();
+        if !rest.is_empty() {
+            editor.navigate(project, &rest)?;
+        }
+    } else if !["project", "settings"].contains(&id) {
+        return Err(AppError::unsupported(shared.get::<Localization>().format("APP_Editor_Not_Ready", &[&id])));
+    }
+    project.emit(Event::Navigate(Navigate { project: project.id, command }));
+    Ok(())
 }
 
 /// The answer of `project/list`. Ask again after `projects-changed`.
@@ -78,8 +136,12 @@ pub struct ProjectConfiguration {
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(optional_fields)]
 pub struct OpenProject {
     pub guid: String,
+    /// The program itself opens it. A failure is then a log line of high priority, as nobody waits for the answer.
+    pub at_start: Option<bool>,
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]

@@ -52,7 +52,11 @@ export type LogLines = {
  */
 after?: number, };
 
-export type OpenProject = { guid: string, };
+export type OpenProject = { guid: string, 
+/**
+ * The program itself opens it. A failure is then a log line of high priority, as nobody waits for the answer.
+ */
+atStart?: boolean, };
 
 export type PageAlive = { 
 /**
