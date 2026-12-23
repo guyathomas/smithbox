@@ -782,6 +782,9 @@ public sealed class HavokGeometryRead : IFixtureGenerator
             graphEdit.SetEdgeCost(2, 8.25f);
         }
         root.AddUserEdgeSetups("more", "hkaiUserEdgeSetupArray");
+        // One string for both, as the map editor adds them; the tagfiles of 2016 and 2018 store it once
+        var both = new string("hkaiUserEdgeSetupArray");
+        root.AddUserEdgeSetups(both, both);
         _fixtures.Bytes($"nav/{name}_edited.hkx", HavokFile.Write(document));
 
         edit.DropClearanceSeeding();

@@ -408,6 +408,7 @@ fn navigation_edits_match() {
             costs.write(graph, file.graph).unwrap();
         }
         nav::add_user_edge_setups(graph, root, "more", "hkaiUserEdgeSetupArray").unwrap();
+        nav::add_user_edge_setups(graph, root, "hkaiUserEdgeSetupArray", "hkaiUserEdgeSetupArray").unwrap();
         file.assert_writes(&format!("{name}_edited"));
 
         let graph = &mut file.document.objects;

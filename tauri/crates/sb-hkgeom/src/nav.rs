@@ -7,6 +7,8 @@
 //! follow a pointer to another object are functions here, which give the object's id: [`clearance_caches`],
 //! [`cached_face_tree`], [`loose_face_trees`], [`mediator_nav_mesh`] and [`mediator_face_tree`].
 
+use std::sync::Arc;
+
 use sb_havok::{Element, HavokSdk, ObjectGraph, ObjectId, Record};
 use sb_io::{Error, Matrix4x4, Result, Vector3, Vector4};
 
@@ -429,10 +431,13 @@ pub fn loose_face_trees(graph: &ObjectGraph, root: ObjectId) -> Result<Vec<Objec
     Ok(named_variants(graph, root)?.into_iter().filter_map(|entry| entry.variant).filter(is_tree).collect())
 }
 
-/// Adds an empty hkaiUserEdgeSetupArray to the root, named as given.
+/// Adds an empty hkaiUserEdgeSetupArray to the root, named as given. If the name and class name are equal, which is how
+/// the map editor adds one, they are one string in the file where the format shares strings (SDT, ER, NR, DB).
 pub fn add_user_edge_setups(graph: &mut ObjectGraph, root: ObjectId, name: &str, class_name: &str) -> Result<ObjectId> {
     let setups = graph.create("hkaiUserEdgeSetupArray")?;
     let mut entry = graph.new_record("hkRootLevelContainer::NamedVariant")?;
+    let name: Arc<str> = name.into();
+    let class_name = if *name == *class_name { name.clone() } else { class_name.into() };
     entry.set("name", name)?;
     entry.set("className", class_name)?;
     entry.set("variant", setups)?;
