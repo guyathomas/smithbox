@@ -13,6 +13,7 @@
     type HistoryId,
     type PropertyRow,
     type Target,
+    type Task,
   } from '$lib/api'
   import {
     ContextMenu,
@@ -20,12 +21,15 @@
     ErrorPanel,
     Icon,
     IconButton,
+    isTextEntry,
     t,
     Table,
     tooltip,
+    type Anchor,
     type MenuItem,
     type TableColumn,
   } from '$lib/kit'
+  import { PickValue, type Link } from '$lib/references'
   import { GridEdits } from './grid.svelte'
   import Part from './Part.svelte'
   import type { Place } from './parts'
@@ -77,6 +81,8 @@
   const api = useProject()
   const grid = new GridEdits(api, () => onnavigate)
 
+  const isLink = ({ kind }: Decoration) => ['Label', 'Reference', 'Menu', 'Pick', 'Search'].includes(kind)
+
   // As text, because a panel often makes a new object with the same content
   const asked = $derived(target?.objects.length ? JSON.stringify({ target, open }) : undefined)
 
@@ -95,7 +101,9 @@
       outdated(event, value) {
         if (event.kind === 'settings-changed' || event.kind === 'locale-changed') return true
         if (event.kind === 'doc-changed' && event.project === api.id) {
-          return !value || value.error !== undefined || event.docs.some((doc) => value.docs.includes(doc))
+          if (!value || value.error !== undefined || event.docs.some((doc) => value.docs.includes(doc))) return true
+          // What a value leads to is in other documents: a row that has another name now, or sounds that were read
+          return event.cause.kind !== 'Live' && value.rows.some(({ decorations }) => decorations.some(isLink))
         }
         if (event.kind === 'view-changed' && event.project === api.id) {
           if (event.editor === history.editor && event.view === history.view && event.change !== 'History') return true
@@ -123,8 +131,9 @@
     if (gone) untrack(() => onclose?.())
   })
   $effect(() => {
-    void targetKey
+    grid.shown = targetKey
     grid.problems = {}
+    return () => untrack(() => void searching?.cancel())
   })
 
   /** Two rows can have one path, such as a field that is also among the favourites on top. */
@@ -208,6 +217,55 @@
     return kind === 'Compared' ? 'compared' : background ? 'other-modified-back' : 'other-modified'
   }
 
+  /** The field whose value is being picked from a list. */
+  let picking = $state.raw<{ place: Place; label: string; link: Link; anchor: Anchor }>()
+  $effect(() => {
+    if (!shown) picking = undefined
+  })
+
+  function pick(value: string) {
+    if (!picking) return
+    const { place } = picking
+    void grid.attempt(place, () => grid.edit([value], place))
+  }
+
+  /** One at a time, and only as long as its object is shown. */
+  let searching = $state.raw<Task<string | null>>()
+
+  /** Reads what wasn't read yet to find what a value leads to, and goes there. The rows then say what was found. */
+  async function search(link: Link, id: number) {
+    const task = (searching = api.startTask('references/search', { link, id }))
+    try {
+      const command = await task.done
+      if (command !== null) onnavigate?.(command)
+      answer.refresh()
+    } catch (error) {
+      if (ApiError.from(error).code !== 'Cancelled') throw error
+    } finally {
+      if (searching === task) searching = undefined
+    }
+  }
+
+  /** Ctrl+click on a value goes where it leads, and with Shift too in a new view, as in the C# program. */
+  function follow(event: MouseEvent) {
+    const target = event.target as Element
+    // The list that a field opens is in the cell too
+    const hit = target.closest('.kit-popup, button.reference, [data-column]')
+    if (!(event.ctrlKey || event.metaKey) || hit?.getAttribute('data-column') !== '0') return
+    const row = rows[keys.indexOf(keyOf(event) ?? '')]
+    const to = row?.decorations.find((decoration) => decoration.kind === 'Reference' && decoration.command !== null)
+    if (to?.kind !== 'Reference' || to.command === null || !onnavigate) return
+    event.preventDefault()
+    event.stopPropagation()
+    onnavigate((event.shiftKey && to.newView) || to.command)
+  }
+
+  /** A right click on a field that isn't being edited is for the menu of its row. With the focus it would get the system's. */
+  function press(event: MouseEvent) {
+    const target = event.target as Element
+    if (event.button === 2 && isTextEntry(target) && target !== document.activeElement) event.preventDefault()
+  }
+
   const copy = (row: PropertyRow, text: string) => void grid.attempt(row, () => platform.writeClipboard(text))
 
   function entries(event: MouseEvent): MenuItem[] {
@@ -216,11 +274,35 @@
     if (!row || !shown) return []
     const at = Number((event.target as Element).closest<HTMLElement>('[data-column]')?.dataset.column ?? 0)
     const cell = row.cells[at]
-    const own: MenuItem[] = row.decorations
-      .filter((decoration) => decoration.kind === 'Menu')
-      .map(({ label, command }) => ({ label, disabled: !onnavigate, onselect: () => onnavigate?.(command) }))
-    own.push(...(menu?.(row) ?? []))
     const here = place(row)
+    const element = (event.target as Element).closest('[data-row]')!
+    const anchor = (element.querySelector('[data-column="0"]') ?? element).getBoundingClientRect()
+    const own = row.decorations.flatMap((decoration): MenuItem[] => {
+      const { kind } = decoration
+      if (kind === 'Menu') {
+        const { label, tip, command } = decoration
+        return [{ label, tip, disabled: !onnavigate || !command, onselect: () => onnavigate?.(command!) }]
+      }
+      if (kind === 'Search') {
+        const { label, tip, id } = decoration
+        const link = decoration.link as Link
+        const onselect = () => void grid.attempt(here, () => search(link, id))
+        return [{ label, tip, disabled: !onnavigate || !!searching, onselect }]
+      }
+      if (kind === 'Action') {
+        const { label, tip, command, args } = decoration
+        // The editor that made it knows that they fit
+        const run = () => api.call(command as never, args as never)
+        return [{ label, tip, onselect: () => void grid.attempt(here, run) }]
+      }
+      if (kind === 'Pick' && !row.readOnly) {
+        const { label } = decoration
+        const link = decoration.link as Link
+        return [{ label, onselect: () => (picking = { place: here, label, link, anchor }) }]
+      }
+      return []
+    })
+    own.push(...(menu?.(row) ?? []))
     const isValue = row.widget.kind !== 'Group' && row.widget.kind !== 'List'
     return [
       ...own,
@@ -260,15 +342,23 @@
 
 {#snippet decoration(item: Decoration, row: PropertyRow)}
   {#if item.kind === 'Hint'}
-    <span class="hint">{item.text}</span>
+    <span class="hint" {@attach tooltip(item.tip ? { text: item.tip, wide: true } : undefined)}>{item.text}</span>
   {:else if item.kind === 'Warning'}
     <span class="warning"><Icon name="ExclamationTriangle" /> {item.text}</span>
   {:else if item.kind === 'Reference'}
     {const command = $derived(item.command)}
+    {const tip = $derived(tooltip(item.tip))}
     {#if command !== null && onnavigate}
-      <button type="button" class="reference" onclick={() => onnavigate(command)}>{item.text}</button>
+      <button
+        type="button"
+        class="reference"
+        onclick={(event) => onnavigate((event.shiftKey && item.newView) || command)}
+        {@attach tip}
+      >
+        {item.text}
+      </button>
     {:else}
-      <span class="reference">{item.text}</span>
+      <span class={['reference', { missing: command === null }]} {@attach tip}>{item.text}</span>
     {/if}
   {:else if item.kind === 'Custom'}
     <Part name={item.name} data={item.data} {row} cell={row.cells[0]!} place={place(row)} {grid} />
@@ -285,22 +375,29 @@
       <hr />
     {:else}
       <div class={['kit-table-row row', { heading: isGroup }]} role="row" data-row={keys[index]} data-path={row.path}>
-        <div role="rowheader" class="name" style:padding-left="{0.4 + row.depth * 0.9}rem">
-          {#if isGroup && row.children > 0}
-            {const opened = $derived(isOpen(index))}
-            <button
-              type="button"
-              class="toggle"
-              aria-expanded={opened}
-              aria-label={t(opened ? 'PROPS_Close' : 'PROPS_Open', row.label)}
-              onclick={() => toggle(row.path)}
-            >
-              <Icon name={opened ? 'CaretDown' : 'CaretRight'} />
-            </button>
-          {/if}
-          <span class="kit-cut" {@attach tooltip(row.help ? { text: row.help, wide: true } : undefined)}>
-            {row.label}
-          </span>
+        <div role="rowheader" class="head" style:padding-left="{0.4 + row.depth * 0.9}rem">
+          <div class="name">
+            {#if isGroup && row.children > 0}
+              {const opened = $derived(isOpen(index))}
+              <button
+                type="button"
+                class="toggle"
+                aria-expanded={opened}
+                aria-label={t(opened ? 'PROPS_Close' : 'PROPS_Open', row.label)}
+                onclick={() => toggle(row.path)}
+              >
+                <Icon name={opened ? 'CaretDown' : 'CaretRight'} />
+              </button>
+            {/if}
+            <span class="kit-cut" {@attach tooltip(row.help ? { text: row.help, wide: true } : undefined)}>
+              {row.label}
+            </span>
+          </div>
+          {#each row.decorations as item, index (index)}
+            {#if item.kind === 'Label'}
+              <span class={['label', { inactive: !item.active }]}>{item.text}</span>
+            {/if}
+          {/each}
         </div>
         {#each shown.columns as _, at (at)}
           {const cell = $derived(row.cells[at])}
@@ -356,7 +453,7 @@
 {:else if shown && !rows.length}
   <EmptyState title={t('PROPS_Empty')} />
 {:else if shown}
-  <ContextMenu items={entries} label={label ?? t('PROPS_Field')}>
+  <ContextMenu items={entries} label={label ?? t('PROPS_Field')} fields>
     <Table
       {columns}
       label={label ?? t('PROPS_Field')}
@@ -368,6 +465,8 @@
         class="inner"
         role="presentation"
         bind:this={inner}
+        onclickcapture={follow}
+        onmousedowncapture={press}
         onfocusin={(event) => (focused = keyOf(event))}
         onfocusout={() => (focused = undefined)}
         onpointerdown={(event) => (pressed = keyOf(event))}
@@ -395,6 +494,17 @@
       </div>
     </Table>
   </ContextMenu>
+  {#if picking}
+    {#key picking}
+      <PickValue
+        link={picking.link}
+        label={picking.label}
+        anchor={picking.anchor}
+        onpick={pick}
+        onclose={() => (picking = undefined)}
+      />
+    {/key}
+  {/if}
 {/if}
 
 <style>
@@ -440,8 +550,15 @@
     border-top: 1px solid var(--kit-line);
   }
 
+  .head {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
   .name {
     display: flex;
+    min-width: 0;
     align-items: center;
     min-height: var(--kit-control);
   }
@@ -458,6 +575,16 @@
     background: none;
     color: inherit;
     font: inherit;
+  }
+
+  .label {
+    padding-left: 0.8rem;
+    color: var(--ImGui_EnumName_Text);
+    overflow-wrap: anywhere;
+  }
+
+  .label.inactive {
+    color: var(--ImGui_ParamRefInactive_Text);
   }
 
   .cell {
@@ -500,6 +627,10 @@
     font: inherit;
     text-align: start;
     overflow-wrap: anywhere;
+  }
+
+  .reference.missing {
+    color: var(--ImGui_ParamRefMissing_Text);
   }
 
   button.reference:hover {

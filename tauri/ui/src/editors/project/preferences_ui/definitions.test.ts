@@ -33,9 +33,8 @@ const tabs: Record<string, keyof typeof wanted.tabs> = {
 /** What the C# program has in one item with a loop, or in an item without a name. */
 const isOne = ({ title, under }: Item) =>
   title === 'PREF_FilterPreset_Header' || (under !== undefined && under !== 'PREF_Interface_Editor_Rail_Colors')
-/** The last is left to the MCP server. */
 const isGroup = ({ title }: Theirs) =>
-  ['SYS_Blank', 'PREF_Interface_Editor_Rail_Colors', 'PREF_Mcp_Tool_Groups', 'PREF_Mcp_Status'].includes(title)
+  ['SYS_Blank', 'PREF_Interface_Editor_Rail_Colors', 'PREF_Mcp_Tool_Groups'].includes(title)
 
 /** The settings that it changes. */
 function settingsOf(item: Item): string[] {

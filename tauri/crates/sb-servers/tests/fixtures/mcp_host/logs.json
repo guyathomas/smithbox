@@ -1,0 +1,709 @@
+[
+  {
+    "Arguments": {
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "debug",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 1,
+          "time": "",
+          "level": "debug",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "First \"message\""
+        },
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": " TRACE ",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 1,
+          "time": "",
+          "level": "debug",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "First \"message\""
+        },
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "info",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": null,
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "warn",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "Warning",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "error",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "critical",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "minLevel": "loud",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'get_recent_logs': Unknown level 'loud'. Use debug, information, warning or error."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Arguments": {
+      "minLevel": "debug",
+      "limit": 2,
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "limit": 0,
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "limit": 1000,
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "since": 2
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "since": 4
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": []
+    }
+  },
+  {
+    "Arguments": {
+      "since": 1000
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": []
+    }
+  },
+  {
+    "Arguments": {
+      "category": "MCPHOST",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  },
+  {
+    "Arguments": {
+      "category": "nothing",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": []
+    }
+  },
+  {
+    "Arguments": {
+      "category": " ",
+      "since": 0
+    },
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "next": 4,
+      "messages": [
+        {
+          "seq": 2,
+          "time": "",
+          "level": "information",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Second message"
+        },
+        {
+          "seq": 3,
+          "time": "",
+          "level": "warning",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Third message"
+        },
+        {
+          "seq": 4,
+          "time": "",
+          "level": "error",
+          "category": "Smithbox.Parity.CoreMcpHostFixtures.CoreMcpHost",
+          "message": "Fourth message",
+          "exception": "InvalidOperationException: the reason"
+        }
+      ]
+    }
+  }
+]

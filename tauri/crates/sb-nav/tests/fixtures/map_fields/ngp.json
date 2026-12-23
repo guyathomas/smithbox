@@ -1,0 +1,476 @@
+{
+  "Types": {
+    "SoulsFormats.NGP": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BigEndian",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "Version",
+          "Type": "SoulsFormats.NGP+NGPVersion",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "Scholar",
+          "Attributes": []
+        },
+        {
+          "Name": "MapId",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "16777215",
+          "Attributes": []
+        },
+        {
+          "Name": "MapIndex",
+          "Type": "byte",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Gates",
+          "Type": "List<SoulsFormats.NGP+Gate>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GateLinks",
+          "Type": "List<SoulsFormats.NGP+GateLink>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GateEdgeRefs",
+          "Type": "List<uint>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "MeshGateIndices",
+          "Type": "List<short>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Meshes",
+          "Type": "List<SoulsFormats.NGP+Mesh>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+Edge": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "VertexA",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "VertexB",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Face0Next",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Face0Prev",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Face1Next",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "32767",
+          "Attributes": []
+        },
+        {
+          "Name": "Face1Prev",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "32767",
+          "Attributes": []
+        },
+        {
+          "Name": "Face0",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Face1",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "32767",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+Face": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "V1",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "V2",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "V3",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "HalfEdge1",
+          "Type": "ushort",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "HalfEdge2",
+          "Type": "ushort",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "HalfEdge3",
+          "Type": "ushort",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+Gate": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Id",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "EdgeCount",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "SideAEdgeStart",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "SideBEdgeStart",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "MeshAId",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "MeshBId",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "LinkCount",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "LinkStart",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+GateLink": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "EdgeRef",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "TargetGate",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Cost",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "3.4028235E+38",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+Mesh": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Id",
+          "Type": "uint",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "RuntimeSlot",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundingBoxMin",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "BoundingBoxMax",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "GateCount",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GateStart",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "-1",
+          "Attributes": []
+        },
+        {
+          "Name": "Vertices",
+          "Type": "List<Vector3>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "FaceFlags",
+          "Type": "List<uint>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Faces",
+          "Type": "List<SoulsFormats.NGP+Face>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Edges",
+          "Type": "List<SoulsFormats.NGP+Edge>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "SplitTreeRoot",
+          "Type": "SoulsFormats.NGP+SplitNode",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NGP+SplitNode": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Split",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Left",
+          "Type": "SoulsFormats.NGP+SplitNode",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Right",
+          "Type": "SoulsFormats.NGP+SplitNode",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "FaceIndices",
+          "Type": "List<short>",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.NGP+NGPVersion": {
+      "Type": "ushort",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Vanilla",
+          "Value": 1
+        },
+        {
+          "Name": "Scholar",
+          "Value": 2
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@ mod loading;
 mod names;
 mod reading;
 mod saving;
+mod upgrade;
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -32,6 +33,8 @@ pub use doc::{DocEdit, ParamDoc, StayParam};
 pub use files::{expand_rows, MapParam};
 pub use loading::{load, load_other, unload, ParamEditor};
 pub use saving::pending_files;
+pub(crate) use upgrade::param_name;
+pub use upgrade::replace_regulation;
 
 use diff::DiffCache;
 use files::ParamFile;
