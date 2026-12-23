@@ -1,6 +1,7 @@
 //! What the page of the program asks for: `ui/src/lib/viewport/canvas/measure` is the other end.
 
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 use std::{env, fs};
 
@@ -21,7 +22,7 @@ pub fn register(r: &mut Registry) {
     r.app_query("frame-speed/tables", |app, (): ()| Ok(tables::measure(&card(app)?)));
     r.app_query("frame-speed/save", |_, text: String| save("Smithbox-Frame-Speed.txt", &text));
     r.app_query("frame-speed/tell", |app, result: String| {
-        *app.shared.get::<Program>().strict.lock() = Some(result);
+        app.shared.get::<Program>().tell(result);
         Ok(())
     });
     r.app_query("frame-speed/strict", |app, (): ()| Ok(app.shared.get::<Program>().strict.lock().clone()));
@@ -34,6 +35,16 @@ pub struct Program {
     card: Mutex<Option<Arc<Gpu>>>,
     /// What the second window found out
     strict: Mutex<Option<String>>,
+    /// How often its browser asked for a permission
+    pub asked: AtomicU32,
+}
+
+impl Program {
+    pub fn tell(&self, result: String) {
+        // Without the question the browser may not have checked anything, and then the result says nothing
+        let asked = if self.asked.load(Relaxed) > 0 { "asked for the permission" } else { "asked for NO permission" };
+        *self.strict.lock() = Some(format!("{result}, the browser {asked}"));
+    }
 }
 
 fn card(app: &App) -> Result<Arc<Gpu>> {

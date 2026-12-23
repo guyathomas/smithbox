@@ -24,6 +24,7 @@ const RETRIES = [100, 500, 2000]
 export class ViewportClient {
   readonly #options: ClientOptions
   readonly #ahead: number
+  readonly #page = crypto.getRandomValues(new Uint32Array(1))[0]!
   #source: PictureSource | undefined
   #size: [number, number] = [0, 0]
   #events: InputEvent[] = []
@@ -59,8 +60,10 @@ export class ViewportClient {
 
   /** Returns its number: pictures with this or a higher one show it. */
   add(event: InputEvent): number {
-    this.#events.push(event)
-    this.#schedule()
+    if (!this.#closed) {
+      this.#events.push(event)
+      this.#schedule()
+    }
     return ++this.#input
   }
 
@@ -82,7 +85,7 @@ export class ViewportClient {
     }
     try {
       const { viewport, only } = this.#options
-      const source = await openSource(viewport, listener, { only, again: this.#again })
+      const source = await openSource(viewport, listener, { only, again: this.#again, page: this.#page })
       if (this.#closed) return source.close()
       if (over) return
       this.#source = source
@@ -98,8 +101,10 @@ export class ViewportClient {
     this.#source = undefined
     if (this.#closed) return
     const delay = RETRIES[this.#retries++]
-    if (delay === undefined) this.#options.ended?.()
-    else setTimeout(() => !this.#closed && void this.#connect(), delay)
+    if (delay === undefined) {
+      this.close()
+      this.#options.ended?.()
+    } else setTimeout(() => !this.#closed && void this.#connect(), delay)
   }
 
   #take(data: ArrayBuffer) {
@@ -107,8 +112,12 @@ export class ViewportClient {
     this.#received = picture.number
     this.#retries = 0
     this.#again = true
-    this.#options.paint(picture)
-    if (this.#due) this.#send()
+    try {
+      this.#options.paint(picture)
+    } finally {
+      // A mistake in what is done with the picture doesn't stop the next one
+      if (this.#due) this.#send()
+    }
   }
 
   #schedule() {

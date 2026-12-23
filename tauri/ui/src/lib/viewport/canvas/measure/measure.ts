@@ -47,6 +47,9 @@ export const setups: Setup[] = [
   { name: '2160p at half size', size: [3840, 2160], planes: true, scale: 0.5, ahead: 2 },
 ]
 
+/** In a frame of the screen. */
+const MOVES = 4
+
 const frame = () => new Promise<number>(requestAnimationFrame)
 const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
 
@@ -126,9 +129,13 @@ export async function measure(
         previous = now
         break
       }
-      // Whenever a mouse moves, it is somewhere between two frames of the screen
+      // A mouse moves several times between two frames of the screen. With one move, a picture that comes quickly would
+      // take it along, and there would be nothing to draw for the next frame
       const y = Math.sin(now / 300) * 3
-      setTimeout(() => act({ kind: 'move', at, by: [5, y], modifiers }), Math.random() * (now - before) * 0.9)
+      for (let i = 0; i < MOVES; i++) {
+        const later = ((i + Math.random()) / MOVES) * (now - before) * 0.9
+        setTimeout(() => act({ kind: 'move', at, by: [5 / MOVES, y / MOVES], modifiers }), later)
+      }
       before = now
     }
     isMeasured = false
@@ -155,5 +162,6 @@ export async function measure(
     }
   } finally {
     client.close()
+    painter.close()
   }
 }

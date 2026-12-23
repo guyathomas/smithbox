@@ -320,12 +320,15 @@ fn a_viewport_ends_with_the_card() {
     let Some(setup) = Setup::new() else { return };
     let (viewport, script) = setup.open();
     let page = Direct::new(&viewport);
-    page.ask([50, 40], 1000, 0, vec![]);
+    page.ask([50, 40], 2, 0, vec![]);
     page.next();
     script.lock().changes.extend([Change::Moving; 100]);
     viewport.changed();
     page.next();
+    // wgpu panics here when another thread still reads a picture, which a card that is really lost doesn't do
+    std::thread::sleep(Duration::from_millis(100));
     setup.gpu.device.destroy();
+    page.ask([50, 40], 1000, 0, vec![]);
     let begun = Instant::now();
     while viewport.is_open() {
         assert!(begun.elapsed() < TIMEOUT);
@@ -698,6 +701,9 @@ fn a_page_without_the_socket_asks_for_each_picture() {
 
     // Loaded again
     picture(true, 0).unwrap();
+    assert_eq!(wait(1).number, 1);
+    // An answer got lost, so the page doesn't know that it has the viewport
+    ask(1, true, true, 0).unwrap();
     assert_eq!(wait(1).number, 1);
     // The page that had it before doesn't get it back, nor what is for this one
     assert!(ask(2, true, true, 0).is_err() && ask(2, false, false, 9).is_err());

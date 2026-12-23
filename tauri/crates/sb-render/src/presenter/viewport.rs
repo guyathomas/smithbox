@@ -382,6 +382,10 @@ impl Drawing {
         let layout = self.copier.copy(&mut encoder, target, format, &mut readback);
         // There is no submission when a command is wrong, or the card is lost
         let submission = self.gpu.queue.submit([encoder.finish()]);
+        if submission.is_none() {
+            // Which of the two it is, wgpu may only say when it is asked
+            let _ = self.gpu.device.poll(wgpu::PollType::Poll);
+        }
         if self.gpu.lost().is_some() {
             return Drawn::Ended;
         }

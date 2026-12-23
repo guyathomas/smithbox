@@ -7,6 +7,7 @@ import type { Picture } from '../picture'
 import { encode, FakeSocket } from './samples'
 
 const frame = () => new Promise(requestAnimationFrame)
+const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
 const wheel = (steps: number): InputEvent => ({
   kind: 'wheel',
   steps,
@@ -167,6 +168,79 @@ test('without the socket it asks through commands', async () => {
   expect(seen.length).toBeLessThanOrEqual(count + 1)
 })
 
+test('a call that fails now and then, or a mistake with a picture, stops nothing', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const seen: PictureArgs[] = []
+  let given = 0
+  backend({
+    'viewport/picture': (args) => {
+      seen.push(args)
+      if (seen.length % 3 === 1) throw new ApiError({ code: 'Internal', message: 'for now', details: null })
+      return given < args.request.pictures
+        ? encode({ number: ++given, width: 5, height: 5, color: () => [1, 2, 3] })
+        : new ArrayBuffer(0)
+    },
+  })
+  const failed: ErrorEvent[] = []
+  const catchError = (event: ErrorEvent) => {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    failed.push(event)
+  }
+  window.addEventListener('error', catchError, { capture: true })
+  const ended = vi.fn()
+  const paint = vi.fn(() => {
+    if (paint.mock.calls.length <= 2) throw new Error('on purpose')
+  })
+  const client = open({ ended, paint, only: 'commands' })
+  client.resize(50, 40)
+  client.add(wheel(3))
+  await vi.waitFor(() => expect(paint.mock.calls.length).toBeGreaterThan(5), { timeout: 5000 })
+  window.removeEventListener('error', catchError, { capture: true })
+  expect(ended).not.toHaveBeenCalled()
+  expect(failed.length).toBe(2)
+  // The first call failed, so it begins again, and what the user did goes with it
+  expect(seen.map((args) => args.first).slice(0, 4)).toEqual([true, true, false, false])
+  expect(new Set(seen.map((args) => args.page)).size).toBe(1)
+  expect(seen.slice(1).flatMap((args) => args.request.events)).toEqual([wheel(3)])
+})
+
+test('a mistake with a picture does not stop the next ones from the socket', async () => {
+  backend()
+  let count = 0
+  const paint = () => {
+    count++
+    throw new Error('on purpose')
+  }
+  const client = open({ paint })
+  client.resize(10, 10)
+  await vi.waitFor(() => expect(FakeSocket.last?.requests.length).toBe(2))
+  for (const number of [1, 2]) {
+    await frame()
+    await frame()
+    expect(() => FakeSocket.last.give({ number })).toThrow('on purpose')
+  }
+  await vi.waitFor(() => expect(FakeSocket.last.requests.at(-1)!.pictures).toBe(4))
+  expect(count).toBe(2)
+})
+
+test('closing while it connects leaves nothing open', async () => {
+  backend()
+  open().close()
+  await pause(50)
+  expect(FakeSocket.all.filter((socket) => socket.readyState === 1)).toEqual([])
+})
+
+test('a socket that never answers is given up', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const asked = vi.fn(() => new ArrayBuffer(0))
+  backend({ 'viewport/picture': asked })
+  FakeSocket.works = undefined
+  const client = open()
+  await vi.waitFor(() => expect(client.kind).toBe('commands'), { timeout: 5000 })
+  expect(FakeSocket.last.readyState).toBe(3)
+})
+
 test('a viewport that is gone ends', async () => {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   const refuse = () => {
@@ -174,6 +248,10 @@ test('a viewport that is gone ends', async () => {
   }
   backend({ 'viewport/picture': refuse })
   const ended = vi.fn()
-  open({ ended, only: 'commands' })
+  const client = open({ ended, only: 'commands' })
   await vi.waitFor(() => expect(ended).toHaveBeenCalledOnce(), { timeout: 5000 })
+  // What the user does then goes nowhere, and isn't kept
+  const asked = vi.spyOn(window, 'requestAnimationFrame')
+  client.add(wheel(1))
+  expect(asked).not.toHaveBeenCalled()
 })

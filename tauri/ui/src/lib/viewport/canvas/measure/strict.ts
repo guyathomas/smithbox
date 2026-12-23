@@ -2,7 +2,8 @@ import { callApp } from '$lib/api'
 
 /**
  * In the second window, whose browser checks which pages may reach this computer. Says whether the socket opens all the
- * same. It has no viewport, so the socket closes again when it says so.
+ * same; the program adds whether the browser asked for a permission. It has no viewport, so the socket closes again when
+ * it says so.
  */
 export async function tryStrict(): Promise<string> {
   try {

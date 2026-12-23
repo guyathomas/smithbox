@@ -92,6 +92,21 @@ for (const [width, height] of [
   }
 }
 
+test('what a scene leaves in the alpha channel does not show', () => {
+  const data = encode({ width: 2, height: 2, color: () => [30, 200, 40] })
+  const pixels = new Uint8Array(data, 43 * 4)
+  for (let i = 3; i < pixels.length; i += 4) pixels[i] = 0
+  const picture = readPicture(data)
+  for (const webgl of [true, false]) {
+    const canvas = document.createElement('canvas')
+    createPainter(canvas, { webgl }).paint(picture, [2, 2])
+    const page = document.createElement('canvas')
+    const context = page.getContext('2d')!
+    context.drawImage(canvas, 0, 0)
+    expect([...context.getImageData(0, 0, 1, 1).data]).toEqual([30, 200, 40, 255])
+  }
+})
+
 test('a picture smaller than a block', () => {
   for (const size of [1, 3]) {
     const picture = readPicture(encode({ width: size, height: size, format: 'planes', color: () => [30, 200, 40] }))

@@ -151,10 +151,11 @@ impl Gpu {
         device.on_uncaptured_error(Arc::new(move |error: wgpu::Error| handler.report(error.to_string())));
         let handler = problems.clone();
         device.set_device_lost_callback(move |reason, message| {
+            // Nobody has to be told when it was asked for
             if reason != wgpu::DeviceLostReason::Destroyed {
                 tracing::error!("The graphics card stopped answering: {message}");
-                let _ = handler.lost.set(message);
             }
+            let _ = handler.lost.set(message);
         });
         // Which of the two has the version depends on the backend
         let driver = [info.driver.as_str(), info.driver_info.as_str()].join(" ");

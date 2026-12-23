@@ -17,9 +17,9 @@ version: string, };
 export type Quality = { viewport: ViewportId, planes: boolean, scale: number, };
 
 /**
- * Times are in milliseconds, the best of several
+ * Times are in milliseconds, the best of several. There are none if the card refuses a table
  */
-export type TableSpeed = { textures: number, make: number, onePass: number, eightPasses: number, };
+export type TableSpeed = { textures: number, make: number | null, onePass: number | null, eightPasses: number | null, };
 
 export type ViewportId = number;
 

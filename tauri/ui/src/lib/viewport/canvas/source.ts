@@ -1,4 +1,4 @@
-import { callApp } from '$lib/api'
+import { ApiError, callApp } from '$lib/api'
 import { sendForBytes } from '$lib/api/send'
 import type { FrameRequest, PictureArgs, ViewportId } from '../../../bindings/sb-render/presenter'
 
@@ -16,6 +16,8 @@ export interface Listener {
 }
 
 export interface SourceOptions {
+  /** Made up by whoever asks, so that Rust doesn't take others for it. */
+  page: number
   only?: PictureSource['kind']
   /** This page had the viewport before. Then it doesn't take it from another one. */
   again?: boolean
@@ -28,7 +30,7 @@ const PATIENCE = 3000
 export async function openSource(
   viewport: ViewportId,
   listener: Listener,
-  { only, again = false }: SourceOptions = {},
+  { page, only, again = false }: SourceOptions,
 ) {
   if (only !== 'commands') {
     try {
@@ -38,7 +40,7 @@ export async function openSource(
       console.warn('The viewport gets its pictures the slow way', error)
     }
   }
-  return openCommands(viewport, listener, again)
+  return openCommands(viewport, listener, again, page)
 }
 
 async function openSocket(viewport: ViewportId, listener: Listener, again: boolean): Promise<PictureSource> {
@@ -81,12 +83,14 @@ const IDLE = 100
 const BUSY = 4
 /** So many answers without a picture make it idle. */
 const PATIENT_ANSWERS = 50
+/** So many calls in a row may fail. */
+const FAILURES = 5
 
-function openCommands(viewport: ViewportId, listener: Listener, again: boolean): PictureSource {
-  const page = crypto.getRandomValues(new Uint32Array(1))[0]!
+function openCommands(viewport: ViewportId, listener: Listener, again: boolean, page: number): PictureSource {
   let first = true
   let closed = false
   let empty = 0
+  let failures = 0
   let wake = () => {}
   let waiting: FrameRequest = { size: [0, 0], pictures: 0, input: 0, events: [] }
 
@@ -95,15 +99,28 @@ function openCommands(viewport: ViewportId, listener: Listener, again: boolean):
       const request = waiting
       waiting = { ...request, events: [] }
       const args: PictureArgs = { viewport, page, first, again, request }
-      first = false
+      let data: ArrayBuffer | undefined
       try {
-        const data = await sendForBytes({ name: 'viewport/picture', project: null, args })
+        data = await sendForBytes({ name: 'viewport/picture', project: null, args })
+        first = false
+        failures = 0
+      } catch (error) {
         if (closed) return
-        empty = data.byteLength ? 0 : empty + 1
-        if (data.byteLength) listener.picture(data)
-      } catch {
-        if (!closed) listener.ended()
-        return
+        console.warn('A picture of the viewport could not be asked for', error)
+        const isGone = error instanceof ApiError && error.code === 'NotFound'
+        if (isGone || ++failures === FAILURES) return listener.ended()
+        waiting = { ...waiting, events: [...request.events, ...waiting.events] }
+        await new Promise((resolve) => setTimeout(resolve, IDLE))
+        continue
+      }
+      if (closed) return
+      empty = data.byteLength ? 0 : empty + 1
+      if (data.byteLength) {
+        try {
+          listener.picture(data)
+        } catch (error) {
+          reportError(error)
+        }
       }
       if (empty && !waiting.events.length) {
         await new Promise<void>((resolve) => {

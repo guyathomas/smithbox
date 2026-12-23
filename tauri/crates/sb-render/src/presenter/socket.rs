@@ -192,17 +192,23 @@ fn read<T: for<'a> Deserialize<'a>>(socket: &mut WebSocket<Page>) -> Result<Opti
     }
 }
 
+/// What comes before a binary message. Browsers end the connection if the length isn't in the shortest form (RFC 6455, 5.2).
+fn message_start(length: usize) -> Vec<u8> {
+    const BINARY_AND_LAST: u8 = 0x82;
+    match (u8::try_from(length), u16::try_from(length)) {
+        (Ok(length @ ..=125), _) => vec![BINARY_AND_LAST, length],
+        (_, Ok(length)) => [&[BINARY_AND_LAST, 126][..], &length.to_be_bytes()].concat(),
+        _ => [&[BINARY_AND_LAST, 127][..], &(length as u64).to_be_bytes()].concat(),
+    }
+}
+
 /// Writes past tungstenite, which would copy each picture once more. What a server sends isn't masked, so a message is a
 /// few bytes and then the data itself.
 struct SocketPresenter(TcpStream);
 
 impl FramePresenter for SocketPresenter {
     fn present(&self, header: &[u8], pixels: &[u8]) -> io::Result<()> {
-        const BINARY_AND_LAST: u8 = 0x82;
-        const LENGTH_IN_8_BYTES: u8 = 127;
-        let mut start = Vec::with_capacity(10 + header.len());
-        start.extend([BINARY_AND_LAST, LENGTH_IN_8_BYTES]);
-        start.extend(((header.len() + pixels.len()) as u64).to_be_bytes());
+        let mut start = message_start(header.len() + pixels.len());
         start.extend(header);
         let mut stream = &self.0;
         stream.write_all(&start)?;
@@ -218,6 +224,20 @@ impl FramePresenter for SocketPresenter {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// tungstenite, which the other tests read with, also takes longer forms
+    #[test]
+    fn lengths_have_their_shortest_form() {
+        for (length, expected) in [
+            (0, vec![0x82, 0]),
+            (125, vec![0x82, 125]),
+            (126, vec![0x82, 126, 0, 126]),
+            (65_535, vec![0x82, 126, 255, 255]),
+            (65_536, vec![0x82, 127, 0, 0, 0, 0, 0, 1, 0, 0]),
+        ] {
+            assert_eq!(message_start(length), expected, "{length}");
+        }
+    }
 
     #[test]
     fn only_own_pages_may_connect() {

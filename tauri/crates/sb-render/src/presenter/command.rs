@@ -62,7 +62,10 @@ fn picture(app: &App, args: PictureArgs) -> Result<Bytes> {
         let viewport = viewports.get(args.viewport).ok_or_else(gone)?;
         let (send, pictures) = mpsc::channel();
         let answers = Arc::new(Answers(send));
-        let connection = if args.again { viewport.reconnect(answers) } else { Some(viewport.connect(answers)) };
+        // An answer can get lost, and then the page still has the viewport
+        let has_it = asked.get(&args.viewport).is_some_and(|asked| asked.page == args.page);
+        let takes_it = !args.again || has_it;
+        let connection = if takes_it { Some(viewport.connect(answers)) } else { viewport.reconnect(answers) };
         let connection = connection.ok_or_else(gone)?;
         asked.insert(args.viewport, Asked { page: args.page, connection, pictures });
     }

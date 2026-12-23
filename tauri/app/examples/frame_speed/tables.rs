@@ -19,14 +19,14 @@ const SHADERS: &[ShaderFile] = &[(
     }",
 )];
 
-/// Times are in milliseconds, the best of several
+/// Times are in milliseconds, the best of several. There are none if the card refuses a table
 #[derive(Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TableSpeed {
     textures: u32,
-    make: f64,
-    one_pass: f64,
-    eight_passes: f64,
+    make: Option<f64>,
+    one_pass: Option<f64>,
+    eight_passes: Option<f64>,
 }
 
 pub fn measure(gpu: &std::sync::Arc<Gpu>) -> Vec<TableSpeed> {
@@ -68,7 +68,7 @@ pub fn measure(gpu: &std::sync::Arc<Gpu>) -> Vec<TableSpeed> {
             wgpu::TextureFormat::Rgba8Unorm,
         );
         let Ok(pipeline) = pipelines.render(&desc) else {
-            return TableSpeed { textures, make: f64::NAN, one_pass: f64::NAN, eight_passes: f64::NAN };
+            return TableSpeed { textures, make: None, one_pass: None, eight_passes: None };
         };
         let entries: Vec<_> = views[..textures as usize].iter().collect();
         let make = || {
@@ -104,9 +104,9 @@ pub fn measure(gpu: &std::sync::Arc<Gpu>) -> Vec<TableSpeed> {
         };
         TableSpeed {
             textures,
-            make: best(gpu, || drop(make())),
-            one_pass: best(gpu, || draw(1)),
-            eight_passes: best(gpu, || draw(8)),
+            make: Some(best(gpu, || drop(make()))),
+            one_pass: Some(best(gpu, || draw(1))),
+            eight_passes: Some(best(gpu, || draw(8))),
         }
     });
     speeds.into()
