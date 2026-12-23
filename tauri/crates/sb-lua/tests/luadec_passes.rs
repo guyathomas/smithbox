@@ -5,17 +5,15 @@ use sb_lua::luadec_passes::{decompile, is_incomplete, Lua50Decompiler};
 use serde_json::Value;
 
 mod luadec_common;
-use luadec_common::{fixture, hash, programs};
+use luadec_common::{fixture, hash, programs, programs_of};
 
 fn run(file: &LuaFile, dump_ir_passes: bool) -> sb_lua::luadec_core::Result<DecompilationResult> {
     decompile_lua_function(DecompilationOptions { dump_ir_passes }, &Lua50Decompiler, file)
 }
 
-#[test]
-fn text_and_ir_are_those_of_the_csharp() {
-    let expected = fixture("luadec_passes/expected.json");
+/// Compares the text or error of programs and the IR after each pass, and returns how many there were of each.
+fn compare(programs: Vec<(String, Vec<u8>)>, expected: Value) -> (usize, usize, usize) {
     let expected = expected.as_array().unwrap();
-    let programs = programs();
     assert_eq!(programs.len(), expected.len());
     let full_ir = fixture("luadec_passes/ir.json");
     let (mut texts, mut errors, mut ir_count) = (0, 0, 0);
@@ -50,7 +48,19 @@ fn text_and_ir_are_those_of_the_csharp() {
             _ => assert!(result.source.unwrap_err().contains("in a circle"), "{name}"),
         }
     }
-    assert_eq!((texts, errors, ir_count), (94, 11, 3719));
+    (texts, errors, ir_count)
+}
+
+#[test]
+fn text_and_ir_are_those_of_the_csharp() {
+    assert_eq!(compare(programs(), fixture("luadec_passes/expected.json")), (94, 11, 3719));
+}
+
+/// Mostly bytecode that the compiler doesn't make
+#[test]
+fn edge_cases_are_those_of_the_csharp() {
+    let programs = programs_of("luadec_passes/edge_programs.json");
+    assert_eq!(compare(programs, fixture("luadec_passes/edge_expected.json")), (25, 2, 839));
 }
 
 /// The generator's random numbers

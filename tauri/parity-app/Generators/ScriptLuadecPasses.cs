@@ -11,7 +11,8 @@ namespace Smithbox.Parity.ScriptLuadecPasses;
 /// <summary>
 /// The Lua 5.0 decompiler: .NET's hash collections, bytecode files, and the text and intermediate representation (IR) of
 /// programs. The programs are an input: luadec_passes/programs.json has their bytecode, made with the application's
-/// lua502.dll, because that only runs on Windows.
+/// lua502.dll, because that only runs on Windows. Most of those in edge_programs.json were changed afterwards into what the
+/// compiler doesn't make. Each is the smallest of many whose result depends on one certain condition of a pass.
 /// </summary>
 public sealed class ScriptLuadecPasses : IFixtureGenerator
 {
@@ -35,14 +36,17 @@ public sealed class ScriptLuadecPasses : IFixtureGenerator
     {
         // As the application does at its start
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-        var json = File.ReadAllText(Path.Join(fixtures.Directory, "luadec_passes", "programs.json"));
-        var programs = JsonSerializer.Deserialize<Program[]>(json);
+        var programs = Programs("programs.json");
         fixtures.Json("luadec_core/collections.json", Collections());
         fixtures.Json("luadec_core/lua_files.json", LuaFiles(programs));
         fixtures.Json("luadec_passes/expected.json", programs.Select(Decompile));
+        fixtures.Json("luadec_passes/edge_expected.json", Programs("edge_programs.json").Select(Decompile));
         fixtures.Json("luadec_passes/ir.json", programs.Where(p => FullIr.Contains(p.Name)).ToDictionary(p => p.Name, p =>
             Decompile(Read(p.Bytecode), true).IrResults.ToDictionary(r => r.Pass, r => r.Ir)));
         fixtures.Json("luadec_passes/damaged.json", Damaged(programs));
+
+        Program[] Programs(string name) => JsonSerializer.Deserialize<Program[]>(
+            File.ReadAllText(Path.Join(fixtures.Directory, "luadec_passes", name)));
     }
 
     // Collections

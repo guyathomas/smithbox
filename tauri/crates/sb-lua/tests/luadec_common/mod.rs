@@ -7,10 +7,14 @@ pub fn fixture(name: &str) -> serde_json::Value {
 
 /// The names and bytecode of the programs
 pub fn programs() -> Vec<(String, Vec<u8>)> {
+    programs_of("luadec_passes/programs.json")
+}
+
+pub fn programs_of(name: &str) -> Vec<(String, Vec<u8>)> {
     let program = |program: &serde_json::Value| {
         (program["Name"].as_str().unwrap().to_string(), base64(program["Bytecode"].as_str().unwrap()))
     };
-    fixture("luadec_passes/programs.json").as_array().unwrap().iter().map(program).collect()
+    fixture(name).as_array().unwrap().iter().map(program).collect()
 }
 
 pub fn base64(text: &str) -> Vec<u8> {
