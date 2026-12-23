@@ -98,7 +98,7 @@ impl World {
         }
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
-        registry.module("ed-havok/bank", ed_havok::bank::register);
+        ed_havok::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));

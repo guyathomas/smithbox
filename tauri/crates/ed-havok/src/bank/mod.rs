@@ -50,7 +50,6 @@ pub const BEHAVIOR: &str = "behavior";
 /// There are no commands: those of the lists are in the package of the Havok Editor's interface.
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(HavokEditor::Havok));
-    r.editor(Arc::new(HavokEditor::Behavior));
 }
 
 /// The open binders of a project, what the views show of them, and the names that users gave to Havok objects.

@@ -117,7 +117,7 @@ impl World {
         listen();
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
-        registry.module("ed-havok/bhv_backend", ed_havok::bhv_backend::register);
+        ed_havok::register(&mut registry);
         registry.editor(Arc::new(OtherEditor));
         let host = Host::new(Shared::default(), registry);
         // For the texts, too

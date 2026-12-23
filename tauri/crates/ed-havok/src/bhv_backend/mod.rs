@@ -47,9 +47,7 @@ pub const EDITOR: &str = "behavior";
 pub const HISTORY: HistoryId = HistoryId { editor: EDITOR, view: 0 };
 
 /// There are no commands: those are in the package of the user interface.
-pub fn register(r: &mut Registry) {
-    r.editor(Arc::new(BhvEditor));
-}
+pub fn register(_: &mut Registry) {}
 
 /// Every binder of the project with `.bhv` files.
 #[derive(Debug, Default)]
