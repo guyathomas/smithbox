@@ -74,6 +74,16 @@ test('commands as the C# writes them', () => {
         ['Row_Op', 'copyN', '2'],
       ],
     ],
+    [
+      'param x: id 1 && !name y: !hp: = 5;',
+      [
+        ['Params', 'param', 'x'],
+        ['Rows', 'id', '1', '&&'],
+        ['Rows', '!name', 'y'],
+        ['Fields', '!', 'hp'],
+        ['Field_Op', '=', '5'],
+      ],
+    ],
     ['clear;', [['Global_Op', 'clear']]],
     ['newvar a:1;', [['Global_Op', 'newvar', 'a', '1']]],
     [
@@ -117,9 +127,15 @@ test('arguments with a meaning of their own', () => {
   expect(operation('replacex', '(a)', '$1x')).toBe('replacex (a):"$1x";')
   expect(operation('replacex', '$', '${n}:')).toBe('replacex "$":"${n}\\:";')
   expect(operation('replacex', 'a$', '$speed')).toBe('replacex a$:$speed;')
-  expect(operation('=', '$1')).toBe('= $1;')
+  expect(operation('=', '$5')).toBe('= "$5";')
+  expect(operation('=', '$speed')).toBe('= $speed;')
   const numbered = { ...help, variables: [{ name: '1', value: 'a' }] }
   expect(walk('Operation', [['Field_Op', 'replacex', 'a', '$1']], numbered)).toBe('replacex a:$1;')
+
+  // They would take away what is behind them
+  expect(operation('+', 'A\\')).toBe('+ "A\\";')
+  expect(operation('replace', '\\', '/')).toBe('replace "\\":/;')
+  expect(walk('Command', [rows[0]!, ['Rows', 'name', 'A\\\\'], rows[2]!])).toBe('selection && name A\\\\ : paste;')
 })
 
 test('what a command can begin with', () => {

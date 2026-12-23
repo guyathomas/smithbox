@@ -1,5 +1,11 @@
 <!-- A button that opens a menu to write a command, or a search for one of the lists, without knowing the language
      (`AutoFill.cs`). It goes step by step; what a step wrote is shown above the next one. -->
+<script lang="ts" module>
+  // By menu, step, section and entry. It stays for the way back, and as in the C# for the next time
+  const args = $state<Record<string, string[]>>({})
+  const ticked = $state<Record<string, boolean>>({})
+</script>
+
 <script lang="ts">
   import { tick } from 'svelte'
   import type { ProjectApi } from '$lib/api'
@@ -36,9 +42,6 @@
   let help = $state.raw<MassEditHelp>()
   let error = $state.raw<unknown>()
   let steps = $state.raw<Step[]>([])
-  /** What was filled in and ticked, by step, section and entry. It stays for the way back. */
-  let args = $state<Record<string, string[]>>({})
-  let ticked = $state<Record<string, boolean>>({})
 
   const step = $derived(steps.at(-1))
 
@@ -48,8 +51,9 @@
   export async function show(command = '') {
     begun = command
     open = true
-    ;[steps, args, ticked, error] = [[], {}, {}, undefined]
+    error = undefined
     try {
+      await go([])
       help = await helpOf(api)
       await go([{ written: begun, sections: sections(help, begun ? 'Operation' : part) }])
     } catch (reason) {
@@ -57,7 +61,7 @@
     }
   }
 
-  /** The button that was pressed goes with its step, so the focus has to be moved. */
+  /** The button that was pressed goes with its step, so the focus has to be moved. Escape needs it in the menu too. */
   async function go(to: Step[]) {
     steps = to
     await tick()
@@ -72,11 +76,6 @@
     if (next.length) return void go([...steps, { written, sections: next }])
     open = false
     onfill(written, begun)
-  }
-
-  function missing(entry: Help, args: string[], invert: boolean): string | false {
-    if (!isFilled(entry, args)) return t('PARAM_MassEdit_AutoFill_Missing_Arguments')
-    return invert && !entry.name && t('PARAM_MassEdit_AutoFill_Default_Not_Inverted')
   }
 </script>
 
@@ -110,7 +109,7 @@
         </div>
       {/if}
       {#each step.sections as section (section.title)}
-        {const place = $derived(`${steps.length}/${section.title}`)}
+        {const place = $derived(`${part}/${steps.length}/${section.title}`)}
         {const invert = $derived(section.canInvert && (ticked[`${place}/!`] ?? false))}
         {const more = $derived(!!section.others && (ticked[`${place}/&&`] ?? false))}
         <section aria-label={t(section.title)}>
@@ -134,9 +133,11 @@
               {entry}
               {help}
               args={given}
-              disabled={missing(entry, given, invert)}
+              disabled={!isFilled(entry, given) && t('PARAM_MassEdit_AutoFill_Missing_Arguments')}
               isOperation={section.isOperation}
-              onchange={(index, text) => void (args[key] = given.with(index, text))}
+              onchange={(index, text) => {
+                args[key] = given.with(index, text)
+              }}
               onchoose={() => choose(section, entry, given, invert, more)}
             />
           {/each}

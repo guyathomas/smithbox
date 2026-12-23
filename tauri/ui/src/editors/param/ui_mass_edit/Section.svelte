@@ -2,6 +2,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { IconButton, t, tooltip } from '$lib/kit'
+  import { keepFocus } from './focus'
 
   interface Props {
     title: string
@@ -15,7 +16,7 @@
   let { title, tip, open = $bindable(), start, children }: Props = $props()
 </script>
 
-<section aria-label={title}>
+<section aria-label={title} {@attach keepFocus}>
   <header>
     {@render start?.()}
     <h3 {@attach tooltip(tip)}>{title}</h3>

@@ -9,10 +9,11 @@ use std::sync::Arc;
 
 use ed_param::assets::ParamAssets;
 use ed_param::bank::{ParamBanks, ParamDoc, ParamEditor};
-use ed_param::edit_core::{integer_range, ParamField};
+use ed_param::edit_core::{integer_range, ParamField, ParamViews};
 use ed_param::ui_mass_edit::*;
 use flate2::read::GzDecoder;
 use sb_contract::*;
+use sb_io::encoding::encode_utf16;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
 use sb_settings::{Localization, Settings};
@@ -232,6 +233,13 @@ impl World {
         self.call("param/structured/plan", json!({ "view": 0, "steps": steps }))
     }
 
+    /// `param/structured/apply` or `delete`, for what is there now.
+    fn run(&self, action: &str) -> Result<Json> {
+        let state = self.state();
+        let args = json!({ "view": 0, "plan": state["plan"]["id"], "found": state["found"]["id"] });
+        self.try_call(&format!("param/structured/{action}"), args)
+    }
+
     /// The list, and its texts.
     fn open(&self, source: &str, args: Json) -> (Json, Vec<Json>) {
         let list = self.call("list/open", json!({ "source": source, "args": args }))["list"].clone();
@@ -330,8 +338,40 @@ fn finding() {
             let limit: Option<HashSet<_>> =
                 case.selected.map(|places| places.iter().map(|place| params[0].row_uid(*place)).collect());
             let found = find(banks, &params, limit.as_ref(), &filter).unwrap();
-            assert_eq!(names(banks, &found), case.found, "{:?}", case.filter);
+            // The C# compares the field with a double, which is another number
+            let is_shown = case.filter.conditions == ["materialParamValue0\tEquals\t0.1\t"];
+            let wanted = if is_shown { "MaterialEx/0" } else { &case.found };
+            assert_eq!(names(banks, &found), wanted, "{:?}", case.filter);
         }
+    });
+}
+
+#[test]
+fn a_field_is_the_number_that_it_shows() {
+    let world = World::new();
+    world.read(|project, banks| {
+        let words = project.shared.get::<Localization>();
+        let rows = |comparison, value: &str, value2: &str| {
+            let field = "materialParamValue0".to_owned();
+            let condition = Condition { field, comparison, value: value.to_owned(), value2: value2.to_owned() };
+            let filter = Filter { conditions: vec![condition], ..Filter::default() };
+            if let Some(problem) = filter_problem(&filter, &words) {
+                return problem;
+            }
+            let found = find(banks, &docs(banks, &["MaterialEx".to_owned()]), None, &filter).unwrap();
+            found.iter().map(|found| banks.find(found.row).unwrap().1.to_string()).collect::<Vec<_>>().join(" ")
+        };
+        // They show 0.1, 2.5 and -1.05
+        assert_eq!(rows(Comparison::Equals, "0.1", ""), "0");
+        assert_eq!(rows(Comparison::Equals, "-1.05", ""), "2");
+        assert_eq!(rows(Comparison::NotEquals, "0.1", ""), "1 2");
+        assert_eq!(rows(Comparison::AtMost, "0.1", ""), "0 2");
+        assert_eq!(rows(Comparison::AtLeast, "0.1", ""), "0 1");
+        assert_eq!(rows(Comparison::Between, "0.1", "-1.05"), "0 2");
+        assert_eq!(rows(Comparison::NotEquals, "NaN", ""), "0 1 2");
+        let problem = "The condition on materialParamValue0 needs a number, not: NaN";
+        assert_eq!(rows(Comparison::Between, "NaN", "5"), problem);
+        assert_eq!(rows(Comparison::AtMost, "NaN", ""), problem);
     });
 }
 
@@ -406,14 +446,16 @@ fn planning() {
 #[test]
 fn reasons_why_a_value_is_skipped() {
     let world = World::new();
-    world.find("ChosenParams", &["EquipMtrlSetParam"], "100-200");
-    let reasons = |text: &str| -> Vec<_> {
+    let reason = |text: &str| {
         let plan = world.plan(&[text])["plan"].clone();
         assert_eq!(plan["changes"], 0, "{text}");
-        let skips = plan["skips"].as_array().unwrap();
-        skips.iter().map(|skips| skips["reason"].as_str().unwrap().to_owned()).collect()
+        // One for all rows, whatever is in them
+        assert_eq!(plan["skips"].as_array().unwrap().len(), 1, "{text}");
+        assert_eq!(plan["skips"][0]["count"], plan["skipped"]);
+        plan["skips"][0]["reason"].as_str().unwrap().to_owned()
     };
-    for (text, reason) in [
+    world.find("ChosenParams", &["EquipMtrlSetParam"], "100");
+    for (text, wanted) in [
         (
             "isDisableDispNum01\tSet\t2\t",
             "isDisableDispNum01 can't take the new value: 2 doesn't fit here. It has to be from 0 to 1",
@@ -426,11 +468,28 @@ fn reasons_why_a_value_is_skipped() {
         ("materialId01\tSubtract\tx\t", "materialId01 can't take the new value: \"x\" isn't a number"),
         ("Name\tAtLeast\t2\t", "Name can't take the new value: \"first\" isn't a number, so this can't be computed"),
     ] {
-        assert_eq!(reasons(text)[0], reason);
+        assert_eq!(reason(text), wanted);
     }
+
+    world.find("ChosenParams", &["EquipMtrlSetParam"], "100-300");
+    let whole = "materialId01 can't take the new value: it has to be a whole number from -2147483648 to 2147483647";
+    assert_eq!(reason("materialId01\tMultiplyBy\t100000000\t"), whole);
+    assert_eq!(reason("materialId01\tAdd\tx\t"), whole);
+    // The same for every row, so nothing has to be left out
+    assert_eq!(reason("materialId01\tSet\tx\t"), "materialId01 can't take the new value: \"x\" isn't a whole number");
     // There is nothing to round, where the C# fails
     let plan = world.plan(&["materialId01\tRound\t1\t"])["plan"].clone();
-    assert_eq!((&plan["unchanged"], &plan["skipped"]), (&json!(2), &json!(0)));
+    assert_eq!((&plan["unchanged"], &plan["skipped"]), (&json!(4), &json!(0)));
+
+    world.find("ChosenParams", &["MaterialEx"], "");
+    let number = "materialParamValue0 can't take the new value: it has to be a number";
+    assert_eq!(reason("materialParamValue0\tAdd\tx\t"), number);
+    // Steps with different reasons, although the field is the same
+    let plan = world.plan(&["materialParamValue0\tSet\tx\t", "materialParamValue0\tAdd\ty\t"])["plan"].clone();
+    let count =
+        |at: usize| (plan["skips"][at]["reason"].as_str().unwrap().to_owned(), plan["skips"][at]["count"].clone());
+    let set = "materialParamValue0 can't take the new value: \"x\" isn't a number".to_owned();
+    assert_eq!([count(0), count(1)], [(set, json!(3)), (number.to_owned(), json!(3))]);
 }
 
 #[test]
@@ -456,6 +515,12 @@ fn random_values_stay_between_the_ends() {
         let skips = given("materialId\tSetRandomInteger\t1.2\t1.8").skips;
         let reason = "materialId can't take the new value: there is no whole number between 1.2 and 1.8";
         assert_eq!(skips.keys().collect::<Vec<_>>(), [reason]);
+        for ends in ["NaN\t1", "0\tInfinity"] {
+            let plan = given(&format!("materialParamValue0\tSetRandom\t{ends}"));
+            let reason = "materialParamValue0 can't take the new value: the random range needs two numbers";
+            assert_eq!(plan.changes, []);
+            assert_eq!(plan.skips.keys().collect::<Vec<_>>(), [reason]);
+        }
     });
 }
 
@@ -515,7 +580,7 @@ fn finding_and_changing_in_a_view() {
     assert_eq!(changes()[3], "MaterialEx  200  materialId: 0 -> 2");
     assert_eq!(world.texts("param/structured/changes", json!({ "view": 0, "search": "materialid" })).len(), 2);
 
-    let state = world.call("param/structured/apply", json!({ "view": 0 }));
+    let state = world.run("apply").unwrap();
     assert_eq!(state["applied"], json!({ "action": "Edit", "count": 7 }));
     assert_eq!((&state["plan"], &state["found"]["stale"]), (&Json::Null, &json!(true)));
     assert_eq!(texts(json!({ "view": 0 }))[1], "EquipMtrlSetParam  300  x");
@@ -523,7 +588,7 @@ fn finding_and_changing_in_a_view() {
     assert_eq!(steps["undo"][0]["name"], "Structured Mass Edit: 7 fields in 5 rows", "{steps}");
     // Not again on top of it
     assert_eq!(world.plan(&["materialId\tAdd\t2\t"])["plan"], Json::Null);
-    let error = world.try_call("param/structured/apply", json!({ "view": 0 })).unwrap_err();
+    let error = world.try_call("param/structured/apply", json!({ "view": 0, "plan": plan["id"] })).unwrap_err();
     assert_eq!(error.code, ErrorCode::Refused);
 
     world.call("edit/undo", json!({ "editor": "param", "view": 0 }));
@@ -532,21 +597,92 @@ fn finding_and_changing_in_a_view() {
 }
 
 #[test]
+fn only_what_the_user_sees_is_applied() {
+    let world = World::new();
+    let of = |name: &str, state: &Json| state[name]["id"].clone();
+    let refused = |name: &str, args: Json| {
+        let error = world.try_call(name, args).unwrap_err();
+        assert_eq!(
+            error.message,
+            "What is shown was just being replaced, so nothing was changed. Look at it again first."
+        );
+    };
+    let first = world.find("ChosenParams", &["MaterialEx"], "200");
+    let second = world.find("ChosenParams", &["MaterialEx"], "300");
+    refused("param/structured/delete", json!({ "view": 0, "found": of("found", &first) }));
+    let first = world.plan(&["materialId\tSet\t8\t"]);
+    let second_plan = world.plan(&["materialId\tSet\t9\t"]);
+    refused("param/structured/apply", json!({ "view": 0, "plan": of("plan", &first) }));
+    assert_eq!(world.state(), second_plan);
+    world.call("param/structured/delete", json!({ "view": 0, "found": of("found", &second) }));
+    let names = world.read(|_, banks| banks.primary.get("MaterialEx").unwrap().rows().len());
+    assert_eq!(names, 2);
+}
+
+#[test]
+fn what_a_script_takes_back_leaves_a_plan_as_it_is() {
+    let world = World::new();
+    world.find("AllParams", &[], "200-300");
+    let state = world.plan(&["materialId\tAdd\t2\t"]);
+    let run = |how: &str, script: &str| world.call(how, json!({ "view": 0, "script": script }))["outcome"].clone();
+    let script = "param MaterialEx: id .*: materialId: = 7;";
+    assert_eq!(run("param/mass-edit/preview", script), "Success");
+    assert_eq!(
+        run("param/mass-edit/apply", &format!("{script} param MaterialEx: id .*: materialId: = x;")),
+        "OperationError"
+    );
+    assert_eq!(world.state(), state);
+    assert_eq!(world.run("apply").unwrap()["applied"], json!({ "action": "Edit", "count": 2 }));
+
+    world.find("AllParams", &[], "200-300");
+    assert_eq!(run("param/mass-edit/apply", script), "Success");
+    assert_eq!(world.state()["found"]["stale"], true);
+
+    world.find("AllParams", &[], "200-300");
+    world.plan(&["materialId\tAdd\t2\t"]);
+    ParamEditor.load(&TaskContext::detached(&world.host, Some(world.id))).unwrap();
+    assert_eq!(world.state()["found"]["stale"], true);
+    assert_eq!(world.run("apply").unwrap_err().code, ErrorCode::Refused);
+}
+
+#[test]
+fn a_view_that_is_closed_leaves_nothing_for_the_next() {
+    let world = World::new();
+    let view = world.call("param/view/open", Json::Null);
+    let filter = json!({ "ids": "", "name": "", "exactName": false, "modifiedOnly": false, "conditions": [] });
+    let query = json!({ "scope": "AllParams", "params": [], "filter": filter });
+    assert_eq!(world.call("param/structured/find", json!({ "view": view, "query": query }))["found"]["rows"], 9);
+    world.call("param/view/close", json!({ "view": view }));
+    assert_eq!(world.call("param/view/open", Json::Null), view);
+    assert_eq!(world.call("param/structured/state", json!({ "view": view }))["found"], Json::Null);
+}
+
+#[test]
 fn deleting_what_was_found() {
     let world = World::new();
     world.find("AllParams", &[], "300");
     let count = |world: &World| world.read(|_, banks| banks.primary.docs().map(|doc| doc.rows().len()).sum::<usize>());
     assert_eq!(count(&world), 9);
-    let state = world.call("param/structured/delete", json!({ "view": 0 }));
+    // What else is selected stays so
+    world.select("EquipMtrlSetParam", &[1, 0]);
+    let selected = || {
+        let of = |project: &Project, _: &ParamBanks| {
+            let view = project.parts.get::<ParamViews>().unwrap().get(0).unwrap();
+            (view.active_row(), view.rows().to_vec())
+        };
+        world.read(of)
+    };
+    let before = selected();
+    let state = world.run("delete").unwrap();
     assert_eq!(state["applied"], json!({ "action": "Delete", "count": 3 }));
-    assert_eq!(count(&world), 6);
+    assert_eq!((count(&world), selected()), (6, before.clone()));
     assert_eq!(world.texts("param/structured/matches", json!({ "view": 0 })), [""; 0]);
     world.call("edit/undo", json!({ "editor": "param", "view": 0 }));
-    assert_eq!(count(&world), 9);
+    assert_eq!((count(&world), selected()), (9, before));
     assert_eq!(world.texts("param/structured/matches", json!({ "view": 0 })).len(), 3);
 
     // Rows that were found before something else was done aren't deleted
-    assert!(world.try_call("param/structured/delete", json!({ "view": 0 })).is_err());
+    assert_eq!(world.run("delete").unwrap_err().code, ErrorCode::Refused);
     assert_eq!(count(&world), 9);
 }
 
@@ -596,6 +732,24 @@ fn a_click_shows_the_row() {
     let (list, rows) = world.open("param/structured/changes", json!({ "view": 0 }));
     world.call("list/select", one(&list, &rows[0]));
     assert_eq!((&world.state()["param"], &world.state()["selected"]), (&json!("MaterialEx"), &json!(1)));
+
+    // Only one of several changes of a row is the active one, so that the arrow keys go on from there
+    world.plan(&["ID\tAdd\t1\t", "Name\tSet\tx\t"]);
+    let changes = |click: Option<usize>| {
+        let (list, rows) = world.open("param/structured/changes", json!({ "view": 0 }));
+        if let Some(click) = click {
+            world.call("list/select", one(&list, &rows[click]));
+        }
+        let rows = world.open("param/structured/changes", json!({ "view": 0 })).1;
+        let which = |name: &str| (0..rows.len()).filter(|at| rows[*at][name] == true).collect::<Vec<_>>();
+        (which("active"), which("selected"))
+    };
+    assert_eq!(changes(None), (vec![4], vec![4, 5]));
+    assert_eq!(changes(Some(3)), (vec![3], vec![2, 3]));
+    assert_eq!(changes(Some(2)), (vec![2], vec![2, 3]));
+    let row = world.read(|_, banks| banks.primary.get("EquipMtrlSetParam").unwrap().row_uid(2));
+    world.call("param/view/select-rows", json!({ "view": 0, "rows": [row], "mode": "Replace", "active": row }));
+    assert_eq!(changes(None), (vec![0], vec![0, 1]));
 }
 
 #[test]
@@ -618,6 +772,26 @@ fn a_link_with_a_script_does_not_run_it() {
     // It would have changed something
     assert_eq!(world.call("param/mass-edit/apply", json!({ "view": 0, "script": script }))["changed"], 2);
     assert_ne!(changed(), before);
+}
+
+/// The commands are as `autofill.ts` writes them.
+#[test]
+fn commands_of_the_autofill_menu_are_read_as_they_are_meant() {
+    let world = World::new();
+    let named = || {
+        world.read(|_, banks| {
+            let rows = banks.primary.get("MaterialEx").unwrap().param().rows();
+            rows.iter().find(|row| row.id == 200).unwrap().name.clone().unwrap_or_default()
+        })
+    };
+    for (script, name) in [
+        (r#"param MaterialEx: id 200: !materialId && Name: = "A\";"#, r"A\"),
+        (r#"param MaterialEx: name A\\ : Name: replace "\":/;"#, "A/"),
+        (r#"param MaterialEx: name A/: Name: = "$5";"#, "$5"),
+    ] {
+        let done = world.call("param/mass-edit/apply", json!({ "view": 0, "script": script }));
+        assert_eq!((&done["outcome"], &*named()), (&json!("Success"), name), "{script}: {done}");
+    }
 }
 
 #[test]
@@ -666,6 +840,20 @@ fn scripts_of_the_program_and_the_project() {
     let script = scripts.as_array().unwrap().last().unwrap().clone();
     assert_eq!((&script["file"], &script["text"]), (&json!("Größe"), &json!("newvar é:1;\nvars é: + 1;")));
     assert!(Path::new(&folder()).join("Größe.txt").exists());
+
+    // Written by another program
+    for (name, data) in [
+        ("Little", [&[0xff, 0xfe][..], &encode_utf16("newvar é:1;", false)].concat()),
+        ("Big", [&[0xfe, 0xff][..], &encode_utf16("newvar é:1;", true)].concat()),
+        ("Marked", "\u{feff}newvar é:1;".into()),
+    ] {
+        let file = Path::new(&folder()).join(format!("{name}.txt"));
+        fs::write(&file, data).unwrap();
+        let scripts = world.task("param/scripts/list", Json::Null).unwrap();
+        let script = scripts.as_array().unwrap().iter().find(|script| script["file"] == name).unwrap();
+        assert_eq!(script["text"], "newvar é:1;\n", "{name}");
+        fs::remove_file(file).unwrap();
+    }
 
     for (name, message) in [
         ("", "The Mass Edit template name can't be empty."),

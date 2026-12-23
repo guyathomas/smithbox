@@ -184,6 +184,9 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
         yield return (all, null, new() { Name = "SECOND" });
         yield return (all, null, new() { Name = " second ", ExactName = true });
         yield return (all, null, new() { Name = "é" });
+        // Both small sigmas are the same, but not a long s and an s, a dotless i and an i, or the Kelvin sign and a k
+        foreach (var name in new[] { "ΟΔΌΣ", "οδόσ", "k", "\u212a", "s", "\u017f", "i", "\u0131" })
+            yield return (all, null, new() { Name = name });
         yield return (all, null, new() { ModifiedOnly = true });
         yield return (all, null, new() { ModifiedOnly = true, IDs = "200", Name = "s" });
         foreach (var (field, comparison, value) in new[]
@@ -251,6 +254,9 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
         yield return ([Sets], [Step("materialId01", Add, "1"), Step("materialId01", Multiply, "2"), Step("materialId02", Copy, "materialId01"), Step("materialId01", Set, "5")]);
         yield return ([Sets], [Step("materialId01", Add, "1"), Step("Name", Set, "x"), Step("materialId01", Add, "-1")]);
         yield return ([Sets], [Step("materialId01", Set, "5"), Step("materialId01", Set, "x"), Step("materialId01", Add, "1")]);
+        // More than the one bit of the field holds, but only on the way
+        yield return ([Sets], [Step("isDisableDispNum01", Add, "1"), Step("isDisableDispNum01", Add, "-1")]);
+        yield return ([Sets], [Step("isDisableDispNum01", Set, "3"), Step("isDisableDispNum01", ParamMassEditOperator.AtMost, "1")]);
         yield return (all, [Step("materialId01", Set, "300"), Step("nothing", Set, "1"), Step("Name", Prefix, "+"), Step("paramName", Suffix, "!")]);
     }
 
@@ -299,7 +305,7 @@ public sealed class ParamUiMassEdit : IFixtureGenerator
                 break;
             default:
                 Row(10, "bone", ("chrId", 100), ("ctrlType", 2), ("applyBone", "Spine1"), ("targetBone1", "Head"));
-                Row(-20, "other", ("chrId", 4000000000), ("ctrlType", 255));
+                Row(-20, "οδός \u017f\u0131 \u212a", ("chrId", 4000000000), ("ctrlType", 255));
                 break;
         }
     }

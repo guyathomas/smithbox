@@ -86,22 +86,26 @@ export const isFilled = (entry: Help, args: readonly string[]) => entry.args.eve
 /** For an argument in a command, which a `;` or `:` of its own would end. */
 const escaped = (text: string) => text.replace(/(?<!\\)[;:]/g, '\\$&')
 
-/** Behind a `$` is the name of a variable. But one of a pattern, or of its replacement such as `$1`, is meant as it is. */
-function quoted(help: MassEditHelp, { name }: Help, text: string): string {
-  const isVariable = help.variables.some((variable) => text === `$${variable.name}`)
-  return name === 'replacex' && /^\$(?![a-z_])/i.test(text) && !isVariable ? `"${text}"` : text
+/**
+ * Quotes for what would be read as something else: a `$` without the name of a variable, such as that of the group `$1`, and
+ * a `\` at the end, which would take away what ends the argument.
+ */
+function quoted(help: MassEditHelp, text: string): string {
+  const isVariable = /^\$[a-z_]/i.test(text) || help.variables.some(({ name }) => text === `$${name}`)
+  return (text.startsWith('$') && !isVariable) || text.endsWith('\\') ? `"${text}"` : text
 }
 
 /** The text of one step. The next one's is put right behind it. */
 export function write(help: MassEditHelp, section: Section, entry: Help, { args, invert, more }: Choice): string {
   if (section.isOperation) {
-    const written = args.map((arg) => escaped(quoted(help, entry, arg)))
+    const written = args.map((arg) => escaped(quoted(help, arg)))
     return `${[entry.name, written.join(':')].filter(Boolean).join(' ')};`
   }
-  const name = entry.name && (invert ? `!${entry.name}` : entry.name)
-  const end = more ? ' && ' : section.next ? ': ' : ''
   // In the search of a list, where nothing follows, they separate nothing
-  return [name, ...(section.next ? args.map(escaped) : args)].filter(Boolean).join(' ') + end
+  const words = [entry.name, ...(section.next ? args.map(escaped) : args)].filter(Boolean).join(' ')
+  // A search has no quotes for a `\` at its end, but a space there doesn't count
+  const colon = words.endsWith('\\') ? ' : ' : ': '
+  return `${invert ? '!' : ''}${words}${more ? ' && ' : section.next ? colon : ''}`
 }
 
 /** The step after it. Empty at the end of what is written. */

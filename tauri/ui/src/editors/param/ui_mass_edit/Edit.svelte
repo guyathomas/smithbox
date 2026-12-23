@@ -5,6 +5,7 @@
   import { Button, Combo, confirm, IconButton, Select, t, TextField, tooltip } from '$lib/kit'
   import { useView } from '$lib/shell'
   import type {
+    FoundRows as Found,
     MassEditAction,
     MassEditOperator,
     MassEditStep,
@@ -19,10 +20,12 @@
     page: MassEditPage
     now: StructuredState
     isStale: boolean
-    run: (act: () => Promise<unknown>) => Promise<void>
+    /** What is shown is about to be replaced. */
+    busy: boolean
+    run: (act: () => Promise<StructuredState | null>) => Promise<void>
   }
 
-  let { page, now, isStale, run }: Props = $props()
+  let { page, now, isStale, busy, run }: Props = $props()
 
   const api = useProject()
   const view = useView()
@@ -67,7 +70,8 @@
   /** What was last asked for, as steps that aren't filled in give no plan. */
   let asked = ''
   $effect(() => {
-    if (page.action !== 'Edit' || !found?.rows || now.applied || isPlanned) return
+    // One at a time, or an older one could be the last to arrive
+    if (busy || page.action !== 'Edit' || !found?.rows || now.applied || isPlanned) return
     const about = JSON.stringify([found.id, steps])
     if (about === asked) return
     asked = about
@@ -76,20 +80,19 @@
 
   const blocked = $derived.by(() => {
     if (isStale) return t('PARAM_StructuredMassEdit_Changes_Stale')
-    return !isPlanned && t('PARAM_StructuredMassEdit_Changes_Outdated')
+    return (busy || !isPlanned) && t('PARAM_StructuredMassEdit_Changes_Outdated')
   })
-  const apply = () => run(() => api.call('param/structured/apply', { view: view.view }))
+  const apply = (plan: number) => run(() => api.call('param/structured/apply', { view: view.view, plan }))
 
-  async function remove() {
-    if (!found) return
+  async function remove({ id, rows, params }: Found) {
     const yes = await confirm({
       title: t('PARAM_StructuredMassEdit_Delete_Confirm_Title'),
-      text: t('PARAM_StructuredMassEdit_Delete_Confirm', found.rows, found.params),
+      text: t('PARAM_StructuredMassEdit_Delete_Confirm', rows, params),
       accept: t('PARAM_StructuredMassEdit_Delete'),
       cancel: t('PARAM_StructuredMassEdit_Cancel'),
       danger: true,
     })
-    if (yes) await run(() => api.call('param/structured/delete', { view: view.view }))
+    if (yes) await run(() => api.call('param/structured/delete', { view: view.view, found: id }))
   }
 
   /** The reasons whose rows are shown. */
@@ -143,9 +146,9 @@
         {#if isStale}<p class="warning">{t('PARAM_StructuredMassEdit_Changes_Stale')}</p>{/if}
         <div>
           <Button
-            disabled={isStale && t('PARAM_StructuredMassEdit_Changes_Stale')}
+            disabled={isStale ? t('PARAM_StructuredMassEdit_Changes_Stale') : busy}
             tip={t('PARAM_StructuredMassEdit_Delete_TT')}
-            onclick={remove}
+            onclick={() => remove(found)}
           >
             {t('PARAM_StructuredMassEdit_Delete')}
           </Button>
@@ -255,7 +258,7 @@
             primary
             disabled={blocked || !plan.changes}
             tip={t('PARAM_StructuredMassEdit_Apply_TT')}
-            onclick={apply}
+            onclick={() => apply(plan.id)}
           >
             {t('PARAM_StructuredMassEdit_Apply')}
           </Button>

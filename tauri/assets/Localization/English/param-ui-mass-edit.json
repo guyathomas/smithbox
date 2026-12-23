@@ -10,7 +10,6 @@
     { "Key": "PARAM_MassEdit_AutoFill_Back", "Text": "Back to the step before" },
     { "Key": "PARAM_MassEdit_AutoFill_Fill_Argument", "Text": "Choose a value for {0}" },
     { "Key": "PARAM_MassEdit_AutoFill_Missing_Arguments", "Text": "Fill in its values first." },
-    { "Key": "PARAM_MassEdit_AutoFill_Default_Not_Inverted", "Text": "The default filter can't be inverted." },
     {
       "Key": "PARAM_MassEdit_AutoFill_Group_Quotes",
       "Text": "When you write it yourself, a new text that begins with a group needs quotes: \"$1 x\". Without them it is read as a variable."
@@ -20,8 +19,14 @@
     { "Key": "PARAM_StructuredMassEdit_Operator", "Text": "Change" },
     { "Key": "PARAM_StructuredMassEdit_Changes_Outdated", "Text": "The preview is being updated." },
     {
+      "Key": "PARAM_StructuredMassEdit_Changes_Replaced",
+      "Text": "What is shown was just being replaced, so nothing was changed. Look at it again first."
+    },
+    {
       "Key": "PARAM_StructuredMassEdit_Skip_No_Whole_Number",
       "Text": "there is no whole number between {0} and {1}"
-    }
+    },
+    { "Key": "PARAM_StructuredMassEdit_Skip_Not_Whole", "Text": "it has to be a whole number from {0} to {1}" },
+    { "Key": "PARAM_StructuredMassEdit_Skip_Not_A_Number", "Text": "it has to be a number" }
   ]
 }

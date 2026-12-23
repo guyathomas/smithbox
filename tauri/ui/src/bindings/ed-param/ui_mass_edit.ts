@@ -21,6 +21,12 @@ export type MassEditApplied = { action: MassEditAction,
  */
 count: number, };
 
+export type MassEditApply = { view: number, 
+/**
+ * The id of the plan that the user sees. Another one can have been made since.
+ */
+plan: number, };
+
 export type MassEditComparison = "Equals" | "NotEquals" | "Contains" | "AtLeast" | "AtMost" | "Between";
 
 /**
@@ -31,6 +37,12 @@ export type MassEditCondition = {
  * `ID`, `Name` or an internal name.
  */
 field: string, comparison: MassEditComparison, value: string, value2: string, };
+
+export type MassEditDelete = { view: number, 
+/**
+ * The id of the rows found that the user sees. Others can have been found since.
+ */
+found: number, };
 
 export type MassEditField = { 
 /**
@@ -189,8 +201,8 @@ declare module '$lib/api' {
     'param/structured/find': { args: MassEditFind; result: StructuredState }
     'param/structured/clear': { args: StructuredOf; result: null }
     'param/structured/plan': { args: MassEditSteps; result: StructuredState }
-    'param/structured/apply': { args: StructuredOf; result: StructuredState }
-    'param/structured/delete': { args: StructuredOf; result: StructuredState }
+    'param/structured/apply': { args: MassEditApply; result: StructuredState }
+    'param/structured/delete': { args: MassEditDelete; result: StructuredState }
   }
   interface ProjectTasks {
     'param/scripts/list': { args: null; result: Array<Script> }

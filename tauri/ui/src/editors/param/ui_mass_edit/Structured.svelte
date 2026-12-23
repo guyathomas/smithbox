@@ -3,6 +3,7 @@
   import { resource, useProject } from '$lib/api'
   import { ErrorPanel, t, Tabs } from '$lib/kit'
   import { useView } from '$lib/shell'
+  import type { StructuredState } from '../../../bindings/ed-param/ui_mass_edit'
   import Edit from './Edit.svelte'
   import Find from './Find.svelte'
   import { isSameQuery, type MassEditPage } from './state.svelte'
@@ -21,17 +22,24 @@
         event.view === view.view &&
         event.change !== 'Closed'),
   })
-  const found = $derived(answer.value?.found)
+  /** What a call gave, until it is asked for again: the plan of before isn't one to apply anymore. */
+  let given = $state.raw<{ state: StructuredState; before: StructuredState | undefined }>()
+  const now = $derived(given && given.before === answer.value ? given.state : answer.value)
+  const found = $derived(now?.found)
   const isStale = $derived(!!found && (found.stale || !isSameQuery(found.query, page.query)))
 
   let error = $state.raw<unknown>()
-  async function run(act: () => Promise<unknown>) {
+  let running = $state(0)
+  async function run(act: () => Promise<StructuredState | null>) {
     error = undefined
+    running++
     try {
-      await act()
+      const state = await act()
+      if (state) given = { state, before: answer.value }
     } catch (reason) {
       error = reason
     }
+    running--
     answer.refresh()
   }
 </script>
@@ -55,11 +63,11 @@
 >
   {#snippet children(tab)}
     {#if error ?? answer.error}<ErrorPanel compact error={error ?? answer.error} />{/if}
-    {#if answer.value}
+    {#if now}
       {#if tab === 'find'}
-        <Find {page} now={answer.value} {isStale} {run} />
+        <Find {page} {now} {isStale} {run} />
       {:else}
-        <Edit {page} now={answer.value} {isStale} {run} />
+        <Edit {page} {now} {isStale} busy={running > 0} {run} />
       {/if}
     {/if}
   {/snippet}
