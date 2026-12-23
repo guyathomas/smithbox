@@ -26,11 +26,19 @@ gameVersion: string | null,
 /**
  * Whether the game's own params are of a newer version.
  */
-isOld: boolean, hasStayParams: boolean, hasFarModels: boolean, 
+isOld: boolean, 
+/**
+ * Those of the project. Only Dark Souls III has them.
+ */
+stayParams: Array<DocId>, hasFarModels: boolean, 
 /**
  * The names of the pinned params that the project has.
  */
-pins: Array<string>, version: number, docs: Array<DocId>, };
+pins: Array<string>, 
+/**
+ * The param or stay param that the view shows.
+ */
+active: DocId | null, version: number, docs: Array<DocId>, };
 
 export type PinParam = { 
 /**

@@ -63,17 +63,20 @@ pub struct ParamsPanel {
     pub game_version: Option<String>,
     /// Whether the game's own params are of a newer version.
     pub is_old: bool,
-    pub has_stay_params: bool,
+    /// Those of the project. Only Dark Souls III has them.
+    pub stay_params: Vec<DocId>,
     pub has_far_models: bool,
     /// The names of the pinned params that the project has.
     pub pins: Vec<String>,
+    /// The param or stay param that the view shows.
+    pub active: Option<DocId>,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
 
 fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
     let banks = project.parts.get::<ParamBanks>()?;
-    project.parts.get::<ParamViews>()?.get(args.view)?;
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
     let bank = &banks.primary;
     let search = search_of(project, args.view);
     let (found, search_error) = found(project, args.view, &search)?;
@@ -85,9 +88,10 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
         total: bank.docs().len(),
         game_version: (version != 0).then(|| version_text(version).unwrap_or_else(|| version.to_string())),
         is_old: version != 0 && version < banks.vanilla.version(),
-        has_stay_params: !bank.stay_params().is_empty(),
+        stay_params: bank.stay_params().iter().map(|stay| stay.id).collect(),
         has_far_models: bank.docs().any(is_far_model),
         pins: pinned(project)?.into_iter().map(|doc| doc.name.clone()).collect(),
+        active: view.stay().or(view.param()),
         version: project.version(),
         docs: bank.docs().map(|doc| doc.id).collect(),
     })
