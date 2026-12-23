@@ -1,0 +1,72 @@
+[
+  {
+    "Reader": "ParamGameReader",
+    "Game": "ER",
+    "As": "TestParam.param",
+    "File": "sb-params/params/ER_ShopLineupParam.param",
+    "Hashes": "fe3acc18fe3acc18b0b64083e52a453bfe3acc18162ab022fe3acc18fe3acc189a7db0c6fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1828627821fe3acc18860f6ec8e52a453bfe3acc18bf41770ac62cecd5162ab022fe3acc187e9d5070fe3acc18b0b64083fe3acc18fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc184693f1fdfe3acc18bf41770afe3acc18fe3acc18fe3acc184693f1fd162ab022fe3acc18de6e8983bf41770afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "NR",
+    "As": "TestParam.param",
+    "File": "sb-params/params/NR_SpEffectParam.param",
+    "Hashes": "fe3acc18fe3acc1898df7595fe3acc18fe3acc18fe3acc18caa93435fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc185ee9dc4bfe3acc18fe3acc18fe3acc185ee9dc4bbf41770afe3acc18fe3acc18fe3acc18775732f5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc18d169c160fe3acc18bf41770afe3acc18fe3acc18fe3acc18d169c160fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "AC6",
+    "As": "TestParam.param",
+    "File": "sb-params/params/AC6_ThrustersParam_NPC.param",
+    "Hashes": "fe3acc18fe3acc18f6583ed6fe3acc18fe3acc18fe3acc18d169c160fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18caa93435fe3acc18fe3acc18fe3acc185ee9dc4bd538e5bdfe3acc18fe3acc18fe3acc1815756fa8fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc18ccbcd79afe3acc18bf41770afe3acc18fe3acc18fe3acc18070e2ee9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "SDT",
+    "As": "TestParam.param",
+    "File": "sb-params/params/SDT_BulletParam.param",
+    "Hashes": "fe3acc18fe3acc1891aefd27fe3acc18fe3acc18fe3acc18d394afbefe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18162ab022fe3acc18fe3acc18fe3acc184693f1fd70353441fe3acc18fe3acc18fe3acc18e00f0ae3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc1828627821fe3acc18bf41770afe3acc18fe3acc18fe3acc184693f1fdfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "DS3",
+    "As": "TestParam.param",
+    "File": "sb-params/params/SDT_BulletParam.param",
+    "Hashes": "fe3acc18fe3acc18cf83f71dfe3acc18fe3acc18fe3acc18d394afbefe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18162ab022fe3acc18fe3acc18fe3acc184693f1fd70353441fe3acc18fe3acc18fe3acc181c80ed54fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc1828627821fe3acc18bf41770afe3acc18fe3acc18fe3acc184693f1fdfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "DS2S",
+    "As": "TestParam.param",
+    "File": "sb-params/params/DS2S_PLAYER_STATUS_PARAM.param",
+    "Hashes": "fe3acc18fe3acc181c76c5b8bf41770afe3acc18fe3acc18d394afbefe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189e12b167fe3acc1846f616e1fe3acc18fe3acc18fe3acc18c62cecd5bf41770afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18bf41770a6e1f1a35fe3acc18de6e8983fe3acc18fe3acc18bf41770afe3acc18fe3acc18fe3acc1897870e2afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18de6e8983fe3acc18fe3acc18fe3acc18de6e8983fe3acc18"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "DS2",
+    "As": "TestParam.param",
+    "File": "sb-params/params/DS2_WEAPON_PARAM.param",
+    "Hashes": "ce25ecdece25ecde1c76c5b8ce25ecdece25ecde56b07ae754bfa517e0b3b94bce25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdeb7843014ce25ecde54bfa517ce25ecdece25ecdece25ecde54bfa517ce25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecdece25ecde908cdde2ce25ecdece25ecde54bfa517ce25ecdece25ecdece25ecdece25ecded1c4b7d854bfa517ce25ecdece25ecdece25ecdece25ecde12d89dc5ce25ecdece25ecdece25ecde2ad0efe1ce25ecdecc7fb8d4ce25ecdece25ecdece25ecde53c57be7ce25ecde"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "DS1R",
+    "As": "TestParam.param",
+    "File": "sb-params/params/DS1R_NpcParam.param",
+    "Hashes": "5419064954190649efff0c3b5419064954190649541906495419064954190649541906495419064954190649541906495419064954190649541906495419064954190649541906495419064954190649541906495419064954190649541906495419064979bf8daa541906495419064954190649541906495419064954190649541906495419064954190649541906496c7151cb54190649541906495419064954190649541906495419064954190649541906495419064954190649541906495419064968dc927a5419064954190649541906490832884a6037a768ffb8b49554190649541906495419064954190649"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "ER",
+    "As": "TestParam.param",
+    "File": "sb-params/params/DB_ActionButtonParam.param",
+    "Hashes": "7e9d50707e9d5070b0b640837e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d50707e9d5070"
+  },
+  {
+    "Reader": "ParamGameReader",
+    "Game": "ER",
+    "As": "TestParam.param",
+    "File": "sb-params/params/BB_BehaviorParam.param",
+    "Hashes": "23b63047b0b64083b0b6408323b6304723b6304723b63047801fdf11047e068ad1bc20fe23b6304723b6304723b6304723b6304723b6304723b6304723b630472fd92e1823b63047801fdf1123b6304723b630477dd223b3801fdf1123b6304723b6304723b6304723b630477e9d507023b6304723b6304723b6304723b6304723b6304723b63047b4dccc3723b6304723b63047d394afbe23b63047b0b64083"
+  }
+]

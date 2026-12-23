@@ -260,6 +260,21 @@ fn undoing_after_half_a_save_isnt_clean() {
     }
 }
 
+/// The user may have it written after all, so the file may no longer hold the state of the last save.
+#[test]
+fn undoing_after_a_file_was_held_back_isnt_clean() {
+    let world = World::new();
+    let a = world.open("a", &[1]);
+    edit(&world, a, 5);
+    world.while_writing(|_| Err(AppError::new(ErrorCode::Held, "the game can't load it")));
+    assert_eq!(world.save().failed.len(), 1);
+    world.edit(|project| project.undo(MAIN));
+    assert!(world.is_unsaved(a));
+    world.while_writing(|_| Ok(()));
+    assert_eq!(world.save().failed, []);
+    assert!(!world.is_unsaved(a));
+}
+
 #[test]
 fn undoing_after_a_save_that_wrote_nothing_is_clean() {
     let world = World::new();

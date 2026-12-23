@@ -155,7 +155,7 @@ files to show, and map-scene loads them.
 4. No game files here: whole-file parity and the look of the viewport depend on the user's machine and checklists.
 5. The property contract was tried with a provider in the tests of core-props; no editor uses it yet.
 6. Text fields were tried in Chromium only, pointer lock not at all in WebView2.
-7. Until core-game-read-formats (wave 2), saves aren't checked the way the game reads them, as the C# program does.
+7. The Game File Check (`docs/packages/core-game-read.md`) never ran on a file of a real game. A mistake in it holds good files back.
 8. Two programs writing the same settings: re-reading narrows the race, it doesn't remove it.
 9. BC texture encoding can't match the C# encoder byte for byte, and Oodle needs the game's DLL.
 10. HKS scripts can be decompiled but not compiled, so their fixtures need sample files.

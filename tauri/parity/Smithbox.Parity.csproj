@@ -23,6 +23,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Fixtures.cs" />
     <Compile Include="FormatFixtures.cs" />
+    <Compile Include="GameReadFixtures.cs" />
     <Compile Include="MsbFixtures.cs" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
@@ -32,6 +33,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Andre\Andre.Formats\Andre.Formats.csproj" />
     <ProjectReference Include="..\..\src\Andre\Andre.IO\Andre.IO.csproj" />
-    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok'))" />
+    <ProjectReference Include="..\..\src\Havok\Havok.Files\Havok.Files.csproj" Condition="'$(Only)' == '' Or $(Only.StartsWith('Havok')) Or $(Only.EndsWith('Hkx'))" />
   </ItemGroup>
 </Project>

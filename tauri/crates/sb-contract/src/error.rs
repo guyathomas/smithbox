@@ -26,6 +26,8 @@ pub enum ErrorCode {
     NotLoaded,
     /// Not allowed right now, for the reason in the message.
     Refused,
+    /// A file that was kept from being written until the user decides. The Game File Check window asks.
+    Held,
     /// The document was changed in the meantime.
     Conflict,
     Unsupported,

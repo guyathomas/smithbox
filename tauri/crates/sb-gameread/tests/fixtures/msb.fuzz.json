@@ -1,0 +1,114 @@
+[
+  {
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Hashes": "fe3acc18526b295f2f409844fe3acc18549793cd526b295fadcb56bc72fc927bfe3acc182cb22f19fe3acc18fe3acc18fe3acc18526b295f633d6e65f4852723a678b13efe3acc18e8587e5333f3a564fe3acc18fe3acc187ef61609fe3acc18fe3acc187433398fab13f6ad2f409844884560013f28c316be244296fe3acc184c9d4d20fe3acc189dce953efe3acc18b8b0701aa68e46a9fe3acc18fe3acc18a039f43ed3c58a9dfe3acc18e8587e535453e5470544c950fe3acc18fe3acc18bdd7eeffbdd11bb06987c12cfe3acc18ac3dacfd7433398f72fc927b7433398f6987c12c72fc927ba7e5f6e672fc927bfe3acc18a68e46a972fc927b960d27a5fe3acc18fe3acc18fe3acc182cb22f19fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/er/full.msb",
+    "Hashes": "fe3acc18228eda898ba9e892fe3acc18dbd6d1c0fe3acc187c77dc3647a7b736f2636bb1fe3acc187d40ae83461196bdf2636bb1fe3acc18c8a34242cda9a276de49159912f6a6d11a2676ae3a1798b8e9384774fe3acc187c77dc367d40ae83773e85c07433398fab13f6ad2f409844fe3acc181479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/nr.msb",
+    "Hashes": "fe3acc183e2ea4852f409844fe3acc18549793cd526b295f5453e547f54922acfe3acc182cb22f19fe3acc18fe3acc18fe3acc18526b295f82e7a720847beb8ba678b13efe3acc189d8325f333f3a564fe3acc18fe3acc18460276b2fe3acc1852343a9d7433398fbf13a6392f409844884560012f010875be244296fe3acc184c9d4d20fe3acc18d35c82bffe3acc188f2e19e288ba61eefe3acc18fe3acc18f9a4c16c8f2e19e2fe3acc18ae2a79ed5453e547b4ac8467fe3acc18fe3acc18fe3acc18bdd11bb06987c12cfe3acc18fe3acc187645add4f54922ac7433398f6987c12cf54922ace08e6ddaf54922acfe3acc1899550932f54922ac41adc9a2aacd56c5fe3acc18fe3acc182cb22f19fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/nr/full.msb",
+    "Hashes": "fe3acc182db956902c1a1962fe3acc1875695b64fe3acc187958718271045118f2636bb1fe3acc18028ef1f6fe3acc18f2636bb1fe3acc18fe3acc1857354cbddb1bf21312f6a6d1e172c869fe3acc18fe3acc18fe3acc181ac2346938c2cc73fe3acc187433398fbf13a639f3ae6d84fe3acc181479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ac6.msb",
+    "Hashes": "fe3acc18532138142f4098448e3b0d5e549793cdea8e51914f7ab1c20e067af1fe3acc182cb22f19fe3acc18fe7a87fffe3acc1853213814fe3acc183da9a5fb45dca926fe3acc184f7ab1c2fe3acc18729f1c6b78a3f955a979f18efe3acc18195712377433398f8e599f7a837827b088456001d143510bbe244296fe3acc184c9d4d20fe3acc1884bda141c9db9d98e8d9bad43cf1c20afe3acc18fe3acc181357b460fe3acc185be7560e3cf1c20a5453e547816dfcddfe3acc18fe3acc185913b86fbdd11bb06987c12cfe3acc18d25930d8e4ab56de0e067af17433398f6987c12c0e067af10e067af10e067af1fe3acc184f7ab1c20e067af1fe3acc1858795ec55913b86ffe3acc182cb22f19fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/ac6/full.msb",
+    "Hashes": "fe3acc18fe3acc188ba9e892fe3acc18dbd6d1c06cd69b188a67a10b142e604df2636bb1fe3acc18a54c6cf5fe3acc18f2636bb1fe3acc18c8a34242cda9a276af6b857512f6a6d104d698983a1798b8e9384774fe3acc18df0f31f6a54c6cf5fe3acc187433398f8e599f7a2f409844fe3acc181479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/sdt.msb",
+    "Hashes": "fe3acc18526b295f2f4098440f7f4f3b549793cdaf040e63ae2a79edc75300c1fe3acc182cb22f19fe3acc18fca1edf5fe3acc18526b295f195896d3096bd5aea678b13efe3acc185ce2b52c33f3a564fe3acc18412e7288958e2b41fe3acc18fe3acc187433398fa46895c62f409844d2bc70d72c6e762ebe244296fe3acc184c9d4d20fe3acc1811709b51fe3acc18bc7138eeeabd1d3afe3acc182c54b0395dba02e5fe3acc18fe3acc1880bddfdcfe3acc18fe3acc18fe3acc18fe3acc18fe3acc1843b9e30f618a16d2412e7288fe3acc187433398fc75300c17433398f15e952c4c75300c1c75300c1c75300c1fe3acc18611b5d32c75300c1fe3acc18fe3acc18fe3acc18fe3acc182cb22f193bbfcacffe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/sdt/full.msb",
+    "Hashes": "fe3acc18caffee2e9191adadfe3acc18dbd6d1c0fb3ae8b89be0b24083400c52f2636bb1fe3acc18e724a2fcfe3acc18f2636bb16e85c59cfe3acc18dcfecf409a935ebe12f6a6d19be0b240fe3acc18fe3acc18e68c76f69be0b240e724a2fc86082fa27433398fa46895c62f409844fe3acc181479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ds3.msb",
+    "Hashes": "fe3acc18526b295f2f409844db9b9b6b549793cd452974125ce2b52c37e272d5fe3acc182cb22f19fe3acc186987c12cfe3acc18526b295f195896d337e272d5a678b13efe3acc18ae2a79ed33f3a564fe3acc18412e728887f421d22e1ade01fe3acc187433398f58845b872f409844fe3acc1837e272d5be244296fe3acc184c9d4d20fe3acc18e796271cfe3acc18354431885bdee70cfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18f02bf5f3fe3acc18fe3acc18fe3acc18665c7ac637e272d543b9e30f18427f00412e7288d1779ac423eb44c037e272d57433398f15e952c437e272d537e272d537e272d5fe3acc185bdee70c37e272d5234cd660fe3acc18fe3acc18fe3acc182cb22f19fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/ds3/full.msb",
+    "Hashes": "fe3acc18a8bf61e4479073cdfe3acc18dbd6d1c0098e9fc6887f862d7937c07cf2636bb125a4959b55b3e70bfe3acc18f2636bb1a8bf61e43174313e57354cbd4db0114f12f6a6d1887f862dfe3acc18fe3acc18fe3acc18887f862d38c2cc73fe3acc187433398f58845b872f409844b7f166481479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ds1r.msb",
+    "Hashes": "fe3acc18fe3acc187a7ccf89fe3acc18e5c63044fe3acc18d4a1b856fe3acc18fe3acc18e7596650fe3acc18fe3acc18fe3acc18fe3acc181f4fade7fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186d19206a16ef8b8fa80059d8fe3acc18fe3acc18412298c3db954ff27a7ccf89127e239e183ec6d58f7597dcfe3acc187a7ccf89fe3acc18db7f761b76ce83f4db954ff2a80059d8fe3acc18fe3acc18fe3acc1859163df6fe3acc188fd678eeaa0a762f3425993cfe3acc18fe3acc18cb4fded7fe3acc18fe3acc18d95ebce86987c12c7d6bccb8fe3acc18412298c3fe3acc18fe3acc187a7ccf89fe3acc18fe3acc18575472c5fe3acc18fe3acc186987c12ccb4fded7fe3acc187a7ccf89f02dfd41fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/ds1/full.msb",
+    "Hashes": "fe3acc183011739f32aac953fe3acc18bd79a48ae1f57fdf75d7c2a3fe3acc18fe3acc18d65c7dcefe3acc184bf2ae27fe3acc183011739ffe3acc18fe3acc18425ee36659f7613175d7c2a321f8de96f1652170eb048ebb75d7c2a3fe3acc18fe3acc18b9e1a404db954ff2345a31d2fe3acc18fc7a022e"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ds2s.msb",
+    "Hashes": "fe3acc18fe3acc182f409844fe3acc18549793cdaf040e638bdd205dc21c8dfffe3acc182cb22f19fe3acc18f715dedafe3acc18fe3acc18a9a8e6e7847beb8bfe3acc18fe3acc18e28a8deafe3acc18fe3acc18fe3acc18afa16e33fe3acc18fe3acc187433398ffcb528a72f4098446d9ecb525246124fbe244296fe3acc184c9d4d20fe3acc18c21c8dfffe3acc1858795ec58bdd205dfe3acc1822dcd6690b8b4476fe3acc18fe3acc180b8b44765453e5470e4ed0acfe3acc186dca8ec964221f34bdd11bb06987c12cfe3acc18c21c8dff7433398fc21c8dff7433398f6987c12cc21c8dffdb880f4fc21c8dfffe3acc18fcb528a7c21c8dfffe3acc181357b460ab0cfc90fe3acc182cb22f19fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/ds2/scholar/full.msb",
+    "Hashes": "fe3acc1849af3fc93e66e752fe3acc182285047efe3acc181a372350236535583e66e752bc91ca903e66e752fe3acc183e66e752eff61344da3530713e66e7523e66e75212f6a6d1605ce597fe3acc18fe3acc187a65bf8fd47b659c606ca35afe3acc187433398ffcb528a71335745455f649201479aa9b"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ds2.msb",
+    "Hashes": "fe3acc1842c6ac88c9662dea98af40d896ada70d402549528df05b88fe3acc18fe3acc18be251bacfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1814671da1fe3acc186d19206a16ef8b8f7b1215b0fe3acc18fe3acc18c9662deadb954ff2c9662deab457d3b984b7d66ffe3acc18fe3acc18c9662deafe3acc18c9662deafe3acc18fe3acc1836a04f40fe3acc18fe3acc18c9662deafe3acc18fe3acc18390021f66987c12cfe3acc18fe3acc18fe3acc18fe3acc18c9662deafe3acc18d95ebce86987c12cc9662deafe3acc18c9662deafe3acc18fe3acc18fe3acc18fe3acc18fe3acc1850b62d6a55fecc25575472c5fe3acc18a40932767e00ce9dc9662deafe3acc18fe3acc18"
+  },
+  {
+    "Reader": "MsbGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-msb/ds2/le/full.msb",
+    "Hashes": "fe3acc18fe3acc1848835b71fe3acc185a8a702d22246ce7cd466276fe3acc18fe3acc183a70ac3bfe3acc18fe3acc18fe3acc1810ee0b745a8a702dfe3acc18fe3acc18fe3acc188d67a3f4fe3acc18fe3acc18fe3acc18158faf430da2070cfe3acc185a8a702ddb954ff22139a177213d7c075a8a702d"
+  }
+]

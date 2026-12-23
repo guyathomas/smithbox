@@ -17,6 +17,7 @@ sb-contract = { path = "crates/sb-contract" }
 sb-core = { path = "crates/sb-core" }
 sb-edit = { path = "crates/sb-edit" }
 sb-fields = { path = "crates/sb-fields" }
+sb-gameread = { path = "crates/sb-gameread" }
 sb-havok = { path = "crates/sb-havok" }
 sb-io = { path = "crates/sb-io" }
 sb-mapfiles = { path = "crates/sb-mapfiles" }

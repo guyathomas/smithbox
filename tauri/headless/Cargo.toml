@@ -11,6 +11,7 @@ sb-contract.workspace = true
 sb-core.workspace = true
 sb-edit.workspace = true
 sb-process.workspace = true
+sb-gameread.workspace = true
 sb-project.workspace = true
 sb-render.workspace = true
 sb-settings.workspace = true
