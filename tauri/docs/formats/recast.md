@@ -1,6 +1,6 @@
 # Port: recast
 
-What the session that wrote it reported.
+What the session that wrote it reported, corrected after the check (see recast-check.md).
 
 ## Crate
 
@@ -15,7 +15,7 @@ repository.
 Everything that `RcBuilder.Build(..., config, solid, false)` runs for `NavigationGenerator`, and what the generator calls
 before it:
 
-- `RcConfig` from the settings the generator has, and the size of the grid
+- `RcConfig` from the settings the generator has, the bounds of the vertices, and the size of the grid
 - marking walkable triangles by slope, and rasterizing triangles into a heightfield
 - the three filters of spans: low hanging obstacles, ledges, low height
 - the compact heightfield, erosion by the agent's radius, areas of convex volumes
@@ -23,11 +23,12 @@ before it:
 - contours, with their holes joined to them
 - the polygon mesh: triangulation, merging into convex polygons, removing border vertices, neighbours, portal edges
 
-Each step is public, so that tests can compare them one by one. `build` runs all of them.
+`build` runs the steps from the filters on. Each step is public too, so that tests can compare them one by one.
 
 ## Not ported
 
 - **Item:** Tiles, monotone and layer regions, heightfield layers, the detail mesh, Detour, other build settings **Reason:** The generator doesn't use them
+- **Item:** The switches that turn the three filters off **Reason:** The generator always has them on
 - **Item:** `RcPolyMesh.flags`, `maxpolys`, contours' raw vertices **Reason:** Nothing reads them
 - **Item:** Timers, progress, and warnings on the console **Reason:** Nobody sees them. The generator only looks at the mesh
 
@@ -43,39 +44,63 @@ only the same shape. For that:
 - holes and diagonals are sorted with .NET's own unstable sort, since equal lengths are common on a grid. The sort is a
   copy of the private one in `sb-containers`; both could use one in `sb-io`
 - rounding to even, as `MathF.Round`, for the region sizes
+- `bounds` has the C#'s rule for coordinates that aren't numbers: what came before is forgotten. The generator then makes
+  the box higher for blockers with `MathF.Min` and `Max`, which have another rule
+
+The normals of the polygons point up, which `NavigationGenerator` calls counter-clockwise from above.
 
 ## Where the C# fails
 
 The C# throws on some inputs, and the caller then shows an error. The Rust returns an error in the same step:
 
+- a map with 65,534 or more corners of contours in total, or more than 65,535 polygons. This is the one that a large real
+  map with many separate areas can reach
 - a stray vertex very far away, or one that isn't a number, so that the grid has no or too many cells
 - a span at the very top of the 1,048,575 levels
-- more than 62 walkable layers in a column beside a span
+- more than 63 walkable layers in a column beside a span
 - a region with several outlines, or with a hole but no outline
 - a triangle that rounding gives more corners in a cell than fit the C#'s buffer
+- a hole around a removed border vertex with fewer than 3 corners, or more than fit
 
-A grid that is too large for the memory is an error too, rather than the end of the program.
+Too little memory is an error too where the arrays grow with the grid or the regions. That holds where the system refuses
+memory it doesn't have, as Windows does. Linux may end the program instead. Empty parts of a grid take next to no memory,
+as in C#.
+
+## Deliberate differences
+
+- Polygons of at most 1 or 2 corners are an error. The C# takes these settings and makes polygons without an area.
+- The new numbers of merged regions come from a table instead of a search through all regions for each, with the same
+  result. A map with 35,000 regions takes the C# several seconds there.
+
+## C# bugs
+
+All are kept, since the mesh depends on them:
+
+- **Where:** RcContours, removing segments without a length **Problem:** After a corner is removed, the one that moves up in its place isn't looked at, so two of the same can stay
+- **Where:** RcMeshs, triangulation of overlapping outlines **Problem:** The length that decides which corner is cut is that to the corner after the diagonal's end
+- **Where:** RcMeshs, the shortest diagonal **Problem:** With numbers so large that the length wraps to below zero, the next one replaces it whatever its length
+- **Where:** RcMeshs, neighbours **Problem:** 65,535 marks the end of a list of edges and is also the number of an edge. In a mesh with more edges than that some polygons lack neighbours
+- **Where:** RcRegions and RcContours, the walk around a region **Problem:** It stops after 40,000 steps, so a longer outline is cut short
 
 ## Tests
 
-`tests/fixtures`, 1.5 MB, from the C# library:
+`tests/fixtures/recast`, 1.9 MB, from the C# library:
 
-- shapes.jsonl: single shapes such as ramps, stairs, bridges, holes, stacked floors, volumes, and the settings for large characters
+- shapes.jsonl: single shapes such as ramps, stairs, bridges, holes, stacked floors, volumes, and the settings for large
+  characters; also what is at the edge of a rule, such as 63 and 64 layers, 35,000 regions and an outline that is too long
 - random.jsonl: random maps of boxes, ramps and soups of triangles
 - odd.jsonl: the same with damaged settings and points: not a number, infinite, far away, negative, zero
+- meshes.jsonl: contours made by hand or at random, for the last step alone
 - sort.jsonl: .NET's order of equal items
 
-For every case the tests compare each step's values by count and hash, and by value where there are at most 800. The
-generator itself fails if its steps give another mesh than `RcBuilder.Build`.
-
-Beyond the fixtures, a scratch program compared 3,200 more random cases in the same way, with Rust's overflow checks on.
-All were the same. The lines no fixture reaches are errors that need a broken heightfield, or no memory left.
+For every case the tests compare each step's values by count and hash. Up to 800 values are kept as well, so that a
+difference can be shown. The generator itself fails if its steps give another mesh than `RcBuilder.Build`.
 
 Speed, on a hilly map of 256 by 256 metres with 1,500 boxes (149,072 triangles, 1280 by 1280 cells), release builds on
-the same machine: 1.7 s and 120 MB here, 3.4 to 4.6 s and 330 to 430 MB in C#. Both make the same 6,766 polygons.
+the same machine: SPEED here, 3.4 to 4.6 s and 330 to 430 MB in C#. Both make the same 6,766 polygons.
 
 ## Not verified
 
-- Windows: CI runs the fixtures there, but they were written on Linux. The one function that can differ between systems is
-  the cosine of the greatest slope, where a triangle with exactly that slope could become walkable or not.
+- Windows. The fixtures were written on Linux. The one function that can differ between systems is the cosine of the
+  greatest slope, where a triangle with exactly that slope could become walkable or not.
 - Collision of a real map. This needs maptools-nav-generate and game files.

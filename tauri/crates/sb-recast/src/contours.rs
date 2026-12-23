@@ -48,8 +48,8 @@ pub fn build_contours(compact: &CompactHeightfield, max_error: f32, max_edge_len
         bmax: compact.bmax,
         cs: compact.cs,
         ch: compact.ch,
-        width: compact.width - border_size * 2,
-        height: compact.height - border_size * 2,
+        width: compact.width.wrapping_sub(border_size.wrapping_mul(2)),
+        height: compact.height.wrapping_sub(border_size.wrapping_mul(2)),
         border_size,
         max_error,
     };
@@ -87,9 +87,11 @@ pub fn build_contours(compact: &CompactHeightfield, max_error: f32, max_edge_len
         if verts.len() < 3 {
             continue;
         }
-        for vert in &mut verts {
-            vert[0] -= border_size;
-            vert[2] -= border_size;
+        if border_size > 0 {
+            for vert in &mut verts {
+                vert[0] -= border_size;
+                vert[2] -= border_size;
+            }
         }
         set.conts.push(Contour { verts, reg, area: compact.areas[place.index] });
     }

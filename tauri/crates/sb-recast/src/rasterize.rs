@@ -1,6 +1,15 @@
 use crate::{AreaModification, Heightfield, Span, MAX_HEIGHT};
 use sb_io::{Error, Result, Vector3};
 
+/// The smallest box around all vertices, as `RcSampleInputGeomProvider` has it. A coordinate that isn't a number starts it
+/// anew: what came before is forgotten.
+pub fn bounds(verts: &[Vector3]) -> Result<(Vector3, Vector3)> {
+    let Some(&first) = verts.first() else {
+        return Err(Error::invalid_operation("There are no vertices."));
+    };
+    Ok(verts.iter().fold((first, first), |(min, max), &v| (min3(min, v), max3(max, v))))
+}
+
 /// The areas of triangles: `area_mod` applied to those less steep than the slope, 0 for the others.
 pub fn mark_walkable_triangles(
     walkable_slope_angle: f32,
@@ -225,12 +234,12 @@ fn copy(buffer: &mut Clipped, to: usize, from: usize) -> Result<()> {
 }
 
 /// `RcVec3f.Min` and `Max`: the second value where one isn't a number.
-pub(crate) fn min3(a: Vector3, b: Vector3) -> Vector3 {
+fn min3(a: Vector3, b: Vector3) -> Vector3 {
     let min = |a: f32, b: f32| if a < b { a } else { b };
     Vector3::new(min(a.x, b.x), min(a.y, b.y), min(a.z, b.z))
 }
 
-pub(crate) fn max3(a: Vector3, b: Vector3) -> Vector3 {
+fn max3(a: Vector3, b: Vector3) -> Vector3 {
     let max = |a: f32, b: f32| if a > b { a } else { b };
     Vector3::new(max(a.x, b.x), max(a.y, b.y), max(a.z, b.z))
 }

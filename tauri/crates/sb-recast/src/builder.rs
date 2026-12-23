@@ -8,15 +8,9 @@ use sb_io::Result;
 /// `RcBuilder.Build` for watershed regions and no detail mesh: the polygons of what can be walked on in a heightfield,
 /// after the areas inside the volumes were changed.
 pub fn build(volumes: &[ConvexVolume], config: &Config, mut solid: Heightfield) -> Result<PolyMesh> {
-    if config.filter_low_hanging_obstacles {
-        filter_low_hanging_walkable_obstacles(config.walkable_climb, &mut solid);
-    }
-    if config.filter_ledge_spans {
-        filter_ledge_spans(config.walkable_height, config.walkable_climb, &mut solid);
-    }
-    if config.filter_walkable_low_height_spans {
-        filter_walkable_low_height_spans(config.walkable_height, &mut solid);
-    }
+    filter_low_hanging_walkable_obstacles(config.walkable_climb, &mut solid);
+    filter_ledge_spans(config.walkable_height, config.walkable_climb, &mut solid);
+    filter_walkable_low_height_spans(config.walkable_height, &mut solid);
 
     let mut compact = CompactHeightfield::new(config.walkable_height, config.walkable_climb, &solid)?;
     drop(solid);

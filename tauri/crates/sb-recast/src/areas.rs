@@ -1,7 +1,6 @@
 use crate::compact::{CompactHeightfield, Place};
-use crate::rasterize::{max3, min3};
-use crate::{filled, AreaModification, NULL_AREA};
-use sb_io::{Error, Result, Vector3};
+use crate::{bounds, filled, AreaModification, NULL_AREA};
+use sb_io::{Result, Vector3};
 
 /// Makes spans unwalkable that are within a radius (in cells) of a wall or an edge.
 pub fn erode_walkable_area(erosion_radius: i32, compact: &mut CompactHeightfield) -> Result<()> {
@@ -57,11 +56,7 @@ pub fn mark_convex_poly_area(
     area_mod: AreaModification,
     compact: &mut CompactHeightfield,
 ) -> Result<()> {
-    let Some(&first) = verts.first() else {
-        return Err(Error::invalid_operation("The outline of a volume has no corners."));
-    };
-    let bmin = verts.iter().fold(first, |min, &v| min3(min, v));
-    let bmax = verts.iter().fold(first, |max, &v| max3(max, v));
+    let (bmin, bmax) = bounds(verts)?;
 
     let CompactHeightfield { width, height, bmin: origin, cs, ch, .. } = *compact;
     let min_x = ((bmin.x - origin.x) / cs) as i32;

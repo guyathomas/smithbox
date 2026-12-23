@@ -24,14 +24,15 @@ public sealed class MaptoolsRecast : IFixtureGenerator
 
     public void Generate(Fixtures fixtures)
     {
-        fixtures.Bytes("shapes.jsonl", RecastRunner.Run(RecastShapes.All()));
+        fixtures.Bytes("recast/shapes.jsonl", RecastRunner.Run(RecastShapes.All()));
         // The later seeds are the ones that remove border vertices and join holes.
         var random = Enumerable.Range(1, 45).Concat([51, 184, 280, 1102, 1127, 1265, 1270, 1277, 1282]);
-        fixtures.Bytes("random.jsonl", RecastRunner.Run(random.Select(seed => RecastRandom.Case(seed))));
+        fixtures.Bytes("recast/random.jsonl", RecastRunner.Run(random.Select(seed => RecastRandom.Case(seed))));
         // The later seeds are the ones that fail in the contours, or join holes beside a border.
         var odd = Enumerable.Range(5, 29).Concat([36, 38, 39, 42, 78, 97, 226, 240, 254, 374]);
-        fixtures.Bytes("odd.jsonl", RecastRunner.Run(odd.Select(seed => RecastRandom.Odd(seed))));
-        fixtures.Bytes("sort.jsonl", Sorts());
+        fixtures.Bytes("recast/odd.jsonl", RecastRunner.Run(odd.Select(seed => RecastRandom.Odd(seed))));
+        fixtures.Bytes("recast/meshes.jsonl", RecastMeshes.Run());
+        fixtures.Bytes("recast/sort.jsonl", Sorts());
     }
 
     /// <summary>What Array.Sort does with equal items, as positions before the sort.</summary>
@@ -83,8 +84,12 @@ public sealed record RecastSettings
     };
 }
 
-/// <summary>An unwalkable area: an outline seen from above (X, Z) and its heights.</summary>
-public sealed record RecastVolume(Vector2[] Outline, float MinY, float MaxY);
+/// <summary>An outline seen from above (X, Z) and its heights, with the area to set inside. Unwalkable unless said otherwise.</summary>
+public sealed record RecastVolume(Vector2[] Outline, float MinY, float MaxY)
+{
+    public int Area { get; init; } = RcRecast.RC_NULL_AREA;
+    public int Mask { get; init; } = RcAreaModification.RC_AREA_FLAGS_MASK;
+}
 
 public sealed record RecastCase(string Name, RecastSettings Settings, List<Vector3> Triangles)
 {
@@ -147,7 +152,7 @@ public static class RecastRunner
             foreach (var v in c.Volumes)
             {
                 geometry.AddConvexVolume(v.Outline.SelectMany(p => new[] { p.X, 0f, p.Y }).ToArray(), v.MinY, v.MaxY,
-                    new RcAreaModification(RcRecast.RC_NULL_AREA));
+                    new RcAreaModification(v.Area, v.Mask));
             }
 
             var config = new RcConfig(false, 0, 0, s.BorderSize, RcPartition.WATERSHED, s.CellSize, s.CellHeight, s.AgentMaxSlope, s.AgentHeight,
@@ -233,7 +238,7 @@ public static class RecastRunner
         return new
         {
             c.Name, c.Settings, Vertices = vertices, Blocked = count - walkable,
-            Volumes = c.Volumes.Select(v => new { Outline = v.Outline.SelectMany(p => new[] { p.X, p.Y }), v.MinY, v.MaxY }),
+            Volumes = c.Volumes.Select(v => new { Outline = v.Outline.SelectMany(p => new[] { p.X, p.Y }), v.MinY, v.MaxY, v.Area, v.Mask }),
             Bounds = bounds, Steps = steps, Mesh = mesh, Error = error,
         };
     }
@@ -265,10 +270,10 @@ public static class RecastRunner
         }
     }
 
-    private static IEnumerable<int> MeshValues(RcPolyMesh mesh) =>
+    public static IEnumerable<int> MeshValues(RcPolyMesh mesh) =>
         mesh.verts.Take(mesh.nverts * 3).Concat(mesh.polys.Take(mesh.npolys * mesh.nvp * 2)).Concat(mesh.regs.Take(mesh.npolys)).Concat(mesh.areas.Take(mesh.npolys));
 
-    private static object Values(int[] values)
+    public static object Values(int[] values)
     {
         // FNV-1a over the little-endian bytes
         ulong hash = 0xcbf29ce484222325;
@@ -425,6 +430,57 @@ public static class RecastShapes
         yield return new("not numbers", n, Join(Floor(0, 0, 5, 5), new[] { new Vector3(1, float.NaN, 1), new(3, 1, 4), new(4, 1, 1), new(float.NaN, 0, 3), new(3, 1, 4), new(4, 1, 1) }));
         yield return new("more layers than fit", small, Enumerable.Range(0, 70).SelectMany(i => Floor(0, 0, 4, 4, i * 3)).Concat(Ramp(4, 0, 100, 4, 0, 70 * 3)).ToList());
         yield return new("70 layers", small, Enumerable.Range(0, 70).SelectMany(i => Floor(0, 0, 0.5f, 0.5f, i * 3)).Concat(Floor(0.5f, 0, 1, 0.5f, 207)).ToList());
+
+        // Cut by the bounds, which only follow a blocker's corners that are above the map
+        yield return new("wall across the whole map", small, Floor(0, 0, 10, 8))
+            { Blockers = Box(new(3, -4, -3), new(5, 6, 12)), Volumes = { Volume(2.9f, -3, 5.1f, 12, -5, 7) } };
+        yield return new("wall across a map with steps", small, Join(Floor(0, 0, 6, 8), Floor(6, 0, 10, 8, 0.5f), Floor(1, 1, 4, 4, 3)))
+            { Blockers = Box(new(-3, -4, 5), new(12, 6, 6)) };
+        yield return new("other areas", small, Floor(0, 0, 14, 12))
+        {
+            Volumes =
+            {
+                Volume(1, 1, 5, 5, -1, 1) with { Area = 5 }, Volume(3, 3, 9, 7, -1, 1) with { Area = 0x47, Mask = 0x0A },
+                Volume(8, 6, 12, 10, -1, 1) with { Area = 0x3C, Mask = 0x07 }, Volume(4, 6, 7, 10, -1, 1), Volume(5, 7, 10, 11, -1, 1) with { Area = 9 },
+            },
+        };
+        yield return new("volume from the height of the floor", small, Join(Floor(0, 0, 8, 8), Floor(0, 0, 1, 1, 2)))
+            { Volumes = { Volume(2, 2, 6, 6, 0.25f, 1) with { Area = 5 }, Volume(4, 4, 7, 7, -1, 0) with { Area = 7 } } };
+        yield return new("volume over the first column and row", small, Floor(0, 0, 8, 8))
+            { Volumes = { Volume(-1, -1, 0.4f, 9, -1, 1), Volume(-1, -1, 9, 0.4f, -1, 1), Volume(7.6f, -1, 9, 9, -1, 1) } };
+        yield return new("volume with a corner that isn't a number", small, Floor(0, 0, 8, 8))
+            { Volumes = { new(new Vector2[] { new(1, 1), new(1, 6), new(float.NaN, 6), new(6, 1) }, -1, 1), new(new Vector2[] { new(3, float.NaN), new(2, 7), new(7, 7) }, -1, 1) } };
+        for (int corner = 0; corner < 3; corner++)
+        for (int axis = 0; axis < 3; axis++)
+        {
+            var broken = new Vector3[] { new(1, 1, 1), new(2, 1, 4), new(4, 1.5f, 1) };
+            broken[corner][axis] = float.NaN;
+            yield return new($"corner {corner} not a number on axis {axis}", small, Join(broken, Floor(0, 0, 5, 5)));
+        }
+        foreach (int layers in new[] { 63, 64 })
+            yield return new($"{layers} layers", small with { RegionMinSize = 0 }, Enumerable.Range(0, layers).SelectMany(i => Floor(0, 0, 1, 0.5f, i * 3)).ToList());
+        yield return new("no cells, inside out", small with { CellSize = -0.2f }, Join(Floor(0, 0, 5, 5), new Vector3[] { new(1, 1, 1), new(2, 1, 2), new(3, float.NaN, 1) }));
+        yield return new("border below zero", small with { BorderSize = -1 }, Floor(0, 0, 8, 6));
+        yield return new("border of everything", small with { BorderSize = 1 << 30 }, Floor(0, 0, 8, 6));
+        yield return new("polygons with room for too many corners", small with { VertsPerPoly = int.MaxValue }, Floor(0, 0, 8, 6));
+
+        // Sizes that lose or gain a cell to rounding
+        foreach (float cellSize in new[] { 0.2f, 0.3f, 0.45f })
+        foreach (int size in new[] { 1501, 1733, 2111, 2503, 2899, 4097, 6001 })
+            yield return new($"regions of {size} cells of {cellSize}", small with { CellSize = cellSize, RegionMinSize = size, RegionMergeSize = size + 7 }, Floor(0, 0, 1, 1));
+
+        // A floor cut into strips leaves single cells: enough of them that region numbers have the border's bit
+        static IEnumerable<RecastVolume> Strips(int count, float length, bool across) => Enumerable.Range(0, count).Select(i => i * 1f + 0.5f)
+            .Select(at => across ? Volume(-1, at, length + 1, at + 0.5f, -1, 1) : Volume(at, -1, at + 0.5f, length + 1, -1, 1));
+        yield return new("more regions than the border's bit", small with { AgentRadius = 0, RegionMinSize = 0, RegionMergeSize = 0 }, Join(Floor(0, 0, 260, 136), Floor(0, 0, 20, 20, 4)))
+            { Volumes = Strips(260, 136, false).Concat(Strips(130, 260, true)).ToList() };
+
+        // A corridor of one cell with more sides than are followed
+        yield return new("endless corridor", small with { AgentRadius = 0, RegionMinSize = 0, RegionMergeSize = 100_000, EdgeMaxLen = 0 }, Join(Floor(0, 0, 120, 120), Floor(-6, -6, 0, 1)))
+        {
+            Volumes = Enumerable.Range(0, 119).Select(i => i % 2 == 0
+                ? Volume(0.5f, i + 0.5f, 121, i + 1, -1, 1) : Volume(-1, i + 0.5f, 119.5f, i + 1, -1, 1)).ToList(),
+        };
     }
 
     /// <summary>A spiral ramp around the Y axis, so that a region can come to lie above itself.</summary>
@@ -558,5 +614,135 @@ public static class RecastRandom
         while (area / s.CellSize / s.CellSize > 1e6)
             s = s with { CellSize = s.CellSize * 2 };
         return new($"odd {seed}", s, triangles.Select(v => v + move).ToList()) { Blockers = c.Blockers.Select(v => v + move).ToList(), Volumes = volumes };
+    }
+}
+
+/// <summary>Contours that RcMeshs.BuildPolyMesh gets by itself: shapes that BuildContours seldom or never makes.</summary>
+public static class RecastMeshes
+{
+    /// <summary>A contour's corners as X, Y, Z and the region behind the edge, with its flags.</summary>
+    private sealed record Contour(int Reg, int Area, int[] Verts);
+
+    private sealed record Set(string Name, int Border, int Width, int Height, int Nvp, List<Contour> Contours);
+
+    public static byte[] Run()
+    {
+        var text = new StringBuilder();
+        var console = Console.Out;
+        Console.SetOut(TextWriter.Null);
+        foreach (var set in Enumerable.Range(1, 120).Select(Random).Concat(Large()))
+        {
+            object values = null;
+            try
+            {
+                values = RecastRunner.Values(RecastRunner.MeshValues(Build(set)).ToArray());
+            }
+            catch (Exception)
+            {
+                // The Rust must fail too
+            }
+            // The test makes the large ones itself
+            bool large = set.Contours.Sum(c => c.Verts.Length) > 10_000;
+            text.Append(JsonSerializer.Serialize(new { set.Name, set.Border, set.Width, set.Height, set.Nvp, Contours = large ? null : set.Contours, Mesh = values })).Append('\n');
+        }
+        Console.SetOut(console);
+        return Encoding.UTF8.GetBytes(text.ToString());
+    }
+
+    private static RcPolyMesh Build(Set set)
+    {
+        var contours = new RcContourSet { cs = 0.3f, ch = 0.2f, borderSize = set.Border, width = set.Width, height = set.Height, maxError = 1.3f };
+        contours.conts.AddRange(set.Contours.Select(c => new RcContour { verts = c.Verts, nverts = c.Verts.Length / 4, reg = c.Reg, area = c.Area }));
+        return RcMeshs.BuildPolyMesh(new RcContext(), contours, set.Nvp);
+    }
+
+    private static Contour Of(params (int X, int Z)[] corners) => new(1, 63, corners.SelectMany(c => new[] { c.X, 5, c.Z, 0 }).ToArray());
+
+    private static IEnumerable<Set> Large()
+    {
+        // Strips one cell wide with a corner at each cell, stacked: more edges than an index of 16 bits can tell apart
+        const int length = 50;
+        var strips = Enumerable.Range(0, 650).Select(i => Of(Enumerable.Range(0, length).Select(x => (x, i + 1))
+            .Concat(Enumerable.Range(0, length).Select(x => (length - 1 - x, i))).ToArray()));
+        yield return new("strips", 0, 100, 100, 3, strips.ToList());
+
+        // Up to the most corners there can be
+        var triangles = Enumerable.Range(0, 21_843).Select(i => (X: i % 200 * 3, Z: i / 200 * 3)).Select(p => Of((p.X, p.Z), (p.X, p.Z + 2), (p.X + 2, p.Z))).ToList();
+        yield return new("65533 corners", 0, 100, 100, 6, triangles.Append(Of((0, 900), (0, 902), (2, 902), (2, 900))).ToList());
+        yield return new("65534 corners", 0, 100, 100, 6, triangles.Append(Of((0, 900), (0, 902), (1, 902), (2, 902), (2, 900))).ToList());
+    }
+
+    private static Set Random(int seed)
+    {
+        var random = new Random(seed);
+        bool Sometimes(double chance) => random.NextDouble() < chance;
+
+        var contours = new List<Contour>();
+        double flagged = Sometimes(0.3) ? 0 : random.NextDouble() * 0.6;
+        void Add(IEnumerable<(int X, int Z)> corners)
+        {
+            var verts = corners.SelectMany(c => new[]
+            {
+                c.X, Sometimes(0.9) ? 5 : random.Next(12), c.Z,
+                random.Next(4) | (Sometimes(flagged) ? RcRecast.RC_BORDER_VERTEX : 0) | (Sometimes(0.2) ? RcRecast.RC_AREA_BORDER : 0),
+            }).ToArray();
+            if (verts.Length >= 12 || Sometimes(0.1))
+                contours.Add(new(random.Next(5), random.Next(3), verts));
+        }
+
+        switch (seed % 5)
+        {
+            case 0: // Any corners
+            {
+                int range = Sometimes(0.5) ? random.Next(2, 6) : random.Next(5, 60);
+                for (int i = random.Next(1, 6); i > 0; i--)
+                    Add(Enumerable.Range(0, random.Next(20)).Select(_ => (random.Next(range), random.Next(range))));
+                break;
+            }
+            case 1: // A grid of squares with more corners on their sides
+            {
+                int across = random.Next(1, 5), along = random.Next(1, 5), size = random.Next(1, 7);
+                for (int i = 0; i < across * along; i++)
+                {
+                    if (Sometimes(0.1))
+                        continue;
+                    int x = i % across * size, z = i / across * size;
+                    var sides = Enumerable.Range(0, size).Select(k => (x, z + k)).Concat(Enumerable.Range(0, size).Select(k => (x + k, z + size)))
+                        .Concat(Enumerable.Range(0, size).Select(k => (x + size, z + size - k))).Concat(Enumerable.Range(0, size).Select(k => (x + size - k, z)));
+                    Add(sides.Where((_, k) => k % size == 0 || Sometimes(0.5)).ToArray());
+                }
+                break;
+            }
+            case 2: // Triangles around a common corner
+            {
+                for (int i = random.Next(1, 4); i > 0; i--)
+                {
+                    int x = random.Next(5, 25), z = random.Next(5, 25), count = random.Next(3, 14), radius = random.Next(1, 14);
+                    var ring = Enumerable.Range(0, count).Select(k => -k * 2 * MathF.PI / count)
+                        .Select(angle => (x + (int)MathF.Round(radius * MathF.Cos(angle)), z + (int)MathF.Round(radius * MathF.Sin(angle)))).ToArray();
+                    if (Sometimes(0.5))
+                        Array.Reverse(ring);
+                    for (int k = 0; k < count; k++)
+                        if (!Sometimes(0.1))
+                            Add(new[] { (x, z), ring[k], ring[(k + 1) % count] });
+                }
+                break;
+            }
+            case 3: // Numbers so large that their products wrap
+            {
+                int range = Sometimes(0.5) ? 1 << 30 : 1 << random.Next(14, 30);
+                for (int i = random.Next(1, 5); i > 0; i--)
+                    Add(Enumerable.Range(0, random.Next(3, 14)).Select(_ => (random.Next(range), random.Next(range))));
+                break;
+            }
+            default: // A few corners that all contours share
+            {
+                var corners = Enumerable.Range(0, random.Next(4, 12)).Select(_ => (random.Next(12), random.Next(12))).ToArray();
+                for (int i = random.Next(1, 20); i > 0; i--)
+                    Add(Enumerable.Range(0, random.Next(3, 6)).Select(_ => corners[random.Next(corners.Length)]));
+                break;
+            }
+        }
+        return new($"random {seed}", Sometimes(0.4) ? random.Next(1, 4) : 0, random.Next(1, 30), random.Next(1, 30), Sometimes(0.2) ? 3 : random.Next(3, 13), contours);
     }
 }

@@ -118,7 +118,7 @@ mod tests {
     /// Equal keys, and an order that makes quicksort degrade to the heap sort, against .NET's result.
     #[test]
     fn matches_dotnet() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/sort.jsonl");
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/recast/sort.jsonl");
         let text = std::fs::read_to_string(path).unwrap();
         assert!(!text.is_empty());
         for (i, line) in text.lines().enumerate() {

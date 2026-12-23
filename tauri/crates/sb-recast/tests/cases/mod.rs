@@ -47,6 +47,8 @@ struct Volume {
     outline: Vec<Float>,
     min_y: Float,
     max_y: Float,
+    area: i32,
+    mask: i32,
 }
 
 #[derive(Deserialize)]
@@ -110,19 +112,25 @@ impl Checker<'_> {
 
     fn same(&self, values: Vec<i32>) -> Result<(), String> {
         let expected = self.case.steps.get(self.step).ok_or_else(|| format!("{}: not in C#", self.step))?;
+        expected.compare(&values).map_err(|e| format!("{}: {e}", self.step))
+    }
+}
+
+impl Values {
+    fn compare(&self, values: &[i32]) -> Result<(), String> {
         let hash = values
             .iter()
             .flat_map(|value| value.to_le_bytes())
             .fold(0xcbf29ce484222325u64, |hash, byte| (hash ^ byte as u64).wrapping_mul(0x100000001b3));
-        if values.len() == expected.count && format!("{hash:016x}") == expected.hash {
+        if values.len() == self.count && format!("{hash:016x}") == self.hash {
             return Ok(());
         }
-        let mut message = format!("{}: {} values in C#, {} here", self.step, expected.count, values.len());
-        if let Some(expected) = &expected.values {
-            let first = expected.iter().zip(&values).position(|(a, b)| a != b).unwrap_or(expected.len());
+        let mut message = format!("{} values in C#, {} here", self.count, values.len());
+        if let Some(expected) = &self.values {
+            let first = expected.iter().zip(values).position(|(a, b)| a != b).unwrap_or(expected.len());
             let from = first.saturating_sub(4);
             let around = |values: &[i32]| values[from.min(values.len())..(from + 12).min(values.len())].to_vec();
-            message += &format!("; first at {first}: {:?} in C#, {:?} here", around(expected), around(&values));
+            message += &format!("; first at {first}: {:?} in C#, {:?} here", around(expected), around(values));
         }
         Err(message)
     }
@@ -159,8 +167,18 @@ fn check(case: &Case) -> Result<(), String> {
         verts_per_poly: s.verts_per_poly,
     };
     let config = Config::new(&settings);
+    let verts = vectors(&case.vertices);
+    let walkable = verts.len() / 3 - case.blocked;
     let Some(bounds) = &case.bounds else { return Err("C# couldn't even start".into()) };
     let bounds = vectors(bounds);
+    // Those of what is walkable; the generator makes them higher for blockers
+    let mut own = sb_recast::bounds(&verts[..walkable * 3]).map_err(|e| e.to_string())?;
+    if case.blocked > 0 {
+        (own.0.y, own.1.y) = (bounds[0].y, bounds[1].y);
+    }
+    if [own.0, own.1].map(bits) != [bounds[0], bounds[1]].map(bits) {
+        return Err(format!("bounds: {bounds:?} in C#, {own:?} here"));
+    }
     let size = Heightfield::grid_size(bounds[0], bounds[1], config.cs);
     checker.same(vec![
         config.walkable_height,
@@ -173,11 +191,9 @@ fn check(case: &Case) -> Result<(), String> {
         size.1,
     ])?;
 
-    let verts = vectors(&case.vertices);
     let tris: Vec<[u32; 3]> = (0..verts.len() as u32 / 3).map(|i| [i * 3, i * 3 + 1, i * 3 + 2]).collect();
     let areas = mark_walkable_triangles(config.walkable_slope_angle, &verts, &tris, config.walkable_area_mod);
     let Some(mut areas) = checker.result("areas", areas)? else { return Ok(()) };
-    let walkable = tris.len() - case.blocked;
     areas[walkable..].fill(NULL_AREA);
     checker.same(areas.clone())?;
 
@@ -213,7 +229,7 @@ fn check(case: &Case) -> Result<(), String> {
                 .collect(),
             hmin: volume.min_y.get(),
             hmax: volume.max_y.get(),
-            area_mod: AreaModification::NULL,
+            area_mod: AreaModification { value: volume.area, mask: volume.mask },
         })
         .collect();
     // All in one go, which must end as the single steps do
@@ -224,26 +240,26 @@ fn check(case: &Case) -> Result<(), String> {
 
     let compact = CompactHeightfield::new(config.walkable_height, config.walkable_climb, &solid);
     let Some(mut compact) = checker.result("compact", compact)? else { return Ok(()) };
-    let cells = compact.cells.iter().flat_map(|cell| [if cell.count == 0 { 0 } else { cell.index }, cell.count]);
-    let open = compact.spans.iter().zip(&compact.areas).flat_map(|(span, &area)| [span.y, span.h, span.con, area]);
+    let cells = compact.cells().iter().flat_map(|&[index, count]| [if count == 0 { 0 } else { index }, count]);
+    let open = compact.spans().iter().zip(compact.areas()).flat_map(|(span, &area)| [span.y, span.h, span.con, area]);
     checker.same(cells.chain(open).collect())?;
 
     let done = erode_walkable_area(config.walkable_radius, &mut compact);
     let Some(()) = checker.result("eroded", done)? else { return Ok(()) };
-    checker.same(compact.areas.clone())?;
+    checker.same(compact.areas().to_vec())?;
 
     let done =
         volumes.iter().try_for_each(|v| mark_convex_poly_area(&v.verts, v.hmin, v.hmax, v.area_mod, &mut compact));
     let Some(()) = checker.result("volumes", done)? else { return Ok(()) };
-    checker.same(compact.areas.clone())?;
+    checker.same(compact.areas().to_vec())?;
 
     let done = build_distance_field(&mut compact);
     let Some(()) = checker.result("distance", done)? else { return Ok(()) };
-    checker.same(compact.dist.iter().copied().chain([compact.max_distance]).collect())?;
+    checker.same(compact.dist().iter().copied().chain([compact.max_distance()]).collect())?;
 
     let done = build_regions(&mut compact, config.min_region_area, config.merge_region_area);
     let Some(()) = checker.result("regions", done)? else { return Ok(()) };
-    checker.same(compact.spans.iter().map(|span| span.reg).chain([compact.max_regions]).collect())?;
+    checker.same(compact.spans().iter().map(|span| span.reg).chain([compact.max_regions()]).collect())?;
 
     let contours = build_contours(&compact, config.max_simplification_error, config.max_edge_len);
     let Some(contours) = checker.result("contours", contours)? else { return Ok(()) };
@@ -271,7 +287,8 @@ fn check(case: &Case) -> Result<(), String> {
     Ok(())
 }
 
-pub fn check_file(path: &Path) {
+/// Runs a check on every line of a file, on all processors.
+fn check_lines(path: &Path, check: impl Fn(&str) -> Result<(), String> + Sync) {
     let text = std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     let lines: Vec<&str> = text.lines().collect();
     assert!(!lines.is_empty(), "{} has no cases", path.display());
@@ -281,10 +298,8 @@ pub fn check_file(path: &Path) {
         for _ in 0..std::thread::available_parallelism().map_or(1, |threads| threads.get()) {
             scope.spawn(|| {
                 while let Some(line) = lines.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    let case: Case = serde_json::from_str(line)
-                        .unwrap_or_else(|e| panic!("{}: {e}", line.chars().take(80).collect::<String>()));
-                    if let Err(error) = check(&case) {
-                        failed.lock().unwrap().push(format!("{}: {error}", case.name));
+                    if let Err(error) = check(line) {
+                        failed.lock().unwrap().push(error);
                     }
                 }
             });
@@ -293,4 +308,85 @@ pub fn check_file(path: &Path) {
     let failed = failed.into_inner().unwrap();
     let first = &failed[..failed.len().min(20)];
     assert!(first.is_empty(), "{} of {} cases differ:\n{}", failed.len(), lines.len(), first.join("\n"));
+}
+
+pub fn check_file(path: &Path) {
+    check_lines(path, |line| {
+        let case: Case = serde_json::from_str(line).map_err(|e| e.to_string())?;
+        check(&case).map_err(|e| format!("{}: {e}", case.name))
+    });
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct MeshCase {
+    name: String,
+    border: i32,
+    width: i32,
+    height: i32,
+    nvp: i32,
+    /// None where there are too many for a fixture: `large_contours` has them.
+    contours: Option<Vec<MeshContour>>,
+    /// None where C# fails.
+    mesh: Option<Values>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct MeshContour {
+    reg: i32,
+    area: i32,
+    verts: Vec<i32>,
+}
+
+/// The same contours as `RecastMeshes.Large` in the generator.
+fn large_contours(name: &str) -> Vec<Contour> {
+    let contour = |corners: Vec<(i32, i32)>| Contour {
+        verts: corners.into_iter().map(|(x, z)| [x, 5, z, 0]).collect(),
+        reg: 1,
+        area: WALKABLE_AREA,
+    };
+    let triangles =
+        || (0..21_843).map(|i| (i % 200 * 3, i / 200 * 3)).map(|(x, z)| contour(vec![(x, z), (x, z + 2), (x + 2, z)]));
+    match name {
+        "strips" => (0..650)
+            .map(|i| contour((0..50).map(|x| (x, i + 1)).chain((0..50).rev().map(|x| (x, i))).collect()))
+            .collect(),
+        "65533 corners" => triangles().chain([contour(vec![(0, 900), (0, 902), (2, 902), (2, 900)])]).collect(),
+        "65534 corners" => {
+            triangles().chain([contour(vec![(0, 900), (0, 902), (1, 902), (2, 902), (2, 900)])]).collect()
+        }
+        _ => panic!("{name} has no contours"),
+    }
+}
+
+pub fn check_meshes(path: &Path) {
+    check_lines(path, |line| {
+        let case: MeshCase = serde_json::from_str(line).map_err(|e| e.to_string())?;
+        let conts = match case.contours {
+            Some(contours) => contours
+                .into_iter()
+                .map(|c| Contour { verts: c.verts.as_chunks().0.to_vec(), reg: c.reg, area: c.area })
+                .collect(),
+            None => large_contours(&case.name),
+        };
+        let set = ContourSet {
+            conts,
+            bmin: sb_io::Vector3::default(),
+            bmax: sb_io::Vector3::default(),
+            cs: 0.3,
+            ch: 0.2,
+            width: case.width,
+            height: case.height,
+            border_size: case.border,
+            max_error: 1.3,
+        };
+        match (build_poly_mesh(&set, case.nvp), case.mesh) {
+            (Ok(mesh), Some(expected)) => expected.compare(&mesh_values(&mesh)),
+            (Err(_), None) => Ok(()),
+            (Ok(_), None) => Err("only C# fails".into()),
+            (Err(error), Some(_)) => Err(format!("only fails here: {error}")),
+        }
+        .map_err(|e| format!("{}: {e}", case.name))
+    });
 }

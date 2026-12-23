@@ -34,9 +34,6 @@ pub struct Config {
     pub merge_region_area: i32,
     pub max_verts_per_poly: i32,
     pub walkable_area_mod: AreaModification,
-    pub filter_low_hanging_obstacles: bool,
-    pub filter_ledge_spans: bool,
-    pub filter_walkable_low_height_spans: bool,
 }
 
 impl Config {
@@ -60,9 +57,6 @@ impl Config {
             merge_region_area: area(settings.region_merge_size),
             max_verts_per_poly: settings.verts_per_poly,
             walkable_area_mod: AreaModification::WALKABLE,
-            filter_low_hanging_obstacles: true,
-            filter_ledge_spans: true,
-            filter_walkable_low_height_spans: true,
         }
     }
 }

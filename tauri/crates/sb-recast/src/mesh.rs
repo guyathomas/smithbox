@@ -1,5 +1,5 @@
 use crate::contours::{xz, BORDER_VERTEX};
-use crate::{ContourSet, BORDER_REG};
+use crate::{filled, out_of_memory, ContourSet, BORDER_REG, MAX_ARRAY};
 use sb_io::{Error, Result, Vector3};
 
 /// No vertex, or no neighbour.
@@ -37,7 +37,7 @@ impl PolyMesh {
         self.regs.len()
     }
 
-    /// The vertices of a polygon, clockwise seen from above.
+    /// The vertices of a polygon, in an order in which its normal points up: `(b - a) x (c - a)`.
     pub fn poly(&self, i: usize) -> &[i32] {
         poly_verts(&self.polys[i * self.nvp * 2..][..self.nvp])
     }
@@ -64,8 +64,9 @@ pub(crate) fn next(i: usize, n: usize) -> usize {
 
 /// Twice the area of a triangle, negative if `c` is on the left of the line from `a` to `b`. It wraps, as in C#.
 fn area2(a: Point, b: Point, c: Point) -> i32 {
-    let first = (b[0] - a[0]).wrapping_mul(c[1] - a[1]);
-    first.wrapping_sub((c[0] - a[0]).wrapping_mul(b[1] - a[1]))
+    let from_a = |p: Point| [p[0].wrapping_sub(a[0]), p[1].wrapping_sub(a[1])];
+    let ([bx, bz], [cx, cz]) = (from_a(b), from_a(c));
+    bx.wrapping_mul(cz).wrapping_sub(cx.wrapping_mul(bz))
 }
 
 pub(crate) fn left(a: Point, b: Point, c: Point) -> bool {
@@ -184,7 +185,7 @@ impl Ears<'_> {
 
     fn length_squared(&self, i: usize, j: usize) -> i32 {
         let (a, b) = (self.point(i), self.point(j));
-        let (dx, dz) = (b[0] - a[0], b[1] - a[1]);
+        let (dx, dz) = (b[0].wrapping_sub(a[0]), b[1].wrapping_sub(a[1]));
         dx.wrapping_mul(dx).wrapping_add(dz.wrapping_mul(dz))
     }
 }
@@ -263,11 +264,13 @@ impl Polys {
         poly_verts(&self.verts[i * self.nvp..][..self.nvp])
     }
 
-    fn push(&mut self, verts: &[i32], reg: i32, area: i32) {
+    fn push(&mut self, verts: &[i32], reg: i32, area: i32) -> Result<()> {
+        self.verts.try_reserve(self.nvp).map_err(|_| out_of_memory())?;
         self.verts.extend_from_slice(verts);
         self.verts.resize((self.len() + 1) * self.nvp, MESH_NULL_IDX);
         self.regs.push(reg);
         self.areas.push(area);
+        Ok(())
     }
 
     fn swap_remove(&mut self, i: usize) {
@@ -344,7 +347,7 @@ fn merge_value(a: &[i32], b: &[i32], verts: &[[i32; 3]], nvp: usize) -> Option<(
         return None;
     }
     let (from, to) = (point(a[i]), point(a[(i + 1) % na]));
-    let (dx, dz) = (from[0] - to[0], from[1] - to[1]);
+    let (dx, dz) = (from[0].wrapping_sub(to[0]), from[1].wrapping_sub(to[1]));
     Some((dx.wrapping_mul(dx).wrapping_add(dz.wrapping_mul(dz)), i, j))
 }
 
@@ -362,7 +365,7 @@ impl Vertices {
         let mut at = self.first[bucket];
         while let Some(i) = at {
             let vert = self.verts[i];
-            if vert[0] == x && (vert[1] - y).abs() <= 2 && vert[2] == z {
+            if vert[0] == x && vert[1].wrapping_sub(y).unsigned_abs() <= 2 && vert[2] == z {
                 return i as i32;
             }
             at = self.next[i];
@@ -375,7 +378,8 @@ impl Vertices {
     }
 }
 
-/// Fills contours with convex polygons of at most `nvp` corners.
+/// Fills contours with convex polygons of at most `nvp` corners, from 3 on. C# also takes 1 and 2, and makes polygons
+/// without an area.
 pub fn build_poly_mesh(set: &ContourSet, nvp: i32) -> Result<PolyMesh> {
     if nvp < 3 {
         return Err(Error::invalid_operation(format!("Polygons can't have at most {nvp} corners.")));
@@ -386,6 +390,11 @@ pub fn build_poly_mesh(set: &ContourSet, nvp: i32) -> Result<PolyMesh> {
     let max_tris: usize = contours().map(|contour| contour.verts.len() - 2).sum();
     if max_vertices >= 0xFFFE {
         return Err(Error::invalid_data(format!("The mesh has too many vertices: {max_vertices}.")));
+    }
+    // The two arrays of C# that grow with `nvp`
+    let longest = contours().map(|contour| contour.verts.len()).max().unwrap_or(0);
+    if nvp > MAX_ARRAY / (max_tris * 2).max(longest + 1) {
+        return Err(Error::invalid_operation(format!("There is no room for polygons of {nvp} corners.")));
     }
 
     let mut vertices = Vertices { verts: Vec::new(), first: vec![None; VERTEX_BUCKET_COUNT], next: Vec::new() };
@@ -404,11 +413,11 @@ pub fn build_poly_mesh(set: &ContourSet, nvp: i32) -> Result<PolyMesh> {
         }
         let mut polys = Polys::new(nvp);
         for tri in tris.iter().filter(|&&tri| has_three_corners(tri)) {
-            polys.push(&tri.map(|i| indices[i as usize]), contour.reg, contour.area);
+            polys.push(&tri.map(|i| indices[i as usize]), contour.reg, contour.area)?;
         }
         polys.merge(&vertices.verts);
         for i in 0..polys.len() {
-            mesh.push(polys.poly(i), contour.reg, contour.area);
+            mesh.push(polys.poly(i), contour.reg, contour.area)?;
         }
     }
 
@@ -423,7 +432,7 @@ pub fn build_poly_mesh(set: &ContourSet, nvp: i32) -> Result<PolyMesh> {
         }
     }
 
-    let polys = with_neighbours(&mesh, verts.len());
+    let polys = with_neighbours(&mesh, verts.len())?;
     let mut mesh = PolyMesh {
         verts,
         polys,
@@ -451,14 +460,14 @@ fn has_three_corners([a, b, c]: [i32; 3]) -> bool {
 }
 
 /// The polygons of the mesh with the neighbour at each of their edges.
-fn with_neighbours(mesh: &Polys, nverts: usize) -> Vec<i32> {
+fn with_neighbours(mesh: &Polys, nverts: usize) -> Result<Vec<i32>> {
     struct Edge {
         vert: [i32; 2],
         poly: [usize; 2],
         poly_edge: [usize; 2],
     }
     let nvp = mesh.nvp;
-    let mut polys = vec![MESH_NULL_IDX; mesh.len() * nvp * 2];
+    let mut polys = filled(MESH_NULL_IDX, mesh.len() * nvp * 2)?;
     let edges_of = |i: usize| {
         let poly = mesh.poly(i);
         poly.iter().enumerate().map(move |(edge, &from)| (edge, from, poly[(edge + 1) % poly.len()]))
@@ -502,7 +511,7 @@ fn with_neighbours(mesh: &Polys, nverts: usize) -> Vec<i32> {
             polys[b * nvp * 2 + nvp + poly_edge[1]] = a as i32;
         }
     }
-    polys
+    Ok(polys)
 }
 
 /// Marks the edges on the sides of the heightfield, where another tile would go on.
@@ -638,14 +647,14 @@ fn remove_vertex(mesh: &mut Polys, verts: &mut Vec<[i32; 3]>, vertex: i32, max_t
     for tri in tris.into_iter().filter(|&tri| has_three_corners(tri)) {
         let [a, b, c] = tri.map(|i| hole[i as usize]);
         let reg = if a.1 == b.1 && b.1 == c.1 { a.1 } else { 0 };
-        polys.push(&[a.0, b.0, c.0], reg, a.2);
+        polys.push(&[a.0, b.0, c.0], reg, a.2)?;
     }
     polys.merge(verts);
     for i in 0..polys.len() {
         if mesh.len() >= max_tris {
             break;
         }
-        mesh.push(polys.poly(i), polys.regs[i], polys.areas[i]);
+        mesh.push(polys.poly(i), polys.regs[i], polys.areas[i])?;
     }
     Ok(())
 }

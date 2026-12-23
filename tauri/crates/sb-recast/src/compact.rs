@@ -7,13 +7,6 @@ pub const NOT_CONNECTED: i32 = 0x3F;
 /// The highest index of a connected span in its column.
 const MAX_LAYERS: i32 = NOT_CONNECTED - 1;
 
-/// The spans of a column: `count` of them, from `index`.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct CompactCell {
-    pub index: i32,
-    pub count: i32,
-}
-
 /// The open space above a walkable span: from `y`, `h` high.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct CompactSpan {
@@ -38,22 +31,22 @@ impl CompactSpan {
 /// The open space that can be walked in, with its connections.
 #[derive(Debug, Clone)]
 pub struct CompactHeightfield {
-    pub width: i32,
-    pub height: i32,
-    pub walkable_height: i32,
-    pub walkable_climb: i32,
-    pub border_size: i32,
-    pub max_distance: i32,
-    pub max_regions: i32,
-    pub bmin: Vector3,
-    pub bmax: Vector3,
-    pub cs: f32,
-    pub ch: f32,
-    pub cells: Vec<CompactCell>,
-    pub spans: Vec<CompactSpan>,
-    /// How far each span is from the edge of its area. Empty until `build_distance_field`.
-    pub dist: Vec<i32>,
-    pub areas: Vec<i32>,
+    pub(crate) width: i32,
+    pub(crate) height: i32,
+    pub(crate) walkable_height: i32,
+    pub(crate) walkable_climb: i32,
+    pub(crate) border_size: i32,
+    pub(crate) max_distance: i32,
+    pub(crate) max_regions: i32,
+    pub(crate) bmin: Vector3,
+    pub(crate) bmax: Vector3,
+    pub(crate) cs: f32,
+    pub(crate) ch: f32,
+    /// See `cells`. Not a struct, whose zeros would have to be written.
+    pub(crate) cells: Vec<[i32; 2]>,
+    pub(crate) spans: Vec<CompactSpan>,
+    pub(crate) dist: Vec<i32>,
+    pub(crate) areas: Vec<i32>,
 }
 
 /// A span with its column.
@@ -73,16 +66,16 @@ impl CompactHeightfield {
         let mut bmax = heightfield.bmax;
         bmax.y += walkable_height as f32 * heightfield.ch;
 
-        let mut cells = filled(CompactCell::default(), heightfield.first.len())?;
+        let mut cells = filled([0; 2], heightfield.first.len())?;
         let (mut spans, mut areas) = (Vec::new(), Vec::new());
         spans.try_reserve_exact(capacity).map_err(|_| crate::out_of_memory())?;
         areas.try_reserve_exact(capacity).map_err(|_| crate::out_of_memory())?;
-        for (cell, column) in cells.iter_mut().zip(heightfield.columns()) {
+        for ([index, count], column) in cells.iter_mut().zip(heightfield.columns()) {
             let mut column = column.peekable();
             if column.peek().is_none() {
                 continue;
             }
-            cell.index = index_i32(spans.len())?;
+            *index = index_i32(spans.len())?;
             while let Some(span) = column.next() {
                 if span.area == NULL_AREA {
                     continue;
@@ -94,7 +87,7 @@ impl CompactHeightfield {
                     ..CompactSpan::default()
                 });
                 areas.push(span.area);
-                cell.count += 1;
+                *count += 1;
             }
         }
         index_i32(spans.len())?;
@@ -118,6 +111,34 @@ impl CompactHeightfield {
         };
         compact.connect()?;
         Ok(compact)
+    }
+
+    /// For each column, the index of its first span and how many it has.
+    pub fn cells(&self) -> &[[i32; 2]] {
+        &self.cells
+    }
+
+    pub fn spans(&self) -> &[CompactSpan] {
+        &self.spans
+    }
+
+    /// The area of each span.
+    pub fn areas(&self) -> &[i32] {
+        &self.areas
+    }
+
+    /// How far each span is from the edge of its area. Empty until `build_distance_field`.
+    pub fn dist(&self) -> &[i32] {
+        &self.dist
+    }
+
+    pub fn max_distance(&self) -> i32 {
+        self.max_distance
+    }
+
+    /// The highest region of a span. 0 until `build_regions`.
+    pub fn max_regions(&self) -> i32 {
+        self.max_regions
     }
 
     /// Connects every span with the one in each neighbouring column that can be walked to.
@@ -162,8 +183,8 @@ impl CompactHeightfield {
 
     /// The spans of a column. It must be inside the heightfield.
     pub(crate) fn cell(&self, x: i32, z: i32) -> std::ops::Range<usize> {
-        let cell = self.cells[(x + z * self.width) as usize];
-        cell.index as usize..(cell.index + cell.count) as usize
+        let [index, count] = self.cells[(x + z * self.width) as usize];
+        index as usize..(index + count) as usize
     }
 
     /// The span that this one is connected to in a direction.
@@ -173,8 +194,8 @@ impl CompactHeightfield {
             return None;
         }
         let (x, z) = (from.x + DIR_OFFSET_X[dir], from.z + DIR_OFFSET_Z[dir]);
-        let cell = self.cells[(x + z * self.width) as usize];
-        Some(Place { x, z, index: (cell.index + con) as usize })
+        let [index, _] = self.cells[(x + z * self.width) as usize];
+        Some(Place { x, z, index: (index + con) as usize })
     }
 
     /// Every span, column by column and row by row.

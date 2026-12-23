@@ -9,8 +9,7 @@
 //! the arithmetic is the C#'s: `f32` in the same order, integers that wrap, and .NET's unstable sort. Where the C#
 //! throws, these functions return an error.
 //!
-//! This is an altered version of DotRecast, which is a port of Recast. Copyright (c) 2009-2010 Mikko Mononen
-//! memon@inside.org, 2015-2019 Piotr Piastucki, 2023-2026 Choi Ikpil ikpil@naver.com. Used under the zlib license.
+//! This is an altered version of DotRecast, which is a port of Recast. Used under the zlib license, see LICENSE.txt.
 
 mod areas;
 mod builder;
@@ -26,13 +25,13 @@ mod sort;
 
 pub use areas::{erode_walkable_area, mark_convex_poly_area};
 pub use builder::build;
-pub use compact::{CompactCell, CompactHeightfield, CompactSpan, NOT_CONNECTED};
+pub use compact::{CompactHeightfield, CompactSpan, NOT_CONNECTED};
 pub use config::{AreaModification, Config, ConvexVolume, Settings};
 pub use contours::{build_contours, Contour, ContourSet, AREA_BORDER, BORDER_VERTEX};
 pub use filters::{filter_ledge_spans, filter_low_hanging_walkable_obstacles, filter_walkable_low_height_spans};
 pub use heightfield::{Column, Heightfield, Span};
 pub use mesh::{build_poly_mesh, PolyMesh, MESH_NULL_IDX};
-pub use rasterize::{mark_walkable_triangles, rasterize_triangles};
+pub use rasterize::{bounds, mark_walkable_triangles, rasterize_triangles};
 pub use regions::{build_distance_field, build_regions};
 
 use sb_io::{Error, Result};
@@ -53,12 +52,17 @@ pub(crate) const MAX_HEIGHT: i32 = 0xFFFFF;
 pub(crate) const DIR_OFFSET_X: [i32; 4] = [-1, 0, 1, 0];
 pub(crate) const DIR_OFFSET_Z: [i32; 4] = [0, 1, 0, -1];
 
-/// An array, or an error where the memory isn't there: one stray vertex makes a heightfield of any size.
+/// The longest array C# can have.
+pub(crate) const MAX_ARRAY: usize = 0x7FFF_FFC7;
+
+/// An array, or an error where the memory isn't there: one stray vertex makes a heightfield of any size. Zeros come from
+/// the system without being written, so an empty heightfield takes next to no memory, as in C#.
 pub(crate) fn filled<T: Clone>(value: T, length: usize) -> Result<Vec<T>> {
-    let mut items = Vec::new();
-    items.try_reserve_exact(length).map_err(|_| out_of_memory())?;
-    items.resize(length, value);
-    Ok(items)
+    let mut probe = Vec::<T>::new();
+    probe.try_reserve_exact(length).map_err(|_| out_of_memory())?;
+    // Without this the compiler leaves the unused probe out
+    drop(std::hint::black_box(probe));
+    Ok(vec![value; length])
 }
 
 pub(crate) fn push<T>(items: &mut Vec<T>, item: T) -> Result<()> {

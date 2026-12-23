@@ -259,7 +259,6 @@ struct Region {
     span_count: i32,
     id: i32,
     area_type: i32,
-    remap: bool,
     visited: bool,
     /// Has spans above each other.
     overlap: bool,
@@ -275,10 +274,11 @@ impl Region {
         self.id != 0 && self.id & BORDER_REG == 0
     }
 
-    fn add_unique_floor(&mut self, region: i32) {
+    fn add_unique_floor(&mut self, region: i32) -> Result<()> {
         if !self.floors.contains(&region) {
-            self.floors.push(region);
+            push(&mut self.floors, region)?;
         }
+        Ok(())
     }
 
     fn remove_adjacent_neighbours(&mut self) {
@@ -315,10 +315,10 @@ impl Region {
 }
 
 /// Merges a region into another at the place where their contours meet. False if they don't.
-fn merge_regions(regions: &mut [Region], into: usize, from: usize) -> bool {
+fn merge_regions(regions: &mut [Region], into: usize, from: usize) -> Result<bool> {
     let (a, b) = (&regions[into], &regions[from]);
-    let Some(at_a) = a.connections.iter().position(|&connection| connection == b.id) else { return false };
-    let Some(at_b) = b.connections.iter().position(|&connection| connection == a.id) else { return false };
+    let Some(at_a) = a.connections.iter().position(|&connection| connection == b.id) else { return Ok(false) };
+    let Some(at_b) = b.connections.iter().position(|&connection| connection == a.id) else { return Ok(false) };
     let after = |connections: &[i32], at: usize| -> Vec<i32> {
         (1..connections.len()).map(|i| connections[(at + i) % connections.len()]).collect()
     };
@@ -332,9 +332,11 @@ fn merge_regions(regions: &mut [Region], into: usize, from: usize) -> bool {
     let into = &mut regions[into];
     into.connections = connections;
     into.remove_adjacent_neighbours();
-    floors.into_iter().for_each(|floor| into.add_unique_floor(floor));
+    for floor in floors {
+        into.add_unique_floor(floor)?;
+    }
     into.span_count += span_count;
-    true
+    Ok(true)
 }
 
 /// Whether the span has another region in this direction.
@@ -343,7 +345,7 @@ fn is_solid_edge(compact: &CompactHeightfield, reg: &[i32], place: Place, dir: u
 }
 
 /// The regions around the one of this span, from an edge of it on.
-fn walk_contour(mut place: Place, mut dir: usize, compact: &CompactHeightfield, reg: &[i32]) -> Vec<i32> {
+fn walk_contour(mut place: Place, mut dir: usize, compact: &CompactHeightfield, reg: &[i32]) -> Result<Vec<i32>> {
     let (start, start_dir) = (place.index, dir);
     let neighbour_reg = |place: Place, dir: usize| compact.neighbour(place, dir).map_or(0, |next| reg[next.index]);
     let mut current = neighbour_reg(place, dir);
@@ -353,13 +355,13 @@ fn walk_contour(mut place: Place, mut dir: usize, compact: &CompactHeightfield, 
             let beside = neighbour_reg(place, dir);
             if beside != current {
                 current = beside;
-                contour.push(current);
+                push(&mut contour, current)?;
             }
             dir = (dir + 1) & 3;
         } else {
             match compact.neighbour(place, dir) {
                 Some(next) => place = next,
-                None => return contour,
+                None => return Ok(contour),
             }
             dir = (dir + 3) & 3;
         }
@@ -377,7 +379,7 @@ fn walk_contour(mut place: Place, mut dir: usize, compact: &CompactHeightfield, 
             }
         }
     }
-    contour
+    Ok(contour)
 }
 
 /// Drops groups of regions that are too small, merges small regions into their neighbours, and numbers what is left
@@ -390,7 +392,10 @@ fn merge_and_filter_regions(
     reg: &mut [i32],
 ) -> Result<i32> {
     let count = max_region_id + 1;
-    let mut regions: Vec<Region> = (0..count).map(|id| Region { id, ..Region::default() }).collect();
+    let mut regions = filled(Region::default(), count as usize)?;
+    for (region, id) in regions.iter_mut().zip(0..) {
+        region.id = id;
+    }
 
     for z in 0..compact.height {
         for x in 0..compact.width {
@@ -410,7 +415,7 @@ fn merge_and_filter_regions(
                     if floor == id {
                         region.overlap = true;
                     }
-                    region.add_unique_floor(floor);
+                    region.add_unique_floor(floor)?;
                 }
                 if !region.connections.is_empty() {
                     continue;
@@ -418,7 +423,7 @@ fn merge_and_filter_regions(
                 region.area_type = compact.areas[index];
                 let place = Place { x, z, index };
                 if let Some(dir) = (0..4).find(|&dir| is_solid_edge(compact, reg, place, dir)) {
-                    region.connections = walk_contour(place, dir, compact, reg);
+                    region.connections = walk_contour(place, dir, compact, reg)?;
                 }
             }
         }
@@ -486,7 +491,7 @@ fn merge_and_filter_regions(
                 }
             }
             let old = region.id;
-            if into != old && merge_regions(&mut regions, into as usize, i) {
+            if into != old && merge_regions(&mut regions, into as usize, i)? {
                 for region in regions.iter_mut().filter(|region| region.is_real()) {
                     if region.id == old {
                         region.id = into;
@@ -501,20 +506,16 @@ fn merge_and_filter_regions(
         }
     }
 
-    for region in &mut regions {
-        region.remap = region.is_real();
-    }
+    // Merged regions have the same number, and none has that of one that was merged into another
+    let mut numbers = filled(0, regions.len())?;
     let mut max_region_id = 0;
-    for i in 0..regions.len() {
-        if !regions[i].remap {
-            continue;
+    for region in regions.iter_mut().filter(|region| region.is_real()) {
+        let number = &mut numbers[region.id as usize];
+        if *number == 0 {
+            max_region_id += 1;
+            *number = max_region_id;
         }
-        let old = regions[i].id;
-        max_region_id += 1;
-        for region in regions[i..].iter_mut().filter(|region| region.id == old) {
-            region.id = max_region_id;
-            region.remap = false;
-        }
+        region.id = *number;
     }
     for reg in reg.iter_mut().filter(|reg| **reg & BORDER_REG == 0) {
         *reg = regions[*reg as usize].id;

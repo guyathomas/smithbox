@@ -1,8 +1,8 @@
-use crate::{filled, push};
+use crate::{filled, push, MAX_ARRAY, NULL_AREA};
 use sb_io::{Error, Result, Vector3};
 
-/// The end of a column's list of spans.
-pub(crate) const NONE: u32 = u32::MAX;
+/// The end of a column's list of spans, so an empty heightfield is all zeros. `nodes` has an unused span there.
+pub(crate) const NONE: u32 = 0;
 
 /// A solid part of a column, from `smin` up to `smax`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -21,13 +21,13 @@ pub(crate) struct Node {
 /// What is solid, as a grid of columns of spans from the lowest to the highest.
 #[derive(Debug, Clone)]
 pub struct Heightfield {
-    pub width: i32,
-    pub height: i32,
-    pub bmin: Vector3,
-    pub bmax: Vector3,
-    pub cs: f32,
-    pub ch: f32,
-    pub border_size: i32,
+    pub(crate) width: i32,
+    pub(crate) height: i32,
+    pub(crate) bmin: Vector3,
+    pub(crate) bmax: Vector3,
+    pub(crate) cs: f32,
+    pub(crate) ch: f32,
+    pub(crate) border_size: i32,
     pub(crate) first: Vec<u32>,
     pub(crate) nodes: Vec<Node>,
     free: u32,
@@ -42,13 +42,12 @@ impl Heightfield {
         ch: f32,
         border_size: i32,
     ) -> Result<Self> {
-        // A larger one fails in C# too, at the latest when its number of columns wraps
-        let columns = match width.checked_mul(height) {
-            Some(columns) if width >= 0 && height >= 0 => columns as usize,
-            _ => {
-                return Err(Error::invalid_data(format!("A heightfield of {width} by {height} cells isn't possible.")))
-            }
+        // As in C#, two negative sides make a heightfield too, which nothing is in
+        let columns = width.checked_mul(height).and_then(|columns| usize::try_from(columns).ok());
+        let Some(columns) = columns.filter(|&columns| columns <= MAX_ARRAY) else {
+            return Err(Error::invalid_data(format!("A heightfield of {width} by {height} cells isn't possible.")));
         };
+        let unused = Node { span: Span { smin: 0, smax: 0, area: NULL_AREA }, next: NONE };
         Ok(Self {
             width,
             height,
@@ -58,7 +57,7 @@ impl Heightfield {
             ch,
             border_size,
             first: filled(NONE, columns)?,
-            nodes: Vec::new(),
+            nodes: vec![unused],
             free: NONE,
         })
     }
@@ -106,7 +105,7 @@ impl Heightfield {
             self.nodes[added as usize] = node;
             added
         } else {
-            let added = u32::try_from(self.nodes.len()).ok().filter(|&i| i != NONE).ok_or_else(crate::out_of_memory)?;
+            let added = u32::try_from(self.nodes.len()).map_err(|_| crate::out_of_memory())?;
             push(&mut self.nodes, node)?;
             added
         };
@@ -126,14 +125,17 @@ impl Heightfield {
 #[derive(Clone)]
 pub struct Column<'a> {
     nodes: &'a [Node],
-    pub next: u32,
+    next: u32,
 }
 
 impl Iterator for Column<'_> {
     type Item = Span;
 
     fn next(&mut self) -> Option<Span> {
-        let node = *self.nodes.get(self.next as usize)?;
+        if self.next == NONE {
+            return None;
+        }
+        let node = self.nodes[self.next as usize];
         self.next = node.next;
         Some(node.span)
     }
