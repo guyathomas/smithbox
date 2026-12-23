@@ -1,0 +1,77 @@
+{
+  "Game": "DS2S",
+  "Settings": {
+    "ParamEditor_Loose_Param_Mode_DS2": true
+  },
+  "IsWrong": true,
+  "Files": {
+    "game/enc_regulation.bnd.dcx": "AQIDBAUGBwgJCgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAG7E0EhRDL7nImFkU2MUEC1zAX4PGx/ABTvZi1jaSgUKe5orbjzXMFgcpHguocXfITMxDM8iXvQLvYAQFOcq1MRo0CN4uLrdXLzSkZybmnkw/AnxNKFwK+6MM0O8+JjcXHwwoCDZUSPsFgWXD5f12PcnKYEY8IoLGEbD/ShCjP8rYvqpn8FGMU6D0GbW45HataAyNH2GRQaXa3N4+mIsbg/7r+YdquCi71pHhfCf1p5OnwMYcnorrEa6troN0AXfoERrYvQ2CgsvL+01wwcqeE/Nqar3/0lxcs8LfJYupJw6sDGk3WR2Rq6i35O/J0aGgf9AeQAnrkZmAzQtrg5IeYYXqssfVCpSXFVOylNR+lSNYUIU/OJyeVfV9fy4P13ZRoqVvbckMp4r4Cnnn3p5Ipx9SxRXKcbtrRW3JOrujPCuJZiSaBpk50k/Sd44kk5YdDwywuyn8KG6kDt0PEBJpTV+cyXGR3wKMyupOp9Oc7oPuzmtxkneHQ3WZQsuscvHdtyFzQztl+eYh7bE7Te0edvxsZhQLM8RK5BQ4yS/Rbent9PoEx+jeMc8R51X7wbiOwGDh/1aQiRXMIgxviVmEOb9FDS3vsdsQIMdWfAsMAYBYZ12RH5j9GxtZ2DDISVLiumVfIPwg08eAwmQ5q0+q1eM2HoG3iz7bhSVtNr9XDzGDCNLLfYJU8p9tP7AUFc+2p7uOrEG1iZBBjChsT6okHJkFMMNjqDoDxeKu2+ZN4nixnwcKysUf0OzxicOjM7JPRGETm4lZVzWQtBTLzqFZJ/ENnBsg4r4T7LgF3pVH0GT8+0Nkqtlv0TVLkTUEQSUxutlaU59fmklFInEl6WbapRYaiSr7EQh+CpZKtLSHnosB8MERIDV2/TmubIt+pV2Jza/S0NfIl3XENTEvPgAqgKTvr9rt4LgOCibFwRhYNqXZUZFpWoqYHQdADsBnPLe+ZdVKpASnd7QJx0efW/Y3ds4aI238bU8DA9fSD/fbgekdqUkkVOKAl/Xus+Yl8kkiDHIVwTBXam6Y/Leyhw+RL3rpzsdhV2Bf0dNwKHbNcMv+UFRe/vNdjzWFYxwA4QR3445lk8YJhxIJrF4kbhVeZB9XBRWtaVegQqdnC+sc6WpZZXNbcigLrqX/+Eu+qVS73LZRbWgFtFyATAHbX/158dxyCfT9SPn4hlp585ganU7Td6SFCU9O4TKyN1d/s4PGDj8VK+q+uF2BH5ECNEWrcAyUF4UNgOu1sU6Q6dTXa5mE1Deayt8gLDAM03FfyCsMVC44fYbeROvv15gS0SC0e5Fb97HP4OKSMeI5fh1rduvgrDqV0qAinzv3KUjYcal+5K5tu4qwuAnabOn8YgUiU4ypVwAQEAJleV/cocgTJk0D/uHaKDRsLnhbO3+qUdGaI0frufkDxUI8YgwmDvEhEEHWJezJsZ2cwMANvdUoEEqrGQXbK2p2yUKJmO1abd8Au9EZ8RLRi0+R4VBpQap6ucolkduJk5Uw4C3tzn4vpKLL0GABPky+TKvNBXsQ5a4+tN+duZTAxwTg5bxNGc/0/tMpI6K047jox2DjDjXpU/MFtxEM/QYnVGBc7XzMleUY1vFFN0ZO1RtIhn0FUfTMzU5pOQSq2l1R7tKahzjWLR1z+kPXO5JDZNBJL"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "EnemyParam",
+        "Type": "CHUNK_PHASE_PARAM",
+        "Rows": [
+          "100:EnemyParam 0",
+          "100:EnemyParam 1",
+          "200:EnemyParam 2",
+          "300:",
+          "500:EnemyParam 4"
+        ],
+        "Data": "52d6afcffc62f928",
+        "Changed": []
+      },
+      {
+        "Name": "MapStateActParam",
+        "Type": "MAP_STATEACT_PARAM",
+        "Rows": [
+          "100:MapStateActParam 0",
+          "100:MapStateActParam 1",
+          "200:MapStateActParam 2",
+          "300:",
+          "500:MapStateActParam 4"
+        ],
+        "Data": "f3a625771dfb4952",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 2
+  },
+  "Edits": [
+    {
+      "Param": "EnemyParam",
+      "Data": "CF408732F23F70C745048259DBFC4C03",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/.smithbox/Project/Stripped Row Names/EnemyParam.json": "ewogICJOYW1lIjogIkVuZW15UGFyYW0iLAogICJFbnRyaWVzIjogWwogICAgewogICAgICAiSUQiOiAxMDAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJyZW5hbWVkIOWQjSIsCiAgICAgICAgIkVuZW15UGFyYW0gMSIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiRW5lbXlQYXJhbSAyIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAzMDAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDUwMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIkVuZW15UGFyYW0gNCIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "project/.smithbox/Project/Stripped Row Names/MapStateActParam.json": "ewogICJOYW1lIjogIk1hcFN0YXRlQWN0UGFyYW0iLAogICJFbnRyaWVzIjogWwogICAgewogICAgICAiSUQiOiAxMDAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJNYXBTdGF0ZUFjdFBhcmFtIDAiLAogICAgICAgICJNYXBTdGF0ZUFjdFBhcmFtIDEiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDIwMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIk1hcFN0YXRlQWN0UGFyYW0gMiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMzAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiA1MDAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJNYXBTdGF0ZUFjdFBhcmFtIDQiCiAgICAgIF0KICAgIH0KICBdCn0=",
+    "project/Param/EnemyParam.param": "CAEAAAAAAAABAAUAQ0hVTktfUEhBU0VfUEFSQU0AICAgICAgICAgICAgICAABQfLuAAAAAAAAAAAAAAAAAAAAGQAAAAAAAAAuAAAAAAAAAAIAQAAAAAAAGQAAAAAAAAAyAAAAAAAAAAIAQAAAAAAAMgAAAAAAAAA2AAAAAAAAAAIAQAAAAAAACwBAAAAAAAA6AAAAAAAAAAIAQAAAAAAAPQBAAAAAAAA+AAAAAAAAAAIAQAAAAAAAM73pbEYA6hJ/T90S6ucClT5uuXE/CWnFeSoDrweIKJRz0CHMvI/cMdFBIJZ2/xMA86JabPLejlFjsmPZwxcjrHPHC22ffHLQh9Tq4NuHBIOAAAAAA==",
+    "project/enc_regulation.bnd.dcx": "Qk5ENAAAAAAAAAEAAQAAAEAAAAAAAAAAMTQuMDQuMjEkAAAAAAAAAMgAAAAAAAAAAXQEAAAAAACgAAAAAAAAAEAAAAD/////CwAAAAAAAAALAAAAAAAAANAAAADnAwAAZAAAAE4AOgAvAEcAQQBNAEUALwBkAGEAdABhAC8AcABhAHIAYQBtAC8AbwB0AGgAZQByAC4AYgBpAG4AAAAAAMAAAAAAAAAAAgAAABAICAAAAAAAAAAAAAEAAAAAAAAA7Z2rwAAAAAAAAAAAAAAAAG5vdCBhIHBhcmFt",
+    "project/enc_regulation.bnd.dcx.bak": "AQIDBAUGBwgJCgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAG7E0EhRDL7nImFkU2MUEC1zAX4PGx/ABTvZi1jaSgUKe5orbjzXMFgcpHguocXfITMxDM8iXvQLvYAQFOcq1MRo0CN4uLrdXLzSkZybmnkw/AnxNKFwK+6MM0O8+JjcXHwwoCDZUSPsFgWXD5f12PcnKYEY8IoLGEbD/ShCjP8rYvqpn8FGMU6D0GbW45HataAyNH2GRQaXa3N4+mIsbg/7r+YdquCi71pHhfCf1p5OnwMYcnorrEa6troN0AXfoERrYvQ2CgsvL+01wwcqeE/Nqar3/0lxcs8LfJYupJw6sDGk3WR2Rq6i35O/J0aGgf9AeQAnrkZmAzQtrg5IeYYXqssfVCpSXFVOylNR+lSNYUIU/OJyeVfV9fy4P13ZRoqVvbckMp4r4Cnnn3p5Ipx9SxRXKcbtrRW3JOrujPCuJZiSaBpk50k/Sd44kk5YdDwywuyn8KG6kDt0PEBJpTV+cyXGR3wKMyupOp9Oc7oPuzmtxkneHQ3WZQsuscvHdtyFzQztl+eYh7bE7Te0edvxsZhQLM8RK5BQ4yS/Rbent9PoEx+jeMc8R51X7wbiOwGDh/1aQiRXMIgxviVmEOb9FDS3vsdsQIMdWfAsMAYBYZ12RH5j9GxtZ2DDISVLiumVfIPwg08eAwmQ5q0+q1eM2HoG3iz7bhSVtNr9XDzGDCNLLfYJU8p9tP7AUFc+2p7uOrEG1iZBBjChsT6okHJkFMMNjqDoDxeKu2+ZN4nixnwcKysUf0OzxicOjM7JPRGETm4lZVzWQtBTLzqFZJ/ENnBsg4r4T7LgF3pVH0GT8+0Nkqtlv0TVLkTUEQSUxutlaU59fmklFInEl6WbapRYaiSr7EQh+CpZKtLSHnosB8MERIDV2/TmubIt+pV2Jza/S0NfIl3XENTEvPgAqgKTvr9rt4LgOCibFwRhYNqXZUZFpWoqYHQdADsBnPLe+ZdVKpASnd7QJx0efW/Y3ds4aI238bU8DA9fSD/fbgekdqUkkVOKAl/Xus+Yl8kkiDHIVwTBXam6Y/Leyhw+RL3rpzsdhV2Bf0dNwKHbNcMv+UFRe/vNdjzWFYxwA4QR3445lk8YJhxIJrF4kbhVeZB9XBRWtaVegQqdnC+sc6WpZZXNbcigLrqX/+Eu+qVS73LZRbWgFtFyATAHbX/158dxyCfT9SPn4hlp585ganU7Td6SFCU9O4TKyN1d/s4PGDj8VK+q+uF2BH5ECNEWrcAyUF4UNgOu1sU6Q6dTXa5mE1Deayt8gLDAM03FfyCsMVC44fYbeROvv15gS0SC0e5Fb97HP4OKSMeI5fh1rduvgrDqV0qAinzv3KUjYcal+5K5tu4qwuAnabOn8YgUiU4ypVwAQEAJleV/cocgTJk0D/uHaKDRsLnhbO3+qUdGaI0frufkDxUI8YgwmDvEhEEHWJezJsZ2cwMANvdUoEEqrGQXbK2p2yUKJmO1abd8Au9EZ8RLRi0+R4VBpQap6ucolkduJk5Uw4C3tzn4vpKLL0GABPky+TKvNBXsQ5a4+tN+duZTAxwTg5bxNGc/0/tMpI6K047jox2DjDjXpU/MFtxEM/QYnVGBc7XzMleUY1vFFN0ZO1RtIhn0FUfTMzU5pOQSq2l1R7tKahzjWLR1z+kPXO5JDZNBJL"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "EnemyParam",
+        "Type": "CHUNK_PHASE_PARAM",
+        "Rows": [
+          "100:renamed 名",
+          "100:EnemyParam 1",
+          "200:EnemyParam 2",
+          "300:",
+          "500:EnemyParam 4"
+        ],
+        "Data": "231e68ae738cf4cd",
+        "Changed": [
+          2
+        ]
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 2
+  }
+}

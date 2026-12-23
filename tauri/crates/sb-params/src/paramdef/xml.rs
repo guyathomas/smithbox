@@ -71,11 +71,18 @@ fn decode(data: &[u8]) -> Result<String> {
         [0xFE, 0xFF, rest @ ..] => Ok(encoding::decode_utf16(rest, true)),
         _ => {
             let data = data.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(data);
-            let text = std::str::from_utf8(data)
-                .map_err(|e| Error::invalid_data(format!("The paramdef XML is not UTF-8: {e}")))?;
+            let text =
+                std::str::from_utf8(data).map_err(|e| Error::invalid_data(format!("The XML is not UTF-8: {e}")))?;
             Ok(text.to_string())
         }
     }
+}
+
+/// The text of an XML file, once it is certain that roxmltree can parse it without running out of stack.
+pub fn xml_text(data: &[u8]) -> Result<String> {
+    let text = decode(data)?;
+    check_depth(&text)?;
+    Ok(text)
 }
 
 /// Refuses XML that is nested so deep that the parser, which is recursive, would run out of stack.
@@ -117,7 +124,7 @@ fn check_depth(text: &str) -> Result<()> {
             end
         };
         if depth > MAX_DEPTH {
-            return Err(Error::invalid_data("The paramdef's XML elements are nested too deep."));
+            return Err(Error::invalid_data("The XML elements are nested too deep."));
         }
         rest = &rest[length..];
     }
@@ -132,8 +139,7 @@ impl ParamDef {
     ///
     /// Line breaks in descriptions become \n, as the XML standard says.
     pub fn from_xml(data: &[u8], version_aware: bool) -> Result<Self> {
-        let text = decode(data)?;
-        check_depth(&text)?;
+        let text = xml_text(data)?;
         let options = ParsingOptions { allow_dtd: true, ..ParsingOptions::default() };
         let xml = Document::parse_with_options(&text, options)
             .map_err(|e| Error::invalid_data(format!("The paramdef is not valid XML: {e}")))?;

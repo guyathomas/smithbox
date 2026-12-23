@@ -1,0 +1,16 @@
+import { Channel, invoke } from '@tauri-apps/api/core'
+import type { Event } from '../../bindings/contract'
+import type { Transport } from './transport'
+
+/** The three commands of `tauri/app/src/commands.rs`. */
+export function tauriTransport(): Transport {
+  return {
+    call: (call) => invoke('call', { call }),
+    bytes: (call) => invoke<ArrayBuffer>('bytes', { call }),
+    listen: (event) => {
+      const channel = new Channel<Event>()
+      channel.onmessage = event
+      return invoke('events', { channel })
+    },
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "sb-contract"
+description = "What everything above the file formats shares: commands, projects, edits, properties, events, services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-fields.workspace = true
+sb-io.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true

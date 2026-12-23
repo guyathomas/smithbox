@@ -1,0 +1,10 @@
+{
+  "Game": "DB",
+  "ParamType": "SE_ACTIVATION_RANGE_PARAM_ST",
+  "Version": 0,
+  "Settings": {},
+  "Data": "08050000",
+  "Shown": [
+    "0x0 unk00: 1288"
+  ]
+}

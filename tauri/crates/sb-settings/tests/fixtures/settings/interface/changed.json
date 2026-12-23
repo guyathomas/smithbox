@@ -1,0 +1,626 @@
+{
+  "ImGui_MainBg": {
+    "X": 0.5093334,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ChildBg": {
+    "X": 0.81166667,
+    "Y": 0.1450001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_PopupBg": {
+    "X": 1.106,
+    "Y": 0.106000096,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Border": {
+    "X": 1.5803334,
+    "Y": 0.2470001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TitleBarBg": {
+    "X": 1.8426666,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TitleBarBg_Active": {
+    "X": 2.176,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_MenuBarBg": {
+    "X": 2.5093331,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_MainBg": {
+    "X": 2.6666667,
+    "Y": 1E-07,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_ChildBg": {
+    "X": 3.145,
+    "Y": 0.1450001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_ChildBgSecondary": {
+    "X": 3.4333332,
+    "Y": 0.1000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_TitleBg": {
+    "X": 3.8426666,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_TitleBg_Active": {
+    "X": 4.25,
+    "Y": 0.2500001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "Imgui_Moveable_Header": {
+    "X": 4.6333337,
+    "Y": 0.3000001,
+    "Z": 1E+10,
+    "W": 1.4
+  },
+  "ImGui_ScrollbarBg": {
+    "X": 4.9096665,
+    "Y": 0.2430001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ScrollbarGrab": {
+    "X": 5.408,
+    "Y": 0.40800008,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ScrollbarGrab_Hover": {
+    "X": 5.9683332,
+    "Y": 0.6350001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ScrollbarGrab_Active": {
+    "X": 6.6666665,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_SliderGrab": {
+    "X": 6.635,
+    "Y": 0.6350001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_SliderGrab_Active": {
+    "X": 7.3333335,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Tab": {
+    "X": 6.8426666,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Tab_Hover": {
+    "X": 7.11,
+    "Y": 0.5920001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Tab_Active": {
+    "X": 7.5333333,
+    "Y": 0.60000014,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_UnfocusedTab": {
+    "X": 7.8426666,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_UnfocusedTab_Active": {
+    "X": 8.247,
+    "Y": 0.2470001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Button": {
+    "X": 8.509333,
+    "Y": 0.1760001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Button_Hovered": {
+    "X": 8.913667,
+    "Y": 0.2470001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ButtonActive": {
+    "X": 9.2,
+    "Y": 0.60000014,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Selection": {
+    "X": 9.420333,
+    "Y": 0.2960001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Selection_Hover": {
+    "X": 9.913667,
+    "Y": 0.2470001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Selection_Active": {
+    "X": 10.161,
+    "Y": 0.55000013,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Background": {
+    "X": 10.533333,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Background_Hover": {
+    "X": 10.913667,
+    "Y": 0.2470001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Background_Active": {
+    "X": 11.2,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_CheckMark": {
+    "X": 12.333333,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Conflict_Background": {
+    "X": 11.916667,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Vanilla_Background": {
+    "X": 12.2,
+    "Y": 0.2200001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_Default_Background": {
+    "X": 12.513333,
+    "Y": 0.18000011,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_AuxVanilla_Background": {
+    "X": 12.866667,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Input_DiffCompare_Background": {
+    "X": 13.2,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_MultipleInput_Background": {
+    "X": 13.333333,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 1.1
+  },
+  "ImGui_ErrorInput_Background": {
+    "X": 14.466667,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Default_Text_Color": {
+    "X": 14.9,
+    "Y": 0.9000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Warning_Text_Color": {
+    "X": 15.333333,
+    "Y": 1E-07,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Benefit_Text_Color": {
+    "X": 14.666667,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Invalid_Text_Color": {
+    "X": 16,
+    "Y": 0.3000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ParamRef_Text": {
+    "X": 16.333332,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ParamRefMissing_Text": {
+    "X": 15.666667,
+    "Y": 1E-07,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ParamRefInactive_Text": {
+    "X": 16.7,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_EnumName_Text": {
+    "X": 17.333334,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_EnumValue_Text": {
+    "X": 17.666666,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_FmgLink_Text": {
+    "X": 18,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_FmgRef_Text": {
+    "X": 18.333334,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_FmgRefInactive_Text": {
+    "X": 18.366667,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_IsRef_Text": {
+    "X": 19,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_VirtualRef_Text": {
+    "X": 19.333334,
+    "Y": 0.7500001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Ref_Text": {
+    "X": 19.666666,
+    "Y": 0.7500001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_AuxConflict_Text": {
+    "X": 20,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_AuxAdded_Text": {
+    "X": 20.033335,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_PrimaryChanged_Text": {
+    "X": 20.366667,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ModifiedFilter_Text": {
+    "X": 21,
+    "Y": 0.80000013,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Vanilla_Modified_Text": {
+    "X": 21.033335,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Vanilla_Added_Text": {
+    "X": 21.366667,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Keyword": {
+    "X": 21.337,
+    "Y": 0.6120001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Builtin": {
+    "X": 21.639334,
+    "Y": 0.7880001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Function": {
+    "X": 22.529667,
+    "Y": 0.8630001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Constant": {
+    "X": 22.773,
+    "Y": 0.5250001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Number": {
+    "X": 23.043333,
+    "Y": 0.80800015,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_String": {
+    "X": 23.474667,
+    "Y": 0.5690001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Comment": {
+    "X": 23.416,
+    "Y": 0.60000014,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Code_Operator": {
+    "X": 24.039333,
+    "Y": 0.7060001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_MapEditor_VanillaModified_Text": {
+    "X": 24.366667,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_MapEditor_VanillaAdded_Text": {
+    "X": 24.7,
+    "Y": 0.7000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_ParamRow_Text": {
+    "X": 25.133333,
+    "Y": 0.80000013,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_AliasName_Text": {
+    "X": 25.666666,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_GparamPreviewable_Text": {
+    "X": 25.45,
+    "Y": 0.85000014,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Logger_Information_Color": {
+    "X": 25.333334,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Logger_Warning_Color": {
+    "X": 26.666666,
+    "Y": 1E-07,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Logger_Error_Color": {
+    "X": 27,
+    "Y": 0.5000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_Border_Highlight": {
+    "X": 27.333334,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_DisplayActive_Frame": {
+    "X": 27.066666,
+    "Y": 0.0600001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_DisplayActive_Checkbox": {
+    "X": 28,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_DrawActive_Frame": {
+    "X": 27.353334,
+    "Y": 0.3000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_DrawActive_Checkbox": {
+    "X": 27.866667,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_CombinedActive_Frame": {
+    "X": 28.4,
+    "Y": 0.4000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "DisplayGroupEditor_CombinedActive_Checkbox": {
+    "X": 29.333334,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextEditor_ModifiedTextEntry_Text": {
+    "X": 29.666666,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextureEditor_ProjectFile_Text": {
+    "X": 29.55,
+    "Y": 0.80000013,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextureEditor_ModifiedFile_Text": {
+    "X": 30.333334,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextureEditor_Cell": {
+    "X": 30.016666,
+    "Y": 0.80000013,
+    "Z": 1E+10,
+    "W": 1.7
+  },
+  "ImGui_TextureEditor_Cell_Hovered": {
+    "X": 31,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextureEditor_Cell_Selected": {
+    "X": 31.333334,
+    "Y": 0.7500001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TextureEditor_Cell_Half": {
+    "X": 31.466665,
+    "Y": 0.45000008,
+    "Z": 1E+10,
+    "W": 1.8
+  },
+  "ImGui_TextEditor_UniqueTextEntry_Text": {
+    "X": 31.409,
+    "Y": 0.9670001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TimeAct_InfoText_1_Color": {
+    "X": 32.333336,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TimeAct_InfoText_2_Color": {
+    "X": 32.075665,
+    "Y": 0.9670001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TimeAct_InfoText_3_Color": {
+    "X": 32.237,
+    "Y": 0.92500013,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_TimeAct_InfoText_4_Color": {
+    "X": 33.333332,
+    "Y": 0.4700001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ParamDiffBackgroundColor": {
+    "X": 32.92167,
+    "Y": 0.4120001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ParamConflictBackgroundColor": {
+    "X": 33.38,
+    "Y": 0.23100011,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ParamCompareDiffBackgroundColor": {
+    "X": 33.533333,
+    "Y": 0.2000001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ParamRowDiffBackgroundColor": {
+    "X": 33.92167,
+    "Y": 0.4120001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ParamRowModifiedFilterBackgroundColor": {
+    "X": 34.45,
+    "Y": 0.3300001,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Viewport_Filter_OFF_Text_Color": {
+    "X": 35.333332,
+    "Y": 1E-07,
+    "Z": 1E+10,
+    "W": 2
+  },
+  "ImGui_Viewport_Filter_ON_Text_Color": {
+    "X": 34.666668,
+    "Y": 1.0000001,
+    "Z": 1E+10,
+    "W": 2
+  }
+}

@@ -1,0 +1,363 @@
+/** What the whole window knows: the projects, their editors and which one is shown. Rust owns all but the last. */
+import { SvelteMap } from 'svelte/reactivity'
+import {
+  callApp,
+  onAnyEvent,
+  onMissedEvents,
+  projectApi,
+  type ApiError,
+  type EventOf,
+  type OpenProjectInfo,
+  type ProjectId,
+  type SaveReport,
+  type TaskId,
+  type TaskInfo,
+  type UnsavedFile,
+} from '$lib/api'
+import { finishEdits } from '$lib/kit'
+import type { EditorInfo as EditorState, ListedProject } from '../../bindings/sb-core/app_host'
+import type { Settings } from '../../bindings/sb-settings/settings'
+import { panelsOf, tools as allTools, toolsPanel, type Context, type EditorInfo } from './define'
+import { EditorDock } from './dock.svelte'
+import { editors, inOrder, PROJECT, SETTINGS } from './editors'
+import { addLine } from './log.svelte'
+import { report } from './report'
+
+/** The settings the shell follows, with the defaults of the C# program. */
+const followed = {
+  Interface_Editor_Rail_Text_Labels: false,
+  Interface_Editor_Rail_Icon_Scale: 1,
+  Interface_Editor_Rail_Order: [] as string[],
+  Interface_Editor_Rail_Colors: {} as Settings['Interface_Editor_Rail_Colors'],
+  Interface_Tool_Window_Dropdown_Navigation: false,
+  Logger_Enable_Action_Log: true,
+  Logger_Enable_Warning_Log: true,
+  Logger_Action_Fade_Time: 1500,
+  Logger_Warning_Fade_Time: 1500,
+  Logger_Enable_Color_Fade: true,
+  Logger_Enable_Log_Popups: true,
+  Logger_Enable_Scope_Logging: false,
+}
+type Followed = typeof followed
+export const settings = $state<Followed>({ ...followed })
+
+/** Applied at once, also when Rust is slow; its answer comes as an event. */
+export function setSetting(values: Partial<Followed>) {
+  Object.assign(settings, values)
+  callApp('settings/set', { values }).catch((error: unknown) => {
+    report(error)
+    void loadSettings().catch(report)
+  })
+}
+
+async function loadSettings() {
+  Object.assign(settings, await callApp('settings/get', { keys: Object.keys(followed) }))
+}
+
+const PLACE = 'smithbox-editor'
+
+class Shell {
+  /** Every project of the user. */
+  projects = $state.raw<ListedProject[]>([])
+  open = $state.raw<OpenProjectInfo[]>([])
+  selected = $state<ProjectId | null>(null)
+  /** The guid of the project that is being opened. */
+  loading = $state<string | null>(null)
+  version = $state('')
+  crashLogs = $state('')
+  /** Named tasks that run. */
+  tasks = $state<TaskInfo[]>([])
+  logOpen = $state<'actions' | 'warnings'>()
+
+  /**
+   * The editor the user chose. It is kept when the shown project doesn't have it, so that going back to one that does shows
+   * it again.
+   */
+  chosen = $state(PROJECT)
+
+  readonly editorStates = new SvelteMap<ProjectId, EditorState[]>()
+  readonly unsaved = new SvelteMap<ProjectId, readonly UnsavedFile[]>()
+  /** Those that were shown. They keep their state while another one is. */
+  readonly docks = new SvelteMap<string, EditorDock>()
+
+  get project(): OpenProjectInfo | undefined {
+    return this.open.find((project) => project.id === this.selected)
+  }
+
+  /** The editors of the shown project, in the order of the rail. */
+  get available(): EditorInfo[] {
+    const states = this.selected === null ? [] : (this.editorStates.get(this.selected) ?? [])
+    const shown = editors.filter(
+      (editor) =>
+        panelsOf(editor.id).length > 0 &&
+        states.some(({ id, availability }) => id === editor.id && availability.kind === 'Available'),
+    )
+    return inOrder(shown, settings.Interface_Editor_Rail_Order)
+  }
+
+  stateOf(editor: string): EditorState['state'] {
+    const states = this.selected === null ? undefined : this.editorStates.get(this.selected)
+    return states?.find(({ id }) => id === editor)?.state ?? null
+  }
+
+  /** The editor that is shown. */
+  get editor(): string {
+    if (this.chosen === SETTINGS) return SETTINGS
+    return this.available.some(({ id }) => id === this.chosen) ? this.chosen : PROJECT
+  }
+
+  get dock(): EditorDock | undefined {
+    return this.docks.get(this.#key(this.editor))
+  }
+
+  #key(editor: string, project = this.selected) {
+    return editor === PROJECT || editor === SETTINGS ? editor : `${editor}@${project}`
+  }
+
+  /** The dock of an editor, made when it is shown for the first time. */
+  needDock(editor: string, project = this.selected): EditorDock | undefined {
+    const own = editor === PROJECT || editor === SETTINGS
+    if (!own && project === null) return undefined
+    const key = this.#key(editor, project)
+    let dock = this.docks.get(key)
+    if (!dock) {
+      dock = new EditorDock(editor, own ? undefined : projectApi(project!))
+      this.docks.set(key, dock)
+    }
+    return dock
+  }
+
+  unsavedIn(editor: string, project = this.selected): number {
+    const files = project === null ? undefined : this.unsaved.get(project)
+    return files?.filter((file) => file.editor === editor).length ?? 0
+  }
+
+  /** Shows an editor. False when the shown project doesn't have it. */
+  activate(editor: string): boolean {
+    if (editor !== PROJECT && editor !== SETTINGS && !this.available.some(({ id }) => id === editor)) return false
+    this.chosen = editor
+    try {
+      sessionStorage.setItem(PLACE, editor)
+    } catch {
+      // Only so that a page that is loaded again comes back here
+    }
+    return true
+  }
+
+  async select(project: ProjectId) {
+    if (project === this.selected) return
+    finishEdits()
+    await callApp('project/select', { project })
+    // The event may be late
+    this.selected = project
+  }
+
+  #round = 0
+  #newest: Promise<void> | undefined
+
+  refreshProjects(): Promise<void> {
+    this.#newest = this.#refresh(++this.#round)
+    return this.#newest
+  }
+
+  async #refresh(round: number): Promise<void> {
+    const list = await callApp('project/list')
+    // An older answer may lack a project that was opened meanwhile, whose panels would go
+    if (round !== this.#round) return this.#newest
+    this.projects = list.projects
+    this.loading = list.loading
+    this.#setOpen(list.open, list.selected)
+    await Promise.all(list.open.map((project) => this.#refreshProject(project.id, round)))
+  }
+
+  #setOpen(open: OpenProjectInfo[], selected: ProjectId | null) {
+    this.open = open
+    this.selected = selected
+    const there = new Set(open.map((project) => project.id))
+    for (const map of [this.editorStates, this.unsaved]) {
+      for (const id of [...map.keys()]) if (!there.has(id)) map.delete(id)
+    }
+    for (const [key, dock] of [...this.docks]) {
+      if (dock.api && !there.has(dock.api.id)) this.docks.delete(key)
+    }
+  }
+
+  async #refreshProject(id: ProjectId, round: number) {
+    const api = projectApi(id)
+    const before = this.unsaved.get(id)
+    try {
+      const [states, unsaved] = await Promise.all([api.call('project/editors'), api.call('files/unsaved')])
+      if (round !== this.#round || !this.open.some((project) => project.id === id)) return
+      this.editorStates.set(id, states)
+      // Unless an event has brought newer ones
+      if (this.unsaved.get(id) === before) this.unsaved.set(id, unsaved.files)
+    } catch (error) {
+      // Closed meanwhile
+      if ((error as ApiError).code !== 'NotFound') throw error
+    }
+  }
+
+  #task(info: TaskInfo) {
+    const at = this.tasks.findIndex((task) => task.id === info.id)
+    const runs = info.state === 'Running' || info.state === 'Waiting'
+    if (!runs || !info.title) {
+      if (at >= 0) this.tasks.splice(at, 1)
+    } else if (at >= 0) this.tasks[at] = info
+    else this.tasks.push(info)
+  }
+
+  async #refreshTasks() {
+    const tasks = await callApp('task/list')
+    this.tasks = tasks.filter((task) => task.title && (task.state === 'Running' || task.state === 'Waiting'))
+  }
+
+  cancelTask(task: TaskId) {
+    callApp('task/cancel', { task }).catch((error: ApiError) => {
+      if (error.code !== 'NotFound') report(error)
+    })
+  }
+
+  #navigate({ project, command }: EventOf<'navigate'>) {
+    const editor = command.split('/')[0]!
+    const go = () => {
+      if (!this.activate(editor)) return
+      this.needDock(editor)
+    }
+    if (project === this.selected) go()
+    else this.select(project).then(go, report)
+  }
+
+  /** Everything there is, and what changes from now on. */
+  async start(): Promise<() => void> {
+    try {
+      this.chosen = sessionStorage.getItem(PLACE) ?? PROJECT
+    } catch {
+      this.chosen = PROJECT
+    }
+    let pending = false
+    const projects = () => {
+      if (pending) return
+      pending = true
+      queueMicrotask(() => {
+        pending = false
+        this.refreshProjects().catch(report)
+      })
+    }
+    const all = async () => {
+      await Promise.all([
+        loadSettings(),
+        this.refreshProjects(),
+        this.#refreshTasks(),
+        callApp('app/info').then((info) => {
+          this.version = info.version
+          this.crashLogs = info.crashLogs
+        }),
+      ])
+    }
+    const stops = [
+      onAnyEvent((event) => {
+        switch (event.kind) {
+          case 'projects-changed':
+            this.#setOpen(event.open, event.selected)
+            projects()
+            break
+          case 'files-changed':
+            this.unsaved.set(event.project, event.unsaved)
+            break
+          case 'settings-changed':
+            loadSettings().catch(report)
+            break
+          case 'task':
+            this.#task(event)
+            break
+          case 'navigate':
+            this.#navigate(event)
+            break
+          case 'view-changed':
+            this.docks.get(this.#key(event.editor, event.project))?.viewChanged(event.view, event.change)
+            break
+        }
+      }),
+      onMissedEvents(() => void all().catch(report)),
+    ]
+    // One that fails must not keep the others from being there
+    await all().catch(report)
+    return () => stops.forEach((stop) => stop())
+  }
+}
+
+export const shell = new Shell()
+
+export const activateEditor = (editor: string) => shell.activate(editor)
+
+/** The one that shortcuts and menus are about. */
+export function activeContext(): Context | undefined {
+  const { dock } = shell
+  return dock?.ready ? dock.context : undefined
+}
+
+/** Shows a panel, in the editor's active view unless a view is given. False when the shown project has no such editor. */
+export function openPanel(id: string, options: { view?: number; focus?: boolean } = {}): boolean {
+  const editor = id.slice(0, id.indexOf('/'))
+  if (!shell.activate(editor)) return false
+  const dock = shell.needDock(editor)
+  const slot = dock?.views.find((view) => view.view === options.view)?.slot
+  dock?.show(id, slot, options.focus)
+  return true
+}
+
+/** The page that the Tools panel of an editor shows. */
+export const openTools = new SvelteMap<string, string>()
+
+export function openTool(id: string): boolean {
+  const editor = id.slice(0, id.indexOf('/'))
+  if (!allTools.has(id)) return false
+  openTools.set(editor, id)
+  return openPanel(toolsPanel(editor))
+}
+
+/** Follows a link: `param/select/new/NpcParam/100`. */
+export async function navigate(command: string, project = shell.selected) {
+  if (project === null) return
+  finishEdits()
+  await projectApi(project).call('project/navigate', command)
+}
+
+/** Files that couldn't be saved, for the dialog. */
+export const unsaved = $state<{ failed: SaveReport['failed']; error?: unknown }>({ failed: [] })
+
+async function save(run: () => Promise<SaveReport>) {
+  // What is being typed belongs to the file
+  finishEdits()
+  try {
+    // Its warnings are in the log
+    unsaved.failed = (await run()).failed
+  } catch (error) {
+    if ((error as ApiError).code !== 'Cancelled') unsaved.error = error
+  }
+}
+
+/** What the active view of the shown editor has. */
+export async function saveCurrent() {
+  const context = activeContext()
+  if (!context?.api) return
+  const { api, editor, view } = context
+  await save(() => api.startTask('files/save', { editor, scope: { kind: 'Current', view } }).done)
+}
+
+/** Everything unsaved in the shown project. */
+export async function saveAll() {
+  if (shell.selected === null) return
+  const api = projectApi(shell.selected)
+  await save(() => api.startTask('files/save-all').done)
+}
+
+export async function undo() {
+  const context = activeContext()
+  if (context?.api) await context.api.call('edit/undo', context.history)
+}
+
+export async function redo() {
+  const context = activeContext()
+  if (context?.api) await context.api.call('edit/redo', context.history)
+}

@@ -1,0 +1,44 @@
+[package]
+name = "app"
+description = "Smithbox as a program with a window"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "smithbox"
+path = "src/main.rs"
+
+[features]
+default = ["built-page"]
+# Shows the page that is built into the program. Without it the page comes from `pnpm dev`
+built-page = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-core.workspace = true
+sb-settings.workspace = true
+headless.workspace = true
+arboard.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-runtime-wry.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+# Its default draws the dialogs with GTK 3 of its own, which clashes with Tauri's
+[target.'cfg(target_os = "linux")'.dependencies]
+tauri-plugin-dialog = { workspace = true, features = ["xdg-portal"] }
+
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+tauri-plugin-dialog.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39" # as wry
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }

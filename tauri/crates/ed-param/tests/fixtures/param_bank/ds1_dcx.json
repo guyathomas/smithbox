@@ -1,0 +1,84 @@
+{
+  "Game": "DS1",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/GameParam/GameParam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABAsAAAI1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMTYwdzEPMmNgKGFgYGBhYGAQYWSAAwcGBobnDAwMClCxBigfJH6bgYFBgImBASS1EMoHibMzMjB8YGJgYGJgYDgH5YPEuUEGsDAwPGdmYPgO5ftZ6bs7+rrqpySWJOoXJBYl5ur75Kc4JeZl64F52BT4puaVOufn5BeFJCblpAaAxHArzrW0jA/Jz0v1TSzAb2p+SUZqkV5SZh7C8wwMDHsYGBhyGEB+ZGXw8XeJd3L082bAA1Kg6vdA2TUMDAzHGBgYTjAwMPQwMDBcYGBg0GFkYJjDwMBwi4GB4QsjA8MaaNh5r31Wnjdv5XMPtuU/A4Sc48oL1LoC96/cpJ/vkHl46u1o728nfrjfLEqdcHoLe0NRK6+P/aoqBRHrxzcmHBLdeOn4bp9LeTWXu8/ez5S6ayg8yVsCGpAKBgwwliGcZcQAZ5ogu78Byb++rn6h8QGOQY6+8c7+Pv5B8SGOTj6u8cEhWPzbAGUXMDAwTIP6F5Se1kD9W8HAwHAI6l9QmBxmYGAIvfIotnGGUmGY3JH7YenLEsJ+ZSVjiVsFAwZsooZYRY0YsAqbUDM+zyHF5wOk+PyEFJ+fGRgYlh9/Iti1dqlzo2dp/Vs9RufLXcoqueeW8GVs4vuQuHGmwwqBY5OSX+QdPMnX1CvX5/xpRdRyYRtlc3vByxNm+79rXbDiTbbYu1knrBfFrt6+YR3nX7SkrGDAgC5iiCFixIAhhBLfefklCokK4EwBAGCXCZY="
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:LodBank 0",
+          "100:LodBank 1",
+          "200:LodBank 2",
+          "300:",
+          "500:LodBank 4"
+        ],
+        "Data": "542747d05b1674f6",
+        "Changed": []
+      },
+      {
+        "Name": "MenuColorTableParam",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:MenuColorTableParam 0",
+          "100:MenuColorTableParam 1",
+          "200:MenuColorTableParam 2",
+          "300:",
+          "500:MenuColorTableParam 4"
+        ],
+        "Data": "099fd1c7938a5e32",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 2
+  },
+  "Edits": [
+    {
+      "Param": "LodBank",
+      "Data": "4AF6C8F847D9726590CBB4078072850D",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/GameParam/GameParam.parambnd": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAABAsAAAI8RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjarZNdSFNhHMafLUsiGpoW0YUcMrqKfSUNM3Db2bDa2Udr7qKw09Edcrmdsw4TI4Rm4M36YAhJX0RFNS0NlaCLBpFGW0SDXBeFhVGRXpSIRV8QxJGXddCTV71X/+f3/nl5n//zvnaPY6vR4rD4twFxACUAKjUoLiuAaQAUYQmiZT4BoEwLyFtXiZZ5qQaY1QJaAHmiZb5KPqAEmFoGfCfas93QYHM7DSEuzhlinMRFDYwYsnNCm35eqTW4eaGdFiOiFOCaI7xPZv9ujtbWsgFR4N1cbOlTxXgrL+mbw8Jf8wAyACKQPS4H43WwdpvHhSVWiPRnSN0JIAsgB+AUgOcAtmiAS2ReXzXAAIDXAFyDHzuEy/1TO1ekf/rW0Ac6YpuTex70jxhEa3js7MT+3d9yPxpeSXzq6d3ShNS9mqm/dYyqrHv/MjW6dng8e58ZFzoLJ59Nhje8MVX0uNZLvMBF+RDVmwGZKWUqVmYUyxrF/RMKv26np5H12fw2N0t7Ga+fDdjsjJPdG1DxmyB1DEAv8Su/pwHi9yiAUeJXnskYgMYX75q6zm08Eqx6NBk8dPNg8NfhFpVsKSPUqEmVmqGKa/5nnnlFnm8Vec4p8vwCIJ39UJ4cvEF37Wo//lmvoQvJ6k3R/HVd64hulhs+b+0re9zTMi08fKI7cbrqDD3Xty9dsaPaUl9eSF30znRf6fvUtm7mQq7uWtPte0N3Vv5e8JQpIxYS0yJixiKkjBuCGKc4av5T/AFk0Ar+"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "LodBank",
+        "Type": "LOD_BANK",
+        "Rows": [
+          "100:renamed 名",
+          "100:LodBank 1",
+          "200:LodBank 2",
+          "300:",
+          "500:LodBank 4"
+        ],
+        "Data": "6dc607ed0ae7bc37",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "MenuColorTableParam",
+        "Type": "MENU_PARAM_COLOR_TABLE_ST",
+        "Rows": [
+          "100:MenuColorTableParam 0",
+          "100:MenuColorTableParam 1",
+          "200:MenuColorTableParam 2",
+          "300:",
+          "500:MenuColorTableParam 4"
+        ],
+        "Data": "099fd1c7938a5e32",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 2
+  }
+}
