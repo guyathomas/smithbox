@@ -335,6 +335,227 @@
     ]
   },
   {
+    "Name": "shapes and numbers",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 984,
+        "Bytes": "00"
+      },
+      {
+        "At": 1264,
+        "Bytes": "00"
+      },
+      {
+        "At": 1320,
+        "Bytes": "00"
+      },
+      {
+        "At": 1966,
+        "Bytes": "C0FF"
+      },
+      {
+        "At": 1970,
+        "Bytes": "C0FF"
+      }
+    ],
+    "Report": [
+      "- Fatal MSB-NoData 984 éP0 (POINT_PARAM_ST 0) has a shape, but not its size. The game will likely crash when it uses the region.",
+      "- Wrong MSB-Number 1964 éP1 (PARTS_PARAM_ST 1) has a position, rotation or scale that is not a number, so it has no place in the map.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "one entity ID for entries of two types",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 568,
+        "Bytes": "A00F"
+      },
+      {
+        "At": 792,
+        "Bytes": "A00F"
+      },
+      {
+        "At": 1076,
+        "Bytes": "A00F"
+      },
+      {
+        "At": 1412,
+        "Bytes": "A00F"
+      },
+      {
+        "At": 1760,
+        "Bytes": "A00F"
+      },
+      {
+        "At": 2320,
+        "Bytes": "A00F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name that is not whole",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 1556,
+        "Bytes": "03"
+      },
+      {
+        "At": 1704,
+        "Bytes": "00DC61"
+      },
+      {
+        "At": 1708,
+        "Bytes": "00D8"
+      }
+    ],
+    "Report": [
+      "- Wrong MSB-Reference 1556 \uFFFDa\uFFFD (PARTS_PARAM_ST 0) uses model 3, which isn't in the map. The game acts as if it had none.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "entries that end with the file",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "380C"
+      },
+      {
+        "At": 416,
+        "Bytes": "200C"
+      },
+      {
+        "At": 856,
+        "Bytes": "E80B"
+      },
+      {
+        "At": 1480,
+        "Bytes": "A80B"
+      },
+      {
+        "At": 2488,
+        "Bytes": "400C"
+      },
+      {
+        "At": 2832,
+        "Bytes": "3C0C"
+      }
+    ],
+    "Report": [
+      "- Fatal MSB-Pointer 3144  (MODEL_PARAM_ST 1) points to data outside the file (field 0x10).",
+      "- Fatal MSB-Pointer 3144  (EVENT_PARAM_ST 1) points to data outside the file (field 0x28).",
+      "- Fatal MSB-NoData 3128  (POINT_PARAM_ST 1) is missing data the game uses without checking (field 0x50). The game will likely crash.",
+      "- Fatal MSB-Pointer 3144  (POINT_PARAM_ST 1) points to data outside the file (field 0x60).",
+      "- Fatal MSB-Pointer 3144  (PARTS_PARAM_ST 1) points to data outside the file (field 0xA0).",
+      "- Wrong MSB-Type 3148  (LAYER_PARAM_ST 1) has type 50, which the game doesn't know. It ignores the entry.",
+      "- Wrong MSB-Type 3148  (ROUTE_PARAM_ST 1) has type 50, which the game doesn't know. It ignores the entry.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries that end a byte after the file",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "390C"
+      },
+      {
+        "At": 416,
+        "Bytes": "210C"
+      },
+      {
+        "At": 856,
+        "Bytes": "E90B"
+      },
+      {
+        "At": 1480,
+        "Bytes": "A90B"
+      },
+      {
+        "At": 2488,
+        "Bytes": "410C"
+      },
+      {
+        "At": 2832,
+        "Bytes": "3D0C"
+      }
+    ],
+    "Report": [
+      "- Fatal MSB-Entry 40 Entry 1 of MODEL_PARAM_ST is outside the file.",
+      "- Fatal MSB-Entry 416 Entry 1 of EVENT_PARAM_ST is outside the file.",
+      "- Fatal MSB-Entry 856 Entry 1 of POINT_PARAM_ST is outside the file.",
+      "- Fatal MSB-Entry 1480 Entry 1 of PARTS_PARAM_ST is outside the file.",
+      "- Fatal MSB-Entry 2488 Entry 1 of LAYER_PARAM_ST is outside the file.",
+      "- Fatal MSB-Entry 2832 Entry 1 of ROUTE_PARAM_ST is outside the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "blocks that the end of the file cuts off",
+    "Reader": "MsbGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/er.msb",
+    "Length": 3152,
+    "Edits": [
+      {
+        "At": 112,
+        "Bytes": "ED0B"
+      },
+      {
+        "At": 496,
+        "Bytes": "6D0A"
+      },
+      {
+        "At": 504,
+        "Bytes": "6D0A"
+      },
+      {
+        "At": 720,
+        "Bytes": "9109"
+      },
+      {
+        "At": 992,
+        "Bytes": "B908"
+      }
+    ],
+    "Report": [
+      "- Fatal MSB-Pointer 112 éM0 (MODEL_PARAM_ST 0) points to data outside the file (field 0x10).",
+      "- Wrong MSB-Reference 3141 éE0 (EVENT_PARAM_ST 0) uses part -385875968, which isn't in the map. The game acts as if it had none.",
+      "- Wrong MSB-Reference 3145 éE0 (EVENT_PARAM_ST 0) uses region 838881792, which isn't in the map. The game acts as if it had none.",
+      "broken"
+    ]
+  },
+  {
     "Name": "entries and names outside",
     "Reader": "MsbGameReader",
     "Game": "ER",
@@ -571,7 +792,7 @@
     ]
   },
   {
-    "Name": "two sections with one name",
+    "Name": "two sections with one name, the second shorter",
     "Reader": "MsbGameReader",
     "Game": "ER",
     "As": "m10_00_00_00.msb",
@@ -579,12 +800,21 @@
     "Length": 3152,
     "Edits": [
       {
+        "At": 396,
+        "Bytes": "03"
+      },
+      {
         "At": 400,
         "Bytes": "4000"
+      },
+      {
+        "At": 424,
+        "Bytes": "4003"
       }
     ],
     "Report": [
       "- Wrong MSB-Missing 0 The section EVENT_PARAM_ST is missing, so the map has no events.",
+      "- Wrong MSB-Reference 2116 éP2 (PARTS_PARAM_ST 2) uses model 2, which isn't in the map. The game acts as if it had none.",
       "loads"
     ]
   },
@@ -2296,7 +2526,7 @@
     ]
   },
   {
-    "Name": "two sections with one name",
+    "Name": "two sections with one name, the second shorter",
     "Reader": "MsbGameReader",
     "Game": "DS1R",
     "As": "m10_00_00_00.msb",
@@ -2306,10 +2536,19 @@
       {
         "At": 348,
         "Bytes": "2000"
+      },
+      {
+        "At": 352,
+        "Bytes": "03"
+      },
+      {
+        "At": 364,
+        "Bytes": "D0"
       }
     ],
     "Report": [
       "- Wrong MSB-Missing 0 The section EVENT_PARAM_ST is missing, so the map has no events.",
+      "- Wrong MSB-Reference 1508 ?P2 (PARTS_PARAM_ST 2) uses model 2, which isn't in the map. The game acts as if it had none.",
       "loads"
     ]
   },
@@ -2563,6 +2802,28 @@
       }
     ],
     "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a name with bytes that are not ASCII",
+    "Reader": "MsbGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb",
+    "File": "sb-gameread/msb/ds1r.msb",
+    "Length": 1648,
+    "Edits": [
+      {
+        "At": 1236,
+        "Bytes": "03"
+      },
+      {
+        "At": 1320,
+        "Bytes": "7E7F80"
+      }
+    ],
+    "Report": [
+      "- Wrong MSB-Reference 1236 ~?? (PARTS_PARAM_ST 0) uses model 3, which isn't in the map. The game acts as if it had none.",
       "loads"
     ]
   },

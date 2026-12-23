@@ -273,3 +273,25 @@ impl LightFile<'_, '_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use sb_containers::Game;
+
+    use crate::{testing, ReadError};
+
+    #[test]
+    fn a_long_name_does_not_take_minutes() {
+        const LIGHTS: u32 = 1000;
+        const SIZE: u32 = 0x88;
+        let mut data = vec![0; 300_000];
+        // The first text, which is where the offsets of all lights lead
+        let length = (data.len() - 0x3C) as u32 - LIGHTS * SIZE;
+        data[0x3C..][..length as usize - 2].fill(1);
+        for (at, number) in [(8, LIGHTS), (0xC, length), (0x14, SIZE)] {
+            data[at..][..4].copy_from_slice(&number.to_le_bytes());
+        }
+        let report = testing::read("LightGameReader", Game::Er, "a.btl", &data);
+        assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
+    }
+}

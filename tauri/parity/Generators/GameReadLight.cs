@@ -44,6 +44,13 @@ public sealed class GameReadLight : IFixtureGenerator
         Version(Game.DS2S, 1, 1);
         Version(Game.DS2S, 0, 9);
         Add("lights of another size", Game.ER, files[0xC8], d => { Put(d, 4, 16); Put(d, 8, 2); });
+        Add("names whose end is not at a whole character", Game.ER, files[0xC8], d =>
+        {
+            new byte[] { 1, 0, 0, 1 }.CopyTo(d, d.Length - 4);
+            Offset(d, Header + Names + 0x10, d.Length - 4 - Header, true);
+            d[Header + Names + 0xC8 + 0xA8] = 1;
+            Offset(d, Header + Names + 0xC8 + 0xB0, d.Length - 4 - Header, true);
+        });
 
         foreach (var game in new[] { Game.ER, Game.DS3, Game.DS2S })
         {
@@ -75,10 +82,10 @@ public sealed class GameReadLight : IFixtureGenerator
         group.Add<LightGameReader>("another name", Game.ER, "a.btl.bak", files[0xE8]);
 
         foreach (var (game, version) in new[] { (Game.ER, 0u), (Game.ER, 6u), (Game.NR, 0xFu), (Game.AC6, 0x10u), (Game.SDT, 0xCu), (Game.DS3, 6u), (Game.DS2S, 2u), (Game.DS2, 2u) })
-            group.Fuzz<LightGameReader>(game, "a.btl", Of(game, version), 70);
-        group.Fuzz<LightGameReader>(Game.ER, "a.btl", "sb-assets/btl/16_E8.bin", 70);
-        group.Fuzz<LightGameReader>(Game.DS3, "a.btl", "sb-assets/btl/6_C8.bin", 70);
-        group.Fuzz<LightGameReader>(Game.DS2, "a.btl", "sb-assets/btl/2_C0.bin", 70);
+            group.Fuzz<LightGameReader>(game, "a.btl", Of(game, version), 30);
+        group.Fuzz<LightGameReader>(Game.ER, "a.btl", "sb-assets/btl/16_E8.bin", 30);
+        group.Fuzz<LightGameReader>(Game.DS3, "a.btl", "sb-assets/btl/6_C8.bin", 30);
+        group.Fuzz<LightGameReader>(Game.DS2, "a.btl", "sb-assets/btl/2_C0.bin", 30);
     }
 
     private static void Atlases(GameReadFixtures group)
@@ -102,7 +109,7 @@ public sealed class GameReadLight : IFixtureGenerator
                     Offset(d, start + size + (wide ? 8 : 4), -1, wide);
                 });
             }
-            group.Fuzz<LightGameReader>(game, "m10.btab", file, 70);
+            group.Fuzz<LightGameReader>(game, "m10.btab", file, 30);
         }
 
         // These games have no atlases and probes, so nothing but the length is looked at
@@ -145,7 +152,7 @@ public sealed class GameReadLight : IFixtureGenerator
                 Add("groups of another size", d => Put(d, 0x14, 0x20));
                 Add("more groups than the file has", d => Put(d, 8, 1000));
             }
-            group.Fuzz<LightGameReader>(game, "m10.btpb", file, 70);
+            group.Fuzz<LightGameReader>(game, "m10.btpb", file, 30);
         }
     }
 

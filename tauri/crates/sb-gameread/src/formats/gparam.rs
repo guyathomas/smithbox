@@ -83,7 +83,8 @@ struct Field<'a> {
     size: i64,
 }
 
-/// The name of a group or field, without its end.
+/// The name of a group or field, without its end. A message about something that can be in the file many times counts the
+/// name again, as it was only read once.
 #[derive(Clone, Copy)]
 struct Key<'a> {
     bytes: &'a [u8],
@@ -226,6 +227,7 @@ impl<'a> Settings<'a, '_> {
 
         if let Some(severity) = self.report.game.gparam_id_lists {
             for id in unlisted {
+                file.count(key.bytes.len())?;
                 let message = format!(
                     "The group {key} has values for the ID {id}, but the group's list of IDs doesn't have it. The game \
                      would use its default settings in place of these values."
@@ -240,6 +242,7 @@ impl<'a> Settings<'a, '_> {
     fn check_field(&mut self, group: Key, index: i32, at: i64) -> Result<Option<(Field<'a>, i64)>, ReadError> {
         let file = self.file;
         let Some(key) = (if file.has(at, 12) { self.key(at + 12)? } else { None }) else {
+            file.count(group.bytes.len())?;
             let message = format!(
                 "Field {index} of the group {group} is outside the file. The game doesn't check this and will likely crash."
             );
@@ -301,6 +304,7 @@ impl<'a> Settings<'a, '_> {
             }
             let time = if has_times { self.file.u32(at + 4)? } else { 0 };
             if !seen.insert((id, time)) {
+                self.file.count(field.key.bytes.len())?;
                 let time = if has_times {
                     format!(" at the time {}", text::float(f32::from_bits(time)))
                 } else {
@@ -342,7 +346,9 @@ impl<'a> Settings<'a, '_> {
 mod tests {
     use sb_containers::Game;
 
-    use crate::{testing, ReadError};
+    use super::*;
+    use crate::work::Work;
+    use crate::{testing, GameReadProfile};
 
     /// Settings with one group, whose place is 0x50 and whose list of fields is at 0x60.
     fn settings(version: u32, length: u32, numbers: &[(u32, u32)]) -> Vec<u8> {
@@ -352,6 +358,11 @@ mod tests {
             data[*at as usize..][..4].copy_from_slice(&value.to_le_bytes());
         }
         data
+    }
+
+    fn assert_is_too_much(game: Game, data: &[u8]) {
+        let report = testing::read("GparamGameReader", game, "a.gparam", data);
+        assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
     }
 
     #[test]
@@ -369,20 +380,72 @@ mod tests {
             (0x50, ENTRIES),
             (field + 8, 1),
         ];
-        let data = settings(3, table + ENTRIES * 4, &numbers);
-        assert!(matches!(testing::read("GparamGameReader", Game::Nr, "a.gparam", &data), Err(ReadError::Failed(_))));
+        assert_is_too_much(Game::Nr, &settings(3, table + ENTRIES * 4, &numbers));
     }
 
     #[test]
-    fn a_field_without_values_is_not_taken_for_the_next_one() {
-        // One byte without a value, then 100 floats, twenty times
+    fn a_long_name_does_not_take_minutes() {
+        const ENTRIES: u32 = 10_000;
+        // Zeros for as many entries of 4 or 8 bytes, then a group or field whose name goes on to the end of the file
+        let (table, long) = (0x100, 0x100 + ENTRIES * 8);
+        let check = |game, version, before_name, numbers: &[(u32, u32)]| {
+            let mut data = settings(version, 300_000, numbers);
+            let end = data.len() - 2;
+            data[(long + before_name) as usize..end].fill(1);
+            assert_is_too_much(game, &data);
+        };
+        // The name of all groups
+        check(Game::Nr, 6, 8, &[(0x10, ENTRIES), (0x18, table), (0x1C, long)]);
+        // Of one group, whose fields are all outside
+        check(Game::Nr, 6, 8, &[(0x1C, long), (0x20, table), (0x24, 300_000), (long, ENTRIES)]);
+        // Of one field, whose values all have the same ID
+        let field = [(0x50, 1), (0x24, long), (0x28, table), (0x2C, table), (long + 8, 1 << 16 | ENTRIES)];
+        check(Game::Nr, 6, 12, &field);
+        // Of one group, where none of the 255 IDs is in its list
+        let group = [(0x1C, long), (0x24, 0x70), (0x28, table), (0x2C, table), (long, 1), (0x78, 0xFF01)];
+        let ids = (0..255).map(|id| (table + id * 4, id));
+        check(Game::Er, 3, 8, &group.into_iter().chain(ids).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn a_large_file_is_checked_to_its_end() {
+        // 20 fields of 10,000 bytes, which all have an ID of their own
+        const FIELDS: u32 = 20;
+        const VALUES: u32 = 10_000;
+        let fields = 0x60 + FIELDS * 4;
+        let ids = fields + FIELDS * 16;
+        let values = ids + FIELDS * VALUES * 8;
+        let mut numbers = vec![(0x24, fields), (0x28, values), (0x2C, ids), (0x50, FIELDS)];
+        for index in 0..FIELDS {
+            let (at, first) = (fields + index * 16, index * VALUES);
+            numbers.extend([
+                (0x60 + index * 4, index * 16),
+                (at, first),
+                (at + 4, first * 8),
+                (at + 8, 1 << 16 | VALUES),
+            ]);
+        }
+        numbers.extend((0..FIELDS * VALUES).map(|id| (ids + id * 8, id)));
+        let data = settings(6, values + FIELDS * VALUES, &numbers);
+
+        let mut report = GameReadReport::new("a.gparam", GameReadProfile::of(Game::Nr).unwrap(), "");
+        let work = Work::new(data.len());
+        assert_eq!(GparamGameReader.check("a.gparam", GameFile::new(&data, &work), &mut report), Ok(()));
+        assert_eq!(report.issues, []);
+        // With far less than it was allowed
+        assert_eq!(work.take(Work::LEAST + 15 * data.len() as i64), Ok(()));
+    }
+
+    #[test]
+    fn a_field_without_values_is_not_taken_for_the_one_at_the_same_place() {
+        // One byte without a value and 100 floats, twenty times, with every second pair the other way round
         const FIELDS: u32 = 40;
         let (fields, values) = (0x60 + FIELDS * 4, 0x60 + FIELDS * 20);
         let ids = values + FIELDS / 2 * 400;
         let mut numbers = vec![(0x24, fields), (0x28, values), (0x2C, ids), (0x50, FIELDS)];
         for index in 0..FIELDS {
             let at = fields + index * 16;
-            let (kind, count) = if index % 2 == 0 { (1, 0) } else { (9, 100) };
+            let (kind, count) = if matches!(index % 4, 0 | 3) { (1, 0) } else { (9, 100) };
             numbers.extend([(0x60 + index * 4, index * 16), (at, index / 2 * 400), (at + 8, kind | count << 8)]);
         }
         numbers.extend((0..100).map(|id| (ids + id * 8, id)));

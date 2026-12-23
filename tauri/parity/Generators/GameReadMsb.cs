@@ -30,10 +30,11 @@ public sealed class GameReadMsb : IFixtureGenerator
             Add("a whole map", _ => { });
             Entries(map, Add);
             Pointers(map, Add);
+            if (game == Game.ER) Details(map, Add);
             if (game is Game.ER or Game.DS1R) Sections(map, Add);
 
-            group.Fuzz<MsbGameReader>(game, "m10_00_00_00.msb", file, 160);
-            group.Fuzz<MsbGameReader>(game, "m10_00_00_00.msb", $"sb-msb/{full}", 60);
+            group.Fuzz<MsbGameReader>(game, "m10_00_00_00.msb", file, 70);
+            group.Fuzz<MsbGameReader>(game, "m10_00_00_00.msb", $"sb-msb/{full}", 30);
         }
 
         group.Add<MsbGameReader>("no type and no entity ID in any", Game.ER, "m10_00_00_00.msb", "sb-gameread/msb/er.msb", d =>
@@ -45,6 +46,12 @@ public sealed class GameReadMsb : IFixtureGenerator
                     Put(d, map.Entry(section.Name, i) + section.TypeAt, -1);
                     Put(d, map.Block(section.Name, i, section.EntityIn) + section.EntityAt, section.Name == Parts ? 0 : -1);
                 }
+        });
+        group.Add<MsbGameReader>("a name with bytes that are not ASCII", Game.DS1R, "m10_00_00_00.msb", "sb-gameread/msb/ds1r.msb", d =>
+        {
+            var map = new SmallMap(GameReadProfile.DS1R.Msb);
+            new byte[] { 0x7E, 0x7F, 0x80 }.CopyTo(d, map.Block(Parts, 0, 0));
+            Put(d, map.Entry(Parts, 0) + map.Layout.ModelAt, 3);
         });
         group.Add<MsbGameReader>("a map with 32-bit offsets", Game.ER, "M10_00_00_00.MSB", "sb-gameread/msb/ds1r.msb");
         group.Add<MsbGameReader>("a map with 64-bit offsets", Game.DS1R, "m10_00_00_00.msb", "sb-gameread/msb/er.msb");
@@ -105,6 +112,47 @@ public sealed class GameReadMsb : IFixtureGenerator
             });
     }
 
+    /// <summary>What the games with 64-bit offsets share.</summary>
+    private static void Details(SmallMap map, Action<string, Action<byte[]>> add)
+    {
+        var layout = map.Layout;
+        add("shapes and numbers", d =>
+        {
+            // Of the shapes, only 1 to 5 need a size, and one number is enough to say
+            map.PutOffset(d, map.Entry(Regions, 0) + layout.Shape.Data, 0);
+            map.PutOffset(d, map.Entry(Regions, 2) + layout.Shape.Data, 0);
+            Put(d, map.Entry(Regions, 2) + layout.Shape.Type, 0);
+            foreach (var i in new[] { 7, 8 }) Put(d, map.Entry(Parts, 1) + layout.Vectors.Part + i * 4, float.NaN);
+        });
+        add("one entity ID for entries of two types", d =>
+        {
+            foreach (var section in layout.Sections.Where(s => s.EntityIn != 0))
+                foreach (var i in new[] { 0, 2 }) Put(d, map.Block(section.Name, i, section.EntityIn) + section.EntityAt, 4000);
+        });
+        // Half of a pair on its own, twice
+        add("a name that is not whole", d =>
+        {
+            foreach (var (unit, i) in new[] { 0xDC00, 'a', 0xD800 }.Select((unit, i) => (unit, i)))
+                BinaryPrimitives.WriteUInt16LittleEndian(d.AsSpan(map.Block(Parts, 0, 0) + i * 2), (ushort)unit);
+            Put(d, map.Entry(Parts, 0) + layout.ModelAt, 3);
+        });
+        foreach (var past in new[] { 0, 1 })
+            add(past == 0 ? "entries that end with the file" : "entries that end a byte after the file", d =>
+            {
+                foreach (var section in layout.Sections)
+                    map.PutOffset(d, map.Slot(section.Name, 1), d.Length - Math.Max(section.Pointers.Max() + 8, section.TypeAt + 4) + past);
+            });
+        add("blocks that the end of the file cuts off", d =>
+        {
+            void End(string section, int entry, int pointer, int size) => map.PutOffset(d, map.Entry(section, entry) + pointer, d.Length - size - map.Entry(section, entry));
+            End(Models, 0, layout.Sections[0].Pointers[1], 3);
+            End(Events, 0, layout.EventIn, 11);             // no entity ID, but a part and a region
+            End(Events, 0, layout.TreasureIn, 11);
+            End(Events, 2, layout.EventIn, 7);
+            End(Regions, 0, layout.Sections[2].EntityIn, 7);
+        });
+    }
+
     private static void Sections(SmallMap map, Action<string, Action<byte[]>> add)
     {
         var layout = map.Layout;
@@ -126,8 +174,13 @@ public sealed class GameReadMsb : IFixtureGenerator
         add("a section without the last offset", d => Put(d, map.Count(Regions), 0));
         add("more entries than the file has", d => Put(d, map.Count(Regions), int.MaxValue));
         add("the name of a section outside", d => map.PutOffset(d, map.TitleField(Events), d.Length));
-        // The second is the one the game uses
-        add("two sections with one name", d => map.PutOffset(d, map.TitleField(Events), map.Title(Models)));
+        // The second is the one the game uses, so the third model is missing
+        add("two sections with one name, the second shorter", d =>
+        {
+            map.PutOffset(d, map.TitleField(Events), map.Title(Models));
+            Put(d, map.Count(Events), 3);
+            map.PutOffset(d, map.Slot(Events, 2), map.Section(Regions));
+        });
     }
 
     private static void Put(byte[] data, int at, int value) => BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(at), value);

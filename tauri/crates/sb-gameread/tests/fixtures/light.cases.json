@@ -532,6 +532,41 @@
     ]
   },
   {
+    "Name": "names whose end is not at a whole character",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "5C02"
+      },
+      {
+        "At": 436,
+        "Bytes": "01"
+      },
+      {
+        "At": 444,
+        "Bytes": "5C02"
+      },
+      {
+        "At": 664,
+        "Bytes": "01"
+      },
+      {
+        "At": 667,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 84 The name of light 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 444 The texture name of light 1 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "a file marked as loaded",
     "Reader": "LightGameReader",
     "Game": "ER",

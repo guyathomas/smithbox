@@ -359,6 +359,26 @@
     ]
   },
   {
+    "Name": "a list without IDs before the one of a group",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 1136,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 1, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 2, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "- Wrong GPARAM-IdList 124 The group é3 has values for the ID 3, but the group's list of IDs doesn't have it. The game would use its default settings in place of these values.",
+      "loads"
+    ]
+  },
+  {
     "Name": "a table of IDs for more groups",
     "Reader": "GparamGameReader",
     "Game": "ER",
@@ -390,7 +410,11 @@
       },
       {
         "At": 48,
-        "Bytes": "0000"
+        "Bytes": "64"
+      },
+      {
+        "At": 1144,
+        "Bytes": "1402"
       }
     ],
     "Report": [
@@ -413,6 +437,58 @@
     "Report": [
       "- Wrong GPARAM-IdTable 20 The table of IDs doesn't fit the number of groups (3). The game would read it wrong.",
       "loads"
+    ]
+  },
+  {
+    "Name": "a list and a table that just fit",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "50"
+      },
+      {
+        "At": 1140,
+        "Bytes": "02"
+      },
+      {
+        "At": 1144,
+        "Bytes": "0C02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a list and a table that are a byte too far",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10_00_0000.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "51"
+      },
+      {
+        "At": 1140,
+        "Bytes": "02"
+      },
+      {
+        "At": 1144,
+        "Bytes": "0D02"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 1136 The list of IDs of group 1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Wrong GPARAM-IdTable 20 The table of IDs doesn't fit the number of groups (3). The game would read it wrong.",
+      "broken"
     ]
   },
   {
@@ -499,7 +575,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 8,
@@ -553,7 +629,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [],
     "Report": [
       "loads"
@@ -565,7 +641,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 8,
@@ -583,7 +659,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 2,
@@ -601,15 +677,15 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 16,
-        "Bytes": "CF01"
+        "Bytes": "A703"
       }
     ],
     "Report": [
-      "- Fatal GPARAM-Data 16 The file says it has 463 groups, but they do not fit in it.",
+      "- Fatal GPARAM-Data 16 The file says it has 935 groups, but they do not fit in it.",
       "broken"
     ]
   },
@@ -619,7 +695,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 16,
@@ -637,11 +713,11 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 80,
-        "Bytes": "3C07"
+        "Bytes": "9C0E"
       },
       {
         "At": 124,
@@ -653,7 +729,7 @@
       }
     ],
     "Report": [
-      "- Fatal GPARAM-Data 1944 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 3832 Group 0 is outside the file. The game doesn't check this and will likely crash.",
       "- Wrong GPARAM-SharedGroup 124 The file has the group é2 twice. The game only uses the first.",
       "- Fatal GPARAM-Data 124 The group é2 says it has 2147483647 fields, but they do not fit in the file.",
       "broken"
@@ -665,19 +741,19 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 80,
-        "Bytes": "D406"
+        "Bytes": "340E"
       },
       {
-        "At": 1848,
+        "At": 3736,
         "Bytes": "61616161"
       }
     ],
     "Report": [
-      "- Fatal GPARAM-Data 1840 Group 0 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 3728 Group 0 is outside the file. The game doesn't check this and will likely crash.",
       "broken"
     ]
   },
@@ -687,11 +763,11 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 140,
-        "Bytes": "3C07"
+        "Bytes": "9C0E"
       },
       {
         "At": 250,
@@ -703,15 +779,15 @@
       },
       {
         "At": 296,
-        "Bytes": "3C07"
+        "Bytes": "9C0E"
       },
       {
         "At": 328,
-        "Bytes": "3C07"
+        "Bytes": "9C0E"
       }
     ],
     "Report": [
-      "- Fatal GPARAM-Data 2064 Field 0 of the group é1 is outside the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 3952 Field 0 of the group é1 is outside the file. The game doesn't check this and will likely crash.",
       "- Wrong GPARAM-Type 240 The field field01 has type 0, which the game doesn't know. It would leave out its values.",
       "- Wrong GPARAM-Type 268 The field field02 has type 16, which the game doesn't know. It would leave out its values.",
       "- Fatal GPARAM-Data 296 The 2 values of the field field03 do not fit in the file. The game doesn't check this and will likely crash.",
@@ -725,7 +801,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 964,
@@ -764,7 +840,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 660,
@@ -789,7 +865,7 @@
     "Game": "NR",
     "As": "m10_00_0000.gparam",
     "File": "sb-gameread/gparam/v6.gparam",
-    "Length": 1852,
+    "Length": 3740,
     "Edits": [
       {
         "At": 964,
@@ -1551,6 +1627,257 @@
     ],
     "Report": [
       "- Wrong GPARAM-Format 0 This is not a graphics settings file of this game. The game would use none of it, and take its default settings.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that end with the file",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 3740,
+    "Edits": [
+      {
+        "At": 212,
+        "Bytes": "BA0B"
+      },
+      {
+        "At": 240,
+        "Bytes": "B80B"
+      },
+      {
+        "At": 268,
+        "Bytes": "B40B"
+      },
+      {
+        "At": 296,
+        "Bytes": "AC0B"
+      },
+      {
+        "At": 324,
+        "Bytes": "BA0B"
+      },
+      {
+        "At": 352,
+        "Bytes": "B80B"
+      },
+      {
+        "At": 380,
+        "Bytes": "B40B"
+      },
+      {
+        "At": 408,
+        "Bytes": "AC0B"
+      },
+      {
+        "At": 436,
+        "Bytes": "B40B"
+      },
+      {
+        "At": 464,
+        "Bytes": "AC0B"
+      },
+      {
+        "At": 492,
+        "Bytes": "BA0B"
+      },
+      {
+        "At": 524,
+        "Bytes": "9C0B"
+      },
+      {
+        "At": 556,
+        "Bytes": "9C0B"
+      },
+      {
+        "At": 589,
+        "Bytes": "0B"
+      },
+      {
+        "At": 620,
+        "Bytes": "B40B"
+      },
+      {
+        "At": 656,
+        "Bytes": "8C01"
+      },
+      {
+        "At": 660,
+        "Bytes": "2C01"
+      },
+      {
+        "At": 712,
+        "Bytes": "E40A"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "values that end a byte after the file",
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Length": 3740,
+    "Edits": [
+      {
+        "At": 212,
+        "Bytes": "BB0B"
+      },
+      {
+        "At": 240,
+        "Bytes": "B90B"
+      },
+      {
+        "At": 268,
+        "Bytes": "B50B"
+      },
+      {
+        "At": 296,
+        "Bytes": "AD0B"
+      },
+      {
+        "At": 324,
+        "Bytes": "BB0B"
+      },
+      {
+        "At": 352,
+        "Bytes": "B90B"
+      },
+      {
+        "At": 380,
+        "Bytes": "B50B"
+      },
+      {
+        "At": 408,
+        "Bytes": "AD0B"
+      },
+      {
+        "At": 436,
+        "Bytes": "B50B"
+      },
+      {
+        "At": 464,
+        "Bytes": "AD0B"
+      },
+      {
+        "At": 492,
+        "Bytes": "BB0B"
+      },
+      {
+        "At": 524,
+        "Bytes": "9D0B"
+      },
+      {
+        "At": 556,
+        "Bytes": "9D0B"
+      },
+      {
+        "At": 588,
+        "Bytes": "9D0B"
+      },
+      {
+        "At": 620,
+        "Bytes": "B50B"
+      },
+      {
+        "At": 656,
+        "Bytes": "8D01"
+      },
+      {
+        "At": 660,
+        "Bytes": "2C01"
+      },
+      {
+        "At": 712,
+        "Bytes": "E50A"
+      }
+    ],
+    "Report": [
+      "- Fatal GPARAM-Data 212 The 2 values of the field field00 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 240 The 2 values of the field field01 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 268 The 2 values of the field field02 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 296 The 2 values of the field field03 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 324 The 2 values of the field field04 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 352 The 2 values of the field field05 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 380 The 2 values of the field field06 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 408 The 2 values of the field field07 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 436 The 2 values of the field field08 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 464 The 2 values of the field field09 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 492 The 2 values of the field field010 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 524 The 2 values of the field field011 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 556 The 2 values of the field field012 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 588 The 2 values of the field field013 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 620 The 2 values of the field field014 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 652 The 300 values of the field field20 do not fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal GPARAM-Data 708 The 1 values of the field field22 do not fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "fields in another order",
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 652,
+        "Bytes": "C601"
+      },
+      {
+        "At": 680,
+        "Bytes": "C4"
+      },
+      {
+        "At": 708,
+        "Bytes": "C902"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Count 1193 The field field20 has more than 255 values, which this version of the format can't count. The game would only use 3 of them.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no IDs up to the end",
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Length": 1692,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "01"
+      },
+      {
+        "At": 44,
+        "Bytes": "9C06"
+      },
+      {
+        "At": 80,
+        "Bytes": "20"
+      },
+      {
+        "At": 124,
+        "Bytes": "01"
+      },
+      {
+        "At": 656,
+        "Bytes": "00"
+      },
+      {
+        "At": 661,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong GPARAM-Count 932 The field field20 has more than 255 values, which this version of the format can't count. The game would only use 0 of them.",
       "loads"
     ]
   },

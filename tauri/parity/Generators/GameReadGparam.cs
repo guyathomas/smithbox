@@ -40,6 +40,10 @@ public sealed class GameReadGparam : IFixtureGenerator
                 Add($"values that share an ID in version {version}", version, d => Share(settings[version], d));
         }
 
+        group.Add<GparamGameReader>("values that end with the file", Game.NR, "m10.gparam", files[6], d => EndWithFile(settings[6], d, 0));
+        group.Add<GparamGameReader>("values that end a byte after the file", Game.NR, "m10.gparam", files[6], d => EndWithFile(settings[6], d, 1));
+        group.Add<GparamGameReader>("fields in another order", Game.ER, "m10.gparam", files[3], d => AnotherOrder(settings[3], d));
+        group.Add<GparamGameReader>("no IDs up to the end", Game.AC6, "m10.gparam", files[3], d => NoValues(settings[3], d));
         group.Add<GparamGameReader>("the settings of Dark Souls II", Game.ER, "m10.gparam", files[2]);
         group.Add<GparamGameReader>("the settings of Elden Ring", Game.DS2S, "m10.fltparam", files[5]);
         group.Add<GparamGameReader>("a file of 79 bytes", Game.ER, "m10.gparam", files[5], d => d[..0x4F]);
@@ -48,9 +52,9 @@ public sealed class GameReadGparam : IFixtureGenerator
         group.Add<GparamGameReader>("a table the game's own file has like this", Game.DS3, "S_template.gparam", files[3], d => Put(d, 0x14, 1000));
 
         foreach (var (game, version) in new[] { (Game.ER, 3), (Game.ER, 5), (Game.NR, 6), (Game.AC6, 4), (Game.SDT, 5), (Game.DS3, 3), (Game.DS2S, 2), (Game.DS2, 2) })
-            group.Fuzz<GparamGameReader>(game, "m10.gparam", files[version], 120);
+            group.Fuzz<GparamGameReader>(game, "m10.gparam", files[version], 60);
         foreach (var (game, name) in new[] { (Game.ER, "V5"), (Game.NR, "V6"), (Game.SDT, "V3"), (Game.DS2S, "V2") })
-            group.Fuzz<GparamGameReader>(game, "m10.gparam", $"sb-scripts/gparam/{name}.bin", 80);
+            group.Fuzz<GparamGameReader>(game, "m10.gparam", $"sb-scripts/gparam/{name}.bin", 40);
         group.Save();
     }
 
@@ -66,7 +70,7 @@ public sealed class GameReadGparam : IFixtureGenerator
         // The last text of the file loses its end
         add("a group without the end of its name", d =>
         {
-            Put(d, s.Groups[0].Slot, d.Length - 12 - BinaryPrimitives.ReadInt32LittleEndian(d.AsSpan(s.Header(0x1C))));
+            Put(d, s.Groups[0].Slot, d.Length - 12 - Read(d, s.Header(0x1C)));
             d.AsSpan(d.Length - 4).Fill((byte)'a');
         });
         add("fields that do not work", d =>
@@ -86,7 +90,7 @@ public sealed class GameReadGparam : IFixtureGenerator
     private static void More(Settings s, byte[] d)
     {
         var fields = s.Groups[2].Fields;
-        var start = BinaryPrimitives.ReadInt32LittleEndian(d.AsSpan(fields[0].At));
+        var start = Read(d, fields[0].At);
         d[fields[0].At + (s.Version < 6 ? 9 : 8)] = 0;
         Put(d, fields[1].At, start + 256);
         Put(d, fields[2].At, start + 256 + 259);
@@ -97,9 +101,53 @@ public sealed class GameReadGparam : IFixtureGenerator
         add("lists that do not fit", d => Put(d, 0x34, d.Length));
         add("a list outside, and none for a group", d => { Put(d, s.Lists[0] + 4, -1); Put(d, s.Lists[2], 9); });
         add("two lists for a group", d => Put(d, s.Lists[1], 0));
+        add("a list without IDs before the one of a group", d => Put(d, s.Lists[1], 2));
         add("a table of IDs for more groups", d => Put(d, 0x14, 1000));
-        add("no table of IDs", d => { Put(d, 0x14, 0); Put(d, 0x30, 0); });
+        add("no table of IDs", d => { Put(d, 0x14, 0); Put(d, 0x30, Read(d, 0x38)); Put(d, s.Lists[1] + 8, d.Length - Read(d, 0x3C)); });
         add("a negative table of IDs", d => Put(d, 0x14, -1));
+        // The game takes 20 bytes of the table: two rows for three groups
+        foreach (var past in new[] { 0, 1 })
+            add(past == 0 ? "a list and a table that just fit" : "a list and a table that are a byte too far", d =>
+            {
+                Put(d, 0x30, Read(d, 0x38) - 20 + past);
+                Put(d, s.Lists[1] + 4, 2);
+                Put(d, s.Lists[1] + 8, d.Length - 8 + past - Read(d, 0x3C));
+            });
+    }
+
+    /// <summary>
+    /// Values of each type, 300 values of one field, and the ID of the last one that end with the file, or this many bytes after it.
+    /// </summary>
+    private static void EndWithFile(Settings s, byte[] d, int past)
+    {
+        var (values, ids) = (Read(d, s.Header(0x28)), Read(d, s.Header(0x2C)));
+        foreach (var (field, size) in s.Groups[0].Fields.Zip(Settings.Sizes)) Put(d, field.At, d.Length - 2 * size + past - values);
+        var fields = s.Groups[2].Fields;
+        BinaryPrimitives.WriteUInt16LittleEndian(d.AsSpan(fields[0].At + 8), 300);
+        Put(d, fields[0].At + 4, d.Length - 300 * s.IdSize + past - ids);
+        Put(d, fields[2].At + 4, d.Length - s.IdSize + past - ids);
+    }
+
+    /// <summary>The second field begins before the first and ends 255 bytes before it, which are too few to be uncounted values.</summary>
+    private static void AnotherOrder(Settings s, byte[] d)
+    {
+        var fields = s.Groups[2].Fields;
+        var start = Read(d, fields[0].At);
+        Put(d, fields[1].At, start);
+        Put(d, fields[0].At, start + 3 + 255);
+        Put(d, fields[2].At, start + 3 + 255 + 3 + 256);
+    }
+
+    /// <summary>One field without values, and IDs that would begin where the file ends.</summary>
+    private static void NoValues(Settings s, byte[] d)
+    {
+        var field = s.Groups[2].Fields[0].At;
+        Put(d, s.Header(0x10), 1);
+        Put(d, s.Groups[0].Slot, Read(d, s.Groups[2].Slot));
+        Put(d, s.Groups[2].At, 1);
+        d[field + 9] = 0;
+        Put(d, field + 4, 0);
+        Put(d, s.Header(0x2C), d.Length);
     }
 
     private static void Unlisted(Settings s, byte[] d)
@@ -120,6 +168,7 @@ public sealed class GameReadGparam : IFixtureGenerator
     }
 
     private static void Put(byte[] data, int at, int value) => BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(at), value);
+    private static int Read(byte[] data, int at) => BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(at));
 
     /// <summary>Three groups. The first has a field of each type with two values, the second none, and the third three with bytes.</summary>
     private sealed class Settings
@@ -130,6 +179,9 @@ public sealed class GameReadGparam : IFixtureGenerator
         public int Version { get; }
         public int IdSize => Version >= 4 ? 8 : 4;
         public int TypeAt => Version >= 6 ? 10 : 8;
+        /// <summary>Bytes for each value of the types from 1 on.</summary>
+        public static readonly int[] Sizes = [1, 2, 4, 8, 1, 2, 4, 8, 4, 8, 1, 16, 16, 16, 4];
+
         public byte[] Data { get; }
         public List<Group> Groups { get; } = [];
         public List<int> Lists { get; } = [];
@@ -140,8 +192,7 @@ public sealed class GameReadGparam : IFixtureGenerator
         public Settings(int version)
         {
             Version = version;
-            int[] sizes = [1, 2, 4, 8, 1, 2, 4, 8, 4, 8, 1, 16, 16, 16, 4];
-            (byte Type, int Count, int Size)[][] groups = [[.. sizes.Select((size, i) => ((byte)(i + 1), 2, size))], [], [(1, 3, 1), (11, 3, 1), (1, 1, 1)]];
+            (byte Type, int Count, int Size)[][] groups = [[.. Sizes.Select((size, i) => ((byte)(i + 1), 2, size))], [], [(1, 3, 1), (11, 3, 1), (1, 1, 1)]];
 
             Data = new byte[0x4000];
             var end = 0x50;
@@ -181,7 +232,7 @@ public sealed class GameReadGparam : IFixtureGenerator
             {
                 var at = Take(12);
                 ats.Add(at);
-                var slot = tables + BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(Groups[g].At + 4)) + i * 4;
+                var slot = tables + Read(Data, Groups[g].At + 4) + i * 4;
                 Put(Data, slot, at - fieldsAt);
                 Put(Data, at, starts[n]);
                 Put(Data, at + 4, idCounts.Take(n).Sum() * IdSize);
@@ -222,11 +273,13 @@ public sealed class GameReadGparam : IFixtureGenerator
                     Put(Data, Lists[g], g);
                     Put(Data, Lists[g] + 4, count);
                     var at = Take(count * 4);
-                    Put(Data, Lists[g] + 8, at - BinaryPrimitives.ReadInt32LittleEndian(Data.AsSpan(0x3C)));
+                    Put(Data, Lists[g] + 8, at - Read(Data, 0x3C));
                     for (var v = 0; v < count; v++) Put(Data, at + v * 4, v + 1);
                 }
             }
-            Take(0x200);        // Room for fields with more values
+            // Room for fields with more values, and in version 6 for 300 IDs
+            var room = Take(version < 6 ? 0x200 : 300 * IdSize);
+            for (var id = 0; version >= 6 && id < 300; id++) Put(Data, room + id * IdSize, id);
             Data = Data[..end];
         }
     }

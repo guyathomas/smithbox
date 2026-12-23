@@ -134,7 +134,8 @@ impl fmt::Display for Entry<'_> {
     }
 }
 
-/// A name in the file, without its end.
+/// A name in the file, without its end. A message about something that can be in the file many times counts the name again, as it
+/// was only read once.
 #[derive(Clone, Copy)]
 struct Name<'a> {
     bytes: &'a [u8],
@@ -290,6 +291,7 @@ impl<'a> Map<'a, '_> {
             let at = entry.at + field;
             let to = self.offset(at)?;
             if to != 0 && !self.file.has(entry.at.wrapping_add(to), 4) {
+                self.file.count(entry.name.bytes.len())?;
                 let message = format!("{entry} points to data outside the file (field 0x{field:X}).");
                 self.report.fatal("MSB-Pointer", at, message);
                 is_whole = false;
@@ -326,6 +328,7 @@ impl<'a> Map<'a, '_> {
                 slot.insert(entry.name);
             }
             Slot::Occupied(first) => {
+                self.file.count(first.get().bytes.len())?;
                 let message = format!(
                     "{entry} has the same entity ID ({id}) as {}. The game finds only the first of them by it.",
                     first.get()
@@ -394,5 +397,47 @@ impl<'a> Map<'a, '_> {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use sb_containers::Game;
+
+    use super::PARTS;
+    use crate::{testing, ReadError};
+
+    #[test]
+    fn a_long_name_does_not_take_minutes() {
+        // One section, whose first entry is at 0x100 with a name that goes on to the end of the file
+        const LONG: u32 = 100_000;
+        let check = |section: &str, count: u32, others: u32, numbers: &[(u32, u32)]| {
+            let mut data = vec![0; 300_000];
+            let end = data.len() - 2;
+            data[LONG as usize..end].fill(1);
+            for (index, unit) in section.bytes().enumerate() {
+                data[0x340 + index * 2] = unit;
+            }
+            let start = [(0, u32::from_le_bytes(*b"MSB ")), (8, 0x400), (0x404, count + 1), (0x408, 0x340)];
+            let entries = (0..count).map(|index| (0x410 + index * 8, if index == 0 { 0x100 } else { others }));
+            for (at, number) in
+                start.into_iter().chain(entries).chain([(0x100, LONG - 0x100)]).chain(numbers.iter().copied())
+            {
+                data[at as usize..][..4].copy_from_slice(&number.to_le_bytes());
+            }
+            let report = testing::read("MsbGameReader", Game::Er, "a.msb", &data);
+            assert!(matches!(report, Err(ReadError::Failed(_))), "{report:?}");
+        };
+        // The name of all entries
+        check("LAYER_PARAM_ST", 10_000, 0x100, &[]);
+        // Of fewer, whose offsets all lead outside
+        check(
+            PARTS,
+            150,
+            0x100,
+            &[0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0x98, 0xA0].map(|at| (0x100 + at, u32::MAX)),
+        );
+        // Of the first one, which has the entity ID of all others
+        check(PARTS, 10_000, 0x200, &[(0x160, 0x200), (0x260, 0x100), (0x300, 7)]);
     }
 }
