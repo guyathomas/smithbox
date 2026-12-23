@@ -1,0 +1,4559 @@
+{
+  "Files": {
+    "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc4Q9GlLaP8ko86By4ar2QZS+hdZp2WJc5O16ZaXpyECs4vaiNvmVPWgVfg+pcKnoHiJ9vRc2CPcFMKuRhc7xd4JEgsCqkrZrOxg4xRxAnqQbDEgbivHKpk4b1wCqMxp5oCbGQ0o9GYqVtcdtisIu1nZ0/8JeZzYwxyqU8V2CYznJyaVimeP9uwUNY+n9HeqMGZ7AL82/Q/6Az8LIn9z+57a3JRncC5MQat03ksMTIykn76KaWCzZ/8XOMEEAdJv/YbVkNW6hy8KI5+pcOKMfforVt4Uwd0EaihAGX6ZZgcmzxai8uYg4QycusvLokCb8NPdvOzdLehrKNvRgbjZNUZLih0HqwZycaKe6E+Ku+OWRM8mCwPSvuzAn3p3BkoRIahKPCo0LzFdvd7OImxJcq2G/n4NTI0c4rLI8sJc4bpf5k3OWCqrrSvPS7Ah+Pb44qMPg1GKTurYFHKbJ7vP+bGYiCEmBJ75JR8K7rDy5yxZRn74DI/XO7ruhsIaU4V9oh7uteTwWxSHWeojpcvneQcdRB9sM9ImhnWCKslPlMUKYdPo0VNIyM4nmWDMrDS5V7Ll/WDEzTyjlYkS4Hx2TN3GwJrB5wSnclpiq8whUS3GtNnX3ARP2/06e5Ms48puAOhFOHfpJiSpeX3lPY1yEob2n6sZ5Jwtb+JfioANPPCJeLIRhB7eUhWazJck5MAc8FaRCRvOhmlqSk9IP3ZiuLgi3+H/sSmQYSxwPhZuL+gJD1Jcc9sTWSjKiTfnHcTdLd/Quqd1h2EEYip/r4ZHb9qZc2LiGzRhBsZgUD6B/6iPPAkZTng6rMsjj8dfgdB7TRy3YXigmgioFtbK8lFsOFxRYBCmJHiO7Pk9OvWdcA/1bgoSnmF4+r4lcWfzniSNIYS9/yFHr2zon58RAGXk8zxmhSOpMA9BkcHWG0Gh2Y1lTwBzbJANnmWh3JaLlzMpFDnEnb6GchJGEeq/jOn2A+M8/8PZPk4jgK/PBjJaJipX4AqaDj347exYcN6TbDWi144NLHunNTBbLweFDty40W+/ruEjEz4SZMoGiBRayElgSw4sim0z4UNTMMubX+OPSiHFm/ipq9lXAnPYPURbEyMTafoJd5Jeqy7n8A+UxelIPll3RwlQ2f2U78jsVta6q5iFvWoHiBvDDU7yNXmIuKS5RrldrGwTGFwoylKbCugUSn2rkqh0XBzK3DXSudMxj8U=",
+    "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc6Bg1yWxJURnUwFdmVfteLO/FnqlVDXti/sBjAmwOesV4+ZFaTnsCjxCPU/+5MHp+jUFrMWyabEr+2qi+i3IWy2/58N/MJO5xeeBvr28dmcyAmJxENschtiq+3olFqXvJZ1+Q36Boufd1KnXXDBXhOl9hJh18eIViCXpYmFZjVR9LWk6UupW4qjBCOws45SCzCvQ/37l9vcGpPSJ8xehSYd8nMsHPaLuAWqAxbrrbLkhJdmp9K0wJoCTwiUeS2RZ45VNrTRrCVhm6woGqqi8hAD0Cnin2PEBO2c6lyBy6rXC456SfY5xDS268nLcbCWvZU7SDaagLAUXJ1b6bPnoSOT1LBrNf+SmvPk/UhRTHa7kVEdcsP6L9hhb7utSSMv81s4BC/5nu9HKaY69G8bAQ3rE/F41ASBrFjY407FgOcm0PW5hdhyIyNSpVLG2Tp/pAo5wtCGH1ECmDPBd3Qyu8DLuvbOvNgpO7cAgkUeogsHd/6HDCnod2mrIiO9n0HU/4zVxNbyN+56YeI4aSzrfeiXcEUHcW0YdaKp7S9bRpxArSCRrl5BcXTcYPsJbr8raV8a/62Cl+uH0HkHsvPa8dE3KY5tSpki/iFep6X4vC6j8yWVHMNiDpo+73G+Wl4Y8ga6yNX4N38gUJ/9PmmLfv25/akBygdK+/i0XzUXNqc+EwRKU8FWPObMigbHz5OfMzVMpNA1Ufog7VKL9qsbHKVvYYUk7K4BWlYYl0jbQ3Y4w43vO5Tb91VkDeWszZRfb3LsFh59DxHcNNV3EnngF+7yCXAwOcXX5/Tl7d2UrDEFxgXiUpMJQMVCrQN/kVxCOX7vV6cLxKCYTnZHoXRIry0TRznOgQzcalwwQqv/AhFeecrMv6i2rT95/HTzRIDzP5LIo0rG6hwT9vbm4PBcH0PkHDnGk/N802U9GntDhKXsIkMqTxtxvYBwbDHBQAERsjQYfFxECOBzkAu1pgUaBC36bn6Ra9yjGfxX0Rv8Sth+HFpJ3MfpQQR4REt3QKz3nmGECzqDFhasPV7vFiD+a/DFKyKRpG6oHEbDaIMTo7Wyi381/nfvIWTqtNXPkIUhbqHYxPy3A4GRY2TIE2yUqnh1T9R9/eielTonhOfYsLB1kTJXfGch9Iy/mTVy60ZQ6zH0UFDfNnKcpohvjuuTvgNBvhUfPeinF0Z7kgRslyr3URcAjR8E2lZ0mY3yWV5Sze9az939hw6ksbFwJDMgIASNr7NdOM2jpAkubiwQX+SyDiMtRb/Vr73od92HOPUb1gM=",
+    "other/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc4BzdmUWKEbuAMxa8p+tKnsXAA1v7qHKodECbEH/+IqrE5oxPUYVVrpPJaeQ/uTej7U0foD121EuiYniZT5jfsFQjVqi4KXQ7kaXpmhN0B0wXY8uUmKIje2pcTNWhcizKZpf5k55SvIGU0p5klsviP2/xeUPzILFDjUw2sZj4oK2gIYzEa3xNjue8iY+7aaCLzB/d9BiuszptfhFbQRfbq/gIufFl8U9wSFqy1CPKb5GoZ5SnjPDP77YzRfAJ8big9fD3qMBec0Ev9rHq2wDzVZC98Gj2qNmc3u2aexhDFZnECrQb5MGNEnWFCRU0a0MoLE/A6RMUMzlMDb8XQr3Z6EGni86pcb8qzVAopglfucRfZo32s+Fey77KzX6hqzV4hwvtCSwBvNSlKDot4ng9PEmqsGwwZPOKXo1WxoB0Y9CVVPhUTx4qf77NO5ZcTplGQnipmJjNz5P7ZZnHL69lGo8DXZw4Rt84E200vxUHZnN6IBzNg8RBVwK1yh0VLAgvlu3WCpTMADKONeLH8iF3saODYjtBC1q5xSpkbMQybD5H/iEpZs+JmLFOq8k2VSuiDlVCSJ07iiDhTtwGKBrRpWIzkVcfkxqgie57bzXcnLmCOSl6njy4WvEv61iRN8vbq9zSkRF+t120VBNDwImhHVCqJPj5bSwJNG8GWf4tEDjrbeNpYef2yG/eznDvdOQJpXZP/5iwkELP3wCwmseinCY3F3XTFqwukXNFy+s1Ev55sJcBU2YaESEd2b3OvCuvEoeJuAEHBFcE86uHlDdmN/F8ap/hH86z7oQlrjrxbQ8/NfUbNI/uc2CICa6/inKCc/cnKpIiX3QAw8NvV0v/3pF4kzYY5ivmVJxA81ycsn0aCuVoum1uFrKSQhidJBhbBCDhBBehjbyYLwNc0sg2k0j65UzQtTpf/5TNaMyV2swag9HChgsWiVm6oZiUK176aAR2xHDOLMPYT+z0ATUK75WURk30QlrOIsY6pVWYaz0L4Sm1M57u8qSt/L+82CKYmcx8w/tjKtE78NvNkKLAb4WlZniRRsz108ekvQJidoX3OubFuSTAY7uBl7YmL/X5wcneh6KjlLgkTUBmQd4zwroF6GMqSqfEJ1WhPnXWhWtPaJCx3UL6hK0BX6DVOA6sjXEAPA7QaH1S1yoJ4G1ZE1YRarsfbp51ohqVcbVh5PVvtismFVyp+WqjVh+xk2ZBy5FQvZUsGHiGWO9CcWc8U+"
+  },
+  "Scripts": [
+    {
+      "Context": "",
+      "Script": "",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": ";",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "  \n ; ;",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "## only a comment",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "##a;##b;",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: = 2",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=2",
+          "1: 100|Sword of Night|refId=0|weight=2|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: = 2;",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=2",
+          "1: 100|Sword of Night|refId=0|weight=2|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": " EquipParamAccessory : id 100 : weight :  = 2;",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=2",
+          "1: 100|Sword of Night|refId=0|weight=2|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param EquipParamAccessory: all: sellValue: + 1; ;##c;",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field sellValue (<System.OverflowException>) (line 1).\nFailing command (1): param EquipParamAccessory: all: sellValue: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "\nEquipParamAccessory: id 200:\n weight:\n = 2;\nEquipParamAccessory: id 300: weight: = 3;",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=2",
+          "3: 300|[Boss] Key 鍵|weight=3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Check your colon placement (line 1).\nFailing command (1): EquipParamAccessory",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Add : and one of all (0 args), modified (0 args), auxmodified (0 args), modifiedfilter (0 args), named (0 args), selected (0 args), added (0 args), mergeable (0 args), conflicts (0 args), id (1 args), idrange (2 args), name (1 args), prop (2 args), proprange (3 args), positive (1 args), negative (1 args), propref (2 args), propwhere (2 args), fmg (1 args), vanillaprop (2 args), vanillaproprange (3 args), auxprop (3 args), auxproprange (4 args), semijoin (4 args), unique (1 args), or leave it out to use the default (1 args) (line 1).\nFailing command (1): EquipParamAccessory:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: ",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Add : and one of all (0 args), modified (0 args), auxmodified (0 args), modifiedfilter (0 args), named (0 args), selected (0 args), added (0 args), mergeable (0 args), conflicts (0 args), id (1 args), idrange (2 args), name (1 args), prop (2 args), proprange (3 args), positive (1 args), negative (1 args), propref (2 args), propwhere (2 args), fmg (1 args), vanillaprop (2 args), vanillaproprange (3 args), auxprop (3 args), auxproprange (4 args), semijoin (4 args), unique (1 args), or leave it out to use the default (1 args) (line 1).\nFailing command (1): EquipParamAccessory:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find a cell filter or row operation. Check your colon placement (line 1).\nFailing command (1): EquipParamAccessory: id 100",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the cell/property filter. Add : and one of field_value (1 args), field_range (2 args), modified (0 args), auxmodified (1 args), sftype (1 args), default_value (0 args), or leave it out to use the default (1 args) or Name (0 args) (line 1).\nFailing command (1): EquipParamAccessory: id 100:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Check your colon placement (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: ",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: foo 5",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight: foo 5",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: =",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation = (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight: =",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: = ",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation =  on field weight (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight: =",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: scale 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation scale (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight: scale 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: weight: =5",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): EquipParamAccessory: id 100: weight: =5",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": ": id 100: weight: = 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the param filter. Add : and one of modified (0 args), param (1 args), auxparam (2 args), paramtype (1 args), or leave it out to use the default (1 args) (line 1).\nFailing command (1): : id 100: weight: = 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory:: weight: = 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Add : and one of all (0 args), modified (0 args), auxmodified (0 args), modifiedfilter (0 args), named (0 args), selected (0 args), added (0 args), mergeable (0 args), conflicts (0 args), id (1 args), idrange (2 args), name (1 args), prop (2 args), proprange (3 args), positive (1 args), negative (1 args), propref (2 args), propwhere (2 args), fmg (1 args), vanillaprop (2 args), vanillaproprange (3 args), auxprop (3 args), auxproprange (4 args), semijoin (4 args), unique (1 args), or leave it out to use the default (1 args) (line 1).\nFailing command (1): EquipParamAccessory:: weight: = 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100:: = 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the cell/property filter. Add : and one of field_value (1 args), field_range (2 args), modified (0 args), auxmodified (1 args), sftype (1 args), default_value (0 args), or leave it out to use the default (1 args) or Name (0 args) (line 1).\nFailing command (1): EquipParamAccessory: id 100:: = 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "foo",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Check your colon placement (line 1).\nFailing command (1): foo",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "foo: bar",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find a cell filter or row operation. Check your colon placement (line 1).\nFailing command (1): foo: bar",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "foo: bar: baz: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find a cell filter or row operation. Check your colon placement (line 1).\nFailing command (1): selection",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the cell/property filter. Add : and one of field_value (1 args), field_range (2 args), modified (0 args), auxmodified (1 args), sftype (1 args), default_value (0 args), or leave it out to use the default (1 args) or Name (0 args) (line 1).\nFailing command (1): selection:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: weight",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Check your colon placement (line 1).\nFailing command (1): selection: weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: weight:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): selection: weight:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection:: = 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the cell/property filter. Add : and one of field_value (1 args), field_range (2 args), modified (0 args), auxmodified (1 args), sftype (1 args), default_value (0 args), or leave it out to use the default (1 args) or Name (0 args) (line 1).\nFailing command (1): selection:: = 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the variable operation. Check your colon placement (line 1).\nFailing command (1): vars",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars:",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): vars:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars:+ 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"vars\": \"vars\" needs 1 argument(s): variable names (regex)",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: ?",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Add : and one of + - * / replace (line 1).\nFailing command (1): vars x: ?",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: +",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation + (line 1).\nFailing command (1): vars x: +",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"vars\": \"vars\" needs 1 argument(s): variable names (regex)",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars y: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clear 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        ""
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clear:",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown global operation clear: (line 1)\nFailing command (1): clear:",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation newvar (line 1): read 2, expected 0.\nFailing command (1): newvar",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation newvar (line 1): read 2, expected 1.\nFailing command (1): newvar a",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:1:2",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String=1:2"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "clearvars",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": []
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: copyN",
+      "Outcome": "PARSEERROR",
+      "Text": "Wrong number of arguments for operation copyN (line 1).\nFailing command (1): EquipParamAccessory: all: copyN",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: copyN x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.FormatException>\nFailing command (1): EquipParamAccessory: all: copyN x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: copyN -1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.OverflowException>\nFailing command (1): EquipParamAccessory: all: copyN -1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: copy 5",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Sword",
+        "100|Sword of Night|refId=0|weight=0.1|sortId=30"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: copyn 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find an operation to perform. Check your colon placement (line 1).\nFailing command (1): EquipParamAccessory: id 100: copyn 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: weight: + 1:2",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1:2 on field weight (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: all: weight: + 1:2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = \"a b\"",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|a b"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = \"field weight\"",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|field weight"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = a\\;b\\:c",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|a;b:c"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = $name",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Sword"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: + $name",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|ShieldSword"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = \"$name\"",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|$name"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: =  two ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200| two "
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: + of Night",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shieldof Night"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: + 5",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: prepend Old ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Old Shield"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: - 5",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation - 5 on Name (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: Name: - 5",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: replace Shi:Ki",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Kield"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: replace :x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation replace  x on Name (<System.ArgumentException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: Name: replace :x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: name .*word.*: Name: replacex (\\w)word:$1WORD",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.Collections.Generic.KeyNotFoundException>\nFailing command (1): EquipParamAccessory: name .*word.*: Name: replacex (\\w)word:$1WORD",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: replacex (:x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation replacex ( x on Name (<System.Text.RegularExpressions.RegexParseException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: Name: replacex (:x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = $nothing",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.Collections.Generic.KeyNotFoundException>\nFailing command (1): EquipParamAccessory: id 200: Name: = $nothing",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: name \\[Boss\\\\: x.*: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: Name: = x; EquipParamAccessory: id 200: Name: = field ID",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|x",
+          "1: 100|x|refId=0|weight=0.1|sortId=30",
+          "2: 200|200"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all && !id 100: Name: = \"A;B\"",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Check your colon placement (line 2).\nFailing command (2): B\"\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: = 0.1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=0.1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: = 1e40",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=Infinity"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: = x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on field weight (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: weight: = x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: = 1,000.5",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=1000.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: * 3",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=7.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: + 0.1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=2.6"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: / 0",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=Infinity"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: round 0",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: ceil 0",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: floor 0",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: weight: = NaN",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=NaN"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: weight: max 1",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|sortId=30",
+          "2: 200|Shield|weight=1",
+          "4: 400||weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: weight: min 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=1",
+          "5: 500|sword (old)|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: weight: round 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "4: 400||weight=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: weight: scale 2:1",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  EquipParamAccessory: 5 field(s) in 5 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=-0.8|sortId=30",
+          "2: 200|Shield|weight=-4",
+          "3: 300|[Boss] Key 鍵|weight=4",
+          "4: 400||weight=-0.9999998",
+          "5: 500|sword (old)|weight=2E+10"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 500: weight: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: / 2",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|sellValue=-4"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: * 0.5",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|sellValue=-4"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: % 4",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|sellValue=-3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: sellValue: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field sellValue (<System.OverflowException>) (line 1).\nFailing command (1): EquipParamAccessory: id 400: sellValue: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: sellValue: = 2147483648",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 2147483648 on field sellValue (<System.OverflowException>) (line 1).\nFailing command (1): EquipParamAccessory: id 400: sellValue: = 2147483648",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: = 1.0",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 1.0 on field sellValue (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: sellValue: = 1.0",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: = 1 ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|sellValue=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: iconId: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field iconId (<System.OverflowException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: iconId: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: iconId: - 65535",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|iconId=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: iconId: - 65536",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation - 65536 on field iconId (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: iconId: - 65536",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: shopLv: * 100",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|shopLv=-30000"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: shopLv: * 200",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation * 200 on field shopLv (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: shopLv: * 200",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 500: compTrophySedId: - 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation - 1 on field compTrophySedId (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): EquipParamAccessory: id 500: compTrophySedId: - 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 500: compTrophySedId: / 3",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "5: 500|sword (old)|compTrophySedId=-43"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: showDialogCondType: - 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|showDialogCondType=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: showDialogCondType: = 0",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|showDialogCondType=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: isDrop: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|isDrop=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve1: = 127",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|disableParamReserve1=127",
+          "1: 100|Sword of Night|disableParamReserve1=127|refId=0|weight=0.1|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: = [9|8|7]",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|disableParamReserve2=[9|8|7]",
+          "1: 100|Sword of Night|disableParamReserve2=[9|8|7]|refId=0|weight=0.1|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: = [9|8]",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = [9|8] on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 100: disableParamReserve2: = [9|8]",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: = 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 9 on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 100: disableParamReserve2: = 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: = [256|0|0]",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = [256|0|0] on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 100: disableParamReserve2: = [256|0|0]",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: replace 2:20",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|disableParamReserve2=[1|20|3]",
+          "1: 100|Sword of Night|disableParamReserve2=[1|20|3]|refId=0|weight=0.1|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 100: disableParamReserve2: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: disableParamReserve2: replacex (\\d)\\|(\\d):$2|$1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.Collections.Generic.KeyNotFoundException>\nFailing command (1): EquipParamAccessory: id 100: disableParamReserve2: replacex (\\d)\\|(\\d):$2|$1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipMtrlSetParam: all: itemNum01: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field itemNum01 (<System.OverflowException>) (line 1).\nFailing command (1): EquipMtrlSetParam: all: itemNum01: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipMtrlSetParam: id 100: itemNum01: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipMtrlSetParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "0: 100|first|itemNum01=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipMtrlSetParam: id 100: itemNum0[12]: - 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 1 row(s)",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "0: 100|first|itemNum01=0|itemNum02=-1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipMtrlSetParam: all: isDisableDispNum0.: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "17 cells affected.\n  EquipMtrlSetParam: 17 field(s) in 3 row(s)",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "0: 100|first|isDisableDispNum02=1|isDisableDispNum03=1|isDisableDispNum04=1|isDisableDispNum05=1|isDisableDispNum06=1",
+          "1: 200|second|isDisableDispNum01=1|isDisableDispNum02=1|isDisableDispNum03=1|isDisableDispNum04=1|isDisableDispNum05=1|isDisableDispNum06=1",
+          "2: 300|third|isDisableDispNum01=1|isDisableDispNum02=1|isDisableDispNum03=1|isDisableDispNum04=1|isDisableDispNum05=1|isDisableDispNum06=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipMtrlSetParam: all: pad_num: = [1|1]",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipMtrlSetParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "0: 100|first|pad_num=[1|1]",
+          "1: 200|second|pad_num=[1|1]",
+          "2: 300|third|pad_num=[1|1]"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: all: eventFlag_forStock: - 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation - 1 on field eventFlag_forStock (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): ShopLineupParam: all: eventFlag_forStock: - 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: id 1: eventFlag_forStock: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field eventFlag_forStock (<System.OverflowException>) (line 1).\nFailing command (1): ShopLineupParam: id 1: eventFlag_forStock: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: id 2: eventFlag_forStock: - 7.4",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "1: 2|two|eventFlag_forStock=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: all: setNum: max 7",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|one|setNum=7",
+          "2: 3|three|setNum=7",
+          "3: 4|four|setNum=7"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: all: value_Magnification: * 10",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|one|value_Magnification=1",
+          "1: 2|two|value_Magnification=12.5",
+          "2: 3|three|value_Magnification=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: id 3: costType: + 0.4",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "ShopLineupParam: id 3: costType: + 0.5",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 0.5 on field costType (<System.FormatException>) (line 1).\nFailing command (1): ShopLineupParam: id 3: costType: + 0.5",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: all: model0Name: = AEG100",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  GrassTypeParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|grass|model0Name=AEG100",
+          "1: 2|reeds|model0Name=AEG100"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 2: model0Name: = 0123456789abcdefXYZ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "1: 2|reeds|model0Name=0123456789abcdef"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: all: flatTextureName: replace ü:y",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|grass|flatTextureName=grass y 鍵"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: flatSlant: * -1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|grass|flatSlant=5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: .*Name: + _x",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  GrassTypeParam: 5 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|grass|model0Name=AEG001_x|flatTextureName=grass ü 鍵_x|billboardTextureName=_x|simpleModelName=_x|model1Name=_x"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: lodRange: / 2",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|grass|lodRange=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "MenuPropertyLayoutParam: all: LayoutPath: + /a",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  MenuPropertyLayoutParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "MenuPropertyLayoutParam": [
+          "0: 10|layout|LayoutPath=Menu/Path/a",
+          "1: 20|other|LayoutPath=/a"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "MenuPropertyLayoutParam: id 10: LayoutPath: = 0123456789abcdefXYZ",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "MenuPropertyLayoutParam": [
+          "0: 10|layout|LayoutPath=0123456789abcdef"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "MenuPropertyLayoutParam: id 20: LayoutPath: = 日本",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "MenuPropertyLayoutParam": [
+          "1: 20|other|LayoutPath=日本"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "MenuPropertyLayoutParam: all: LayoutPath: replacex ^$:none",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "MenuPropertyLayoutParam": [
+          "1: 20|other|LayoutPath=none"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: = 250",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 250 300 400 500",
+          "2: 250|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: = 100",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 100 300 400 500",
+          "2: 100|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: + 0.5",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 201 300 400 500",
+          "2: 201|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: = x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on ID (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: ID: = x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: ID: * 100000000",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation * 100000000 on ID (<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>) (line 1).\nFailing command (1): EquipParamAccessory: id 400: ID: * 100000000",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: ID: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "6 cells affected.\n  EquipParamAccessory: 6 field(s) in 6 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "101 101 201 301 401 501",
+          "0: 101|Sword",
+          "1: 101|Sword of Night|refId=0|weight=0.1|sortId=30",
+          "2: 201|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20",
+          "3: 301|[Boss] Key 鍵|disableParamReserve2=[0|0|0]|refId=0|weight=2.5|sellValue=-7|sortId=0|iconId=65535|shopLv=-300|showDialogCondType=3",
+          "4: 401||disableParamReserve2=[0|0|0]|refId=0|weight=1E-07|sellValue=2147483647|sortId=20",
+          "5: 501|sword (old)|disableParamReserve2=[0|0|9]|refId=0|weight=1E+10|sellValue=0|sortId=0|compTrophySedId=-128"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: replace 2:3",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 300 300 400 500",
+          "2: 300|Shield|refId=300|weight=-1.5|sellValue=1|sortId=20|iconId=0|shopLv=0|showDialogCondType=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = $x",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|100"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: .*: = 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 1 on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 200: .*: = 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: sftype s32: = 5",
+      "Outcome": "SUCCESS",
+      "Text": "15 cells affected.\n  EquipParamAccessory: 15 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|refId=5|sfxVariationId=5|behaviorId=5|basicPrice=5|sellValue=5|sortId=5|qwcId=5|vagrantItemLotId=5|vagrantBonusEneDropItemLotId=5|vagrantItemEneDropItemLotId=5|saleValue=5|residentSpEffectId1=5|residentSpEffectId2=5|residentSpEffectId3=5|residentSpEffectId4=5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: sftype f32 && weight: = 5",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: !modified: = 5",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 5 on field disableParamReserve2 () (line 1).\nFailing command (1): EquipParamAccessory: id 200: !modified: = 5",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: modified: = vanilla",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find vanilla row 400.\nFailing command (1): EquipParamAccessory: all: modified: = vanilla",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: field_range 5 7: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|sellValue=6",
+          "1: 100|Sword of Night|refId=0|weight=0.1|sellValue=6|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: !sftype .* && Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: field_value 1: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|sellValue=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: modified: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=0.1|sortId=1",
+          "2: 200|Shield|sortId=1",
+          "4: 400||sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: added: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "4: 400||sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: selected: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=0.1|sortId=1",
+          "3: 300|[Boss] Key 鍵|sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: prop weight 0.1: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=0.1|sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: !named: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "4: 400||sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 999: weight: = x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 999: weight: = vanilla",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 999: nothing: = x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "Equip.*: id 100: .*: = 100",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 100 on field disableParamReserve2 () (line 1).\nFailing command (1): Equip.*: id 100: .*: = 100",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "Equip.*: all: weight: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  EquipParamAccessory: 5 field(s) in 5 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=2",
+          "1: 100|Sword of Night|refId=0|weight=1.1|sortId=30",
+          "2: 200|Shield|weight=-0.5",
+          "3: 300|[Boss] Key 鍵|weight=3.5",
+          "4: 400||weight=1.0000001"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param .*: all: Name: + !",
+      "Outcome": "SUCCESS",
+      "Text": "17 cells affected.\n  EquipParamAccessory: 6 field(s) in 6 row(s)\n  ShopLineupParam: 4 field(s) in 4 row(s)\n  EquipMtrlSetParam: 3 field(s) in 3 row(s)\n  GrassTypeParam: 2 field(s) in 2 row(s)\n  MenuPropertyLayoutParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword!",
+          "1: 100|Sword of Night!|refId=0|weight=0.1|sortId=30",
+          "2: 200|Shield!",
+          "3: 300|[Boss] Key 鍵!",
+          "4: 400|!",
+          "5: 500|sword (old)!"
+        ],
+        "EquipMtrlSetParam": [
+          "0: 100|first!",
+          "1: 200|second!",
+          "2: 300|third!"
+        ],
+        "ShopLineupParam": [
+          "0: 1|one!",
+          "1: 2|two!",
+          "2: 3|three!",
+          "3: 4|four!"
+        ],
+        "GrassTypeParam": [
+          "0: 1|grass!",
+          "1: 2|reeds!"
+        ],
+        "MenuPropertyLayoutParam": [
+          "0: 10|layout!",
+          "1: 20|other!"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": ".*: id 1.*: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "6 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)\n  EquipMtrlSetParam: 1 field(s) in 1 row(s)\n  GrassTypeParam: 1 field(s) in 1 row(s)\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s)\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|x",
+          "1: 100|x|refId=0|weight=0.1|sortId=30"
+        ],
+        "EquipMtrlSetParam": [
+          "0: 100|x"
+        ],
+        "ShopLineupParam": [
+          "0: 1|x"
+        ],
+        "GrassTypeParam": [
+          "0: 1|x"
+        ],
+        "MenuPropertyLayoutParam": [
+          "0: 10|x"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "modified: modified: Name: + *",
+      "Outcome": "SUCCESS",
+      "Text": "7 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)\n  EquipMtrlSetParam: 1 field(s) in 1 row(s)\n  GrassTypeParam: 1 field(s) in 1 row(s)\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s)\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night*|refId=0|weight=0.1|sortId=30",
+          "2: 200|Shield*",
+          "4: 400|*"
+        ],
+        "EquipMtrlSetParam": [
+          "1: 200|second*"
+        ],
+        "ShopLineupParam": [
+          "1: 2|two*"
+        ],
+        "GrassTypeParam": [
+          "1: 2|reeds*"
+        ],
+        "MenuPropertyLayoutParam": [
+          "1: 20|other*"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: prop nothing 1: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"prop nothing 1\": there is no field named \"nothing\" (use \\s for spaces)",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id (: weight: = 1; EquipParamAccessory: id 200: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)\nSome searches failed and matched nothing:\n- \"id (\": Invalid pattern '^($' at offset 3. Not enough )'s.",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param .*: prop weight 1: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)\nSome searches failed and matched nothing:\n- \"prop weight 1\": there is no field named \"weight\" (use \\s for spaces)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|x"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param .*: prop a 1: Name: = x; param .*: prop b 1: Name: = x; param .*: prop c 1: Name: = x; param .*: prop d 1: Name: = x; param .*: prop e 1: Name: = x; param .*: prop f 1: Name: = x; param .*: prop g 1: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"prop a 1\": there is no field named \"a\" (use \\s for spaces)\n- \"prop b 1\": there is no field named \"b\" (use \\s for spaces)\n- \"prop c 1\": there is no field named \"c\" (use \\s for spaces)\n- \"prop d 1\": there is no field named \"d\" (use \\s for spaces)\n- \"prop e 1\": there is no field named \"e\" (use \\s for spaces)\n- ... (+2)",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: field_value: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"field_value\": \"field_value\" needs 1 argument(s): field value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: auxmodified && !conflicts: weight: = aux other",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: mergeable: weight: = aux other",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "5: 500|sword (old)|weight=3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: auxmodified other: = aux other",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find auxiliary row 400.\nFailing command (1): EquipParamAccessory: all: auxmodified other: = aux other",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: propwhere weight field_range 0 1: weight: = 0",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=0",
+          "1: 100|Sword of Night|refId=0|weight=0|sortId=30",
+          "4: 400||weight=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: semijoin ID ShopLineupParam equipId prop value 2500: weight: = 9",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=9",
+          "1: 100|Sword of Night|refId=0|weight=9|sortId=30",
+          "2: 200|Shield|weight=9"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: unique sellValue: sortId: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 4 field(s) in 4 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|sortId=1",
+          "3: 300|[Boss] Key 鍵|sortId=1",
+          "4: 400||sortId=1",
+          "5: 500|sword (old)|sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: weight: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=1.1|sortId=30",
+          "3: 300|[Boss] Key 鍵|weight=3.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection && id 300: weight: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "3: 300|[Boss] Key 鍵|weight=3.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection && nothing: weight: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "!selection: ID: + 5",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "105|first",
+        "205|second|materialId01=300|materialId02=-1|itemNum01=127|isDisableDispNum01=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: ID: + 5",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "105|first",
+        "205|second|materialId01=300|materialId02=-1|itemNum01=127|isDisableDispNum01=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: ID: + 5; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "100 105 200 205 300",
+          "1: 105|first",
+          "3: 205|second|materialId01=300|materialId02=-1|itemNum01=127|isDisableDispNum01=0"
+        ]
+      },
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "105|first",
+        "205|second|materialId01=300|materialId02=-1|itemNum01=127|isDisableDispNum01=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: materialId0[12]: = 7; clipboard && id 100: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  EquipMtrlSetParam: 5 field(s) in 2 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "100|x|materialId01=7|materialId02=7",
+        "200|second|materialId01=7|materialId02=7"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 0 field(s) in 0 row(s), 2 row(s) added",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: copyN 2",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "100|first",
+        "100|first",
+        "200|second",
+        "200|second"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: copyN 0",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Sword of Night|refId=0|weight=0.1|sortId=30",
+        "300|[Boss] Key 鍵"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: copy; clipboard: ID: + 1000; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 1100 1300",
+          "6: 1100|Sword of Night|refId=0|weight=0.1|sortId=30",
+          "7: 1300|[Boss] Key 鍵|disableParamReserve2=[0|0|0]|refId=0|weight=2.5|sellValue=-7|sortId=0|iconId=65535|shopLv=-300|showDialogCondType=3"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "1100|Sword of Night|refId=0|weight=0.1|sortId=30",
+        "1300|[Boss] Key 鍵|disableParamReserve2=[0|0|0]|refId=0|weight=2.5|sellValue=-7|sortId=0|iconId=65535|shopLv=-300|showDialogCondType=3"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: paste",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 2 row(s) added",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: copy; selection: weight: = 9; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=9|sortId=30"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Sword of Night|refId=0|weight=0.1|sortId=30",
+        "300|[Boss] Key 鍵"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: sortId: = rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "1: 100|Sword of Night|refId=0|weight=0.1|sortId=0",
+          "3: 300|[Boss] Key 鍵|sortId=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: ID: = rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "0|first",
+        "1|second|materialId01=300|materialId02=-1|itemNum01=127|isDisableDispNum01=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: itemNum01: = 500",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 500 on field itemNum01 (<System.OverflowException>) (line 1).\nFailing command (1): clipboard: itemNum01: = 500",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard && prop materialId01 ^300$: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "200|second"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clear; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        ""
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: isDisableDispNum02: = 1; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipMtrlSetParam": [
+          "0: 100|first|isDisableDispNum02=1",
+          "1: 200|second|isDisableDispNum02=1"
+        ]
+      },
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "100|first|isDisableDispNum02=1",
+        "200|second|isDisableDispNum02=1"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "clipboard: pad_id: = [1|2|3|4|5|6|7|8]",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipMtrlSetParam: 2 field(s) in 2 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "100|first|pad_id=[1|2|3|4|5|6|7|8]",
+        "200|second|pad_id=[1|2|3|4|5|6|7|8]"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Sword",
+        "100|Sword of Night|refId=0|weight=0.1|sortId=30",
+        "200|Shield",
+        "300|[Boss] Key 鍵",
+        "400|",
+        "500|sword (old)"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN 3",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copy; EquipParamAccessory: id 300: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "300|[Boss] Key 鍵"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copy; EquipParamAccessory: id 999: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: paste",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 1 row(s) added",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param Equip.*: id 100: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipMtrlSetParam",
+        "100|first"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN 2; clipboard: ID: + rowIndex; clipboard: ID: + 1; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  EquipParamAccessory: 3 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 201 202 300 400 500",
+          "3: 201|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20",
+          "4: 202|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "201|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20",
+        "202|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN 2; clipboard: ID: = 100; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20",
+        "100|Shield|disableParamReserve2=[0|0|0]|weight=-1.5|sellValue=1|sortId=20"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 100: copy; clipboard: Name: + _new; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword of Night_new|refId=0|weight=0.1|sortId=30"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "100|Sword_new",
+        "100|Sword of Night_new|refId=0|weight=0.1|sortId=30"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN field sortId",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copy; clear",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown global operation  (line 2)\nFailing command (2): clear",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN $half",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.FormatException>\nFailing command (1): EquipParamAccessory: id 200: copyN $half",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam other EquipParamAccessory: id 600: paste",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 600",
+          "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam other EquipParamAccessory: id 600: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam other EquipParamAccessory: added: paste",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 600",
+          "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam other EquipParamAccessory: id 100: paste",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 2 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|refId=0|weight=0.1|sellValue=6|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam other .*: modified && unique ID: paste",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  MenuPropertyLayoutParam: 0 field(s) in 0 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 600",
+          "2: 200|Shield|weight=0.25",
+          "5: 500|sword (old)|weight=3",
+          "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+        ],
+        "MenuPropertyLayoutParam": [
+          "1: 20|other|LayoutPath=x|HelpTextID=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "auxparam nobody .*: all: paste",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"auxparam nobody .*\": The given key 'nobody' was not present in the dictionary.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copy; clipboard: ID: = 201; clipboard: weight: = 7; clipboard: paste; EquipParamAccessory: id 201: weight: * 2",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 3 field(s) in 2 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 201 300 400 500",
+          "3: 201|Shield|disableParamReserve2=[0|0|0]|weight=14|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": [
+        "EquipParamAccessory",
+        "201|Shield|disableParamReserve2=[0|0|0]|weight=7|sellValue=1|sortId=20"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: sortId: = self",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: sellValue: + self",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 2147483647 on field sellValue (<System.OverflowException>) (line 1).\nFailing command (1): EquipParamAccessory: all: sellValue: + self",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 300: sellValue: = field weight",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 2.5 on field sellValue (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 300: sellValue: = field weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = field sellValue",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = field nothing",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: weight: = field nothing",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: sortId: = field ID",
+      "Outcome": "SUCCESS",
+      "Text": "6 cells affected.\n  EquipParamAccessory: 6 field(s) in 6 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|sortId=100",
+          "1: 100|Sword of Night|refId=0|weight=0.1|sortId=100",
+          "2: 200|Shield|sortId=200",
+          "3: 300|[Boss] Key 鍵|sortId=300",
+          "4: 400||sortId=400",
+          "5: 500|sword (old)|sortId=500"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: sellValue: = field Name",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = Shield on field sellValue (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: sellValue: = field Name",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: refId: = field",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Contextual value field has the wrong number of arguments. Expected 0.\nFailing command (1): EquipParamAccessory: id 200: refId: = field",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: refId: = field a b",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field a b.\nFailing command (1): EquipParamAccessory: id 200: refId: = field a b",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: .*: = vanilla",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = vanilla",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: weight: = vanilla",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find vanilla row 400.\nFailing command (1): EquipParamAccessory: id 400: weight: = vanilla",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = vanillafield weight",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = vanillafield nothing",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: weight: = vanillafield nothing",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: weight: = vanillafield weight",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find vanilla row 400.\nFailing command (1): EquipParamAccessory: id 400: weight: = vanillafield weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = aux other",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=0.25"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: weight: = aux other",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find auxiliary row 400.\nFailing command (1): EquipParamAccessory: id 400: weight: = aux other",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = aux nobody",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't find param bank nobody.\nFailing command (1): EquipParamAccessory: id 200: weight: = aux nobody",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: sellValue: = auxfield other sortId",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|sellValue=20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = auxfield other nothing",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: weight: = auxfield other nothing",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = auxfield nobody weight",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't find param bank nobody.\nFailing command (1): EquipParamAccessory: id 200: weight: = auxfield nobody weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 400: weight: = auxfield other weight",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find auxiliary row 400.\nFailing command (1): EquipParamAccessory: id 400: weight: = auxfield other weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam 2 value_Magnification",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1.25"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam 9 value",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't find row 9 in param ShopLineupParam.\nFailing command (1): EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam 9 value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam 2 nothing",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't find field nothing in param ShopLineupParam.\nFailing command (1): EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam 2 nothing",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = paramlookup GrassTypeParam 1 flatTextureName",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|grass ü 鍵"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam $x value",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't find row 100 in param ShopLineupParam.\nFailing command (1): EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam $x value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup nothing 1 value",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.Collections.Generic.KeyNotFoundException>\nFailing command (1): EquipParamAccessory: id 200: weight: = paramlookup nothing 1 value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam x value",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.FormatException>\nFailing command (1): EquipParamAccessory: id 200: weight: = paramlookup ShopLineupParam x value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average weight all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1.6666666E+09"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average sellValue !id 400",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=0.8"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = average weight id 100",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|0.5500000007450581"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = average ID all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|266.6666666666667"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average Name all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCannot average field Name\nFailing command (1): EquipParamAccessory: id 200: weight: = average Name all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average disableParamReserve2 all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCannot average field disableParamReserve2\nFailing command (1): EquipParamAccessory: id 200: weight: = average disableParamReserve2 all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average nothing all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: weight: = average nothing all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average weight id 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.InvalidOperationException>\nFailing command (1): EquipParamAccessory: id 200: weight: = average weight id 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median weight all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median sortId id 100 && all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median Name all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.FormatException>\nFailing command (1): EquipParamAccessory: id 200: Name: = median Name all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median ID all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|300"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median nothing all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: Name: = median nothing all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = median weight id 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.ArgumentOutOfRangeException>\nFailing command (1): EquipParamAccessory: id 200: Name: = median weight id 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = mode sellValue all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = mode sortId all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = mode Name all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Sword"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = mode nothing all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: Name: = mode nothing all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = mode weight id 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.InvalidOperationException>\nFailing command (1): EquipParamAccessory: id 200: Name: = mode weight id 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = min weight all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|-1.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max weight all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|1E+10"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = min sellValue all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|-7"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max iconId all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|65535"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = min nothing all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field nothing.\nFailing command (1): EquipParamAccessory: id 200: Name: = min nothing all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max weight id 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.NullReferenceException>\nFailing command (1): EquipParamAccessory: id 200: Name: = max weight id 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max weight",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Contextual value max has the wrong number of arguments. Expected 1.\nFailing command (1): EquipParamAccessory: id 200: Name: = max weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max disableParamReserve2 all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.ArgumentException>\nFailing command (1): EquipParamAccessory: id 200: Name: = max disableParamReserve2 all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: Name: = max model0Name all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|AEG002_012345678"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: Name: = min model0Name all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|AEG001"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "GrassTypeParam: id 1: Name: = min flatTextureName all",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  GrassTypeParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "GrassTypeParam": [
+          "0: 1|"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = max weight !id 500 && !id 300",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = random 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Contextual value random has the wrong number of arguments. Expected 1.\nFailing command (1): EquipParamAccessory: id 200: weight: = random 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = random 2 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: The random maximum must be greater than the minimum.\nFailing command (1): EquipParamAccessory: id 200: weight: = random 2 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = random a 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't read the minimum and maximum random values.\nFailing command (1): EquipParamAccessory: id 200: weight: = random a 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = random 1 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: The random maximum must be greater than the minimum.\nFailing command (1): EquipParamAccessory: id 200: weight: = random 1 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = randint 2 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: The random maximum must be greater than the minimum.\nFailing command (1): EquipParamAccessory: id 200: weight: = randint 2 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = randint 1.5 3",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Couldn't read the minimum and maximum random values.\nFailing command (1): EquipParamAccessory: id 200: weight: = randint 1.5 3",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = randFrom ShopLineupParam equipId id 2",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=200"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = randFrom nothing equipId id 2",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: <System.Collections.Generic.KeyNotFoundException>\nFailing command (1): EquipParamAccessory: id 200: weight: = randFrom nothing equipId id 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = randFrom ShopLineupParam equipId id 9",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.IndexOutOfRangeException>\nFailing command (1): EquipParamAccessory: id 200: weight: = randFrom ShopLineupParam equipId id 9",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = randFrom GrassTypeParam model0Name id 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|AEG001"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "Equip.*: all: Name: = paramIndex",
+      "Outcome": "SUCCESS",
+      "Text": "9 cells affected.\n  EquipParamAccessory: 6 field(s) in 6 row(s)\n  EquipMtrlSetParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|0",
+          "1: 100|0|refId=0|weight=0.1|sortId=30",
+          "2: 200|0",
+          "3: 300|0",
+          "4: 400|0",
+          "5: 500|0"
+        ],
+        "EquipMtrlSetParam": [
+          "0: 100|1",
+          "1: 200|1",
+          "2: 300|1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: !id 100: Name: = rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 4 field(s) in 4 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|0",
+          "3: 300|1",
+          "4: 400|2",
+          "5: 500|3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: sftype s16: = fieldIndex",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 3 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|trophySGradeId=1|trophySeqId=2|accessoryGroup=3"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: all: sortId: = \"rowIndex\"",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = rowIndex on field sortId (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: all: sortId: = \"rowIndex\"",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = $half",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=0.5"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = $x",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=100"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id $x: weight: = 3",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|Sword|weight=3",
+          "1: 100|Sword of Night|refId=0|weight=3|sortId=30"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = average weight id $x",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=0.55"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = Self",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Self"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: Name: = self made",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: scale $half:$x",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=49.25"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = max weight id 100 && prop sortId 30",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=0.1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:5",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:5.0",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Double=5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:x y",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String=x y"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String="
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a: 7 ",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=7"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar x:1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=1",
+        "name:String=Sword",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:1e3",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Double=1000"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:2147483648",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Double=2147483648"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:$x",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=100"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:self",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.NullReferenceException>\nFailing command (1): newvar a:self",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=-1"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:field weight",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field weight.\nFailing command (1): newvar a:field weight",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:average weight all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\nCouldn't find field weight.\nFailing command (1): newvar a:average weight all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:vanilla",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.ArgumentNullException>\nFailing command (1): newvar a:vanilla",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:paramlookup ShopLineupParam 2 value",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=2500"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:max",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 1: Contextual value max has the wrong number of arguments. Expected 0.\nFailing command (1): newvar a:max",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:\"max\"",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String=max"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar $name:3",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "Sword:Int32=3"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:b\\:c",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String=b:c"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars .*: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=101",
+        "name:String=Sword1",
+        "half:Double=1.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars x: + 0.5",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=101",
+        "name:String=Sword",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars x: + 0.4",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: = 7",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=7",
+        "name:String=Sword",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars x: = y",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.FormatException>\nFailing command (1): vars x: = y",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars half: * 3",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=1.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars name: + _1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword_1",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars name: * 2",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>\nFailing command (1): vars name: * 2",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: / 0",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<Microsoft.CSharp.RuntimeBinder.RuntimeBinderException>\nFailing command (1): vars x: / 0",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars half: / 0",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=Infinity"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars name: replace S:s; vars name: prepend a ",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=a sword",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars x|half: scale 2:1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=199",
+        "name:String=Sword",
+        "half:Double=0"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars half: round 0",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars $x: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: = rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=-1",
+        "name:String=Sword",
+        "half:Double=0.5"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars half: max paramlookup ShopLineupParam 2 value_Magnification",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=1.25"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "vars (: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"vars (\": Invalid pattern '^($' at offset 3. Not enough )'s.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "vars x: - $half",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:200; vars a: + 100; EquipParamAccessory: id $a: weight: = $a; clearvars",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown global operation  (line 4)\nFailing command (4): clearvars\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=300"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:1; EquipParamAccessory: id $b: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.\nSome searches failed and matched nothing:\n- \"id $b\": there is no mass edit variable named \"$b\"",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:Int32=1"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar self:1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Error on line 1\n<System.NullReferenceException>\nFailing command (1): newvar self:1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "newvar my name:1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "my name:Int32=1"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "newvar a:weight; EquipParamAccessory: id 200: $a: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  EquipParamAccessory: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": [
+        "x:Int32=100",
+        "name:String=Sword",
+        "half:Double=0.5",
+        "a:String=weight"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = 5; EquipParamAccessory: prop weight 5: sortId: = 9; ShopLineupParam: id 1: value: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  EquipParamAccessory: 2 field(s) in 1 row(s)\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "2: 200|Shield|weight=5|sortId=9"
+        ],
+        "ShopLineupParam": [
+          "0: 1|one|value=1"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = 5; EquipParamAccessory: id 200: weight: = -1.5",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 1 row(s)",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = 5; EquipParamAccessory: id 200: weight: = x; EquipParamAccessory: id 300: weight: = 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on field weight (<System.FormatException>) (line 2).\nFailing command (2): EquipParamAccessory: id 200: weight: = x\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = 5; foo",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the row filter. Check your colon placement (line 2).\nFailing command (2): foo\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = 5; EquipParamAccessory: id 200: weight: = $nothing",
+      "Outcome": "PARSEERROR",
+      "Text": "Unknown parsing error on line 2: <System.Collections.Generic.KeyNotFoundException>\nFailing command (2): EquipParamAccessory: id 200: weight: = $nothing\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = -1.5; EquipParamAccessory: id 200: weight: = x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on field weight (<System.FormatException>) (line 2).\nFailing command (2): EquipParamAccessory: id 200: weight: = x",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: ID: = 450; EquipParamAccessory: id 200: weight: = 1; EquipParamAccessory: id 450: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  EquipParamAccessory: 2 field(s) in 1 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 450 300 400 500",
+          "2: 450|Shield|disableParamReserve2=[0|0|0]|sellValue=1|sortId=20"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: weight: = \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy on field weight (<System.FormatException>) (line 1).\nFailing command (1): EquipParamAccessory: id 200: weight: = \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy...",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "EquipParamAccessory: id 200: copyN 2; clipboard: ID: + 1; clipboard: paste; EquipParamAccessory: id 201: weight: = 5; EquipParamAccessory: id 201: weight: = x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on field weight (<System.FormatException>) (line 5).\nFailing command (5): EquipParamAccessory: id 201: weight: = x\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": [
+        "EquipParamAccessory",
+        "200|Shield",
+        "200|Shield"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "param .*: all: Name: = x;\n param .*: all: Name: = x",
+      "Outcome": "SUCCESS",
+      "Text": "17 cells affected.\n  EquipParamAccessory: 6 field(s) in 6 row(s)\n  ShopLineupParam: 4 field(s) in 4 row(s)\n  EquipMtrlSetParam: 3 field(s) in 3 row(s)\n  GrassTypeParam: 2 field(s) in 2 row(s)\n  MenuPropertyLayoutParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|x",
+          "1: 100|x|refId=0|weight=0.1|sortId=30",
+          "2: 200|x",
+          "3: 300|x",
+          "4: 400|x",
+          "5: 500|x"
+        ],
+        "EquipMtrlSetParam": [
+          "0: 100|x",
+          "1: 200|x",
+          "2: 300|x"
+        ],
+        "ShopLineupParam": [
+          "0: 1|x",
+          "1: 2|x",
+          "2: 3|x",
+          "3: 4|x"
+        ],
+        "GrassTypeParam": [
+          "0: 1|x",
+          "1: 2|x"
+        ],
+        "MenuPropertyLayoutParam": [
+          "0: 10|x",
+          "1: 20|x"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "selection: weight: = 1;\nselection: weight:\n = x",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = x on field weight (<System.FormatException>) (line 2).\nFailing command (2): selection: weight:  = x\nThe commands before this one were undone, so no params were changed.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: value: * 2",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|one|value=2000",
+          "1: 2|two|value=5000",
+          "2: 3|three|value=1998"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: value: = field equipId",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|one|value=100",
+          "1: 2|two|value=200",
+          "2: 3|three|value=300"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: value: = rowIndex",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|one|value=0",
+          "1: 2|two|value=1",
+          "2: 3|three|value=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard: value: = average value all",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = 1749.75 on field value (<System.FormatException>) (line 1).\nFailing command (1): clipboard: value: = average value all",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: setNum: + 1",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation + 1 on field setNum (<System.OverflowException>) (line 1).\nFailing command (1): selection: setNum: + 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: copyN 2",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": [
+        "ShopLineupParam",
+        "1|one",
+        "1|one",
+        "2|two",
+        "2|two",
+        "3|three",
+        "3|three"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard: ID: * 100; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "6 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s), 3 row(s) added",
+      "Params": {
+        "ShopLineupParam": [
+          "1 2 3 4 100 200 300",
+          "4: 100|one",
+          "5: 200|two|equipId=200|value=2500|eventFlag_forStock=7|sellQuantity=32767|setNum=65535|value_Magnification=1.25",
+          "6: 300|three|equipId=300|value=999|eventFlag_forStock=0|sellQuantity=0|costType=255|setNum=0|value_Magnification=3"
+        ]
+      },
+      "Clipboard": [
+        "ShopLineupParam",
+        "100|one",
+        "200|two|equipId=200|value=2500|eventFlag_forStock=7|sellQuantity=32767|setNum=65535|value_Magnification=1.25",
+        "300|three|equipId=300|value=999|eventFlag_forStock=0|sellQuantity=0|costType=255|setNum=0|value_Magnification=3"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard: value: = paramIndex",
+      "Outcome": "SUCCESS",
+      "Text": "3 cells affected.\n  ShopLineupParam: 3 field(s) in 3 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "ShopLineupParam",
+        "1|one|value=0",
+        "2|two|value=0",
+        "3|three|value=0"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard: value: = vanilla",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {},
+      "Clipboard": [
+        "ShopLineupParam",
+        "1|one",
+        "2|two|value=2000",
+        "3|three"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: value: = vanilla",
+      "Outcome": "SUCCESS",
+      "Text": "1 cells affected.\n  ShopLineupParam: 1 field(s) in 1 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "1: 2|two|value=2000"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard: ID: = 2; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  ShopLineupParam: 2 field(s) in 2 row(s), 3 row(s) added",
+      "Params": {
+        "ShopLineupParam": [
+          "1: 2|three|equipId=300|value=999|eventFlag_forStock=0|sellQuantity=0|costType=255|setNum=0|value_Magnification=3"
+        ]
+      },
+      "Clipboard": [
+        "ShopLineupParam",
+        "2|one|equipId=100|value=1000|eventFlag_forStock=4294967295|sellQuantity=-1|setNum=1|value_Magnification=0.1",
+        "2|two",
+        "2|three|equipId=300|value=999|eventFlag_forStock=0|sellQuantity=0|costType=255|setNum=0|value_Magnification=3"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "ShopLineupParam: all: value: = value",
+      "Outcome": "OPERATIONERROR",
+      "Text": "Couldn't perform operation = value on field value (<System.FormatException>) (line 1).\nFailing command (1): ShopLineupParam: all: value: = value",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "clipboard && prop value .*0: Name: = x; clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "5 cells affected.\n  ShopLineupParam: 2 field(s) in 2 row(s), 3 row(s) added",
+      "Params": {
+        "ShopLineupParam": [
+          "0: 1|x",
+          "1: 2|x"
+        ]
+      },
+      "Clipboard": [
+        "ShopLineupParam",
+        "1|x",
+        "2|x",
+        "3|three"
+      ],
+      "Variables": null
+    },
+    {
+      "Context": "shop",
+      "Script": "selection: value: = median value selected",
+      "Outcome": "SUCCESS",
+      "Text": "2 cells affected.\n  ShopLineupParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "ShopLineupParam": [
+          "1: 2|two|value=1000",
+          "2: 3|three|value=1000"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "selection: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "clipboard: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "clipboard: paste",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "selection: copy",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "clear",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "clearvars",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "vars .*: + 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": "EquipParamAccessory: selected: weight: = 1",
+      "Outcome": "SUCCESS",
+      "Text": "0 cells affected.",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "param only",
+      "Script": ": all: weight: = 1",
+      "Outcome": "PARSEERROR",
+      "Text": "Couldn't find the param filter. Add : and one of modified (0 args), param (1 args), auxparam (2 args), paramtype (1 args), or leave it out to use the default (1 args) (line 1).\nFailing command (1): : all: weight: = 1",
+      "Params": {},
+      "Clipboard": null,
+      "Variables": null
+    },
+    {
+      "Context": "",
+      "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: !conflicts && unique ID: paste;\nparam .*: conflicts && unique ID: !modified && auxmodified $regulationFolderName: = aux $regulationFolderName;",
+      "Outcome": "SUCCESS",
+      "Text": "14 cells affected.\n  ShopLineupParam: 0 field(s) in 0 row(s), 4 row(s) added\n  EquipMtrlSetParam: 0 field(s) in 0 row(s), 3 row(s) added\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  GrassTypeParam: 0 field(s) in 0 row(s), 2 row(s) added\n  MenuPropertyLayoutParam: 1 field(s) in 1 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 600",
+          "5: 500|sword (old)|weight=3",
+          "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+        ],
+        "EquipMtrlSetParam": [
+          "1: 200|2|materialId01=200"
+        ],
+        "ShopLineupParam": [
+          "1: 2|two|value=2000",
+          "3: 4|4"
+        ],
+        "GrassTypeParam": [
+          "1: 2|reeds|model0Name=AEG002"
+        ],
+        "MenuPropertyLayoutParam": [
+          "1: 20|other|LayoutPath=x"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": [
+        "regulationFolderName:String=other"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "##Make sure to use the compare menu first.\n##Once the additional regulation is loaded, its name should appear in both the menu and at the top of the field list.\nclear;\nclearvars;\nnewvar regulationFolderName:other;\nauxparam $regulationFolderName .*: modified && unique ID: paste;",
+      "Outcome": "SUCCESS",
+      "Text": "4 cells affected.\n  EquipParamAccessory: 0 field(s) in 0 row(s), 3 row(s) added\n  MenuPropertyLayoutParam: 0 field(s) in 0 row(s), 1 row(s) added",
+      "Params": {
+        "EquipParamAccessory": [
+          "100 100 200 300 400 500 600",
+          "2: 200|Shield|weight=0.25",
+          "5: 500|sword (old)|weight=3",
+          "6: 600|Key|disableParamReserve2=[0|0|0]|refId=0|weight=7|sellValue=0|sortId=0"
+        ],
+        "MenuPropertyLayoutParam": [
+          "1: 20|other|LayoutPath=x|HelpTextID=2"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": [
+        "regulationFolderName:String=other"
+      ]
+    },
+    {
+      "Context": "",
+      "Script": "##@@Remove Names\n##@@False\n##Removing all names may help reduce the filesize of enc_regulation\n##This might allow it to be loaded into DS2 without using the loose params option\nclear;\nclearvars;\n\nparam .*: id .*: Name: = ;",
+      "Outcome": "SUCCESS",
+      "Text": "16 cells affected.\n  EquipParamAccessory: 5 field(s) in 5 row(s)\n  ShopLineupParam: 4 field(s) in 4 row(s)\n  EquipMtrlSetParam: 3 field(s) in 3 row(s)\n  GrassTypeParam: 2 field(s) in 2 row(s)\n  MenuPropertyLayoutParam: 2 field(s) in 2 row(s)",
+      "Params": {
+        "EquipParamAccessory": [
+          "0: 100|",
+          "1: 100||refId=0|weight=0.1|sortId=30",
+          "2: 200|",
+          "3: 300|",
+          "5: 500|"
+        ],
+        "EquipMtrlSetParam": [
+          "0: 100|",
+          "1: 200|",
+          "2: 300|"
+        ],
+        "ShopLineupParam": [
+          "0: 1|",
+          "1: 2|",
+          "2: 3|",
+          "3: 4|"
+        ],
+        "GrassTypeParam": [
+          "0: 1|",
+          "1: 2|"
+        ],
+        "MenuPropertyLayoutParam": [
+          "0: 10|",
+          "1: 20|"
+        ]
+      },
+      "Clipboard": null,
+      "Variables": []
+    }
+  ]
+}
