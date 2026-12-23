@@ -1,4 +1,5 @@
-<!-- The names of rows (`ParamRowNameTool.cs`, `ParamRowNameManipulationTool.cs`). -->
+<!-- The names of rows (`ParamRowNameTool.cs`, `ParamRowNameManipulationTool.cs`). The tab "Generate" comes with the package
+     param-row-name-generator. -->
 <script lang="ts">
   import { resource, useProject } from '$lib/api'
   import { ErrorPanel, t, Tabs } from '$lib/kit'

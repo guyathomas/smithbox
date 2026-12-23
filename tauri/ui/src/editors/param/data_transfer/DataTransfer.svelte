@@ -1,4 +1,5 @@
-<!-- Params as CSV (`ParamDataTransferTool.cs`). -->
+<!-- Params as CSV (`ParamDataTransferTool.cs`). Other than in C#, the chosen fields count for files too, and an export to the
+     window leaves the clipboard as it is. -->
 <script lang="ts">
   import { resource, useProject } from '$lib/api'
   import { ErrorPanel, t, Tabs } from '$lib/kit'
