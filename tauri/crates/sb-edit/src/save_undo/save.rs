@@ -205,7 +205,7 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
     let mut report = SaveReport::default();
     let mut saved = Vec::new();
     let mut unsaved_docs = HashSet::new();
-    // Of the files that failed, what they were to hold, when something of it was written
+    // Of the files that failed, what they were to hold, when something of it was written or may still be
     let mut half_written = Vec::new();
     reservation.run(|| {
         for (done, (mut job, states)) in started.jobs.into_iter().enumerate() {
@@ -219,7 +219,8 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
                 Err(error) => {
                     tracing::error!("Couldn't save {}: {error}", job.name);
                     unsaved_docs.extend(job.docs);
-                    if files.has_changed.get() {
+                    // The user may have a held file written later, and nothing here hears of that
+                    if files.has_changed.get() || error.code == ErrorCode::Held {
                         half_written.extend(states);
                     }
                     report.failed.push(FailedFile { name: job.name, error });
