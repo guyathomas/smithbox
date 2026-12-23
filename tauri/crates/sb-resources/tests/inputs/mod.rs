@@ -73,8 +73,9 @@ impl Hints {
 }
 
 impl<'a> Inputs<'a> {
-    pub fn new(folder: &Path, game: &str, pools: &'a Pools) -> Self {
-        let mut hints: HashMap<String, Hints> = HashMap::new();
+    /// From the table files of a game.
+    pub fn shipped(folder: &Path, game: &str, pools: &'a Pools) -> Self {
+        let mut inputs = Self { game: game.to_owned(), pools, hints: HashMap::new() };
         for kind in &pools.kinds {
             let Ok(text) = fs::read_to_string(folder.join(format!("{game}{kind}.json"))) else {
                 continue;
@@ -82,12 +83,30 @@ impl<'a> Inputs<'a> {
             let json: Value = serde_json::from_str(&text).unwrap();
             let entries = if kind.is_empty() { &json["Shaders"] } else { &json };
             for (key, entry) in entries.as_object().unwrap() {
-                let hints = hints.entry(key.clone()).or_default();
-                hints.by_name |= kind == "_ChrCustomize";
-                walk(hints, kind, "", entry);
+                inputs.add(kind, key, entry);
             }
         }
-        Self { game: game.to_owned(), pools, hints }
+        inputs
+    }
+
+    /// From entries that belong to no game, each with its section and key.
+    pub fn made_up(name: &str, entries: &[(String, String, Value)], pools: &'a Pools) -> Self {
+        let mut inputs = Self { game: name.to_owned(), pools, hints: HashMap::new() };
+        for (section, key, entry) in entries {
+            let kind = match section.as_str() {
+                "Shaders" => String::new(),
+                "Slots" => "_ChrCustomize".to_owned(),
+                _ => format!("_{section}"),
+            };
+            inputs.add(&kind, key, entry);
+        }
+        inputs
+    }
+
+    fn add(&mut self, kind: &str, key: &str, entry: &Value) {
+        let hints = self.hints.entry(key.to_owned()).or_default();
+        hints.by_name |= kind == "_ChrCustomize";
+        walk(hints, kind, "", entry);
     }
 
     /// Every shader of the tables with every permutation they have of it, and the shaders that are in none.
@@ -100,17 +119,19 @@ impl<'a> Inputs<'a> {
     }
 
     /// How many ways to fill a shader's material in. The few recipes of characters have parts that seldom come together,
-    /// so those get more.
+    /// so those get more. So does Bloodborne's unlit shader, which has a rule of its own for its color.
     pub fn variants(&self, shader: &str) -> usize {
-        if self.hints.get(shader).is_some_and(|hints| hints.by_name) {
+        if self.game == "BB" && shader == "GXFlver_Col" {
+            400
+        } else if self.hints.get(shader).is_some_and(|hints| hints.by_name) {
             40
         } else {
             4
         }
     }
 
-    /// Of each four, the first sets every value, the second leaves some out, the third gives them other types and hard values,
-    /// and the fourth is an MTD.
+    /// Of each four, the first sets every value, the second leaves some out (one in six has no files at all), the third gives
+    /// them other types and hard values, and the fourth is an MTD.
     pub fn material(&self, shader: &str, permutation: i32, number: usize) -> Material {
         let mut random = SplitMix::new(&format!("{}|{shader}@{permutation}|{number}", self.game));
         let variant = number % 4;
@@ -198,7 +219,12 @@ impl<'a> Inputs<'a> {
             if variant > 0 && random.below(5) == 0 {
                 return;
             }
-            if variant == 2 && random.below(3) > 0 {
+            let changes = match variant {
+                2 => random.below(3) > 0,
+                3 => random.below(12) == 0,
+                _ => false,
+            };
+            if changes {
                 r#type = TYPES[random.below(8)];
             }
             let prefix = if name.starts_with("snp_") && variant != 2 { "M_Test__" } else { "" };
@@ -277,8 +303,9 @@ impl<'a> Inputs<'a> {
 
     fn textures(&self, random: &mut SplitMix, hints: &Hints, unknown: bool, variant: usize) -> Vec<Texture> {
         let mut textures = Vec::new();
+        let no_files = variant == 1 && random.below(6) == 0;
         let mut add = |random: &mut SplitMix, r#type: String, slot: &str| {
-            let has_file = random.below(10) >= [0, 3, 2, 9][variant];
+            let has_file = random.below(10) >= [0, 3, 2, 9][variant] && !no_files;
             let path = if has_file { format!(r"N:\Test\{slot}.tif") } else { String::new() };
             let mut scale = Vector2::default();
             if matches!(variant, 1 | 2) && random.below(4) == 0 {

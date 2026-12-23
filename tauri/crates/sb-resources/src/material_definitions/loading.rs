@@ -94,7 +94,10 @@ impl Files<'_> {
 mod tests {
     use std::path::PathBuf;
 
+    use serde_json::Value;
+
     use super::*;
+    use crate::material_definitions::{BlendRecipe, DetailRecipe, FurRecipe};
 
     fn folder(name: &str, files: &[(&str, &str)]) -> PathBuf {
         let folder = std::env::temp_dir().join(format!("sb-resources-{name}-{}", std::process::id()));
@@ -114,6 +117,36 @@ mod tests {
         assert!(shader_table(ProjectType::DS2).blends.is_empty());
         assert!(shader_table(ProjectType::Undefined).shaders.is_empty());
         assert!(std::ptr::eq(shader_table(ProjectType::ER), shader_table(ProjectType::ER)));
+    }
+
+    #[test]
+    fn files_are_merged_as_in_csharp() {
+        #[derive(Deserialize)]
+        #[serde(rename_all = "PascalCase")]
+        struct Fixture {
+            files: HashMap<String, Value>,
+            merged: Merged,
+        }
+        #[derive(Deserialize)]
+        #[serde(rename_all = "PascalCase")]
+        struct Merged {
+            blends: HashMap<String, BlendRecipe>,
+            details: HashMap<String, DetailRecipe>,
+            fur: HashMap<String, FurRecipe>,
+        }
+
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/material_definitions/merging.json");
+        let fixture: Fixture = serde_json::from_slice(&fs::read(fixture).unwrap()).unwrap();
+        let files = fixture.files.iter().map(|(kind, table)| (format!("ER{kind}.json"), table.to_string()));
+        let files: Vec<_> = files.collect();
+        let files: Vec<_> = files.iter().map(|(name, text)| (name.as_str(), text.as_str())).collect();
+        let folder = folder("merging", &files);
+        let (table, warnings) = load(&folder, ProjectType::ER);
+        fs::remove_dir_all(&folder).unwrap();
+        assert_eq!(warnings, [""; 0]);
+        assert_eq!(table.blends, fixture.merged.blends);
+        assert_eq!(table.details, fixture.merged.details);
+        assert_eq!(table.fur, fixture.merged.fur);
     }
 
     #[test]

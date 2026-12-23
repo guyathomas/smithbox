@@ -1,5 +1,6 @@
 //! What the C# makes of made-up materials for every shader the shipped tables name (see `inputs`), and where it puts
-//! their textures. The fixtures have a hash of each result and a few whole ones.
+//! their textures. The same for made-up tables, which reach the rules that the shipped ones don't. The fixtures have a hash of
+//! each result and a few whole ones.
 
 mod inputs;
 
@@ -12,6 +13,7 @@ use inputs::{float, fnv, Inputs, Material, Pools, Source};
 use sb_contract::ProjectType;
 use sb_resources::material_definitions::*;
 use sb_settings::{Assets, ViewportSettings};
+use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
 
 fn fixture(name: &str) -> PathBuf {
@@ -126,7 +128,7 @@ fn difference(path: &str, expected: &Value, actual: &Value) -> Option<String> {
 }
 
 /// The whole results there are: those of the fixtures, or all of them (see the generator).
-fn whole_results(game: ProjectType) -> HashMap<String, Value> {
+fn whole_results(game: &str) -> HashMap<String, Value> {
     let all = std::env::var_os("SMITHBOX_FULL_FORMS").map(|folder| Path::new(&folder).join(format!("{game}.jsonl")));
     let text = all.map_or_else(|| text("full.jsonl"), |path| fs::read_to_string(path).unwrap());
     let results = text.lines().map(|line| serde_json::from_str::<Value>(line).unwrap());
@@ -137,12 +139,19 @@ fn whole_results(game: ProjectType) -> HashMap<String, Value> {
     own.collect()
 }
 
-fn compare(game: ProjectType) {
-    let pools: Pools = serde_json::from_str(&text("inputs.json")).unwrap();
-    let inputs = Inputs::new(&Assets::path("Material Definitions"), &game.to_string(), &pools);
-    let table = shader_table(game);
-    let whole = whole_results(game);
-    let expected = text(&format!("{game}.txt"));
+fn pools() -> Pools {
+    serde_json::from_str(&text("inputs.json")).unwrap()
+}
+
+fn compare_shipped(game: ProjectType) {
+    let pools = pools();
+    let name = game.to_string();
+    compare(&name, game, shader_table(game), &Inputs::shipped(&Assets::path("Material Definitions"), &name, &pools));
+}
+
+fn compare(name: &str, game: ProjectType, table: &ShaderTable, inputs: &Inputs) {
+    let whole = whole_results(name);
+    let expected = text(&format!("{name}.txt"));
     let mut lines = expected.lines();
     let mut failures = Vec::new();
 
@@ -168,31 +177,120 @@ fn compare(game: ProjectType) {
     }
     assert_eq!(lines.next(), None);
     let shown = failures.len().min(20);
-    assert!(failures.is_empty(), "{game}: {} differences\n{}", failures.len(), failures[..shown].join("\n"));
+    assert!(failures.is_empty(), "{name}: {} differences\n{}", failures.len(), failures[..shown].join("\n"));
 }
 
 #[test]
 fn the_materials_of_armored_core() {
-    compare(ProjectType::AC6);
+    compare_shipped(ProjectType::AC6);
 }
 
 #[test]
 fn the_materials_of_elden_ring() {
-    compare(ProjectType::ER);
+    compare_shipped(ProjectType::ER);
 }
 
 #[test]
 fn the_materials_of_nightreign() {
-    compare(ProjectType::NR);
+    compare_shipped(ProjectType::NR);
 }
 
 #[test]
 fn the_materials_of_the_other_games() {
     for game in ProjectType::GAMES {
         if !matches!(game, ProjectType::AC6 | ProjectType::ER | ProjectType::NR) {
-            compare(game);
+            compare_shipped(game);
         }
     }
+}
+
+#[test]
+fn the_materials_of_made_up_tables() {
+    fn section<T: DeserializeOwned>(entries: &[(String, String, Value)], name: &str) -> HashMap<String, T> {
+        let own = entries.iter().filter(|(section, ..)| section == name);
+        own.map(|(_, key, entry)| (key.clone(), serde_json::from_value(entry.clone()).unwrap())).collect()
+    }
+
+    let file = text("made_up.jsonl");
+    let lines = file.lines().map(|line| {
+        let line: Value = serde_json::from_str(line).unwrap();
+        let [section, key] = ["Section", "Key"].map(|name| line[name].as_str().unwrap().to_owned());
+        (section, key, line["Entry"].clone())
+    });
+    let entries: Vec<_> = lines.collect();
+    let table = ShaderTable {
+        shaders: section(&entries, "Shaders"),
+        texture_groups: section(&entries, "TextureGroups"),
+        texture_inputs: section(&entries, "TextureInputs"),
+        blends: section(&entries, "Blends"),
+        details: section(&entries, "Details"),
+        magma: section(&entries, "Magma"),
+        water: section(&entries, "Water"),
+        fur: section(&entries, "Fur"),
+        slots: section(&entries, "Slots"),
+        metallic: section(&entries, "Metallic"),
+        uv_sets: section(&entries, "UvSets"),
+        emissive_masks: section(&entries, "EmissiveMasks"),
+        paint: section(&entries, "Paint"),
+        laser: section(&entries, "Laser"),
+    };
+    compare("made_up", ProjectType::Undefined, &table, &Inputs::made_up("made_up", &entries, &pools()));
+}
+
+#[test]
+fn the_numbers_that_the_shaders_take() {
+    use Customize::{BodyHair, Eye, EyePatch, EyeTint, FaceGen, Hair, HairTint, Shade, Skin};
+    use Deformer::{Birds, DirectionalWave, Sway, Swing, Vat, VatFrame, VatLoop, WindBend, WindPivot};
+    use Surface::{Fur, ReflectWater, Snow, Standard, Unlit, Water};
+
+    fn numbers<T: std::fmt::Debug>(values: &[T], number: impl Fn(&T) -> u32) -> Value {
+        values.iter().map(|value| (format!("{value:?}"), Value::from(number(value)))).collect()
+    }
+
+    let surfaces = [Standard, Unlit, Water, Fur, Snow, ReflectWater, Surface::Laser];
+    let deformers = [
+        Deformer::None,
+        Vat,
+        Sway,
+        WindBend,
+        WindPivot,
+        VatLoop,
+        Swing,
+        Birds,
+        DirectionalWave,
+        VatFrame,
+        Deformer::Laser,
+    ];
+    let blendings = [Blending::Opaque, Blending::Alpha, Blending::Add, Blending::Subtract, Blending::Multiply];
+    let customize = [Hair, Skin, Eye, Shade, BodyHair, EyePatch, FaceGen, HairTint, EyeTint];
+    let mut actual = json!({
+        "Surface": numbers(&surfaces, |surface| *surface as u32),
+        "Deformer": numbers(&deformers, |deformer| *deformer as u32),
+        "Blending": numbers(&blendings, |blending| *blending as u32),
+        "Customize": numbers(&customize, |mode| *mode as u32),
+        "BlendMode": {
+            "Edge": blend_mode::EDGE,
+            "Alpha": blend_mode::ALPHA,
+            "Add": blend_mode::ADD,
+            "Subtract": blend_mode::SUBTRACT,
+        },
+        "Source": {
+            "Extended": ResolvedBlend::SOURCE_EXTENDED,
+            "DetailSecondUv": ResolvedBlend::SOURCE_DETAIL_SECOND_UV,
+            "Facing": ResolvedBlend::SOURCE_FACING,
+            "FacingShift": ResolvedBlend::SOURCE_FACING_SHIFT,
+            "Add": ResolvedBlend::SOURCE_ADD,
+            "AddShift": ResolvedBlend::SOURCE_ADD_SHIFT,
+            "ScaleAlpha": ResolvedBlend::SOURCE_SCALE_ALPHA,
+            "Mixed": ResolvedBlend::SOURCE_MIXED,
+            "Scaled": ResolvedBlend::SOURCE_SCALED,
+            "Bias": ResolvedBlend::SOURCE_BIAS,
+            "Adjusted": ResolvedBlend::SOURCE_ADJUSTED,
+        },
+    });
+    // The mode of paint materials, which no recipe of a character asks for
+    actual["Customize"]["Paint"] = 10.into();
+    assert_eq!(serde_json::from_str::<Value>(&text("numbers.json")).unwrap(), actual);
 }
 
 #[test]
@@ -229,7 +327,7 @@ fn the_tables_are_merged_as_in_csharp() {
 
 #[test]
 fn textures_of_a_material_nothing_is_known_about() {
-    let pools: Pools = serde_json::from_str(&text("inputs.json")).unwrap();
+    let pools = pools();
     let values: Value = serde_json::from_str(&text("values.json")).unwrap();
     let mut actual = Vec::new();
     for name in pools.textures.iter().map(|name| Some(name.as_str())).chain([None]) {
