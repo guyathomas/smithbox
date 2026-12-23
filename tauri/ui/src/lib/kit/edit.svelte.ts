@@ -10,25 +10,38 @@ export interface FieldOptions<T> {
   multiline?: boolean
 }
 
-interface Field {
+export interface Field {
+  /** Applies what was typed, if anything was; the focus stays. */
   finish(): void
+  /** Gives up what is being typed. */
   cancel(): void
 }
 
 /** The field with an edit that isn't applied yet. */
 let active: Field | undefined
+/** What isn't a field of the kit but also keeps text back until it is left, such as the code editor. */
+const others = new Set<Field>()
+
+/** Puts an editor that isn't a field of the kit under the same rules. Returns what takes it out again. */
+export function joinEdits(field: Field): () => void {
+  others.add(field)
+  return () => others.delete(field)
+}
 
 /** Applies what is being typed; the field keeps the focus. For saving by a shortcut, and before a panel closes. */
 export function finishEdits() {
   active?.finish()
+  for (const field of [...others]) field.finish()
 }
 
 // In the capture phase, so before the click takes the focus. relatedTarget is no use: WebKit doesn't focus buttons
 document.addEventListener(
   'pointerdown',
   (event) => {
-    if (event.button === 0 && (event.target as Element | null)?.closest?.('[data-cancel]:not([aria-disabled])'))
-      active?.cancel()
+    if (event.button !== 0) return
+    if (!(event.target as Element | null)?.closest?.('[data-cancel]:not([aria-disabled])')) return
+    active?.cancel()
+    for (const field of [...others]) field.cancel()
   },
   true,
 )

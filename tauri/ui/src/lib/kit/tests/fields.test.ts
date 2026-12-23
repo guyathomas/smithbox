@@ -2,7 +2,7 @@ import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
-import { finishEdits, setTexts } from '..'
+import { finishEdits, joinEdits, setTexts } from '..'
 import Fields from './Fields.svelte'
 
 setTexts({})
@@ -101,6 +101,21 @@ test('finishEdits applies and keeps the focus', async () => {
   await expect.element(field).toHaveFocus()
   await userEvent.keyboard('{Enter}')
   expect(oncommit).toHaveBeenCalledTimes(1)
+})
+
+test('an editor of another kind is finished and cancelled with the fields', async () => {
+  const { page } = await setup()
+  const editor = { finish: vi.fn(), cancel: vi.fn() }
+  const leave = joinEdits(editor)
+  finishEdits()
+  expect(editor.finish).toHaveBeenCalledOnce()
+  await page.getByRole('button', { name: 'Other' }).click()
+  expect(editor.cancel).not.toHaveBeenCalled()
+  await page.getByRole('button', { name: 'Cancel' }).click()
+  expect(editor.cancel).toHaveBeenCalledOnce()
+  leave()
+  finishEdits()
+  expect(editor.finish).toHaveBeenCalledOnce()
 })
 
 test('Enter that ends an IME composition stays in the field', async () => {
