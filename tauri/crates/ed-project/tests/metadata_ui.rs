@@ -68,6 +68,12 @@ fn start(files: &[(&str, Value)]) -> Program {
     registry.module("sb-core/app_host", app_host::register);
     registry.module("ed-project/project_ui", project_ui::register);
     registry.module("ed-project/metadata_ui", metadata_ui::register);
+    // As an editor would that names what it shows
+    registry.module("test/editor", |r| {
+        r.task("test/save-alias", |cx, (id, name): (String, String)| {
+            metadata_ui::save_alias(&cx, AliasType::Characters, &id, &name, &["new"])
+        });
+    });
     let host = Host::new(Shared::default(), registry);
     start_in(&host, &root.join("app")).unwrap();
     host.shared.update(|settings: &mut Settings| settings.project.Project_Alias_Editor_Use_Base_Source = false);
@@ -678,6 +684,47 @@ fn all_aliases_of_a_type_can_go() {
     program.task("files/save-all", Value::Null).unwrap();
     assert_eq!(program.read(&format!("{ALIASES}/Characters.json")), b"[]");
     assert!(program.unsaved().is_empty());
+}
+
+#[test]
+fn other_editors_name_things_and_save_at_once() {
+    let (program, list) = with_characters();
+    let name = format!("{ALIASES}/Characters.json");
+    let save = |id: &str, name: &str| program.task("test/save-alias", json!([id, name])).unwrap();
+    let named = |id: &str| {
+        program.edit(|project| {
+            project.parts.get::<ProjectModel>().unwrap().aliases.name(AliasType::Characters, id).map(str::to_owned)
+        })
+    };
+    assert_eq!(program.edit(|project| metadata_ui::alias_doc(project, AliasType::Characters).unwrap()), list);
+    program.select(list, &[2]);
+
+    // A new one, another name in any case, and none
+    assert_eq!(save("c9000", " Later ")["saved"], json!([".smithbox/Assets/Aliases/Characters.json"]));
+    assert_eq!(named("c9000").as_deref(), Some("Later"));
+    let mut later = alias("c9000", "Later");
+    later["Tags"] = json!(["new"]);
+    assert_eq!(program.json(&name).as_array().unwrap().last(), Some(&later));
+    save("C9000", "Now");
+    assert_eq!(named("c9000").as_deref(), Some("Now"));
+    assert_eq!(program.entries(list, "c9000").len(), 1);
+    save("c9000", "");
+    assert_eq!((named("c9000"), program.entries(list, "").len()), (None, 4));
+    assert_eq!(program.selected(list), [2], "the page stays where the user is");
+
+    // What was edited on the page is saved with it, and it is a step there
+    program.call("project/add-entry", json!(list));
+    save("c0000", "Me");
+    assert!(program.unsaved().is_empty());
+    assert_eq!(program.json(&name).as_array().unwrap().len(), 5);
+    program.call("edit/undo", json!({ "editor": "project", "view": 1 }));
+    assert_eq!(named("c0000").as_deref(), Some("Player"));
+    assert_eq!(program.unsaved(), ["Project Aliases: Characters"]);
+
+    // Nothing is written for nothing
+    program.write(&name, b"[]");
+    assert_eq!((&save("c0000", "Player")["saved"], &save("c7777", " ")["saved"]), (&json!([]), &json!([])));
+    assert_eq!(program.read(&name), b"[]");
 }
 
 #[test]

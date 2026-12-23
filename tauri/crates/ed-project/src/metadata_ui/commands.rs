@@ -166,12 +166,12 @@ fn metadata(project: &mut Project, page: Page) -> Result<MetadataPage> {
     })
 }
 
-fn boxed(action: impl Action + 'static) -> Box<dyn Action> {
+pub(super) fn boxed(action: impl Action + 'static) -> Box<dyn Action> {
     Box::new(action)
 }
 
 /// Runs an action in the history of the list's page. `None` of `make` is no step.
-fn edit(
+pub(super) fn edit(
     project: &mut Project,
     list: DocId,
     make: impl FnOnce(&Project, &EntryList) -> Result<Option<Box<dyn Action>>>,

@@ -71,7 +71,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
     lists.into_iter().map(|list| pending_file(project, list)).collect()
 }
 
-fn pending_file(project: &Project, list: &EntryList) -> Result<PendingFile> {
+pub(super) fn pending_file(project: &Project, list: &EntryList) -> Result<PendingFile> {
     let folder = project_folder(project, list.page())?;
     let paths = || {
         check_writable(project, list)?;

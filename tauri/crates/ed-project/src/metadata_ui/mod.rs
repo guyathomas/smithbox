@@ -9,6 +9,7 @@ mod actions;
 mod commands;
 mod lists;
 mod model;
+mod other_editors;
 mod saving;
 
 use std::cmp::Ordering;
@@ -25,6 +26,7 @@ pub use actions::{Reorder, SetEntry, Splice};
 pub use commands::*;
 pub use lists::{EntriesArgs, ListsArgs};
 pub use model::{Entry, EntryField, EntryList, Item, ListKind, Metadata, Page, Place, EDITOR};
+pub use other_editors::{alias_doc, save_alias};
 
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(ProjectEditor));
