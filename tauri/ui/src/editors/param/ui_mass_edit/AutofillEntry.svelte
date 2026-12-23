@@ -1,8 +1,9 @@
 <!-- A filter, an operation or a function with a field for each of its arguments. -->
 <script lang="ts">
   import { Button, Menu, t, TextField } from '$lib/kit'
+  import type { MassEditHelp } from '../../../bindings/ed-param/mass_edit_engine'
   import AutofillArgument from './AutofillArgument.svelte'
-  import type { Help, MassEditHelp } from './engine'
+  import type { Help } from './engine'
 
   interface Props {
     entry: Help
@@ -19,6 +20,10 @@
   let { entry, help, args, disabled, isOperation = false, onchange, onchoose }: Props = $props()
 
   const name = $derived(entry.name || t('PARAM_MassEdit_AutoFill_DefaultFilter'))
+  /** The menu writes the quotes, but those who write on their own have to know. */
+  const tip = $derived(
+    entry.name === 'replacex' ? `${entry.text}\n\n${t('PARAM_MassEdit_AutoFill_Group_Quotes')}` : entry.text,
+  )
   const variables = (index: number) =>
     help.variables.map((variable) => ({
       label: `${variable.name} (${variable.value})`,
@@ -27,7 +32,7 @@
 </script>
 
 <div class="entry">
-  <Button plain {disabled} tip={entry.text} onclick={onchoose}>{name}</Button>
+  <Button plain {disabled} {tip} onclick={onchoose}>{name}</Button>
   {#each entry.args as arg, index (index)}
     <span class="arg">
       <!-- While it is typed, so that the button can be used at once. Nothing is changed by it yet -->

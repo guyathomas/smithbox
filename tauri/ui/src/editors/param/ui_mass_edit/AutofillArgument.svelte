@@ -1,9 +1,10 @@
 <!-- What can give an argument of an operation its value: a function of the row, a variable, or a text as it is. -->
 <script lang="ts">
   import { Button, IconButton, Popup, t, TextField } from '$lib/kit'
+  import type { MassEditHelp } from '../../../bindings/ed-param/mass_edit_engine'
   import { isFilled, writeArgument } from './autofill'
   import AutofillEntry from './AutofillEntry.svelte'
-  import type { Help, MassEditHelp } from './engine'
+  import type { Help } from './engine'
 
   interface Props {
     help: MassEditHelp

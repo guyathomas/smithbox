@@ -1,14 +1,18 @@
-import type { FilterKind, Help, MassEditHelp, OperationKind } from './engine'
+import type {
+  MassEditFilterKind,
+  MassEditHelp,
+  MassEditOperationKind,
+} from '../../../bindings/ed-param/mass_edit_engine'
 
-const helpFor = <K extends string>(kind: K, name: string, ...args: string[]): Help<K> => ({
+const helpFor = <K extends string>(kind: K, name: string, ...args: string[]) => ({
   kind,
   name,
   args,
   text: `About ${name}`,
   forOthers: name.startsWith('aux'),
 })
-const filter = helpFor<FilterKind>
-const operation = helpFor<OperationKind>
+const filter = helpFor<MassEditFilterKind>
+const operation = helpFor<MassEditOperationKind>
 
 /** A few of each kind, for tests. */
 export const help: MassEditHelp = {
@@ -34,10 +38,14 @@ export const help: MassEditHelp = {
     operation('Field', '=', 'new value'),
     operation('Field', '+', 'number'),
     operation('Field', 'replace', 'old text', 'new text'),
+    operation('Field', 'replacex', 'pattern', 'new text'),
+    operation('Variable', '=', 'new value'),
+    operation('Variable', '+', 'number'),
     operation('Argument', 'field', 'field name'),
     operation('Argument', 'self'),
     operation('Argument', 'auxfield', 'project', 'field'),
   ],
-  others: false,
+  others: [],
+  hasCopies: false,
   variables: [{ name: 'speed', value: '3' }],
 }

@@ -8,7 +8,15 @@
   import ScriptOutput from './ScriptOutput.svelte'
   import { pageOf } from './state.svelte'
 
-  let { api, view, onclose }: { api: ProjectApi; view: number; onclose: () => void } = $props()
+  interface Props {
+    api: ProjectApi
+    view: number
+    /** Opens the autofill menu as well, with what a command begins with or nothing. */
+    autofill?: string
+    onclose: () => void
+  }
+
+  let { api, view, autofill, onclose }: Props = $props()
 
   const page = $derived(pageOf(api.id, view))
   const busy = $derived(page.running && t('PARAM_MassEdit_Running'))
@@ -18,6 +26,7 @@
   onMount(async () => {
     await tick()
     input?.focus()
+    if (autofill !== undefined) input?.autofill(autofill)
   })
 
   /** In rem. */

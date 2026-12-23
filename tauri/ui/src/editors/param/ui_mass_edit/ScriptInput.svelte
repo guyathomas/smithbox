@@ -9,15 +9,26 @@
   let { api, page, title, tip }: { api: ProjectApi; page: MassEditPage; title: string; tip: string } = $props()
 
   let field = $state<ReturnType<typeof TextArea>>()
+  let menu = $state<ReturnType<typeof Autofill>>()
 
   export function focus() {
     field?.focus()
+  }
+
+  /** Opens the menu that writes a command. One that was begun takes the place of what is written once it is complete. */
+  export function autofill(begun: string) {
+    void menu?.show(begun)
   }
 </script>
 
 <Section {title} {tip}>
   {#snippet start()}
-    <Autofill {api} part="Command" onfill={(text) => void (page.input += text)} />
+    <Autofill
+      bind:this={menu}
+      {api}
+      part="Command"
+      onfill={(text, begun) => void (page.input = begun ? text : page.input + text)}
+    />
   {/snippet}
   <TextArea
     bind:this={field}

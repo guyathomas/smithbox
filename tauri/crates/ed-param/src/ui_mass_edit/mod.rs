@@ -18,12 +18,18 @@
 //! - All autofill menus shared what was filled in and ticked: rows inverted for the search bar were also inverted in a
 //!   command, where nothing showed it. A tick to invert was ignored by the default filter; now that can't be chosen with it.
 //! - A link with a script (`param/menu/massEditRegex/<script>`) lost what came after a slash.
+//! - A `;` or `:` that was filled in for autofill ended the command or the argument, and a new text for `replacex` that begins
+//!   with a group, such as `$1`, was read as a variable. Autofill writes them so that they are meant as they are.
+//! - Autofill in the menu of a row lost its command, and that of the search for params its search while no param was shown. The
+//!   command is now written behind what is in the palette.
+//! - `Add to Palette` wrote the name of a field without the `\` that its special characters need in a pattern.
 //!
 //! And by choice:
 //! - A click on a row found shows exactly that row, also when others have its ID; and rows that were deleted since leave the
 //!   list. All rows that a change skips can be seen, not only the first 200.
 //! - The popup opens with what was written before, unless the link has a script. The C# cleared it.
-//! - Autofill goes step by step with a way back, instead of menus inside menus.
+//! - Autofill goes step by step with a way back, instead of menus inside menus. From the menus of rows and fields it opens in
+//!   the popup, where its command goes.
 //! - The folder for templates is made when one is saved or the folder is opened, not when the list is read.
 //!
 //! Not there: the tooltips of the entries in the lists of scopes, comparisons, operations and fields. The one that is chosen has

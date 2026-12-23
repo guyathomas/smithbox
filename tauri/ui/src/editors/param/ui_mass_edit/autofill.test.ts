@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
+import type { MassEditHelp } from '../../../bindings/ed-param/mass_edit_engine'
 import { follow, isFilled, sections, write, writeArgument, type Part, type Section } from './autofill'
-import type { MassEditHelp } from './engine'
 import { matches, pageOfCommands } from './filter'
 import { help } from './testing'
 
@@ -19,7 +19,7 @@ function walk(part: Part, picks: Pick[], given: MassEditHelp = help): string {
     const entry = section.entries.find((entry) => entry.name === (invert ? name.slice(1) : name))!
     expect(isFilled(entry, args)).toBe(true)
     expect([invert && !section.canInvert, more && !section.others]).toEqual([false, false])
-    written += write(section, entry, { args, invert, more })
+    written += write(given, section, entry, { args, invert, more })
     now = follow(section, more)
     expect(now.length > 0, `after ${title}`).toBe(at < picks.length - 1)
   })
@@ -97,6 +97,29 @@ test('searches for the lists have no end and no default filter', () => {
   expect(walk('Rows', [['Rows', 'name', '$a']])).toBe('name $a')
   expect(walk('Fields', [['Fields', 'prop', 'hp', '1']])).toBe('prop hp 1')
   expect(sections(help, 'Fields')[0]!.entries.map(({ name }) => name)).toEqual(['prop'])
+})
+
+test('arguments with a meaning of their own', () => {
+  const operation = (...pick: string[]) => walk('Operation', [['Field_Op', ...pick] as unknown as Pick])
+  // They would end the argument
+  expect(operation('replace', 'a:b', 'c;d')).toBe('replace a\\:b:c\\;d;')
+  expect(operation('=', '"1\\;2:"')).toBe('= "1\\;2\\:";')
+  const rows: Pick[] = [
+    ['Param_And_Rows', 'selection', '&&'],
+    ['Rows', 'name', 'a: b'],
+    ['Row_Op', 'paste'],
+  ]
+  expect(walk('Command', rows)).toBe('selection && name a\\: b: paste;')
+  // Nothing is behind the search of a list
+  expect(walk('Rows', [['Rows', 'name', 'a: b']])).toBe('name a: b')
+
+  // They would be variables
+  expect(operation('replacex', '(a)', '$1x')).toBe('replacex (a):"$1x";')
+  expect(operation('replacex', '$', '${n}:')).toBe('replacex "$":"${n}\\:";')
+  expect(operation('replacex', 'a$', '$speed')).toBe('replacex a$:$speed;')
+  expect(operation('=', '$1')).toBe('= $1;')
+  const numbered = { ...help, variables: [{ name: '1', value: 'a' }] }
+  expect(walk('Operation', [['Field_Op', 'replacex', 'a', '$1']], numbered)).toBe('replacex a:$1;')
 })
 
 test('what a command can begin with', () => {

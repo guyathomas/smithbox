@@ -5,8 +5,8 @@ import { ApiError, projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import type { MassEditResult } from '../../../bindings/ed-param/mass_edit_engine'
 import type { MassEditStep, StructuredState } from '../../../bindings/ed-param/ui_mass_edit'
-import type { MassEditResult } from './engine'
 import Autofill from './Autofill.svelte'
 import Panel from './Panel.test.svelte'
 import { isSameQuery, newCondition, pageOf } from './state.svelte'
@@ -61,7 +61,6 @@ async function setup(more: MockHandlers = {}) {
       mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
       return null
     },
-    'param/clipboard': () => null,
     'param/mass-edit/help': () => help,
     'param/mass-edit/apply': ({ script }) => success(`Ran ${script}`),
     'param/mass-edit/preview': ({ script }) => success(`Would run ${script}`),
@@ -266,10 +265,7 @@ test('the autofill menu writes a command step by step', async () => {
 })
 
 test('the autofill of a search bar gives one search', async () => {
-  const mock = mockBackend({
-    'param/clipboard': () => null,
-    'param/mass-edit/help': () => ({ ...help, others: true }),
-  })
+  const mock = mockBackend({ 'param/mass-edit/help': () => ({ ...help, others: ['Other'] }) })
   const onfill = vi.fn()
   const page = await render(Autofill, { api: projectApi(1), part: 'Params', onfill })
   const button = (name: string) => page.getByRole('button', { name, exact: true })
@@ -278,7 +274,7 @@ test('the autofill of a search bar gives one search', async () => {
   await button('modified').click()
   await page.getByRole('textbox', { name: 'auxmodified: project' }).fill('Other')
   await button('auxmodified').click()
-  expect(onfill.mock.calls).toEqual([['modified && auxmodified Other']])
+  expect(onfill.mock.calls).toEqual([['modified && auxmodified Other', '']])
 
   mock.use({
     'param/mass-edit/help': () => {
@@ -488,6 +484,46 @@ test('the popup follows a link to the active view, and shares its script', async
   await expect.element(field).toHaveValue('selection: hp: = 3;')
   await userEvent.keyboard('{Escape}{Escape}')
   await expect.element(popup).not.toBeInTheDocument()
+})
+
+test('the menus of rows and fields open the popup, with the autofill menu or without', async () => {
+  const { sent } = await setup()
+  const { massEditField, massEditRows } = await import('./popup')
+  const api = projectApi(1)
+  const popup = screen.getByRole('dialog', { name: 'PARAM_MassEdit_Header' })
+  const field = popup.getByRole('textbox', { name: 'PARAM_MassEdit_Menu_Input' })
+  massEditRows(api, view, 'Palette')
+  await expect.element(field).toHaveValue('selection: ')
+
+  // A whole command is added to what is there
+  massEditRows(api, view, 'Autofill')
+  const menu = popup.getByRole('dialog', { name: 'PARAM_MassEdit_AutoFill_Add_Command' })
+  await menu.getByRole('button', { name: 'clear', exact: true }).click()
+  await expect.element(field).toHaveValue('selection: clear;')
+  await expect.element(field).toHaveFocus()
+
+  // One for a field takes its place, but only when it is complete
+  massEditField(api, view, 'Autofill', 'a.b c')
+  await expect.element(menu.getByText('selection: a\\.b\\sc:')).toBeVisible()
+  await expect.element(menu.getByRole('button', { name: 'PARAM_MassEdit_AutoFill_Back' })).not.toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(menu).not.toBeInTheDocument()
+  await expect.element(field).toHaveValue('selection: clear;')
+  massEditField(api, view, 'Autofill', 'hp')
+  await menu.getByRole('textbox', { name: '=: new value' }).fill('5')
+  await menu.getByRole('button', { name: '=', exact: true }).click()
+  await expect.element(field).toHaveValue('selection: hp: = 5;')
+  massEditField(api, view, 'Palette', 'hp')
+  await expect.element(field).toHaveValue('selection: hp: ')
+  await userEvent.keyboard('{Escape}{Escape}')
+  await expect.element(popup).not.toBeInTheDocument()
+
+  massEditField(api, view, 'Add', 'mp')
+  expect(pageOf(1, view).input).toBe('selection: hp: mp')
+  pageOf(1, view).input = ''
+  massEditField(api, view, 'Add', 'a b')
+  expect(pageOf(1, view).input).toBe('selection: a\\sb: ')
+  expect([...sent('param/mass-edit/apply'), ...sent('param/mass-edit/preview')]).toEqual([])
 })
 
 test('the shortcuts open the popup and apply the script', async () => {

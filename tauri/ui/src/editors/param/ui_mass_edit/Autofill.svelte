@@ -4,20 +4,21 @@
   import { tick } from 'svelte'
   import type { ProjectApi } from '$lib/api'
   import { Checkbox, ErrorPanel, IconButton, Popup, t } from '$lib/kit'
+  import type { MassEditHelp } from '../../../bindings/ed-param/mass_edit_engine'
   import { follow, isFilled, sections, write, type Part, type Section } from './autofill'
   import AutofillEntry from './AutofillEntry.svelte'
-  import { helpOf, type Help, type MassEditHelp } from './engine'
+  import { helpOf, type Help } from './engine'
 
   interface Props {
     api: ProjectApi
-    part: Part
-    /** Gets what was written once it is complete. */
-    onfill: (text: string) => void
+    part: Exclude<Part, 'Operation'>
+    /** Gets what was written once it is complete, and with what the menu was told to begin. */
+    onfill: (text: string, begun: string) => void
   }
 
   let { api, part, onfill }: Props = $props()
 
-  const titles: Record<Part, string> = {
+  const titles: Record<typeof part, string> = {
     Command: 'PARAM_MassEdit_AutoFill_Add_Command',
     Params: 'PARAM_MassEdit_AutoFill_Select_Params',
     Rows: 'PARAM_MassEdit_AutoFill_Select_Rows',
@@ -41,12 +42,16 @@
 
   const step = $derived(steps.at(-1))
 
-  async function show() {
+  let begun = ''
+
+  /** Opens the menu. When a command is begun, up to its fields, only what is done with them is left to choose. */
+  export async function show(command = '') {
+    begun = command
     open = true
     ;[steps, args, ticked, error] = [[], {}, {}, undefined]
     try {
       help = await helpOf(api)
-      await go([{ written: '', sections: sections(help, part) }])
+      await go([{ written: begun, sections: sections(help, begun ? 'Operation' : part) }])
     } catch (reason) {
       error = reason
     }
@@ -61,11 +66,12 @@
   }
 
   function choose(section: Section, entry: Help, args: string[], invert: boolean, more: boolean) {
-    const written = (step?.written ?? '') + write(section, entry, { args, invert, more })
+    if (!help) return
+    const written = (step?.written ?? '') + write(help, section, entry, { args, invert, more })
     const next = follow(section, more)
     if (next.length) return void go([...steps, { written, sections: next }])
     open = false
-    onfill(written)
+    onfill(written, begun)
   }
 
   function missing(entry: Help, args: string[], invert: boolean): string | false {
@@ -86,18 +92,20 @@
 <Popup bind:open anchor={button} role="dialog" aria-label={t(titles[part])}>
   <div class="autofill" bind:this={box} tabindex="-1" data-focus-home>
     {#if error}
-      <ErrorPanel {error} onretry={show} />
+      <ErrorPanel {error} onretry={() => show(begun)} />
     {:else if !step || !help}
       <p>{t('KIT_Loading')}</p>
     {:else}
       {#if step.written}
         <div class="written">
-          <IconButton
-            plain
-            icon="ChevronLeft"
-            label={t('PARAM_MassEdit_AutoFill_Back')}
-            onclick={() => go(steps.slice(0, -1))}
-          />
+          {#if steps.length > 1}
+            <IconButton
+              plain
+              icon="ChevronLeft"
+              label={t('PARAM_MassEdit_AutoFill_Back')}
+              onclick={() => go(steps.slice(0, -1))}
+            />
+          {/if}
           <code>{step.written}</code>
         </div>
       {/if}
