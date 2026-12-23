@@ -1,0 +1,416 @@
+{
+  "Texts": [
+    {
+      "Text": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": \"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\n  \"SourceModel\": \"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    },\n    {\n      \"ReferenceID\": -5,\n      \"Position\": [\n        0,\n        -0,\n        1E-05\n      ],\n      \"Forward\": [\n        0.0001,\n        1E+09,\n        123456790\n      ],\n      \"Upward\": [\n        0.1,\n        16777216,\n        1E-45\n      ],\n      \"ParentBone\": \"\",\n      \"AttachBone\": \"Bone 1\",\n      \"Color\": [\n        255,\n        0,\n        1,\n        2\n      ],\n      \"FollowAttachBone\": true,\n      \"UseUpwardVector\": true,\n      \"Unk30\": -2147483648,\n      \"Unk34\": 2147483647\n    },\n    {\n      \"ReferenceID\": 32767,\n      \"Position\": [],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": [],\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    },\n    {\n      \"Name\": \"a\",\n      \"MTD\": \"b\",\n      \"Textures\": [\n        {\n          \"ParamName\": null,\n          \"Path\": null,\n          \"TilingScale\": null,\n          \"TilingTypeU\": 0,\n          \"TilingTypeV\": 0,\n          \"Unk14\": 0,\n          \"Unk18\": 0,\n          \"Unk1C\": 0\n        },\n        {\n          \"ParamName\": \"p\",\n          \"Path\": \"q\",\n          \"TilingScale\": [\n            3.4028235E+38,\n            -3.4028235E+38\n          ],\n          \"TilingTypeU\": 5,\n          \"TilingTypeV\": -1,\n          \"Unk14\": 1.5,\n          \"Unk18\": 3E+20,\n          \"Unk1C\": -7E-08\n        }\n      ],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    },\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 5,\n        \"TerminatorLength\": -1,\n        \"Items\": [\n          {\n            \"ID\": null,\n            \"Unk04\": 0,\n            \"Data\": null\n          },\n          {\n            \"ID\": \"GX00\",\n            \"Unk04\": 100,\n            \"Data\": \"AAEC\\u002B/8=\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": \"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\n  \"SourceModel\": \"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    },\n    {\n      \"ReferenceID\": -5,\n      \"Position\": [\n        0,\n        -0,\n        1E-05\n      ],\n      \"Forward\": [\n        0.0001,\n        1E+09,\n        123456790\n      ],\n      \"Upward\": [\n        0.1,\n        16777216,\n        1E-45\n      ],\n      \"ParentBone\": \"\",\n      \"AttachBone\": \"Bone 1\",\n      \"Color\": [\n        255,\n        0,\n        1,\n        2\n      ],\n      \"FollowAttachBone\": true,\n      \"UseUpwardVector\": true,\n      \"Unk30\": -2147483648,\n      \"Unk34\": 2147483647\n    },\n    {\n      \"ReferenceID\": 32767,\n      \"Position\": [],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": [],\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    },\n    {\n      \"Name\": \"a\",\n      \"MTD\": \"b\",\n      \"Textures\": [\n        {\n          \"ParamName\": null,\n          \"Path\": null,\n          \"TilingScale\": null,\n          \"TilingTypeU\": 0,\n          \"TilingTypeV\": 0,\n          \"Unk14\": 0,\n          \"Unk18\": 0,\n          \"Unk1C\": 0\n        },\n        {\n          \"ParamName\": \"p\",\n          \"Path\": \"q\",\n          \"TilingScale\": [\n            3.4028235E+38,\n            -3.4028235E+38\n          ],\n          \"TilingTypeU\": 5,\n          \"TilingTypeV\": -1,\n          \"Unk14\": 1.5,\n          \"Unk18\": 3E+20,\n          \"Unk1C\": -7E-08\n        }\n      ],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    },\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 5,\n        \"TerminatorLength\": -1,\n        \"Items\": [\n          {\n            \"ID\": null,\n            \"Unk04\": 0,\n            \"Data\": null\n          },\n          {\n            \"ID\": \"GX00\",\n            \"Unk04\": 100,\n            \"Data\": \"AAEC\\u002B/8=\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": [\n        -2.364651E-25,\n        -3.330949E+15,\n        2.2302984E-25,\n        3.1226482E+11,\n        1.2540493E+16,\n        5.627288E+34,\n        -8.96388E+23,\n        -2.8326093E-18,\n        9.377788E-22,\n        -2.603006E+36,\n        -22626798,\n        1.790003E+28,\n        -1.6140339E-20,\n        1.290248E+38,\n        0.062540665,\n        27711.877,\n        -6.0835556E-21,\n        7.377004E+30,\n        -1.5974355E+31,\n        -3.1373224E+10,\n        -4.3149843E+32,\n        1.085838E-24,\n        -2.9287123E-28,\n        6.2421464E-08,\n        -1.1932845E-17,\n        -9.176847E+15,\n        -8.877662E-13,\n        4.4467135E+26,\n        1.05709115E+20,\n        3.633275E+19,\n        -3.5748925E-16,\n        3.035671E+18,\n        -3.2909575E+13,\n        1.8214277E-25,\n        3.473862E+10,\n        2.8785089E+13,\n        5.461911E+21,\n        14533415,\n        -48556464,\n        -3.7905133E-26,\n        9728.694,\n        -2.5625467E+24,\n        -2.1000545E+09,\n        -2.4658374E+36,\n        -4.0989384E+12,\n        -0.0008052652,\n        8.579965E-26,\n        2.0714711E-22,\n        -2.0614383E+27,\n        0.11583714,\n        0.0010179862,\n        1.2473358E+28,\n        1.548252E-17,\n        -2.2970637E-38,\n        -8.848608E-34,\n        2.9264866E+23,\n        1.8571075E-21,\n        -1.1653613E+14,\n        1.1959203E+19,\n        -8.628844E+20,\n        -2.977164E+13,\n        3.6233744E+11,\n        127634070,\n        9.1801605E-29,\n        3.890652E-20,\n        -5.4985423E-27,\n        -1.0418164E-21,\n        2.172212E-27,\n        -6.8261724E+10,\n        2.4571087E-19,\n        2.4003533E+20,\n        -14.126404,\n        5.109735E+15,\n        2.6594333E-17,\n        7.6462966E+17,\n        -3.6004145E+09,\n        -2.1565948E-36,\n        -4.682873E+25,\n        -0.00037766722,\n        2.7202798E+09,\n        -2.9882206E-18,\n        -7.7307675E+10,\n        1.9255155E+14,\n        -2.165064E+25,\n        2.1065453E+38,\n        1.779919E-26,\n        -8.035999E+34,\n        -6.7187486E-28,\n        -2.66576E-32,\n        1.3773057E-05,\n        5.4108165E+29,\n        -2.539438E+11,\n        -290648800,\n        -3.3018373E+20,\n        2.0937792E+26,\n        8.6372724E+36,\n        7.029648E+34,\n        -0.0002855818,\n        -5.7593365E-28,\n        -4951793.5,\n        2.7667791E-36,\n        2.6356523E-19,\n        3.7444776E+15,\n        2.8989994E-05,\n        -2.6301123E+21,\n        3.3625855E-16,\n        6.0464734E-21,\n        -1.6438492E+38,\n        8.8534514E-21,\n        3.4311507E-20,\n        -3.399971E+17,\n        2.6394146E-21,\n        -1.8414172E-25,\n        181803090,\n        1.2398226E-28,\n        -1.5454797E+14,\n        763100100,\n        1.4656494E-33,\n        853169.3,\n        1.7424918E+24,\n        -4.6764198E-23,\n        33.132206,\n        -1.2376675E+09,\n        -3.7655928E+31,\n        -9.664175E-29,\n        -1.632647E-05,\n        0.00036233902,\n        4.977933E-18,\n        -3.3090515E-16,\n        3.27022E+29,\n        2.5007358E-30,\n        -7.9949877E+34,\n        3.0062595E+24,\n        -1.0636885E-31,\n        1.1214119E-20,\n        -5.3043705E-11,\n        8.9644226E+36,\n        -1.7427986E-24,\n        -1.070262E+11,\n        -2.9142395E+31,\n        1.20602485E+30,\n        -3.477002E+37,\n        8.72141E-17,\n        -2.8942475E-26,\n        -1.1250922E+29,\n        -4.0892657E+26,\n        -5.0674924E-08,\n        0.061098535,\n        1.7433E-06,\n        -3.9577163E+18,\n        9.189527E+14,\n        7.3470346E-08,\n        359556220,\n        -3.9743686E-06,\n        6.852288E-28,\n        -5.669251E-11,\n        4.1102688E+37,\n        -604.24066,\n        4.1308046E-10,\n        -3.2751823E-18,\n        5.4407233E+31,\n        -8.812313E+36,\n        5.089888E-19,\n        120142.88,\n        9.25935E+11,\n        -3.0171917E-05,\n        1.400472E+30,\n        -5.10452E-29,\n        -5.4613485E-32,\n        -6.2977086E-31,\n        1.5599395E+22,\n        48854444,\n        6.2149744E-23,\n        1.1830605E+34,\n        -3.260444E-19,\n        1.7493237E+22,\n        3.4105494E+22,\n        1.36874E+33,\n        -4.189705E-15,\n        4.31828E-33,\n        1.4503413E+33,\n        1.9909099E-22,\n        -8.7841506E+36,\n        -1.4774613E+22,\n        -3.5759418E+33,\n        -291.07596,\n        1.4055147E-28,\n        -9.179143E+24,\n        -2.16965E+20,\n        0.001327169,\n        3.2228732,\n        -3.8906763E+33,\n        4.268918E-20,\n        -7.996759E+22,\n        -8.024262E-28,\n        2.0947306E-16,\n        -869535,\n        -1.1910129E+29,\n        2.0641892E-32,\n        0.1423111,\n        4.0527035E-09,\n        2.3061136E-07,\n        3.5775633E-13,\n        3.484525E-35,\n        9.0120325E-15,\n        -1296027.1,\n        -1.8604703E-17,\n        -8.696398E+12,\n        2.7373202E-15,\n        -6.7124874E+28,\n        8.725564E+37,\n        1.1243825E+21,\n        8.434142E+10,\n        3.4114486E-27,\n        59195790,\n        142.27739,\n        1.3002427E-36,\n        6.456119E+15,\n        -1.918342E+24,\n        0.00068378536,\n        4.474881E-23,\n        -5.0961717E-05,\n        4.526826E-22,\n        -3.2893392E-33,\n        7.1509326E-18,\n        -1.4515672E-20,\n        -801055900,\n        3.247811E-05,\n        2.912121E-19,\n        6.54255E+14,\n        -4.3894283E+31,\n        2.556482E+17,\n        8.739667E+22,\n        4.675645E+20,\n        8.0290194E-17,\n        -5.1170644E+30,\n        -4.004026E+36,\n        -29.177208,\n        -16409501,\n        3.257133E+32,\n        -3.2767352E-31,\n        8.784757E+32,\n        -3.6565372E-36,\n        1.5758869E+13,\n        40428068,\n        -8.645674E-22,\n        3.1590648E+32,\n        1.8804472E-17,\n        6.4429253E+19,\n        -2.3499324E-36,\n        -2.2944361E+18,\n        5.91616E-16,\n        -6.5854545E-18,\n        -7.104328E+14,\n        -9.762023E-20,\n        8.887763E+20,\n        -1.3520755E-11,\n        2.2783234E-34,\n        2.2195052E+33,\n        -9.016952E-39,\n        1.9941579E+10,\n        -1.0262108E+12,\n        1.0586976E+36,\n        -1.4024821E+22,\n        1.1339082E-07,\n        2.595903E+20,\n        -6.589741E+31,\n        9.911934E-08,\n        -3.3740563E-18,\n        6.329072E-27,\n        -2.2363455E-25,\n        -1.2255164E-37,\n        -1537306.8,\n        7.719981E-25,\n        -9.3034304E-21,\n        3.6570866E-06,\n        2.862015E-08,\n        2.1713576E-16,\n        2.3352713E-25,\n        -2.3021543E-29,\n        8.517024E+19,\n        85.26804,\n        -2.3261605E-26,\n        9.132548E-08,\n        -7.456706E-28,\n        1.43278E-33,\n        -1.9773595E-28,\n        -6.3893707E+19,\n        -0.07356309,\n        1.1741111E-10,\n        1.4658993E-25,\n        4.813495E-05,\n        2.9491673E+18,\n        -5.091678E+22,\n        8.6980663E+15,\n        -1.5149084E-31,\n        4.0087288E+16,\n        1.3112065E+19,\n        -5.186244E-22,\n        -7.3849554,\n        -5.327318,\n        1.3481339E-21,\n        6.695906E+28,\n        -5.31782E-14,\n        7.39734E-12,\n        9.835025E+19,\n        7.8647893E+37,\n        1.1031977E+19,\n        909359.75,\n        -9.643654E-12,\n        -3.5691038E+22,\n        -2.286491E+12,\n        1.1152635E+15,\n        -1.5465528E-09,\n        -2.611438E+20,\n        -2.4264986E+13,\n        0.021475144,\n        11445.08,\n        -2.4080115E-24,\n        55766080,\n        -1.1257892E+37,\n        0.00045392793,\n        -4.339571E-07,\n        -1.607601E+33,\n        1.148843,\n        17367974,\n        -1440080.2,\n        -7.090715E-23,\n        4.7967855E-26,\n        -1.3830869E+20,\n        1.2324634E+35,\n        -9.894937E-29,\n        2.2742621E+18,\n        -2.2110303E+17,\n        108.66661,\n        -2.6682538E-27,\n        -0.0012872181,\n        -1.148088E+30,\n        1.45154605E-27,\n        -122748.945,\n        -2.5986121E-21,\n        4.3645688E-08,\n        -1.1748891E+37,\n        -1.8615305E-26,\n        -6.8929867E-25,\n        -6.2589473E-21,\n        -0.0004031619,\n        -4.8946982E+20,\n        210611.44,\n        4.522483E-25,\n        8.328538E-30,\n        1.8029426E-19,\n        -1.735134E+16,\n        1.7189775E+20,\n        -1.3862261E+20,\n        -5.772752E+14,\n        0.17299171,\n        -6.7452154E-37,\n        3.327987E+20,\n        -1.4821432E-21,\n        -0.0007954228,\n        1.0663923E-22,\n        -4.2397123E-12,\n        1.5391874,\n        4.071272E-29,\n        7.002295E+22,\n        -676434200,\n        5.683373E+09,\n        -7.068856E-31,\n        1.8261153E+23,\n        -1.9003482E-33,\n        1.1680158E+30,\n        1.6606287E-19,\n        2.0267686E-08,\n        -128.99957,\n        2.1771359E+33,\n        5.1709126E+37,\n        3.813126E+27,\n        3.7214747E+30,\n        4.0837844E+12,\n        4.1491344E-29,\n        2.4077833E-24,\n        1.4499436E-37,\n        -1.8350682E-11,\n        -12727929,\n        -3.0129032E+13,\n        -1.2431172E-05,\n        -9.200374E+24,\n        -1.928756E+38,\n        5.1933035E+35,\n        5.020551E-25,\n        2.4240394E+24,\n        336.62766,\n        9.847821E-11,\n        7.0285085E-34,\n        9.069449E-08,\n        -2.3814406E-13\n      ],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": [\n        -2.364651E-25,\n        -3.330949E+15,\n        2.2302984E-25,\n        3.1226482E+11,\n        1.2540493E+16,\n        5.627288E+34,\n        -8.96388E+23,\n        -2.8326093E-18,\n        9.377788E-22,\n        -2.603006E+36,\n        -22626798,\n        1.790003E+28,\n        -1.6140339E-20,\n        1.290248E+38,\n        0.062540665,\n        27711.877,\n        -6.0835556E-21,\n        7.377004E+30,\n        -1.5974355E+31,\n        -3.1373224E+10,\n        -4.3149843E+32,\n        1.085838E-24,\n        -2.9287123E-28,\n        6.2421464E-08,\n        -1.1932845E-17,\n        -9.176847E+15,\n        -8.877662E-13,\n        4.4467135E+26,\n        1.05709115E+20,\n        3.633275E+19,\n        -3.5748925E-16,\n        3.035671E+18,\n        -3.2909575E+13,\n        1.8214277E-25,\n        3.473862E+10,\n        2.8785089E+13,\n        5.461911E+21,\n        14533415,\n        -48556464,\n        -3.7905133E-26,\n        9728.694,\n        -2.5625467E+24,\n        -2.1000545E+09,\n        -2.4658374E+36,\n        -4.0989384E+12,\n        -0.0008052652,\n        8.579965E-26,\n        2.0714711E-22,\n        -2.0614383E+27,\n        0.11583714,\n        0.0010179862,\n        1.2473358E+28,\n        1.548252E-17,\n        -2.2970637E-38,\n        -8.848608E-34,\n        2.9264866E+23,\n        1.8571075E-21,\n        -1.1653613E+14,\n        1.1959203E+19,\n        -8.628844E+20,\n        -2.977164E+13,\n        3.6233744E+11,\n        127634070,\n        9.1801605E-29,\n        3.890652E-20,\n        -5.4985423E-27,\n        -1.0418164E-21,\n        2.172212E-27,\n        -6.8261724E+10,\n        2.4571087E-19,\n        2.4003533E+20,\n        -14.126404,\n        5.109735E+15,\n        2.6594333E-17,\n        7.6462966E+17,\n        -3.6004145E+09,\n        -2.1565948E-36,\n        -4.682873E+25,\n        -0.00037766722,\n        2.7202798E+09,\n        -2.9882206E-18,\n        -7.7307675E+10,\n        1.9255155E+14,\n        -2.165064E+25,\n        2.1065453E+38,\n        1.779919E-26,\n        -8.035999E+34,\n        -6.7187486E-28,\n        -2.66576E-32,\n        1.3773057E-05,\n        5.4108165E+29,\n        -2.539438E+11,\n        -290648800,\n        -3.3018373E+20,\n        2.0937792E+26,\n        8.6372724E+36,\n        7.029648E+34,\n        -0.0002855818,\n        -5.7593365E-28,\n        -4951793.5,\n        2.7667791E-36,\n        2.6356523E-19,\n        3.7444776E+15,\n        2.8989994E-05,\n        -2.6301123E+21,\n        3.3625855E-16,\n        6.0464734E-21,\n        -1.6438492E+38,\n        8.8534514E-21,\n        3.4311507E-20,\n        -3.399971E+17,\n        2.6394146E-21,\n        -1.8414172E-25,\n        181803090,\n        1.2398226E-28,\n        -1.5454797E+14,\n        763100100,\n        1.4656494E-33,\n        853169.3,\n        1.7424918E+24,\n        -4.6764198E-23,\n        33.132206,\n        -1.2376675E+09,\n        -3.7655928E+31,\n        -9.664175E-29,\n        -1.632647E-05,\n        0.00036233902,\n        4.977933E-18,\n        -3.3090515E-16,\n        3.27022E+29,\n        2.5007358E-30,\n        -7.9949877E+34,\n        3.0062595E+24,\n        -1.0636885E-31,\n        1.1214119E-20,\n        -5.3043705E-11,\n        8.9644226E+36,\n        -1.7427986E-24,\n        -1.070262E+11,\n        -2.9142395E+31,\n        1.20602485E+30,\n        -3.477002E+37,\n        8.72141E-17,\n        -2.8942475E-26,\n        -1.1250922E+29,\n        -4.0892657E+26,\n        -5.0674924E-08,\n        0.061098535,\n        1.7433E-06,\n        -3.9577163E+18,\n        9.189527E+14,\n        7.3470346E-08,\n        359556220,\n        -3.9743686E-06,\n        6.852288E-28,\n        -5.669251E-11,\n        4.1102688E+37,\n        -604.24066,\n        4.1308046E-10,\n        -3.2751823E-18,\n        5.4407233E+31,\n        -8.812313E+36,\n        5.089888E-19,\n        120142.88,\n        9.25935E+11,\n        -3.0171917E-05,\n        1.400472E+30,\n        -5.10452E-29,\n        -5.4613485E-32,\n        -6.2977086E-31,\n        1.5599395E+22,\n        48854444,\n        6.2149744E-23,\n        1.1830605E+34,\n        -3.260444E-19,\n        1.7493237E+22,\n        3.4105494E+22,\n        1.36874E+33,\n        -4.189705E-15,\n        4.31828E-33,\n        1.4503413E+33,\n        1.9909099E-22,\n        -8.7841506E+36,\n        -1.4774613E+22,\n        -3.5759418E+33,\n        -291.07596,\n        1.4055147E-28,\n        -9.179143E+24,\n        -2.16965E+20,\n        0.001327169,\n        3.2228732,\n        -3.8906763E+33,\n        4.268918E-20,\n        -7.996759E+22,\n        -8.024262E-28,\n        2.0947306E-16,\n        -869535,\n        -1.1910129E+29,\n        2.0641892E-32,\n        0.1423111,\n        4.0527035E-09,\n        2.3061136E-07,\n        3.5775633E-13,\n        3.484525E-35,\n        9.0120325E-15,\n        -1296027.1,\n        -1.8604703E-17,\n        -8.696398E+12,\n        2.7373202E-15,\n        -6.7124874E+28,\n        8.725564E+37,\n        1.1243825E+21,\n        8.434142E+10,\n        3.4114486E-27,\n        59195790,\n        142.27739,\n        1.3002427E-36,\n        6.456119E+15,\n        -1.918342E+24,\n        0.00068378536,\n        4.474881E-23,\n        -5.0961717E-05,\n        4.526826E-22,\n        -3.2893392E-33,\n        7.1509326E-18,\n        -1.4515672E-20,\n        -801055900,\n        3.247811E-05,\n        2.912121E-19,\n        6.54255E+14,\n        -4.3894283E+31,\n        2.556482E+17,\n        8.739667E+22,\n        4.675645E+20,\n        8.0290194E-17,\n        -5.1170644E+30,\n        -4.004026E+36,\n        -29.177208,\n        -16409501,\n        3.257133E+32,\n        -3.2767352E-31,\n        8.784757E+32,\n        -3.6565372E-36,\n        1.5758869E+13,\n        40428068,\n        -8.645674E-22,\n        3.1590648E+32,\n        1.8804472E-17,\n        6.4429253E+19,\n        -2.3499324E-36,\n        -2.2944361E+18,\n        5.91616E-16,\n        -6.5854545E-18,\n        -7.104328E+14,\n        -9.762023E-20,\n        8.887763E+20,\n        -1.3520755E-11,\n        2.2783234E-34,\n        2.2195052E+33,\n        -9.016952E-39,\n        1.9941579E+10,\n        -1.0262108E+12,\n        1.0586976E+36,\n        -1.4024821E+22,\n        1.1339082E-07,\n        2.595903E+20,\n        -6.589741E+31,\n        9.911934E-08,\n        -3.3740563E-18,\n        6.329072E-27,\n        -2.2363455E-25,\n        -1.2255164E-37,\n        -1537306.8,\n        7.719981E-25,\n        -9.3034304E-21,\n        3.6570866E-06,\n        2.862015E-08,\n        2.1713576E-16,\n        2.3352713E-25,\n        -2.3021543E-29,\n        8.517024E+19,\n        85.26804,\n        -2.3261605E-26,\n        9.132548E-08,\n        -7.456706E-28,\n        1.43278E-33,\n        -1.9773595E-28,\n        -6.3893707E+19,\n        -0.07356309,\n        1.1741111E-10,\n        1.4658993E-25,\n        4.813495E-05,\n        2.9491673E+18,\n        -5.091678E+22,\n        8.6980663E+15,\n        -1.5149084E-31,\n        4.0087288E+16,\n        1.3112065E+19,\n        -5.186244E-22,\n        -7.3849554,\n        -5.327318,\n        1.3481339E-21,\n        6.695906E+28,\n        -5.31782E-14,\n        7.39734E-12,\n        9.835025E+19,\n        7.8647893E+37,\n        1.1031977E+19,\n        909359.75,\n        -9.643654E-12,\n        -3.5691038E+22,\n        -2.286491E+12,\n        1.1152635E+15,\n        -1.5465528E-09,\n        -2.611438E+20,\n        -2.4264986E+13,\n        0.021475144,\n        11445.08,\n        -2.4080115E-24,\n        55766080,\n        -1.1257892E+37,\n        0.00045392793,\n        -4.339571E-07,\n        -1.607601E+33,\n        1.148843,\n        17367974,\n        -1440080.2,\n        -7.090715E-23,\n        4.7967855E-26,\n        -1.3830869E+20,\n        1.2324634E+35,\n        -9.894937E-29,\n        2.2742621E+18,\n        -2.2110303E+17,\n        108.66661,\n        -2.6682538E-27,\n        -0.0012872181,\n        -1.148088E+30,\n        1.45154605E-27,\n        -122748.945,\n        -2.5986121E-21,\n        4.3645688E-08,\n        -1.1748891E+37,\n        -1.8615305E-26,\n        -6.8929867E-25,\n        -6.2589473E-21,\n        -0.0004031619,\n        -4.8946982E+20,\n        210611.44,\n        4.522483E-25,\n        8.328538E-30,\n        1.8029426E-19,\n        -1.735134E+16,\n        1.7189775E+20,\n        -1.3862261E+20,\n        -5.772752E+14,\n        0.17299171,\n        -6.7452154E-37,\n        3.327987E+20,\n        -1.4821432E-21,\n        -0.0007954228,\n        1.0663923E-22,\n        -4.2397123E-12,\n        1.5391874,\n        4.071272E-29,\n        7.002295E+22,\n        -676434200,\n        5.683373E+09,\n        -7.068856E-31,\n        1.8261153E+23,\n        -1.9003482E-33,\n        1.1680158E+30,\n        1.6606287E-19,\n        2.0267686E-08,\n        -128.99957,\n        2.1771359E+33,\n        5.1709126E+37,\n        3.813126E+27,\n        3.7214747E+30,\n        4.0837844E+12,\n        4.1491344E-29,\n        2.4077833E-24,\n        1.4499436E-37,\n        -1.8350682E-11,\n        -12727929,\n        -3.0129032E+13,\n        -1.2431172E-05,\n        -9.200374E+24,\n        -1.928756E+38,\n        5.1933035E+35,\n        5.020551E-25,\n        2.4240394E+24,\n        336.62766,\n        9.847821E-11,\n        7.0285085E-34,\n        9.069449E-08,\n        -2.3814406E-13\n      ],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{\r\n  \"Format\": \"SmithboxModelData\",\r\n  \"Version\": 1,\r\n  \"Game\": \"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\r\n  \"SourceModel\": \"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\r\n  \"Dummies\": [\r\n    {\r\n      \"ReferenceID\": 0,\r\n      \"Position\": null,\r\n      \"Forward\": null,\r\n      \"Upward\": null,\r\n      \"ParentBone\": null,\r\n      \"AttachBone\": null,\r\n      \"Color\": null,\r\n      \"FollowAttachBone\": false,\r\n      \"UseUpwardVector\": false,\r\n      \"Unk30\": 0,\r\n      \"Unk34\": 0\r\n    },\r\n    {\r\n      \"ReferenceID\": -5,\r\n      \"Position\": [\r\n        0,\r\n        -0,\r\n        1E-05\r\n      ],\r\n      \"Forward\": [\r\n        0.0001,\r\n        1E+09,\r\n        123456790\r\n      ],\r\n      \"Upward\": [\r\n        0.1,\r\n        16777216,\r\n        1E-45\r\n      ],\r\n      \"ParentBone\": \"\",\r\n      \"AttachBone\": \"Bone 1\",\r\n      \"Color\": [\r\n        255,\r\n        0,\r\n        1,\r\n        2\r\n      ],\r\n      \"FollowAttachBone\": true,\r\n      \"UseUpwardVector\": true,\r\n      \"Unk30\": -2147483648,\r\n      \"Unk34\": 2147483647\r\n    },\r\n    {\r\n      \"ReferenceID\": 32767,\r\n      \"Position\": [],\r\n      \"Forward\": null,\r\n      \"Upward\": null,\r\n      \"ParentBone\": null,\r\n      \"AttachBone\": null,\r\n      \"Color\": [],\r\n      \"FollowAttachBone\": false,\r\n      \"UseUpwardVector\": false,\r\n      \"Unk30\": 0,\r\n      \"Unk34\": 0\r\n    }\r\n  ],\r\n  \"Materials\": [\r\n    {\r\n      \"Name\": null,\r\n      \"MTD\": null,\r\n      \"Textures\": [],\r\n      \"GX\": null\r\n    },\r\n    {\r\n      \"Name\": \"a\",\r\n      \"MTD\": \"b\",\r\n      \"Textures\": [\r\n        {\r\n          \"ParamName\": null,\r\n          \"Path\": null,\r\n          \"TilingScale\": null,\r\n          \"TilingTypeU\": 0,\r\n          \"TilingTypeV\": 0,\r\n          \"Unk14\": 0,\r\n          \"Unk18\": 0,\r\n          \"Unk1C\": 0\r\n        },\r\n        {\r\n          \"ParamName\": \"p\",\r\n          \"Path\": \"q\",\r\n          \"TilingScale\": [\r\n            3.4028235E+38,\r\n            -3.4028235E+38\r\n          ],\r\n          \"TilingTypeU\": 5,\r\n          \"TilingTypeV\": -1,\r\n          \"Unk14\": 1.5,\r\n          \"Unk18\": 3E+20,\r\n          \"Unk1C\": -7E-08\r\n        }\r\n      ],\r\n      \"GX\": {\r\n        \"TerminatorID\": 0,\r\n        \"TerminatorLength\": 0,\r\n        \"Items\": []\r\n      }\r\n    },\r\n    {\r\n      \"Name\": null,\r\n      \"MTD\": null,\r\n      \"Textures\": [],\r\n      \"GX\": {\r\n        \"TerminatorID\": 5,\r\n        \"TerminatorLength\": -1,\r\n        \"Items\": [\r\n          {\r\n            \"ID\": null,\r\n            \"Unk04\": 0,\r\n            \"Data\": null\r\n          },\r\n          {\r\n            \"ID\": \"GX00\",\r\n            \"Unk04\": 100,\r\n            \"Data\": \"AAEC\\u002B/8=\"\r\n          }\r\n        ]\r\n      }\r\n    }\r\n  ]\r\n}",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": \"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\n  \"SourceModel\": \"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    },\n    {\n      \"ReferenceID\": -5,\n      \"Position\": [\n        0,\n        -0,\n        1E-05\n      ],\n      \"Forward\": [\n        0.0001,\n        1E+09,\n        123456790\n      ],\n      \"Upward\": [\n        0.1,\n        16777216,\n        1E-45\n      ],\n      \"ParentBone\": \"\",\n      \"AttachBone\": \"Bone 1\",\n      \"Color\": [\n        255,\n        0,\n        1,\n        2\n      ],\n      \"FollowAttachBone\": true,\n      \"UseUpwardVector\": true,\n      \"Unk30\": -2147483648,\n      \"Unk34\": 2147483647\n    },\n    {\n      \"ReferenceID\": 32767,\n      \"Position\": [],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": [],\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    },\n    {\n      \"Name\": \"a\",\n      \"MTD\": \"b\",\n      \"Textures\": [\n        {\n          \"ParamName\": null,\n          \"Path\": null,\n          \"TilingScale\": null,\n          \"TilingTypeU\": 0,\n          \"TilingTypeV\": 0,\n          \"Unk14\": 0,\n          \"Unk18\": 0,\n          \"Unk1C\": 0\n        },\n        {\n          \"ParamName\": \"p\",\n          \"Path\": \"q\",\n          \"TilingScale\": [\n            3.4028235E+38,\n            -3.4028235E+38\n          ],\n          \"TilingTypeU\": 5,\n          \"TilingTypeV\": -1,\n          \"Unk14\": 1.5,\n          \"Unk18\": 3E+20,\n          \"Unk1C\": -7E-08\n        }\n      ],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    },\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 5,\n        \"TerminatorLength\": -1,\n        \"Items\": [\n          {\n            \"ID\": null,\n            \"Unk04\": 0,\n            \"Data\": null\n          },\n          {\n            \"ID\": \"GX00\",\n            \"Unk04\": 100,\n            \"Data\": \"AAEC\\u002B/8=\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{\"Format\":\"SmithboxModelData\",\"Version\":1,\"Game\":\"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\"SourceModel\":\"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\"Dummies\":[{\"ReferenceID\":0,\"Position\":null,\"Forward\":null,\"Upward\":null,\"ParentBone\":null,\"AttachBone\":null,\"Color\":null,\"FollowAttachBone\":false,\"UseUpwardVector\":false,\"Unk30\":0,\"Unk34\":0},{\"ReferenceID\":-5,\"Position\":[0,-0,1E-05],\"Forward\":[0.0001,1E+09,123456790],\"Upward\":[0.1,16777216,1E-45],\"ParentBone\":\"\",\"AttachBone\":\"Bone 1\",\"Color\":[255,0,1,2],\"FollowAttachBone\":true,\"UseUpwardVector\":true,\"Unk30\":-2147483648,\"Unk34\":2147483647},{\"ReferenceID\":32767,\"Position\":[],\"Forward\":null,\"Upward\":null,\"ParentBone\":null,\"AttachBone\":null,\"Color\":[],\"FollowAttachBone\":false,\"UseUpwardVector\":false,\"Unk30\":0,\"Unk34\":0}],\"Materials\":[{\"Name\":null,\"MTD\":null,\"Textures\":[],\"GX\":null},{\"Name\":\"a\",\"MTD\":\"b\",\"Textures\":[{\"ParamName\":null,\"Path\":null,\"TilingScale\":null,\"TilingTypeU\":0,\"TilingTypeV\":0,\"Unk14\":0,\"Unk18\":0,\"Unk1C\":0},{\"ParamName\":\"p\",\"Path\":\"q\",\"TilingScale\":[3.4028235E+38,-3.4028235E+38],\"TilingTypeU\":5,\"TilingTypeV\":-1,\"Unk14\":1.5,\"Unk18\":3E+20,\"Unk1C\":-7E-08}],\"GX\":{\"TerminatorID\":0,\"TerminatorLength\":0,\"Items\":[]}},{\"Name\":null,\"MTD\":null,\"Textures\":[],\"GX\":{\"TerminatorID\":5,\"TerminatorLength\":-1,\"Items\":[{\"ID\":null,\"Unk04\":0,\"Data\":null},{\"ID\":\"GX00\",\"Unk04\":100,\"Data\":\"AAEC\\u002B/8=\"}]}}]}",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": \"Demon\\u0027s Souls \\u003C1\\u003E \\u0026 \\u00222\\u0022 \\u002B \\u00603\\u0060\",\n  \"SourceModel\": \"c1000 \\\\ \\u65E5\\u672C \\u00E9 \\uD83D\\uDE00 \\t\\n\\u007F\\u2028\",\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    },\n    {\n      \"ReferenceID\": -5,\n      \"Position\": [\n        0,\n        -0,\n        1E-05\n      ],\n      \"Forward\": [\n        0.0001,\n        1E+09,\n        123456790\n      ],\n      \"Upward\": [\n        0.1,\n        16777216,\n        1E-45\n      ],\n      \"ParentBone\": \"\",\n      \"AttachBone\": \"Bone 1\",\n      \"Color\": [\n        255,\n        0,\n        1,\n        2\n      ],\n      \"FollowAttachBone\": true,\n      \"UseUpwardVector\": true,\n      \"Unk30\": -2147483648,\n      \"Unk34\": 2147483647\n    },\n    {\n      \"ReferenceID\": 32767,\n      \"Position\": [],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": [],\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    },\n    {\n      \"Name\": \"a\",\n      \"MTD\": \"b\",\n      \"Textures\": [\n        {\n          \"ParamName\": null,\n          \"Path\": null,\n          \"TilingScale\": null,\n          \"TilingTypeU\": 0,\n          \"TilingTypeV\": 0,\n          \"Unk14\": 0,\n          \"Unk18\": 0,\n          \"Unk1C\": 0\n        },\n        {\n          \"ParamName\": \"p\",\n          \"Path\": \"q\",\n          \"TilingScale\": [\n            3.4028235E+38,\n            -3.4028235E+38\n          ],\n          \"TilingTypeU\": 5,\n          \"TilingTypeV\": -1,\n          \"Unk14\": 1.5,\n          \"Unk18\": 3E+20,\n          \"Unk1C\": -7E-08\n        }\n      ],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    },\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 5,\n        \"TerminatorLength\": -1,\n        \"Items\": [\n          {\n            \"ID\": null,\n            \"Unk04\": 0,\n            \"Data\": null\n          },\n          {\n            \"ID\": \"GX00\",\n            \"Unk04\": 100,\n            \"Data\": \"AAEC\\u002B/8=\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{}",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": " \t\r\n{ }\n",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Format\": \"SmithboxModelData\", \"Version\": 7 }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 7,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Format\": \"Other\" }",
+      "Written": null,
+      "IsOther": true
+    },
+    {
+      "Text": "{ \"Format\": null }",
+      "Written": null,
+      "IsOther": true
+    },
+    {
+      "Text": "{ \"Format\": \"smithboxmodeldata\" }",
+      "Written": null,
+      "IsOther": true
+    },
+    {
+      "Text": "{ \"format\": \"Other\" }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": null }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": \"1\" }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 2147483648 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": -2147483648 }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": -2147483648,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 1.0 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 1e0 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": -0 }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 0,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": true }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 01 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": +1 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 2, \"Version\": 3 }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 3,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Version\": 2, \"Version\": null }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": \"a\", \"Game\": null, \"SourceModel\": null, \"SourceModel\": \"b\" }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": \"b\",\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": 1 }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": [\"a\"] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"\\u0047ame\": \"\\u00e9\\ud83d\\ude00\\/\" }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": \"\\u00E9\\uD83D\\uDE00/\",\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": \"\\ud83d\" }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Other\": \"\\ud83d\" }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": \"\\x\" }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": \"a\tb\" }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": null, \"Materials\": null }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": {} }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ [] ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ {} ], \"Dummies\": [] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"Textures\": null, \"GX\": null } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"GX\": {} }, { \"GX\": { \"Items\": [ {} ] } }, { \"GX\": [] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"GX\": {} }, { \"GX\": { \"Items\": [ {} ] } } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    },\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 0,\n        \"TerminatorLength\": 0,\n        \"Items\": [\n          {\n            \"ID\": null,\n            \"Unk04\": 0,\n            \"Data\": null\n          }\n        ]\n      }\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"GX\": { \"Items\": [ {} ], \"Items\": [] }, \"GX\": { \"TerminatorID\": 3 } } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": [\n    {\n      \"Name\": null,\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": {\n        \"TerminatorID\": 3,\n        \"TerminatorLength\": 0,\n        \"Items\": []\n      }\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"New\": { \"a\": [1, 2, { \"b\": null }] }, \"$id\": \"1\", \"$type\": \"x\", \"Materials\": [ { \"New\": 1e999, \"Name\": \"n\" } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": [\n    {\n      \"Name\": \"n\",\n      \"MTD\": null,\n      \"Textures\": [],\n      \"GX\": null\n    }\n  ]\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"ReferenceID\": 32767 } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 32767,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"ReferenceID\": 32768 } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"ReferenceID\": -32769 } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"ReferenceID\": 1.5 } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"FollowAttachBone\": 1 } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"FollowAttachBone\": null } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"UseUpwardVector\": \"true\" } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": null } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": 1 } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1, null] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [\"1\"] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [\"NaN\"] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [NaN] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1, 2.50, 3E+2, -0, -0.0, 1e-60, 0.1000000014901161] } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": [\n        1,\n        2.5,\n        300,\n        -0,\n        -0,\n        0,\n        0.1\n      ],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1.00000017881393432617187499, 1.00000017881393432617187500, 1.00000017881393432617187501, 16777217, 16777219, 340282346638528859811704183484516925440] } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": [\n        1.0000001,\n        1.0000002,\n        1.0000002,\n        16777216,\n        16777220,\n        3.4028235E+38\n      ],\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": null,\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1.] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [.5] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1,] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [-] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Color\": [1, 2.0] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Color\": [1, 99999999999] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Color\": [null] } ] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Color\": [1, 2, 3, 4, 5] } ] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [\n    {\n      \"ReferenceID\": 0,\n      \"Position\": null,\n      \"Forward\": null,\n      \"Upward\": null,\n      \"ParentBone\": null,\n      \"AttachBone\": null,\n      \"Color\": [\n        1,\n        2,\n        3,\n        4,\n        5\n      ],\n      \"FollowAttachBone\": false,\n      \"UseUpwardVector\": false,\n      \"Unk30\": 0,\n      \"Unk34\": 0\n    }\n  ],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"x\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]] }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"x\": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]] }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "null",
+      "Written": null,
+      "IsOther": true
+    },
+    {
+      "Text": "[]",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "1",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "\"a\"",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{} {}",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{} x",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ } // c",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"Game\": \"a\", }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ 'Game': \"a\" }",
+      "Written": null,
+      "IsOther": false
+    },
+    {
+      "Text": "{ \"x\": \"[[[[\\\"[[\" }",
+      "Written": "{\n  \"Format\": \"SmithboxModelData\",\n  \"Version\": 1,\n  \"Game\": null,\n  \"SourceModel\": null,\n  \"Dummies\": [],\n  \"Materials\": []\n}",
+      "IsOther": false
+    }
+  ],
+  "Crashing": [
+    {
+      "Text": "{ \"Dummies\": [ null ] }",
+      "Read": null,
+      "Used": "NullReferenceException"
+    },
+    {
+      "Text": "{ \"Materials\": [ null ] }",
+      "Read": "NullReferenceException",
+      "Used": "NullReferenceException"
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"Textures\": [ null ] } ] }",
+      "Read": null,
+      "Used": "NullReferenceException"
+    },
+    {
+      "Text": "{ \"Materials\": [ { \"GX\": { \"Items\": null } } ] }",
+      "Read": null,
+      "Used": "NullReferenceException"
+    },
+    {
+      "Text": "{ \"Dummies\": [ { \"Position\": [1e40] } ] }",
+      "Read": null,
+      "Used": "ArgumentException"
+    }
+  ]
+}

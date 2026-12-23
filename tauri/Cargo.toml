@@ -29,6 +29,7 @@ sb-scripts = { path = "crates/sb-scripts" }
 sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 ed-map = { path = "crates/ed-map" }
+ed-model = { path = "crates/ed-model" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
 ed-tae = { path = "crates/ed-tae" }

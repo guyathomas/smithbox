@@ -20,6 +20,7 @@ use sb_contract::Registry;
 
 pub use commands::{FieldsPanel, PinChange};
 pub use provider::{ROW, STAY};
+pub(crate) use rows::comparable;
 
 pub fn register(r: &mut Registry) {
     r.provider(ROW, Arc::new(provider::ParamFields));
