@@ -38,7 +38,7 @@ pub fn set_alias(cx: &TaskContext, item: u32, name: &str) -> Result<()> {
         if let Ok(file) = data.file(item) {
             return Ok((AliasType::MapNames, file.name.clone()));
         }
-        let at = data.find(item)?;
+        let at = data.find_event(item)?;
         Ok((AliasType::Events, event_key(at.file, at.event.event())))
     })?;
     let report = save_alias(cx, of, &id, name, &[])?;

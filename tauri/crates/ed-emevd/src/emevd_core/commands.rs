@@ -142,8 +142,8 @@ pub struct EventInfo {
 #[ts(rename = "EmevdEvent")]
 pub struct EventDetails {
     pub version: u32,
-    /// Also those of the files whose events it can start.
-    pub docs: Vec<DocId>,
+    /// Also those of the files whose events it can start. Null while one of them isn't read, when any change can be the one that does it.
+    pub docs: Option<Vec<DocId>>,
     pub file: u32,
     pub info: EventInfo,
     pub lines: Vec<LineInfo>,
@@ -186,6 +186,8 @@ pub struct ArgInfo {
     pub name: String,
     /// `u8`, `s32`, `f32`
     pub r#type: String,
+    /// Null for a decimal that is infinite or no number.
+    #[ts(type = "number | null")]
     pub value: f64,
     /// The name of the value, when it is one of a list.
     pub value_name: Option<String>,
@@ -544,7 +546,7 @@ fn arg_info(data: &EmevdData, line: &Line, arg: &DecodedArg) -> ArgInfo {
 
 fn event(project: &Project, args: OfEvent) -> Result<EventDetails> {
     let data = EmevdData::of(project)?;
-    let at = data.find(args.event)?;
+    let at = data.find_event(args.event)?;
     let (content, doc) = (at.content, at.event);
     let script = data.script(content, doc.event());
     let line = |(line, uid): (&Line, &u32)| LineInfo {
@@ -568,9 +570,10 @@ fn event(project: &Project, args: OfEvent) -> Result<EventDetails> {
         detail: problem.detail,
     });
     let shared = data.files().iter().filter(|file| file.id != at.file.id && data.is_shared(file));
+    let shared: Option<Vec<_>> = shared.map(EventFile::doc).collect();
     Ok(EventDetails {
         version: project.version(),
-        docs: docs(project, [content.doc].into_iter().chain(shared.filter_map(EventFile::doc))),
+        docs: shared.map(|shared| docs(project, [content.doc].into_iter().chain(shared))),
         file: at.file.id,
         info: event_info(project, at.file, content, doc, content.status(doc)),
         lines: script.lines.iter().zip(doc.lines()).map(line).collect(),
@@ -629,7 +632,7 @@ fn catalog(project: &Project, (): ()) -> Result<CatalogInfo> {
 
 fn suggest_id(project: &Project, args: SuggestId) -> Result<SuggestedId> {
     let data = EmevdData::of(project)?;
-    let after = args.after.map(|after| data.find(after)).transpose()?;
+    let after = args.after.map(|after| data.find_event(after)).transpose()?;
     Ok(SuggestedId { id: edits::suggested_id(data.file(args.file)?.read()?, after.map(|after| after.event.event())) })
 }
 
@@ -642,7 +645,7 @@ fn check_id(project: &Project, args: CheckId) -> Result<Option<String>> {
 /// How many lines of its file start the event by its ID.
 fn calls(project: &Project, args: OfEvent) -> Result<usize> {
     let data = EmevdData::of(project)?;
-    let at = data.find(args.event)?;
+    let at = data.find_event(args.event)?;
     Ok(edits::calls_to(data, at.content, at.event.event().id).len())
 }
 
@@ -688,7 +691,7 @@ fn insert_lines(project: &mut Project, args: InsertLines) -> Result<Option<Chang
             NewLines::Instruction { bank, id } => {
                 let data = EmevdData::of(project)?;
                 let def = edits::find_def(data, bank, id)?;
-                let content = data.find(args.event)?.content;
+                let content = data.find_event(args.event)?.content;
                 (vec![ClipLine::new(data.layouts(content), def)], edits::insert_name(project, def))
             }
         };
@@ -739,7 +742,7 @@ fn delete_event(project: &mut Project, args: EditEvent) -> Result<Option<Changes
     let mut found = None;
     let changes = run(project, args.view, |project| {
         let data = EmevdData::of(project)?;
-        let at = data.find(args.event)?;
+        let at = data.find_event(args.event)?;
         let (id, own) = (at.event.event().id, at.event.lines());
         // Its own go with it. C# counts them too
         let calls = edits::calls_to(data, at.content, id).iter().filter(|(line, _)| !own.contains(line)).count();

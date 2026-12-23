@@ -208,6 +208,15 @@ impl EmevdData {
         find().ok_or_else(|| AppError::not_found("The event or line isn't there any more"))
     }
 
+    /// As [`find`](Self::find), but not of a line.
+    pub fn find_event(&self, uid: u32) -> Result<Place<'_>> {
+        let place = self.find(uid)?;
+        if place.line.is_some() {
+            return Err(AppError::invalid("That is a line, not an event"));
+        }
+        Ok(place)
+    }
+
     /// The files with the events that others start. They are read when the editor is loaded.
     pub(super) fn shared_files(game: ProjectType) -> &'static [&'static str] {
         match game {

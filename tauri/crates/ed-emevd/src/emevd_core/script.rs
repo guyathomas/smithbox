@@ -209,8 +209,18 @@ impl<'a> Line<'a> {
         self.call_target.filter(|id| *id >= 0 && !self.call_target_is_param)
     }
 
-    /// The param that an argument is a row of, picked by another argument when it has a selector.
+    /// The param that an argument is a row of, picked by another argument when it has a selector. `None` when a parameter of the event
+    /// writes that one, as only the event's caller knows it then (`EmevdRoleLinks.ParamOf`).
     pub fn param_name(&self, arg: &DecodedArg<'a>) -> Option<&'a str> {
+        let selector = arg.def.role_selector.and_then(|selector| usize::try_from(selector).ok());
+        if selector.is_some_and(|selector| self.param(selector).is_some()) {
+            return None;
+        }
+        self.param_name_in_file(arg)
+    }
+
+    /// The same by what the file has, whatever the caller writes there (`EmevdMassEdit.ParamOf`).
+    pub fn param_name_in_file(&self, arg: &DecodedArg<'a>) -> Option<&'a str> {
         if arg.def.role != ArgRole::Param {
             return None;
         }

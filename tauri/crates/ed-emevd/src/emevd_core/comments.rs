@@ -8,6 +8,7 @@
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Display;
+use std::sync::Arc;
 
 use indexmap::IndexMap;
 use sb_contract::{Project, Result, TaskContext};
@@ -23,7 +24,7 @@ use super::{text_of, words};
 const EVENT: &str = "event";
 
 /// By event ID, then by place. The texts are null in no file that this program wrote.
-pub(super) type StoredComments = IndexMap<String, Option<IndexMap<String, Option<String>>>>;
+type StoredComments = IndexMap<String, Option<IndexMap<String, Option<String>>>>;
 
 /// The comments of an open file.
 #[derive(Debug, Default)]
@@ -32,26 +33,43 @@ pub(super) struct FileComments {
     texts: HashMap<u32, String>,
     /// Those whose place wasn't there, as the file was changed by another program. They are kept while no other has the place.
     lost: IndexMap<String, IndexMap<String, String>>,
-    /// Goes up with every change.
-    changes: u64,
-    /// `changes` when they were written the last time.
-    written: u64,
+    /// What a save would have written when they were read or written the last time. As long as it is the same, there is nothing to
+    /// write.
+    known: Option<String>,
+    on_disk: OnDisk,
+}
+
+/// The file with the comments, when it was read or written the last time.
+#[derive(Debug, Default, Clone, PartialEq)]
+enum OnDisk {
+    #[default]
+    Missing,
+    Found(Arc<[u8]>),
+    /// It couldn't be opened, or isn't one with comments.
+    Unread,
+}
+
+/// The comments of a file that is being read.
+#[derive(Default)]
+pub(super) struct ReadComments {
+    stored: Option<StoredComments>,
+    on_disk: OnDisk,
 }
 
 fn path_of(name: &str) -> Result<VfsPath> {
     VfsPath::new(&format!("/.smithbox/Project/EMEVD/Comments/{name}.json"))
 }
 
-/// The comments of a file, or `None` when it has none. What can't be read is in the log.
-pub(super) fn read(files: &ProjectFiles, name: &str, text: &Text) -> Option<StoredComments> {
-    let path = path_of(name).ok()?;
+/// The comments of a file. What can't be read is in the log.
+pub(super) fn read(files: &ProjectFiles, name: &str, text: &Text) -> ReadComments {
+    let Ok(path) = path_of(name) else { return ReadComments::default() };
     let read = || -> Result<_> {
-        let Some(data) = files.project().try_read(&path)? else { return Ok(None) };
-        parse(&data)
+        let Some(data) = files.project().try_read(&path)? else { return Ok(ReadComments::default()) };
+        Ok(ReadComments { stored: parse(&data)?, on_disk: OnDisk::Found(data) })
     };
     read().unwrap_or_else(|error| {
         tracing::error!("{}: {error}", text("EMEVD_Comments_Failed_Load", &[path.as_str()]));
-        None
+        ReadComments { stored: None, on_disk: OnDisk::Unread }
     })
 }
 
@@ -71,8 +89,9 @@ fn is_blank(text: &str) -> bool {
 
 impl Content {
     /// Gives the events and lines of a file that was just read their comments.
-    pub(super) fn attach(&mut self, stored: StoredComments) {
-        for (key, places) in stored {
+    pub(super) fn attach(&mut self, comments: ReadComments) {
+        self.comments.on_disk = comments.on_disk;
+        for (key, places) in comments.stored.into_iter().flatten() {
             let event = number(&key).and_then(|id| self.with_id(id)).map(|event| (event.uid, event.lines().to_vec()));
             for (place, text) in places.into_iter().flatten() {
                 let Some(text) = text.filter(|text| !is_blank(text)) else { continue };
@@ -86,6 +105,8 @@ impl Content {
                 }
             }
         }
+        // Without it they would only be written again
+        self.comments.known = self.comments_as_json().unwrap_or_default();
     }
 
     /// The comment on an event or line, by its id.
@@ -103,8 +124,19 @@ impl Content {
             Some(text) => drop(self.comments.texts.insert(uid, text.to_owned())),
             None => drop(self.comments.texts.remove(&uid)),
         }
-        self.comments.changes += 1;
         true
+    }
+
+    /// The file with the comments as a save would write it now, or `None` when there are none, so that the file goes.
+    fn comments_as_json(&self) -> Result<Option<String>> {
+        if self.comments.texts.is_empty() && self.comments.lost.is_empty() {
+            return Ok(None);
+        }
+        let stored = self.stored_comments();
+        if stored.is_empty() {
+            return Ok(None);
+        }
+        Ok(Some(json::to_string(&stored, json::Encoder::Default)?))
     }
 
     /// The comments by their places as the file is now.
@@ -116,10 +148,12 @@ impl Content {
         };
         for event in self.events() {
             let id = event.event().id.to_string();
-            let lines = event.lines().iter().enumerate().map(|(index, line)| (index.to_string(), *line));
-            for (place, uid) in std::iter::once((EVENT.to_owned(), event.uid)).chain(lines) {
-                if let Some(text) = self.comment(uid) {
-                    add(id.clone(), place, text);
+            if let Some(text) = self.comment(event.uid) {
+                add(id.clone(), EVENT.to_owned(), text);
+            }
+            for (index, line) in event.lines().iter().enumerate() {
+                if let Some(text) = self.comment(*line) {
+                    add(id.clone(), index.to_string(), text);
                 }
             }
         }
@@ -160,31 +194,27 @@ impl PartialOrd for Key {
 pub(super) struct CommentFile {
     file: u32,
     path: VfsPath,
-    /// Where one goes that couldn't be read.
+    /// Where one goes that has other comments than those that were read.
     copy: VfsPath,
     /// `None` when there are none, so that the file goes.
     json: Option<String>,
-    changes: u64,
+    on_disk: OnDisk,
     text: Text,
 }
 
 impl CommentFile {
-    /// `None` when there is nothing to write. A file with comments always is something, as edits move their places: C# only writes
-    /// them when a comment was changed, and they belong to other lines afterwards.
+    /// `None` when there is nothing to write: no comment and no place of one is another than in the file. C# only writes them when a
+    /// comment was changed, and they belong to other lines after an edit that moves lines.
     pub fn new(file: &EventFile, text: &Text) -> Result<Option<Self>> {
         let Some(content) = &file.content else { return Ok(None) };
-        let FileComments { changes, written, .. } = content.comments;
-        let stored = content.stored_comments();
-        if stored.is_empty() && changes == written {
+        let json = content.comments_as_json()?;
+        if json == content.comments.known {
             return Ok(None);
         }
-        let json = match stored.is_empty() {
-            true => None,
-            false => Some(json::to_string(&stored, json::Encoder::Default)?),
-        };
         let path = path_of(&file.name)?;
         let copy = path.with_suffix(".bak")?;
-        Ok(Some(Self { file: file.id, path, copy, json, changes, text: text.clone() }))
+        let on_disk = content.comments.on_disk.clone();
+        Ok(Some(Self { file: file.id, path, copy, json, on_disk, text: text.clone() }))
     }
 
     /// The files that it writes.
@@ -197,9 +227,11 @@ impl CommentFile {
         let old = files.project().try_read(&self.path)?;
         match &self.json {
             Some(json) if old.as_deref() != Some(json.as_bytes()) => {
-                // It was shown as one without comments
-                if let Some(old) = old.filter(|old| parse(old).is_err()) {
+                // Nobody has seen those that couldn't be read, or that another program wrote meanwhile
+                if let Some(old) = old.filter(|old| !matches!(&self.on_disk, OnDisk::Found(known) if *known == *old)) {
                     files.write(&self.copy, &old, &WriteOptions::NO_COPIES)?;
+                    let message = (self.text)("EMEVD_Comments_Others_Kept", &[self.path.as_str(), self.copy.as_str()]);
+                    tracing::warn!("{message}");
                 }
                 files.write(&self.path, json.as_bytes(), &WriteOptions::NO_COPIES)
             }
@@ -225,24 +257,23 @@ impl CommentFile {
     pub fn note(&self, project: &mut Project) {
         let data = project.parts.get_mut::<EmevdData>().ok();
         if let Some(content) = data.and_then(|data| data.file_mut(self.file)?.content.as_mut()) {
-            content.comments.written = self.changes;
+            content.comments.known = self.json.clone();
+            let data = self.json.as_ref().map(|json| Arc::from(json.as_bytes()));
+            content.comments.on_disk = data.map_or(OnDisk::Missing, OnDisk::Found);
         }
     }
 }
 
-/// The files of comments that were changed while their event file has no unsaved changes.
+/// The files of comments that wait for nothing else: their event file has no unsaved changes.
 pub(super) fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     let data = EmevdData::of(project)?;
     let text = text_of(words(project));
-    let is_waiting = |file: &&EventFile| {
-        file.content.as_ref().is_some_and(|content| {
-            content.comments.changes != content.comments.written && !project.documents().is_unsaved(content.doc)
-        })
-    };
+    let is_waiting =
+        |file: &&EventFile| file.content.as_ref().is_some_and(|content| !project.documents().is_unsaved(content.doc));
     let mut pending = Vec::new();
     for file in data.files().iter().filter(is_waiting) {
         let Some(comments) = CommentFile::new(file, &text)? else { continue };
-        let comments = std::sync::Arc::new(comments);
+        let comments = Arc::new(comments);
         let written = comments.clone();
         let (name, paths) = (comments.path.relative().to_owned(), comments.paths().map(VfsPath::clone).to_vec());
         let write = move |files: &SaveFiles| {
@@ -263,7 +294,7 @@ pub fn set_comment(cx: &TaskContext, uid: u32, comment: &str) -> Result<()> {
         let is_new = content.is_some_and(|content| content.set_comment(uid, comment));
         if is_new {
             let version = project.next_version();
-            super::reading::announce(project, version, doc, &[uid]);
+            super::reading::announce(project, version, Some(doc), &[uid]);
         }
         Ok(is_new)
     })?;

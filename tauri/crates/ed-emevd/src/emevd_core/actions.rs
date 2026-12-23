@@ -237,20 +237,20 @@ impl<'a> EventEdit<'a> {
 
     /// Whether the ID is free isn't checked: see [`check_id`](super::check_id).
     pub fn set_id(&mut self, event: u32, id: i64) -> Result<()> {
-        let place = self.data.find(event)?;
+        let place = self.data.find_event(event)?;
         self.note(place.file.id, &[event], place.event.event().id == id, Op::Id { event, id });
         Ok(())
     }
 
     pub fn set_rest_behavior(&mut self, event: u32, rest: RestBehaviorType) -> Result<()> {
-        let place = self.data.find(event)?;
+        let place = self.data.find_event(event)?;
         self.note(place.file.id, &[event], place.event.event().rest_behavior == rest, Op::Rest { event, rest });
         Ok(())
     }
 
     /// Makes these the lines of an event, with these parameters. The answer is their ids.
     pub fn set_lines(&mut self, event: u32, lines: Vec<LineSource>, parameters: Vec<Parameter>) -> Result<Vec<u32>> {
-        let place = self.data.find(event)?;
+        let place = self.data.find_event(event)?;
         let (file, doc) = (place.file.id, place.event);
         let count = lines.iter().filter(|line| matches!(line, LineSource::New(_))).count();
         let ids = self.project.ids(to_u32(count)?);
@@ -283,7 +283,7 @@ impl<'a> EventEdit<'a> {
 
     /// What a structural edit worked out (`EmevdStructureChange.cs`). The answer is the ids of the lines.
     pub fn restructure(&mut self, event: u32, result: &EditResult) -> Result<Vec<u32>> {
-        let old = self.data.find(event)?.event.lines();
+        let old = self.data.find_event(event)?.event.lines();
         let old = |index: usize| old.get(index).copied().ok_or_else(no_line);
         let source = |(origin, instruction): (&Origin, &Instruction)| match origin {
             Origin::Old(index) => Ok(LineSource::Old(old(*index)?)),
@@ -314,7 +314,7 @@ impl<'a> EventEdit<'a> {
     }
 
     pub fn remove_event(&mut self, event: u32) -> Result<()> {
-        let place = self.data.find(event)?;
+        let place = self.data.find_event(event)?;
         self.note(place.file.id, &[place.event.uid, place.file.id], false, Op::Remove { event: place.event.uid });
         Ok(())
     }
@@ -478,9 +478,9 @@ impl Action for EditEvents {
         }
         let data = project.parts.get_mut::<EmevdData>()?;
         if redo {
-            for op in &self.forward {
-                data.run(op);
-            }
+            // Another view can have changed what this finds, so the way back is another one than the first time
+            self.back = self.forward.iter().filter_map(|op| data.run(op)).collect();
+            self.back.reverse();
             return Ok(self.changes(data, &self.after, true));
         }
         self.bring(data)?;

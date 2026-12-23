@@ -18,7 +18,7 @@ use sb_scripts::emevd::{Emevd, Event};
 use sb_settings::Settings;
 
 use super::actions::to_u32;
-use super::comments::{self, StoredComments};
+use super::comments::{self, ReadComments};
 use super::compare::same_event;
 use super::data::{Content, EmevdData, EventDoc, EventFile, GameCopy, GameEvents, Source};
 use super::loading::EDITOR;
@@ -30,7 +30,7 @@ pub(super) struct ReadFile {
     head: Emevd,
     events: Vec<Arc<Event>>,
     vanilla: Option<GameEvents>,
-    comments: Option<StoredComments>,
+    comments: ReadComments,
 }
 
 /// A file that somebody wants to read.
@@ -175,9 +175,7 @@ impl EmevdData {
         let Some(file) = self.file_mut(file) else { return };
         let mut content = Content::new(doc, compression, head, docs);
         content.vanilla = vanilla;
-        if let Some(comments) = comments {
-            content.attach(comments);
-        }
+        content.attach(comments);
         file.problem = None;
         file.content = Some(content);
     }
@@ -192,10 +190,12 @@ pub(super) fn open(project: &mut Project, path: &VfsPath) -> Result<DocId> {
     project.open_doc(DocKey::new(EDITOR, path.as_str()), UnsavedRule::Differs)
 }
 
-/// Tells everyone about a change that isn't a step. Without ids it is the whole document.
-pub(super) fn announce(project: &Project, version: u32, doc: DocId, ids: &[u32]) {
+/// Tells everyone about a change that isn't a step. Without ids it is the whole document. Without a document it is only for the pages
+/// whose answers name none.
+pub(super) fn announce(project: &Project, version: u32, doc: Option<DocId>, ids: &[u32]) {
     let ids = if ids.is_empty() { ChangedIds::All } else { ChangedIds::These(ids.to_vec()) };
-    let changed = DocChanged { project: project.id, cause: Cause::Replace, version, docs: vec![doc], ids };
+    let changed =
+        DocChanged { project: project.id, cause: Cause::Replace, version, docs: doc.into_iter().collect(), ids };
     project.emit(Announced::DocChanged(changed));
 }
 
@@ -241,13 +241,18 @@ pub fn read_file(cx: &TaskContext, id: u32) -> Result<bool> {
                 doc
             }
             Err(error) => {
-                if let Some(file) = project.parts.get_mut::<EmevdData>()?.file_mut(id) {
-                    file.problem = Some(error);
+                let file = project.parts.get_mut::<EmevdData>()?.file_mut(id);
+                let is_known = file.is_none_or(|file| {
+                    let old = file.problem.replace(error);
+                    old.is_some() && old == file.problem
+                });
+                if !is_known {
+                    announce(project, version, None, &[]);
                 }
                 return Ok(false);
             }
         };
-        announce(project, version, doc, &[]);
+        announce(project, version, Some(doc), &[]);
         Ok(true)
     })?;
     drop(turn);

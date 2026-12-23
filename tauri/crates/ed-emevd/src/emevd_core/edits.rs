@@ -53,14 +53,17 @@ struct Chosen<'a> {
 
 impl<'a> Chosen<'a> {
     fn event(data: &'a EmevdData, event: u32) -> Result<Self> {
-        let at = data.find(event)?;
-        Ok(Self { data, at, script: data.script(at.content, at.event.event()), lines: Vec::new() })
+        Ok(Self::at(data, data.find_event(event)?))
+    }
+
+    fn at(data: &'a EmevdData, at: At<'a>) -> Self {
+        Self { data, at, script: data.script(at.content, at.event.event()), lines: Vec::new() }
     }
 
     /// Lines of one event.
     fn lines(data: &'a EmevdData, lines: &[u32]) -> Result<Self> {
         let first = lines.first().ok_or_else(|| AppError::invalid("No line was chosen"))?;
-        let mut chosen = Self::event(data, *first)?;
+        let mut chosen = Self::at(data, data.find(*first)?);
         chosen.lines = lines.iter().map(|line| chosen.index(*line)).collect::<Result<_>>()?;
         chosen.lines.sort_unstable();
         chosen.lines.dedup();
@@ -285,7 +288,7 @@ fn encode(project: &Project, data: &EmevdData, line: u32, offset: usize, value: 
     let encoded = match (value, arg_type) {
         (NewValue::Int(value), ArgType::F32) => Some(ArgValue::F32(*value as f32)),
         (NewValue::Int(value), of) => of.from_int(*value),
-        (NewValue::Float(value), ArgType::F32) => Some(ArgValue::F32(*value)),
+        (NewValue::Float(value), ArgType::F32) if value.is_finite() => Some(ArgValue::F32(*value)),
         _ => None,
     };
     let encoded = encoded.ok_or_else(|| {
@@ -319,7 +322,7 @@ pub fn set_args(project: &Project, changes: &[(u32, usize, NewValue)], name: Str
 }
 
 /// Has an argument written by a slot of the event's parameters, named by its first byte, or takes that away. The slot has the size
-/// of the argument. A new one comes from [`Script::next_slot`].
+/// of the argument. A new one comes from [`new_slot`].
 pub fn set_slot(
     project: &Project,
     line: u32,
@@ -340,6 +343,10 @@ pub fn set_slot(
             let size = type_at(step.data(), line, offset)?.1.size() as i32;
             if current.is_some_and(|current| (current.source_start_byte, current.byte_count) == (source, size)) {
                 return Ok(None);
+            }
+            // The older games have 32 bits for it, so that any other number would be saved as one that wasn't shown
+            if !(0..=i64::from(i32::MAX)).contains(&source) {
+                return Err(AppError::invalid(format!("An event has no parameter at byte {source}")));
             }
             // Later games number them from 1. It does nothing that is known
             let next = || match params.iter().any(|param| param.unk_id != 0) {
@@ -397,7 +404,7 @@ pub fn add_event(
 /// A copy of an event with the next free ID, right after it. The answer has both IDs.
 pub fn duplicate_event(project: &Project, event: u32) -> Result<Option<(EditEvents, i64, i64)>> {
     let mut step = EventEdit::new(project)?;
-    let source = step.data().find(event)?;
+    let source = step.data().find_event(event)?;
     let event = source.event.event();
     let id = suggested_id(source.content, Some(event));
     check_id(project, source.file, None, id)?;
@@ -410,7 +417,7 @@ pub fn duplicate_event(project: &Project, event: u32) -> Result<Option<(EditEven
 /// Deletes an event. Lines that start it stay: see [`calls_to`].
 pub fn delete_event(project: &Project, event: u32) -> Result<Option<EditEvents>> {
     let mut step = EventEdit::new(project)?;
-    let at = step.data().find(event)?;
+    let at = step.data().find_event(event)?;
     let events = at.content.events();
     let place = at.content.place(at.event.uid).unwrap_or_default();
     let next = events.get(place + 1).or_else(|| events.get(place.checked_sub(1)?));
@@ -434,7 +441,7 @@ pub fn calls_to(data: &EmevdData, content: &Content, id: i64) -> Vec<(u32, usize
 /// Gives an event another ID, and with `update_calls` also the lines of its file that start it.
 pub fn set_event_id(project: &Project, event: u32, id: i64, update_calls: bool) -> Result<Option<EditEvents>> {
     let mut step = EventEdit::new(project)?;
-    let at = step.data().find(event)?;
+    let at = step.data().find_event(event)?;
     let old = at.event.event().id;
     if old == id {
         return Ok(None);
@@ -461,8 +468,7 @@ pub fn set_rest_behavior(
 ) -> Result<Option<EditEvents>> {
     let mut step = EventEdit::new(project)?;
     for event in events {
-        let event = step.data().find(*event)?.event.uid;
-        step.set_rest_behavior(event, rest)?;
+        step.set_rest_behavior(*event, rest)?;
     }
     Ok(step.finish(name))
 }

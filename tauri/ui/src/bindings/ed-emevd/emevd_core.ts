@@ -30,7 +30,11 @@ export type EmevdArg = { offset: number, name: string,
 /**
  * `u8`, `s32`, `f32`
  */
-type: string, value: number, 
+type: string, 
+/**
+ * Null for a decimal that is infinite or no number.
+ */
+value: number | null, 
 /**
  * The name of the value, when it is one of a list.
  */
@@ -87,9 +91,9 @@ export type EmevdEnumValue = { value: number, name: string | null, };
  */
 export type EmevdEvent = { version: number, 
 /**
- * Also those of the files whose events it can start.
+ * Also those of the files whose events it can start. Null while one of them isn't read, when any change can be the one that does it.
  */
-docs: Array<DocId>, file: number, info: EmevdEventInfo, lines: Array<EmevdLine>, 
+docs: Array<DocId> | null, file: number, info: EmevdEventInfo, lines: Array<EmevdLine>, 
 /**
  * The nested view, with nothing collapsed. They name lines by their index.
  */

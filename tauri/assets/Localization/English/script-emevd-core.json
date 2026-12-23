@@ -2,6 +2,7 @@
   "Entries": [
     { "Key": "EMEVD_History_Edit_Argument", "Text": "Edit Argument" },
     { "Key": "EMEVD_History_Change_Parameter", "Text": "Change Parameter" },
-    { "Key": "EMEVD_History_Change_Rest", "Text": "Change Rest Behavior" }
+    { "Key": "EMEVD_History_Change_Rest", "Text": "Change Rest Behavior" },
+    { "Key": "EMEVD_Comments_Others_Kept", "Text": "{0} had other comments than those that were read. They are kept in {1}" }
   ]
 }

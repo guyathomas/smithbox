@@ -61,7 +61,7 @@ pub fn plan(layouts: Layouts, event: &Event, query: &MassQuery) -> Vec<PlannedCh
             && line.param(arg.offset).is_none()
             && query.role.is_none_or(|role| arg.def.role == role)
             && param.is_none_or(|param| {
-                line.param_name(arg).is_some_and(|name| name.to_uppercase() == param.to_uppercase())
+                line.param_name_in_file(arg).is_some_and(|name| name.to_uppercase() == param.to_uppercase())
             })
             && [int_of(arg.value), signed(arg.value)].iter().any(|value| (query.from..=query.to).contains(value))
     };

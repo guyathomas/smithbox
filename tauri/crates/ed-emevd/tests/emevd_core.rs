@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 use ed_emevd::emevd_core::edits::{self, LinePlace, NewValue};
 use ed_emevd::emevd_core::*;
 use ed_project::metadata_ui::ProjectEditor;
+use parking_lot::Mutex;
 use sb_containers::{oodle, Bnd4, DcxType};
 use sb_contract::services::open_maps::MapSnapshot;
 use sb_contract::services::used_by::Subject;
@@ -32,6 +33,8 @@ use serde_json::{json, Value};
 
 const VIEW: u32 = 3;
 const HISTORY: HistoryId = HistoryId { editor: "emevd", view: VIEW };
+/// Another view of the same project.
+const OTHER: HistoryId = HistoryId { editor: "emevd", view: 9 };
 const MAP: &str = "m10_00_00_00";
 const COMMENTS: &str = "project/.smithbox/Project/EMEVD/Comments";
 
@@ -780,10 +783,14 @@ fn actions_can_be_undone() {
         for make in &make {
             let step = make(project)?.unwrap();
             let selected = step.selected().to_vec();
+            let name = step.describe().name;
             // One that selects nothing shows what it changed only when it is undone or done again
             let step = if selected.is_empty() { step } else { step.shown_in(VIEW) };
             let reports = assert_undo(project, HISTORY, Box::new(step), snapshot);
             assert_eq!(reports.applied.reveal.map(|reveal| reveal.objects).unwrap_or_default(), selected);
+            if name == "All" {
+                assert_eq!(reports.undone.reveal.unwrap().objects, [lines[1]]);
+            }
             project.undo(HISTORY)?;
             if selected.is_empty() {
                 let step = make(project)?.unwrap().shown_in(VIEW);
@@ -809,7 +816,6 @@ fn actions_can_be_undone() {
 /// Each view has its own history, so an undo finds what another view made of the file.
 #[test]
 fn an_undo_never_fails_because_of_another_view() {
-    const OTHER: HistoryId = HistoryId { editor: "emevd", view: 9 };
     let world = World::edited();
     let start = world.state(MAP);
     let (event, lines) = (world.event(MAP, 0), world.lines(MAP, 0));
@@ -1455,4 +1461,531 @@ fn speed_with_the_events_of_a_large_game() {
     time("delete a line", &mut || drop(world.ok("emevd/lines/delete", json!({ "view": VIEW, "lines": [line] }))));
     time("undo", &mut || drop(world.undo()));
     time("save", &mut || drop(world.save(SaveScope::All)));
+}
+/// What a page would be told.
+#[derive(Default)]
+struct Heard(Mutex<Vec<sb_contract::Event>>);
+
+impl EventSink for Heard {
+    fn send(&self, event: &sb_contract::Event) {
+        self.0.lock().push(event.clone());
+    }
+}
+
+fn bytes_of(world: &World, line: u32) -> Vec<u8> {
+    world.read(|_, data| {
+        let at = data.find(line).unwrap();
+        at.event.event().instructions[at.line.unwrap()].arg_data.clone()
+    })
+}
+
+fn put_byte(world: &World, history: HistoryId, line: u32, byte: u8) {
+    world.edit(|project| {
+        let step = edits::set_args(project, &[(line, 0, NewValue::Bytes(vec![byte]))], String::new())?.unwrap();
+        project.execute(history, Box::new(step))
+    });
+}
+
+fn on_disk(world: &World, file: &str) -> Vec<String> {
+    let data = world.bytes(&format!("project/event/{file}.emevd.dcx"));
+    let mut events = Emevd::from_bytes(&sb_containers::decompress(&data).unwrap().0).unwrap().events;
+    events.iter_mut().for_each(|event| event.name = None);
+    events.iter().map(text_of).collect()
+}
+
+fn without_names(world: &World, file: &str) -> Vec<String> {
+    world.read(|_, data| {
+        let content = data.file_named(file).unwrap().read().unwrap();
+        content.events().iter().map(|event| text_of(&Event { name: None, ..event.event().clone() })).collect()
+    })
+}
+
+/// A redo of one view finds what another has done since the undo, and the next undo brings that back.
+#[test]
+fn a_file_that_counts_as_saved_is_as_on_the_disk() {
+    let world = World::edited();
+    let line = world.line(MAP, 0, 1);
+    put_byte(&world, HISTORY, line, 77);
+    world.undo();
+    put_byte(&world, OTHER, line, 99);
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    assert_eq!(bytes_of(&world, line)[0], 99);
+    world.redo();
+    world.undo();
+    assert!(world.unsaved().is_empty());
+    assert_eq!(on_disk(&world, MAP), without_names(&world, MAP));
+}
+
+/// The same with lines that the other view added.
+#[test]
+fn lines_of_another_view_do_not_vanish_from_a_saved_file() {
+    let world = World::edited();
+    let lines = world.lines(MAP, 0);
+    let run = |history: HistoryId, make: &dyn Fn(&Project) -> Result<Option<EditEvents>>| {
+        world.edit(|project| {
+            let step = make(project)?.unwrap();
+            project.execute(history, Box::new(step))
+        })
+    };
+    run(HISTORY, &|project| edits::duplicate_lines(project, &lines[..1]));
+    world.undo();
+    run(OTHER, &|project| edits::duplicate_lines(project, &lines[1..2]));
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    let saved = world.lines(MAP, 0).len();
+    world.redo();
+    world.undo();
+    assert_eq!(world.lines(MAP, 0).len(), saved);
+    assert!(world.unsaved().is_empty());
+}
+
+/// Also when only the places of the lines have changed.
+#[test]
+fn comments_that_could_not_be_written_come_with_the_next_save() {
+    let world = World::edited();
+    let lines = world.lines(MAP, 0);
+    let path = format!("{COMMENTS}/{MAP}.json");
+    set_comment(&world.cx(), lines[2], "this one").unwrap();
+    let before = world.bytes(&path);
+    world.edit(|project| {
+        let step = edits::move_lines(project, &lines[2..3], LinePlace::Top)?.unwrap();
+        project.execute(HISTORY, Box::new(step))
+    });
+    // Something is in the way of the comments
+    fs::remove_file(world.path(&path)).unwrap();
+    fs::create_dir_all(world.path(&path).join("x")).unwrap();
+    let report = world.save(SaveScope::All);
+    assert_eq!((report.failed.len(), report.warnings.len(), report.saved.len()), (0, 1, 1), "{report:?}");
+    fs::remove_dir_all(world.path(&path)).unwrap();
+    world.put(&path, &before);
+
+    let report = world.save(SaveScope::All);
+    assert!(report.failed.is_empty() && report.warnings.is_empty(), "{report:?}");
+    load(&world.cx()).unwrap();
+    world.read_all();
+    let comments: Vec<_> = world.read(|_, data| {
+        let content = data.file_named(MAP).unwrap().read().unwrap();
+        content.events()[0].lines().iter().map(|line| content.comment(*line).map(str::to_owned)).collect()
+    });
+    assert_eq!(comments[0].as_deref(), Some("this one"), "{comments:?}");
+}
+
+/// The comments couldn't be opened when the event file was read, such as while another program had them.
+#[test]
+fn comments_that_could_not_be_opened_are_not_lost() {
+    let world = World::of(&case("ER"));
+    let path = format!("{COMMENTS}/{MAP}.json");
+    let old = world.bytes(&path);
+    fs::remove_file(world.path(&path)).unwrap();
+    fs::create_dir_all(world.path(&path)).unwrap();
+    world.read_all();
+    fs::remove_dir_all(world.path(&path)).unwrap();
+    world.put(&path, &old);
+    set_comment(&world.cx(), world.event(MAP, 0), "new").unwrap();
+    assert_eq!(world.bytes(&format!("{path}.bak")), old);
+}
+
+/// Those that another program wrote stay as long as no comment and no place of one is another.
+#[test]
+fn a_save_of_events_keeps_comments_that_came_from_elsewhere() {
+    let world = World::edited();
+    let path = format!("{COMMENTS}/{MAP}.json");
+    // Such as by a git pull, or the C# program
+    let theirs = br#"{ "0": { "event": "from a friend" } }"#;
+    world.put(&path, theirs);
+    do_edit(&world, &EditOf::new(&format!("Args|{MAP}|0|0|0|7F|0"))).unwrap();
+    assert!(world.save(SaveScope::All).failed.is_empty());
+    assert_eq!(world.bytes(&path), theirs);
+    // A copy of them is kept when there is something to write
+    set_comment(&world.cx(), world.event(MAP, 0), "mine").unwrap();
+    assert_eq!(world.bytes(&format!("{path}.bak")), theirs);
+    assert!(String::from_utf8(world.bytes(&path)).unwrap().contains("mine"));
+}
+
+#[test]
+fn numbers_that_make_no_sense_are_refused() {
+    let world = World::edited();
+    let target = world.event(MAP, 0);
+    let (line, offset) = world.read(|_, data| {
+        let at = data.find(target).unwrap();
+        let script = data.script(at.content, at.event.event());
+        let line = script.lines.iter().find(|line| !line.args().is_empty()).unwrap();
+        (at.event.lines()[line.index], line.args()[0].offset)
+    });
+    // The older games have 32 bits for it
+    for source in [-4_i64, i64::MAX, i64::MIN, 1 << 40, (1 << 32) + 4, 1 << 31] {
+        let args = json!({ "view": VIEW, "line": line, "offset": offset, "slot": { "At": source } });
+        assert_eq!(world.call("emevd/slot/set", args).unwrap_err().code, ErrorCode::Invalid, "{source}");
+    }
+    // An argument with a decimal
+    let float = world.read(|_, data| {
+        let mut defs = data.catalog.classes.values().flat_map(|class| class.instructions.values());
+        let is_float = |def: &&sb_scripts::emevd::InstrDef| {
+            def.args.first().is_some_and(|arg| !arg.optional && arg.arg_type == sb_scripts::emevd::ArgType::F32)
+        };
+        defs.find(is_float).map(|def| json!({ "bank": def.bank, "id": def.id })).unwrap()
+    });
+    let args = json!({ "view": VIEW, "event": target, "place": "Top", "lines": { "Instruction": float } });
+    let line = world.ok("emevd/lines/insert", args)["reveal"]["objects"][0].clone();
+    let set = |value: Value| {
+        let change = json!({ "line": line, "offset": 0, "value": value });
+        world.call("emevd/args/set", json!({ "view": VIEW, "changes": [change] }))
+    };
+    let shown = || world.ok("emevd/event", json!({ "event": target }))["lines"][0]["args"][0]["value"].clone();
+    set(json!({ "Float": 1.5 })).unwrap();
+    assert_eq!(set(json!({ "Float": 1e300 })).unwrap_err().code, ErrorCode::Invalid);
+    assert_eq!(shown(), 1.5);
+    // One that is in the file
+    set(json!({ "Bytes": [0, 0, 0xC0, 0x7F] })).unwrap();
+    assert!(shown().is_null());
+}
+
+/// What a page is told that shows something else.
+#[test]
+fn reads_and_comments_are_told_to_all_pages() {
+    let world = World::of(&case("ER"));
+    let heard = Arc::new(Heard::default());
+    world.host.subscribe(heard.clone());
+    let changed = || {
+        let events = std::mem::take(&mut *heard.0.lock());
+        let changes = events.into_iter().filter_map(|event| match event {
+            sb_contract::Event::DocChanged(changed) => Some((changed.docs, changed.ids)),
+            _ => None,
+        });
+        changes.collect::<Vec<_>>()
+    };
+    let file = world.file(MAP);
+    assert!(read_file(&world.cx(), file).unwrap());
+    let doc = world.read(|_, data| data.file(file).unwrap().doc().unwrap());
+    assert_eq!(changed(), [(vec![doc], ChangedIds::All)]);
+    let event = world.event(MAP, 0);
+    set_comment(&world.cx(), event, "one").unwrap();
+    assert_eq!(changed(), [(vec![doc], ChangedIds::These(vec![event]))]);
+    // One that can't be read has no document. It is told once, or a page that reads what it is told about never ends
+    let broken = world.file("m12_00_00_00");
+    assert!(!read_file(&world.cx(), broken).unwrap() && !read_file(&world.cx(), broken).unwrap());
+    assert_eq!(changed(), [(vec![], ChangedIds::All)]);
+}
+
+#[test]
+fn events_are_found_and_compared_as_the_game_does() {
+    let world = World::edited();
+    // The file's own comes first, then common_func, then common
+    let event = |file: &str| world.event(file, 0);
+    let (own, func, common) = (event(MAP), event("common_func"), event("common"));
+    for id in [common, func, own] {
+        world.ok("emevd/event/set-id", json!({ "view": VIEW, "event": id, "id": 4_444, "updateCalls": false }));
+        world.read(|_, data| {
+            let from = data.file_named(MAP).unwrap();
+            assert_eq!(data.resolve(from, 4_444).unwrap().1.uid, id);
+        });
+    }
+
+    // Two with one ID are each compared with their own
+    let mut file = Emevd::new(Game::Sekiro);
+    for byte in [1, 2] {
+        let mut event = Event::new(5, RestBehaviorType::Default);
+        event.instructions.push(Instruction { bank: 2000, id: 0, arg_data: vec![byte; 12], layer: None });
+        file.events.push(event);
+    }
+    let game = file.to_bytes().unwrap();
+    file.events[1].instructions[0].arg_data[0] = 9;
+    let files = [("game", game), ("project", file.to_bytes().unwrap())];
+    let files = files.map(|(part, data)| (format!("{part}/event/{MAP}.emevd.dcx"), data));
+    let world = World::new(ProjectType::ER, &files.into_iter().collect());
+    load(&world.cx()).unwrap();
+    world.read_all();
+    let statuses = world.read(|_, data| data.file_named(MAP).unwrap().read().unwrap().statuses());
+    assert_eq!(statuses, [VanillaStatus::Unchanged, VanillaStatus::Modified]);
+}
+
+#[test]
+fn lines_from_a_page_can_be_anything() {
+    let world = World::edited();
+    let target = world.event(MAP, 0);
+    let clip = |args: Vec<u8>, target: i64, source: i64, size: i32, unk: i32| json!({ "bank": 2003, "id": 66, "args": args, "layer": u32::MAX, "params": [{ "target": target, "source": source, "size": size, "unkId": unk }] });
+    let cases = [
+        clip(vec![1, 2, 3], 0, 0, 4, 0),
+        clip(vec![0; 12], i64::MAX, i64::MAX, i32::MAX, i32::MAX),
+        clip(vec![0; 12], i64::MIN, i64::MIN, i32::MIN, i32::MIN),
+        clip(vec![0; 12], 4, -1, -1, -1),
+        json!({ "bank": i32::MIN, "id": i32::MAX, "args": [], "layer": null, "params": [] }),
+        json!({ "bank": 1014, "id": -5, "args": [], "layer": null, "params": [] }),
+    ];
+    for line in cases {
+        let args = json!({ "view": VIEW, "event": target, "place": "Top", "lines": { "Copied": [line.clone()] } });
+        let answer = world.call("emevd/lines/insert", args);
+        assert!(answer.is_ok(), "{answer:?}");
+        let event = world.call("emevd/event", json!({ "event": target })).unwrap();
+        let first = event["lines"][0]["line"].clone();
+        for offset in [0, 4] {
+            let slot =
+                world.call("emevd/slot/set", json!({ "view": VIEW, "line": first, "offset": offset, "slot": "New" }));
+            if let Err(error) = slot {
+                assert_ne!(error.code, ErrorCode::Internal, "{error:?}");
+            }
+        }
+        let copied = world.call("emevd/lines/copy", json!({ "lines": [first] })).unwrap();
+        assert!(copied.is_array());
+        let report = world.save(SaveScope::All);
+        assert!(report.failed.is_empty(), "{report:?}");
+        assert_eq!(on_disk(&world, MAP), without_names(&world, MAP), "{line}");
+        while world.undo().is_some() {}
+    }
+}
+
+#[test]
+fn a_failed_read_is_told_to_all_pages() {
+    let world = World::of(&case("ER"));
+    let heard = Arc::new(Heard::default());
+    world.host.subscribe(heard.clone());
+    let broken = world.file("m12_00_00_00");
+    let before = world.ok("emevd/file", json!({ "file": broken }));
+    world.ok("emevd/read", json!({ "files": [broken] }));
+    std::thread::sleep(Duration::from_millis(500));
+    let after = {
+        let mut after = Value::Null;
+        for _ in 0..100 {
+            after = world.ok("emevd/file", json!({ "file": broken }));
+            if !after["info"]["problem"].is_null() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        after
+    };
+    assert_ne!(before["info"]["problem"], after["info"]["problem"]);
+    let heard = heard.0.lock();
+    let changes = heard.iter().filter(|event| matches!(event, sb_contract::Event::DocChanged(_))).count();
+    assert!(changes > 0, "{heard:?}");
+}
+
+/// The problems of an event come from the shared files, too.
+#[test]
+fn an_event_is_asked_for_again_when_a_shared_file_is_read_after_all() {
+    let case = case("ER");
+    let mut files = case.files();
+    let good = files["game/event/common_func.emevd.dcx"].clone();
+    files.insert("project/event/common_func.emevd.dcx".to_owned(), b"broken".to_vec());
+    let world = World::new(ProjectType::ER, &files);
+    load(&world.cx()).unwrap();
+    world.read_all();
+    let (map, func) = (world.event(MAP, 0), world.file("common_func"));
+    let before = world.ok("emevd/event", json!({ "event": map }));
+    world.put("project/event/common_func.emevd.dcx", &good);
+    assert!(read_file(&world.cx(), func).unwrap());
+    let doc = world.read(|_, data| data.file(func).unwrap().doc().unwrap().0);
+    let after = world.ok("emevd/event", json!({ "event": map }));
+    assert!(before["docs"].is_null() && after["docs"].as_array().unwrap().contains(&json!(doc)));
+}
+
+/// An id of a line where an event is asked for.
+#[test]
+fn a_line_is_no_event() {
+    let world = World::edited();
+    let line = world.line(MAP, 0, 0);
+    let count = world.state(MAP).len();
+    for name in
+        ["event/delete", "event/duplicate", "event/set-id", "event/set-rest", "lines/insert", "event", "event/calls"]
+    {
+        let args = json!({
+            "view": VIEW, "event": line, "events": [line], "id": 77, "updateCalls": false, "rest": "End", "place": "Top",
+            "lines": { "Instruction": { "bank": 2000, "id": 0 } },
+        });
+        assert_eq!(world.call(&format!("emevd/{name}"), args).unwrap_err().code, ErrorCode::Invalid, "{name}");
+    }
+    assert_eq!(set_alias(&world.cx(), line, "x").unwrap_err().code, ErrorCode::Invalid);
+    assert_eq!(world.state(MAP).len(), count);
+}
+
+/// A save that stops in the middle, until `go` is called.
+fn slow_save(world: &World, during: impl FnOnce()) -> SaveReport {
+    let (started, wait_start) = std::sync::mpsc::channel::<()>();
+    let (go, wait_go) = std::sync::mpsc::channel::<()>();
+    std::thread::scope(|scope| {
+        let save = scope.spawn(move || {
+            sb_edit::save(&world.cx(), |project| {
+                let slow = PendingFile::new("slow", Vec::new(), Vec::new(), move |_| {
+                    started.send(()).unwrap();
+                    wait_go.recv().unwrap();
+                    Ok(())
+                });
+                Ok(std::iter::once(slow).chain(pending_files(project, SaveScope::All)?).collect())
+            })
+            .unwrap()
+        });
+        wait_start.recv().unwrap();
+        let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(during));
+        go.send(()).unwrap();
+        result.unwrap();
+        save.join().unwrap()
+    })
+}
+
+#[test]
+fn what_happens_during_a_save_is_not_lost() {
+    let world = World::edited();
+    let lines = world.lines(MAP, 0);
+    let path = format!("{COMMENTS}/{MAP}.json");
+    set_comment(&world.cx(), lines[2], "this one").unwrap();
+    put_byte(&world, HISTORY, lines[1], 77);
+    let saved = without_names(&world, MAP);
+    let report = slow_save(&world, || {
+        world.edit(|project| {
+            let step = edits::move_lines(project, &lines[2..3], LinePlace::Top)?.unwrap();
+            project.execute(HISTORY, Box::new(step))
+        });
+    });
+    assert!(report.failed.is_empty() && report.warnings.is_empty(), "{report:?}");
+    assert_eq!(on_disk(&world, MAP), saved);
+    assert!(!world.unsaved().is_empty());
+    let places = |world: &World| serde_json::from_slice::<Value>(&world.bytes(&path)).unwrap()["0"].clone();
+    assert_eq!(places(&world)["2"], "this one");
+    world.undo();
+    assert!(world.unsaved().is_empty());
+    world.redo();
+    world.save(SaveScope::All);
+    assert_eq!(places(&world)["0"], "this one");
+
+    // Closed while it is written, and loaded again
+    put_byte(&world, HISTORY, lines[1], 78);
+    let saved = without_names(&world, MAP);
+    let report = slow_save(&world, || world.edit(unload));
+    assert!(report.failed.is_empty() && report.warnings.is_empty(), "{report:?}");
+    assert_eq!(on_disk(&world, MAP), saved);
+    load(&world.cx()).unwrap();
+    world.read_all();
+    assert!(world.unsaved().is_empty());
+}
+
+/// Any edits, undos and redos of three views, and saves in between.
+#[test]
+fn any_order_of_edits_keeps_the_files_whole() {
+    let seeds: Vec<u64> = (1..=6).collect();
+    side_by_side(&seeds, |seed| any_order(*seed));
+}
+
+fn any_order(seed: u64) {
+    let world = World::edited();
+    let mut random = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    let mut next = move |below: usize| {
+        random ^= random << 13;
+        random ^= random >> 7;
+        random ^= random << 17;
+        (random >> 20) as usize % below.max(1)
+    };
+    let history = |view: usize| HistoryId { editor: "emevd", view: view as u32 };
+    let mut log: Vec<String> = Vec::new();
+    for round in 0..600 {
+        let view = next(3);
+        let events: Vec<(u32, i64, Vec<u32>)> = world.read(|_, data| {
+            let content = data.file_named(MAP).unwrap().read().unwrap();
+            content.events().iter().map(|event| (event.uid, event.event().id, event.lines().to_vec())).collect()
+        });
+        let pick = next(events.len());
+        let (event, lines) = events.get(pick).map(|event| (event.0, event.2.clone())).unwrap_or_default();
+        let line = lines.get(next(lines.len())).copied().unwrap_or_default();
+        let kind = next(20);
+        let ids = json!([line]);
+        let (name, args) = match kind {
+            0..=3 => {
+                let done = world.try_edit(|project| project.undo(history(view)));
+                log.push(format!("{view} undo"));
+                done.unwrap_or_else(|error| panic!("{seed} {log:#?} {error}"));
+                (None, Value::Null)
+            }
+            4..=6 => {
+                let done = world.try_edit(|project| project.redo(history(view)));
+                log.push(format!("{view} redo"));
+                done.unwrap_or_else(|error| panic!("{seed} {log:#?} {error}"));
+                (None, Value::Null)
+            }
+            7 => {
+                let report = world.save(SaveScope::All);
+                assert!(report.failed.is_empty(), "{report:?}");
+                log.push("save".to_owned());
+                (None, Value::Null)
+            }
+            8 => (
+                Some("emevd/args/set"),
+                json!({ "changes": [{ "line": line, "offset": next(12), "value": { "Bytes": [next(256)] } }] }),
+            ),
+            9 => (
+                Some("emevd/slot/set"),
+                json!({ "line": line, "offset": next(3) * 4, "slot": (["None", "New"])[next(2)] }),
+            ),
+            10 => (
+                Some("emevd/event/set-rest"),
+                json!({ "events": [event], "rest": (["Default", "Restart", "End"])[next(3)] }),
+            ),
+            11 => (Some("emevd/event/set-id"), json!({ "event": event, "id": next(60), "updateCalls": next(2) == 0 })),
+            12 => (Some("emevd/event/delete"), json!({ "event": event })),
+            13 => (Some("emevd/event/duplicate"), json!({ "event": event })),
+            14 => (Some("emevd/lines/delete"), json!({ "lines": ids })),
+            15 => (Some("emevd/lines/duplicate"), json!({ "lines": ids })),
+            16 => (Some("emevd/lines/step"), json!({ "lines": ids, "down": next(2) == 0 })),
+            17 => (Some("emevd/lines/move"), json!({ "lines": ids, "place": "Top" })),
+            18 => (Some("emevd/lines/wrap"), json!({ "lines": ids, "bank": 1000, "id": 3 })),
+            _ => {
+                let _ = set_comment(&world.cx(), if next(2) == 0 { line } else { event }, &format!("comment {round}"));
+                (None, Value::Null)
+            }
+        };
+        if let Some(name) = name {
+            let mut args = args;
+            args["view"] = json!(view);
+            let answer = world.call(name, args.clone());
+            log.push(format!(
+                "{view} {name} {args}: {}",
+                answer.as_ref().map_or_else(|error| error.to_string(), |_| "done".into())
+            ));
+            if let Err(error) = answer {
+                assert_ne!(error.code, ErrorCode::Internal, "{seed} {log:#?} {error:?}");
+            }
+        }
+        let is_unsaved = !world.unsaved().is_empty();
+        world.read(|_, data| {
+            let content = data.file_named(MAP).unwrap().read().unwrap();
+            let mut seen = BTreeSet::new();
+            for event in content.events() {
+                assert_eq!(event.lines().len(), event.event().instructions.len(), "{seed} {log:#?}");
+                for id in event.lines().iter().copied().chain([event.uid]) {
+                    assert!(seen.insert(id), "{seed}: {id} is there twice {log:#?}");
+                    assert_eq!(data.find(id).unwrap().event.uid, event.uid, "{seed} {log:#?}");
+                }
+                let first = content.events().iter().find(|other| other.event().id == event.event().id).unwrap();
+                assert_eq!(content.with_id(event.event().id).unwrap().uid, first.uid, "{seed} {log:#?}");
+            }
+        });
+        if !is_unsaved && on_disk(&world, MAP) != without_names(&world, MAP) {
+            panic!("{seed}: saved, but not as on the disk {log:#?}");
+        }
+    }
+    // Everything is taken back, whatever the order
+    for view in 0..3 {
+        while world.try_edit(|project| project.undo(history(view))).unwrap().is_some() {}
+    }
+}
+
+/// When the event's caller sets the argument that picks the param of an ID.
+#[test]
+fn the_param_of_an_id_is_unknown_when_the_caller_picks_it() {
+    let world = World::edited();
+    let target = world.event(MAP, 0);
+    let def = world.read(|_, data| {
+        let defs = data.catalog.classes.values().flat_map(|class| class.instructions.values());
+        defs.filter_map(|def| {
+            let arg = def.args.iter().find(|arg| arg.role_selector.is_some())?;
+            Some((def.bank, def.id, arg.offset, arg.role_selector.unwrap()))
+        })
+        .next()
+        .unwrap()
+    });
+    let (bank, id, offset, selector) = def;
+    let args = json!({ "view": VIEW, "event": target, "place": "Top", "lines": { "Instruction": { "bank": bank, "id": id } } });
+    let line = world.ok("emevd/lines/insert", args)["reveal"]["objects"][0].clone();
+    world.ok("emevd/slot/set", json!({ "view": VIEW, "line": line, "offset": selector, "slot": "New" }));
+    let event = world.ok("emevd/event", json!({ "event": target }));
+    let args = event["lines"][0]["args"].as_array().unwrap();
+    let arg = args.iter().find(|arg| arg["offset"] == json!(offset)).unwrap();
+    assert!(arg["param"].is_null(), "said to be of {}", arg["param"]);
 }
