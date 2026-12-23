@@ -225,7 +225,7 @@ impl Reference {
         let condition = condition.map(|condition| {
             let no_value = || AppError::invalid(format!("The condition \"{condition}\" has no value"));
             let (field, value) = condition.split_once('=').ok_or_else(no_value)?;
-            Ok::<_, AppError>((field.trim().to_owned(), parse_integer(value)?))
+            Ok::<_, AppError>((field.trim().to_owned(), parse_integer(value.trim())?))
         });
         Ok(Self { name: name.to_owned(), offset, condition: condition.transpose()? })
     }

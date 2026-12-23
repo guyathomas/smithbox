@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use sb_contract::{AppError, Result};
+use sb_contract::Result;
 use sb_project::vfs::ProjectFiles;
 use sb_settings::json::Encoder;
 use serde::{Deserialize, Serialize};
@@ -58,12 +58,13 @@ impl ObjectNames {
         if files.is_empty() {
             files = loader.app_files(READ_FAILED, app_folder, ".json");
         }
-        let parsed = loader.parse(READ_FAILED, files, |data| match read_json::<MapObjectNames>(data)? {
-            Some(file) if file.name.is_empty() => Err(AppError::invalid("The file doesn't say for which map it is")),
-            file => Ok(file),
-        });
+        let parsed = loader.parse(READ_FAILED, files, read_json::<MapObjectNames>);
         let mut maps = HashMap::new();
-        for (name, file) in parsed {
+        for (name, mut file) in parsed {
+            // C# skips the file then, and the next change to a name of that map replaces it
+            if file.name.is_empty() {
+                file.name.clone_from(&name);
+            }
             // C# takes the first of two files for a map. When that has another name, changes are lost, because they are
             // written to the one named after the map
             if name == file.name || !maps.contains_key(&file.name) {

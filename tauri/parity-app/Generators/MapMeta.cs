@@ -206,14 +206,19 @@ public sealed class MapMeta : IFixtureGenerator
         string[] attributes =
         [
             "AltName=\"A\" Wiki=\"a\\nb\n c\r\n\td&#10;e &amp;\"", "AltName=\"\"", "ParamRef=\"NpcParam,Bullet(kind=1),ItemLot+100, Spaced + 5 ( kind = -2 ) \"", "ParamRef=\"\"", "ParamRef=\"A,,B\"",
-            "ParamRef=\"A(kind)\"", "ParamRef=\"A(kind=x)\"", "ParamRef=\"A(kind=1\"", "ParamRef=\"A+x\"", "ParamRef=\"A+1+2\"", "ParamRef=\"A(b=1=2)\"", "ParamRef=\"A+99999999999\"", "ParamRef=\"A+-7\"",
+            "ParamRef=\"A(kind)\"", "ParamRef=\"A(kind=x)\"", "ParamRef=\"A(kind=1\"", "ParamRef=\"A+x\"", "ParamRef=\"A+1+2\"", "ParamRef=\"A(b=1=2)\"", "ParamRef=\"A+99999999999\"", "ParamRef=\"A+-7\"", "ParamRef=\"A( kind =\u00A05\u2003)\"",
             "ParamRef=\"A,\n    B,\r\n\tC\"", "FmgRef=\"Title,Text+1(kind=3)\"", "FmgRef=\"A(kind)\"", "Enum=\"E\"", "Enum=\"F\"", "Enum=\"\"", "MapRef=\"Part-Part\"",
-            "IsBool=\"\" Padding=\"0\" Unknown=\"\" Obsolete=\"\" Hidden=\"false\"", "ArrayProperty=\"\" IndexProperty=\"\" PositionProperty=\"\" RotationProperty=\"\" ScaleProperty=\"\" EntityIdentifier=\"\"",
-            "ParticleAlias=\"\" SoundAlias=\"\" FlagAlias=\"\" SpawnStates=\"\" ModelNameLink=\"\"", "TalkAlias=\"\"", "TalkAlias=\"\" EsdRef=\"MapGimmickParam\"", "TalkAlias=\"\" EsdRef=\"\"", "EsdRef=\"Talk\"",
+            "TalkAlias=\"\"", "TalkAlias=\"\" EsdRef=\"MapGimmickParam\"", "TalkAlias=\"\" EsdRef=\"\"", "EsdRef=\"Talk\"",
             "ParamRef=\"A\" SpecialHandling=\"BankParam\"", "ParamRef=\"A\" SpecialHandling=\"MapParam\"", "ParamRef=\"A\" SpecialHandling=\"ObjectInstanceParam\"", "isbool=\"\" altname=\"x\""
         ];
+        // Each alone, so that none is taken for another
+        string[] flags =
+        [
+            "IsBool", "Padding", "Unknown", "Obsolete", "Hidden", "ArrayProperty", "IndexProperty", "PositionProperty", "RotationProperty", "ScaleProperty", "EntityIdentifier", "ParticleAlias", "SoundAlias",
+            "FlagAlias", "SpawnStates", "ModelNameLink"
+        ];
         const string enums = "<Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums>";
-        var texts = attributes.Select(a => $"<MSBMETA XmlVersion=\"0\">{enums}<Field><a {a} /></Field></MSBMETA>").Concat(
+        var texts = attributes.Concat(flags.Select(f => $"{f}=\"false\"")).Select(a => $"<MSBMETA XmlVersion=\"0\">{enums}<Field><a {a} /></Field></MSBMETA>").Concat(
         [
             "<MSBMETA XmlVersion=\"1\" />", "<MSBMETA />", "<OTHER XmlVersion=\"0\" />", "", "<MSBMETA XmlVersion=\"0\">", "<MSBMETA XmlVersion=\" 0\"/>", "<MSBMETA XmlVersion=\"x\"/>",
             "<MSBMETA XmlVersion=\"0\"><Self Wiki=\"1\\n2\"/><Self Wiki=\"3\"/><Field><a AltName=\"1\"/></Field><Field><b AltName=\"2\"/></Field></MSBMETA>",

@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+use std::time::{Duration, UNIX_EPOCH};
 
 use sb_contract::{Descriptor, ErrorCode, ProjectType};
 use sb_fields::{FieldType, TypeRef};
@@ -316,6 +317,7 @@ fn unusual_meta_is_read_as_in_csharp() {
         for expected in &lines[1..] {
             let (name, _) = expected.split_once('|').unwrap();
             assert_eq!(format!("{name}|{}", line(class.field(name))), *expected, "{text}");
+            assert_ne!(class.field(name).unwrap().alt_name.as_deref(), Some(""), "{text}");
         }
         assert_eq!(class.field("b").is_some(), lines.iter().any(|line| line.starts_with("b|")), "{text}");
     }
@@ -341,6 +343,8 @@ fn a_damaged_file_costs_only_itself() {
     assets.put("ER/Asset Masks/a.json", "[]");
     assets.put("ER/Asset Masks/b.json", "{\"model\":\"AEG002\",\"section_one\":null}");
     assets.put("ER/Asset Masks/c.json", "null");
+    const GROUPS: &str = ".smithbox/MSB/Map Groups.json";
+    project.put(GROUPS, "damaged");
     let (data, warnings) = MapData::load_from(&assets.0, ProjectType::ER, &project.open(), &english());
 
     let details = |warning: &Warning| {
@@ -348,12 +352,13 @@ fn a_damaged_file_costs_only_itself() {
         Path::new(&details).file_name().unwrap().to_string_lossy().into_owned()
     };
     let files: Vec<_> = warnings.iter().map(details).collect();
-    assert_eq!(files, ["Bytes.xml", "Deep.xml", "Enemy.xml", "Part.xml", "Part.xml", "a.json", "SpeedTreeAssets.json"]);
+    let meta = ["Bytes.xml", "Deep.xml", "Enemy.xml", "Part.xml", "Part.xml"];
+    assert_eq!(files, [&meta[..], &["a.json", "SpeedTreeAssets.json", "Map Groups.json"]].concat());
     let field = |name| data.meta.field("SoulsFormats.MSBE+Part+Enemy", name).and_then(|field| field.alt_name.clone());
     assert_eq!((field("a").as_deref(), field("b")), (Some("A"), None));
     assert_eq!(data.asset_masks.keys().collect::<Vec<_>>(), ["AEG002"]);
     assert!(data.grass.contains("aeg001") && !data.speed_trees.contains("1"));
-    assert_eq!(project.files(), BTreeSet::new(), "loading must not write");
+    assert_eq!(project.files(), BTreeSet::from([GROUPS.to_owned()]), "loading must not write");
 }
 
 #[derive(Deserialize)]
@@ -442,6 +447,18 @@ fn the_lists_of_every_game_are_as_in_csharp() {
 }
 
 #[test]
+fn of_two_entries_with_the_same_key_the_first_file_counts() {
+    let project = TempFolder::new();
+    // Windows gives the files by their names in upper case, where _ comes after the letters
+    for (file, id) in [("a.JSON", "1"), ("B.json", "1"), ("_.json", "2"), ("Z.json", "2")] {
+        let path = format!(".smithbox/Assets/MSB/DS2S/Spawn States/{file}");
+        project.put(&path, json!({ "id": id, "name": file }).to_string());
+    }
+    let (data, _) = MapData::load(ProjectType::DS2S, &project.open(), &english());
+    assert_eq!((&data.spawn_states["1"].name[..], &data.spawn_states["2"].name[..]), ("a.JSON", "Z.json"));
+}
+
+#[test]
 fn spawn_states_go_by_the_start_of_the_id() {
     let (data, _) = MapData::load(ProjectType::DS2S, &TempFolder::new().open(), &english());
     let name = |row| data.spawn_states_of(row).map(|entry| entry.name.as_str());
@@ -508,10 +525,23 @@ fn the_file_named_after_the_map_wins() {
     folder.put(&format!("{FOLDER}/z.json"), file("m10", "of z"));
     folder.put(&format!("{FOLDER}/b.json"), file("m11", "of b"));
     folder.put(&format!("{FOLDER}/c.json"), file("m11", "of c"));
-    folder.put(&format!("{FOLDER}/none.json"), "{\"Entries\":[]}");
     let (data, warnings) = MapData::load(ProjectType::ER, &folder.open(), &english());
+    assert_eq!(warnings, []);
     assert_eq!((data.object_names.get("m10", "a"), data.object_names.get("m11", "a")), (Some("of m10"), Some("of b")));
-    assert!(warnings.len() == 1 && warnings[0].message.contains("none.json"), "{warnings:#?}");
+}
+
+#[test]
+fn a_file_that_does_not_name_its_map_is_for_the_map_it_is_named_after() {
+    const FILE: &str = ".smithbox/Project/Map Object Names/m10.json";
+    let folder = TempFolder::new();
+    folder.put(FILE, r#"{"Name":null,"Entries":[{"ID":"a","Name":"A"}]}"#);
+    let project = folder.open();
+    let (mut data, warnings) = MapData::load(ProjectType::ER, &project, &english());
+    assert_eq!((data.object_names.get("m10", "a"), warnings.len()), (Some("A"), 0));
+    data.object_names.set("m10", "b", "B").save(&project).unwrap();
+    let entries = json!([{ "ID": "a", "Name": "A" }, { "ID": "b", "Name": "B" }]);
+    let written: Value = serde_json::from_str(&folder.text(FILE)).unwrap();
+    assert_eq!(written, json!({ "Name": "m10", "Entries": entries }));
 }
 
 #[test]
@@ -543,8 +573,9 @@ fn selection_groups_are_saved_as_in_csharp() {
     assert!(changed.rename_object("m10_00_00_00", "a", "z") && !changed.rename_object("m12_00_00_00", "a", "z"));
     assert_eq!(changed.of("m10_00_00_00")[2].objects, ["x", "z"]);
     assert_eq!(changed.of("m11_00_00_00")[0].objects, ["a"]);
-    assert_eq!(changed.remove("m10_00_00_00", "4").unwrap().guid, "4");
-    assert_eq!(changed.remove("m10_00_00_00", "4"), None);
+    assert_eq!(changed.remove("m10_00_00_00", "1-2").unwrap().guid, "1-2");
+    assert_eq!(changed.remove("m10_00_00_00", "1-2"), None);
+    assert_eq!(changed.of("m10_00_00_00").iter().map(|group| &group.guid[..]).collect::<Vec<_>>(), ["3", "4"]);
     assert_eq!(changed.of("m13_00_00_00"), []);
 
     assert!(groups.rename_object("m10_00_00_00", "a", "z"));
@@ -668,6 +699,23 @@ fn members_of_a_newer_version_are_kept() {
     names.set("m10", "a", "B").save(&project).unwrap();
     let expected = json!({ "Name": "m10", "Entries": [{ "ID": "a", "Name": "B", "New": new }], "New": new });
     assert_eq!(serde_json::from_str::<Value>(&folder.text(FILE)).unwrap(), expected);
+}
+
+#[test]
+fn an_unchanged_file_is_not_written_again() {
+    let folder = TempFolder::new();
+    let project = folder.open();
+    let file = folder.0.join(PinnedMapList::PATH.trim_start_matches('/'));
+    let modified = || fs::metadata(&file).unwrap().modified().unwrap();
+    let mut pins = PinnedMapList::default();
+    pins.save(&project).unwrap();
+    let old = UNIX_EPOCH + Duration::from_secs(1_000_000_000);
+    fs::File::options().write(true).open(&file).unwrap().set_modified(old).unwrap();
+    pins.save(&project).unwrap();
+    assert_eq!(modified(), old);
+    pins.maps.insert("m10_00_00_00".to_owned());
+    pins.save(&project).unwrap();
+    assert_ne!(modified(), old);
 }
 
 #[test]

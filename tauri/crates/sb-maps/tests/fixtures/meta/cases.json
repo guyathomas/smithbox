@@ -67,6 +67,13 @@
     ]
   },
   {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ParamRef=\"A( kind =\u00A05\u2003)\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a|||A+0(kind=5)|||||00000000000000000|"
+    ]
+  },
+  {
     "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ParamRef=\"A,\n    B,\r\n\tC\" /></Field></MSBMETA>",
     "Lines": [
       "",
@@ -110,27 +117,6 @@
     "Lines": [
       "",
       "a||||||||00000000000000000|"
-    ]
-  },
-  {
-    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a IsBool=\"\" Padding=\"0\" Unknown=\"\" Obsolete=\"\" Hidden=\"false\" /></Field></MSBMETA>",
-    "Lines": [
-      "",
-      "a||||||||11111000000000000|"
-    ]
-  },
-  {
-    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ArrayProperty=\"\" IndexProperty=\"\" PositionProperty=\"\" RotationProperty=\"\" ScaleProperty=\"\" EntityIdentifier=\"\" /></Field></MSBMETA>",
-    "Lines": [
-      "",
-      "a||||||||00000111111000000|"
-    ]
-  },
-  {
-    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ParticleAlias=\"\" SoundAlias=\"\" FlagAlias=\"\" SpawnStates=\"\" ModelNameLink=\"\" /></Field></MSBMETA>",
-    "Lines": [
-      "",
-      "a||||||||00000000000111011|"
     ]
   },
   {
@@ -187,6 +173,118 @@
     "Lines": [
       "",
       "a||||||||00000000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a IsBool=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||10000000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a Padding=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||01000000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a Unknown=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00100000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a Obsolete=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00010000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a Hidden=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00001000000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ArrayProperty=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000100000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a IndexProperty=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000010000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a PositionProperty=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000001000000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a RotationProperty=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000100000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ScaleProperty=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000010000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a EntityIdentifier=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000001000000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ParticleAlias=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000000100000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a SoundAlias=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000000010000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a FlagAlias=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000000001000|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a SpawnStates=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000000000010|"
+    ]
+  },
+  {
+    "Text": "<MSBMETA XmlVersion=\"0\"><Enums><!-- c --><Enum Name=\"E\"><Option Value=\"1\" Name=\"One\"/><Option Value=\"2\" Name=\"Two\"/><Option Value=\"1\" Name=\"Uno\"/><Option Name=\"no value\"/><Other/></Enum><Odd Name=\"G\"/></Enums><Field><a ModelNameLink=\"false\" /></Field></MSBMETA>",
+    "Lines": [
+      "",
+      "a||||||||00000000000000001|"
     ]
   },
   {
