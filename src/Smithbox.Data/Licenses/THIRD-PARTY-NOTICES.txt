@@ -133,6 +133,7 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
                                                  MIT OR Apache-2.0  The Rust Project Developers, The Rand Project Developers
   chrono, iana-time-zone                         MIT OR Apache-2.0  Kang Seonghoon and contributors; Andrew Straw, René Kijewski
   cfg-if, flate2                                 MIT OR Apache-2.0  Alex Crichton, Josh Triplett
+  crc32fast, equivalent, hashbrown, indexmap     MIT OR Apache-2.0  Sam Rijs, Alex Crichton; the indexmap developers; Amanieu d'Antras
   core-foundation-sys (macOS)                    MIT OR Apache-2.0  The Servo Project Developers
   memmap2, roxmltree                             MIT OR Apache-2.0  Dan Burkert, Yevhenii Reizner
   rayon, rayon-core, either, crossbeam-*         MIT OR Apache-2.0  The Rayon / Crossbeam developers

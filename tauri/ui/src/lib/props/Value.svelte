@@ -48,10 +48,12 @@
   })
 
   const NUMBER = /^-?\d+$/
-  /** A number that has names may also have none, so it can be typed too. */
-  const isNumber = $derived(
-    choices?.length ? choices.every(({ value }) => NUMBER.test(value)) : NUMBER.test(cell.text[0] ?? ''),
-  )
+  /** A number that has names may also have none, so it can be typed too. An option that isn't a number says nothing: one that
+      was just added has no value yet. */
+  const isNumber = $derived.by(() => {
+    const value = cell.text[0]?.trim()
+    return value ? Number.isFinite(Number(value)) : !!choices?.some(({ value }) => NUMBER.test(value))
+  })
 
   // Flags. Several quick clicks add up, whatever Rust has answered by then
   let open = $state(false)
@@ -169,6 +171,7 @@
     label={row.label}
     mixed={cell.mixed}
     {tone}
+    error={isNumber ? undefined : problem}
     onselect={set}
   />
 {:else if widget.kind === 'Flags'}
