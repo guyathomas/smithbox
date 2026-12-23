@@ -216,7 +216,7 @@ pub struct Found {
 #[ts(rename = "SetEntryTexts")]
 pub struct SetTextArgs {
     pub view: u32,
-    /// All of them are one step to undo. Those that change nothing are left out.
+    /// All of them are one step to undo. Of several for one entry the last one counts. Those that change nothing are left out.
     pub changes: Vec<TextChange>,
 }
 
@@ -289,11 +289,15 @@ fn containers(project: &Project, (): ()) -> Result<TextContainers> {
     })
 }
 
+/// Dark Souls II: what a file is about. C# has no names for them and shows "Unknown".
+fn file_name(assets: &TextAssets, container: &Container) -> Option<String> {
+    assets.file_descriptor(container.folder?, &container.file.name)?.display_name.clone()
+}
+
 fn info(project: &Project, game: ProjectType, container: &Container) -> Result<TextContainerInfo> {
     let assets = project.parts.get::<TextAssets>()?;
     let hides_unused = project.shared.get::<Settings>().text_editor.TextEditor_Container_List_Hide_Unused_Containers;
-    // C# has no names for these files and shows "Unknown"
-    let of_file = container.folder.and_then(|_| assets.file_descriptor(&container.file.name)?.display_name.clone());
+    let of_file = file_name(assets, container);
     let documents = project.documents();
     Ok(TextContainerInfo {
         container: container.id,
@@ -317,7 +321,7 @@ fn container(project: &Project, args: OfContainer) -> Result<TextContainer> {
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
     let container = banks.primary.container(args.container).ok_or_else(gone)?;
     let (documents, is_compared) = (project.documents(), is_wanted(project));
-    let of_file = container.folder.and_then(|_| assets.file_descriptor(&container.file.name)?.display_name.clone());
+    let of_file = file_name(assets, container);
     let fmg = |fmg: &FmgDoc| FmgInfo {
         fmg: fmg.id,
         id: fmg.fmg_id,

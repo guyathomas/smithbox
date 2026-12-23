@@ -1,14 +1,14 @@
 //! Finds the text for an ID by what the other editors call its FMG (`TextFinder.cs`), and the same entry elsewhere
 //! (`TextReferenceLookup.cs`).
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_contract::services::TextLookup;
 use sb_contract::{DocId, Project, ProjectType};
 use sb_project::project_model::ProjectModel;
-use sb_settings::TextContainerCategory;
+use sb_settings::{Settings, TextContainerCategory};
 
 use super::{is_unused, primary_language_of, Container, FmgDoc, TextBanks};
 
@@ -53,6 +53,26 @@ pub fn find_text<'a>(project: &'a Project, role: &str, value: i32, offset: i32) 
     })
 }
 
+/// The FMGs that [`find_text`] looks in for a role, in this order. `TextBanks::container_of` gives the container of each.
+pub fn fmgs_of_role<'a>(project: &'a Project, role: &str) -> Vec<&'a FmgDoc> {
+    let Ok(banks) = project.parts.get::<TextBanks>() else { return Vec::new() };
+    banks.roles.of(project, banks, role).iter().filter_map(|doc| banks.doc(*doc)).collect()
+}
+
+/// All that [`find_text`] can find for a role, by ID: the entries to choose from for a reference (`EmevdRolePicker.cs`).
+/// It goes through all of them, so keep the answer until one of the [`fmgs_of_role`] changes or there are others.
+pub fn texts_of_role<'a>(project: &'a Project, role: &str) -> Vec<FoundText<'a>> {
+    let Ok(banks) = project.parts.get::<TextBanks>() else { return Vec::new() };
+    let mut found = BTreeMap::new();
+    for fmg in fmgs_of_role(project, role) {
+        let Some(container) = banks.container_of(fmg.id) else { continue };
+        for (index, entry) in fmg.entries().iter().enumerate() {
+            found.entry(entry.id).or_insert(FoundText { container, fmg, index });
+        }
+    }
+    found.into_values().collect()
+}
+
 /// More roles than all games have together: only somebody who makes them up gets there.
 const MOST_ROLES: usize = 1000;
 
@@ -63,21 +83,26 @@ pub(super) struct Roles(Mutex<Known>);
 #[derive(Debug, Default)]
 struct Known {
     reads: u64,
+    /// Those that `language` is from. They are another object after any change, and finding the language takes longer than a
+    /// lookup.
+    settings: Option<Arc<Settings>>,
     language: TextContainerCategory,
     docs: HashMap<String, Arc<[DocId]>>,
 }
 
 impl Roles {
     fn of(&self, project: &Project, banks: &TextBanks, role: &str) -> Arc<[DocId]> {
-        let Ok(language) = primary_language_of(project) else { return Arc::default() };
+        let settings = project.shared.get::<Settings>();
         let mut known = self.0.lock();
-        if (known.reads, known.language) != (banks.reads, language) || known.docs.len() > MOST_ROLES {
-            *known = Known { reads: banks.reads, language, docs: HashMap::new() };
+        let is_current = known.settings.as_ref().is_some_and(|last| Arc::ptr_eq(last, &settings));
+        if !is_current || known.reads != banks.reads || known.docs.len() > MOST_ROLES {
+            let Ok(language) = primary_language_of(project) else { return Arc::default() };
+            *known = Known { reads: banks.reads, settings: Some(settings), language, docs: HashMap::new() };
         }
         if let Some(docs) = known.docs.get(role) {
             return docs.clone();
         }
-        let docs = docs_for(project, banks, language, role);
+        let docs = docs_for(project, banks, known.language, role);
         known.docs.insert(role.to_owned(), docs.clone());
         docs
     }

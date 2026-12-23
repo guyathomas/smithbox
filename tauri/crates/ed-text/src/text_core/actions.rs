@@ -1,7 +1,11 @@
 //! The edits of texts (`Actions/*.cs`). Each is one step in the history of the view that made it, for any number of entries
 //! in any FMGs of the project.
+//!
+//! Every view has a history of its own, so an undo or redo can find an entry changed or removed by another view. As in C#, it
+//! never fails for that, or nobody could get to the steps before it: it sets the text and ID that it has to set, also of an
+//! entry that is removed, and leaves out what is there or gone already.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
 use sb_edit::Edit;
@@ -77,9 +81,20 @@ fn find(project: &Project, entry: u32) -> Result<(DocId, usize)> {
     }
 }
 
-/// Checks that everything is there before anything changes, so that nothing fails halfway.
-fn check(project: &Project, mut entries: impl Iterator<Item = u32>) -> Result<()> {
+/// Checks that everything is there before an action is done, so that nothing fails halfway. An undo or redo needs none.
+fn check(project: &Project, redo: bool, mut entries: impl Iterator<Item = u32>) -> Result<()> {
+    if redo {
+        return Ok(());
+    }
     entries.try_for_each(|entry| find(project, entry).map(drop))
+}
+
+/// The last change of each entry, as if they were made one after another.
+fn last_of_each<T>(changes: Vec<(u32, T)>) -> Vec<(u32, T)> {
+    let mut seen = HashSet::with_capacity(changes.len());
+    let mut last: Vec<_> = changes.into_iter().rev().filter(|(entry, _)| seen.insert(*entry)).collect();
+    last.reverse();
+    last
 }
 
 fn unique<T: PartialEq>(items: impl IntoIterator<Item = T>) -> Vec<T> {
@@ -95,29 +110,35 @@ fn unique<T: PartialEq>(items: impl IntoIterator<Item = T>) -> Vec<T> {
 /// Sets texts (`ChangeFmgEntryText.cs`). `None` is an entry without a text, which isn't the same as an empty one.
 pub struct SetTexts {
     step: Step,
-    /// Swapped with what is there, so that it always holds the other state.
-    texts: Vec<(DocId, u32, Option<String>)>,
+    texts: Vec<SetText>,
+}
+
+struct SetText {
+    doc: DocId,
+    entry: u32,
+    new: Option<String>,
+    old: Option<String>,
 }
 
 impl SetTexts {
-    /// Texts that are as they were are left out; `None` when none is left, so that there is no step to undo. An error, such as
-    /// for an entry that is gone, means that nothing can be done.
+    /// Of several texts for one entry the last one counts. Those that are as they were are left out; `None` when none is left,
+    /// so that there is no step to undo. An error, such as for an entry that is gone, means that nothing can be done.
     pub fn new(project: &Project, texts: Vec<(u32, Option<String>)>) -> Result<Option<Self>> {
         let banks = project.parts.get::<TextBanks>()?;
         let mut changed = Vec::with_capacity(texts.len());
         let mut id = None;
-        for (entry, text) in texts {
+        for (entry, new) in last_of_each(texts) {
             let (doc, index) = find(project, entry)?;
             let old = banks.doc(doc).and_then(|doc| doc.entries().get(index)).ok_or_else(no_entry)?;
-            if old.text != text {
+            if old.text != new {
                 id.get_or_insert(old.id);
-                changed.push((doc, entry, text));
+                changed.push(SetText { doc, entry, new, old: old.text.clone() });
             }
         }
         if changed.is_empty() {
             return Ok(None);
         }
-        let docs = unique(changed.iter().map(|(doc, ..)| *doc));
+        let docs = unique(changed.iter().map(|one| one.doc));
         let step = Step::new(project, "TEXT_History_Kind_Edit_Text", docs, changed.len(), id);
         Ok(Some(Self { step, texts: changed }))
     }
@@ -132,28 +153,23 @@ impl SetTexts {
         }
     }
 
-    fn swap(&mut self, project: &mut Project, backwards: bool, is_again: bool) -> Result<Changes> {
-        check(project, self.texts.iter().map(|(_, entry, _)| *entry))?;
+    fn set(&self, project: &mut Project, text: fn(&SetText) -> &Option<String>, is_again: bool) -> Result<Changes> {
         let banks = project.parts.get_mut::<TextBanks>()?;
-        let mut swap = |(doc, entry, text): &mut (DocId, u32, Option<String>)| -> Result<()> {
-            *text = banks.edit(*doc)?.set_text(*entry, text.take())?;
-            Ok(())
-        };
-        match backwards {
-            true => self.texts.iter_mut().rev().try_for_each(&mut swap)?,
-            false => self.texts.iter_mut().try_for_each(&mut swap)?,
+        for one in &self.texts {
+            banks.edit(one.doc)?.set_text(one.entry, text(one).clone())?;
         }
-        Ok(self.step.changes(self.texts.iter().map(|(_, entry, _)| *entry).collect(), is_again))
+        Ok(self.step.changes(self.texts.iter().map(|one| one.entry).collect(), is_again))
     }
 }
 
 impl Action for SetTexts {
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
-        self.swap(project, false, redo)
+        check(project, redo, self.texts.iter().map(|one| one.entry))?;
+        self.set(project, |one| &one.new, redo)
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        self.swap(project, true, true)
+        self.set(project, |one| &one.old, true)
     }
 
     fn describe(&self) -> Description {
@@ -173,7 +189,8 @@ struct Move {
     entry: u32,
     new: i32,
     old: i32,
-    place: usize,
+    /// Where it was. `None` when it was removed.
+    place: Option<usize>,
 }
 
 impl SetIds {
@@ -181,11 +198,11 @@ impl SetIds {
     pub fn new(project: &Project, ids: Vec<(u32, i32)>) -> Result<Option<Self>> {
         let banks = project.parts.get::<TextBanks>()?;
         let mut moves = Vec::with_capacity(ids.len());
-        for (entry, new) in ids {
-            let (doc, place) = find(project, entry)?;
-            let old = banks.doc(doc).and_then(|doc| doc.entries().get(place)).ok_or_else(no_entry)?.id;
+        for (entry, new) in last_of_each(ids) {
+            let (doc, index) = find(project, entry)?;
+            let old = banks.doc(doc).and_then(|doc| doc.entries().get(index)).ok_or_else(no_entry)?.id;
             if old != new {
-                moves.push(Move { doc, entry, new, old, place });
+                moves.push(Move { doc, entry, new, old, place: None });
             }
         }
         let Some(first) = moves.first() else { return Ok(None) };
@@ -201,16 +218,15 @@ impl SetIds {
 
 impl Action for SetIds {
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
-        check(project, self.moves.iter().map(|one| one.entry))?;
+        check(project, redo, self.moves.iter().map(|one| one.entry))?;
         let banks = project.parts.get_mut::<TextBanks>()?;
         for one in &mut self.moves {
-            (one.old, one.place) = banks.edit(one.doc)?.set_id(one.entry, one.new)?;
+            one.place = banks.edit(one.doc)?.set_id(one.entry, one.new)?;
         }
         Ok(self.changes(redo))
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        check(project, self.moves.iter().map(|one| one.entry))?;
         let banks = project.parts.get_mut::<TextBanks>()?;
         for one in self.moves.iter().rev() {
             banks.edit(one.doc)?.move_back(one.entry, one.old, one.place)?;
@@ -235,11 +251,12 @@ pub struct NewEntry {
 /// `DuplicateFmgEntry.cs`).
 pub struct AddEntries {
     step: Step,
-    /// While they aren't in the FMGs, in the order they are put in.
-    new: Vec<(DocId, u32, Entry)>,
+    /// Until they are put in for the first time. Then the texts have them, also when they are removed.
+    new: Vec<Entry>,
+    /// Their ids, in the order they were given.
+    entries: Vec<(DocId, u32)>,
     /// The last one is put in first.
     is_reversed: bool,
-    entries: Vec<(DocId, u32)>,
 }
 
 impl AddEntries {
@@ -260,7 +277,6 @@ impl AddEntries {
         let copies = copies.iter().map(copy).collect::<Result<_>>()?;
         let mut action = Self::of(project, "TEXT_History_Kind_Duplicate", copies)?;
         if let Some(action) = &mut action {
-            action.new.reverse();
             action.is_reversed = true;
         }
         Ok(action)
@@ -280,18 +296,23 @@ impl AddEntries {
         let docs = unique(new.iter().map(|new| new.fmg));
         let step = Step::new(project, kind, docs, new.len(), Some(first.id));
         let count = u32::try_from(new.len()).map_err(|error| AppError::invalid(error.to_string()))?;
-        let new: Vec<_> = new
-            .into_iter()
-            .zip(project.ids(count))
-            .map(|(NewEntry { fmg, id, text }, uid)| (fmg, uid, Entry { id, text }))
-            .collect();
-        let entries = new.iter().map(|(doc, uid, _)| (*doc, *uid)).collect();
-        Ok(Some(Self { step, new, is_reversed: false, entries }))
+        let entries = new.iter().map(|new| new.fmg).zip(project.ids(count)).collect();
+        let new = new.into_iter().map(|NewEntry { id, text, .. }| Entry { id, text }).collect();
+        Ok(Some(Self { step, new, entries, is_reversed: false }))
     }
 
     /// The ids that the new entries have, in the order they were given.
     pub fn entries(&self) -> Vec<u32> {
         self.entries.iter().map(|(_, entry)| *entry).collect()
+    }
+
+    /// Those of an FMG, in the order they are put in.
+    fn in_fmg(&self, doc: DocId) -> Vec<u32> {
+        let mut own: Vec<_> = self.entries.iter().filter(|(of, _)| *of == doc).map(|(_, entry)| *entry).collect();
+        if self.is_reversed {
+            own.reverse();
+        }
+        own
     }
 }
 
@@ -301,29 +322,22 @@ impl Action for AddEntries {
         for doc in &self.step.docs {
             banks.edit(*doc)?;
         }
-        let mut by_doc: HashMap<DocId, Vec<(u32, Entry)>> = HashMap::new();
-        for (doc, uid, entry) in std::mem::take(&mut self.new) {
-            by_doc.entry(doc).or_default().push((uid, entry));
-        }
+        let mut new: HashMap<_, _> = self.entries().into_iter().zip(std::mem::take(&mut self.new)).collect();
         for doc in &self.step.docs {
-            banks.edit(*doc)?.insert(by_doc.remove(doc).unwrap_or_default())?;
+            let own = self.in_fmg(*doc);
+            let first: Vec<_> = own.iter().filter_map(|uid| Some((*uid, new.remove(uid)?))).collect();
+            match first.is_empty() {
+                true => banks.edit(*doc)?.insert_again(own)?,
+                false => banks.edit(*doc)?.insert(first)?,
+            }
         }
         Ok(self.step.changes(self.entries(), redo))
     }
 
     fn undo(&mut self, project: &mut Project) -> Result<Changes> {
-        check(project, self.entries.iter().map(|(_, entry)| *entry))?;
         let banks = project.parts.get_mut::<TextBanks>()?;
-        // As they are now: another view may have changed them
-        let mut removed = HashMap::new();
         for doc in &self.step.docs {
-            let own: Vec<_> = self.entries.iter().filter(|(of, _)| of == doc).map(|(_, entry)| *entry).collect();
-            removed.extend(banks.edit(*doc)?.remove(&own)?.into_iter().map(|(_, uid, entry)| (uid, entry)));
-        }
-        let entries = self.entries.iter();
-        self.new = entries.filter_map(|(doc, uid)| Some((*doc, *uid, removed.remove(uid)?))).collect();
-        if self.is_reversed {
-            self.new.reverse();
+            banks.edit(*doc)?.remove(&self.in_fmg(*doc));
         }
         Ok(self.step.changes(self.entries(), true))
     }
@@ -337,6 +351,7 @@ impl Action for AddEntries {
 pub struct DeleteEntries {
     step: Step,
     entries: Vec<u32>,
+    /// Without those that another view had removed.
     removed: Vec<(DocId, Vec<Placed>)>,
 }
 
@@ -344,7 +359,7 @@ impl DeleteEntries {
     /// `None` when there are none. One that is given twice counts once.
     pub fn new(project: &Project, entries: Vec<u32>) -> Result<Option<Self>> {
         let banks = project.parts.get::<TextBanks>()?;
-        let mut seen = std::collections::HashSet::new();
+        let mut seen = HashSet::new();
         let entries: Vec<_> = entries.into_iter().filter(|entry| seen.insert(*entry)).collect();
         let places = entries.iter().map(|entry| find(project, *entry)).collect::<Result<Vec<_>>>()?;
         let Some((doc, index)) = places.first() else { return Ok(None) };
@@ -357,7 +372,7 @@ impl DeleteEntries {
 
 impl Action for DeleteEntries {
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
-        check(project, self.entries.iter().copied())?;
+        check(project, redo, self.entries.iter().copied())?;
         let banks = project.parts.get_mut::<TextBanks>()?;
         let mut by_doc: HashMap<DocId, Vec<u32>> = HashMap::new();
         for entry in &self.entries {
@@ -366,7 +381,7 @@ impl Action for DeleteEntries {
         self.removed.clear();
         for doc in &self.step.docs {
             let own = by_doc.remove(doc).unwrap_or_default();
-            self.removed.push((*doc, banks.edit(*doc)?.remove(&own)?));
+            self.removed.push((*doc, banks.edit(*doc)?.remove(&own)));
         }
         Ok(self.step.changes(self.entries.clone(), redo))
     }
@@ -377,7 +392,7 @@ impl Action for DeleteEntries {
             banks.edit(*doc)?;
         }
         for (doc, removed) in self.removed.drain(..) {
-            banks.edit(doc)?.restore(removed)?;
+            banks.edit(doc)?.restore(removed);
         }
         Ok(self.step.changes(self.entries.clone(), true))
     }

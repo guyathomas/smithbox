@@ -83,24 +83,36 @@ pub fn language_key(language: TextContainerCategory) -> &'static str {
     usize::try_from(language.0).ok().and_then(|index| LANGUAGES.get(index)).map_or("", |(_, key)| key)
 }
 
-/// The language with the name that [`language_name`] gives, or that the preferences give: `Traditional Chinese`.
-pub fn language_named(name: &str, assets: &TextAssets) -> Option<TextContainerCategory> {
-    let in_registry = || {
-        let key = &assets.descriptors.languages.iter().find(|language| language.language.as_deref() == Some(name))?;
-        let key = key.language_key.as_deref()?;
-        // Demon's Souls: "English" is "English (US)" there
-        LANGUAGES.iter().position(|(_, other)| *other == key)
-    };
-    let index = LANGUAGES.iter().position(|(other, _)| *other == name).or_else(in_registry)?;
-    Some(TextContainerCategory(index as i32))
+/// The language with the name that [`language_name`] gives.
+pub fn language_named(name: &str) -> Option<TextContainerCategory> {
+    LANGUAGES.iter().position(|(other, _)| *other == name).map(|index| TextContainerCategory(index as i32))
+}
+
+/// The language that the preferences call so. They have the names of the descriptors, which aren't those of
+/// [`language_name`]: `Traditional Chinese`, and `Portuguese` for a folder whose containers are [`language_of`]
+/// `PortugueseLatin`. So it is the language of the folder that counts.
+fn preferred_language(game: ProjectType, name: &str, assets: &TextAssets) -> Option<TextContainerCategory> {
+    let mut languages = assets.descriptors.languages.iter();
+    let folder = languages.find(|language| language.language.as_deref() == Some(name))?.abbreviation.as_deref();
+    // Demon's Souls has none
+    let folder = folder.filter(|folder| !folder.is_empty())?;
+    Some(language_of(game, folder)).filter(|language| *language != TextContainerCategory::None)
 }
 
 /// The languages that a game has, in the order of its menus (`CategoryGroupings.cs`).
+///
+/// For the games before Bloodborne C# has `Portuguese` there, although the containers in their folder for it are
+/// `PortugueseLatin`, so that nothing is found for that language.
 pub fn languages_of(game: ProjectType) -> impl ExactSizeIterator<Item = TextContainerCategory> {
-    languages(game).iter().map(|number| TextContainerCategory(*number))
+    let is_old = matches!(game, ProjectType::DS1 | ProjectType::DS1R | ProjectType::DS2 | ProjectType::DS2S);
+    languages(game).iter().map(move |number| match TextContainerCategory(*number) {
+        TextContainerCategory::Portuguese if is_old => TextContainerCategory::PortugueseLatin,
+        language => language,
+    })
 }
 
-/// The language whose texts load with the editor, and that [`find_text`](super::find_text) looks in.
+/// The language whose texts load with the editor, and that [`find_text`](super::find_text) looks in. When another one is
+/// chosen in an open project, [`preload`](super::preload) reads what is missing.
 ///
 /// C# has a preference for it, "Primary Language", for each game, but only reads `TextEditor_Primary_Category`, which can't
 /// be set anywhere. Here the preference works; the other setting counts while the preference is as it was.
@@ -125,7 +137,8 @@ pub fn primary_language(
         ProjectType::DB => &settings.TextEditor_Primary_Language_DB,
         ProjectType::Undefined => return settings.TextEditor_Primary_Category,
     };
-    let chosen = language_named(chosen, assets).filter(|language| *language != TextContainerCategory::English);
+    let chosen = preferred_language(game, chosen, assets).or_else(|| language_named(chosen));
+    let chosen = chosen.filter(|language| *language != TextContainerCategory::English);
     chosen.unwrap_or(settings.TextEditor_Primary_Category)
 }
 

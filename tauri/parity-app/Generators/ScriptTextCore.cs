@@ -496,7 +496,50 @@ public sealed class ScriptTextCore : IFixtureGenerator
 
         Reset();
         var opened = Open(ProjectType.ER, folder);
-        return new { Files = Read(folder), File = file, Start = State(opened, file), Cases = cases, Groups = GroupsOf(opened, file) };
+        return new { Files = Read(folder), File = file, Start = State(opened, file), Cases = cases, Groups = GroupsOf(opened, file), Views = Views(folder) };
+    }
+
+    /// <summary>
+    /// Two views, each with a history, change the same few entries at random. In each line the view, the edit or an undo or
+    /// redo, and the hash of what the entries are then.
+    /// </summary>
+    private static string[][] Views(string folder)
+    {
+        var random = new Random(11);
+        return [.. Enumerable.Range(0, 40).Select(_ =>
+        {
+            Reset();
+            var view = Open(ProjectType.ER, folder);
+            ActionManager[] histories = [new(), new()];
+            var fmgs = new[] { 10, 20 }.Select(id => Fmg(view, new("", Projects.EditedFile, id, -1, 0, null))).ToArray();
+            var lines = new List<string>();
+            for (var n = 0; n < 60; n++)
+            {
+                // At the end each takes back what it did last
+                var who = n < 40 ? random.Next(2) : n / 10 % 2;
+                var history = histories[who];
+                var kind = n >= 40 ? "Undo" : new[] { "Text", "Id", "Delete", "Duplicate", "Add", "Undo", "Undo", "Undo", "Redo", "Redo" }[random.Next(10)];
+                var fmg = fmgs[random.Next(2)];
+                var entries = fmg.File.Entries;
+                var index = kind == "Add" || entries.Count == 0 ? -1 : random.Next(Math.Min(entries.Count, 4));
+                var edit = new Edit(kind, Projects.EditedFile, fmg.ID, index, random.Next(95, 110), $"text {n}");
+                switch (kind)
+                {
+                    case "Undo" when history.CanUndo(): history.UndoAction(); break;
+                    case "Redo" when history.CanRedo(): history.RedoAction(); break;
+                    // Nothing to do, or no step in the Rust
+                    case "Undo" or "Redo": continue;
+                    case not "Add" when index < 0 || kind == "Id" && entries[index].ID == edit.Id: continue;
+                    default: history.ExecuteAction(Action(view, edit)); break;
+                }
+                // The same entry is in a list twice when one view brings it back after the other did
+                if (fmgs.Any(f => f.File.Entries.Distinct(ReferenceEqualityComparer.Instance).Count() < f.File.Entries.Count))
+                    break;
+                var now = string.Concat(fmgs.SelectMany(f => f.File.Entries.Select(e => $"{f.ID} {e.ID} {e.Text ?? "null"}\n")));
+                lines.Add($"{who} {kind} {edit.Fmg} {edit.Index} {edit.Id} {n} {Hash(Encoding.UTF8.GetBytes(now))}");
+            }
+            return lines.ToArray();
+        })];
     }
 
     private static object Get(object of, string name) => of.GetType().GetProperty(name).GetValue(of);
@@ -650,7 +693,7 @@ internal static class Projects
             [new("Text", file, -1, 1, 0, "changed 名"), new("Add", file, -1, -1, 103, "new"), new("Delete", "/menu/text/english/common.fmg", -1, 0, 0, null)]);
     }
 
-    /// <summary>One container that isn't one, one with a broken FMG, one of another language, an FMG that the game doesn't have.</summary>
+    /// <summary>One container that isn't one, one with a broken FMG, two of other languages, an FMG that the game doesn't have.</summary>
     private static Project Damaged()
     {
         var good = Named4(Zstd, ("GoodsName.fmg", 10, List(100)), ("Unknown.fmg", 7777, List(200, 201)), ("Second.fmg", 7777, List(300)), ("notes.FMG", 20, List(5)), ("a.fmg.bak", 21, List(5)));
@@ -661,7 +704,8 @@ internal static class Projects
             new("msg/engus/item_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu_dlc02.msgbnd.dcx", false, good[..^30]),
             new("msg/engus/ngword.msgbnd.dcx", false, Named4(New, ("GoodsName.fmg", 10, List(100)), ("Broken.fmg", 11, broken))), new("msg/engus/item.msgbnd.dcx", false, []),
             new("msg/engus/item_dlc01.msgbnd.dcx", false, Encoding.ASCII.GetBytes("this is not a container of any kind")),
-            new("msg/frafr/item_dlc02.msgbnd.dcx", false, Named4(New, ("Broken.fmg", 11, broken))), new("msg/frafr/menu_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu.msgbnd.dcx", false, Named4(New))
+            new("msg/frafr/item_dlc02.msgbnd.dcx", false, Named4(New, ("Broken.fmg", 11, broken))), new("msg/deude/item_dlc02.msgbnd.dcx", false, good[..^30]),
+            new("msg/frafr/menu_dlc02.msgbnd.dcx", false, good), new("msg/engus/menu.msgbnd.dcx", false, Named4(New))
         ];
         return new("damaged", ProjectType.ER, files, [], [new("Text", EditedFile, 7777, 0, 0, "changed")]);
     }

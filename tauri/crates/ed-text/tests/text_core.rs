@@ -55,7 +55,7 @@ fn game_named(name: &str) -> ProjectType {
 }
 
 fn language(name: &str) -> TextContainerCategory {
-    language_named(name, &TextAssets::default()).unwrap()
+    language_named(name).unwrap()
 }
 
 /// A project in a folder of its own.
@@ -592,7 +592,7 @@ fn languages_have_names() {
         for language in languages_of(game) {
             assert!(!language_name(language).is_empty());
             assert!(words.has(language_key(language)), "{game:?} {language:?}");
-            assert_eq!(language_named(language_name(language), &TextAssets::default()), Some(language));
+            assert_eq!(language_named(language_name(language)), Some(language));
         }
     }
     assert_eq!(language_name(TextContainerCategory(-1)), "");
@@ -614,6 +614,54 @@ fn the_primary_language_can_be_chosen() {
     assert_eq!(primary(&settings, ProjectType::NR), TextContainerCategory::German);
     settings.TextEditor_Primary_Language_ER = "Klingon".to_owned();
     assert_eq!(primary(&settings, ProjectType::ER), TextContainerCategory::German);
+    // As exports have them
+    settings.TextEditor_Primary_Language_ER = "TraditionalChinese".to_owned();
+    assert_eq!(primary(&settings, ProjectType::ER), TextContainerCategory::TraditionalChinese);
+}
+
+/// Every language that the preferences list for a game is that of its folder, whatever its name there.
+#[test]
+fn every_language_of_the_preferences_has_its_containers() {
+    let mut count = 0;
+    for game in (0..100).filter_map(ProjectType::from_number) {
+        let (assets, _) = TextAssets::load(&sb_settings::Assets::path("FMG"), game, &english());
+        let mut found = BTreeSet::new();
+        for descriptor in &assets.descriptors.languages {
+            let mut settings = TextEditorSettings::default();
+            set_primary_language(&mut settings, game, descriptor.language.clone().unwrap());
+            let chosen = primary_language(game, &settings, &assets);
+            let folder = descriptor.abbreviation.as_deref().unwrap();
+            let folder = if game == ProjectType::DES { "na_english" } else { folder };
+            let of_file = language_of(game, &format!("/msg/{folder}/item.msgbnd.dcx"));
+            assert_eq!(language_name(chosen), language_name(of_file), "{game:?} {descriptor:?}");
+            found.insert(chosen.0);
+            count += 1;
+        }
+        // There the lists of languages have the same ones
+        if matches!(game, ProjectType::DS2 | ProjectType::DS2S) {
+            assert_eq!(found, languages_of(game).map(|language| language.0).collect(), "{game:?}");
+        }
+    }
+    assert!(count > 100, "{count}");
+}
+
+fn set_primary_language(settings: &mut TextEditorSettings, game: ProjectType, name: String) {
+    *match game {
+        ProjectType::DES => &mut settings.TextEditor_Primary_Language_DES,
+        ProjectType::DS1 => &mut settings.TextEditor_Primary_Language_DS1,
+        ProjectType::DS1R => &mut settings.TextEditor_Primary_Language_DS1R,
+        ProjectType::DS2 => &mut settings.TextEditor_Primary_Language_DS2,
+        ProjectType::DS2S => &mut settings.TextEditor_Primary_Language_DS2S,
+        ProjectType::BB => &mut settings.TextEditor_Primary_Language_BB,
+        ProjectType::DS3 => &mut settings.TextEditor_Primary_Language_DS3,
+        ProjectType::SDT => &mut settings.TextEditor_Primary_Language_SDT,
+        ProjectType::ER => &mut settings.TextEditor_Primary_Language_ER,
+        ProjectType::AC6 => &mut settings.TextEditor_Primary_Language_AC6,
+        ProjectType::NR => &mut settings.TextEditor_Primary_Language_NR,
+        ProjectType::DB_NT => &mut settings.TextEditor_Primary_Language_DB_NT,
+        ProjectType::DB => &mut settings.TextEditor_Primary_Language_DB,
+        ProjectType::Undefined => panic!("no game"),
+    } = name;
 }
 
 // What the program knows about texts
@@ -752,6 +800,7 @@ struct Actions {
     start: Vec<FmgState>,
     cases: Vec<ActionCase>,
     groups: Vec<GroupCase>,
+    views: Vec<Vec<String>>,
 }
 
 /// The ID, the entries as they are listed, and the hash of the bytes that a save writes.
@@ -920,6 +969,44 @@ fn actions_do_what_those_of_csharp_do() {
         assert_eq!(ids(), done_ids, "{at}");
         for _ in 0..steps {
             world.edit(|project| project.undo(HISTORY)).unwrap();
+        }
+    }
+}
+
+/// Two views change the same entries, each with undo and redo. What one of them finds removed or changed by the other never
+/// stops it.
+#[test]
+fn two_views_do_what_those_of_csharp_do() {
+    let actions: Actions = fixture("actions");
+    assert!(actions.views.iter().map(Vec::len).sum::<usize>() > 1000);
+    let world = World::edited();
+    for (number, lines) in actions.views.iter().enumerate() {
+        load(&world.cx()).unwrap();
+        for (step, line) in lines.iter().enumerate() {
+            let at = format!("sequence {number}, step {step}: {line}");
+            let parts: Vec<_> = line.split(' ').collect();
+            let part = |index: usize| parts[index].parse::<i32>().unwrap();
+            let history = HistoryId { editor: "text", view: part(0) as u32 };
+            world.edit(|project| {
+                match parts[1] {
+                    "Undo" => assert!(project.undo(history)?.is_some(), "{at}"),
+                    "Redo" => assert!(project.redo(history)?.is_some(), "{at}"),
+                    kind => {
+                        let (kind, file, text) = (kind.to_owned(), ITEM.to_owned(), Some(format!("text {}", parts[5])));
+                        let edit = EditOf { kind, file, fmg: part(2), index: part(3), id: part(4), text };
+                        let action = action_for(project, &edit)?.unwrap();
+                        project.execute(history, action)?;
+                    }
+                }
+                let mut now = String::new();
+                for (fmg, entries, _) in state(project, ITEM).iter().filter(|fmg| [10, 20].contains(&fmg.0)) {
+                    for (id, text) in entries {
+                        now.push_str(&format!("{fmg} {id} {}\n", text.as_deref().unwrap_or("null")));
+                    }
+                }
+                assert_eq!(hash(now.as_bytes()), parts[6], "{at}\n{now}");
+                Ok(())
+            });
         }
     }
 }
@@ -1095,7 +1182,16 @@ fn paths_of(log: &[String], bank: &str) -> BTreeSet<String> {
 fn damaged_files_are_left_out() {
     let case: Case = fixture("damaged");
     let world = World::of(&case);
-    check_known("damaged", &case, &world);
+    // C# opens the compression of all languages with the editor, and leaves this one out. Here it is found when it is read
+    let damaged = "/msg/deude/item_dlc02.msgbnd.dcx";
+    let mut found = case.known.iter().map(|one| one.path.as_str()).collect::<BTreeSet<_>>();
+    assert!(found.insert(damaged));
+    world.read(|_, banks| {
+        assert_eq!(found, banks.primary.containers().iter().map(|one| one.file.path.as_str()).collect());
+        for known in case.known.iter().filter(|one| one.path.contains("engus")) {
+            assert_eq!(container_at(banks, &known.path).fmgs().len(), known.count, "{}", known.path);
+        }
+    });
     let there: BTreeSet<_> = case.files.keys().map(|path| path["game".len()..].to_owned()).collect();
     let known: BTreeSet<_> = case.known.iter().map(|one| one.path.clone()).collect();
     assert_eq!(there.difference(&known).cloned().collect::<BTreeSet<_>>(), paths_of(&case.log, "Primary"));
@@ -1103,16 +1199,22 @@ fn damaged_files_are_left_out() {
         // The game's own copies are known, and why there is nothing in them
         let broken = banks.vanilla.containers().iter().filter(|one| one.problem().is_some());
         let broken: BTreeSet<_> = broken.map(|one| one.file.path.as_str().to_owned()).collect();
-        assert_eq!(broken, paths_of(&case.log, "Vanilla"));
+        let mut theirs = paths_of(&case.log, "Vanilla");
+        assert!(theirs.remove(damaged));
+        assert_eq!(broken, theirs);
     });
 
-    // One of another language stays in the list
+    // Those of other languages stay in the list, with the reason
     world.read_all();
     world.read(|_, banks| {
         let broken: Vec<_> = banks.primary.containers().iter().filter(|one| !one.is_read()).collect();
-        assert_eq!(broken.len(), 1);
-        assert_eq!(BTreeSet::from([broken[0].file.path.as_str().to_owned()]), paths_of(&case.failed, "Primary"));
-        assert!(broken[0].problem().unwrap().message.starts_with("Broken.fmg: "), "{:?}", broken[0].problem());
+        let paths: BTreeSet<_> = broken.iter().map(|one| one.file.path.as_str().to_owned()).collect();
+        let mut theirs = paths_of(&case.failed, "Primary");
+        assert!(theirs.insert(damaged.to_owned()));
+        assert_eq!(paths, theirs);
+        let problem = |path: &str| container_at(banks, path).problem().unwrap().message.clone();
+        assert!(problem("/msg/frafr/item_dlc02.msgbnd.dcx").starts_with("Broken.fmg: "));
+        assert!(!problem(damaged).is_empty());
         // An empty binder is one that was read
         assert!(container_at(banks, "/msg/engus/menu.msgbnd.dcx").is_read());
         let names: Vec<_> = container_at(banks, ITEM).fmgs().iter().map(|fmg| fmg.name.as_str()).collect();
@@ -1287,6 +1389,23 @@ fn loading_again_and_closing() {
     }
 }
 
+/// How many FMGs have a comparison that is kept.
+fn compared(world: &World) -> usize {
+    world.read(|_, banks| format!("{banks:?}").matches("Compared {").count())
+}
+
+/// Whoever reads a container compares it too, so that the first list of all doesn't keep edits waiting for that.
+#[test]
+fn what_is_read_is_compared() {
+    let world = World::of(&fixture("er_french"));
+    let count = || world.read(|_, banks| banks.primary.docs().filter(|doc| banks.vanilla_doc(doc).is_some()).count());
+    let before = count();
+    assert_eq!(compared(&world), before);
+    preload(&world.cx()).unwrap();
+    assert!(count() > before);
+    assert_eq!(compared(&world), count());
+}
+
 /// The texts of another project of the same game.
 #[test]
 fn other_projects_beside_this_one() {
@@ -1326,6 +1445,9 @@ fn other_projects_beside_this_one() {
         banks.remove_other("a");
         Ok(())
     });
+    // Nothing of them is left
+    let own = world.read(|_, banks| banks.primary.docs().filter(|doc| banks.vanilla_doc(doc).is_some()).count());
+    assert_eq!(compared(&world), own);
     let mut wrong = model.clone();
     wrong.descriptor.project_type = ProjectType::NR;
     assert_eq!(load_other(&world.cx(), "c", &wrong).unwrap_err().code, ErrorCode::Invalid);
@@ -1360,15 +1482,16 @@ fn actions_keep_the_rules() {
                 })
             };
         }
+        // With the entry that each leads to: of an entry that is given twice only the last one counts
         let all: [(u32, Make<'_>); 6] = [
             (
-                entries[1],
+                entries[0],
                 make!(|project, entries, _, _| {
                     SetTexts::new(project, [1, 0, 2, 3, 1].map(|i| (entries[i], Some(format!("text {i}")))).to_vec())
                 }),
             ),
             (
-                entries[2],
+                entries[0],
                 make!(|project, entries, _, _| {
                     SetIds::new(
                         project,
@@ -1445,28 +1568,132 @@ fn an_action_that_does_nothing_is_no_step() {
     });
 }
 
-/// Two views edit the same entries, so that an undo in one finds them otherwise than it left them.
+/// One view deletes entries that steps of another one are about. Those steps go on being undone and redone, so that the
+/// older ones can be reached, also when the other view is closed.
 #[test]
-fn an_undo_after_an_edit_in_another_view() {
+fn steps_about_entries_that_are_gone() {
+    let world = World::edited();
+    let other = HistoryId { editor: "text", view: 4 };
+    let start = fixture::<Actions>("actions").start;
+    let read = |project: &Project, entry: u32| {
+        let banks = project.parts.get::<TextBanks>().unwrap();
+        banks.find(entry).map(|(doc, index)| doc.entries()[index].text.clone().unwrap_or_default())
+    };
+    for is_closed in [false, true] {
+        world.edit(|project| {
+            let entries = uids(project, ITEM).concat();
+            let set = |entry: u32, text: &str| vec![(entry, Some(text.to_owned()))];
+            let kept = entries[0];
+            let old = read(project, kept);
+            project.execute(HISTORY, Box::new(SetTexts::new(project, set(kept, "older"))?.unwrap()))?;
+            // Several actions on several entries, some of which stay
+            let texts = [set(entries[1], "a"), set(entries[2], "b"), set(entries[3], "c")].concat();
+            project.execute(HISTORY, Box::new(SetTexts::new(project, texts)?.unwrap()))?;
+            let ids = vec![(entries[1], 5000), (entries[2], 5001), (entries[4], 5002)];
+            project.execute(HISTORY, Box::new(SetIds::new(project, ids)?.unwrap()))?;
+            let copies = AddEntries::copies(project, &[(entries[1], 6000), (entries[5], 6001)])?.unwrap();
+            let copied = copies.entries();
+            project.execute(HISTORY, Box::new(copies))?;
+            let delete = DeleteEntries::new(project, vec![entries[6], entries[7]])?.unwrap();
+            project.execute(HISTORY, Box::new(delete))?;
+            let done = state(project, ITEM);
+
+            let gone = vec![entries[1], entries[2], copied[0]];
+            project.execute(other, Box::new(DeleteEntries::new(project, gone)?.unwrap()))?;
+            if is_closed {
+                project.forget(other)?;
+            }
+            for _ in 0..5 {
+                assert!(project.undo(HISTORY)?.is_some());
+            }
+            assert_eq!((read(project, kept), read(project, entries[1])), (old, None));
+            assert_eq!(project.undo(HISTORY)?, None);
+            if is_closed {
+                let left: Vec<_> = uids(project, ITEM).concat();
+                assert_eq!(
+                    left,
+                    entries
+                        .iter()
+                        .filter(|entry| ![entries[1], entries[2]].contains(entry))
+                        .copied()
+                        .collect::<Vec<_>>()
+                );
+                return Ok(());
+            }
+            for _ in 0..5 {
+                assert!(project.redo(HISTORY)?.is_some());
+            }
+            // What was done to them meanwhile is in them
+            project.undo(other)?.unwrap();
+            let sorted = |mut state: Vec<FmgState>| {
+                state.iter_mut().for_each(|fmg| fmg.1.sort());
+                state.into_iter().map(|(id, entries, _)| (id, entries)).collect::<Vec<_>>()
+            };
+            assert_eq!(sorted(state(project, ITEM)), sorted(done));
+            for _ in 0..5 {
+                project.undo(HISTORY)?.unwrap();
+            }
+            assert_eq!(sorted(state(project, ITEM)), sorted(start.clone()));
+            Ok(())
+        });
+        load(&world.cx()).unwrap();
+    }
+}
+
+/// One view adds an entry and another deletes it. Whatever is undone and redone then, it is there once; in C# it can be in the
+/// list twice.
+#[test]
+fn an_entry_is_there_once() {
     let world = World::edited();
     let other = HistoryId { editor: "text", view: 4 };
     world.edit(|project| {
-        let entry = {
-            let banks = project.parts.get::<TextBanks>()?;
-            uid(banks, doc(banks, ITEM, 10), 2)
-        };
-        let set = SetTexts::new(project, vec![(entry, Some("first".to_owned()))])?.unwrap();
-        project.execute(HISTORY, Box::new(set))?;
-        let delete = DeleteEntries::new(project, vec![entry])?.unwrap();
-        project.execute(other, Box::new(delete))?;
-        let before = state(project, ITEM);
-        assert_eq!(project.undo(HISTORY).unwrap_err().code, ErrorCode::NotFound);
-        assert_eq!(state(project, ITEM), before);
-        project.undo(other)?.unwrap();
+        let fmg = doc(project.parts.get::<TextBanks>()?, ITEM, 10);
+        let add = AddEntries::new(project, vec![NewEntry { fmg, id: 103, text: None }])?.unwrap();
+        let entry = add.entries()[0];
+        let count = |project: &Project| uids(project, ITEM).concat().iter().filter(|uid| **uid == entry).count();
+        project.execute(HISTORY, Box::new(add))?;
+        project.execute(other, Box::new(DeleteEntries::new(project, vec![entry])?.unwrap()))?;
         project.undo(HISTORY)?.unwrap();
-        assert_eq!(state(project, ITEM), fixture::<Actions>("actions").start);
+        project.undo(other)?.unwrap();
+        assert_eq!(count(project), 1);
+        project.redo(HISTORY)?.unwrap();
+        assert_eq!(count(project), 1);
+        project.undo(HISTORY)?.unwrap();
+        assert_eq!(count(project), 0);
+        project.redo(other)?.unwrap();
+        project.redo(HISTORY)?.unwrap();
+        project.undo(other)?.unwrap();
+        assert_eq!(count(project), 1);
+        assert_eq!(uids(project, ITEM)[0].len(), 10);
         Ok(())
     });
+}
+
+/// As if they were made one after another, so the last one counts, also when it is what was there.
+#[test]
+fn the_same_entry_twice_in_one_edit() {
+    let world = World::edited();
+    let entry = world.read(|_, banks| uid(banks, doc(banks, ITEM, 10), 0));
+    let old = |world: &World| world.read(|project, _| state(project, ITEM));
+    let start = old(&world);
+    let text = start[0].1[0].1.clone().unwrap();
+    let set = |texts: &[&str]| {
+        let changes: Vec<_> = texts.iter().map(|text| json!({ "entry": entry, "text": text })).collect();
+        world.call("text/entry/set-text", json!({ "view": 3, "changes": changes })).unwrap()
+    };
+    assert_eq!(set(&["x", &text]), json!(null));
+    assert_eq!(old(&world), start);
+    assert_eq!(set(&["x", &text, "y"])["ids"], json!({ "These": [entry] }));
+    assert_eq!(old(&world)[0].1[0].1.as_deref(), Some("y"));
+    world.edit(|project| {
+        project.undo(HISTORY)?;
+        assert!(SetIds::new(project, vec![(entry, 5), (entry, 100)])?.is_none());
+        let action = SetIds::new(project, vec![(entry, 5), (entry, 150)])?.unwrap();
+        project.execute(HISTORY, Box::new(action))?;
+        assert_eq!(state(project, ITEM)[0].1[5].0, 150);
+        project.undo(HISTORY)
+    });
+    assert_eq!(old(&world), start);
 }
 
 // Saving
@@ -1636,8 +1863,39 @@ fn a_comparison_is_always_current() {
     // Empty isn't the same as none
     set(&world, ITEM, 10, 1, "");
     assert_eq!(compare(), (VanillaStatus::Modified, vec![], vec![101], vec![]));
-    TextBanks::refresh_diffs(&world.cx()).unwrap();
+    TextBanks::refresh_diffs(&world.cx(), None).unwrap();
     assert_eq!(compare().2, [101]);
+}
+
+/// An FMG with two entries for an ID of which one goes, or that gets a third, isn't as in the game.
+#[test]
+fn repeated_ids_count() {
+    let world = World::edited();
+    type Make<'a> = &'a dyn Fn(&Project, Vec<u32>) -> Box<dyn Action>;
+    let change = |make: Make<'_>| {
+        world.edit(|project| {
+            let banks = project.parts.get::<TextBanks>()?;
+            let npc = banks.doc(doc(banks, ITEM, 18)).unwrap();
+            assert_eq!(banks.fmg_status(npc.id), VanillaStatus::Unchanged);
+            let same: Vec<_> = npc.with_id(105).map(|index| npc.uids()[index]).collect();
+            assert_eq!(same.len(), 2);
+            let (npc, action) = (npc.id, make(project, same));
+            project.execute(HISTORY, action)?;
+            assert_eq!(project.parts.get::<TextBanks>()?.fmg_status(npc), VanillaStatus::Modified);
+            Ok(())
+        });
+        let all = world.call("text/containers", json!(null)).unwrap();
+        assert_eq!(all["containers"][0]["vanilla"], "Modified");
+        world.edit(|project| project.undo(HISTORY));
+    };
+    for which in 0..2 {
+        change(&|project, same| Box::new(DeleteEntries::new(project, vec![same[which]]).unwrap().unwrap()));
+    }
+    // With the text of the last one, so that only their number is another
+    change(&|project, same| Box::new(AddEntries::copies(project, &[(same[1], 105)]).unwrap().unwrap()));
+    // One of 105 for one of 104: as many as before
+    change(&|project, same| Box::new(SetIds::new(project, vec![(same[1], 104)]).unwrap().unwrap()));
+    world.read(|_, banks| assert!(banks.diff(doc(banks, ITEM, 18)).unwrap().is_empty()));
 }
 
 #[test]
@@ -1697,6 +1955,54 @@ fn lookups_follow_the_texts() {
     let service = world.host.shared.service::<dyn TextLookup>().unwrap();
     let text = world.host.read_project(world.id, |project| Ok(service.text(project, title, 100)));
     assert_eq!(text, Ok(None));
+}
+
+/// Another language is chosen while the project is open. Then the same is found as when it is opened with that one.
+#[test]
+fn another_primary_language() {
+    let world = World::of(&fixture("er_french"));
+    preload(&world.cx()).unwrap();
+    let find = || {
+        world.read(|project, _| {
+            find_text(project, "Title_Goods", 140, 0).map(|found| found.container.file.path.as_str().to_owned())
+        })
+    };
+    assert_eq!(find(), None);
+    world.set(|all| all.TextEditor_Primary_Category = TextContainerCategory::English);
+    // Only a container that isn't used has it
+    assert_eq!(find(), None);
+    preload(&world.cx()).unwrap();
+    assert_eq!(find().as_deref(), Some("/msg/engus/item_dlc01.msgbnd.dcx"));
+}
+
+/// The entries to choose from for a role are those that a lookup finds.
+#[test]
+fn all_texts_of_a_role() {
+    let world = World::of(&fixture("er"));
+    world.read(|project, banks| {
+        for role in ["Title_Goods", "Title_Weapons", "Summary_Goods", "", "Nothing"] {
+            let texts = texts_of_role(project, role);
+            assert!(texts.is_sorted_by(|a, b| a.id() < b.id()));
+            for found in &texts {
+                assert_eq!(find_text(project, role, found.id(), 0).unwrap().entry(), found.entry(), "{role}");
+            }
+            let fmgs = fmgs_of_role(project, role);
+            let all: BTreeSet<_> = fmgs.iter().flat_map(|fmg| fmg.entries()).map(|entry| entry.id).collect();
+            assert_eq!(texts.iter().map(FoundText::id).collect::<BTreeSet<_>>(), all, "{role}");
+            assert_eq!(fmgs.is_empty(), role == "Nothing");
+        }
+        // The unused container is last
+        let names = fmgs_of_role(project, "Title_Goods").into_iter().map(|fmg| banks.container_of(fmg.id).unwrap());
+        assert_eq!(
+            names.map(|one| &*one.file.name).collect::<Vec<_>>(),
+            ["item_dlc02", "item_dlc02", "item_dlc02", "item_dlc01"]
+        );
+    });
+    world.edit(unload);
+    let count = world.host.read_project(world.id, |project| {
+        Ok((fmgs_of_role(project, "Title_Goods").len(), texts_of_role(project, "Title_Goods").len()))
+    });
+    assert_eq!(count, Ok((0, 0)));
 }
 
 // Commands
@@ -1776,6 +2082,14 @@ fn queries() {
     world.host.shared.update::<Settings, _>(|all| all.text_editor.TextEditor_Include_Vanilla_Cache = false);
     assert_eq!(window(0, 1)[0]["vanilla"], "None");
     assert_eq!(world.call("text/deleted", json!({ "fmg": fmg })).unwrap()["entries"], json!([]));
+    let entry = world.call("text/entry", json!({ "entry": entries[0]["entry"] })).unwrap();
+    assert_eq!((&entry["entry"]["vanilla"], &entry["vanillaText"]), (&json!("None"), &json!(null)));
+    let container = world.call("text/container", json!({ "container": info["container"] })).unwrap();
+    assert_eq!((&container["info"]["vanilla"], &container["fmgs"][0]["vanilla"]), (&json!("None"), &json!("None")));
+
+    let all = world.call("text/containers", json!(null)).unwrap();
+    assert!(all["containers"].as_array().unwrap().iter().all(|one| one["vanilla"] == "None"), "{all}");
+
     for (name, args) in [
         ("text/container", json!({ "container": 0 })),
         ("text/entries", json!({ "fmg": 0, "first": 0, "count": 1 })),
@@ -1801,6 +2115,31 @@ fn files_of_dark_souls_2() {
     assert_eq!(world.call("text/find", json!({ "role": "itemname", "id": 100 })).unwrap()["path"], path);
     let folders: BTreeSet<_> = containers.iter().map(|one| one["folder"].to_string()).collect();
     assert_eq!(folders.into_iter().collect::<Vec<_>>(), ["\"BloodMessage\"", "\"Common\"", "\"Talk\""]);
+
+    // Many files have the same name in two folders
+    let (assets, _) = TextAssets::load(&sb_settings::Assets::path("FMG"), ProjectType::DS2S, &english());
+    let name = |folder, file| assets.file_descriptor(folder, file).and_then(|fmg| fmg.display_name.as_deref());
+    assert_eq!(name(TextFolder::BloodMessage, "m10_15_00_00"), Some("Aldia's Kee"));
+    assert_eq!(name(TextFolder::Talk, "m10_15_00_00"), Some("Aldia's Keep"));
+    assert_eq!(name(TextFolder::Common, "m10_15_00_00"), None);
+    for fmg in &assets.descriptors.list {
+        let folders = [TextFolder::Common, TextFolder::BloodMessage, TextFolder::Talk];
+        let found = folders.map(|folder| assets.file_descriptor(folder, fmg.container.as_deref().unwrap()));
+        assert!(found.contains(&Some(fmg)), "{fmg:?}");
+    }
+}
+
+/// The preferences call the language of the folder `portuguese` otherwise than its containers do.
+#[test]
+fn portuguese_in_dark_souls_2() {
+    let files = fixture::<Case>("ds2s").files();
+    let english = files["game/menu/text/english/itemname.fmg"].clone();
+    let files = ["english", "portuguese"].map(|name| (format!("game/menu/text/{name}/itemname.fmg"), english.clone()));
+    let set = |all: &mut TextEditorSettings| all.TextEditor_Primary_Language_DS2S = "Portuguese".to_owned();
+    let world = World::new(ProjectType::DS2S, &BTreeMap::from(files), set);
+    load(&world.cx()).unwrap();
+    let found = world.call("text/find", json!({ "role": "itemname", "id": 100 })).unwrap();
+    assert_eq!(found["path"], "/menu/text/portuguese/itemname.fmg");
 }
 
 #[test]

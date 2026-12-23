@@ -37,6 +37,7 @@ use sb_contract::{AppError, DocId, Part, Project, Registry, Result};
 use sb_edit::IdBlocks;
 use sb_project::project_model::FileEntry;
 use sb_project::vfs::{FileSystem, ProjectFiles, Text, VfsPath};
+use sb_scripts::fmg::Entry;
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, TextContainerCategory};
 
@@ -58,7 +59,7 @@ pub use diff::FmgDiff;
 pub use doc::{DocEdit, FmgDoc};
 pub use groups::{check_id, duplicates, group_of, with_groups, GroupMember};
 pub use loading::{load, load_other, preload, unload, TextEditor};
-pub use lookup::{find_text, reference_container, reference_of, FoundText, Reference};
+pub use lookup::{find_text, fmgs_of_role, reference_container, reference_of, texts_of_role, FoundText, Reference};
 pub use names::{FmgGroup, GamePart, Kind, Name, Naming};
 pub use reading::read_containers;
 pub use saving::{pending_files, save_containers};
@@ -86,6 +87,9 @@ pub struct TextBanks {
     pub others: Vec<TextBank>,
     /// The FMG of each entry, by blocks of ids.
     blocks: IdBlocks<DocId>,
+    /// Entries of the project that an action took out. Kept until the texts are closed, as an undo in any view can bring one
+    /// back, or change it before.
+    removed: HashMap<u32, Entry>,
     places: HashMap<DocId, Place>,
     /// Goes up when a container is read or closed.
     reads: u64,
@@ -277,7 +281,7 @@ impl TextBanks {
         }
         let fmgs = self.primary.containers.get_mut(place.container).and_then(|container| container.fmgs.as_mut());
         let doc = fmgs.and_then(|fmgs| fmgs.get_mut(place.fmg)).ok_or_else(gone)?;
-        Ok(DocEdit { doc, blocks: &mut self.blocks })
+        Ok(DocEdit { doc, blocks: &mut self.blocks, removed: &mut self.removed })
     }
 
     /// Makes the FMGs of a container that was read findable by their ids.
@@ -311,6 +315,7 @@ impl TextBanks {
         });
         let places = &self.places;
         self.blocks.retain(|doc| places.contains_key(doc));
+        self.diffs.retain(|doc| places.contains_key(doc));
     }
 }
 
