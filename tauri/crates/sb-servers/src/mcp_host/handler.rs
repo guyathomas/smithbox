@@ -1,6 +1,7 @@
 //! What the server answers to each request of the protocol.
 
 use std::sync::{Arc, Weak};
+use std::time::Duration;
 
 use base64::prelude::{Engine, BASE64_STANDARD};
 use parking_lot::Mutex;
@@ -10,11 +11,14 @@ use rmcp::{ErrorData, Peer, RoleServer, ServerHandler};
 use sb_contract::Host;
 use sb_core::app_host::crash;
 use tokio::sync::mpsc;
+use tokio_util::sync::CancellationToken;
 
 use super::capture_mode::CaptureMode;
 use super::catalog::{Catalog, Resource as Reference};
 use super::prompts;
-use super::tool::{Content, Hints, Progress, Tool as OwnTool, ToolCall, ToolError, ToolResult};
+use super::server::Limits;
+use super::tool::{Content, Hints, Progress, Reply, Tool as OwnTool, ToolCall, ToolError, ToolResult};
+use super::turn::Turn;
 
 type McpResult<T> = Result<T, ErrorData>;
 
@@ -28,11 +32,29 @@ struct Inner {
     catalog: Arc<Catalog>,
     version: String,
     instructions: String,
+    /// Cancelled when the server stops.
+    stop: CancellationToken,
     clients: Mutex<Vec<Peer<RoleServer>>>,
+    /// The names of the tools that the clients know of. `None` before anybody asked.
+    offered: Mutex<Option<Vec<&'static str>>>,
 }
 
 /// How far a tool is: from 0 to 1, if it knows.
 type Step = (String, Option<f32>);
+
+/// How a call of a tool ended.
+enum Outcome {
+    /// It isn't offered, for this reason.
+    Refused(String),
+    /// An argument is missing or of another type.
+    Unbound,
+    Done(Reply),
+}
+
+/// A list that was right a moment ago is better than one that comes late.
+const LIST_WAIT: Duration = Duration::from_secs(2);
+/// Longer than anything keeps the project.
+const A_DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
 fn failed() -> ErrorData {
     ErrorData::internal_error("An error occurred.", None)
@@ -43,19 +65,55 @@ fn not_available(method: &str) -> ErrorData {
 }
 
 impl Handler {
-    pub fn new(host: &Arc<Host>, catalog: Arc<Catalog>, version: &str, instructions: String) -> Self {
+    pub fn new(
+        host: &Arc<Host>,
+        catalog: Arc<Catalog>,
+        version: &str,
+        instructions: String,
+        stop: CancellationToken,
+    ) -> Self {
         let (host, version) = (Arc::downgrade(host), version.to_owned());
-        Self(Arc::new(Inner { host, catalog, version, instructions, clients: Mutex::default() }))
+        let (clients, offered) = (Mutex::default(), Mutex::default());
+        Self(Arc::new(Inner { host, catalog, version, instructions, stop, clients, offered }))
     }
 
-    /// Runs something that may wait for the project, or read files. `None` when it panics, or the program is ending.
-    pub async fn blocking<R: Send + 'static>(
+    /// Runs something that may wait for the project, but not longer than this, or that reads files. `None` when it panics,
+    /// or the program is ending.
+    async fn working<R: Send + 'static>(
         &self,
-        work: impl FnOnce(&Arc<Host>, &Arc<Catalog>) -> R + Send + 'static,
-    ) -> Option<R> {
+        longest: Duration,
+        cancelled: CancellationToken,
+        progress: Option<Progress>,
+        work: impl FnOnce(ToolCall) -> ToolResult<R> + Send + 'static,
+    ) -> Option<ToolResult<R>> {
         let (host, catalog) = (self.0.host.upgrade()?, self.0.catalog.clone());
-        let work = move || crash::guarded(|| work(&host, &catalog));
-        tokio::task::spawn_blocking(work).await.ok().flatten()
+        let turn = Arc::new(Turn::new(cancelled, self.0.stop.clone()));
+        let call = ToolCall { host, catalog, arguments: Default::default(), turn: turn.clone(), progress };
+        let work = tokio::task::spawn_blocking(move || crash::guarded(|| work(call)));
+        tokio::select! {
+            biased;
+            done = work => done.ok().flatten(),
+            // The thread finds out when it gets the project
+            error = turn.given_up(longest) => Some(Err(error)),
+        }
+    }
+
+    fn longest_wait(&self) -> Duration {
+        self.0.host.upgrade().map_or(Duration::ZERO, |host| host.shared.get::<Limits>().wait)
+    }
+
+    /// The tools that are offered now, or an error when the project can't be asked in this time.
+    async fn offered(&self, longest: Duration) -> Option<ToolResult<Vec<Arc<OwnTool>>>> {
+        self.working(longest, CancellationToken::new(), None, |call| call.catalog.offered(&call)).await
+    }
+
+    /// Whether other tools are offered than the clients know of. They know of these from now on.
+    pub async fn has_other_tools(&self) -> bool {
+        // An error is a panic, which is in the log, or the end of the server
+        let Some(Ok(offered)) = self.offered(A_DAY).await else { return false };
+        let names: Vec<_> = offered.iter().map(|tool| tool.name).collect();
+        let known = self.0.offered.lock().replace(names.clone());
+        known.is_some_and(|known| known != names)
     }
 
     /// The clients that hear of changes, without those that are gone.
@@ -86,12 +144,6 @@ impl Handler {
 
     async fn run(&self, tool: Arc<OwnTool>, given: JsonObject, context: RequestContext<RoleServer>) -> CallToolResult {
         let name = tool.name;
-        let refusal = self.blocking(move |host, catalog| catalog.refusal(host, name)).await.flatten();
-        if let Some(reason) = refusal {
-            return CallToolResult::error(vec![ContentBlock::text(reason)]);
-        }
-        let Some(arguments) = tool.bind(given) else { return error(name, None) };
-
         let (sender, mut steps) = mpsc::unbounded_channel::<Step>();
         let progress = context.meta.get_progress_token().map(|_| -> Progress {
             Box::new(move |message, done| {
@@ -99,11 +151,15 @@ impl Handler {
                 let _ = sender.send((message.to_owned(), done));
             })
         });
-        let cancelled = context.ct.clone();
-        let mut work = std::pin::pin!(self.blocking(move |host, catalog| {
-            let (host, catalog) = (host.clone(), catalog.clone());
-            tool.run(&ToolCall { host, catalog, arguments, cancelled, progress })
-        }));
+        let work = self.working(self.longest_wait(), context.ct.clone(), progress, move |mut call| {
+            if let Some(reason) = call.catalog.refusal(&call, tool.name)? {
+                return Ok(Outcome::Refused(reason));
+            }
+            let Some(arguments) = tool.bind(given) else { return Ok(Outcome::Unbound) };
+            call.arguments = arguments;
+            tool.run(&call).map(Outcome::Done)
+        });
+        let mut work = std::pin::pin!(work);
         let outcome = loop {
             tokio::select! {
                 biased;
@@ -116,7 +172,9 @@ impl Handler {
             tell(&context, step).await;
         }
         match outcome {
-            Some(Ok(reply)) => {
+            Some(Ok(Outcome::Refused(reason))) => CallToolResult::error(vec![ContentBlock::text(reason)]),
+            Some(Ok(Outcome::Unbound)) => error(name, None),
+            Some(Ok(Outcome::Done(reply))) => {
                 let mut result = CallToolResult::success(reply.0.into_iter().map(content).collect());
                 // Left out, as by the C# server
                 result.is_error = None;
@@ -227,11 +285,17 @@ impl ServerHandler for Handler {
         _request: Option<PaginatedRequestParams>,
         context: RequestContext<RoleServer>,
     ) -> McpResult<ListToolsResult> {
-        let tools = self.blocking(|host, catalog| {
-            let offered = catalog.offered(host);
-            offered.iter().map(|tool| listed(tool)).collect()
-        });
-        let mut result = ListToolsResult::with_all_items(tools.await.ok_or_else(failed)?);
+        let tools: Vec<_> = match self.offered(LIST_WAIT).await.ok_or_else(failed)? {
+            Ok(tools) => tools,
+            Err(_) => {
+                let known = self.0.offered.lock().clone();
+                let is_known = |tool: &Arc<OwnTool>| known.as_ref().is_none_or(|known| known.contains(&tool.name));
+                self.0.catalog.all().filter(is_known).collect()
+            }
+        };
+        // When it was wrong, the client hears of it
+        self.0.offered.lock().get_or_insert_with(|| tools.iter().map(|tool| tool.name).collect());
+        let mut result = ListToolsResult::with_all_items(tools.iter().map(|tool| listed(tool)).collect());
         result.meta = self.introduction(&context);
         Ok(result)
     }
@@ -328,13 +392,11 @@ impl ServerHandler for Handler {
             let message = format!("Unknown resource URI: '{uri}'");
             return Err(ErrorData::new(ErrorCode::RESOURCE_NOT_FOUND, message, None));
         };
-        let arguments = [(name.to_owned(), value.into())].into_iter().collect();
-        let cancelled = context.ct.clone();
-        let text = self.blocking(move |host, catalog| {
-            let (host, catalog) = (host.clone(), catalog.clone());
-            read(&ToolCall { host, catalog, arguments, cancelled, progress: None })
+        let text = self.working(self.longest_wait(), context.ct.clone(), None, move |mut call| {
+            call.arguments = [(name.to_owned(), value.into())].into_iter().collect();
+            read(&call)
         });
-        let text: ToolResult<String> = text.await.ok_or_else(failed)?;
+        let text = text.await.ok_or_else(failed)?;
         let text = text.map_err(|error| match error {
             ToolError::Told(message) => ErrorData::internal_error(message, None),
             ToolError::Failed(reason) => {

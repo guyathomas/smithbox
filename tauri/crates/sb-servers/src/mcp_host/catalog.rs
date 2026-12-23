@@ -4,10 +4,9 @@
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{Host, Project, Shared};
+use sb_contract::{Project, Shared};
 use sb_settings::Settings;
 
-use super::access::{self, Selected};
 use super::capture_mode::{CaptureMode, Shutdown};
 use super::editors;
 use super::tool::{Tool, ToolCall, ToolResult};
@@ -164,46 +163,52 @@ impl Catalog {
         self.tools.get(name).map(|(tool, _)| tool)
     }
 
-    /// Which sources are offered now. Reads the project, so don't call it while it is locked.
-    fn enabled(&self, host: &Host) -> Vec<bool> {
-        let modes: Vec<_> = self.sources.iter().map(|source| source.group().map(|g| mode(&host.shared, g))).collect();
-        let is_enabled = |mode: &Option<Mode>, by_project: bool| match mode {
+    /// Which sources are offered with this project, or while none is ready.
+    fn enabled_in(&self, shared: &Shared, project: Option<&Project>) -> Vec<bool> {
+        let is_enabled = |source: &Arc<dyn ToolSource>| match source.group().map(|group| mode(shared, group)) {
             None | Some(Mode::On) => true,
             Some(Mode::Off) => false,
-            Some(Mode::Auto) => by_project,
+            Some(Mode::Auto) => project.is_none_or(|project| source.is_available(project)),
         };
-        let Selected::Ready(id) = access::selected(&host.shared) else {
-            return modes.iter().map(|mode| is_enabled(mode, true)).collect();
-        };
-        let sources = self.sources.iter().zip(&modes);
-        let enabled = host.read_project(id, |project| {
-            Ok(sources.map(|(source, mode)| is_enabled(mode, source.is_available(project))).collect())
-        });
-        // It was closed just now
-        enabled.unwrap_or_else(|_| modes.iter().map(|mode| is_enabled(mode, true)).collect())
+        self.sources.iter().map(is_enabled).collect()
     }
 
-    /// The groups whose tools are offered now.
-    pub fn enabled_groups(&self, host: &Host) -> Vec<&'static str> {
-        let enabled = self.sources.iter().zip(self.enabled(host)).filter(|(_, enabled)| *enabled);
+    fn enabled(&self, call: &ToolCall) -> ToolResult<Vec<bool>> {
+        let shared = &call.host().shared;
+        match call.read(|project| Ok(self.enabled_in(shared, Some(project)))) {
+            Err(_) if call.project().is_err() => Ok(self.enabled_in(shared, None)),
+            enabled => enabled,
+        }
+    }
+
+    /// The groups whose tools are offered with this project.
+    pub fn enabled_groups(&self, shared: &Shared, project: Option<&Project>) -> Vec<&'static str> {
+        let enabled = self.sources.iter().zip(self.enabled_in(shared, project)).filter(|(_, enabled)| *enabled);
         let mut groups: Vec<_> = enabled.filter_map(|(source, _)| source.group()).collect();
         groups.dedup();
         groups
     }
 
-    pub fn offered(&self, host: &Host) -> Vec<Arc<Tool>> {
-        let enabled = self.enabled(host);
-        self.tools.values().filter(|(_, source)| enabled[*source]).map(|(tool, _)| tool.clone()).collect()
+    pub fn all(&self) -> impl Iterator<Item = Arc<Tool>> + '_ {
+        self.tools.values().map(|(tool, _)| tool.clone())
+    }
+
+    /// The tools that are offered now.
+    pub fn offered(&self, call: &ToolCall) -> ToolResult<Vec<Arc<Tool>>> {
+        let enabled = self.enabled(call)?;
+        Ok(self.tools.values().filter(|(_, source)| enabled[*source]).map(|(tool, _)| tool.clone()).collect())
     }
 
     /// Why a tool isn't offered. A client may call it all the same, because it saw the list before that changed.
-    pub fn refusal(&self, host: &Host, name: &str) -> Option<String> {
-        let (_, source) = self.tools.get(name)?;
-        let group = self.sources[*source].group()?;
-        if self.enabled(host)[*source] {
-            return None;
+    pub fn refusal(&self, call: &ToolCall, name: &str) -> ToolResult<Option<String>> {
+        let source = self.tools.get(name).map(|(_, source)| *source);
+        let Some((source, group)) = source.and_then(|source| Some((source, self.sources[source].group()?))) else {
+            return Ok(None);
+        };
+        if self.enabled(call)?[source] {
+            return Ok(None);
         }
-        Some(match mode(&host.shared, group) {
+        Ok(Some(match mode(&call.host().shared, group) {
             Mode::Off => format!(
                 "The '{group}' tools are turned off in Smithbox (Settings > System > MCP Server > Tool Groups). \
                 Ask the user to set them to Auto or On."
@@ -211,6 +216,6 @@ impl Catalog {
             _ => format!(
                 "The open project has no editor for the '{group}' tools. Call get_status to see which editors it has."
             ),
-        })
+        }))
     }
 }

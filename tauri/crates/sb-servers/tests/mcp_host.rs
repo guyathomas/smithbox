@@ -15,6 +15,8 @@ use std::{fs, thread};
 
 use sb_contract::*;
 use sb_core::app_host::{log, Projects};
+use sb_edit::Edit;
+use sb_project::vfs::ProjectFiles;
 use sb_servers::mcp_host::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -501,6 +503,143 @@ fn resources() {
     }
     let count = |method: &str, key: &str| session.request(method, Value::Null)["result"][key].as_array().unwrap().len();
     assert_eq!((count("resources/list", "resources"), count("resources/templates/list", "resourceTemplates")), (3, 2));
+}
+
+const REVERT: &str = r#"{ "editor": "params", "file": "Bullet", "item": "101" }"#;
+
+fn revert_call(id: u32) -> String {
+    let arguments: Value = serde_json::from_str(REVERT).unwrap();
+    message(id, "tools/call", json!({ "name": "revert_to_vanilla", "arguments": arguments }))
+}
+
+#[test]
+fn a_call_that_waited_only_does_what_is_still_wanted() {
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let (port, project) = (world.port, world.project());
+    let steps = || {
+        let steps = |project: &Project| Ok(project.steps(ed_param::edit_core::HISTORY).undo.len());
+        world.host.read_project(project, steps).unwrap()
+    };
+    // What a call answers during which this happens
+    let waiting = |tool: &str, arguments: Value, happens: &dyn Fn()| {
+        let hold = world.hold();
+        thread::scope(|scope| {
+            let call = scope.spawn(move || Client::new(port).initialize().tool(tool, arguments));
+            thread::sleep(Duration::from_millis(100));
+            happens();
+            drop(hold);
+            let (text, is_error) = call.join().unwrap();
+            assert!(is_error, "{text}");
+            text
+        })
+    };
+    let revert = || serde_json::from_str::<Value>(REVERT).unwrap();
+
+    let text = waiting("revert_to_vanilla", revert(), &|| world.set(json!({ "Mcp_Allow_Edits": false })));
+    assert!(text.contains("Edits are turned off in Smithbox"), "{text}");
+    world.set(json!({ "Mcp_Allow_Edits": true }));
+    assert_eq!(steps(), 0);
+
+    let select = |id: Option<ProjectId>| world.host.shared.update(|projects: &mut Projects| projects.selected = id);
+    let text = waiting("revert_to_vanilla", revert(), &|| select(None));
+    assert!(text.contains("No project is open in Smithbox"), "{text}");
+    select(Some(project));
+    assert_eq!(steps(), 0);
+
+    let hold = world.hold();
+    let start = std::time::Instant::now();
+    session.leave(&revert_call(77), || start.elapsed() > Duration::from_millis(100));
+    let cancelled = json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 77 } });
+    assert_eq!(session.post(&cancelled.to_string()).status, 202);
+    drop(hold);
+    thread::sleep(Duration::from_millis(50));
+    assert_eq!(steps(), 0);
+
+    session.value("revert_to_vanilla", revert());
+    let text = waiting("save", json!({ "target": "params" }), &|| world.set(json!({ "Mcp_Allow_Saving": false })));
+    assert!(text.contains("Saving is turned off in Smithbox"), "{text}");
+    assert_eq!(session.value("get_status", json!({}))["unsaved"], json!({ "params": ["Bullet"] }));
+    session.value("undo", json!({ "editor": "params" }));
+
+    let hold = world.hold();
+    let start = std::time::Instant::now();
+    session.leave(&revert_call(78), || start.elapsed() > Duration::from_millis(100));
+    world.set(json!({ "Mcp_Enable_Server": false }));
+    world.wait_for(false);
+    drop(hold);
+    thread::sleep(Duration::from_millis(50));
+    assert_eq!(steps(), 0);
+}
+
+#[test]
+fn a_call_that_waits_too_long_is_given_up() {
+    let world = World::new();
+    world.open();
+    world.host.shared.update(|limits: &mut Limits| limits.wait = Duration::from_millis(100));
+    let session = world.session();
+    let hold = world.hold();
+    let late = "Smithbox did not respond in time. It may be busy (loading, saving or showing a dialog). Try again.";
+    for tool in ["get_status", "find_row_references", "revert_to_vanilla"] {
+        let mut arguments: Value = serde_json::from_str(REVERT).unwrap();
+        (arguments["param"], arguments["id"]) = ("Bullet".into(), 101.into());
+        assert_eq!(session.tool(tool, arguments), (format!("An error occurred invoking '{tool}': {late}"), true));
+    }
+    drop(hold);
+    thread::sleep(Duration::from_millis(50));
+    assert_eq!(session.value("get_status", json!({}))["unsaved"], json!({}));
+}
+
+#[test]
+fn the_server_doesn_t_wait_for_the_project() {
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let tools = session.tools();
+    let hold = world.hold();
+    // As they were, because nobody knows better
+    assert_eq!(session.tools(), tools);
+    world.set(json!({ "Mcp_Tool_Groups": { "params": "Off" } }));
+    let start = std::time::Instant::now();
+    for running in [false, true, false] {
+        thread::sleep(Duration::from_millis(20));
+        world.set(json!({ "Mcp_Enable_Server": running }));
+        world.wait_for(running);
+    }
+    assert!(start.elapsed() < Duration::from_secs(3), "{:?}", start.elapsed());
+    assert!(!is_reachable(world.port));
+    drop(hold);
+}
+
+#[test]
+fn a_save_during_which_somebody_edits() {
+    let world = World::new();
+    world.open();
+    let session = world.session();
+    let row = |file: &str| json!({ "editor": "params", "file": file, "item": "101" });
+    session.value("revert_to_vanilla", row("Bullet"));
+    let files = |project: &Project| Ok(project.parts.get::<ProjectFiles>()?.clone());
+    let files = world.host.read_project(world.project(), files).unwrap();
+    let port = world.port;
+    let is_first = AtomicBool::new(true);
+    files.before_write(move |_| {
+        if is_first.swap(false, SeqCst) {
+            let edit = move || Client::new(port).initialize().value("revert_to_vanilla", row("AtkParam_Npc"));
+            thread::spawn(edit).join().unwrap();
+        }
+        Ok(())
+    });
+    let saved = session.value("save", json!({ "target": "params" }));
+    assert_eq!(saved, json!({ "params": "Saved 1 modified param(s)." }));
+    assert_eq!(session.value("get_status", json!({}))["unsaved"], json!({ "params": ["AtkParam_Npc"] }));
+
+    files.before_write(|_| Err(AppError::refused("no space left")));
+    let revert = json!({ "editor": "text", "file": "msg/engus/item.msgbnd.dcx", "fmg": "10" });
+    session.value("revert_to_vanilla", revert);
+    let saved = session.value("save", json!({ "target": "all" }));
+    let texts = "1 text file(s) not saved: /msg/engus/item.msgbnd.dcx. Check the Smithbox log.";
+    assert_eq!(saved, json!({ "params": "The param save failed. Check the Smithbox log.", "text": texts }));
 }
 
 fn is_reachable(port: u16) -> bool {

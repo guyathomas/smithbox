@@ -3,7 +3,9 @@
 use std::any::Any;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+use std::sync::mpsc::{channel, Sender};
 use std::sync::Arc;
+use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 use std::{env, fs, thread};
 
@@ -184,12 +186,45 @@ impl World {
         self.host.shared.tasks().wait(serde_json::from_value(task).unwrap()).unwrap();
     }
 
+    /// Somebody else edits the project, until this is dropped.
+    pub fn hold(&self) -> Hold {
+        let (host, project) = (self.host.clone(), self.project());
+        let ((held, is_held), (over, is_over)) = (channel(), channel::<()>());
+        let thread = thread::spawn(move || {
+            let hold = |_: &mut Project| {
+                held.send(()).unwrap();
+                // Ends when the other side is dropped
+                let _ = is_over.recv();
+                Ok(())
+            };
+            host.edit_project(project, hold).unwrap();
+        });
+        is_held.recv().unwrap();
+        Hold { over: Some(over), thread: Some(thread) }
+    }
+
+    pub fn project(&self) -> ProjectId {
+        self.host.shared.get::<app_host::Projects>().selected.unwrap()
+    }
+
     pub fn client(&self) -> Client {
         Client::new(self.port)
     }
 
     pub fn session(&self) -> Session {
         self.client().initialize()
+    }
+}
+
+pub struct Hold {
+    over: Option<Sender<()>>,
+    thread: Option<JoinHandle<()>>,
+}
+
+impl Drop for Hold {
+    fn drop(&mut self) {
+        self.over = None;
+        self.thread.take().unwrap().join().unwrap();
     }
 }
 

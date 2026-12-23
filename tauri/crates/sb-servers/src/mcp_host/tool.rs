@@ -5,10 +5,10 @@ use std::sync::Arc;
 
 use sb_contract::{AppError, Host, Project, ProjectId};
 use serde_json::{json, Map, Value};
-use tokio_util::sync::CancellationToken;
 
 use super::access;
 use super::catalog::Catalog;
+use super::turn::Turn;
 
 /// Names, texts and defaults are what clients and their prompts rely on, so they are those of the C# program.
 pub struct Tool {
@@ -205,7 +205,7 @@ pub struct ToolCall {
     pub(super) host: Arc<Host>,
     pub(super) catalog: Arc<Catalog>,
     pub(super) arguments: Map<String, Value>,
-    pub(super) cancelled: CancellationToken,
+    pub(super) turn: Arc<Turn>,
     pub(super) progress: Option<Progress>,
 }
 
@@ -268,15 +268,64 @@ impl ToolCall {
     }
 
     /// Reads the project the user works on. It is locked meanwhile, so read files afterwards.
+    ///
+    /// The client doesn't wait longer than half a minute for the project, and may not wait at all any more when the project
+    /// is there. Then this fails. The functions of [`host`](Self::host) don't know that.
     pub fn read<R>(&self, read: impl FnOnce(&Project) -> ToolResult<R>) -> ToolResult<R> {
-        let project = self.project()?;
-        self.host.read_project(project, |project| Ok(read(project)))?
+        let mut read = Some(read);
+        self.in_turn(|id| {
+            let mut read = |project: &Project| match self.begin(id)? {
+                true => read.take().map(|read| read(project)).transpose(),
+                false => Ok(None),
+            };
+            self.host.read_project(id, |project| Ok(read(project)))
+        })
     }
 
-    /// Changes the project the user works on. The tool has asked [`require_edits`](Self::require_edits) before.
+    /// Changes the project the user works on, as [`read`](Self::read). Fails when edits aren't allowed, also when the user
+    /// turned them off while this waited. A tool asks [`require_edits`](Self::require_edits) before anything else, so that
+    /// this is what the client hears first.
     pub fn edit<R>(&self, edit: impl FnOnce(&mut Project) -> ToolResult<R>) -> ToolResult<R> {
-        let project = self.project()?;
-        self.host.edit_project(project, |project| Ok(edit(project)))?
+        let mut edit = Some(edit);
+        self.in_turn(|id| {
+            let mut edit = |project: &mut Project| {
+                if !self.begin(id)? {
+                    return Ok(None);
+                }
+                self.require_edits()?;
+                edit.take().map(|edit| edit(project)).transpose()
+            };
+            self.host.edit_project(id, |project| Ok(edit(project)))
+        })
+    }
+
+    /// Until it is the selected project that `enter` has got.
+    fn in_turn<R>(
+        &self,
+        mut enter: impl FnMut(ProjectId) -> sb_contract::Result<ToolResult<Option<R>>>,
+    ) -> ToolResult<R> {
+        loop {
+            let id = self.project()?;
+            self.turn.wait()?;
+            let entered = enter(id);
+            self.turn.end();
+            match entered {
+                Ok(result) => {
+                    if let Some(result) = result? {
+                        return Ok(result);
+                    }
+                }
+                // It was closed while this waited
+                Err(_) if self.project()? != id => {}
+                Err(error) => return Err(error.into()),
+            }
+        }
+    }
+
+    /// Whether this is still the project that the user works on.
+    fn begin(&self, id: ProjectId) -> ToolResult<bool> {
+        self.turn.begin()?;
+        Ok(self.project()? == id)
     }
 
     pub fn require_edits(&self) -> ToolResult<()> {
@@ -293,12 +342,13 @@ impl ToolCall {
         access::require_file_access(&self.host.shared)
     }
 
-    /// The client doesn't want the answer any more. A long tool asks now and then.
+    /// Nobody waits for the answer any more. A long tool asks now and then.
     pub fn is_cancelled(&self) -> bool {
-        self.cancelled.is_cancelled()
+        self.turn.is_cancelled()
     }
 
-    /// Tells the client what it waits for, if it asked for that.
+    /// Tells the client what it waits for, if it asked for that. How far that is, from 0 to 1, is given always or never: without
+    /// it the client gets the number of the step. The same text again tells nothing.
     pub fn progress(&self, message: &str, done: Option<f32>) {
         if let Some(progress) = &self.progress {
             progress(message, done);

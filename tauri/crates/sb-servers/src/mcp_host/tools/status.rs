@@ -2,9 +2,10 @@
 
 use std::sync::Arc;
 
-use sb_contract::{Call, Descriptor, Project, ProjectId, TaskId};
+use sb_contract::{Call, Descriptor, Project, TaskId};
 use sb_core::app_host::{self, Version};
 use sb_edit::Edit;
+use serde::Deserialize;
 use serde_json::{json, Map, Value};
 
 use super::super::access::{self, Selected};
@@ -63,10 +64,17 @@ pub(super) fn tools() -> Vec<Tool> {
     vec![status, undo, save]
 }
 
+/// What `get_status` asks the project for.
+type OfProject = (Arc<Descriptor>, (Map<String, Value>, Map<String, Value>), Vec<&'static str>);
+
 fn status(call: &ToolCall) -> ToolResult<Value> {
     let shared = &call.host().shared;
     let version = shared.get::<Version>().0.clone();
-    let (descriptor, project) = match access::selected(shared) {
+    let read = |project: &Project| -> ToolResult<OfProject> {
+        let groups = call.catalog.enabled_groups(shared, Some(project));
+        Ok((app_host::descriptor(project)?, editors_of(project), groups))
+    };
+    let (descriptor, read) = match access::selected(shared) {
         Selected::None => {
             return Ok(json!({
                 "smithboxVersion": version,
@@ -74,12 +82,14 @@ fn status(call: &ToolCall) -> ToolResult<Value> {
             }));
         }
         Selected::Loading(descriptor) => (descriptor, None),
-        Selected::Ready(id) => {
-            let read = |project: &Project| Ok((app_host::descriptor(project)?, Some(editors_of(project))));
-            call.host().read_project(id, read)?
+        Selected::Ready(_) => {
+            let (descriptor, editors, groups) = call.read(read)?;
+            (descriptor, Some((editors, groups)))
         }
     };
-    let (has_editor, unsaved) = project.clone().unwrap_or_default();
+    let is_loading = read.is_none();
+    let ((has_editor, unsaved), groups) =
+        read.unwrap_or_else(|| (Default::default(), call.catalog.enabled_groups(shared, None)));
     let Descriptor { project_name, project_type, project_path, .. } = &*descriptor;
     let mode = shared.get::<CaptureMode>();
     Ok(json!({
@@ -88,7 +98,7 @@ fn status(call: &ToolCall) -> ToolResult<Value> {
             "name": project_name,
             "game": project_type.to_string(),
             "projectFolder": project_path,
-            "loading": project.is_none()
+            "loading": is_loading
         },
         "editors": has_editor,
         "unsaved": unsaved,
@@ -96,7 +106,7 @@ fn status(call: &ToolCall) -> ToolResult<Value> {
         "allowSaving": access::allows_saving(shared),
         "allowFileAccess": access::allows_file_access(shared),
         "captureMode": mode.active.then(|| mode.state.name()),
-        "toolGroups": call.catalog.enabled_groups(call.host())
+        "toolGroups": groups
     }))
 }
 
@@ -149,19 +159,34 @@ fn save(call: &ToolCall) -> ToolResult<Value> {
     let mut results = Map::new();
     for name in targets {
         call.require_saving()?;
-        let project = call.project()?;
+        call.project()?;
         let part = editors::require_part(&call.host().shared, name)?;
-        results.insert(name.to_owned(), save_one(call, project, &*part)?.into());
+        results.insert(name.to_owned(), save_one(call, &*part)?.into());
     }
     Ok(results.into())
 }
 
-fn save_one(call: &ToolCall, project: ProjectId, part: &dyn EditorPart) -> ToolResult<String> {
-    let unsaved = || {
-        call.host()
-            .read_project(project, |project| Ok(part.require(project).map(|()| editors::unsaved(project, part))))?
+/// The part of a `SaveReport` that counts here.
+#[derive(Deserialize)]
+struct Report {
+    failed: Vec<Failed>,
+}
+
+#[derive(Deserialize)]
+struct Failed {
+    name: String,
+}
+
+fn save_one(call: &ToolCall, part: &dyn EditorPart) -> ToolResult<String> {
+    let unsaved = |project: &Project| {
+        part.require(project)?;
+        Ok((project.id, editors::unsaved(project, part)))
     };
-    let before = unsaved()?;
+    let (project, before) = call.read(|project| {
+        // The user may have turned it off while this waited
+        call.require_saving()?;
+        unsaved(project)
+    })?;
     let (changes, files) = part.words();
     if before.is_empty() {
         return Ok(format!("No unsaved {changes} changes."));
@@ -172,13 +197,24 @@ fn save_one(call: &ToolCall, project: ProjectId, part: &dyn EditorPart) -> ToolR
     let name = "files/save".to_owned();
     let answer = host.call(Call { name, project: Some(project), args })?;
     let task: TaskId = serde_json::from_str(&answer.into_json()?)?;
-    let result = host.shared.tasks().wait(task);
-    if let Err(error) = &result {
-        tracing::warn!(details = error.details.as_deref().unwrap_or_default(), "{error}");
-    }
-    let after = unsaved()?;
-    Ok(match after.is_empty() && result.is_ok() {
+    let report = host.shared.tasks().wait(task).and_then(|answer| answer.into_json());
+    // What is unsaved now doesn't tell: somebody may have gone on editing
+    let failed: Vec<_> = match report {
+        Ok(report) => serde_json::from_str::<Report>(&report)?.failed.into_iter().map(|file| file.name).collect(),
+        Err(error) => {
+            tracing::warn!(details = error.details.as_deref().unwrap_or_default(), "{error}");
+            // Some may have been written before it was stopped
+            let now = call.read(unsaved).map_or_else(|_| before.clone(), |(_, now)| now);
+            let left: Vec<_> = before.iter().filter(|file| now.contains(file)).cloned().collect();
+            if left.is_empty() {
+                before.clone()
+            } else {
+                left
+            }
+        }
+    };
+    Ok(match failed.is_empty() {
         true => format!("Saved {} {files}.", before.len()),
-        false => part.not_saved(&after),
+        false => part.not_saved(&failed),
     })
 }

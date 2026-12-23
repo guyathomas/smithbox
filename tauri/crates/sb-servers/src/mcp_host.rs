@@ -17,6 +17,7 @@ mod server;
 mod text;
 mod tool;
 mod tools;
+mod turn;
 
 use std::sync::Arc;
 
@@ -28,7 +29,7 @@ use ts_rs::TS;
 pub use capture_mode::capture;
 pub use catalog::{Resource, ToolSource, GROUPS};
 pub use editors::{Checked, EditorPart, Issue, EDITORS};
-pub use server::start;
+pub use server::{start, Limits};
 pub use tool::{Hints, Kind, Reply, Tool, ToolCall, ToolError, ToolResult};
 
 pub fn register(r: &mut Registry) {

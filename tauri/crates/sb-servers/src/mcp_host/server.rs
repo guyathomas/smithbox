@@ -12,7 +12,7 @@ use hyper_util::rt::{TokioIo, TokioTimer};
 use sb_contract::{Event, Host, Shared};
 use sb_settings::{Localization, Settings};
 use tokio::net::{TcpListener, TcpStream};
-use tokio::sync::watch;
+use tokio::sync::{watch, Notify};
 use tokio::task::JoinSet;
 use tokio::time::{sleep, timeout};
 use tokio_util::sync::CancellationToken;
@@ -31,6 +31,19 @@ pub(super) struct Status {
     /// Why it doesn't run although it should.
     pub error: Option<String>,
     pub bridge: Option<PathBuf>,
+}
+
+/// A shared value, for tests: nobody wants to wait for the real ones.
+#[derive(Debug, Clone)]
+pub struct Limits {
+    /// How long a call waits for the project, as in C#.
+    pub wait: Duration,
+}
+
+impl Default for Limits {
+    fn default() -> Self {
+        Self { wait: Duration::from_secs(30) }
+    }
 }
 
 pub(super) fn url(port: i32) -> String {
@@ -146,8 +159,8 @@ async fn follow_settings(host: Weak<Host>, version: &str, mut changed: watch::Re
                 }
             };
         }
-        if let Some(server) = &mut running {
-            server.tell_changes().await;
+        if let Some(server) = &running {
+            server.changed.notify_one();
         }
         drop(current);
         if changed.changed().await.is_err() {
@@ -161,11 +174,12 @@ async fn follow_settings(host: Weak<Host>, version: &str, mut changed: watch::Re
 
 /// Doesn't keep the host, whose end is also its own.
 struct Running {
-    handler: Handler,
     words: Arc<Localization>,
-    offered: Vec<&'static str>,
+    /// Told when other tools may be offered.
+    changed: Arc<Notify>,
     stop: CancellationToken,
     accepting: tokio::task::JoinHandle<()>,
+    telling: tokio::task::JoinHandle<()>,
 }
 
 impl Running {
@@ -191,46 +205,40 @@ impl Running {
         };
         let catalog = Arc::new(Catalog::new(shared));
         let instructions = instructions::text(&catalog, shared);
-        let handler = Handler::new(host, catalog, version, instructions);
         let stop = CancellationToken::new();
+        let handler = Handler::new(host, catalog, version, instructions, stop.clone());
         let service = Service::new(handler.clone(), stop.clone());
         let accepting = tokio::spawn(accept(listener, service, stop.clone()));
-        let mut server = Self { handler, words, offered: Vec::new(), stop, accepting };
-        server.offered = server.offered().await;
+        let changed = Arc::<Notify>::default();
+        let telling = tokio::spawn(tell_changes(handler, changed.clone()));
         shared.update(|status: &mut Status| (status.port, status.error) = (Some(number), None));
-        tracing::info!("{}", server.words.format("SYS_MCP_Server_Running", &[&url(port)]));
-        Some(server)
-    }
-
-    async fn offered(&self) -> Vec<&'static str> {
-        let offered = self.handler.blocking(|host, catalog| {
-            let tools = catalog.offered(host);
-            tools.iter().map(|tool| tool.name).collect()
-        });
-        // It panicked, which is in the log
-        offered.await.unwrap_or_else(|| self.offered.clone())
-    }
-
-    async fn tell_changes(&mut self) {
-        let offered = self.offered().await;
-        if offered == self.offered {
-            return;
-        }
-        self.offered = offered;
-        for client in self.handler.clients() {
-            tokio::spawn(async move {
-                // One that doesn't listen asks again anyway
-                let _ = timeout(Duration::from_secs(10), client.notify_tool_list_changed()).await;
-            });
-        }
+        tracing::info!("{}", words.format("SYS_MCP_Server_Running", &[&url(port)]));
+        Some(Self { words, changed, stop, accepting, telling })
     }
 
     async fn stop(self) {
         self.stop.cancel();
+        self.telling.abort();
         if let Err(error) = self.accepting.await {
             tracing::error!("{}", self.words.format("SYS_MCP_Server_Stop_Failed", &[&error.to_string()]));
         }
         tracing::info!("{}", self.words.get("SYS_MCP_Server_Stopped"));
+    }
+}
+
+/// Tells the clients whenever other tools are offered. It may have to wait for the project, which nothing else here does:
+/// the server can be turned off all the same.
+async fn tell_changes(handler: Handler, changed: Arc<Notify>) {
+    loop {
+        if handler.has_other_tools().await {
+            for client in handler.clients() {
+                tokio::spawn(async move {
+                    // One that doesn't listen asks again anyway
+                    let _ = timeout(Duration::from_secs(10), client.notify_tool_list_changed()).await;
+                });
+            }
+        }
+        changed.notified().await;
     }
 }
 
