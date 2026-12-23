@@ -1,10 +1,48 @@
 {
   "Entries": [
-    { "Key": "PARAM_Find_Error_Nothing_Given", "Text": "Enter at least one value to look for." },
+    {
+      "Key": "PARAM_Find_Error_Nothing_Given",
+      "Text": "Enter at least one value to look for."
+    },
     { "Key": "PARAM_Find_Error_Not_An_ID", "Text": "\"{0}\" isn't a row ID." },
-    { "Key": "PARAM_Find_Error_Not_A_Value", "Text": "\"{0}\" isn't a whole number." },
-    { "Key": "PARAM_Find_Error_Loaded_Again", "Text": "The params were loaded again during the search." },
-    { "Key": "PARAM_ModifiedFilter_Not_Here", "Text": "the Modified Filter can't be used here" },
+    {
+      "Key": "PARAM_Find_Error_Not_A_Value",
+      "Text": "\"{0}\" isn't a whole number."
+    },
+    {
+      "Key": "PARAM_Find_Error_Loaded_Again",
+      "Text": "The params were loaded again during the search."
+    },
+    { "Key": "PARAM_Find_Col_Param", "Text": "Param" },
+    {
+      "Key": "PARAM_Find_Index_Invalid",
+      "Text": "A row index is a whole number from 0, or -1 for any row."
+    },
+    { "Key": "PARAM_Find_Target_Add", "Text": "Add a param..." },
+    { "Key": "PARAM_Find_Target_Remove", "Text": "Remove {0}" },
+    { "Key": "PARAM_Find_Searching", "Text": "Searching..." },
+    {
+      "Key": "PARAM_Find_Result_Count",
+      "Text": "Results: {0}. Params searched: {1}."
+    },
+    { "Key": "PARAM_Find_Params_Searched", "Text": "Params searched: {0}." },
+    {
+      "Key": "PARAM_Find_Results_Cut",
+      "Text": "Only the first {0} results are listed. Add target params or search for something narrower to see the others."
+    },
+    {
+      "Key": "PARAM_Find_Unknown_Targets",
+      "Text": "There are no such params: {0}"
+    },
+    { "Key": "PARAM_Find_Show_Field", "Text": "Show Only This Field" },
+    {
+      "Key": "PARAM_Find_Show_Field_TT",
+      "Text": "Go to this result and filter the field list by the field's name."
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Not_Here",
+      "Text": "the Modified Filter can't be used here"
+    },
     {
       "Key": "PARAM_ModifiedFilter_File_Damaged",
       "Text": "Not all of the rules could be read. {0} is kept as it is, with .bak at the end of its name, when you change a rule. {1}"
@@ -13,10 +51,93 @@
       "Key": "PARAM_ModifiedFilter_File_Changed",
       "Text": "Another program changed the rules. They were read again and your last change wasn't made."
     },
-    { "Key": "PARAM_ModifiedFilter_File_Not_Saved", "Text": "The rules couldn't be saved in {0}: {1}" },
-    { "Key": "PARAM_ModifiedFilter_Rule_Gone", "Text": "The rule isn't there any more." },
+    {
+      "Key": "PARAM_ModifiedFilter_File_Not_Saved",
+      "Text": "The rules couldn't be saved in {0}: {1}"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Gone",
+      "Text": "The rule isn't there any more."
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Failed",
+      "Text": "Matches nothing in {0} params: {1}"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Param_TT",
+      "Text": "A Mass Edit param selector, for example: EquipParamWeapon, or: param Equip.*\nLeave empty to apply the rule to every param."
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Clear_Rules_Prompt",
+      "Text": "Remove all {0} rules? They are saved with the project, and this can't be undone."
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Match_TT",
+      "Text": "Modified, and matches the Modified Filter."
+    },
     { "Key": "PARAM_Compare_Loading", "Text": "Loading the params of {0}" },
-    { "Key": "PARAM_Compare_Error_No_Project", "Text": "There is no such project of this game any more." },
-    { "Key": "PARAM_ComparisonReport_Error_No_Report", "Text": "There is no report yet." }
+    {
+      "Key": "PARAM_Compare_Error_No_Project",
+      "Text": "There is no such project of this game any more."
+    },
+    {
+      "Key": "PARAM_Compare_Conflict_TT",
+      "Text": "Modified here, and in another way in a project loaded for comparison."
+    },
+    {
+      "Key": "PARAM_Compare_Changed_TT",
+      "Text": "Not modified here, but in a project loaded for comparison."
+    },
+    { "Key": "PARAM_Compare_Version", "Text": "Param version {0}" },
+    {
+      "Key": "PARAM_Compare_None_Loaded",
+      "Text": "No other project is loaded."
+    },
+    {
+      "Key": "PARAM_Compare_None_Available",
+      "Text": "There is no other project of this game."
+    },
+    { "Key": "PARAM_Compare_Load", "Text": "Load" },
+    {
+      "Key": "PARAM_Compare_Load_TT",
+      "Text": "Load the params of this project, to show them beside those of yours."
+    },
+    { "Key": "PARAM_Compare_Load_Again", "Text": "Load Again" },
+    {
+      "Key": "PARAM_Compare_Load_Again_TT",
+      "Text": "Read the params of this project from its files again."
+    },
+    {
+      "Key": "PARAM_Compare_Unload_TT",
+      "Text": "Stop comparing with this project."
+    },
+    {
+      "Key": "PARAM_Compare_Row_How",
+      "Text": "Right-click a row in the row list to set it."
+    },
+    {
+      "Key": "PARAM_Compare_Field_How",
+      "Text": "Right-click a field in the field list to set it."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Error_No_Report",
+      "Text": "There is no report yet."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Against_TT",
+      "Text": "A project that isn't loaded yet is loaded first."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Names_TT",
+      "Text": "Name the rows in the report with the names that come with Smithbox. The rows themselves keep their names."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Close_TT",
+      "Text": "Remove the report from this page."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Summary",
+      "Text": "{0} of {1} params are different from {2}."
+    }
   ]
 }
