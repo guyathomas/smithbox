@@ -177,13 +177,11 @@ fn read_fsb4(d: Data) -> Result<Vec<Sample>> {
     let mode = d.i32(20)?;
     let mut samples = Vec::new();
     let mut pos = 0x30;
-    for i in 0..count {
-        if (i64::from(i) + 1) * 0x40 > d.len() * 4 {
-            // A size of 0 leads back to the same sample
-            return Err(Error::invalid_data(format!("The samples overlap at 0x{pos:X}.")));
-        }
-        // u16 size, char[30] name, u32 length, u32 compressed length, u32 loop start, u32 loop end, u32 mode,
-        // i32 frequency, u16 volume, i16 pan, u16 priority, u16 channels, ...
+    let mut budget = d.budget();
+    for _ in 0..count {
+        budget.take(0x40, pos)?; // A size of 0 leads back to the same sample
+                                 // u16 size, char[30] name, u32 length, u32 compressed length, u32 loop start, u32 loop end, u32 mode,
+                                 // i32 frequency, u16 volume, i16 pan, u16 priority, u16 channels, ...
         let size = i64::from(d.u16(pos)?);
         let codec = fsb4_codec(d.u32(pos + 0x30)?);
         let (loop_start, loop_end) = (d.u32(pos + 0x28)?, d.u32(pos + 0x2C)?);

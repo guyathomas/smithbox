@@ -1,4 +1,4 @@
-use crate::data::Data;
+use crate::data::{Budget, Data};
 use sb_io::encoding::to_lower_invariant;
 use sb_io::{Error, Result};
 use serde::Serialize;
@@ -63,6 +63,7 @@ impl WwiseBank {
         let d = Data(data);
         let mut bank = Self::default();
         let mut data_start = None;
+        let mut budget = d.budget();
         for chunk in Chunks::new(d) {
             let Chunk { id, body, size } = chunk?;
             match &id {
@@ -79,12 +80,13 @@ impl WwiseBank {
                 b"DATA" => data_start = Some(body),
                 b"HIRC" => {
                     bank.hirc_body = Some(body as usize);
-                    bank.read_hirc(d, body)?;
+                    bank.read_hirc(d, body, &mut budget)?;
                 }
                 b"STID" => {
                     let mut at = body + 8;
                     for _ in 0..d.i32(body + 4)? {
                         let length = i64::from(d.u8(at + 4)?);
+                        budget.take(5 + length, at)?;
                         bank.bank_names.insert(d.u32(at)?, d.ascii(at + 5, length)?);
                         at += 5 + length;
                     }
@@ -101,8 +103,8 @@ impl WwiseBank {
         Ok(bank)
     }
 
-    fn read_hirc(&mut self, d: Data, body: i64) -> Result<()> {
-        for object in Objects::new(d, body, i64::MAX)? {
+    fn read_hirc(&mut self, d: Data, body: i64, budget: &mut Budget) -> Result<()> {
+        for object in Objects::new(d, body, i64::MAX, budget)? {
             let Object { kind, body, .. } = object?;
             let id = d.u32(body)?;
             if kind == 4 {
@@ -199,32 +201,32 @@ pub(crate) struct Object {
 }
 
 /// The objects of a HIRC chunk: i32 count, then for each u8 type, i32 size and the body.
-pub(crate) struct Objects<'a> {
+pub(crate) struct Objects<'a, 'b> {
     data: Data<'a>,
     position: i64,
     limit: i64,
     left: i32,
-    /// How many more bytes the objects may have. A damaged size can be negative, and lead back to the same objects.
-    budget: i64,
+    /// For all the HIRC chunks of a file. A size can be negative, and lead back to the same objects, and those of several
+    /// chunks can be in the same place.
+    budget: &'b mut Budget,
 }
 
-impl<'a> Objects<'a> {
+impl<'a, 'b> Objects<'a, 'b> {
     /// Ends early where not even the start of an object fits before the limit.
-    pub fn new(data: Data<'a>, body: i64, limit: i64) -> Result<Self> {
-        Ok(Self { data, position: body + 4, limit, left: data.i32(body)?, budget: data.len() * 4 })
+    pub fn new(data: Data<'a>, body: i64, limit: i64, budget: &'b mut Budget) -> Result<Self> {
+        Ok(Self { data, position: body + 4, limit, left: data.i32(body)?, budget })
     }
 
-    fn read(&self) -> Result<Object> {
+    fn read(&mut self) -> Result<Object> {
         let size = self.data.i32(self.position + 1)?;
         let body = self.position + 5;
-        if self.budget < 0 {
-            return Err(Error::invalid_data(format!("Objects overlap at 0x{:X}", self.position)));
-        }
-        Ok(Object { kind: self.data.u8(self.position)?, body, end: body + i64::from(size) })
+        let end = body + i64::from(size);
+        self.budget.take(5 + (end.min(self.data.len()) - body).max(0), self.position)?;
+        Ok(Object { kind: self.data.u8(self.position)?, body, end })
     }
 }
 
-impl Iterator for Objects<'_> {
+impl Iterator for Objects<'_, '_> {
     type Item = Result<Object>;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -234,10 +236,7 @@ impl Iterator for Objects<'_> {
         self.left -= 1;
         let object = self.read();
         match &object {
-            Ok(object) => {
-                self.budget -= 5 + (object.end - object.body).max(0);
-                self.position = object.end;
-            }
+            Ok(object) => self.position = object.end,
             Err(_) => self.left = 0,
         }
         Some(object)

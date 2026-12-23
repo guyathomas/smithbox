@@ -1,0 +1,15 @@
+{
+  "header": {
+    "format_tag": 65535,
+    "channels": 2,
+    "sample_rate": 48000,
+    "avg_bytes_per_sec": 24000,
+    "data_size": 0,
+    "sample_count": 5,
+    "approx_seconds": 0,
+    "seconds": 4547314567753505615,
+    "seconds_exact": true,
+    "codec": "Vorbis"
+  },
+  "plugin_id": 262145
+}

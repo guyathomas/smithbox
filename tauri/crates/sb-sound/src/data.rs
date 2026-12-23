@@ -6,6 +6,27 @@ use std::sync::Arc;
 #[derive(Clone, Copy)]
 pub(crate) struct Data<'a>(pub &'a [u8]);
 
+const MAX_OVERLAP: i64 = 4;
+
+/// How many bytes the lists of a file may still have, with those that several of them share. In a good file they don't
+/// overlap. In a damaged one a small file could have as many entries as there is memory for.
+pub(crate) struct Budget(i64);
+
+impl Budget {
+    /// For lists of so many bytes that share nothing.
+    pub fn new(size: i64) -> Self {
+        Self(size.saturating_mul(MAX_OVERLAP))
+    }
+
+    pub fn take(&mut self, bytes: i64, at: i64) -> Result<()> {
+        self.0 -= bytes;
+        if self.0 < 0 {
+            return Err(Error::invalid_data(format!("The entries overlap at 0x{at:X}.")));
+        }
+        Ok(())
+    }
+}
+
 macro_rules! get {
     ($name:ident, $type:ty, $get:ident) => {
         pub fn $name(self, at: i64) -> Result<$type> {
@@ -28,6 +49,10 @@ impl<'a> Data<'a> {
         self.0.len() as i64
     }
 
+    pub fn budget(self) -> Budget {
+        Budget::new(self.len())
+    }
+
     pub fn bytes(self, at: i64, size: i64) -> Result<&'a [u8]> {
         let size = usize::try_from(size).map_err(|_| Error::invalid_data(format!("Size of {size} at 0x{at:X}")))?;
         Reader::new(false, self.0).get_bytes(at, size)
@@ -44,16 +69,12 @@ impl<'a> Data<'a> {
     /// Null-terminated names, given by a table of i32 offsets from `base`. A name without a terminator ends at `limit`.
     pub fn names(self, count: i32, table: i64, base: i64, limit: i64) -> Result<Vec<Arc<str>>> {
         let mut names = Vec::new();
-        // In a damaged file every name could be most of the file
-        let mut left = self.len() * 4;
+        let mut budget = self.budget();
         for i in 0..i64::from(count) {
             let start = base + i64::from(self.i32(table + i * 4)?);
             let bytes = self.bytes(start, (limit.min(self.len()) - start).max(0))?;
             let name = bytes.split(|&b| b == 0).next().unwrap_or_default();
-            left -= name.len() as i64;
-            if left < 0 {
-                return Err(Error::invalid_data("The names overlap."));
-            }
+            budget.take(name.len() as i64, start)?;
             names.push(decode_ascii(name).into());
         }
         Ok(names)

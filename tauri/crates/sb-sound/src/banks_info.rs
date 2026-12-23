@@ -24,7 +24,7 @@ const SECTION_SIZE: i64 = 0x20;
 const BANK_SIZE: i64 = 16;
 const EVENT_SIZE: i64 = 8;
 
-/// How many sections and banks may share the same lists before it is taken for a damaged file.
+/// How many sections may share the same lists before it is taken for a damaged file.
 const MAX_SHARED: i64 = 16;
 
 impl SoundBanksInfo {
@@ -44,6 +44,8 @@ impl SoundBanksInfo {
             Ok::<_, Error>((0..count).map(move |i| offset + i * size))
         };
         let mut seen = HashSet::new();
+        // Sections can have the same banks, but banks with the same events take up memory
+        let mut budget = d.budget();
         for section in (0..i64::from(info.section_count)).map(|i| HEADER_SIZE + i * SECTION_SIZE) {
             for bank in table(d.i64(section + 0x18)?, d.i64(section + 0x10)?, BANK_SIZE)? {
                 let bank_id = d.u32(bank)?;
@@ -51,6 +53,7 @@ impl SoundBanksInfo {
                 for event in table(d.i64(bank + 8)?, d.i32(bank + 4)?.into(), EVENT_SIZE)? {
                     let event_id = d.u32(event)?;
                     if seen.insert((event_id, bank_id)) {
+                        budget.take(EVENT_SIZE, event)?;
                         info.event_banks.entry(event_id).or_default().push(bank_id);
                     }
                     info.event_count += 1;

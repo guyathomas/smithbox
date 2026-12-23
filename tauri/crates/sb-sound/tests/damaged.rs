@@ -92,6 +92,10 @@ fn chunk(id: &[u8; 4], body: &[u8]) -> Vec<u8> {
     [id, &(body.len() as i32).to_le_bytes(), body].concat()
 }
 
+fn replace(id: u32, wem: &[u8]) -> HashMap<u32, WwiseMediaReplacement<'_>> {
+    HashMap::from([(id, WwiseMediaReplacement { wem, plugin_id: 0x00040001, old_streamed_size: 0 })])
+}
+
 fn message<T>(result: sb_io::Result<T>) -> String {
     result.err().map(|e| e.to_string()).unwrap_or_default()
 }
@@ -148,6 +152,75 @@ fn objects_in_a_circle_fail() {
     assert!(message(limited(&data, "writing", |data| write_bank(data, &HashMap::new()))).contains("overlap"));
 }
 
+/// Every chunk could lead to the same objects or names.
+#[test]
+fn overlapping_chunks_fail() {
+    const COUNT: i32 = 3_000;
+    // The first object of each chunk ends where the events start
+    let to_events = |i| chunk(b"HIRC", &[ints([COUNT + 1]), vec![0x99], ints([(COUNT - 1 - i) * 17 + 8])].concat());
+    let events = (0..COUNT).flat_map(|id| [vec![4], ints([4, id])].concat()).collect::<Vec<_>>();
+    let data = [(0..COUNT).flat_map(to_events).collect(), chunk(b"JUNK", &events)].concat();
+    assert!(message(limited(&data, "events", WwiseBank::read)).contains("overlap"));
+
+    // Each name has the start of the next chunk
+    let names = |i| chunk(b"STID", &[ints([1, COUNT - i, 7]), vec![16]].concat());
+    let data = (0..COUNT).flat_map(names).chain([0; 16]).collect::<Vec<_>>();
+    assert!(message(limited(&data, "names", WwiseBank::read)).contains("overlap"));
+
+    let track = [ints([1]), vec![11], ints([14009, 5]), vec![0], ints([1000]), vec![0; 2]].concat();
+    let data = [chunk(b"HIRC", &track).repeat(COUNT as usize), chunk(b"JUNK", &[0; 14_009])].concat();
+    assert!(message(limited(&data, "places", |data| write_bank(data, &replace(0, &[1])))).contains("overlap"));
+}
+
+/// Every entry could have all the data or the same new wem, and every DATA chunk gets all of it.
+#[test]
+fn overlapping_media_fail() {
+    const COUNT: usize = 2_000;
+    let wem = [1; 50_000];
+    let bank = |entries, size, data: &[u8]| {
+        [chunk(b"DIDX", &ints([7, 0, size].repeat(entries))), chunk(b"DATA", data)].concat()
+    };
+    for (data, wems) in [
+        (bank(COUNT, 50_000, &wem), HashMap::new()),
+        (bank(COUNT, 0, &[]), replace(7, &wem)),
+        ([bank(1, 50_000, &wem), chunk(b"DATA", &[]).repeat(COUNT)].concat(), HashMap::new()),
+    ] {
+        assert!(message(limited(&data, "writing", |data| write_bank(data, &wems))).contains("overlap"));
+    }
+}
+
+/// A clip count that is negative in 32 bits leads back to before the track. All of them could read the same list there.
+#[test]
+fn tracks_that_go_back_are_left_out() {
+    const COUNT: i32 = 2_000;
+    let list = [ints([0, COUNT]), vec![0; COUNT as usize * 12 + 2]].concat();
+    let track = |i: i32| {
+        let back = u64::from((-(list.len() as i32 + 22 + i * 20)) as u32);
+        let clips = (0..44).map(|i| (i << 32) + back).find(|bytes| bytes % 44 == 0).unwrap() / 44;
+        [vec![11], ints([15, i]), vec![0], ints([0, clips as i32]), vec![0; 2]].concat()
+    };
+    let data = [list.clone(), ints([COUNT]), (0..COUNT).flat_map(track).collect()].concat();
+    let hirc = WwiseHirc::read(&data, list.len(), 135).unwrap();
+    assert_eq!((hirc.nodes.len(), hirc.parse_errors), (0, COUNT as u32));
+}
+
+/// An event can have the same action again and again.
+#[test]
+fn repeated_actions_are_followed_once() {
+    const SOUNDS: i32 = 3_000;
+    const REPEATS: usize = 50_000;
+    let object = |kind: u8, body: Vec<u8>| [vec![kind], ints([body.len() as i32]), body].concat();
+    let parent = |id| [vec![0; 7], ints([id])].concat();
+    let sound = |i| object(2, [ints([i + 10, 0x00040001]), vec![0], ints([i, 0]), vec![0], parent(1)].concat());
+    let node = object(7, [ints([1]), parent(0)].concat());
+    let action = object(3, [ints([2, 0x0001_0403]), vec![0; 2]].concat());
+    let event = object(4, [ints([3, REPEATS as i32]), ints([2].repeat(REPEATS))].concat());
+    let objects = [node, action, event, (0..SOUNDS).flat_map(sound).collect()].concat();
+    let hirc = WwiseHirc::read(&[ints([SOUNDS + 3]), objects].concat(), 0, 120).unwrap();
+    assert_eq!((hirc.parse_errors, hirc.events[0].action_ids.len()), (0, REPEATS));
+    assert!(hirc.event_media(&hirc.events[0]).into_iter().eq(0..SOUNDS as u32));
+}
+
 /// Counts for which nothing could be there aren't tried.
 #[test]
 fn objects_with_impossible_counts_are_left_out() {
@@ -164,10 +237,17 @@ fn objects_with_impossible_counts_are_left_out() {
 #[test]
 fn overlapping_bank_lists_fail() {
     const COUNT: i32 = 5_000;
-    let bank = |i| ints([i, COUNT, 0x18, 0]);
-    let start = [b"SBI\0".to_vec(), ints([1, 0x18, 0, 1, 0]), vec![0; 16], ints([COUNT, 0, 0x38, 0])].concat();
-    let data = [start, (0..COUNT).flat_map(bank).collect()].concat();
-    assert!(message(limited(&data, "banks", SoundBanksInfo::read)).contains("don't fit"));
+    let info = |sections: i32, events| {
+        let banks = 0x18 + sections * 0x20;
+        let section = [vec![0; 16], ints([COUNT, 0, banks, 0])].concat().repeat(sections as usize);
+        let bank = |i| ints([i, events, 0x18, 0]);
+        let start = [b"SBI\0".to_vec(), ints([1, 0x18, 0, sections, 0])].concat();
+        [start, section, (0..COUNT).flat_map(bank).collect()].concat()
+    };
+    assert!(message(limited(&info(1, COUNT), "events", SoundBanksInfo::read)).contains("overlap"));
+    assert!(message(limited(&info(100, 0), "banks", SoundBanksInfo::read)).contains("don't fit"));
+    // Languages may have the same banks
+    assert_eq!(limited(&info(10, 1), "banks", SoundBanksInfo::read).unwrap().bank_count, 10 * COUNT as usize);
 }
 
 /// C# writes question marks for them.

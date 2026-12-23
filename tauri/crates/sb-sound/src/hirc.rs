@@ -3,6 +3,7 @@ use crate::data::Data;
 use indexmap::{IndexMap, IndexSet};
 use sb_io::{Error, Result};
 use serde::Serialize;
+use std::collections::HashSet;
 
 /// The objects of a Wwise bank that lead from an event to the wems it can play: events have actions, actions start a node,
 /// and below that node are the sounds and music tracks with the wems. Only this much of an object is read. What containers
@@ -91,7 +92,7 @@ impl WwiseHirc {
     pub fn read(data: &[u8], hirc_body: usize, version: u32) -> Result<Self> {
         let d = Data(data);
         let mut hirc = Self { version, ..Self::default() };
-        for object in Objects::new(d, hirc_body as i64, i64::MAX)? {
+        for object in Objects::new(d, hirc_body as i64, i64::MAX, &mut d.budget())? {
             if hirc.read_object(d, object?).is_err() {
                 hirc.parse_errors += 1;
             }
@@ -110,7 +111,7 @@ impl WwiseHirc {
 
     fn read_object(&mut self, d: Data, Object { kind, body, end }: Object) -> Result<()> {
         let id = d.u32(body)?;
-        let mut r = Fields { d, q: body + 4, end };
+        let mut r = Fields { d, q: body + 4, start: body, end };
         match kind {
             3 => {
                 let action = Action { action_type: d.u16(body + 4)?, target_id: d.u32(body + 6)? };
@@ -146,8 +147,11 @@ impl WwiseHirc {
     /// The wems an event can play, as far as they are played by nodes of this bank.
     pub fn event_media(&self, event: &HircEvent) -> IndexSet<u32> {
         let mut media = IndexSet::new();
+        let mut targets = HashSet::new();
         for action in event.action_ids.iter().filter_map(|id| self.actions.get(id)).filter(|action| action.is_play()) {
-            self.collect_media(action.target_id, &mut media, 0);
+            if targets.insert(action.target_id) {
+                self.collect_media(action.target_id, &mut media, 0);
+            }
         }
         media
     }
@@ -166,6 +170,7 @@ impl WwiseHirc {
 struct Fields<'a> {
     d: Data<'a>,
     q: i64,
+    start: i64,
     end: i64,
 }
 
@@ -200,9 +205,10 @@ impl Fields<'_> {
         Ok(())
     }
 
-    /// Fails for a count that can't be right before anything is read for it.
+    /// Fails for a count that can't be right before anything is read for it. C# reads on, and rarely gets to an end, with
+    /// what it found in other objects.
     fn check_count(&self, count: u32, size: i64) -> Result<()> {
-        if self.q + i64::from(count) * size > self.end {
+        if self.q < self.start || self.q + i64::from(count) * size > self.end {
             return Err(Error::invalid_data(format!("{count} entries don't fit at 0x{:X}", self.q)));
         }
         Ok(())

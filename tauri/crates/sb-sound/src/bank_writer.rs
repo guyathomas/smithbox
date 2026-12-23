@@ -1,5 +1,5 @@
 use crate::bank::{Chunk, Chunks, Object, Objects};
-use crate::data::Data;
+use crate::data::{Budget, Data};
 use sb_io::{Error, Result};
 use std::collections::{HashMap, HashSet};
 
@@ -61,8 +61,9 @@ pub fn write_bank(data: &[u8], replace: &HashMap<u32, WwiseMediaReplacement>) ->
     let tail = d.bytes(iter.position, d.len() - iter.position)?;
 
     let mut sources = Vec::new();
+    let mut budget = d.budget();
     for chunk in chunks.iter().filter(|chunk| &chunk.id == b"HIRC") {
-        read_sources(d, chunk, replace, &mut sources)?;
+        read_sources(d, chunk, replace, &mut sources, &mut budget)?;
     }
     let prefetched: HashSet<u32> = sources.iter().filter(|s| s.stream_type == 1).map(|s| s.source_id).collect();
 
@@ -72,38 +73,34 @@ pub fn write_bank(data: &[u8], replace: &HashMap<u32, WwiseMediaReplacement>) ->
     let mut new_media = None;
     let find = |id| chunks.iter().find(|chunk| &chunk.id == id);
     if let (Some(index), Some(media)) = (find(b"DIDX"), find(b"DATA")) {
-        let (mut new_index, mut new_data) = (Vec::new(), Vec::new());
+        let mut new = NewMedia::default();
         for entry in (0..index.size / 12).map(|i| index.body + i * 12) {
             let id = d.u32(entry)?;
             let size = d.i32(entry + 8)?;
             let mut wem = d.bytes(media.body + i64::from(d.i32(entry + 4)?), size.into())?;
-            if let Some(new) = replace.get(&id) {
-                if prefetched.contains(&id) || new.old_streamed_size > 0 && size < new.old_streamed_size {
-                    wem = &new.wem[..wem.len().min(new.wem.len())];
+            if let Some(with) = replace.get(&id) {
+                if prefetched.contains(&id) || with.old_streamed_size > 0 && size < with.old_streamed_size {
+                    wem = &with.wem[..wem.len().min(with.wem.len())];
                     result.prefixes_replaced += 1;
                 } else {
-                    wem = new.wem;
+                    wem = with.wem;
                     result.media_replaced += 1;
                 }
-                new_sizes.insert(id, size32(wem)?);
+                new_sizes.insert(id, size32(wem.len())?);
             }
-            new_data.resize(new_data.len().next_multiple_of(DATA_ALIGNMENT), 0);
-            new_index.extend(id.to_le_bytes());
-            new_index.extend(size32(&new_data)?.to_le_bytes());
-            new_index.extend(size32(wem)?.to_le_bytes());
-            new_data.extend(wem);
+            new.add(id, wem);
         }
-        new_media = Some((new_index, new_data));
+        new_media = Some(new);
     }
 
     let mut patched = data.to_vec();
     for source in &sources {
         let new = &replace[&source.source_id];
         let size = match source.stream_type {
-            0 => Some(new_sizes.get(&source.source_id).copied().map_or_else(|| size32(new.wem), Ok)?),
+            0 => Some(new_sizes.get(&source.source_id).copied().map_or_else(|| size32(new.wem.len()), Ok)?),
             1 => Some(match new_sizes.get(&source.source_id) {
                 Some(&size) => size,
-                None => d.i32(source.size_at)?.min(size32(new.wem)?),
+                None => d.i32(source.size_at)?.min(size32(new.wem.len())?),
             }),
             _ => None,
         };
@@ -114,22 +111,60 @@ pub fn write_bank(data: &[u8], replace: &HashMap<u32, WwiseMediaReplacement>) ->
         result.sources_patched += 1;
     }
 
+    let new_size = |chunk: &Chunk| match (&chunk.id, &new_media) {
+        (b"DIDX", Some(media)) => media.index.len(),
+        (b"DATA", Some(media)) => media.size,
+        _ => chunk.size as usize,
+    };
+    let size = size32(chunks.iter().fold(tail.len(), |sum, chunk| sum.saturating_add(8 + new_size(chunk))))?;
+    // In a damaged bank every entry of DIDX could have the same wem
+    Budget::new(d.len() + replace.values().map(|new| new.wem.len() as i64).sum::<i64>()).take(size.into(), 0)?;
+
+    let bytes = &mut result.bytes;
+    bytes.reserve_exact(size as usize);
     for chunk in &chunks {
-        let body = match (&chunk.id, &new_media) {
-            (b"DIDX", Some((index, _))) => index,
-            (b"DATA", Some((_, media))) => media,
-            _ => Data(&patched).bytes(chunk.body, chunk.size)?,
-        };
-        result.bytes.extend(chunk.id);
-        result.bytes.extend(size32(body)?.to_le_bytes());
-        result.bytes.extend(body);
+        bytes.extend(chunk.id);
+        bytes.extend((new_size(chunk) as i32).to_le_bytes());
+        match (&chunk.id, &new_media) {
+            (b"DIDX", Some(media)) => bytes.extend(&media.index),
+            (b"DATA", Some(media)) => {
+                let start = bytes.len();
+                for (offset, wem) in &media.wems {
+                    bytes.resize(start + offset, 0);
+                    bytes.extend(*wem);
+                }
+                bytes.resize(start + media.size, 0);
+            }
+            _ => bytes.extend(Data(&patched).bytes(chunk.body, chunk.size)?),
+        }
     }
-    result.bytes.extend(tail);
+    bytes.extend(tail);
     Ok(result)
 }
 
-fn size32(bytes: &[u8]) -> Result<i32> {
-    i32::try_from(bytes.len()).map_err(|_| Error::invalid_operation("The bank would be larger than 2 GB."))
+/// What the DIDX and DATA chunks get. The sizes are only right if they fit in 32 bits, which is checked before writing.
+#[derive(Default)]
+struct NewMedia<'a> {
+    index: Vec<u8>,
+    /// Those that aren't empty, with their place in DATA.
+    wems: Vec<(usize, &'a [u8])>,
+    /// Of DATA.
+    size: usize,
+}
+
+impl<'a> NewMedia<'a> {
+    fn add(&mut self, id: u32, wem: &'a [u8]) {
+        let offset = self.size.next_multiple_of(DATA_ALIGNMENT);
+        self.index.extend([id, offset as u32, wem.len() as u32].into_iter().flat_map(u32::to_le_bytes));
+        self.size = offset + wem.len();
+        if !wem.is_empty() {
+            self.wems.push((offset, wem));
+        }
+    }
+}
+
+fn size32(size: usize) -> Result<i32> {
+    i32::try_from(size).map_err(|_| Error::invalid_operation("The bank would be larger than 2 GB."))
 }
 
 fn patch(bytes: &mut [u8], at: i64, value: [u8; 4]) -> Result<()> {
@@ -146,6 +181,7 @@ fn read_sources(
     chunk: &Chunk,
     replace: &HashMap<u32, WwiseMediaReplacement>,
     sources: &mut Vec<Source>,
+    budget: &mut Budget,
 ) -> Result<()> {
     let mut add = |at| {
         let source_id = d.u32(at + 5)?;
@@ -154,7 +190,7 @@ fn read_sources(
         }
         Ok::<_, Error>(())
     };
-    for object in Objects::new(d, chunk.body, chunk.body + chunk.size)? {
+    for object in Objects::new(d, chunk.body, chunk.body + chunk.size, budget)? {
         let Object { kind, body, end } = object?;
         if kind == 2 && end - body >= 17 {
             add(body + 4)?;

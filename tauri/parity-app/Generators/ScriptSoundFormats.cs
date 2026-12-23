@@ -667,6 +667,33 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("bank/chunk_too_long", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).T("DATA").I(5).B(1, 2).Bytes);
         File("bank/chunk_negative", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).T("DATA").I(-1).Zeros(9).Bytes);
         File("bank/zeros", new byte[40]);
+
+        // The last versions with one form of a field and the first with the next
+        foreach (uint version in new uint[] { 122, 123, 136, 137 })
+            File($"bank/{version}", WwiseFile(version, Objects(version), [20]));
+        // As long as the streamed file that is replaced, or a byte shorter
+        File("bank/streamed_sizes", WwiseFile(135, null, [100, 200, 10, 10, 199, 3]));
+        File("bank/many_media", WwiseFile(135, null, Enumerable.Repeat(3, 120).ToArray()));
+        File("bank/two_of_each", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).Chunk("DATA", Junk(40)).Chunk("DIDX", new Data().U(100).I(0, 5).U(200).I(8, 20).Bytes)
+            .Chunk("DATA", Junk(60)).Chunk("DIDX", new Data().U(300).I(4, 10).Bytes).Bytes);
+        File("bank/long_name", new Data().Chunk("STID", new Data().I(1, 2).U(8).B(200).T(new string('n', 200)).U(9).B(1).T("x").Bytes).Bytes);
+
+        File("bank/many_places", WwiseFile(135, Hirc(Track(1, Base(135, 0), 0, new int[30], Enumerable.Repeat(Source(100), 1002).ToArray())), []));
+        // Just long enough for what they say they have, or not
+        byte[] place = new Data().U(0x00040001).B(0).U(100).I(64).Bytes, places = new Data().B(0).I(2).D(place).D(place).D(place).Bytes;
+        File("bank/shortest_objects", WwiseFile(135, Hirc(Object(2, 1, place), Object(2, 2, place[..12]), Object(11, 3, places[..18]), Object(11, 4, places[..19]), Object(11, 5, places[..5]),
+            Object(11, 6, places[..4])), []));
+        File("bank/object_after_chunk", new Data().Chunk("BKHD", new Data().U(135, 1).Bytes).Chunk("HIRC", new Data().I(1).B(2).I(17).Bytes)
+            .Chunk("JUNK", new Data().B(0).U(100).I(64).D(Junk(9)).Bytes).Bytes);
+        File("bank/negative_size", WwiseFile(135, Hirc(Object(2, 1, Concat(Source(100, 1, size: -5), Base(135, 0))), Object(2, 2, Concat(Source(100, 0, size: -5), Base(135, 0)))), []));
+        // Counts and sizes that only fit in 32 bits because they wrap, and ones that lead back
+        File("bank/wrapping_counts", WwiseFile(135, Hirc(
+            Object(11, 1, new Data().B(0).I(0, 0x40000000, 1, 0).D(Base(135, 7)).Bytes),
+            Object(11, 2, new Data().B(0).I(0, 0, 2, 0, 0, 0x40000000, 0, 0, 0).D(Base(135, 7)).Bytes),
+            Object(2, 3, new Data().U(0x00650002).B(0).U(8).I(0).B(0).I(-9).B(1, 0, 0).Bytes),
+            Object(2, 4, Concat(Source(9, plugin: 0x00120032, parameters: Junk(3)), Base(135, 7))),
+            Object(4, 5, new Data().B(0x80, 0x80, 0x80, 0x80, 0x02).U(1, 2).Bytes),
+            Object(4, 6, new Data().B(0x80, 0x80, 0x80, 0x80, 0x82).U(1, 2).Bytes)), []));
         File("bank/nothing", []);
     }
 
@@ -743,6 +770,7 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("wem/negative_data", WemFile(false, ("fmt ", 0x18, Format(1, 0x18)), ("data", -7, [])));
         File("wem/negative_chunk", WemFile(false, ("fmt ", 0x18, Format(1, 0x18)), ("akd ", -7, Junk(20))));
         File("wem/two_formats", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C)), ("fmt ", 0x18, Format(1, 0x18)), ("data", 100, [])));
+        File("wem/second_format_cut", WemFile(false, ("fmt ", 0x1C, Format(0xFFFF, 0x1C, samples: 5)), ("fmt ", 0x1C, Format(0xFFFF, 0x1A))));
         File("wem/plugin", new Data().T("PLUG").Zeros(40).Bytes);
         File("wem/header_only", new Data().T("RIFF").I(4).T("WAVE").Bytes);
         File("wem/eleven_bytes", new Data().T("RIFF").I(4).T("WAV").Bytes);
@@ -785,6 +813,11 @@ public sealed class ScriptSoundFormats : IFixtureGenerator
         File("info/half_offsets", InfoFile(sections, 0x12345678L << 32));
         File("info/empty", InfoFile([]));
         File("info/large", InfoFile(Enumerable.Range(0, 3).Select(s => Enumerable.Range(0, 20).Select(b => Enumerable.Range(0, 15).Select(e => b * 7 + e * e + s).ToArray()).ToArray()).ToArray()));
+        // Five languages with the same banks
+        var shared = new Data().T("SBI\0").I(1, 0x18, 0, 5, 0);
+        for (int i = 0; i < 5; i++)
+            shared.D(Junk(16)).L(2, 0x18 + 5 * 0x20);
+        File("info/shared", shared.I(1, 30).L(0xD8).I(2, 30).L(0xD8).I(Enumerable.Range(0, 60).ToArray()).Bytes);
         var negative = InfoFile(sections);
         BitConverter.GetBytes(-1).CopyTo(negative, 0x10);
         File("info/negative_sections", negative);
