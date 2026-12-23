@@ -64,6 +64,9 @@ each worktree, a Tauri build 4.5 GB.
 - **At most three agents build at once**, each with `CARGO_BUILD_JOBS=2`. More can read and write.
 - **Three build folders, not one per worktree**: `CARGO_TARGET_DIR=/home/user/target-slot-1` to `-3`. Third-party crates are then
   built three times at most. An agent has one slot until it is done; two never share one.
+  Cargo mixes up worktrees that share a build folder: a crate built in one is taken for the same crate in the next, with the
+  paths (`CARGO_MANIFEST_DIR`) of the first. So the first thing an agent runs in a slot is `ci/clean-own.sh`, which removes our own
+  crates and keeps the third-party ones.
 - While working: `cargo check -p <crate>` and `cargo test -p <crate> --test <name>`. Before handing over: `cargo test -p <crate>`,
   `cargo clippy -p <crate> --all-targets --locked -- -D warnings`, `cargo fmt --all --check`, and in `ui/` `pnpm check`,
   `pnpm vitest run <its folder>` and `pnpm format:check`.
