@@ -371,16 +371,7 @@ impl SoulsFile for Mqb {
                 resource.path = Some(br.get_utf16(offset)?);
             }
         }
-        Ok(Self {
-            big_endian,
-            version,
-            name,
-            framerate,
-            resources,
-            cuts,
-            resource_directory,
-            unused_timeline_slots,
-        })
+        Ok(Self { big_endian, version, name, framerate, resources, cuts, resource_directory, unused_timeline_slots })
     }
 
     fn write_to(&self, bw: &mut Writer) -> Result<()> {
@@ -671,18 +662,7 @@ impl Event {
         let transform_count = count(br.read_i32()?)?;
         assert_zeros(br, 6)?;
         let transforms = read_list(br, transform_count, Transform::read)?;
-        Ok(Self {
-            id,
-            resource_index,
-            start_frame,
-            duration,
-            unk14,
-            unk18,
-            unk1c,
-            unk20,
-            parameters,
-            transforms,
-        })
+        Ok(Self { id, resource_index, start_frame, duration, unk14, unk18, unk1c, unk20, parameters, transforms })
     }
 
     fn write<'a>(
@@ -787,7 +767,8 @@ impl Parameter {
     }
 
     fn read_large_value(br: &mut Reader, data_type: DataType, members: i32, length: i32) -> Result<ParameterValue> {
-        let unexpected = || Error::invalid_data(format!("Unexpected {data_type:?}: {members} members, length {length}"));
+        let unexpected =
+            || Error::invalid_data(format!("Unexpected {data_type:?}: {members} members, length {length}"));
         let value = match data_type {
             DataType::String => {
                 if length == 0 || length % 0x10 != 0 {
@@ -964,9 +945,8 @@ impl Sequence {
         br.assert_i32(&[Self::point_size(point_type)])?;
         let points_offset = br.read_i32()?;
         let value_index = br.read_i32()?.wrapping_sub(value_offset);
-        let points = br.at(points_offset.into(), |br| {
-            read_list(br, point_count, |br| Point::read(br, value_type, point_type))
-        })?;
+        let points =
+            br.at(points_offset.into(), |br| read_list(br, point_count, |br| Point::read(br, value_type, point_type)))?;
         if !matches!(value_type, DataType::Byte | DataType::UInt | DataType::Float) {
             return Err(Error::unsupported(format!("Unsupported sequence value type: {value_type:?}")));
         }

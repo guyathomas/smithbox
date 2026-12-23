@@ -1,0 +1,1 @@
+{"header_a":0,"tail_value":[0,0,0,0,0,0,0,0],"maps":[{"id":0,"initial":null,"states":[0],"transitions":[]}],"states":[{"id":0,"transitions":[],"entry_events":[0],"exit_events":[]}],"transitions":[],"events":[{"External":{"command_id":287454020,"args":[[0],[0],[0],[0],[0],[0]]}}]}

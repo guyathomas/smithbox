@@ -2,7 +2,39 @@
 //! the same data (tauri/parity).
 
 use sb_assets::tpf::{decode_astc, AstcFormat, DxgiFormat, Platform, TexHeader, TexType, Texture};
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::cell::Cell;
 use std::path::PathBuf;
+
+/// Counts the memory each thread has in use, and the most it had.
+struct Counting;
+
+thread_local! {
+    static IN_USE: Cell<isize> = const { Cell::new(0) };
+    static PEAK: Cell<isize> = const { Cell::new(0) };
+}
+
+fn track(change: isize) {
+    let in_use = IN_USE.get() + change;
+    IN_USE.set(in_use);
+    PEAK.set(PEAK.get().max(in_use));
+}
+
+// SAFETY: only passes on to the system allocator, and the counters don't allocate.
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        track(layout.size() as isize);
+        System.alloc(layout)
+    }
+
+    unsafe fn dealloc(&self, pointer: *mut u8, layout: Layout) {
+        track(-(layout.size() as isize));
+        System.dealloc(pointer, layout);
+    }
+}
+
+#[global_allocator]
+static ALLOCATOR: Counting = Counting;
 
 fn fixture(name: &str) -> String {
     let path: PathBuf = [env!("CARGO_MANIFEST_DIR"), "tests", "fixtures", "console_textures", name].iter().collect();
@@ -82,7 +114,7 @@ fn console_textures_match() {
 /// Every block mode with each number of partitions.
 fn mode_blocks(seed: u64) -> Vec<u8> {
     let mut blocks = noise(seed, 0x2000 * 16);
-    for (i, block) in blocks.chunks_exact_mut(16).enumerate() {
+    for (i, block) in blocks.as_chunks_mut::<16>().0.iter_mut().enumerate() {
         block[0] = i as u8;
         block[1] = block[1] & 0xE0 | (i >> 8) as u8;
     }
@@ -93,7 +125,7 @@ fn mode_blocks(seed: u64) -> Vec<u8> {
 fn valid_blocks(seed: u64) -> Vec<u8> {
     const ENDPOINT_MODES: [u32; 10] = [0, 1, 4, 5, 6, 8, 9, 10, 12, 13];
     let mut blocks = noise(seed, 0x1000 * 16);
-    for (i, block) in (0u32..).zip(blocks.chunks_exact_mut(16)) {
+    for (i, block) in (0u32..).zip(blocks.as_chunks_mut::<16>().0) {
         let mut start = u32::from_le_bytes(block[..4].try_into().unwrap());
         let mut mode = start & 0x4B0 | 0x42;
         let partitions = i % 4;
@@ -143,7 +175,7 @@ fn astc_blocks_match() {
         if kind == "valid" {
             formats += 1;
             // So that the comparison isn't one of errors
-            let errors = image.chunks_exact(4).filter(|&texel| texel == [0xFF, 0, 0xFF, 0xFF]).count();
+            let errors = image.as_chunks().0.iter().filter(|&texel| texel == &[0xFF, 0, 0xFF, 0xFF]).count();
             let most = if format.block_width == 4 || format.block_height == 4 { 80 } else { 40 };
             assert!(errors * 100 < image.len() / 4 * most, "{line}: {errors} of {} texels", image.len() / 4);
         }
@@ -167,10 +199,10 @@ fn astc_formats_are_known() {
 fn astc_with_missing_blocks_ends_in_blank_texels() {
     let format = AstcFormat::of(DxgiFormat(134)).unwrap();
     let blocks = constant_blocks(false);
-    let image = decode_astc(&blocks[16..56], 8, 8, format).unwrap();
-    // The third block isn't whole
-    assert!(image[..8 * 4 * 4].chunks_exact(4).all(|texel| texel[3] == 0xFF || texel[1] == 0));
-    assert!(image[8 * 4 * 4..].iter().all(|&b| b == 0));
+    // Two blocks of 0xC0 and a part of a third
+    let image = decode_astc(&blocks[0x3000 * 16..][..40], 8, 8, format).unwrap();
+    let (present, missing) = image.split_at(8 * 4 * 4);
+    assert!(present.iter().all(|&b| b == 0xC0) && missing.iter().all(|&b| b == 0) && missing.len() == 8 * 4 * 4);
     assert!(decode_astc(&[], 0, 5, format).unwrap().is_empty());
     assert!(decode_astc(&blocks, usize::MAX, 2, format).is_err());
     assert!(decode_astc(&blocks, 0x8000, 0x8000, format).is_err());
@@ -201,4 +233,39 @@ fn damaged_switch2_headers_fail() {
     for dxgi_format in [-1, 0, 66, 1000] {
         assert!(headerize(TexHeader { dxgi_format, ..header.clone() }, 0x800).is_err());
     }
+}
+
+#[test]
+fn damaged_console_textures_fail_cleanly() {
+    let data = noise(2, 0x8000);
+    let numbers: Vec<u64> = noise(3, 8 * 12 * 6000).as_chunks().0.iter().map(|b| u64::from_le_bytes(*b)).collect();
+    let mut succeeded = 0;
+    for (i, numbers) in numbers.as_chunks::<12>().0.iter().enumerate() {
+        // Sides and counts of any size, but mostly small ones, which get further
+        let number = |n: usize| (numbers[n] >> 32 >> (numbers[n] % 32)) as i32;
+        let length = numbers[0] as usize % data.len();
+        let texture = Texture {
+            platform: [Platform::Xbox360, Platform::Ps5, Platform::NintendoSwitch2][i % 3],
+            format: numbers[1] as u8,
+            r#type: (numbers[2] as u8 % 4).try_into().unwrap(),
+            mipmaps: numbers[3] as u8 >> (numbers[4] % 8),
+            bytes: data[..length].into(),
+            header: Some(TexHeader {
+                width: number(5) as i16,
+                height: number(6) as i16,
+                texture_count: number(7) >> 8,
+                unk2: number(8) >> 28,
+                dxgi_format: numbers[9] as i32 & 0xFF,
+                ..TexHeader::default()
+            }),
+            ..Texture::default()
+        };
+        let before = IN_USE.get();
+        PEAK.set(before);
+        let t = std::time::Instant::now(); let ok = texture.headerize().is_ok(); succeeded += usize::from(ok); if t.elapsed().as_millis() > 200 { eprintln!("{i} {ok} {:?} {} {:?} mips {} len {length} {:?}", t.elapsed(), texture.format, texture.header, texture.mipmaps, texture.platform); }
+        let used = (PEAK.get() - before) as usize;
+        // A byte of ASTC is up to 36 of the result, which is copied once
+        assert!(used < (4 << 20) + 160 * length, "{i}: {used} bytes for {length}");
+    }
+    assert!(succeeded > 500, "{succeeded}");
 }

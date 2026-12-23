@@ -18,10 +18,10 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 |---|---|
 | Milestone 1: `sb-io`, C# reference data (`parity`) | Merged, PR #1 |
 | Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
-| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open: CI is green, its review was still running. It is also on this branch |
+| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | PR #3 is open. Reviewed, and the findings are fixed. Merge it once CI is green on its last commit. It is also on this branch |
 | `parity-app`: reference data from the C# application itself | On this branch only |
 | Remaining file formats | Being written: `unfinished/` |
-| Shared design (`docs/architecture.md`) and order of work (`docs/waves.md`) | First version. Critics were still checking it |
+| Shared design (`docs/architecture.md`) and order of work (`docs/waves.md`) | First version. Three critics found problems, some of them blocking: `docs/design-findings.md`. They aren't worked into the design yet |
 | The application, every editor, the 3D view | Not started. There is nothing to run yet |
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
@@ -29,8 +29,9 @@ Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a 
 
 ### `unfinished/`
 
-A copy of work in progress. It isn't part of the build and may not compile. `nav`, `mapfiles` and `ffxdlse` are written
-and were being checked by a second agent; the others were still being written. Each folder has the new
+A copy of work in progress. It isn't part of the build and may not compile. How far each piece is:
+`docs/formats/<piece>.md` is the report of the agent that wrote it, and `<piece>-check.md` that of the one that checked
+it. A piece without a report was still being written, one without a check still has to be checked. Each folder has the new
 files at their paths under `tauri/`, and `changes.patch` for edits to existing files (its paths start at the repository
 root).
 
@@ -50,11 +51,13 @@ root).
   them. 257 in total.
 - `architecture.md`: the design all pieces share. Read it before writing anything above the file formats.
 - `waves.md`: every package in the order to do them, and the pull request each group becomes.
+- `design-findings.md`: what is wrong with the first design and how to fix it.
+- `formats/`: what was ported in each unfinished piece, C# bugs found on the way, and what wasn't verified.
 - `decisions.md`: choices the design has to fit.
 
 ### Next, in this order
 
-1. Merge PR #3.
+1. Merge PR #3, and work `design-findings.md` into `architecture.md` and `waves.md`.
 2. Finish `unfinished/`, have each piece checked by someone who didn't write it, and merge it as milestone 4.
 3. The map formats of the other games, in parallel once `sb-msb` works for Elden Ring: Nightreign and Duskbloods; AC6 and
    Dark Souls 2; Sekiro and Dark Souls 3; Bloodborne, Demon's Souls and Dark Souls 1.
@@ -82,6 +85,15 @@ measured. Do that before building on it (`renderer-presenter`).
    files and in the "Ignore asserts" setting.
 5. Before a pull request: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
    `cargo test --workspace --locked`. Add new packages to `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
+
+### Bugs in the C# application, for the maintainer to decide on
+
+- TAE: when an animation's last event has no event group after it, its parameters are read too far. Some saved files can't
+  be opened again, and some Demon's Souls files grow with every save (`TAE.cs`, `previousAnimNeedsParamGen`). Fixed in the
+  Rust.
+- LUAINFO without goals and short LUAGNL with one name are written in a form that can't be read again. The Rust refuses.
+- Damaged compressed data is accepted without a message. The Rust does the same so far.
+- More, per format, in `formats/`.
 
 ### Things that cost time once
 

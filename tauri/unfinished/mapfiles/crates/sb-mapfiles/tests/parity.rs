@@ -2,10 +2,11 @@
 
 #![recursion_limit = "256"]
 
-use sb_io::SoulsFile;
+use sb_io::{SoulsFile, Vector3};
 use sb_mapfiles::*;
-use serde::Serialize;
+use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{json, Value};
+use std::fmt::Debug;
 use std::path::PathBuf;
 
 fn path(name: &str) -> PathBuf {
@@ -67,7 +68,10 @@ fn assert_same(name: &str, expected: &Value, actual: impl Serialize) {
 }
 
 /// Reads every file of a folder and compares its values and what is written with C#'s.
-fn check_files<T: SoulsFile + Serialize>(folder: &str, count: usize, extra: impl Fn(&T) -> Value) {
+fn check_files<T>(folder: &str, count: usize, extra: impl Fn(&T) -> Value)
+where
+    T: SoulsFile + Serialize + DeserializeOwned + PartialEq + Debug,
+{
     let mut names: Vec<String> = std::fs::read_dir(path(folder))
         .unwrap()
         .filter_map(|entry| entry.unwrap().file_name().into_string().unwrap().strip_suffix(".bin").map(String::from))
@@ -83,6 +87,7 @@ fn check_files<T: SoulsFile + Serialize>(folder: &str, count: usize, extra: impl
         assert_same(&name, &expected["value"], &file);
         assert_same(&name, expected.get("extra").unwrap_or(&Value::Null), extra(&file));
         assert_eq!(T::is(&data), expected["matches"], "{name}");
+        assert_eq!(serde_json::from_value::<T>(serde_json::to_value(&file).unwrap()).unwrap(), file, "{name}");
 
         let out = path(&format!("{name}.written"));
         let expected = if out.exists() { std::fs::read(out).unwrap() } else { data };
@@ -113,7 +118,7 @@ fn fvb() {
 
 #[test]
 fn ivinfo() {
-    check_files::<IvInfo>("ivinfo", 2, no_extra);
+    check_files::<IvInfo>("ivinfo", 3, no_extra);
 }
 
 #[test]
@@ -168,7 +173,7 @@ fn mfr() {
 
 #[test]
 fn wall() {
-    check_files::<Wall>("wall", 5, no_extra);
+    check_files::<Wall>("wall", 6, no_extra);
 }
 
 #[test]
@@ -220,7 +225,7 @@ fn breakgeom() {
 
 #[test]
 fn clm2() {
-    check_files::<Clm2>("clm2", 2, no_extra);
+    check_files::<Clm2>("clm2", 3, no_extra);
 }
 
 #[test]
@@ -319,4 +324,59 @@ fn values_that_do_not_fit() {
 
     let des = Hkxpwv { game: hkxpwv::GameType::Des, des_group_counts: [1; 6], ..Default::default() };
     assert!(des.to_bytes().is_err());
+}
+
+/// Values that are cut or dropped, so that reading a fixture can't give them.
+#[test]
+fn values_that_are_not_saved() {
+    fn check(name: &str, file: impl SoulsFile) {
+        assert_eq!(file.to_bytes().unwrap(), fixture(&format!("unsaved/{name}.dat")), "{name}");
+    }
+
+    let entry = breakgeom::Entry { instance_id: -2, unk00: -3, model_id: 4, ..Default::default() };
+    check("breakgeom", BreakGeom { entries: vec![entry], ..Default::default() });
+
+    let group = btpb::Group {
+        name: Some("a".to_owned()),
+        unk48: 1.0,
+        unk94: 2,
+        probes: vec![btpb::Probe { position: Vector3::new(1.0, 1.0, 1.0), ..Default::default() }],
+        ..Default::default()
+    };
+    check("btpb", Btpb { version: btpb::BtpbVersion::DarkSouls2LE, groups: vec![group], ..Default::default() });
+
+    let volume = fvb::Volume {
+        name: "a".to_owned(),
+        color_map_name: Some("b".to_owned()),
+        texture_name3: Some("c".to_owned()),
+        ..Default::default()
+    };
+    check("fvb", Fvb { volumes: vec![volume], ..Default::default() });
+
+    let panel = mpw::Panel { rotation: Vector3::new(1.0, 2.0, 3.0), ..Default::default() };
+    check("mpw", Mpw { panels: vec![panel], ..Default::default() });
+
+    check("wall", Wall { triangles: vec![Default::default()], has_tree: false, ..Default::default() });
+
+    use hkxpwv::GameType::*;
+    for (name, game) in [("DS1", Ds1), ("BB", Bb), ("DS3", Ds3), ("DES", Des)] {
+        let ragdoll_bone = hkxpwv::RagdollBoneEntry {
+            ragdoll_param_id: 0x23456,
+            unknown_bb: 5,
+            unk0c: 6,
+            unk10: 7,
+            unk_db: 8,
+            ..Default::default()
+        };
+        let file = Hkxpwv {
+            game,
+            unk_c: 3,
+            des_group_counts: [0, 0, 1, 0, 0, 0],
+            bone_map_entries: vec![hkxpwv::BoneMapEntry { unknown_value_a: 0x12345, unknown_value_b: -0x12345 }],
+            anim_bone_entries: vec![Default::default()],
+            ragdoll_bone_entries: vec![ragdoll_bone],
+            ..Default::default()
+        };
+        check(&format!("hkxpwv_{name}"), file);
+    }
 }

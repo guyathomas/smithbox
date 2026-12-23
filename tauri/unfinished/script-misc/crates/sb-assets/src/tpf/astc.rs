@@ -157,7 +157,10 @@ fn read_sequence(block: u128, start: i32, length: i32, encoding: Encoding, numbe
                     low
                 });
                 let quints = unpack_quints(packed);
-                group.iter_mut().zip(quints.into_iter().zip(low)).for_each(|(n, (high, low))| *n = Number { high, low });
+                group
+                    .iter_mut()
+                    .zip(quints.into_iter().zip(low))
+                    .for_each(|(n, (high, low))| *n = Number { high, low });
             }
         }
     }
@@ -188,11 +191,8 @@ fn unpack_quints(q: i32) -> [i32; 3] {
         let q0 = bit(q, 0);
         return [4, 4, q0 << 2 | (bit(q, 4) & !q0) << 1 | (bit(q, 3) & !q0)];
     }
-    let (c, q2) = if is_large {
-        (((q >> 3) & 3) << 3 | (!(q >> 5) & 3) << 1 | (q & 1), 4)
-    } else {
-        (q & 0x1F, (q >> 5) & 3)
-    };
+    let (c, q2) =
+        if is_large { (((q >> 3) & 3) << 3 | (!(q >> 5) & 3) << 1 | (q & 1), 4) } else { (q & 0x1F, (q >> 5) & 3) };
     if c & 7 == 5 {
         [(c >> 3) & 3, 4, q2]
     } else {
@@ -459,8 +459,7 @@ fn decode_weighted(block: u128, format: AstcFormat, texels: &mut [[u8; 4]]) -> O
     let y_scale = (1024 + block_height / 2) / (block_height - 1);
     for (i, texel) in (0..block_width * block_height).zip(texels) {
         let (x, y) = (i % block_width, i / block_width);
-        let partition =
-            if partitions == 1 { 0 } else { select_partition(partition_seed, x, y, partitions, is_small) };
+        let partition = if partitions == 1 { 0 } else { select_partition(partition_seed, x, y, partitions, is_small) };
         let [low, high] = endpoints[partition];
 
         // The place in the grid, in sixteenths, between four weights
@@ -475,8 +474,7 @@ fn decode_weighted(block: u128, format: AstcFormat, texels: &mut [[u8; 4]]) -> O
             (first + mode.width, part_y - bottom_right),
             (first + mode.width + 1, bottom_right),
         ];
-        let weight =
-            |plane| (corners.iter().map(|&(i, share)| grid_weight(i, plane) * share).sum::<i32>() + 8) >> 4;
+        let weight = |plane| (corners.iter().map(|&(i, share)| grid_weight(i, plane) * share).sum::<i32>() + 8) >> 4;
         let first_weight = weight(0);
         let second_weight = if mode.is_dual_plane { weight(1) } else { 0 };
 
@@ -516,8 +514,8 @@ fn decode_endpoints(mode: i32, v: &[i32]) -> Option<[Color; 2]> {
             let (alpha_change, alpha) = transfer_bit(v3, v2);
             [gray(value, alpha), gray(value + change, alpha + alpha_change)]
         }
-        (6, &[r, g, b, scale]) => [[r * scale >> 8, g * scale >> 8, b * scale >> 8, 0xFF], [r, g, b, 0xFF]],
-        (10, &[r, g, b, scale, a0, a1]) => [[r * scale >> 8, g * scale >> 8, b * scale >> 8, a0], [r, g, b, a1]],
+        (6, &[r, g, b, scale]) => [[(r * scale) >> 8, (g * scale) >> 8, (b * scale) >> 8, 0xFF], [r, g, b, 0xFF]],
+        (10, &[r, g, b, scale, a0, a1]) => [[(r * scale) >> 8, (g * scale) >> 8, (b * scale) >> 8, a0], [r, g, b, a1]],
         (8 | 12, &[r0, r1, g0, g1, b0, b1, ref alpha @ ..]) => {
             let (a0, a1) = if let &[a0, a1] = alpha { (a0, a1) } else { (0xFF, 0xFF) };
             let (first, second) = ([r0, g0, b0, a0], [r1, g1, b1, a1]);

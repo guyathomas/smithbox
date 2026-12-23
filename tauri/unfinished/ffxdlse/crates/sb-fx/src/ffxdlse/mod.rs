@@ -25,9 +25,9 @@ pub use schema::{
 use sb_io::{Reader, Result, SoulsFile, Writer};
 use serde::{Deserialize, Serialize};
 
-/// How deep params, conditions and effects can be nested. Far more than an effect uses, and little enough for any
-/// thread's stack.
-pub const MAX_DEPTH: usize = 128;
+/// How deep params, conditions and effects can be nested. Far more than an effect uses, and little enough for a stack of
+/// 1 MB, which the main thread has on Windows, even without optimizations.
+pub const MAX_DEPTH: usize = 64;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum StreamFormat {

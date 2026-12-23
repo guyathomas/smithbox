@@ -15,7 +15,7 @@ any_of! {
     #[derive(Debug, Clone, PartialEq)]
     pub enum Shape as "Test.Shape" {
         Point as "Test.Shape+Point" {},
-        Box as "Test.Shape+Box" { width "Width": f32 = 1.0, tags "Tags": Vec<u8> = vec![1] },
+        Box as "Test.Shape+Box" { width "Width": f32 = 1.0, tags "Tags" (private_set) [Tagged]: Vec<u8> = vec![1] },
     }
 }
 
@@ -81,14 +81,14 @@ fields! {
         color "Color",
         kind "Kind",
         shape "Shape",
-        data "Data": private_set,
+        data "Data" (private_set),
         children "Children",
         mask "Mask",
         names "Names",
         big "Big",
         flag "Flag",
         double "Double",
-        other_id "OtherID": hidden,
+        other_id "OtherID" (hidden),
     }
 }
 

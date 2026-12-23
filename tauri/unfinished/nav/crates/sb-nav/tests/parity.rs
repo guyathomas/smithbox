@@ -112,7 +112,7 @@ fn check_files<T: SoulsFile + Serialize>(folder: &str, differs: &[&str]) -> Vec<
 fn nva_files() {
     // C# reads it, but without its connections, and then can't write it
     let names = check_files::<Nva>("nva", &["connections_missing"]);
-    assert_eq!(names.len(), 7 * 5 + 4 + 13);
+    assert_eq!(names.len(), 7 * 5 + 4 + 14);
     let default = Nva::default().to_bytes().unwrap();
     assert_bytes("nva/default", &fixture("nva/default.bin"), &default);
 }

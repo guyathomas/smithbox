@@ -10,3 +10,15 @@ index 241c2179..0e8da224 100644
  sb-io = { path = "crates/sb-io" }
  thiserror = "2"
  serde = { version = "1", features = ["derive"] }
+diff --git a/tauri/parity/Smithbox.Parity.csproj b/tauri/parity/Smithbox.Parity.csproj
+index 67f59c9a..99c920bf 100644
+--- a/tauri/parity/Smithbox.Parity.csproj
++++ b/tauri/parity/Smithbox.Parity.csproj
+@@ -22,6 +22,7 @@
+   <ItemGroup>
+     <Compile Include="Program.cs" />
+     <Compile Include="Fixtures.cs" />
++    <Compile Include="MsbFixtures.cs" />
+     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
+     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
+   </ItemGroup>

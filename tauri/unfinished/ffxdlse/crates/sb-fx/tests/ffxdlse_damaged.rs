@@ -155,7 +155,7 @@ fn damaged_files_fail_cleanly() {
     assert!(files > 140);
 }
 
-/// Deep nesting would use up the stack, and end the program.
+/// Deep nesting would use up the stack, and end the program. The main thread has 1 MB on Windows.
 #[test]
 fn deep_nesting_fails() {
     // Without class names every object has class 0, and the constant of the vector still is 2
@@ -186,7 +186,8 @@ fn deep_nesting_fails() {
         ("conditions", [start(4), plain, empty_list.clone(), empty_list, in_state, conditions].concat()),
         ("variants", [b"DLSE\x02\0\x01\0\0\0".to_vec(), variant.repeat(50_000)].concat()),
     ] {
-        let error = FfxDlse::from_bytes(&data).unwrap_err().to_string();
+        let read = move || FfxDlse::from_bytes(&data).unwrap_err().to_string();
+        let error = std::thread::Builder::new().stack_size(1 << 20).spawn(read).unwrap().join().unwrap();
         assert!(error.contains("nested"), "{name}: {error}");
     }
 }

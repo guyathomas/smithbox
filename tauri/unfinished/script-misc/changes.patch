@@ -23,7 +23,7 @@ index c10757f2..55835b0d 100644
      pub const R32_FLOAT: Self = Self(41);
      pub const R16_FLOAT: Self = Self(54);
 diff --git a/tauri/crates/sb-assets/src/tpf/headerizer.rs b/tauri/crates/sb-assets/src/tpf/headerizer.rs
-index d0a3d125..df5564cd 100644
+index d0a3d125..d51a0af1 100644
 --- a/tauri/crates/sb-assets/src/tpf/headerizer.rs
 +++ b/tauri/crates/sb-assets/src/tpf/headerizer.rs
 @@ -1,8 +1,10 @@
@@ -60,7 +60,30 @@ index d0a3d125..df5564cd 100644
      let format = texture.format;
      let (width, height) = (i32::from(header.width), i32::from(header.height));
      let depth = match (header.texture_count, texture.r#type) {
-@@ -157,14 +164,21 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
+@@ -141,30 +148,34 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
+         });
+     }
+ 
+-    // More images than bytes only come from damaged files
+-    if i64::from(depth) > texture.bytes.len() as i64 {
++    // More images than bytes only come from damaged files, and so do more mipmaps: in a format of unknown size they
++    // would all be empty
++    let size = ElementSize::of(dxgi_format);
++    let least = if size.bytes == 0 { i64::from(depth) * i64::from(mip_count.max(1)) } else { depth.into() };
++    if least > texture.bytes.len() as i64 {
+         return Err(Error::invalid_data(format!("The texture is too short for {depth} images")));
+     }
+-    let layout = PixelLayout {
+-        width: width.into(),
+-        height: height.into(),
+-        depth: depth.into(),
+-        mip_count,
+-        dxgi_format,
+-        size: ElementSize::of(dxgi_format),
+-    };
++    let layout =
++        PixelLayout { width: width.into(), height: height.into(), depth: depth.into(), mip_count, dxgi_format, size };
+     let br = &mut Reader::new(false, &texture.bytes);
      let images = match texture.platform {
          Platform::Pc | Platform::Ps3 => read_ps3_images(br, &layout, format)?,
          Platform::Ps4 => read_ps4_images(br, &layout, texture.r#type)?,
@@ -85,7 +108,7 @@ index d0a3d125..df5564cd 100644
  }
  
  fn pixel_format(format: u8, dxgi_format: DxgiFormat) -> PixelFormat {
-@@ -209,14 +223,17 @@ struct PixelLayout {
+@@ -209,14 +220,17 @@ struct PixelLayout {
      size: ElementSize,
  }
  
@@ -105,7 +128,7 @@ index d0a3d125..df5564cd 100644
              let mip = read_bytes(br, size.image_size(width, height).max(size.bytes))?;
              if layout.dxgi_format == DxgiFormat::R8G8B8A8_UNORM || matches!(format, 9 | 26) {
                  ps3_deswizzle(mip, width, height, size)
-@@ -245,12 +262,14 @@ pub(super) fn write_ps3_images(images: &[Image]) -> Result<Vec<u8>> {
+@@ -245,12 +259,14 @@ pub(super) fn write_ps3_images(images: &[Image]) -> Result<Vec<u8>> {
      bw.finish()
  }
  
@@ -124,7 +147,7 @@ index d0a3d125..df5564cd 100644
      (width, height, size.image_size(width, height))
  }
  
-@@ -304,6 +323,82 @@ fn read_ps4_images(br: &mut Reader, layout: &PixelLayout, r#type: TexType) -> Re
+@@ -304,6 +320,82 @@ fn read_ps4_images(br: &mut Reader, layout: &PixelLayout, r#type: TexType) -> Re
      Ok(images)
  }
  
@@ -208,7 +231,7 @@ index d0a3d125..df5564cd 100644
  pub(super) fn write_ps4_images(mut images: Vec<Image>, dds: &Dds, r#type: TexType) -> Result<Vec<u8>> {
      if r#type == TexType::Cubemap && images.len() < 8 {
 diff --git a/tauri/crates/sb-assets/src/tpf/mod.rs b/tauri/crates/sb-assets/src/tpf/mod.rs
-index c1d06a25..0b7a9472 100644
+index c1d06a25..0d206e43 100644
 --- a/tauri/crates/sb-assets/src/tpf/mod.rs
 +++ b/tauri/crates/sb-assets/src/tpf/mod.rs
 @@ -1,10 +1,13 @@
@@ -218,15 +241,15 @@ index c1d06a25..0b7a9472 100644
  mod dds;
  mod headerizer;
  mod layout;
- mod swizzle;
 +mod switch2;
+ mod swizzle;
  
 +pub use astc::{decode as decode_astc, AstcFormat};
  pub use dds::{Dds, DxgiFormat, HeaderDxt10, PixelFormat};
  pub use headerizer::{headerize, texture_format, HeaderizedType};
  pub use layout::{DataSizeRule, TpfLayout};
 diff --git a/tauri/crates/sb-assets/src/tpf/swizzle.rs b/tauri/crates/sb-assets/src/tpf/swizzle.rs
-index 4c46314b..8a77d59c 100644
+index 4c46314b..5779a83a 100644
 --- a/tauri/crates/sb-assets/src/tpf/swizzle.rs
 +++ b/tauri/crates/sb-assets/src/tpf/swizzle.rs
 @@ -1,6 +1,6 @@
@@ -261,7 +284,8 @@ index 4c46314b..8a77d59c 100644
 +    let micro_tile = ((x & 7) + ((y & 0xE) << 2)) << bytes_log2;
 +    let offset = macro_tile + ((micro_tile & !0xF) << 1) + (micro_tile & 0xF) + ((y & 1) << 4);
 +    let bank = (((y & 8) >> 2) + (x >> 3)) & 3;
-+    let address = ((offset & !0x1FF) << 3) + ((y & 0x10) << 7) + ((offset & 0x1C0) << 2) + (bank << 6) + (offset & 0x3F);
++    let address =
++        ((offset & !0x1FF) << 3) + ((y & 0x10) << 7) + ((offset & 0x1C0) << 2) + (bank << 6) + (offset & 0x3F);
 +    address >> bytes_log2
 +}
 +
@@ -279,8 +303,7 @@ index 4c46314b..8a77d59c 100644
 +            Some((x, y)) => (align(width, x), align(height, y)),
 +            None => (0, 0),
 +        };
-+        let (columns, tiled_columns, rows) =
-+            (width / size.block, tiled_width / size.block, tiled_height / size.block);
++        let (columns, tiled_columns, rows) = (width / size.block, tiled_width / size.block, tiled_height / size.block);
 +        let bytes = size.bytes as usize;
 +        let mut image = if rows == 0 { Vec::new() } else { size.image(tiled_width, tiled_height, 0)? };
 +        let columns_and_rows = (0..rows).flat_map(|y| (0..columns).map(move |x| (x, y)));
@@ -293,10 +316,10 @@ index 4c46314b..8a77d59c 100644
 +        }
 +        data = image;
 +    }
-+    if data.len() % 2 != 0 {
++    if !data.len().is_multiple_of(2) {
 +        return Err(Error::invalid_data("A texture's data has an odd length"));
 +    }
-+    data.chunks_exact_mut(2).for_each(|pair| pair.swap(0, 1));
++    data.as_chunks_mut::<2>().0.iter_mut().for_each(|pair| pair.reverse());
 +    Ok(data)
 +}
 +
@@ -365,6 +388,32 @@ index 4c46314b..8a77d59c 100644
  /// Cuts an image of the given size out of the top left of a wider one.
  pub(super) fn extract_tile(
      data: &[u8],
+diff --git a/tauri/crates/sb-assets/tests/parity.rs b/tauri/crates/sb-assets/tests/parity.rs
+index 7905ec62..e6266a5b 100644
+--- a/tauri/crates/sb-assets/tests/parity.rs
++++ b/tauri/crates/sb-assets/tests/parity.rs
+@@ -524,7 +524,8 @@ fn unsupported_platforms_fail() {
+         let header = TexHeader { width: 8, height: 8, dxgi_format: 71, ..TexHeader::default() };
+         let bytes = vec![1; 0x1000].into();
+         let texture = Texture { platform, r#type: TexType::Texture, bytes, header: Some(header), ..Texture::default() };
+-        assert!(texture.headerize().is_err());
++        // The others can be read, only not made
++        assert_eq!(texture.headerize().is_err(), platform == Platform::Xbone);
+     }
+ }
+ 
+diff --git a/tauri/crates/sb-scripts/Cargo.toml b/tauri/crates/sb-scripts/Cargo.toml
+index a706415e..ae88772c 100644
+--- a/tauri/crates/sb-scripts/Cargo.toml
++++ b/tauri/crates/sb-scripts/Cargo.toml
+@@ -1,6 +1,6 @@
+ [package]
+ name = "sb-scripts"
+-description = "Event, state, animation event, text and graphics param files (EMEVD, ESD, TAE, FMG, GPARAM)"
++description = "Events, states, animation events, texts, graphics params, cutscenes and behaviors (EMEVD, ESD, EDD, TAE, FMG, GPARAM, MQB, BHV)"
+ version.workspace = true
+ edition.workspace = true
+ rust-version.workspace = true
 diff --git a/tauri/crates/sb-scripts/src/lib.rs b/tauri/crates/sb-scripts/src/lib.rs
 index 008e1418..683171b3 100644
 --- a/tauri/crates/sb-scripts/src/lib.rs

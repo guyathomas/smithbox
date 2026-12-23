@@ -77,4 +77,12 @@ public sealed class Source
         }
         return null;
     }
+
+    public bool HasInitializer(Type type, string property) =>
+        Members<PropertyDeclarationSyntax>(type).Any(p => p.Identifier.Text == property && p.Initializer != null);
+}
+
+public static class SyntaxText
+{
+    public static string WithoutTriviaText(this Microsoft.CodeAnalysis.SyntaxNode node) => Regex.Replace(node.ToString().Trim(), @"\s+", " ");
 }

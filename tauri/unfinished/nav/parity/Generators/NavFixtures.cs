@@ -375,6 +375,12 @@ public sealed class NavFixtures : IFixtureGenerator
         data = JoinSections(ds3, sections.Where(s => s.Index is not 0));
         Put(data, 4, (int)NVAVersion.Sekiro);
         File<NVA>("nva/gate_nodes_1", data);
+
+        // Can be read as if it was one of Sekiro, which takes Unk44 for a count and Unk50 for an offset
+        var plain = NoSections(NVAVersion.EldenRing);
+        plain.Navmeshes = Fill(new NVA.NavmeshSection(4),
+            new NVA.Navmesh { Unk44 = 0, Unk50 = 0x10, NameID = Int() }, new NVA.Navmesh { Unk44 = 0, ModelID = Int() });
+        File("nva/plain_navmeshes", plain);
     }
 
     #endregion
@@ -686,6 +692,14 @@ public sealed class NavFixtures : IFixtureGenerator
                     text.Append($"{position:X} {change} {outcome}{(BinaryReaderEx.IgnoreAsserts ? " lenient" : "")}\n");
                     BinaryReaderEx.IgnoreAsserts = false;
                     bytes[position] = old;
+                }
+                if (path.EndsWith("plain_navmeshes.bin"))
+                {
+                    // The version of the section that C# uses for the navmeshes of Sekiro
+                    bytes[0x14] = 19;
+                    BinaryReaderEx.IgnoreAsserts = true;
+                    text.Append($"14 13 {Outcome<T>(bytes)} lenient\n");
+                    BinaryReaderEx.IgnoreAsserts = false;
                 }
             }
         }

@@ -71,8 +71,14 @@ fn compare(expected: &Value, actual: &Value, path: &str, differences: &mut Vec<S
     }
 }
 
+/// What C# has for a file. The values of a big-endian one are in its little-endian twin's.
 fn expected(name: &str) -> Value {
-    serde_json::from_slice(&fixture(&format!("{name}.json"))).unwrap()
+    let mut expected: Value = serde_json::from_slice(&fixture(&format!("{name}.json"))).unwrap();
+    if let Some(twin) = expected["value"].as_str() {
+        expected["value"] = self::expected(twin)["value"].take();
+        expected["value"]["BigEndian"] = true.into();
+    }
+    expected
 }
 
 #[test]
@@ -108,7 +114,8 @@ fn changed_files_are_written_the_same() {
     fn states(file: &mut Fxr1) -> impl Iterator<Item = &mut State> {
         file.states.iter_mut().map(|(_, state)| state)
     }
-    let changes: [(&str, fn(&mut Fxr1)); 7] = [
+    type Change = fn(&mut Fxr1);
+    let changes: [(&str, Change); 7] = [
         ("big_endian", |file| file.big_endian ^= true),
         ("wide", |file| file.wide ^= true),
         ("version", |file| file.version = 3 - file.version),
@@ -224,6 +231,54 @@ fn effects_that_cannot_be_written_fail() {
     assert!(missing_state.to_bytes().is_err());
     missing_state.transitions[transition].target_state = Some(id);
     assert!(missing_state.to_bytes().is_ok());
+}
+
+/// The limits on overlapping objects must leave room for the smallest objects there are, however many.
+#[test]
+fn effects_of_many_small_objects_can_be_read_and_written() {
+    type Fill = fn(&mut Fxr1, &mut Container, &mut Vec<StateId>);
+    let fills: [Fill; 4] = [
+        |file, _, states| {
+            let transitions = (0..COUNT).map(|_| file.transitions.push(Transition::default())).collect();
+            states.push(file.states.push(State { transitions, actions: Vec::new() }));
+        },
+        |file, _, states| states.extend((0..COUNT).map(|_| file.states.push(State::default()))),
+        |file, _, states| {
+            let mut action = |_| {
+                let container = file.containers.push(Container::default());
+                file.actions.push(Action { action_type: 1, container })
+            };
+            let actions = (0..COUNT).map(&mut action).collect();
+            states.push(file.states.push(State { transitions: Vec::new(), actions }));
+        },
+        |file, container, _| {
+            container.nodes = (0..COUNT).map(|_| Some(file.nodes.push(Node::EmptyNode112 {}))).collect();
+        },
+    ];
+    const COUNT: usize = 20_000;
+    for (i, fill) in fills.into_iter().enumerate() {
+        for (version, wide) in [(1, false), (1, true), (2, true)] {
+            let mut file = Fxr1 { version, wide, ..Fxr1::default() };
+            let (mut container, mut states) = (Container::default(), Vec::new());
+            fill(&mut file, &mut container, &mut states);
+            let container1 = file.containers.push(container);
+            let container2 = (version == 1).then(|| file.containers.push(Container::default()));
+            file.root = Some(file.nodes.push(Node::EffectCreateNode133 {
+                effect_id: 1,
+                v2_unk10: 0,
+                v2_unk18: 0,
+                v2_unk20: 0,
+                unk: 0,
+                container1,
+                container2,
+                states,
+                v2_node: None,
+            }));
+            let data = file.to_bytes().unwrap();
+            let read = Fxr1::from_bytes(&data).unwrap_or_else(|e| panic!("{i} v{version} wide {wide}: {e}"));
+            assert_eq!(read.to_bytes().unwrap(), data);
+        }
+    }
 }
 
 /// A container is written for each list of actions it is in, so this one would take 100 MB. The games have no such effects.

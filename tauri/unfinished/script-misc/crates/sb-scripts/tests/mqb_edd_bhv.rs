@@ -306,7 +306,11 @@ fn mqb_values_that_do_not_fit_fail() {
     assert!(write(parameter(1, ParameterValue::Custom(vec![0; 3]))).is_err());
 
     let sequence = |value_type, value| Parameter {
-        sequences: vec![Sequence { value_type, points: vec![Point { value, ..Point::default() }], ..Sequence::default() }],
+        sequences: vec![Sequence {
+            value_type,
+            points: vec![Point { value, ..Point::default() }],
+            ..Sequence::default()
+        }],
         ..Parameter::default()
     };
     assert!(write(sequence(DataType::Float, PointValue::Float(1.0))).is_ok());

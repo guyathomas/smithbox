@@ -78,9 +78,10 @@ fn outcome_of(name: &str, data: &[u8], lenient: bool) -> (String, String) {
 }
 
 /// C# cuts 64-bit offsets to their lower half, and so reads files that point to nowhere. It also takes a negative number
-/// of sections for none, and would leave an empty file when saving.
-fn is_only_noticed_here(error: &str) -> bool {
-    error.starts_with("Negative count")
+/// of sections, or of entries in a section of an NVC, for none, and would leave them out when saving.
+fn is_only_noticed_here(name: &str, damaged: &[u8], error: &str) -> bool {
+    let has_sections = name.starts_with("nvc/") || name.starts_with("nva/") && get(damaged, 0xC) < 0;
+    has_sections && error.starts_with("Negative count")
         || error.split([' ', ')']).any(|word| {
             let number = match word.strip_prefix("0x") {
                 Some(hex) => i128::from_str_radix(hex, 16),
@@ -119,7 +120,7 @@ fn damaged_files_match() {
         let failed = |outcome: &str| outcome.starts_with("un");
         let same = match words[2] {
             expected if failed(expected) => failed(&actual),
-            expected => expected == actual || failed(&actual) && is_only_noticed_here(&error),
+            expected => expected == actual || failed(&actual) && is_only_noticed_here(name, &damaged, &error),
         };
         if !same {
             wrong.push(format!("{name} {line}: {actual} {error}"));

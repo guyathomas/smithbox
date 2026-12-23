@@ -42,7 +42,8 @@ pub const DES_BODY_TYPES: [(i32, i32); 30] = [
 pub struct Param {
     pub class_version: Option<i32>,
     /// The type in the file. In DS2 it is the one of the body; DES numbers the types differently (`DES_BODY_TYPES`).
-    /// A param without one is new, and gets the first type with its body.
+    /// A param without one is new, and gets the first type with its body. One that is set is written as it is, so it
+    /// must be cleared when the body becomes one of another type.
     pub file_type: Option<i32>,
     pub body: ParamBody,
 }

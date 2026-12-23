@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using SoulsFormats;
 using Offsets = SoulsFormats.FxrEmptyOffsets;
@@ -727,7 +728,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
     private static bool CanRead(byte[] data)
     {
         long memory = 0;
-        var left = 20000;
+        var left = 500;
         int I32(long o) => BitConverter.ToInt32(data.AsSpan((int)o));
         long Offset(long o)
         {
@@ -756,6 +757,10 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     private void Damaged()
     {
+        // C# makes room for as many values as a damaged count says. This makes that fail instead of taking minutes
+        AppContext.SetData("GCHeapHardLimit", 512UL << 20);
+        GC.RefreshMemoryLimit();
+
         var text = new StringBuilder();
         foreach (var (name, data) in _files)
         {
@@ -942,63 +947,19 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
     private void Schema()
     {
         var text = System.IO.File.ReadAllText(SchemaPath);
-        using var document = JsonDocument.Parse(text);
-        var parts = document.RootElement.EnumerateObject().ToDictionary(p => p.Name, p => (object)p.Value);
-        parts["actions"] = document.RootElement.GetProperty("actions").EnumerateArray()
-            .Where(a => SchemaActions.Contains(a.GetProperty("type").GetInt32()));
-        var json = JsonSerializer.Serialize(parts, Options);
+        var root = JsonNode.Parse(text)!;
+        var actions = root["actions"]!.AsArray();
+        foreach (var action in actions.Where(a => !SchemaActions.Contains((int)a["type"])).ToList())
+            actions.Remove(action);
+        // Descriptions are long, and the same everywhere
+        foreach (var prop in actions.Where(a => (int)a["type"] is not (1 or 65 or 75)).SelectMany(a => a["props"]!.AsObject()))
+            prop.Value!.AsObject().Remove("desc");
+        var json = root.ToJsonString(Options);
         _fixtures.Bytes("fxr3/schema.json", Encoding.UTF8.GetBytes(json));
         _schema = FxrSchema.Parse(json);
+        _fixtures.Bytes("fxr3/schema.txt", Encoding.UTF8.GetBytes(Summary(_schema)));
 
-        Json("schema_values.json", new
-        {
-            source = _schema.Source,
-            actions = _schema.Actions.Values.Select(a => new
-            {
-                type = a.Type,
-                name = a.Name,
-                slot = a.Slot,
-                is_appearance = a.IsAppearance,
-                is_particle = a.IsParticle,
-                description = a.Description,
-                props = a.Props.Values.Select(p => new
-                {
-                    name = p.Name,
-                    type_script_type = p.TypeScriptType,
-                    @enum = p.Enum,
-                    resource = p.Resource,
-                    texture_type = p.TextureType,
-                    argument = p.Argument,
-                    scale = p.Scale,
-                    time = p.Time,
-                    color = p.Color,
-                    components = p.Components,
-                    is_section10 = p.IsSection10,
-                    description = p.Description,
-                    @default = p.Default
-                }),
-                layouts = a.Layouts.Values.Select(l => new
-                {
-                    game = l.Game.ToString(),
-                    fallback = l.Fallback,
-                    fields1 = l.Fields1.Select(f => new { name = f.Name, type = f.Type.ToString().ToLowerInvariant(), word = f.Word }),
-                    fields2 = l.Fields2.Select(f => new { name = f.Name, type = f.Type.ToString().ToLowerInvariant(), word = f.Word }),
-                    properties1 = l.Properties1,
-                    properties2 = l.Properties2,
-                    section10s = l.Section10s
-                })
-            }),
-            enums = _schema.Enums.Values.Select(e => new
-            {
-                name = e.Name,
-                description = e.Description,
-                members = e.Members.Select(m => new { name = m.Name, value = m.Value, description = m.Description })
-            }),
-            config_slots = _schema.ConfigSlots,
-            slots = _schema.Slots.ToDictionary(s => s.Key, s => new { nullable = s.Value.Nullable, @default = s.Value.Default })
-        });
-
-        // The whole schema is only compared by its summary
+        // The whole schema is only compared by the hash of its summary
         var all = FxrSchema.Parse(text);
         _fixtures.Bytes("fxr3/schema_full.txt", Encoding.ASCII.GetBytes(Hash(Encoding.UTF8.GetBytes(Summary(all))) + "\n"));
     }
@@ -1006,7 +967,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
     /// <summary>Everything in a schema that can be read, one value in a line.</summary>
     private static string Summary(FxrSchema schema)
     {
-        var text = new StringBuilder();
+        var text = new StringBuilder($"{schema.Source}\n");
         var defaultWord = typeof(FxrSchema).GetMethod("DefaultWord", Hidden)!;
         foreach (var a in schema.Actions.Values)
         {
@@ -1015,6 +976,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             {
                 text.Append($"prop {p.Name} {p.TypeScriptType} {p.Enum} {p.Resource} {p.TextureType} {p.Argument} {p.Scale} {p.Time} {p.Color} ");
                 text.Append($"{p.Components} {p.IsSection10} {p.IsUnknown} {p.Description}\n");
+                if (p.Default == null) continue;
                 foreach (var type in new[] { FxrFieldType.Int, FxrFieldType.Float, FxrFieldType.Vec4 })
                     text.Append($"default {string.Join(' ', Enumerable.Range(0, 4).Select(i => defaultWord.Invoke(schema, [p, type, i])))}\n");
             }
@@ -1026,6 +988,8 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             }
             foreach (var config in new[] { 1002, 1004, 1005 }) text.Append($"slot {schema.SlotOf(config, a.Type)}\n");
         }
+        foreach (var (name, slot) in schema.Slots.OrderBy(s => s.Key, StringComparer.Ordinal))
+            text.Append($"slot {name} {slot.Nullable} {slot.Default}\n");
         foreach (var e in schema.Enums.Values)
         {
             text.Append($"enum {e.Name} {e.Description}\n");
@@ -1100,7 +1064,8 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     private void Views()
     {
-        foreach (var game in Games)
+        // SDT has nothing that ER doesn't
+        foreach (var game in Games.Where(g => g != FxrGame.SDT))
         {
             var file = FXR.Create(game, 600);
             file.ComponentBoundsFromLast = game != FxrGame.NR;
@@ -1126,8 +1091,8 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 before.Add(new
                 {
                     typed = view.IsTyped,
-                    names = view.Names,
-                    values = view.Names.Select(name => View(view, name))
+                    names = view.Names.ToList(),
+                    values = view.Names.Select(name => View(view, name)).ToList()
                 });
                 if (!view.IsTyped) continue;
                 foreach (var name in view.Names.ToList())

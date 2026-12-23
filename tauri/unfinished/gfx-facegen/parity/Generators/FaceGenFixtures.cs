@@ -37,7 +37,6 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         _fixtures = fixtures;
         _random = new Random(1953);
 
-        Console.WriteLine(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
         // Lists get the capacity a damaged count says, which could be all the memory there is.
         // Running out counts as unreadable: such a file ends before its list does.
         // The limit can only be set while less is in use, and another generator may have done so.
@@ -47,7 +46,6 @@ public sealed class FaceGenFixtures : IFixtureGenerator
             GC.RefreshMemoryLimit();
         }
 
-        Console.WriteLine(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);GC.Collect();Console.WriteLine(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes);
         EgmFiles();
         EgtFiles();
         CtlFiles();

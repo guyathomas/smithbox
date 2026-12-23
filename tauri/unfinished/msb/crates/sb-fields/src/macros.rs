@@ -2,7 +2,7 @@
 /// [`Field`](crate::Field), so that they can also be nested in one another.
 ///
 /// The structs need `Clone` and `Default` (the default values of the fields come from there), and every field must be
-/// listed, in the order of the C# declarations. After the C# name can follow `: private_set`, `: read_only` or `: hidden`
+/// listed, in the order of the C# declarations. After the C# name can follow `(private_set)`, `(read_only)` or `(hidden)`
 /// (see [`Access`](crate::Access)), then the C# attributes.
 ///
 /// ```
@@ -13,14 +13,14 @@
 ///     Light as "SoulsFormats.BTL+Light" {
 ///         name "Name",
 ///         color "Color" [SupportsAlpha(Supports = "True")],
-///         version "Version": private_set,
+///         version "Version" (private_set),
 ///     }
 /// }
 /// ```
 #[macro_export]
 macro_rules! fields {
     ($($type:ident as $name:literal {
-        $($field:ident $label:literal $(: $access:ident)? $([$($attribute:tt)*])?),* $(,)?
+        $($field:ident $label:literal $(($access:ident))? $([$($attribute:tt)*])?),* $(,)?
     })*) => {$(
         const _: () = {
             static TYPE: $crate::private::LazyLock<$crate::TypeDesc> = $crate::private::LazyLock::new(|| {
@@ -29,7 +29,7 @@ macro_rules! fields {
                 $crate::TypeDesc {
                     name: $crate::private::Cow::Borrowed($name),
                     variant_of: None,
-                    fields: vec![$($crate::field_desc!(new.$field, $label $(: $access)? $([$($attribute)*])?)),*],
+                    fields: vec![$($crate::field_desc!(new.$field, $label $(($access))? $([$($attribute)*])?)),*],
                 }
             });
 
@@ -107,7 +107,6 @@ macro_rules! fields {
 macro_rules! field_access {
     ($type:ident { $($field:ident)* }) => {
         #[allow(non_camel_case_types, clippy::enum_variant_names, clippy::upper_case_acronyms)]
-        #[repr(usize)]
         enum Index { $($field,)* }
 
         impl $type {
@@ -134,7 +133,7 @@ macro_rules! field_access {
 #[doc(hidden)]
 #[macro_export]
 macro_rules! field_desc {
-    ($new:expr, $label:literal $(: $access:ident)? $([$(
+    ($new:expr, $label:literal $(($access:ident))? $([$(
         $attribute:ident $(($($arg:ident = $value:literal),* $(,)?))?
     ),* $(,)?])?) => {
         $crate::field_desc_of(
@@ -245,7 +244,8 @@ macro_rules! named_values {
 macro_rules! any_of {
     ($(#[$meta:meta])* $vis:vis enum $type:ident as $name:literal {
         $($(#[$variant_meta:meta])* $variant:ident as $variant_name:literal {
-            $($(#[$field_meta:meta])* $field:ident $label:literal: $field_type:ty = $default:expr),* $(,)?
+            $($(#[$field_meta:meta])* $field:ident $label:literal $(($access:ident))? $([$($attribute:tt)*])?:
+                $field_type:ty = $default:expr),* $(,)?
         }),* $(,)?
     }) => {
         $(#[$meta])*
@@ -266,7 +266,7 @@ macro_rules! any_of {
                         variant_of: Some($crate::private::Cow::Borrowed($name)),
                         fields: vec![$({
                             let new: $field_type = $default;
-                            $crate::field_desc!(new, $label)
+                            $crate::field_desc!(new, $label $(($access))? $([$($attribute)*])?)
                         }),*],
                     });
             })*

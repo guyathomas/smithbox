@@ -32,6 +32,7 @@ public class Fxr1Fixtures : IFixtureGenerator
     private static readonly Type[] ActionTypes = Subclasses(typeof(FXActionData));
     private static readonly Type[] ModifierTypes = Subclasses(typeof(FXModifier));
 
+    private readonly Dictionary<string, JsonNode> _values = [];
     private Fixtures _fixtures;
     private Random _random;
 
@@ -87,6 +88,12 @@ public class Fxr1Fixtures : IFixtureGenerator
                 var actions = New("actions");
                 actions.RootFXNode = EveryAction();
                 Write($"{name}_actions", actions);
+            }
+            else
+            {
+                var types = New("types");
+                types.RootFXNode = EveryActionType();
+                Write($"{name}_types", types);
             }
 
             for (int i = 0; i < 3; i++)
@@ -317,6 +324,27 @@ public class Fxr1Fixtures : IFixtureGenerator
         return root;
     }
 
+    /// <summary>
+    /// Each type of action v2 files pack the nodes of, and those that have ids next to one. Nothing has to be aligned to
+    /// 16 bytes here but the list the header leads to.
+    /// </summary>
+    private static FXNode EveryActionType()
+    {
+        FXContainer Of(params FXNode[] nodes) => new() { FXNodes = nodes.ToList() };
+        FXNode Number(int value) => new FXNode.IntNode { Value = value };
+        FXNode Call(int type, FXContainer container) => new FXNode.ActionCallNode { ActionType = type, Container = container };
+        // The first call decides whether the nodes are packed
+        var (packed, unpacked) = (Of(Number(1000)), Of(Number(1001)));
+        int[] types = [.. Enumerable.Range(-1, 130), .. Enumerable.Range(9999, 11), .. Enumerable.Range(10199, 3), .. Enumerable.Range(10299, 4), .. Enumerable.Range(10599, 3)];
+        var actions = types.Select(type => new FXAction { ActionType = type, Container = Of(Number(type)) });
+        return new FXNode.EffectCreateNode133
+        {
+            Container1 = Of(Call(27, packed), Call(1, packed), Call(1, unpacked), Call(27, unpacked)),
+            States = [new FXState { Actions = actions.ToList(), Transitions = [] }],
+            V2Node = new FXNode.ContainerNode { NodeType = 141, Container = Of(Number(0)) },
+        };
+    }
+
     /// <summary>Each type of action data, twice, with the second one in two containers. And each type of modifier.</summary>
     private FXNode EveryAction()
     {
@@ -466,6 +494,19 @@ public class Fxr1Fixtures : IFixtureGenerator
         // Data in two containers can be read twice (see Loops), and then one of the two is in no list
         var isListed = read.AllFXContainers.TrueForAll(c => c.ActionData == null || read.AllFXActionDatas.Contains(c.ActionData));
         var value = isListed ? Dump(read) : null;
+        if (value != null && name.Contains("_be_"))
+        {
+            // The same as the little-endian file has, so only that one is kept
+            var twin = name.Replace("_be_", "_");
+            value["BigEndian"] = false;
+            if (!JsonNode.DeepEquals(value, _values[twin]))
+                throw new InvalidDataException($"{name} has other values than {twin}");
+            value = Path.GetFileName(twin);
+        }
+        else if (value != null)
+        {
+            _values[name] = value.DeepClone();
+        }
         var written = read.Write();
         if (!written.AsSpan().SequenceEqual(bytes))
             _fixtures.Bytes($"{name}.written", written);

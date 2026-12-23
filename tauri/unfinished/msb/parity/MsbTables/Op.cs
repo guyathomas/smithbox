@@ -32,6 +32,9 @@ public sealed class Op
     /// <summary>The offset an <c>offset</c> or <c>at</c> step is about, and what decides whether there is one.</summary>
     public string Label, Condition;
 
+    /// <summary>The same in the reader, if it is another.</summary>
+    public string ReadCondition;
+
     public static Op Of(string text, string source, string key = null) => new() { Text = text, Key = key ?? text, Source = source };
 
     public static Op UnknownOf(string source) => new() { Text = "?", Key = "?" + source, Source = source, Unknown = true };

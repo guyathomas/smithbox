@@ -290,6 +290,17 @@ public sealed class FfxDlseFixtures : IFixtureGenerator
             ffx.Effect.ParamList1.Params.Add(NewParam(StreamFormat.DS2, type, 3, true));
             MustFail(() => ffx.Write(), $"DES has no type for {type}");
         }
+        // The class of the inner param is listed before that of the outer one
+        foreach (var (name, param) in new (string, Param)[]
+        {
+            ("ds2_type82_tick", new Param82 { Param = new Param70 { Tick = 1.5f }, Float = 2 }),
+            ("ds2_type84_tick", new Param84 { Param = new Param70 { Tick = 1.5f }, Color = new PrimitiveColor(1, 2, 3, 4) })
+        })
+        {
+            var ffx = new FFXDLSE();
+            ffx.Effect.ParamList1.Params.Add(param);
+            Save(name, ffx);
+        }
     }
 
     private void Structures()
@@ -419,6 +430,9 @@ public sealed class FfxDlseFixtures : IFixtureGenerator
 
         var wrapper = new FFXDLSE { Format = StreamFormat.DES, Effect = new FXEffect { ID = 8, Variants = [new FXEffect.Variant { Hash = 6, Effect = new FXEffect { ID = 8 } }] } };
         Fixtures.Bytes("ffxdlse_edited/new_wrapper.bin", wrapper.Write());
+        // Not a file C# can read
+        wrapper = new FFXDLSE { Effect = new FXEffect { ID = 8, Variants = [new FXEffect.Variant { Hash = 6, Effect = new FXEffect { ID = 8 } }] } };
+        Fixtures.Bytes("ffxdlse_edited/new_wrapper_ds2.bin", wrapper.Write());
     }
 
     /// <summary>Every constant param and its value, and the file after setting others</summary>
@@ -710,6 +724,15 @@ public sealed class FfxDlseFixtures : IFixtureGenerator
 
         MustFail(() => new ESDDLSE { Maps = [new ESDDLSE.Map { States = [new ESDDLSE.MapState { EntryEvents = [Command(7)] }] }] }.Write(), "7 arguments");
         OddEsd();
+
+        // A seventh argument in the file, and a byte after the end. The Rust test makes the same changes
+        esd = new ESDDLSE { Maps = [new ESDDLSE.Map { States = [new ESDDLSE.MapState { EntryEvents = [new ESDDLSE.ExternalEvent { CommandId = 0x11223344, Args = List(6, () => new byte[1]) }] }] }] };
+        SaveEsd("six_args", esd);
+        var changed = esd.Write();
+        MustFail(() => ESDDLSE.Read((byte[])[.. changed, 0]), "a byte after the end");
+        int args = changed.AsSpan().IndexOf((byte[])[0x11, 0x22, 0x33, 0x44, 0, 0, 0, 7]);
+        changed[args + 7] = 8;
+        MustFail(() => ESDDLSE.Read((byte[])[.. changed[..(args + 8)], .. changed[(args + 8)..(args + 15)], .. changed[(args + 8)..]]), "7 arguments in a file");
 
         var bytes = NewEsd(2, true).Write();
         bytes[7] = 1;

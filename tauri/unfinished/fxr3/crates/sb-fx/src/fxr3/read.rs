@@ -299,6 +299,18 @@ impl<'a> FileReader<'a> {
         if depth > MAX_DEPTH {
             return Err(too_deep());
         }
+        let (mut node, children, count) = self.read_node_record(offset)?;
+        for i in 0..count {
+            let child = self.read_node(nth(children, i, 0x30), depth + 1)?;
+            node.children.push(child);
+        }
+        Ok(node)
+    }
+
+    /// Reads a node without its children, whose offset and count it returns. Not in `read_node`, which needs a lot of
+    /// stack for deep nodes otherwise.
+    #[inline(never)]
+    fn read_node_record(&mut self, offset: i64) -> Result<(FxrNode, i64, i32)> {
         self.charge(0x30)?;
         let at = |field: i64| offset.wrapping_add(field);
         let mut node = FxrNode { r#type: self.i16(offset)?, ..FxrNode::default() };
@@ -329,10 +341,7 @@ impl<'a> FileReader<'a> {
         for i in 0..action_count {
             node.actions.push(self.read_action(nth(actions, i, 0x40))?);
         }
-        for i in 0..child_count {
-            node.children.push(self.read_node(nth(children, i, 0x30), depth + 1)?);
-        }
-        Ok(node)
+        Ok((node, children, child_count))
     }
 
     fn read_action(&mut self, offset: i64) -> Result<FxrAction> {

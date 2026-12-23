@@ -27,13 +27,13 @@ impl Unit {
             return Some(Self { width: astc.block_width as i64, height: astc.block_height as i64, bytes: 16 });
         }
         let (size, bytes) = match format.0 {
-            70..=72 | 79..=81 => (4, 8),                                  // BC1 and BC4
-            73..=78 | 82..=84 | 94..=99 => (4, 16),                       // The other BC formats
-            61 | 65 => (1, 1),                                            // R8, A8
-            49 | 54 | 56 | 85 | 86 => (1, 2),                             // R8G8, R16, B5G6R5, B5G5R5A1
+            70..=72 | 79..=81 => (4, 8),                                    // BC1 and BC4
+            73..=78 | 82..=84 | 94..=99 => (4, 16),                         // The other BC formats
+            61 | 65 => (1, 1),                                              // R8, A8
+            49 | 54 | 56 | 85 | 86 => (1, 2),                               // R8G8, R16, B5G6R5, B5G5R5A1
             24 | 26 | 27..=29 | 34 | 35 | 41 | 87 | 88 | 90..=93 => (1, 4), // R10G10B10A2, R8G8B8A8, R16G16, R32...
-            10 | 11 | 16 => (1, 8),                                       // R16G16B16A16, R32G32
-            2 => (1, 16),                                                 // R32G32B32A32
+            10 | 11 | 16 => (1, 8),                                         // R16G16B16A16, R32G32
+            2 => (1, 16),                                                   // R32G32B32A32
             _ => return None,
         };
         Some(Self { width: size, height: size, bytes })
@@ -131,8 +131,7 @@ pub(super) fn headerize(texture: &Texture, header: &TexHeader) -> Result<Vec<u8>
         dds.dw_caps |= Dds::DDSCAPS_COMPLEX;
         dds.dw_caps2 = Dds::DDSCAPS2_CUBEMAP_ALLFACES;
     }
-    dds.ddspf =
-        PixelFormat { dw_flags: PixelFormat::DDPF_FOURCC, dw_four_cc: "DX10".into(), ..PixelFormat::default() };
+    dds.ddspf = PixelFormat { dw_flags: PixelFormat::DDPF_FOURCC, dw_four_cc: "DX10".into(), ..PixelFormat::default() };
     dds.header10 = Some(HeaderDxt10 {
         dxgi_format: match astc {
             Some(AstcFormat { is_srgb: true, .. }) => DxgiFormat::R8G8B8A8_UNORM_SRGB,

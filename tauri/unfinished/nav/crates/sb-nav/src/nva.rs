@@ -597,6 +597,8 @@ impl NavmeshLayout {
             // AC6 has the entries of version 4, but gives them version 3
             (NvaVersion::ArmoredCore6 | NvaVersion::ArmoredCore6NavVolume, _) => Self::EldenRing,
             (NvaVersion::Sekiro | NvaVersion::Duskbloods, _) => Self::Compact,
+            // Only without asserts: SoulsFormats marks this layout with the number, and so also takes it from a file
+            (_, 19) => Self::Compact,
             (_, ..=3) => Self::Old,
             _ => Self::EldenRing,
         }

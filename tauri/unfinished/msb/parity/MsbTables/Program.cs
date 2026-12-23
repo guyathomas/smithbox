@@ -18,12 +18,12 @@ public static class Program
         var game = typeof(MSBE).Assembly.GetType("SoulsFormats." + args[0]) ?? throw new ArgumentException($"No format {args[0]}");
         var generator = new Generator(source, game);
         generator.Run();
+        // Also finds the hooks of nested structs
+        generator.Write(args.Length > 1 ? args[1] : Path.Join(Path.GetTempPath(), args[0]));
         foreach (var line in generator.Report.Lines)
             Console.WriteLine(line);
         foreach (var hook in generator.Hooks)
             Console.WriteLine($"HOOK {hook.Name} on {hook.Type}\n  read:\n    {hook.Read.Replace("\n", "\n    ")}\n  write:\n    {hook.Write.Replace("\n", "\n    ")}");
-        if (args.Length > 1)
-            generator.Write(args[1]);
         return 0;
     }
 }

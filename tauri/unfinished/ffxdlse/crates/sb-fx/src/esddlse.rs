@@ -4,7 +4,8 @@
 //! object itself follows where its ID appears first. What transitions and host events lead to comes after everything
 //! else, in the order of the IDs.
 //!
-//! The older versions 2.0 and 2.1, which only files the game doesn't load have, aren't supported.
+//! The older versions 2.0 and 2.1, which only files the game doesn't load have, aren't supported. Neither are files where
+//! a list has a pointer to nothing, or that use a map twice.
 
 use crate::ffxdlse::{count, stored_count};
 use sb_io::{Error, Reader, Result, SoulsFile, Writer};

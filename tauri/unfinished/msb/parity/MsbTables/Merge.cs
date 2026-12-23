@@ -19,6 +19,10 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
     /// <summary>Names the offsets as the writer does: the reader's are only variables.</summary>
     private void Label(List<Op> read, List<Op> write)
     {
+        // An offset the writer writes as a plain number is a field
+        for (var i = 0; i < read.Count; i++)
+            if (read[i].Is("offset") && write.FirstOrDefault(op => op.Key == $"f:{read[i].Label}:8" || op.Key == $"f:{read[i].Label}:4") is { } plain)
+                read[i] = plain;
         var (a, b) = (read.Where(op => op.Is("offset")).ToList(), write.Where(op => op.Is("offset")).ToList());
         if (a.Count != b.Count)
             report($"the reader has {a.Count} offsets, the writer {b.Count}");
@@ -74,7 +78,7 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
             var condition = op.Condition;
             if (condition != counterpart.Condition)
                 report($"the reader and writer have different conditions for {op.Label}: {counterpart.Condition}, {condition}");
-            result.Add(new Op { Text = "at", Label = op.Label, Condition = condition, Body = Sequence(counterpart.Body, op.Body), Source = op.Source });
+            result.Add(new Op { Text = "at", Label = op.Label, Condition = condition, ReadCondition = counterpart.Condition, Body = Sequence(counterpart.Body, op.Body), Source = op.Source });
         }
         if (blocks.Count > 0)
             result.AddRange(Common(blocks, []));
@@ -127,7 +131,7 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
         }
         if (read.Ignored != null)
         {
-            if (write.Is("id"))
+            if (write.Is("id") || write.Is("kind"))
                 return write;
             if (write.Const is { } value && Size(read.Ignored) == value.Bytes.Length && value.Value != null)
                 return read.Is("any_of")
@@ -137,7 +141,7 @@ public sealed class Merge(string place, string typeName, List<Hook> hooks, Actio
         }
         if (read.Key != write.Key)
             return null;
-        return read;
+        return write.Is("own_id") ? write : read;
     }
 
     private static int Size(string rust) => rust switch { "i8" or "u8" or "bool" => 1, "i16" or "u16" => 2, "i64" or "u64" or "f64" => 8, "varint" => 0, _ => 4 };

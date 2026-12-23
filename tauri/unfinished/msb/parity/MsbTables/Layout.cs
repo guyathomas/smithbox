@@ -26,6 +26,11 @@ public sealed class Layout(Source source, Type game, Report report)
     /// <summary>Array lengths, which only the reader knows.</summary>
     public Dictionary<MemberInfo, int> Lengths { get; } = [];
 
+    /// <summary>Lists and arrays of any length.</summary>
+    public HashSet<MemberInfo> Lists { get; } = [];
+
+    private HashSet<string> OwnIds { get; } = [];
+
     /// <summary>Members the reader sets, to find the properties that never reach the file.</summary>
     public HashSet<MemberInfo> Used { get; } = [];
 
@@ -299,17 +304,18 @@ public sealed class Layout(Source source, Type game, Report report)
         var (a, b) = (Clean(first), Clean(second));
         if (write)
         {
-            var count = Regex.Match(a, @"^bw\.Write(\w+)\(\(\w+\)(\w+)\.Count\);$");
+            var count = Regex.Match(a, @"^bw\.Write(\w+)\(\(\w+\)(\w+)\.(?:Count|Length)\);$");
             var items = Regex.Match(b, @"^bw\.Write(\w+)s\((\w+)\);$");
             if (count.Success && items.Success && count.Groups[2].Value == items.Groups[2].Value)
                 return Op.Of($"list({Scalars[count.Groups[1].Value].Rust}, {Names.Snake(items.Groups[2].Value)})", a + " " + b);
             return null;
         }
         var length = Regex.Match(a, @"^\w+ (\w+) = br\.Read(\w+)\(\);$");
-        var read = Regex.Match(b, @"^(\w+) = new List<\w+>\(br\.Read(\w+)s\((\w+)\)\);$");
+        var read = Regex.Match(b, @"^(\w+) = (?:new List<\w+>\()?br\.Read(\w+)s\((\w+)\)\)?;$");
         if (!length.Success || !read.Success || length.Groups[1].Value != read.Groups[3].Value)
             return null;
         Used.Add(Member(type, read.Groups[1].Value));
+        Lists.Add(Member(type, read.Groups[1].Value));
         return Op.Of($"list({Scalars[length.Groups[2].Value].Rust}, {Names.Snake(read.Groups[1].Value)})", a + " " + b);
     }
 
@@ -324,6 +330,10 @@ public sealed class Layout(Source source, Type game, Report report)
                 return If(type, conditional, write);
             case ForStatementSyntax loop:
                 return Loop(type, loop, write);
+            case SwitchStatementSyntax choice when Clean(choice.Expression) == "Type":
+                if (Switch(type, choice, write) is { } cases)
+                    return cases;
+                break;
             case ExpressionStatementSyntax { Expression: InvocationExpressionSyntax call }:
                 if ((write ? WriteCall(type, call) : ReadCall(type, null, call)) is { } one)
                     return [one];
@@ -346,8 +356,11 @@ public sealed class Layout(Source source, Type game, Report report)
     {
         var condition = Clean(statement.Condition);
         // An id of its own
-        if (write && Regex.IsMatch(Clean(statement), @"^if \(OtherID != -1\) bw\.WriteInt32\(OtherID\); else bw\.WriteInt32\(id\);$"))
-            return [Op.Of("own_id(i32, other_id)", Clean(statement), "f:OtherID:4")];
+        if (write && Regex.Match(Clean(statement), @"^if \((\w+) != -1\) bw\.WriteInt32\(\1\); else bw\.WriteInt32\(id\);$") is { Success: true } id)
+        {
+            OwnIds.Add(id.Groups[1].Value);
+            return [Op.Of($"own_id(i32, {Names.Snake(id.Groups[1].Value)})", Clean(statement), $"f:{id.Groups[1].Value}:4")];
+        }
 
         if (Regex.IsMatch(condition, @"\bType |^Has\w+$"))
             return KindIf(type, statement, write, []) is { } kinds ? kinds : [Op.UnknownOf(Clean(statement))];
@@ -388,6 +401,23 @@ public sealed class Layout(Source source, Type game, Report report)
         }
         else if (statement.Else != null)
             ops.Add(KindContainer([.. Kinds.Select(k => k.Name).Except(earlier)], Block(type, [statement.Else.Statement], write), Clean(statement)));
+        return ops;
+    }
+
+    private List<Op> Switch(Type type, SwitchStatementSyntax statement, bool write)
+    {
+        var ops = new List<Op>();
+        var earlier = new List<string>();
+        foreach (var section in statement.Sections.OrderBy(s => s.Labels.Any(l => l is DefaultSwitchLabelSyntax)))
+        {
+            var names = section.Labels.OfType<CaseSwitchLabelSyntax>().Select(l => Clean(l.Value).Split('.')[^1]).ToList();
+            if (section.Labels.Any(l => l is DefaultSwitchLabelSyntax))
+                names = [.. Kinds.Select(k => k.Name).Except(earlier)];
+            else if (names.Except(Kinds.Select(k => k.Name)).Any())
+                return null;
+            earlier.AddRange(names);
+            ops.Add(KindContainer(names, Block(type, [.. section.Statements.Where(s => s is not BreakStatementSyntax)], write), Clean(section)));
+        }
         return ops;
     }
 
@@ -525,6 +555,11 @@ public sealed class Layout(Source source, Type game, Report report)
             return Text(target.Member, name[4..], source);
         if (name is "ReadVarint")
             return target?.Local != null ? new Op { Text = "?", Key = "?", Ignored = "varint", Source = source } : null;
+        if (name == "ReadMapIDBytes" && Clean(args[0]) == "4" && target?.Member != null)
+        {
+            Lengths[target.Member] = 4;
+            return Op.Of($"map_id({Names.Snake(target.Member.Name)})", source);
+        }
         if (name.StartsWith("Assert"))
             return Assert(type, target, name[6..], args, source);
 
@@ -588,8 +623,6 @@ public sealed class Layout(Source source, Type game, Report report)
         }
         if (member.Name == "InstanceCount")
             return Op.Of($"instances({rust})", source, key);
-        if (member.Name == "OtherID" && rust == "i32")
-            return Op.Of("own_id(i32, other_id)", source, key);
         var own = TypeOf(member);
         own = own.IsArray ? own.GetElementType() : own.IsGenericType ? own.GetGenericArguments()[0] : own;
         var enumeration = own.IsEnum;
@@ -735,6 +768,8 @@ public sealed class Layout(Source source, Type game, Report report)
             return Field(type, value.Member, element.Rust, element.Size, source);
         if (value.Member != null && name is "Vector2" or "Vector3" or "Vector4")
             return Op.Of($"fields({Names.Snake(value.Member.Name)})", source, $"v:{value.Member.Name}:{name}");
+        if (value.Member != null && name == "MapIDBytes")
+            return Op.Of($"map_id({Names.Snake(value.Member.Name)})", source);
         if (value.Member != null && name is "RGBA" or "ARGB" or "BGRA" or "ABGR" or "RGB")
             return Op.Of($"color({name}, {Names.Snake(value.Member.Name)})", source);
         if (!Scalars.TryGetValue(name, out var scalar))

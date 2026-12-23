@@ -132,8 +132,57 @@ public sealed class Generator
 
     public static IEnumerable<Op> Flat(IEnumerable<Op> ops) => ops.SelectMany(op => op.Body == null ? [op] : Flat(op.Body).Prepend(op));
 
-    private List<Op> Merged(Type type, string place, List<Op> read, List<Op> write) =>
+    public List<Op> Merged(Type type, string place, List<Op> read, List<Op> write) =>
         new Merge(place, type.FullName, Hooks, line => Report.Add(type, line)).Run(read, write);
 
-    public void Write(string directory) { }
+    /// <summary>The name and version of a param in a new file.</summary>
+    public (string, int) ParamName(Param param)
+    {
+        const BindingFlags all = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        var instance = Activator.CreateInstance(param.Type, true);
+        var name = Find("Name") ?? Find("Type");
+        return ((string)name, Convert.ToInt32(Find("Version") ?? 0));
+
+        object Find(string property)
+        {
+            for (var type = param.Type; type != null; type = type.BaseType)
+                if (type.GetProperty(property, all | BindingFlags.DeclaredOnly) is { } found)
+                    return found.GetValue(instance);
+            return null;
+        }
+    }
+
+    public string ParamId(Param param) => param.Property switch { "PartPoses" => "PartsPoses", var name => name };
+
+    /// <summary>Where the number of the kind is, from ReadEntry.</summary>
+    public string KindAt(Param param)
+    {
+        var body = _source.Method(param.Type, "ReadEntry")?.ToString() ?? "";
+        var match = System.Text.RegularExpressions.Regex.Match(body, @"br\.GetEnum(\d+)<\w+>\(br\.Position \+ ([^)]+)\)");
+        if (!match.Success)
+        {
+            Report.Add(param.Type, "ReadEntry has no type number");
+            return "";
+        }
+        var position = string.Join(" + ", match.Groups[2].Value.Split('+').Select(p => p.Trim() switch
+        {
+            "br.VarintSize" => "r.varint_size()",
+            var number => Convert.ToInt32(number, number.StartsWith("0x") ? 16 : 10).ToString(),
+        }));
+        return $" |r| u{match.Groups[1].Value} at {position}";
+    }
+
+    /// <summary>Writes the modules of the params, and the hooks that aren't there yet.</summary>
+    public void Write(string directory)
+    {
+        System.IO.Directory.CreateDirectory(directory);
+        var read = _source.Method(_game, "Read")?.ToString() ?? "";
+        var unique = System.Text.RegularExpressions.Regex.Matches(read, @"^\s*MSB\.DisambiguateNames\((?:entries\.)?(\w+)", System.Text.RegularExpressions.RegexOptions.Multiline)
+            .Select(m => char.ToUpperInvariant(m.Groups[1].Value[0]) + m.Groups[1].Value[1..]).ToHashSet();
+        foreach (var param in Params)
+        {
+            var module = new Emit(_source, _layout, this, param, Report, unique).Module();
+            File.WriteAllText(Path.Join(directory, Names.Snake(param.Property) + ".rs"), module);
+        }
+    }
 }

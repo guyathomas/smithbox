@@ -90,7 +90,7 @@ where
 
 #[test]
 fn ffxdlse() {
-    check::<FfxDlse>("ffxdlse", false, 122);
+    check::<FfxDlse>("ffxdlse", false, 124);
 }
 
 #[test]
@@ -100,7 +100,7 @@ fn ffxdlse_without_asserts() {
 
 #[test]
 fn ffxdlse_esd() {
-    check::<EsdDlse>("ffxdlse_esd", false, 18);
+    check::<EsdDlse>("ffxdlse_esd", false, 19);
 }
 
 /// Every type, as C# creates it.
@@ -175,8 +175,14 @@ fn ffxdlse_new() {
 
     let effect = FxEffect { id: 8, ..FxEffect::default() };
     let variant = Variant { hash: 6, effect: effect.clone(), ..Variant::default() };
-    let wrapper = FfxDlse { format: StreamFormat::DES, effect: FxEffect { variants: Some(vec![variant]), ..effect } };
+    let mut wrapper =
+        FfxDlse { format: StreamFormat::DES, effect: FxEffect { variants: Some(vec![variant]), ..effect } };
     assert_bytes("new_wrapper", &fixture("ffxdlse_edited/new_wrapper.bin"), &wrapper.to_bytes().unwrap());
+    // C# writes this too, but can't read it
+    wrapper.format = StreamFormat::DS2;
+    let data = wrapper.to_bytes().unwrap();
+    assert_bytes("new_wrapper_ds2", &fixture("ffxdlse_edited/new_wrapper_ds2.bin"), &data);
+    assert!(FfxDlse::from_bytes(&data).is_err());
 }
 
 #[test]
@@ -297,6 +303,20 @@ fn ffxdlse_esd_problems() {
     // What nothing leads to isn't written
     esd.maps.clear();
     assert_eq!(esd.to_bytes().unwrap(), EsdDlse::default().to_bytes().unwrap());
+}
+
+#[test]
+fn ffxdlse_esd_with_too_much_is_refused() {
+    let data = fixture("ffxdlse_esd/six_args.bin");
+    assert!(EsdDlse::from_bytes(&[&data[..], &[0]].concat()).is_err());
+
+    let args = data.windows(8).position(|w| w == [0x11, 0x22, 0x33, 0x44, 0, 0, 0, 7]).unwrap() + 8;
+    let mut other = data.clone();
+    other[args - 1] = 8;
+    // One more argument: class, length and byte
+    other.splice(args..args, data[args..args + 7].to_vec());
+    let error = EsdDlse::from_bytes(&other).unwrap_err().to_string();
+    assert!(error.contains("7 arguments"), "{error}");
 }
 
 /// C# keeps these when it reads a file, but its editor can't open them.

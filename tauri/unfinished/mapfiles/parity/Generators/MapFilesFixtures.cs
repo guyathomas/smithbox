@@ -86,6 +86,7 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         BreakGeomFiles();
         Clm2Files();
         HkxpwvFiles();
+        Unsaved();
         Damaged();
     }
 
@@ -137,17 +138,7 @@ public sealed class MapFilesFixtures : IFixtureGenerator
 
     private void File<T>(string name, byte[] data, Func<T, object> extra = null) where T : SoulsFile<T>, new()
     {
-        // Some formats can't tell, which is the same as false
-        bool matches;
-        try
-        {
-            matches = SoulsFile<T>.Is(data);
-        }
-        catch (NotImplementedException)
-        {
-            matches = false;
-        }
-
+        var matches = Matches<T>(data);
         var file = SoulsFile<T>.Read(data);
         var value = JsonSerializer.SerializeToElement(file, Options);
         var written = file.Write();
@@ -157,6 +148,18 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         else // One from an earlier run would be taken for what C# writes now
             System.IO.File.Delete(Path.Join(_fixtures.Directory, name + ".written"));
         Json(name + ".json", new { matches, value, extra = extra?.Invoke(file) });
+    }
+
+    private static bool Matches<T>(byte[] data) where T : SoulsFile<T>, new()
+    {
+        try
+        {
+            return SoulsFile<T>.Is(data);
+        }
+        catch (Exception)
+        {
+            return false; // Some formats can't tell
+        }
     }
 
     private float Float() => (float)(_random.NextDouble() * 400 - 200);
@@ -264,6 +267,8 @@ public sealed class MapFilesFixtures : IFixtureGenerator
     {
         File("ivinfo/er", new IVINFO { ShLuminance = Vec4() });
         File("ivinfo/ac6", new IVINFO { ShLuminance = Vec4(), Unk18 = 0 });
+        // Its length is how it is told from other files
+        File<IVINFO>("ivinfo/longer", [.. new IVINFO().Write(), 0]);
     }
 
     private void GrassFiles()
@@ -323,7 +328,7 @@ public sealed class MapFilesFixtures : IFixtureGenerator
             File($"acb/{order}", new ACB { BigEndian = bigEndian, Assets = assets });
             File($"acb/{order}_paths", new ACB
             {
-                BigEndian = bigEndian, Assets = [new ACB.Asset.General { AbsolutePath = "ab", RelativePath = "" }]
+                BigEndian = bigEndian, Assets = [new ACB.Asset.General { AbsolutePath = "a", RelativePath = "" }]
             });
         }
     }
@@ -471,6 +476,12 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         {
             Triangles = [Triangle(WALL.CellType.Split, Repeat(255, () => Leaf(Wall)).ToArray())]
         });
+
+        // Triangles without a tree, and a cell with a child count but no children
+        var noTree = new WALL { Triangles = [Triangle(Wall), Triangle(None)] }.Write();
+        noTree[4] = 0;
+        noTree[0x60 + 0x16] = 3;
+        File<WALL>("wall/triangles_no_tree", noTree);
     }
 
     private void NoJumpWallFiles()
@@ -579,6 +590,10 @@ public sealed class MapFilesFixtures : IFixtureGenerator
                 Entries = Repeat(i % 4, () => new CLM2.Mesh.Entry(Short(), Short()))
             })
         });
+        // A negative count reads as none
+        var negative = new CLM2 { Meshes = [new CLM2.Mesh { Entries = [new CLM2.Mesh.Entry(1, 2)] }] }.Write();
+        BinaryPrimitives.WriteInt32LittleEndian(negative.AsSpan(0x2C), -1);
+        File<CLM2>("clm2/negative_count", negative);
     }
 
     private void HkxpwvFiles()
@@ -641,12 +656,48 @@ public sealed class MapFilesFixtures : IFixtureGenerator
         File("hkxpwv/unk_c_2", unknown2);
     }
 
+    /// <summary>
+    /// What is written for values that can't be read back, as they are cut or dropped. The test makes the same objects.
+    /// </summary>
+    private void Unsaved()
+    {
+        void Write<T>(string name, T file) where T : SoulsFile<T>, new() => _fixtures.Bytes($"unsaved/{name}.dat", file.Write());
+        Write("breakgeom", new BREAKGEOM
+        {
+            Entries = [new BREAKGEOM.Entry { InstanceID = -2, Unk00 = -3, ModelID = 4 }]
+        });
+        Write("btpb", new BTPB
+        {
+            Version = BTPB.BTPBVersion.DarkSouls2LE,
+            Groups = [new BTPB.Group { Name = "a", Unk48 = 1, Unk94 = 2, Probes = [new BTPB.Probe { Position = Vector3.One }] }]
+        });
+        Write("fvb", new FVB { Volumes = [new FVB.Volume { Name = "a", ColorMapName = "b", TextureName3 = "c" }] });
+        Write("mpw", new MPW { Panels = [new MPW.Panel { Rotation = new Vector3(1, 2, 3) }] });
+        Write("wall", new WALL { HasTree = false, Triangles = [new WALL.Triangle()] });
+        foreach (var game in Enum.GetValues<HKXPWV.GameType>())
+        {
+            var file = new HKXPWV
+            {
+                BoneMapEntries = [new HKXPWV.BoneMapEntry { UnknownValueA = 0x12345, UnknownValueB = -0x12345 }],
+                AnimBoneEntries = [new HKXPWV.AnimBoneEntry()],
+                RagdollBoneEntries = [new HKXPWV.RagdollBoneEntry
+                {
+                    RagdollParamID = 0x23456, UnknownBB = 5, Unk0C = 6, Unk10 = 7, UnkDB = 8
+                }]
+            };
+            Set(file, "Game", game);
+            Set(file, "UnkC", 3u);
+            Set(file, "DesGroupCounts", new ushort[] { 0, 0, 1, 0, 0, 0 });
+            Write($"hkxpwv_{game}", file);
+        }
+    }
+
     #region Damaged files
 
     /// <summary>
     /// What C# makes of changed files: a hash of what it writes after reading them, or that it fails. Each file has its
     /// name after a '>', then a line for each change: its position, the byte put there (or "cut" for a file that ends
-    /// there), the outcome, and "lenient" when asserts were ignored.
+    /// there), the outcome (with a '+' if it still looks like the format), and "lenient" when asserts were ignored.
     /// </summary>
     private void Damaged()
     {
@@ -680,7 +731,8 @@ public sealed class MapFilesFixtures : IFixtureGenerator
                     var cut = i % 8 == 7;
                     BinaryReaderEx.IgnoreAsserts = i % 5 == 4;
                     var change = cut ? "cut" : value.ToString("X");
-                    var outcome = Outcome<T>(cut ? bytes[..position] : bytes);
+                    var damaged = cut ? bytes[..position] : bytes;
+                    var outcome = Outcome<T>(damaged) + (Matches<T>(damaged) ? "+" : "");
                     text.Append($"{position:X} {change} {outcome}{(BinaryReaderEx.IgnoreAsserts ? " lenient" : "")}\n");
                     BinaryReaderEx.IgnoreAsserts = false;
                     bytes[position] = old;

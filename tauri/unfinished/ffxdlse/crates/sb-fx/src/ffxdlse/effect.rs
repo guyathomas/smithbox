@@ -91,26 +91,32 @@ impl FxEffect {
                 })?);
                 return Ok(effect);
             }
-
-            br.assert_i32(&[0])?;
-            effect.id = br.read_i32()?;
-            br.assert_i32(&[0])?;
-            br.assert_i32(&[0])?;
-            br.assert_i32(&[2])?;
-            br.assert_i16(&[0])?;
-            // Probably an empty vector, whose class is always the second one
-            br.assert_i16(&[2])?;
-            br.assert_i32(&[0])?;
-
-            effect.param_list1 = ParamList::read(br, classes)?;
-            effect.param_list2 = ParamList::read(br, classes)?;
-            effect.state_map = StateMap::read(br, classes)?;
-            effect.resource_set = ResourceSet::read(br, classes)?;
-            if version >= 5 {
-                br.assert_u8(&[0])?;
-            }
-            Ok(effect)
+            Self::read_plain(br, classes, version)
         })
+    }
+
+    /// Apart from the rest, so that nested effects use less of the stack.
+    #[inline(never)]
+    fn read_plain(br: &mut Reader, classes: &mut ClassTable, version: i32) -> Result<Self> {
+        let mut effect = Self { class_version: Some(version), ..Self::default() };
+        br.assert_i32(&[0])?;
+        effect.id = br.read_i32()?;
+        br.assert_i32(&[0])?;
+        br.assert_i32(&[0])?;
+        br.assert_i32(&[2])?;
+        br.assert_i16(&[0])?;
+        // Probably an empty vector, whose class is always the second one
+        br.assert_i16(&[2])?;
+        br.assert_i32(&[0])?;
+
+        effect.param_list1 = ParamList::read(br, classes)?;
+        effect.param_list2 = ParamList::read(br, classes)?;
+        effect.state_map = StateMap::read(br, classes)?;
+        effect.resource_set = ResourceSet::read(br, classes)?;
+        if version >= 4 {
+            br.assert_u8(&[0])?;
+        }
+        Ok(effect)
     }
 
     pub(super) fn add_classes(&self, classes: &mut ClassTable) -> Result<()> {

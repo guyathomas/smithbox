@@ -484,11 +484,11 @@ impl<'a> Layout<'a> {
 
         let mut offset = own;
         if let Some(Share::Shared { owner, word, copy }) = share {
-            // A copy longer than the block would overwrite what comes after it
-            if let Some(&(start, contents)) = self.blocks.get(owner).filter(|_| copy.len() <= block.len()) {
+            if let Some(&(start, contents)) = self.blocks.get(owner) {
                 if block.is_in(contents, *word) {
                     offset = start + word * 4;
-                    self.raw_words.push((own, copy));
+                    // The block can be shorter than it was. All of the copy would overwrite what comes after it
+                    self.raw_words.push((own, &copy[..copy.len().min(block.len())]));
                 }
             }
         }

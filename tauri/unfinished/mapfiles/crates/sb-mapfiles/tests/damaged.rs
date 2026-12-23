@@ -63,11 +63,11 @@ fn fixtures() -> PathBuf {
     [env!("CARGO_MANIFEST_DIR"), "tests", "fixtures"].iter().collect()
 }
 
-/// What the generator notes: a hash of what is written after reading the file. The error is there to tell a difference
-/// that is meant from one that isn't.
+/// What the generator notes: a hash of what is written after reading the file, and a '+' if it looks like the format. The
+/// error is there to tell a difference that is meant from one that isn't.
 fn outcome<T: SoulsFile>(data: &[u8], lenient: bool) -> (String, String) {
-    T::is(data);
-    match T::from_bytes_with(data, lenient) {
+    let matches = if T::is(data) { "+" } else { "" };
+    let (outcome, error) = match T::from_bytes_with(data, lenient) {
         Err(e) => ("unreadable".to_owned(), e.to_string()),
         Ok(file) => match file.to_bytes() {
             Err(e) => ("unwritable".to_owned(), e.to_string()),
@@ -76,7 +76,8 @@ fn outcome<T: SoulsFile>(data: &[u8], lenient: bool) -> (String, String) {
                 (format!("{hash:08X}"), String::new())
             }
         },
-    }
+    };
+    (outcome + matches, error)
 }
 
 fn outcome_of(name: &str, data: &[u8], lenient: bool) -> (String, String) {
@@ -141,9 +142,12 @@ fn damaged_files_match() {
         }
         let (actual, error) = outcome_of(name, &damaged, words.len() == 4);
         count += 1;
-        written += usize::from(actual.len() == 8);
         let failed = |outcome: &str| outcome.starts_with("un");
-        let same = words[2] == actual || failed(&actual) && (failed(words[2]) || is_beyond_32_bits(&error));
+        written += usize::from(!failed(&actual));
+        let same = words[2] == actual
+            || words[2].ends_with('+') == actual.ends_with('+')
+                && failed(&actual)
+                && (failed(words[2]) || is_beyond_32_bits(&error));
         if !same {
             wrong.push(format!("{name} {line}: {actual} {error}"));
         }
