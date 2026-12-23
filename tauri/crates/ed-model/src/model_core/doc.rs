@@ -1,0 +1,479 @@
+//! One open model.
+
+use std::collections::HashMap;
+use std::ops::Range;
+use std::sync::Arc;
+
+use sb_assets::flver::flver2::{Flver2, Material, Mesh, SkeletonSet};
+use sb_assets::flver::{Dummy, Node};
+use sb_containers::DcxType;
+use sb_contract::{AppError, DocId, Project, Result};
+use sb_fields::Object;
+use sb_havok::HavokDocument;
+use sb_io::numerics::Matrix4x4;
+use sb_mapfiles::acb::Acb;
+use sb_mapfiles::clm2::Clm2;
+use sb_mapfiles::edge::Edge;
+use sb_mapfiles::grass::Grass;
+use sb_mapfiles::hkxpwv::Hkxpwv;
+
+use super::flver0::Flver0Origin;
+use super::reading::ModelFiles;
+use super::ObjectKind;
+
+/// A model with the files beside it. Every object has an id of the project that stays with it, wherever it moves in its
+/// list and also when it is removed and comes back.
+///
+/// The model and each file are shared with whoever took a copy, such as a save. Changing one then copies it first.
+#[derive(Debug)]
+pub struct ModelDoc {
+    pub id: DocId,
+    /// Its file, by the id in the bank.
+    pub container: u32,
+    /// Its name in the file.
+    pub name: String,
+    flver: Arc<Flver2>,
+    /// What only Demon's Souls keeps in a model.
+    pub(super) origin: Option<Arc<Flver0Origin>>,
+    pub(super) compression: DcxType,
+    /// The name of the model in its binder.
+    pub(super) file: Option<String>,
+    ids: Ids,
+    places: HashMap<u32, (ObjectKind, usize)>,
+    pub(super) clm2: Option<Sidecar<Clm2>>,
+    pub(super) hkxpwv: Option<Sidecar<Hkxpwv>>,
+    pub(super) edge: Option<Sidecar<Edge>>,
+    pub(super) grass: Option<Sidecar<Grass>>,
+    pub(super) acb: Option<Sidecar<Acb>>,
+    collision: Option<(u32, Collision)>,
+    /// Sekiro: where the collision that the points of a map's EDGE file belong to is, relative to this map piece. Empty for
+    /// other EDGE files, and when the map doesn't say.
+    pub edge_placements: Vec<EdgePlacement>,
+    /// The one of [`edge_placements`](Self::edge_placements) that is shown.
+    pub edge_placement: usize,
+    /// The place each mesh has in the stored file, which the viewport draws it from. A copy has that of the mesh it was
+    /// copied from, a new mesh none.
+    mesh_sources: HashMap<u32, usize>,
+}
+
+/// The ids of the objects, in the order of the lists of the model.
+#[derive(Debug, Clone, Default)]
+struct Ids {
+    materials: Vec<u32>,
+    nodes: Vec<u32>,
+    dummies: Vec<u32>,
+    meshes: Vec<u32>,
+    skeletons: Option<u32>,
+}
+
+/// A file that goes with a model.
+#[derive(Debug, Clone)]
+pub struct Sidecar<T> {
+    pub object: u32,
+    pub data: Arc<T>,
+    /// Its name in the binder, in lower case. `None` for one of a map, which isn't saved with the model, and for one that is
+    /// new.
+    pub(super) file: Option<String>,
+    /// Made here and not in the binder yet.
+    pub(super) is_new: bool,
+}
+
+/// The collision of an object or asset.
+#[derive(Debug, Clone)]
+pub struct Collision {
+    pub name: String,
+    /// The binder beside the model's own that has it, without folder and extension.
+    pub binder: Option<String>,
+    /// `None` when it can't be read, as those of Dark Souls II.
+    pub document: Option<Arc<HavokDocument>>,
+}
+
+/// How a map places a map piece and the collision that has its EDGE file.
+#[derive(Debug, Clone, PartialEq)]
+pub struct EdgePlacement {
+    pub map_piece: String,
+    pub collision: String,
+    /// From the space of the EDGE file to that of the model.
+    pub to_model: Matrix4x4,
+}
+
+/// An object taken out of its model, or one to put in.
+#[derive(Debug, Clone)]
+pub enum ModelObject {
+    Clm2(Sidecar<Clm2>),
+    Hkxpwv(Sidecar<Hkxpwv>),
+    Edge(Sidecar<Edge>),
+    Grass(Sidecar<Grass>),
+    Acb(Sidecar<Acb>),
+    Collision(Collision),
+    Material(Material),
+    Node(Node),
+    Dummy(Dummy),
+    Mesh(Box<Mesh>),
+    Skeletons(SkeletonSet),
+}
+
+impl ModelObject {
+    pub fn kind(&self) -> ObjectKind {
+        match self {
+            Self::Clm2(_) => ObjectKind::Clm2,
+            Self::Hkxpwv(_) => ObjectKind::Hkxpwv,
+            Self::Edge(_) => ObjectKind::Edge,
+            Self::Grass(_) => ObjectKind::Grass,
+            Self::Acb(_) => ObjectKind::Acb,
+            Self::Collision(_) => ObjectKind::Collision,
+            Self::Material(_) => ObjectKind::Material,
+            Self::Node(_) => ObjectKind::Node,
+            Self::Dummy(_) => ObjectKind::Dummy,
+            Self::Mesh(_) => ObjectKind::Mesh,
+            Self::Skeletons(_) => ObjectKind::Skeletons,
+        }
+    }
+}
+
+impl<T> Sidecar<T> {
+    fn new(ids: &mut Range<u32>, (data, file): (T, Option<String>)) -> Option<Self> {
+        Some(Self { object: ids.next()?, data: Arc::new(data), file, is_new: false })
+    }
+
+    /// Not in the binder yet.
+    pub fn is_new(&self) -> bool {
+        self.is_new
+    }
+}
+
+impl ModelDoc {
+    /// Gives the objects their ids. The caller opens the document and puts the ids into its blocks.
+    pub(super) fn new(project: &Project, id: DocId, container: u32, name: String, files: ModelFiles) -> (Self, Range<u32>) {
+        let ModelFiles { model, file, clm2, hkxpwv, edge, grass, acb, collision, edge_placements } = files;
+        let flver = model.flver;
+        let listed = flver.materials.len() + flver.nodes.len() + flver.dummies.len() + flver.meshes.len();
+        // One for each file beside it, and the skeletons
+        let count = u32::try_from(listed + 7).unwrap_or(u32::MAX);
+        let block = project.ids(count);
+        let mut ids = block.clone();
+        let mut take = |count: usize| ids.by_ref().take(count).collect::<Vec<_>>();
+        let lists = Ids {
+            materials: take(flver.materials.len()),
+            nodes: take(flver.nodes.len()),
+            dummies: take(flver.dummies.len()),
+            meshes: take(flver.meshes.len()),
+            skeletons: flver.skeletons.as_ref().and_then(|_| ids.next()),
+        };
+        let mut doc = Self {
+            id,
+            container,
+            name,
+            flver: Arc::new(flver),
+            origin: model.origin,
+            compression: model.compression,
+            file,
+            ids: lists,
+            places: HashMap::new(),
+            clm2: clm2.and_then(|file| Sidecar::new(&mut ids, file)),
+            hkxpwv: hkxpwv.and_then(|file| Sidecar::new(&mut ids, file)),
+            edge: edge.and_then(|file| Sidecar::new(&mut ids, file)),
+            grass: grass.and_then(|file| Sidecar::new(&mut ids, file)),
+            acb: acb.and_then(|file| Sidecar::new(&mut ids, file)),
+            collision: collision.and_then(|collision| Some((ids.next()?, collision))),
+            edge_placements,
+            edge_placement: 0,
+            mesh_sources: HashMap::new(),
+        };
+        doc.mesh_sources = doc.ids.meshes.iter().copied().zip(0..).collect();
+        doc.find_places();
+        (doc, block)
+    }
+
+    pub fn flver(&self) -> &Arc<Flver2> {
+        &self.flver
+    }
+
+    /// To change what the lists and objects hold. Adding, removing or moving materials, nodes, dummies, meshes or the
+    /// skeletons is for [`insert`](Self::insert), [`remove`](Self::remove) and [`reorder`](Self::reorder), which move the ids
+    /// with them.
+    pub fn flver_mut(&mut self) -> &mut Flver2 {
+        Arc::make_mut(&mut self.flver)
+    }
+
+    pub fn clm2(&self) -> Option<&Sidecar<Clm2>> {
+        self.clm2.as_ref()
+    }
+
+    pub fn hkxpwv(&self) -> Option<&Sidecar<Hkxpwv>> {
+        self.hkxpwv.as_ref()
+    }
+
+    pub fn edge(&self) -> Option<&Sidecar<Edge>> {
+        self.edge.as_ref()
+    }
+
+    pub fn grass(&self) -> Option<&Sidecar<Grass>> {
+        self.grass.as_ref()
+    }
+
+    pub fn acb(&self) -> Option<&Sidecar<Acb>> {
+        self.acb.as_ref()
+    }
+
+    pub fn collision(&self) -> Option<&Collision> {
+        self.collision.as_ref().map(|(_, collision)| collision)
+    }
+
+    /// Sekiro: the EDGE file is that of the collision with the number of this map piece. It is only shown here.
+    pub fn is_edge_of_map(&self) -> bool {
+        self.edge.as_ref().is_some_and(|edge| edge.file.is_none() && !edge.is_new)
+    }
+
+    /// From the space of the EDGE file to that of the model.
+    pub fn edge_space(&self) -> Matrix4x4 {
+        let placement = self.edge_placements.get(self.edge_placement).filter(|_| self.is_edge_of_map());
+        placement.map_or(Matrix4x4::IDENTITY, |placement| placement.to_model)
+    }
+
+    /// The objects of a kind, in their order.
+    pub fn objects(&self, kind: ObjectKind) -> &[u32] {
+        match kind {
+            ObjectKind::Clm2 => object(&self.clm2),
+            ObjectKind::Hkxpwv => object(&self.hkxpwv),
+            ObjectKind::Edge => object(&self.edge),
+            ObjectKind::Grass => object(&self.grass),
+            ObjectKind::Acb => object(&self.acb),
+            ObjectKind::Collision => {
+                self.collision.as_ref().map_or(&[], |(object, _)| std::slice::from_ref(object))
+            }
+            ObjectKind::Material => &self.ids.materials,
+            ObjectKind::Node => &self.ids.nodes,
+            ObjectKind::Dummy => &self.ids.dummies,
+            ObjectKind::Mesh => &self.ids.meshes,
+            ObjectKind::Skeletons => self.ids.skeletons.as_slice(),
+        }
+    }
+
+    /// Every object, in the order of [`ObjectKind::ALL`].
+    pub fn all_objects(&self) -> impl Iterator<Item = u32> + '_ {
+        ObjectKind::ALL.into_iter().flat_map(|kind| self.objects(kind).iter().copied())
+    }
+
+    /// What an object is, and its index among those of its kind. `None` when it was removed or is of another model.
+    pub fn place(&self, object: u32) -> Option<(ObjectKind, usize)> {
+        self.places.get(&object).copied()
+    }
+
+    /// The index of an object of this kind.
+    pub fn index(&self, kind: ObjectKind, object: u32) -> Option<usize> {
+        self.place(object).filter(|place| place.0 == kind).map(|place| place.1)
+    }
+
+    /// The values of an object. `None` also for the collision, which has other means.
+    pub fn object(&self, object: u32) -> Option<&dyn Object> {
+        let (kind, index) = self.place(object)?;
+        let flver = &*self.flver;
+        Some(match kind {
+            ObjectKind::Clm2 => &*self.clm2.as_ref()?.data,
+            ObjectKind::Hkxpwv => &*self.hkxpwv.as_ref()?.data,
+            ObjectKind::Edge => &*self.edge.as_ref()?.data,
+            ObjectKind::Grass => &*self.grass.as_ref()?.data,
+            ObjectKind::Acb => &*self.acb.as_ref()?.data,
+            ObjectKind::Collision => return None,
+            ObjectKind::Material => flver.materials.get(index)?,
+            ObjectKind::Node => flver.nodes.get(index)?,
+            ObjectKind::Dummy => flver.dummies.get(index)?,
+            ObjectKind::Mesh => flver.meshes.get(index)?,
+            ObjectKind::Skeletons => flver.skeletons.as_ref()?,
+        })
+    }
+
+    pub fn object_mut(&mut self, object: u32) -> Option<&mut dyn Object> {
+        let (kind, index) = self.place(object)?;
+        Some(match kind {
+            ObjectKind::Clm2 => Arc::make_mut(&mut self.clm2.as_mut()?.data),
+            ObjectKind::Hkxpwv => Arc::make_mut(&mut self.hkxpwv.as_mut()?.data),
+            ObjectKind::Edge => Arc::make_mut(&mut self.edge.as_mut()?.data),
+            ObjectKind::Grass => Arc::make_mut(&mut self.grass.as_mut()?.data),
+            ObjectKind::Acb => Arc::make_mut(&mut self.acb.as_mut()?.data),
+            ObjectKind::Collision => return None,
+            ObjectKind::Material => self.flver_mut().materials.get_mut(index)?,
+            ObjectKind::Node => self.flver_mut().nodes.get_mut(index)?,
+            ObjectKind::Dummy => self.flver_mut().dummies.get_mut(index)?,
+            ObjectKind::Mesh => self.flver_mut().meshes.get_mut(index)?,
+            ObjectKind::Skeletons => self.flver_mut().skeletons.as_mut()?,
+        })
+    }
+
+    /// The submesh of the stored file that a mesh is drawn from.
+    pub fn mesh_source(&self, mesh: u32) -> Option<usize> {
+        self.mesh_sources.get(&mesh).copied()
+    }
+
+    /// For a copy of a mesh.
+    pub fn set_mesh_source(&mut self, mesh: u32, source: Option<usize>) {
+        match source {
+            Some(source) => self.mesh_sources.insert(mesh, source),
+            None => self.mesh_sources.remove(&mesh),
+        };
+    }
+
+    /// Puts an object in. The index is among those of its kind; there is only one of the files and the skeletons. Nothing that
+    /// refers to objects by index is changed.
+    pub fn insert(&mut self, index: usize, id: u32, object: ModelObject) -> Result<()> {
+        let kind = object.kind();
+        if self.places.contains_key(&id) {
+            return Err(AppError::internal(format!("The model has an object {id} already")));
+        }
+        let len = self.objects(kind).len();
+        if index > len || !kind.is_listed() && len > 0 {
+            return Err(AppError::internal(format!("{kind:?} {index} can't be added to {len}")));
+        }
+        match object {
+            ModelObject::Clm2(file) => self.clm2 = Some(Sidecar { object: id, ..file }),
+            ModelObject::Hkxpwv(file) => self.hkxpwv = Some(Sidecar { object: id, ..file }),
+            ModelObject::Edge(file) => self.edge = Some(Sidecar { object: id, ..file }),
+            ModelObject::Grass(file) => self.grass = Some(Sidecar { object: id, ..file }),
+            ModelObject::Acb(file) => self.acb = Some(Sidecar { object: id, ..file }),
+            ModelObject::Collision(collision) => self.collision = Some((id, collision)),
+            ModelObject::Material(material) => {
+                self.flver_mut().materials.insert(index, material);
+                self.ids.materials.insert(index, id);
+            }
+            ModelObject::Node(node) => {
+                self.flver_mut().nodes.insert(index, node);
+                self.ids.nodes.insert(index, id);
+            }
+            ModelObject::Dummy(dummy) => {
+                self.flver_mut().dummies.insert(index, dummy);
+                self.ids.dummies.insert(index, id);
+            }
+            ModelObject::Mesh(mesh) => {
+                self.flver_mut().meshes.insert(index, *mesh);
+                self.ids.meshes.insert(index, id);
+            }
+            ModelObject::Skeletons(skeletons) => {
+                self.flver_mut().skeletons = Some(skeletons);
+                self.ids.skeletons = Some(id);
+            }
+        }
+        self.find_places();
+        Ok(())
+    }
+
+    /// Takes an object out, and gives its index with it.
+    pub fn remove(&mut self, id: u32) -> Result<(usize, ModelObject)> {
+        let gone = || AppError::not_found("The object isn't in the model anymore");
+        let (kind, index) = self.place(id).ok_or_else(gone)?;
+        let object = match kind {
+            ObjectKind::Clm2 => self.clm2.take().map(ModelObject::Clm2),
+            ObjectKind::Hkxpwv => self.hkxpwv.take().map(ModelObject::Hkxpwv),
+            ObjectKind::Edge => self.edge.take().map(ModelObject::Edge),
+            ObjectKind::Grass => self.grass.take().map(ModelObject::Grass),
+            ObjectKind::Acb => self.acb.take().map(ModelObject::Acb),
+            ObjectKind::Collision => self.collision.take().map(|(_, collision)| ModelObject::Collision(collision)),
+            ObjectKind::Material => {
+                self.ids.materials.remove(index);
+                Some(ModelObject::Material(self.flver_mut().materials.remove(index)))
+            }
+            ObjectKind::Node => {
+                self.ids.nodes.remove(index);
+                Some(ModelObject::Node(self.flver_mut().nodes.remove(index)))
+            }
+            ObjectKind::Dummy => {
+                self.ids.dummies.remove(index);
+                Some(ModelObject::Dummy(self.flver_mut().dummies.remove(index)))
+            }
+            ObjectKind::Mesh => {
+                self.ids.meshes.remove(index);
+                Some(ModelObject::Mesh(Box::new(self.flver_mut().meshes.remove(index))))
+            }
+            ObjectKind::Skeletons => {
+                self.ids.skeletons = None;
+                self.flver_mut().skeletons.take().map(ModelObject::Skeletons)
+            }
+        };
+        self.find_places();
+        Ok((index, object.ok_or_else(gone)?))
+    }
+
+    /// Moves an object of a list to another index, as it is after it was taken out.
+    pub fn reorder(&mut self, object: u32, to: usize) -> Result<()> {
+        fn shift<T>(list: &mut [T], from: usize, to: usize) {
+            if from < to {
+                list[from..=to].rotate_left(1);
+            } else {
+                list[to..=from].rotate_right(1);
+            }
+        }
+        let place = self.place(object).filter(|(kind, _)| kind.is_listed() && to < self.objects(*kind).len());
+        let (kind, from) = place.ok_or_else(|| AppError::internal(format!("Object {object} can't be moved to {to}")))?;
+        let flver = Arc::make_mut(&mut self.flver);
+        match kind {
+            ObjectKind::Material => {
+                shift(&mut flver.materials, from, to);
+                shift(&mut self.ids.materials, from, to);
+            }
+            ObjectKind::Node => {
+                shift(&mut flver.nodes, from, to);
+                shift(&mut self.ids.nodes, from, to);
+            }
+            ObjectKind::Dummy => {
+                shift(&mut flver.dummies, from, to);
+                shift(&mut self.ids.dummies, from, to);
+            }
+            _ => {
+                shift(&mut flver.meshes, from, to);
+                shift(&mut self.ids.meshes, from, to);
+            }
+        }
+        self.find_places();
+        Ok(())
+    }
+
+    fn find_places(&mut self) {
+        let mut places = std::mem::take(&mut self.places);
+        places.clear();
+        for kind in ObjectKind::ALL {
+            places.extend(self.objects(kind).iter().copied().zip((0..).map(|index| (kind, index))));
+        }
+        self.places = places;
+    }
+
+    /// After a save: each mesh that was written is drawn from its new place, and a copy that was made since from that of the
+    /// mesh it was copied from (`ModelWrapper.SetMeshSourceIndices`).
+    pub(super) fn meshes_were_written(&mut self, written: &[u32]) {
+        let mut moved = HashMap::new();
+        for (index, mesh) in written.iter().enumerate() {
+            if let Some(old) = self.mesh_sources.get(mesh) {
+                moved.entry(*old).or_insert(index);
+            }
+        }
+        let mut sources: HashMap<u32, usize> = written.iter().copied().zip(0..).collect();
+        for (mesh, old) in &self.mesh_sources {
+            if let (false, Some(index)) = (sources.contains_key(mesh), moved.get(old)) {
+                sources.insert(*mesh, *index);
+            }
+        }
+        self.mesh_sources = sources;
+    }
+
+    /// Replaces the model itself, as `Revert to Vanilla` does. Its objects are new ones, and none is in the stored file.
+    pub(super) fn replace_flver(&mut self, project: &Project, flver: Flver2) -> Range<u32> {
+        let listed = flver.materials.len() + flver.nodes.len() + flver.dummies.len() + flver.meshes.len();
+        let block = project.ids(u32::try_from(listed + 1).unwrap_or(u32::MAX));
+        let mut ids = block.clone();
+        let mut take = |count: usize| ids.by_ref().take(count).collect::<Vec<_>>();
+        self.ids = Ids {
+            materials: take(flver.materials.len()),
+            nodes: take(flver.nodes.len()),
+            dummies: take(flver.dummies.len()),
+            meshes: take(flver.meshes.len()),
+            skeletons: flver.skeletons.as_ref().and_then(|_| ids.next()),
+        };
+        self.flver = Arc::new(flver);
+        self.mesh_sources.clear();
+        self.find_places();
+        block
+    }
+}
+
+fn object<T>(file: &Option<Sidecar<T>>) -> &[u32] {
+    file.as_ref().map_or(&[], |file| std::slice::from_ref(&file.object))
+}
