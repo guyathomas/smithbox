@@ -278,6 +278,26 @@ fn single_colors_are_kept() {
     }
 }
 
+/// No gain in colour makes up for a block that is not quite opaque or not quite clear any more. In these two there is
+/// much to gain.
+#[test]
+fn alpha_is_exact_where_it_is_the_same_throughout() {
+    const COLORS: [[u8; 3]; 4] = [[51, 173, 185], [86, 69, 193], [12, 78, 30], [240, 243, 156]];
+    #[rustfmt::skip]
+    const LINE: [[u8; 3]; 16] = [
+        [156, 93, 156], [220, 39, 213], [144, 104, 141], [203, 56, 199],
+        [34, 195, 37], [129, 114, 128], [4, 218, 7], [202, 57, 197],
+        [222, 38, 215], [198, 56, 197], [132, 112, 131], [165, 83, 162],
+        [160, 90, 157], [218, 42, 214], [50, 181, 53], [224, 36, 219],
+    ];
+    let clear = [0, 0, 1, 1, 2, 2, 1, 1, 2, 0, 1, 0, 3, 1, 1, 1].map(|color: usize| COLORS[color]);
+    for (colors, alpha) in [(clear, 0), (LINE, 255)] {
+        let pixels = colors.iter().flat_map(|[r, g, b]| [*r, *g, *b, alpha]).collect();
+        let decoded = encode_and_decode(&Image::new(BYTES, 4, 4, pixels).unwrap(), BC7);
+        assert!(decoded.pixels().iter().skip(3).step_by(4).all(|value| *value == alpha), "alpha {alpha}");
+    }
+}
+
 #[test]
 fn values_that_do_not_fit_are_limited() {
     const HIGHEST: f32 = 65504.0;

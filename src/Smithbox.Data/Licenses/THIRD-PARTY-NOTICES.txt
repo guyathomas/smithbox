@@ -141,12 +141,11 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
                                                  MIT OR Apache-2.0  Erick Tryzelaar, David Tolnay
   typenum                                        MIT OR Apache-2.0  Paho Lurie-Gregg, Andre Bogus
   windows-* (Windows)                            MIT OR Apache-2.0  Microsoft Corporation
-  bytemuck, bytemuck_derive                      Zlib OR Apache-2.0 OR MIT  Copyright (c) 2019 Daniel "Lokathor" Gee
+  bytemuck                                       Zlib OR Apache-2.0 OR MIT  Copyright (c) 2019 Daniel "Lokathor" Gee
   zune-core, zune-jpeg                           MIT OR Apache-2.0 OR Zlib  Copyright (c) zune-image developers
   zerocopy, zerocopy-derive                      BSD-2-Clause OR Apache-2.0 OR MIT  Copyright 2023 The Fuchsia Authors
   moxcms, pxfm                                   BSD-3-Clause OR Apache-2.0  Copyright (c) Radzivon Bartoshyk
   aho-corasick, memchr                           MIT           Copyright (c) 2015 Andrew Gallant
-  block_compression                              MIT           Copyright (c) 2016-2024, Intel Corporation; 2025, Nils Hasenbanck
   byteorder-lite                                 Unlicense OR MIT  Copyright (c) 2015 Andrew Gallant
   crunchy                                        MIT           Copyright 2017-2023 Eira Fransham
   fax                                            MIT           Copyright © 2021 The pdf-rs contributers
