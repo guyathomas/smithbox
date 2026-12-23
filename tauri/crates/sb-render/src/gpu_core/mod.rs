@@ -12,6 +12,8 @@ mod compute;
 mod device;
 mod free_list;
 mod geometry_pool;
+#[cfg(test)]
+mod memory_tests;
 mod pipelines;
 mod preprocess;
 mod readback;
@@ -47,7 +49,7 @@ fn call(gpu: &Gpu, callbacks: Vec<Callback>) {
 
 /// Memory that can't be had: the graphics card is out of it, or has a limit
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-#[error("{label} needs {wanted} bytes of video memory, and can have {limit}")]
+#[error("there is no video memory for {wanted} bytes of {label} (the card allows {limit} in one buffer)")]
 pub struct OutOfMemory {
     pub label: String,
     pub wanted: u64,

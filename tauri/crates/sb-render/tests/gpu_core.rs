@@ -219,11 +219,11 @@ fn meshes_share_buffers() {
 
     let resident = Arc::new(AtomicUsize::new(0));
     let count = resident.clone();
-    assert!(slots[1].when_resident(move || _ = count.fetch_add(1, Ordering::SeqCst)));
+    assert!(slots[1].when_uploaded(move || _ = count.fetch_add(1, Ordering::SeqCst)));
     assert!(pool.flush());
     assert!(!pool.has_waiting() && !pool.flush());
     assert_eq!(resident.load(Ordering::SeqCst), 1);
-    assert!(!slots[1].when_resident(|| panic!("it is there already")));
+    assert!(!slots[1].when_uploaded(|| panic!("it is there already")));
 
     for (slot, mesh) in slots.iter().zip(meshes) {
         check_mesh(&gpu, slot, mesh);

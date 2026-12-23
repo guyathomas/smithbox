@@ -78,6 +78,13 @@ impl FreeList {
         true
     }
 
+    /// The capacity with which [`FreeList::alloc`] can put this at the end. `None` for a number that is too large.
+    pub fn capacity_for(&self, size: u64, align: u64) -> Option<u64> {
+        let end =
+            self.blocks.last_key_value().filter(|(_, block)| block.free).map_or(self.capacity, |(&start, _)| start);
+        end.checked_next_multiple_of(align.max(1))?.checked_add(size)
+    }
+
     /// Adds room at the end. What is in use stays where it is.
     pub fn grow(&mut self, capacity: u64) {
         let Some(added) = capacity.checked_sub(self.capacity).filter(|&added| added > 0) else { return };
@@ -142,6 +149,21 @@ mod tests {
         used.into_iter().for_each(|address| assert!(list.free(address)));
         check(&list);
         assert_eq!(list.free, [0]);
+    }
+
+    #[test]
+    fn grows_by_what_is_needed() {
+        let mut list = FreeList::new(100);
+        let first = list.alloc(50, 1).unwrap();
+        for (size, align, expected) in [(100, 1, 150), (100, 40, 180), (10, 60, 70)] {
+            assert_eq!(list.capacity_for(size, align), Some(expected));
+        }
+        assert_eq!(list.capacity_for(u64::MAX, 4), None);
+        list.grow(180);
+        assert_eq!(list.alloc(100, 40), Some(80));
+        assert_eq!(list.capacity_for(1, 1), Some(181));
+        assert!(list.free(first));
+        assert_eq!(list.capacity_for(1, 1), Some(181), "the start doesn't help");
     }
 
     #[test]

@@ -78,6 +78,9 @@ pub struct Gpu {
     pub queue: wgpu::Queue,
     pub info: wgpu::AdapterInfo,
     problems: Arc<Problems>,
+    /// Larger buffers can't be made
+    #[cfg(test)]
+    pub(super) largest_buffer: std::sync::atomic::AtomicU64,
 }
 
 #[derive(Default)]
@@ -148,7 +151,14 @@ impl Gpu {
         // Which of the two has the version depends on the backend
         let driver = [info.driver.as_str(), info.driver_info.as_str()].join(" ");
         tracing::info!("3D view: {} ({}, driver {})", info.name, info.backend, driver.trim());
-        Self { device, queue, info, problems }
+        Self {
+            device,
+            queue,
+            info,
+            problems,
+            #[cfg(test)]
+            largest_buffer: u64::MAX.into(),
+        }
     }
 
     /// Whether a feature that not every card has can be used
@@ -183,6 +193,10 @@ impl Gpu {
     /// Only map it at creation if it has `MAP_WRITE`. For others wgpu adds a buffer to map, and gives up the whole card if
     /// there is no memory for that one.
     pub(crate) fn create_buffer(&self, descriptor: &wgpu::BufferDescriptor) -> Option<wgpu::Buffer> {
+        #[cfg(test)]
+        if descriptor.size > self.largest_buffer.load(std::sync::atomic::Ordering::SeqCst) {
+            return None;
+        }
         let scope = self.device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
         let buffer = self.device.create_buffer(descriptor);
         pollster::block_on(scope.pop()).is_none().then_some(buffer)
@@ -245,9 +259,14 @@ fn open_device(adapter: &wgpu::Adapter) -> Result<(wgpu::Device, wgpu::Queue), w
             .max_buffers_and_acceleration_structures_per_shader_stage,
         ..Limits::defaults()
     };
+    let mut optional = OPTIONAL;
+    if adapter.get_info().backend == Backend::Dx12 {
+        // Such draws ignore their first instance there
+        optional.remove(Features::MULTI_DRAW_INDIRECT_COUNT);
+    }
     pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
         label: Some("3D view"),
-        required_features: REQUIRED | (OPTIONAL & adapter.features()),
+        required_features: REQUIRED | (optional & adapter.features()),
         required_limits: limits,
         ..Default::default()
     }))

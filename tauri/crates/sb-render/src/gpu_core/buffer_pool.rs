@@ -26,11 +26,11 @@ pub struct BufferPool {
 struct State {
     list: FreeList,
     buffer: wgpu::Buffer,
-    /// The size a buffer couldn't be made in, so that it isn't tried again in every frame
-    failed: Option<u64>,
+    /// A larger one that takes its place in the next update
+    larger: Option<wgpu::Buffer>,
     writes: Vec<Write>,
     bytes: Vec<u8>,
-    bind_group: Option<(wgpu::BindGroupLayout, wgpu::BindGroup)>,
+    bind_groups: Vec<(wgpu::BindGroupLayout, wgpu::BindGroup)>,
     slots: usize,
     used: u64,
 }
@@ -74,10 +74,10 @@ impl BufferPool {
             state: Mutex::new(State {
                 list: FreeList::new(size),
                 buffer,
-                failed: None,
+                larger: None,
                 writes: Vec::new(),
                 bytes: Vec::new(),
-                bind_group: None,
+                bind_groups: Vec::new(),
                 slots: 0,
                 used: 0,
             }),
@@ -96,67 +96,68 @@ impl BufferPool {
     }
 
     fn take(self: &Arc<Self>, size: u64, align: u64, may_grow: bool) -> Result<BufferSlot, OutOfMemory> {
-        let error = || OutOfMemory { label: self.label.clone(), wanted: size, limit: self.max_size };
+        let error = OutOfMemory { label: self.label.clone(), wanted: size, limit: self.max_size };
         if size > self.max_size || align > self.max_size {
-            return Err(error());
+            return Err(error);
         }
         let size = size.max(1).next_multiple_of(COPY_BUFFER_ALIGNMENT);
         let align = least_common_multiple_with_4(align.max(1));
 
         let mut state = self.state.lock();
         let mut offset = state.list.alloc(size, align);
-        if offset.is_none() && may_grow {
-            let capacity = state.list.capacity();
-            let grown = (capacity + capacity / 2).max(capacity + size + align).max(capacity + MIN_GROWTH);
-            state.list.grow(grown.next_multiple_of(COPY_BUFFER_ALIGNMENT).min(self.max_size));
+        if offset.is_none() && may_grow && self.grow(&mut state, size, align) {
             offset = state.list.alloc(size, align);
         }
-        let offset = offset.ok_or_else(error)?;
+        let offset = offset.ok_or(error)?;
         state.slots += 1;
         state.used += size;
         Ok(BufferSlot { pool: self.clone(), offset, size })
+    }
+
+    /// Makes room for a slot: half as much again as there is, or only what is needed if there is no memory for that
+    fn grow(&self, state: &mut State, size: u64, align: u64) -> bool {
+        let capacity = state.list.capacity();
+        let needed = state.list.capacity_for(size, align).filter(|&needed| needed <= self.max_size);
+        let Some(needed) = needed else { return false };
+        let wanted = needed.max(capacity + capacity / 2).max(capacity + MIN_GROWTH);
+        let wanted = wanted.next_multiple_of(COPY_BUFFER_ALIGNMENT).min(self.max_size);
+        let make = |size| create(&self.gpu, &self.label, size, self.usage);
+        let Some(buffer) = make(wanted).or_else(|| make(needed)) else { return false };
+        state.list.grow(buffer.size());
+        state.larger = Some(buffer);
+        true
     }
 
     /// Records the copies that bring the buffer up to date: into a larger one if it has grown, then all that was written
     /// since the last call. Call it before the frame's draws. True if the buffer was replaced, and bind groups with it
     /// must be made again.
     ///
-    /// The encoder must be submitted, or the writes are lost.
+    /// The encoder must be submitted, before that of the next update and also if the frame fails. Otherwise the writes are
+    /// lost, and with a buffer that was replaced all that is in the pool.
     pub fn update(&self, encoder: &mut wgpu::CommandEncoder) -> bool {
         let mut state = self.state.lock();
         let state = &mut *state;
-        let replaced = self.grow(state, encoder);
-
-        let size = state.buffer.size();
-        // Only happens when there was no memory for a larger buffer
-        state.writes.retain(|write| write.end() <= size);
-        if !state.writes.is_empty() {
-            self.copy_writes(state, encoder);
+        let larger = state.larger.take();
+        let replaced = larger.is_some();
+        if let Some(larger) = larger {
+            encoder.copy_buffer_to_buffer(&state.buffer, 0, &larger, 0, state.buffer.size());
+            state.buffer = larger;
+            state.bind_groups.clear();
         }
-        state.writes.clear();
-        state.bytes.clear();
-        state.bytes.shrink_to(KEPT_WRITES);
+        // What can't be copied now is tried again with the next frame
+        if self.copy_writes(state, encoder) || self.gpu.lost().is_some() {
+            state.writes.clear();
+            state.bytes.clear();
+            state.bytes.shrink_to(KEPT_WRITES);
+        }
         replaced
     }
 
-    fn grow(&self, state: &mut State, encoder: &mut wgpu::CommandEncoder) -> bool {
-        let size = state.list.capacity();
-        if size <= state.buffer.size() || state.failed == Some(size) {
-            return false;
-        }
-        let Some(buffer) = create(&self.gpu, &self.label, size, self.usage) else {
-            self.gpu.report(format!("no video memory to make {} larger ({size} bytes)", self.label));
-            state.failed = Some(size);
-            return false;
-        };
-        encoder.copy_buffer_to_buffer(&state.buffer, 0, &buffer, 0, state.buffer.size());
-        state.buffer = buffer;
-        state.bind_group = None;
-        true
-    }
-
     /// Writes that touch or overlap are copied as one, because each copy waits for the one before
-    fn copy_writes(&self, state: &State, encoder: &mut wgpu::CommandEncoder) {
+    fn copy_writes(&self, state: &State, encoder: &mut wgpu::CommandEncoder) -> bool {
+        if state.writes.is_empty() {
+            return true;
+        }
         let runs = Runs::new(state.writes.iter().map(|write| write.offset..write.end()).collect());
         let staging = self.gpu.create_buffer(&wgpu::BufferDescriptor {
             label: Some("pool writes"),
@@ -166,22 +167,20 @@ impl BufferPool {
         });
         let Some(staging) = staging else {
             self.gpu.report(format!("no memory to fill {} ({} bytes)", self.label, runs.total));
-            return;
+            return false;
         };
-        match staging.get_mapped_range_mut(..) {
-            // In the order of the calls, so the last write to a place wins
-            Ok(mut view) => {
-                for write in &state.writes {
-                    let start = runs.staged(write.offset) as usize;
-                    view.slice(start..start + write.bytes.len()).copy_from_slice(&state.bytes[write.bytes.clone()]);
-                }
-            }
-            Err(error) => return self.gpu.report(error.to_string()),
+        let Ok(mut view) = staging.get_mapped_range_mut(..) else { return false };
+        // In the order of the calls, so the last write to a place wins
+        for write in &state.writes {
+            let start = runs.staged(write.offset) as usize;
+            view.slice(start..start + write.bytes.len()).copy_from_slice(&state.bytes[write.bytes.clone()]);
         }
+        drop(view);
         staging.unmap();
         for (range, staged) in &runs.runs {
             encoder.copy_buffer_to_buffer(&staging, *staged, &state.buffer, range.start, range.end - range.start);
         }
+        true
     }
 
     /// The buffer as of the last [`BufferPool::update`]. A later one can replace it, so ask in every frame.
@@ -192,17 +191,15 @@ impl BufferPool {
     /// A bind group with the buffer alone, as binding 0. Ask in every frame: it is only made again when it must be.
     pub fn bind_group(&self, layout: &wgpu::BindGroupLayout) -> wgpu::BindGroup {
         let mut state = self.state.lock();
-        if let Some((made_for, bind_group)) = &state.bind_group {
-            if made_for == layout {
-                return bind_group.clone();
-            }
+        if let Some((_, bind_group)) = state.bind_groups.iter().find(|(made_for, _)| made_for == layout) {
+            return bind_group.clone();
         }
         let bind_group = self.gpu.device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some(&self.label),
             layout,
             entries: &[wgpu::BindGroupEntry { binding: 0, resource: state.buffer.as_entire_binding() }],
         });
-        state.bind_group = Some((layout.clone(), bind_group.clone()));
+        state.bind_groups.push((layout.clone(), bind_group.clone()));
         bind_group
     }
 

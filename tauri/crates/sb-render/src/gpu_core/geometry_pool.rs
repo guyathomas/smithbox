@@ -184,9 +184,8 @@ impl GeometryPool {
                 BatchState::Failed
             }
         };
-        let resident = matches!(state, BatchState::Resident(_));
         let before = std::mem::replace(&mut *full.batch.state.lock(), state);
-        if let (BatchState::Waiting(callbacks), true) = (before, resident) {
+        if let BatchState::Waiting(callbacks) = before {
             call(&self.gpu, callbacks);
         }
     }
@@ -253,12 +252,17 @@ pub struct GeometrySlot {
 }
 
 impl GeometrySlot {
-    /// The buffers to draw from, or `None` while the mesh waits for its upload
+    /// The buffers to draw from, or `None` while the mesh waits for its upload, and when that has [failed](Self::failed)
     pub fn buffers(&self) -> Option<GeometryBuffers> {
         match &*self.batch.state.lock() {
             BatchState::Resident(buffers) => Some(buffers.clone()),
             _ => None,
         }
+    }
+
+    /// Whether there was no memory for the mesh. It has to be added again.
+    pub fn failed(&self) -> bool {
+        matches!(&*self.batch.state.lock(), BatchState::Failed)
     }
 
     /// The same for meshes that share buffers and so can be drawn together
@@ -284,9 +288,9 @@ impl GeometrySlot {
         self.index_size
     }
 
-    /// Runs `callback` once the mesh can be drawn, on the thread that uploads it, so it should only leave a message. False,
-    /// and it is never called, if it can be drawn already or there was no memory for it.
-    pub fn when_resident(&self, callback: impl FnOnce() + Send + 'static) -> bool {
+    /// Runs `callback` after the upload of the mesh, whether it worked or not, on the thread that does it. It should only
+    /// leave a message. False, and it is never called, if the upload is over already.
+    pub fn when_uploaded(&self, callback: impl FnOnce() + Send + 'static) -> bool {
         match &mut *self.batch.state.lock() {
             BatchState::Waiting(callbacks) => {
                 callbacks.push(Box::new(callback));
