@@ -1,6 +1,5 @@
 /** The right-click menu (CodeEditorWidget.cs). What can never be used in this text is left out. */
-import { redo, redoDepth, undo, undoDepth } from '@codemirror/commands'
-import type { EditorView } from '@codemirror/view'
+import { redoDepth, undoDepth } from '@codemirror/commands'
 import { platform } from '$lib/api'
 import { t, type MenuItem } from '$lib/kit'
 import { goToBracket, matchingPlace } from './brackets'
@@ -9,6 +8,7 @@ import { toggleComment } from './edits'
 import { closed, foldAll, foldAt, foldRanges, unfoldAll, unfoldAt } from './folds'
 import { selectAll } from './moves'
 import { languageOf } from './tokens'
+import { redo, undo } from './undo'
 
 interface Where {
   /** The entries of the one who uses the editor. */
@@ -18,7 +18,8 @@ interface Where {
   folds: boolean
 }
 
-export function menuItems({ view, finder }: Core, { hosts, line, folds }: Where): MenuItem[] {
+export function menuItems(core: Core, { hosts, line, folds }: Where): MenuItem[] {
+  const { view, finder } = core
   const { state } = view
   const editable = !state.readOnly
   const only = (when: boolean, items: MenuItem[]) => (when ? items : [])
@@ -32,7 +33,7 @@ export function menuItems({ view, finder }: Core, { hosts, line, folds }: Where)
       { label: t('CODE_Menu_Cut'), shortcut: 'Ctrl+X', onselect: () => document.execCommand('cut') },
     ]),
     { label: t('CODE_Menu_Copy'), shortcut: 'Ctrl+C', onselect: () => document.execCommand('copy') },
-    ...only(editable, [{ label: t('CODE_Menu_Paste'), shortcut: 'Ctrl+V', onselect: () => void paste(view) }]),
+    ...only(editable, [{ label: t('CODE_Menu_Paste'), shortcut: 'Ctrl+V', onselect: () => void paste(core) }]),
     '-',
     { label: t('CODE_Menu_Select_All'), shortcut: 'Ctrl+A', onselect: () => selectAll(view) },
     ...only(editable && !!state.facet(languageOf)?.lineComment, [
@@ -68,9 +69,12 @@ export function menuItems({ view, finder }: Core, { hosts, line, folds }: Where)
 }
 
 /** The page may not read the clipboard, so Rust does. Then it is a paste like any other. */
-async function paste(view: EditorView) {
+async function paste(core: Core) {
+  const { view } = core
+  const { doc } = view.state
   const text = await platform.readClipboard()
-  if (!text) return
+  // Another program can keep the clipboard to itself for a while, and by then another text can be shown
+  if (!text || !core.focused || view.state.doc !== doc) return
   const clipboardData = new DataTransfer()
   clipboardData.setData('text/plain', text)
   view.contentDOM.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }))

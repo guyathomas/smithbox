@@ -1,6 +1,16 @@
 /** Which edits are undone together (CodeUndoStack.cs), over CodeMirror's history. */
-import { history, isolateHistory } from '@codemirror/commands'
-import { Compartment, EditorState, StateField, Transaction, type Extension } from '@codemirror/state'
+import * as commands from '@codemirror/commands'
+import { history, invertedEffects, isolateHistory } from '@codemirror/commands'
+import {
+  Compartment,
+  EditorState,
+  StateEffect,
+  StateField,
+  Transaction,
+  type EditorSelection,
+  type Extension,
+  type StateCommand,
+} from '@codemirror/state'
 import type { EditorView } from '@codemirror/view'
 import { classOf } from './text'
 
@@ -43,12 +53,36 @@ const newSteps = EditorState.transactionExtender.of((tr) => {
   return { annotations: isolateHistory.of('before') }
 })
 
+/** The carets before and after an edit. CodeMirror's history only knows the first, and after a redo it selects what it put in. */
+const carets = StateEffect.define<{ before: EditorSelection; after: EditorSelection }>()
+
+const keepCarets = invertedEffects.of((tr) => {
+  // Undoing and redoing hand on what the edits have left, the newest first
+  const kept = tr.effects.filter((effect) => effect.is(carets))
+  if (kept.length || !tr.docChanged) return kept
+  return [carets.of({ before: tr.startState.selection, after: tr.newSelection })]
+})
+
 const place = new Compartment()
 
 // CodeMirror also asks that an edit touches the one before. Moving the caret ends a step anyway
 const steps = (): Extension => history({ minDepth: 10_000, newGroupDelay: 1501, joinToEvent: () => true })
 
-export const undoSteps = [place.of(steps()), lastEdit, newSteps]
+export const undoSteps = [place.of(steps()), keepCarets, lastEdit, newSteps]
+
+const withCarets =
+  (command: StateCommand, selected: (tr: Transaction) => EditorSelection | undefined): StateCommand =>
+  ({ state, dispatch }) =>
+    command({
+      state,
+      dispatch: (tr) => dispatch(state.update(tr, { selection: selected(tr), sequential: true, filter: false })),
+    })
+
+export const undo = withCarets(
+  commands.undo,
+  ({ effects }) => effects.findLast((effect) => effect.is(carets))?.value.before,
+)
+export const redo = withCarets(commands.redo, ({ effects }) => effects.find((effect) => effect.is(carets))?.value.after)
 
 /** What comes next is a step of its own, also when it is typed at once. */
 export const sealStep = (view: EditorView) => view.dispatch({ annotations: isolateHistory.of('full') })

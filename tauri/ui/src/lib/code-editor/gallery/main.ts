@@ -3,7 +3,8 @@ import { mount } from 'svelte'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { startKit } from '$lib/kit'
 import { texts } from '$lib/kit/gallery/assets'
-import own from '../../../../../../src/Smithbox.Data/Assets/Localization/English/Code-Editor.json'
+import widgetTexts from '../../../../../../src/Smithbox.Data/Assets/Localization/English/Code-Editor.json'
+import ownTexts from '../../../../../assets/Localization/English/core-code-editor.json'
 import Gallery from './Gallery.svelte'
 
 const settings = {
@@ -11,7 +12,8 @@ const settings = {
   Interface_CodeEditor_InsertSpaces: false,
   Interface_CodeEditor_ShowWhitespace: false,
 }
-const all = { ...texts, ...Object.fromEntries(own.Entries.map(({ Key, Text }) => [Key, Text])) }
+const entries = [...widgetTexts.Entries, ...ownTexts.Entries]
+const all = { ...texts, ...Object.fromEntries(entries.map(({ Key, Text }) => [Key, Text])) }
 
 const handlers: Record<string, unknown> = {
   'settings/theme': () => ({ name: '', colors: {} }),

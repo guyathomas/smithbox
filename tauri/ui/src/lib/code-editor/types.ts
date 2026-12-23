@@ -123,11 +123,13 @@ export interface CodeEdit<T> {
   /** With the line ending of the document. */
   text: string
   target: T
+  /** The version it was typed over, so that Rust can refuse it when somebody else has changed the document since. */
+  version: number
   /**
-   * The version it was typed over, so that Rust can refuse it when somebody else has changed the document since. Null: it
-   * was typed over this editor's own last edit, whose answer isn't there yet.
+   * It was also typed over an earlier edit of this editor whose answer isn't there yet. Then it counts too when that edit was
+   * the document's last change.
    */
-  version: number | null
+  follows: boolean
 }
 
 export interface Refusal {
@@ -184,26 +186,30 @@ export interface CodeEditorProps<T> {
   ) => readonly CompletionItem[] | Promise<readonly CompletionItem[]>
   /** What a name, a number or a whole string means. Asked once the mouse has rested on it. */
   hover?: (word: Word, signal: AbortSignal) => HoverDoc | null | Promise<HoverDoc | null>
-  /** What Ctrl+click follows. `test` runs with every move of the mouse, so it must not wait for anything. */
+  /** What Ctrl+click follows. `test` runs with every move of the mouse while Ctrl is held, so it must not wait for anything. */
   link?: { test(word: Word): boolean; open(word: Word): void }
   /** More entries for the right-click menu, above the editor's own. Null: the click was beside the text. */
   menu?: (word: Word | null) => MenuItem[]
   /**
    * The editor was left, or its text is needed now. Call the API before waiting for anything: then a save that follows has
-   * the edit in it. A promise that fails is a refusal.
+   * the edit in it. A promise that fails is a refusal. Only a text that is never edited can do without: to forbid editing for a
+   * while turn on `readonly`, which applies what was typed, and keep this.
    */
   oncommit?: (edit: CodeEdit<T>) => Promise<CommitResult>
   onstatus?: (status: EditStatus) => void
-  /** The caret is on another line, or in another text. */
+  /** The caret is on another line, or in a text from outside. */
   oncaretline?: (caret: CaretLine) => void
-  /** Text that was never applied is gone: another text took its place, or the editor was closed. */
+  /**
+   * Text that was never applied is gone: another text took its place, or the editor was closed. Left out: that is told as an
+   * error of the window.
+   */
   ondiscard?: (edit: CodeEdit<T>, refused?: Refusal) => void
 }
 
 export interface GoToOptions {
   /** Left out: after the indentation. */
   column?: number
-  /** Waits until this document is shown. */
+  /** Waits until this document is shown, unless another one is shown before. */
   key?: string
   /** Takes the keyboard. */
   focus?: boolean

@@ -5,12 +5,20 @@
   import { EditorView } from '@codemirror/view'
   import { Core, eventOf } from './core.svelte'
   import { register } from './registry'
+  import { FROM_OUTSIDE } from './replace'
   import { Session } from './session.svelte'
   import Surface from './Surface.svelte'
   import { indentOf, offsetAt, posAt, viewOf } from './text'
-  import type { CaretCause, CodeEditorProps, CommitResult, GoToOptions, Pos, TextView } from './types'
+  import type { CaretCause, CodeDoc, CodeEditorProps, CommitResult, GoToOptions, Pos, TextView } from './types'
 
   const props: CodeEditorProps<T> = $props()
+
+  // Copies, because a page may change its own in place
+  const doc = $derived.by((): CodeDoc<T> => {
+    const { key, text, version, target } = props.doc
+    return { key, text, version, target: $state.snapshot(target) as T }
+  })
+  const markers = $derived($state.snapshot(props.markers))
 
   const given = () => ({
     label: props.label,
@@ -20,19 +28,19 @@
     wrap: false,
   })
 
-  /** Where to go once this document is shown. */
+  /** Where to go if this document is shown next. */
   let jump: { line: number; options: GoToOptions } | undefined
   let caretLine = 0
 
   const core = new Core({
-    text: untrack(() => props.doc.text),
+    text: untrack(() => doc.text),
     given: () => untrack(given),
     script: () => props,
     onupdate(update) {
       const event = eventOf(update)
       if (update.docChanged) session.updated(update, event)
       const line = lineOf()
-      if (line === caretLine && !(update.docChanged && event === 'text')) return
+      if (line === caretLine && event !== FROM_OUTSIDE) return
       caretLine = line
       tellLine(causeOf(event))
     },
@@ -47,9 +55,13 @@
 
   const session: Session<T> = new Session<T>({
     core,
+    doc: untrack(() => doc),
     props: () => props,
+    markers: () => markers,
     onother() {
-      if (jump && jump.options.key === session.key) goTo(jump.line, jump.options)
+      const asked = jump
+      jump = undefined
+      if (asked?.options.key === session.key) goTo(asked.line, asked.options)
     },
   })
 
@@ -58,7 +70,7 @@
     if (event === 'select.search') return 'find'
     if (event === 'select.link') return 'link'
     if (event === 'select.goto') return 'goto'
-    if (event === 'text') return 'text'
+    if (event === FROM_OUTSIDE) return 'text'
     return event.startsWith('select') || event === 'fold' ? 'keys' : 'typing'
   }
 
@@ -76,12 +88,12 @@
   })
 
   $effect(() => {
-    const { doc } = props
-    untrack(() => session.receive(doc))
+    const now = doc
+    untrack(() => session.receive(now))
   })
 
   $effect(() => {
-    void props.markers
+    void markers
     untrack(() => session.mark())
   })
 
@@ -104,7 +116,7 @@
 
   /**
    * The caret goes to a line, from 0, which is shown a little above the middle. The keyboard stays where it is. While the
-   * editor is hidden it waits, and a newer call takes its place.
+   * editor is hidden it waits. A newer call takes its place, and another document ends it.
    */
   export function goTo(line: number, options: GoToOptions = {}) {
     jump = undefined

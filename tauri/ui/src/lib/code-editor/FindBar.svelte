@@ -44,7 +44,8 @@
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return
     event.preventDefault()
     event.stopPropagation()
-    act(event)
+    // One match for each press
+    if (!event.repeat) act(event)
   }
 </script>
 

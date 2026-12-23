@@ -1,5 +1,6 @@
 /** The list of suggestions, with real keys. */
 import { expect, test, vi } from 'vitest'
+import { cdp } from 'vitest/browser'
 import { lua } from '..'
 import type { CompletionContext, CompletionItem } from '../types'
 import { doc, keys, later, open } from './drive'
@@ -43,7 +44,7 @@ test('it opens from the second letter, and the host is asked once for a word', a
 })
 
 test('Tab and Enter take the whole word, and one undo gives it back', async () => {
-  const { click, rows, shown, chosen, screen } = await openList('x = Gt()', { complete: () => items('GetDist', 'Got') })
+  const { click, shown, chosen, screen } = await openList('x = Gt()', { complete: () => items('GetDist', 'Got') })
   await click(5)
   await keys('e')
   expect(chosen()).toBe('GetDist')
@@ -176,6 +177,23 @@ test('by hand it shows everything, also without a letter', async () => {
   await keys(ctrl(' '))
   expect(rows()).toEqual(['alpha'])
   expect(shown()).toBe('alpha beta\nalpha|')
+})
+
+test('an input method opens it for what it typed, not when that is given up', async () => {
+  const compose = (text: string) =>
+    cdp().send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length })
+  const { click, rows, shown } = await openList('alpha alp', { language: null })
+  await click(9)
+  await keys('{End}')
+  await compose('h')
+  await compose('')
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(shown()).toBe('alpha alp|')
+  expect(rows()).toEqual([])
+  await compose('h')
+  await cdp().send('Input.insertText', { text: 'h' })
+  await expect.poll(rows).toEqual(['alpha'])
+  expect(shown()).toBe('alpha alph|')
 })
 
 test('a click takes one, and the keyboard stays', async () => {

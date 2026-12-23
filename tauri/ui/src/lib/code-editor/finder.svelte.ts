@@ -127,7 +127,7 @@ export class Finder {
   async change(query: Partial<Query>) {
     this.query = { ...this.query, ...query }
     this.replaced = undefined
-    const matches = await this.refresh()
+    const matches = await this.still(this.refresh())
     if (matches) this.select(matches, nextFrom(matches, this.origin))
   }
 
@@ -137,7 +137,7 @@ export class Finder {
       return
     }
     this.replaced = undefined
-    const matches = await this.refresh()
+    const matches = await this.still(this.refresh())
     if (!matches) return
     const { from, to } = this.view().state.selection.main
     const index = forward ? nextFrom(matches, to) : lastBefore(matches, from)
@@ -147,14 +147,13 @@ export class Finder {
 
   /** Replaces the match that is selected, and goes on. Goes to the next one when none is. */
   async replace() {
-    if (this.view().state.readOnly) return
-    const matches = await this.refresh()
+    const matches = await this.still(this.refresh())
     if (!matches) return
     const { from, to } = this.view().state.selection.main
     const index = indexOf(matches, from, to)
     if (index < 0) return this.step(true)
-    const texts = await this.replacements()
-    if (!texts) return
+    const texts = await this.still(this.replacements())
+    if (!texts || this.view().state.readOnly) return
     const insert = this.view().state.toText(texts(index))
     this.view().dispatch({
       changes: { from, to, insert },
@@ -167,12 +166,11 @@ export class Finder {
 
   /** All in one step. */
   async replaceAll() {
-    if (this.view().state.readOnly) return
     const matches = await this.refresh()
     if (!matches?.from.length) return
     const texts = await this.replacements()
-    if (!texts) return
     const { state } = this.view()
+    if (!texts || state.readOnly) return
     const changes = Array.from(matches.from, (from, index) => ({
       from,
       to: matches.to[index]!,
@@ -190,6 +188,14 @@ export class Finder {
 
   end() {
     this.expressions.end()
+  }
+
+  /** An expression takes a moment. Null: meanwhile the caret has moved, or the bar was closed. */
+  private async still<R>(answer: Promise<R | null>): Promise<R | null> {
+    const { open } = this
+    const { selection } = this.view().state
+    const found = await answer
+    return this.open === open && this.view().state.selection === selection ? found : null
   }
 
   /** Searches again if the text or the question is another one. Null: overtaken, or there is nothing to go by. */

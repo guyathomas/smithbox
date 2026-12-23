@@ -87,15 +87,73 @@ test('a value that follows every key keeps caret and undo', async () => {
 test('a value from outside waits while something is typed over it', async () => {
   const { click, set, shown, press, oncommit } = await openBox()
   await click(0)
-  // Nothing typed yet: at once
-  await set({ value: 'two' })
-  expect(shown()).toBe('|two')
   await keys('x')
   await set({ value: 'three' })
-  expect(shown()).toBe('x|two')
+  expect(shown()).toBe('x|one')
   await press('Other')
-  expect(oncommit).toHaveBeenCalledExactlyOnceWith('xtwo', { id: 1 })
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith('xone', { id: 1 })
   expect(shown()).toBe('t|hree')
+})
+
+test('a value from outside waits until the box is left, also when nothing is typed', async () => {
+  const { click, set, shown, press, oncommit } = await openBox({ value: 'one two' })
+  await click(5)
+  await set({ value: 'zero one two' })
+  expect(shown()).toBe('one t|wo')
+  await press('Other')
+  expect(shown()).toBe('zero |one two')
+  expect(oncommit).not.toHaveBeenCalled()
+  // Another target doesn't wait, nor does a box that only shows something
+  await click(5)
+  await set({ value: 'other', target: { id: 2 } })
+  expect(shown()).toBe('|other')
+  await set({ readonly: true })
+  await click(2)
+  await set({ value: 'another' })
+  expect(shown()).toBe('an|other')
+})
+
+test('refused text stays when the value of the edit before it arrives only now', async () => {
+  const answers = [Promise.resolve(), Promise.reject(new Error('Too long'))]
+  answers[1]!.catch(() => {})
+  const { click, set, shown, press, screen } = await openBox({ oncommit: () => answers.shift() })
+  await click(0)
+  await keys('x')
+  finishEdits()
+  await keys('y')
+  await press('Other')
+  await expect.element(screen.getByRole('alert')).toHaveTextContent('Too long')
+  await set({ value: 'xone' })
+  expect(shown()).toBe('xy|one')
+  await expect.element(screen.getByRole('alert')).toHaveTextContent('Too long')
+  // Given up, it is the new one
+  await click(0)
+  await keys('{Escape}')
+  expect(shown().replace('|', '')).toBe('xone')
+})
+
+test('refused text is not dropped without a word', async () => {
+  const heard = vi.fn((event: PromiseRejectionEvent) => event.preventDefault())
+  window.addEventListener('unhandledrejection', heard)
+  const { click, set, shown, press, screen } = await openBox({ oncommit: () => Promise.reject(new Error('Too long')) })
+  const refuse = async () => {
+    await click(0)
+    await keys('x')
+    await press('Other')
+    await expect.element(screen.getByRole('alert')).toBeVisible()
+    expect(heard).not.toHaveBeenCalled()
+  }
+  await refuse()
+  await set({ value: 'new' })
+  expect(shown().replace('|', '')).toBe('new')
+  await vi.waitFor(() => expect(heard).toHaveBeenCalledOnce())
+  expect(heard.mock.calls[0]![0].reason).toEqual(new Error('Too long'))
+  heard.mockClear()
+  await refuse()
+  await set({ value: 'other', target: { id: 2 } })
+  await vi.waitFor(() => expect(heard).toHaveBeenCalledOnce())
+  await expect.element(screen.getByRole('alert')).not.toBeInTheDocument()
+  window.removeEventListener('unhandledrejection', heard)
 })
 
 test('the edit goes to what was selected when typing began', async () => {
@@ -150,7 +208,7 @@ test('an answer without a new value shows the old one again', async () => {
 
 test('refused text stays with the reason, to be corrected or given up', async () => {
   const refuse = () => Promise.reject(new ApiError({ code: 'Invalid', message: 'Too long', details: null }))
-  const { click, shown, press, screen, oncommit, text, set, oninput } = await openBox({ oncommit: refuse })
+  const { click, shown, press, screen, oncommit, text, oninput } = await openBox({ oncommit: refuse })
   const alert = screen.getByRole('alert')
   await click(0)
   await keys('x')
@@ -180,14 +238,6 @@ test('refused text stays with the reason, to be corrected or given up', async ()
   await keys('z{Escape}')
   expect(shown().replace('|', '')).toBe('one')
   expect(oninput).toHaveBeenLastCalledWith('one', { id: 1 })
-  await expect.element(alert).not.toBeInTheDocument()
-  // Another value takes its place
-  await click(0)
-  await keys('y')
-  await press('Other')
-  await expect.element(alert).toBeVisible()
-  await set({ value: 'new' })
-  expect(shown().replace('|', '')).toBe('new')
   await expect.element(alert).not.toBeInTheDocument()
 })
 

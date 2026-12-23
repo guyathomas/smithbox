@@ -1,5 +1,5 @@
 /** Rules about characters and lines, as the C# has them in CodeText.cs. All columns count UTF-16 units. */
-import type { Text } from '@codemirror/state'
+import type { Line, Text } from '@codemirror/state'
 import type { Pos, TextView } from './types'
 
 const LETTER = /\p{L}/u
@@ -90,9 +90,13 @@ export function posAt(text: Text, offset: number): Pos {
 }
 
 /** The offset of a place, or the nearest that exists. */
-export function offsetAt(text: Text, { line, column }: Pos): number {
-  const at = text.line(clamp(line + 1, 1, text.lines))
-  return at.from + clamp(column, 0, at.length)
+export const offsetAt = (text: Text, { line, column }: Pos): number =>
+  offsetIn(text.line(clamp(line + 1, 1, text.lines)), column)
+
+/** The offset of a column, or the nearest that the line has. Never between the two halves of a character. */
+export function offsetIn({ from, length, text }: Line, column: number): number {
+  const at = clamp(column, 0, length)
+  return from + (/[\ud800-\udbff][\udc00-\udfff]/.test(text.slice(Math.max(0, at - 1), at + 1)) ? at - 1 : at)
 }
 
 export const clamp = (value: number, least: number, most: number) => Math.max(least, Math.min(value, most))

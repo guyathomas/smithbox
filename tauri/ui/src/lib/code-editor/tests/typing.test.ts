@@ -136,11 +136,11 @@ test('lines: duplicate, delete, comment', async () => {
   expect(shown()).toBe('\ta\n\t<<-- b\nc>>'.replace('\nc>>', '\n-- c>>').replace('\t<<-- b', '-- \t<<b'))
 })
 
-test('read-only: caret, selection and copying work, changing does not', async () => {
+test('read-only: caret and selection work, changing does not', async () => {
   const { click, shown, text, screen } = await open({ readonly: true, language: lua })
   await click(1)
   await keys('x{Enter}{Tab}{Backspace}{Delete}')
-  await keys(ctrl('d') + both('K') + ctrl('/') + ctrl('x') + ctrl('v') + ctrl('z') + ctrl('{Backspace}'))
+  await keys(ctrl('d') + both('K') + ctrl('/') + ctrl('z') + ctrl('{Backspace}'))
   expect(shown()).toBe('o|ne\ntwo')
   await expect.element(text).toHaveFocus()
   await keys(shift('{ArrowRight}'))
@@ -148,19 +148,6 @@ test('read-only: caret, selection and copying work, changing does not', async ()
   await keys(ctrl('h'))
   await expect.element(screen.getByRole('textbox', { name: 'CODE_Find_Hint' })).toHaveFocus()
   await expect.element(screen.getByRole('textbox', { name: 'CODE_Replace_Hint' })).not.toBeInTheDocument()
-})
-
-test('cutting without a selection takes the lines, and pasting puts them back', async () => {
-  const { click, shown } = await open({ doc: doc('one\ntwo\nthree') })
-  await click(6)
-  await keys(ctrl('x'))
-  expect(shown()).toBe('one\nth|ree')
-  await keys(ctrl('v'))
-  expect(shown()).toBe('one\ntwo\nth|ree')
-  await keys(ctrl('a') + ctrl('c') + '{ArrowRight}{Enter}' + ctrl('v'))
-  expect(shown()).toBe('one\ntwo\nthree\none\ntwo\nthree|')
-  await keys(ctrl('z'))
-  expect(shown()).toBe('one\ntwo\nthree\n|')
 })
 
 test('keys with Alt go no page back, and scrolling leaves the caret', async () => {

@@ -1,6 +1,7 @@
 /** The find bar, with real keys. */
 import { expect, test, vi } from 'vitest'
-import { doc, keys, open } from './drive'
+import type { CompletionItem, EditStatus } from '../types'
+import { doc, keys, later, open } from './drive'
 
 const ctrl = (key: string) => `{Control>}${key}{/Control}`
 const shift = (key: string) => `{Shift>}${key}{/Shift}`
@@ -129,7 +130,7 @@ test('replace goes on to the next, and everything is one step', async () => {
   // Still in the editor all the time
   expect(oncommit).not.toHaveBeenCalled()
   await other()
-  expect(oncommit).toHaveBeenCalledExactlyOnceWith({ text: 'abc abc\nabc', target: { id: 97 }, version: 1 })
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ text: 'abc abc\nabc' }))
   await click(0)
   await keys(ctrl('z'))
   expect(shown().replace(/[|<>]/g, '')).toBe('ab ab\nab')
@@ -149,6 +150,92 @@ test('replacing by an expression, one and all', async () => {
   await press('CODE_Replace_All')
   await status().toHaveTextContent('2 replaced')
   expect(shown().replace(/[|<>]/g, '')).toBe('1a$ 2b$ 3c$')
+})
+
+async function openForExpression(props: Parameters<typeof open>[0] = {}) {
+  const page = await openFound('a1 a2\nb', {
+    oncommit: () => Promise.resolve({ state: 'applied', version: 2 }),
+    ...props,
+  })
+  await page.click(0)
+  await keys(ctrl('h'))
+  await page.press('CODE_Find_Regex_TT')
+  await page.field.fill('a\\d')
+  await page.replacement.fill('Z')
+  await page.status().toHaveTextContent('1 of 2')
+  const button = (name: string) =>
+    [...page.screen.container.querySelectorAll('button')].find((one) => one.textContent.trim() === name)!
+  return { ...page, button, text: () => page.view().state.doc.toString() }
+}
+
+test('what an expression replaces after the editor was left is applied too', async () => {
+  const states: EditStatus[] = []
+  const { button, text, oncommit } = await openForExpression({ onstatus: (status) => states.push(status) })
+  // Both before the worker can answer
+  button('CODE_Replace_All').click()
+  button('Other').focus()
+  await vi.waitFor(() => expect(text()).toBe('Z Z\nb'))
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ text: 'Z Z\nb' }))
+  await vi.waitFor(() => expect(states.at(-1)).toEqual({ focused: false, pending: false, sending: false }))
+})
+
+test('an expression replaces nothing in a text that has become read-only', async () => {
+  for (const name of ['CODE_Replace_All', 'CODE_Replace_One']) {
+    const { button, text, set, screen } = await openForExpression()
+    button(name).click()
+    await set({ readonly: true })
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(text()).toBe('a1 a2\nb')
+    await screen.unmount()
+  }
+})
+
+test('an answer after the bar was closed leaves the caret where it is', async () => {
+  const { click, field, press, shown } = await openFound('one a1 two')
+  await click(0)
+  await keys(ctrl('f'))
+  await press('CODE_Find_Regex_TT')
+  const post = vi.spyOn(Worker.prototype, 'postMessage').mockImplementation(function (this: Worker, message: unknown) {
+    const { id } = message as { id: number }
+    const data = { id, state: 'done', from: Uint32Array.of(4), to: Uint32Array.of(6), replacements: [] }
+    setTimeout(() => this.onmessage?.(new MessageEvent('message', { data })), 150)
+  })
+  await field.fill('a\\d')
+  await keys('{Escape}{End}')
+  await new Promise((resolve) => setTimeout(resolve, 250))
+  post.mockRestore()
+  expect(shown()).toBe('one a1 two|')
+})
+
+test('a search that can not be started is not one without matches', async () => {
+  const { click, field, press, status } = await openFound('a1')
+  await click(0)
+  await keys(ctrl('f'))
+  await press('CODE_Find_Regex_TT')
+  const post = vi.spyOn(Worker.prototype, 'postMessage').mockImplementation(function (this: Worker) {
+    setTimeout(() => this.onerror?.(new Event('error') as ErrorEvent))
+  })
+  await field.fill('a\\d')
+  await status().toHaveTextContent('CODE_Find_Status_Invalid')
+  await field.hover()
+  await expect.poll(() => document.body.textContent).toContain('CODE_Find_Failed')
+  post.mockRestore()
+})
+
+test('the list of suggestions gives way to the bar', async () => {
+  const answer = later<CompletionItem[]>()
+  const { click, screen, field } = await openFound('alpha\nal', { complete: () => answer.promise })
+  const list = screen.getByRole('listbox')
+  await click(8)
+  await keys('{End}p')
+  await expect.element(list).toBeVisible()
+  await keys(ctrl('f'))
+  await expect.element(field).toHaveFocus()
+  await expect.element(list).not.toBeInTheDocument()
+  // Also what the host gives only now
+  answer.give([{ label: 'alps', kind: 'function' }])
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  await expect.element(list).not.toBeInTheDocument()
 })
 
 test('it follows the text, and a text from outside', async () => {

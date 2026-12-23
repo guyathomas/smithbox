@@ -34,22 +34,26 @@
   let status = $state.raw<EditStatus>()
   let editor = $state<ReturnType<typeof CodeEditor<string>>>()
 
+  /** The versions that the editor's own edits made last. */
+  const own: Record<string, number> = {}
+
   const change = (key: string, text: string) => {
     const doc = { ...docs[key]!, text, version: docs[key]!.version + 1 }
     docs = { ...docs, [key]: doc }
     return doc.version
   }
 
-  async function commit({ text, target, version }: CodeEdit<string>): Promise<CommitResult> {
+  async function commit({ text, target, version, follows }: CodeEdit<string>): Promise<CommitResult> {
     const lines = text.split('\n')
     const view: TextView = { lineCount: lines.length, line: (at) => lines[at]!, toString: () => text }
     await new Promise((resolve) => setTimeout(resolve, 200))
-    if (version !== null && version !== docs[target]!.version) {
+    const now = docs[target]!.version
+    if (version !== now && !(follows && own[target] === now)) {
       return { state: 'refused', message: 'Somebody else has changed the script.' }
     }
     const refused = check(view)
     log = refused ? `Refused: ${target}` : `Applied: ${target}`
-    return refused ?? { state: 'applied', version: change(target, text) }
+    return refused ?? { state: 'applied', version: (own[target] = change(target, text)) }
   }
 
   const isFunction = ({ text }: Word) => script.includes(`function ${text}(`)

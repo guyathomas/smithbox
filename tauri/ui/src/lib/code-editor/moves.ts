@@ -1,4 +1,5 @@
 /** Moving the carets, as far as CodeMirror does it by other rules than the C#, and past closed folds. */
+import { cursorLineDown, cursorLineUp, cursorPageDown, cursorPageUp } from '@codemirror/commands'
 import { EditorSelection, EditorState, Transaction, type SelectionRange } from '@codemirror/state'
 import { Direction, type Command, type EditorView } from '@codemirror/view'
 import { wordFrom } from './edits'
@@ -33,7 +34,7 @@ const sideways =
   (view: EditorView) =>
     move(view, extend, 'select.step', (range) => {
       const forward = right === (view.textDirectionAt(range.head) === Direction.LTR)
-      if (!range.empty && !extend && step === byChar) return EditorSelection.cursor(forward ? range.to : range.from)
+      if (!range.empty && !extend) return EditorSelection.cursor(forward ? range.to : range.from)
       return stepOver(view.state, step(view, range, forward), forward)
     })
 
@@ -45,6 +46,23 @@ export const charLeft = (extend: boolean): Command => sideways(false, extend, by
 export const charRight = (extend: boolean): Command => sideways(true, extend, byChar)
 export const wordLeftward = (extend: boolean): Command => sideways(false, extend, byWord)
 export const wordRightward = (extend: boolean): Command => sideways(true, extend, byWord)
+
+/** Up from where a selection starts and down from where it ends. CodeMirror's own commands would stop there. */
+const vertically =
+  (command: Command, down: boolean): Command =>
+  (view) => {
+    const { ranges, mainIndex } = view.state.selection
+    if (ranges.some(({ empty }) => !empty)) {
+      const carets = ranges.map((range) => (range.empty ? range : EditorSelection.cursor(down ? range.to : range.from)))
+      view.dispatch({ selection: EditorSelection.create(carets, mainIndex), userEvent: 'select' })
+    }
+    return command(view)
+  }
+
+export const lineUp = vertically(cursorLineUp, false)
+export const lineDown = vertically(cursorLineDown, true)
+export const pageUp = vertically(cursorPageUp, false)
+export const pageDown = vertically(cursorPageDown, true)
 
 /** To the start or the end of the text, with one caret. */
 export const toEnd =

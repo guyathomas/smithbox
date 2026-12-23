@@ -127,15 +127,23 @@
     return true
   }
 
-  /** Shows the value, unless something is typed over it, or the edit that was sent isn't in it yet. */
+  /**
+   * Shows the value, unless something is typed over it, or the edit that was sent isn't in it yet. The text of the same target
+   * isn't changed under the user's hands.
+   */
   function follow() {
     if (gone || typed) return
     const other = shown !== whose
-    if (other || sent?.value !== value) {
+    const text = view.state.toText(value)
+    // It can also be the edit before that one, which arrives only now
+    if (sent && !other && text.eq(sent.before)) sent.value = value
+    if (other || (sent?.value !== value && (!core.focused || readonly))) {
+      const lost = !text.eq(view.state.doc) && sent?.error
       forget()
-      const text = view.state.toText(value)
       shown = whose
       if (other || !text.eq(view.state.doc)) core.replace(text, !other)
+      // The box can't show it any more, so it goes to the window's unhandledrejection
+      if (lost) void Promise.reject(new Error(lost))
     }
     problem = sent?.error
   }

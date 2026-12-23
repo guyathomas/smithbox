@@ -199,6 +199,20 @@ test('going to a line waits for its document and for being seen', async () => {
   expect(shown().startsWith('|')).toBe(true)
 })
 
+test('going to a line is given up when another document is shown', async () => {
+  const { handle, set, shown } = await open({ doc: doc('a\nb\nc'), hidden: true })
+  handle().goTo(2)
+  await set({ doc: doc('d\ne\nf', 1, 'b') })
+  await set({ hidden: false })
+  await measured()
+  expect(shown()).toBe('|d\ne\nf')
+  handle().goTo(1, { key: 'c' })
+  await set({ doc: doc('a\nb\nc') })
+  await set({ doc: doc('g\nh', 1, 'c') })
+  await measured()
+  expect(shown()).toBe('|g\nh')
+})
+
 test('the place in the text is still there after it was hidden', async () => {
   const { set, view, screen } = await open({ doc: doc('x\n'.repeat(300)) })
   await measured()
@@ -234,6 +248,10 @@ test('the line of the caret is told with what moved it', async () => {
   expect(told).toHaveBeenLastCalledWith(2, 'goto', false, true)
   await set({ doc: doc('z', 1, 'b') })
   expect(told).toHaveBeenLastCalledWith(0, 'text', false, false)
+  // Also when nothing of it can be seen
+  told.mockClear()
+  await set({ doc: doc('z', 1, 'c') })
+  expect(told).toHaveBeenCalledExactlyOnceWith(0, 'text', false, false)
 })
 
 test('the settings count at once and for every editor', async () => {

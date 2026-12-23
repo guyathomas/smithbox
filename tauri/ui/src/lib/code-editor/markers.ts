@@ -1,7 +1,7 @@
 /** Problems shown in the text: a line under them, the line washed in their colour, and a bar beside the numbers. */
 import { RangeSet, RangeSetBuilder, StateEffect, StateField, type EditorState, type Text } from '@codemirror/state'
 import { Decoration, EditorView, GutterMarker, gutterLineClass, WidgetType } from '@codemirror/view'
-import { classOf, clamp } from './text'
+import { clamp, runAt } from './text'
 import type { CodeMarker } from './types'
 
 export type Severity = CodeMarker['severity']
@@ -14,16 +14,12 @@ export interface PlacedMarker {
   message: string
 }
 
-/** Where a marker stands in a text. An empty one marks the word there, or one character if there is none. */
+/** Where a marker stands in a text. An empty one marks what is of one kind from there on: a word, or signs in a row. */
 export function placed(doc: Text, { line, column, endColumn, severity, message }: CodeMarker): PlacedMarker {
   const at = doc.line(clamp(line + 1, 1, doc.lines))
   const start = clamp(column, 0, at.length)
   let end = clamp(endColumn ?? 0, 0, at.length)
-  if (end <= start) {
-    end = start
-    while (end < at.length && classOf(at.text[end]!) === 'word') end++
-    if (end === start && end < at.length) end++
-  }
+  if (end <= start) end = start < at.length ? runAt(at.text, start).end : start
   return { from: at.from + start, to: at.from + end, severity, message }
 }
 

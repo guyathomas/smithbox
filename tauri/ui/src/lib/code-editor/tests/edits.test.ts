@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import {
-  deleteIndent,
+  deleteAfter,
+  deleteBefore,
   deleteLines,
   deleteWordAfter,
   deleteWordBefore,
@@ -58,15 +59,35 @@ test.each([
   ['        |a', '    |a'],
   ['      |a', '    |a'],
   ['  |a', '|a'],
+  // Each caret by itself
+  ['    |a\n        |b\nc|', '|a\n    |b\n|'],
 ])('Backspace in the indentation: %j', (before, after) => {
-  expect(run(deleteIndent, before, { spaces: true })).toBe(after)
-  // The key goes on to the next command
-  expect(run(deleteIndent, before)).toBe(before)
+  expect(run(deleteBefore, before, { spaces: true })).toBe(after)
+  if (!before.includes('\n')) expect(run(deleteBefore, before)).toBe(before.replace(' |', '|'))
 })
 
-test('Backspace elsewhere takes one character', () => {
-  for (const text of ['\t    |', 'a    |', '|a', '  <<  >>'])
-    expect(run(deleteIndent, text, { spaces: true })).toBe(text)
+test.each([
+  // Not in the indentation, or with tabs: one character
+  ['\t    |', '\t   |'],
+  ['a    |', 'a   |'],
+  ['  <<  >>', '  |'],
+  ['|a', '|a'],
+  ['a\n|b', 'a|b'],
+  ['a\u{1F600}|', 'a|'],
+  // A mark over a letter by itself
+  ['e\u0301|', 'e|'],
+])('Backspace elsewhere: %j', (before, after) => {
+  expect(run(deleteBefore, before, { spaces: true })).toBe(after)
+})
+
+test.each([
+  ['|    a', '|   a'],
+  ['a|\nb', 'a|b'],
+  ['a|', 'a|'],
+  ['|\u{1F600}a', '|a'],
+  ['a<<b>>c|d', 'a|c|'],
+])('Delete: %j', (before, after) => {
+  expect(run(deleteAfter, before, { spaces: true })).toBe(after)
 })
 
 test.each([
@@ -118,6 +139,8 @@ test.each([
   ['a|', '|'],
   ['x\n<<a\n>>b', 'x\n|b'],
   ['a|b\nc\nde|\nfgh', 'c|\nfg|h'],
+  // Not between the halves of a character
+  ['abc|\nab\u{1F600}c', 'ab|\u{1F600}c'],
 ])('Ctrl+Shift+K: %j', (before, after) => {
   expect(run(deleteLines, before)).toBe(after)
 })

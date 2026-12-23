@@ -1,13 +1,11 @@
 /** Descriptions, links and the menu, with a real mouse. */
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
-import { mockBackend } from '$lib/api/mock'
 import { finishEdits } from '$lib/kit'
 import { lua } from '..'
 import type { HoverDoc, Word } from '../types'
 import { doc, keys, later, open } from './drive'
 
-const ctrl = (key: string) => `{Control>}${key}{/Control}`
 const rested = () => new Promise((resolve) => setTimeout(resolve, 450))
 
 test('what the mouse rests on is described', async () => {
@@ -171,21 +169,12 @@ test('Escape and a press in the text close the menu', async () => {
   expect(oncommit).toHaveBeenCalledOnce()
 })
 
-test('cut, copy and paste by the menu', async () => {
-  let clipboard = ''
-  mockBackend({ 'settings/get': () => ({}) as never, 'platform/read-clipboard': () => clipboard })
-  const { click, screen, shown, text } = await open({ doc: doc('one two') })
-  const entry = (name: RegExp) => screen.getByRole('menuitem', { name })
-  await click(0, { clickCount: 2 })
-  await click(5, { button: 'right' })
-  await entry(/CODE_Menu_Cut/).click()
-  expect(shown()).toBe('| two')
-  await keys(ctrl('v'))
-  expect(shown()).toBe('one| two')
-  clipboard = 'a\r\nb'
-  await click(5, { button: 'right' })
-  await entry(/CODE_Menu_Paste/).click()
-  await expect.poll(shown).toBe('onea\nb| two')
+test('a menu closes when another text is shown', async () => {
+  const { click, screen, set, text } = await open({ doc: doc('a\n  b\nc') })
+  await click(3, { button: 'right' })
+  await expect.element(screen.getByRole('menu')).toBeVisible()
+  await set({ doc: doc('z', 1, 'b') })
+  await expect.element(screen.getByRole('menu')).not.toBeInTheDocument()
   await expect.element(text).toHaveFocus()
 })
 

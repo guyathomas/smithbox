@@ -2,20 +2,12 @@
 import {
   cursorLineBoundaryBackward,
   cursorLineBoundaryForward,
-  cursorLineDown,
-  cursorLineUp,
-  cursorPageDown,
-  cursorPageUp,
-  deleteCharBackwardStrict,
-  deleteCharForward,
-  redo,
   selectLineBoundaryBackward,
   selectLineBoundaryForward,
   selectLineDown,
   selectLineUp,
   selectPageDown,
   selectPageUp,
-  undo,
 } from '@codemirror/commands'
 import {
   Compartment,
@@ -40,10 +32,11 @@ import {
 import { type Anchor, type MenuItem } from '$lib/kit'
 import { leaveField } from '$lib/kit/focus'
 import { bracketBoxes, goToBracket } from './brackets'
+import { clipboard } from './clipboard'
 import { Completion } from './completion.svelte'
 import {
-  cutKeepsColumn,
-  deleteIndent,
+  deleteAfter,
+  deleteBefore,
   deleteLines,
   deleteWordAfter,
   deleteWordBefore,
@@ -58,27 +51,32 @@ import { Finder, matchMarks } from './finder.svelte'
 import { folding, foldHere, unfoldHere } from './folds'
 import { charAt, wordAt } from './hits'
 import { Hover } from './hover.svelte'
-import { Links } from './links'
+import { Links, withCtrl } from './links'
 import { lineDirections } from './directions'
 import { caretNumbers, currentRow, lineNumber, theme } from './look'
 import { markers } from './markers'
 import { menuItems } from './menu'
+import { pressForLines } from './mouse'
 import {
   charLeft,
   charRight,
+  lineDown,
+  lineUp,
   outsideOfFolds,
+  pageDown,
+  pageUp,
   scrollLines,
   selectAll,
   toEnd,
   wordLeftward,
   wordRightward,
 } from './moves'
-import { replaceText } from './replace'
+import { FROM_OUTSIDE, replaceText } from './replace'
 import { settings } from './settings.svelte'
 import { clamp } from './text'
 import { highlighting, languageOf } from './tokens'
 import type { CodeEditorProps, Language, Word } from './types'
-import { sealStep, undoSteps } from './undo'
+import { redo, sealStep, undo, undoSteps } from './undo'
 
 /** What can change while the text is shown. */
 export interface Given {
@@ -148,7 +146,7 @@ export class Core {
           this.keys(),
           EditorState.allowMultipleSelections.of(true),
           undoSteps,
-          cutKeepsColumn,
+          clipboard,
           highlighting,
           bracketBoxes,
           matchMarks,
@@ -260,8 +258,12 @@ export class Core {
   /** Shows another text. `rewritten`: it is the same document, so that what the user sees shall stay as it is. */
   replace(text: Text, rewritten: boolean) {
     const { scrollTop: top, scrollLeft: left } = this.view.scrollDOM
-    if (!rewritten) this.scrolled = { top: 0, left: 0 }
-    else if (this.visible) this.scrolled = { top, left }
+    this.closeMenu()
+    this.closeTips()
+    if (!rewritten) {
+      this.whenShown = undefined
+      this.scrolled = { top: 0, left: 0 }
+    } else if (this.visible) this.scrolled = { top, left }
     replaceText(this.view, text, rewritten, this.scrolled)
   }
 
@@ -276,6 +278,8 @@ export class Core {
       if (this.focused || this.root?.contains(came)) this.view.focus()
       return
     }
+    // In the find bar. The list belongs to typing in the text
+    if (!this.view.contentDOM.contains(target)) this.closeTips()
     if (this.focused) return
     this.focused = true
     this.options.onfocus(true)
@@ -292,10 +296,15 @@ export class Core {
     if (!this.focused) return
     this.focused = false
     this.menu = undefined
-    this.completion?.close()
-    this.hover?.close()
+    this.closeTips()
     sealStep(this.view)
     this.options.onfocus(false)
+  }
+
+  /** What opens over the text by itself. */
+  private closeTips() {
+    this.completion?.close()
+    this.hover?.close()
   }
 
   /** Gives the keyboard back to what is around the editor. */
@@ -337,7 +346,7 @@ export class Core {
         event.stopPropagation()
         return true
       }
-      if (event.key !== 'Escape' || event.ctrlKey || event.metaKey) return false
+      if (event.key !== 'Escape' || withCtrl(event)) return false
       this.escape(event)
       return event.defaultPrevented
     }
@@ -353,21 +362,28 @@ export class Core {
         return true
       }
     }
-    const all: KeyBinding[] = [
+    const plain: KeyBinding[] = [
       { key: 'Enter', run: newLine, shift: newLine },
-      { key: 'Backspace', run: deleteIndent, shift: deleteIndent },
-      { key: 'Backspace', run: deleteCharBackwardStrict, shift: deleteCharBackwardStrict },
-      { key: 'Delete', run: deleteCharForward, shift: deleteCharForward },
-      { key: 'Mod-Backspace', run: deleteWordBefore },
-      { key: 'Mod-Delete', run: deleteWordAfter },
+      { key: 'Backspace', run: deleteBefore, shift: deleteBefore },
+      { key: 'Delete', run: deleteAfter, shift: deleteAfter },
+      { key: 'ArrowLeft', run: charLeft(false), shift: charLeft(true) },
+      { key: 'ArrowRight', run: charRight(false), shift: charRight(true) },
+      { key: 'ArrowUp', run: lineUp, shift: selectLineUp },
+      { key: 'ArrowDown', run: lineDown, shift: selectLineDown },
+      { key: 'PageUp', run: pageUp, shift: selectPageUp },
+      { key: 'PageDown', run: pageDown, shift: selectPageDown },
+      { key: 'Home', run: cursorLineBoundaryBackward, shift: selectLineBoundaryBackward },
+      { key: 'End', run: cursorLineBoundaryForward, shift: selectLineBoundaryForward },
+    ]
+    const all: KeyBinding[] = [
+      // Alt does nothing here, and must not go back a page. AltGr, which arrives as Ctrl and Alt, can still be held after a bracket
+      ...['', 'Alt-', 'Ctrl-Alt-'].flatMap((held) => plain.map((binding) => ({ ...binding, key: held + binding.key }))),
+      { key: 'Mod-Backspace', run: deleteWordBefore, shift: deleteWordBefore },
+      { key: 'Mod-Delete', run: deleteWordAfter, shift: deleteWordAfter },
       { key: 'Mod-ArrowLeft', run: wordLeftward(false), shift: wordLeftward(true) },
       { key: 'Mod-ArrowRight', run: wordRightward(false), shift: wordRightward(true) },
       { key: 'Mod-ArrowUp', run: scrollLines(-1) },
       { key: 'Mod-ArrowDown', run: scrollLines(1) },
-      { key: 'PageUp', run: cursorPageUp, shift: selectPageUp },
-      { key: 'PageDown', run: cursorPageDown, shift: selectPageDown },
-      { key: 'Home', run: cursorLineBoundaryBackward, shift: selectLineBoundaryBackward },
-      { key: 'End', run: cursorLineBoundaryForward, shift: selectLineBoundaryForward },
       { key: 'Mod-Home', run: toEnd(false, false), shift: toEnd(false, true) },
       { key: 'Mod-End', run: toEnd(true, false), shift: toEnd(true, true) },
       { key: 'Mod-a', run: selectAll },
@@ -381,15 +397,6 @@ export class Core {
       { key: 'Mod-h', run: find(true) },
       { key: 'F3', run: step(true), shift: step(false) },
     ]
-    for (const alt of ['', 'Alt-']) {
-      // Alt does nothing here, and must not go back a page
-      all.push(
-        { key: `${alt}ArrowLeft`, run: charLeft(false), shift: charLeft(true) },
-        { key: `${alt}ArrowRight`, run: charRight(false), shift: charRight(true) },
-        { key: `${alt}ArrowUp`, run: cursorLineUp, shift: selectLineUp },
-        { key: `${alt}ArrowDown`, run: cursorLineDown, shift: selectLineDown },
-      )
-    }
     if (this.options.script) {
       all.push(
         { key: 'Tab', run: tab, shift: outdent },
@@ -408,6 +415,14 @@ export class Core {
       Prec.highest(EditorView.domEventHandlers({ keydown: onkeydown })),
       // Also when there is nothing to undo or to move: no key of the text does something else as well
       keymap.of(all.map((binding) => ({ ...binding, preventDefault: true }))),
+      EditorView.domEventHandlers({
+        beforeinput({ inputType }, view) {
+          if (inputType === 'historyUndo') undo(view)
+          if (inputType === 'historyRedo') redo(view)
+          // What else the browser would do to the page by itself, and CodeMirror doesn't expect
+          return /^(history|format|delete(Entire)?(Soft|Hard)Line)/.test(inputType)
+        },
+      }),
     ]
   }
 
@@ -416,27 +431,31 @@ export class Core {
   private pointer(): Extension {
     /** Shift and Alt only mean something in a text that has the keyboard already. */
     let active = false
+    const adds = (event: MouseEvent) => active && event.altKey && !event.ctrlKey
     return [
-      EditorView.clickAddsSelectionRange.of((event) => active && event.altKey && !event.ctrlKey),
+      EditorView.clickAddsSelectionRange.of(adds),
+      pressForLines,
       // Selected text can't be dragged: a press in it starts another selection
       EditorView.dragMovesSelection.of(() => false),
       EditorView.domEventHandlers({
         dragstart: () => true,
         drop: () => true,
         mousedown: (event, view) => {
-          this.completion?.close()
-          this.hover?.close()
-          active = view.hasFocus
+          this.closeTips()
+          active = this.focused
           // The caret and what is selected stay
           if (event.button === 2) return true
-          if (event.button === 0 && event.shiftKey && !active) {
+          if (event.button === 0 && event.shiftKey && !adds(event)) {
+            // From the last caret, without the others
             const at = view.posAtCoords({ x: event.clientX, y: event.clientY }, false)
-            view.dispatch({ selection: { anchor: at }, userEvent: 'select.pointer' })
+            const { main } = view.state.selection
+            view.dispatch({ selection: active ? main : { anchor: at }, userEvent: 'select.pointer' })
           }
           return false
         },
-        compositionend: () => {
-          // What was put together is typed only now
+        compositionend: ({ data }) => {
+          // What was put together is typed only now. Nothing: it was given up
+          if (!data) return
           queueMicrotask(() => {
             const { main } = this.view.state.selection
             this.completion?.typed(this.view.state.sliceDoc(main.head - 1, main.head))
@@ -458,8 +477,7 @@ export class Core {
     if (!view.dom.contains(event.target as Node)) return
     event.preventDefault()
     event.stopPropagation()
-    this.completion?.close()
-    this.hover?.close()
+    this.closeTips()
     const { head } = view.state.selection.main
     // By the menu key: at the caret
     const byKey = event.button !== 2
@@ -488,6 +506,8 @@ export class Core {
     this.finder.updated(update)
     if (update.docChanged) this.hover?.close()
     if (update.docChanged || update.selectionSet) this.options.onupdate(update)
+    // What takes a moment, such as replacing by an expression, can come when the editor was left already
+    if (update.docChanged && !this.focused && eventOf(update) !== FROM_OUTSIDE) this.options.onfocus(false)
   }
 }
 

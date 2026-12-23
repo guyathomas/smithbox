@@ -2,6 +2,7 @@
 import { ChangeSet, type ChangeDesc, type Text } from '@codemirror/state'
 import type { ViewUpdate } from '@codemirror/view'
 import { ApiError } from '$lib/api'
+import { t } from '$lib/kit'
 import type { Core } from './core.svelte'
 import { placed, setMarkers, type PlacedMarker } from './markers'
 import { FROM_OUTSIDE } from './replace'
@@ -10,7 +11,9 @@ import type { CodeDoc, CodeEdit, CodeEditorProps, CodeMarker, CommitResult, Edit
 
 /** A text that Rust has, or had. */
 interface Known<T> {
-  doc: CodeDoc<T>
+  key: string
+  version: number
+  target: T
   text: Text
   /** The line ending an edit of it gets. */
   ending: string
@@ -37,10 +40,15 @@ interface Refused<T> {
 
 export interface SessionOptions<T> {
   core: Core
-  props: () => CodeEditorProps<T>
+  /** The one `core` shows. */
+  doc: CodeDoc<T>
+  props: () => Pick<CodeEditorProps<T>, 'readonly' | 'oncommit' | 'onstatus' | 'ondiscard'>
+  markers: () => CodeEditorProps<T>['markers']
   /** Another document is shown. */
   onother: () => void
 }
+
+const AWAY: EditStatus = { focused: false, pending: false, sending: false }
 
 export class Session<T> {
   /** The last text that is known to be in Rust: from outside, or by an edit that was applied. */
@@ -53,17 +61,18 @@ export class Session<T> {
   private waiting?: Known<T>
   /** To whom the text belonged when typing began. */
   private typed?: { target: T }
-  private told: EditStatus = { focused: false, pending: false, sending: false }
+  private told = AWAY
+  private received: CodeDoc<T>
 
   constructor(private readonly options: SessionOptions<T>) {
-    const { doc } = options.props()
-    this.base = { doc, text: this.shown, ending: lineEnding(doc.text) }
+    this.received = options.doc
+    this.base = known(options.doc, this.shown)
     this.since = nothing(this.shown)
     this.mark()
   }
 
   get key() {
-    return this.base.doc.key
+    return this.base.key
   }
 
   get pending() {
@@ -81,7 +90,7 @@ export class Session<T> {
   /** After every change of the text. */
   updated({ changes }: ViewUpdate, event: string | undefined) {
     if (event === FROM_OUTSIDE) return
-    this.typed ??= { target: $state.snapshot(this.base.doc.target) as T }
+    this.typed ??= { target: this.base.target }
     this.since = this.since.composeDesc(changes.desc)
     for (const flight of this.flights) flight.since = flight.since.composeDesc(changes.desc)
     if (this.refused) this.refused.since = this.refused.since.composeDesc(changes.desc)
@@ -106,7 +115,7 @@ export class Session<T> {
     const last = this.flights.at(-1)
     if ((last ?? this.base).text.eq(text)) return last?.answer
     if (!oncommit) return undefined
-    const edit: CodeEdit<T> = this.edit(last ? null : this.base.doc.version)
+    const edit = this.edit()
     this.typed = undefined
     const flight: Flight<T> = { edit, text, since: nothing(text), answer: undefined!, orphan: false }
     this.flights.push(flight)
@@ -130,30 +139,19 @@ export class Session<T> {
   left() {
     void this.send()
     this.settle()
-    this.tell()
   }
 
   /** `doc` is another one. */
   receive(doc: CodeDoc<T>) {
-    if (doc === this.base.doc) return
-    const text = this.options.core.view.state.toText(doc.text)
-    const known = { doc, text, ending: lineEnding(doc.text) }
-    if (doc.key !== this.key) {
+    if (doc === this.received) return
+    this.received = doc
+    const now = known(doc, this.options.core.view.state.toText(doc.text))
+    if (now.key !== this.key) {
       this.part()
-      this.show(known, false)
+      this.show(now, false)
       this.options.onother()
-    } else if (doc.version < this.base.doc.version) {
-      // From before this editor's own last edit
-      return
-    } else if (text.eq(this.base.text)) {
-      this.base = known
-      this.waiting = undefined
-    } else {
-      this.waiting = known
-      this.settle()
-    }
-    this.mark()
-    this.tell()
+    } else this.waiting = now
+    this.settle()
   }
 
   /** Forgets what was typed. */
@@ -161,18 +159,18 @@ export class Session<T> {
     if (!this.pending && !this.waiting) return
     this.flights = []
     this.show(this.waiting ?? this.base, true)
-    this.mark()
-    this.tell()
+    this.settle()
   }
 
   /** The editor is taken down. */
   end() {
     this.part()
+    this.report(AWAY)
   }
 
   /** `markers` are others, or belong to the text only now. */
   mark() {
-    const { markers } = this.options.props()
+    const markers = this.options.markers()
     let found: PlacedMarker[] = []
     const place = (items: readonly CodeMarker[], text: Text, since: ChangeDesc) =>
       items.map((marker) => {
@@ -182,31 +180,36 @@ export class Session<T> {
       })
     // As long as an edit is refused, only what is wrong with it counts
     if (this.refused) found = place(this.refused.markers, this.refused.text, this.refused.since)
-    else if (markers?.version === this.base.doc.version) found = place(markers.items, this.base.text, this.since)
+    else if (markers?.version === this.base.version) found = place(markers.items, this.base.text, this.since)
     this.options.core.view.dispatch({ effects: setMarkers.of(found) })
   }
 
   tell() {
-    const { refused, told } = this
-    const status: EditStatus = {
+    const { refused } = this
+    this.report({
       focused: this.options.core.focused,
       pending: this.pending,
       sending: this.flights.length > 0,
       ...(refused && { refused: refused.refusal }),
-    }
+    })
+  }
+
+  private report(status: EditStatus) {
+    const { told } = this
     const same = (Object.keys({ ...told, ...status }) as (keyof EditStatus)[]).every((key) => told[key] === status[key])
     if (same) return
     this.told = status
     this.options.props().onstatus?.(status)
   }
 
-  private edit(version: number | null): CodeEdit<T> {
-    const { doc, ending } = this.base
+  private edit(): CodeEdit<T> {
+    const { version, ending } = this.base
     const text = this.shown
     return {
       text: text.sliceString(0, text.length, ending),
-      target: this.typed ? this.typed.target : ($state.snapshot(doc.target) as T),
+      target: (this.typed ?? this.base).target,
       version,
+      follows: this.flights.length > 0,
     }
   }
 
@@ -219,7 +222,7 @@ export class Session<T> {
     if (at < 0) return
     this.flights = this.flights.slice(at + 1)
     if (result.state !== 'refused') {
-      this.base = { ...this.base, doc: { ...this.base.doc, version: result.version }, text: flight.text }
+      this.base = { ...this.base, version: result.version, text: flight.text }
       this.since = flight.since
       this.refused = undefined
     } else if (!this.flights.length && this.pending) {
@@ -232,25 +235,34 @@ export class Session<T> {
     }
     if (!this.pending) this.refused = undefined
     this.settle()
+  }
+
+  /** Brings everything in line with what is known by now. */
+  private settle() {
+    this.take()
     this.mark()
     this.tell()
   }
 
-  /** Shows what came from outside, as soon as that takes nothing away from under the user's hands. */
-  private settle() {
-    const { waiting } = this
+  /** Takes the text from outside, as soon as that takes nothing away from under the user's hands. */
+  private take() {
+    const { waiting, base } = this
+    // The answer says whether the edit is in it
     if (!waiting || this.flights.length) return
-    if (waiting.doc.version < this.base.doc.version) {
+    if (waiting.version < base.version) {
       this.waiting = undefined
     } else if (waiting.text.eq(this.shown)) {
       this.base = waiting
       this.since = nothing(this.shown)
       this.waiting = this.refused = this.typed = undefined
-      this.mark()
+    } else if (waiting.text.eq(base.text)) {
+      this.base = waiting
+      this.waiting = undefined
     } else if (!this.options.core.focused || this.options.props().readonly) {
-      if (this.pending) this.lose(this.refused?.edit ?? this.edit(this.base.doc.version), this.refused?.refusal)
+      // This editor's own edit, only written anew by Rust: what was typed after it still counts
+      if (this.pending && waiting.version === base.version) return
+      if (this.pending) this.lose(this.refused?.edit ?? this.edit(), this.refused?.refusal)
       this.show(waiting, true)
-      this.mark()
     }
   }
 
@@ -264,9 +276,8 @@ export class Session<T> {
   /** What was typed goes to its document, although it isn't shown any more. What was refused already is given up. */
   private part() {
     const { refused } = this
-    const { version } = this.base.doc
     if (refused && !this.flights.length && refused.text.eq(this.shown)) this.lose(refused.edit, refused.refusal)
-    else if (this.pending && !this.options.props().oncommit) this.lose(this.edit(version), undefined)
+    else if (this.pending && !this.options.props().oncommit) this.lose(this.edit(), undefined)
     else void this.send()
     const last = this.flights.at(-1)
     if (last) last.orphan = true
@@ -277,9 +288,16 @@ export class Session<T> {
     const { ondiscard } = this.options.props()
     if (ondiscard) ondiscard(edit, refusal)
     // Nobody else tells the user, so it goes to the window's unhandledrejection
-    else if (refusal) void Promise.reject(new Error(refusal.message))
+    else void Promise.reject(new Error(refusal?.message ?? t('CODE_Not_Applied')))
   }
 }
 
+const known = <T>({ key, version, target, text: written }: CodeDoc<T>, text: Text): Known<T> => ({
+  key,
+  version,
+  target,
+  text,
+  ending: lineEnding(written),
+})
 const nothing = (text: Text): ChangeDesc => ChangeSet.empty(text.length).desc
 const refusalOf = ({ message, at }: Refusal): Refusal => (at ? { message, at } : { message })

@@ -1,13 +1,17 @@
 /** When what was typed is sent, to what, and what happens to it when Rust says no. */
+import { tick } from 'svelte'
 import { expect, test, vi } from 'vitest'
+import { page } from 'vitest/browser'
+import { render } from 'vitest-browser-svelte'
 import { finishEdits } from '$lib/kit'
 import { flushCodeEditors, pendingCodeEdits } from '..'
 import type { CodeDoc, CodeEdit, CommitResult, EditStatus, Refusal } from '../types'
 import { doc, keys, later, open, type Target } from './drive'
+import LiveHost from './LiveHost.svelte'
 
 const applied = (version: number): CommitResult => ({ state: 'applied', version })
 const refused = (message = 'no', at?: Refusal['at']): CommitResult => ({ state: 'refused', message, at })
-const edit = (text: string, version: number | null = 1, id = 97) => ({ text, target: { id }, version })
+const edit = (text: string, version = 1, id = 97, follows = false) => ({ text, target: { id }, version, follows })
 
 /** Rust, whose answers come one after the other. */
 function rust(...answers: CommitResult[]) {
@@ -135,7 +139,7 @@ test('typing over an edit that has no answer yet', async () => {
   expect(handle().flush()).toBe(sent)
   await keys('y')
   finishEdits()
-  expect(oncommit.mock.calls).toEqual([[edit('xone\ntwo')], [edit('xyone\ntwo', null)]])
+  expect(oncommit.mock.calls).toEqual([[edit('xone\ntwo')], [edit('xyone\ntwo', 1, 97, true)]])
   first.give(applied(2))
   await settled()
   expect(handle().flush()).toBeUndefined()
@@ -154,7 +158,7 @@ test('typed back while an edit is on its way: that has to be sent as well', asyn
   finishEdits()
   await keys('{Backspace}')
   finishEdits()
-  expect(oncommit).toHaveBeenLastCalledWith(edit('one\ntwo', null))
+  expect(oncommit).toHaveBeenLastCalledWith(edit('one\ntwo', 1, 97, true))
 })
 
 test('refused text stays, with its place and message, until it is right', async () => {
@@ -417,4 +421,141 @@ test('several editors: each has its own text, and all can be applied', async () 
   const expected: CodeEdit<Target> = edit('yb', 4, 98)
   expect(second.oncommit).toHaveBeenCalledExactlyOnceWith(expected)
   await expect(flushCodeEditors()).resolves.toHaveLength(1)
+})
+
+// Event and talk scripts: Rust writes the text anew after each edit
+test('refused text stays when the save before it comes back written anew', async () => {
+  const ondiscard = vi.fn()
+  const { click, set, other, shown, oncommit } = await open({
+    oncommit: rust(applied(2), refused('Syntax'), applied(3)),
+    ondiscard,
+  })
+  await click(0)
+  await keys('good ')
+  finishEdits()
+  await settled()
+  await set({ doc: doc('good  one\ntwo', 2) })
+  await keys('bad(')
+  await other()
+  await settled()
+  expect(shown()).toBe('good bad(|one\ntwo')
+  expect(oncommit).toHaveBeenLastCalledWith(edit('good bad(one\ntwo', 2))
+  // Corrected, it is an edit of the same document
+  await click(9)
+  await keys('{Backspace}')
+  await other()
+  expect(oncommit).toHaveBeenLastCalledWith(edit('good badone\ntwo', 2))
+  expect(ondiscard).not.toHaveBeenCalled()
+})
+
+test('refused text stays when the save before it comes back only after the refusal', async () => {
+  const ondiscard = vi.fn()
+  const states: EditStatus[] = []
+  const { click, set, other, shown } = await open({
+    oncommit: rust(applied(2), refused('Syntax')),
+    onstatus: (status) => states.push(status),
+    ondiscard,
+  })
+  await click(0)
+  await keys('good ')
+  finishEdits()
+  await keys('bad(')
+  await other()
+  await settled()
+  await set({ doc: doc('good  one\ntwo', 2) })
+  expect(shown()).toBe('good bad(|one\ntwo')
+  expect(states.at(-1)?.refused).toEqual({ message: 'Syntax' })
+  // A later one takes its place
+  await set({ doc: doc('theirs', 3) })
+  expect(shown()).toBe('theirs|')
+  expect(ondiscard).toHaveBeenCalledExactlyOnceWith(edit('good bad(one\ntwo', 2), { message: 'Syntax' })
+})
+
+test('text comes back before the answer to its edit while typing goes on', async () => {
+  const first = later<CommitResult>()
+  const answers = [first.promise, Promise.resolve(refused('Syntax'))]
+  const { click, set, other, shown, oncommit } = await open({ oncommit: () => answers.shift()!, ondiscard() {} })
+  await click(0)
+  await keys('good ')
+  finishEdits()
+  await keys('bad(')
+  await set({ doc: doc('good one\ntwo', 2) })
+  first.give(applied(2))
+  await settled()
+  await other()
+  await settled()
+  expect(oncommit).toHaveBeenLastCalledWith(edit('good bad(one\ntwo', 2))
+  expect(shown()).toBe('good bad(|one\ntwo')
+})
+
+test('an undo of the document that comes before the answer to the edit is shown', async () => {
+  const answer = later<CommitResult>()
+  const { click, set, other, shown } = await open({ oncommit: () => answer.promise })
+  await click(0)
+  await keys('x')
+  await other()
+  // The edit was version 2
+  await set({ doc: doc('one\ntwo', 3) })
+  answer.give(applied(2))
+  await settled()
+  expect(shown()).toBe('o|ne\ntwo')
+  expect(pendingCodeEdits()).toEqual([])
+})
+
+test('an edit after one that is refused still says over which version it was typed', async () => {
+  const answers = [later<CommitResult>(), later<CommitResult>()]
+  const { click, oncommit } = await open({ oncommit: () => answers[oncommit.mock.calls.length - 1]!.promise })
+  await click(0)
+  await keys('(')
+  finishEdits()
+  await keys('{Backspace}x')
+  finishEdits()
+  expect(oncommit.mock.calls).toEqual([[edit('(one\ntwo')], [edit('xone\ntwo', 1, 97, true)]])
+  answers[0]!.give(refused('Syntax'))
+  answers[1]!.give(applied(2))
+  await settled()
+  expect(pendingCodeEdits()).toEqual([])
+})
+
+test('text that can not be sent is not lost without a word either', async () => {
+  const heard = vi.fn((event: PromiseRejectionEvent) => event.preventDefault())
+  window.addEventListener('unhandledrejection', heard)
+  const { click, set, oncommit } = await open()
+  await click(0)
+  await keys('x')
+  await set({ readonly: true, oncommit: undefined })
+  await set({ doc: doc('other', 1, 'b') })
+  await vi.waitFor(() => expect(heard).toHaveBeenCalledOnce())
+  expect(heard.mock.calls[0]![0].reason).toEqual(new Error('CODE_Not_Applied'))
+  expect(oncommit).not.toHaveBeenCalled()
+  window.removeEventListener('unhandledrejection', heard)
+})
+
+test('the status of an editor that is gone', async () => {
+  const states: EditStatus[] = []
+  const { click, set } = await open({ onstatus: (status) => states.push(status) })
+  await click(0)
+  await keys('x')
+  await set({ mounted: false })
+  expect(states.at(-1)).toEqual({ focused: false, pending: false, sending: false })
+})
+
+test('a page may change its document and its markers in place', async () => {
+  await page.viewport(900, 700)
+  const oncommit = vi.fn(rust(refused('Conflict')))
+  const ondiscard = vi.fn()
+  const { container, component, getByRole } = await render(LiveHost, { oncommit, ondiscard })
+  const text = getByRole('textbox', { name: 'Script' })
+  component.mark()
+  await vi.waitFor(() => expect(container.querySelector('.code-marker')?.textContent).toBe('one'))
+  await text.click()
+  await keys('x')
+  component.change('theirs')
+  await tick()
+  await getByRole('button', { name: 'Other' }).click()
+  expect(oncommit).toHaveBeenCalledExactlyOnceWith(edit('onex'))
+  await expect.element(text).toHaveTextContent('theirs')
+  expect(ondiscard).toHaveBeenCalledOnce()
+  component.change('again')
+  await expect.element(text).toHaveTextContent('again')
 })

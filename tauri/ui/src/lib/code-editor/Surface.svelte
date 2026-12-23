@@ -1,7 +1,7 @@
 <!-- What is seen of an editor: the find bar, the text, and what opens over it. Everything in here counts as inside. -->
 <script lang="ts">
   import { onDestroy, untrack } from 'svelte'
-  import { look, t } from '$lib/kit'
+  import { look } from '$lib/kit'
   import { newId } from '$lib/kit/focus'
   import MenuList from '$lib/kit/MenuList.svelte'
   import CompletionList from './CompletionList.svelte'
@@ -15,10 +15,9 @@
     core: Core
     given: Given
     class?: string
-    style?: string
   }
 
-  let { core, given, class: extra, style }: Props = $props()
+  let { core, given, class: extra }: Props = $props()
 
   const list = newId('completion')
   let place: HTMLElement
@@ -70,7 +69,6 @@
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
   class={['surface', extra]}
-  {style}
   tabindex="-1"
   {@attach (root) => core.attach(root, place)}
   onfocusin={core.onfocusin}

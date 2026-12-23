@@ -2,6 +2,7 @@
 import { isolateHistory } from '@codemirror/commands'
 import type { EditorView, ViewUpdate } from '@codemirror/view'
 import type { Anchor } from '$lib/kit'
+import { withCtrl } from './links'
 import { contextAt, rank } from './ranking'
 import { settings } from './settings.svelte'
 import { isDigit, isNameChar } from './text'
@@ -74,7 +75,7 @@ export class Completion {
 
   /** The keys of the list, before those of the text. */
   key(event: KeyboardEvent): boolean {
-    if (!this.shown || event.ctrlKey || event.metaKey || event.altKey) return false
+    if (!this.shown || withCtrl(event)) return false
     const last = this.items.length - 1
     switch (event.key) {
       case 'Escape':

@@ -1,4 +1,5 @@
 import type { Text } from '@codemirror/state'
+import { t } from '$lib/kit'
 import { NO_MATCHES, type Matches, type Query } from './find'
 import type { SearchAnswer, SearchRequest } from './search.worker'
 
@@ -55,7 +56,8 @@ export class Expressions {
       if (data.state === 'invalid') this.give({ matches: NO_MATCHES, problem: data.message })
       else this.give({ matches: data, replacements: data.replacements })
     }
-    worker.onerror = (event) => this.fail(event.message)
+    // One that can't be loaded gives no message
+    worker.onerror = (event) => this.fail(event.message || t('CODE_Find_Failed'))
     return worker
   }
 

@@ -1,15 +1,16 @@
 /** The commands that change text, by the rules of CodeEditorState.cs. Every caret takes part in each. */
 import {
   EditorSelection,
-  EditorState,
   Facet,
+  findClusterBreak,
   type ChangeSpec,
+  type EditorState,
   type SelectionRange,
   type StateCommand,
   type Text,
   type TransactionSpec,
 } from '@codemirror/state'
-import { clamp, indentOf, screenColumn, wordLeft, wordRight } from './text'
+import { indentOf, offsetIn, screenColumn, wordLeft, wordRight } from './text'
 import { languageOf } from './tokens'
 
 /** Tab types spaces. */
@@ -119,6 +120,19 @@ const deleting = (userEvent: string, target: (state: EditorState, caret: number)
     return edit.changes.empty ? null : { ...edit, userEvent }
   })
 
+/** With spaces for tabs, Backspace in the indentation goes back to the last tab stop. */
+export const deleteBefore = deleting('delete.backward', (state, caret) => {
+  const { from, text } = state.doc.lineAt(caret)
+  const before = text.slice(0, caret - from)
+  if (!before) return Math.max(0, caret - 1)
+  if (state.facet(spacesForTab) && /^ +$/.test(before)) return caret - (before.length % state.tabSize || state.tabSize)
+  // Marks over a letter go one by one
+  return from + findClusterBreak(text, before.length, false, false)
+})
+export const deleteAfter = deleting('delete.forward', ({ doc }, caret) => {
+  const { from, to, text } = doc.lineAt(caret)
+  return caret < to ? from + findClusterBreak(text, caret - from) : Math.min(doc.length, caret + 1)
+})
 export const deleteWordBefore = deleting('delete.backward', (state, caret) => wordFrom(state, caret, -1))
 export const deleteWordAfter = deleting('delete.forward', (state, caret) => wordFrom(state, caret, 1))
 
@@ -128,19 +142,6 @@ export function wordFrom({ doc }: EditorState, caret: number, direction: 1 | -1)
   const column = caret - line.from
   if (direction < 0) return column ? line.from + wordLeft(line.text, column) : Math.max(0, caret - 1)
   return column < line.length ? line.from + wordRight(line.text, column) : Math.min(doc.length, caret + 1)
-}
-
-/** With spaces for tabs, Backspace in the indentation goes back to the last tab stop. Does nothing elsewhere. */
-export const deleteIndent: StateCommand = ({ state, dispatch }) => {
-  const { doc, tabSize, selection } = state
-  const { head, empty } = selection.main
-  const line = doc.lineAt(head)
-  const before = line.text.slice(0, head - line.from)
-  if (state.readOnly || !state.facet(spacesForTab) || selection.ranges.length > 1 || !empty) return false
-  if (!/^ +$/.test(before)) return false
-  const from = head - (before.length % tabSize || Math.min(tabSize, before.length))
-  dispatch(state.update({ changes: { from, to: head }, userEvent: 'delete.backward', scrollIntoView: true }))
-  return true
 }
 
 /** Takes the comment marks away if all lines have one, else puts one before each. Blank lines don't count. */
@@ -183,33 +184,24 @@ export const duplicateLines = command((state) => {
   return { changes, selection: EditorSelection.create(carets, selection.mainIndex), userEvent: 'input.copyline' }
 })
 
+/** What copying without a selection takes. */
+export const linesOf = (state: EditorState) =>
+  blocks(state)
+    .map(({ first, last }) => `${state.sliceDoc(state.doc.line(first).from, state.doc.line(last).to)}\n`)
+    .join('')
+
+/** The carets keep their columns on the lines that move up. */
 export const deleteLines = command((state) => {
-  const { doc } = state
+  const { doc, selection } = state
   const changes = blocks(state).map(({ first, last }) => {
     // With the line break after them, or at the end of the text the one before
     if (last < doc.lines) return { from: doc.line(first).from, to: doc.line(last + 1).from }
     return { from: first > 1 ? doc.line(first).from - 1 : 0, to: doc.length }
   })
   const set = state.changes(changes)
-  return {
-    changes: set,
-    selection: sameColumns(state, set.apply(doc), (at) => set.mapPos(at)),
-    userEvent: 'delete.line',
-  }
-})
-
-/** Carets in the column they had, on the line their own went to. */
-function sameColumns({ doc, selection }: EditorState, after: Text, moved: (at: number) => number): EditorSelection {
-  const carets = selection.ranges.map(({ head }) => {
-    const line = after.lineAt(moved(head))
-    return EditorSelection.cursor(line.from + clamp(head - doc.lineAt(head).from, 0, line.length))
-  })
-  return EditorSelection.create(carets, selection.mainIndex)
-}
-
-/** Cutting without a selection takes the lines. CodeMirror puts the caret at the start of the next one. */
-export const cutKeepsColumn = EditorState.transactionFilter.of((tr) => {
-  const { startState, newDoc, changes } = tr
-  if (!tr.isUserEvent('delete.cut') || startState.selection.ranges.some((range) => !range.empty)) return tr
-  return [tr, { selection: sameColumns(startState, newDoc, (at) => changes.mapPos(at)), sequential: true }]
+  const after = set.apply(doc)
+  const carets = selection.ranges.map(({ head }) =>
+    EditorSelection.cursor(offsetIn(after.lineAt(set.mapPos(head)), head - doc.lineAt(head).from)),
+  )
+  return { changes: set, selection: EditorSelection.create(carets, selection.mainIndex), userEvent: 'delete.line' }
 })
