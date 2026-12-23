@@ -1,0 +1,2663 @@
+[
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with KRAK at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with MRMD at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with SLKE at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 9. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with LEVI at level 10. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"ZSTD\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"ZSTD\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS1R",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"ZSTD\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_10000_24_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_10000_24_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_DFLT_11000_44_9 as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_EDGE as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_EDGE_text_1000.dcx",
+    "Length": 240,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DCX_ZSTD as C# writes it",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_ZSTD_text_1000.dcx",
+    "Length": 176,
+    "Edits": [],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"ZSTD\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 0), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0801"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "MRMD at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4D524D44"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"MRMD\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0802"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 49,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "SLKE at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "534C4B45"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A02"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"SLKE\" (variant 2), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 8",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0803"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 9",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 49,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "LEVI at level 10",
+    "Reader": "DcxGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4C455649"
+      },
+      {
+        "At": 48,
+        "Bytes": "0A03"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"LEVI\" (variant 3), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its headers",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "a.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 75,
+    "Edits": [],
+    "Report": [
+      "- Fatal DCX-Header 0 The compressed file is shorter than its own headers. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no compressed file",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "a.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "a newer version",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 6,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Header 4 The compression header has version 0x12000. The game refuses anything above 0x11000.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no size block",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Header 24 The size and method blocks are not where the game expects them (0x18 and 0x24). It refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no method block",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Header 24 The size and method blocks are not where the game expects them (0x18 and 0x24). It refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an unknown method",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "90"
+      },
+      {
+        "At": 49,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"?FLT\" (variant 7), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "KRAK with the number of another",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "4B52414B"
+      },
+      {
+        "At": 49,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Method 40 The file is compressed with \"KRAK\" (variant 1), which the game cannot unpack.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "level 0",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Level 48 The file says it was compressed with DFLT at level 0. The game does not accept that level and refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a method block past the end",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Data 44 The method block runs past the end of the file. The game refuses it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "sizes that do not add up",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 23,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Data 16 The header sizes do not add up, so the game cannot find where the compressed data starts. It refuses the file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more data than there is",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "7FFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal DCX-Data 32 The header says there are 0x7FFFFFFF bytes of compressed data, but only 0x75 are in the file. It cannot be unpacked in full.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a small method block",
+    "Reader": "DcxGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.msb.dcx",
+    "File": "sb-containers/dcx/DCX_DFLT_11000_44_9_text_1000.dcx",
+    "Length": 193,
+    "Edits": [
+      {
+        "At": 47,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  }
+]

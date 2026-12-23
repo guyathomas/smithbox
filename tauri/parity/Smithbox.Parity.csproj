@@ -23,6 +23,7 @@
     <Compile Include="Program.cs" />
     <Compile Include="Fixtures.cs" />
     <Compile Include="FormatFixtures.cs" />
+    <Compile Include="GameReadFixtures.cs" />
     <Compile Include="MsbFixtures.cs" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />

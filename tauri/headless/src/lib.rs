@@ -15,6 +15,7 @@ pub fn register(r: &mut Registry) {
     sb_settings::register(r);
     sb_project::register(r);
     sb_edit::register(r);
+    sb_gameread::register(r);
     sb_core::register(r);
     ed_param::register(r);
     ed_project::register(r);

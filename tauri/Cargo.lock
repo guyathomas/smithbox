@@ -1558,6 +1558,7 @@ dependencies = [
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-gameread",
  "sb-project",
  "sb-settings",
  "serde",
@@ -3219,6 +3220,25 @@ dependencies = [
  "sb-io",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "sb-gameread"
+version = "3.0.0"
+dependencies = [
+ "fancy-regex",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.23",
+ "tracing",
+ "ts-rs",
 ]
 
 [[package]]
