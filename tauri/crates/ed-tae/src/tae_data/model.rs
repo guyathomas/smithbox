@@ -8,7 +8,7 @@ use std::sync::Arc;
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, DcxType};
 use sb_io::Result;
-use sb_scripts::tae::{self, AnimMiniHeader, Tae};
+use sb_scripts::tae::{self, AnimMiniHeader, Tae, TaeFormat};
 
 use super::assets::GroupLookup;
 use super::binders::folder_of;
@@ -88,6 +88,9 @@ impl Animation {
     }
 
     /// A copy for this or another time act, with its groups. Events that are in none of them get none.
+    ///
+    /// It keeps two things that the C# program loses: that a group of Demon's Souls has no data, and that an end is the
+    /// very time that stands for an infinite one elsewhere.
     pub fn copy_as(&self, id: i64, anim_file_name: impl Into<String>) -> tae::Animation {
         self.to_file().copy_as(id, anim_file_name)
     }
@@ -114,6 +117,21 @@ impl Animation {
     /// Whether its events have to be in groups.
     pub fn uses_groups(&self, lookup: &GroupLookup) -> bool {
         !self.groups.is_empty() || lookup.events_need_groups
+    }
+
+    /// A group for an event that is added, as the game's own files have them: most hold a single event, so each new one
+    /// gets a group of its own. `None` when the animation doesn't use groups. `format` is that of the time act.
+    pub fn new_group(&self, event_type: i32, lookup: &GroupLookup, format: TaeFormat) -> Option<tae::EventGroup> {
+        if !self.uses_groups(lookup) {
+            return None;
+        }
+        let mut group = tae::EventGroup::new(lookup.group_type(event_type));
+        // The others don't store it, and a type that the game never groups gets no data
+        let has_data = matches!(format, TaeFormat::DES | TaeFormat::DS1 | TaeFormat::DESR);
+        if !has_data || lookup.find(event_type).is_none() {
+            group.cutscene_entity = None;
+        }
+        Some(group)
     }
 
     /// The full ID of the animation whose motion this one plays, if it isn't its own.
@@ -258,16 +276,19 @@ pub struct TimeActEntry {
     changes: u64,
     /// `changes` when `file.bytes` were read or saved.
     saved: u64,
+    /// The binder has it. Not so once it was taken out of the list: by the time that is undone, a save may have given its
+    /// binder ID to another.
+    is_stored: bool,
 }
 
 impl TimeActEntry {
     pub fn new(uid: u32, file: TimeActFile, time_act: Option<TimeAct>) -> Self {
-        Self { uid, file, time_act, changes: 0, saved: 0 }
+        Self { uid, file, time_act, changes: 0, saved: 0, is_stored: true }
     }
 
     /// One that isn't in the binder yet.
     pub fn added(uid: u32, file: TimeActFile, time_act: Option<TimeAct>) -> Self {
-        Self { changes: 1, ..Self::new(uid, file, time_act) }
+        Self { changes: 1, is_stored: false, ..Self::new(uid, file, time_act) }
     }
 
     /// Not what `file.bytes` are any more. An undone edit counts too, as in C#.
@@ -288,6 +309,16 @@ impl TimeActEntry {
     pub(super) fn note_saved(&mut self, changes: u64, bytes: Arc<[u8]>) {
         self.file.bytes = bytes;
         self.saved = changes;
+        self.is_stored = true;
+    }
+
+    pub(super) fn is_stored(&self) -> bool {
+        self.is_stored
+    }
+
+    pub(super) fn taken_out(mut self) -> Self {
+        self.is_stored = false;
+        self
     }
 
     /// The file with all changes. One that is as it was read keeps its very bytes.

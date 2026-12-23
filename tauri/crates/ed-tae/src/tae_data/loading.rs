@@ -17,6 +17,7 @@ use super::assets::TimeActAssets;
 use super::binders::paths_of;
 use super::reading::{has_time_acts, read_time_acts, ReadSource, Reading};
 use super::rules::{SourceKind, SourceRules};
+use super::saving::issues_before_save;
 use super::sources::{with_ids, OpenSource, Scan, TimeActBanks, TimeActSource};
 use super::vanilla::VanillaSource;
 use super::{pending_files, text_of};
@@ -219,11 +220,13 @@ pub fn open_source(cx: &TaskContext, source: u32) -> Result<()> {
         Ok(Some((files, Reading::of(project)?, source.path.clone(), source.rules, source.name.clone())))
     })?;
     let Some((files, reading, path, rules, name)) = waiting else { return Ok(()) };
-    let is_own = paths_of(&path)?.iter().any(|path| files.project().exists(path));
+    let (merged, game) = (files.fs(), files.vanilla());
+    // The project has a copy, or a loose file in the game's folder comes before the archives
+    let is_other = paths_of(&path)?.iter().any(|path| merged.source(path) != game.source(path));
     let check = || cx.check();
     let (read, vanilla) = thread::scope(|scope| {
-        let vanilla = is_own.then(|| scope.spawn(|| read_vanilla(&files, &path, rules, &reading)));
-        let read = ReadSource::read(files.fs(), &path, rules, &reading, &check);
+        let vanilla = is_other.then(|| scope.spawn(|| read_vanilla(&files, &path, rules, &reading)));
+        let read = ReadSource::read(merged, &path, rules, &reading, &check);
         let broke = |_| Err(AppError::internal("Reading the game's time acts broke off"));
         (read, vanilla.map(|vanilla| vanilla.join().unwrap_or_else(broke)))
     });
@@ -232,10 +235,18 @@ pub fn open_source(cx: &TaskContext, source: u32) -> Result<()> {
         AppError { details: Some(format!("{message}\n{}", error.details.unwrap_or_default())), ..error }
     };
     let read = read.map_err(failed)?;
+    // It was there when it was listed. A save would take an empty list for the wish to remove every time act
+    if read.is_empty() && !merged.exists(&path) {
+        return Err(failed(merged.missing(&path)));
+    }
     let vanilla = match vanilla {
-        // The project has no copy of its own, so this is the game's
+        // What was read is the game's
         None => Some(VanillaSource::new(read.files(), *reading.format.options())),
-        Some(Ok(vanilla)) => Some(vanilla),
+        Some(Ok(vanilla)) => {
+            // A list asks for this under a lock
+            vanilla.prepare(&read.files(), &check)?;
+            Some(vanilla)
+        }
         Some(Err(error)) => {
             tracing::error!("{}: {error}", (reading.text)("TAE_Vanilla_Read_Failed", &[&name]));
             None
@@ -272,9 +283,7 @@ pub fn release_source(project: &mut Project, source: u32) -> Result<bool> {
     let banks = project.parts.get::<TimeActBanks>()?;
     let doc = banks.source(source)?.open().map(|open| open.doc);
     let Some(doc) = doc.filter(|_| banks.can_close(source)) else { return Ok(false) };
-    if project.is_saving() {
-        return Ok(false);
-    }
+    // Also while a save runs: it copes with a document that is gone
     project.close_doc(doc)?;
     project.parts.get_mut::<TimeActBanks>()?.set_closed(source);
     Ok(true)
@@ -330,7 +339,12 @@ impl Editor for TimeActEditor {
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        let mut report = sb_edit::save(cx, |project| pending_files(project, scope))?;
+        let mut issues = Vec::new();
+        let mut report = sb_edit::save(cx, |project| {
+            issues = issues_before_save(project, scope)?;
+            pending_files(project, scope)
+        })?;
+        report.warnings.extend(issues);
         if let SaveScope::Current { .. } = scope {
             report.warnings.extend(cx.read(|project| Ok(others_unsaved(self, project)))?);
         }

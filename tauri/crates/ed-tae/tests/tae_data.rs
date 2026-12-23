@@ -93,6 +93,12 @@ fn assert_same(found: &Value, expected: &Value, at: &str) {
     }
 }
 
+/// The files of a project in a fixture.
+fn files_of(case: &Value) -> BTreeMap<String, Vec<u8>> {
+    let files = case["Files"].as_object().unwrap().iter();
+    files.map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap()))).collect()
+}
+
 /// A project in a folder of its own.
 struct World {
     host: Arc<Host>,
@@ -108,6 +114,10 @@ impl Drop for World {
 
 impl World {
     fn new(game: ProjectType, files: &BTreeMap<String, Vec<u8>>) -> Self {
+        Self::with(game, files, |_| ())
+    }
+
+    fn with(game: ProjectType, files: &BTreeMap<String, Vec<u8>>, change: impl FnOnce(&mut Settings)) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("tae-data-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
@@ -123,6 +133,7 @@ impl World {
         ed_tae::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         sb_settings::load_from(&host.shared, &folder.join("settings"));
+        host.shared.update::<Settings, _>(change);
         let descriptor = Descriptor {
             project_type: game,
             project_path: folder.join("project").display().to_string(),
@@ -145,12 +156,13 @@ impl World {
 
     /// The project of a fixture with all of its sources open.
     fn of(game: ProjectType, case: &Value) -> Self {
-        let files = case["Files"].as_object().unwrap().iter();
-        let world =
-            Self::new(game, &files.map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap()))).collect());
-        world.load();
-        world.open_all();
-        world
+        Self::opened(Self::new(game, &files_of(case)))
+    }
+
+    fn opened(self) -> Self {
+        self.load();
+        self.open_all();
+        self
     }
 
     fn cx(&self) -> TaskContext {
@@ -210,11 +222,26 @@ impl World {
 
         // Moves an event and two animations
         let first = self.read(|_, banks| banks.source(player).unwrap().entries()[0].uid);
-        self.edit(|project| {
+        let regrouped = self.edit(|project| {
+            let lookup = project.parts.get::<TimeActAssets>()?.groups.clone();
+            let mut ids = project.ids(10);
             project.parts.get_mut::<TimeActBanks>()?.edit_time_act(first, |time_act| {
                 Arc::make_mut(&mut time_act.animations[1]).events[0].data.start_time = 0.75;
                 time_act.animations.swap(0, 1);
-                Ok(())
+                // New groups are those that the game has
+                let format = time_act.data.format;
+                let animation = time_act.animations.iter_mut().find(|animation| animation.data.id == 3000).unwrap();
+                let animation = Arc::make_mut(animation);
+                let before = animation.groups.len();
+                let new = |event: &ed_tae::tae_data::Event| animation.new_group(event.data.event_type, &lookup, format);
+                let new: Vec<_> = animation.events.iter().map(new).collect();
+                animation.groups.clear();
+                for (at, data) in new.into_iter().enumerate() {
+                    let group = data.map(|data| EventGroup { uid: ids.next().unwrap(), data });
+                    animation.events[at].group = group.as_ref().map(|group| group.uid);
+                    animation.groups.extend(group);
+                }
+                Ok(format!("{before} {}", join(animation.groups.iter().map(|group| group.data.group_type), ",")))
             })
         });
 
@@ -286,6 +313,7 @@ impl World {
             (source.name.clone(), source.pending().values().map(line).collect::<Value>())
         };
         json!({
+            "Regrouped": regrouped,
             "Index": index,
             "Copied": duplicated.files.len(),
             "Kept": duplicated.kept,
@@ -496,9 +524,7 @@ fn projects_are_as_in_csharp() {
                 assert_files(&world, &case, &name);
 
                 // What was written reads the same
-                let again = World::new(game, &world.files());
-                again.load();
-                again.open_all();
+                let again = World::new(game, &world.files()).opened();
                 assert_same(&again.dump(), &case["Saved"], &format!("{name} again"));
             });
         }
@@ -742,22 +768,14 @@ fn a_view_saves_its_own_source() {
 
 #[test]
 fn what_cannot_be_read_stays() {
-    let case = fixture("er");
-    let mut files: BTreeMap<_, _> = case["Files"]
-        .as_object()
-        .unwrap()
-        .iter()
-        .map(|(path, data)| (path.clone(), from_base64(data.as_str().unwrap())))
-        .collect();
+    let mut files = files_of(&fixture("er"));
     let path = "project/chr/c3000.anibnd.dcx";
     let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&files[path]).unwrap();
     let damaged = binder.files.iter_mut().find(|file| file.id == 5_000_001).unwrap();
     damaged.bytes.truncate(40);
     let damaged = damaged.bytes.clone();
     files.insert(path.to_owned(), sb_containers::write_file(&binder, compression).unwrap());
-    let world = World::new(ProjectType::ER, &files);
-    world.load();
-    world.open_all();
+    let world = World::new(ProjectType::ER, &files).opened();
     let source = world.source("c3000");
     let readable = |world: &World| {
         world.read(|_, banks| {
@@ -919,4 +937,412 @@ fn animations_are_sent_to_the_behavior_editor() {
         assert_eq!(registration(source, entry, twice).unwrap(), "behavior/register/c0000/33003001,33003000");
         assert_eq!(registration(source, entry, []), None);
     });
+}
+
+const VIEW: HistoryId = HistoryId { editor: "tae", view: 1 };
+
+/// An edit of a source that undoes itself when it runs again.
+struct Toggle<F> {
+    source: u32,
+    run: F,
+}
+
+impl<F: FnMut(&mut TimeActBanks) -> Result<()> + Send + Sync + 'static> Toggle<F> {
+    fn new(source: u32, run: F) -> Box<Self> {
+        Box::new(Self { source, run })
+    }
+
+    fn toggle(&mut self, project: &mut Project) -> Result<Changes> {
+        let banks = project.parts.get_mut::<TimeActBanks>()?;
+        (self.run)(banks)?;
+        Ok(Changes { docs: vec![banks.doc_of(self.source).unwrap()], ids: ChangedIds::All, reveal: None })
+    }
+}
+
+impl<F: FnMut(&mut TimeActBanks) -> Result<()> + Send + Sync + 'static> Action for Toggle<F> {
+    fn apply(&mut self, project: &mut Project, _: bool) -> Result<Changes> {
+        self.toggle(project)
+    }
+
+    fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        self.toggle(project)
+    }
+
+    fn describe(&self) -> Description {
+        Description::new("Test")
+    }
+}
+
+impl World {
+    fn execute(&self, action: Box<dyn Action>) {
+        self.edit(|project| project.execute(VIEW, action).map(drop));
+    }
+
+    /// Moves the first event of a source to another time.
+    fn start_at(&self, source: u32, mut time: f32) -> Box<dyn Action> {
+        let entry = |source: &TimeActSource| source.entries()[0].time_act.as_ref().unwrap().animations[0].events[0].uid;
+        let event = self.read(|_, banks| entry(banks.source(source).unwrap()));
+        Toggle::new(source, move |banks| {
+            banks.edit_event(event, |event| {
+                std::mem::swap(&mut event.data.start_time, &mut time);
+                Ok(())
+            })
+        })
+    }
+
+    /// Adds a time act, or takes one out.
+    fn toggle_entry(&self, source: u32, uid: u32, mut entry: Option<TimeActEntry>) -> Box<dyn Action> {
+        let mut at = None;
+        Toggle::new(source, move |banks| {
+            match entry.take() {
+                Some(entry) => {
+                    banks.own_entry(source, &entry);
+                    at = Some(banks.insert_entry(source, entry, at)?);
+                }
+                None => {
+                    let (taken, place) = banks.remove_entry(uid)?;
+                    (entry, at) = (Some(taken), Some(place));
+                }
+            }
+            Ok(())
+        })
+    }
+
+    fn mark(&self, source: u32) {
+        self.edit(|project| {
+            let doc = project.parts.get::<TimeActBanks>()?.doc_of(source).unwrap();
+            project.mark_unsaved(doc);
+            Ok(())
+        });
+    }
+
+    /// The files of a binder by ID, with their names.
+    fn binder(&self, path: &str) -> BTreeMap<i32, (String, Vec<u8>)> {
+        let data = fs::read(self.folder.join(path)).unwrap();
+        let (binder, _) = sb_containers::read_file::<sb_containers::Bnd4>(&data).unwrap();
+        binder.files.into_iter().map(|file| (file.id, (file.name.unwrap_or_default(), file.bytes))).collect()
+    }
+}
+
+const ENEMY: &str = "project/chr/c3000.anibnd.dcx";
+
+#[test]
+fn what_was_only_shown_is_not_saved() {
+    // The project has no copy of its own, so a save would make one
+    let mut files = files_of(&fixture("er"));
+    let own = files.remove(ENEMY).unwrap();
+    files.insert(ENEMY.replace("project", "game"), own);
+    let world = World::new(ProjectType::ER, &files).opened();
+    let source = world.source("c3000");
+    let action = world.start_at(source, 3.5);
+    world.edit(|project| project.live(VIEW, action).map(drop));
+    world.edit(|project| project.cancel_live(VIEW));
+    let action = world.start_at(source, 3.5);
+    world.edit(|project| project.trial(|project| project.execute(VIEW, action).map(drop)));
+    assert!(world.unsaved().is_empty());
+
+    world.touch("c3001");
+    assert_eq!(world.save(SaveScope::All).saved, ["c3001"]);
+    assert!(!world.folder.join(ENEMY).exists());
+}
+
+#[test]
+fn an_undone_delete_is_written_over_what_took_its_id() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let before = world.binder(ENEMY);
+    let (first, second) = world.read(|_, banks| {
+        let entries = banks.source(source).unwrap().entries();
+        (entries[0].file.clone(), (entries[1].uid, entries[1].file.file_id))
+    });
+    world.execute(world.toggle_entry(source, second.0, None));
+    let reading = world.read(|project, _| Reading::of(project).unwrap());
+    let copy = world.read(|project, banks| {
+        let source = banks.source(source).unwrap();
+        let category = source.free_category(&source.entries()[0]);
+        let file = first.sibling(&source.rules.time_act_name(category), category, first.bytes.clone());
+        assert_eq!(file.file_id, second.1);
+        let parsed = reading.parse(&file).unwrap();
+        let count = TimeActEntry::id_count(Some(&parsed));
+        let make = |ids: &mut Ids| TimeActEntry::added(ids.take(), file, Some(TimeAct::new(parsed, ids)));
+        with_ids(project, count, make).unwrap()
+    });
+    world.execute(world.toggle_entry(source, copy.uid, Some(copy)));
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    assert_eq!(world.binder(ENEMY)[&second.1].1, *first.bytes);
+
+    for _ in 0..2 {
+        world.edit(|project| project.undo(VIEW).map(drop));
+    }
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    assert!(world.binder(ENEMY) == before);
+}
+
+#[test]
+fn a_binder_that_is_gone_is_not_opened_empty() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let before = world.binder(ENEMY);
+    assert!(world.edit(|project| release_source(project, source)));
+    // Another program has the file for a moment
+    fs::rename(world.folder.join(ENEMY), world.folder.join("away")).unwrap();
+    let error = open_source(&world.cx(), source).unwrap_err();
+    assert_eq!(error.message, "/chr/c3000.anibnd.dcx is neither in the project nor in the game.");
+    assert!(error.details.unwrap().starts_with("Failed to read time act source: /chr/c3000.anibnd.dcx"));
+
+    // It has no time acts for a moment. The list stays empty then, which isn't the wish to remove them all
+    let whole = fs::read(world.folder.join("away")).unwrap();
+    let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&whole).unwrap();
+    binder.files.retain(|file| !file.name.as_deref().unwrap().contains(".tae"));
+    fs::write(world.folder.join(ENEMY), sb_containers::write_file(&binder, compression).unwrap()).unwrap();
+    open_source(&world.cx(), source).unwrap();
+    fs::write(world.folder.join(ENEMY), whole).unwrap();
+    world.edit(|project| {
+        TimeActEditor.mark_unsaved(project);
+        Ok(())
+    });
+    world.set_settings(|settings| settings.time_act_editor.TimeActEditor_Allow_Unmodified_Save = true);
+    world.show(1, Some("c3000"));
+    world.import(source, 1_003_000, b"mine");
+    assert_eq!(world.save(SaveScope::Current { view: 1 }).failed, []);
+    let after = world.binder(ENEMY);
+    let time_acts = |files: &BTreeMap<i32, (String, Vec<u8>)>| {
+        files.values().filter(|(name, _)| name.contains(".tae")).cloned().collect::<Vec<_>>()
+    };
+    assert_eq!(time_acts(&after), time_acts(&before));
+    assert_eq!(after.values().filter(|(_, bytes)| bytes == b"mine").count(), 1);
+}
+
+#[test]
+fn a_save_says_what_is_wrong() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    world.execute(Toggle::new(source, move |banks| {
+        let entry = banks.source(source)?.entries()[0].uid;
+        banks.edit_time_act(entry, |time_act| {
+            time_act.animations.swap(0, 1);
+            Ok(())
+        })
+    }));
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.saved, ["c3000"]);
+    assert_eq!(report.warnings.len(), 1, "{:?}", report.warnings);
+    assert!(report.warnings[0].starts_with("c3000 a000:"), "{:?}", report.warnings);
+    // What isn't written is as it was read
+    assert_eq!(world.save(SaveScope::All).warnings, Vec::<String>::new());
+}
+
+#[test]
+fn a_binder_that_fails_does_not_hold_the_others() {
+    let world = elden_ring();
+    let source = world.source("c0000");
+    world.execute(world.start_at(source, 1.25));
+    let path = |name: &str| VfsPath::new(name).unwrap();
+    let (gone, split) = (path("/chr/c0000_a99_hi.anibnd.dcx"), path("/chr/c0000_a00_hi.anibnd.dcx"));
+    let file = PendingAnimationFile { id: 3000, bytes: b"mine".to_vec(), binders: vec![gone, split.clone()] };
+    let file = Arc::new(file);
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, Some(file.clone())));
+    let time_act = |world: &World| world.binder("project/chr/c0000.anibnd.dcx")[&5_000_000].1.clone();
+    let before = time_act(&world);
+    let version =
+        |world: &World| world.read(|_, banks| banks.source(source).unwrap().open().unwrap().animation_files_version());
+
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.message, "Failed to find binder file: /chr/c0000_a99_hi.anibnd.dcx");
+    assert_eq!(world.unsaved(), ["c0000"]);
+    assert_ne!(time_act(&world), before);
+    let written = &world.binder("project/chr/c0000_a00_hi.anibnd.dcx")[&1_000_003_000].1;
+    assert_eq!(written, b"mine");
+    assert_eq!(version(&world), 0);
+
+    // Its name is only in the details, because the reason is that of the file's reader
+    let damaged = world.project_file("chr/c0000_a00_hi.anibnd.dcx");
+    let whole = fs::read(&damaged).unwrap();
+    fs::write(&damaged, b"broken").unwrap();
+    let file = Arc::new(PendingAnimationFile { binders: vec![split.clone()], bytes: b"mine".to_vec(), ..*file });
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, Some(file.clone())));
+    let error = world.save(SaveScope::All).failed.remove(0).error;
+    assert_eq!(error.details.as_deref(), Some(split.as_str()));
+    fs::write(&damaged, whole).unwrap();
+    assert_eq!(world.save(SaveScope::All).saved, ["c0000"]);
+    assert!(world.unsaved().is_empty());
+    assert_eq!(version(&world), 1);
+}
+
+#[test]
+fn loose_files_are_not_the_games_own() {
+    use sb_containers::bhd5::{Bhd5, FileHeader, Game};
+    use sb_containers::BhdDictionary;
+    let name = "chr/c3000.anibnd.dcx";
+    let original = files_of(&fixture("er")).remove(ENEMY).unwrap();
+    let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&original).unwrap();
+    let file = binder.files.iter_mut().find(|file| file.id == 5_000_000).unwrap();
+    let (mut data, inner) = sb_containers::read_file::<tae::Tae>(&file.bytes).unwrap();
+    data.animations[0].events[0].unk04 += 77;
+    file.bytes = sb_containers::write_file(&data, inner).unwrap();
+    let changed = sb_containers::write_file(&binder, compression).unwrap();
+
+    let header = FileHeader {
+        file_name_hash: BhdDictionary::compute_hash("/chr/c3000.anibnd.dcx", Game::EldenRing),
+        padded_file_size: original.len() as i32,
+        unpadded_file_size: original.len() as i64,
+        file_offset: 4,
+        sha_hash: None,
+        aes_key: None,
+    };
+    let mut archive = Bhd5::new(Game::EldenRing);
+    archive.buckets = vec![vec![header]];
+    let files = BTreeMap::from([
+        ("game/Data0.bhd".to_owned(), archive.write().unwrap()),
+        ("game/Data0.bdt".to_owned(), [b"BDF4", &*original].concat()),
+        (format!("game/{name}"), changed),
+    ]);
+    for prefers_loose in [false, true] {
+        let world = World::with(ProjectType::ER, &files, |settings| {
+            settings.project.Project_VFS_Prefer_Loose_Files = prefers_loose;
+        });
+        let world = world.opened();
+        let (now, of_game) = if prefers_loose { (77, VanillaStatus::Modified) } else { (0, VanillaStatus::Unchanged) };
+        world.read(|_, banks| {
+            let source = banks.model_sources().next().unwrap();
+            let entry = &source.entries()[0];
+            let animation = &entry.time_act.as_ref().unwrap().animations[0];
+            assert_eq!(animation.events[0].data.unk04, now);
+            assert_eq!(source.entry_status(entry), of_game);
+            assert_eq!(source.vanilla_animation(entry, animation).unwrap().events[0].unk04, 0);
+        });
+    }
+}
+
+#[test]
+fn a_binder_that_is_cut_short_is_not_listed() {
+    let mut files = files_of(&fixture("er"));
+    let (mut plain, _) = sb_containers::decompress(&files[ENEMY]).map(|(data, kind)| (data.to_vec(), kind)).unwrap();
+    // In an animation file, which nothing else looks at before a save
+    plain.truncate(plain.len() - 4);
+    files.insert(ENEMY.to_owned(), plain);
+    let world = World::new(ProjectType::ER, &files);
+    world.load();
+    let names = world.read(|_, banks| banks.model_sources().map(|source| source.name.clone()).collect::<Vec<_>>());
+    assert_eq!(names, ["c0000", "c3001", "aeg001_003"]);
+}
+
+#[test]
+fn a_source_closes_while_another_editor_saves() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let id = world.id;
+    let host = world.host.clone();
+    let path = VfsPath::new("/other.bin").unwrap();
+    let job = sb_edit::PendingFile::new("other", vec![], vec![path], move |_| {
+        let release = move || host.edit_project(id, |project| release_source(project, source));
+        assert!(thread::spawn(release).join().unwrap().unwrap());
+        Ok(())
+    });
+    assert_eq!(sb_edit::save(&world.cx(), |_| Ok(vec![job])).unwrap().failed, []);
+    assert!(world.read(|_, banks| banks.source(source).unwrap().open().is_none()));
+}
+
+#[test]
+fn changes_during_a_save_stay() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    world.touch("c3000");
+    world.import(source, 3000, b"first");
+    let files = world.read(|project, _| pending_files(project, SaveScope::All).unwrap());
+    // While it is written
+    world.touch("c3000");
+    world.import(source, 3000, b"second");
+    assert_eq!(sb_edit::save(&world.cx(), move |_| Ok(files)).unwrap().saved, ["c3000"]);
+    world.read(|_, banks| {
+        let source = banks.source(source).unwrap();
+        assert!(source.is_unsaved());
+        assert_eq!(source.pending()[&3000].bytes, b"second");
+        assert_eq!(source.entries().iter().filter(|entry| entry.is_unsaved()).count(), 1);
+    });
+}
+
+/// The games' own binders have them.
+#[test]
+fn names_can_have_backslashes() {
+    let mut files = files_of(&fixture("er"));
+    let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&files[ENEMY]).unwrap();
+    for file in &mut binder.files {
+        file.name = file.name.take().map(|name| name.replace('/', "\\"));
+    }
+    files.insert(ENEMY.to_owned(), sb_containers::write_file(&binder, compression).unwrap());
+    let world = World::new(ProjectType::ER, &files).opened();
+    let source = world.source("c3000");
+    assert_eq!(world.animation_files(source, false).file_name(3000), "a00_3000.hkx");
+    world.import(source, 1_003_009, b"new");
+    world.edit(|project| {
+        let banks = project.parts.get_mut::<TimeActBanks>()?;
+        let entries = banks.source(source)?.entries();
+        assert_eq!(join(entries.iter().map(|entry| &entry.file.name), ","), "a000,a001,a002");
+        let entry = entries[1].uid;
+        banks.rename_entry(entry, "a050", 50)
+    });
+    world.mark(source);
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    let saved = world.binder(ENEMY);
+    assert_eq!(saved[&5_000_050].0, r"N:\GAME\data\tae\a050.tae");
+    assert_eq!(saved[&1_001_003_009].0, r"N:\GAME\data\hkx\a001_003009.hkx");
+}
+
+/// What a copy of a time act with this category as another one needs of the animation files.
+fn moved_copy(world: &World, source: u32, category: i32, to: i32) -> MovedFiles {
+    world.read(|project, banks| {
+        let source = banks.source(source).unwrap();
+        let entry = source.entries().iter().find(|entry| entry.file.category == category).unwrap();
+        let mut parsed = Reading::of(project).unwrap().parse(&entry.file).unwrap();
+        MovedFiles::retarget(&mut parsed.data, source.rules, category, to)
+    })
+}
+
+#[test]
+fn a_copy_takes_the_files_that_are_its_own() {
+    let world = elden_ring();
+    // It plays those of c3000
+    let source = world.source("c3001");
+    let moved = moved_copy(&world, source, 0, 1);
+    assert!(!moved.is_empty());
+    let done = prepare_files(&moved, &world.animation_files(source, false)).unwrap();
+    assert!(done.is_shared_set && done.files.is_empty());
+
+    // An imported file goes with the copy into the binder it was imported to
+    let source = world.source("c0000");
+    let split = VfsPath::new("/chr/c0000_a00_hi.anibnd.dcx").unwrap();
+    let id = 33_003_005;
+    assert!(!world.animation_files(source, false).is_stored(id));
+    let file = Arc::new(PendingAnimationFile { id, bytes: b"p".to_vec(), binders: vec![split.clone()] });
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, id, Some(file.clone())));
+    let moved = moved_copy(&world, source, 33, 34);
+    let done = prepare_files(&moved, &world.animation_files(source, false)).unwrap();
+    let copy = done.files.iter().find(|file| file.id == 34_003_005).unwrap();
+    assert_eq!(copy.binders, [split]);
+}
+
+/// As Time Act Merge does with another project's.
+#[test]
+fn files_that_are_not_listed_are_compared_too() {
+    let world = elden_ring();
+    let path = VfsPath::new("/chr/c3000.anibnd.dcx").unwrap();
+    let rules = SourceRules { game: ProjectType::ER, kind: SourceKind::Character };
+    let (files, reading) = world
+        .read(|project, _| (project.parts.get::<ProjectModel>().unwrap().files.clone(), Reading::of(project).unwrap()));
+    let of = AnimationFilesOf::at("theirs".to_owned(), path.clone(), rules);
+    // They are found by the name of the character, which isn't that of the file here
+    assert!(of.open(files.fs(), &reading.format, false).unwrap().is_empty());
+    let of = AnimationFilesOf::at("c3000".to_owned(), path.clone(), rules);
+    let found = of.open(files.fs(), &reading.format, false).unwrap();
+    assert_eq!(found.read(3000).unwrap().unwrap(), b"enemy");
+
+    let read = read_time_acts(files.project(), &path, rules, &reading.format).unwrap();
+    let [mine, theirs] = [&read[0], &read[0]].map(|file| reading.parse(file).unwrap().data);
+    let mut theirs = theirs.animations;
+    assert!(animations_equal(&mine.animations[0], &theirs[0]));
+    theirs[0].events.remove(0);
+    assert!(!animations_equal(&mine.animations[0], &theirs[0]));
+    let found = match_events(&theirs[0].events, &mine.animations[0].events);
+    assert_eq!((found.modified_count(), found.removed.len()), (0, 1));
 }

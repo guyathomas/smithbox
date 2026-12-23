@@ -1,11 +1,87 @@
-//! What differs between two time acts (`TimeActCompare.cs`).
-//!
-//! The first is one of an open source, the second one of a file, such as the game's.
+//! What differs between two time acts (`TimeActCompare.cs`). Each can be one of an open source or of a file.
 
 use sb_contract::VanillaStatus;
 use sb_scripts::tae::{self, AnimMiniHeader, Tae};
 
 use super::model::{Animation, Event};
+
+/// An event of an open source or of a file.
+pub trait ComparedEvent {
+    fn data(&self) -> &tae::Event;
+}
+
+/// An animation of an open source or of a file.
+pub trait ComparedAnimation {
+    type Event: ComparedEvent;
+
+    /// The events and groups in it don't count.
+    fn data(&self) -> &tae::Animation;
+    fn events(&self) -> &[Self::Event];
+    fn group_count(&self) -> usize;
+    fn group(&self, at: usize) -> &tae::EventGroup;
+    /// The place of an event's group.
+    fn group_of(&self, event: &Self::Event) -> Option<usize>;
+}
+
+impl ComparedEvent for tae::Event {
+    fn data(&self) -> &tae::Event {
+        self
+    }
+}
+
+impl ComparedEvent for Event {
+    fn data(&self) -> &tae::Event {
+        &self.data
+    }
+}
+
+impl ComparedAnimation for tae::Animation {
+    type Event = tae::Event;
+
+    fn data(&self) -> &tae::Animation {
+        self
+    }
+
+    fn events(&self) -> &[tae::Event] {
+        &self.events
+    }
+
+    fn group_count(&self) -> usize {
+        self.event_groups.len()
+    }
+
+    fn group(&self, at: usize) -> &tae::EventGroup {
+        &self.event_groups[at]
+    }
+
+    fn group_of(&self, event: &tae::Event) -> Option<usize> {
+        event.group.filter(|group| *group < self.event_groups.len())
+    }
+}
+
+impl ComparedAnimation for Animation {
+    type Event = Event;
+
+    fn data(&self) -> &tae::Animation {
+        &self.data
+    }
+
+    fn events(&self) -> &[Event] {
+        &self.events
+    }
+
+    fn group_count(&self) -> usize {
+        self.groups.len()
+    }
+
+    fn group(&self, at: usize) -> &tae::EventGroup {
+        &self.groups[at].data
+    }
+
+    fn group_of(&self, event: &Event) -> Option<usize> {
+        self.group_index(event)
+    }
+}
 
 pub fn headers_equal(a: &Tae, b: &Tae) -> bool {
     let name = |name: &Option<String>| name.clone().unwrap_or_default();
@@ -16,10 +92,10 @@ pub fn headers_equal(a: &Tae, b: &Tae) -> bool {
         && a.flags == b.flags
 }
 
-pub fn animations_equal(a: &Animation, b: &tae::Animation) -> bool {
-    mini_headers_equal(&a.data.mini_header, &b.mini_header)
-        && a.data.anim_file_name == b.anim_file_name
-        && event_lists_equal(&a.events, &b.events)
+pub fn animations_equal(a: &impl ComparedAnimation, b: &impl ComparedAnimation) -> bool {
+    mini_headers_equal(&a.data().mini_header, &b.data().mini_header)
+        && a.data().anim_file_name == b.data().anim_file_name
+        && event_lists_equal(a.events(), b.events())
         && groups_equal(a, b)
 }
 
@@ -37,22 +113,27 @@ pub fn mini_headers_equal(a: &AnimMiniHeader, b: &AnimMiniHeader) -> bool {
     }
 }
 
-pub fn event_lists_equal(a: &[Event], b: &[tae::Event]) -> bool {
-    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| events_equal(&a.data, b))
+pub fn event_lists_equal(a: &[impl ComparedEvent], b: &[impl ComparedEvent]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| events_equal(a.data(), b.data()))
 }
 
 /// The groups are the same, and each event is in the group at the same place.
-pub fn groups_equal(a: &Animation, b: &tae::Animation) -> bool {
-    let same_group = |(a, b): (&tae::EventGroup, &tae::EventGroup)| {
+///
+/// The data block of some groups of Armored Core VI counts too, which it doesn't in the C# program: a new group in the place
+/// of such a one doesn't have it, so the animation isn't the game's.
+pub fn groups_equal(a: &impl ComparedAnimation, b: &impl ComparedAnimation) -> bool {
+    let same_group = |at: usize| {
+        let (a, b) = (a.group(at), b.group(at));
+        // A file can leave out an entity with nothing in it
         a.group_type == b.group_type
-            && a.cutscene_entity == b.cutscene_entity
+            && a.cutscene_entity.clone().unwrap_or_default() == b.cutscene_entity.clone().unwrap_or_default()
             && a.raw_group_data.as_deref().unwrap_or_default() == b.raw_group_data.as_deref().unwrap_or_default()
     };
-    let place = |event: &tae::Event| event.group.filter(|group| *group < b.event_groups.len());
-    a.groups.len() == b.event_groups.len()
-        && a.events.len() == b.events.len()
-        && a.groups.iter().map(|group| &group.data).zip(&b.event_groups).all(same_group)
-        && a.events.iter().zip(&b.events).all(|(event, other)| a.group_index(event) == place(other))
+    let mut events = a.events().iter().zip(b.events());
+    a.group_count() == b.group_count()
+        && a.events().len() == b.events().len()
+        && (0..a.group_count()).all(same_group)
+        && events.all(|(event, other)| a.group_of(event) == b.group_of(other))
 }
 
 /// Without the group, which is compared with the animation: a reverted event is never left marked as changed.
@@ -126,9 +207,9 @@ impl EventMatch {
 /// Most events have an identical one somewhere, so there is more than one longest run. Which twin anchors decides whether
 /// an edited one finds its event, so both ways to break the ties are tried. The one that pairs more events is kept, then
 /// the one with more identical pairs, then the first.
-pub fn match_events(current: &[Event], other: &[tae::Event]) -> EventMatch {
-    let current: Vec<_> = current.iter().map(|event| &event.data).collect();
-    let other: Vec<_> = other.iter().collect();
+pub fn match_events(current: &[impl ComparedEvent], other: &[impl ComparedEvent]) -> EventMatch {
+    let current: Vec<_> = current.iter().map(ComparedEvent::data).collect();
+    let other: Vec<_> = other.iter().map(ComparedEvent::data).collect();
     let first = match_with(&current, &other, true);
     // Nothing is left over to pair differently
     if first.added_count() == 0 || first.removed.is_empty() {

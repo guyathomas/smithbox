@@ -71,6 +71,8 @@ pub struct OpenSource {
     /// `None` until it is read, or when it can't be.
     vanilla: Option<Arc<VanillaSource>>,
     diffs: DiffCache,
+    /// See [`animation_files_version`](Self::animation_files_version).
+    written_files: u32,
 }
 
 /// An animation file that was imported and isn't saved yet.
@@ -157,6 +159,7 @@ impl TimeActSource {
         }
     }
 
+    /// See [`OpenSource::is_unsaved`].
     pub fn is_unsaved(&self) -> bool {
         self.open().is_some_and(OpenSource::is_unsaved)
     }
@@ -234,12 +237,24 @@ impl OpenSource {
             was_edited: false,
             vanilla: None,
             diffs: DiffCache::default(),
+            written_files: 0,
         }
     }
 
-    /// Whether a save writes any of it.
+    /// Whether its objects changed since they were saved, also when the change was only shown for a moment, such as while
+    /// a value was dragged. Whether the user has to save it is what its document says.
     pub fn is_unsaved(&self) -> bool {
         self.has_changed_entries() || !self.pending.is_empty()
+    }
+
+    /// The time acts are the list that the binder gets, so an empty one would remove all.
+    pub(super) fn can_save_unmodified(&self) -> bool {
+        !self.entries.is_empty()
+    }
+
+    /// Goes up when a save has written imported animation files: what was read from the binders before is old.
+    pub fn animation_files_version(&self) -> u32 {
+        self.written_files
     }
 
     /// The binder of the time acts has to be written.
@@ -267,6 +282,7 @@ impl OpenSource {
 
     /// Files that were imported again since stay.
     pub(super) fn note_pending_saved(&mut self, written: &[Arc<PendingAnimationFile>]) {
+        self.written_files += u32::from(!written.is_empty());
         for file in written {
             if self.pending.get(&file.id).is_some_and(|pending| Arc::ptr_eq(pending, file)) {
                 self.pending.remove(&file.id);
@@ -374,7 +390,8 @@ impl TimeActBanks {
 
     /// Everything open is written on the next save.
     pub(super) fn touch_all(&mut self) {
-        for open in self.sources.values_mut().filter_map(|source| source.open.as_mut()) {
+        let open = self.sources.values_mut().filter_map(|source| source.open.as_mut());
+        for open in open.filter(|open| open.can_save_unmodified()) {
             open.entries.iter_mut().for_each(TimeActEntry::touch);
             open.changed_structure();
         }
@@ -509,7 +526,7 @@ impl TimeActBanks {
         let open = self.open_of(source)?;
         let at = open.entries.iter().position(|entry| entry.uid == uid).ok_or_else(gone)?;
         open.changed_structure();
-        Ok((open.entries.remove(at), at))
+        Ok((open.entries.remove(at).taken_out(), at))
     }
 
     /// Puts a time act in the place of another, which it gives back. It is written again.
@@ -520,7 +537,7 @@ impl TimeActBanks {
         entry.touch();
         let old = std::mem::replace(old, entry);
         open.changed_structure();
-        Ok(old)
+        Ok(old.taken_out())
     }
 
     /// Gives a time act another name and category, and puts it in order.

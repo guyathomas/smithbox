@@ -5,7 +5,8 @@ use std::borrow::Cow;
 
 use sb_containers::binder::{BinderFileHeader, Bnd3Reader, Bnd4Reader, Bxf3Reader, Bxf4Reader};
 use sb_containers::{
-    decompress, read_file_with, write_file, Binder, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType, ReadOptions,
+    decompress, decompress_with, read_file_with, write_file, Binder, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, DcxType,
+    ReadOptions,
 };
 use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
@@ -74,7 +75,7 @@ fn read_parts(files: &dyn FileSystem, path: &VfsPath) -> Result<Option<Parts>> {
 }
 
 /// Reads the headers of a binder at once, and its files only when asked.
-pub(super) enum Reader {
+pub(crate) enum Reader {
     Bnd3(Bnd3Reader),
     Bnd4(Bnd4Reader),
     Bxf3(Bxf3Reader),
@@ -118,6 +119,20 @@ impl Reader {
 
     pub fn read(&self, file: &BinderFileHeader) -> Result<Cow<'_, [u8]>> {
         Ok(each!(Self, self, reader => reader.read_file(file))?)
+    }
+
+    /// With the compression of the file, which its header doesn't have.
+    pub fn read_compressed(&self, file: &BinderFileHeader, format: &BinderFormat) -> Result<(Cow<'_, [u8]>, DcxType)> {
+        if !file.flags.is_compressed() {
+            return Ok((self.read(file)?, file.compression_type));
+        }
+        let (bytes, compression) = decompress_with(self.stored(file)?, &format.options)?;
+        Ok((bytes.into(), compression))
+    }
+
+    /// Fails when the binder is cut short. A save reads every file of it, so it could never be written.
+    pub fn check_length(&self) -> Result<()> {
+        self.files().iter().try_for_each(|file| self.stored(file).map(drop))
     }
 
     pub fn stored(&self, file: &BinderFileHeader) -> Result<&[u8]> {

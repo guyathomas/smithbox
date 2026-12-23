@@ -5,13 +5,14 @@ use std::sync::{Arc, OnceLock};
 
 use parking_lot::Mutex;
 use sb_containers::ReadOptions;
-use sb_contract::VanillaStatus;
+use sb_contract::{Result, VanillaStatus};
 use sb_scripts::tae::{self, Tae};
 
 use super::compare::{
     animations_equal, event_lists_equal, groups_equal, headers_equal, match_events, mini_headers_equal, EventMatch,
 };
 use super::model::{Animation, TimeActEntry, TimeActFile};
+use super::reading::for_each;
 
 /// The time acts of a source as the game has them.
 #[derive(Debug, Default)]
@@ -22,7 +23,8 @@ pub struct VanillaSource {
     entries: HashMap<i32, VanillaEntry>,
 }
 
-/// One time act of the game. It is parsed when it is compared for the first time.
+/// One time act of the game. It is parsed when the source is opened if the project's is another, and otherwise when it is
+/// compared for the first time.
 #[derive(Debug)]
 pub struct VanillaEntry {
     pub file: TimeActFile,
@@ -44,6 +46,17 @@ impl VanillaSource {
             entries.entry(file.file_id).or_insert_with(|| VanillaEntry { file, options, time_act: OnceLock::new() });
         }
         Self { is_there: true, entries }
+    }
+
+    /// Parses those that the time acts of the project have to be compared with. The others are the same to the byte.
+    pub(super) fn prepare(&self, files: &[TimeActFile], check: &(dyn Fn() -> Result<()> + Sync)) -> Result<()> {
+        let changed = files.iter().filter_map(|file| {
+            let entry = self.entries.get(&file.file_id)?;
+            (entry.file.bytes != file.bytes).then_some(entry)
+        });
+        for_each(&changed.collect::<Vec<_>>(), check, |entry| {
+            entry.time_act();
+        })
     }
 
     /// The game's version of a time act, found by its binder ID.
@@ -107,8 +120,8 @@ pub(super) struct DiffCache(Mutex<Diffs>);
 
 #[derive(Debug, Default)]
 struct Diffs {
-    /// By time act, with the state it was in.
-    entries: HashMap<u32, (u64, Arc<EntryDiff>)>,
+    /// By time act, with the state it was in. One that was saved is compared again, now by the bytes.
+    entries: HashMap<u32, ((u64, bool), Arc<EntryDiff>)>,
     /// By animation, with the very animation and the time act of the game it was compared with.
     animations: HashMap<u32, (Arc<Animation>, i32, Arc<AnimationDiff>)>,
 }
@@ -141,7 +154,7 @@ impl EntryDiff {
             ids.insert(animation.data.id);
             match vanilla.animation(animation.data.id) {
                 None => diff.added_animations += 1,
-                Some(other) if !animations_equal(animation, other) => diff.modified_animations += 1,
+                Some(other) if !animations_equal(&**animation, other) => diff.modified_animations += 1,
                 Some(_) => {}
             }
             // A list only needs to know whether anything differs
@@ -189,13 +202,14 @@ impl AnimationDiff {
 
 impl DiffCache {
     pub fn entry(&self, entry: &TimeActEntry, vanilla: &VanillaSource, is_detailed: bool) -> Arc<EntryDiff> {
+        let state = (entry.changes(), entry.is_unsaved());
         let known = self.0.lock().entries.get(&entry.uid).cloned();
         let is_enough = |diff: &EntryDiff| diff.is_detailed || !is_detailed;
         match known {
-            Some((changes, diff)) if changes == entry.changes() && is_enough(&diff) => diff,
+            Some((compared, diff)) if compared == state && is_enough(&diff) => diff,
             _ => {
                 let diff = Arc::new(EntryDiff::compare(entry, vanilla, is_detailed));
-                self.0.lock().entries.insert(entry.uid, (entry.changes(), diff.clone()));
+                self.0.lock().entries.insert(entry.uid, (state, diff.clone()));
                 diff
             }
         }

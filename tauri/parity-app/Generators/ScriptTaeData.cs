@@ -220,6 +220,15 @@ public sealed class ScriptTaeData : IFixtureGenerator
         }
         if (game.IsMarked)
             enemy.Add(Entry(game, 9999999, "marker.txt", Text("1")));
+        // Some binders have each file compressed by itself, and a file that is added is too
+        if (game.Type is ProjectType.SDT)
+        {
+            foreach (var file in enemy)
+            {
+                file.Flags |= Binder.FileFlags.Compressed;
+                file.CompressionType = game.Compression;
+            }
+        }
         files[Chr("c3000")] = Write(game, enemy);
         var variant = NewTae(game, templates, random, 0, Plain(3000), Plain(4000));
         files[Chr("c3001")] = Write(game, [Entry(game, 3000000, "tae/a000.tae", variant.Write())]);
@@ -244,6 +253,13 @@ public sealed class ScriptTaeData : IFixtureGenerator
         var first = player.TimeActs[0];
         first.TimeAct.Animations[1].Events[0].StartTime = 0.75f;
         first.TimeAct.Animations.Reverse(0, 2);
+        // New groups are those that the game has
+        var regrouped = first.TimeAct.Animations.First(a => a.ID == 3000);
+        var hadGroups = regrouped.EventGroups.Count;
+        var groups = regrouped.Events.Select(e => TimeActEventGroups.Create(regrouped, e.Type, Groups(game))).ToList();
+        regrouped.EventGroups = groups.Where(g => g != null).ToList();
+        for (var i = 0; i < groups.Count; i++)
+            regrouped.Events[i].Group = groups[i];
         first.IsDirty = true;
 
         var original = player.TimeActs.First(t => t.BindIndex == 33);
@@ -275,6 +291,7 @@ public sealed class ScriptTaeData : IFixtureGenerator
         asset.IsDirty = true;
         return new
         {
+            Regrouped = $"{hadGroups} {string.Join(",", regrouped.EventGroups.Select(g => g.GroupType))}",
             Index = index,
             duplicated.Copied,
             duplicated.Kept,
@@ -533,7 +550,7 @@ public sealed class ScriptTaeData : IFixtureGenerator
             // The animations of the oldest games have none
             if (!game.IsEarly)
             {
-                animation.EventGroups.Add(new TAE.EventGroup(evt.Type));
+                animation.EventGroups.Add(new TAE.EventGroup(Groups(game).Find(evt.Type)?.GroupType ?? evt.Type));
                 evt.Group = animation.EventGroups[^1];
             }
             animation.Events.Add(evt);
@@ -541,10 +558,23 @@ public sealed class ScriptTaeData : IFixtureGenerator
         return animation;
     }
 
-    /// <summary>Of a few types, so that some are the same.</summary>
+    private static readonly Dictionary<ProjectType, TimeActGroupLookup> GroupMaps = [];
+
+    private static TimeActGroupLookup Groups(Game game)
+    {
+        if (!GroupMaps.TryGetValue(game.Type, out var groups))
+        {
+            var entry = new ProjectEntry { Descriptor = new ProjectDescriptor { ProjectType = game.Type } };
+            GroupMaps[game.Type] = groups = new TimeActData(entry).GetGroupMap();
+        }
+        return groups;
+    }
+
+    /// <summary>Of a few types, so that some are the same. The groups of type 129 have another type in most games.</summary>
     private static TAE.Event NewEvent(Game game, TAE.Template.BankTemplate templates, Random random)
     {
-        var layouts = templates.Values.Where(t => t.ID < 900 && t.GetAllParametersByteCount() > 0).OrderBy(t => t.ID).Take(4).ToArray();
+        var layouts = templates.Values.Where(t => t.ID < 900 && t.GetAllParametersByteCount() > 0).OrderBy(t => t.ID).Take(4)
+            .Concat(templates.Values.Where(t => t.ID == 129 && t.GetAllParametersByteCount() > 0)).ToArray();
         var layout = layouts[random.Next(layouts.Length)];
         // As the format pads them
         var step = game.Format is TAE.TAEFormat.DS1 ? 4 : 16;

@@ -7,6 +7,9 @@
 //!
 //! Sources, time acts, animations, events and event groups have ids of the project
 //! (tauri/docs/architecture/backend.md §4.6), called `uid` here because all but the groups have an ID in the game too.
+//!
+//! Not here, although `TimeActContainerWrapper` has it: the models in the binder at [`TimeActSource::model`] (its
+//! `PopulateModelList` and `GetPrimaryModel`). They belong to the playback, package `script-tae-playback`.
 
 mod animation_files;
 mod assets;
@@ -41,7 +44,7 @@ pub use behavior::{registration, why_not_register};
 pub use binders::BinderFormat;
 pub use compare::{
     animations_equal, ends_equal, event_lists_equal, events_equal, groups_equal, headers_equal, match_events,
-    mini_headers_equal, parameters_equal, EventMatch, EventPair,
+    mini_headers_equal, parameters_equal, ComparedAnimation, ComparedEvent, EventMatch, EventPair,
 };
 pub use copied::{replace_ignoring_case, CopiedAnimation};
 pub use duplicate::{prepare_files, DuplicatedFiles, MovedFiles};

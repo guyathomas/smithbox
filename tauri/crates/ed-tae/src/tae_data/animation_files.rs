@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 use sb_containers::binder::BinderFileHeader;
-use sb_contract::Result;
+use sb_contract::{InFile, Result};
 use sb_havok::HavokFileInfo;
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::animation_sets;
@@ -63,6 +63,11 @@ impl AnimationFilesOf {
         }
     }
 
+    /// Those of a binder that isn't listed, such as one of another project. Nothing is imported there.
+    pub fn at(name: String, path: VfsPath, rules: SourceRules) -> Self {
+        Self { name, path, rules, pending: BTreeMap::new() }
+    }
+
     /// A variant of a character can play the animations of another (c2041 those of c2040), which are only looked at with
     /// `with_shared_sets`.
     pub fn open(self, files: &dyn FileSystem, format: &BinderFormat, with_shared_sets: bool) -> Result<AnimationFiles> {
@@ -74,7 +79,7 @@ impl AnimationFilesOf {
             return Ok(found);
         }
         if !of.rules.is_character() {
-            if let Some(container) = Reader::open(files, &of.path, format)? {
+            if let Some(container) = Reader::open(files, &of.path, format).in_file(of.path.as_str())? {
                 if let Some(nested) = container.nested_anibnd(format)? {
                     let path = of.path.clone();
                     found.add(path, nested);
@@ -85,7 +90,7 @@ impl AnimationFilesOf {
         let sets = if with_shared_sets { animation_sets(&of.name) } else { vec![of.name.clone()] };
         for set in sets {
             for path in character_binders(files, &found.of.path, &set)? {
-                if let Some(binder) = Reader::open(files, &path, format)? {
+                if let Some(binder) = Reader::open(files, &path, format).in_file(path.as_str())? {
                     found.add(path, binder);
                 }
             }
