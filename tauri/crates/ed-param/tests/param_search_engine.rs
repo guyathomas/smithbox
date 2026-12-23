@@ -8,12 +8,14 @@ use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
 
 use ed_param::bank::{load_other, ParamBanks, ParamDoc, ParamEditor};
+use ed_param::edit_core::{Clipboard, ParamField, ParamViews};
 use ed_param::search_engine::*;
+use sb_contract::list::SelectMode;
 use sb_contract::*;
 use sb_params::{DetachedRow, Value};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
-use sb_settings::Settings;
+use sb_settings::{Localization, Settings};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -92,7 +94,11 @@ impl World {
         load_other(&world.cx(), "other", &model("other").files).unwrap();
         let variables = [("x", Value::I32(100)), ("name", Value::Text("Sword".into())), ("half", Value::F64(0.5))];
         let variables = variables.map(|(name, value)| (name.to_owned(), value));
-        world.host.edit_project(id, |project| Ok(drop(project.parts.insert(Variables(variables.into()))))).unwrap();
+        let set = |project: &mut Project| {
+            project.parts.insert(Variables(variables.into()));
+            Ok(())
+        };
+        world.host.edit_project(id, set).unwrap();
         world
     }
 
@@ -115,14 +121,6 @@ fn context<'a>(project: &'a Project, selected: &[u32]) -> SearchContext<'a> {
     let mut cx = SearchContext::new(project, 0).unwrap();
     cx.selected = selected.to_vec();
     cx
-}
-
-fn name_of(doc: &ParamDoc, field: &SearchField) -> String {
-    match field {
-        SearchField::Id => "ID".into(),
-        SearchField::Name => "Name".into(),
-        SearchField::Column(column) => doc.param().field(column).unwrap().internal_name.clone(),
-    }
 }
 
 /// What a case finds here, written as in the fixture.
@@ -162,7 +160,7 @@ fn search(project: &Project, banks: &ParamBanks, case: &Case) -> Result<Vec<Stri
             let index = of.strip_prefix("of ").unwrap().parse().unwrap();
             let search = FieldSearch::parse(&case.text, case.lenient);
             let found = search.prepare(&cx, doc)?.run(RowRef::new(doc, index).unwrap())?;
-            Ok(found.iter().map(|field| name_of(doc, field)).collect())
+            Ok(found.iter().map(|field| field.name(doc.param()).to_owned()).collect())
         }
         _ => panic!("{kind}"),
     }
@@ -174,32 +172,159 @@ fn is_of_dotnet(message: &str) -> bool {
     starts.iter().any(|start| message.contains(&format!("\": {start}")))
 }
 
+/// What is found instead where this differs from the C# on purpose. The top of `search_engine/mod.rs` has the reasons.
+fn instead(case: &Case, cases: &[Case]) -> Option<Result<Vec<String>, String>> {
+    let of_csharp = |text: &str, lenient: bool| {
+        let same = |c: &&Case| {
+            (&*c.kind, &c.param, &*c.text, c.lenient) == (&*case.kind, &case.param, text, lenient) && c.error.is_none()
+        };
+        cases.iter().find(same).unwrap_or_else(|| panic!("no case for {text}")).found.clone()
+    };
+    let is_accessory = case.param.as_deref() == Some("EquipParamAccessory");
+    let is_rows = case.kind.starts_with("rows") && is_accessory;
+    let in_project = case.kind == "rows of project";
+    // Some rows of the project and of the other
+    let rows = |project: &str, other: &str| {
+        let rows = if in_project { project } else { other };
+        Some(Ok(rows.split(' ').filter(|row| !row.is_empty()).map(str::to_owned).collect()))
+    };
+    let failed = |message: &str| Some(Err(format!("\"{}\": {message}", case.text)));
+    match (&*case.text, case.lenient) {
+        ("!Equip.*", _) => {
+            let mut all = case.found.clone();
+            all.retain(|name| !name.starts_with("project/Equip"));
+            Some(Ok(all))
+        }
+        ("vars $half", _) => Some(Ok(vec!["half".into()])),
+        (r"id \D", true) if is_rows => rows("6", "6"),
+        ("propwhere weight modified", _) if is_rows => rows("2 4", "2 4 5"),
+        ("propwhere weight !modified", _) if is_rows => rows("0 1 3 5 6", "0 1 3 6"),
+        ("propwhere weight field_value 0.1", _) if is_rows => rows("1", "1"),
+        ("vanillaprop weight 1", false) if is_rows => rows("0 2", "0 2"),
+        ("auxprop other weight 1", false) if is_rows => rows("0", "0"),
+        ("unique disableParamReserve2", _) if is_rows => rows("5", "4"),
+        ("propwhere nothing weight", _) if is_rows => {
+            failed(r#"there is no field named "nothing" (use \s for spaces)"#)
+        }
+        ("modifiedfilter", _) if is_rows => failed("the Modified Filter isn't there yet"),
+        ("!sword", true) if is_rows => {
+            let found = of_csharp("sword", true);
+            Some(Ok(case.found.iter().filter(|row| !found.contains(row)).cloned().collect()))
+        }
+        ("!", true) if is_rows => rows("", ""),
+        ("!weight", _) if case.kind.starts_with("fields") && is_accessory => {
+            Some(Ok(case.found.iter().filter(|field| *field != "weight").cloned().collect()))
+        }
+        ("default_value" | "!default_value" | "default_value && !field_value 0", false)
+            if case.param.as_deref() == Some("ActionButtonParam") =>
+        {
+            Some(Ok(of_csharp(&case.text, true)))
+        }
+        _ => None,
+    }
+}
+
 #[test]
 fn finds_what_csharp_finds() {
     let fixture = fixture();
     let world = World::new(&fixture.files);
     let mut wrong = Vec::new();
+    let mut changed = 0;
     world.read(|project, banks| {
         for case in &fixture.cases {
-            let ours = search(project, banks, case);
-            let same = match (&ours, &case.error) {
-                (Ok(found), None) => *found == case.found,
-                (Err(error), Some(message)) => error.message == *message || is_of_dotnet(message),
+            let ours = search(project, banks, case).map_err(|error| error.message);
+            let same = match (instead(case, &fixture.cases), &ours, &case.error) {
+                (Some(expected), ours, _) => {
+                    changed += 1;
+                    expected == *ours
+                }
+                (None, Ok(found), None) => *found == case.found,
+                (None, Err(error), Some(message)) => error == message || is_of_dotnet(message),
                 _ => false,
             };
             if !same {
-                wrong.push(format!(
-                    "{} {:?} lenient={} {:?}\n    ours {:?}\n    C#   {:?} {:?}",
-                    case.kind,
-                    case.param,
-                    case.lenient,
-                    case.text,
-                    ours.map_err(|e| e.message),
-                    case.found,
-                    case.error
-                ));
+                wrong.push(format!("{case:?}\n    ours {ours:?}"));
             }
         }
     });
     assert!(wrong.is_empty(), "{} of {}\n{}", wrong.len(), fixture.cases.len(), wrong.join("\n"));
+    assert_eq!((fixture.cases.len(), changed), (954, 50));
+}
+
+#[test]
+fn searches_a_view_of_the_project() {
+    let world = World::new(&fixture().files);
+    let (doc, other, uids) = world.read(|_, banks| {
+        let doc = banks.primary.get("EquipParamAccessory").unwrap();
+        let other = banks.primary.get("ActionButtonParam").unwrap();
+        (doc.id, other.id, (0..doc.rows().len()).map(|index| doc.row_uid(index)).collect::<Vec<_>>())
+    });
+    let gone = |result: Result<()>| assert_eq!(result.unwrap_err().code, ErrorCode::NotFound);
+    world.read(|project, _| {
+        let selected = RowSearch::parse("selected", true);
+        assert!(selected.run(project, 0, doc).unwrap().is_empty());
+        assert!(GivenRows::selected(project, 0).unwrap().is_none());
+        assert!(GivenRows::copied(project).is_none());
+        gone(selected.run(project, 9, doc).map(drop));
+        gone(selected.run(project, 0, DocId(u32::MAX)).map(drop));
+        gone(FieldSearch::parse("", true).run(project, 0, u32::MAX).map(drop));
+        gone(GivenRows::selected(project, 9).map(drop));
+    });
+    let select = |project: &mut Project| {
+        ParamViews::update(project, 0, |view| {
+            view.select_param(doc);
+            view.select(&[uids[3], uids[1]], SelectMode::Replace, None);
+        })?;
+        Clipboard::copy(project, other, &[]).map(drop)
+    };
+    world.host.edit_project(world.id, select).unwrap();
+    world.read(|project, _| {
+        // In the order of the param, not of the selection
+        assert_eq!(RowSearch::parse("selected", true).run(project, 0, doc).unwrap(), [uids[1], uids[3]]);
+        assert!(RowSearch::parse("selected", true).run(project, 0, other).unwrap().is_empty());
+        assert_eq!(ParamSearch::parse("param EquipParamAccessory", false).run(project, 0).unwrap(), [doc]);
+        let weight = FieldSearch::parse("weight", false).run(project, 0, uids[0]).unwrap();
+        assert!(matches!(weight[..], [ParamField::Column(_)]));
+        let given = GivenRows::selected(project, 0).unwrap().unwrap();
+        let cx = SearchContext::new(project, 0).unwrap();
+        let found =
+            GivenRowSearch::parse("selection", false).run(&cx, Some(given), GivenRows::copied(project)).unwrap();
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].rows.iter().map(|row| row.uid().unwrap()).collect::<Vec<_>>(), [uids[3], uids[1]]);
+    });
+}
+
+#[test]
+fn says_why_it_cannot_search() {
+    let world = World::new(&fixture().files);
+    world.read(|project, banks| {
+        let doc = banks.primary.get("EquipParamAccessory").unwrap().id;
+        let error = |text: &str| RowSearch::parse(text, true).run(project, 0, doc).unwrap_err();
+        for text in
+            ["fmg sword", "!fmg sword", "modifiedfilter", "all && semijoin refId EquipParamAccessory ID fmg sword"]
+        {
+            assert_eq!(error(text).code, ErrorCode::Unsupported, "{text}");
+        }
+        let nested = "semijoin ID EquipParamAccessory ID ";
+        assert!(RowSearch::parse(&(nested.repeat(20) + "all"), true).run(project, 0, doc).is_ok());
+        assert!(error(&(nested.repeat(5000) + "all")).message.contains("too many searches"));
+        assert!(error(r"name (a+)+(?<!x)b\").message.contains("ends with a \\"));
+    });
+}
+
+#[test]
+fn describes_every_filter() {
+    let world = World::new(&fixture().files);
+    let texts = world.host.shared.get::<Localization>();
+    let has_text = |key: &str| assert_ne!(texts.get(key), key);
+    let help = help();
+    for command in &help {
+        has_text(command.text);
+        command.args.iter().for_each(|arg| has_text(arg));
+    }
+    let of = |kind| help.iter().filter(|command| command.kind == kind).map(|command| command.name).collect::<Vec<_>>();
+    assert_eq!(of(SearchKind::GivenRows), ["selection", "clipboard"]);
+    assert_eq!(of(SearchKind::Rows).len(), 26);
+    assert!(GivenRowSearch::handles("!selection && id 1") && !GivenRowSearch::handles("param X"));
+    assert!(VarSearch::handles("vars x") && !VarSearch::handles("selection"));
 }

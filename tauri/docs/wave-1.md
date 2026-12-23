@@ -442,9 +442,16 @@ pasted rows against C#; undoing a delete brings the same id back; a row edited a
 `ed-param/src/search_engine`. map-param-2 §7. C#: `Mass Edit/Search Engine/*`.
 
 ```rust
-RowSearch::parse(text, lenient) -> Result<RowSearch>; search.run(&Project, view, doc) -> Vec<u32>     // row ids in order
-ParamSearch, FieldSearch, VarSearch; pub fn help() -> Vec<CommandHelp>
+RowSearch::parse(text, lenient) -> RowSearch; search.run(&Project, view, doc) -> Result<Vec<u32>>    // row ids in order; mistakes come out here
+FieldSearch: run(&Project, view, row) -> Result<Vec<ParamField>>; prepare(&cx, doc) for many rows
+ParamSearch: run(&Project, view) -> Result<Vec<DocId>>                                                // also params of other projects
+VarSearch: run(&cx) -> Result<Vec<String>>; GivenRowSearch: run(&cx, selection, clipboard)            // `selection && id 1`
+SearchContext::new(&Project, view); RowSearch::run_on(&cx, doc, rows)                                 // rows of any bank, or copied ones
+pub fn help() -> Vec<CommandHelp>
 ```
+
+`lenient` is for the search bars, strict for mass edit. `propref` works; `fmg` and `modifiedfilter` fail with `Unsupported` until the texts and the finders are there.
+The differences from the C# are at the top of `search_engine/mod.rs`, those from the patterns of .NET at the top of `pattern.rs`.
 
 **Used by** param-ui-shell-lists now; mass edit, finders and MCP later. **Tests**: a table of (param, command) to rows and message, made by the C#
 engine: every filter, `!`, `&&`, quotes, regular expressions, wrong input.

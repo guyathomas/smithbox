@@ -7,9 +7,10 @@ use sb_contract::{AppError, DocId, Project, Result};
 use sb_params::{Column, Value};
 
 use super::context::{column, RowRef, SearchContext};
-use super::fields::{FieldSearch, SearchField};
+use super::fields::{find, FieldSearch};
 use super::language::{self, nested, Command, Condition, Given, Outcome, Test};
 use crate::bank::{Against, Bank, ParamDoc};
+use crate::edit_core::ParamField;
 
 pub(super) const COMMANDS: &[Command] = &[
     Command::new("all", &[], "PARAM_RSE_All_TT"),
@@ -143,7 +144,7 @@ fn changed_here(cx: &SearchContext, doc: &ParamDoc) -> HashSet<i32> {
 /// Reads a field of a row, for which there has to be one.
 fn field_of<'a>(cx: &'a SearchContext<'a>, doc: &'a ParamDoc, field: &str) -> impl Fn(&RowRef) -> Result<Value> + 'a {
     let (column, field) = (column(doc.param(), field), field.to_owned());
-    move |row| row.value(column.ok_or_else(|| cx.unknown_field(&field))?)
+    move |row| row.column_value(column.ok_or_else(|| cx.unknown_field(&field))?)
 }
 
 fn matches_field<'a>(given: &Given<'a>, doc: &'a ParamDoc, field: usize) -> Outcome<RowTest<'a>> {
@@ -187,8 +188,8 @@ fn other<'a>(given: &Given<'a>) -> Outcome<&'a Bank> {
     Ok(bank.ok_or_else(|| given.cx.invalid("PARAM_RSE_AuxProp_Error_Missing_AuxBank", &[&given.args[0]]))?)
 }
 
-fn find_field(cx: &SearchContext, doc: &ParamDoc, field: &str, error: &str) -> Outcome<SearchField> {
-    Ok(SearchField::find(doc.param(), field).ok_or_else(|| cx.invalid(error, &[&field]))?)
+fn find_field(cx: &SearchContext, doc: &ParamDoc, field: &str, error: &str) -> Outcome<ParamField> {
+    Ok(find(doc.param(), field).ok_or_else(|| cx.invalid(error, &[&field]))?)
 }
 
 /// So that equal values have equal texts: 0 and -0 are.
@@ -263,26 +264,27 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
             let target =
                 target.ok_or_else(|| cx.invalid("PARAM_RSE_SemiJoin_Error_Cannot_Find_Param", &[&given.args[1]]))?;
             // Each is a call inside of the last, so a long text of them would end the program
-            if cx.depth.fetch_add(1, Relaxed) >= MAX_DEPTH {
+            if cx.depth.load(Relaxed) >= MAX_DEPTH {
                 return Err(cx.invalid("PARAM_SE_Error_Too_Deep", &[]).into());
             }
+            cx.depth.fetch_add(1, Relaxed);
             let search = RowSearch::parse(&given.args[3], given.lenient);
             let rows = search.run_on(cx, target, RowRef::all(target));
             cx.depth.fetch_sub(1, Relaxed);
             let rows = nested(rows)?;
             let field = find_field(cx, target, &given.args[2], "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field")?;
-            let values = rows.iter().map(|row| Ok(field.value(row)?.to_string())).collect::<Outcome<HashSet<_>>>()?;
+            let values = rows.iter().map(|row| Ok(row.value(&field)?.to_string())).collect::<Outcome<HashSet<_>>>()?;
             let field = find_field(cx, doc, &given.args[0], "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field")?;
-            Box::new(move |row| Ok(values.contains(&field.value(row)?.to_string())))
+            Box::new(move |row| Ok(values.contains(&row.value(&field)?.to_string())))
         }
         "unique" => {
             let field = find_field(cx, doc, &given.args[0], "PARAM_RSE_Unique_Error_Cannot_Find_Field")?;
             // Among all rows, not only those that are left
             let mut counts = HashMap::<_, usize>::new();
             for row in RowRef::all(doc) {
-                *counts.entry(key(&field.value(&row)?)).or_default() += 1;
+                *counts.entry(key(&row.value(&field)?)).or_default() += 1;
             }
-            Box::new(move |row| Ok(counts.get(&key(&field.value(row)?)).is_none_or(|count| *count < 2)))
+            Box::new(move |row| Ok(counts.get(&key(&row.value(&field)?)).is_none_or(|count| *count < 2)))
         }
         // In mass edit a condition without a name is a mistake that must not reach any row
         _ if !given.lenient => Box::new(|_| Ok(false)),

@@ -1,11 +1,12 @@
 //! The fields of a row (`CellSearchEngine.cs`).
 
 use sb_contract::{AppError, Project, Result};
-use sb_params::{parse_integer, Column, Param, Value};
+use sb_params::{parse_integer, Param, Value};
 
-use super::context::{column, RowRef, SearchContext};
+use super::context::{RowRef, SearchContext};
 use super::language::{self, Command, Condition, Given, Outcome, Prepared, Test};
 use crate::bank::{Bank, ParamDoc};
+use crate::edit_core::ParamField;
 
 pub(super) const COMMANDS: &[Command] = &[
     Command::new("field_value", &["PARAM_CSE_Field_Value_Hint"], "PARAM_CSE_Field_Value_TT"),
@@ -21,42 +22,13 @@ pub(super) const COMMANDS: &[Command] = &[
     Command::new("", &["PARAM_CSE_Default_Hint"], "PARAM_CSE_Default_TT"),
 ];
 
-/// Something of a row that has a value: the C# counts its ID and its name as fields too.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum SearchField {
-    Id,
-    Name,
-    Column(Column),
+/// `ID` and `Name`, else the first field with that internal name. `\s` can stand for a space.
+pub(super) fn find(param: &Param, name: &str) -> Option<ParamField> {
+    ParamField::of(param, name).or_else(|| ParamField::of(param, &name.replace(r"\s", " ")))
 }
 
-impl SearchField {
-    /// `ID` and `Name`, else the first field with that name.
-    pub fn find(param: &Param, name: &str) -> Option<Self> {
-        match name {
-            "ID" => Some(Self::Id),
-            "Name" => Some(Self::Name),
-            _ => column(param, name).copied().map(Self::Column),
-        }
-    }
-
-    pub fn all(param: &Param) -> Vec<Self> {
-        [Self::Id, Self::Name].into_iter().chain(param.columns().iter().copied().map(Self::Column)).collect()
-    }
-
-    pub fn value(&self, row: &RowRef) -> Result<Value> {
-        match self {
-            Self::Id => Ok(Value::I32(row.id)),
-            Self::Name => Ok(Value::Text(row.name.unwrap_or_default().to_owned())),
-            Self::Column(column) => row.value(column),
-        }
-    }
-
-    /// The same field in the param of another bank, which can be of another version.
-    fn of(&self, other: &Param) -> Option<Self> {
-        let Self::Column(column) = self else { return Some(*self) };
-        let other = other.columns().iter().find(|other| other.field_index() == column.field_index());
-        other.copied().map(Self::Column)
-    }
+fn all(param: &Param) -> impl Iterator<Item = ParamField> + '_ {
+    [ParamField::Id, ParamField::Name].into_iter().chain(param.columns().iter().copied().map(ParamField::Column))
 }
 
 /// `sftype f32 && !Weight`
@@ -69,19 +41,19 @@ pub struct FieldSearch {
 /// A field of a row.
 pub(super) struct FieldOf<'r> {
     pub row: RowRef<'r>,
-    pub field: SearchField,
+    pub field: ParamField,
 }
 
 /// A [`FieldSearch`] that can be run on many rows.
 pub struct PreparedFields<'a>(Prepared<'a, FieldOf<'a>>);
 
 impl<'a> PreparedFields<'a> {
-    pub fn run(&self, row: RowRef<'a>) -> Result<Vec<SearchField>> {
-        let fields = SearchField::all(row.doc.param()).into_iter().map(|field| FieldOf { row, field });
+    pub fn run(&self, row: RowRef<'a>) -> Result<Vec<ParamField>> {
+        let fields = all(row.doc.param()).map(|field| FieldOf { row, field });
         Ok(self.0.run(fields.collect())?.into_iter().map(|found| found.field).collect())
     }
 
-    pub fn matches(&self, row: RowRef<'a>, field: SearchField) -> Result<bool> {
+    pub fn matches(&self, row: RowRef<'a>, field: ParamField) -> Result<bool> {
         self.0.matches(&FieldOf { row, field })
     }
 }
@@ -93,7 +65,7 @@ impl FieldSearch {
     }
 
     /// The fields of a row that match, in their order.
-    pub fn run(&self, project: &Project, view: u32, row: u32) -> Result<Vec<SearchField>> {
+    pub fn run(&self, project: &Project, view: u32, row: u32) -> Result<Vec<ParamField>> {
         let cx = SearchContext::new(project, view)?;
         let found = cx.banks.find(row).and_then(|(doc, index)| RowRef::new(doc, index));
         let row = found.ok_or_else(|| AppError::not_found("The row isn't there any more"))?;
@@ -108,11 +80,11 @@ impl FieldSearch {
 }
 
 /// The internal type of the paramdef, which mostly is `s32`, `f32` and so on.
-fn internal_type<'a>(param: &'a Param, field: &SearchField) -> &'a str {
+fn internal_type<'a>(param: &'a Param, field: &ParamField) -> &'a str {
     match field {
-        SearchField::Id => "_int",
-        SearchField::Name => "_string",
-        SearchField::Column(column) => param.field(column).map_or("", |field| &field.internal_type),
+        ParamField::Id => "_int",
+        ParamField::Name => "_string",
+        ParamField::Column(column) => param.field(column).map_or("", |field| &field.internal_type),
     }
 }
 
@@ -131,10 +103,10 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
             let primary = need(&cx.banks.primary, "PARAM_CSE_Field_Value_No_Param");
             Box::new(move |FieldOf { row, field }| {
                 let primary = primary()?;
-                let (Some(row), Some(field)) = (row.equivalent(primary), field.of(primary.param())) else {
+                let (Some(row), Some(field)) = (row.equivalent(primary), field.in_other(param, primary.param())) else {
                     return Ok(false);
                 };
-                let value = field.value(&row)?.to_string();
+                let value = row.value(&field)?.to_string();
                 Ok(is_between(&value, &least, &most, internal_type(primary.param(), &field)))
             })
         }
@@ -156,7 +128,7 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
                 let Some(theirs) = row.equivalent(other) else { return Ok(false) };
                 let Some(vanilla) = row.equivalent(vanilla) else { return Ok(true) };
                 // A field that this project has and the other doesn't
-                let Some(field) = field.of(other.param()) else { return Ok(true) };
+                let Some(field) = field.in_other(param, other.param()) else { return Ok(true) };
                 differs(&theirs, &vanilla, &field)
             })
         }
@@ -171,15 +143,15 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
             let primary = need(&cx.banks.primary, "PARAM_CSE_DefaultValue_No_Param");
             Box::new(move |FieldOf { row, field }| {
                 let primary = primary()?;
-                let (Some(row), Some(field @ SearchField::Column(column))) =
-                    (row.equivalent(primary), field.of(primary.param()))
+                let (Some(row), Some(field @ ParamField::Column(column))) =
+                    (row.equivalent(primary), field.in_other(param, primary.param()))
                 else {
                     return Ok(false);
                 };
                 let default = meta.and_then(|meta| meta.fields.get(column.field_index())?.default_value.as_ref());
                 // Without a default every value is one
                 Ok(match default {
-                    Some(default) => field.value(&row)?.to_string() == *default,
+                    Some(default) => row.value(&field)?.to_string() == *default,
                     None => true,
                 })
             })
@@ -191,9 +163,9 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
             let names = names.and_then(|def| cx.assets.param_annotation(&def.param_type, &cx.language));
             Box::new(move |FieldOf { field, .. }| {
                 let column = match field {
-                    SearchField::Id => return Ok(text == "ID"),
-                    SearchField::Name => return Ok(text == "Name"),
-                    SearchField::Column(column) => column,
+                    ParamField::Id => return Ok(text == "ID"),
+                    ParamField::Name => return Ok(text == "Name"),
+                    ParamField::Column(column) => column,
                 };
                 let Some(field) = param.field(column) else { return Ok(false) };
                 let name = names.and_then(|names| names.fields.get(&field.internal_name)).map(|field| &field.name);
@@ -205,9 +177,9 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<Test<'a, FieldOf<'
 }
 
 /// A field that the other doesn't have counts as different.
-fn differs(row: &RowRef, other: &RowRef, field: &SearchField) -> Outcome<bool> {
-    let Some(theirs) = field.of(other.doc.param()) else { return Ok(true) };
-    Ok(field.value(row)? != theirs.value(other)?)
+fn differs(row: &RowRef, other: &RowRef, field: &ParamField) -> Outcome<bool> {
+    let Some(theirs) = field.in_other(row.doc.param(), other.doc.param()) else { return Ok(true) };
+    Ok(row.value(field)? != other.value(&theirs)?)
 }
 
 /// Compares texts as numbers of the field's type. Of another type, or when one isn't such a number, nothing matches.
