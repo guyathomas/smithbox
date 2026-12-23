@@ -505,6 +505,18 @@ fn a_cancelled_live_value_is_gone() {
 }
 
 #[test]
+fn an_object_that_is_there_twice_is_edited_once() {
+    let world = World::new();
+    world.set(&[0, 0], "Int", &["7"]).unwrap();
+    world.send("props/edit", &[0, 1, 0], json!({ "kind": "Insert", "path": "Numbers", "index": 0 })).unwrap();
+    assert_eq!((world.object(0).int, world.object(0).numbers.len()), (7, 3));
+    for _ in 0..2 {
+        world.call("edit/undo", json!({ "editor": "test", "view": 0 })).unwrap();
+    }
+    assert_eq!(format!("{:?}", world.object(0)), format!("{:?}", Everything::default()));
+}
+
+#[test]
 fn lists_grow_and_shrink() {
     let world = World::new();
     let edit = |kind: &str, path: &str, index: u32| {

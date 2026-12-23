@@ -103,6 +103,10 @@ struct Behaviour {
     unsaved_panics: AtomicBool,
     save_fails: AtomicBool,
     save_waits: AtomicBool,
+    /// `save` waits before it begins.
+    save_is_late: AtomicBool,
+    save_warns: AtomicBool,
+    saves: AtomicU32,
     unloaded: AtomicU32,
 }
 
@@ -147,6 +151,10 @@ impl Editor for NoteEditor {
     }
     fn save(&self, cx: &TaskContext, _: SaveScope) -> Result<SaveReport> {
         let behaviour = self.0.clone();
+        behaviour.saves.fetch_add(1, SeqCst);
+        while behaviour.save_is_late.load(SeqCst) {
+            thread::sleep(Duration::from_millis(5));
+        }
         save(cx, |project| {
             let Ok(note) = project.parts.get::<Note>() else { return Ok(Vec::new()) };
             let path = VfsPath::new("note.txt")?;
@@ -157,6 +165,9 @@ impl Editor for NoteEditor {
                 }
                 if behaviour.save_fails.load(SeqCst) {
                     return Err(AppError::new(ErrorCode::Io, "The disk is full"));
+                }
+                if behaviour.save_warns.load(SeqCst) {
+                    files.warn("a warning of the save");
                 }
                 files.write(&path, text.as_bytes())
             })])
@@ -604,6 +615,49 @@ fn the_shown_editor_is_saved_by_itself() {
 }
 
 #[test]
+fn a_project_closed_before_an_automatic_save_is_no_failure() {
+    let folder = TempFolder::new();
+    let guid = folder.project(1, "a", json!({ "EnableParamEditor": true }));
+    let program = start_with(&folder, "param");
+    let id = program.open(&guid).unwrap();
+    program.set(id, 4);
+    program.call("project/editor-shown", Some(id), json!({ "editor": "param" })).unwrap();
+    program.behaviour.save_is_late.store(true, SeqCst);
+    thread::scope(|scope| {
+        let saving = scope.spawn(|| auto_save(&program.host));
+        until(|| program.behaviour.saves.load(SeqCst) == 1);
+        program.task("project/close", None, json!({ "project": id, "discard": true })).unwrap();
+        program.behaviour.save_is_late.store(false, SeqCst);
+        saving.join().unwrap();
+    });
+    assert_eq!(folder.note("a"), "1");
+    assert!(!was_logged("Auto-save failed."));
+
+    // What a save has to say is said here too
+    let id = program.open(&guid).unwrap();
+    program.set(id, 4);
+    program.call("project/editor-shown", Some(id), json!({ "editor": "param" })).unwrap();
+    program.behaviour.save_warns.store(true, SeqCst);
+    auto_save(&program.host);
+    assert!(was_logged("a warning of the save"));
+}
+
+#[test]
+fn a_project_that_just_closed_is_opened_anew() {
+    let folder = TempFolder::new();
+    let guid = folder.project(1, "a", json!({}));
+    let program = start(&folder);
+    let id = program.open(&guid).unwrap();
+    // As far as closing gets before the list is changed
+    program.host.close_project(id, |_| Ok(())).unwrap();
+    let new = program.open(&guid).unwrap();
+    assert_ne!(new, id);
+    assert_eq!(program.get(new).unwrap(), 1);
+    let list = program.list();
+    assert_eq!((list["open"].as_array().unwrap().len(), &list["selected"]), (1, &json!(new)));
+}
+
+#[test]
 fn only_the_shown_editor_is_saved_by_itself() {
     let folder = TempFolder::new();
     let guid = folder.project(1, "a", json!({}));
@@ -700,6 +754,11 @@ fn a_silent_page_is_replaced_step_by_step() {
     assert_eq!(run(beat(1, true), 2, 16, &mut dog), [(16, Remedy::Reload)]);
     assert_eq!(run(beat(18, true), 18, 34, &mut dog), [(34, Remedy::Reload)]);
 
+    // Closing the window asks a page that may answer. The timers of a hidden one are slow
+    let recent = |visible, now| beat(100, visible).unwrap().is_recent(at(now));
+    assert_eq!((recent(true, 105), recent(true, 106)), (true, false));
+    assert_eq!((recent(false, 165), recent(false, 170)), (true, false));
+
     // Hidden, minimised, or the computer slept
     let mut dog = Watchdog::new(start);
     assert_eq!(run(beat(1, false), 2, 100, &mut dog), []);
@@ -750,6 +809,77 @@ fn the_layout_and_the_log_are_kept() {
     assert_eq!(lines[1]["priority"], "Low");
     until(|| program.events.lock().iter().any(|e| matches!(e, Event::Log(line) if line.text == "a detail")));
     assert!(!was_logged("not ours"));
+}
+
+/// Two projects at once: whatever comes in between, a value that was taken is in the file once its project is closed.
+#[test]
+fn nothing_is_lost_when_all_happens_at_once() {
+    let folder = TempFolder::new();
+    let guids = [folder.project(1, "a", json!({})), folder.project(2, "b", json!({}))];
+    let program = start(&folder);
+    let done = AtomicBool::new(false);
+    thread::scope(|scope| {
+        let workers = guids.iter().zip(["a", "b"]).map(|(guid, name)| {
+            let program = &program;
+            let folder = &folder;
+            scope.spawn(move || {
+                let mut last = 1;
+                for round in 0..8 {
+                    let id = program.open(guid).unwrap();
+                    assert_eq!(program.get(id).unwrap(), last, "{name} in round {round}");
+                    let saving = program.start_task("files/save-all", Some(id), Value::Null);
+                    let mut closing = program.start_task("project/close", None, json!({ "project": id }));
+                    for value in 1..20 {
+                        // Refused once it is closed
+                        match program.call("test/set", Some(id), json!(round * 100 + value)) {
+                            Ok(_) => last = round * 100 + value,
+                            Err(error) => assert_eq!(error.code, ErrorCode::NotFound),
+                        }
+                    }
+                    let _ = program.wait(saving);
+                    while let Err(error) = program.wait(closing) {
+                        assert_eq!(error.code, ErrorCode::Refused);
+                        program.task("files/save-all", Some(id), Value::Null).unwrap();
+                        closing = program.start_task("project/close", None, json!({ "project": id }));
+                    }
+                    assert_eq!(folder.note(name), last.to_string(), "{name} in round {round}");
+                }
+            })
+        });
+        let workers: Vec<_> = workers.collect();
+        // The housekeeping, meanwhile
+        scope.spawn(|| {
+            while !done.load(SeqCst) {
+                app_host::save_state(&program.host.shared);
+                thread::sleep(Duration::from_millis(5));
+            }
+        });
+        let results: Vec<_> = workers.into_iter().map(|worker| worker.join()).collect();
+        done.store(true, SeqCst);
+        assert!(results.iter().all(|result| result.is_ok()));
+    });
+    let list = program.list();
+    assert_eq!((&list["open"], &list["selected"], &list["loading"]), (&json!([]), &Value::Null, &Value::Null));
+    let marked = guids.iter().filter(|guid| folder.descriptor(guid)["AutoSelect"] == true);
+    app_host::save_state(&program.host.shared);
+    assert_eq!(marked.count(), 1);
+}
+
+#[test]
+fn a_layout_that_cannot_be_written_keeps_nothing_else() {
+    let folder = TempFolder::new();
+    let program = start(&folder);
+    let layout = folder.0.join("Configuration/tauri-layout.json");
+    fs::create_dir_all(layout.join("in the way")).unwrap();
+    program.call("page/save-layout", None, json!("[1]")).unwrap();
+    app_host::remember_place(&program.host.shared, "game", &folder.0);
+    app_host::save_state(&program.host.shared);
+    assert!(fs::read_to_string(folder.0.join("Configuration/tauri-settings.json")).unwrap().contains("game"));
+
+    // It is tried again
+    fs::rename(&layout, folder.0.join("moved")).unwrap();
+    app_host::save_state(&program.host.shared);
+    assert_eq!(fs::read_to_string(&layout).unwrap(), "[1]");
 }
 
 /// Runs this test alone in a process of its own, which may crash.

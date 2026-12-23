@@ -63,6 +63,6 @@ pub(super) fn save_all(cx: &TaskContext) -> Result<SaveReport> {
 }
 
 /// The failures are logged where they happen.
-fn log(report: &SaveReport) {
+pub(super) fn log(report: &SaveReport) {
     report.warnings.iter().for_each(|warning| tracing::warn!("{warning}"));
 }

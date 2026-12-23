@@ -29,6 +29,14 @@ pub struct Beat {
     pub visible: bool,
 }
 
+impl Beat {
+    /// Whether the page can be expected to answer. The browser slows the timers of a hidden page down to one a minute.
+    pub fn is_recent(&self, now: Instant) -> bool {
+        let longest = Duration::from_secs(if self.visible { 6 } else { 70 });
+        now.saturating_duration_since(self.at) < longest
+    }
+}
+
 impl Heartbeat {
     pub fn beat(&self, visible: bool) {
         *self.0.lock() = Some(Beat { at: Instant::now(), visible });
@@ -113,7 +121,7 @@ impl Watchdog {
 
 /// The user wants to close the window. The page asks about unsaved files; if it doesn't answer, a box of the system does.
 pub fn request_close(host: &Arc<Host>) {
-    let answers = last_beat(&host.shared).is_some_and(|beat| beat.at.elapsed() < Duration::from_secs(6));
+    let answers = last_beat(&host.shared).is_some_and(|beat| beat.is_recent(Instant::now()));
     if answers {
         host.emit(Event::CloseRequested);
     } else {

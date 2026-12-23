@@ -81,20 +81,30 @@ pub(super) fn save(shared: &Shared) {
     let Some(saved) = &mut *saved else { return };
     let (layout, places) = (shared.get::<Layout>(), shared.get::<Places>());
 
+    // One that fails must not keep the other from being written
     let mut result = Ok(());
-    if !saved.protected[0] && *layout != *saved.layout {
-        if let Some(text) = &layout.0 {
-            result = write_file(&saved.folder.join(LAYOUT), text.as_bytes());
+    if *layout != *saved.layout {
+        let written = match &layout.0 {
+            Some(text) if !saved.protected[0] => write_file(&saved.folder.join(LAYOUT), text.as_bytes()),
+            _ => Ok(()),
+        };
+        match written {
+            Ok(()) => saved.layout = layout,
+            Err(error) => result = Err(error),
         }
     }
-    if result.is_ok() {
-        saved.layout = layout;
-        if !saved.protected[1] && *places != *saved.places {
-            result = write_places(&saved.folder.join(SETTINGS), &places);
+    if *places != *saved.places {
+        let written = match saved.protected[1] {
+            true => Ok(()),
+            false => write_places(&saved.folder.join(SETTINGS), &places),
+        };
+        match written {
+            Ok(()) => saved.places = places,
+            Err(error) => result = Err(error),
         }
     }
     match result {
-        Ok(()) => (saved.places, saved.warned) = (places, false),
+        Ok(()) => saved.warned = false,
         Err(error) if !saved.warned => {
             saved.warned = true;
             tracing::warn!(

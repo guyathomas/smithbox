@@ -6,7 +6,7 @@ use std::sync::{Arc, Weak};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
-use sb_contract::{Host, ProjectId, SaveScope, Shared, TaskContext};
+use sb_contract::{ErrorCode, Host, ProjectId, SaveScope, Shared, TaskContext};
 use sb_settings::{Localization, Settings};
 
 use super::crash::guarded;
@@ -81,9 +81,14 @@ fn save(host: &Arc<Host>, project: ProjectId, settings: &Settings) {
     }
     let localization = host.shared.get::<Localization>();
     tracing::info!("{}", localization.get("PROJECT_Setup_AutoSave_Triggered"));
-    if let Err(error) = editor.save(&cx, scope) {
-        let message = localization.get("PROJECT_Setup_AutoSave_Failed");
-        tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{message}\n{error}");
+    match editor.save(&cx, scope) {
+        Ok(report) => files::log(&report),
+        // The project was closed before the save began
+        Err(error) if error.code == ErrorCode::Cancelled => {}
+        Err(error) => {
+            let message = localization.get("PROJECT_Setup_AutoSave_Failed");
+            tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{message}\n{error}");
+        }
     }
 }
 

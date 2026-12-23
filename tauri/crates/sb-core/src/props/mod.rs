@@ -11,6 +11,8 @@ pub use change::FieldChange;
 pub use rows::{rows_of, widget_of, Cells, RowOptions};
 pub use text::{format, integer_range, parse, step, step_size};
 
+use std::collections::HashSet;
+
 use sb_contract::{Action, AppError, DocId, HistoryId, Project, PropertyColumn, PropertyEdit, PropertyRow};
 use sb_contract::{Registry, Result, Target};
 use sb_edit::Edit;
@@ -83,6 +85,11 @@ fn action(project: &mut Project, args: &EditOf) -> Result<Option<Box<dyn Action>
     }
     // First, or the action keeps the live value as the old one, and a drag back to the start counts as a change
     project.take_back()?;
-    let provider = project.shared.provider(&args.target.source)?;
-    provider.action(project, &args.target, &args.edit)
+    // An object that is there twice would get two changes made of the same old value, and undoing them in turn would
+    // leave the new one
+    let mut target = args.target.clone();
+    let mut seen = HashSet::new();
+    target.objects.retain(|object| seen.insert(*object));
+    let provider = project.shared.provider(&target.source)?;
+    provider.action(project, &target, &args.edit)
 }

@@ -260,7 +260,8 @@ documents with one closed; an edit during a save; a live value during a save.
 - `page/alive { visible }` every 2 s; `page/error { place, message, stack? }` writes a crash log; `page/layout` and `page/save-layout` keep the page's
   own text in `tauri-layout.json`. The commands `task/*` and `platform/*` are in `sb-contract` already.
 - The event `close-requested`: the user wants to close the window. The page asks about unsaved files, then calls `app/exit`. It comes only if
-  `page/alive` came within the last 6 s; otherwise boxes of the system ask. A page that says it is alive must answer this event, or the window can't be closed.
+  `page/alive` came within the last 6 s (70 s from a hidden page, whose timers are slow); otherwise boxes of the system ask. A page that says
+  it is alive must answer this event, or the window can't be closed.
 - The service `Platform` in `app`, and `testing::ScriptedPlatform` for tests. `headless --demo` has the latter, with `test/answer-dialogs` and `test/dialogs`,
   and keeps its data in a new folder; `--data <folder>` sets another one. Without `--demo`, `headless` uses the user's own data and has no dialogs.
 - Oodle: `sb_containers::oodle::set_folder` points at the game folder with the lowest version, instead of copying the DLL.

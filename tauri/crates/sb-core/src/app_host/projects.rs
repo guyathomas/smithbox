@@ -91,8 +91,12 @@ pub(super) fn open(cx: &TaskContext, guid: &str, at_start: bool) -> Result<Proje
     let _turn = turns.take(cx)?;
     let projects = cx.shared().get::<Projects>();
     if let Some(id) = projects.id_of(guid) {
-        cx.host().edit_app(|app| select(app, id))?;
-        return Ok(id);
+        if cx.host().is_open(id) {
+            cx.host().edit_app(|app| select(app, id))?;
+            return Ok(id);
+        }
+        // It was closed at this moment, and is still on the list
+        forget(cx.host(), id, true)?;
     }
     let descriptor = projects.descriptor(guid)?.clone();
     let assign = cx.shared().get::<Settings>().project.Project_Enable_Automatic_Auto_Load_Assignment;
@@ -202,7 +206,8 @@ fn load(cx: &TaskContext, descriptor: &Descriptor, assign: bool) -> Result<Proje
         progress(cx, 1.0)?;
         change(host, |projects| {
             // Closed in the meantime when it isn't there
-            let open = projects.open.iter_mut().find(|open| open.id == id).ok_or_else(AppError::cancelled)?;
+            let open = projects.open.iter_mut().find(|open| open.id == id && host.is_open(id));
+            let open = open.ok_or_else(AppError::cancelled)?;
             open.state = LoadState::Loaded;
             projects.selected = Some(id);
             if assign {
