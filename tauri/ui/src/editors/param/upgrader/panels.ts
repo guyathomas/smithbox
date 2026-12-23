@@ -1,4 +1,6 @@
-import { defineTools } from '$lib/shell'
+import { defineMenus, defineTools } from '$lib/shell'
+
+defineMenus({ editor: 'param', notice: () => import('./Notice.svelte') })
 
 export default defineTools({
   'param/upgrader': {

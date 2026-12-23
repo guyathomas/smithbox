@@ -56,7 +56,6 @@ async function setup(change: Partial<AcPanel> = {}, more: MockHandlers = {}, wid
     ],
   })
   const panel: AcPanel = {
-    isAvailable: true,
     isLoaded: true,
     isUnsaved: false,
     row,
@@ -129,12 +128,6 @@ test('the designs are read when the tool is shown, and again after the params we
   changed()
   await vi.waitFor(() => expect(loads).toBe(3))
   await expect.element(page.getByText('PARAM_AcAssembly_Select_Row')).toBeVisible()
-})
-
-test('other games have no designs', async () => {
-  const { page, mock } = await setup({ isAvailable: false, isLoaded: false })
-  await expect.element(page.getByText('PARAM_AcAssembly_Other_Game')).toBeVisible()
-  expect(mock.calls.map((call) => call.name)).not.toContain('param/ac-assembly/load')
 })
 
 test('a design is made from another one', async () => {

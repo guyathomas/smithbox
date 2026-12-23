@@ -45,6 +45,15 @@ export default definePanels({
 })
 ```
 
+**Tools.** `defineTools` in `panels.ts` adds a page to the editor's Tools panel. One that is only for some games has
+`available: (api) => Promise<boolean>`, which asks Rust, so that the rule is in one place. The shell asks each time the editor
+is shown. After a no, or a failure, the tool isn't in the list and `openTool` returns false. A shortcut that opens a tool gives that
+back, `run: () => openTool('param/x')`, and so leaves its key to the next one that fits.
+
+**A notice** is what the user has to know as long as it is so, such as params that are older than the game. An editor puts it after its
+menus with `defineMenus({ editor: 'param', notice: () => import('./Notice.svelte') })`: a component that shows one line, or nothing. It gets the
+project with `useProject()` and follows it with a `resource`, as a panel does. For what happened once there is the log.
+
 **State in the page.** Two kinds only: `resource(...)`, a cached query result fetched again when an event says its document
 changed, and `$state` for what nobody else cares about (scroll, open nodes, column widths). Never a second copy of document
 data. If a tool, the viewport or MCP could need it (selection, filters, the active view), it lives in Rust.
