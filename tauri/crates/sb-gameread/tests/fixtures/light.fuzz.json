@@ -1,0 +1,128 @@
+[
+  {
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "a.btl",
+    "File": "sb-gameread/light/88.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183905674f96d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18b25965194fd05c2dfe3acc1881b9f24a6ad97c0196d18cf9fe3acc18fe3acc186ad97c01fe3acc18fe3acc18fe3acc18b2f53264fe3acc18fe3acc18231ae0befe3acc18fe3acc186ad97c01fe3acc18fe3acc18fe3acc18fe3acc186ad97c01fe3acc18fe3acc18fe3acc18fe3acc189613ed126ad97c01fe3acc18fe3acc18621782bffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186ad97c01fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "a.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dcd16e30ee4cf18296d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1824db8b66fe3acc18fe3acc18fe3acc1881b9f24ac64bd3b2fe3acc18da4efb20fe3acc18ee4cf182fe3acc18fe3acc18fe3acc184e96ae1bfe3acc18fe3acc18ad9ee54cfe3acc18fe3acc18ee4cf182fe3acc18fe3acc18fe3acc18fe3acc18ee4cf182fe3acc1886dedd26fe3acc18fe3acc18fe3acc18ee4cf182fe3acc18fe3acc18e19f9d5ffe3acc1858dac71afe3acc18fe3acc18fe3acc18a3a3366afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18ee4cf182fe3acc18477f3d65fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "NR",
+    "As": "a.btl",
+    "File": "sb-gameread/light/F0.btl",
+    "Hashes": "fe3acc18dd98deb3fe3acc18fe3acc185ac4282cfe3acc1823442c0496d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1881b9f24a23442c04fe3acc18fe3acc18fe3acc1823442c0486dedd26fe3acc18fe3acc18a9e8171afe3acc18fe3acc18b0836d85fe3acc18fe3acc1823442c04fe3acc18fe3acc18fe3acc18416321b323442c04fe3acc18fe3acc18d4c2a26a5ac4282cfe3acc1823442c04fe3acc185ac4282c1f3d831dfe3acc1865b119cefe3acc18fe3acc18fe3acc18ff9948d2fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823442c04fe3acc18fe3acc18fe3acc1886dedd26fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "AC6",
+    "As": "a.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189bd1be2b96d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18524acb0cfe3acc18fe3acc1881b9f24a9bd1be2bfe3acc18fe3acc18fe3acc189bd1be2b96d18cf9f98a3938fe3acc18d5e8b920fe3acc18fe3acc1868403376fe3acc1886dedd269bd1be2bfe3acc18fe3acc18fe3acc18fe3acc189bd1be2bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc189bd1be2bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1843c6c5e0045704b5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189bd1be2bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "SDT",
+    "As": "a.btl",
+    "File": "sb-gameread/light/D8.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183b47e6fc9499be7396d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc188be05305fe3acc18fe3acc18fe3acc1881b9f24a86dedd26fe3acc18fe3acc18fe3acc189499be73fe3acc18fe3acc18fe3acc18928f7eaafe3acc18fe3acc188599f970fe3acc18fe3acc189499be73fe3acc18fe3acc18fe3acc18fe3acc189499be73fe3acc18fe3acc189ec6c812a26c09b9fe3acc189499be73fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc182deb8043fe3acc18fe3acc18fe3acc1896d18cf9fe3acc18fe3acc18fe3acc189499be73fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "a.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dcd16e30ee4cf18296d18cf9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1824db8b66fe3acc18fe3acc18fe3acc1881b9f24ac64bd3b2fe3acc18da4efb20fe3acc18ee4cf182fe3acc18fe3acc18fe3acc184e96ae1bfe3acc18fe3acc186d214be7fe3acc18fe3acc18ee4cf182fe3acc18fe3acc18fe3acc18fe3acc18ee4cf182fe3acc1886dedd26fe3acc18fe3acc18fe3acc18ee4cf182fe3acc18fe3acc18e19f9d5ffe3acc1858dac71afe3acc18fe3acc18fe3acc18a3a3366afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18ee4cf182fe3acc18477f3d65fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "a.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1896d18cf923925e62e3ba08d9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1849f7aed7fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18aafd54d8fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "a.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1896d18cf923925e62e3ba08d9fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1849f7aed7fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18aafd54d8fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1823925e62fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "a.btl",
+    "File": "sb-assets/btl/16_E8.bin",
+    "Hashes": "ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29b7ce91a1ea0a1b29ea0a1b29ea0a1b29d0b3309eea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29b7ce91a1ea0a1b29ea0a1b29ea0a1b29b7ce91a1ea0a1b29ea0a1b29ea0a1b29b7bde103ea0a1b295a277d29c65ae57eea0a1b29ea0a1b29b7ce91a1ea0a1b29ea0a1b2903f2a4ce2e97c0553905674fea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29cfd08c12ea0a1b29ea0a1b29ea0a1b29ea0a1b29421bd712ea0a1b29ea0a1b29ea0a1b29217c5287ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29b7ce91a1ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29ea0a1b29"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "a.btl",
+    "File": "sb-assets/btl/6_C8.bin",
+    "Hashes": "de3139ddc70db7c9de3139ddde3139ddde3139dd704e0b1024804a68de3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139dd24804a68de3139ddde3139ddde3139dd24804a68de3139ddde3139dd7530473dfc66bf9fde3139dd368bf47d99c5be11de3139ddde3139dd24804a68de3139ddde3139ddde3139ddde3139dd24804a68de3139dd79a22c01de3139ddde3139ddde3139dd24804a68de3139ddde3139dd7530473dde3139ddde3139ddde3139ddde3139ddde3139dd1fdf2491de3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139dd24804a68de3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139ddde3139dd"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "a.btl",
+    "File": "sb-assets/btl/2_C0.bin",
+    "Hashes": "c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd017007a34c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd017007a34c6579bd0c6579bd0c6579bd017007a34c6579bd0c6579bd0c6579bd05d5788f3c6579bd0c6579bd0319b3cf9c6579bd0c6579bd017007a34c6579bd0c6579bd0c6579bd0e70f4d6b3905674f26f682c4c6579bd0c6579bd0c6579bd0c6579bd017007a34c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd0c6579bd017007a34c6579bd05352d461c6579bd0c6579bd0c6579bd0c6579bd08d0c913dc6579bd0"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18a0375d6efe3acc18ff390d9cfe3acc18fe3acc1882931bb8fe3acc18fe3acc18fe3acc1880e87dadfe3acc18a0375d6efe3acc18fe3acc18ff390d9cfe3acc18fe3acc18fe3acc18ff390d9cfe3acc18fe3acc18fe3acc1890f28c390ae4bc35fe3acc18cefc0626fe3acc18fe3acc18ff390d9cfe3acc18fe3acc18fe3acc18e53e1aa2a7040c60fe3acc18a258271ca258271cff390d9cfe3acc18ff390d9cfe3acc18fe3acc18fe3acc18fe3acc1880e87dadfe3acc18fe3acc18a10399b2fe3acc18fe3acc18fe3acc18fe3acc1880e87dad71f2c91ffe3acc18fe3acc18fe3acc18ff390d9cfe3acc1882931bb8fe3acc1882931bb8fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Hashes": "fe3acc18a258271cfe3acc18fe3acc18fe3acc18fe3acc183905674ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183f1784aefe3acc183ab4acb8fe3acc18fe3acc18fb2b97a4fe3acc18fe3acc1844c2de803905674ffe3acc187d874f12fe3acc18851b2265fe3acc18fe3acc185beee369fe3acc18fe3acc18fb2b97a4fe3acc18fe3acc18fe3acc18e50e0a30fb2b97a4fe3acc18fe3acc18fe3acc18fb2b97a4fe3acc18fb2b97a4fe3acc18811ff48cfe3acc18fe3acc18e50e0a30fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18a258271cfe3acc18fe3acc18fb2b97a4fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Hashes": "fe3acc18a258271cfe3acc18fe3acc18fe3acc18fe3acc183905674ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183f1784aefe3acc183ab4acb8fe3acc18fe3acc18fb2b97a4fe3acc18fe3acc1844c2de803905674ffe3acc187d874f12fe3acc18851b2265fe3acc18fe3acc185beee369fe3acc18fe3acc18fb2b97a4fe3acc18fe3acc18fe3acc18e50e0a30fb2b97a4fe3acc18fe3acc18fe3acc18fb2b97a4fe3acc18fb2b97a4fe3acc18811ff48cfe3acc18fe3acc18e50e0a30fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18a258271cfe3acc18fe3acc18fb2b97a4fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc187afb63a57d849f84fe3acc18fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/Bloodborne.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc187afb63a5fe3acc18fe3acc18fe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc182a9631dcfe3acc182a9631dcfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc182a9631dcfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18f8d42654fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18f1feb4e7fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649eb61082484fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18c285672d"
+  },
+  {
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18f8d42654fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18f1feb4e7fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649eb61082484fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18e87649ebfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18c285672d"
+  }
+]
