@@ -38,6 +38,8 @@ pub(super) struct FileRead<T> {
 /// Everything that belongs to one model.
 #[derive(Debug)]
 pub struct ModelFiles {
+    /// The model's own name, as the file spells it.
+    pub name: String,
     pub model: ModelFile,
     pub(super) file: Option<String>,
     pub(super) clm2: Option<FileRead<Clm2>>,
@@ -130,16 +132,19 @@ pub fn has_grass(game: ProjectType) -> bool {
     matches!(game, ProjectType::SDT | ProjectType::ER | ProjectType::AC6 | ProjectType::NR)
 }
 
-/// Reads a model and its files. A file beside the model that can't be read is left out; without the model it fails.
+/// Reads a model and its files. A file beside the model that can't be read is left out; without the model it fails. The only
+/// model of a file is found by any name, and the answer has its own.
 pub fn read_model(source: &Source, container: &ModelContainer, name: &str) -> Result<ModelFiles> {
     let game = source.game();
     if container.form == FileForm::Loose {
         let model = source.model(name, &source.model.files.fs().read(&container.path)?)?;
-        return Ok(ModelFiles::only(model, None));
+        return Ok(ModelFiles::only(container.name.clone(), model, None));
     }
     let binder = read_binder(source, &container.path)?;
     let (model, file) = find_model(source, &binder, name)?.ok_or_else(|| no_model(name))?;
-    let mut files = ModelFiles::only(model, Some(file));
+    let own_name = pure_file_name(&file).to_owned();
+    let name = &*own_name;
+    let mut files = ModelFiles::only(own_name.clone(), model, Some(file.to_lowercase()));
     let models = names(&binder);
     // Of two files that fit it is the last one that can be read, as in C#
     for file in binder.files() {
@@ -176,8 +181,9 @@ pub fn read_model(source: &Source, container: &ModelContainer, name: &str) -> Re
 }
 
 impl ModelFiles {
-    fn only(model: ModelFile, file: Option<String>) -> Self {
+    fn only(name: String, model: ModelFile, file: Option<String>) -> Self {
         Self {
+            name,
             model,
             file,
             clm2: None,
@@ -195,12 +201,12 @@ fn no_model(name: &str) -> AppError {
     AppError::not_found(format!("There is no model \"{name}\" in the file"))
 }
 
-/// The model by its name, and its name in the binder in lower case. Of two with the name it is the last one, as in C#.
+/// The model by its name, and the name of its file in the binder. Of two with the name it is the last one, as in C#.
 fn find_model(source: &Source, binder: &ModelBinder, name: &str) -> Result<Option<(ModelFile, String)>> {
     let files = binder.files();
     let read = |file: &BinderFile| {
         let model = source.model(name_of(file), &file.bytes)?;
-        Ok((model, name_of(file).to_lowercase()))
+        Ok((model, name_of(file).to_owned()))
     };
     let is_it =
         |file: &&BinderFile| is_model(&name_of(file).to_lowercase()) && is_same(pure_file_name(name_of(file)), name);
@@ -220,17 +226,16 @@ fn find_model(source: &Source, binder: &ModelBinder, name: &str) -> Result<Optio
 
 /// Only the model, as the game has it (`ModelWrapper.ReadVanillaFlver`). `None` when the game has no such file. Of two with
 /// the name it is the one that a load takes; C# takes the other one here.
-pub fn read_vanilla(source: &Source, container: &ModelContainer, name: &str) -> Result<Option<Flver2>> {
+pub fn read_vanilla(source: &Source, container: &ModelContainer, name: &str) -> Result<Option<ModelFile>> {
     let fs = source.model.files.vanilla();
-    let model = if container.form == FileForm::Loose {
+    Ok(if container.form == FileForm::Loose {
         fs.try_read(&container.path)?.map(|data| source.model(name, &data)).transpose()?
     } else {
         match ModelBinder::read(fs, &container.path, &source.reading()?)? {
             Some(binder) => find_model(source, &binder, name)?.map(|(model, _)| model),
             None => None,
         }
-    };
-    Ok(model.map(|model| model.flver))
+    })
 }
 
 /// Only the model, from the project's files. For tools that look at many without opening them.

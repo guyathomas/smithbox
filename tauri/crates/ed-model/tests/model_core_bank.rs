@@ -210,7 +210,11 @@ impl World {
 
     fn doc(&self, model: &str) -> DocId {
         let (container, name) = self.find(model);
-        self.read(|_, bank| bank.find(container, name).unwrap_or_else(|| panic!("{model}")).id)
+        self.read(|_, bank| {
+            // `am_f_0000_l` of Demon's Souls is opened by the name of its file, which is `AM_F_0000`
+            let mut others = bank.docs().filter(|doc| doc.container == container);
+            bank.find(container, name).or_else(|| others.next()).unwrap_or_else(|| panic!("{model}")).id
+        })
     }
 
     /// Everything on the disk but the copies that are made before a save.

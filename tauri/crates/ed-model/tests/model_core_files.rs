@@ -1,6 +1,8 @@
 //! `tests/fixtures/model_core` is made by `parity-app/Generators/VisualModelCore.cs`: small models of Demon's Souls with
 //! what C# saves after an edit, the field names it reads, and Data Transfer files.
 
+mod world;
+
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -8,18 +10,21 @@ use std::sync::Arc;
 
 use ed_model::model_core::flver0::{only_flver_file, ModelFile};
 use ed_model::model_core::transfer::{TransferDummy, TransferFile, TransferMaterial, TransferTexture};
-use ed_model::model_core::{ModelClass, ModelMeta};
+use ed_model::model_core::*;
+use ed_model::model_edits::DeleteObjects;
 use sb_assets::flver::flver0::Flver0;
 use sb_assets::flver::flver2::{FaceSet, Flver2, Material, Texture};
 use sb_assets::flver::Dummy;
 use sb_containers::binder::FileFlags;
-use sb_containers::{decompress, BinderFile, DcxType, ReadOptions};
-use sb_contract::{ErrorCode, ProjectType};
+use sb_containers::{decompress, write_file, BinderFile, Bnd3, DcxType, ReadOptions};
+use sb_contract::{ErrorCode, ProjectType, SaveScope};
+use sb_edit::Edit as _;
 use sb_io::{SoulsFile, Vector3};
 use sb_project::vfs::Text;
 use sb_settings::json;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Deserializer};
+use world::{bank, World};
 
 fn fixture<T: DeserializeOwned>(name: &str) -> T {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/model_core").join(name);
@@ -237,6 +242,58 @@ fn textures_without_a_name_of_their_own_keep_none() {
     let named = |name: &str| Some(name.to_owned());
     assert_eq!(names(&model("v14_le")), [named("g_Diffuse"), named(""), named("g_Diffuse"), named("")]);
     assert_eq!(names(&model("v0f_le_mixed")), [None, named(""), None, None]);
+}
+
+/// The model of the game brings its header, layouts and compression with it, as `ReadVanillaFlver` gives a `FLVER2` of its
+/// own.
+#[test]
+fn a_revert_saves_the_model_of_the_game() {
+    const BINDER: &str = "chr/c2000/c2000.chrbnd.dcx";
+    const LOOSE: &str = "map/m02_00_00_00/m0100b0.flver.dcx";
+    let cases: Vec<Case> = fixture("flver0.json");
+    let input = |name: &str| cases.iter().find(|case| case.name == name).unwrap().input.clone().unwrap();
+    let (game, mine) = (input("v15_be"), input("v0f_le_mixed"));
+    let binder = |model: Vec<u8>| {
+        let name = r"N:\DemonsSoul\data\Model\chr\c2000\c2000.flver".to_owned();
+        let file = BinderFile::new(FileFlags::FLAG1, 200, Some(name), model);
+        Bnd3 { files: vec![file], ..Bnd3::default() }.to_bytes().unwrap()
+    };
+    let loose = |model: &[u8], compression| write_file(&Flver0::from_bytes(model).unwrap(), compression).unwrap();
+    let world = World::of(
+        ProjectType::DES,
+        &[(BINDER, binder(game.clone())), (LOOSE, loose(&game, DcxType::DcxEdge))],
+        &[(BINDER, binder(mine.clone())), (LOOSE, loose(&mine, DcxType::DcxDflt10000_24_9))],
+    );
+    let expected = read(ProjectType::DES, &game).write(ProjectType::DES).unwrap();
+    let revert = |path: &str| {
+        let (file, name) = world.read(|project| {
+            let bank = bank(project);
+            let file = bank.containers().find(|file| file.path.as_str().to_lowercase().ends_with(path)).unwrap();
+            (file.id, file.name.clone())
+        });
+        let model = show_model(&world.cx(), 0, file, &name).unwrap().unwrap();
+        revert_to_vanilla(&world.cx(), 0).unwrap();
+        assert_eq!(world.save(SaveScope::All).saved.len(), 1);
+        (model, world.saved(path))
+    };
+    let (_, saved) = revert(LOOSE);
+    let (saved, compression) = decompress(&saved).unwrap();
+    assert_eq!(compression, DcxType::DcxEdge);
+    assert!(saved == expected);
+
+    let model_of = |saved: &[u8]| Bnd3::from_bytes(saved).unwrap().files.remove(0).bytes;
+    let (model, saved) = revert(BINDER);
+    assert!(model_of(&saved) == expected);
+    // The file of the project has fewer layouts then
+    let material = world.objects(model, ObjectKind::Material)[2];
+    world.edit(|project| {
+        let delete = DeleteObjects::new(project, model, &[material])?.unwrap();
+        project.execute(history(0), Box::new(delete))
+    });
+    world.save(SaveScope::All);
+    reload_from_disk(&world.cx(), 0).unwrap();
+    let (_, saved) = revert(BINDER);
+    assert!(model_of(&saved) == expected);
 }
 
 #[test]

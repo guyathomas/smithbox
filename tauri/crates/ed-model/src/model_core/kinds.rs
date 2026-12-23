@@ -1,4 +1,3 @@
-use sb_contract::{AppError, Result};
 use sb_project::project_model::FileKind;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -25,7 +24,7 @@ pub enum ObjectKind {
 }
 
 impl ObjectKind {
-    /// In the order the contents of a model are listed.
+    /// In the order C# loads them (`ModelContainer.Load`). The contents of a model are listed by the names of the kinds.
     pub const ALL: [Self; 11] = [
         Self::Clm2,
         Self::Hkxpwv,
@@ -88,15 +87,15 @@ impl ModelList {
         matches!(self, Self::MapPieces | Self::Collisions)
     }
 
-    /// By the name that links use.
-    pub fn from_link(name: &str) -> Result<Self> {
-        Ok(match name {
+    /// By the name that links use. `None` for any other, which stands for all lists (`HandleLoadCommand`).
+    pub fn from_link(name: &str) -> Option<Self> {
+        Some(match name {
             "MapPiece" => Self::MapPieces,
             "Character" => Self::Characters,
             "Asset" => Self::Assets,
             "Part" => Self::Parts,
             "Collision" => Self::Collisions,
-            _ => return Err(AppError::invalid(format!("There is no list \"{name}\""))),
+            _ => return None,
         })
     }
 }

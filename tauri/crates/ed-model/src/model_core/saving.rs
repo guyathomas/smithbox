@@ -33,7 +33,11 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
     let documents = project.documents();
     let is_unsaved = |doc: &&ModelDoc| documents.is_unsaved(doc.id);
     let docs: Vec<&ModelDoc> = match scope {
-        SaveScope::All => bank.docs().filter(is_unsaved).collect(),
+        SaveScope::All => {
+            // Someone who has a model read again gives up what is unsaved in it
+            let views = project.parts.get::<ModelViews>()?;
+            bank.docs().filter(|doc| is_unsaved(doc) && !views.is_reloading(doc.id)).collect()
+        }
         SaveScope::Current { view } => {
             let shown = project.parts.get::<ModelViews>()?.get(view)?;
             if let Some(loading) = shown.loading() {

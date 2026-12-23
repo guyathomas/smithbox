@@ -4,7 +4,6 @@ use std::collections::HashMap;
 use std::ops::Range;
 
 use indexmap::IndexMap;
-use sb_assets::flver::flver2::Flver2;
 use sb_contract::{AppError, DocId, Part, Project, ProjectType, Result};
 use sb_edit::{DocKey, Edit, IdBlocks, UnsavedRule};
 use sb_project::project_model::{FileEntry, Locator};
@@ -12,6 +11,7 @@ use sb_project::vfs::VfsPath;
 
 use super::binder::FileForm;
 use super::doc::{object_count, ModelDoc};
+use super::flver0::ModelFile;
 use super::reading::{is_same, ModelFiles};
 use super::{ModelList, EDITOR};
 
@@ -132,8 +132,9 @@ impl ModelBank {
     }
 
     /// Opens a model that was read. One that is open already stays as it is.
-    pub(super) fn open_doc(project: &mut Project, container: u32, name: &str, files: ModelFiles) -> Result<DocId> {
+    pub(super) fn open_doc(project: &mut Project, container: u32, files: ModelFiles) -> Result<DocId> {
         let bank = project.parts.get::<Self>()?;
+        let name = &files.name;
         if let Some(doc) = bank.find(container, name) {
             return Ok(doc.id);
         }
@@ -141,7 +142,7 @@ impl ModelBank {
         let key = format!("{}|{}", bank.container(container)?.path.key(), name.to_lowercase());
         let id = project.open_doc(DocKey::new(EDITOR, key), UnsavedRule::AnyEdit)?;
         let ids = Self::new_objects(project, id, object_count(&files.model.flver))?;
-        let doc = ModelDoc::new(id, container, name.to_owned(), files, ids);
+        let doc = ModelDoc::new(id, container, files, ids);
         project.parts.get_mut::<Self>()?.docs.insert(id, doc);
         Ok(id)
     }
@@ -149,18 +150,18 @@ impl ModelBank {
     /// Replaces an open model and the files beside it by what was read. For `Edit::replace`.
     pub(super) fn replace_doc(project: &mut Project, doc: DocId, files: ModelFiles) -> Result<()> {
         let open = project.parts.get::<Self>()?.open(doc)?;
-        let (container, name, version) = (open.container, open.name.clone(), open.version + 1);
+        let (container, version) = (open.container, open.version + 1);
         let ids = Self::new_objects(project, doc, object_count(&files.model.flver))?;
-        let mut new = ModelDoc::new(doc, container, name, files, ids);
+        let mut new = ModelDoc::new(doc, container, files, ids);
         new.version = version;
         project.parts.get_mut::<Self>()?.docs.insert(doc, new);
         Ok(())
     }
 
     /// The same for the model alone.
-    pub(super) fn replace_flver(project: &mut Project, doc: DocId, flver: Flver2) -> Result<()> {
-        let ids = Self::new_objects(project, doc, object_count(&flver))?;
-        project.parts.get_mut::<Self>()?.open_mut(doc)?.replace_flver(flver, ids);
+    pub(super) fn replace_model(project: &mut Project, doc: DocId, model: ModelFile) -> Result<()> {
+        let ids = Self::new_objects(project, doc, object_count(&model.flver))?;
+        project.parts.get_mut::<Self>()?.open_mut(doc)?.replace_model(model, ids);
         Ok(())
     }
 

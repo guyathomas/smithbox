@@ -1,10 +1,11 @@
-//! A small project of Sekiro with models that are made here, for the tests of what happens in the editor.
+//! A small project with models that are made here, for the tests of what happens in the editor.
 #![allow(dead_code, reason = "Not every test uses all of it")]
 
 use std::fs;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use ed_model::model_core::*;
 use parking_lot::Mutex;
@@ -16,7 +17,7 @@ use sb_contract::*;
 use sb_edit::Edit;
 use sb_io::{SoulsFile, Vector3};
 use sb_project::project_model::ProjectModel;
-use sb_project::vfs::english;
+use sb_project::vfs::{english, ProjectFiles, Reservation, VfsPath};
 use sb_settings::{Localization, ModelEditorSettings, Settings};
 use serde::de::DeserializeOwned;
 
@@ -44,15 +45,21 @@ impl Drop for World {
 }
 
 impl World {
-    /// `files` are those of the game.
+    /// One of Sekiro. `files` are those of the game.
     pub fn new(files: &[(&str, Vec<u8>)]) -> Self {
+        Self::of(ProjectType::SDT, files, &[])
+    }
+
+    pub fn of(project_type: ProjectType, game: &[(&str, Vec<u8>)], project: &[(&str, Vec<u8>)]) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("ed-model-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
-        for (path, data) in files {
-            let path = folder.join("game").join(path);
-            fs::create_dir_all(path.parent().unwrap()).unwrap();
-            fs::write(path, data).unwrap();
+        for (root, files) in [("game", game), ("project", project)] {
+            for (path, data) in files {
+                let path = folder.join(root).join(path);
+                fs::create_dir_all(path.parent().unwrap()).unwrap();
+                fs::write(path, data).unwrap();
+            }
         }
         fs::create_dir_all(folder.join("project")).unwrap();
         let mut registry = Registry::default();
@@ -64,7 +71,7 @@ impl World {
         let events = Arc::new(Events::default());
         host.subscribe(events.clone());
         let descriptor = Descriptor {
-            project_type: ProjectType::SDT,
+            project_type,
             project_path: folder.join("project").display().to_string(),
             data_path: folder.join("game").display().to_string(),
             enable_model_editor: true,
@@ -167,6 +174,26 @@ impl World {
 
     pub fn save(&self, scope: SaveScope) -> SaveReport {
         ModelEditor.save(&self.cx(), scope).unwrap()
+    }
+
+    /// A file of the project.
+    pub fn saved(&self, path: &str) -> Vec<u8> {
+        fs::read(self.folder.join("project").join(path)).unwrap()
+    }
+
+    /// Whoever reads or writes the file waits until this is dropped, as during a save.
+    pub fn hold(&self, path: &str) -> Reservation {
+        let files = self.read(|project| project.parts.get::<ProjectFiles>().unwrap().clone());
+        files.reserve(&[VfsPath::new(path).unwrap()])
+    }
+
+    /// Until a view reads files.
+    pub fn wait_for_load(&self, view: u32) {
+        let start = Instant::now();
+        while self.view(view, |view| view.loading().is_none()) {
+            assert!(start.elapsed() < Duration::from_secs(60), "The view doesn't load");
+            std::thread::sleep(Duration::from_millis(1));
+        }
     }
 
     pub fn events(&self) -> Vec<Event> {

@@ -18,7 +18,7 @@ use sb_mapfiles::edge::Edge;
 use sb_mapfiles::grass::Grass;
 use sb_mapfiles::hkxpwv::Hkxpwv;
 
-use super::flver0::Flver0Origin;
+use super::flver0::{Flver0Origin, ModelFile};
 use super::reading::{FileRead, ModelFiles};
 use super::ObjectKind;
 
@@ -54,7 +54,8 @@ pub struct ModelDoc {
     pub edge_placements: Vec<EdgePlacement>,
     /// The one of [`edge_placements`](Self::edge_placements) that is shown.
     pub edge_placement: usize,
-    /// Turns the model in the viewport. It is never saved.
+    /// Turns the model in the viewport. It is never saved. In C# it belongs to the view (`ModelDisplayRotationTool.cs`), which
+    /// gives it to every model that it shows.
     pub display_rotation: Quaternion,
     /// The place each mesh has in the stored file, which the viewport draws it from. A copy has that of the mesh it was
     /// copied from, a new mesh none.
@@ -205,8 +206,8 @@ impl<T: Clone> Sidecar<T> {
 
 impl ModelDoc {
     /// `ids` has one for every object, as many as [`object_count`].
-    pub(super) fn new(id: DocId, container: u32, name: String, files: ModelFiles, mut ids: Range<u32>) -> Self {
-        let ModelFiles { model, file, clm2, hkxpwv, edge, grass, acb, collision, edge_placements } = files;
+    pub(super) fn new(id: DocId, container: u32, files: ModelFiles, mut ids: Range<u32>) -> Self {
+        let ModelFiles { name, model, file, clm2, hkxpwv, edge, grass, acb, collision, edge_placements } = files;
         let flver = model.flver;
         let lists = Ids::new(&flver, &mut ids);
         let mut doc = Self {
@@ -289,7 +290,11 @@ impl ModelDoc {
             ObjectKind::Edge => object(&self.edge),
             ObjectKind::Grass => object(&self.grass),
             ObjectKind::Acb => object(&self.acb),
-            ObjectKind::Collision => self.collision.as_ref().map_or(&[], |(object, _)| std::slice::from_ref(object)),
+            // One that can't be read isn't an object, as in C#. `collision` still has it
+            ObjectKind::Collision => {
+                let readable = self.collision.as_ref().filter(|(_, collision)| collision.document.is_some());
+                readable.map_or(&[], |(object, _)| std::slice::from_ref(object))
+            }
             ObjectKind::Material => &self.ids.materials,
             ObjectKind::Node => &self.ids.nodes,
             ObjectKind::Dummy => &self.ids.dummies,
@@ -504,9 +509,11 @@ impl ModelDoc {
     }
 
     /// Replaces the model itself, as `Revert to Vanilla` does. Its objects are new ones, and none is in the stored file.
-    pub(super) fn replace_flver(&mut self, flver: Flver2, mut ids: Range<u32>) {
-        self.ids = Ids::new(&flver, &mut ids);
-        self.flver = Arc::new(flver);
+    pub(super) fn replace_model(&mut self, model: ModelFile, mut ids: Range<u32>) {
+        self.ids = Ids::new(&model.flver, &mut ids);
+        self.flver = Arc::new(model.flver);
+        self.origin = model.origin;
+        self.compression = model.compression;
         self.version += 1;
         self.mesh_sources.clear();
         self.find_places();

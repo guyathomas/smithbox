@@ -144,6 +144,20 @@ fn a_bone_that_is_under_itself_is_at_the_top_of_the_tree() {
     });
 }
 
+/// C# only remembers that there is one, and doesn't list it (`ModelContainer.Load`).
+#[test]
+fn a_collision_that_cant_be_read_is_no_object() {
+    let mut files = Bnd4::from_bytes(&binder(&[("o000100", model())])).unwrap();
+    files.files.push(BinderFile::new(FileFlags::FLAG1, 300, Some("o000100.hkx".to_owned()), vec![1; 40]));
+    let world = World::new(&[("obj/o000100.objbnd.dcx", files.to_bytes().unwrap())]);
+    let model = world.show(0, "o000100").unwrap().unwrap();
+    world.doc(model, |doc| {
+        assert!(doc.collision().is_some_and(|collision| collision.document.is_none()));
+        assert!(doc.objects(ObjectKind::Collision).is_empty());
+        assert_eq!(Tree::of(doc).roots.len(), 2 + 2 + 2 + 1);
+    });
+}
+
 #[test]
 fn a_view_keeps_the_history_of_the_model_before() {
     let (world, first) = World::with_model();
@@ -277,6 +291,195 @@ fn a_view_only_takes_the_model_it_was_told_last() {
 }
 
 #[test]
+fn a_load_that_is_cancelled_ends() {
+    let world = World::characters();
+    let file = world.file("c1000");
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let args = serde_json::json!({ "view": 0, "file": file, "name": "c1000" });
+    let task: TaskId = world.call("model/view/load", args).unwrap();
+    world.wait_for_load(0);
+    world.host.shared.tasks().cancel(task).unwrap();
+    drop(held);
+    assert_eq!(world.host.shared.tasks().wait(task).err().unwrap().code, ErrorCode::Cancelled);
+    assert!(world.view(0, |view| view.loading().is_none() && view.model().is_none()));
+    let view = world.edit(ModelViews::open);
+    assert!(world.show(view, "c1000").unwrap().is_some());
+}
+
+/// C# unloads the model first, so that it can't be edited or saved. The same goes for a revert, but nothing holds the files of
+/// the game here.
+#[test]
+fn a_model_that_is_read_again_is_not_edited_or_saved() {
+    let (world, model) = World::with_model();
+    rename(&world, 0, "One");
+    let edit = || {
+        let material = world.objects(model, ObjectKind::Material)[0];
+        world.try_edit(|project| {
+            let edit = FieldEdit::set_field(material, "Name", "Late".to_owned());
+            let edit = EditFields::new(project, model, vec![edit])?.unwrap();
+            project.execute(history(0), Box::new(edit))
+        })
+    };
+    for is_cancelled in [true, false] {
+        let held = world.hold("/chr/c1000.chrbnd.dcx");
+        let task: TaskId = world.call("model/view/reload", serde_json::json!({ "view": 0 })).unwrap();
+        world.wait_for_load(0);
+        assert_eq!(edit().unwrap_err().code, ErrorCode::Refused);
+        assert_eq!(world.try_edit(|project| project.undo(history(0))).unwrap_err().code, ErrorCode::Refused);
+        let refused = ModelEditor.save(&world.cx(), SaveScope::Current { view: 0 }).unwrap_err();
+        assert_eq!(refused.message, world.text("MODEL_Data_Save_While_Loading", &[&"c1000"]));
+        assert!(written(&world, SaveScope::All).is_empty());
+        assert_eq!(revert_to_vanilla(&world.cx(), 0).unwrap_err().code, ErrorCode::Refused);
+        assert_eq!(shown(&world, 0), Some(model));
+
+        if is_cancelled {
+            world.host.shared.tasks().cancel(task).unwrap();
+        }
+        drop(held);
+        let end = world.host.shared.tasks().wait(task);
+        assert_eq!(end.err().map(|error| error.code), is_cancelled.then_some(ErrorCode::Cancelled));
+        assert!(world.view(0, |view| view.loading().is_none()));
+        // After a cancel the edit and its step are still there
+        let expected = if is_cancelled { "One" } else { "Cloth" };
+        assert_eq!((shown(&world, 0), &*material(&world, 0)), (Some(model), expected));
+        assert_eq!(undo(&world, 0), is_cancelled);
+        if is_cancelled {
+            world.edit(|project| project.redo(history(0)));
+        }
+    }
+}
+
+/// Another model that is chosen meanwhile is shown, and the edits of the first one stay.
+#[test]
+fn another_model_ends_a_reload() {
+    let (world, first) = World::with_model();
+    rename(&world, 0, "One");
+    let held = world.hold("/chr/c1000.chrbnd.dcx");
+    let cx = world.cx();
+    let error = std::thread::scope(|scope| {
+        let reload = scope.spawn(|| reload_from_disk(&cx, 0));
+        world.wait_for_load(0);
+        world.show(0, "c1010").unwrap();
+        drop(held);
+        reload.join().unwrap().unwrap_err()
+    });
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(kept(&world, 0), ["c1000"]);
+    assert_eq!(world.show(0, "c1000").unwrap(), Some(first));
+    assert_eq!(material(&world, 0), "One");
+    assert!(undo(&world, 0));
+}
+
+/// A link or tool can call it otherwise than its file does.
+#[test]
+fn a_model_is_open_once_by_whatever_name() {
+    let (world, first) = World::with_model();
+    let load = |view: u32, name: &str| show_model(&world.cx(), view, world.file("c1000"), name);
+    rename(&world, 0, "One");
+    assert_eq!(load(0, "c1000_l").unwrap(), Some(first));
+    assert_eq!((&*material(&world, 0), kept(&world, 0).len()), ("One", 0));
+    assert!(undo(&world, 0));
+
+    let view = world.edit(ModelViews::open);
+    let refused = load(view, "c1000_l").unwrap_err();
+    assert_eq!(refused.message, world.text("MODEL_View_Model_Open_In_Other_View", &[&"c1000", &0]));
+    assert!(world.view(view, |view| view.model().is_none() && view.loading().is_none()));
+    assert_eq!(load_for_edit(&world.cx(), world.file("c1000"), "c1000_l").unwrap(), first);
+
+    world.save(SaveScope::All);
+    world.edit(|project| ModelViews::unload(project, 0));
+    for name in ["C1000", "c1000_l"] {
+        let model = load(view, name).unwrap().unwrap();
+        assert_eq!(world.doc(model, |doc| doc.name.clone()), "c1000");
+    }
+    assert_eq!(world.read(|project| bank(project).docs().count()), 1);
+}
+
+/// Gives the first material of each model another name, in one step.
+fn rename_all(world: &World, view: u32, models: &[DocId], name: &str) {
+    world.edit(|project| {
+        project.group(history(view), Description::new("All"), |project| {
+            for model in models {
+                let material = bank(project).open(*model)?.objects(ObjectKind::Material)[0];
+                let edit = FieldEdit::set_field(material, "Name", name.to_owned());
+                let edit = EditFields::new(project, *model, vec![edit])?.unwrap();
+                project.execute(history(view), Box::new(edit))?;
+            }
+            Ok(())
+        })
+    });
+}
+
+/// A tool can make steps for models that no view shows.
+#[test]
+fn a_model_stays_open_as_long_as_a_step_needs_it() {
+    let world = World::characters();
+    let (shown_file, other_file) = (world.file("c1000"), world.file("c1010"));
+    let begin = |name: &str| {
+        let first = show_model(&world.cx(), 0, shown_file, "c1000").unwrap().unwrap();
+        let second = load_for_edit(&world.cx(), other_file, "c1010").unwrap();
+        rename_all(&world, 0, &[first, second], name);
+        world.save(SaveScope::All);
+        assert!(is_open(&world, second));
+        second
+    };
+    let second = begin("One");
+    world.edit(|project| ModelViews::unload(project, 0));
+    assert!(!is_open(&world, second));
+
+    let second = begin("Two");
+    reload_from_disk(&world.cx(), 0).unwrap();
+    assert!(!is_open(&world, second));
+
+    // A kept history needs them, too
+    let second = begin("Three");
+    world.show(0, "c1020").unwrap();
+    world.save(SaveScope::All);
+    world.edit(|project| close_unused(project, second));
+    assert!(is_open(&world, second));
+    let first = world.show(0, "c1000").unwrap().unwrap();
+    assert!(undo(&world, 0));
+    world.save(SaveScope::All);
+    world.show(0, "c1020").unwrap();
+    world.edit(|project| ModelViews::forget_parked(project, first));
+    assert!(!is_open(&world, first) && !is_open(&world, second));
+
+    let view = world.edit(ModelViews::open);
+    let third = world.show(view, "c1010").unwrap().unwrap();
+    let hidden = load_for_edit(&world.cx(), shown_file, "c1000").unwrap();
+    rename_all(&world, view, &[third, hidden], "Four");
+    world.save(SaveScope::All);
+    world.edit(|project| ModelViews::close(project, view));
+    assert!(!is_open(&world, third) && !is_open(&world, hidden));
+}
+
+/// When a new edit drops the steps to redo, nobody closes what only they needed. The next load does.
+#[test]
+fn a_model_that_nothing_needs_is_read_again() {
+    let (world, first) = World::with_model();
+    let second = load_for_edit(&world.cx(), world.file("c1010"), "c1010").unwrap();
+    rename_all(&world, 0, &[first, second], "Both");
+    assert!(undo(&world, 0));
+    world.save(SaveScope::All);
+    rename(&world, 0, "One");
+    let mut other = model();
+    other.materials[0].name = "Outside".to_owned();
+    std::fs::write(world.folder.join("project/chr/c1010.chrbnd.dcx"), binder(&[("c1010", other)])).unwrap();
+    world.show(0, "c1010").unwrap();
+    assert_eq!(material(&world, 0), "Outside");
+}
+
+/// `LoadModel` clears the history of the view when nothing was shown, too.
+#[test]
+fn an_empty_view_has_no_steps_of_other_models() {
+    let world = World::characters();
+    let hidden = load_for_edit(&world.cx(), world.file("c1010"), "c1010").unwrap();
+    rename_all(&world, 0, &[hidden], "Hidden");
+    world.show(0, "c1000").unwrap();
+    assert!(!undo(&world, 0) && world.is_unsaved(hidden));
+}
+
+#[test]
 fn a_save_writes_the_unsaved_models() {
     let mut other = model();
     other.materials[0].name = "Other".to_owned();
@@ -383,6 +586,7 @@ fn a_tool_opens_a_model_without_showing_it() {
     assert_eq!(edited.nodes[1].scale, Vector3::splat(2.0));
     // It can be shown, and the step is still there to undo
     assert_eq!(world.show(0, "c1000").unwrap(), Some(model));
+    assert!(undo(&world, 0));
 }
 
 #[test]

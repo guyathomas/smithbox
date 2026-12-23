@@ -1,5 +1,6 @@
 //! Loading the lists of files and single models, and the editor as the host knows it.
 
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 
 use sb_assets::flver::flver2::Flver2;
@@ -12,8 +13,9 @@ use sb_project::project_model::{self, ProjectModel};
 use sb_project::vfs::Warning;
 use sb_settings::{Localization, Settings};
 
-use super::reading::{model_names, read_flver, read_model, read_vanilla, Source};
-use super::views::{history, Begun};
+use super::flver0::ModelFile;
+use super::reading::{is_same, model_names, read_flver, read_model, read_vanilla, Source};
+use super::views::{history, Begun, Loading};
 use super::{pending_files, text, text_of, ModelBank, ModelContainer, ModelMeta, ModelViews, SidecarIndex, EDITOR};
 
 /// Finds the files with models, and reads the names of the fields. No model is read.
@@ -80,39 +82,63 @@ pub fn models_in(cx: &TaskContext, container: u32) -> Result<Vec<String>> {
     model_names(&source, &container)
 }
 
+/// Reads something for a view that is loading, without holding the project, and then changes the project with it. The view
+/// isn't loading anymore afterwards, also when the task was cancelled or something panicked. `None` when the view was told to
+/// show another model meanwhile.
+fn finish_load<T, R>(
+    cx: &TaskContext,
+    view: u32,
+    ticket: u64,
+    read: impl FnOnce() -> Result<T>,
+    then: impl FnOnce(&mut Project, T) -> Result<R>,
+) -> Result<Option<R>> {
+    let read = catch_unwind(AssertUnwindSafe(read));
+    let cancelled = cx.check();
+    cx.uncancellable().edit(|project| {
+        ModelViews::release(project, |project| {
+            if !ModelViews::end_load(project, view, ticket) {
+                return Ok(None);
+            }
+            let read = read.unwrap_or_else(|panic| resume_unwind(panic));
+            cancelled?;
+            then(project, read?).map(Some)
+        })
+    })
+}
+
 /// Shows a model in a view. Its files are only read when it isn't open. `None` when the view was told to show another one
-/// meanwhile.
+/// meanwhile; of two calls it is the one that comes later to its first lock of the project.
 pub fn show_model(cx: &TaskContext, view: u32, container: u32, name: &str) -> Result<Option<DocId>> {
     let ticket = match cx.edit(|project| ModelViews::begin_load(project, view, container, name))? {
         Begun::Shown(model) => return Ok(Some(model)),
         Begun::Reading(ticket) => ticket,
     };
-    let read = source_of(cx, container).and_then(|(source, container)| read_model(&source, &container, name));
-    let mut read = Some(read);
-    cx.edit(|project| {
-        if !ModelViews::end_load(project, view, ticket) {
-            return Ok(None);
+    let read = || source_of(cx, container).and_then(|(source, container)| read_model(&source, &container, name));
+    finish_load(cx, view, ticket, read, |project, files| {
+        // By its own name it can be open already, in this view or another one
+        if !is_same(&files.name, name) {
+            match ModelViews::begin_load(project, view, container, &files.name)? {
+                Begun::Shown(model) => return Ok(model),
+                Begun::Reading(ticket) => ModelViews::end_load(project, view, ticket),
+            };
         }
-        let files = read.take().ok_or_else(|| AppError::internal("A model was loaded twice"))??;
-        let model = ModelBank::open_doc(project, container, name, files)?;
+        let model = ModelBank::open_doc(project, container, files)?;
         ModelViews::show(project, view, model)?;
-        Ok(Some(model))
+        Ok(model)
     })
 }
 
 /// Opens a model without showing it, for a tool that changes many (`LoadForEdit`). It is closed again when it is saved, or by
-/// [`close_unused`] when the tool changed nothing.
+/// [`close_unused`] when the tool changed nothing. As long as it has no edits, a view that is told to show it reads it again,
+/// and the tool then gets `NotFound`.
 pub fn load_for_edit(cx: &TaskContext, container: u32, name: &str) -> Result<DocId> {
     let open = cx.read(|project| Ok(project.parts.get::<ModelBank>()?.find(container, name).map(|doc| doc.id)))?;
     if let Some(open) = open {
         return Ok(open);
     }
     let (source, of) = source_of(cx, container)?;
-    let mut files = Some(read_model(&source, &of, name)?);
-    cx.edit(|project| {
-        let files = files.take().ok_or_else(|| AppError::internal("A model was loaded twice"))?;
-        ModelBank::open_doc(project, container, name, files)
-    })
+    let files = read_model(&source, &of, name)?;
+    cx.edit(|project| ModelBank::open_doc(project, container, files))
 }
 
 /// Closes a model that no view shows or keeps, that has nothing unsaved and that no undo step needs.
@@ -131,8 +157,7 @@ pub fn flver_for_reading(cx: &TaskContext, container: u32, name: &str) -> Result
     read_flver(&source, &container, name).map(Arc::new)
 }
 
-/// The model as the game has it. `None` when it is only in the project.
-pub fn vanilla_flver(cx: &TaskContext, container: u32, name: &str) -> Result<Option<Flver2>> {
+fn vanilla_model(cx: &TaskContext, container: u32, name: &str) -> Result<Option<ModelFile>> {
     let (source, container) = source_of(cx, container)?;
     let failed = |error: AppError| {
         let message = (source.text)("MODEL_Vanilla_Read_Failed", &[name]);
@@ -141,59 +166,55 @@ pub fn vanilla_flver(cx: &TaskContext, container: u32, name: &str) -> Result<Opt
     read_vanilla(&source, &container, name).map_err(failed)
 }
 
-/// The file and name of the model that a view shows.
-fn shown(project: &Project, view: u32) -> Result<(DocId, u32, String)> {
-    let shown = project.parts.get::<ModelViews>()?.get(view)?;
-    if let Some(loading) = shown.loading() {
-        return Err(AppError::refused(text(project, "MODEL_View_Wait_For_Load", &[&loading.name])));
-    }
-    let model = shown.model().ok_or_else(|| AppError::not_found("The view shows no model"))?;
-    let doc = project.parts.get::<ModelBank>()?.open(model)?;
-    Ok((model, doc.container, doc.name.clone()))
+/// The model as the game has it. `None` when it is only in the project.
+pub fn vanilla_flver(cx: &TaskContext, container: u32, name: &str) -> Result<Option<Flver2>> {
+    Ok(vanilla_model(cx, container, name)?.map(|model| model.flver))
 }
 
 /// Replaces the model that a view shows with that of the game. It is unsaved then, and its history is dropped. The files
 /// beside it stay (`RevertModelToVanilla`).
 pub fn revert_to_vanilla(cx: &TaskContext, view: u32) -> Result<()> {
-    let (model, container, name) = cx.read(|project| shown(project, view))?;
-    let vanilla = vanilla_flver(cx, container, &name)?;
-    let missing = || AppError::not_found(format!("The game has no model {name}"));
-    let mut vanilla = Some(vanilla.ok_or_else(missing)?);
-    cx.edit(|project| {
-        let flver = vanilla.take().ok_or_else(|| AppError::internal("A model was replaced twice"))?;
-        replace(project, view, model, Replaced::Unsaved, |project| ModelBank::replace_flver(project, model, flver))
-    })
+    let read = |loading: &Loading| {
+        let missing = || AppError::not_found(format!("The game has no model {}", loading.name));
+        vanilla_model(cx, loading.container, &loading.name)?.ok_or_else(missing)
+    };
+    replace(cx, view, Replaced::Unsaved, read, ModelBank::replace_model).map(drop)
 }
 
 /// Reads the model that a view shows from its file again, with the files beside it. What is unsaved and its history are lost
 /// (`ReloadModelFromDisk`).
 pub fn reload_from_disk(cx: &TaskContext, view: u32) -> Result<()> {
-    let (model, container, name) = cx.read(|project| shown(project, view))?;
-    let (source, of) = source_of(cx, container)?;
-    let mut files = Some(read_model(&source, &of, &name)?);
-    cx.edit(|project| {
-        let files = files.take().ok_or_else(|| AppError::internal("A model was replaced twice"))?;
-        replace(project, view, model, Replaced::AsSaved, |project| ModelBank::replace_doc(project, model, files))
-    })?;
-    tracing::info!("{}", (source.text)("MODEL_Root_Reload_Done", &[&name]));
+    let read = |loading: &Loading| {
+        let (source, container) = source_of(cx, loading.container)?;
+        read_model(&source, &container, &loading.name)
+    };
+    let name = replace(cx, view, Replaced::AsSaved, read, ModelBank::replace_doc)?;
+    let text = text_of(cx.shared().get::<Localization>());
+    tracing::info!("{}", text("MODEL_Root_Reload_Done", &[&name]));
     Ok(())
 }
 
-fn replace(
-    project: &mut Project,
+/// Gives the name of the model. It stays as it was after an error.
+fn replace<T>(
+    cx: &TaskContext,
     view: u32,
-    model: DocId,
     replaced: Replaced,
-    change: impl FnOnce(&mut Project) -> Result<()>,
-) -> Result<()> {
-    if project.parts.get::<ModelViews>()?.get(view)?.model() != Some(model) {
-        return Err(AppError::conflict("The view shows another model now"));
-    }
-    project.replace(&[model], |project| {
-        change(project)?;
-        Ok(replaced)
-    })?;
-    ModelViews::show(project, view, model)
+    read: impl FnOnce(&Loading) -> Result<T>,
+    change: impl FnOnce(&mut Project, DocId, T) -> Result<()>,
+) -> Result<String> {
+    let (model, loading) = cx.edit(|project| ModelViews::begin_reload(project, view))?;
+    let done = finish_load(
+        cx,
+        view,
+        loading.ticket(),
+        || read(&loading),
+        |project, new| {
+            project.replace(&[model], |project| change(project, model, new).map(|()| replaced))?;
+            ModelViews::show(project, view, model)
+        },
+    )?;
+    done.ok_or_else(|| AppError::conflict("The view shows another model now"))?;
+    Ok(loading.name)
 }
 
 pub struct ModelEditor;
