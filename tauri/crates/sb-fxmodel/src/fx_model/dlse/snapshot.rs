@@ -57,7 +57,7 @@ fn value(param: &Param) -> Option<Param> {
 
 fn is_same_type(param: &Param, old: &Option<Param>) -> bool {
     match old {
-        Some(old) => param.body.type_id() == old.body.type_id() && param.file_type == old.file_type,
+        Some(old) => param.body.type_id() == old.body.type_id(),
         None => Call::in_param(param).is_some(),
     }
 }
