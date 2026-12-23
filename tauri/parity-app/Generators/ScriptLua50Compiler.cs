@@ -14,7 +14,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
     private const string DefaultChunk = "@100000_battle.lua";
 
     /// <summary>Longer bytecode is only stored as its length and hash</summary>
-    private const int MaxStored = 360;
+    private const int MaxStored = 320;
 
     private Encoding ShiftJis;
     private readonly MemoryStream Bytecode = new();
@@ -117,6 +117,9 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "x, y, z = 1, f()", "local a, b x, b[a], a = 1, 2, 3", "local a, b x, a[b], a, b = 1, 2", "x = f(), 1", "x, y = f(), g(), h()", "a.b, a[1], a.b.c = 1, 2, 3", "a.b.c.d = a.b.c", "a[b][c] = d[e][f]",
         "local a", "local a, b, c", "local a = 1", "local a, b = 1", "local a, b, c = 1, f()", "local a, b = f(), 2, 3", "local a, b = nil",
         "local a = nil local b local c, d", "local a; a = nil; local b; b = nil, 1", "local a local b = a a = b b = 1 a = b + 1",
+        // Neighbouring registers become nil in one instruction, but only if they join and no jump goes in between
+        "local a = 1 local b a = nil", "local a, b, c a = nil c = nil x = b", "local a, b, c, d = 1, 2, 3, 4 a = nil c = nil", "local a, b, c = 1, 2, 3 b = nil a = nil c = nil",
+        "local a, b, c = 1, 2, 3 a = nil b = nil local d, e", "local a, b, c do local d end a, b = nil", "local a if x then a = nil end local b",
         "local a = a local a = a a = a", "local t, i = {}, 1 t.x, i, t[i], t = i, t, 2, 3", "local a, b = {}, {} a[b], b, a = 1, 2, 3",
         "local a = {} a.x, a.y, a = 1, 2", "local i = {} i, i[i], i.x, i = 1", "f()", "f{}", "f''", "f[[x]]", "f(1)(2)(3)", "f{1}{2}", "a.b.c()", "a:b()",
         "a:b(1, 2)", "a:b''", "a:b{c = 1}", "a.b:c(d):e(f)", "(f)()", "(f())()", "(a.b):c()", "('x'):rep(2)", "local s = 'x' s:rep(2)",
@@ -231,6 +234,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "\n\nx = 1\n\n", "x\n=\n1", "f(\n1,\n2\n)", "f(\n)\n", "x = a\n+\nb", "x = a +\nb *\nc", "x = {\n1,\n2,\na = 3\n}", "x = {\n}\ny = {\n1\n}",
         "if a\nthen\nx = 1\nelseif\nb\nthen\nx = 2\nelse\nx = 3\nend", "while\na\ndo\nx = 1\nend", "while a and\nb do\nx = 1\ny = 2\nend\nz = 3",
         "repeat\nx = 1\nuntil\na", "for i = 1,\n2\ndo\nx = i\nend", "for\nk,\nv\nin\npairs(t)\ndo\nx = k\nend", "function f(\na,\nb)\nreturn a\nend\nx = 1",
+        "x = function\n(a)\nend", "f(function\n\n(a) return a end)", "local function f\n(a)\nend\nx = 1", "function f\n(a)\nend\nx = 1",
         "local function f()\nend\nlocal\nfunction\ng()\nend", "x = function()\n\nend\n", "function\na\n.\nb()\nend", "function a:b()\n\nreturn\nself\nend",
         "return\na,\nb", "return\nf()", "a\n.\nb = 1", "a\n:\nb()", "a\n[\n1\n] = 2", "x = '\\\n'\ny = 1", "x = [[\n\n]]\ny = 1", "-- a\n-- b\nx = 1",
         "--[[ a\nb ]] x = 1", "--[[a\nb]]--[[c\nd]]x = 1\n--[a\ny = 2", "x = 1 -- a", "x = 1 --", "--", "--[", "--[[]]", "--[[]]x = 1", "--\nx = 1",
@@ -378,6 +382,10 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         Add(("if a then x = 0 ", 1), ("elseif a == $ then x = $ ", 400), ("else x = nil end", 1));
         Add(("while a do ", 1), ("if b == $ then break end ", 400), ("end", 1));
         Add(("x = a", 1), (" and b$", 400), (" or c", 1));
+        // The code of a loop's condition is moved in between, or each jump starts the list anew
+        Add(("while a do ", 1), ("if b then break end while c or d == $ do x = $ end ", 60), ("end", 1));
+        Add(("if a then ", 1), ("elseif b then while c and d do end ", 60), ("end", 1));
+        Add(("if a then ", 1), ("elseif false and b == c then if false then x = $ end ", 60), ("else x = 1 end", 1));
         foreach (var n in new[] { 65534, 65535, 65536 })
         {
             Add(("if a then ", 1), ("x = y ", n), ("end", 1));
@@ -449,6 +457,9 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
                 Add("names", [("x = 1", 1)], name);
             Add("names", [("x = ", 1)], name);
         }
+        // Taken for bytecode, which has its own rule for names
+        foreach (var name in new[] { "=a", "a", "\u001Ba", "" })
+            Add("names", [("\x1B", 1)], name);
         // Only 1000 bytes of a message are read
         foreach (var n in new[] { 959, 960, 2000 })
             Add("names", [("x ", 1), ("a", n)]);

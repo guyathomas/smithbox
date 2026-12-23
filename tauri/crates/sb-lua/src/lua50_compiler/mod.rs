@@ -90,7 +90,11 @@ fn c_string(bytes: &[u8]) -> &[u8] {
 /// Lua loads what starts with an escape character as bytecode. The application only compiles text it could parse, and
 /// that never starts with one, so there is no reading bytecode here (lundump.c): only its first check, for the message.
 fn refuse_precompiled(source: &[u8], name: &[u8]) -> Box<CompileError> {
-    let name = name.strip_prefix(b"@").or(name.strip_prefix(b"=")).unwrap_or(name);
+    let name = match name {
+        [b'@' | b'=', name @ ..] => name,
+        [first, ..] if Some(first) == LUA_SIGNATURE.first() => b"binary string",
+        _ => name,
+    };
     let what: &[u8] = if source.starts_with(LUA_SIGNATURE) {
         b"already compiled: "
     } else if LUA_SIGNATURE.starts_with(source) {

@@ -200,4 +200,8 @@ fn errors_show_as_text() {
     let error = compile("x = 攻撃");
     assert_eq!(error.message, b"a.lua:1: unexpected symbol near `\x8D'");
     assert_eq!(error.to_string(), "a.lua:1: unexpected symbol near `?");
+    // What .NET gives for characters with two codes, for pairs that are none, and for the user's own characters
+    let message = b"\x87\x54 \xFA\x40 \xFA\x4A \xFC\x4B \xF0\x40 \xF9\xFC \xED\x40 \xEA\xA5 \xFD@ \xFC";
+    let error = CompileError { message: message.to_vec() };
+    assert_eq!(error.to_string(), "Ⅰ ⅰ ? 黑 \u{E000} \u{E757} ? ? \u{F8F1}@ ?");
 }
