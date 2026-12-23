@@ -177,6 +177,8 @@ struct Lists {
     files: Vec<FileEntry>,
     unvalidated: Vec<FileEntry>,
     by_path: HashSet<ByPath>,
+    /// The files of `files` that `by_path` leaves out: their path is there with another archive.
+    copies: HashSet<(String, String)>,
     kinds: Vec<Vec<FileEntry>>,
 }
 
@@ -236,6 +238,7 @@ impl Locator {
             files: Vec::with_capacity(files.len()),
             unvalidated,
             by_path: HashSet::with_capacity(files.len()),
+            copies: HashSet::new(),
             kinds: Vec::new(),
         };
         lists.insert(files);
@@ -301,11 +304,14 @@ impl Locator {
 
 impl Lists {
     fn insert(&mut self, files: Vec<FileEntry>) {
+        let copy = |entry: &FileEntry| (entry.path.key().to_owned(), entry.archive.to_ascii_lowercase());
         for entry in files {
             let known = self.by_path.get(&entry.path).map(|known| known.0.clone());
             match known {
                 Some(known) if known.archive.eq_ignore_ascii_case(&entry.archive) => continue,
+                Some(_) if !self.copies.insert(copy(&entry)) => continue,
                 Some(known) if known.is_low_detail() && !entry.is_low_detail() => {
+                    self.copies.insert(copy(&known));
                     self.by_path.replace(ByPath(entry.clone()));
                 }
                 Some(_) => {}

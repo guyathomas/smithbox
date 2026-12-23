@@ -100,10 +100,10 @@ impl Descriptors {
         let file = known.get(&id).map_or_else(|| self.path(&id), |known| known.file.clone());
         let new = match read_text(&file) {
             Ok(text) => {
-                // Without what was read before, everything here is new
-                let nothing = Descriptor::default();
-                let saved = known.get(&id).map_or(&nothing, |known| &known.saved);
-                match json::update(&text, saved, descriptor, Encoder::Default) {
+                // If it wasn't read before, all of it is written that differs from the file
+                let saved = known.get(&id).map(|known| known.saved.clone());
+                let saved = saved.or_else(|| json::from_str(&text).ok()).unwrap_or_default();
+                match json::update(&text, &saved, descriptor, Encoder::Default) {
                     Ok(new) if new == text => None,
                     Ok(new) => Some(new),
                     Err(_) => {
