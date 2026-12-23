@@ -19,8 +19,8 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 18 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 7 of 59 | |
+| 2 | Engines, shared services, renderer core | 19 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 10 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -58,7 +58,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
 | Sound | script-sound-formats | merged, #11 |
-| 3D frame speed | renderer-gpu-core, renderer-presenter | renderer-gpu-core merged, #25 |
+| 3D frame speed | renderer-gpu-core, renderer-presenter | merged, #25 and #46; renderer-textures, renderer-scene-core and renderer-resources started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | merged, #16 and #27 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
@@ -68,11 +68,11 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | merged, #39 |
-| References between params, texts and events (wave 3) | core-reference-helpers, param-references | core-reference-helpers merged, #32 |
+| References between params, texts and events (wave 3) | core-reference-helpers, param-references | merged, #32 and #53 |
 | ESD (wave 3) | script-esd-dlse-edd, script-esd-core | script-esd-dlse-edd merged, #40 |
 | Time act (wave 3) | script-tae-data, script-tae-edit | script-tae-data merged, #36 |
 | GPARAM (wave 3) | script-gparam-core | started |
-| Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | started; models by property names merged, #23 |
+| Model Editor's backend (wave 3) | visual-model-core, visual-model-edits | merged, #23 and #54 |
 | Havok documents (wave 3) | havok-doc-model, havok-bank, havok-bhv-backend | started |
 | Event scripts (wave 3) | script-emevd-core | started |
 | Projectile simulation (wave 3) | visual-projectile-sim | started |
@@ -104,13 +104,14 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 | W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
-| W13 | `Smithbox-Frame-Speed`, which comes with the next pull request of the 3D view, opens and draws on a real card with DX12, and on one with Vulkan | the whole 3D view: only a card in software on Linux has drawn so far |
+| W13 | `Smithbox-Frame-Speed`, which comes with the next pull request of the 3D view, opens and draws on a real card with DX12, and on one with Vulkan . Let it run to the end and send back `Smithbox-Frame-Speed.txt`; "Many textures in one draw" must say right | the whole 3D view: only a card in software on Linux has drawn so far. Below 45 pictures a second at 1080p, renderer-native-surface is needed |
 | W14 | Param patches of the C# program show up in the list, and those exported here can be imported there; both use the same folder | patches |
 | W15 | In AC Assembly, dragging in the colour picker changes the swatches at once, and one undo takes the whole drag back | AC Assembly, later colour fields |
 | W16 | With the first viewport: a click, Shift or Ctrl with a click, and a box with Alt select what they should | selecting in the Map, Model and Time Act Editor |
 | W17 | With the first viewport: undo of a step that changes several objects puts everything back. On purpose different from C# where that gets it wrong, see [undo-order.md](undo-order.md) | every combined step in those editors |
 | W18 | Settings > System > MCP Server, turned on: the status says that it runs at `http://127.0.0.1:22730/mcp`, and the firewall doesn't ask. An assistant connects with "Copy Address", and one with "Copy Command Setup" | all MCP tools |
 | W19 | A project whose params are older than the game: the menu bar says so in one line, and the line goes away after the upgrade | nothing |
+| W20 | In the window of `Smithbox-Frame-Speed`: drag with the right and the left button and compare the feel with the C# program, also at a display scale other than 100% | renderer-presenter |
 
 ### With real game files, for each game you have
 
@@ -155,6 +156,14 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G37 | An assistant compares a param row and a text with the game's and reverts one; Smithbox can undo that; it saves | MCP tools for params and texts |
 | G38 | An assistant reads 16 bytes of a large `.bdt` and gets them at once | MCP tools for files |
 | G39 | `Smithbox.exe --mcp-capture ER --game-data game_data.txt` leaves `%LocalAppData%\Smithbox` and the game's folder as they were | the mode without a window |
+| G40 | Param Editor, in Elden Ring, Dark Souls II (groups of params) and Armored Core VI (a field at an offset): names under fields, Ctrl+click and Ctrl+Shift+click, the menu of a value | all links between params |
+| G41 | Texts after row names, "Go to Text", and a search for a weapon by its text | which item file the game really uses |
+| G42 | The graphs of `CalcCorrectGraph` (Elden Ring) and `EquipParamFcs` (Armored Core VI), and their export. The second differs from C# on purpose | param graphs |
+| G43 | The colours of `PhantomParam`, with one undo step; "Show in the file manager" on a value that names a file, in an unpacked game | param fields |
+| G44 | How long "Search for References" takes on a row that is used a lot, such as an effect | nothing; it tells whether the search has to be made faster |
+| G45 | A character, an object, a part and a map piece, saved without edits, still load in the game | Model Editor |
+| G46 | A Demon's Souls model has the same bytes when saved without edits, and loads after a material was renamed | Model Editor for that game |
+| G47 | The collisions beside models are read, above all those of Dark Souls II, and real binders have the names and layouts of the made-up ones | Model Editor |
 
 ### With the real Oodle library
 
@@ -165,6 +174,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | O3 | A map of Armored Core VI can be saved. Without the library that fails with a message and writes nothing | saving any map of that game |
 | O4 | Text files of Elden Ring, Sekiro, Armored Core VI and Nightreign are read and written | texts of these games |
 | O5 | An upgraded regulation, and the design file of Armored Core VI, are accepted by the games | param upgrader, AC Assembly |
+| O6 | A model in a file with Kraken compression opens and saves | Model Editor for the newer games |
 
 ## What the local checks can't show
 
@@ -187,12 +197,13 @@ Last run on Windows that passed: 2026-12-23, #10.
 | Params that the C# saved to `gameparam_nt.parambnd.dcx` for Duskbloods aren't picked up, and nothing says so | param-bank |
 | A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
 | Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
+| When a binder is written only in part, all its models stay marked as unsaved. A reload that ends between a save's write and its note has the same effect; the contents are right | sb-edit |
 | When a save finds problems in time acts, C# asks whether to fix them, save anyway or cancel. Save All and the question at exit have no place for that, so the save goes ahead and lists them as warnings | core-shell-ui, before script-tae-ui-lists |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
 | Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
-| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate) | param-references, wave 3 |
+| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate). The backend can, with the task `param/references/take-names`; its window has no buttons for it | param-ui-shell-lists |
 | Settings that have a page but no effect yet: project load log, fonts, Scale by DPI, locking the panels, the search field's minimise button and fixed width, title headers | core-app-host, core-ui-kit, core-shell-ui |
 | Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
 | The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
