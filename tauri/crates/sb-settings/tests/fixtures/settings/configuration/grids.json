@@ -1,0 +1,16 @@
+{
+  "MapEditor_DisplayPrimaryGrid": true,
+  "MapEditor_PrimaryGrid_Size": 42,
+  "MapEditor_PrimaryGrid_SectionSize": 2.5,
+  "MapEditor_PrimaryGrid_Color": { "X": 0.25, "Z": 1 },
+  "MapEditor_PrimaryGrid_Position_X": 1,
+  "MapEditor_PrimaryGrid_Rotation_Y": 45.5,
+  "MapEditor_SecondaryGrid_Configure_ApplyPosition_X": false,
+  "MapEditor_SecondaryGrid_Configure_ApplyRotation_Z": false,
+  "MapEditor_SecondaryGrid_Configure_RootAxis": 2,
+  "MapEditor_TertiaryGrid_Configure_RootAxis": 9,
+  "MapEditor_TertiaryGrid_Size": 1.5,
+  "ModelEditor_DisplaySecondaryGrid": true,
+  "ModelEditor_PrimaryGrid_Size": 7,
+  "ModelEditor_PrimaryGrid_Configure_ApplyPosition_X": false
+}

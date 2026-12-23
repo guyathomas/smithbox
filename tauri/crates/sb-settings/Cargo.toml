@@ -1,0 +1,20 @@
+[package]
+name = "sb-settings"
+description = "Settings, themes, shortcuts, localization and the app data folder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-params.workspace = true
+indexmap.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Globalization", "Win32_System_Com", "Win32_UI_Shell"] }

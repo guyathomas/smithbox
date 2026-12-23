@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Save_Names_Not_Written", "Text": "The params weren't saved, because their row names couldn't be stored first." },
+    { "Key": "PARAM_Save_Param_Gone", "Text": "{0} isn't in the file any more, so its changes can't be saved. The file was changed since it was loaded." },
+    { "Key": "PARAM_Save_Compression_Failed", "Text": "The compressed file can't be read back, so the old one was kept. Check the Oodle library, or choose another compression in the settings." },
+    { "Key": "PARAM_Save_No_Rows", "Text": "{0} has no rows left. A param without rows can't be opened again, so leave at least one in it." },
+    { "Key": "PARAM_Save_Too_Many_Rows", "Text": "{0} has {1} rows, but a param can only have {2}. Delete some of them." }
+  ]
+}

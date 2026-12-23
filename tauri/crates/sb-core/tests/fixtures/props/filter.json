@@ -1,0 +1,1338 @@
+{
+  "Entries": [
+    {
+      "Text": "m52_55_00_00",
+      "Alias": "Volcano Manor",
+      "Secondary": "",
+      "Status": "Unchanged"
+    },
+    {
+      "Text": "c1000",
+      "Alias": "Asylum Demon",
+      "Secondary": "boss",
+      "Status": "Modified"
+    },
+    {
+      "Text": "c1000_9000",
+      "Alias": "Asylum Demon (copy)",
+      "Secondary": "",
+      "Status": "Added"
+    },
+    {
+      "Text": "C2010",
+      "Alias": "",
+      "Secondary": "Modified by hand",
+      "Status": "NoVanilla"
+    },
+    {
+      "Text": "  Padded Name  ",
+      "Alias": " Alias  with  gaps ",
+      "Secondary": "x+y",
+      "Status": "None"
+    },
+    {
+      "Text": "added!",
+      "Alias": "a|b",
+      "Secondary": "",
+      "Status": "Unchanged"
+    },
+    {
+      "Text": "Größe ÄÖÜ İI",
+      "Alias": "ФЫВА 竜",
+      "Secondary": "ＦＵＬＬ",
+      "Status": "Added"
+    },
+    {
+      "Text": "",
+      "Alias": "",
+      "Secondary": "",
+      "Status": "Modified"
+    },
+    {
+      "Text": "wp_a_0100",
+      "Alias": "Dagger",
+      "Secondary": "",
+      "Status": "Modified"
+    }
+  ],
+  "Searches": [
+    {
+      "Search": "",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": " ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": " ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110010",
+      "Status": "000000010",
+      "Alternate": "000000010"
+    },
+    {
+      "Search": "\t ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "\t ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110010",
+      "Status": "000000010",
+      "Alternate": "000000010"
+    },
+    {
+      "Search": "c1000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "c1000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "011000000",
+      "Status": "010000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "C1000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "C1000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "011000000",
+      "Status": "010000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": " c1000 ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": " c1000 ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "011000000",
+      "Status": "010000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "c1000|c2010",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011100000",
+      "Split": "011100000",
+      "Status": "011100000",
+      "Alternate": "011100000"
+    },
+    {
+      "Search": "c1000|c2010",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010100000",
+      "Split": "011100000",
+      "Status": "010100000",
+      "Alternate": "011100000"
+    },
+    {
+      "Search": "c1000 | c2010",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011100000",
+      "Split": "011100000",
+      "Status": "011100000",
+      "Alternate": "011100000"
+    },
+    {
+      "Search": "c1000 | c2010",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010100000",
+      "Split": "011100000",
+      "Status": "010100000",
+      "Alternate": "011100000"
+    },
+    {
+      "Search": "c1000+copy",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "001000000",
+      "Split": "001000000",
+      "Status": "001000000",
+      "Alternate": "001000000"
+    },
+    {
+      "Search": "c1000+copy",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "c1000 + copy",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "001000000",
+      "Split": "001000000",
+      "Status": "001000000",
+      "Alternate": "001000000"
+    },
+    {
+      "Search": "c1000 + copy",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "c1000+!c1000_9000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "010000000",
+      "Status": "010000000",
+      "Alternate": "010000000"
+    },
+    {
+      "Search": "c1000+!c1000_9000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "010000000",
+      "Status": "010000000",
+      "Alternate": "010000000"
+    },
+    {
+      "Search": "!c1000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100111111",
+      "Split": "100111111",
+      "Status": "100111111",
+      "Alternate": "100111111"
+    },
+    {
+      "Search": "!c1000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "101111111",
+      "Split": "100111111",
+      "Status": "101111111",
+      "Alternate": "100111111"
+    },
+    {
+      "Search": "! c1000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100111111",
+      "Split": "100111111",
+      "Status": "100111111",
+      "Alternate": "100111111"
+    },
+    {
+      "Search": "! c1000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "101111111",
+      "Split": "100111111",
+      "Status": "101111111",
+      "Alternate": "100111111"
+    },
+    {
+      "Search": "!!c1000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "!!c1000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "!",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000001000",
+      "Split": "000001000",
+      "Status": "000001000",
+      "Alternate": "000001000"
+    },
+    {
+      "Search": "!",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "!!",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111110111",
+      "Split": "111110111",
+      "Status": "111110111",
+      "Alternate": "111110111"
+    },
+    {
+      "Search": "!!",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "! ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000001000",
+      "Split": "000001000",
+      "Status": "000001000",
+      "Alternate": "000001000"
+    },
+    {
+      "Search": "! ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "+",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "+",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110010",
+      "Status": "000000010",
+      "Alternate": "000000010"
+    },
+    {
+      "Search": "|",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "|",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110010",
+      "Status": "000000010",
+      "Alternate": "000000010"
+    },
+    {
+      "Search": "a+",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111001",
+      "Split": "111111001",
+      "Status": "111111001",
+      "Alternate": "111111001"
+    },
+    {
+      "Search": "a+",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "a|",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "a|",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110011",
+      "Status": "000000010",
+      "Alternate": "000000011"
+    },
+    {
+      "Search": "|a",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "|a",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110011",
+      "Status": "000000010",
+      "Alternate": "000000011"
+    },
+    {
+      "Search": "+a",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111001",
+      "Split": "111111001",
+      "Status": "111111001",
+      "Alternate": "111111001"
+    },
+    {
+      "Search": "+a",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "a++b",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "010101000",
+      "Split": "010101000",
+      "Status": "010101000",
+      "Alternate": "010101000"
+    },
+    {
+      "Search": "a++b",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "a||b",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "a||b",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000010",
+      "Split": "000110011",
+      "Status": "000000010",
+      "Alternate": "000000011"
+    },
+    {
+      "Search": "!+a",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000001000",
+      "Split": "000001000",
+      "Status": "000001000",
+      "Alternate": "000001000"
+    },
+    {
+      "Search": "!+a",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "a+!",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000001000",
+      "Split": "000001000",
+      "Status": "000001000",
+      "Alternate": "000001000"
+    },
+    {
+      "Search": "a+!",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "!a+!b",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000110",
+      "Split": "000000110",
+      "Status": "000000110",
+      "Alternate": "000000110"
+    },
+    {
+      "Search": "!a+!b",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111110",
+      "Status": "111111111",
+      "Alternate": "111111110"
+    },
+    {
+      "Search": "!a|!b",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "101010111",
+      "Split": "101010111",
+      "Status": "101010111",
+      "Alternate": "101010111"
+    },
+    {
+      "Search": "!a|!b",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "modified",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "000100000",
+      "Split": "000100000",
+      "Status": "010000011",
+      "Alternate": "000100000"
+    },
+    {
+      "Search": "modified",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "010000011",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "added",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "000011000",
+      "Split": "000011000",
+      "Status": "001000100",
+      "Alternate": "000011000"
+    },
+    {
+      "Search": "added",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "001000100",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "MODIFIED",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "000100000",
+      "Split": "000100000",
+      "Status": "010000011",
+      "Alternate": "000100000"
+    },
+    {
+      "Search": "MODIFIED",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "010000011",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "modified+c1000",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "010000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "modified+c1000",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "010000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "added|modified",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "000111000",
+      "Split": "000111000",
+      "Status": "011000111",
+      "Alternate": "000111000"
+    },
+    {
+      "Search": "added|modified",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "011000111",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "!modified",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "111011111",
+      "Split": "111011111",
+      "Status": "101111100",
+      "Alternate": "111011111"
+    },
+    {
+      "Search": "!modified",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "101111100",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "!added+c1000",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "010000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "!added+c1000",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "010000000",
+      "Split": "011000000",
+      "Status": "010000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "modified by",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000100000",
+      "Split": "000100000",
+      "Status": "000100000",
+      "Alternate": "000100000"
+    },
+    {
+      "Search": "modified by",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "! modified",
+      "Exact": false,
+      "HasStatus": true,
+      "Plain": "111011111",
+      "Split": "111011111",
+      "Status": "101111100",
+      "Alternate": "111011111"
+    },
+    {
+      "Search": "! modified",
+      "Exact": true,
+      "HasStatus": true,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "101111100",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "modif",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000100000",
+      "Split": "000100000",
+      "Status": "000100000",
+      "Alternate": "000100000"
+    },
+    {
+      "Search": "modif",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "asylum",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "asylum",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "011000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "demon",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "demon",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "011000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "asylum demon",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011000000",
+      "Split": "011000000",
+      "Status": "011000000",
+      "Alternate": "011000000"
+    },
+    {
+      "Search": "asylum demon",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "010000000",
+      "Status": "010000000",
+      "Alternate": "010000000"
+    },
+    {
+      "Search": "9000",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "001000000",
+      "Split": "001000000",
+      "Status": "001000000",
+      "Alternate": "001000000"
+    },
+    {
+      "Search": "9000",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "001000000",
+      "Status": "000000000",
+      "Alternate": "001000000"
+    },
+    {
+      "Search": "52",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100000000",
+      "Split": "100000000",
+      "Status": "100000000",
+      "Alternate": "100000000"
+    },
+    {
+      "Search": "52",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "5255",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "100000000"
+    },
+    {
+      "Search": "5255",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "!5255",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "011111111"
+    },
+    {
+      "Search": "!5255",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "52_55",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100000000",
+      "Split": "100000000",
+      "Status": "100000000",
+      "Alternate": "100000000"
+    },
+    {
+      "Search": "52_55",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "m52",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100000000",
+      "Split": "100000000",
+      "Status": "100000000",
+      "Alternate": "100000000"
+    },
+    {
+      "Search": "m52",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "100000000",
+      "Status": "000000000",
+      "Alternate": "100000000"
+    },
+    {
+      "Search": "boss",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "010000000",
+      "Status": "010000000",
+      "Alternate": "010000000"
+    },
+    {
+      "Search": "boss",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "010000000",
+      "Split": "010000000",
+      "Status": "010000000",
+      "Alternate": "010000000"
+    },
+    {
+      "Search": "x",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "x",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "x+y",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "x+y",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "gaps",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "gaps",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000010000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "with  gaps",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "with  gaps",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "padded name",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "padded name",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000010000",
+      "Split": "000010000",
+      "Status": "000010000",
+      "Alternate": "000010000"
+    },
+    {
+      "Search": "größe",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "größe",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "GRÖSSE",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "GRÖSSE",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "äöü",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "äöü",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "İ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "İ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "i",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000110100",
+      "Split": "000110100",
+      "Status": "000110100",
+      "Alternate": "000110100"
+    },
+    {
+      "Search": "i",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "фыва",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "фыва",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000100",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "ФЫВА",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "ФЫВА",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000100",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "竜",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "竜",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000100",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "ｆｕｌｌ",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "ｆｕｌｌ",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000100",
+      "Split": "000000100",
+      "Status": "000000100",
+      "Alternate": "000000100"
+    },
+    {
+      "Search": "dagger|volcano",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "100000001",
+      "Split": "100000001",
+      "Status": "100000001",
+      "Alternate": "100000001"
+    },
+    {
+      "Search": "dagger|volcano",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000001",
+      "Split": "100000001",
+      "Status": "000000001",
+      "Alternate": "000000001"
+    },
+    {
+      "Search": "wp+!01",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "wp+!01",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000001",
+      "Status": "000000000",
+      "Alternate": "000000001"
+    },
+    {
+      "Search": "0100",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000001",
+      "Split": "000000001",
+      "Status": "000000001",
+      "Alternate": "000000001"
+    },
+    {
+      "Search": "0100",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000001",
+      "Status": "000000000",
+      "Alternate": "000000001"
+    },
+    {
+      "Search": "a",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "111111001",
+      "Split": "111111001",
+      "Status": "111111001",
+      "Alternate": "111111001"
+    },
+    {
+      "Search": "a",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000001",
+      "Status": "000000000",
+      "Alternate": "000000001"
+    },
+    {
+      "Search": "_",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "101000001",
+      "Split": "101000001",
+      "Status": "101000001",
+      "Alternate": "101000001"
+    },
+    {
+      "Search": "_",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": "c1000|!c",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "011011111",
+      "Split": "011011111",
+      "Status": "011011111",
+      "Alternate": "011011111"
+    },
+    {
+      "Search": "c1000|!c",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "111111111",
+      "Split": "111111111",
+      "Status": "111111111",
+      "Alternate": "111111111"
+    },
+    {
+      "Search": "(copy)",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "001000000",
+      "Split": "001000000",
+      "Status": "001000000",
+      "Alternate": "001000000"
+    },
+    {
+      "Search": "(copy)",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "001000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": ".*",
+      "Exact": false,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    },
+    {
+      "Search": ".*",
+      "Exact": true,
+      "HasStatus": false,
+      "Plain": "000000000",
+      "Split": "000000000",
+      "Status": "000000000",
+      "Alternate": "000000000"
+    }
+  ]
+}

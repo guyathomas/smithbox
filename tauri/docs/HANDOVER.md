@@ -6,24 +6,18 @@ with a web interface on Tauri 3, with no .NET at the end. The C# application in 
 ## Decided by the maintainer
 
 - A full Rust rewrite, not a C# backend behind a web interface.
-- One pull request per milestone. Review it, address the findings once, merge it when CI is green.
-- A macOS job that is stuck on billing doesn't hold up a merge.
+- Merge in small steps: a pull request for each piece that stands on its own, also within a wave. Review it, address the findings
+  once, merge it when the local checks pass.
+- No CI for pull requests (2026-12-23): `sh tauri/ci/check.sh` takes its place. The workflow `tauri.yml` is started by hand when a
+  Windows build is needed. The C# build doesn't run for changes in `tauri/`.
+- Keep the plan and the progress in the repository: every pull request updates `PROGRESS.md`.
 - Work in parallel as much as is useful.
 - The rules in the root `CLAUDE.md`: no Python, no deleting (move to `.archive`), no force-push, don't launch the
   application to verify, how text fields and dialogs apply their values.
 
 ## Where things stand
 
-| Part | State |
-|---|---|
-| Milestone 1: `sb-io`, C# reference data (`parity`) | Merged, PR #1 |
-| Milestone 2: `sb-containers`, `sb-params` | Merged, PR #2 |
-| Milestone 3: `sb-scripts`, `sb-assets`, `sb-havok` | Merged, PR #3 |
-| `parity-app`: reference data from the C# application itself | The project is there, no generator yet |
-| Milestone 4: `sb-msb` (Elden Ring), `sb-fields`, `sb-nav`, `sb-mapfiles`, `sb-fx`, `sb-gfx`, `sb-facegen`, MQB, EDD, BHV, console textures | Merged, PR #6 |
-| Maps of the other nine games (wave 0b) | Done, checked by a second agent: `docs/formats/msb-games-check.md` |
-| Shared design (`docs/architecture.md`), order of work (`docs/waves.md`, `docs/packages.tsv`) | Settled. The critics' findings are worked in: `docs/design-findings.md` |
-| The application, every editor, the 3D view | Not started. There is nothing to run yet |
+[PROGRESS.md](PROGRESS.md) has the state of every wave and package, what the maintainer still has to verify, and what is still open.
 
 No real game file has ever been read: none were available. Everything is compared with what the C# library writes.
 Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a stand-in for Oodle.
@@ -39,7 +33,7 @@ checked it. Where the two differ, the check is right.
 - `architecture.md` and `architecture/`: the design all pieces share. Read it before writing anything above the file formats.
 - `packages.tsv`: every package with its crate, wave and dependencies. `crates.txt` is the order of the crates. After a change run
   `sh tauri/ci/check-packages.sh`.
-- `waves.md`: the same packages by pull request.
+- `waves.md`: the same packages in the order of the work.
 - `wave-1.md`: what each package of wave 1 does, owns and exports, and what the maintainer checks at its end.
 - `design-findings.md`: what was wrong with the first design and where it was settled.
 - `formats/`: what was ported in each piece of milestone 4, C# bugs found on the way, and what wasn't verified.
@@ -47,8 +41,8 @@ checked it. Where the two differ, the check is right.
 
 ### Next, in this order
 
-1. Wave 1 of `waves.md`: project loading and saving, undo, the Tauri window, the interface components, and the Param Editor
-   from end to end. `arch-scaffold` runs first and alone: it writes the shared types and the crates of this wave (`wave-1.md`). This is the first thing the maintainer can run, on Windows with real game files.
+1. Finish wave 1 of `waves.md`; `PROGRESS.md` says what is missing. This is the first thing the maintainer can run, on Windows with
+   real game files: the `Smithbox-Tauri` download of the job "Windows program", when `tauri.yml` was started by hand.
 2. Beside wave 1, when an agent is free: the packages of wave 2 with nothing in the last column of `packages.tsv`, or only formats.
 3. The later waves. A package starts when those it depends on are merged.
 
@@ -67,8 +61,7 @@ measured. Do that before building on it (`renderer-presenter`).
    - `-p:Only=<Generator>` compiles one generator, `--artifacts-path <folder>` keeps parallel builds apart
 4. Have another agent try to break the result. In milestones 1 to 3 that found real faults every time, mostly in damaged
    files and in the "Ignore asserts" setting.
-5. Before a pull request: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
-   `cargo test --workspace --locked`. Add new packages to `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
+5. Before a pull request, and again after merging main into it: `sh tauri/ci/check.sh`. It says "All checks passed" with the commit. Add new packages to `src/Smithbox.Data/Licenses/THIRD-PARTY-NOTICES.txt`.
 
 ### Bugs in the C# application, for the maintainer to decide on
 

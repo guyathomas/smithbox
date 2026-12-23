@@ -1,0 +1,22 @@
+[
+  {
+    "template": "{0}{1}{0}",
+    "expected": "a5a"
+  },
+  {
+    "template": "{{{0}}}",
+    "expected": "{a}"
+  },
+  {
+    "template": "{{0}} }}{{",
+    "expected": "{0} }{"
+  },
+  {
+    "template": "{1,4}|{0,-4}|",
+    "expected": "   5|a   |"
+  },
+  {
+    "template": "no {0 }",
+    "expected": "no a"
+  }
+]

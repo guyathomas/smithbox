@@ -1,0 +1,3061 @@
+{
+  "Texts": [
+    "",
+    "a",
+    "A",
+    "abc",
+    "ABC",
+    "aa",
+    "aab",
+    "abab",
+    "b",
+    "bcd",
+    "123",
+    "-1",
+    "0.1",
+    "1E-05",
+    "[1|2|3]",
+    "[Boss] Key",
+    "Key 鍵",
+    "Sword (old)",
+    "sword",
+    "Sword of Night +10",
+    "a\n",
+    "a\nb",
+    "a\n\n",
+    "\n",
+    " ",
+    "a b",
+    "a-b",
+    "a_b",
+    "<tag>",
+    "a{2}",
+    "a{,3}",
+    "^$",
+    "C:\\x",
+    "aeiou",
+    "xyz",
+    "Ünïcödé",
+    "ß",
+    "É",
+    "é",
+    "٣",
+    "\t",
+    "&&",
+    "a&&b",
+    "--",
+    "~~",
+    "a,b",
+    "100%",
+    "#1",
+    "z]",
+    "K",
+    "\u001B",
+    "\n1",
+    "q!",
+    "\u000112",
+    "J2"
+  ],
+  "Patterns": [
+    {
+      "Pattern": "",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "^a$",
+      "IgnoreCase": false,
+      "Matches": "0100000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^a$",
+      "IgnoreCase": true,
+      "Matches": "0110000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^$",
+      "IgnoreCase": false,
+      "Matches": "1000000000000000000000010000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^$",
+      "IgnoreCase": true,
+      "Matches": "1000000000000000000000010000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a|b",
+      "IgnoreCase": false,
+      "Matches": "0101011111000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a|b",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "^a|b$",
+      "IgnoreCase": false,
+      "Matches": "0101011110000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "^a|b$",
+      "IgnoreCase": true,
+      "Matches": "0111111110000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "^(a|b)$",
+      "IgnoreCase": false,
+      "Matches": "0100000010000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^(a|b)$",
+      "IgnoreCase": true,
+      "Matches": "0110000010000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a*",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a*",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a+?",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a+?",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a??",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a??",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a{2}",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2}",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2,}",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2,}",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{1,2}?",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a{1,2}?",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a{,3}",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000001000000000000000000000000"
+    },
+    {
+      "Pattern": "a{,3}",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000001000000000000000000000000"
+    },
+    {
+      "Pattern": "a{",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000011000000000000000000000000"
+    },
+    {
+      "Pattern": "a{",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000011000000000000000000000000"
+    },
+    {
+      "Pattern": "a{x}",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{x}",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000010000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000010000000000000000000000000"
+    },
+    {
+      "Pattern": "{2}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "{2}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a{3,2}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a{3,2}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a**",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a**",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a++",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a++",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a?+",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a?+",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a{2}{3}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a{2}{3}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a*??",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a*??",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "*a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "*a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "+",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "+",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "|*",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "|*",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(*a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(*a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?:a*)*b",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?:a*)*b",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "a|",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a|",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "|",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "|",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "()",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "()",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "(",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": ")",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": ")",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "((a)b)",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "((a)b)",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "[]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[]]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "[]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "[^]]",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[^]]",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[^]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[^]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a-c]",
+      "IgnoreCase": false,
+      "Matches": "0101011111000000000011100111111001010000001001000000000"
+    },
+    {
+      "Pattern": "[a-c]",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001000011100111111011010000001001000000000"
+    },
+    {
+      "Pattern": "[c-a]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[c-a]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a-]",
+      "IgnoreCase": false,
+      "Matches": "0101011100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[a-]",
+      "IgnoreCase": true,
+      "Matches": "0111111100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[-a]",
+      "IgnoreCase": false,
+      "Matches": "0101011100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[-a]",
+      "IgnoreCase": true,
+      "Matches": "0111111100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[a-c-e]",
+      "IgnoreCase": false,
+      "Matches": "0101011111010101100011100111111001010000001101000000000"
+    },
+    {
+      "Pattern": "[a-c-e]",
+      "IgnoreCase": true,
+      "Matches": "0111111111010101100011100111111011010000001101000000000"
+    },
+    {
+      "Pattern": "[a-c-[b]]",
+      "IgnoreCase": false,
+      "Matches": "0101011101000000000011100111111001010000001001000000000"
+    },
+    {
+      "Pattern": "[a-c-[b]]",
+      "IgnoreCase": true,
+      "Matches": "0111111101000000000011100111111011010000001001000000000"
+    },
+    {
+      "Pattern": "[a-z-[aeiou]]",
+      "IgnoreCase": false,
+      "Matches": "0001001111000001111101000111100010110000001001001000100"
+    },
+    {
+      "Pattern": "[a-z-[aeiou]]",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001111101000111100010110000001001001100101"
+    },
+    {
+      "Pattern": "^[a-z-[aeiou]]+$",
+      "IgnoreCase": false,
+      "Matches": "0000000011000000000000000000000000100000000000000000000"
+    },
+    {
+      "Pattern": "^[a-z-[aeiou]]+$",
+      "IgnoreCase": true,
+      "Matches": "0000000011000000000000000000000000100000000000000100000"
+    },
+    {
+      "Pattern": "[^a-z-[b]]",
+      "IgnoreCase": false,
+      "Matches": "0010100000111111110111111111111110011111111111111111111"
+    },
+    {
+      "Pattern": "[^a-z-[b]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000111111110111111111111110011111111111111011111"
+    },
+    {
+      "Pattern": "^[^a-c-[A]]$",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000011000000000001111100000000110000"
+    },
+    {
+      "Pattern": "^[^a-c-[A]]$",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000011000000000001111100000000110000"
+    },
+    {
+      "Pattern": "[a-z-[a-m-[c]]]",
+      "IgnoreCase": false,
+      "Matches": "0001000001000001111100000000100011110000000000001000100"
+    },
+    {
+      "Pattern": "[a-z-[a-m-[c]]]",
+      "IgnoreCase": true,
+      "Matches": "0001100001000001111100000000100011110000000000001000100"
+    },
+    {
+      "Pattern": "[a-[b]]",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "[a-[b]]",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "[a-c-[b]x]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a-c-[b]x]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[-[a]]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[-[a]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000011000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000011000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[a]",
+      "IgnoreCase": false,
+      "Matches": "0101011100000011000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "[[a]",
+      "IgnoreCase": true,
+      "Matches": "0111111100000011000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "[[a]]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[a]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[:alpha:]]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[[:alpha:]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[a&&b]",
+      "IgnoreCase": false,
+      "Matches": "0101011111000000000011100111111001000000011001000000000"
+    },
+    {
+      "Pattern": "[a&&b]",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001000011100111111001000000011001000000000"
+    },
+    {
+      "Pattern": "[&&]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000011000000000000"
+    },
+    {
+      "Pattern": "[&&]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000011000000000000"
+    },
+    {
+      "Pattern": "[--]",
+      "IgnoreCase": false,
+      "Matches": "0000000000010100000000000010000000000000000100000000000"
+    },
+    {
+      "Pattern": "[--]",
+      "IgnoreCase": true,
+      "Matches": "0000000000010100000000000010000000000000000100000000000"
+    },
+    {
+      "Pattern": "[a--b]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a--b]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[~~]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000010000000000"
+    },
+    {
+      "Pattern": "[~~]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000010000000000"
+    },
+    {
+      "Pattern": "[+--]",
+      "IgnoreCase": false,
+      "Matches": "0000000000010100000100000010001000000000000101000000000"
+    },
+    {
+      "Pattern": "[+--]",
+      "IgnoreCase": true,
+      "Matches": "0000000000010100000100000010001000000000000101000000000"
+    },
+    {
+      "Pattern": "[\\d-z]",
+      "IgnoreCase": false,
+      "Matches": "0000000000111110000100000010011000100001000100111001011"
+    },
+    {
+      "Pattern": "[\\d-z]",
+      "IgnoreCase": true,
+      "Matches": "0000000000111110000100000010011000100001000100111001011"
+    },
+    {
+      "Pattern": "[a-\\d]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[a-\\d]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[\\w-]",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111100111111011111111001101111101111"
+    },
+    {
+      "Pattern": "[\\w-]",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111100111111011111111001101111101111"
+    },
+    {
+      "Pattern": "[\\]]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "[\\]]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000011000000000000000000000000000000001000000"
+    },
+    {
+      "Pattern": "[\\[]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000011000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\[]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000011000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\-a]",
+      "IgnoreCase": false,
+      "Matches": "0101011100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[\\-a]",
+      "IgnoreCase": true,
+      "Matches": "0111111100010100000011100111111001000000001101000000000"
+    },
+    {
+      "Pattern": "[\\b]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\b]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[a\\-z]",
+      "IgnoreCase": false,
+      "Matches": "0101011100010100000011100111111001100000001101001000000"
+    },
+    {
+      "Pattern": "[a\\-z]",
+      "IgnoreCase": true,
+      "Matches": "0111111100010100000011100111111001100000001101001000000"
+    },
+    {
+      "Pattern": "[\\x41-\\x43]",
+      "IgnoreCase": false,
+      "Matches": "0010100000000001000000000000000010000000000000000000000"
+    },
+    {
+      "Pattern": "[\\x41-\\x43]",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001000011100111111011010000001001000000000"
+    },
+    {
+      "Pattern": "[^\\d]",
+      "IgnoreCase": false,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "[^\\d]",
+      "IgnoreCase": true,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "[\\s\\S]",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[\\s\\S]",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[\\D]",
+      "IgnoreCase": false,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "[\\D]",
+      "IgnoreCase": true,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "[\\W]",
+      "IgnoreCase": false,
+      "Matches": "0000000000011111110111111110111110000000111111111011110"
+    },
+    {
+      "Pattern": "[\\W]",
+      "IgnoreCase": true,
+      "Matches": "0000000000011111110111111110111110000000111111111011110"
+    },
+    {
+      "Pattern": "\\d",
+      "IgnoreCase": false,
+      "Matches": "0000000000111110000100000000011000000001000000110001011"
+    },
+    {
+      "Pattern": "\\d",
+      "IgnoreCase": true,
+      "Matches": "0000000000111110000100000000011000000001000000110001011"
+    },
+    {
+      "Pattern": "\\D",
+      "IgnoreCase": false,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "\\D",
+      "IgnoreCase": true,
+      "Matches": "0111111111011111111111111111111111111110111111111111111"
+    },
+    {
+      "Pattern": "\\w",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111100111111011111111001001111101111"
+    },
+    {
+      "Pattern": "\\w",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111100111111011111111001001111101111"
+    },
+    {
+      "Pattern": "\\W",
+      "IgnoreCase": false,
+      "Matches": "0000000000011111110111111110111110000000111111111011110"
+    },
+    {
+      "Pattern": "\\W",
+      "IgnoreCase": true,
+      "Matches": "0000000000011111110111111110111110000000111111111011110"
+    },
+    {
+      "Pattern": "\\s",
+      "IgnoreCase": false,
+      "Matches": "0000000000000001110111111100000000000000100000000001000"
+    },
+    {
+      "Pattern": "\\s",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001110111111100000000000000100000000001000"
+    },
+    {
+      "Pattern": "\\S",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111100111111111111111011111111111111"
+    },
+    {
+      "Pattern": "\\S",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111100111111111111111011111111111111"
+    },
+    {
+      "Pattern": "^\\w+$",
+      "IgnoreCase": false,
+      "Matches": "0111111111100000001010000001000001111111000000000100001"
+    },
+    {
+      "Pattern": "^\\w+$",
+      "IgnoreCase": true,
+      "Matches": "0111111111100000001010000001000001111111000000000100001"
+    },
+    {
+      "Pattern": "^\\d+$",
+      "IgnoreCase": false,
+      "Matches": "0000000000100000000000000000000000000001000000000000000"
+    },
+    {
+      "Pattern": "^\\d+$",
+      "IgnoreCase": true,
+      "Matches": "0000000000100000000000000000000000000001000000000000000"
+    },
+    {
+      "Pattern": "\\b",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111100111111011111111001001111101111"
+    },
+    {
+      "Pattern": "\\b",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111100111111011111111001001111101111"
+    },
+    {
+      "Pattern": "\\bKey\\b",
+      "IgnoreCase": false,
+      "Matches": "0000000000000001100000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\bKey\\b",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001100000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\Ba",
+      "IgnoreCase": false,
+      "Matches": "0000011100000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\Ba",
+      "IgnoreCase": true,
+      "Matches": "0000011100000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\Aa",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "\\Aa",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "a\\z",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a\\z",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a\\Z",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a\\Z",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\Z",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "\\Z",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "\\Ga",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "\\Ga",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "\\n",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "\\n",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "\\t",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000100000000000000"
+    },
+    {
+      "Pattern": "\\t",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000100000000000000"
+    },
+    {
+      "Pattern": "\\e",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000010000"
+    },
+    {
+      "Pattern": "\\e",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000010000"
+    },
+    {
+      "Pattern": "\\a",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\a",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\cA",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "\\cA",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "\\c1",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\c1",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\ca2",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\ca2",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\cJ",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "\\cJ",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "\\x41",
+      "IgnoreCase": false,
+      "Matches": "0010100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\x41",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "\\x4",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\x4",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\x{41}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\x{41}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\u0041",
+      "IgnoreCase": false,
+      "Matches": "0010100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\u0041",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "\\u41",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\u41",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\0",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\0",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\01",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "\\01",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "\\0012",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\0012",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\101",
+      "IgnoreCase": false,
+      "Matches": "0010100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\101",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "\\1",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\1",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\12",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "\\12",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000011110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "(a)\\1",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)\\1",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)\\12",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000011100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)\\12",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000011100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)(b)\\1\\2",
+      "IgnoreCase": false,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)(b)\\1\\2",
+      "IgnoreCase": true,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(ab)\\1",
+      "IgnoreCase": false,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(ab)\\1",
+      "IgnoreCase": true,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(b)\\1",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(b)\\1",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(b)\\2",
+      "IgnoreCase": false,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(b)\\2",
+      "IgnoreCase": true,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)\\k<x>",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)\\k<x>",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?'x'a)\\k'x'",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?'x'a)\\k'x'",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)\\k<y>",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x>a)\\k<y>",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\k<x>",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\k<x>",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\k",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\k",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(a)\\2",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(a)\\2",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\8",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\8",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\18",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\18",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)\\k<1>",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a)\\k<1>",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\1]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "[\\1]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000010"
+    },
+    {
+      "Pattern": "[\\101]",
+      "IgnoreCase": false,
+      "Matches": "0010100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\101]",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "[\\8]",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "[\\8]",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\q",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\q",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\_",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\_",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\-",
+      "IgnoreCase": false,
+      "Matches": "0000000000010100000000000010000000000000000100000000000"
+    },
+    {
+      "Pattern": "\\-",
+      "IgnoreCase": true,
+      "Matches": "0000000000010100000000000010000000000000000100000000000"
+    },
+    {
+      "Pattern": "\\<",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\<",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\>",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\>",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\<tag\\>",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\<tag\\>",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "\\h",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\h",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\H",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\H",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\K",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\K",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\R",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\R",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\X",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\X",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\Q",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\Q",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\E",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\E",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\C",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\C",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\i",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\i",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\g",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\g",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\y",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\y",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\é",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\é",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\ ",
+      "IgnoreCase": false,
+      "Matches": "0000000000000001110100001100000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\ ",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001110100001100000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\#",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000010000000"
+    },
+    {
+      "Pattern": "\\#",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000010000000"
+    },
+    {
+      "Pattern": "\\",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "a\\",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a\\",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\\\",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000010000000000000000000000"
+    },
+    {
+      "Pattern": "\\\\",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000010000000000000000000000"
+    },
+    {
+      "Pattern": "C:\\\\",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000010000000000000000000000"
+    },
+    {
+      "Pattern": "C:\\\\",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000010000000000000000000000"
+    },
+    {
+      "Pattern": "\\.",
+      "IgnoreCase": false,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\.",
+      "IgnoreCase": true,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "0\\.1",
+      "IgnoreCase": false,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "0\\.1",
+      "IgnoreCase": true,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "0.1",
+      "IgnoreCase": false,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "0.1",
+      "IgnoreCase": true,
+      "Matches": "0000000000001000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\{2\\}",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000010000000000000000000000000"
+    },
+    {
+      "Pattern": "\\{2\\}",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000010000000000000000000000000"
+    },
+    {
+      "Pattern": "\\[1\\|2\\|3\\]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000010000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\[1\\|2\\|3\\]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000010000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[1|2|3]",
+      "IgnoreCase": false,
+      "Matches": "0000000000111110000100000000011000000000000000110001011"
+    },
+    {
+      "Pattern": "[1|2|3]",
+      "IgnoreCase": true,
+      "Matches": "0000000000111110000100000000011000000000000000110001011"
+    },
+    {
+      "Pattern": "\\(old\\)",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000010000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\(old\\)",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000010000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(old)",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000010000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(old)",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000010000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\p{L}",
+      "IgnoreCase": false,
+      "Matches": "0111111111000101111111100111111011111110001001001100101"
+    },
+    {
+      "Pattern": "\\p{L}",
+      "IgnoreCase": true,
+      "Matches": "0111111111000101111111100111111011111110001001001100101"
+    },
+    {
+      "Pattern": "\\P{L}",
+      "IgnoreCase": false,
+      "Matches": "0000000000111111110111111111111110000001111111111011111"
+    },
+    {
+      "Pattern": "\\P{L}",
+      "IgnoreCase": true,
+      "Matches": "0000000000111111110111111111111110000001111111111011111"
+    },
+    {
+      "Pattern": "\\p{Lu}",
+      "IgnoreCase": false,
+      "Matches": "0010100000000101110100000000000010010100000000000100001"
+    },
+    {
+      "Pattern": "\\p{Lu}",
+      "IgnoreCase": true,
+      "Matches": "0111111111000101111111100111111011111110001001001100101"
+    },
+    {
+      "Pattern": "^\\p{Ll}+$",
+      "IgnoreCase": false,
+      "Matches": "0101011111000000001010000000000001101010000000000000000"
+    },
+    {
+      "Pattern": "^\\p{Ll}+$",
+      "IgnoreCase": true,
+      "Matches": "0111111111000000001010000000000001111110000000000100000"
+    },
+    {
+      "Pattern": "\\p{Nd}",
+      "IgnoreCase": false,
+      "Matches": "0000000000111110000100000000011000000001000000110001011"
+    },
+    {
+      "Pattern": "\\p{Nd}",
+      "IgnoreCase": true,
+      "Matches": "0000000000111110000100000000011000000001000000110001011"
+    },
+    {
+      "Pattern": "\\p{Letter}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{Letter}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{Foo}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{Foo}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\pL",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\pL",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{IsGreek}",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\p{IsGreek}",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\p",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{L",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{L",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "[\\p{Lu}]",
+      "IgnoreCase": false,
+      "Matches": "0010100000000101110100000000000010010100000000000100001"
+    },
+    {
+      "Pattern": "[\\p{Lu}]",
+      "IgnoreCase": true,
+      "Matches": "0111111111000101111111100111111011111110001001001100101"
+    },
+    {
+      "Pattern": "[^\\p{L}]",
+      "IgnoreCase": false,
+      "Matches": "0000000000111111110111111111111110000001111111111011111"
+    },
+    {
+      "Pattern": "[^\\p{L}]",
+      "IgnoreCase": true,
+      "Matches": "0000000000111111110111111111111110000001111111111011111"
+    },
+    {
+      "Pattern": "\\p{^L}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "\\p{^L}",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?:a)b",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?:a)b",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?=a)",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?=a)",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?=a)ab",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?=a)ab",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a(?!b)",
+      "IgnoreCase": false,
+      "Matches": "0100011000000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a(?!b)",
+      "IgnoreCase": true,
+      "Matches": "0110011000000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?<=a)b",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<=a)b",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<!a)b",
+      "IgnoreCase": false,
+      "Matches": "0000000011000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?<!a)b",
+      "IgnoreCase": true,
+      "Matches": "0000000011000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?<=a*)b",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?<=a*)b",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?<=^|-)b",
+      "IgnoreCase": false,
+      "Matches": "0000000011000000000000000010000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<=^|-)b",
+      "IgnoreCase": true,
+      "Matches": "0000000011000000000000000010000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?>a*)b",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?>a*)b",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?>a*)a",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?>a*)a",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?i)a",
+      "IgnoreCase": false,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?i)a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?-i)a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?-i)a",
+      "IgnoreCase": true,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?i:a)b",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?i:a)b",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a(?i)B",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a(?i)B",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a(?i)b)c",
+      "IgnoreCase": false,
+      "Matches": "0001000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a(?i)b)c",
+      "IgnoreCase": true,
+      "Matches": "0001100000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a(?i)b|C",
+      "IgnoreCase": false,
+      "Matches": "0001101101000000000000000000000010010000000000000000000"
+    },
+    {
+      "Pattern": "a(?i)b|C",
+      "IgnoreCase": true,
+      "Matches": "0001101101000000000000000000000010010000000000000000000"
+    },
+    {
+      "Pattern": "(?s)a.b",
+      "IgnoreCase": false,
+      "Matches": "0000001000000000000001000111000000000000000001000000000"
+    },
+    {
+      "Pattern": "(?s)a.b",
+      "IgnoreCase": true,
+      "Matches": "0000001000000000000001000111000000000000000001000000000"
+    },
+    {
+      "Pattern": "a.b",
+      "IgnoreCase": false,
+      "Matches": "0000001000000000000000000111000000000000000001000000000"
+    },
+    {
+      "Pattern": "a.b",
+      "IgnoreCase": true,
+      "Matches": "0000001000000000000000000111000000000000000001000000000"
+    },
+    {
+      "Pattern": "(?m)^b",
+      "IgnoreCase": false,
+      "Matches": "0000000011000000000001000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?m)^b",
+      "IgnoreCase": true,
+      "Matches": "0000000011000000000001000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?m)a$",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000011100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?m)a$",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000011100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?m)^$",
+      "IgnoreCase": false,
+      "Matches": "1000000000000000000010110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "(?m)^$",
+      "IgnoreCase": true,
+      "Matches": "1000000000000000000010110000000000000000000000000001000"
+    },
+    {
+      "Pattern": "(?x)a b",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x)a b",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x)a # c",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?x)a # c",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?x) a + b",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x) a + b",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x)a {2}",
+      "IgnoreCase": false,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x)a {2}",
+      "IgnoreCase": true,
+      "Matches": "0000011000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?x)[a b]",
+      "IgnoreCase": false,
+      "Matches": "0101011111000001110111101111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?x)[a b]",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001110111101111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?n)(a)(b)",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?n)(a)(b)",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?n)(a)\\1",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?n)(a)\\1",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?n)(a)(?<x>b)\\1",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?n)(a)(?<x>b)\\1",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?imnsx-imnsx)a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?imnsx-imnsx)a",
+      "IgnoreCase": true,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?I)a",
+      "IgnoreCase": false,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?I)a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?U)a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?U)a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?u)a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?u)a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?R)a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?R)a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?-)",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "(?-)",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "(?q)a",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?q)a",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?i",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?i",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?#x)a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?#x)a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a(?#x)*",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a(?#x)*",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "(?#x",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?#x",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?P<x>a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?P<x>a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?P=x)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?P=x)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?|a|b)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?|a|b)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?&x)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?&x)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?1)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?1)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<>a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<>a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x>",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x>",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x-y>a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<x-y>a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?<1>a)",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?<1>a)",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(?<x>b)",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)(?<x>b)",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?<é>a)",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?<é>a)",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(a)?(?(1)b|c)",
+      "IgnoreCase": false,
+      "Matches": "0001001101000000000000000000000000010000000000000000000"
+    },
+    {
+      "Pattern": "(a)?(?(1)b|c)",
+      "IgnoreCase": true,
+      "Matches": "0001101101000000000000000000000010010000000000000000000"
+    },
+    {
+      "Pattern": "^(a)?(?(1)b|A)",
+      "IgnoreCase": false,
+      "Matches": "0011100100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^(a)?(?(1)b|A)",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "(?<x>a)?(?(x)b|c)",
+      "IgnoreCase": false,
+      "Matches": "0001001101000000000000000000000000010000000000000000000"
+    },
+    {
+      "Pattern": "(?<x>a)?(?(x)b|c)",
+      "IgnoreCase": true,
+      "Matches": "0001101101000000000000000000000010010000000000000000000"
+    },
+    {
+      "Pattern": "(?(a)ab|b)",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(a)ab|b)",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(?=a)ab|b)",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(?=a)ab|b)",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(1)a)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?(1)a)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?(x)a|b)",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(x)a|b)",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(a)b|c|d)",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?(a)b|c|d)",
+      "IgnoreCase": true,
+      "Matches": null
+    },
+    {
+      "Pattern": "(?(?!a)b|ab)",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?(?!a)b|ab)",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "a(?=b)*",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "a(?=b)*",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "^*a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "^*a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "$a",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "$a",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$b",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$b",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$\n",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$\n",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "$",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "$",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "^",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "^",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "$$",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "$$",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "^^a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "^^a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111011001000000001001000000000"
+    },
+    {
+      "Pattern": "a\\n$",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000010100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a\\n$",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000010100000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\n$",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000010110000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\n$",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000010110000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$\\n",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$\\n",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a$)",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a$)",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a$|b",
+      "IgnoreCase": false,
+      "Matches": "0101011111000000000011000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "a$|b",
+      "IgnoreCase": true,
+      "Matches": "0111111111000001000011000111000000000000001001000000000"
+    },
+    {
+      "Pattern": ".",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111101111111111111111111111111111111"
+    },
+    {
+      "Pattern": ".",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111101111111111111111111111111111111"
+    },
+    {
+      "Pattern": "^.$",
+      "IgnoreCase": false,
+      "Matches": "0110000010000000000010001000000000001111100000000110000"
+    },
+    {
+      "Pattern": "^.$",
+      "IgnoreCase": true,
+      "Matches": "0110000010000000000010001000000000001111100000000110000"
+    },
+    {
+      "Pattern": "^..$",
+      "IgnoreCase": false,
+      "Matches": "0000010000010000000000000000000100000000010110011000101"
+    },
+    {
+      "Pattern": "^..$",
+      "IgnoreCase": true,
+      "Matches": "0000010000010000000000000000000100000000010110011000101"
+    },
+    {
+      "Pattern": "é",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000010010000000000000000"
+    },
+    {
+      "Pattern": "é",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000010110000000000000000"
+    },
+    {
+      "Pattern": "É",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000100000000000000000"
+    },
+    {
+      "Pattern": "É",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000010110000000000000000"
+    },
+    {
+      "Pattern": "ü",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "ü",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000010000000000000000000"
+    },
+    {
+      "Pattern": "ß",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000001000000000000000000"
+    },
+    {
+      "Pattern": "ß",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000001000000000000000000"
+    },
+    {
+      "Pattern": "k",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "k",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001100000000000000000000000000000000100000"
+    },
+    {
+      "Pattern": "鍵",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000100000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "鍵",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000100000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "s",
+      "IgnoreCase": false,
+      "Matches": "0000000000000001001000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "s",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001011100000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^[^a]$",
+      "IgnoreCase": false,
+      "Matches": "0010000010000000000000011000000000001111100000000110000"
+    },
+    {
+      "Pattern": "^[^a]$",
+      "IgnoreCase": true,
+      "Matches": "0000000010000000000000011000000000001111100000000110000"
+    },
+    {
+      "Pattern": "[^a-c]",
+      "IgnoreCase": false,
+      "Matches": "0010100001111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[^a-c]",
+      "IgnoreCase": true,
+      "Matches": "0000000001111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "[k]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[k]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000001100000000000000000000000000000000100000"
+    },
+    {
+      "Pattern": "[É]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000100000000000000000"
+    },
+    {
+      "Pattern": "[É]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000010110000000000000000"
+    },
+    {
+      "Pattern": "<tag>",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "<tag>",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000100000000000000000000000000"
+    },
+    {
+      "Pattern": "a&&b",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000001000000000000"
+    },
+    {
+      "Pattern": "a&&b",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000001000000000000"
+    },
+    {
+      "Pattern": "#1",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000010000000"
+    },
+    {
+      "Pattern": "#1",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000010000000"
+    },
+    {
+      "Pattern": "&",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000011000000000000"
+    },
+    {
+      "Pattern": "&",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000011000000000000"
+    },
+    {
+      "Pattern": "~",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000010000000000"
+    },
+    {
+      "Pattern": "~",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000010000000000"
+    },
+    {
+      "Pattern": "- ",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "- ",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "%",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000100000000"
+    },
+    {
+      "Pattern": "%",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000100000000"
+    },
+    {
+      "Pattern": ",",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000001000000000000001000000000"
+    },
+    {
+      "Pattern": ",",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000001000000000000001000000000"
+    },
+    {
+      "Pattern": "a-b",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000010000000000000000000000000000"
+    },
+    {
+      "Pattern": "a-b",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000010000000000000000000000000000"
+    },
+    {
+      "Pattern": "[ -~]",
+      "IgnoreCase": false,
+      "Matches": "0111111111111111111111101111111111110000011111111101111"
+    },
+    {
+      "Pattern": "[ -~]",
+      "IgnoreCase": true,
+      "Matches": "0111111111111111111111101111111111110000011111111101111"
+    },
+    {
+      "Pattern": "[!-/]",
+      "IgnoreCase": false,
+      "Matches": "0000000000011100010100000010001100000000011101110000100"
+    },
+    {
+      "Pattern": "[!-/]",
+      "IgnoreCase": true,
+      "Matches": "0000000000011100010100000010001100000000011101110000100"
+    },
+    {
+      "Pattern": "1E-05",
+      "IgnoreCase": false,
+      "Matches": "0000000000000100000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "1E-05",
+      "IgnoreCase": true,
+      "Matches": "0000000000000100000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^-?1$",
+      "IgnoreCase": false,
+      "Matches": "0000000000010000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^-?1$",
+      "IgnoreCase": true,
+      "Matches": "0000000000010000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a+)+$",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(a+)+$",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^(\\w+\\s?)*$",
+      "IgnoreCase": false,
+      "Matches": "1111111111100000101011110101000001111111000000000100001"
+    },
+    {
+      "Pattern": "^(\\w+\\s?)*$",
+      "IgnoreCase": true,
+      "Matches": "1111111111100000101011110101000001111111000000000100001"
+    },
+    {
+      "Pattern": "(?=.*b)(?=.*a)",
+      "IgnoreCase": false,
+      "Matches": "0001001100000000000000000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "(?=.*b)(?=.*a)",
+      "IgnoreCase": true,
+      "Matches": "0001101100000000000000000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "^(?!.*Boss).*$",
+      "IgnoreCase": false,
+      "Matches": "1111111111111110111110011111111111111111111111111110111"
+    },
+    {
+      "Pattern": "^(?!.*Boss).*$",
+      "IgnoreCase": true,
+      "Matches": "1111111111111110111110011111111111111111111111111110111"
+    },
+    {
+      "Pattern": "\\u00e9",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000010010000000000000000"
+    },
+    {
+      "Pattern": "\\u00e9",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000010110000000000000000"
+    },
+    {
+      "Pattern": "\\ud83d",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "\\ud83d",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\ud800-\\udfff]",
+      "IgnoreCase": false,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "[\\ud800-\\udfff]",
+      "IgnoreCase": true,
+      "Matches": "0000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{0}",
+      "IgnoreCase": false,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a{0}",
+      "IgnoreCase": true,
+      "Matches": "1111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "Pattern": "a{0}b",
+      "IgnoreCase": false,
+      "Matches": "0001001111000000000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "a{0}b",
+      "IgnoreCase": true,
+      "Matches": "0001101111000001000001000111000000000000001001000000000"
+    },
+    {
+      "Pattern": "^a{1,}$",
+      "IgnoreCase": false,
+      "Matches": "0100010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "^a{1,}$",
+      "IgnoreCase": true,
+      "Matches": "0110010000000000000010000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?:)*a",
+      "IgnoreCase": false,
+      "Matches": "0101011100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?:)*a",
+      "IgnoreCase": true,
+      "Matches": "0111111100000000000011100111111001000000001001000000000"
+    },
+    {
+      "Pattern": "(?:a|b){2}",
+      "IgnoreCase": false,
+      "Matches": "0001011100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(?:a|b){2}",
+      "IgnoreCase": true,
+      "Matches": "0001111100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(ab){2}",
+      "IgnoreCase": false,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "(ab){2}",
+      "IgnoreCase": true,
+      "Matches": "0000000100000000000000000000000000000000000000000000000"
+    },
+    {
+      "Pattern": "a{2147483648}",
+      "IgnoreCase": false,
+      "Matches": null
+    },
+    {
+      "Pattern": "a{2147483648}",
+      "IgnoreCase": true,
+      "Matches": null
+    }
+  ]
+}

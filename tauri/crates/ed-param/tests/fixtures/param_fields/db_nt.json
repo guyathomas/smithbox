@@ -1,0 +1,11 @@
+{
+  "Game": "DB_NT",
+  "ParamType": "KEY_REPEAT_PARAM_ST",
+  "Version": 0,
+  "Settings": {},
+  "Data": "020A04000C060F41",
+  "Shown": [
+    "0x0 unk00: 264706",
+    "0x4 unk01: 1091503628"
+  ]
+}

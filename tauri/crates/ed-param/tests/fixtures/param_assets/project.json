@@ -1,0 +1,103 @@
+{
+  "Files": {
+    ".smithbox/Assets/PARAM/NR/Param Enums/first.json": "{\"Key\":\"ATKPARAM_ATKATTR_TYPE\",\"Names\":[{\"Language\":\"English\",\"Text\":\"From the project\"}],\"Options\":[{\"Key\":\"1\",\"Names\":[{\"Language\":\"English\",\"Text\":\"From the project\"}],\"Descriptions\":null}]}",
+    ".smithbox/Assets/PARAM/NR/Param Enums/new.json": "{\"Key\":\"NEW\",\"Key\":\"NEWER\",\"Unknown\":[1],\"Names\":null,\"Options\":[{\"Key\":\"1\",\"Names\":[{\"Language\":\"Japanese\",\"Text\":\"\\u6B66\\u5668\"}]}]}",
+    ".smithbox/Assets/PARAM/NR/Param Enums/damaged.json": "{\"Key\":\"DAMAGED\",",
+    ".smithbox/Assets/PARAM/NR/Param Categories/new.json": "{\"Key\":\"NEW\",\"ForceTop\":true,\"DisplayNames\":[{\"Language\":\"English\",\"Name\":\"New\"}],\"Params\":[\"Bullet\"]}",
+    ".smithbox/Assets/PARAM/NR/Param Commutativity Groups/new.json": "{\"Name\":\"New\",\"Params\":[\"Bullet\",\"Magic\"]}",
+    ".smithbox/Assets/PARAM/NR/Field Layouts/new.json": "{\"Name\":\"New\",\"Groups\":[{\"Key\":\"a\",\"Names\":[],\"Fields\":[\"x\"],\"ChanceLot\":{\"TargetField\":\"x\",\"ChanceSet\":[\"x\",\"y\"]}}],\"TotalChanceLot\":null}",
+    ".smithbox/Assets/PARAM/NR/Field Reference Groups/new.json": "{\"Name\":\"New\",\"Instances\":[{\"Param\":\"Bullet\",\"DisplayName\":\"B\"}]}",
+    ".smithbox/Assets/PARAM/NR/Icon Configurations/new.json": "{\"Name\":\"New\",\"File\":\"f\",\"SubTexturePrefix\":\"p\",\"InternalFiles\":[\"a\"],\"RestrictToInternalFiles\":false}",
+    ".smithbox/Assets/PARAM/NR/Graph Annotations/Annotations.json": "{\"Groups\":[{\"Param\":\"CalcCorrectGraph\",\"RowID\":\"0\",\"X\":\"project\",\"Y\":\"y\"}]}",
+    ".smithbox/Assets/PARAM/NR/Row FMG Annotations/Annotations.json": "{\"Entries\":[{\"Param\":\"New\",\"FmgName_Base\":\"b\",\"FmgName_DLC1\":null}]}",
+    ".smithbox/Project/Table Params.json": "{\"Params\":[\"ItemTableParam\",\"New\"]}",
+    ".smithbox/Project/Param Table Names/English/ItemTableParam.json": "{\"Param\":\"ItemTableParam\",\"Entries\":[{\"ID\":0,\"Name\":\"project\"},{\"ID\":-7,\"Name\":\"new\"},{\"ID\":-7,\"Name\":\"again\"}]}",
+    ".smithbox/Project/Param Table Names/English/New.json": "{\"Param\":\"New\",\"Entries\":[{\"ID\":1,\"Name\":\"one\"}]}"
+  },
+  "Results": [
+    {
+      "Addition": false,
+      "Override": false,
+      "Lists": {
+        "typeInfo": "b559c53762766770",
+        "annotations": "8224bc283c3a689d",
+        "enums": "2f65907307fa7b17",
+        "rowNameLanguages": "c3b7e254b5c8b416",
+        "annotationLanguages": "c3b7e254b5c8b416",
+        "graphs": "09612b07b5ecb5a5",
+        "rowFmgs": "e2298fb403feead0",
+        "icons": "c4268f23cf97a654",
+        "tableParams": "3eff66ffabfce2fd",
+        "tableNames": "c80894a76470f574",
+        "reloader": "b2103279e3a9e627",
+        "categories": "2503fc3c2c3cb484",
+        "commutativity": "b6fa82817735d2f3",
+        "fieldReferences": "09612b07b5ecb5a5",
+        "layouts": "5a08fae2871983a9"
+      }
+    },
+    {
+      "Addition": false,
+      "Override": true,
+      "Lists": {
+        "typeInfo": "b559c53762766770",
+        "annotations": "8224bc283c3a689d",
+        "enums": "09612b07b5ecb5a5",
+        "rowNameLanguages": "c3b7e254b5c8b416",
+        "annotationLanguages": "c3b7e254b5c8b416",
+        "graphs": "09612b07b5ecb5a5",
+        "rowFmgs": "09612b07b5ecb5a5",
+        "icons": "09612b07b5ecb5a5",
+        "tableParams": "3eff66ffabfce2fd",
+        "tableNames": "c80894a76470f574",
+        "reloader": "b2103279e3a9e627",
+        "categories": "09612b07b5ecb5a5",
+        "commutativity": "09612b07b5ecb5a5",
+        "fieldReferences": "09612b07b5ecb5a5",
+        "layouts": "09612b07b5ecb5a5"
+      }
+    },
+    {
+      "Addition": true,
+      "Override": false,
+      "Lists": {
+        "typeInfo": "b559c53762766770",
+        "annotations": "8224bc283c3a689d",
+        "enums": "3f6ba856f1fdc4e6",
+        "rowNameLanguages": "c3b7e254b5c8b416",
+        "annotationLanguages": "c3b7e254b5c8b416",
+        "graphs": "09612b07b5ecb5a5",
+        "rowFmgs": "e2298fb403feead0",
+        "icons": "00c997c886b25695",
+        "tableParams": "3eff66ffabfce2fd",
+        "tableNames": "c80894a76470f574",
+        "reloader": "b2103279e3a9e627",
+        "categories": "262742a57ed993fe",
+        "commutativity": "c366f0e0d042d2f3",
+        "fieldReferences": "64ba593aa905ee00",
+        "layouts": "48c4dafaf5bbb19a"
+      }
+    },
+    {
+      "Addition": true,
+      "Override": true,
+      "Lists": {
+        "typeInfo": "b559c53762766770",
+        "annotations": "8224bc283c3a689d",
+        "enums": "b5aaff145bf6f3d5",
+        "rowNameLanguages": "c3b7e254b5c8b416",
+        "annotationLanguages": "c3b7e254b5c8b416",
+        "graphs": "4759d88e3bd824fe",
+        "rowFmgs": "80f915d76b02c87d",
+        "icons": "60aeaa8210a4fc80",
+        "tableParams": "3eff66ffabfce2fd",
+        "tableNames": "c80894a76470f574",
+        "reloader": "b2103279e3a9e627",
+        "categories": "abd94863a62aa981",
+        "commutativity": "dafea0b08bb08919",
+        "fieldReferences": "64ba593aa905ee00",
+        "layouts": "554385bee26d0268"
+      }
+    }
+  ]
+}
