@@ -14,6 +14,8 @@ mod structure;
 mod support;
 #[path = "fx_model/text.rs"]
 mod text;
+#[path = "fx_model/undo.rs"]
+mod undo;
 #[path = "fx_model/values.rs"]
 mod values;
 

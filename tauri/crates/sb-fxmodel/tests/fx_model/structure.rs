@@ -121,7 +121,7 @@ fn effect_actions(effect: &FxrEffect, config: ItemId) -> Vec<ItemId> {
 }
 
 /// A random change, as the generator does it. None if it can't be done.
-fn change(effect: &mut FxrEffect, rng: &mut Rng) -> Option<FxrChange> {
+pub fn change(effect: &mut FxrEffect, rng: &mut Rng) -> Option<FxrChange> {
     let nodes = nodes(effect);
     let actions = action_ids(effect);
     let configs = configs(effect);
