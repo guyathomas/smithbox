@@ -277,8 +277,8 @@ impl<'a> TimeAct<'a> {
 
 /// What is checked once the events of every animation have been read.
 enum Grouped {
-    /// An event group of an animation
-    Group { id: u32, at: i64 },
+    /// The event groups of an animation
+    Groups { id: u32, list: i64, count: i64 },
     /// All events of an animation, each of which has to be in a group by then
     Events { id: u32, list: i64, count: i64 },
 }
@@ -386,7 +386,11 @@ impl<'a> Pass<'a> {
             }
             for grouped in std::mem::take(&mut self.queue) {
                 match grouped {
-                    Grouped::Group { id, at } => self.group(id, at)?,
+                    Grouped::Groups { id, list, count } => {
+                        for i in 0..count {
+                            self.group(id, list + i * GROUP_SIZE)?;
+                        }
+                    }
                     Grouped::Events { id, list, count } => self.groupless(id, list, count),
                 }
             }
@@ -541,7 +545,7 @@ impl<'a> Pass<'a> {
             self.queue.push(match list {
                 // The C# marks a list of events by a negative offset, which one that is missing can't have. So it reads the
                 // start of the file as an event group, which only adds to what was reported above
-                0 => Grouped::Group { id, at: 0 },
+                0 => Grouped::Groups { id, list, count: 1 },
                 _ => Grouped::Events { id, list, count: usable },
             });
         }
@@ -633,9 +637,9 @@ impl<'a> Pass<'a> {
         } else if groups != 0
             && self.array(groups, count, GROUP_SIZE, format_args!("event groups in animation {id}"))?
         {
+            self.queue.push(Grouped::Groups { id, list: groups, count });
             for i in 0..count {
                 let group = groups + i * GROUP_SIZE;
-                self.queue.push(Grouped::Group { id, at: group });
                 self.act.bind(group + 8, 0, format_args!("a list of events in animation {id}"));
                 let data = self.act.bind(group + 0x10, 0x10, format_args!("an event group's data in animation {id}"));
                 if data != 0 {

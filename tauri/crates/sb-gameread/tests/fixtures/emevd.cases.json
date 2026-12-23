@@ -965,6 +965,48 @@
     ]
   },
   {
+    "Name": "a parameter up to the end of 16 bytes of arguments",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 559,
+    "Edits": [
+      {
+        "At": 344,
+        "Bytes": "10"
+      },
+      {
+        "At": 504,
+        "Bytes": "0C"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a linked file whose empty name ends the file",
+    "Reader": "EmevdGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.emevd",
+    "File": "sb-gameread/emevd/wide.emevd",
+    "Length": 556,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "2C"
+      },
+      {
+        "At": 536,
+        "Bytes": "0A"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
     "Name": "shorter than its header",
     "Reader": "EmevdGameReader",
     "Game": "ER",

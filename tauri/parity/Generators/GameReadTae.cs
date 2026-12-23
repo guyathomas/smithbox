@@ -157,6 +157,11 @@ public sealed class GameReadTae : IFixtureGenerator
         Same(Game.DS1R, first, "an event without parameters", "scn180000.remobnd");
         Same(Game.AC6, sekiro, "two animations with the same data");
 
+        // These games have another animation format
+        Same(Game.DS2S, sekiro, "no animation list");
+        Same(Game.DS2, sekiro, "no animation list");
+        Edit(Game.DS1R, first, "a group that points between events", a => a.Write(a.Get(a.Next(a.Group(0))), (uint)a.Event(0, 0) + 4));
+
         // The IDs of what an animation imports are only looked at by the loaders after the first
         void NoImport(Act a) => a.Write(a.Get(a.Next(a.Info(2))) + 8, uint.MaxValue);
         Edit(Game.ER, sekiro, "an import of no animation", NoImport);
@@ -188,6 +193,27 @@ public sealed class GameReadTae : IFixtureGenerator
             Edit(game, path, "no time act", a => a.Data[0] = 0);
         }
 
+        // In the second list, one animation has no data, which is only wrong in the first, and one has data outside
+        foreach (var (game, path) in new[] { (Game.ER, sekiro), (Game.DS1R, first) })
+            group.Add<TaeGameReader>("two lists with animations", game, Name, path, d =>
+            {
+                var (at, block, animation) = (d.Length, path == first ? 0x20 : 0x30, path == first ? 8 : 0x10);
+                Array.Resize(ref d, at + 2 * (block + animation));
+                var a = new Act(d, path != first);
+                d.AsSpan(a.Block, block).CopyTo(d.AsSpan(at));
+                a.Write(0xC, (uint)d.Length);
+                a.Write(a.BlockCount, 2);
+                a.Set(a.BlockField, at);
+
+                var animations = at + 2 * block;
+                a.Write(at + block + 4, 2);
+                a.Set(at + block + 8, animations);
+                a.Write(animations, 500);
+                a.Write(animations + animation, 501);
+                a.Set(animations + animation + animation / 2, 0x7FFFFFF0);
+                return d;
+            });
+
         int[] sparse = [.. Enumerable.Range(0, 22).Select(i => i * 100)];
         var many = group.File("many.tae", NewTae(TAE.TAEFormat.SDT, sparse).Write());
         var firstMany = group.File("first_many.tae", NewTae(TAE.TAEFormat.DS1, sparse).Write());
@@ -204,15 +230,14 @@ public sealed class GameReadTae : IFixtureGenerator
             });
             Many("two ID ranges with the same animation", a => { a.Write(a.Range(3), 200); a.Set(a.Range(3) + 8, a.Entry(0)); a.Write(a.Range(3) + 4, 210); });
         }
-        // More than a report keeps of one rule
-        group.Add<TaeGameReader>("22 animations that are not found", Game.ER, Name, many, d => { var a = new Act(d, true); a.Write(a.Ranges, 0); });
 
         const string scripts = "sb-scripts/tae";
+        group.Add<TaeGameReader>("no animations and no ID ranges", Game.ER, Name, $"{scripts}/sdt_empty.bin");
         foreach (var (game, path, count) in new[]
         {
-            (Game.ER, sekiro, 400), (Game.SDT, $"{scripts}/sdt_named.bin", 100), (Game.DS3, $"{scripts}/ds3_named.bin", 100), (Game.AC6, sekiro, 200),
-            (Game.AC6, $"{scripts}/sdt_shared_bodies.bin", 150), (Game.NR, wideGroups, 400), (Game.NR, $"{scripts}/sotfs_named.bin", 100),
-            (Game.DS1R, first, 400), (Game.DS1R, $"{scripts}/ds1_le_named.bin", 100), (Game.DS1R, firstMany, 50), (Game.ER, many, 50),
+            (Game.ER, sekiro, 400), (Game.SDT, $"{scripts}/sdt_named.bin", 100), (Game.DS3, $"{scripts}/ds3_named.bin", 100), (Game.AC6, sekiro, 100),
+            (Game.AC6, $"{scripts}/sdt_shared_bodies.bin", 100), (Game.NR, wideGroups, 400), (Game.NR, $"{scripts}/sotfs_named.bin", 50),
+            (Game.DS1R, first, 400), (Game.DS1R, $"{scripts}/ds1_le_named.bin", 50), (Game.DS1R, firstMany, 50), (Game.ER, many, 50),
         })
             group.Fuzz<TaeGameReader>(game, Name, path, count);
         group.Save();

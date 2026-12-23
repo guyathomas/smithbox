@@ -97,12 +97,17 @@ struct StateMachines<'a> {
     lists: [List; 5],
     links: List,
     end: i64,
+    /// The IDs of all machines, also those that are still to be read
+    ids: HashSet<i32>,
     machines: HashSet<i32>,
     states: HashSet<i64>,
     /// The conditions that were met, and whether what is inside them is still being read
     conditions: HashMap<i64, bool>,
-    /// The machines that commands call: where, which, and in what state
-    calls: Vec<(i64, i32, StateName)>,
+    /// Calls of machines that are not in the file: where, which, and in what state. Only those that the report keeps, because
+    /// states that share their commands can make a small file have millions
+    missing: Vec<(i64, i32, StateName)>,
+    /// How many of them there are
+    missing_count: usize,
 }
 
 impl<'a> StateMachines<'a> {
@@ -116,10 +121,12 @@ impl<'a> StateMachines<'a> {
             lists: Default::default(),
             links: List::default(),
             end: 0,
+            ids: HashSet::new(),
             machines: HashSet::new(),
             states: HashSet::new(),
             conditions: HashMap::new(),
-            calls: Vec::new(),
+            missing: Vec::new(),
+            missing_count: 0,
         }
     }
 
@@ -137,22 +144,27 @@ impl<'a> StateMachines<'a> {
         }
         let machines = self.lists[Part::Machines as usize];
         for i in 0..machines.count {
+            self.ids.insert(self.value(machines.start + i * machines.size)? as i32);
+        }
+        for i in 0..machines.count {
             self.machine(machines.start + i * machines.size)?;
         }
 
         // The game looks in the file, then in the others it has loaded, and uses the result without a check (ER 142089E70)
-        for (from, id, state) in self.calls {
-            if !self.machines.contains(&id) {
-                self.report.wrong(
-                    "ESD-MissingMachine",
-                    from,
-                    format!(
-                        "{state} calls the machine {}, which is not in this file. The game will likely crash there, unless \
-                         another file it has loaded has that machine.",
-                        MachineName(id)
-                    ),
-                );
-            }
+        for (from, id, state) in self.missing {
+            self.report.wrong(
+                "ESD-MissingMachine",
+                from,
+                format!(
+                    "{state} calls the machine {}, which is not in this file. The game will likely crash there, unless \
+                     another file it has loaded has that machine.",
+                    MachineName(id)
+                ),
+            );
+        }
+        // Also those that were not kept
+        if let Some(count) = self.report.counts.get_mut("ESD-MissingMachine") {
+            *count = self.missing_count;
         }
         Ok(())
     }
@@ -428,8 +440,11 @@ impl<'a> StateMachines<'a> {
             );
         }
 
-        if bank == 6 {
-            self.calls.push((at, id, name));
+        if bank == 6 && !self.ids.contains(&id) {
+            self.missing_count += 1;
+            if self.missing.len() < GameReadReport::MAX_PER_RULE {
+                self.missing.push((at, id, name));
+            }
         }
 
         let Some(start) = self.records(Part::Arguments, offset, count, at, command)? else { return Ok(()) };

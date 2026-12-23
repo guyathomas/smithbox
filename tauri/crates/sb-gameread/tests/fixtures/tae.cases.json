@@ -2109,6 +2109,58 @@
     ]
   },
   {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS2S",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS2",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group that points between events",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 634,
+        "Bytes": "CE"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 634 An event group in animation 0 points at something that is not an event (0x1CE). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
     "Name": "an import of no animation",
     "Reader": "TaeGameReader",
     "Game": "ER",
@@ -2674,6 +2726,68 @@
     ]
   },
   {
+    "Name": "two lists with animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1792,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "0007"
+      },
+      {
+        "At": 24,
+        "Bytes": "02"
+      },
+      {
+        "At": 32,
+        "Bytes": "8006"
+      },
+      {
+        "At": 1664,
+        "Bytes": "400D03000400000010010000000000005001000000000000A000000000000000040000000000000080010000000000000000000002000000E0060000000000000000000000000000000000000000000000000000000000000000000000000000F4010000000000000000000000000000F501000000000000F0FFFF7F00000000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 24 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Pointer 1784 The offset of animation 501's data (0x7FFFFFF0) is outside the file (0x700 bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two lists with animations",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1116,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "5C"
+      },
+      {
+        "At": 20,
+        "Bytes": "02"
+      },
+      {
+        "At": 24,
+        "Bytes": "0C04"
+      },
+      {
+        "At": 1036,
+        "Bytes": "400D030004000000D0000000F00000009000000004000000100100000000000000000000020000004C0400000000000000000000000000000000000000000000F401000000000000F5010000F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 20 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Pointer 1112 The offset of animation 501's data (0x7FFFFFF0) is outside the file (0x45C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "22 animations",
     "Reader": "TaeGameReader",
     "Game": "ER",
@@ -3146,40 +3260,14 @@
     ]
   },
   {
-    "Name": "22 animations that are not found",
+    "Name": "no animations and no ID ranges",
     "Reader": "TaeGameReader",
     "Game": "ER",
     "As": "a00.tae",
-    "File": "sb-gameread/tae/many.tae",
-    "Length": 4576,
-    "Edits": [
-      {
-        "At": 624,
-        "Bytes": "00"
-      }
-    ],
+    "File": "sb-scripts/tae/sdt_empty.bin",
+    "Length": 224,
+    "Edits": [],
     "Report": [
-      "- Wrong TAE-NotFound 272 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 288 Animation 100 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 304 Animation 200 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 320 Animation 300 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 336 Animation 400 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 352 Animation 500 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 368 Animation 600 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 384 Animation 700 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 400 Animation 800 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 416 Animation 900 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 432 Animation 1000 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 448 Animation 1100 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 464 Animation 1200 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 480 Animation 1300 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 496 Animation 1400 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 512 Animation 1500 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 528 Animation 1600 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 544 Animation 1700 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 560 Animation 1800 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "- Wrong TAE-NotFound 576 Animation 1900 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
-      "22 of TAE-NotFound",
       "loads"
     ]
   }
