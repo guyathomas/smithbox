@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "PARAM_Edit_No_Param", "Text": "This project has no param {0}." },
+    { "Key": "PARAM_Edit_Too_Many_Rows", "Text": "{0} would have {1} rows. A param can have {2} at most." },
+    { "Key": "PARAM_Edit_Other_Row_Size", "Text": "The rows are of another version than {0}, so they can't be added to it." },
+    { "Key": "PARAM_Edit_Invalid_Bytes", "Text": "\"{0}\" isn't valid here. Write {1} numbers from 0 to 255 like [0|0]." }
+  ]
+}

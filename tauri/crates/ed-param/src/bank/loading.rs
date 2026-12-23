@@ -15,6 +15,7 @@ use super::files::Role;
 use super::reading::{read_bank, Reading};
 use super::{names, pending_files, text_of, Bank, ParamBanks, ParamDoc, Which};
 use crate::assets::ParamAssets;
+use crate::edit_core::{navigate, reveal, Clipboard, ParamViews};
 
 /// The editor's id, also for the keys of its documents.
 const EDITOR: &str = "param";
@@ -67,15 +68,22 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
         let (assets, mut primary, mut vanilla) =
             read.take().ok_or_else(|| AppError::internal("Params were loaded twice"))?;
-        unload(project)?;
+        let views = project.parts.remove::<ParamViews>();
+        let old = close(project)?;
         primary.assign_ids(project, true)?;
         vanilla.assign_ids(project, false)?;
         let docs: Vec<_> = primary.docs().map(|doc| doc.id).collect();
         let mut banks = ParamBanks { primary, vanilla, ..ParamBanks::default() };
         banks.add_places(Which::Primary);
         banks.add_places(Which::Vanilla);
+        let views = match (views, &old) {
+            (Some(views), Some(old)) => views.moved(old, &banks),
+            _ => ParamViews::default(),
+        };
         project.parts.insert(assets);
         project.parts.insert(banks);
+        project.parts.insert(views);
+        ParamViews::announce(project);
         Ok(docs)
     })?;
     // Only so that the first list doesn't wait for it
@@ -120,8 +128,15 @@ pub fn load_other(cx: &TaskContext, name: &str, files: &ProjectFiles) -> Result<
     Ok(warnings)
 }
 
-/// Closes the params with all that is unsaved in them. Undo steps that touched them are dropped.
+/// Closes the params with all that is unsaved in them, the views and the copied rows. Undo steps that touched them are
+/// dropped.
 pub fn unload(project: &mut Project) -> Result<()> {
+    close(project)?;
+    project.parts.remove::<ParamViews>();
+    Ok(())
+}
+
+fn close(project: &mut Project) -> Result<Option<ParamBanks>> {
     let open = match project.parts.get::<ParamBanks>() {
         Ok(banks) => banks.primary.ids(),
         Err(_) => Vec::new(),
@@ -129,9 +144,9 @@ pub fn unload(project: &mut Project) -> Result<()> {
     for doc in open {
         project.close_doc(doc)?;
     }
-    project.parts.remove::<ParamBanks>();
+    project.parts.remove::<Clipboard>();
     project.parts.remove::<ParamAssets>();
-    Ok(())
+    Ok(project.parts.remove::<ParamBanks>())
 }
 
 fn log(warnings: &[Warning]) {
@@ -187,7 +202,6 @@ impl Bank {
     }
 }
 
-/// Only what loading and saving need. What the lists and links need (`reveal`, `navigate`) comes with param-edit-core.
 pub struct ParamEditor;
 
 impl Editor for ParamEditor {
@@ -226,4 +240,15 @@ impl Editor for ParamEditor {
             project.mark_unsaved(doc);
         }
     }
+
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        reveal(project, view, objects);
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        navigate(project, command)
+    }
+
+    // `refuse` isn't there on purpose: C# stops undo while the params are saved, because its writer reads the rows then.
+    // Here a save has its own copy.
 }
