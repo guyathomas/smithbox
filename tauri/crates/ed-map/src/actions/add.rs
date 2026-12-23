@@ -1,0 +1,128 @@
+use std::collections::HashSet;
+
+use sb_contract::{AppError, DocId, Project, Result};
+use sb_fields::{FieldPath, ObjectValue, Value};
+use sb_maps::read::MapFile;
+use sb_settings::Localization;
+
+use super::loose::Loose;
+use super::names::{PartNumbers, UsedNames};
+use super::places::{home_for, Place, Placing};
+use super::step::{Change, MapStep};
+use super::texts;
+use crate::session::{EntityData, EntityKind, MapSession, NewEntity, OpenMap};
+
+/// A step that adds objects.
+pub struct Added {
+    pub step: MapStep,
+    /// The ids they will have, without those of the objects under them.
+    pub objects: Vec<u32>,
+}
+
+/// Adds objects at the end of a map as they are (`EntAddAction`), under `parent` or where such objects belong. `None`
+/// without any. Their names may have to be made [unique](super::UsedNames::unique) before.
+pub fn add(project: &Project, map: DocId, objects: Vec<NewEntity>, parent: Option<u32>) -> Result<Option<Added>> {
+    let map = project.parts.get::<MapSession>()?.map(map)?;
+    let mut placing = Placing::new(map);
+    let (mut added, mut names) = (Vec::new(), Vec::new());
+    for object in objects {
+        let parent = match parent {
+            Some(parent) => map.entity(parent).map(|_| parent)?,
+            None => home_for(project, map, object.kind, None)?,
+        };
+        names.push(name_of(&object.data));
+        added.push(add_tree(project, &mut placing, object, parent));
+    }
+    let names: Vec<_> = names.iter().map(String::as_str).collect();
+    let words = project.shared.get::<Localization>();
+    let name = words.format("MAP_History_Add", &[&texts::name_loose(project, &names)]);
+    let changes = vec![Change::Insert { map: map.id(), objects: placing.finish(&HashSet::new()) }];
+    if added.is_empty() {
+        return Ok(None);
+    }
+    let step = MapStep::new(map.view(), changes, name);
+    Ok(step
+        .map(|step| Added { step: step.selecting(added.clone(), Vec::new()).keeping_references([]), objects: added }))
+}
+
+fn add_tree(project: &Project, placing: &mut Placing, object: NewEntity, parent: u32) -> u32 {
+    let id = project.new_id();
+    placing.add(id, object.kind, object.data, Place::End, (parent, Place::End));
+    for child in object.children {
+        add_tree(project, placing, child, id);
+    }
+    id
+}
+
+fn name_of(data: &EntityData) -> String {
+    match data {
+        EntityData::File(name) => name.clone(),
+        data => Loose::copy_of(data).map(|data| data.name()).unwrap_or_default(),
+    }
+}
+
+/// The classes that the game's map can have in a list, in the order of the file format: `MapPiece`, `Enemy`...
+pub fn classes(map: &OpenMap, kind: EntityKind) -> Vec<&'static str> {
+    let list = match kind {
+        EntityKind::Part => map.rest().parts(),
+        EntityKind::Region => map.rest().regions(),
+        EntityKind::Event => map.rest().events(),
+        _ => return Vec::new(),
+    };
+    list.kinds().iter().map(|kind| kind.name).collect()
+}
+
+/// A new part, region or event with the values that the C# gives one. It has no name yet.
+pub fn new_object(map: &OpenMap, kind: EntityKind, class: &str) -> Result<NewEntity> {
+    let unknown = || AppError::invalid(format!("The map can't have a {kind:?} of the class {class}"));
+    let index = classes(map, kind).iter().position(|name| *name == class).ok_or_else(unknown)?;
+    let mut file = MapFile::for_saving(map.rest());
+    let list = match kind {
+        EntityKind::Part => file.parts_mut(),
+        EntityKind::Region => file.regions_mut(),
+        _ => file.events_mut(),
+    };
+    let ty = list.describe_kind(index).ok_or_else(unknown)?;
+    list.insert(0, &ObjectValue::new(ty))?;
+    let entries = file.take_entries();
+    let entry = entries.parts.into_iter().chain(entries.regions).chain(entries.events).next().ok_or_else(unknown)?;
+    Ok(NewEntity { kind, data: EntityData::Entry(entry), children: Vec::new() })
+}
+
+/// Creates one object with some values (`CreateAction.AddNewEntity`), and names it: a part after its model, as the game
+/// does it. Anything else keeps the name it has, with a number if that is taken, or else is named after its class.
+pub fn create(
+    project: &Project,
+    map: DocId,
+    object: NewEntity,
+    values: Vec<(FieldPath, Value)>,
+    parent: Option<u32>,
+) -> Result<Option<Added>> {
+    let open = project.parts.get::<MapSession>()?.map(map)?;
+    let mut data = Loose::copy_of(&object.data)?;
+    for (path, value) in values {
+        path.set(data.get_mut()?, value)?;
+    }
+    let mut used = UsedNames::of_kind(open, object.kind, &HashSet::new());
+    let model = match "ModelName".parse::<FieldPath>()?.get(data.get()) {
+        Ok(Value::String(model)) if object.kind == EntityKind::Part && !model.is_empty() => Some(model),
+        _ => None,
+    };
+    let name = match model {
+        Some(model) => {
+            let number = PartNumbers::of(open, &HashSet::new()).reserve(&model, &mut used);
+            if let Some((field, value)) = number.field {
+                field.parse::<FieldPath>()?.set(data.get_mut()?, Value::I64(value))?;
+            }
+            number.name
+        }
+        None => {
+            let ty = data.get().object_type();
+            let class = ty.name.rsplit(['+', '.']).next().unwrap_or_default();
+            let name = data.name();
+            used.unique(if name.is_empty() { class } else { &name })
+        }
+    };
+    data.set_name(name)?;
+    add(project, map, vec![NewEntity { data: data.into_data(), ..object }], parent)
+}

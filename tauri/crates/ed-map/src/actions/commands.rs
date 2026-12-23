@@ -1,0 +1,311 @@
+use sb_contract::{Changes, DocId, Project, PropertyEdit, Registry, Result};
+use sb_edit::Edit;
+use sb_settings::{Localization, Settings};
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use super::add::{classes, create, new_object};
+use super::change_kind::change_class;
+use super::delete::{broken_by_deleting, clear_references, delete, describe_references};
+use super::duplicate::{duplicate, DuplicateOptions};
+use super::fields::{copy_array, edit_property, edited, set_groups, NewGroups};
+use super::order::{reorder, Direction};
+use super::places::placed_objects;
+use super::references::{references_to, Reference};
+use super::relocate::{broken_by_moving, move_objects, MoveOptions};
+use super::rename::{rename_after_models, rename_all};
+use super::step::MapStep;
+use crate::session::{EntityData, EntityKind, MapSession};
+
+/// All edits answer null when there was nothing to change.
+pub fn register(r: &mut Registry) {
+    r.query("map/object/classes", |project, args: OfMap| {
+        let map = project.parts.get::<MapSession>()?.map(args.map)?;
+        let names = |kind| classes(map, kind).into_iter().map(str::to_owned).collect();
+        let [parts, regions, events] = [EntityKind::Part, EntityKind::Region, EntityKind::Event].map(names);
+        Ok(Classes { parts, regions, events })
+    });
+    r.edit("map/object/create", create_object);
+    r.edit("map/object/delete", |project, args: Delete| {
+        run(project, |project| delete(project, &args.objects, args.clear_references))
+    });
+    r.edit("map/object/duplicate", |project, args: Duplicate| {
+        let options = DuplicateOptions { map: args.map, node: args.node, at_end: args.at_end };
+        run(project, |project| Ok(duplicate(project, &args.objects, &options)?.map(|copies| copies.step)))
+    });
+    r.edit("map/object/move", |project, args: MoveObjects| {
+        let options = MoveOptions { map: args.map, node: args.node, clear_references: args.clear_references };
+        run(project, |project| move_objects(project, &args.objects, &options))
+    });
+    r.edit("map/object/reorder", |project, args: Reorder| {
+        run(project, |project| reorder(project, &args.objects, args.direction))
+    });
+    r.edit("map/object/change-class", |project, args: ChangeClass| {
+        run(project, |project| {
+            let old = old_classes(project, &args.objects)?;
+            let new: Vec<_> = old.iter().map(|old| (old.as_str(), args.class.as_str())).collect();
+            change_class(project, &args.objects, &new)
+        })
+    });
+    r.edit("map/object/rename", |project, args: Rename| {
+        run(project, |project| rename_all(project, &args.objects, &args.name, follows(project)))
+    });
+    r.edit("map/object/rename-after-model", |project, args: OfObjects| {
+        run(project, |project| rename_after_models(project, &args.objects, follows(project)))
+    });
+    r.query("map/object/references", |project, args: OfObjects| {
+        let session: &MapSession = project.parts.get()?;
+        let mut found = Vec::new();
+        for (map, objects) in super::delete::by_map(session, &placed_objects(session, &args.objects)?)? {
+            found.extend(references_to(map, &objects));
+        }
+        Ok(References::of(session, found, None))
+    });
+    r.query("map/object/broken-references", broken_references);
+
+    r.edit("map/field/edit", |project, args: EditField| {
+        project.take_back()?;
+        let Some(step) = edit_property(project, &args.objects, &args.edit)? else { return Ok(None) };
+        if args.live {
+            return project.live(step.history(), Box::new(step)).map(Some);
+        }
+        step.run(project).map(Some)
+    });
+    r.edit("map/field/copy-array", |project, args: CopyArray| {
+        run(project, |project| {
+            let source = project.parts.get::<MapSession>()?.map_of(args.from)?.value(args.from, &args.path)?;
+            let values: Vec<_> = (0..source.len().unwrap_or_default()).filter_map(|index| source.item(index)).collect();
+            copy_array(project, &args.to, &args.path.parse()?, &values)
+        })
+    });
+    r.edit("map/field/set-groups", |project, args: SetGroups| {
+        run(project, |project| {
+            let new = |groups: GroupsOf| {
+                Ok(NewGroups { object: groups.object, path: groups.path.parse()?, groups: groups.groups })
+            };
+            set_groups(project, args.groups.into_iter().map(new).collect::<Result<_>>()?)
+        })
+    });
+    r.edit("map/field/clear-references", |project, args: ClearReferences| {
+        run(project, |project| {
+            let of = |field: FieldOf| Ok((field.object, field.path.parse()?));
+            clear_references(project, &args.fields.into_iter().map(of).collect::<Result<Vec<_>>>()?)
+        })
+    });
+}
+
+#[derive(Debug, Clone, Copy, Deserialize, TS)]
+pub struct OfMap {
+    pub map: DocId,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct OfObjects {
+    pub objects: Vec<u32>,
+}
+
+/// What can be created in a map, in the order of the file format.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+pub struct Classes {
+    pub parts: Vec<String>,
+    pub regions: Vec<String>,
+    pub events: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct Create {
+    pub map: DocId,
+    /// `Part`, `Region` or `Event`.
+    pub kind: EntityKind,
+    /// `Enemy`
+    pub class: String,
+    /// Values that differ from those of a new object, such as the model of a part, which it is named after.
+    pub fields: Vec<PropertyEdit>,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct Delete {
+    pub objects: Vec<u32>,
+    /// Empties the references that `map/object/broken-references` has. A map can't be saved with them.
+    pub clear_references: bool,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct Duplicate {
+    pub objects: Vec<u32>,
+    /// Null for the map that each is in.
+    pub map: Option<DocId>,
+    /// The node of the light file that lights go to. Another map needs it for them.
+    pub node: Option<u32>,
+    /// Behind the others of their class, instead of right behind the originals.
+    pub at_end: bool,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct MoveObjects {
+    pub objects: Vec<u32>,
+    /// Null for the end of the map that each is in.
+    pub map: Option<DocId>,
+    /// The node of the light file that lights go to. Another map needs it for them.
+    pub node: Option<u32>,
+    /// Empties the references that `map/object/broken-references` has. They mean nothing in the other map.
+    pub clear_references: bool,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct Reorder {
+    pub objects: Vec<u32>,
+    pub direction: Direction,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct ChangeClass {
+    pub objects: Vec<u32>,
+    /// `DummyEnemy`. All objects have to be of a list that has it.
+    pub class: String,
+}
+
+/// Several objects get the name with a number behind it. The settings say whether references to them follow.
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct Rename {
+    pub objects: Vec<u32>,
+    pub name: String,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct BrokenBy {
+    /// They are deleted, or moved to this map.
+    pub objects: Vec<u32>,
+    pub map: Option<DocId>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+pub struct References {
+    pub references: Vec<ReferenceInfo>,
+    /// Whether to empty them too, to ask the user. Null when there are none, and for what isn't about to happen.
+    pub question: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ReferenceInfo {
+    /// The object that has the field.
+    pub referrer: u32,
+    pub referrer_name: String,
+    /// `PartNames[2]`
+    pub path: String,
+    /// What the field holds.
+    pub text: String,
+    pub target: u32,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct EditField {
+    pub objects: Vec<u32>,
+    pub edit: PropertyEdit,
+    /// Only shows it, while it is dragged or typed.
+    pub live: bool,
+}
+
+/// Copies as many items as both arrays have.
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct CopyArray {
+    pub from: u32,
+    pub to: Vec<u32>,
+    pub path: String,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct SetGroups {
+    pub groups: Vec<GroupsOf>,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct GroupsOf {
+    pub object: u32,
+    /// `DrawGroups`, or `DisplayGroupStruct` for the groups there with their condition.
+    pub path: String,
+    /// A bit for each group.
+    pub groups: Vec<u32>,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct ClearReferences {
+    pub fields: Vec<FieldOf>,
+}
+
+#[derive(Debug, Clone, Deserialize, TS)]
+pub struct FieldOf {
+    pub object: u32,
+    pub path: String,
+}
+
+impl References {
+    fn of(session: &MapSession, references: Vec<Reference>, question: Option<String>) -> Self {
+        let info = |reference: Reference| ReferenceInfo {
+            referrer: reference.referrer,
+            referrer_name: session
+                .map_of(reference.referrer)
+                .map(|map| map.name_of(reference.referrer).into_owned())
+                .unwrap_or_default(),
+            path: reference.path.to_string(),
+            text: reference.text,
+            target: reference.target,
+        };
+        Self { references: references.into_iter().map(info).collect(), question }
+    }
+}
+
+/// Makes a step and does it. A live value is taken back first, or the step would keep it as the old one.
+fn run(project: &mut Project, make: impl FnOnce(&Project) -> Result<Option<MapStep>>) -> Result<Option<Changes>> {
+    project.take_back()?;
+    make(project)?.map(|step| step.run(project)).transpose()
+}
+
+/// Whether references follow a new name.
+fn follows(project: &Project) -> bool {
+    project.shared.get::<Settings>().map_editor.MapEditor_Properties_Enable_Referenced_Rename
+}
+
+fn create_object(project: &mut Project, args: Create) -> Result<Option<Changes>> {
+    run(project, |project| {
+        let object = new_object(project.parts.get::<MapSession>()?.map(args.map)?, args.kind, &args.class)?;
+        let mut fields = Vec::with_capacity(args.fields.len());
+        if let EntityData::Entry(entry) = &object.data {
+            let words = project.shared.get::<Localization>();
+            for edit in &args.fields {
+                if let Some(value) = edited(entry.as_ref(), edit, &words)? {
+                    fields.push((edit.path().parse()?, value));
+                }
+            }
+        }
+        Ok(create(project, args.map, object, fields, None)?.map(|added| added.step))
+    })
+}
+
+fn old_classes(project: &Project, objects: &[u32]) -> Result<Vec<String>> {
+    let session: &MapSession = project.parts.get()?;
+    let mut classes: Vec<String> = Vec::new();
+    for object in objects {
+        let class = session.entity(*object)?.entry().map(|entry| entry.kind().name);
+        if let Some(class) = class.filter(|class| !classes.iter().any(|other| other == class)) {
+            classes.push(class.to_owned());
+        }
+    }
+    Ok(classes)
+}
+
+fn broken_references(project: &Project, args: BrokenBy) -> Result<References> {
+    let session: &MapSession = project.parts.get()?;
+    let (key, broken) = match args.map {
+        Some(map) => ("MAP_Move_Dialog_Broken_References", broken_by_moving(session, &args.objects, map)?),
+        None => ("MAP_Delete_Dialog_Broken_References", broken_by_deleting(session, &args.objects)?),
+    };
+    let words = project.shared.get::<Localization>();
+    let question = || words.format(key, &[&broken.len(), &describe_references(session, &broken)]);
+    let question = (!broken.is_empty()).then(question);
+    Ok(References::of(session, broken, question))
+}
