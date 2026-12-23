@@ -1,0 +1,390 @@
+{
+  "Game": "DES",
+  "Files": {
+    "game/mtd/mtd.mtdbnd.dcx": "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",
+    "project/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAAlwAAAC8RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAACXAAAADQAAAABABAAAAAAAAAAAAAAAAAAvAAAAAHVkt8KgjAUxr9JT9FDDP9AF12FmXVRJmFBIIh/IXIpIaU9dY8Q25S8qLzuDMb5ft852zjMdCxDn2x0Y68blBAAUACUPOkEQB495nItOXKAPHkBgJBrZ+rXfqypqkqz/JZe0QNVmcFeHxY7mPzgcXdH2z/C3wSZDfjegH8e8JtvznucgVkkDWVVItlcsq11pCysapZLvMyLuyhqw3PtLlUUMfaPsfrxuEjsMTSoYgWIUCBBg0D8AYYTLkiBFwAAAAA=",
+    "project/chr/c1000/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAAA3AAAAF7RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAADcAAAADQAAAABABAAAAAAAAAAAAAAAAABewAAAAFz8nMxNjLzNTIONTLWY2RkYGBgYGZgYJjFAAVMYJKxioGBYQFUKAPEh4gz5DAwMCmAFDAwMFSC+FDxBwwMTBOg2jtAfD+rmIqYZEMDAwO9tJyy1CIGJIGSgjRkbmJeZlJeCtQyN58w1yAGJ5BJUjA3Qe1jYRgygNGBgHwIAflsAvKgsMcKEOEa75SfUqmXW5ICEXOGiPm7ROrlJpZU5OZAhN1z8svBiqAgJMANxmRiAgc7VuCBx3FJYDKZwZDBAAzjGZIY8hlSGCoZ4hkSGRgYchkyGfIYUiGKXZwjILHLwCDBwMCgAsUJLs7BILGfDAwMQS7OAQyuLu6uDAwMCpxg7yPZJsDI4OLsCGLZuKanhDBA0jTIDAGoOpAZJmBdAijuDAKJFX8qNjQz+mxqxGdqdC05JSUhIYFBUE+BjcPAccVUHh4exgBFbgF7Y339rR76ust1tnIsE+G5U3MopllijoPU0gAVhWeXuHUOqD6cNzl+3fToSYfQQwMAAAAAAAA=",
+    "project/mtd/mtd.mtdbnd.dcx": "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"
+  },
+  "Loaded": [
+    {
+      "Name": "mtd",
+      "Path": "/mtd/mtd.mtdbnd.dcx",
+      "Source": "MTD",
+      "Files": [
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd dc6a823c68bef6d1 Same saved 143 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd 43bdfb1edebaa439 Modified saved 13 Warning|Param_Duplicate|g_TexScroll_0|g_TexScroll_0",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\readme.txt -",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\P_Metal[DSB]_e.mtd 9e930b3b9d0c3203 Modified saved 108 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\broken.mtd -",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Snow_Ground.mtd 8ae14b5c89fc3c10 Modified saved 2090 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_eye.mtd 717c6b326ca29bee Modified saved 133 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd 1742e6a8908e8855 Modified saved 78 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Water_m10.mtd 15fd10a8d90b54aa Modified saved 1102 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\added.mtd f3f3fa9533854c49 Added saved 96 "
+      ]
+    }
+  ],
+  "Missing": [
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Missing": [
+        "P|g_TexScroll_0|Float|0.1",
+        "T|g_Bumpmap|True|3|7||"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "Missing": [
+        "P|名前|Float|255",
+        "P|Layers[0].Sharpness|Float|73.06498",
+        "T|g_DetailBumpmap|True|0|-1||"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\P_Metal[DSB]_e.mtd",
+      "Missing": [
+        "T|g_Bumpmap|True|2|1|N:/FDP/data/tex/c1000_BODY_a.TIF|255",
+        "T|g_DiffuseTexture2|True|0|5||",
+        "T|C_MetallicMap|True|0|0||-92.52945,0.5"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Snow_Ground.mtd",
+      "Missing": [
+        "P|g_Unk|Float4|123456790,255,1E+20,0.99999994",
+        "P|g_SpecularPower|Float2|-48.66954,-15.367966",
+        "P|Layers[0].Sharpness|Bool|True",
+        "T|M_AMSN__snp_Texture2D_7_NormalMap_4|True|2|1||",
+        "T|g_DiffuseTexture2|True|3|0|  |0.99999994"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_eye.mtd",
+      "Missing": [
+        "P|g_TexScroll_0|Float|0.1"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd",
+      "Missing": [
+        "P|M_Scroll_UV|Int|33",
+        "P|Layers[0].Sharpness|Bool|False",
+        "T|M_AMSN__snp_Texture2D_7_NormalMap_4|True|2|1|N:\\GR\\data\\Other\\SysTex\\SYSTEX_DummyBurn_em.tif|0.99999994,1E-45"
+      ]
+    },
+    {
+      "Key": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\added.mtd",
+      "Missing": [
+        "P|M_Scroll_UV|Int|-1982932121",
+        "P|名前|Int2|-136,21",
+        "P|g_LightingType|Float3|0.33333334,-22.314104,-31.983364",
+        "T|C_MetallicMap|True|2|8|N:\\GR\\data\\Other\\SysTex\\SYSTEX_DummyBurn_em.tif|-0"
+      ]
+    }
+  ],
+  "Scans": {
+    "Usage": {
+      "Glow": [
+        {
+          "Container": "/chr/c1000/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        },
+        {
+          "Container": "/chr/c1000/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "inner.flver"
+        },
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        }
+      ],
+      "c1000_Body": [
+        {
+          "Container": "/chr/c1000/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        },
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        }
+      ],
+      "": [
+        {
+          "Container": "/chr/c1000/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        },
+        {
+          "Container": "/chr/c1000.chrbnd.dcx",
+          "ContainerName": "c1000",
+          "Kind": "Character",
+          "Flver": "c1000.flver"
+        }
+      ]
+    },
+    "Models": {
+      "c1000": {
+        "Kind": "Character",
+        "Materials": [
+          "",
+          "c1000_Body",
+          "Glow"
+        ]
+      },
+      "inner": {
+        "Kind": "Character",
+        "Materials": [
+          "Glow"
+        ]
+      },
+      "BD_M_1000": null
+    },
+    "FlverCount": 3,
+    "Textures": {
+      "mine": [
+        "/chr/c1000/c1000.chrbnd.dcx",
+        "/chr/c1000.chrbnd.dcx"
+      ],
+      "c1000_body_a": [
+        "/chr/c1000/c1000.chrbnd.dcx",
+        "/chr/c1000.chrbnd.dcx"
+      ]
+    }
+  },
+  "Steps": [
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "ShaderPath",
+      "Text": "new\\Shader[A].spx"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Description",
+      "Text": "other"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[0].Name",
+      "Text": "a new name"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[1].Type",
+      "Text": "Float4"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[1].Value",
+      "Text": "1.5, 0, -2.25, 0.1"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[2].Type",
+      "Text": "Int"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[2].Value",
+      "Text": "7"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[3].Type",
+      "Text": "Bool"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Params[3].Value",
+      "Text": "True"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[0].Path",
+      "Text": "x\\new_a.tif"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[1].Type",
+      "Text": "g_Other"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[0].UVNumber",
+      "Text": "3"
+    },
+    {
+      "Do": "set",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+      "Path": "Textures[0].Extended",
+      "Text": "True"
+    },
+    {
+      "Do": "insert",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 4
+    },
+    {
+      "Do": "remove",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 0
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 0,
+      "Over": true,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Params\",\n  \"Param\": {\n    \"Name\": \"a new name\",\n    \"Type\": \"Float\",\n    \"Floats\": [\n      255\n    ]\n  }\n}"
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Params",
+      "Index": 4,
+      "Over": false,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Params\",\n  \"Param\": {\n    \"Name\": \"a new name\",\n    \"Type\": \"Float\",\n    \"Floats\": [\n      255\n    ]\n  }\n}"
+    },
+    {
+      "Do": "insert",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 1
+    },
+    {
+      "Do": "remove",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 0
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 0,
+      "Over": true,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Textures\",\n  \"Texture\": {\n    \"Type\": \"g_DetailBumpmap\",\n    \"Extended\": true,\n    \"UVNumber\": 3,\n    \"ShaderDataIndex\": -1,\n    \"Path\": \"x\\\\new_a.tif\",\n    \"UnkFloats\": []\n  }\n}"
+    },
+    {
+      "Do": "paste-entry",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+      "List": "Textures",
+      "Index": 1,
+      "Over": false,
+      "Text": "{\n  \"Format\": \"Smithbox Material Entry\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"List\": \"Textures\",\n  \"Texture\": {\n    \"Type\": \"g_DetailBumpmap\",\n    \"Extended\": true,\n    \"UVNumber\": 3,\n    \"ShaderDataIndex\": -1,\n    \"Path\": \"x\\\\new_a.tif\",\n    \"UnkFloats\": []\n  }\n}"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "redo"
+    },
+    {
+      "Do": "revert",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_eye.mtd"
+    },
+    {
+      "Do": "add-missing",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd"
+    },
+    {
+      "Do": "duplicate",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd",
+      "Name": "Glow_copy"
+    },
+    {
+      "Do": "rename",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Snow_Ground.mtd",
+      "Name": "Snow_Field"
+    },
+    {
+      "Do": "delete",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Water_m10.mtd"
+    },
+    {
+      "Do": "paste-file",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow_copy.mtd",
+      "Text": "{\n  \"Format\": \"Smithbox Material\",\n  \"Version\": 1,\n  \"Kind\": \"MTD\",\n  \"Name\": \"other\",\n  \"ShaderPath\": \"new\\\\Shader[A].spx\",\n  \"SourcePath\": null,\n  \"Description\": \"other\",\n  \"Params\": [\n    {\n      \"Name\": \"a new name\",\n      \"Type\": \"Float\",\n      \"Floats\": [\n        255\n      ]\n    },\n    {\n      \"Name\": \"g_BlendMode\",\n      \"Type\": \"Float4\",\n      \"Floats\": [\n        1.5,\n        0,\n        -2.25,\n        0.1\n      ]\n    },\n    {\n      \"Name\": \"Layers[0].Sharpness\",\n      \"Type\": \"Int\",\n      \"Ints\": [\n        7\n      ]\n    },\n    {\n      \"Name\": \"g_DiffuseMapColor\",\n      \"Type\": \"Bool\",\n      \"Bool\": true\n    },\n    {\n      \"Name\": \"g_Unk\",\n      \"Type\": \"Float\",\n      \"Floats\": [\n        57.754448\n      ]\n    },\n    {\n      \"Name\": \"M_Scroll_UV\",\n      \"Type\": \"Int\",\n      \"Ints\": [\n        8\n      ]\n    }\n  ],\n  \"Samplers\": null,\n  \"Textures\": [\n    {\n      \"Type\": \"g_DetailBumpmap\",\n      \"Extended\": true,\n      \"UVNumber\": 3,\n      \"ShaderDataIndex\": -1,\n      \"Path\": \"x\\\\new_a.tif\",\n      \"UnkFloats\": []\n    },\n    {\n      \"Type\": \"g_Other\",\n      \"Extended\": true,\n      \"UVNumber\": 0,\n      \"ShaderDataIndex\": 7,\n      \"Path\": \"c1000_body_A.tpf.dcx\",\n      \"UnkFloats\": [\n        0.33333334,\n        -0\n      ]\n    },\n    {\n      \"Type\": \"C_MetallicMap\",\n      \"Extended\": true,\n      \"UVNumber\": 1,\n      \"ShaderDataIndex\": 5,\n      \"Path\": \"\",\n      \"UnkFloats\": []\n    }\n  ]\n}"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "redo"
+    },
+    {
+      "Do": "rename",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\P_Metal[DSB]_e.mtd",
+      "Name": "Metal"
+    },
+    {
+      "Do": "undo"
+    },
+    {
+      "Do": "delete",
+      "File": "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd"
+    },
+    {
+      "Do": "undo"
+    }
+  ],
+  "Edited": [
+    {
+      "Name": "mtd",
+      "Path": "/mtd/mtd.mtdbnd.dcx",
+      "Source": "MTD",
+      "Files": [
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd 38d9746fd0d31500 Modified unsaved 139 Warning|Texture_Not_Found|g_DetailBumpmap|g_DetailBumpmap|new_a",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd f0d673c09e54c081 Modified unsaved 133 Warning|Param_Duplicate|a new name|a new name ; Warning|Texture_Not_Found|g_DetailBumpmap|g_DetailBumpmap|new_a",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\readme.txt -",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\P_Metal[DSB]_e.mtd 9e930b3b9d0c3203 Modified saved 108 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\broken.mtd -",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Snow_Field.mtd 8ae14b5c89fc3c10 Added unsaved 2090 Warning|Texture_Not_Found|g_Diffuse|g_Diffuse|ｶﾅ ; Warning|Texture_Not_Found|C_MetallicMap|C_MetallicMap|SYSTEX_DummyBurn_em",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_eye.mtd a334aafaf9743c8e Same unsaved 38 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd 99995ab55eb733c7 Modified unsaved 78 ",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow_copy.mtd 38d9746fd0d31500 Added unsaved 143 Warning|Texture_Not_Found|g_DetailBumpmap|g_DetailBumpmap|new_a",
+        "N:\\DemonsSoul\\data\\DVDROOT\\mtd\\added.mtd f3f3fa9533854c49 Added saved 96 "
+      ]
+    }
+  ],
+  "Unsaved": [
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_Body.mtd",
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\c1000_eye.mtd",
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow_copy.mtd",
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Glow.mtd",
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\M[AMSN]_Rock.mtd",
+    "/mtd/mtd.mtdbnd.dcx : N:\\DemonsSoul\\data\\DVDROOT\\mtd\\Snow_Field.mtd"
+  ],
+  "UnsavedAfter": [],
+  "Saved": {
+    "project/mtd/mtd.mtdbnd.dcx": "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"
+  }
+}
