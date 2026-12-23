@@ -105,7 +105,7 @@ fn parse_non_finite(text: &str) -> Option<f64> {
 }
 
 /// `float.Parse`. Values out of range become infinite.
-pub(crate) fn parse_f32(text: &str) -> Result<f32> {
+pub fn parse_f32(text: &str) -> Result<f32> {
     match normalize_float(text) {
         Some(number) => number.parse().map_err(|_| not_a_number(text)),
         None => parse_non_finite(text).map(|v| v as f32).ok_or_else(|| not_a_number(text)),

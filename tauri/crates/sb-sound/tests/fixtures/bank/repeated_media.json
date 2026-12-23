@@ -1,0 +1,133 @@
+{
+  "file": {
+    "version": 135,
+    "bank_id": 3237998215,
+    "in_bank_media": [
+      {
+        "id": 100,
+        "offset": 132,
+        "size": 9,
+        "data": 3694982288
+      },
+      {
+        "id": 200,
+        "offset": 148,
+        "size": 9,
+        "data": 3528650660
+      },
+      {
+        "id": 300,
+        "offset": 164,
+        "size": 9,
+        "data": 985821366
+      },
+      {
+        "id": 400,
+        "offset": 180,
+        "size": 9,
+        "data": 1548908913
+      },
+      {
+        "id": 500,
+        "offset": 196,
+        "size": 9,
+        "data": 144075134
+      },
+      {
+        "id": 600,
+        "offset": 212,
+        "size": 9,
+        "data": 2710103860
+      },
+      {
+        "id": 100,
+        "offset": 228,
+        "size": 5,
+        "data": 3234474303
+      }
+    ],
+    "sounds": [
+      {
+        "id": 1,
+        "plugin_id": 262145,
+        "stream_type": 1,
+        "source_id": 100,
+        "in_memory_size": 9,
+        "is_streamed": true,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      },
+      {
+        "id": 2,
+        "plugin_id": 262145,
+        "stream_type": 0,
+        "source_id": 100,
+        "in_memory_size": 64,
+        "is_streamed": false,
+        "is_generated": false,
+        "plugin_name": "Vorbis"
+      }
+    ],
+    "event_ids": [],
+    "bank_names": {},
+    "hirc_body": 241
+  },
+  "hirc": {
+    "version": 135,
+    "nodes": {
+      "1": {
+        "kind": "Sound",
+        "parent_id": 0,
+        "source_ids": [
+          100
+        ],
+        "children": []
+      },
+      "2": {
+        "kind": "Sound",
+        "parent_id": 0,
+        "source_ids": [
+          100
+        ],
+        "children": []
+      }
+    },
+    "actions": {},
+    "events": [],
+    "parse_errors": 0
+  },
+  "written": [
+    {
+      "size": 313,
+      "hash": 2194773293,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 313,
+      "hash": 770333079,
+      "media_replaced": 0,
+      "prefixes_replaced": 2,
+      "sources_patched": 2,
+      "changed": true
+    },
+    {
+      "size": 313,
+      "hash": 4188337178,
+      "media_replaced": 1,
+      "prefixes_replaced": 2,
+      "sources_patched": 0,
+      "changed": true
+    },
+    {
+      "size": 521,
+      "hash": 3149946012,
+      "media_replaced": 2,
+      "prefixes_replaced": 5,
+      "sources_patched": 2,
+      "changed": true
+    }
+  ]
+}

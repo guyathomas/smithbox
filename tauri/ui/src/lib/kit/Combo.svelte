@@ -19,7 +19,8 @@
     target?: T
     /** Not called when the value that is there is chosen again. A promise that fails puts its message under the field. */
     onselect?: (value: string, target: T) => unknown
-    /** Shown when no option has the value. The value itself when left out. */
+    /** Shown when no option has the value, and before the label of an option that a function gave: that one may have another
+        name since. The value itself when left out. */
     text?: string
     label?: string
     filter?: boolean
@@ -76,8 +77,22 @@
   })
   const known = $derived(Array.isArray(options) ? options : fetched && fetched.about === about ? fetched.options : [])
   const chosen = $derived(known.find((option) => option.value === value))
-  const shown = $derived(mixed ? t('KIT_Multiple_Values') : (chosen?.label ?? text ?? value) || placeholder)
+  /** The last pick, and the text from before it: until there is a new one, that belongs to another value. */
+  let picked = $state.raw<{ option: Choice; text: string | undefined }>()
+  const name = $derived.by(() => {
+    if (Array.isArray(options)) return chosen?.label ?? text
+    if (picked?.option.value === value && picked.text === text) return picked.option.label
+    return text ?? chosen?.label
+  })
+  const shown = $derived(mixed ? t('KIT_Multiple_Values') : (name ?? value) || placeholder)
   const longest = $derived(all.reduce((most, option) => Math.max(most, option.label.length), 0))
+
+  // To run only when one is new, not each time the parent gives the same ones
+  const given = $derived(JSON.stringify([text, about]))
+  $effect(() => {
+    void given
+    picked = undefined
+  })
 
   $effect(() => {
     // It belongs to the value and the object it was about
@@ -124,6 +139,7 @@
     problem = undefined
     if (option.value === value && !mixed) return
     const [before, asked] = [value, JSON.stringify(held)]
+    picked = { option, text }
     try {
       await onselect?.(option.value, held)
     } catch (error) {

@@ -331,7 +331,10 @@ impl FieldType {
             Self::Vector4 => Value::Vector4(Default::default()),
             Self::Quaternion => Value::Quaternion(Default::default()),
             Self::Color => Value::Color(Default::default()),
-            Self::Enum(ty) => crate::EnumValue { ty: ty.clone(), value: 0 }.into(),
+            Self::Enum(ty) => {
+                let first = ty.options.first().map_or(0, |option| option.value);
+                crate::EnumValue { ty: ty.clone(), value: if ty.accepts(0) { 0 } else { first } }.into()
+            }
             Self::Array(element, len) if **element == Self::U8 => Value::Bytes(vec![0; *len]),
             Self::Array(element, len) => Value::Array(vec![element.default_value(); *len]),
             Self::List(element) if **element == Self::U8 => Value::Bytes(Vec::new()),
@@ -357,8 +360,19 @@ pub fn assign(object: &mut dyn Object, value: &ObjectValue) -> Result<()> {
         return Err(FieldError::mismatch(&ty.name, &value.ty.name));
     }
     let values = ty.fields.iter().zip(&value.fields).map(|(field, value)| field.ty.convert(value.clone()));
+    let mut before = Vec::with_capacity(ty.fields.len());
     for (index, value) in values.collect::<Result<Vec<_>>>()?.into_iter().enumerate() {
-        object.set_at(index, value)?;
+        let old = object.get_at(index);
+        if let Err(error) = object.set_at(index, value) {
+            // An object can refuse a value that its field type allows
+            for (index, old) in before.into_iter().enumerate() {
+                if let Some(old) = old {
+                    object.set_at(index, old)?;
+                }
+            }
+            return Err(error);
+        }
+        before.push(old);
     }
     Ok(())
 }
