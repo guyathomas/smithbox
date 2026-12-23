@@ -1,0 +1,14 @@
+[package]
+name = "sb-hkgeom"
+description = "Collision shapes and navigation meshes of Havok files: triangles, and typed views to edit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-havok = { path = "../sb-havok" }
+sb-io.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
