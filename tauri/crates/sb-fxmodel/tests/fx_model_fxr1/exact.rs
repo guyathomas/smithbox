@@ -2,8 +2,9 @@
 
 use crate::build::{self, add_action, add_exit, alone, call, container, first_state, states, with_exit, with_values};
 use crate::build::{fxr1, fxr1_mut, two_roots, wrapped, TYPE};
+use crate::older::{curve, edit, numbers};
 use crate::text::{self, actions, nodes};
-use crate::{edit, file, open_own, random, stored};
+use crate::{file, open_own, random, stored};
 use sb_fx::ffxdlse::FfxGame::{BB, DS1, DS1R};
 use sb_fx::fxr1::{Container, FloatTick, Fxr1, IntTick, Modifier, Node, NodeId, Record};
 use sb_fx::fxr1::{RangedColor3Ticks, RangedFloat3Ticks};
@@ -13,16 +14,6 @@ use sb_fxmodel::fx_model::{
 };
 use sb_io::SoulsFile;
 use std::collections::HashSet;
-
-fn curve(effect: &FxEffect, action: ItemId, path: impl Into<ValuePath>) -> FxrCurve {
-    let FxContent::Curve(content) = effect.value(action, path).unwrap().content else { panic!() };
-    content.curve
-}
-
-fn number(effect: &FxEffect, action: ItemId, path: impl Into<ValuePath>) -> f64 {
-    let FxContent::Numbers(numbers) = effect.value(action, path).unwrap().content else { panic!() };
-    numbers[0]
-}
 
 /// C# rounds all ints of a sequence when one key changes, and leaves them so when that is undone.
 #[test]
@@ -73,7 +64,7 @@ fn wrapped_values_are_changed_and_put_back() {
         assert!(effect.set_numbers(action, ValuePath { index: 0, inner }, &[1.0]).is_err());
     }
     effect.set_numbers(action, inner, &[5.0]).unwrap();
-    assert_eq!(number(&effect, action, inner), 5.0);
+    assert_eq!(numbers(&effect, action, inner), [5.0]);
     let lines = fx_model::flatten(&effect);
     let key = format!("State 0/Action {TYPE}/0 param00");
     assert_eq!(lines[&key], "[ParamRGBA] [ParamFloat] [Float] 5 * 2 * 1 2 3 4");
@@ -106,8 +97,8 @@ fn a_snapshot_is_without_the_calls() {
     effect.set_numbers(action, 2, &[2.0]).unwrap();
     calls.iter().for_each(|&id| effect.set_numbers(id, 0, &[4.0]).unwrap());
     effect.restore(&snapshots[0]).unwrap();
-    assert_eq!(number(&effect, action, 2), 1.0);
-    calls.iter().for_each(|&id| assert_eq!(number(&effect, id, 0), 4.0));
+    assert_eq!(numbers(&effect, action, 2), [1.0]);
+    calls.iter().for_each(|&id| assert_eq!(numbers(&effect, id, 0), [4.0]));
     snapshots[1..].iter().for_each(|snapshot| effect.restore(snapshot).unwrap());
     assert_eq!(effect.to_bytes().unwrap(), first);
 }
@@ -401,7 +392,7 @@ fn wrong_changes_of_values_are_refused() {
     assert!(effect.node(action).is_none() && effect.state(action).is_none() && effect.config(action).is_none());
 
     // The same number again leaves what no conversion does, such as a signalling NaN
-    let FxContent::Numbers(shown) = effect.value(action, 4).unwrap().content else { panic!() };
+    let shown = numbers(&effect, action, 4);
     effect.set_numbers(action, 4, &shown).unwrap();
     let mut shown = curve(&effect, action, 5);
     shown.keyframes[0].value[0] = f32::NAN;

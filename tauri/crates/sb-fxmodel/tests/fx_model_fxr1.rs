@@ -5,10 +5,10 @@
 mod build;
 #[path = "fx_model_fxr1/damaged.rs"]
 mod damaged;
-#[path = "fx_model_fxr1/edit.rs"]
-mod edit;
 #[path = "fx_model_fxr1/exact.rs"]
 mod exact;
+#[path = "fx_model_older/mod.rs"]
+mod older;
 #[path = "fx_model/text.rs"]
 mod shared_text;
 #[path = "fx_model_fxr1/structure.rs"]
@@ -20,56 +20,33 @@ mod text;
 #[path = "fx_model_fxr1/unusual.rs"]
 mod unusual;
 
-use sb_fx::ffxdlse::{FfxGame, FfxSchema};
+use older::text as texts;
+use older::{assert_is_fixture, bytes, edit, fields, fixture_bytes, game, rows, sb_fx_file, schema};
+use sb_fx::ffxdlse::FfxGame;
 use sb_fx::fxr1::Fxr1;
-use sb_fxmodel::fx_model::{usage, FxActionRole, FxContent, FxEffect, Fxr1Effect, ItemId};
+use sb_fxmodel::fx_model::{FxActionRole, FxContent, FxEffect, Fxr1Effect, ItemId};
 use sb_io::SoulsFile;
-use std::path::{Path, PathBuf};
-use std::sync::{Arc, OnceLock};
-use support::{check, hash, schema_text, Rng};
+use std::collections::BTreeSet;
+use support::{check, Rng};
+
+/// Where the fixtures are.
+const FOLDER: &str = "fx_model_fxr1";
 
 const GAMES: [FfxGame; 3] = [FfxGame::DS1, FfxGame::DS1R, FfxGame::BB];
 
-fn game(name: &str) -> FfxGame {
-    FfxGame::from_name(name).unwrap()
-}
-
-fn schema() -> Arc<FfxSchema> {
-    static SCHEMA: OnceLock<Arc<FfxSchema>> = OnceLock::new();
-    Arc::clone(SCHEMA.get_or_init(|| Arc::new(FfxSchema::parse(&schema_text("ffx_schema.json")).unwrap())))
-}
-
-fn folder() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/fx_model_fxr1")
-}
-
-fn fixture(name: &str) -> String {
-    let path = folder().join(name);
-    std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
-}
-
 fn stored(name: &str) -> Fxr1 {
-    let bytes = std::fs::read(folder().join(format!("{name}.bin"))).unwrap_or_else(|e| panic!("{name}: {e}"));
+    let bytes = fixture_bytes(&format!("{name}.bin"));
     let file = Fxr1::from_bytes(&bytes).unwrap();
     assert_eq!(file.to_bytes().unwrap(), bytes, "{name}");
     file
-}
-
-/// The words of each line.
-fn rows(name: &str) -> Vec<Vec<String>> {
-    fixture(name).lines().map(|line| line.split(' ').map(String::from).collect()).collect()
 }
 
 /// A file of sb-fx, or a random one, by its name in the fixtures. Without the empty nodes of its lists, which C# can't
 /// show.
 fn file(name: &str) -> Fxr1 {
     let mut file = match name.split_once('-').unwrap() {
-        ("random", seed) => stored(&format!("random_{seed}")),
-        (_, name) => {
-            let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../sb-fx/tests/fixtures/fxr1");
-            let bytes = std::fs::read(path.join(format!("{name}.bin"))).unwrap_or_else(|e| panic!("{name}: {e}"));
-            Fxr1::from_bytes(&bytes).unwrap()
-        }
+        (kind @ ("random" | "records"), name) => stored(&format!("{kind}_{name}")),
+        (_, name) => Fxr1::from_bytes(&sb_fx_file("fxr1", name)).unwrap(),
     };
     file.containers.iter_mut().for_each(|(_, container)| container.nodes.retain(Option::is_some));
     file
@@ -93,10 +70,6 @@ fn open_own(file: Fxr1) -> Fxr1Effect {
     open(file, game)
 }
 
-fn bytes(effect: &FxEffect) -> String {
-    hash(&effect.to_bytes().unwrap())
-}
-
 #[test]
 fn reads_every_file_as_every_game() {
     let rows = rows("files.txt");
@@ -110,14 +83,11 @@ fn reads_every_file_as_every_game() {
         let has_wrapped_call = text::has_wrapped_call(&effect);
         assert_eq!(flat == "-", has_wrapped_call || text::has_twin(&effect), "{name}");
         if flat != "-" {
-            check(&format!("{label}-flat"), flat, &text::flat(&effect));
+            check(&format!("{label}-flat"), flat, &texts::flat(&effect));
         }
         assert_eq!(uses == "-", has_wrapped_call, "{name}");
         if uses != "-" {
-            let types: Vec<i32> = usage::actions(&effect).iter().map(|action| action.type_id).collect();
-            let resources: Vec<String> = usage::resources(&effect).into_iter().collect();
-            let lines = [shared_text::joined(&types, " "), shared_text::joined(&usage::targets(&effect), " ")];
-            check(&format!("{label}-uses"), uses, &lines.into_iter().chain([resources.join(" ")]).collect::<Vec<_>>());
+            check(&format!("{label}-uses"), uses, &texts::uses(&effect));
         }
     }
 }
@@ -126,13 +96,13 @@ fn reads_every_file_as_every_game() {
 fn reads_these_files() {
     for seed in [3, 4, 5] {
         let effect = FxEffect::from(open_own(random(seed)));
-        assert_eq!(text::effect(&effect).join("\n") + "\n", fixture(&format!("random_{seed}.model.txt")));
-        assert_eq!(text::flat(&effect).join("\n") + "\n", fixture(&format!("random_{seed}.compare.txt")));
+        assert_is_fixture(&text::effect(&effect), &format!("random_{seed}.model.txt"));
+        assert_is_fixture(&texts::flat(&effect), &format!("random_{seed}.compare.txt"));
     }
     // Every type of node
     let effect = FxEffect::from(open_own(file("fxr1-bb_nodes")));
     let action = effect.states()[0].actions[0];
-    assert_eq!(text::action(&effect, action).join("\n") + "\n", fixture("nodes_BB.txt"));
+    assert_is_fixture(&texts::action(&effect, action), "nodes_BB.txt");
 }
 
 /// Each field has its own number, so this also shows that each is under its own name.
@@ -152,7 +122,7 @@ fn values_of_records_have_their_names() {
             let values: Vec<String> = values.collect();
             lines.push(format!("{role} {} {name} {slot}: {}", record.type_id, values.join(", ")));
         }
-        assert_eq!(lines.join("\n") + "\n", fixture(&format!("names_{game}.txt")));
+        assert_is_fixture(&lines, &format!("names_{game}.txt"));
     }
 }
 
@@ -180,16 +150,17 @@ fn edits_every_action_and_record() {
 }
 
 fn edits_one_action(effect: &mut FxEffect, action: ItemId, rng: &mut Rng, label: &str, expected: &[String]) {
-    check(label, &expected[0], &text::action(effect, action));
+    check(label, &expected[0], &texts::action(effect, action));
     let before = effect.snapshot(action).unwrap();
     let count = effect.values(action).unwrap().len();
     // The generator chooses all of them before the first change
-    let some: Vec<usize> = (0..if count == 0 { 0 } else { 8 }).map(|_| rng.below(count)).collect();
-    for (step, values, expected) in [("each", (0..count).collect(), &expected[1..3]), ("some", some, &expected[3..5])] {
-        let done: String = values.into_iter().map(|index| edit::value(rng, effect, action, index)).collect();
-        let lines: Vec<String> = [done].into_iter().chain(text::action(effect, action)).collect();
-        check(&format!("{label}-{step}"), &expected[0], &lines);
-        assert_eq!(bytes(effect), expected[1], "{label}-{step}");
+    let some = edit::some_values(rng, count);
+    let steps = [
+        ("each", (0..count).collect(), [&expected[1][..], &expected[2]]),
+        ("some", some, [&expected[3], &expected[4]]),
+    ];
+    for (step, values, expected) in steps {
+        edit::check_values(rng, effect, action, values, &format!("{label}-{step}"), expected);
         effect.restore(&before).unwrap();
     }
 }
@@ -202,35 +173,18 @@ fn edits_values_and_exits_of_every_file() {
         assert_eq!(*name, seed.to_string());
         let first = FxEffect::from(open_own(random(seed)));
         let mut effect = first.clone();
-        let mut rng = Rng(seed as u64);
-        let actions = text::actions(&effect);
-        let exits = text::exits(&effect);
-        let mut done = String::new();
-        let mut undo = Vec::new();
-        for _ in 0..24 {
-            let action = actions[rng.below(actions.len())];
-            let count = effect.values(action).unwrap().len();
-            if count > 0 {
-                undo.push(effect.snapshot(action).unwrap());
-                let index = rng.below(count);
-                done.push(edit::value(&mut rng, &mut effect, action, index));
-            }
-            if !exits.is_empty() {
-                let (exit, state_count) = exits[rng.below(exits.len())];
-                undo.push(effect.snapshot(exit).unwrap());
-                done.push(edit::exit(&mut rng, &mut effect, exit, state_count));
-            }
-        }
+        let (actions, exits) = (text::actions(&effect), text::exits(&effect));
+        let (done, undo) = edit::all(&mut Rng(seed as u64), &mut effect, &actions, &exits);
         letters += &done;
         let label = format!("fxr1-edits-{seed}");
         let lines: Vec<String> = [done].into_iter().chain(text::effect(&effect)).collect();
         check(&label, model, &lines);
         assert_eq!(&bytes(&effect), written, "{name}");
         if diff != "-" {
-            check(&format!("{label}-diff"), diff, &text::diff(&first, &effect));
+            check(&format!("{label}-diff"), diff, &texts::diff(&first, &effect));
         }
         if seed == 4 {
-            assert_eq!(text::diff(&first, &effect).join("\n") + "\n", fixture("random_4.diff.txt"));
+            assert_is_fixture(&texts::diff(&first, &effect), "random_4.diff.txt");
         }
 
         // All items are still there, with what they had first
@@ -238,13 +192,9 @@ fn edits_values_and_exits_of_every_file() {
         undo.iter().rev().for_each(|snapshot| effect.restore(snapshot).unwrap());
         assert_eq!(effect.to_bytes().unwrap(), first.to_bytes().unwrap(), "{name}");
         assert_eq!(text::nodes(&effect), text::nodes(&first));
-        for id in actions {
-            assert_eq!(effect.action(id), first.action(id));
-        }
+        assert!(actions.into_iter().all(|id| effect.action(id) == first.action(id)));
     }
-    for letter in "sfratln-xoca".chars() {
-        assert!(letters.contains(letter), "{letter}");
-    }
+    edit::assert_has_all_kinds(&letters);
 }
 
 #[test]
@@ -252,8 +202,38 @@ fn compares_different_effects() {
     for row in rows("diffs.txt") {
         let seed: usize = row[0].parse().unwrap();
         let [a, b] = [seed, seed + 1].map(|seed| FxEffect::from(open_own(random(seed))));
-        check(&format!("fxr1-diff-{seed}"), &row[1], &text::diff(&a, &b));
+        check(&format!("fxr1-diff-{seed}"), &row[1], &texts::diff(&a, &b));
     }
+}
+
+/// Everything that is changed in a file shows in the comparison, but for these.
+fn assert_compares_every_field(names: &[&str], exceptions: &[&str]) {
+    let mut unseen = BTreeSet::new();
+    for name in names {
+        let (count, places) = fields::unseen(&file(name), |file| open_own(file).into());
+        assert!(count > 50, "{name} {count}");
+        unseen.extend(places);
+    }
+    assert_eq!(unseen, exceptions.iter().map(|place| place.to_string()).collect());
+}
+
+#[test]
+fn compares_every_field_of_nodes() {
+    let names = ["fxr1-bb_nodes", "fxr1-ds1_graph1", "random-3", "random-4", "random-5", "random-30"];
+    let exceptions = [
+        "/big_endian",
+        "/containers/v2_packed_read",
+        "/nodes/EffectCreateNode133/effect_id",
+        "/nodes/EffectCreateNode134/effect_id",
+        "/wide",
+    ];
+    assert_compares_every_field(&names, &exceptions);
+}
+
+#[test]
+fn compares_every_field_of_records() {
+    let exceptions = ["/big_endian", "/nodes/EffectCreateNode133/effect_id"];
+    assert_compares_every_field(&["records-DS1", "records-DS1R"], &exceptions);
 }
 
 #[test]

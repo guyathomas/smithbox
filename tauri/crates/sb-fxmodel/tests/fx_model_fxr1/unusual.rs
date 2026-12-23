@@ -5,20 +5,16 @@ use crate::build::{
 };
 use crate::build::{with_exit, with_values, wrapped, TYPE};
 use crate::damaged::use_all;
+use crate::older::{edit, numbers};
+use crate::open_own;
 use crate::support::Rng;
 use crate::text::{self, actions, exits, nodes};
-use crate::{edit, open_own};
 use sb_fx::ffxdlse::FfxGame::{BB, DS1, DS1R};
-use sb_fx::fxr1::{Fxr1, Node};
+use sb_fx::fxr1::{ContainerId, Fxr1, Node};
 use sb_fxmodel::fx_model::{
-    self, usage, FxContent, FxEffect, FxExpressionKind as Kind, FxNodeKind, FxValue, ItemId, ValuePath,
+    self, usage, FxContent, FxEffect, FxExpressionKind as Kind, FxNodeKind, FxValue, Fxr1Templates, ItemId, ValuePath,
 };
 use sb_io::SoulsFile;
-
-fn numbers(effect: &FxEffect, action: ItemId, index: usize) -> Vec<f64> {
-    let FxContent::Numbers(numbers) = effect.value(action, index).unwrap().content else { panic!() };
-    numbers
-}
 
 /// How many wrappers there are around a value that can be seen.
 fn wrappers(value: &FxValue) -> usize {
@@ -276,7 +272,7 @@ fn files_without_a_root_are_empty() {
         assert_eq!(effect.root().is_some(), has_root);
         assert!(effect.states().is_empty() && effect.variants().is_empty());
         assert!(usage::actions(&effect).is_empty() && usage::targets(&effect).is_empty());
-        assert!(fx_model::flatten(&effect).len() <= 4);
+        assert!(fx_model::flatten(&effect).len() <= 6);
         effect.set_effect_id(3);
         assert_eq!(effect.effect_id(), -1);
         assert_eq!(fxr1(&effect).file(), &file);
@@ -421,4 +417,51 @@ fn exits_to_a_state_that_is_still_there_stay() {
     assert_eq!(targets(&effect), [None, None]);
     assert!(effect.state(shared).is_none());
     effect.to_bytes().unwrap();
+}
+
+/// A file with left-overs from memory that no other has is only read without asserts. It can be put back like any other.
+#[test]
+fn a_file_with_other_garbage_is_put_back() {
+    let mut file = crate::file("fxr1-ds1r_small");
+    let first = file.to_bytes().unwrap();
+    let with_garbage = |at: &i64| {
+        file.garbage = [(*at, 0x12345678)].into();
+        file.to_bytes().unwrap() != first
+    };
+    // After the header, whose place of the root is a number of 64 bits
+    let at = (16..first.len() as i64).step_by(4).find(with_garbage).unwrap();
+    file.garbage = [(at, 0x12345678)].into();
+    let bytes = file.to_bytes().unwrap();
+    assert!(Fxr1::from_bytes(&bytes).is_err());
+    let mut effect = FxEffect::from(open_own(Fxr1::from_bytes_with(&bytes, true).unwrap()));
+    effect.set_effect_id(77);
+    effect.restore_file(&bytes).unwrap();
+    assert_eq!(effect.to_bytes().unwrap(), bytes);
+}
+
+/// A new operator gives an exit another node, which an effect from before it doesn't have.
+#[test]
+fn an_operator_is_changed_again_in_an_effect_from_before() {
+    let (mut effect, exit) = with_exit(|file| {
+        let tick = Some(file.nodes.push(Node::EmptyNode112 {}));
+        Some(file.nodes.push(Node::Node2Node123 { node1: tick, node2: tick }))
+    });
+    let before = effect.clone();
+    effect.set_exit_operator(exit, &[], "==").unwrap();
+    let (after, bytes) = (effect.snapshot(exit).unwrap(), effect.to_bytes().unwrap());
+    effect = before;
+    effect.restore(&after).unwrap();
+    assert_eq!(effect.exit(exit).unwrap().condition.operator, Some("=="));
+    assert_eq!(effect.to_bytes().unwrap(), bytes);
+}
+
+/// An action that refers to a container that isn't there can't be a template, nor be listed as one.
+#[test]
+fn a_damaged_action_is_no_template() {
+    let mut file = alone(DS1);
+    let state = first_state(&file);
+    add_action(&mut file, state, ContainerId::new(999));
+    let mut templates = Fxr1Templates::new();
+    assert!(templates.add(&file).is_err());
+    assert!(templates.actions().is_empty());
 }

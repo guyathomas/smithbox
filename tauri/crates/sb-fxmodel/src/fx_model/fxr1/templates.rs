@@ -1,5 +1,6 @@
 use super::index::{roots, states_of};
 use super::part::Fxr1Part;
+use crate::fx_model::older::Forms;
 use indexmap::IndexMap;
 use sb_fx::fxr1::{Fxr1, ObjectId, State};
 use sb_io::{Error, Result, SoulsFile};
@@ -11,42 +12,30 @@ use sb_io::{Error, Result, SoulsFile};
 pub struct Fxr1Templates {
     /// The version and width of the files.
     kind: Option<(i32, bool)>,
-    actions: IndexMap<i32, Forms>,
-    exits: Forms,
+    actions: IndexMap<i32, Forms<Alone, ()>>,
+    exits: Forms<Alone, ()>,
 }
 
-/// The different ones of a kind, each with how many there are.
-#[derive(Debug, Clone, Default)]
-struct Forms(IndexMap<Form, usize>);
-
+/// An action or exit in a file of its own.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-struct Form {
-    /// A file with nothing else.
+struct Alone {
     file: Vec<u8>,
     /// How many nodes of each container are packed. In so small a file others are taken to be packed when it is read.
     packed: Vec<i32>,
 }
 
-impl Forms {
-    fn add(&mut self, file: &Fxr1, object: ObjectId) -> Result<()> {
-        if let Some(part) = Fxr1Part::new(file, object) {
-            let packed = part.packed_counts();
-            *self.0.entry(Form { file: part.into_file().to_bytes()?, packed }).or_default() += 1;
-        }
-        Ok(())
+impl Alone {
+    fn new(file: &Fxr1, object: ObjectId) -> Result<Self> {
+        let part = Fxr1Part::new(file, object);
+        let part = part.ok_or_else(|| Error::invalid_data("The effect refers to something that isn't there"))?;
+        let packed = part.packed_counts();
+        Ok(Self { file: part.into_file().to_bytes()?, packed })
     }
 
-    fn most_common(&self) -> Option<(&Form, usize)> {
-        let forms = self.0.iter().map(|(form, &count)| (form, count));
-        forms.reduce(|best, form| if form.1 > best.1 { form } else { best })
-    }
-
-    fn make(&self, object: impl Fn(&State) -> Option<ObjectId>) -> Option<Fxr1Part> {
-        let (form, _) = self.most_common()?;
-        let file = Fxr1::from_bytes(&form.file).ok()?;
-        let state = states(&file).into_iter().next()?;
-        let mut part = Fxr1Part::new(&file, object(state)?)?;
-        part.set_packed_counts(&form.packed);
+    fn read(&self, object: impl Fn(&State) -> Option<ObjectId>) -> Option<Fxr1Part> {
+        let file = Fxr1::from_bytes(&self.file).ok()?;
+        let mut part = Fxr1Part::new(&file, object(states(&file).first()?)?)?;
+        part.set_packed_counts(&self.packed);
         Some(part)
     }
 }
@@ -64,12 +53,13 @@ impl Fxr1Templates {
         }
         for state in states(file) {
             for &id in &state.actions {
+                let form = Alone::new(file, ObjectId::Action(id))?;
                 if let Some(action) = file.actions.get(id) {
-                    self.actions.entry(action.action_type).or_default().add(file, ObjectId::Action(id))?;
+                    self.actions.entry(action.action_type).or_default().add(form, ());
                 }
             }
             for &id in &state.transitions {
-                self.exits.add(file, ObjectId::Transition(id))?;
+                self.exits.add(Alone::new(file, ObjectId::Transition(id))?, ());
             }
         }
         Ok(())
@@ -77,21 +67,23 @@ impl Fxr1Templates {
 
     /// The types of actions that can be made, each with how many of it there are.
     pub fn actions(&self) -> IndexMap<i32, usize> {
-        self.actions.iter().map(|(&id, forms)| (id, forms.0.values().sum())).collect()
+        self.actions.iter().map(|(&id, forms)| (id, forms.count())).collect()
     }
 
     pub fn new_action(&self, action_type: i32) -> Option<Fxr1Part> {
-        self.actions.get(&action_type)?.make(|state| state.actions.first().copied().map(ObjectId::Action))
+        let (form, ..) = self.actions.get(&action_type)?.most_common()?;
+        form.read(|state| state.actions.first().copied().map(ObjectId::Action))
     }
 
     /// An exit that ends the effect.
     pub fn new_exit(&self) -> Option<Fxr1Part> {
-        self.exits.make(|state| state.transitions.first().copied().map(ObjectId::Transition))
+        let (form, ..) = self.exits.most_common()?;
+        form.read(|state| state.transitions.first().copied().map(ObjectId::Transition))
     }
 
     /// How many exits have the condition of a new one.
     pub fn exit_count(&self) -> usize {
-        self.exits.most_common().map_or(0, |(_, count)| count)
+        self.exits.most_common().map_or(0, |(.., count)| count)
     }
 }
 

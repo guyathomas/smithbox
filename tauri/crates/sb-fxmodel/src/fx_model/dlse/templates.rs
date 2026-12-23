@@ -1,5 +1,6 @@
 use super::ids::{Call, ListKind};
 use super::walk;
+use crate::fx_model::older::Forms;
 use indexmap::IndexMap;
 use sb_fx::ffxdlse::{Action, FfxDlse, FxEffect as Effect, ParamList, State, StreamFormat, Trigger};
 use sb_io::{Error, Result, SoulsFile};
@@ -11,35 +12,13 @@ use sb_io::{Error, Result, SoulsFile};
 #[derive(Debug, Clone)]
 pub struct DlseTemplates {
     format: StreamFormat,
-    actions: IndexMap<i32, Forms<Action>>,
-    exits: Forms<Trigger>,
-}
-
-/// The different ones of a kind by their bytes, each with how many there are.
-#[derive(Debug, Clone)]
-struct Forms<T>(IndexMap<Vec<u8>, (usize, T)>);
-
-impl<T> Forms<T> {
-    fn new() -> Self {
-        Self(IndexMap::new())
-    }
-
-    fn add(&mut self, bytes: Vec<u8>, item: T) {
-        self.0.entry(bytes).or_insert((0, item)).0 += 1;
-    }
-
-    fn most_common(&self) -> Option<&(usize, T)> {
-        self.0.values().reduce(|best, form| if form.0 > best.0 { form } else { best })
-    }
-
-    fn count(&self) -> usize {
-        self.0.values().map(|(count, _)| count).sum()
-    }
+    actions: IndexMap<i32, Forms<Vec<u8>, Action>>,
+    exits: Forms<Vec<u8>, Trigger>,
 }
 
 impl DlseTemplates {
     pub fn new(format: StreamFormat) -> Self {
-        Self { format, actions: IndexMap::new(), exits: Forms::new() }
+        Self { format, actions: IndexMap::new(), exits: Forms::default() }
     }
 
     /// Counts the actions and exits of a file. The actions are those of the states and those called by them, also
@@ -67,7 +46,7 @@ impl DlseTemplates {
     fn add_action(&mut self, action: Action) -> Result<()> {
         let bytes = self.bytes(State { actions: vec![action.clone()], ..State::default() })?;
         let list = action.param_list.clone();
-        self.actions.entry(action.id).or_insert_with(Forms::new).add(bytes, action);
+        self.actions.entry(action.id).or_default().add(bytes, action);
         self.add_called(&list)
     }
 
@@ -98,16 +77,16 @@ impl DlseTemplates {
     }
 
     pub fn new_action(&self, id: i32) -> Option<Action> {
-        Some(self.actions.get(&id)?.most_common()?.1.clone())
+        self.actions.get(&id)?.most_common().map(|(_, action, _)| action.clone())
     }
 
     /// An exit that ends the effect.
     pub fn new_exit(&self) -> Option<Trigger> {
-        Some(self.exits.most_common()?.1.clone())
+        self.exits.most_common().map(|(_, exit, _)| exit.clone())
     }
 
     /// How many exits have the condition of a new one.
     pub fn exit_count(&self) -> usize {
-        self.exits.most_common().map_or(0, |form| form.0)
+        self.exits.most_common().map_or(0, |(.., count)| count)
     }
 }

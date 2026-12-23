@@ -1,39 +1,9 @@
 //! What a value is in the file: the same for showing and for changing it.
 
-use super::sequence::{Sequence, Shape, Ticks};
-use crate::fx_model::{FxContent, FxCurveContent, FxValueKind};
+use super::sequence::{shape_of_field, Sequence, Ticks};
+use crate::fx_model::older::{curve_content, Number, Shape};
+use crate::fx_model::{FxContent, FxValueKind};
 use sb_fx::fxr1::{Field, Node, NodeId};
-
-/// A number of a constant.
-pub(super) enum Number<'a> {
-    Int(&'a mut i32),
-    Byte(&'a mut u8),
-    Float(&'a mut f32),
-}
-
-impl Number<'_> {
-    pub fn get(&self) -> f64 {
-        match self {
-            Self::Int(int) => (**int).into(),
-            Self::Byte(byte) => (**byte).into(),
-            Self::Float(float) => (**float).into(),
-        }
-    }
-
-    /// One that is as it was isn't converted, so that it stays exactly the same.
-    pub fn set(self, shown: f64) {
-        let old = self.get();
-        if old == shown || old.to_bits() == shown.to_bits() {
-            return;
-        }
-        match self {
-            Self::Int(int) => *int = shown.round_ties_even() as i32,
-            // As in C#, one that is too large keeps its low bits
-            Self::Byte(byte) => *byte = shown.round_ties_even() as i32 as u8,
-            Self::Float(float) => *float = shown as f32,
-        }
-    }
-}
 
 pub(super) enum Stored<'a> {
     /// Of kind Int, Float or Vector.
@@ -71,7 +41,7 @@ impl<'a> Stored<'a> {
     }
 
     pub fn of_node(node: &'a mut Node) -> Self {
-        let shape = Shape::of_node(node.type_id());
+        let shape = Shape::of_type(node.type_id());
         let sequence = |ticks| Self::Sequence(Sequence { shape, ticks });
         match node {
             Node::IntNode { value }
@@ -132,7 +102,7 @@ impl<'a> Stored<'a> {
 
     /// The values that a field of a record is shown as, each with what is added to its name.
     pub fn of_field(field: &'a mut Field) -> Vec<(&'static str, Self)> {
-        let shape = Shape::of_field(field.type_id());
+        let shape = shape_of_field(field.type_id());
         let floats = |ticks| ("", Self::Sequence(Sequence { shape, ticks: Ticks::Float(ticks) }));
         let float3s = |ticks| ("", Self::Sequence(Sequence { shape, ticks: Ticks::Float3(ticks) }));
         let range = |min, max| (" Range", Self::floats([min, max]));
@@ -182,12 +152,7 @@ impl<'a> Stored<'a> {
     pub fn content(self) -> FxContent {
         match self {
             Self::Numbers(_, numbers) => FxContent::Numbers(numbers.iter().map(Number::get).collect()),
-            Self::Sequence(sequence) => FxContent::Curve(FxCurveContent {
-                curve: sequence.curve(),
-                display_factors: [1.0; 4],
-                modifier_types: Vec::new(),
-                is_shape_fixed: true,
-            }),
+            Self::Sequence(sequence) => curve_content(sequence.curve()),
             Self::List(list) => FxContent::List(Some(list.clone())),
             Self::Argument { r#type, index } => FxContent::Argument { index: index.into(), extra: vec![r#type.into()] },
             Self::Wrapper { .. } | Self::Other => FxContent::Nothing,

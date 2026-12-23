@@ -28,6 +28,11 @@ pub(super) fn data_values(data: &mut ActionData, is_wide: bool) -> Vec<RecordVal
     values
 }
 
+/// Those that are only shown for DS1R.
+pub(super) fn ds1r_values(data: &mut ActionData) -> Vec<RecordValue<'_>> {
+    data_values(data, true).into_iter().filter(|value| value.name.starts_with("DS1R")).collect()
+}
+
 pub(super) fn modifier_values(modifier: &mut Modifier) -> Vec<RecordValue<'_>> {
     let mut values = Vec::new();
     for (name, member) in modifier_members(modifier) {

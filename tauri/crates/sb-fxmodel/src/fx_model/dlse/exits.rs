@@ -1,6 +1,7 @@
 //! The conditions of the exits, whose shape can't be changed, only what is in their parts.
 
 use super::{no_such_item, DlseEffect};
+use crate::fx_model::older::{argument, expression, no_such_part, operation, operators, wrong_operator};
 use crate::fx_model::{FxExpression, FxExpressionKind as Kind, FxItemKind, ItemId};
 use sb_fx::ffxdlse::{BinaryOperator, Evaluatable, EvaluatableBody};
 use sb_io::{Error, Result};
@@ -17,9 +18,6 @@ impl DlseEffect {
     }
 }
 
-const COMPARISONS: [&str; 6] = ["==", "!=", "<", "<=", ">", ">="];
-const LOGIC: [&str; 2] = ["&&", "||"];
-
 fn symbol(operator: BinaryOperator) -> &'static str {
     match operator {
         BinaryOperator::And => "&&",
@@ -33,52 +31,21 @@ fn symbol(operator: BinaryOperator) -> &'static str {
     }
 }
 
-/// The operators that one can be changed to.
-fn alternatives(operator: BinaryOperator) -> &'static [&'static str] {
-    match operator {
-        BinaryOperator::And | BinaryOperator::Or => &LOGIC,
-        _ => &COMPARISONS,
-    }
-}
-
 fn operator(wanted: &str) -> Option<BinaryOperator> {
     use BinaryOperator::{And, Or, EQ, GE, GT, LE, LT, NE};
     [And, Or, GE, GT, LE, LT, EQ, NE].into_iter().find(|&operator| symbol(operator) == wanted)
 }
 
 pub(super) fn describe(condition: &Evaluatable) -> FxExpression {
-    let expression = |kind| FxExpression {
-        kind,
-        operator: None,
-        value: None,
-        index: 0,
-        operands: Vec::new(),
-        operators: &[],
-        is_editable: false,
-    };
-    let argument = |kind, unknown: i32, index| FxExpression {
-        value: Some(unknown.into()),
-        index,
-        is_editable: true,
-        ..expression(kind)
-    };
     match &condition.body {
         EvaluatableBody::Constant { value } => {
             FxExpression { value: Some((*value).into()), is_editable: true, ..expression(Kind::Constant) }
         }
-        EvaluatableBody::Evaluatable2 { unk00, arg_index } => argument(Kind::ArgumentA, *unk00, *arg_index),
-        EvaluatableBody::Evaluatable3 { unk00, arg_index } => argument(Kind::ArgumentB, *unk00, *arg_index),
-        EvaluatableBody::Binary { operator, left, right } => FxExpression {
-            operator: Some(symbol(*operator)),
-            operands: vec![describe(left), describe(right)],
-            operators: alternatives(*operator),
-            is_editable: true,
-            ..expression(match operator {
-                BinaryOperator::And => Kind::And,
-                BinaryOperator::Or => Kind::Or,
-                _ => Kind::Compare,
-            })
-        },
+        EvaluatableBody::Evaluatable2 { unk00, arg_index } => argument(Kind::ArgumentA, *arg_index, *unk00),
+        EvaluatableBody::Evaluatable3 { unk00, arg_index } => argument(Kind::ArgumentB, *arg_index, *unk00),
+        EvaluatableBody::Binary { operator, left, right } => {
+            operation(symbol(*operator), vec![describe(left), describe(right)])
+        }
         EvaluatableBody::Not { operand } => FxExpression { operands: vec![describe(operand)], ..expression(Kind::Not) },
         EvaluatableBody::CurrentTick => expression(Kind::CurrentTick),
         EvaluatableBody::TotalTick => expression(Kind::TotalTick),
@@ -97,22 +64,18 @@ fn part_mut<'a>(condition: &'a mut Evaluatable, part: &[usize]) -> Result<&'a mu
         (EvaluatableBody::Not { operand }, 0) => Some(&mut **operand),
         _ => None,
     });
-    found.map(|found| &mut found.body).ok_or_else(other_part)
-}
-
-fn other_part() -> Error {
-    Error::invalid_operation("The condition doesn't have this part, or it is of another kind")
+    found.map(|found| &mut found.body).ok_or_else(no_such_part)
 }
 
 pub(super) fn set_operator(condition: &mut Evaluatable, part: &[usize], wanted: &str) -> Result<()> {
-    let EvaluatableBody::Binary { operator: old, .. } = part_mut(condition, part)? else { return Err(other_part()) };
-    let new = operator(wanted).filter(|_| alternatives(*old).contains(&wanted));
-    *old = new.ok_or_else(|| Error::invalid_operation(format!("The operator can't be changed to {wanted}")))?;
+    let EvaluatableBody::Binary { operator: old, .. } = part_mut(condition, part)? else { return Err(no_such_part()) };
+    let new = operator(wanted).filter(|_| operators(symbol(*old)).contains(&wanted));
+    *old = new.ok_or_else(|| wrong_operator(wanted))?;
     Ok(())
 }
 
 pub(super) fn set_constant(condition: &mut Evaluatable, part: &[usize], new: i32) -> Result<()> {
-    let EvaluatableBody::Constant { value } = part_mut(condition, part)? else { return Err(other_part()) };
+    let EvaluatableBody::Constant { value } = part_mut(condition, part)? else { return Err(no_such_part()) };
     *value = new;
     Ok(())
 }
@@ -121,7 +84,7 @@ pub(super) fn set_argument(condition: &mut Evaluatable, part: &[usize], index: i
     let (EvaluatableBody::Evaluatable2 { unk00, arg_index } | EvaluatableBody::Evaluatable3 { unk00, arg_index }) =
         part_mut(condition, part)?
     else {
-        return Err(other_part());
+        return Err(no_such_part());
     };
     (*unk00, *arg_index) = (unknown, index);
     Ok(())

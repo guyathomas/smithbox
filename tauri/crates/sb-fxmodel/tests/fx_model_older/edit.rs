@@ -1,8 +1,9 @@
 //! Random changes of values and exits, the same as the C# generator makes. Each gives a letter for what it did.
 
-use crate::support::{float, floats, tweak, Rng};
+use super::{bytes, int, text};
+use crate::support::{check, float, floats, tweak, Rng};
 use sb_fx::fxr3::{FxrCurve, FxrKeyframe, FxrPropertyFunction as Function};
-use sb_fxmodel::fx_model::{FxContent, FxEffect, FxExpression, FxExpressionKind as Kind, ItemId, ValuePath};
+use sb_fxmodel::fx_model::{FxContent, FxEffect, FxExpression, FxExpressionKind as Kind, ItemId, Snapshot, ValuePath};
 
 /// What isn't changed because it can't be is `f`.
 pub fn value(rng: &mut Rng, effect: &mut FxEffect, action: ItemId, index: usize) -> char {
@@ -38,17 +39,6 @@ pub fn value(rng: &mut Rng, effect: &mut FxEffect, action: ItemId, index: usize)
             'n'
         }
         _ => '-',
-    }
-}
-
-fn int(rng: &mut Rng) -> i32 {
-    match rng.below(8) {
-        0 => 0,
-        1 => i32::MAX,
-        2 => i32::MIN,
-        3 => -1,
-        4 => rng.below(100000) as i32,
-        _ => rng.below(100) as i32,
     }
 }
 
@@ -149,5 +139,79 @@ pub fn add_parts(expression: &FxExpression, part: Vec<usize>, parts: &mut Vec<(F
     parts.push((expression.clone(), part.clone()));
     for (i, operand) in expression.operands.iter().enumerate() {
         add_parts(operand, [&part[..], &[i]].concat(), parts);
+    }
+}
+
+/// Changes values and exits, and gives what was done with what undoes it. The exits are with how many states they can
+/// lead to.
+pub fn all(
+    rng: &mut Rng,
+    effect: &mut FxEffect,
+    actions: &[ItemId],
+    exits: &[(ItemId, usize)],
+) -> (String, Vec<Snapshot>) {
+    let mut done = String::new();
+    let mut undo = Vec::new();
+    for _ in 0..24 {
+        let action = actions[rng.below(actions.len())];
+        let count = effect.values(action).unwrap().len();
+        if count > 0 {
+            undo.push(effect.snapshot(action).unwrap());
+            let index = rng.below(count);
+            done.push(value(rng, effect, action, index));
+        }
+        if !exits.is_empty() {
+            let (id, state_count) = exits[rng.below(exits.len())];
+            undo.push(effect.snapshot(id).unwrap());
+            done.push(exit(rng, effect, id, state_count));
+        }
+    }
+    (done, undo)
+}
+
+/// Changes a few values and every exit, and undoes each at once.
+pub fn try_all(rng: &mut Rng, effect: &mut FxEffect, actions: &[ItemId], exits: &[(ItemId, usize)]) {
+    for _ in 0..if actions.is_empty() { 0 } else { 4 } {
+        let action = actions[rng.below(actions.len())];
+        let count = effect.values(action).unwrap().len();
+        if count > 0 {
+            let before = effect.snapshot(action).unwrap();
+            let index = rng.below(count);
+            value(rng, effect, action, index);
+            effect.restore(&before).unwrap();
+        }
+    }
+    for &(id, state_count) in exits {
+        let before = effect.snapshot(id).unwrap();
+        exit(rng, effect, id, state_count);
+        effect.restore(&before).unwrap();
+    }
+}
+
+/// Changes values of an action one after another. The second hash is of the file then, and the first of the action with
+/// what was done.
+pub fn check_values(
+    rng: &mut Rng,
+    effect: &mut FxEffect,
+    action: ItemId,
+    values: Vec<usize>,
+    label: &str,
+    [model, file]: [&str; 2],
+) {
+    let done: String = values.into_iter().map(|index| value(rng, effect, action, index)).collect();
+    let lines: Vec<String> = [done].into_iter().chain(text::action(effect, action)).collect();
+    check(label, model, &lines);
+    assert_eq!(bytes(effect), file, "{label}");
+}
+
+/// Eight values of an action, any of which can be there twice.
+pub fn some_values(rng: &mut Rng, count: usize) -> Vec<usize> {
+    (0..if count == 0 { 0 } else { 8 }).map(|_| rng.below(count)).collect()
+}
+
+/// That random edits have done each thing that they can do.
+pub fn assert_has_all_kinds(letters: &str) {
+    for letter in "sfratln-xoca".chars() {
+        assert!(letters.contains(letter), "{letter}");
     }
 }
