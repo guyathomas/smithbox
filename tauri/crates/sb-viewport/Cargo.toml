@@ -1,0 +1,15 @@
+[package]
+name = "sb-viewport"
+description = "The 3D viewport without a GPU or a window: maths, input and the camera"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-io.workspace = true
+sb-msb.workspace = true
+sb-settings.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
