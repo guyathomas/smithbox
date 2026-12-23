@@ -1,0 +1,43 @@
+{
+  "ClickAfterGizmo": [
+    false,
+    true
+  ],
+  "BoxAfterGizmo": [
+    200,
+    250
+  ],
+  "LostPause": false,
+  "WindowOffset": -3,
+  "EmptyCompound": {
+    "Undo": [
+      "Edit"
+    ],
+    "Redo": []
+  },
+  "FailedCompound": {
+    "Left": [
+      "a"
+    ],
+    "Undo": []
+  },
+  "Colors": {
+    "Line": [
+      [
+        128,
+        128,
+        255,
+        255
+      ]
+    ],
+    "Filling": [
+      [
+        0,
+        128,
+        255,
+        38
+      ]
+    ]
+  },
+  "Cooldown": 0.25
+}
