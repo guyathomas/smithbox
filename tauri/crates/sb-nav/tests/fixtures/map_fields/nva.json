@@ -1,0 +1,1114 @@
+{
+  "Types": {
+    "SoulsFormats.NVA": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "SoulsFormats.NVA+NVAVersion",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "EldenRing",
+          "Attributes": []
+        },
+        {
+          "Name": "Navmeshes",
+          "Type": "SoulsFormats.NVA+NavmeshSection",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "FaceDatas",
+          "Type": "SoulsFormats.NVA+FaceDataSection",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "NodeBanks",
+          "Type": "SoulsFormats.NVA+NodeBankSection",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries3",
+          "Type": "SoulsFormats.NVA+Section3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Connectors",
+          "Type": "SoulsFormats.NVA+ConnectorSection",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "LevelConnectors",
+          "Type": "SoulsFormats.NVA+LevelConnectorSection",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries9",
+          "Type": "SoulsFormats.NVA+Section9",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries10",
+          "Type": "SoulsFormats.NVA+Section10",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries11",
+          "Type": "SoulsFormats.NVA+Section11",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries13",
+          "Type": "SoulsFormats.NVA+Section13",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Entries14",
+          "Type": "SoulsFormats.NVA+Section14",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "PointLists11",
+          "Type": "SoulsFormats.NVA+PointListSection",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "PointLists12",
+          "Type": "SoulsFormats.NVA+PointListSection",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "PointLists13",
+          "Type": "SoulsFormats.NVA+PointListSection",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "HasSection12",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "true",
+          "Attributes": []
+        },
+        {
+          "Name": "Section12Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Connector": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "MainNameID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "TargetNameID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NavMeshConnections",
+          "Type": "List<SoulsFormats.NVA+NavMeshConnection>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GraphConnections",
+          "Type": "List<SoulsFormats.NVA+GraphConnection>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+ConnectorSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Connector",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry10": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "Vector4",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk10",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk18",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry11": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk08",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry13": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Vectors",
+          "Type": "Vector4[6]",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+          "Attributes": []
+        },
+        {
+          "Name": "Ints",
+          "Type": "int[8]",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0, 0, 0, 0, 0]",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry14": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk10",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk18",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry3": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Vectors",
+          "Type": "Vector4[8]",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Entry9": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk08",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+FaceData": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Unk00",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+FaceDataSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+FaceData",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+GateNode": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "ConnectedNavmeshIndex",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NodeSubID",
+          "Type": "short",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NeighbourGateNodeCosts",
+          "Type": "List<short>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk18",
+          "Type": "long",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+GraphConnection": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "NodeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeNodeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+LevelConnector": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "PositionW",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "NavmeshID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk14",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk18",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+LevelConnectorSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+LevelConnector",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NavMeshConnection": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "FaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "EdgeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeFaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "OppositeEdgeIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Navmesh": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "PositionW",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Rotation",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0, 0",
+          "Attributes": [
+            "RotationRadians()"
+          ]
+        },
+        {
+          "Name": "RotationW",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Scale",
+          "Type": "Vector3",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1, 1, 1",
+          "Attributes": []
+        },
+        {
+          "Name": "ScaleW",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "NameID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ModelID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "FaceDataIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk3C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "FaceCount",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk4C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk44",
+          "Type": "float",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "2.4",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk50",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "65281",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk54",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk58",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk5C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "ConnectedNavmeshes",
+          "Type": "List<int>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "GateNodes",
+          "Type": "List<SoulsFormats.NVA+GateNode>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NavmeshSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Navmesh",
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "4",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NodeBank": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BankID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Faces",
+          "Type": "List<SoulsFormats.NVA+NodeBankFace>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "EntityID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "Unk0C",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NodeBankFace": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "FaceIndex",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "CollisionID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+NodeBankSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+NodeBank",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+PointList": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Header",
+          "Type": "int[]",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        },
+        {
+          "Name": "Points",
+          "Type": "List<Vector4>",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+PointListSection": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+PointList",
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        },
+        {
+          "Name": "Index",
+          "Type": "int",
+          "Set": "None",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section10": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry10",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section11": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry11",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section13": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry13",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section14": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry14",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section3": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry3",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.NVA+Section9": {
+      "Base": null,
+      "Items": "SoulsFormats.NVA+Entry9",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Version",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.NVA+NVAVersion": {
+      "Type": "uint",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "ArmoredCore6NavVolume",
+          "Value": 1
+        },
+        {
+          "Name": "OldBloodborne",
+          "Value": 3
+        },
+        {
+          "Name": "DarkSouls3",
+          "Value": 4
+        },
+        {
+          "Name": "Sekiro",
+          "Value": 5
+        },
+        {
+          "Name": "ArmoredCore6",
+          "Value": 7
+        },
+        {
+          "Name": "EldenRing",
+          "Value": 8
+        },
+        {
+          "Name": "Duskbloods",
+          "Value": 19
+        }
+      ]
+    }
+  }
+}
