@@ -36,10 +36,14 @@ base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 fancy-regex = "0.22"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+hyper = { version = "1", features = ["client", "http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
 icu_collator = "2.4"
 indexmap = { version = "2", features = ["serde"] }
 notify = "9"
 parking_lot = "0.12"
+rmcp = { version = "3.17", default-features = false }
 roxmltree = "0.20"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip", "raw_value"] }
@@ -49,6 +53,7 @@ tauri-plugin-dialog = { version = "=3.0.0-alpha.4", default-features = false }
 tauri-runtime-wry = "=3.0.0-alpha.7"
 thiserror = "2"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+tokio-util = "0.7"
 tracing = "0.1"
 ts-rs = { version = "12", features = ["indexmap-impl", "no-serde-warnings"] }
 uuid = { version = "1", features = ["v4"] }
