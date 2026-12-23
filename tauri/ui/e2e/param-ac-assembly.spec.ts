@@ -60,7 +60,15 @@ test('the design of an AC', async ({ page }) => {
   await page.goto(url)
   await page.locator('[data-rail=param]').click()
   const tool = page.locator('[data-panel^="param/tools"]')
-  await expect(tool.getByText('Select a CharaInitParam row.')).toBeVisible({ timeout: 30_000 })
+  // Other tools may be there too
+  const choice = tool.getByRole('combobox', { name: 'The tool to show' })
+  const nothing = tool.getByText('Select a CharaInitParam row.')
+  await expect(choice.or(nothing).first()).toBeVisible({ timeout: 30_000 })
+  if (await choice.count()) {
+    await choice.click()
+    await page.getByRole('option', { name: 'AC Assembly' }).click()
+  }
+  await expect(nothing).toBeVisible()
   await picture(page, '0-nothing')
 
   const { selected } = await call(page, 'project/list', null)

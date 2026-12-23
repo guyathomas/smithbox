@@ -56,7 +56,15 @@ test('an edit goes out as a patch and comes in again', async ({ page }) => {
   await page.goto(url)
   await page.locator('[data-rail=param]').click()
   const tool = page.locator('[data-panel^="param/tools"]')
-  await expect(tool.getByText('There are no patches yet')).toBeVisible({ timeout: 30_000 })
+  // Other tools may be there too
+  const choice = tool.getByRole('combobox', { name: 'The tool to show' })
+  const empty = tool.getByText('There are no patches yet')
+  await expect(choice.or(empty).first()).toBeVisible({ timeout: 30_000 })
+  if (await choice.count()) {
+    await choice.click()
+    await page.getByRole('option', { name: 'Patches' }).click()
+  }
+  await expect(empty).toBeVisible()
   await picture(page, '1-empty')
 
   const params = page.locator('[data-panel="param/params@0"]')
