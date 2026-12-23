@@ -3,7 +3,7 @@
 # Runs what .github/workflows/tauri.yml runs, and type-checks the Windows and macOS code, which only a build there can run.
 # Needs the libraries in docs/HANDOVER.md, `pnpm install --frozen-lockfile` in ui/, and a Chromium: Playwright's own, or the
 # one that PLAYWRIGHT_CHROMIUM names. Browser tests use port 1431. A sparse checkout needs all of
-# src/Smithbox.Data/Assets.
+# src/Smithbox.Data/Assets and src/Smithbox.Tests/Golden.
 cd "$(dirname "$0")/.." || exit 1
 root=$PWD
 logs=$(mktemp -d)

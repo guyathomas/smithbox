@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 3 of 42 | |
+| 2 | Engines, shared services, renderer core | 4 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -63,7 +63,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | settings and shortcuts merged, #16 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | started |
-| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | started |
+| Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21 |
 | Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
@@ -93,6 +93,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
 | W9 | The tests of `sb-fbx` pass on Windows, where they compare angles by a tolerance. The next build started by hand shows it | nothing in the program yet |
+| W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 
 ### With real game files, for each game you have
 
@@ -108,6 +109,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G8 | Collision files of each game show their triangles in the right place, and none is refused for being too large (the limit of 16,777,216 triangles is a guess) | collision and navigation tools, map viewport |
 | G9 | Nav meshes of Dark Souls III and later survive an edit and a save, and the C# program opens them | every nav mesh edit |
 | G10 | An animation with a mesh, exported to FBX, opens in Blender, and an animation saved by Blender can be imported. A joint whose rest pose is scaled keeps the clip's scale, which C# leaves out. Can be tried once the Animation Editor has its export | FBX export and import |
+| G11 | The models, textures and collision of a map, a character, an object and a part of each game are found. Compared with C# on made-up paths only | all loading of models, textures and collision |
+| G12 | Dark Souls II shows leg armor. C# looks in `/model/parts`, the shipped file lists have all 442 files in `/model/parts/leg`, so the Rust looks there | one line in `path_builder.rs` |
 
 ### With the real Oodle library
 
