@@ -191,6 +191,9 @@ impl Editor for OtherEditor {
     }
 }
 
+/// The open projects, and the selected one.
+type Change = (Vec<(u32, LoadState)>, Option<u32>);
+
 struct Program {
     host: Arc<Host>,
     behaviour: Arc<Behaviour>,
@@ -270,7 +273,7 @@ impl Program {
     }
 
     /// The open projects and the selected one of each event since the last time.
-    fn changes(&self) -> Vec<(Vec<(u32, LoadState)>, Option<u32>)> {
+    fn changes(&self) -> Vec<Change> {
         let events = std::mem::take(&mut *self.events.lock());
         let changes = events.into_iter().filter_map(|event| match event {
             Event::ProjectsChanged(changed) => {
