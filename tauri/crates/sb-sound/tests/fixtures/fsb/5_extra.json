@@ -1,0 +1,80 @@
+{
+  "version": "FSB5",
+  "codec": "Vorbis",
+  "was_encrypted": false,
+  "samples": [
+    {
+      "name": "c107000000.wav",
+      "sample_rate": 12345,
+      "channels": 6,
+      "sample_count": 843255156,
+      "loop_start": 100,
+      "loop_end": 900,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4679430463682446379
+    },
+    {
+      "name": "c107000001b",
+      "sample_rate": 8000,
+      "channels": 2,
+      "sample_count": 902070381,
+      "loop_start": 77,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4682485138780745368
+    },
+    {
+      "name": "c107000002.wav",
+      "sample_rate": 11000,
+      "channels": 6,
+      "sample_count": 705619928,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4679049146715323260
+    },
+    {
+      "name": "",
+      "sample_rate": 11025,
+      "channels": 8,
+      "sample_count": 718617031,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 4679191178452845693
+    },
+    {
+      "name": "c107000004.wav",
+      "sample_rate": -5,
+      "channels": 255,
+      "sample_count": 330925156,
+      "loop_start": 4294967294,
+      "loop_end": 4294967293,
+      "codec": "Vorbis",
+      "data_size": 1024,
+      "has_data": true,
+      "seconds": 0
+    },
+    {
+      "name": "c107000005b",
+      "sample_rate": 22050,
+      "channels": 2,
+      "sample_count": 0,
+      "loop_start": null,
+      "loop_end": null,
+      "codec": "Vorbis",
+      "data_size": 11264,
+      "has_data": false,
+      "seconds": 0
+    }
+  ],
+  "bytes": 3091713062
+}
