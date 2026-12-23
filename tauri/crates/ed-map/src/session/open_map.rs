@@ -218,7 +218,8 @@ impl OpenMap {
     }
 
     /// Something that takes long to work out from the objects, such as who refers to whom. It is made again after a change
-    /// to any object, when somebody asks for it. There is one of each type.
+    /// to any object, when somebody asks for it. There is one of each type, so `T` has to be a type that nobody else uses
+    /// for something else: not a plain `HashMap`.
     pub fn derived<T: Any + Send + Sync>(&self, make: impl FnOnce(&Self) -> T) -> Arc<T> {
         let known = self.derived.0.lock().get(&TypeId::of::<T>()).cloned();
         let known = known.filter(|known| known.changes == self.changes);
