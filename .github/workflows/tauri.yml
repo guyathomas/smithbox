@@ -9,18 +9,22 @@ on:
     paths:
       - 'tauri/**'
       - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts tests
+      # Built into sb-havok, and read by the sb-scripts and sb-settings tests
       - 'src/Havok/Havok.Core/Res/**'
       - 'src/Smithbox.Data/Assets/EMEVD/**'
       - 'src/Smithbox.Data/Assets/TAE/**'
+      - 'src/Smithbox.Data/Assets/Localization/**'
+      - 'src/Smithbox.Data/Assets/Themes/**'
   pull_request:
     paths:
       - 'tauri/**'
       - '.github/workflows/tauri.yml'
-      # Built into sb-havok, and read by the sb-scripts tests
+      # Built into sb-havok, and read by the sb-scripts and sb-settings tests
       - 'src/Havok/Havok.Core/Res/**'
       - 'src/Smithbox.Data/Assets/EMEVD/**'
       - 'src/Smithbox.Data/Assets/TAE/**'
+      - 'src/Smithbox.Data/Assets/Localization/**'
+      - 'src/Smithbox.Data/Assets/Themes/**'
 
 permissions:
   contents: read
