@@ -56,6 +56,10 @@ public sealed class GfxFixtures : IFixtureGenerator
         Matrices();
         SetBytes();
         Damaged();
+        LargeCompressed();
+        // What is taken for a movie, from no bytes at all to 16
+        _fixtures.Bytes("matches.json", JsonSerializer.SerializeToUtf8Bytes(
+            Enumerable.Range(0, 17).Select(length => GFX.Is([.. "GFX\v"u8.ToArray().Concat(new byte[12]).Take(length)]))));
     }
 
     #region Helpers
@@ -660,6 +664,21 @@ public sealed class GfxFixtures : IFixtureGenerator
             }
         }
         _fixtures.Bytes("damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    /// <summary>
+    /// Movies of more than about 200 KB, where the size of the buffer that .NET compresses into matters. They have no JSON,
+    /// as it would be many times larger.
+    /// </summary>
+    private void LargeCompressed()
+    {
+        var random = new Random(9);
+        var data = new byte[300_000];
+        for (int i = 0; i < data.Length; i++)
+            data[i] = (byte)random.Next(i % 50_000 < 25_000 ? 4 : 2);
+        var movie = NewMovie(Raw(TagCode.DoABC, data));
+        movie.Signature = "CFX";
+        _fixtures.Bytes("large.cfx", movie.Write());
     }
 
     private static uint Hash(byte[] data) => data.Aggregate(2166136261, (hash, b) => (hash ^ b) * 16777619);

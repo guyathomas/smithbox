@@ -52,6 +52,7 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         TriFiles();
         F2trFiles();
         Damaged();
+        Matches();
     }
 
     #region Helpers
@@ -485,6 +486,18 @@ public sealed class FaceGenFixtures : IFixtureGenerator
             }
         }
         _fixtures.Bytes("damaged.txt", Encoding.ASCII.GetBytes(text.ToString()));
+    }
+
+    /// <summary>From which size on a file with nothing but the start of each format is taken for one.</summary>
+    private void Matches()
+    {
+        static IEnumerable<bool> Sizes<T>(string start) where T : SoulsFile<T>, new() => Enumerable.Range(0, 80)
+            .Select(length => SoulsFile<T>.Is([.. Encoding.ASCII.GetBytes(start).Concat(new byte[80]).Take(length)]));
+        _fixtures.Bytes("matches.json", JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            egm = Sizes<EGM>("FREGM002"), egt = Sizes<EGT>("FREGT003"), ctl = Sizes<CTL>("FRCTL001"),
+            tri = Sizes<TRI>("FRTRI003"), f2tr = Sizes<F2TR>("F2TR")
+        }));
     }
 
     private static string Outcome<T>(byte[] data) where T : SoulsFile<T>, new()

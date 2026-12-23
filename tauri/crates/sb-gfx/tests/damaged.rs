@@ -202,6 +202,29 @@ fn what_does_not_fit_fails() {
     many.filters.as_mut().unwrap().pop();
     write(tag(&many)).unwrap();
 
+    let filter = |r#type, data: &[u8]| {
+        let filter = sb_gfx::Filter { r#type, data: data.to_vec() };
+        write(tag(&PlaceObject { filters: Some(vec![filter]), ..PlaceObject::default() }))
+    };
+    filter(FilterType::GradientGlow, &[[1].as_slice(), &[0; 24]].concat()).unwrap();
+    assert!(filter(FilterType::GradientGlow, &[[2].as_slice(), &[0; 24]].concat()).is_err());
+    filter(FilterType::Convolution, &[[1, 2].as_slice(), &[0; 21]].concat()).unwrap();
+    assert!(filter(FilterType::Convolution, &[1]).is_err());
+    assert!(filter(FilterType::Blur, &[]).is_err());
+    assert!(filter(FilterType::Blur, &[0; 10]).is_err());
+
+    // The rest of the text would be read as other fields
+    assert!(place(|p| p.name = Some("a\0b".into())).is_err());
+    assert!(place(|p| p.class_name = Some("a\0".into())).is_err());
+    let label = |name: &str| {
+        let label = sb_gfx::FrameLabel { name: name.into(), ..Default::default() };
+        write(Tag::new(TagCode::FRAME_LABEL, TagBody::FrameLabel(Box::new(label))))
+    };
+    label("a").unwrap();
+    assert!(label("a\0").is_err());
+    let text = sb_gfx::DefineEditText { initial_text: Some("a\0b".into()), ..Default::default() };
+    assert!(write(Tag::new(TagCode::DEFINE_EDIT_TEXT, TagBody::DefineEditText(Box::new(text)))).is_err());
+
     let image = |name: &str| {
         let image = sb_gfx::DefineExternalImage2 { file_name: name.into(), ..Default::default() };
         write(Tag::new(TagCode::GFX_DEFINE_EXTERNAL_IMAGE2, TagBody::DefineExternalImage2(Box::new(image))))

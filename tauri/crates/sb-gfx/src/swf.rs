@@ -149,9 +149,14 @@ impl SwfWriter {
         self.bytes(&value.to_le_bytes());
     }
 
-    pub fn string(&mut self, text: &str) {
+    /// C# also writes a null inside the text, and what follows it is then taken for the next field.
+    pub fn string(&mut self, text: &str) -> Result<()> {
+        if text.contains('\0') {
+            return Err(Error::invalid_operation(format!("The text {text:?} has a null in it.")));
+        }
         self.bytes(text.as_bytes());
         self.u8(0);
+        Ok(())
     }
 
     pub fn prefixed_string(&mut self, text: &str) -> Result<()> {
@@ -227,7 +232,7 @@ mod tests {
         w.signed_bits(9, &[-256, 255, -1, 0]);
         w.u8(7);
         w.flag(true);
-        w.string("a");
+        w.string("a").unwrap();
         let data = w.finish();
         let mut r = SwfReader::new(&data);
         assert_eq!(r.bits(5).unwrap(), 9);

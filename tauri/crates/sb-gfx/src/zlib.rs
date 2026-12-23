@@ -26,19 +26,19 @@ pub(crate) fn decompress(data: &[u8]) -> Result<Vec<u8>> {
     }
 }
 
+/// Compresses as .NET does, with room for 8 KB at a time: with more, large movies come out with other bytes.
 pub(crate) fn compress(data: &[u8]) -> Result<Vec<u8>> {
     let mut zlib = Compress::new(Compression::new(6), true);
     let mut out = Vec::with_capacity(data.len() / 2 + 64);
-    let mut position = 0;
+    let mut buffer = [0; 0x2000];
     loop {
-        let before = zlib.total_in();
+        let (position, before) = (zlib.total_in() as usize, zlib.total_out());
         let status = zlib
-            .compress_vec(&data[position..], &mut out, FlushCompress::Finish)
+            .compress(&data[position..], &mut buffer, FlushCompress::Finish)
             .map_err(|e| Error::invalid_operation(format!("The movie could not be compressed: {e}")))?;
-        position += (zlib.total_in() - before) as usize;
+        out.extend_from_slice(&buffer[..(zlib.total_out() - before) as usize]);
         if status == Status::StreamEnd {
             return Ok(out);
         }
-        out.reserve(((data.len() - position) / 2).max(0x1000));
     }
 }
