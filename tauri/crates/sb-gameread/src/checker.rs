@@ -167,3 +167,118 @@ pub(crate) fn without_end<'a>(name: &'a str, end: &str) -> Option<&'a str> {
     let (start, found) = name.split_at_checked(at)?;
     found.eq_ignore_ascii_case(end).then_some(start)
 }
+
+#[cfg(test)]
+mod tests {
+    use sb_containers::Game;
+
+    use crate::{testing, GameReadReport, ReadError};
+
+    /// A file of zeros with these numbers in it.
+    fn file(length: usize, numbers: &[(usize, u32)]) -> Vec<u8> {
+        let mut data = vec![0; length];
+        for (at, number) in numbers {
+            data[*at..at + 4].copy_from_slice(&number.to_le_bytes());
+        }
+        data
+    }
+
+    /// An event file whose events all have the same instructions, which is more than a check reads.
+    fn shared_instructions(arguments_are_outside: bool) -> Result<Option<GameReadReport>, ReadError> {
+        const COUNT: usize = 2_000;
+        let events = 0x54;
+        let instructions = events + COUNT * 0x1C;
+        let length = instructions + COUNT * 0x18;
+        let mut numbers = vec![
+            (0, u32::from_le_bytes(*b"EVD\0")),
+            (0xC, length as u32),
+            (0x10, COUNT as u32),
+            (0x14, events as u32),
+            (0x1C, instructions as u32),
+        ];
+        for i in 0..COUNT {
+            numbers.extend([(events + i * 0x1C, i as u32), (events + i * 0x1C + 4, COUNT as u32)]);
+            if arguments_are_outside {
+                let instruction = instructions + i * 0x18;
+                numbers.extend([(instruction + 8, 1), (instruction + 0xC, length as u32)]);
+            }
+        }
+        testing::read("EmevdGameReader", Game::Ds1r, "a.emevd", &file(length, &numbers))
+    }
+
+    #[test]
+    fn a_check_that_gives_up_keeps_what_the_game_would_not_load() {
+        let report = shared_instructions(true).unwrap().unwrap();
+        assert!(report.broken);
+        assert_eq!(report.counts.keys().collect::<Vec<_>>(), [&"EMEVD-Arguments"]);
+        assert_eq!(report.issues.len(), GameReadReport::MAX_PER_RULE);
+    }
+
+    #[test]
+    fn a_check_that_gives_up_without_a_finding_fails() {
+        assert!(matches!(shared_instructions(false), Err(ReadError::Failed(_))));
+    }
+
+    #[test]
+    fn a_small_file_can_use_its_data_many_times() {
+        const STATES: usize = 100;
+        const LINKS: usize = 1_000;
+        const COMMANDS: usize = 30;
+        let start = 0x6C;
+        let machine = start + 0x2C;
+        let states = machine + 0x10;
+        let condition = states + STATES * 0x24;
+        let commands = condition + 0x1C;
+        let argument = commands + COMMANDS * 0x10;
+        let links = argument + 8;
+        let expression = links + LINKS * 4;
+        let offset = |at: usize| (at - start) as u32;
+
+        let mut numbers = vec![
+            (0, u32::from_le_bytes(*b"fSSL")),
+            (8, 2),
+            (0xC, 2),
+            (0x10, 0x54),
+            (0x14, offset(expression + 4)),
+            (0x18, 6),
+            (0x1C, 0x2C),
+            (0x20, 1),
+            (0x24, 0x10),
+            (0x28, 1),
+            (0x2C, 0x24),
+            (0x30, STATES as u32),
+            (0x34, 0x1C),
+            (0x38, 1),
+            (0x3C, 0x10),
+            (0x40, COMMANDS as u32),
+            (0x44, 8),
+            (0x48, 1),
+            (0x4C, offset(links)),
+            (0x50, LINKS as u32),
+            (machine + 4, offset(states)),
+            (machine + 8, STATES as u32),
+            (machine + 0xC, offset(states)),
+            (condition, u32::MAX),
+            (condition + 0x14, offset(expression)),
+            (condition + 0x18, 2),
+            (argument, offset(expression)),
+            (argument + 4, 2),
+            (expression, 0xA141),
+        ];
+        for state in (0..STATES).map(|i| states + i * 0x24) {
+            numbers.extend([
+                (state + 4, offset(links)),
+                (state + 8, LINKS as u32),
+                (state + 0xC, offset(commands)),
+                (state + 0x10, COMMANDS as u32),
+            ]);
+        }
+        for command in (0..COMMANDS).map(|i| commands + i * 0x10) {
+            numbers.extend([(command, 1), (command + 8, offset(argument)), (command + 0xC, 1)]);
+        }
+        numbers.extend((0..LINKS).map(|i| (links + i * 4, offset(condition))));
+
+        let report = testing::read("EsdGameReader", Game::Ds2, "a.esd", &file(expression + 4, &numbers));
+        assert!(report.unwrap().unwrap().counts.is_empty());
+    }
+}

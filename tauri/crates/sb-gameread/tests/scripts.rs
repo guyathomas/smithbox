@@ -1,4 +1,4 @@
-//! Time acts, state machines and event files whose numbers or nesting would keep a reader busy too long, or overflow its stack.
+//! Time acts and state machines whose numbers or nesting would keep a reader busy too long, or overflow its stack.
 
 use sb_containers::Game;
 use sb_gameread::{testing, GameReadReport, ReadError};
@@ -93,29 +93,4 @@ fn conditions_can_be_inside_each_other_without_limit() {
         .extend([(conditions + (COUNT - 1) * 0x1C + 0xC, offset(links)), (conditions + (COUNT - 1) * 0x1C + 0x10, 1)]);
     let data = file(expression + 4, &numbers);
     assert_eq!(rules(testing::read("EsdGameReader", Game::Ds2, "a.esd", &data)), ["ESD-Loop"]);
-}
-
-#[test]
-fn lists_that_many_events_share_end_the_check() {
-    const EVENTS: usize = 2_000;
-    const INSTRUCTIONS: usize = 20_000;
-    let events = 0x54;
-    let instructions = events + EVENTS * 0x1C;
-    let length = instructions + INSTRUCTIONS * 0x18;
-    let mut numbers = vec![
-        (0, u32::from_le_bytes(*b"EVD\0")),
-        (0xC, length as u32),
-        (0x10, EVENTS as u32),
-        (0x14, events as u32),
-        (0x1C, instructions as u32),
-    ];
-    for i in 0..EVENTS {
-        numbers.extend([(events + i * 0x1C, i as u32), (events + i * 0x1C + 4, 10)]);
-    }
-    let read =
-        |numbers: &[(usize, u32)]| testing::read("EmevdGameReader", Game::Ds1r, "a.emevd", &file(length, numbers));
-    assert!(rules(read(&numbers)).is_empty());
-
-    numbers.extend((0..EVENTS).map(|i| (events + i * 0x1C + 4, INSTRUCTIONS as u32)));
-    assert!(matches!(read(&numbers), Err(ReadError::Failed(_))));
 }

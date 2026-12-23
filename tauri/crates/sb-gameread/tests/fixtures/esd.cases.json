@@ -1618,6 +1618,24 @@
     ]
   },
   {
+    "Name": "fewer links than none",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 76 The list of condition links is not where the game expects it. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
     "Name": "a machine with more states than there are",
     "Reader": "EsdGameReader",
     "Game": "ER",
@@ -1633,6 +1651,130 @@
     "Report": [
       "- Fatal ESD-Data 180 The machine 1 has states outside their list in the file. The game doesn't check this and will likely crash.",
       "broken"
+    ]
+  },
+  {
+    "Name": "a machine that starts in a state that isn't its own",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 196,
+        "Bytes": "01"
+      },
+      {
+        "At": 204,
+        "Bytes": "D0"
+      },
+      {
+        "At": 324,
+        "Bytes": "0500"
+      }
+    ],
+    "Report": [
+      "- Fatal ESD-Data 316 State 1 of the machine 1 has conditions outside their list in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more calls of a missing machine than a report keeps",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-gameread/esd/wide.esd",
+    "Length": 1098,
+    "Edits": [
+      {
+        "At": 276,
+        "Bytes": "05"
+      },
+      {
+        "At": 284,
+        "Bytes": "880200000000000005"
+      },
+      {
+        "At": 300,
+        "Bytes": "880200000000000005"
+      },
+      {
+        "At": 340,
+        "Bytes": "880200000000000005"
+      },
+      {
+        "At": 356,
+        "Bytes": "88"
+      },
+      {
+        "At": 364,
+        "Bytes": "05"
+      },
+      {
+        "At": 372,
+        "Bytes": "88"
+      },
+      {
+        "At": 380,
+        "Bytes": "05"
+      },
+      {
+        "At": 756,
+        "Bytes": "06"
+      },
+      {
+        "At": 760,
+        "Bytes": "4D"
+      },
+      {
+        "At": 780,
+        "Bytes": "06"
+      },
+      {
+        "At": 784,
+        "Bytes": "4D"
+      },
+      {
+        "At": 804,
+        "Bytes": "06"
+      },
+      {
+        "At": 808,
+        "Bytes": "4D"
+      },
+      {
+        "At": 852,
+        "Bytes": "06"
+      },
+      {
+        "At": 856,
+        "Bytes": "4D"
+      }
+    ],
+    "Report": [
+      "- Wrong ESD-MissingMachine 852 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 756 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 780 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 804 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 852 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 756 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 780 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 804 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 852 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 756 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 780 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 804 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 852 State 0 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 756 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 780 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 804 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 852 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 756 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 780 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "- Wrong ESD-MissingMachine 804 State 1 of the machine 1 calls the machine 77, which is not in this file. The game will likely crash there, unless another file it has loaded has that machine.",
+      "25 of ESD-MissingMachine",
+      "loads"
     ]
   },
   {
@@ -1948,6 +2090,18 @@
     "As": "t000001000.esd",
     "File": "sb-gameread/esd/functions.esd",
     "Length": 1238,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no machines",
+    "Reader": "EsdGameReader",
+    "Game": "ER",
+    "As": "t000001000.esd",
+    "File": "sb-scripts/esd/long_3_empty.bin",
+    "Length": 180,
     "Edits": [],
     "Report": [
       "loads"

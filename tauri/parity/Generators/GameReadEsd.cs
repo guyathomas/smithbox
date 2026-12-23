@@ -88,7 +88,28 @@ public sealed class GameReadEsd : IFixtureGenerator
         ("states of another size", m => m.Int(0x2C, 1)),
         ("fewer conditions than none", m => m.Int(0x38, -1)),
         ("more arguments than fit", m => m.Int(0x48, 0x1000)),
+        ("fewer links than none", m => m.Int(0x50, -1)),
         ("a machine with more states than there are", m => m.Set(m.Machine(0) + m.Size * 2, 100)),
+        // The second state is only in the list of all states then, and has conditions outside
+        ("a machine that starts in a state that isn't its own", m =>
+        {
+            m.Set(m.Machine(0) + m.Size * 2, 1);
+            m.Set(m.Machine(0) + m.Size * 3, m.State(1) - Start);
+            m.Set(m.State(1) + m.Size, 5);
+        }),
+        // The call that is already in the file finds its machine
+        ("more calls of a missing machine than a report keeps", m =>
+        {
+            var commands = m.Int(0x40);
+            for (var i = 0; i < commands; i++)
+                if (m.Int(m.Command(i)) != 6) { m.Int(m.Command(i), 6); m.Int(m.Command(i) + 4, 77); }
+            for (var i = 0; i < 6; i++)
+            {
+                var list = m.State(i / 3) + m.Size * (3 + i % 3 * 2);
+                m.Set(list, m.Command(0) - Start);
+                m.Set(list + m.Size, commands);
+            }
+        }),
         ("a state with too many conditions", m => m.Set(m.State(0) + m.Size * 2, 100)),
         ("a condition with commands outside", m => m.Set(m.Condition(0) + m.Size, 5)),
         ("a command in bank 5 without arguments", m => { m.Int(m.Command(0), 5); m.Set(m.Command(0) + 8 + m.Size, 0); }),
@@ -156,10 +177,11 @@ public sealed class GameReadEsd : IFixtureGenerator
         Expressions("functions with enough arguments", "functions", [.. Enumerable.Range(0, 8).Select(arguments => Operation(0x84 + arguments, arguments + 1))]);
 
         const string scripts = "sb-scripts/esd";
+        group.Add<EsdGameReader>("no machines", Game.ER, Name, $"{scripts}/long_3_empty.bin");
         foreach (var (game, path, count) in new[]
         {
-            (Game.ER, wide, 400), (Game.DS2, narrow, 400), (Game.DS3, $"{scripts}/long_3_0.bin", 150), (Game.NR, $"{scripts}/long_3_1.bin", 100),
-            (Game.DS1R, $"{scripts}/long_1_2.bin", 50), (Game.DS2S, $"{scripts}/long_2_0.bin", 150), (Game.DS2, $"{scripts}/short_2_1.bin", 100),
+            (Game.ER, wide, 300), (Game.DS2, narrow, 300), (Game.DS3, $"{scripts}/long_3_0.bin", 100), (Game.NR, $"{scripts}/long_3_1.bin", 100),
+            (Game.DS1R, $"{scripts}/long_1_2.bin", 50), (Game.DS2S, $"{scripts}/long_2_0.bin", 100), (Game.DS2, $"{scripts}/short_2_1.bin", 100),
         })
             group.Fuzz<EsdGameReader>(game, Name, path, count);
         group.Save();

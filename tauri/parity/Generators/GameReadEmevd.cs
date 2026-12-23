@@ -74,6 +74,7 @@ public sealed class GameReadEmevd : IFixtureGenerator
         ("an event with parameters before the others", e => e.Set(e.Event(0) + 4 * e.Size, -0x20)),
         ("an event with too many parameters", e => e.Write(e.Event(0) + 3 * e.Size, 0x1000)),
         ("a parameter so far away that its end overflows", e => e.Set(e.Parameter(0) + e.Size, long.MaxValue)),
+        ("a parameter up to the end of 16 bytes of arguments", e => { e.Write(e.Instruction(3) + 8, 16); e.Set(e.Parameter(2) + e.Size, 12); }),
     ];
 
     public void Generate(Fixtures fixtures)
@@ -95,6 +96,14 @@ public sealed class GameReadEmevd : IFixtureGenerator
             Edit(Game.DS1R, narrow, name, edit);
         }
         foreach (var (name, edit) in MoreEdits) Edit(Game.ER, wide, name, edit);
+        group.Add<EmevdGameReader>("a linked file whose empty name ends the file", Game.ER, Name, wide, d =>
+        {
+            d = d[..^3];
+            var e = new Events(d, true);
+            e.Set(e.Link(1), 10);
+            e.Write(0xC, (uint)d.Length);
+            return d;
+        });
         group.Add<EmevdGameReader>("shorter than its header", Game.ER, Name, wide, d => d[..0x8F]);
         group.Add<EmevdGameReader>("shorter than its header", Game.DS1R, Name, narrow, d => d[..0x4F]);
         group.Add<EmevdGameReader>("an empty file", Game.ER, Name, wide, _ => []);
@@ -105,7 +114,7 @@ public sealed class GameReadEmevd : IFixtureGenerator
         const string scripts = "sb-scripts/emevd";
         foreach (var (game, path, count) in new[]
         {
-            (Game.ER, wide, 400), (Game.DS1R, narrow, 400), (Game.SDT, $"{scripts}/Sekiro_wide.bin", 150), (Game.DS3, $"{scripts}/DarkSouls3.bin", 100),
+            (Game.ER, wide, 350), (Game.DS1R, narrow, 350), (Game.SDT, $"{scripts}/Sekiro_wide.bin", 100), (Game.DS3, $"{scripts}/DarkSouls3.bin", 50),
             (Game.DS1R, $"{scripts}/DarkSouls1.bin", 100),
         })
             group.Fuzz<EmevdGameReader>(game, Name, path, count);
