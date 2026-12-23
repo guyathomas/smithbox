@@ -1,0 +1,1560 @@
+[
+  {
+    "Name": "version 2.0",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/88.btl",
+    "Length": 476,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.1",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.7",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.8",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/D8.btl",
+    "Length": 716,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "08"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.12",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/D8.btl",
+    "Length": 716,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.13",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.14",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0E"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.15",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/F0.btl",
+    "Length": 788,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.16",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.18",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "12"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.19",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "13"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 19, from a newer game. The newest this game knows is 18, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.19",
+    "Reader": "LightGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "13"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.20",
+    "Reader": "LightGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "14"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 20, from a newer game. The newest this game knows is 19, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 3.0",
+    "Reader": "LightGameReader",
+    "Game": "NR",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/88.btl",
+    "Length": 476,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Version 0 The file has version 3.0, which the game doesn't take. It would refuse the file or read nonsense, and no light of it would show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 2.18",
+    "Reader": "LightGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "12"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.19",
+    "Reader": "LightGameReader",
+    "Game": "AC6",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "13"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 19, from a newer game. The newest this game knows is 18, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.16",
+    "Reader": "LightGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.17",
+    "Reader": "LightGameReader",
+    "Game": "SDT",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "11"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 17, from a newer game. The newest this game knows is 16, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.6",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.7",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "07"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 7, from a newer game. The newest this game knows is 6, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.2",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.3",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 3, from a newer game. The newest this game knows is 2, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 3.0",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "03"
+      },
+      {
+        "At": 4,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Version 0 The file has version 3.0, which the game doesn't take. It would refuse the file or read nonsense, and no light of it would show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 2.2",
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.3",
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 3, from a newer game. The newest this game knows is 2, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.0",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/88.btl",
+    "Length": 476,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 2.15",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "0F"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Version 4 The file has version 15, from a newer game. The newest this game knows is 6, and it reads the lights as if they had that one.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 0.9",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/88.btl",
+    "Length": 476,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      },
+      {
+        "At": 4,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.2",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "01"
+      },
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Version 0 The file has version 1.1, which the game doesn't take. It would refuse the file or read nonsense, and no light of it would show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "version 0.9",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      },
+      {
+        "At": 4,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Version 0 The file has version 0.9, which the game doesn't take. It would refuse the file or read nonsense, and no light of it would show.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "lights of another size",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "10"
+      },
+      {
+        "At": 8,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 20 The lights take 200 bytes each, but the game reads them as 232 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "names whose end is not at a whole character",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "5C02"
+      },
+      {
+        "At": 436,
+        "Bytes": "01"
+      },
+      {
+        "At": 444,
+        "Bytes": "5C02"
+      },
+      {
+        "At": 664,
+        "Bytes": "01"
+      },
+      {
+        "At": 667,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 84 The name of light 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 444 The texture name of light 1 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file marked as loaded",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Format 24 The file is marked as already loaded, so the game would take its offsets for pointers and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more lights than the file has",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 8 The file should hold 4294967295 lights of 200 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "types without a light",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "02"
+      },
+      {
+        "At": 292,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Wrong BTL-Type 68 Light 0 has type 2 (directional), and the game only makes point and spot lights from this file. It won't show.",
+      "- Wrong BTL-Type 268 Light 1 has type 3, and the game only makes point and spot lights from this file. It won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "9C02"
+      },
+      {
+        "At": 284,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      },
+      {
+        "At": 484,
+        "Bytes": "F8FFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 84 The name of light 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 284 The name of light 1 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 484 The name of light 2 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "textures",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "01"
+      },
+      {
+        "At": 292,
+        "Bytes": "00"
+      },
+      {
+        "At": 436,
+        "Bytes": "01"
+      },
+      {
+        "At": 636,
+        "Bytes": "01"
+      },
+      {
+        "At": 644,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Texture 236 Light 0 is set to project a texture, but has no texture name. The game will crash. Set a name, or turn the projection off.",
+      "- Fatal BTL-Data 644 The texture name of light 2 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file marked as loaded",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Format 24 The file is marked as already loaded, so the game would take its offsets for pointers and crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more lights than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 8 The file should hold 4294967295 lights of 200 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "types without a light",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 92,
+        "Bytes": "02"
+      },
+      {
+        "At": 292,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Type 68 Light 0 has type 2 (directional), and the game only makes point and spot lights from this file. It won't show.",
+      "- Wrong BTL-Type 268 Light 1 has type 3, and the game only makes point and spot lights from this file. It won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "9C02"
+      },
+      {
+        "At": 284,
+        "Bytes": "FFFFFFFFFFFFFF7F"
+      },
+      {
+        "At": 484,
+        "Bytes": "F8FFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 84 The name of light 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 284 The name of light 1 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTL-Data 484 The name of light 2 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "textures",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C8.btl",
+    "Length": 668,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "01"
+      },
+      {
+        "At": 292,
+        "Bytes": "00"
+      },
+      {
+        "At": 436,
+        "Bytes": "01"
+      },
+      {
+        "At": 636,
+        "Bytes": "01"
+      },
+      {
+        "At": 644,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Texture 236 Light 0 is set to project a texture, but has no texture name. The game will crash. Set a name, or turn the projection off.",
+      "- Fatal BTL-Data 644 The texture name of light 2 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a file marked as loaded",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more lights than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 8 The file should hold 4294967295 lights of 192 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "types without a light",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "02"
+      },
+      {
+        "At": 280,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Notice BTL-Type 68 Light 0 has type 2 (directional), and the game only makes point and spot lights from this file. It won't show.",
+      "- Wrong BTL-Type 260 Light 1 has type 3, and the game only makes point and spot lights from this file. It won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "8402"
+      }
+    ],
+    "Report": [
+      "- Fatal BTL-Data 84 The name of light 0 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "textures",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10_00_00_00.btl",
+    "File": "sb-gameread/light/C0.btl",
+    "Length": 644,
+    "Edits": [
+      {
+        "At": 236,
+        "Bytes": "01"
+      },
+      {
+        "At": 428,
+        "Bytes": "01"
+      },
+      {
+        "At": 620,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a file of 59 bytes",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "a.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 59,
+    "Edits": [],
+    "Report": [
+      "- Fatal BTL-Format 0 The file is too short to be a light file of this game. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a game whose light files are not known",
+    "Reader": "LightGameReader",
+    "Game": "DS1R",
+    "As": "a.btl",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 59,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "a.btl.bak",
+    "File": "sb-gameread/light/E8.btl",
+    "Length": 764,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "a whole atlas",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Version 0 The file has version 1.1, but the game only takes 1.0. It would refuse the file, and the map would be lit wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more entries than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 8 The file should hold 1000 entries of 40 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "24"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 20 The entries take 36 bytes each, but the game reads them as 40 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 140,
+        "Bytes": "2C01"
+      },
+      {
+        "At": 188,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 140 The part or material name of entry 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTAB-Data 180 The part or material name of entry 1 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a whole atlas",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Version 0 The file has version 1.1, but the game only takes 1.0. It would refuse the file, and the map would be lit wrong.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more entries than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 8 The file should hold 1000 entries of 28 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "entries of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "24"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 20 The entries take 36 bytes each, but the game reads them as 28 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [
+      {
+        "At": 140,
+        "Bytes": "FC"
+      },
+      {
+        "At": 172,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTAB-Data 140 The part or material name of entry 0 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTAB-Data 168 The part or material name of entry 1 is not in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a whole atlas",
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le32.bin",
+    "Length": 252,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an atlas in a game without",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an atlas in a game without",
+    "Reader": "LightGameReader",
+    "Game": "NR",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an atlas in a game without",
+    "Reader": "LightGameReader",
+    "Game": "AC6",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an atlas in a game without",
+    "Reader": "LightGameReader",
+    "Game": "SDT",
+    "As": "m10.btab",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 300,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a short atlas in a game without",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10.BTAB",
+    "File": "sb-assets/btab/le64.bin",
+    "Length": 59,
+    "Edits": [],
+    "Report": [
+      "- Fatal BTL-Format 0 The file is too short to be a light file of this game. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "probes in a game without",
+    "Reader": "LightGameReader",
+    "Game": "ER",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "whole probes",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "01"
+      },
+      {
+        "At": 4,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 20 The probe groups take 152 bytes each, but the game reads them as 72 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups and probes outside",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "1C07"
+      },
+      {
+        "At": 764,
+        "Bytes": "00000000FFFFFF7F"
+      },
+      {
+        "At": 908,
+        "Bytes": "1C07"
+      },
+      {
+        "At": 916,
+        "Bytes": "01000000"
+      },
+      {
+        "At": 972,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 768 The 2147483647 probes of group 0 don't fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 908 The name of probe group 1 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 920 The 1 probes of group 1 don't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "probes of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 24 The light probes take 32 bytes each, but the game reads them as 72 bytes. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 20 The probe groups take 32 bytes each, but the game reads them as 152 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more groups than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls3.bin",
+    "Length": 1820,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 8 The file should hold 1000 probe groups of 152 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "whole probes",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/Bloodborne.bin",
+    "Length": 1260,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/Bloodborne.bin",
+    "Length": 1260,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "groups and probes outside",
+    "Reader": "LightGameReader",
+    "Game": "DS3",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/Bloodborne.bin",
+    "Length": 1260,
+    "Edits": [
+      {
+        "At": 756,
+        "Bytes": "EC04"
+      },
+      {
+        "At": 764,
+        "Bytes": "00000000FFFFFF7F"
+      },
+      {
+        "At": 828,
+        "Bytes": "EC04"
+      },
+      {
+        "At": 836,
+        "Bytes": "01000000"
+      },
+      {
+        "At": 892,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 768 The 2147483647 probes of group 0 don't fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 828 The name of probe group 1 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 840 The 1 probes of group 1 don't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "whole probes",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "version 1.1",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Version 0 The file has version 1.1, which the game refuses. The light probes of the map would be missing.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups and probes outside",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [
+      {
+        "At": 360,
+        "Bytes": "2803"
+      },
+      {
+        "At": 364,
+        "Bytes": "00000000FFFFFF7F"
+      },
+      {
+        "At": 424,
+        "Bytes": "2803"
+      },
+      {
+        "At": 428,
+        "Bytes": "01000000"
+      },
+      {
+        "At": 484,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 368 The 2147483647 probes of group 0 don't fit in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 424 The name of probe group 1 is not in the file. The game doesn't check this and will likely crash.",
+      "- Fatal BTPB-Data 432 The 1 probes of group 1 don't fit in the file. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "probes of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 24 The light probes take 32 bytes each, but the game reads them as 28 bytes. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups of another size",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "20"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 20 The probe groups take 32 bytes each, but the game reads them as 64 bytes because of the file's version. It would read nonsense, and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more groups than the file has",
+    "Reader": "LightGameReader",
+    "Game": "DS2S",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "E803"
+      }
+    ],
+    "Report": [
+      "- Fatal BTPB-Data 8 The file should hold 1000 probe groups of 64 bytes each, but it is shorter. The game doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "whole probes",
+    "Reader": "LightGameReader",
+    "Game": "DS2",
+    "As": "m10.btpb",
+    "File": "sb-mapfiles/btpb/DarkSouls2LE.bin",
+    "Length": 808,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  }
+]

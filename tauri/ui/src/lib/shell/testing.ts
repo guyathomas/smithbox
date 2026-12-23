@@ -15,6 +15,8 @@ export interface FakeProgram {
   unsaved: Record<ProjectId, UnsavedFile[]>
   /** Names of files that can't be saved. */
   broken: Set<string>
+  /** Names of files that are held back until the user decides. */
+  held: Set<string>
   saving: boolean
   /** tauri-layout.json */
   layout: string | null
@@ -49,7 +51,7 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
   }
   const saveFiles = (project: ProjectId, which: (file: UnsavedFile) => boolean) => {
     const files = program.unsaved[project]!.filter(which)
-    const failed = files.filter((file) => program.broken.has(file.name))
+    const failed = files.filter(({ name }) => program.broken.has(name) || program.held.has(name))
     program.setUnsaved(
       project,
       program.unsaved[project]!.filter((file) => !which(file) || failed.includes(file)),
@@ -58,7 +60,9 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
       saved: files.filter((file) => !failed.includes(file)).map((file) => file.name),
       failed: failed.map(({ name }) => ({
         name,
-        error: { code: 'Io' as const, message: 'Another program has the file open.', details: `Param/${name}` },
+        error: program.held.has(name)
+          ? { code: 'Held' as const, message: `${name} was not saved, as the game can't load it.`, details: null }
+          : { code: 'Io' as const, message: 'Another program has the file open.', details: `Param/${name}` },
       })),
       warnings: [],
     }
@@ -78,6 +82,7 @@ export function fakeProgram(more: MockHandlers = {}): FakeProgram {
     editors: {},
     unsaved: {},
     broken: new Set(),
+    held: new Set(),
     saving: false,
     layout: null,
     settings: {},

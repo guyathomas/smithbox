@@ -1,0 +1,3274 @@
+[
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "SDT",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "DS3",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/ds3.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "DS2S",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "DS2",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/ds3.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x1000C, not Elden Ring's 0x1000D. The game doesn't check it, and reads the file as if it were its own version.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x1000B, not Elden Ring's 0x1000D. The game doesn't check it, and reads the file as if it were its own version.",
+      "- Fatal TAE-Pointer 32 The offset of the animation list (0x10002) is outside the file (0x40C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "as C# writes it",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x1000D, not Dark Souls Remastered's 0x1000B. The game doesn't check it, and reads the file as if it were its own version.",
+      "- Fatal TAE-Header 32 Header values 0x20 and 0x22 are 80 and 0. The game needs at least 2 and 1, and stops with an error otherwise.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x10009, not Elden Ring's 0x1000D. The game doesn't check it, and reads the file as if it were its own version.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x10009, not Dark Souls Remastered's 0x1000B. The game doesn't check it, and reads the file as if it were its own version.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 24 The file says it has no animation list, so the game ignores every animation in it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 20 The file says it has no animation list, so the game finds no animation in it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no offset of the animation list",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Header 32 The file has no animation list where it says there is one. The game will likely crash when it looks up an animation.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 24 The file says it has 1 of animation lists, but not where they are. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more animation lists than fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 80 The file says it has 4294967295 animation lists, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more animation lists than fit",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 24 The file says it has 4294967295 of animation lists, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two animation lists",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 24 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Pointer 144 The offset of the animation ID ranges (0x30D4000030D40) is outside the file (0x680 bytes). The game will likely crash.",
+      "- Fatal TAE-Shared 88 The data holding the offset of the skeleton and SIB names is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 136 The data holding the offset of the list of animation lists is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two animation lists",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 20 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Count 120 The file says it has 128 of animations, but not where they are. The game will likely crash.",
+      "- Fatal TAE-Pointer 128 The offset of the skeleton and SIB names (0x30D40) is outside the file (0x40C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many entries in the list of lists",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 128,
+        "Bytes": "00"
+      },
+      {
+        "At": 130,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 144 The file says it has 65536 entries in the list of animation lists, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many entries in the list of lists",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 112,
+        "Bytes": "00"
+      },
+      {
+        "At": 114,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 116 The file says it has 65536 of entries in the list of animation lists, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "the list of lists has no offset",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 136,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "the list of lists has no offset",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 116,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 116 The file says it has 1 of entries in the list of animation lists, but not where they are. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 88 The file says it has 4 animations but not where they are. The game will likely crash.",
+      "- Fatal TAE-Range 352 The animation ID range 0 to 2 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Fatal TAE-Range 368 The animation ID range 100 to 100 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Wrong TAE-NotFound 0 Animation 541409620 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 16 Animation 64 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 32 Animation 80 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 48 Animation 21 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the animations",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 88 The file says it has 4 of animations, but not where they are. The game will likely crash.",
+      "- Fatal TAE-Range 248 The animation ID range 0 to 2 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Fatal TAE-Range 260 The animation ID range 100 to 100 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an animation without data",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 296,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoData 296 Animation 1 has no data. The game treats it as if it were not in the file.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation without data",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoData 220 Animation 1 has no data. The game treats it as if it were not in the file.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation with data outside",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 296,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 296 The offset of animation 1's data (0x7FFFFFF0) is outside the file (0x680 bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an animation with data outside",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 220 The offset of animation 1's data (0x7FFFFFF0) is outside the file (0x40C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two animations with the same data",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 296,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Shared 384 The data holding the offset of animation 1's events is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 400 The data holding the offset of animation 1's times is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 408 The data holding the offset of animation 1's source info is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 392 The data holding the offset of animation 1's event groups is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two animations with the same data",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "10"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Shared 276 The data holding the offset of events in animation 1 is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 284 The data holding the offset of event groups in animation 1 is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 292 The data holding the offset of animation 1's times is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "- Fatal TAE-Shared 296 The data holding the offset of animation 1's source info is used in two places. The game converts it once for each use, which breaks it: it will likely crash when it loads this file.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the ID ranges",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 344,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 344 The file says it has 2 animation ID ranges but not where they are. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the ID ranges",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 244,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 244 The file says it has 2 of animation ID ranges, but not where they are. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a backwards ID range",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 352,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Range 352 The animation ID range 9 to 2 is backwards, so the game finds nothing in it.",
+      "- Wrong TAE-NotFound 272 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 288 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 304 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a backwards ID range",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 248,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Range 248 The animation ID range 9 to 2 is backwards, so the game finds nothing in it.",
+      "- Wrong TAE-NotFound 208 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 216 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 224 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an ID range that is too long",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 356,
+        "Bytes": "5A"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Range 352 The animation ID range 0 to 90 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Wrong TAE-NotFound 272 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 288 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 304 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an ID range that is too long",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 252,
+        "Bytes": "5A"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Range 248 The animation ID range 0 to 90 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Wrong TAE-NotFound 208 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 216 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 224 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "animations in another order",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 272,
+        "Bytes": "01"
+      },
+      {
+        "At": 288,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 272 Looking up animation 1 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 288 Looking up animation 0 gives animation 1 instead, so the game plays the wrong events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "animations in another order",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 208,
+        "Bytes": "01"
+      },
+      {
+        "At": 216,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 208 Looking up animation 1 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 216 Looking up animation 0 gives animation 1 instead, so the game plays the wrong events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation twice",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 288,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Duplicate 288 Animation 0 is in the file twice. The game only uses the first.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an animation twice",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 216,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Duplicate 216 Animation 0 is in the file twice. The game only uses the first.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 104,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 104 The offset of the skeleton and SIB names (0x7FFFFFF0) is outside the file (0x680 bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "names outside",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 96 The offset of the skeleton and SIB names (0x7FFFFFF0) is outside the file (0x40C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many events",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 416,
+        "Bytes": "01"
+      },
+      {
+        "At": 418,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventCount 416 Animation 0 has 65537 events, and the game can only read 65,535. It will likely crash when it reaches the others.",
+      "- Fatal TAE-EventIndex 996 An event group in animation 0 points at something that is not an event (0x2C8). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1024 An event group in animation 0 points at something that is not an event (0x2E0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1028 An event group in animation 0 points at something that is not an event (0x2F8). The game will likely crash when it plays the animation.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "too many events",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 272,
+        "Bytes": "01"
+      },
+      {
+        "At": 274,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventCount 272 Animation 0 has 65537 events, and the game can only read 65,535. It will likely crash when it reaches the others.",
+      "- Fatal TAE-EventIndex 638 An event group in animation 0 points at something that is not an event (0x1D6). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 650 An event group in animation 0 points at something that is not an event (0x1E2). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 654 An event group in animation 0 points at something that is not an event (0x1EE). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the events",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 384,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 384 Animation 0 says it has 4 events, but not where they are. The game will likely crash.",
+      "- Fatal TAE-EventIndex 992 An event group in animation 0 points at something that is not an event (0x2B0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 996 An event group in animation 0 points at something that is not an event (0x2C8). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1024 An event group in animation 0 points at something that is not an event (0x2E0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1028 An event group in animation 0 points at something that is not an event (0x2F8). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-EventCount 0 An event group in animation 0 has -72057593496518316 events, and the game can only read 65,535. The others never run.",
+      "- Fatal TAE-Count 7146825646093 The file says it has 16724 events in an event group of animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the events",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 276,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 276 The file says it has 4 of events in animation 0, but not where they are. The game will likely crash.",
+      "- Fatal TAE-EventIndex 634 An event group in animation 0 points at something that is not an event (0x1CA). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 638 An event group in animation 0 points at something that is not an event (0x1D6). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 650 An event group in animation 0 points at something that is not an event (0x1E2). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 654 An event group in animation 0 points at something that is not an event (0x1EE). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more events than fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 416,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 688 The file says it has 4096 events in animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "- Fatal TAE-EventIndex 992 An event group in animation 0 points at something that is not an event (0x2B0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 996 An event group in animation 0 points at something that is not an event (0x2C8). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1024 An event group in animation 0 points at something that is not an event (0x2E0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1028 An event group in animation 0 points at something that is not an event (0x2F8). The game will likely crash when it plays the animation.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more events than fit",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 272,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 276 The file says it has 4096 of events in animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "- Fatal TAE-EventIndex 634 An event group in animation 0 points at something that is not an event (0x1CA). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 638 An event group in animation 0 points at something that is not an event (0x1D6). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 650 An event group in animation 0 points at something that is not an event (0x1E2). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 654 An event group in animation 0 points at something that is not an event (0x1EE). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no source info",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 408,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-SourceType 408 Animation 0 has no source info. The game never runs the events of such an animation.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no source info",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 296,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another source type",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 576,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-SourceType 576 Animation 0 has the unknown source type 2. The game never runs its events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "another source type",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 384,
+        "Bytes": "02"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import from nowhere",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 1512,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoSource 1504 Animation 2 is set to import another animation, but not which one. It gets no events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import from nowhere",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 936,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a source without source info",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 584,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a source without source info",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 388,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-NoSource 388 Animation 0 has a source type but no source info. The game reads it anyway and crashes.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a time that is not a number",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 658,
+        "Bytes": "C0FF"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Time 688 Event 17 in animation 0 has a time that is not a number. The game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a time that is not a number",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 436,
+        "Bytes": "C0FF"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Time 458 Event 17 in animation 0 has a time that is not a number. The game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event that ends before it starts",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 660,
+        "Bytes": "DFE9F642"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Time 712 Event 101 in animation 0 ends (1.5s) before it starts (123.457s). The game only runs it if a frame happens to cover both times.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event that ends before it starts",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 438,
+        "Bytes": "DFE9F642"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Time 470 Event 101 in animation 0 ends (1.5s) before it starts (123.457s). The game only runs it if a frame happens to cover both times.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event without data",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 728,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventData 712 An event at 0.5s in animation 0 has no type or parameters. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event without data",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 478,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventData 470 An event at 0.5s in animation 0 has no type or parameters. The game ignores it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoParameters 824 Event 101 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 534,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoParameters 534 Event 101 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "event 16 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 816,
+        "Bytes": "10"
+      },
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoParameters 824 Event 16 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "event 16 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 530,
+        "Bytes": "10"
+      },
+      {
+        "At": 534,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-NoParameters 534 Event 16 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "event 17 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 816,
+        "Bytes": "11"
+      },
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-NoParameters 824 Event 17 in animation 0 has no parameters. The game will crash when it loads the animations.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "event 17 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 530,
+        "Bytes": "11"
+      },
+      {
+        "At": 534,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoParameters 534 Event 17 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no offset of the event groups",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 392,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 392 Animation 0 says it has 2 event groups, but not where they are. The game will likely crash.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 736 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 760 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of the event groups",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 284,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 284 The file says it has 2 of event groups in animation 0, but not where they are. The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more event groups than fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 420,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 912 The file says it has 4096 event groups in animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 736 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 760 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more event groups than fit",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 280,
+        "Bytes": "0010"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 284 The file says it has 4096 of event groups in animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no event groups",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 420,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 736 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 760 An event in animation 0 is in no event group, so the game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no event groups",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 280,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with too many events",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 912,
+        "Bytes": "01"
+      },
+      {
+        "At": 914,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-EventCount 912 An event group in animation 0 has 65537 events, and the game can only read 65,535. The others never run.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with too many events",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 602,
+        "Bytes": "01"
+      },
+      {
+        "At": 604,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group of what is no event",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 992,
+        "Bytes": "4400"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 992 An event group in animation 0 points at something that is not an event (0x44). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group of what is no event",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 634,
+        "Bytes": "4400"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 634 An event group in animation 0 points at something that is not an event (0x44). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with the events of another",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 920,
+        "Bytes": "B005"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Notice TAE-EventTwice 1456 An event in animation 1 is listed by event groups more than once. The game runs it once for each.",
+      "- Notice TAE-EventTwice 1460 An event in animation 1 is listed by event groups more than once. The game runs it once for each.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with the events of another",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 606,
+        "Bytes": "8C03"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 908 An event group in animation 0 points at something that is not an event (0x2DC). The game will likely crash when it plays the cutscene.",
+      "- Fatal TAE-EventIndex 912 An event group in animation 0 points at something that is not an event (0x2E8). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with data outside",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 928,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 928 The offset of an event group's data in animation 0 (0x7FFFFFF0) is outside the file (0x680 bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with data outside",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 610,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 610 The offset of an event group's data in animation 0 (0x7FFFFFF0) is outside the file (0x40C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no offset of animations that wouldn't fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "00"
+      },
+      {
+        "At": 86,
+        "Bytes": "01"
+      },
+      {
+        "At": 88,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 88 The file says it has 65536 animations but not where they are. The game will likely crash.",
+      "- Wrong TAE-NotFound 0 Animation 541409620 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 16 Animation 64 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 32 Animation 80 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 48 Animation 21 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 64 Animation 33619969 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 80 Animation 200000 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 96 Animation 336 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 112 Animation 4 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-Duplicate 128 Animation 1 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-NotFound 144 Animation 200000 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-Duplicate 160 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-NotFound 176 Animation 208 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-Duplicate 192 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-NotFound 208 Animation 3145827 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 224 Animation 116 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 240 Animation 3145827 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 256 Animation 98 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-Duplicate 336 Animation 2 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 352 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 368 Animation 100 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-NotFound 384 Animation 688 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 400 Animation 656 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 416 Animation 4 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 432 Animation 1152 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 448 Animation 1120 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 464 Animation 4 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-Duplicate 480 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 496 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 512 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 528 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 544 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 560 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 576 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 608 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 656 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 800 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 832 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 864 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 896 Animation 0 is in the file twice. The game only uses the first.",
+      "- Wrong TAE-Duplicate 912 Animation 2 is in the file twice. The game only uses the first.",
+      "- Fatal OutOfBounds 1664 The file points to data outside itself: 0x4 bytes at 0x680 are outside the file (0x680 bytes). The game doesn't check this, so it will likely crash.",
+      "36 of TAE-Duplicate",
+      "64 of TAE-NotFound",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group without an offset",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 920,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 920 An event group in animation 0 says it has 2 events, but not where they are. The game will likely crash.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event without times",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 712,
+        "Bytes": "0000"
+      },
+      {
+        "At": 720,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more animations than fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "00"
+      },
+      {
+        "At": 86,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 272 The file says it has 65536 animations, but they don't fit in it. The game reads past the end and will likely crash.",
+      "- Fatal TAE-Range 352 The animation ID range 0 to 2 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Fatal TAE-Range 368 The animation ID range 100 to 100 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "more ID ranges than fit",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 336,
+        "Bytes": "00"
+      },
+      {
+        "At": 338,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 352 The file says it has 65536 animation ID ranges, but they don't fit in it. The game reads past the end and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Range 352 The animation ID range 0 to 2 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Fatal TAE-Range 368 The animation ID range 100 to 100 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no ID ranges",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 96,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 272 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 288 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 304 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 320 Animation 100 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an ID range that starts between animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 360,
+        "Bytes": "14"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Range 352 The animation ID range 0 to 2 covers more than the animations in the file. The game will read unrelated data as an animation and likely crash.",
+      "- Wrong TAE-NotFound 272 Animation 0 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 288 Animation 1 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "- Wrong TAE-NotFound 304 Animation 2 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with fewer than no events",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 912,
+        "Bytes": "FFFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-EventCount 912 An event group in animation 0 has -1 events, and the game can only read 65,535. The others never run.",
+      "- Fatal TAE-Count 992 The file says it has 65535 events in an event group of animation 0, but they don't fit in it. The game reads past the end and will likely crash.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with one event less",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 912,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "another version",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Version 8 The format version is 0x10009, not Nightreign's 0x1000D. The game doesn't check it, and reads the file as if it were its own version.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two animations with the same data",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 280,
+        "Bytes": "70"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "an event without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 808,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoParameters 808 Event 101 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no offset of the event groups",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 376,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Count 376 Animation 0 says it has 2 event groups, but not where they are. The game will likely crash.",
+      "- Wrong TAE-NoEventGroup 672 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 720 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 744 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with too many events",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 896,
+        "Bytes": "01"
+      },
+      {
+        "At": 898,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-EventCount 896 An event group in animation 0 has 65537 events, and the game can only read 65,535. The others never run.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group of what is no event",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 992,
+        "Bytes": "4400"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 992 An event group in animation 0 points at something that is not an event (0x44). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 672 An event in animation 0 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with the events of another",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 904,
+        "Bytes": "D005"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventGroup 672 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Notice TAE-EventTwice 1488 An event in animation 1 is listed by event groups more than once. The game runs it once for each.",
+      "- Notice TAE-EventTwice 1496 An event in animation 1 is listed by event groups more than once. The game runs it once for each.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with one event less",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 896,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "event 16 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "SDT",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 816,
+        "Bytes": "10"
+      },
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-NoParameters 824 Event 16 in animation 0 has no parameters. The game will crash when it loads the animations.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "event 17 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "SDT",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 816,
+        "Bytes": "11"
+      },
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-NoParameters 824 Event 17 in animation 0 has no parameters. The game will crash when it loads the animations.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "event 17 without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "SDT",
+    "As": "c0000.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 816,
+        "Bytes": "11"
+      },
+      {
+        "At": 824,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-NoParameters 824 Event 17 in animation 0 has no parameters. The game will crash when it loads the animations.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an event without parameters",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "scn180000.remobnd",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 534,
+        "Bytes": "0000"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-NoParameters 534 Event 101 in animation 0 has no parameters. The game ignores the event.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two animations with the same data",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 296,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS2S",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animation list",
+    "Reader": "TaeGameReader",
+    "Game": "DS2",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group that points between events",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 634,
+        "Bytes": "CE"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 634 An event group in animation 0 points at something that is not an event (0x1CE). The game will likely crash when it plays the cutscene.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an import of no animation",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 1528,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NoSource 1504 Animation 2 is set to import another animation, but not which one. It gets no events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import of no animation",
+    "Reader": "TaeGameReader",
+    "Game": "DS3",
+    "As": "c0000.tae",
+    "File": "sb-gameread/tae/ds3.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 1528,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-NoSource 1504 Animation 2 is set to import another animation, but not which one. It gets no events.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an import of no animation",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a link to another time act",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 292,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "data that is marked as loaded",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 476,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no file info",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "file info outside",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a link to another time act",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 292,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Link 292 Animation 1 points at an animation in another time act, which none of Armored Core VI's own files do. It was not checked.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "data that is marked as loaded",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 476,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Marked 476 Animation 1 is marked as already loaded (byte 0x2C is 128). The game then leaves its offsets as they are, and will likely crash when it uses them.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no file info",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "file info outside",
+    "Reader": "TaeGameReader",
+    "Game": "AC6",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a link to another time act",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 276,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Link 276 Animation 1 points at an animation in another time act, which none of Nightreign's own files do. It was not checked.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "data that is marked as loaded",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 460,
+        "Bytes": "80"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Marked 460 Animation 1 is marked as already loaded (byte 0x2C is 128). The game then leaves its offsets as they are, and will likely crash when it uses them.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no file info",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Header 16 The file has event groups but no file info. The game will crash when it loads it.",
+      "- Fatal TAE-Header 16 The file has event groups but no file info. The game will crash when it loads it.",
+      "- Wrong TAE-NoEventGroup 672 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 720 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 744 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1168 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1192 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1216 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1240 An event in animation 1 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "file info outside",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 16,
+        "Bytes": "F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Pointer 16 The offset of the file info (0x7FFFFFF0) is outside the file (0x6B0 bytes). The game will likely crash.",
+      "- Fatal TAE-EventIndex 996 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1044 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 744 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Fatal TAE-EventIndex 1492 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1540 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 1192 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1240 An event in animation 1 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "wide groups that are marked as narrow",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/wide_groups.tae",
+    "Length": 1712,
+    "Edits": [
+      {
+        "At": 73,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 996 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1044 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 696 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 744 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Fatal TAE-EventIndex 1492 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1540 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 1192 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1240 An event in animation 1 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "narrow groups that are marked as wide",
+    "Reader": "TaeGameReader",
+    "Game": "NR",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 73,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-EventIndex 992 An event group in animation 0 points at something that is not an event (0x2C8000002B0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1000 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1024 An event group in animation 0 points at something that is not an event (0x2F8000002E0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1032 An event group in animation 0 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 688 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 712 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 736 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 760 An event in animation 0 is in no event group, so the game never runs it.",
+      "- Fatal TAE-EventIndex 1456 An event group in animation 1 points at something that is not an event (0x49800000480). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1464 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1488 An event group in animation 1 points at something that is not an event (0x4C8000004B0). The game will likely crash when it plays the animation.",
+      "- Fatal TAE-EventIndex 1496 An event group in animation 1 points at something that is not an event (0x0). The game will likely crash when it plays the animation.",
+      "- Wrong TAE-NoEventGroup 1152 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1176 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1200 An event in animation 1 is in no event group, so the game never runs it.",
+      "- Wrong TAE-NoEventGroup 1224 An event in animation 1 is in no event group, so the game never runs it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a first number that is too low",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 32,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Header 32 Header values 0x20 and 0x22 are 1 and 1. The game needs at least 2 and 1, and stops with an error otherwise.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a second number that is too low",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 34,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Header 32 Header values 0x20 and 0x22 are 2 and 0. The game needs at least 2 and 1, and stops with an error otherwise.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with a smaller size",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "0B"
+      }
+    ],
+    "Report": [
+      "- Fatal TAE-Size 12 The header says the file is 0x40B bytes long, but it has 0x40C. The game only copies what the header says, so the end is missing and it will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a header with a larger size",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "1C"
+      }
+    ],
+    "Report": [
+      "- Notice TAE-Size 12 The header says the file is 0x41C bytes long, but it has 0x40C. The game copies unrelated memory after its end.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "an empty file",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 0,
+    "Edits": [],
+    "Report": [
+      "- Notice TAE-Empty 0 The file is empty, so the game passes over it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "shorter than the header",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 55,
+    "Edits": [],
+    "Report": [
+      "- Fatal TAE-Header 0 The file is too short to hold its header. The game will read past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its first bytes",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "A00.TAE",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal TAE-Header 0 The file is too short to hold its header. The game will read past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its first bytes, with another name",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.bin",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.bin",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no time act",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1664,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "an empty file",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 0,
+    "Edits": [],
+    "Report": [
+      "- Notice TAE-Empty 0 The file is empty, so the game passes over it.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "shorter than the header",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 55,
+    "Edits": [],
+    "Report": [
+      "- Fatal TAE-Header 0 The file is too short to hold its header. The game will read past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its first bytes",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "A00.TAE",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "- Fatal TAE-Header 0 The file is too short to hold its header. The game will read past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "shorter than its first bytes, with another name",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.bin",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 3,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "another name",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.bin",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "no time act",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1036,
+    "Edits": [
+      {
+        "At": 0,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "two lists with animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/sekiro.tae",
+    "Length": 1792,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "0007"
+      },
+      {
+        "At": 24,
+        "Bytes": "02"
+      },
+      {
+        "At": 32,
+        "Bytes": "8006"
+      },
+      {
+        "At": 1664,
+        "Bytes": "400D03000400000010010000000000005001000000000000A000000000000000040000000000000080010000000000000000000002000000E0060000000000000000000000000000000000000000000000000000000000000000000000000000F4010000000000000000000000000000F501000000000000F0FFFF7F00000000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 24 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Pointer 1784 The offset of animation 501's data (0x7FFFFFF0) is outside the file (0x700 bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two lists with animations",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first.tae",
+    "Length": 1116,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "5C"
+      },
+      {
+        "At": 20,
+        "Bytes": "02"
+      },
+      {
+        "At": 24,
+        "Bytes": "0C04"
+      },
+      {
+        "At": 1036,
+        "Bytes": "400D030004000000D0000000F00000009000000004000000100100000000000000000000020000004C0400000000000000000000000000000000000000000000F401000000000000F5010000F0FFFF7F"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-Header 20 The file has 2 animation lists, and the game only uses the first.",
+      "- Fatal TAE-Pointer 1112 The offset of animation 501's data (0x7FFFFFF0) is outside the file (0x45C bytes). The game will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "22 animations",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/many.tae",
+    "Length": 4576,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "ID ranges that overlap",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/many.tae",
+    "Length": 4576,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "06"
+      },
+      {
+        "At": 352,
+        "Bytes": "BE02"
+      },
+      {
+        "At": 644,
+        "Bytes": "05"
+      },
+      {
+        "At": 660,
+        "Bytes": "69"
+      },
+      {
+        "At": 664,
+        "Bytes": "10"
+      },
+      {
+        "At": 676,
+        "Bytes": "CD"
+      },
+      {
+        "At": 680,
+        "Bytes": "10"
+      },
+      {
+        "At": 692,
+        "Bytes": "31"
+      },
+      {
+        "At": 696,
+        "Bytes": "10"
+      },
+      {
+        "At": 708,
+        "Bytes": "95"
+      },
+      {
+        "At": 712,
+        "Bytes": "10"
+      },
+      {
+        "At": 724,
+        "Bytes": "F9"
+      },
+      {
+        "At": 728,
+        "Bytes": "10"
+      },
+      {
+        "At": 740,
+        "Bytes": "5D"
+      },
+      {
+        "At": 744,
+        "Bytes": "10"
+      },
+      {
+        "At": 756,
+        "Bytes": "C1"
+      },
+      {
+        "At": 760,
+        "Bytes": "10"
+      },
+      {
+        "At": 772,
+        "Bytes": "25"
+      },
+      {
+        "At": 776,
+        "Bytes": "10"
+      },
+      {
+        "At": 788,
+        "Bytes": "89"
+      },
+      {
+        "At": 792,
+        "Bytes": "10"
+      },
+      {
+        "At": 804,
+        "Bytes": "ED"
+      },
+      {
+        "At": 808,
+        "Bytes": "10"
+      },
+      {
+        "At": 820,
+        "Bytes": "51"
+      },
+      {
+        "At": 824,
+        "Bytes": "10"
+      },
+      {
+        "At": 836,
+        "Bytes": "B5"
+      },
+      {
+        "At": 840,
+        "Bytes": "10"
+      },
+      {
+        "At": 852,
+        "Bytes": "19"
+      },
+      {
+        "At": 856,
+        "Bytes": "10"
+      },
+      {
+        "At": 868,
+        "Bytes": "7D"
+      },
+      {
+        "At": 872,
+        "Bytes": "10"
+      },
+      {
+        "At": 884,
+        "Bytes": "E1"
+      },
+      {
+        "At": 888,
+        "Bytes": "1001"
+      },
+      {
+        "At": 900,
+        "Bytes": "45"
+      },
+      {
+        "At": 905,
+        "Bytes": "01"
+      },
+      {
+        "At": 916,
+        "Bytes": "A9"
+      },
+      {
+        "At": 920,
+        "Bytes": "1001"
+      },
+      {
+        "At": 932,
+        "Bytes": "0D"
+      },
+      {
+        "At": 936,
+        "Bytes": "1001"
+      },
+      {
+        "At": 948,
+        "Bytes": "71"
+      },
+      {
+        "At": 952,
+        "Bytes": "1001"
+      },
+      {
+        "At": 964,
+        "Bytes": "D5"
+      },
+      {
+        "At": 968,
+        "Bytes": "1001"
+      },
+      {
+        "At": 980,
+        "Bytes": "39"
+      },
+      {
+        "At": 984,
+        "Bytes": "1001"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 288 Looking up animation 100 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 304 Looking up animation 200 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 320 Looking up animation 300 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 336 Looking up animation 400 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 352 Animation 702 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two ID ranges with the same animation",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/many.tae",
+    "Length": 4576,
+    "Edits": [
+      {
+        "At": 688,
+        "Bytes": "C800"
+      },
+      {
+        "At": 692,
+        "Bytes": "D200"
+      },
+      {
+        "At": 696,
+        "Bytes": "10"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 320 Animation 300 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "22 animations",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first_many.tae",
+    "Length": 2824,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "ID ranges that overlap",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first_many.tae",
+    "Length": 2824,
+    "Edits": [
+      {
+        "At": 84,
+        "Bytes": "06"
+      },
+      {
+        "At": 248,
+        "Bytes": "BE02"
+      },
+      {
+        "At": 396,
+        "Bytes": "05"
+      },
+      {
+        "At": 408,
+        "Bytes": "69"
+      },
+      {
+        "At": 412,
+        "Bytes": "D0"
+      },
+      {
+        "At": 420,
+        "Bytes": "CD"
+      },
+      {
+        "At": 424,
+        "Bytes": "D0"
+      },
+      {
+        "At": 432,
+        "Bytes": "31"
+      },
+      {
+        "At": 436,
+        "Bytes": "D0"
+      },
+      {
+        "At": 444,
+        "Bytes": "95"
+      },
+      {
+        "At": 448,
+        "Bytes": "D0"
+      },
+      {
+        "At": 456,
+        "Bytes": "F9"
+      },
+      {
+        "At": 460,
+        "Bytes": "D0"
+      },
+      {
+        "At": 468,
+        "Bytes": "5D"
+      },
+      {
+        "At": 472,
+        "Bytes": "D000"
+      },
+      {
+        "At": 480,
+        "Bytes": "C1"
+      },
+      {
+        "At": 484,
+        "Bytes": "D000"
+      },
+      {
+        "At": 492,
+        "Bytes": "25"
+      },
+      {
+        "At": 496,
+        "Bytes": "D000"
+      },
+      {
+        "At": 504,
+        "Bytes": "89"
+      },
+      {
+        "At": 508,
+        "Bytes": "D000"
+      },
+      {
+        "At": 516,
+        "Bytes": "ED"
+      },
+      {
+        "At": 520,
+        "Bytes": "D000"
+      },
+      {
+        "At": 528,
+        "Bytes": "51"
+      },
+      {
+        "At": 532,
+        "Bytes": "D000"
+      },
+      {
+        "At": 540,
+        "Bytes": "B5"
+      },
+      {
+        "At": 544,
+        "Bytes": "D000"
+      },
+      {
+        "At": 552,
+        "Bytes": "19"
+      },
+      {
+        "At": 556,
+        "Bytes": "D000"
+      },
+      {
+        "At": 564,
+        "Bytes": "7D"
+      },
+      {
+        "At": 568,
+        "Bytes": "D000"
+      },
+      {
+        "At": 576,
+        "Bytes": "E1"
+      },
+      {
+        "At": 580,
+        "Bytes": "D000"
+      },
+      {
+        "At": 588,
+        "Bytes": "45"
+      },
+      {
+        "At": 592,
+        "Bytes": "D000"
+      },
+      {
+        "At": 600,
+        "Bytes": "A9"
+      },
+      {
+        "At": 604,
+        "Bytes": "D000"
+      },
+      {
+        "At": 612,
+        "Bytes": "0D"
+      },
+      {
+        "At": 616,
+        "Bytes": "D000"
+      },
+      {
+        "At": 624,
+        "Bytes": "71"
+      },
+      {
+        "At": 628,
+        "Bytes": "D000"
+      },
+      {
+        "At": 636,
+        "Bytes": "D5"
+      },
+      {
+        "At": 640,
+        "Bytes": "D000"
+      },
+      {
+        "At": 648,
+        "Bytes": "39"
+      },
+      {
+        "At": 652,
+        "Bytes": "D000"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 216 Looking up animation 100 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 224 Looking up animation 200 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 232 Looking up animation 300 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 240 Looking up animation 400 gives animation 0 instead, so the game plays the wrong events.",
+      "- Wrong TAE-NotFound 248 Animation 702 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "two ID ranges with the same animation",
+    "Reader": "TaeGameReader",
+    "Game": "DS1R",
+    "As": "a00.tae",
+    "File": "sb-gameread/tae/first_many.tae",
+    "Length": 2824,
+    "Edits": [
+      {
+        "At": 428,
+        "Bytes": "C800"
+      },
+      {
+        "At": 432,
+        "Bytes": "D200"
+      },
+      {
+        "At": 436,
+        "Bytes": "D0"
+      }
+    ],
+    "Report": [
+      "- Wrong TAE-NotFound 232 Animation 300 is not in any of the file's ID ranges, so the game never finds it: none of its events run.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no animations and no ID ranges",
+    "Reader": "TaeGameReader",
+    "Game": "ER",
+    "As": "a00.tae",
+    "File": "sb-scripts/tae/sdt_empty.bin",
+    "Length": 224,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  }
+]

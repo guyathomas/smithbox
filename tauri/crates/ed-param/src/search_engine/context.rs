@@ -2,7 +2,7 @@ use std::sync::atomic::AtomicU32;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{AppError, ErrorCode, Part, Project, Result};
+use sb_contract::{AppError, Part, Project, Result};
 use sb_params::{Column, DetachedRow, Param, Value};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
@@ -55,10 +55,6 @@ impl<'a> SearchContext<'a> {
         AppError::invalid(self.texts.format(key, args))
     }
 
-    pub(super) fn unsupported(&self, key: &str) -> AppError {
-        AppError::new(ErrorCode::Unsupported, self.texts.get(key))
-    }
-
     pub(super) fn pattern_error(&self, error: &PatternError) -> AppError {
         let (key, text) = error.text();
         self.invalid(key, &[&text])
@@ -83,17 +79,19 @@ pub struct RowRef<'a> {
     pub id: i32,
     pub name: Option<&'a str>,
     data: &'a [u8],
+    /// Set for a copy.
+    pub(crate) copy: Option<&'a DetachedRow>,
 }
 
 impl<'a> RowRef<'a> {
     pub fn new(doc: &'a ParamDoc, index: usize) -> Option<Self> {
         let row = doc.param().rows().get(index)?;
         let data = doc.param().row_data(index).ok()?;
-        Some(Self { doc, index: Some(index), id: row.id, name: row.name.as_deref(), data })
+        Some(Self { doc, index: Some(index), id: row.id, name: row.name.as_deref(), data, copy: None })
     }
 
     pub fn copied(doc: &'a ParamDoc, row: &'a DetachedRow) -> Self {
-        Self { doc, index: None, id: row.id, name: row.name.as_deref(), data: &row.data }
+        Self { doc, index: None, id: row.id, name: row.name.as_deref(), data: &row.data, copy: Some(row) }
     }
 
     pub fn all(doc: &'a ParamDoc) -> Vec<Self> {
@@ -118,7 +116,7 @@ impl<'a> RowRef<'a> {
     }
 
     /// The row of another bank to compare it with: the same ID, and of several the one in the same place, or else the first.
-    pub(super) fn equivalent<'b>(&self, other: &'b ParamDoc) -> Option<RowRef<'b>> {
+    pub(crate) fn equivalent<'b>(&self, other: &'b ParamDoc) -> Option<RowRef<'b>> {
         let mut same = other.rows_with_id(self.id);
         let place = match self.index {
             Some(index) if same.len() > 1 => self.doc.occurrence(index),

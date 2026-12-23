@@ -1,0 +1,72 @@
+[
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm",
+    "File": "sb-gameread/old-nav/le.nvm",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183ba8a0965bb15ea2fe3acc18fe3acc1804e56d760b21bb59a8604760fe3acc189dfed29e913a4068fe3acc18fe3acc18fe3acc185bb15ea2fe3acc18fe3acc18913a40685bb15ea2913a4068fe3acc18fe3acc18a63d49cbe087b2940954dfa0a11581c5"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.nvm",
+    "File": "sb-nav/nvm/le.bin",
+    "Hashes": "c632d542125f3e90c632d542c632d5421b7fc9cb125f3e9064da68b1c632d54256f85d69c632d54206dbe972fcd4185dc632d542c632d54281781f90"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcg",
+    "File": "sb-gameread/old-nav/le.mcg",
+    "Hashes": "fe3acc18b85697ddfe3acc18faf70786fe3acc183f0f60a6bab58005fe3acc18ebb132b1591b1b06054c8f43fe3acc181a57b993bab580057aa5995a3cbbd0daa8bdf7b2fe3acc183cbbd0dafe3acc18fe3acc18fe3acc187aa5995afe3acc18fe3acc188bbc46797aa5995afe3acc18309a8bdff9eb381f"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcg",
+    "File": "sb-nav/mcg/le.bin",
+    "Hashes": "fe3acc18ae8ef0c9fe3acc189813379bfe3acc181de2ee57814316b54c372bbbfe3acc18fe3acc18019ab3dffe3acc18fe3acc185bc14b6bcd2dcc58"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcp",
+    "File": "sb-gameread/old-nav/le.mcp",
+    "Hashes": "fe3acc181bfb0ed09d08cc8dfe3acc183a6b33d628e877f916df263d16df263dfe3acc183934949a80b29b94fe3acc18db49ceb7fe3acc1828e877f9b84b111f16df263dfe3acc1816df263dfe3acc18fe3acc181e51c94916df263dfe3acc18fe3acc18fe3acc18fe3acc189d19236a16df263db219bfd6"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS1R",
+    "As": "a.mcp",
+    "File": "sb-nav/mcp/le.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc1859eccb2ff37644cf62bdcb91d9c45080fe3acc18e37cc0e4fe3acc18fe3acc18fe3acc18ac17526d28e877f9"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "a.ngp",
+    "File": "sb-gameread/old-nav/DS2S.ngp",
+    "Hashes": "fe3acc1852ab703e6168a056ef400927358167bb20e92e4f4dfd26be13a8516eef4009276fe0d29dc847bd66fe3acc18fe3acc180673823bd02740987bcc7f48fe3acc18fe3acc185c1d5d9efe3acc18fe3acc1820e92e4fde7e57fc271ec3a723b6263b75a7f26f5c1d5d9e774258fbfe3acc18c5fa0c04"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2S",
+    "As": "a.ngp",
+    "File": "sb-nav/ngp/Scholar_le.bin",
+    "Hashes": "9c670c7b9c670c7b6168a0569c670c7b8fffd52a9c670c7bc5c5740382bb981d9c670c7b25453ff212c863829c670c7b9c670c7b9c670c7b9c607027"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "a.ngp",
+    "File": "sb-gameread/old-nav/DS2.ngp",
+    "Hashes": "fe3acc18a185fd0726f4fda5fe3acc18fe3acc18fd776bf97dfd59e5fe3acc1879a6c5496f3c2a03efb4ea01388af1dae103eecdf2d579da05bdea81fe3acc18e103eecdfe3acc182ce79f21fd776bf9fe3acc187dfd59e52f9a4202fd776bf9e0e33664fe3acc187dfd59e566eb6216f9df2dad527206ea"
+  },
+  {
+    "Reader": "OldNavmeshGameReader",
+    "Game": "DS2",
+    "As": "a.ngp",
+    "File": "sb-nav/ngp/Vanilla_le.bin",
+    "Hashes": "55e21976ee4d36b426f4fda555e21976670323c052a6013f132da1e655e2197655e219760c5f7c79d9d8cdc455e2197655e2197655e2197655e21976"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "Reader": "AnibndTaeReader",
+    "Game": "ER",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Hashes": "fe3acc186494f1e8fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc181a58ea9c15285d5a1c54c2defe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1826ea1c4715285d5a15285d5a4b8f8954fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "AnibndTaeReader",
+    "Game": "SDT",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.anibnd",
+    "Hashes": "fe3acc18f9d438a7fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18332c9a0615285d5a67937d7bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1826ea1c4715285d5a15285d5a4b8f8954fe3acc18fe3acc18fe3acc18fe3acc1815285d5afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "AnibndTaeReader",
+    "Game": "DS1R",
+    "As": "c1000.anibnd",
+    "File": "sb-gameread/anibnd-tae/usual.bnd3",
+    "Hashes": "0feab8050feab80593030e5f0feab8050feab8050feab805fe3acc180feab8050feab8050feab8050feab8050feab805fe3acc18fe3acc18fe3acc1815285d5afe3acc189b0bb55bfe3acc180feab8050feab8050feab805fe3acc18fe3acc180feab8050feab80515285d5a93030e5f0feab805fe3acc180feab8050feab8050feab805fe3acc180feab8050feab805fe3acc18fe3acc180feab805fe3acc180feab8050feab805fe3acc18fe3acc180feab8050feab8050feab805fe3acc180feab8050feab805"
+  }
+]

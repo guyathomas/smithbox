@@ -38,10 +38,12 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-settings` | Settings, shortcuts, themes, texts |
 | `crates/sb-project` | Project files over the game's files, and what is known about a project |
 | `crates/sb-edit` | Undo and saving |
+| `crates/sb-gameread` | Checks files the way the games read them, before they are written |
 | `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
 | `crates/sb-process` | The link to the running game: its memory, reloading its world and characters |
 | `crates/ed-param` | Param Editor |
 | `crates/ed-project` | Project Editor |
+| `crates/ed-emevd` | EMEVD Editor |
 | `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |
 | `app` | The Tauri program |
 | `ui` | The interface (Svelte) |

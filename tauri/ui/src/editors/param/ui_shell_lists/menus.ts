@@ -4,6 +4,8 @@ import { keyText } from '$lib/shell'
 import type { DuplicateTarget } from '../../../bindings/ed-param/edit_core'
 import type { ParamsPanel, RowPinChange, RowsPanel, RowText } from '../../../bindings/ed-param/ui_shell_lists'
 import type { Settings } from '../../../bindings/sb-settings/settings'
+import { nameMenu } from '../data_transfer/rowMenu'
+import { searchForReferences } from '../finders_compare/find'
 
 export const paramSettings = [
   'ParamEditor_Param_List_Display_Community_Names',
@@ -160,6 +162,9 @@ export interface RowActions {
   goToText: (row: number) => void
 }
 
+/** The game's text for a row. Undefined when it has none. */
+export const gameText = (row: ListRow, panel: RowsPanel) => row.cells[panel.hasChances ? 5 : 3]
+
 /** `row` is what the menu was opened at, and is selected by then, although `panel` may not say so yet. */
 export function rowMenu(
   row: ListRow | undefined,
@@ -237,7 +242,14 @@ export function rowMenu(
     },
     {
       label: t('PARAM_RowWindow_Context_Search_Header'),
-      items: [{ label: t('PARAM_ReverseLookup_Search_for_References'), onselect: () => act.usedBy(row) }],
+      items: [
+        {
+          label: t('PARAM_QuickSearch_Search_For_References'),
+          tip: t('PARAM_QuickSearch_Search_For_References_TT'),
+          onselect: () => searchForReferences(row.cells[0] ?? ''),
+        },
+        { label: t('PARAM_ReverseLookup_Search_for_References'), onselect: () => act.usedBy(row) },
+      ],
     },
     {
       label: t('PARAM_RowWindow_Context_Comparison_Header'),
@@ -255,6 +267,7 @@ export function rowMenu(
         },
       ],
     },
+    nameMenu(),
     {
       label: t('PARAM_RowWindow_Context_Info_Header'),
       items: [
@@ -264,7 +277,7 @@ export function rowMenu(
       ],
     },
     // The game's text of the row
-    ...(row.cells[3] === undefined
+    ...(gameText(row, panel) === undefined
       ? []
       : [
           {

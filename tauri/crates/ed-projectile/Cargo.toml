@@ -1,0 +1,23 @@
+[package]
+name = "ed-projectile"
+description = "The Projectile Editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+sb-project.workspace = true
+sb-params.workspace = true
+sb-io.workspace = true
+ed-param.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+sb-core.workspace = true
+sb-edit.workspace = true
+serde_json.workspace = true

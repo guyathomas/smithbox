@@ -2,6 +2,7 @@
 
 pub mod gpu_core;
 pub mod presenter;
+pub mod textures;
 
 use sb_contract::Registry;
 /// For the crates that draw: they need the same version

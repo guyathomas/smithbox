@@ -1016,6 +1016,82 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
+name = "ed-emevd"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "ed-project",
+ "ed-text",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-maps",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-esd"
+version = "3.0.0"
+dependencies = [
+ "chrono",
+ "ed-param",
+ "ed-project",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fx",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-scripts",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
+name = "ed-map"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "indexmap",
+ "parking_lot",
+ "sb-assets",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-fields",
+ "sb-io",
+ "sb-mapfiles",
+ "sb-maps",
+ "sb-msb",
+ "sb-nav",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-model"
 version = "3.0.0"
 dependencies = [
@@ -1094,6 +1170,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "ed-projectile"
+version = "3.0.0"
+dependencies = [
+ "ed-param",
+ "parking_lot",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-params",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "ts-rs",
+]
+
+[[package]]
 name = "ed-tae"
 version = "3.0.0"
 dependencies = [
@@ -1101,6 +1195,7 @@ dependencies = [
  "parking_lot",
  "sb-containers",
  "sb-contract",
+ "sb-core",
  "sb-edit",
  "sb-havok",
  "sb-io",
@@ -1774,14 +1869,19 @@ dependencies = [
 name = "headless"
 version = "3.0.0"
 dependencies = [
+ "ed-emevd",
+ "ed-esd",
+ "ed-map",
  "ed-model",
  "ed-param",
  "ed-project",
+ "ed-projectile",
  "ed-tae",
  "ed-text",
  "sb-contract",
  "sb-core",
  "sb-edit",
+ "sb-gameread",
  "sb-process",
  "sb-project",
  "sb-render",
@@ -3739,6 +3839,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-gameread"
+version = "3.0.0"
+dependencies = [
+ "fancy-regex",
+ "indexmap",
+ "parking_lot",
+ "sb-containers",
+ "sb-contract",
+ "sb-core",
+ "sb-edit",
+ "sb-io",
+ "sb-project",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.23",
+ "tracing",
+ "ts-rs",
+]
+
+[[package]]
 name = "sb-gfx"
 version = "3.0.0"
 dependencies = [
@@ -3894,8 +4015,10 @@ dependencies = [
  "parking_lot",
  "png",
  "pollster 1.0.3",
+ "sb-assets",
  "sb-contract",
  "sb-core",
+ "sb-io",
  "serde",
  "serde_json",
  "thiserror 2.0.23",

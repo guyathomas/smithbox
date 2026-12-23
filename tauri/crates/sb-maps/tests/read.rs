@@ -399,6 +399,37 @@ fn a_loaded_model_without_a_rule_stays() {
     assert_eq!(models(&read(ProjectType::BB, &written)), expected);
 }
 
+// ---- Entries apart from their map ----
+
+#[test]
+fn a_map_is_the_same_after_its_entries_were_taken_out() {
+    let mut others: Option<MapEntries> = None;
+    for game in FORMATS {
+        let name = format!("{}_original", format!("{game:?}").to_lowercase());
+        let data = map_bytes(&name.replace("ds2s", "ds2"));
+        let mut map = read(game, &data);
+        let expected = map.to_bytes().unwrap();
+        let MapEntries { models, parts, regions, events, part_poses } = map.take_entries();
+        assert_eq!(map.parts().len() + map.regions().len() + map.events().len() + map.models().len(), 0);
+        assert_eq!(part_poses.is_empty(), !matches!(game, ProjectType::DS2S | ProjectType::DS3), "{game:?}");
+        let entries = MapEntries { models, parts, regions, events, part_poses };
+        let lists = [&entries.models, &entries.parts, &entries.regions, &entries.events, &entries.part_poses];
+        for entry in lists.into_iter().flatten() {
+            assert!(map.accepts(entry.as_ref()));
+            map.add_entry(entry.copy_entry().as_ref()).unwrap();
+        }
+        assert!(map.to_bytes().unwrap() == expected, "{game:?}");
+
+        if let Some(others) = others.replace(entries) {
+            for entry in others.parts.iter().chain(&others.models) {
+                assert!(!map.accepts(entry.as_ref()));
+                assert_eq!(map.add_entry(entry.as_ref()).unwrap_err().code, ErrorCode::Invalid);
+            }
+            assert!(map.to_bytes().unwrap() == expected, "{game:?}");
+        }
+    }
+}
+
 #[test]
 fn games_without_a_reader_are_refused() {
     for game in [ProjectType::DB, ProjectType::Undefined] {

@@ -23,7 +23,8 @@
 //! - `vars $x` looked for a variable named as the value of `x`.
 //! - A field can be written with `\s` for its spaces everywhere, as the message about an unknown field says, not only in `unique`.
 //!
-//! Not there yet: `modifiedfilter` needs its tool (param-finders-compare) and fails with `Unsupported`.
+//! `modifiedfilter` works in the search of a list ([`RowSearch::run`]). A [`SearchContext`] doesn't have the rules of the filter, so
+//! in mass edit and in a rule of the filter itself it fails with `Unsupported`.
 
 mod context;
 mod fields;
@@ -31,11 +32,12 @@ mod given;
 mod help;
 mod language;
 mod params;
-mod pattern;
+pub(crate) mod pattern;
 mod rows;
 mod vars;
 
 use sb_contract::Registry;
+use sb_params::Param;
 
 pub use context::{RowRef, SearchContext, Variables};
 pub use fields::{FieldSearch, PreparedFields};
@@ -45,5 +47,12 @@ pub use params::ParamSearch;
 pub use rows::RowSearch;
 pub use vars::VarSearch;
 
+use crate::edit_core::ParamField;
+
 /// There are no commands: the lists and the fields search with their own, and later mass edit.
 pub fn register(_r: &mut Registry) {}
+
+/// `ID` and `Name`, else the first field with that internal name. `\s` can stand for a space.
+pub(crate) fn find_field(param: &Param, name: &str) -> Option<ParamField> {
+    fields::find(param, name)
+}

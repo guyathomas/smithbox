@@ -1,0 +1,49 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_TableWindow_Search_Label",
+      "Text": "Search the table groups"
+    },
+    {
+      "Key": "PARAM_TableWindow_No_Match",
+      "Text": "No table group matches the search."
+    },
+    {
+      "Key": "PARAM_TableWindow_No_Groups",
+      "Text": "This param has no rows, so it has no table groups."
+    },
+    {
+      "Key": "PARAM_TableWindow_No_Param_Hint",
+      "Text": "Select a param with table groups to list them here."
+    },
+    {
+      "Key": "PARAM_TableWindow_Not_Table_Hint",
+      "Text": "{0} has no table groups. All its rows are in the Rows panel."
+    },
+    {
+      "Key": "PARAM_TableWindow_Hidden_Hint",
+      "Text": "The table groups are hidden. All rows of the param are in the Rows panel."
+    },
+    { "Key": "PARAM_TableWindow_Stats", "Text": "Rows and Weight columns" },
+    { "Key": "PARAM_TableWindow_Edit", "Text": "Edit ID and Name..." },
+    {
+      "Key": "PARAM_TableWindow_Edit_TT",
+      "Text": "You can also Alt+click the name of a group in the list."
+    },
+    {
+      "Key": "PARAM_TableWindow_Edit_Hint",
+      "Text": "Every row of the group gets the ID, and the name goes with it."
+    },
+    { "Key": "PARAM_TableWindow_Edit_Title", "Text": "Edit Table Group {0}" },
+    { "Key": "PARAM_TableWindow_New_Group", "Text": "New Group..." },
+    {
+      "Key": "PARAM_TableWindow_Duplicate_Options",
+      "Text": "Duplicate with Options..."
+    },
+    { "Key": "PARAM_RowWindow_Col_Chance", "Text": "Chance" },
+    {
+      "Key": "PARAM_RowWindow_Col_Chance_TT",
+      "Text": "How likely each row is to be rolled: its weight divided by the total of the table group."
+    }
+  ]
+}

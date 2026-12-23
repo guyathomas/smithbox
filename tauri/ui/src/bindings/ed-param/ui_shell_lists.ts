@@ -101,7 +101,19 @@ pins: Array<number>,
 /**
  * Whether any param has a pinned row.
  */
-hasPins: boolean, version: number, docs: Array<DocId>, };
+hasPins: boolean, version: number, docs: Array<DocId>, 
+/**
+ * Whether the list has only the rows of one table group.
+ */
+inGroups: boolean, 
+/**
+ * The ID of that group. Null while none is chosen.
+ */
+group: number | null, 
+/**
+ * Whether the list has a column for how likely a row is rolled in its group.
+ */
+hasChances: boolean, };
 
 export type SearchParams = { view: number, text: string, };
 

@@ -1,0 +1,107 @@
+[
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "a.nva",
+    "File": "sb-gameread/nav/ER.nva",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "a.nva",
+    "File": "sb-gameread/nav/NR.nva",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189de78710b300d809fe3acc183fc92ab3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc186380f063fe3acc18fe3acc18fe3acc18b300d809fe3acc18fe3acc18fe3acc1815b7fd178fd36bb6fe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "a.nva",
+    "File": "sb-gameread/nav/AC6.nva",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc18fe3acc1839e90915fe3acc18dc6f4512fe3acc180442083dfe3acc18fe3acc1889198fc8fe3acc180c230326fe3acc18298538b1fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "a.nva",
+    "File": "sb-gameread/nav/SDT.nva",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc184a9df4bdf3d4010e4b787b1bfe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc189249f23ca783b5ef6836bb81fe3acc18fe3acc184b787b1bfe3acc18a1f3486dfe3acc18ed75f705fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "a.nva",
+    "File": "sb-gameread/nav/DS3.nva",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18dae94aedfe3acc18fe3acc18fe3acc1829a6b17a6f873312fe3acc18dc6f4512fe3acc180bd4daecfe3acc18fe3acc1842767343fe3acc183e751440fe3acc18298538b1fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "a.nva",
+    "File": "sb-nav/nva/er.bin",
+    "Hashes": "ac7f987bac7f987bac7f987bac7f987bac7f987bac7f987ba64e13ceac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987bac7f987b"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "a.nva",
+    "File": "sb-nav/nva/EldenRing_4.bin",
+    "Hashes": "8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a6a64e13ce8bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a68bfaa2a6"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "a.nva",
+    "File": "sb-nav/nva/ac6.bin",
+    "Hashes": "271bb8d47e832e23271bb8d4271bb8d4271bb8d4271bb8d444217a7f271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4271bb8d4"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "SDT",
+    "As": "a.nva",
+    "File": "sb-nav/nva/Sekiro_4.bin",
+    "Hashes": "609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939609279396092793960927939"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "DS3",
+    "As": "a.nva",
+    "File": "sb-nav/nva/ds3.bin",
+    "Hashes": "48bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c77921cbb748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c748bfd7c7"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "ER",
+    "As": "a.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b4"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "a.nvc",
+    "File": "sb-gameread/nav/connections.nvc",
+    "Hashes": "fe3acc181db291be81a7470095d7dae4245e913e61d9afbace56240c189df76ef226dcf1360ff0271b736518fe3acc18d41328bf083b9d1b0cf3d8b4"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "NR",
+    "As": "a.nvc",
+    "File": "sb-nav/nvc/3.bin",
+    "Hashes": "fe3acc18fe3acc18fe3acc184a21182effb7004c87309fae1177502dfe3acc18fe3acc18c41eb89a77b5a232fe3acc18d042b2524994f96dfe3acc18"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "a.nvva",
+    "File": "sb-gameread/nav/flying.nvva",
+    "Hashes": "fe3acc187d34ef92fe3acc18fe3acc18fe3acc1835ede74a16321e8ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1817dd4512c6b9f7be"
+  },
+  {
+    "Reader": "NavmeshGameReader",
+    "Game": "AC6",
+    "As": "a.nvve",
+    "File": "sb-gameread/nav/flying.nvve",
+    "Hashes": "fe3acc186ce4f01db5d37d338b7a47bcfe3acc18807e6dbc8dba3f55fe3acc188a2d88af0666f74eeecbeb62fe3acc189717a7ccfe3acc180666f74e"
+  }
+]

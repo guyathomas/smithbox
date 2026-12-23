@@ -1,0 +1,38 @@
+[
+  {
+    "Against": "Vanilla",
+    "Targets": [],
+    "OwnNames": false,
+    "Text": "# [Vanilla] compared against [project]\n# Field values follow this format: [Value from Vanilla] -> [Value from project]\n\n[-- GrassTypeParam --]\n  1 grass:\n    [flatTextureName]: tex -> tex'1\n\n  2:\n    [flatSlant]: 5 -> -2\n\n\n[-- EquipMtrlSetParam --]\n  100 first:\n    [isDisableDispNum01]: 0 -> 1\n\n  200 second:\n    [materialId01]: 200 -> 300\n\n  400 Sword:\n    [materialId01]: 12345 -> 1010\n\n\n[-- EquipParamAccessory --]\n  100 Sword of Night:\n    [weight]: 0.2 -> 0.1\n\n  200:\n    [weight]: 1 -> -1.5\n\n400 doesn't exist in [Vanilla].\n  1000 (Twice) doesn't exist in [Vanilla].\n  1010:\n    [weight]: 0.5 -> NaN\n\n\n[-- SpEffectSetParam --]\n  100 set:\n    [spEffectId2]: 101 -> 100\n\n"
+  },
+  {
+    "Against": "other",
+    "Targets": [],
+    "OwnNames": false,
+    "Text": "# [other] compared against [project]\n# Field values follow this format: [Value from other] -> [Value from project]\n\n[-- GrassTypeParam --]\n  1 grass:\n    [flatTextureName]: tex -> tex'1\n\n  2:\n    [model0Name]: grass_c -> grass_b\n    [flatSlant]: 5 -> -2\n\n\n[-- EquipMtrlSetParam --]\n  100 first:\n    [isDisableDispNum01]: 0 -> 1\n\n  200 second:\n    [materialId01]: 200 -> 300\n\n  400 Sword:\n    [materialId01]: 100 -> 1010\n\n\n[-- EquipParamAccessory --]\n  100 Sword:\n    [sellValue]: 7 -> 5\n\n  100 Sword of Night:\n    [weight]: 0.2 -> 0.1\n\n  200:\n    [weight]: 0.25 -> -1.5\n\n400 doesn't exist in [other].\n  500 sword (old):\n    [weight]: 3 -> -0\n\n  1000 Mine:\n    [sortId]: 1 -> 2\n\n  1000 (Twice) doesn't exist in [other].\n  1010:\n    [weight]: 0.5 -> NaN\n    [basicPrice]: 0 -> 1000\n\nSpEffectSetParam doesn't exist in [other].\n"
+  },
+  {
+    "Against": "other",
+    "Targets": [
+      "EquipMtrlSetParam",
+      "SpEffectSetParam"
+    ],
+    "OwnNames": false,
+    "Text": "# [other] compared against [project]\n# Field values follow this format: [Value from other] -> [Value from project]\n\n[-- EquipMtrlSetParam --]\n  100 first:\n    [isDisableDispNum01]: 0 -> 1\n\n  200 second:\n    [materialId01]: 200 -> 300\n\n  400 Sword:\n    [materialId01]: 100 -> 1010\n\nSpEffectSetParam doesn't exist in [other].\n"
+  },
+  {
+    "Against": "Vanilla",
+    "Targets": [
+      "GrassTypeParam",
+      "Nothing"
+    ],
+    "OwnNames": false,
+    "Text": "# [Vanilla] compared against [project]\n# Field values follow this format: [Value from Vanilla] -> [Value from project]\n\n[-- GrassTypeParam --]\n  1 grass:\n    [flatTextureName]: tex -> tex'1\n\n  2:\n    [flatSlant]: 5 -> -2\n\n"
+  },
+  {
+    "Against": "other",
+    "Targets": [],
+    "OwnNames": true,
+    "Text": "# [other] compared against [project]\n# Field values follow this format: [Value from other] -> [Value from project]\n\n[-- GrassTypeParam --]\n  1 grass:\n    [flatTextureName]: tex -> tex'1\n\n  2:\n    [model0Name]: grass_c -> grass_b\n    [flatSlant]: 5 -> -2\n\n\n[-- EquipMtrlSetParam --]\n  100:\n    [isDisableDispNum01]: 0 -> 1\n\n  200:\n    [materialId01]: 200 -> 300\n\n  400:\n    [materialId01]: 100 -> 1010\n\n\n[-- EquipParamAccessory --]\n  100 Sword:\n    [sellValue]: 7 -> 5\n\n  100 Sword of Night:\n    [weight]: 0.2 -> 0.1\n\n  200:\n    [weight]: 0.25 -> -1.5\n\n400 doesn't exist in [other].\n  500 sword (old):\n    [weight]: 3 -> -0\n\n  1000 Crimson Amber Medallion:\n    [sortId]: 1 -> 2\n\n  1000 (Twice) doesn't exist in [other].\n  1010 Cerulean Amber Medallion:\n    [weight]: 0.5 -> NaN\n    [basicPrice]: 0 -> 1000\n\nSpEffectSetParam doesn't exist in [other].\n"
+  }
+]

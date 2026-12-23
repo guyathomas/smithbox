@@ -10,7 +10,7 @@ use super::*;
 
 /// A card, and what keeps other tests from using one meanwhile: the Vulkan validation layers sometimes crash when a card is
 /// opened while another is used. Give the first a name, so that it is kept until the test ends.
-pub(super) fn gpu() -> Option<(MutexGuard<'static, ()>, Arc<Gpu>)> {
+pub(crate) fn gpu() -> Option<(MutexGuard<'static, ()>, Arc<Gpu>)> {
     static ALONE: Mutex<()> = Mutex::new(());
     let alone = ALONE.lock();
     match Gpu::open(GpuOptions { validation: true, ..Default::default() }) {

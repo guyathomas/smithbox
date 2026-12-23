@@ -95,7 +95,7 @@ export interface Menus {
   file?: (context: Context) => MenuItem[]
   edit?: (context: Context) => MenuItem[]
   view?: (context: Context) => MenuItem[]
-  /** Menus of its own, after View. `label` is a key. */
+  /** Menus of its own, after View. `label` is a key. What several packages define under one label becomes one menu. */
   more?: { label: string; items: (context: Context) => MenuItem[] }[]
   /**
    * What the user has to know as long as it is so, after the menus: a component that shows one line of text, or nothing. It

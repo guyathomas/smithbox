@@ -1,0 +1,44 @@
+[
+  {
+    "Reader": "Bnd4GameReader",
+    "Game": "ER",
+    "As": "s10_00_0000.cutscenebnd",
+    "File": "sb-gameread/cutscene/scene.cutscenebnd",
+    "Hashes": "fe3acc18fe3acc18fe3acc18fe3acc18895d2688fe3acc185cdc6d73fe3acc1880dad5d578c19c8de5dedf28fe3acc18fe3acc18654114eb168fa559b002ecf29c7992bef272eb193bdcb4f0fe3acc18fe3acc18fe3acc1818622de5fe3acc18fe3acc18a29b45db8fd01bc5fe3acc18c022e3aefe3acc18fe3acc18fe3acc18f867623bfe3acc18fe3acc18fe3acc18fe3acc1818622de5fe3acc18fe3acc18fe3acc18fe3acc18cae0dba118622de5fe3acc18"
+  },
+  {
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Hashes": "fe3acc18fe3acc18b4f34264fe3acc18c86da1a4a0268554abdb929dfe3acc18afc71139fe3acc18fe3acc1870c10f27afc71139fe3acc18fe3acc18f31ca4f6dad6236efe3acc18167d0b88fe3acc18fe3acc18370559a6a3c5aa3cfe3acc18fe3acc18fe3acc18337bcb4bfe3acc18fe3acc18632c0b18fe3acc18fe3acc182a8f7eb3fe3acc18fe3acc18fe3acc18fe3acc18167d0b88fe3acc18fe3acc18fe3acc18fe3acc18fe3acc183176df83fe3acc18"
+  },
+  {
+    "Reader": "CutsceneGameReader",
+    "Game": "NR",
+    "As": "s10.mqb",
+    "File": "sb-gameread/cutscene/scene.mqb",
+    "Hashes": "fe3acc18fe3acc18b4f34264fe3acc18c86da1a4a0268554abdb929dfe3acc18afc71139f48f8a58fe3acc1870c10f27afc71139fe3acc18fe3acc18f31ca4f6dad6236efe3acc18167d0b88fe3acc18fe3acc18370559a6a3c5aa3cfe3acc18fe3acc18"
+  },
+  {
+    "Reader": "CutsceneGameReader",
+    "Game": "ER",
+    "As": "s10.mqb",
+    "File": "sb-scripts/mqb/DarkSouls3_le.bin",
+    "Hashes": "a46c1dad71df0b85321cdf3d87ec8700e573c4584f074163eb40fcd8a46c1dadc69c2a5ca46c1dada46c1dada46c1dadc69c2a5ca46c1dad49a25153a46c1dad9484fddda46c1dad1ccc5d48a46c1dada46c1dada46c1dad3db11112aba489c6a46c1dad"
+  },
+  {
+    "Reader": "CutsceneGameReader",
+    "Game": "NR",
+    "As": "s10.mqb",
+    "File": "sb-scripts/mqb/Nightreign_le.bin",
+    "Hashes": "43a023b043a023b0aa62895943a023b043a023b0b2407b832cc655a343a023b06bc03dfff48f8a5843a023b043a023b06bc03dff43a023b0b66b573543a023b00300f90943a023b0e79ba7d343a023b043a023b043a023b03974b60143a023b043a023b0"
+  },
+  {
+    "Reader": "CutsceneGameReader",
+    "Game": "DS3",
+    "As": "s10.mqb",
+    "File": "sb-scripts/mqb/DarkSouls3_timelines.bin",
+    "Hashes": "fe3acc18fe3acc189bf94e38009f509bfe3acc182e5a1e0f3c3ea17efe3acc18fe3acc18fe3acc185fe47c82009f509b64e2329505d714d31c3eb3a2fe3acc187db5122afe3acc18abdb929dfe3acc18fe3acc18fe3acc183c3ea17efe3acc18fe3acc18"
+  }
+]

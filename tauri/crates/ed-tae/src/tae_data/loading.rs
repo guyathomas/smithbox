@@ -4,8 +4,10 @@ use std::collections::{HashMap, HashSet};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use sb_contract::event::{Cause, DocChanged};
 use sb_contract::{
-    AppError, Availability, Call, Descriptor, Editor, Project, Result, SaveReport, SaveScope, TaskContext, UnsavedFile,
+    AppError, Availability, Call, ChangedIds, Descriptor, DocId, Editor, Event, Project, Result, SaveReport, SaveScope,
+    TaskContext, UnsavedFile,
 };
 use sb_edit::{wait_for_saves, DocKey, Edit, UnsavedRule};
 use sb_io::encoding::to_lower_invariant;
@@ -15,15 +17,17 @@ use sb_settings::{Localization, Settings};
 
 use super::assets::TimeActAssets;
 use super::binders::paths_of;
+use super::model::{Ids, TimeActEntry};
 use super::reading::{has_time_acts, read_time_acts, ReadSource, Reading};
 use super::rules::{SourceKind, SourceRules};
-use super::saving::issues_before_save;
+use super::saving::save_issues;
 use super::sources::{with_ids, OpenSource, Scan, TimeActBanks, TimeActSource};
 use super::vanilla::VanillaSource;
 use super::{pending_files, text_of};
+use crate::tae_edit::{self, TimeActFinds, TimeActViews};
 
 /// The editor's id, also for the keys of its documents.
-pub(super) const EDITOR: &str = "tae";
+pub(crate) const EDITOR: &str = "tae";
 
 /// How often a scan shows what it found.
 const SCAN_STEP: Duration = Duration::from_millis(100);
@@ -48,6 +52,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         project.parts.insert(assets.take().unwrap_or_default());
         let scan = Scan { number: project.new_id(), done: 0, total };
         project.parts.insert(TimeActBanks::new(scan));
+        project.parts.insert(TimeActViews::default());
+        TimeActViews::announce(project);
         Ok(())
     })?;
     let call = Call { name: "tae/scan".to_owned(), project: Some(cx.project()?), args: ().into() };
@@ -60,6 +66,8 @@ pub fn unload(project: &mut Project) -> Result<()> {
     for doc in docs {
         project.close_doc(doc)?;
     }
+    project.parts.remove::<TimeActFinds>();
+    project.parts.remove::<TimeActViews>();
     project.parts.remove::<TimeActBanks>();
     project.parts.remove::<TimeActAssets>();
     Ok(())
@@ -159,6 +167,9 @@ pub(super) fn scan(cx: &TaskContext) -> Result<()> {
                 let Some(banks) = banks else { return Ok(false) };
                 sources.into_iter().for_each(|source| banks.add(source, None));
                 banks.scan.done = done;
+                if done == candidates.len() {
+                    announce(project, Vec::new());
+                }
                 Ok(true)
             })?;
             if !is_current {
@@ -265,8 +276,29 @@ pub fn open_source(cx: &TaskContext, source: u32) -> Result<()> {
             open.set_vanilla(vanilla.into());
         }
         project.parts.get_mut::<TimeActBanks>()?.set_open(source, open);
+        announce(project, vec![doc]);
         Ok(())
     })
+}
+
+/// More is known now, for the fields of other editors that name an animation.
+fn announce(project: &Project, docs: Vec<DocId>) {
+    let (project_id, version) = (project.id, project.next_version());
+    let changed = DocChanged { project: project_id, cause: Cause::Replace, version, docs, ids: ChangedIds::All };
+    project.emit(Event::DocChanged(changed));
+}
+
+/// The time acts of a source as they are in the project, without opening it. Their ids are none of the project.
+pub(crate) fn read_copy(
+    files: &ProjectFiles,
+    path: &VfsPath,
+    rules: SourceRules,
+    reading: &Reading,
+    check: &(dyn Fn() -> Result<()> + Sync),
+) -> Result<Vec<TimeActEntry>> {
+    let read = ReadSource::read(files.fs(), path, rules, reading, check)?;
+    let count = u32::try_from(read.id_count()).map_err(|error| AppError::internal(error.to_string()))?;
+    Ok(read.into_entries(&mut Ids::new(0..count)))
 }
 
 fn read_vanilla(files: &ProjectFiles, path: &VfsPath, rules: SourceRules, reading: &Reading) -> Result<VanillaSource> {
@@ -338,13 +370,21 @@ impl Editor for TimeActEditor {
             .collect()
     }
 
+    fn reveal(&self, project: &mut Project, view: u32, objects: &[u32]) {
+        tae_edit::reveal(project, view, objects);
+    }
+
+    fn navigate(&self, project: &mut Project, command: &[&str]) -> Result<()> {
+        tae_edit::navigate(project, command)
+    }
+
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
         let mut issues = Vec::new();
         let mut report = sb_edit::save(cx, |project| {
-            issues = issues_before_save(project, scope)?;
+            issues = save_issues(project, scope)?;
             pending_files(project, scope)
         })?;
-        report.warnings.extend(issues);
+        report.warnings.extend(issues.into_iter().map(|issue| issue.message));
         if let SaveScope::Current { .. } = scope {
             report.warnings.extend(cx.read(|project| Ok(others_unsaved(self, project)))?);
         }
