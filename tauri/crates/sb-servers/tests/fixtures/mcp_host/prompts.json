@@ -1,0 +1,146 @@
+{
+  "List": {
+    "prompts": [
+      {
+        "name": "edit_params",
+        "title": "Change param values",
+        "description": "Plan and make a param change (e.g. 'make every dagger 20% lighter'), checking the fields first and the result after.",
+        "arguments": [
+          {
+            "name": "goal",
+            "description": "What to change, in your words.",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "review_changes",
+        "title": "Review the unsaved changes",
+        "description": "Summarise every unsaved change in the project and check it for problems.",
+        "arguments": []
+      },
+      {
+        "name": "place_enemy",
+        "title": "Place an enemy in a map",
+        "description": "Add an enemy to a map by copying a similar one, then show it in the map.",
+        "arguments": [
+          {
+            "name": "map",
+            "description": "Map ID, e.g. m10_00_00_00.",
+            "required": true
+          },
+          {
+            "name": "what",
+            "description": "What to place and where, e.g. 'a c3000 soldier near the first bonfire'.",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "check_project",
+        "title": "Check the project for problems",
+        "description": "Run every editor's checks and report the problems, most serious first.",
+        "arguments": []
+      }
+    ]
+  },
+  "Get": [
+    {
+      "Name": "edit_params",
+      "Arguments": {
+        "goal": "make every dagger 20% lighter"
+      },
+      "Answer": {
+        "result": {
+          "description": "Plan and make a param change (e.g. 'make every dagger 20% lighter'), checking the fields first and the result after.",
+          "messages": [
+            {
+              "content": {
+                "type": "text",
+                "text": "In Smithbox, make this param change: make every dagger 20% lighter\n\n1. Call get_status to see the project and its game.\n2. Find the param and the fields with list_params and describe_param (read the field descriptions and enums;\n   don't guess what a field does). Find the rows with find_rows or list_rows.\n3. Tell me which rows and fields you will change and to what, before changing them.\n4. Make the change with set_fields, or run_mass_edit for many rows (get_mass_edit_help has the syntax).\n5. Show what changed with compare_vanilla (editor 'params') and run run_checks for params.\n6. Don't save: tell me it is ready, and I will save or ask you to."
+              },
+              "role": "user"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Name": "review_changes",
+      "Arguments": null,
+      "Answer": {
+        "result": {
+          "description": "Summarise every unsaved change in the project and check it for problems.",
+          "messages": [
+            {
+              "content": {
+                "type": "text",
+                "text": "Review the unsaved changes in the Smithbox project:\n\n1. Call get_status: its 'unsaved' list names each editor's unsaved files.\n2. For each editor with changes, show what differs from the game's files with compare_vanilla.\n3. Run run_checks for those editors and report any errors or warnings.\n4. Summarise the changes by editor in a short list, and list anything that looks wrong or unfinished.\nDon't edit, undo or save anything."
+              },
+              "role": "user"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Name": "check_project",
+      "Arguments": null,
+      "Answer": {
+        "result": {
+          "description": "Run every editor's checks and report the problems, most serious first.",
+          "messages": [
+            {
+              "content": {
+                "type": "text",
+                "text": "Check the Smithbox project for problems:\n\n1. Call get_status to see which editors the project has.\n2. Run run_checks for each editor that has checks, check_faces if the project has faces, and check_model for\n   any model the unsaved changes touch.\n3. Report the problems grouped by editor, errors first, with the file and object each is in.\nDon't change anything."
+              },
+              "role": "user"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Name": "place_enemy",
+      "Arguments": {
+        "map": "m10_00_00_00",
+        "what": "a c3000"
+      },
+      "Answer": {
+        "result": {
+          "description": "Add an enemy to a map by copying a similar one, then show it in the map.",
+          "messages": [
+            {
+              "content": {
+                "type": "text",
+                "text": "In Smithbox, add to map m10_00_00_00: a c3000\n\n1. load_map m10_00_00_00, then find a similar enemy to copy with list_map_entities or query_maps (same character\n   if the map has one), and read it with get_map_entity.\n2. Tell me which enemy you will copy and where the new one will go, before making it.\n3. duplicate_map_entity it, then set its position, rotation, NPC and think params and entity ID with\n   set_map_entity_fields (use an unused entity ID). describe_param NpcParam / NpcThinkParam if needed.\n4. select_map_entity the new enemy and render_map around it, so we can both see it in place.\n5. Run run_checks for maps. Don't save: tell me it is ready."
+              },
+              "role": "user"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "Name": "edit_params",
+      "Arguments": null,
+      "Answer": {
+        "error": {
+          "code": -32603,
+          "message": "An error occurred."
+        }
+      }
+    },
+    {
+      "Name": "nothing",
+      "Arguments": null,
+      "Answer": {
+        "error": {
+          "code": -32602,
+          "message": "Unknown prompt: 'nothing'"
+        }
+      }
+    }
+  ]
+}

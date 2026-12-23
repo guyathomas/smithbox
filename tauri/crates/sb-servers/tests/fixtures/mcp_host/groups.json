@@ -1,0 +1,292 @@
+[
+  {
+    "Key": "params",
+    "LocKey": "PREF_Mcp_Group_Params",
+    "Tools": [
+      "list_params",
+      "describe_param",
+      "list_rows",
+      "find_rows",
+      "get_row",
+      "get_mass_edit_help",
+      "set_fields",
+      "duplicate_row",
+      "run_mass_edit",
+      "add_row",
+      "delete_rows",
+      "set_row_id_and_name",
+      "find_row_references",
+      "render_icon"
+    ]
+  },
+  {
+    "Key": "text",
+    "LocKey": "PREF_Mcp_Group_Text",
+    "Tools": [
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text"
+    ]
+  },
+  {
+    "Key": "maps",
+    "LocKey": "PREF_Mcp_Group_Maps",
+    "Tools": [
+      "list_maps",
+      "load_map",
+      "list_map_entities",
+      "get_map_entity",
+      "set_map_entity_fields",
+      "duplicate_map_entity",
+      "select_map_entity",
+      "list_map_entity_types",
+      "create_map_entity",
+      "delete_map_entities",
+      "change_map_entity_type",
+      "query_maps",
+      "render_map"
+    ]
+  },
+  {
+    "Key": "gparams",
+    "LocKey": "PREF_Mcp_Group_Gparams",
+    "Tools": [
+      "list_gparams",
+      "get_gparam",
+      "set_gparam_values",
+      "select_gparam",
+      "add_gparam_value",
+      "delete_gparam_values",
+      "set_gparam_value_id",
+      "render_gparam"
+    ]
+  },
+  {
+    "Key": "timeacts",
+    "LocKey": "PREF_Mcp_Group_TimeActs",
+    "Tools": [
+      "list_time_act_sources",
+      "list_time_act_animations",
+      "get_time_act_animation",
+      "set_time_act_event",
+      "select_time_act_animation",
+      "add_time_act_event",
+      "delete_time_act_events",
+      "render_time_act"
+    ]
+  },
+  {
+    "Key": "emevd",
+    "LocKey": "PREF_Mcp_Group_Emevd",
+    "Tools": [
+      "list_emevd_files",
+      "list_emevd_events",
+      "get_emevd_event",
+      "set_emevd_args",
+      "insert_emevd_instruction",
+      "delete_emevd_instruction",
+      "add_emevd_event",
+      "delete_emevd_event",
+      "select_emevd_event"
+    ]
+  },
+  {
+    "Key": "esd",
+    "LocKey": "PREF_Mcp_Group_Esd",
+    "Tools": [
+      "list_esd_files",
+      "get_esd",
+      "set_esd_condition",
+      "set_esd_command_args",
+      "select_esd_state",
+      "add_esd_state",
+      "delete_esd_state",
+      "add_esd_machine",
+      "delete_esd_machine"
+    ]
+  },
+  {
+    "Key": "lua",
+    "LocKey": "PREF_Mcp_Group_Lua",
+    "Tools": [
+      "list_lua_files",
+      "list_lua_scripts",
+      "get_lua_script",
+      "search_lua",
+      "set_lua_script",
+      "replace_lua_text",
+      "select_lua_script",
+      "render_lua"
+    ]
+  },
+  {
+    "Key": "materials",
+    "LocKey": "PREF_Mcp_Group_Materials",
+    "Tools": [
+      "list_materials",
+      "get_material",
+      "set_material_values",
+      "select_material",
+      "add_material_entries",
+      "remove_material_entries"
+    ]
+  },
+  {
+    "Key": "behaviors",
+    "LocKey": "PREF_Mcp_Group_Behaviors",
+    "Tools": [
+      "list_behavior_files",
+      "list_behavior_graphs",
+      "get_behavior_names",
+      "list_behavior_nodes",
+      "get_behavior_node",
+      "set_behavior_node_fields",
+      "select_behavior_file",
+      "add_behavior_event",
+      "add_behavior_variable",
+      "delete_behavior_name",
+      "new_behavior_action",
+      "clone_behavior_state",
+      "add_behavior_transition",
+      "duplicate_behavior_generator",
+      "add_behavior_clip",
+      "add_behavior_modifier",
+      "bind_behavior_variable",
+      "link_behavior_node",
+      "unlink_behavior_node",
+      "delete_behavior_objects",
+      "list_behavior_scripts",
+      "get_behavior_script",
+      "edit_behavior_script",
+      "list_behavior_templates",
+      "apply_behavior_template",
+      "render_behavior"
+    ]
+  },
+  {
+    "Key": "textures",
+    "LocKey": "PREF_Mcp_Group_Textures",
+    "Tools": [
+      "render_texture",
+      "get_texture_info",
+      "export_texture",
+      "replace_texture"
+    ]
+  },
+  {
+    "Key": "models",
+    "LocKey": "PREF_Mcp_Group_Models",
+    "Tools": [
+      "render_model_thumbnail",
+      "render_model",
+      "list_models",
+      "get_model",
+      "check_model",
+      "set_model_properties",
+      "select_model"
+    ]
+  },
+  {
+    "Key": "views",
+    "LocKey": "PREF_Mcp_Group_Views",
+    "Tools": [
+      "render_fx",
+      "render_cutscene",
+      "render_animation",
+      "render_facegen",
+      "render_projectile"
+    ]
+  },
+  {
+    "Key": "cutscenes",
+    "LocKey": "PREF_Mcp_Group_Cutscenes",
+    "Tools": [
+      "list_cutscenes",
+      "get_cutscene",
+      "get_cutscene_event",
+      "set_cutscene_event",
+      "set_cutscene_resource",
+      "duplicate_cutscene_event",
+      "delete_cutscene_event",
+      "select_cutscene"
+    ]
+  },
+  {
+    "Key": "fx",
+    "LocKey": "PREF_Mcp_Group_Fx",
+    "Tools": [
+      "list_effects",
+      "get_effect",
+      "get_effect_action",
+      "find_effect_uses",
+      "set_effect_values",
+      "select_effect"
+    ]
+  },
+  {
+    "Key": "projectiles",
+    "LocKey": "PREF_Mcp_Group_Projectiles",
+    "Tools": [
+      "list_projectiles",
+      "get_projectile",
+      "simulate_projectile",
+      "select_projectile"
+    ]
+  },
+  {
+    "Key": "havok",
+    "LocKey": "PREF_Mcp_Group_Havok",
+    "Tools": [
+      "list_havok_files",
+      "get_havok_file",
+      "set_havok_fields",
+      "select_havok_file"
+    ]
+  },
+  {
+    "Key": "sounds",
+    "LocKey": "PREF_Mcp_Group_Sounds",
+    "Tools": [
+      "list_sound_banks",
+      "get_sound_bank",
+      "search_sounds",
+      "export_sound"
+    ]
+  },
+  {
+    "Key": "animations",
+    "LocKey": "PREF_Mcp_Group_Animations",
+    "Tools": [
+      "list_animation_characters",
+      "list_animations",
+      "get_animation",
+      "get_animation_skeleton"
+    ]
+  },
+  {
+    "Key": "faces",
+    "LocKey": "PREF_Mcp_Group_Faces",
+    "Tools": [
+      "get_face",
+      "check_faces"
+    ]
+  },
+  {
+    "Key": "bhv",
+    "LocKey": "PREF_Mcp_Group_Bhv",
+    "Tools": [
+      "list_bhv_files",
+      "get_bhv_file",
+      "get_bhv_part",
+      "set_bhv_values",
+      "add_bhv_entry",
+      "delete_bhv_entry",
+      "select_bhv"
+    ]
+  }
+]
