@@ -32,4 +32,9 @@ impl ResourceDescriptor {
     pub fn container(&self, project: &ProjectModel) -> Option<VfsPath> {
         relative_path(project, self.archive.as_ref().or(self.virtual_path.as_ref())?)
     }
+
+    /// The same, if it is there.
+    pub(super) fn existing_file(&self, project: &ProjectModel) -> Option<VfsPath> {
+        self.container(project).filter(|file| project.files.fs().exists(file))
+    }
 }

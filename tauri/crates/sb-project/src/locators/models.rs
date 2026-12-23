@@ -194,6 +194,6 @@ pub fn placed_object_collision(
     let layers = if layer == HavokCollisionType::High { ["h", "l"] } else { ["l", "h"] };
     layers.iter().find_map(|layer| {
         let found = object_collision(project, model, &format!("{model}_{layer}"), None);
-        found.container(project).is_some_and(|file| project.files.fs().exists(&file)).then_some(found)
+        found.existing_file(project).is_some().then_some(found)
     })
 }

@@ -269,7 +269,7 @@ fn prefer_compressed(project: &ProjectModel, path: String) -> String {
     }
 }
 
-pub(super) fn exists(project: &ProjectModel, path: &str) -> bool {
+fn exists(project: &ProjectModel, path: &str) -> bool {
     sanitise(path).is_some_and(|path| project.files.fs().exists(&path))
 }
 
@@ -283,17 +283,10 @@ fn file_path(path: &str) -> Option<VfsPath> {
 }
 
 /// `Path.Combine` as on Windows: a part that starts with a slash of either kind drops those before it. One that starts with a
-/// drive does so too, but a path with a colon is no path of a project anyway.
+/// drive does so too, but a path with a colon is no path of a project anyway. Slashes that are too many go in `VfsPath`.
 fn combine(parts: &[&str]) -> String {
     let start = parts.iter().rposition(|part| part.starts_with(['/', '\\'])).unwrap_or(0);
-    let mut path = String::new();
-    for part in parts[start..].iter().filter(|part| !part.is_empty()) {
-        if !path.is_empty() && !path.ends_with(['/', '\\']) {
-            path.push('/');
-        }
-        path.push_str(part);
-    }
-    path
+    parts[start..].join("/")
 }
 
 /// `Path.GetFileNameWithoutExtension` as on Windows, where both slashes count.

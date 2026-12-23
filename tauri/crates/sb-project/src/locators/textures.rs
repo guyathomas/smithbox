@@ -10,7 +10,6 @@ use sb_io::encoding::to_lower_invariant;
 use crate::project_model::{FileKind, ProjectModel};
 use crate::vfs::VfsPath;
 
-use super::path_builder::exists;
 use super::text::substring;
 use super::ResourceDescriptor;
 
@@ -26,7 +25,6 @@ pub fn map_textures(project: &ProjectModel, map: &str) -> Vec<ResourceDescriptor
     let Some(area) = substring(map, 0, 3) else { return Vec::new() };
     let mut textures: Vec<_> = match game {
         DES => return des_map_textures(project, map, &area),
-        DS2S => return vec![ResourceDescriptor::of_archive(format!("map/tex/{map}/tex"))],
         ER | NR | AC6 | DB_NT | DB => return Vec::new(),
         _ => (0..4).map(|n| ResourceDescriptor::of_archive(format!("map/tex/{area}/000{n}"))).collect(),
     };
@@ -51,8 +49,9 @@ fn des_map_textures(project: &ProjectModel, map: &str, area: &str) -> Vec<Resour
             Some(ResourceDescriptor::of_file(format!("map/tex/{area}/{}", substring(&file.name, 4, 4)?)))
         })
         .collect();
-    if map != area && exists(project, &format!("map/{map}/{map}.tpf")) {
-        textures.push(ResourceDescriptor::of_file(format!("map/tex/{map}/own")));
+    let own = ResourceDescriptor::of_file(format!("map/tex/{map}/own"));
+    if map != area && own.existing_file(project).is_some() {
+        textures.push(own);
     }
     textures
 }
@@ -184,7 +183,6 @@ impl<'a> TextureSource<'a> {
             Self::Part(id) => vec![part_textures(id)],
             Self::Common => des_common_textures().into(),
         };
-        let files = textures.iter().filter_map(|textures| textures.container(project));
-        files.filter(|file| project.files.fs().exists(file)).collect()
+        textures.iter().filter_map(|textures| textures.existing_file(project)).collect()
     }
 }
