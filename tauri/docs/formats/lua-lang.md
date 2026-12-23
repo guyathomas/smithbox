@@ -34,8 +34,8 @@ BytecodeGlobals.
 - `tests/lua_lang_bytecode.rs` has the C#'s LuaCompileTests, which only run on Windows there, and compares both ways to the globals of
   the .luagnl for every fixture that compiles.
 - Compared with the C# outside the repository: the text with and without readable names, the globals and CanReopen for 11,687 files of
-  bytecode, 3,843 of them damaged. One differed: there the C# fails or not depending on what ran before it (see
-  BitSetArray.CopySetIndicesToSpan in `luadec.md`). 93 more files were left out because the C# doesn't end for them.
+  bytecode, 3,843 of them damaged. One differed: there the C# fails on the second of three calls in a
+  row and gives the text of the Rust on the others. That fits BitSetArray.CopySetIndicesToSpan in `luadec.md`, but wasn't traced. 93 more files were left out because the C# doesn't end for them.
 - **Where the two forms of a script give another order (C# bug, kept):** the parser lists the globals of all nested functions in the
   order of the text, but bytecode has those of a function before those of the functions in it, and `a, b = 1, 2` sets b first. So
   Compile on Save can change the order of the .luagnl for `function f() g = function() h = 1 end end`. The names are the same.
