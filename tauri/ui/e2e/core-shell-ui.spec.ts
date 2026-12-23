@@ -39,13 +39,21 @@ test('tabs and edges are dragged, and the page finds them again', async ({ page 
   await expect
     .poll(async () => (await page.locator('[data-panel="param/params@0"]').boundingBox())!.y)
     .toBeGreaterThan(height / 3)
+  // The others keep their widths, and the middle takes what is free
+  expect((await place(page, 'param/rows@0'))[1]).toBe(width)
   expect((await place(page, 'param/params@0'))[0]).toBe((await place(page, 'param/rows@0'))[0])
 
   const all = ['param/params@0', 'param/rows@0', 'param/fields@0', 'param/tools']
   const before = await Promise.all(all.map((id) => place(page, id)))
   await page.reload()
   await expect(page.locator('[data-editor-shown] [data-panel="param/rows@0"]')).toBeVisible()
-  await expect.poll(() => Promise.all(all.map((id) => place(page, id)))).toEqual(before)
+  // But for the rounding
+  await expect
+    .poll(async () => {
+      const after = await Promise.all(all.map((id) => place(page, id)))
+      return Math.max(...after.flat().map((value, at) => Math.abs(value - before.flat()[at]!)))
+    })
+    .toBeLessThan(2)
   expect(problems).toEqual([])
 })
 

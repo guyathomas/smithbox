@@ -134,6 +134,14 @@ export class EditorDock {
       this.#seen()
       if (!this.#quiet && !this.#gone) this.#save()
     })
+    dock.onWillDrop((event) => {
+      const before = this.#widths()
+      // A group that is moved gets its width from its new place
+      const moved = event.getData()
+      const group = dock.groups.find((group) => group.id === moved?.groupId)
+      if (group && (moved?.panelId === null || group.panels.length === 1)) before.delete(group)
+      queueMicrotask(() => !this.#gone && this.#size(before))
+    })
     dock.onDidActivePanelChange(({ panel }) => {
       if (this.#quiet || !panel) return
       this.panel = idOf(panel.id)
@@ -198,11 +206,16 @@ export class EditorDock {
    * a new one. `wholeView`: those of the other views share what it takes or leaves.
    */
   #place(change: () => void, wholeView = false) {
-    const dock = this.#dock!
-    const before = new Map(dock.groups.map((group) => [group, group.api.width]))
-    const count = dock.groups.length
+    const before = this.#widths()
     change()
-    if (dock.groups.length === count && [...before.keys()].every((group) => dock.groups.includes(group))) return
+    const groups = this.#dock!.groups
+    if (groups.length !== before.size || groups.some((group) => !before.has(group))) this.#size(before, wholeView)
+  }
+
+  #widths = () => new Map(this.#dock!.groups.map((group) => [group, group.api.width]))
+
+  #size(before: ReadonlyMap<DockviewGroupPanel, number>, wholeView = false) {
+    const dock = this.#dock!
 
     const first = (group: DockviewGroupPanel) => panels.get(idOf(group.panels[0]?.id ?? ''))
     const side = (group: DockviewGroupPanel) => first(group)?.dock ?? 'center'
@@ -221,7 +234,9 @@ export class EditorDock {
     const box = this.#box!
     const columns = dock.groups.filter((group) => side(group) !== 'bottom')
     const old = columns.filter((group) => before.has(group))
-    const added = columns.filter((group) => !before.has(group))
+    // One above or below an older one has its width
+    const taken = new Set(old.map((group) => lefts.get(group)))
+    const added = columns.filter((group) => !before.has(group) && !taken.has(lefts.get(group)))
     if (!columns.length) return
     const wanted = new Map(old.map((group) => [group, before.get(group)!]))
     const share = (group: DockviewGroupPanel) => first(group)?.size ?? (side(group) === 'center' ? undefined : 0.2)
