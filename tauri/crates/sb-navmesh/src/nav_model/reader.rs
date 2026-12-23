@@ -74,7 +74,8 @@ mod tests {
     /// Binders have Windows paths, which .NET on Linux doesn't split, so the fixtures have none.
     #[test]
     fn file_stem() {
-        let names = [r"N:\GR\data\map\m10_00_00_00\n010000_001000.hkx", "map/m10/n010000_001000.hkx", "n010000_001000", ""];
+        let names =
+            [r"N:\GR\data\map\m10_00_00_00\n010000_001000.hkx", "map/m10/n010000_001000.hkx", "n010000_001000", ""];
         assert_eq!(names.map(super::file_stem), ["n010000_001000", "n010000_001000", "n010000_001000", ""]);
     }
 }
