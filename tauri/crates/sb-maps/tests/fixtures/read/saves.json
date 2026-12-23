@@ -1,0 +1,205 @@
+[
+  {
+    "Game": "DES",
+    "Name": "des",
+    "Compression": "None",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "c0000 {2}",
+      "Objects b": "N0000B1",
+      "Enemies b": "n0000B1",
+      "Players b": "o00_0000",
+      "Collisions b": "O000000",
+      "Protobosses b": "o000000",
+      "Navmeshes b": "h000000",
+      "DummyObjects b": "m000001 {2}",
+      "DummyEnemies b": "m000010",
+      "ConnectCollisions b": "m000002"
+    }
+  },
+  {
+    "Game": "DS1",
+    "Name": "ds1",
+    "Compression": "None",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "c0000 {2}",
+      "Objects b": "N0000B1",
+      "Enemies b": "n0000B1",
+      "Players b": "o00_0000",
+      "Collisions b": "O000000",
+      "Navmeshes b": "o000000",
+      "DummyObjects b": "h000000",
+      "DummyEnemies b": "m000001 {2}",
+      "ConnectCollisions b": "m000010"
+    }
+  },
+  {
+    "Game": "DS1R",
+    "Name": "ds1r",
+    "Compression": "None",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "c0000 {2}",
+      "Objects b": "N0000B1",
+      "Enemies b": "n0000B1",
+      "Players b": "o00_0000",
+      "Collisions b": "O000000",
+      "Navmeshes b": "o000000",
+      "DummyObjects b": "h000000",
+      "DummyEnemies b": "m000001 {2}",
+      "ConnectCollisions b": "m000010"
+    }
+  },
+  {
+    "Game": "DS2",
+    "Name": "ds2",
+    "Compression": "None",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "m000001",
+      "Objects b": "m000001",
+      "Collisions b": "m000001",
+      "Navmeshes b": "m000001",
+      "ConnectCollisions b": "m000001",
+      "WarpCollisions b": "m000001"
+    }
+  },
+  {
+    "Game": "DS2S",
+    "Name": "ds2s",
+    "Compression": "None",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "m000001",
+      "Objects b": "m000001",
+      "Collisions b": "m000001",
+      "Navmeshes b": "m000001",
+      "ConnectCollisions b": "m000001",
+      "WarpCollisions b": "m000001"
+    }
+  },
+  {
+    "Game": "BB",
+    "Name": "bb",
+    "Compression": "DCX_DFLT_10000_44_9",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "c0000 {2}",
+      "Objects b": "N0000B1",
+      "Enemies b": "n0000B1",
+      "Players b": "o00_0000",
+      "Collisions b": "O000000",
+      "Navmeshes b": "o000000",
+      "DummyObjects b": "h000000",
+      "DummyEnemies b": "m000001 {2}",
+      "ConnectCollisions b": "m000010",
+      "Others b": "m000002"
+    }
+  },
+  {
+    "Game": "DS3",
+    "Name": "ds3",
+    "Compression": "DCX_DFLT_10000_44_9",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "M000001",
+      "Objects b": "m000002",
+      "Enemies b": "m000010",
+      "Players b": "m000001 {2}",
+      "Collisions b": "h000000",
+      "DummyObjects b": "o000000",
+      "DummyEnemies b": "O000000",
+      "ConnectCollisions b": "o00_0000"
+    }
+  },
+  {
+    "Game": "SDT",
+    "Name": "sdt",
+    "Compression": "DCX_DFLT_10000_44_9",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "M000001",
+      "Objects b": "m000002",
+      "Enemies b": "m000010",
+      "Players b": "m000001 {2}",
+      "Collisions b": "h000000",
+      "DummyObjects b": "o000000",
+      "DummyEnemies b": "O000000",
+      "ConnectCollisions b": "o00_0000"
+    }
+  },
+  {
+    "Game": "ER",
+    "Name": "er",
+    "Compression": "DCX_DFLT_10000_44_9",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "aeg123",
+      "Enemies b": "aEg099_001",
+      "Players b": "AEG001_002 {2}",
+      "Collisions b": "AEG001_002",
+      "DummyAssets b": "aeg001_002",
+      "DummyEnemies b": "c0000 {2}",
+      "ConnectCollisions b": "h000000",
+      "Assets b": "m000001 {2}"
+    }
+  },
+  {
+    "Game": "NR",
+    "Name": "nr",
+    "Compression": "DCX_DFLT_11000_44_9_15",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "aeg123",
+      "Enemies b": "aEg099_001",
+      "Players b": "AEG001_002 {2}",
+      "Collisions b": "AEG001_002",
+      "DummyAssets b": "aeg001_002",
+      "DummyEnemies b": "c0000 {2}",
+      "ConnectCollisions b": "h000000",
+      "Assets b": "m000001 {2}"
+    }
+  },
+  {
+    "Game": "AC6",
+    "Name": "ac6",
+    "Compression": "DCX_KRAK_MAX",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "aeg123",
+      "Enemies b": "aEg099_001",
+      "Players b": "AEG001_002 {2}",
+      "Collisions b": "AEG001_002",
+      "DummyAssets b": "aeg001_002",
+      "DummyEnemies b": "c0000 {2}",
+      "ConnectCollisions b": "h000000",
+      "Assets b": "m000001 {2}"
+    }
+  },
+  {
+    "Game": "AC6",
+    "Name": "ac6_v45",
+    "Compression": "DCX_KRAK_MAX",
+    "Renamed": {
+      "removed": "m000001",
+      "Assets b": "aeg123"
+    }
+  },
+  {
+    "Game": "DB_NT",
+    "Name": "db_nt",
+    "Compression": "DCX_DFLT_11000_44_9_15",
+    "Renamed": {
+      "MapPieces a": "m000001",
+      "removed": "aeg123",
+      "Enemies b": "aEg099_001",
+      "Players b": "AEG001_002 {2}",
+      "Collisions b": "AEG001_002",
+      "DummyAssets b": "aeg001_002",
+      "DummyEnemies b": "c0000 {2}",
+      "ConnectCollisions b": "h000000",
+      "PrefabAssets b": "m000001 {2}"
+    }
+  }
+]
