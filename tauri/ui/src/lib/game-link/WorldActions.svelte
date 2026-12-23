@@ -22,17 +22,22 @@
     if (info.activity === 'QuittingOut') return t('GAMELINK_QuitOut_Running')
     return t('MAP_WorldReloader_Busy')
   })
-  const disabled = $derived(info?.available ? running : (info?.message ?? true))
 
+  /** From the press on. The state follows a moment later. */
+  let started = $state(false)
   let error = $state.raw<unknown>()
+  const disabled = $derived(info?.available ? running || started : (info?.message ?? true))
 
   /** What goes wrong in the game is in the state. Only a refusal comes from the task. */
   async function run(task: 'game-link/reload-world' | 'game-link/quit-out') {
     error = undefined
+    started = true
     try {
       await api.startTask(task).done
     } catch (reason) {
       error = reason
+    } finally {
+      started = false
     }
   }
 </script>

@@ -14,12 +14,17 @@
   let reloading = $state(false)
   let error = $state.raw<unknown>()
 
+  /** Also when the file watcher or another view does it. */
+  const running = $derived.by(() => {
+    const activity = link.value?.activity
+    if (reloading || activity === 'ReloadingCharacters') return t('COMMON_CharacterReloader_Reload_Running')
+    return activity ? t('MAP_WorldReloader_Busy') : ''
+  })
   const disabled = $derived.by(() => {
-    if (!link.value || reloading) return true
+    if (!link.value) return true
     if (!link.value.available) return link.value.message
-    if (!reloader.value?.included) return t('COMMON_CharacterReloader_Error_No_Characters_Enabled')
-    if (link.value.activity === 'ReloadingCharacters') return true
-    return link.value.activity ? t('MAP_WorldReloader_Busy') : false
+    if (running) return running
+    return reloader.value?.included ? false : t('COMMON_CharacterReloader_Error_No_Characters_Enabled')
   })
 
   const include = (characters: number[] | null, included: boolean) =>
@@ -82,10 +87,14 @@
       </div>
     </Section>
     <Section title={t('COMMON_CharacterReloader_Actions_Header')} tip={t('COMMON_CharacterReloader_Actions_Header_TT')}>
-      <Button {disabled} tip={t('COMMON_CharacterReloader_Reload_Characters_TT')} onclick={reload}>
-        {t('COMMON_CharacterReloader_Reload_Characters')}
-      </Button>
+      <div class="reload">
+        <Button {disabled} tip={t('COMMON_CharacterReloader_Reload_Characters_TT')} onclick={reload}>
+          {t('COMMON_CharacterReloader_Reload_Characters')}
+        </Button>
+        <span role="status">{running}</span>
+      </div>
       {#if error}<div class="wide"><ErrorPanel compact {error} /></div>{/if}
+      {#if link.error && !link.value}<div class="wide"><ErrorPanel compact error={link.error} /></div>{/if}
     </Section>
     <Section title={t('COMMON_CharacterReloader_Options_Header')} tip={t('COMMON_CharacterReloader_Options_Header_TT')}>
       <Checkbox
@@ -132,6 +141,16 @@
   .list {
     display: flex;
     height: 14rem;
+  }
+
+  .reload {
+    display: flex;
+    align-items: center;
+    gap: var(--kit-gap);
+  }
+
+  .reload > :global(button) {
+    flex: none;
   }
 
   .wide {

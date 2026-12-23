@@ -24,6 +24,7 @@ setTexts({
   COMMON_CharacterReloader_Inclusion_Toggle_All_TT: 'All',
   COMMON_CharacterReloader_Inclusion_Clear_All_TT: 'None',
   COMMON_CharacterReloader_Reload_Characters: 'Reload Characters',
+  COMMON_CharacterReloader_Reload_Running: 'Reloading characters...',
   COMMON_CharacterReloader_Detect_File_Changes: 'Enable File Watcher',
   COMMON_CharacterReloader_Error_No_Characters_Enabled: 'No characters are included.',
 })
@@ -81,6 +82,22 @@ test('the state follows the events and is asked for only then', async () => {
   expect(calls('game-link/state')).toHaveLength(before + 1)
 })
 
+test('a state that cannot be read shows why', async () => {
+  const fails: MockHandlers = {
+    'game-link/state': () => {
+      throw refused('The offsets are damaged')
+    },
+  }
+  for (const shown of [LinkState, WorldActions] as Component<Record<string, unknown>>[]) {
+    const { page } = await setup(shown, {}, {}, fails)
+    await expect.element(page.getByRole('alert')).toMatchTextContent('The offsets are damaged')
+    await page.unmount()
+  }
+  const { page, button } = await characters({}, fails)
+  await expect.element(page.getByRole('alert')).toMatchTextContent('The offsets are damaged')
+  await expect.element(button('Reload Characters')).toHaveAttribute('aria-disabled', 'true')
+})
+
 test("a tool's own problem shows only while the game is connected", async () => {
   const problem = { message: 'The materials were not found', isFailure: true }
   const { page, change } = await setup(LinkState, { problem })
@@ -116,6 +133,22 @@ test('reloading the world: what runs, that nothing else can start, and how it en
   change({ activity: null, lastWorldReload: 'Saved; reloading the world.' })
   end()
   await expect.element(page.getByText('Saved; reloading the world.')).toBeVisible()
+  await expect.element(button('Reload World')).not.toHaveAttribute('aria-disabled')
+  expect(calls('game-link/reload-world')).toHaveLength(1)
+})
+
+test('a double click starts one reload', async () => {
+  let end = () => {}
+  const { button, calls } = await setup(
+    WorldActions,
+    { quitOut: true },
+    {},
+    { 'game-link/reload-world': () => new Promise<null>((resolve) => (end = () => resolve(null))) },
+  )
+  await button('Reload World').dblClick()
+  // Before the state says that something runs
+  await expect.element(button('Quit Out')).toHaveAttribute('aria-disabled', 'true')
+  end()
   await expect.element(button('Reload World')).not.toHaveAttribute('aria-disabled')
   expect(calls('game-link/reload-world')).toHaveLength(1)
 })
@@ -302,8 +335,39 @@ test('reloading needs a character and a free link, and a failure is shown', asyn
 
   change({ activity: 'ReloadingWorld' })
   await expect.element(reload).toHaveAttribute('aria-disabled', 'true')
+  await expect.element(page.getByRole('status')).toHaveTextContent('Busy with another tool')
   await reload.click({ force: true })
+  // The file watcher does it
+  change({ activity: 'ReloadingCharacters' })
+  await expect.element(page.getByRole('status')).toHaveTextContent('Reloading characters...')
+  await expect.element(reload).toHaveAttribute('aria-disabled', 'true')
   expect(calls('game-link/reload-characters')).toHaveLength(2)
+})
+
+test('a double click reloads the characters once', async () => {
+  let end = () => {}
+  const { page, button, box, calls } = await characters(
+    {},
+    { 'game-link/reload-characters': () => new Promise<null>((resolve) => (end = () => resolve(null))) },
+  )
+  await box('c0000').click()
+  await expect.element(button('Reload Characters')).not.toHaveAttribute('aria-disabled')
+  await button('Reload Characters').dblClick()
+  await expect.element(page.getByRole('status')).toHaveTextContent('Reloading characters...')
+  end()
+  await expect.element(button('Reload Characters')).not.toHaveAttribute('aria-disabled')
+  expect(calls('game-link/reload-characters')).toHaveLength(1)
+})
+
+test('without a way into the game characters cannot be reloaded, and the button says why', async () => {
+  const message = 'Not on this system'
+  const { page, button, box, change } = await characters()
+  await box('c0000').click()
+  await expect.element(button('Reload Characters')).not.toHaveAttribute('aria-disabled')
+  change({ available: false, message })
+  await expect.element(button('Reload Characters')).toHaveAttribute('aria-disabled', 'true')
+  await button('Reload Characters').hover({ force: true })
+  await expect.element(page.getByRole('tooltip')).toMatchTextContent(message)
 })
 
 test('the file watcher has its switch', async () => {
@@ -311,7 +375,27 @@ test('the file watcher has its switch', async () => {
   await expect.element(box('Enable File Watcher')).not.toBeChecked()
   await box('Enable File Watcher').click()
   await expect.element(box('Enable File Watcher')).toBeChecked()
-  expect(calls('game-link/watch-characters').map((call) => call.args)).toEqual([true])
+  await box('Enable File Watcher').click()
+  await expect.element(box('Enable File Watcher')).not.toBeChecked()
+  expect(calls('game-link/watch-characters').map((call) => call.args)).toEqual([true, false])
+})
+
+test('a list that cannot be read shows why, and can be asked for again', async () => {
+  let isDamaged = true
+  const { page, button } = await characters(
+    {},
+    {
+      'game-link/character-reloader': () => {
+        if (isDamaged) throw refused('The project has no model')
+        return { supported: true, included: 0, watches: false, version: 1, docs: [RELOADER] }
+      },
+    },
+  )
+  await expect.element(page.getByRole('alert')).toMatchTextContent('The project has no model')
+  await expect.element(button('Reload Characters')).not.toBeInTheDocument()
+  isDamaged = false
+  await button('EDITOR_Fault_Retry').click()
+  await expect.element(button('Reload Characters')).toBeVisible()
 })
 
 test('a game without character reload says so', async () => {

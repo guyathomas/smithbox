@@ -24,6 +24,7 @@ tauri/ui/src/
   lib/kit/                   inputs, dialogs, menus, virtual list, trees, drag core-ui-kit
   lib/shell/                 rail, docking, menus, shortcuts, log              core-shell-ui
   lib/props/                 PropertyGrid                                      core-props
+  lib/game-link/             state and actions of the running game, for tools  core-game-link
   lib/code/                  code editor                                       core-code-editor
   lib/timeline/              time axis, zoom, playhead, bars                   core-timeline
   lib/viewport/canvas/       canvas, frames, pointer and key input             renderer-presenter
