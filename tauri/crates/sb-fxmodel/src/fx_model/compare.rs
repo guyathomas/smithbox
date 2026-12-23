@@ -101,7 +101,10 @@ impl<'a> Flattener<'a> {
     fn nodes(&mut self, path: String, root: ItemId) {
         let mut stack = vec![(path, root)];
         while let Some((path, id)) = stack.pop() {
-            let Some(node) = self.effect.node(id).filter(|_| self.seen.insert(id)) else { continue };
+            if !self.seen.insert(id) {
+                continue;
+            }
+            let Some(node) = self.effect.node(id) else { continue };
             self.line(format!("{path}/Type"), format!("{:?} {}", node.kind, node.type_id));
             if let Some(target) = node.target_effect {
                 self.line(format!("{path}/Calls effect"), target);

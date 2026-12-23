@@ -22,7 +22,10 @@ fn collect(effect: &FxEffect) -> (Vec<FxNode>, Vec<FxAction>) {
         stack.extend(state_actions(&states));
         let mut node_stack = Vec::from_iter(root);
         while let Some(id) = node_stack.pop() {
-            let Some(node) = effect.node(id).filter(|_| seen.insert(id)) else { continue };
+            if !seen.insert(id) {
+                continue;
+            }
+            let Some(node) = effect.node(id) else { continue };
             stack.extend(&node.actions);
             stack.extend(node.configs.iter().flatten().flat_map(|config| &config.actions));
             stack.extend(state_actions(node.states.as_deref().unwrap_or_default()));
