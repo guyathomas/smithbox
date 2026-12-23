@@ -86,7 +86,9 @@ pub struct ClipLine {
 #[serde(rename_all = "camelCase")]
 #[ts(rename = "EmevdClipParam")]
 pub struct ClipParam {
+    #[ts(type = "number")]
     pub target: i64,
+    #[ts(type = "number")]
     pub source: i64,
     pub size: i32,
     pub unk_id: i32,

@@ -310,6 +310,14 @@ pub struct SuggestId {
     pub after: Option<u32>,
 }
 
+/// An ID that no event of the file has.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[ts(rename = "SuggestedEmevdId")]
+pub struct SuggestedId {
+    #[ts(type = "number")]
+    pub id: i64,
+}
+
 #[derive(Debug, Clone, Copy, Deserialize, TS)]
 #[ts(rename = "CheckEmevdId")]
 pub struct CheckId {
@@ -619,10 +627,10 @@ fn catalog(project: &Project, (): ()) -> Result<CatalogInfo> {
     })
 }
 
-fn suggest_id(project: &Project, args: SuggestId) -> Result<i64> {
+fn suggest_id(project: &Project, args: SuggestId) -> Result<SuggestedId> {
     let data = EmevdData::of(project)?;
     let after = args.after.map(|after| data.find(after)).transpose()?;
-    Ok(edits::suggested_id(data.file(args.file)?.read()?, after.map(|after| after.event.event())))
+    Ok(SuggestedId { id: edits::suggested_id(data.file(args.file)?.read()?, after.map(|after| after.event.event())) })
 }
 
 /// Why the event can't have the ID, or null.
