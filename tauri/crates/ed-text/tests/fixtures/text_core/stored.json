@@ -1,0 +1,5 @@
+{
+  "Text": "{\n  \"Name\": \"Export\",\n  \"SourceContainer\": \"item_dlc02\",\n  \"SourceCategory\": \"English\",\n  \"FmgWrappers\": [\n    {\n      \"Name\": \"WeaponName.fmg\",\n      \"ID\": 11,\n      \"Fmg\": {\n        \"Name\": \"WeaponName.fmg\",\n        \"Entries\": [\n          {\n            \"ID\": 5,\n            \"Text\": \"é \\\"quoted\\\" <b> 名\\n\\t\\uD83D\\uDCA0 & +\"\n          },\n          {\n            \"ID\": -1,\n            \"Text\": null\n          },\n          {\n            \"ID\": 7,\n            \"Text\": \"\"\n          }\n        ],\n        \"Version\": 2,\n        \"BigEndian\": false,\n        \"Unicode\": true,\n        \"Compression\": 1\n      }\n    }\n  ]\n}",
+  "Empty": "{\n  \"Name\": null,\n  \"SourceContainer\": null,\n  \"SourceCategory\": null,\n  \"FmgWrappers\": null\n}",
+  "List": "{\"Entries\":[{\"ContainerName\":\"item\",\"FmgName\":\"WeaponName.fmg\",\"EntryID\":3,\"EntryText\":\"\\u00E9 \\u003C\\u540D\\u003E\"}]}"
+}
