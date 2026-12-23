@@ -204,6 +204,30 @@ test('Combo can ask for its options, and shows why it could not', async () => {
   await expect.element(page.getByRole('option').first()).toHaveTextContent('Choice 0')
 })
 
+test('Combo has the newer of its text and the labels it asked for', async () => {
+  const ask = async () => [
+    { value: '1', label: 'Rain' },
+    { value: '2', label: 'Snow' },
+  ]
+  const page = await render(Combo, { value: '1', text: 'Rain', options: ask, label: 'Kind' })
+  const button = page.getByRole('combobox')
+  const name = () => button.element().getAttribute('aria-label')
+  await button.click()
+  await page.getByRole('option', { name: 'Snow' }).click()
+  // The value can come before its text, which is that of the old value then
+  await page.rerender({ value: '2' })
+  expect(name()).toBe('Kind: Snow')
+  await page.rerender({ text: 'Snow' })
+  expect(name()).toBe('Kind: Snow')
+  // Another editor renames it
+  await page.rerender({ text: 'Hail' })
+  expect(name()).toBe('Kind: Hail')
+  await page.rerender({ value: '1', text: 'Rain' })
+  expect(name()).toBe('Kind: Rain')
+  await page.rerender({ value: '2', text: undefined })
+  expect(name()).toBe('Kind: Snow')
+})
+
 test('ColorField shows while picking, applies at the end and takes back on Escape', async () => {
   const [oncommit, onlive, oncancel] = [vi.fn(), vi.fn(), vi.fn()]
   const value = { r: 1, g: 0, b: 0, a: 1 }

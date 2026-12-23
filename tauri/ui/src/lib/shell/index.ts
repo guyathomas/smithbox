@@ -10,12 +10,14 @@
  */
 export {
   defineMenus,
+  defineOverlays,
   definePanels,
   defineShortcuts,
   defineTools,
   defineViews,
   type Context,
   type Menus,
+  type Overlay,
   type Panel,
   type Shortcut,
   type Tool,

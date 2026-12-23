@@ -2,8 +2,8 @@
 # All checks before a merge, on Linux: sh tauri/ci/check.sh
 # Runs what .github/workflows/tauri.yml runs, and type-checks the Windows and macOS code, which only a build there can run.
 # Needs the libraries in docs/HANDOVER.md, `pnpm install --frozen-lockfile` in ui/, and a Chromium: Playwright's own, or the
-# one that PLAYWRIGHT_CHROMIUM names. Browser tests use port 1431. A sparse checkout needs these folders of
-# src/Smithbox.Data/Assets: Aliases, EMEVD, File Dictionaries, Fonts, Localization, PARAM, TAE, Themes, UXM Dictionaries.
+# one that PLAYWRIGHT_CHROMIUM names. Browser tests use port 1431. A sparse checkout needs all of
+# src/Smithbox.Data/Assets and src/Smithbox.Tests/Golden.
 cd "$(dirname "$0")/.." || exit 1
 root=$PWD
 logs=$(mktemp -d)
@@ -18,6 +18,7 @@ step() {
   else
     echo "$name" >> "$failed"
     echo "FAILED  $name: $logs/$name.log"
+    grep -E "^test .* FAILED|panicked at|^error" "$logs/$name.log" | head -n 20
     tail -n 40 "$logs/$name.log"
   fi
 }

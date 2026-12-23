@@ -1,0 +1,49 @@
+{
+  "file": {
+    "version": 0,
+    "bank_id": 0,
+    "in_bank_media": [],
+    "sounds": [],
+    "event_ids": [],
+    "bank_names": {
+      "8": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "9": "x"
+    },
+    "hirc_body": null
+  },
+  "hirc": "none",
+  "written": [
+    {
+      "size": 227,
+      "hash": 367278013,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 227,
+      "hash": 367278013,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 227,
+      "hash": 367278013,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    },
+    {
+      "size": 227,
+      "hash": 367278013,
+      "media_replaced": 0,
+      "prefixes_replaced": 0,
+      "sources_patched": 0,
+      "changed": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [],
+    "events": [],
+    "error": "Sound definitions: table not found",
+    "legacy": true,
+    "bank_names": [
+      "abc"
+    ],
+    "events_for_bank": [
+      [],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "abc"
+  ],
+  "strings": []
+}

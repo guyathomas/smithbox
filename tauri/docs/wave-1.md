@@ -72,7 +72,7 @@ registry over HTTP and Server-Sent Events on 127.0.0.1, serving `ui/dist`.
 
 **CI** in `.github/workflows/tauri.yml`: a job for the UI (check, prettier, vitest, build), and a Windows job that builds `app` in release
 mode and uploads a folder `Smithbox-Tauri`: the program and the assets it reads (`PARAM`, `Aliases`, `File Dictionaries`, `UXM Dictionaries`,
-`Localization`, `Themes`, `Fonts`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
+`Localization`, `Themes`, `Fonts`, `Game Link`, `Character Reloader`). That download is how the maintainer runs it. The Linux job installs WebKitGTK before it lints the
 workspace; the macOS check leaves out `app`.
 
 **Done when** one query, edit, task and app command of a test module go from a Svelte test component through the mock and through
@@ -230,6 +230,7 @@ Compound::new(description, actions); .undone_forward()        // the viewport's
 save(&TaskContext, |project| -> Result<Vec<PendingFile>>) -> Result<SaveReport>     // §6, steps 1 to 3
 PendingFile::new(name, docs, paths, |files: &SaveFiles| ..), ::bytes(name, docs, path, data), ::failed(name, docs, error); .on_saved(|project| ..)
 wait_for_saves(&TaskContext); recover(&host, Vec<Crashed { id, name }>) -> Vec<String>; is_recovering()
+automatic_save(|| save) // marks a save that the user did not ask for, on this thread; is_automatic_save()
 testing::assert_undo(&mut project, history, action, |project| snapshot) -> Reports
 ```
 
@@ -332,6 +333,7 @@ unsaved-changes prompt, and an error panel in place of each panel that fails. Im
 // src/editors/param/param_ui/panels.ts. The page finds the file; titles are localization keys
 definePanels({ 'param/rows': { title, dock?: 'left' | 'center' | 'right' | 'bottom', size?, behind?, open?, closable?, shared?, load } })
 defineTools({ 'param/csv': { title, category?, load } })             // pages of the shared panel `param/tools`, which the shell adds
+defineOverlays({ 'project/findings': { load } })                      // over whatever editor is shown, once for the shown project; takes no focus and no shortcuts
 defineViews('param', { list?, open, close, onactive?, sharedHistory? })              // an editor with several views; without it there is one view 0
 defineShortcuts([{ id, context?, whileTyping?, repeat?, run }])      // run(context) -> false: not for me, ask the next one
 defineMenus({ editor, file?, edit?, view?, more? })                  // items after those of the shell; more: menus of its own

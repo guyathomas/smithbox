@@ -1,0 +1,27 @@
+{
+  "file": {
+    "strings": [],
+    "sound_defs": [],
+    "events": [],
+    "error": "Sound definitions: table not found",
+    "legacy": false,
+    "bank_names": [
+      "frpg_c1070",
+      "frpg-c1080",
+      "sprj_c1020_eng"
+    ],
+    "events_for_bank": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "bank_names": [
+    "frpg_c1070",
+    "frpg-c1080",
+    "sprj_c1020_eng"
+  ],
+  "strings": []
+}
