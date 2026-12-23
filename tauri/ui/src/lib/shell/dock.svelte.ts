@@ -83,6 +83,10 @@ export class EditorDock {
   async start(box: HTMLElement) {
     this.#box = box
     this.error = undefined
+    // What a first try has left
+    this.#dock?.dispose()
+    this.#dock = undefined
+    box.replaceChildren()
     try {
       const saved = layoutOf(this.editor)
       const views = await this.#openViews(saved)
@@ -237,7 +241,7 @@ export class EditorDock {
     // One above or below an older one has its width
     const taken = new Set(old.map((group) => lefts.get(group)))
     const added = columns.filter((group) => !before.has(group) && !taken.has(lefts.get(group)))
-    if (!columns.length) return
+    if (!columns.length || !box.clientWidth) return
     const wanted = new Map(old.map((group) => [group, before.get(group)!]))
     const share = (group: DockviewGroupPanel) => first(group)?.size ?? (side(group) === 'center' ? undefined : 0.2)
 
