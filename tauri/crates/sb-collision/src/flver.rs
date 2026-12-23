@@ -205,7 +205,7 @@ fn mesh_from_flver0(flver: &Flver0, mesh: &flver0::Mesh, nodes: &[Matrix4x4]) ->
 /// Each node's transform to the model's space: its own, then its parents'. A loop of parents is followed for as many
 /// steps as there are nodes.
 fn world_matrices(nodes: &[Node]) -> Vec<Matrix4x4> {
-    let locals: Vec<_> = nodes.iter().map(local_transform).collect();
+    let locals: Vec<_> = nodes.iter().map(Node::compute_local_transform).collect();
     let parent = |node: usize| usize::try_from(nodes[node].parent_index).ok().filter(|&parent| parent < nodes.len());
     (0..nodes.len())
         .map(|node| {
@@ -213,14 +213,4 @@ fn world_matrices(nodes: &[Node]) -> Vec<Matrix4x4> {
             ancestors.fold(locals[node], |matrix, ancestor| matrix * locals[ancestor])
         })
         .collect()
-}
-
-/// As [`Node::compute_local_transform`], whose last bits aren't those of C#, since it doesn't fuse its additions and
-/// multiplications as .NET does.
-fn local_transform(node: &Node) -> Matrix4x4 {
-    Matrix4x4::from_scale(node.scale)
-        * Matrix4x4::from_rotation_x(node.rotation.x)
-        * Matrix4x4::from_rotation_z(node.rotation.z)
-        * Matrix4x4::from_rotation_y(node.rotation.y)
-        * Matrix4x4::from_translation(node.translation)
 }
