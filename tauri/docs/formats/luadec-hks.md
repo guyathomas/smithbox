@@ -96,6 +96,8 @@ Each in a commit of its own, because the core is checked on another branch at th
 - luadec_passes/{ssa_transform,eliminate_dead_assignments,detect_local_variables}.rs and luadec_core/exception.rs, "Fail as the C# does if a Havok Script file counts a negative number of parameters". Lua 5.0 has one byte for that count, so nothing changes for it.
 - src/lib.rs: the module.
 
+The check of the core also changes the start of `ssa_transform::run`, for the same damaged counts, so merging the two gives a conflict there. The version of this branch is the one to keep: a negative count gives the C#'s message about the capacity, and more than 256 fail with "Register number out of bounds" in both. Tried with that check's unfinished changes of 23 December: all tests of both branches pass, and 12,692 of the files below (scripts, random control flow, damaged ones) compare with the C# as they do with this branch alone.
+
 ## New dependencies
 
 None.
@@ -112,7 +114,7 @@ None.
 - Lua 5.0: the 107 programs of the Lua 5.0 decompiler through this one, since the application doesn't look at the version. Same result.
 - Limits: nested functions, expressions and conditions, small files of very large instructions, up to 4 billion parameters, wrong counts everywhere, jumps in a circle, 200,000 DATA instructions, most from a thread with a 256 KB stack.
 
-Compared outside the repository, against a console program that runs the C# as `HavokScript.Load` does. Text and full error message had to be equal; for files that can't be read, only that both fail. "Ends only in Rust" are the circles where the C# was stopped after 1 to 3 seconds. "Frontiers" are files where the C# loses blocks of a dominance frontier (see luadec.md): text or IR differs, and all of them were equal with only that method of the C# corrected.
+Compared outside the repository, against a console program that runs the C# as `HavokScript.Load` does. Text and full error message had to be equal; for files that can't be read, only that both fail. "Ends only in Rust" are the circles where the C# was stopped after 1 to 3 seconds. "Frontiers" are files where the C# loses blocks of a dominance frontier (see luadec.md): text or IR differs, and all of them were equal with only that method of the C# corrected. How many of them differ in the text can change from run to run (see luadec.md).
 
 | Set | Files | Same text | Same error | Can't be read | Printer fails | Ends only in Rust | IR dumps | Frontiers |
 |---|---|---|---|---|---|---|---|---|
@@ -159,5 +161,5 @@ To try with real files (Elden Ring, Nightreign and Dark Souls 3 `action/script/*
 1. Decompile every file with the C# application and with `luadec_hks::decompile`, and compare text and error message. If one differs, `dump_ir_passes` shows the first pass that does.
 2. Count the instructions in them. Any that the test files lack, or that are used in another way, are worth a fixture. Most interesting are CLOSURE with its DATA in functions within functions, VARARG, SETLIST and TAILCALL_I with B = 0, and SETFIELD with constant 0.
 3. A file with debug information, for the names of loop variables.
-4. The largest `c0000.hks`, for the time it takes and for functions with 97 blocks or more. There the C# can lose a dominance frontier and give another text than Rust, which is then a difference to expect.
+4. The largest `c0000.hks`, for the time it takes and for functions with 97 blocks or more. There the C# can lose a dominance frontier and give another text than Rust, which is then a difference to expect. What it gives also depends on what it decompiled before: two scripts of the comparison gave the right text in one run and an error in ssa-transform in another. So if only the C# fails, run it on that file again.
 5. Nightreign's `c0000.hks` (`heroFootOffsetTables`) and DB_NT's `c9997.hks` (`g_TransController`), which a comment in `FunctionPrinter.cs` names for a SETLIST apart from its table. Fixture `tables` has that shape (`idleEvents`).
