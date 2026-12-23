@@ -33,6 +33,7 @@ pub use heightfield::{Column, Heightfield, Span};
 pub use mesh::{build_poly_mesh, PolyMesh, MESH_NULL_IDX};
 pub use rasterize::{bounds, mark_walkable_triangles, rasterize_triangles};
 pub use regions::{build_distance_field, build_regions};
+pub use sort::sort_unstable_dotnet;
 
 use sb_io::{Error, Result};
 

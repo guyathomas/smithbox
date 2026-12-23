@@ -28,9 +28,10 @@ public sealed class MaptoolsRecast : IFixtureGenerator
         // The later seeds are the ones that remove border vertices and join holes.
         var random = Enumerable.Range(1, 45).Concat([51, 184, 280, 1102, 1127, 1265, 1270, 1277, 1282]);
         fixtures.Bytes("recast/random.jsonl", RecastRunner.Run(random.Select(seed => RecastRandom.Case(seed))));
-        // The later seeds are the ones that fail in the contours, or join holes beside a border.
-        var odd = Enumerable.Range(5, 29).Concat([36, 38, 39, 42, 78, 97, 226, 240, 254, 374]);
+        // The later seeds are the ones that fail in the contours, join holes beside a border or show a mistake that no other case does.
+        var odd = Enumerable.Range(5, 29).Concat([36, 38, 39, 42, 78, 97, 226, 240, 254, 374, 2065, 2086, 2132, 2182, 3204]);
         fixtures.Bytes("recast/odd.jsonl", RecastRunner.Run(odd.Select(seed => RecastRandom.Odd(seed))));
+        fixtures.Bytes("recast/maps.jsonl", RecastRunner.Run(RecastMaps.All()));
         fixtures.Bytes("recast/meshes.jsonl", RecastMeshes.Run());
         fixtures.Bytes("recast/sort.jsonl", Sorts());
     }
@@ -101,7 +102,7 @@ public sealed record RecastCase(string Name, RecastSettings Settings, List<Vecto
 public static class RecastRunner
 {
     /// <summary>Steps with no more values than this are written in full.</summary>
-    private const int Full = 800;
+    private const int Full = 400;
 
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -460,6 +461,7 @@ public static class RecastShapes
         foreach (int layers in new[] { 63, 64 })
             yield return new($"{layers} layers", small with { RegionMinSize = 0 }, Enumerable.Range(0, layers).SelectMany(i => Floor(0, 0, 1, 0.5f, i * 3)).ToList());
         yield return new("no cells, inside out", small with { CellSize = -0.2f }, Join(Floor(0, 0, 5, 5), new Vector3[] { new(1, 1, 1), new(2, 1, 2), new(3, float.NaN, 1) }));
+        yield return new("border of one cell", small with { BorderSize = 1 }, Floor(0, 0, 8, 6));
         yield return new("border below zero", small with { BorderSize = -1 }, Floor(0, 0, 8, 6));
         yield return new("border of everything", small with { BorderSize = 1 << 30 }, Floor(0, 0, 8, 6));
         yield return new("polygons with room for too many corners", small with { VertsPerPoly = int.MaxValue }, Floor(0, 0, 8, 6));
@@ -614,6 +616,247 @@ public static class RecastRandom
         while (area / s.CellSize / s.CellSize > 1e6)
             s = s with { CellSize = s.CellSize * 2 };
         return new($"odd {seed}", s, triangles.Select(v => v + move).ToList()) { Blockers = c.Blockers.Select(v => v + move).ToList(), Volumes = volumes };
+    }
+}
+
+/// <summary>Maps with the shapes of collision, for mistakes that the other cases don't show. The seeds are chosen for that.</summary>
+public static class RecastMaps
+{
+    private sealed class R(int seed)
+    {
+        public readonly Random Rng = new(seed);
+        public float Between(float a, float b) => a + (b - a) * Rng.NextSingle();
+        public bool Maybe(double p) => Rng.NextDouble() < p;
+        public int Int(int a, int b) => Rng.Next(a, b + 1);
+        public T Of<T>(params T[] v) => v[Rng.Next(v.Length)];
+    }
+
+    public static RecastCase[] All()
+    {
+        var small = new RecastSettings { CellSize = 0.5f, CellHeight = 0.25f, AgentRadius = 0, RegionMinSize = 2, RegionMergeSize = 6, EdgeMaxLen = 6f };
+        return
+        [
+            Make("tower", 107, Tower), Make("tower", 115, Tower), Make("lattice", 103, Lattice), Make("lattice", 104, Lattice), Make("volumes", 171, Volumes), Make("volumes", 194, Volumes),
+            Make("snake", 159, Snake), Make("long", 3, Long), Make("long", 7, Long), Make("strip", 408, Strip),
+            // As many layers as a cell can have a connection to, and one more
+            new("63 layers", small, Layers(63)), new("64 layers", small, Layers(64)),
+            new("large radius", small with { CellSize = 0.1f, AgentRadius = 12.8f, AgentMaxClimb = 0.5f }, RecastShapes.Floor(0, 0, 26.6f, 26.6f)),
+            Rooms("rooms that meet at a corner", 1.05f, 1.35f, 1.25f, 1.15f),
+            Rooms("rooms that meet at a corner, further apart", 1.05f, 1.45f, 1.25f, 1.75f),
+        ];
+
+        static List<Vector3> Layers(int count) => Enumerable.Range(0, count).SelectMany(i => RecastShapes.Floor(0, 0, 2, 2, i * 3)).ToList();
+    }
+
+    private static RecastCase Make(string family, int seed, Func<R, RecastCase> make) =>
+        make(new R(seed * 31 + family.Sum(c => c * 7919))) with { Name = $"{family} {seed}" };
+
+    /// <summary>Four rooms with ceilings just high enough to stand in, but not in the opening between two of them.</summary>
+    private static RecastCase Rooms(string name, params float[] heights)
+    {
+        List<Vector3> floors = new(), ceilings = new();
+        for (int i = 0; i < 4; i++)
+        {
+            float x = i % 2 * 2, z = i / 2 * 2;
+            floors.AddRange(RecastShapes.Floor(x, z, x + 2, z + 2, heights[i]));
+            ceilings.AddRange(RecastShapes.Floor(x, z, x + 2, z + 2, heights[i] + 1.9f));
+        }
+        return new(name, new RecastSettings { AgentRadius = 0, RegionMinSize = 0, RegionMergeSize = 0 }, floors) { Blockers = ceilings };
+    }
+
+    private static RecastSettings NavGen(R r)
+    {
+        // NavGenParameters.DefaultN and DefaultO, through GeneratePolygons' arithmetic
+        bool o = r.Maybe(0.4);
+        float cs = o ? 0.3f : 0.2f, minArea = o ? 6f : 2f, mergeArea = 20f;
+        return new()
+        {
+            CellSize = cs, CellHeight = 0.1f, AgentMaxSlope = 60, AgentHeight = o ? 2.5f : 1.8f, AgentRadius = o ? 0.3f : 0.1f, AgentMaxClimb = o ? 1.2f : 0.8f,
+            RegionMinSize = Math.Max(1, (int)MathF.Round(MathF.Sqrt(minArea) / cs)), RegionMergeSize = Math.Max(1, (int)MathF.Round(MathF.Sqrt(mergeArea) / cs)),
+            EdgeMaxLen = o ? 12 : 8, EdgeMaxError = 1, VertsPerPoly = r.Maybe(0.3) ? 3 : 6,
+        };
+    }
+
+    private static RecastSettings Wide(R r, float cs) => new()
+    {
+        CellSize = cs, CellHeight = r.Of(0.05f, 0.1f, 0.1f, 0.2f, 0.25f, 0.5f, r.Between(0.02f, 0.6f)), AgentMaxSlope = r.Of(60f, 45, 30, 89, 90, 0, 15, r.Between(5, 85)),
+        AgentHeight = r.Of(1.8f, 2.5f, 0.5f, 1, 4, r.Between(0.1f, 5)), AgentRadius = r.Of(0, 0, 0.1f, 0.3f, 0.6f, 1, r.Between(0, 2)),
+        AgentMaxClimb = r.Of(0.8f, 1.2f, 0, 0.1f, 0.4f, 2, r.Between(0, 3)), RegionMinSize = r.Of(0, 0, 1, 2, 3, 7, 8, r.Int(0, 30)), RegionMergeSize = r.Of(0, 1, 5, 15, 22, 100, 1000, r.Int(0, 60)),
+        EdgeMaxLen = r.Of(0, 0, 8, 12, 1, 3, r.Between(0.2f, 30)), EdgeMaxError = r.Of(0, 0.5f, 1, 1, 1.3f, 2, 5, r.Between(0, 4)), VertsPerPoly = r.Int(3, 12),
+        BorderSize = r.Maybe(0.2) ? r.Int(1, 8) : 0,
+    };
+
+    private static RecastSettings Pick(R r, double navgen, params float[] cs) => r.Maybe(navgen) ? NavGen(r) : Wide(r, r.Of(cs));
+
+    private static void Quad(List<Vector3> t, Vector3 a, Vector3 b, Vector3 c, Vector3 d) => t.AddRange(RecastShapes.Quad(a, b, c, d));
+    private static void Box(List<Vector3> t, float x0, float y0, float z0, float x1, float y1, float z1) => t.AddRange(RecastShapes.Box(new(x0, y0, z0), new(x1, y1, z1)));
+
+    private static Func<float, float, float> Noise(R r, float scale, float height)
+    {
+        int s = r.Rng.Next();
+        float Hash(int x, int z) { uint h = (uint)(x * 374761393 + z * 668265263 + s); h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) & 0xFFFF) / 65535f; }
+        float Smooth(float x, float z)
+        {
+            int ix = (int)MathF.Floor(x), iz = (int)MathF.Floor(z); float fx = x - ix, fz = z - iz; fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+            float a = Hash(ix, iz) + (Hash(ix + 1, iz) - Hash(ix, iz)) * fx, b = Hash(ix, iz + 1) + (Hash(ix + 1, iz + 1) - Hash(ix, iz + 1)) * fx;
+            return a + (b - a) * fz;
+        }
+        return (x, z) => height * (Smooth(x / scale, z / scale) + 0.5f * Smooth(x / scale * 2.1f, z / scale * 2.1f) + 0.25f * Smooth(x / scale * 4.3f, z / scale * 4.3f));
+    }
+
+    private static void Heightmap(List<Vector3> t, R r, float size, float step, Func<float, float, float> h, double gaps, float jitter)
+    {
+        int n = Math.Max(1, (int)(size / step));
+        var p = new Vector3[(n + 1) * (n + 1)];
+        for (int z = 0; z <= n; z++)
+        for (int x = 0; x <= n; x++)
+        {
+            float px = x * step + (x > 0 && x < n ? r.Between(-jitter, jitter) * step : 0), pz = z * step + (z > 0 && z < n ? r.Between(-jitter, jitter) * step : 0);
+            p[z * (n + 1) + x] = new(px, h(px, pz), pz);
+        }
+        for (int z = 0; z < n; z++)
+        for (int x = 0; x < n; x++)
+        {
+            if (gaps > 0 && r.Maybe(gaps)) continue;
+            int i = z * (n + 1) + x;
+            Vector3 a = p[i], b = p[i + n + 1], c = p[i + n + 2], d = p[i + 1];
+            if (r.Maybe(0.5)) t.AddRange(new[] { a, b, c, a, c, d }); else t.AddRange(new[] { a, b, d, b, c, d });
+        }
+    }
+
+    private static RecastCase Tower(R r)
+    {
+        // Many floors above each other, with ramps between some
+        var s = Pick(r, 0.4, 0.2f, 0.25f, 0.5f);
+        int floors = r.Of(r.Int(3, 12), r.Int(3, 12), r.Int(55, 70));
+        float size = floors > 40 ? r.Between(2, 8) : r.Between(5, 18), gap = r.Between(0.6f, 4);
+        var t = new List<Vector3>();
+        for (int i = 0; i < floors; i++)
+        {
+            float y = i * gap, dx = r.Between(0, size / 4), dz = r.Between(0, size / 4);
+            if (r.Maybe(0.5)) t.AddRange(RecastShapes.Floor(dx, dz, size - dz, size - dx, y));
+            else t.AddRange(RecastShapes.FloorWithHoles(size, size, (size * 0.3f, size * 0.3f, size * r.Between(0.05f, 0.4f), size * r.Between(0.05f, 0.4f))).Select(v => v + new Vector3(0, y, 0)));
+            if (r.Maybe(0.5)) t.AddRange(RecastShapes.Ramp(i % 2 == 0 ? 0 : size, r.Between(0, size * 0.8f), i % 2 == 0 ? size : 0, size, y, y + gap).Select(v => v));
+            if (r.Maybe(0.2)) Box(t, dx * 2, y, dz * 2, dx * 2 + 1, y + gap, dz * 2 + 1);
+        }
+        // A helix, that lies above itself
+        if (r.Maybe(0.5))
+        {
+            int seg = r.Int(6, 20), turns = r.Int(1, 5); float r0 = r.Between(0.5f, 2), r1 = r0 + r.Between(1, 4), rise = r.Between(2, 5);
+            Vector3 P(int i, float q) => new(size / 2 + q * MathF.Cos(i * 2 * MathF.PI / seg), i * rise / seg, size / 2 + q * MathF.Sin(i * 2 * MathF.PI / seg));
+            for (int i = 0; i < turns * seg; i++) Quad(t, P(i, r0), P(i + 1, r0), P(i + 1, r1), P(i, r1));
+        }
+        return new("", s, t);
+    }
+
+    private static RecastCase Lattice(R r)
+    {
+        // Pillars so close that the floor between them is one region with as many holes
+        float cs = r.Of(0.25f, 0.5f, 0.2f);
+        var s = Wide(r, cs) with { AgentRadius = 0, AgentHeight = 1.8f, AgentMaxClimb = 0.5f, RegionMergeSize = r.Of(0, 22, 1000), EdgeMaxError = r.Of(0, 0.5f, 1, 1.3f, 2), BorderSize = r.Maybe(0.25) ? r.Int(1, 5) : 0 };
+        int pillar = r.Int(1, 3), open = r.Int(1, 3), nx = r.Int(2, 16), nz = r.Int(2, 12), pad = r.Int(1, 5);
+        float hgt = 3; bool skew = r.Maybe(0.3), volumesOnly = r.Maybe(0.4);
+        var pillars = new List<Vector3>(); var volumes = new List<RecastVolume>();
+        double keep = r.Maybe(0.5) ? 1 : r.Between(0.6f, 0.95f);
+        for (int i = 0; i < nx; i++)
+        for (int k = 0; k < nz; k++)
+        {
+            if (!r.Maybe(keep)) continue;
+            float x = (pad + i * (pillar + open) + (skew ? k % 2 : 0)) * cs, z = (pad + k * (pillar + open)) * cs, e = 0.1f * cs, w = pillar * cs;
+            if (volumesOnly) volumes.Add(new(new Vector2[] { new(x + e, z + e), new(x + e, z + w - e), new(x + w - e, z + w - e), new(x + w - e, z + e) }, -1, 1));
+            else Box(pillars, x + e, 0, z + e, x + w - e, hgt, z + w - e);
+        }
+        var floor = RecastShapes.Floor(0, 0, (2 * pad + nx * (pillar + open) + 1) * cs, (2 * pad + nz * (pillar + open)) * cs);
+        return new("", s, floor) { Blockers = pillars, Volumes = volumes };
+    }
+
+    private static RecastCase Volumes(R r)
+    {
+        var s = Pick(r, 0.3, 0.2f, 0.25f, 0.5f, 0.4f);
+        float size = r.Between(6, 30);
+        var h = Noise(r, r.Between(4, 12), r.Of(0, 0, 0.5f, 2));
+        var t = new List<Vector3>();
+        if (r.Maybe(0.5)) t = RecastShapes.Floor(0, 0, size, size); else Heightmap(t, r, size, r.Between(1, 3), h, 0, 0.2f);
+        if (r.Maybe(0.4)) t.AddRange(RecastShapes.Floor(size * 0.2f, size * 0.1f, size * 0.7f, size * 0.8f, 3));
+        var volumes = new List<RecastVolume>();
+        bool grid = r.Maybe(0.4);
+        for (int i = r.Int(1, 25); i > 0; i--)
+        {
+            Vector2 center = new(r.Between(-3, size + 3), r.Between(-3, size + 3));
+            float radius = r.Of(r.Between(0.2f, 3), r.Between(0.2f, 3), r.Between(3, size));
+            if (r.Maybe(0.08)) center += new Vector2(size * 2, -size * 3);
+            int kind = r.Int(0, 6), n = r.Of(3, 4, 5, 8, 16, 40, 100, r.Int(1, 30));
+            Vector2 On(float a, float k) => center + k * radius * new Vector2(MathF.Cos(a), MathF.Sin(a));
+            Vector2[] o = kind switch
+            {
+                0 or 1 => Enumerable.Range(0, n).Select(k => On(k * 2 * MathF.PI / n, 1)).ToArray(),
+                2 => Enumerable.Range(0, n * 2).Select(k => On(k * MathF.PI / n, k % 2 == 0 ? 1 : r.Between(0.2f, 0.7f))).ToArray(),   // a star
+                3 => Enumerable.Range(0, 5 + 2 * r.Int(0, 5)).Select((k, _) => k).ToArray() is var ks ? ks.Select(k => On(k * 2 * MathF.PI * (ks.Length / 2) / ks.Length, 1)).ToArray() : null,   // a pentagram
+                4 => Enumerable.Range(0, n).Select(_ => On(r.Between(0, 7), r.Between(0, 1))).ToArray(),   // any order
+                5 => new[] { On(0.7f, 1), On(2.3f, 1), On(5.5f, 1), On(3.9f, 1) },   // a bow tie
+                _ => new[] { center, center + new Vector2(0, radius), center + new Vector2(radius * 2, radius), center + new Vector2(radius * 2, 0) },
+            };
+            if (r.Maybe(0.5)) Array.Reverse(o);
+            if (grid) o = o.Select(p => new Vector2(MathF.Round(p.X / s.CellSize), MathF.Round(p.Y / s.CellSize)) * s.CellSize + (r.Maybe(0.5) ? new Vector2(s.CellSize / 2) : default)).ToArray();
+            float low = r.Of(-1, -1, 0, 2, 5, -20, r.Between(-3, 4));
+            volumes.Add(new(o, low, low + r.Of(2, 2, 0, -1, 30, 0.1f, r.Between(0, 6))));
+        }
+        return new("", s, t) { Volumes = volumes };
+    }
+
+    private static RecastCase Snake(R r)
+    {
+        // Walls that leave one long corridor, so that its outline has tens of thousands of steps
+        float cs = r.Of(0.2f, 0.5f);
+        var s = Wide(r, cs) with { AgentRadius = 0, AgentMaxClimb = r.Of(0.3f, 0.5f), AgentHeight = 1.8f, RegionMinSize = r.Of(0, 1, 3), EdgeMaxLen = r.Maybe(0.6) ? 0 : cs * r.Int(60, 300), EdgeMaxError = r.Of(0.5f, 1, 1.3f, 2), BorderSize = r.Maybe(0.15) ? r.Int(1, 4) : 0 };
+        int size = r.Int(60, 460), corridor = r.Int(1, 4), other = r.Maybe(0.7) ? size : r.Int(40, 460), thick = r.Int(1, 2);
+        var walls = new List<Vector3>();
+        bool spiral = r.Maybe(0.3);
+        if (!spiral)
+            for (int z = corridor, i = 0; z < size; z += corridor + thick, i++)
+            {
+                int open = r.Maybe(0.05) ? -1 : corridor, from = i % 2 == 0 ? 0 : Math.Max(0, open), to = i % 2 == 0 ? other - Math.Max(0, open) : other;
+                if (r.Maybe(0.1)) { from = corridor; to = other - corridor; }
+                Box(walls, from * cs, 0, (z + 0.1f) * cs, to * cs, 3, (z + thick - 0.1f) * cs);
+            }
+        else
+            for (int k = corridor; k < Math.Min(size, other) / 2 - corridor; k += corridor + thick)
+            {
+                float a = (k + 0.1f) * cs, b = (k + thick - 0.1f) * cs, x1 = (other - k - 0.1f) * cs, x0 = (other - k - thick + 0.1f) * cs, z1 = (size - k - 0.1f) * cs, z0 = (size - k - thick + 0.1f) * cs;
+                Box(walls, a, 0, a, x1, 3, b); Box(walls, x0, 0, a, x1, 3, z1); Box(walls, a, 0, z0, x1, 3, z1); Box(walls, a, 0, a + (corridor + thick) * cs, b, 3, z1);
+            }
+        var floor = RecastShapes.Floor(0, 0, other * cs, size * cs);
+        return new("", s, floor) { Blockers = walls };
+    }
+
+    private static RecastCase Long(R r)
+    {
+        float cs = r.Of(0.25f, 0.5f);
+        var s = Wide(r, cs) with { AgentRadius = 0, AgentMaxClimb = 0.5f, AgentHeight = 1.8f, RegionMinSize = r.Of(0, 1, 3), RegionMergeSize = r.Of(1000, 5000, 22, 0), EdgeMaxLen = r.Maybe(0.7) ? 0 : 200 * cs, EdgeMaxError = r.Of(0.5f, 1, 1.3f), BorderSize = r.Maybe(0.1) ? 1 : 0 };
+        int l = r.Int(12000, 70000), w = r.Int(5, 14);
+        var pillars = new List<Vector3>();
+        for (int i = r.Int(0, 12); i > 0; i--)
+        {
+            float x = r.Int(3, l - 4) + 0.1f, z = r.Int(2, w - 3) + 0.1f, a = r.Int(1, 2) - 0.2f;
+            if (r.Maybe(0.4)) x = r.Of(l * 0.02f, l * 0.97f) + r.Int(0, 60);
+            Box(pillars, x * cs, 0, z * cs, (x + a) * cs, 3, (z + a) * cs);
+        }
+        var floor = r.Maybe(0.5) ? RecastShapes.Floor(0, 0, l * cs, w * cs) : RecastShapes.Floor(0, 0, w * cs, l * cs);
+        if (floor[2].X < floor[2].Z) pillars = pillars.Select(v => new Vector3(v.Z, v.Y, v.X)).ToList();
+        return new("", s, floor) { Blockers = pillars };
+    }
+
+    private static RecastCase Strip(R r)
+    {
+        // A grid of one or few rows or columns, or a wall seen from above
+        float cs = r.Of(0.2f, 0.3f, 0.5f);
+        var s = (r.Maybe(0.3) ? NavGen(r) : Wide(r, cs)); cs = s.CellSize;
+        float w = cs * (r.Maybe(0.3) ? r.Of(0.3f, 0.6f, 1, 2, 3, 5) : r.Int(4, 16)), l = cs * r.Int(1, 900);
+        var t = new List<Vector3>();
+        for (float x = 0; x < l; ) { float e = MathF.Min(l, x + r.Between(1, l)), y = r.Between(0, 1); t.AddRange(RecastShapes.Ramp(x, 0, e, w, y, r.Maybe(0.5) ? y : r.Between(0, 2))); x = e; }
+        if (r.Maybe(0.3)) Box(t, l / 3, -1, -1, l / 3 + 0.5f, 3, w + 1);
+        if (r.Maybe(0.5)) t = t.Select(v => new Vector3(v.Z, v.Y, v.X)).Chunk(3).SelectMany(q => new[] { q[0], q[2], q[1] }).ToList();
+        return new("", s, t);
     }
 }
 

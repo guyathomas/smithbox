@@ -26,6 +26,12 @@ fn odd() {
     check_file(&path("odd.jsonl"));
 }
 
+/// Larger maps with the shapes of collision.
+#[test]
+fn maps() {
+    check_file(&path("maps.jsonl"));
+}
+
 /// The last step by itself, with contours that the steps before it seldom or never make.
 #[test]
 fn meshes() {

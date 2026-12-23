@@ -84,20 +84,22 @@ All are kept, since the mesh depends on them:
 
 ## Tests
 
-`tests/fixtures/recast`, 1.9 MB, from the C# library:
+`tests/fixtures/recast`, 1.8 MB, from the C# library:
 
 - shapes.jsonl: single shapes such as ramps, stairs, bridges, holes, stacked floors, volumes, and the settings for large
   characters; also what is at the edge of a rule, such as 63 and 64 layers, 35,000 regions and an outline that is too long
 - random.jsonl: random maps of boxes, ramps and soups of triangles
 - odd.jsonl: the same with damaged settings and points: not a number, infinite, far away, negative, zero
+- maps.jsonl: larger maps with what real ones have: storeys joined by ramps, many small areas, volumes, long corridors, rooms
+  that meet at a corner, 64 layers
 - meshes.jsonl: contours made by hand or at random, for the last step alone
 - sort.jsonl: .NET's order of equal items
 
-For every case the tests compare each step's values by count and hash. Up to 800 values are kept as well, so that a
+For every case the tests compare each step's values by count and hash. Up to 400 values are kept as well, so that a
 difference can be shown. The generator itself fails if its steps give another mesh than `RcBuilder.Build`.
 
 Speed, on a hilly map of 256 by 256 metres with 1,500 boxes (149,072 triangles, 1280 by 1280 cells), release builds on
-the same machine: SPEED here, 3.4 to 4.6 s and 330 to 430 MB in C#. Both make the same 6,766 polygons.
+the same busy machine: 1.8 to 3.3 s and 115 to 150 MB here, 4.2 to 5.5 s and 370 to 430 MB in C#. Both make the same 6,766 polygons.
 
 ## Not verified
 
