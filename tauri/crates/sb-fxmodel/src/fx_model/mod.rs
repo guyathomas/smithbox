@@ -19,7 +19,7 @@ mod types;
 pub mod usage;
 
 pub use compare::{diff, flatten, FxDifference};
-pub use dlse::{DlseEffect, DlseSnapshot};
+pub use dlse::{DlseEffect, DlseSnapshot, DlseTemplates};
 pub use effect::{FxEffect, Snapshot};
 pub use fxr::{FxrChange, FxrEffect, FxrSnapshot, Place};
 pub use fxr1::{Fxr1Effect, Fxr1Snapshot};
