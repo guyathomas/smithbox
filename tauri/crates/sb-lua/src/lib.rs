@@ -4,4 +4,5 @@
 pub mod lua50_compiler;
 pub mod lua_lang;
 pub mod luadec_core;
+pub mod luadec_hks;
 pub mod luadec_passes;

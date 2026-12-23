@@ -19,7 +19,9 @@ pub use exception::{Exception, Result};
 pub use function_printer::FunctionPrinter;
 pub use interval::Interval;
 pub use language_decompiler::LanguageDecompiler;
-pub use lua_decompiler::{decompile_lua_function, DecompilationOptions, DecompilationResult};
+pub use lua_decompiler::{
+    decompile_lua_function, decompile_single_function, DecompilationOptions, DecompilationResult,
+};
 pub use lua_file::{LuaFile, LuaVersion};
 pub use pass_manager::{FunctionContext, Pass, PassIrResult, PassManager};
 

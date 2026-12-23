@@ -52,6 +52,11 @@ impl Exception {
         Self::new("Index was outside the bounds of the array.")
     }
 
+    /// Making a collection with a negative capacity
+    pub(crate) fn capacity() -> Self {
+        Self::new("Specified argument was out of the range of valid values. (Parameter 'capacity')")
+    }
+
     pub(crate) fn no_elements() -> Self {
         Self::new("Sequence contains no elements")
     }
