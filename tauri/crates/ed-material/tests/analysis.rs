@@ -183,6 +183,19 @@ fn entries_are_found_again_after_they_moved() {
 }
 
 #[test]
+fn a_new_view_has_no_results_of_a_closed_one() {
+    let world = world();
+    assert_eq!(world.get("material/view/open", json!(null)), json!(1));
+    world.get("material/view/select-source", json!({ "view": 1, "source": "MATBIN" }));
+    world.get("material/search", json!({ "view": 1, "binder": null, "query": { "entry": "g_" } }));
+    world.get("material/view/close", json!({ "view": 1 }));
+    assert_eq!(world.get("material/view/open", json!(null)), json!(1));
+    let edit = json!({ "view": 1, "operation": "add", "input": "1" });
+    assert_eq!(world.get("material/search/edit-values", edit), json!({ "changed": 0, "skipped": 0 }));
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
 fn the_paths_that_were_found_are_edited_in_one_step() {
     let world = world();
     world.get("material/view/select-source", json!({ "view": 0, "source": "MATBIN" }));

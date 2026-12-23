@@ -33,6 +33,13 @@ pub(crate) struct LastSearches(Mutex<HashMap<u32, Arc<Vec<Found>>>>);
 
 impl Part for LastSearches {}
 
+impl LastSearches {
+    /// For a view that is closed: the next one that is opened can get its number.
+    pub(crate) fn forget(&self, view: u32) {
+        self.0.lock().remove(&view);
+    }
+}
+
 /// A param, sampler or texture that was found. Its index can have changed since, so its name is kept too.
 #[derive(Debug, Clone)]
 struct Found {

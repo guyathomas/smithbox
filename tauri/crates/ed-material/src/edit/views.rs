@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::history;
+use crate::analysis::LastSearches;
 use crate::bank::{Binder, MaterialBank, EDITOR};
 use crate::material::MaterialSource;
 use crate::props::PropertySection;
@@ -166,6 +167,7 @@ impl MaterialViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.forget(history(view))?;
+        project.parts.get::<LastSearches>()?.forget(view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
