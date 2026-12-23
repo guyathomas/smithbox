@@ -1,5 +1,5 @@
 use sb_contract::list::SelectMode;
-use sb_contract::{Action, AppError, Changes, Description, DocId, Project, Registry, Result};
+use sb_contract::{Action, AppError, Changes, DocId, Project, Registry, Result};
 use sb_edit::Edit;
 use sb_params::param_util::convert_default_value;
 use sb_params::Value;
@@ -17,7 +17,7 @@ use super::remove::DeleteRows;
 use super::reset::{reset_rows, ResetToVanilla};
 use super::values::{parse_field, InputRules, ParamField};
 use super::views::ParamViews;
-use super::{text, HISTORY};
+use super::HISTORY;
 use crate::bank::{ParamBanks, ParamDoc};
 
 pub fn register(r: &mut Registry) {
@@ -385,9 +385,8 @@ fn add(project: &mut Project, args: AddRow) -> Result<Option<Changes>> {
             let _ = column.write(&mut row.data, doc.param().big_endian, &default);
         }
     }
-    let action = InsertRows::new(doc.id, vec![row], Place::ById(IfTaken::Next(1)), NewNames::Suffix)
-        .selected_in(args.view)
-        .described(Description::new(text(project, "PARAM_Action_Name_Add_Rows")));
+    let action =
+        InsertRows::new(doc.id, vec![row], Place::ById(IfTaken::Next(1)), NewNames::Suffix).selected_in(args.view);
     run(project, Some(Box::new(action)))
 }
 

@@ -68,6 +68,8 @@ export interface Views {
   close: (api: ProjectApi, view: number) => Promise<unknown>
   /** The user went to another view. */
   onactive?: (api: ProjectApi, view: number) => unknown
+  /** All views share the undo history of view 0, instead of each having its own. */
+  sharedHistory?: boolean
 }
 
 export interface Menus {

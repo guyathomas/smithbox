@@ -3,7 +3,7 @@ use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::add::{add_description, enabled_references, IfTaken, InsertRows, NewNames, Place};
+use super::add::{enabled_references, IfTaken, InsertRows, NewNames, Place};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
 
@@ -32,9 +32,8 @@ pub fn duplicate(project: &Project, doc: &ParamDoc, rows: &[u32]) -> Result<Opti
         0 => Place::At(last + 1),
         offset => Place::ById(IfTaken::Next(offset)),
     };
-    let action = InsertRows::new(doc.id, copies, place, NewNames::Suffix)
-        .moving(enabled_references(project, doc.param()))
-        .described(add_description(project));
+    let action =
+        InsertRows::new(doc.id, copies, place, NewNames::Suffix).moving(enabled_references(project, doc.param()));
     Ok(Some(action))
 }
 
@@ -58,8 +57,8 @@ pub fn duplicate_to(project: &Project, doc: &ParamDoc, rows: &[u32], target: &Pa
         true => IfTaken::Replace,
         false => IfTaken::Next(settings.param_editor.Param_Toolbar_CommutativeDuplicate_Offset),
     };
-    let mut indices: Vec<_> = rows.iter().filter_map(|row| doc.index(*row)).collect();
-    indices.sort_unstable();
+    // In the order they were selected, as in C#
+    let indices: Vec<_> = rows.iter().filter_map(|row| doc.index(*row)).collect();
     if indices.is_empty() {
         return Ok(None);
     }
@@ -67,7 +66,7 @@ pub fn duplicate_to(project: &Project, doc: &ParamDoc, rows: &[u32], target: &Pa
     let copy = |index: &usize| Ok(doc.param().copy_row(*index)?.resized(size));
     let copies = indices.iter().map(copy).collect::<Result<_>>()?;
     let action = InsertRows::new(target.id, copies, Place::ById(if_taken), NewNames::Suffix);
-    Ok(Some(action.described(add_description(project))))
+    Ok(Some(action))
 }
 
 /// A field that a duplicate can move, and by which kinds: `Attack`, `Bullet`, `Behavior`, `SpEffect`, `Source`.

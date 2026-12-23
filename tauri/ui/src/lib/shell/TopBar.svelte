@@ -43,7 +43,7 @@
           : event.kind === 'view-changed' && event.change === 'History'
             ? event
             : undefined
-      if (history?.editor === context.editor && history.view === context.view) void ask()
+      if (history?.editor === context.editor && history.view === context.history.view) void ask()
       else if (event.kind === 'doc-changed' && event.cause.kind === 'Replace') void ask()
     }),
   )

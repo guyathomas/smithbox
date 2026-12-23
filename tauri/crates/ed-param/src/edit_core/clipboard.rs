@@ -6,7 +6,7 @@ use sb_settings::{Localization, ParamRowCopyBehavior, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::add::{add_description, IfTaken, InsertRows, NewNames, Place};
+use super::add::{IfTaken, InsertRows, NewNames, Place};
 use super::views::ParamViews;
 use crate::bank::{ParamBanks, ParamDoc};
 
@@ -115,7 +115,7 @@ impl Clipboard {
                 Place::At(last + 1)
             }
         };
-        Ok(InsertRows::new(doc.id, rows, place, NewNames::Suffix).described(add_description(project)))
+        Ok(InsertRows::new(doc.id, rows, place, NewNames::Suffix))
     }
 }
 

@@ -23,7 +23,7 @@
       return view()?.view ?? 0
     },
     get history() {
-      return { editor: dock.editor, view: this.view }
+      return dock.historyOf(this.view)
     },
     get active() {
       return own === undefined || own === dock.slot
