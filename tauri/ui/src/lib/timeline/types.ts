@@ -1,13 +1,14 @@
 /** What goes into a timeline and what comes out of it. */
 import type { Snippet } from 'svelte'
+import type { TimelineDrag, TimelineId, TimelinePicked, TimelineWindow } from '$lib/api'
 import type { MenuItem } from '$lib/kit'
 import type { Axis, Span } from './axis'
 
-/**
- * From Rust, and the same again after an undo. No bar has the id of a mark. A mark that stands for several keys has an id of
- * its own. With `ondrag` an item keeps its id while it is moved; without, an id may be made of the row and the frame.
- */
-export type ItemId = string | number
+// What goes to Rust is described there (sb_contract::timeline). It also has rows, bars and marks that fit those below
+export type { TimelineWindow }
+export type ItemId = TimelineId
+export type Picked = TimelinePicked
+export type Drag = TimelineDrag
 
 export interface Row {
   /** Unique in the timeline, and the same for the same row when the rows are made anew. */
@@ -95,34 +96,6 @@ export type Hit =
   /** The name of a row. */
   | { on: 'label'; row: number }
 
-/** What the user wants to have selected. */
-export type Picked =
-  | { kind: 'only' | 'toggle' | 'add'; id: ItemId }
-  | { kind: 'none' }
-  /**
-   * In these rows, both included: bars that begin before `span.end` and end after `span.start`, and marks from `span.start`
-   * to `span.end`. One that ends before it begins counts as if it ended there. No ids, because not all of them may be loaded.
-   * `boxBy` is in the rows already.
-   */
-  | { kind: 'box'; rows: [first: number, last: number]; span: Span; add: boolean }
-
-/**
- * What a drag asks for, on everything that is selected. A distance in frames and no new times, as Rust does the arithmetic. It
- * is a whole number unless `gesture` said `exact`.
- *
- * `id` is the item that was taken hold of. Rust must change nothing when it has that item and it isn't selected: the press may
- * have been refused, and then something else would be moved.
- */
-export type Drag =
-  | { kind: 'move'; id: ItemId; by: number; copy: boolean }
-  /**
-   * Each bar by itself: a frame of it is left at least, one that was shorter doesn't get longer, and one without an end keeps
-   * none.
-   */
-  | { kind: 'start' | 'end'; id: ItemId; by: number }
-  /** Of marks: each becomes `pivot + (at - pivot) * factor`, rounded half to even and kept inside of `extent`. */
-  | { kind: 'scale'; id: ItemId; pivot: number; factor: number; copy: boolean }
-
 /** Everything that can be read beside the pointer during a drag. */
 export type Dragged = Drag | { kind: 'pin'; pin: string; at: number } | { kind: 'range'; range: Span }
 
@@ -141,17 +114,6 @@ export interface Modifiers {
   /** Also Cmd on a Mac. */
   ctrl: boolean
   alt: boolean
-}
-
-/** What has to be loaded: what is seen and half as much on each side. */
-export interface TimelineWindow {
-  firstRow: number
-  /** Not included. */
-  lastRow: number
-  from: number
-  to: number
-  /** Frames in a pixel, so that Rust can join marks that nobody could tell apart. */
-  perPixel: number
 }
 
 /** For the keys that these have in every timeline. */

@@ -16,6 +16,7 @@ pub mod registry;
 pub mod services;
 mod shared;
 pub mod task;
+pub mod timeline;
 
 pub use bindings::assert_bindings;
 pub use edit::{Action, ChangedIds, Changes, Description, DocId, HistoryId, Reveal, StepId};

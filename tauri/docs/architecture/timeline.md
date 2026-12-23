@@ -34,6 +34,11 @@ three editors uses it, and `gallery/` is the place to copy from.
 />
 ```
 
+In Rust, `sb_contract::timeline` has the same types for the commands of each editor: `Picked`, `Drag`, `Span` and `Window` come from the
+page, `Row`, `Bar` and `Mark` go to it. In TypeScript their names begin with `Timeline`, and the page's `Picked` and `Drag` are the same
+types. What belongs to one editor, such as which animation is meant, is a field of its command beside them. A range is a `Span`,
+and a pin that was dragged is its name and a frame.
+
 Times are frames, as numbers that may have a fraction. `types.ts` says what each prop is for. What it doesn't say:
 
 - **A drag is a request, not a result.** `Drag` has the kind, the item that was taken hold of and a distance in frames, and is meant
@@ -57,8 +62,8 @@ Times are frames, as numbers that may have a fraction. `types.ts` says what each
   each item by itself, such as how far each start may go, belongs in Rust. Rust checks all of it again.
 - **`target`, `viewKey` and the items change together**, in one assignment. A new target or key breaks off what is going on and
   forgets what was asked for. Callbacks get the target from when the gesture began, so an edit never lands in the next animation.
-- **A box has rows and a time span and no ids**, because with `onwindow` not everything is loaded. Rust has to choose by the rule
-  written at `Picked`, or the selection changes at the release. `boxBy` is no part of it: it only decides which rows are sent.
+- **A box has rows and a time span and no ids**, because with `onwindow` not everything is loaded. Rust has to choose with
+  `Span::takes_bar` and `takes_mark`, or the selection changes at the release. `boxBy` is no part of it: it only decides which rows are sent.
 - **`gesture` maps the modifiers**, since the editors differ: Alt means exact times in one and a copy in another. Shift adds to the
   selection unless it scales. Where only one item can be selected, as in the Cutscene Editor, say `single`; don't leave out modifiers in
   `onpick`. Everything else (4 px until a press is a drag, Escape, what a click on a selected item does) is the same in all

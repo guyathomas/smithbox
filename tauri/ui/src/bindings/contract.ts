@@ -272,6 +272,116 @@ progress: number | null, message: string, state: TaskState, };
 
 export type TaskState = "Waiting" | "Running" | "Done" | "Failed" | "Cancelled";
 
+export type TimelineBar = { id: TimelineId, row: number, start: number, 
+/**
+ * `None`: to the end of the timeline. That end can't be dragged.
+ */
+end: number | null, label: string, 
+/**
+ * For CSS, also `var(--name)`.
+ */
+color: string, selected: boolean, 
+/**
+ * The one of several selected whose values the properties show.
+ */
+primary: boolean, edit: TimelineEdit, 
+/**
+ * Can't be selected either: a press does what it does beside the bars.
+ */
+locked: boolean, 
+/**
+ * Paler, such as what a filter leaves out.
+ */
+dull: boolean, 
+/**
+ * Won't have any effect.
+ */
+hatched: boolean, 
+/**
+ * The colour of a triangle in the corner.
+ */
+corner?: string, 
+/**
+ * A colour.
+ */
+outline?: string, 
+/**
+ * Times of small diamonds on the bar, which are only there to be seen.
+ */
+points?: Array<number>, };
+
+/**
+ * What a drag or an arrow key asks for, on everything that is selected. A distance in frames and no new times, as Rust does the
+ * arithmetic. It is a whole number unless the user asked for exact times.
+ *
+ * `id` is the item that was taken hold of. Change nothing when that item is there and isn't selected: the press on it may have
+ * been refused, and then something else would be moved.
+ */
+export type TimelineDrag = { "kind": "move", id: TimelineId, by: number, copy: boolean, } | { "kind": "start", id: TimelineId, by: number, } | { "kind": "end", id: TimelineId, by: number, } | { "kind": "scale", id: TimelineId, pivot: number, factor: number, copy: boolean, };
+
+/**
+ * What of a bar can be dragged.
+ */
+export type TimelineEdit = { move: boolean, start: boolean, end: boolean, };
+
+/**
+ * What a press beside the bars and marks of a row does.
+ */
+export type TimelineEmpty = "box" | "scrub";
+
+/**
+ * The same item has the same one again after an undo. No bar has the id of a mark. A mark that stands for several keys has an
+ * id of its own. An item keeps its id while a live edit moves it; without live edits it may be made of the row and the frame.
+ */
+export type TimelineId = number | string;
+
+export type TimelineMark = { id: TimelineId, row: number, at: number, color: string, shape: TimelineShape, 
+/**
+ * From its middle to its edge, in rem.
+ */
+size?: number, selected: boolean | "some", };
+
+/**
+ * What the user wants to have selected.
+ */
+export type TimelinePicked = { "kind": "only", id: TimelineId, } | { "kind": "toggle", id: TimelineId, } | { "kind": "add", id: TimelineId, } | { "kind": "none" } | { "kind": "box", rows: [number, number], span: TimelineSpan, add: boolean, };
+
+export type TimelineRow = { 
+/**
+ * Unique in the timeline, and the same for the same row when the rows are made anew.
+ */
+id: string, label: string, 
+/**
+ * How far it is indented, in steps.
+ */
+depth: number, tone?: TimelineTone, 
+/**
+ * `None`: there is nothing to fold.
+ */
+open?: boolean, empty: TimelineEmpty, };
+
+export type TimelineShape = "diamond" | "square";
+
+/**
+ * From one time to a later one.
+ */
+export type TimelineSpan = { start: number, end: number, };
+
+export type TimelineTone = "dull" | "active";
+
+/**
+ * What the page needs: what is seen and half as much on each side.
+ */
+export type TimelineWindow = { firstRow: number, 
+/**
+ * Not included.
+ */
+lastRow: number, from: number, to: number, 
+/**
+ * Frames in a pixel. Marks that are closer than that can be joined to one.
+ */
+perPixel: number, };
+
 export type UnsavedFile = { editor: string, 
 /**
  * As the prompt lists it.
