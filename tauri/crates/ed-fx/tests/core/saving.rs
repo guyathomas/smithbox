@@ -1,0 +1,451 @@
+//! What a save does when something changes meanwhile, or when it fails. The plain cases are in `projects`.
+
+use crate::world::*;
+use ed_fx::core::binders::EffectTable;
+use ed_fx::core::*;
+use sb_contract::*;
+use sb_edit::Edit;
+use sb_fxmodel::fx_model::{FxEffect, FxrEffect};
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use std::sync::Arc;
+
+const COMMON: &str = "/sfx/sfxbnd_commoneffects.ffxbnd.dcx";
+const MAP: &str = "/sfx/sfxbnd_m10.ffxbnd.dcx";
+const CHARACTER: &str = "/sfx/sfxbnd_c2040.ffxbnd.dcx";
+
+/// The bytes that a binder of the project has of an effect.
+fn stored(world: &World, binder: &str, id: i32) -> Vec<u8> {
+    world.bytes_in(&format!("project{binder}"), &format!("f{id:09}.fxr"))
+}
+
+fn has(world: &World, binder: &str, id: i32) -> bool {
+    world.names_in(&format!("project{binder}")).contains(&format!("f{id:09}.fxr"))
+}
+
+fn now(world: &World, doc: DocId) -> Vec<u8> {
+    world.read(|bank| bank.source(doc).unwrap().to_bytes().unwrap())
+}
+
+fn saved(world: &World, doc: DocId) -> Vec<u8> {
+    world.read(|bank| bank.saved_source(doc).unwrap().unwrap().to_bytes().unwrap())
+}
+
+/// Refuses to write a file for as long as the switch is on.
+fn refuse(world: &World, path: &'static str) -> Arc<AtomicBool> {
+    let is_on = Arc::new(AtomicBool::new(true));
+    let switch = is_on.clone();
+    world.before_write(move |written| match switch.load(Relaxed) && written == path {
+        true => Err(AppError::internal("The disk is full")),
+        false => Ok(()),
+    });
+    is_on
+}
+
+// ---- Changes during a save ----
+
+#[test]
+fn an_edit_during_a_save_stays_unsaved() {
+    let world = World::of("er_files");
+    let main = world.main(300);
+    world.put(main, &sample("rich_ER.fxr"));
+    let effect = world.effect_for(main, &sample("mixed_ER.fxr"));
+    world.during_the_save(move |project| project.execute(HISTORY, Box::new(Replace { doc: main, effect })).map(drop));
+    let report = world.save();
+    assert_eq!((report.saved.len(), report.failed.len()), (3, 0));
+    assert!(world.is_unsaved(main));
+    let first = saved(&world, main);
+    assert_ne!(first, now(&world, main));
+    for binder in [COMMON, MAP, CHARACTER] {
+        assert_eq!(stored(&world, binder, 300), first, "{binder}");
+    }
+    // Back to what was saved, and to the edit again. As in C#, an undo counts as an edit
+    world.undo();
+    assert!(world.is_unsaved(main));
+    assert_eq!(world.save_all().len(), 3);
+    assert_eq!(stored(&world, MAP, 300), first);
+    world.edit(|project| project.redo(HISTORY)).unwrap();
+    assert_eq!(world.save_all().len(), 3);
+    assert_eq!(stored(&world, MAP, 300), saved(&world, main));
+    assert_ne!(stored(&world, MAP, 300), first);
+}
+
+#[test]
+fn an_edit_in_place_during_a_save_isnt_written() {
+    let world = World::of("er_files");
+    let main = world.main(310);
+    world.put(main, &sample("shared_ER.fxr"));
+    let revision = world.read(|bank| bank.entry(main).unwrap().revision());
+    world.during_the_save(move |project| project.execute(HISTORY, Box::new(SetId { doc: main, id: 7 })).map(drop));
+    world.save();
+    assert!(world.is_unsaved(main));
+    assert_eq!(world.read(|bank| bank.entry(main).unwrap().revision()), revision + 1);
+    let read = |bytes: &[u8]| world.read(|bank| bank.format().read(bytes, false).unwrap().effect_id());
+    assert_eq!(read(&stored(&world, COMMON, 310)), 310);
+    assert_eq!(read(&now(&world, main)), 7);
+    world.save_all();
+    assert_eq!(read(&stored(&world, COMMON, 310)), 7);
+}
+
+#[test]
+fn an_effect_that_is_deleted_during_a_save_is_removed_by_the_next() {
+    // The making of one is undone, and another is deleted
+    for is_undone in [true, false] {
+        let world = World::of("er_files");
+        let new = world.make(5, &sample("small_ER.fxr"), &[COMMON, MAP]);
+        world.presence(&[new], true);
+        world.during_the_save(move |project| match is_undone {
+            true => project.undo(HISTORY).map(drop),
+            false => project.execute(HISTORY, Box::new(Presence { main: new, add: false })).map(drop),
+        });
+        assert!(world.save().failed.is_empty());
+        assert!(has(&world, COMMON, 5) && has(&world, MAP, 5));
+        assert!(world.read(|bank| bank.get(5).is_none() && bank.is_id_taken(5)));
+        assert_eq!(world.read(|bank| bank.deleted().map(FxEntry::id).collect::<Vec<_>>()), [new]);
+        assert_eq!(world.unsaved(), [COMMON, MAP].map(|path| format!("{path} (remove f000000005)")));
+        assert_eq!(world.save_all().len(), 2);
+        assert!(!has(&world, COMMON, 5) && !has(&world, MAP, 5));
+        assert!(world.read(|bank| bank.deleted().next().is_none() && !bank.is_id_taken(5)));
+    }
+}
+
+/// C# loses the files of an effect that isn't loaded.
+#[test]
+fn an_effect_that_is_restored_during_a_save_is_written_by_the_next() {
+    let world = World::of("er_files");
+    let main = world.main(300);
+    let before = now(&world, main);
+    world.presence(&[main], false);
+    world.during_the_save(|project| project.undo(HISTORY).map(drop));
+    assert!(world.save().failed.is_empty());
+    assert!([COMMON, MAP, CHARACTER].iter().all(|binder| !has(&world, binder, 300)));
+    assert!(world.read(|bank| bank.has(main) && bank.entry(main).unwrap().is_moved()));
+    assert_eq!(world.edit(|project| Ok(unsaved_entries(project))), [main]);
+    assert_eq!(world.unsaved(), [CHARACTER, COMMON, MAP].map(|path| format!("{path} (f000000300)")));
+    assert_eq!(world.save_all().len(), 3);
+    assert!([COMMON, MAP, CHARACTER].iter().all(|binder| stored(&world, binder, 300) == before));
+    assert!(world.read(|bank| bank.entry(main).unwrap().effect().is_none()), "it didn't need to be read");
+}
+
+#[test]
+fn a_move_during_a_save_is_done_by_the_next() {
+    let world = World::of("er_files");
+    let main = world.main(301);
+    world.move_to(main, &[COMMON, MAP]);
+    let place = world.read(|bank| bank.place_in(&world_binder(bank, main, COMMON), bank.entry(main).unwrap()));
+    world.during_the_save(move |project| {
+        project.execute(HISTORY, Box::new(Move { doc: main, binders: vec![place] })).map(drop)
+    });
+    assert!(world.save().failed.is_empty());
+    assert!(has(&world, MAP, 301));
+    assert_eq!(world.unsaved(), [format!("{COMMON} (f000000301)"), format!("{MAP} (remove f000000301)")]);
+    world.save_all();
+    assert!(!has(&world, MAP, 301) && has(&world, COMMON, 301));
+}
+
+fn world_binder(bank: &FxBank, doc: DocId, path: &str) -> sb_project::project_model::FileEntry {
+    let places = bank.entry(doc).unwrap().binders();
+    places.iter().find(|place| place.path().as_str() == path).unwrap().binder.clone()
+}
+
+#[test]
+fn an_import_during_a_save_waits_for_the_next() {
+    let file = "s00310_a.tpf";
+    let world = World::of("er_files");
+    let main = world.main(310);
+    let kind = ResourceKind::Texture;
+    let first = world.stage(main, 310, kind, None, b"first".to_vec());
+    assert_eq!((first.file_name.as_str(), first.is_replacing), (file, false));
+    world.during_the_save(move |project| {
+        let bank = project.parts.get_mut::<FxBank>()?;
+        bank.stage(main, 310, kind, None, b"second".to_vec(), None).map(drop)
+    });
+    assert!(world.save().failed.is_empty());
+    assert_eq!(world.bytes_in(&format!("project{COMMON}"), file), b"first");
+    let second = world.read(|bank| bank.pending_resource(kind, "S00310_a").unwrap().clone());
+    assert_eq!(world.unsaved(), [format!("{COMMON} ({file})")]);
+    // Taking it back leaves what the binder has by now
+    let take_back = |resource: &Arc<PendingResource>| {
+        world.edit(|project| Ok(project.parts.get_mut::<FxBank>()?.remove_pending(resource)))
+    };
+    let is_there = || world.read(|bank| bank.resources(kind).get("s00310_a").map(|found| found.places.len()));
+    assert!(!take_back(&first) && take_back(&second));
+    assert_eq!(is_there(), Some(1));
+
+    let third = world.stage(main, 310, kind, None, b"third".to_vec());
+    assert!(third.is_replacing);
+    let taken = third.clone();
+    world.during_the_save(move |project| {
+        assert!(project.parts.get_mut::<FxBank>()?.remove_pending(&taken));
+        Ok(())
+    });
+    world.save_all();
+    assert_eq!(world.bytes_in(&format!("project{COMMON}"), file), b"third", "it was being written already");
+    assert_eq!(is_there(), Some(1));
+}
+
+// ---- What fails ----
+
+#[test]
+fn a_binder_that_fails_holds_only_its_effects() {
+    let world = World::of("er_files");
+    let docs = [300, 301, 310, 10_000_000].map(|id| world.main(id));
+    let [in_all, common, deleted, map] = docs;
+    let before = saved(&world, in_all);
+    world.put(in_all, &sample("rich_ER.fxr"));
+    world.put(common, &sample("rich_ER.fxr"));
+    world.put(map, &sample("rich_ER.fxr"));
+    world.move_to(deleted, &[COMMON, MAP]);
+    let import = world.stage(in_all, 9, ResourceKind::Texture, None, b"new".to_vec());
+    assert_eq!(import.binders().count(), 3);
+    let is_full = refuse(&world, MAP);
+    let report = world.save();
+    assert_eq!(report.failed.iter().map(|file| file.name.as_str()).collect::<Vec<_>>(), [MAP]);
+    assert_eq!(report.saved, [CHARACTER, COMMON]);
+    assert_eq!(docs.map(|doc| world.is_unsaved(doc)), [true, false, true, true]);
+    assert_eq!(saved(&world, in_all), before, "it isn't in all binders yet");
+    assert_eq!(world.read(|bank| bank.entry(deleted).unwrap().on_disk().len()), 1);
+    assert_eq!(world.read(|bank| bank.pending_resources().len()), 1);
+    assert!(!world.folder.join(format!("project{MAP}")).exists());
+
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all().len(), 3);
+    assert_eq!(world.read(|bank| bank.pending_resources().len()), 0);
+    assert_eq!(world.bytes_in(&format!("project{MAP}"), "s00009_a.tpf"), b"new");
+    assert!([COMMON, MAP, CHARACTER].iter().all(|binder| stored(&world, binder, 300) == saved(&world, in_all)));
+    assert!(has(&world, MAP, 310));
+}
+
+#[test]
+fn files_of_a_deleted_effect_are_removed_one_after_the_other() {
+    let world = World::of("er_files");
+    let main = world.main(300);
+    world.presence(&[main], false);
+    let is_full = refuse(&world, MAP);
+    assert_eq!(world.save().failed.len(), 1);
+    assert_eq!(world.unsaved(), [format!("{MAP} (remove f000000300)")]);
+    assert!(world.read(|bank| bank.is_id_taken(300)), "a new effect can't have it until the last file is gone");
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all(), [MAP]);
+    assert!(!world.read(|bank| bank.is_id_taken(300)));
+    // Its step is still there
+    world.undo();
+    assert_eq!(world.save_all().len(), 3);
+    assert!(has(&world, MAP, 300));
+}
+
+/// One that the format can't have.
+fn unwritable(world: &World, doc: DocId) -> Arc<FxEffect> {
+    let effect = world.effect_for(doc, &sample("rich_ER.fxr"));
+    let FxEffect::Fxr(effect) = &*effect else { panic!("it is an FXR") };
+    let mut fxr = effect.fxr().clone();
+    let condition = fxr.states.iter_mut().flat_map(|state| &mut state.conditions).next().unwrap();
+    condition.operator = 9;
+    let effect: FxEffect = FxrEffect::new(fxr, effect.schema().clone(), effect.game()).into();
+    assert!(effect.to_bytes().is_err());
+    Arc::new(effect)
+}
+
+#[test]
+fn an_effect_that_cant_be_written_holds_no_others() {
+    let world = World::of("er_files");
+    let [in_all, common] = [300, 301].map(|id| world.main(id));
+    let before = saved(&world, in_all);
+    world.execute(Replace { doc: in_all, effect: unwritable(&world, in_all) });
+    world.put(common, &sample("small_ER.fxr"));
+    let report = world.save();
+    // One binder has the other effect too. In the others there is nothing else to write
+    let failed = |report: &SaveReport| report.failed.iter().map(|file| file.name.clone()).collect::<Vec<_>>();
+    assert_eq!(failed(&report), [CHARACTER, MAP]);
+    assert!(report.failed.iter().all(|file| file.error.message.contains("f000000300") && file.error.details.is_some()));
+    assert_eq!(report.saved, [COMMON]);
+    assert_eq!((world.is_unsaved(in_all), world.is_unsaved(common)), (true, false));
+    assert_eq!((stored(&world, COMMON, 300), saved(&world, in_all)), (before.clone(), before));
+
+    // Alone it is a binder that failed, and nothing is written
+    let report = world.save();
+    assert_eq!((report.saved.len(), report.failed.len()), (0, 3));
+    world.undo();
+    world.undo();
+    world.save_all();
+
+    // Where the first of the binders is written, the effect itself is what failed
+    world.execute(Replace { doc: common, effect: unwritable(&world, common) });
+    world.put(world.main(310), &sample("small_ER.fxr"));
+    let report = world.save();
+    assert_eq!((failed(&report), report.saved), (vec!["f000000301".to_owned()], vec![COMMON.to_owned()]));
+    assert_eq!(world.edit(|project| Ok(unsaved_entries(project))), [common]);
+}
+
+#[test]
+fn binders_that_others_changed() {
+    let world = World::of("er_files");
+    let [in_all, common] = [300, 301].map(|id| world.main(id));
+    world.put(in_all, &sample("rich_ER.fxr"));
+    world.put(common, &sample("rich_ER.fxr"));
+    // One is damaged, and the other has lost an effect
+    std::fs::create_dir_all(world.folder.join("project/sfx")).unwrap();
+    world.write(&format!("project{MAP}"), b"BND4 and nothing more");
+    let kept = sample("small_ER.fxr");
+    world.write(&format!("project{COMMON}"), &bnd4(&[(0, "N:\\GR\\sfx\\effect\\f000000300.fxr", &kept)]));
+    let report = world.save();
+    let failed: Vec<_> = report.failed.iter().map(|file| file.name.clone()).collect();
+    assert_eq!(failed, [MAP.to_owned(), format!("{COMMON} (f000000301)")]);
+    assert_eq!(report.saved, [CHARACTER, COMMON]);
+    assert!(world.is_unsaved(in_all) && world.is_unsaved(common));
+    assert_ne!(stored(&world, COMMON, 300), kept);
+    assert_eq!(world.file(&format!("project{MAP}")), b"BND4 and nothing more", "a damaged file isn't written over");
+}
+
+// ---- Lists and what is chosen ----
+
+/// C# keeps the other list in the files.
+#[test]
+fn a_replaced_list_comes_back_with_an_undo() {
+    let world = World::of("er_files");
+    let main = world.main(300);
+    let list = || world.bytes_in(&format!("project{COMMON}"), "f000000300.ffxreslist");
+    let other = ResourceList { content: Some(b"other.tif\r\n"[..].into()), is_replacing: true, copy_of: None };
+    world.execute(SetList { doc: main, list: other });
+    world.save_all();
+    assert!(list().starts_with(b"other.tif\r\n"));
+    world.undo();
+    let old = world.read(|bank| bank.entry(main).unwrap().resource_list().content.clone()).unwrap();
+    assert!(world.is_unsaved(main));
+    world.save_all();
+    assert!(list().starts_with(&old) && !list().starts_with(b"other"));
+}
+
+#[test]
+fn only_what_is_chosen_is_written() {
+    let world = World::of("er_files");
+    let [in_all, common, map] = [300, 301, 10_000_000].map(|id| world.main(id));
+    world.put(common, &sample("rich_ER.fxr"));
+    world.put(map, &sample("rich_ER.fxr"));
+    world.presence(&[in_all], false);
+    let chosen = |docs: Vec<DocId>| save(&world.cx(), |_| Ok(docs)).unwrap();
+    let report = chosen(vec![common, common, in_all, DocId(9999)]);
+    assert_eq!((report.saved.len(), report.failed.len()), (3, 0), "the files of deleted effects are always removed");
+    assert_eq!(world.unsaved(), [format!("{MAP} (f010000000)")]);
+    assert_eq!(chosen(vec![]), SaveReport::default());
+    assert_eq!(chosen(vec![map]).saved, [MAP]);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn entries_that_nothing_leads_to_are_closed() {
+    let world = World::of("er_files");
+    let count = || world.edit(close_unused);
+    assert_eq!(count(), 0);
+    let never_added = world.make(5, &sample("small_ER.fxr"), &[COMMON]);
+    assert_eq!(count(), 1);
+    assert!(world.host.edit_project(world.id, |project| open_effect(project, never_added)).is_err());
+
+    let new = world.make(5, &sample("small_ER.fxr"), &[COMMON]);
+    world.presence(&[new], true);
+    assert_eq!(count(), 0);
+    world.undo();
+    assert_eq!(count(), 0, "it can be done again");
+    let deleted = world.main(301);
+    world.presence(&[deleted], false);
+    assert_eq!(count(), 1, "that is over with the next step");
+    assert!(world.edit(|project| Ok(!project.documents().is_open(new))));
+    world.save_all();
+    assert_eq!(count(), 0, "the undo has the deleted one");
+    world.edit(|project| project.forget(HISTORY));
+    assert_eq!(count(), 1);
+    assert!(!world.read(|bank| bank.is_id_taken(301)));
+}
+
+// ---- Tables ----
+
+const TABLES: &str = "/sfx/sfx9999.ffxbnd.dcx";
+
+fn records(world: &World, table: &str) -> Vec<(i32, Vec<u8>)> {
+    let table = EffectTable::read(&world.bytes_in(&format!("project{TABLES}"), table)).unwrap();
+    table.records().iter().map(|(id, record)| (*id, record.clone())).collect()
+}
+
+/// C# loses the record.
+#[test]
+fn records_that_a_save_removes_come_back() {
+    let world = World::of("ds2_tables");
+    let main = world.main(30);
+    world.put(world.main(10), &sample("ds2_random8.bin"));
+    world.save_all();
+    let tables = ["sfxParameter.sfxparam", "sfxDebugParameter.sfxparam"];
+    let before = tables.map(|table| records(&world, table));
+    world.presence(&[main], false);
+    world.during_the_save(|project| project.undo(HISTORY).map(drop));
+    assert!(world.save().failed.is_empty());
+    assert!(records(&world, tables[0]).iter().all(|(id, _)| *id != 30));
+    assert!(world.read(|bank| bank.entry(main).unwrap().record().is_needed));
+    assert!(!world.unsaved().is_empty());
+    world.save_all();
+    assert_eq!(tables.map(|table| records(&world, table)), before);
+    assert!(!world.read(|bank| bank.entry(main).unwrap().record().is_needed));
+}
+
+#[test]
+fn a_record_that_is_asked_for_during_a_save_is_made_by_the_next() {
+    let world = World::of("ds2_tables");
+    let new = world.make(31, &sample("ds2_random8.bin"), &[TABLES]);
+    world.execute(SetRecord { doc: new, record: RecordState::needed(Some(30)) });
+    world.presence(&[new], true);
+    let is_needed = || world.read(|bank| bank.entry(new).unwrap().record().is_needed);
+    world.during_the_save(move |project| {
+        let mut record = RecordState::needed(None);
+        record.keep(&sb_project::vfs::VfsPath::new(TABLES)?, "sfxparameter.SFXPARAM", vec![9; 64]);
+        project.execute(HISTORY, Box::new(SetRecord { doc: new, record })).map(drop)
+    });
+    assert!(world.save().failed.is_empty());
+    assert!(is_needed());
+    let like_30 = records(&world, "sfxParameter.sfxparam").into_iter().filter(|(id, _)| [30, 31].contains(id));
+    let like_30: Vec<_> = like_30.map(|(_, record)| record[4..].to_vec()).collect();
+    assert_eq!(like_30[0], like_30[1]);
+    world.save_all();
+    assert!(!is_needed());
+}
+
+#[test]
+fn a_damaged_table_is_left_as_it_is() {
+    let effect = sample("ds2_random8.bin");
+    let good = [b"sfxd\x01\0\0\0\x01\0\0\0\x20\0\0\0".to_vec(), vec![0; 16], vec![3, 0, 0, 0, 9, 9, 9, 9]].concat();
+    let files: [(i32, &str, &[u8]); 3] = [
+        (0, "effect\\f0000003.ffx", &effect),
+        (50_000, "sfxParameter.sfxparam", b"sfxp and nothing more"),
+        (50_001, "sfxDebugParameter.sfxparam", &good),
+    ];
+    let world = World::new(ProjectType::DS2, &[(format!("game{TABLES}"), bnd4(&files))].into());
+    assert_eq!(world.read(|bank| bank.table_binders().len()), 1);
+    let new = world.make(4, &effect, &[TABLES]);
+    world.execute(SetRecord { doc: new, record: RecordState::needed(None) });
+    world.presence(&[new], true);
+    for count in [2, 1] {
+        if count == 1 {
+            world.presence(&[world.main(3)], false);
+        }
+        let report = world.save();
+        assert_eq!((report.failed.len(), report.warnings.len()), (0, 1));
+        assert!(report.warnings[0].contains("sfxParameter.sfxparam"), "{report:?}");
+        assert_eq!(records(&world, "sfxDebugParameter.sfxparam").len(), count);
+        assert_eq!(world.bytes_in(&format!("project{TABLES}"), "sfxParameter.sfxparam"), b"sfxp and nothing more");
+        assert!(world.read(|bank| bank.entry(new).unwrap().record().is_needed), "one table still has none");
+    }
+}
+
+#[test]
+fn a_binder_and_its_plain_twin_are_written_together() {
+    let world = World::of("ds2_tables");
+    let main = world.main(20);
+    world.put(main, &sample("ds2_random8.bin"));
+    let twin = "/sfx/sfx9999.ffxbnd";
+    let is_full = refuse(&world, twin);
+    let report = world.save();
+    assert_eq!(report.failed.iter().map(|file| file.name.as_str()).collect::<Vec<_>>(), [TABLES]);
+    assert!(world.is_unsaved(main));
+    is_full.store(false, Relaxed);
+    assert_eq!(world.save_all(), [TABLES]);
+    let bytes = |path: &str| world.bytes_in(&format!("project{path}"), "f0000020.ffx");
+    assert_eq!(bytes(TABLES), bytes(twin));
+    assert_eq!(bytes(TABLES), saved(&world, main));
+}

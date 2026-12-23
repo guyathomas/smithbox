@@ -1,0 +1,59 @@
+{
+  "Game": "DES",
+  "Files": {
+    "game/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAADqkAAAN5RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAOqQAAADQAAAABABAAAAAAAAAAAAAAAAADeQAAAAHtVltIFFEY/mZd87JWpKlEZIkWFmJe8kLIprZrLyrlShgINU0zMrm6sY5iQqxB+GDkW0891EtI9lBQb1GhQRH00EuBD3aBCIRe6lma+M+ZszunnTaDJAIPzJzz3875Z+b/5vs7ekINtc2h5t4moEZRAMAPYBXO8LF71jzAbGUApkhO6f33AVQBuOnSTwK5ZwC0A3hCMtf7XgKBD1CmbwFYJrnn8EAoHBkYNSYGdMPQNWvAqKXRUFtjGBP4lflQZnNT4y/NdcyBmWmEuiJhHxQUYDuAzv6IHjfVqDmpno3qYRaTy7xO6poVi5em+RxX4+pwlzlqFXmbKtPVcXPYtMxxvbWz/2gsGov3HutoD1Zk8DsXPW1EY6rVUB/cnXG7PlMbCpakuUQs1dK71QtF3pbiNHVf3Bwc1OPpOYXH1eiYatGSsjJHKKfNzK1XH42NxTU9olsKspzqoXKRK8mpD1ZN5OVnqyMAbNu2ubQfQHWJW9Pi2GlksT0oNmXfA2CmQOxLdj+7U2rZTGfbicT1p28bRDY8rgZA/Qlg17yIyAGwidd6cpc2piddz/nLi7lsRVde0o/mfOcc2w6wFZ1NM5fyJGmLJBVIUr4kZTvP6uVZLNn8krRV8gxkiHO9zcTbh94RpVJEiSRlOdecxvfwyltEFCRPTN3F2XWtTDHl1i8VAp1Bhb1V/qY38LqeeKXf+AZeN/D6/+B1DYS4Vgr+Y+JMf6J2zTJjI+sAUPq5w+mnvAFKM32su1cUF6m+a1JctpkhQWnbHE2KHDnplX1dWdiz9/lio5G/UHf8QTunPbo47fkk6usspN0FCXKdTNGvpgXV0rPbJSI3+myXLgrCTlEtPTrP5Mus1kGEXfn59iLNnF6bur1pUpAQFeTsNW+aFT6ikfDykUlbJrHNnrs9OqVgNUfxpF3XiYlSzSvXlYqfzxKQEx5LQQVv2khD+qp7tPI5e9LFpbkDAozkNbsjWSQCf4F/h781trZ/DX7lmc/7LQnemlYyYIzGnRfpLWxAQlR1s7bobiMVqbV8//rjAq93en3Gt/TG9SCAG4/5V+bR+5zKDd0XzaiMSgmBCXd2ZKXoT8UsnymuIRvNPF8aHGEPc4Tu2URLB9c1zrpRvPzd1fpOpf4uqVypgb+6E6jMTTWZdN6ymURfQrxZ8c9IVrVdVO6u/0CYzz8AAAAAAAAAAA=="
+  },
+  "Found": [
+    "effect 30 f0000030 \"\" Unchanged c94d8a8d17db - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx",
+    "effect 40 f0000040 \"\" Unchanged 7154c6ab095e - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx",
+    "effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx",
+    "effect 100000 f0100000 \"\" Unchanged bc586a21aa32 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0100000.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0100000.ffx",
+    "next 20 f0000077 f1234567890 1 plain",
+    "names texture s00017 s1234567.tpf 5",
+    "names model s00017 s1234567.flver 5",
+    "names anibnd s00017 s1234567.anibnd 5",
+    "ds_sfxbnd_commoneffects.dcx has its resources in ds_sfxbnd_commonresources.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "put",
+      "Id": 65,
+      "Version": 0,
+      "Sample": "des_random9.bin"
+    },
+    {
+      "Step": "new",
+      "Id": 1,
+      "Like": 0,
+      "Binders": [
+        "/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx"
+      ],
+      "Sample": "des_random3.bin"
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx",
+        "+effect 1 f0000001 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000001.ffx on ",
+        "+effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE a6da6a340c7c",
+          "1 2 N:\\DES\\sfx\\effect\\f0000001.ffx 848 6cc0a656e07c",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 938 c94d8a8d17db",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 742 edef89f82256",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ]
+      },
+      "Index": [
+        "-effect 1 f0000001 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000001.ffx on ",
+        "-effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx",
+        "+effect 1 f0000001 \"\" Added 6cc0a656e07c - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000001.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000001.ffx",
+        "+effect 65 f0000065 \"\" Modified edef89f82256 01548d0fbede list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx"
+      ]
+    }
+  ]
+}

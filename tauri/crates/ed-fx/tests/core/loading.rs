@@ -1,0 +1,359 @@
+//! Finding, reading and dropping effects, also when the files are damaged or the user is faster.
+
+use crate::world::*;
+use ed_fx::core::*;
+use sb_containers::binder::FileFlags;
+use sb_containers::{BinderFile, Bnd4, DcxType};
+use sb_contract::*;
+use sb_edit::Edit;
+use sb_project::project_model::{FileData, FileEntry};
+use sb_project::vfs::VfsPath;
+use std::sync::Arc;
+
+const COMMON: &str = "sfx/sfxbnd_commoneffects.ffxbnd.dcx";
+const MAP: &str = "sfx/sfxbnd_m10.ffxbnd.dcx";
+
+/// Elden Ring with two binders. The project has the first with these files, uncompressed.
+fn with(files: &[(i32, &str, &[u8])]) -> World {
+    let game = bnd4(&[(0, "f000000300.fxr", &sample("small_ER.fxr")), (1, "f000000301.fxr", &sample("empty_ER.fxr"))]);
+    let map = bnd4(&[(0, "f010000000.fxr", &sample("modifiers_ER.fxr"))]);
+    let files =
+        [(format!("game/{COMMON}"), game), (format!("game/{MAP}"), map), (format!("project/{COMMON}"), bnd4(files))];
+    World::unread(ProjectType::ER, &files.into())
+}
+
+fn ids(world: &World) -> Vec<i32> {
+    world.read(|bank| bank.effects().map(FxEntry::effect_id).collect())
+}
+
+/// What the entries have that a second look at the files must not change.
+fn docs(world: &World) -> Vec<(DocId, u32)> {
+    world.read(|bank| bank.all().map(|entry| (entry.id(), entry.revision())).collect())
+}
+
+#[test]
+fn effects_are_found_once() {
+    let world = World::of("er_change");
+    let (found, version) = (docs(&world), world.read(FxBank::version));
+    index(&world.cx()).unwrap();
+    assert_eq!((docs(&world), world.read(FxBank::version)), (found, version));
+
+    let world = Arc::new(World::unread(ProjectType::ER, &fixture::<Case>("er_change").files()));
+    let tasks: Vec<_> = (0..4)
+        .map(|_| {
+            std::thread::spawn({
+                let world = world.clone();
+                move || index(&world.cx())
+            })
+        })
+        .collect();
+    tasks.into_iter().for_each(|task| task.join().unwrap().unwrap());
+    assert_eq!(docs(&world).len(), 5);
+    assert_eq!(world.read(FxBank::version), 1, "only one of them put the effects in place");
+}
+
+#[test]
+fn a_cancelled_index_leaves_nothing() {
+    let world = World::unread(ProjectType::ER, &fixture::<Case>("er_change").files());
+    let host = Arc::downgrade(&world.host);
+    world.host.subscribe(Arc::new(move |event: &Event| {
+        if let Event::Task(TaskInfo { id, progress: Some(_), state: TaskState::Running, .. }) = event {
+            // The first binder is read
+            host.upgrade().unwrap().shared.tasks().cancel(*id).unwrap();
+        }
+    }));
+    let call = Call { name: "test/index".to_owned(), project: Some(world.id), args: serde_json::Value::Null };
+    let task = world.host.call(call).unwrap().into_json().unwrap();
+    let task: TaskId = serde_json::from_str(&task).unwrap();
+    assert_eq!(world.host.shared.tasks().wait(task).unwrap_err().code, ErrorCode::Cancelled);
+    assert!(world.read(|bank| !bank.is_indexed() && bank.all().next().is_none()));
+    index(&world.cx()).unwrap();
+    assert_eq!(ids(&world), [300, 301, 310, 10_000_000, 10_000_001]);
+}
+
+#[test]
+fn loading_again_drops_what_is_unsaved() {
+    let world = World::of("er_change");
+    let main = world.main(300);
+    world.put(main, &sample("empty_ER.fxr"));
+    world.presence(&[world.main(301)], false);
+    assert_eq!(world.unsaved().len(), 4);
+    load(&world.cx()).unwrap();
+    assert!(world.unsaved().is_empty() && !world.is_unsaved(main));
+    assert!(!world.read(FxBank::is_indexed) && ids(&world).is_empty());
+    assert!(world.edit(|project| project.undo(HISTORY)).is_none(), "the steps went with their documents");
+    assert_eq!(
+        world.host.edit_project(world.id, |project| open_effect(project, main)).unwrap_err().code,
+        ErrorCode::NotFound
+    );
+    index(&world.cx()).unwrap();
+    assert_eq!(ids(&world), [300, 301, 310, 10_000_000, 10_000_001]);
+
+    world.edit(|project| {
+        FxEditor.unload(project);
+        assert!(!project.parts.contains::<FxBank>() && unsaved_entries(project).is_empty());
+        assert!(FxEditor.unsaved(project).is_empty());
+        FxEditor.mark_unsaved(project);
+        unload(project)
+    });
+    assert!(index(&world.cx()).is_err());
+    assert_eq!(
+        FxEditor.available(&Descriptor { project_type: ProjectType::Undefined, ..Descriptor::default() }),
+        Availability::Unsupported
+    );
+}
+
+#[test]
+fn a_binder_that_cant_be_read_is_left_out() {
+    for damaged in [&b""[..], b"BND4", b"DCX\0\0\x01\x10\0", b"something else"] {
+        let world = World::unread(ProjectType::ER, &fixture::<Case>("er_change").files());
+        world.write(&format!("project/{MAP}"), damaged);
+        index(&world.cx()).unwrap();
+        assert_eq!(ids(&world), [300, 301, 310]);
+        let binder = world.binder(&format!("/{MAP}"));
+        let main = world.main(300);
+        assert!(world.read(|bank| !bank.entry(main).unwrap().is_in_binder(&binder.path)));
+        let error = index_binder(&world.cx(), &binder).unwrap_err();
+        assert!(error.message.contains(MAP) && error.details.is_some(), "{error:?}");
+    }
+}
+
+/// C# would leave out the whole binder.
+#[test]
+fn a_game_copy_that_cant_be_read_says_nothing() {
+    let world = with(&[(0, "f000000300.fxr", &sample("small_ER.fxr"))]);
+    world.write(&format!("game/{COMMON}"), b"BND4");
+    index(&world.cx()).unwrap();
+    let main = world.main(300);
+    assert_eq!(world.read(|bank| bank.entry(main).unwrap().vanilla()), VanillaStatus::NoVanilla);
+    assert!(world.read(|bank| bank.vanilla_source(main)).unwrap().is_none());
+    world.put(main, &sample("empty_ER.fxr"));
+    world.save_all();
+    assert_eq!(world.read(|bank| bank.entry(main).unwrap().vanilla()), VanillaStatus::NoVanilla);
+    assert_eq!(world.read(|bank| bank.vanilla_of(bank.get(10_000_000).unwrap())), VanillaStatus::Unchanged);
+}
+
+/// C# would leave out the others after it.
+#[test]
+fn a_file_that_cant_be_read_is_left_out_alone() {
+    let file = |id, name: &str, sample_name| {
+        let flags = if id == 1 { FileFlags::FLAG1 | FileFlags::COMPRESSED } else { FileFlags::FLAG1 };
+        BinderFile::new(flags, id, Some(name.to_owned()), sample(sample_name))
+    };
+    let mut files = vec![
+        file(0, "f000000300.fxr", "small_ER.fxr"),
+        file(1, "f000000305.fxr", "empty_ER.fxr"),
+        file(2, "f000000301.fxr", "empty_ER.fxr"),
+    ];
+    files[1].compression_type = DcxType::DcxDflt10000_24_9;
+    let mut binder = sb_containers::write_file(&Bnd4 { files, ..Bnd4::default() }, DcxType::None).unwrap();
+    for (is_damaged, expected) in [(false, vec![300, 301, 305, 10_000_000]), (true, vec![300, 301, 10_000_000])] {
+        if is_damaged {
+            let at = binder.windows(4).position(|part| part == b"DFLT").unwrap();
+            binder[at + 8] ^= 0xFF;
+        }
+        let world = with(&[]);
+        world.write(&format!("project/{COMMON}"), &binder);
+        index(&world.cx()).unwrap();
+        assert_eq!(ids(&world), expected);
+    }
+}
+
+#[test]
+fn an_effect_that_cant_be_read_says_so_until_it_is_loaded_again() {
+    let world = with(&[(0, "f000000300.fxr", b"FXR\0 and more"), (1, "f000000301.fxr", b"")]);
+    index(&world.cx()).unwrap();
+    let main = world.main(300);
+    let error = load_effect(&world.cx(), main).unwrap_err();
+    assert!(error.message.contains("f000000300") && error.message.contains(COMMON), "{error:?}");
+    assert!(error.details.as_deref().is_some_and(|details| !details.is_empty()), "{error:?}");
+    let known = world.read(|bank| match bank.entry(main).unwrap().load_state() {
+        LoadState::Failed(error) => error.clone(),
+        other => panic!("{other:?}"),
+    });
+    assert_eq!(known, error);
+    assert_eq!(load_effect(&world.cx(), main).unwrap_err(), error);
+    let empty = world.main(301);
+    assert!(world.host.edit_project(world.id, |project| open_effect(project, empty)).is_err());
+    assert!(world.read(|bank| bank.source(main).unwrap().read()).is_err());
+    assert!(world.unsaved().is_empty());
+
+    // It fails again, and can still be moved and saved as it is
+    let failed = world.host.edit_project(world.id, |project| reload(project, main)).unwrap_err();
+    assert_eq!(failed, error);
+    world.move_to(main, &[&format!("/{COMMON}"), &format!("/{MAP}")]);
+    world.save_all();
+    assert_eq!(world.bytes_in(&format!("project/{MAP}"), "f000000300.fxr"), b"FXR\0 and more");
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn an_effect_is_read_once_and_kept() {
+    let world = World::of("er_change");
+    let main = world.main(300);
+    let before = docs(&world);
+    let effect = load_effect(&world.cx(), main).unwrap();
+    assert!(Arc::ptr_eq(&effect, &load_effect(&world.cx(), main).unwrap()));
+    assert!(Arc::ptr_eq(&effect, &world.edit(|project| open_effect(project, main))));
+    assert!(Arc::ptr_eq(&effect, &world.read(|bank| bank.entry(main).unwrap().effect().unwrap().clone())));
+    assert_eq!(docs(&world), before, "what is in it is the same as before");
+    assert!(world.unsaved().is_empty());
+
+    world.edit(|project| {
+        FxEditor.mark_unsaved(project);
+        Ok(())
+    });
+    let unsaved = world.edit(|project| Ok(unsaved_entries(project)));
+    assert_eq!(unsaved, [main], "the others can't have changed");
+    world.edit(|project| reload(project, main));
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn an_effect_that_is_deleted_while_it_loads_isnt_given() {
+    let world = World::of("er_change");
+    let main = world.main(310);
+    world.presence(&[main], false);
+    let error = load_effect(&world.cx(), main).unwrap_err();
+    assert_eq!(error.code, ErrorCode::NotFound);
+    world.undo();
+    load_effect(&world.cx(), main).unwrap();
+
+    // Many at once: each gives the effect as it is, or says that it is gone
+    let world = Arc::new(world);
+    let load_often = |world: Arc<World>| {
+        move || {
+            let mut gone = 0;
+            for _ in 0..150 {
+                match load_effect(&world.cx(), main) {
+                    Ok(effect) => assert_eq!(effect.effect_id(), 310),
+                    Err(error) => {
+                        assert_eq!(error.code, ErrorCode::NotFound);
+                        gone += 1;
+                    }
+                }
+            }
+            gone
+        }
+    };
+    let loading: Vec<_> = (0..3).map(|_| std::thread::spawn(load_often(world.clone()))).collect();
+    while loading.iter().any(|thread| !thread.is_finished()) {
+        world.presence(&[main], false);
+        world.undo();
+        world.edit(|project| reload(project, main));
+    }
+    loading.into_iter().for_each(|thread| _ = thread.join().unwrap());
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn all_effects_can_be_read_without_a_lock() {
+    let world = World::of("des_change");
+    let main = world.main(30);
+    let sources = world.read(FxBank::sources);
+    assert_eq!(
+        sources.iter().map(|(doc, _)| *doc).collect::<Vec<_>>(),
+        docs(&world).iter().map(|(doc, _)| *doc).collect::<Vec<_>>()
+    );
+    let old = sources.iter().find(|(doc, _)| *doc == main).unwrap().1.clone();
+    let old_bytes = old.to_bytes().unwrap();
+    world.put(main, &sample("des_random3.bin"));
+    assert_eq!(old.to_bytes().unwrap(), old_bytes, "a source stays as it was");
+    let new = world.read(|bank| bank.source(main)).unwrap();
+    assert_ne!(new.to_bytes().unwrap(), old_bytes);
+    assert_eq!(new.read().unwrap().effect_id(), 30);
+    assert_eq!(world.read(|bank| bank.saved_source(main)).unwrap().unwrap().to_bytes().unwrap(), old_bytes);
+    assert_eq!(world.read(|bank| bank.vanilla_source(main)).unwrap().unwrap().to_bytes().unwrap(), old_bytes);
+    for (doc, source) in sources {
+        // Some of the effects in the fixtures aren't more than names
+        assert_eq!(
+            source.read().is_ok(),
+            world.host.edit_project(world.id, |project| open_effect(project, doc)).is_ok()
+        );
+    }
+}
+
+fn entry(path: &str) -> FileEntry {
+    let path = VfsPath::new(path).unwrap();
+    let name = path.file_name().split('.').next().unwrap().to_owned();
+    FileData { path, name, extension: "ffxbnd".into(), archive: "project".into(), is_added: true }.into()
+}
+
+#[test]
+fn a_binder_that_comes_later() {
+    let world = with(&[(0, "f000000300.fxr", &sample("small_ER.fxr")), (1, "f000000301.fxr", &sample("empty_ER.fxr"))]);
+    let new = entry("/sfx/sfxbnd_c7777.ffxbnd.dcx");
+    assert_eq!(index_binder(&world.cx(), &new).unwrap(), [new.path.to_string()], "there is no such file");
+    let files: [(i32, &str, &[u8]); 4] = [
+        (0, "f000000300.fxr", &sample("rich_ER.fxr")),
+        (1, "f000000301.fxr", &sample("empty_ER.fxr")),
+        (2, "f000000302.fxr", &sample("shared_ER.fxr")),
+        (400_000, "f000000302.ffxreslist", b"a\r\n"),
+    ];
+    world.write("project/sfx/sfxbnd_c7777.ffxbnd.dcx", &bnd4(&files));
+    assert_eq!(index_binder(&world.cx(), &new).unwrap_err().code, ErrorCode::NotLoaded);
+    index(&world.cx()).unwrap();
+    for _ in 0..2 {
+        assert_eq!(index_binder(&world.cx(), &new).unwrap(), ["f300"], "the bank has another one");
+        assert_eq!(ids(&world), [300, 301, 302, 10_000_000]);
+        let places = |id| {
+            world.read(|bank| {
+                bank.get(id).unwrap().on_disk().iter().map(|place| place.path().to_string()).collect::<Vec<_>>()
+            })
+        };
+        assert_eq!(places(301), ["/sfx/sfxbnd_c7777.ffxbnd.dcx".to_owned(), format!("/{COMMON}")]);
+        assert_eq!(places(302), ["/sfx/sfxbnd_c7777.ffxbnd.dcx"]);
+    }
+    let list = world.read(|bank| bank.get(302).unwrap().resource_list().content.clone());
+    assert_eq!(list.as_deref(), Some(&b"a\r\n"[..]));
+    assert_eq!(world.read(|bank| bank.get(302).unwrap().vanilla()), VanillaStatus::Added);
+    assert!(world.unsaved().is_empty());
+
+    // An effect with unsaved changes is compared with those
+    world.put(world.main(300), &sample("rich_ER.fxr"));
+    let is_same = world.read(|bank| bank.source(bank.get(300).unwrap().id()).unwrap().to_bytes().unwrap())
+        == sample("rich_ER.fxr");
+    assert_eq!(index_binder(&world.cx(), &new).unwrap().is_empty(), is_same);
+}
+
+#[test]
+fn damaged_projects_never_panic() {
+    let good = bnd4(&[
+        (0, "f000000300.fxr", &sample("small_ER.fxr")),
+        (1, "f000000301.fxr", &sample("shared_ER.fxr")),
+        (100_000, "s00300_a.tpf", b"TPF\0"),
+        (400_000, "f000000300.ffxreslist", b"s00300_a.tif\r\n"),
+    ]);
+    let world = with(&[]);
+    let mut random = 5u32;
+    let mut next = |limit: usize| {
+        random = random.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        (random >> 8) as usize % limit
+    };
+    let mut read = 0;
+    for _ in 0..80 {
+        let mut binder = good.clone();
+        for _ in 0..=next(6) {
+            let at = if next(3) == 0 { next(400) } else { next(binder.len()) };
+            binder[at] = [0, 1, 0x7F, 0x80, 0xFF, next(256) as u8][next(6)];
+        }
+        if next(8) == 0 {
+            binder.truncate(next(good.len()));
+        }
+        world.write(&format!("project/{COMMON}"), &binder);
+        load(&world.cx()).unwrap();
+        index(&world.cx()).unwrap();
+        let entries = docs(&world);
+        for (doc, _) in &entries {
+            if let Ok(effect) = load_effect(&world.cx(), *doc) {
+                world.execute(Replace { doc: *doc, effect });
+                read += 1;
+            }
+        }
+        let new = world.make(5, &sample("small_ER.fxr"), &[&format!("/{COMMON}")]);
+        world.presence(&[new], true);
+        let report = world.save();
+        assert_eq!(report.failed.is_empty(), world.unsaved().is_empty(), "{report:?}");
+    }
+    assert!(read > 120, "{read}");
+}

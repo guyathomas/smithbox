@@ -1,0 +1,363 @@
+{
+  "Game": "DES",
+  "Files": {
+    "game/sfx/ds_sfxbnd_commoneffects.ffxbnd": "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AAAADQAAAAYAAQAAAOyOY0KVv9YzJOalwpW/1jMKAAEAAAA2TQAACwABAAAACgAAAAEAAAALAAEAAAADAAAAAwAAAAAAAICOjQAACwABAAAADgAAAAEAAAALAAEAAAADAAAAAwAAAP//////////CwABAAAADgAAAAEAAAALAAEAAAANAAAAAQAAAAsAAQAAAAUAAAADAAAACwABAAAADQAAAAEAAAALAAEAAAADAAAAAwAAALtZAQD8BwEACwABAAAADwAAAAEAAAALAAEAAAADAAAAAwAAAP///38XYwAACwABAAAAAwAAAAMAAAAAAACA6SMAAAsAAQAAAAUAAAADAAAADAABAAAAAgADAAAAAAAAgNk+AQDVQAAAAgABAAAAKK8AAAIAAgAAAP///3////9/AgACAAAApyoAAAAAAIACAAEAAACOGQAAAAAAAAAAAERMU0UCAAEACwAUAAAARlhTZXJpYWxpemFibGVFZmZlY3QIAAAARExWZWN0b3IXAAAARlhTZXJpYWxpemFibGVQYXJhbUxpc3QTAAAARlhTZXJpYWxpemFibGVQYXJhbR8AAABGWFNlcmlhbGl6YWJsZVByaW1pdGl2ZTxGWFRpY2s+IwAAAEZYU2VyaWFsaXphYmxlUHJpbWl0aXZlPGRsX2Zsb2F0MzI+FgAAAEZYU2VyaWFsaXphYmxlU3RhdGVNYXATAAAARlhTZXJpYWxpemFibGVTdGF0ZRQAAABGWFNlcmlhbGl6YWJsZUFjdGlvbiEAAABGWFNlcmlhbGl6YWJsZVByaW1pdGl2ZTxkbF9pbnQzMj4NAAAARlhSZXNvdXJjZVNldAEAAwAAAAAAAACghgEAAAAAAAAAAAACAAAAAAACAAAAAAADAAIAAAAAAAAAqccAAAMAAQAAAAMAAAAEAAEAAAALAAAAAQAAAAUAAQAAACw3Y8IGAAEAAAAAAAAABAABAAAABwAAAAYAAQAAAN/Q4cEEAAIAAAAfAAAAZvIAAAMAAQAAAAIAAAAEAAIAAAAvAAAAm70AAP///38EAAEAAAAmAAAA/////0SwAAAHAAEAAAABAAAACAABAAAAAgAAAAAAAAAJAAEAAAD///9/AwABAAAAAwAAAAQAAgAAACYAAADkFQEAAAAAgAQAAgAAAAMAAAACAAAABQABAAAAAAAAAAoAAQAAALQHAAAFAAEAAADDeDhCCgABAAAANY4AAAQAAQAAACMAAADd/gAACQABAAAAAAAAgAMAAgAAAAEAAAD///9/BAABAAAAKQAAAIsbAAAkCAAACwABAAAAAgADAAAA3WkAAP////////9/AgAAAAAAAgABAAAA/////wIAAgAAAP////8TIQAAAgADAAAAAAAAgAtFAAAAAACA",
+    "game/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAADqkAAAN5RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAOqQAAADQAAAABABAAAAAAAAAAAAAAAAADeQAAAAHtVltIFFEY/mZd87JWpKlEZIkWFmJe8kLIprZrLyrlShgINU0zMrm6sY5iQqxB+GDkW0891EtI9lBQb1GhQRH00EuBD3aBCIRe6lma+M+ZszunnTaDJAIPzJzz3875Z+b/5vs7ekINtc2h5t4moEZRAMAPYBXO8LF71jzAbGUApkhO6f33AVQBuOnSTwK5ZwC0A3hCMtf7XgKBD1CmbwFYJrnn8EAoHBkYNSYGdMPQNWvAqKXRUFtjGBP4lflQZnNT4y/NdcyBmWmEuiJhHxQUYDuAzv6IHjfVqDmpno3qYRaTy7xO6poVi5em+RxX4+pwlzlqFXmbKtPVcXPYtMxxvbWz/2gsGov3HutoD1Zk8DsXPW1EY6rVUB/cnXG7PlMbCpakuUQs1dK71QtF3pbiNHVf3Bwc1OPpOYXH1eiYatGSsjJHKKfNzK1XH42NxTU9olsKspzqoXKRK8mpD1ZN5OVnqyMAbNu2ubQfQHWJW9Pi2GlksT0oNmXfA2CmQOxLdj+7U2rZTGfbicT1p28bRDY8rgZA/Qlg17yIyAGwidd6cpc2piddz/nLi7lsRVde0o/mfOcc2w6wFZ1NM5fyJGmLJBVIUr4kZTvP6uVZLNn8krRV8gxkiHO9zcTbh94RpVJEiSRlOdecxvfwyltEFCRPTN3F2XWtTDHl1i8VAp1Bhb1V/qY38LqeeKXf+AZeN/D6/+B1DYS4Vgr+Y+JMf6J2zTJjI+sAUPq5w+mnvAFKM32su1cUF6m+a1JctpkhQWnbHE2KHDnplX1dWdiz9/lio5G/UHf8QTunPbo47fkk6usspN0FCXKdTNGvpgXV0rPbJSI3+myXLgrCTlEtPTrP5Mus1kGEXfn59iLNnF6bur1pUpAQFeTsNW+aFT6ikfDykUlbJrHNnrs9OqVgNUfxpF3XiYlSzSvXlYqfzxKQEx5LQQVv2khD+qp7tPI5e9LFpbkDAozkNbsjWSQCf4F/h781trZ/DX7lmc/7LQnemlYyYIzGnRfpLWxAQlR1s7bobiMVqbV8//rjAq93en3Gt/TG9SCAG4/5V+bR+5zKDd0XzaiMSgmBCXd2ZKXoT8UsnymuIRvNPF8aHGEPc4Tu2URLB9c1zrpRvPzd1fpOpf4uqVypgb+6E6jMTTWZdN6ymURfQrxZ8c9IVrVdVO6u/0CYzz8AAAAAAAAAAA==",
+    "game/sfx/ds_sfxbnd_commonresources.ffxbnd": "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",
+    "game/sfx/ds_sfxbnd_commonresources.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAABfkAAAD/RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAF+QAAADQAAAABABAAAAAAAAAAAAAAAAAA/wAAAAFz8nMxNjB3MQ8yY2DQY2RkYGBgYGVgYJRngAImMMnYwMDAqAAVmgHiI8SZFoAYDAwMG1HFWUDqQdxTCHEGDQYGVpB6ZgYGhqcgPlRck4GB9QIDAwMLAwMjSEjTzyrGxTU4pjitIqYktSKm2MDAwFivpCCNAVPC0ACXhGF8HrpUbn5Kag5UV1pOWWoRdkkjqCRDSIAbyH0cIE8xMYOcBg4jDjDNAnIvHBiACLBDGYYPaOidtXzLwXO3B8p+MsLfEMwYJmAohr9hfB7DcAENAxz+Mspahhb2br4h0UmZBeV1rT2TZy1csX7b3iOnL9188Pzd1z/MXIIS8mq6pKo3AQAA",
+    "game/sfx/ds_sfxbnd_m01.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAACGYAAAL5RENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAIZgAAADQAAAABABAAAAAAAAAAAAAAAAAC+QAAAAG1VEtrE1EU/iZJax9R0b4ooq0YLKK2sbG2lBKbmEQtfZkUKRLQMU7KaNrIZFpKN6ngSlQUVFCo4EoouFLcCqHYPyAVf4S7bnQzcubc22ScNNSFF+7MPe9zH98XnYyFgoOxweQFoFdRAMAD4CktpAB41wE8A3AMwDTJrPedBHyjgLINIE/y5HA6Fk+lC9nltJbNahkznQ3SCAV7s9ll7GIeCLIZiI2n4h4o8KMVQGI2pRm6mtNX1Ns5LW5HNNhe17WMmTc6XD7TqqHOj+sFs6W6KeBWG/q8bupL2khi9lI+lzeSl6OR8IkafndyN7O5vGqG+sNdNdPN6Jl74XaXS8pUTW1Cvd9S3dLmUs8Y+tycZrh7ii+puUXVpCV1pS9QT/ttt6RWyC8aGS2lmQq84jbp+pw3K+4XdPPk5bNXFwFYlmWxdArAmfZKzZCw0/DaOSi2bO8G8Mgv85LdZ3+ptTpbZ1nF4ssvWyHZDcf1Aui/BhxdlxH7ANTbNvYi3aitJ93k3QelBntFs3HHj/5Noo5lNdsrqk1/lhod0gGH5HdITQ6pTuy1mmebw+ZzSAcdns014ipOs7j1qXpEhyOi3SF5xXyf4RzV+pYR/p2K5a+sfW7EVqxW6n8cBhJhxT5VPun/jdc9AOx4bagyKP4Zhe7tRDKmnl/YIzHslWeqgJUeDo1tpRZY+YlVgLFIl1UGY2tcEfYIp1glH9bUi3iGYveb1RJDjD0oQ5+AztWHioAa5WSocRcVcBNVITKw/tZPN63QI/Q4KIDrBpKK0NH4uxevI0odXi93a4kdHHkXLeu4Ft3TRqfsWebm3j5MUFY3bUmQcdYppWuUSeRG3edo+Sy/loC+33JPREbl3nc/IWWHCCWlkv7sL0lqhxy7DGw+jzJUA2Pno0SUa2+10quBSITtbT1PSmwnG83HLzpLH7+vRbimk5iHGivplPe0Mb1Z4l56xGm/TtCLIS+if+pO0oN9NlNyNfBN0sHpFY6kah47snCFyYEl+erwBwAAAAAAAAA=",
+    "game/sfx/ds_sfxbnd_main.ffxbnd": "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aXZlPEZYQ29sb3JSR0JBPiMAAABGWFNlcmlhbGl6YWJsZVByaW1pdGl2ZTxkbF9mbG9hdDMyPh8AAABGWFNlcmlhbGl6YWJsZVByaW1pdGl2ZTxGWFRpY2s+FgAAAEZYU2VyaWFsaXphYmxlU3RhdGVNYXATAAAARlhTZXJpYWxpemFibGVTdGF0ZRUAAABGWFNlcmlhbGl6YWJsZVRyaWdnZXIjAAAARlhTZXJpYWxpemFibGVFdmFsdWF0YWJsZTxkbF9pbnQzMj4NAAAARlhSZXNvdXJjZVNldAEAAwAAAAAAAAAoAAAAAAAAAAAAAAACAAAAAAACAAAAAAADAAEAAAADAAAABAABAAAAPwAAAP////8EAAEAAAApAAAALBYAAP////8EAAEAAAA4AAAA//////////8DAAIAAAADAAAA/////wQAAQAAACAAAACKDAAAAwABAAAAAgAAAAQAAgAAAA0AAAAFAAEAAAD//39/lb/WMwAAAAAAAAAABAABAAAALgAAADJRAAAdqgAABAACAAAABwAAAAYAAQAAAAAAAAAEAAIAAABAAAAABwABAAAATmqBwggAAQAAAAEAAAAJAAEAAAAAAAAAAQAAAAoAAQAAAP////8LAAEAAAANAAAAAQAAAAsAAQAAAAkAAAABAAAACwABAAAADgAAAAEAAAALAAEAAAAMAAAAAQAAAAsAAQAAAAoAAAABAAAACwABAAAABQAAAAMAAAALAAEAAAAMAAAAAQAAAAsAAQAAABUAAAADAAAACwABAAAABAAAAAMAAAALAAEAAAAPAAAAAQAAAAsAAQAAAAsAAAABAAAACwABAAAAFQAAAAMAAAALAAEAAAACAAAAAwAAAP///3/WtAAACwABAAAACwAAAAEAAAALAAEAAAAXAAAAAwAAAAsAAQAAABYAAAADAAAACwABAAAAAwAAAAMAAACnYwAA////fwsAAQAAAAUAAAADAAAACwABAAAAFgAAAAMAAAAMAAEAAAACAAAAAAACAAAAAAACAAMAAAD///9/MTwAAAAAAIACAAAAAAACAAMAAADZEgAARj4BAP////8AAAAAAABETFNFAgABAAYAFAAAAEZYU2VyaWFsaXphYmxlRWZmZWN0CAAAAERMVmVjdG9yFwAAAEZYU2VyaWFsaXphYmxlUGFyYW1MaXN0EwAAAEZYU2VyaWFsaXphYmxlUGFyYW0WAAAARlhTZXJpYWxpemFibGVTdGF0ZU1hcA0AAABGWFJlc291cmNlU2V0AQAEAAAAAAAAALwCAAAAAAAAAAAAAAIAAAAAAAIAAAAAAAMAAQAAAAEAAAAEAAEAAAApAAAAsm4AAFRRAAADAAEAAAAAAAAABQABAAAAAAAAAAYAAQAAAAIAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAFRQRgAAAAAIAAAAAQIDAgAAAAEAAAAACAAAAQAABAAEAAAAAAAAAAAAAAAwAAAAAHMwMDAzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAjZqntMHO2wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFRQRgAAAAAIAAAAAQIDAgAAAAEAAAAACAAAAQAABAAEAAAAAAAAAAAAAAAwAAAAAHMwMDA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAjZqntMHO2wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "game/sfx/ds_sfxbnd_main.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAADlAAAAOIRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAOUAAAADQAAAABABAAAAAAAAAAAAAAAAADiAAAAAHdVs9LFFEc/8y4q6uzGmVqHfqFUSlhm0pKyKa22kVFd5eSWIhpm5XJ1ZV1NOmyW3QKgg4FEd0FIYLw4CGIIugQRIeQIugP6BYUBB2M73vzZvbtjkMFIviFnZnvz/d53/m+z87gWKwr0hPriZ8BOhQFAIKA0g5bVHYNJgAlYpsekc7tVStA9X0AlLhGOrcrKlDXb6d/It22FwFtnBIB/CLdtYc/AAgAym7Sx86mYkOJ1KhuzqaGMhkjbaUyEZKuSEcms4RN/d3+/p6I5J/PLKUsYyk1T5U7rLmMl6ObObjERhJDKhRo2AtgeDJh5E09a97Ur2YNvk6IRV000lYu31IRM67n9ZkRc95q9HYdqTTnzRnTMheNvmvZK+as1dUZba4ISli6ZYzqc43enkqsA2nLzM02VdiTeXNqysi3Vm5uUc8u6BY9ukDqWVjcmM8t5NNGwrAU9mZJDooJcobIHhk2K+4TxQeY7ziAjY2NQuNlBQHmGwTQ9oRZSQrcyusA1U5+jVMTjiYiQ+yJ0vl69ON1DgPofSNwqA6OPjuehEceAzBygxUv1jLLt4KCOvZELaB7nYOGftHvfC/c2mRbee7XSZFbK+U2SFpI0gJ2Ba6ptvbutoLQx/K1fz7lSLl1l1THT5PXFxUv3VHKLNQXr73LiIMS4n2SVidFyj6xytv93l0S/rW4sIjuytXcmVCdzjdUeWOVdy6j0/56V/U+vRXvht6LOxdhKUYt6e+PU15WN1NYn40C0XbvTslYgz5YBcLfSaUsmvftQVwp27FmoyAcuRbW6aIqcBbELrkF0xw9j6GM9ArvhDjJJSL4NbxF/HrUh1+HJ8/nsrl8/MLgQLTVn4cz2ZxOBHjIt1zSTE//O1lvISmf8CVlTsX0dM4eOK61ATjZXGrpLaHIKmlEXWq9G66kVoIWtAm5UHj4cr1LoOF5HQA6J4ADKyKjxiF6HkW2fud4j12/9ZoTPB9/EeeONmHSpJHXpKOiSQSgScdSk+hAkw6GV6QgIk2ibE2iA00iFa+8km4W1le9M1qkjGZJE1SznOY1vHCLjLCzonsVa5/uKz2k3P55DzAcVcRxLjmv1Vt0Xjc/PR5jTi0neaH6jbn7BUCD/XwWSE6UfpfwAXW/MOT2lF/LJDk+DPH/olZRCCsWYveAg5CEfU+zD0/sHCnee7y8+ur9l+1a/3/6342dI8Vt7v8fAAAAAAAAAAA=",
+    "project/sfx/ds_sfxbnd_m01.ffxbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAABgRENTAAAADeUAAAPsRENQAEVER0UAAAAgCQAAAAABAAAAAAAAAAAAAAAQAQBEQ0EAAAAAPEVnZFQAAQEAAAAAJAAAABAAAQAAAAAN5QAAADQAAAABABAAAAAAAAAAAAAAAAAD7AAAAAHdVt1rFFcU/83uplnNJtpqYl9sbf0IShsTl6iVsDXrJirqRrNSxG4p4zqrEzdZ2YwSVNiVVlJ8sFDwxUcJFYW+9VWiI0qeNIIEQv+DvvQlPpQ+TDlz752dkxnH+CCFXpiZe77uOXPv+d1zsvlcundPbs/obqBH0wAgDuAp5Ii57/gDAPMAPgFwnmjJPwQkGoD2GsA00YL/QSfQOg9oSwB+JTq/r5gbKhQny1NFo1w2Slax3Esj3dtTLk/hDeL+3r5osbD2jdzRwlAMGlJYD2D4VMGomXrFvKKfqRhDrmnS1frGKFnV2oaAznG9po8fNSetdeGiLUF2zRw3LfOyMTB86kC1Uq2NHswOZjZH6J2tfF+uVHUrvSvzaeRyJ83ShUxXQKVg6ZZxTL+4LlzSGWCfrJnnzhm1YExDl/XKJd2iKUVlTlBM7a7aqDFZvVQrGQXD0tyUgDx+nhkyD0CZQ1oJd/Y1AMdxHEFtB/BFl5+zV8ppxN01yLYp3wTgZkqtS/KE+6bQWlye49Trt2cX0ioaYdcDYNcJYOMDZdFK2ejKhBbx9rt84uXHrttJd0bPKk+PvqulH8dpc2fkm76CWsWoDkalGLWaUS3yX8M0O5kswag1TLMtws63m/WF38MtNjCLLkbF5XOvJNYIi1tZpDyPzbfy3TfgMhp+/uJHwHBGc3eV47X9P8brO6MsGO5gyTKrEytA9ArvhveI49fa23HM8UZYm5+6+7gj97N94+/+rJBTJHTGAn3dAP74EvhuP3lSqBKaOyWWJk4oPMY9FKohKPUIXFImiRuCqOsNtR7hT3xVdAKv47/8Nih4S7d/zAqe/uKOLfL2zLdUGfzoEj5jy33KW0lj/0cJvWNMcITm4mG1ZzTavIhTDLNNlMj9b5AHwVU7QVbtUi8maYEetaY3c5bPSG95/et4T3j6H+JkpVfEZ9HhvBV0S5Ggaxa5DBWxvCapfgDPWjXMLJCmsAD+OqJJYNLqAlBqFZHSt2aVPmlMf0XrqSSmdKJHcLIAnrdrPq4CWBMS6G7JCli9uHrX9kpjPayMtUVQH7MywssQL6n+poASPGw1XhR5ieKeeBHmq/ghGPR97Sell4zw1hLhjdvxss6biq6IP0iGxtzcmbgv5ifdmmxfgvKXc+JPm00R3pBBzauXN2cfSk7Su3pTXku2NTdjj4zM2DSXmeNdgH3F2CDxP/9zrb1x+mF2uX359IBN2v/cuPMocfCpLfJQ7BK9i69Um7ddRpeeDLZpvBXjuxaVmXzv+Snxk+AevFKWX0nG81bNd2b1xjb1L2P3wzBAo8Pj0pvmP8zxxqtyXsPcBeDsEU1qEH7+BQAAAAA="
+  },
+  "Found": [
+    "effect 30 f0000030 \"\" Unchanged c94d8a8d17db - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx",
+    "effect 30 f0000030 \"\" Unchanged 6afbdf3c56e9 - list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx",
+    "effect 40 f0000040 \"\" Unchanged 7154c6ab095e - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx",
+    "effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx",
+    "effect 500 f0000500 \"\" Modified 0aeb49011bd5 f0c25bdde943 list - in ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000500.ffx on ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000500.ffx",
+    "effect 501 f0000501 \"\" Added d34b4c5c054a - list - in ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000501.ffx on ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000501.ffx",
+    "effect 700 f0000700 \"\" Unchanged e08c513d13dd - list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx",
+    "effect 100000 f0100000 \"\" Unchanged bc586a21aa32 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0100000.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0100000.ffx",
+    "texture s0003 ds_sfxbnd_commonresources.dcx|N:\\DES\\sfx\\tex\\s0003.tpf, ds_sfxbnd_main.dcx|N:\\DES\\sfx\\tex\\s0003.tpf",
+    "texture s0010 ds_sfxbnd_commonresources.dcx|N:\\DES\\sfx\\tex\\s0010.tpf",
+    "texture s0011_n ds_sfxbnd_commonresources.dcx|N:\\DES\\sfx\\tex\\s0011_n.tpf",
+    "texture s0004 ds_sfxbnd_main.dcx|N:\\DES\\sfx\\tex\\s0004.tpf",
+    "model s0010 ds_sfxbnd_commonresources.dcx|N:\\DES\\sfx\\model\\s0010.flver",
+    "model s0012 ds_sfxbnd_commonresources.dcx|N:\\DES\\sfx\\model\\s0012.flver",
+    "next 20 f0000077 f1234567890 13 plain",
+    "names texture s0017 s1234567.tpf 4",
+    "names model s0017 s1234567.flver 4",
+    "names anibnd s0017 s1234567.anibnd 4",
+    "ds_sfxbnd_commoneffects.dcx has its resources in ds_sfxbnd_commonresources.dcx",
+    "ds_sfxbnd_m01.dcx has its resources in ds_sfxbnd_commonresources.dcx",
+    "ds_sfxbnd_main.dcx has its resources in ds_sfxbnd_main.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "new",
+      "Id": 50,
+      "Like": 30,
+      "Binders": [
+        "/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx",
+        "/sfx/ds_sfxbnd_main.ffxbnd.dcx",
+        "/sfx/ds_sfxbnd_m01.ffxbnd.dcx"
+      ],
+      "Sample": "des_random3.bin"
+    },
+    {
+      "Step": "new",
+      "Id": 600,
+      "Like": 0,
+      "Binders": [
+        "/sfx/ds_sfxbnd_m01.ffxbnd.dcx"
+      ],
+      "Sample": "des_v3.bin"
+    },
+    {
+      "Step": "delete",
+      "Id": 700
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 700 f0000700 \"\" Unchanged e08c513d13dd - list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx",
+        "+effect 50 f0000050 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000050.ffx on ",
+        "+effect 600 f0000600 \"\" Added - - list - new unsaved in ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000600.ffx on ",
+        "+deleted 700"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd": [
+          "None c4eb58f71236",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 938 c94d8a8d17db",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE c4eb58f71236",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 938 c94d8a8d17db",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_m01.ffxbnd.dcx": [
+          "DCX_EDGE 6a3da3504fc9",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 938 c94d8a8d17db",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "501 2 N:\\DES\\sfx\\effect\\f0000501.ffx 840 d34b4c5c054a",
+          "500 2 N:\\DES\\sfx\\effect\\f0000500.ffx 1557 0aeb49011bd5",
+          "600 2 N:\\DES\\sfx\\effect\\f0000600.ffx 729 c4c4ff7dbbad"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd": [
+          "None 559fb01602ce",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1363 6afbdf3c56e9",
+          "1 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "2 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "3 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "4 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd.dcx": [
+          "DCX_EDGE 559fb01602ce",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1363 6afbdf3c56e9",
+          "1 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "2 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "3 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "4 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ]
+      },
+      "Index": [
+        "-effect 50 f0000050 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000050.ffx on ",
+        "-effect 600 f0000600 \"\" Added - - list - new unsaved in ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000600.ffx on ",
+        "-deleted 700",
+        "+effect 50 f0000050 \"\" Added 69ec27543443 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000050.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000050.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000050.ffx",
+        "+effect 600 f0000600 \"\" Added c4c4ff7dbbad - list - in ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000600.ffx on ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000600.ffx"
+      ]
+    },
+    {
+      "Step": "delete",
+      "Id": 30
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 30 f0000030 \"\" Unchanged c94d8a8d17db - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx",
+        "-effect 30 f0000030 \"\" Unchanged 6afbdf3c56e9 - list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx",
+        "+deleted 30"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd": [
+          "None 63d34c2d0dc0",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE 63d34c2d0dc0",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_m01.ffxbnd.dcx": [
+          "DCX_EDGE 5fceeeefb1e5",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "501 2 N:\\DES\\sfx\\effect\\f0000501.ffx 840 d34b4c5c054a",
+          "500 2 N:\\DES\\sfx\\effect\\f0000500.ffx 1557 0aeb49011bd5",
+          "600 2 N:\\DES\\sfx\\effect\\f0000600.ffx 729 c4c4ff7dbbad"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd": [
+          "None 4fc84ea8cea9",
+          "0 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "1 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "2 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "3 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd.dcx": [
+          "DCX_EDGE 4fc84ea8cea9",
+          "0 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "1 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "2 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "3 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ]
+      },
+      "Index": [
+        "-deleted 30"
+      ]
+    },
+    {
+      "Step": "restore",
+      "Id": 30
+    },
+    {
+      "Step": "restore",
+      "Id": 700
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "+effect 30 f0000030 \"\" Unchanged c94d8a8d17db - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ",
+        "+effect 30 f0000030 \"\" Unchanged 6afbdf3c56e9 - list - unsaved in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx on ",
+        "+effect 700 f0000700 \"\" Unchanged e08c513d13dd - list - unsaved in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx on "
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd": [
+          "None 0ff541ba000d",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE 0ff541ba000d",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 938 7154c6ab095e",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "65 2 N:\\DES\\sfx\\effect\\f0000065.ffx 890 01548d0fbede",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_m01.ffxbnd.dcx": [
+          "DCX_EDGE bfef2611a2f1",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "501 2 N:\\DES\\sfx\\effect\\f0000501.ffx 840 d34b4c5c054a",
+          "500 2 N:\\DES\\sfx\\effect\\f0000500.ffx 1557 0aeb49011bd5",
+          "600 2 N:\\DES\\sfx\\effect\\f0000600.ffx 729 c4c4ff7dbbad"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd": [
+          "None 37a2701f23d4",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1371 fb31362838e2",
+          "1 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "2 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "3 2 N:\\DES\\Main\\Effect\\f0000700.ffx 258 e08c513d13dd",
+          "4 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "5 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd.dcx": [
+          "DCX_EDGE 37a2701f23d4",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1371 fb31362838e2",
+          "1 2 N:\\DES\\Main\\Effect\\f0000040.ffx 938 7154c6ab095e",
+          "2 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "3 2 N:\\DES\\Main\\Effect\\f0000700.ffx 258 e08c513d13dd",
+          "4 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "5 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ]
+      },
+      "Index": [
+        "-effect 30 f0000030 \"\" Unchanged c94d8a8d17db - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ",
+        "-effect 30 f0000030 \"\" Unchanged 6afbdf3c56e9 - list - unsaved in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx on ",
+        "-effect 700 f0000700 \"\" Unchanged e08c513d13dd - list - unsaved in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx on ",
+        "+effect 30 f0000030 \"\" Modified 8f48b2bf7776 c94d8a8d17db list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000030.ffx",
+        "+effect 30 f0000030 \"\" Modified fb31362838e2 6afbdf3c56e9 list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000030.ffx",
+        "+effect 700 f0000700 \"\" Unchanged e08c513d13dd - list - in ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx on ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000700.ffx"
+      ]
+    },
+    {
+      "Step": "renumber",
+      "Id": 65,
+      "To": 45
+    },
+    {
+      "Step": "move",
+      "Id": 40,
+      "Version": 0,
+      "Binders": [
+        "/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx",
+        "/sfx/ds_sfxbnd_m01.ffxbnd.dcx"
+      ]
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 40 f0000040 \"\" Unchanged 7154c6ab095e - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx",
+        "-effect 65 f0000065 \"\" Unchanged 01548d0fbede - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000065.ffx",
+        "+effect 40 f0000040 \"\" Unchanged 7154c6ab095e - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx",
+        "+effect 45 f0000045 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ",
+        "+deleted 65"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd": [
+          "None 798f586a5285",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 942 29175336efc4",
+          "45 2 N:\\DES\\sfx\\effect\\f0000045.ffx 906 3a9d61586b57",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE 798f586a5285",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 942 29175336efc4",
+          "45 2 N:\\DES\\sfx\\effect\\f0000045.ffx 906 3a9d61586b57",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_m01.ffxbnd.dcx": [
+          "DCX_EDGE 5c52c1c6e0c7",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 942 29175336efc4",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "501 2 N:\\DES\\sfx\\effect\\f0000501.ffx 840 d34b4c5c054a",
+          "500 2 N:\\DES\\sfx\\effect\\f0000500.ffx 1557 0aeb49011bd5",
+          "600 2 N:\\DES\\sfx\\effect\\f0000600.ffx 729 c4c4ff7dbbad"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd": [
+          "None 4be62470303c",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1371 fb31362838e2",
+          "1 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "2 2 N:\\DES\\Main\\Effect\\f0000700.ffx 258 e08c513d13dd",
+          "3 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "4 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ],
+        "project/sfx/ds_sfxbnd_main.ffxbnd.dcx": [
+          "DCX_EDGE 4be62470303c",
+          "0 2 N:\\DES\\Main\\Effect\\f0000030.ffx 1371 fb31362838e2",
+          "1 2 N:\\DES\\Main\\Effect\\f0000050.ffx 848 69ec27543443",
+          "2 2 N:\\DES\\Main\\Effect\\f0000700.ffx 258 e08c513d13dd",
+          "3 2 N:\\DES\\sfx\\tex\\s0003.tpf 384 d669d33e5ce4",
+          "4 2 N:\\DES\\sfx\\tex\\s0004.tpf 384 9d2a6746ef18"
+        ]
+      },
+      "Index": [
+        "-effect 40 f0000040 \"\" Unchanged 7154c6ab095e - list - unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_main.dcx|N:\\DES\\Main\\Effect\\f0000040.ffx",
+        "-effect 45 f0000045 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ",
+        "-deleted 65",
+        "+effect 40 f0000040 \"\" Modified 29175336efc4 7154c6ab095e list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx, ds_sfxbnd_m01.dcx|N:\\DES\\sfx\\effect\\f0000040.ffx",
+        "+effect 45 f0000045 \"\" Added 3a9d61586b57 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx"
+      ]
+    },
+    {
+      "Step": "delete",
+      "Id": 45
+    },
+    {
+      "Step": "new",
+      "Id": 45,
+      "Like": 0,
+      "Binders": [
+        "/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx"
+      ],
+      "Sample": "des_random5.bin"
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-effect 45 f0000045 \"\" Added 3a9d61586b57 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx",
+        "+effect 45 f0000045 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ",
+        "+deleted 45"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd": [
+          "None 90348ad2e4a0",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 942 29175336efc4",
+          "45 2 N:\\DES\\sfx\\effect\\f0000045.ffx 1078 9e41f2afefd3",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ],
+        "project/sfx/ds_sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_EDGE 90348ad2e4a0",
+          "30 2 N:\\DES\\sfx\\effect\\f0000030.ffx 942 8f48b2bf7776",
+          "40 2 N:\\DES\\sfx\\effect\\f0000040.ffx 942 29175336efc4",
+          "45 2 N:\\DES\\sfx\\effect\\f0000045.ffx 1078 9e41f2afefd3",
+          "50 2 N:\\DES\\sfx\\effect\\f0000050.ffx 848 69ec27543443",
+          "100000 2 N:\\DES\\sfx\\effect\\f0100000.ffx 713 bc586a21aa32"
+        ]
+      },
+      "Index": [
+        "-effect 45 f0000045 \"\" Added - - list - new unsaved in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ",
+        "-deleted 45",
+        "+effect 45 f0000045 \"\" Added 9e41f2afefd3 - list - in ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx on ds_sfxbnd_commoneffects.dcx|N:\\DES\\sfx\\effect\\f0000045.ffx"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "Game": "ER",
+  "Files": {
+    "game/sfx/sfxbnd_c2040.ffxbnd.dcx": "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",
+    "game/sfx/sfxbnd_commoneffects.ffxbnd.dcx": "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",
+    "game/sfx/sfxbnd_m10.ffxbnd.dcx": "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"
+  },
+  "Found": [
+    "effect 300 f000000300 \"\" Unchanged ae9cd9250fb5 - list 14c52a33e7e4 in sfxbnd_c2040.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr, sfxbnd_m10.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr on sfxbnd_c2040.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr, sfxbnd_m10.dcx|N:\\GR\\sfx\\effect\\f000000300.fxr",
+    "effect 301 f000000301 \"\" Unchanged 6be16310ab75 - list cbf29ce48422 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000301.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000301.fxr",
+    "effect 310 f000000310 \"\" Unchanged 2a4f700c6921 - list c80ae3198e62 in sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000310.fxr on sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\effect\\f000000310.fxr",
+    "effect 10000000 f010000000 \"\" Unchanged 4b70f5d35006 - list af63f54c8602 in sfxbnd_m10.dcx|N:\\GR\\sfx\\effect\\f010000000.fxr on sfxbnd_m10.dcx|N:\\GR\\sfx\\effect\\f010000000.fxr",
+    "texture s00300_a sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf",
+    "texture s00300_n sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_n.tpf",
+    "texture s00301_a sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00301_a.tpf",
+    "model s00300 sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\model\\s00300.flver",
+    "anibnd s00300 sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\hkx\\s00300.anibnd",
+    "next 20 f000000077 f1234567890 302 typed",
+    "names texture s00017_n s1234567_a.tpf 5",
+    "names model s00017 s1234567.flver 5",
+    "names anibnd s00017 s1234567.anibnd 5",
+    "sfxbnd_c2040.dcx has its resources in sfxbnd_c2040.dcx",
+    "sfxbnd_commoneffects.dcx has its resources in sfxbnd_commoneffects.dcx",
+    "sfxbnd_m10.dcx has its resources in sfxbnd_m10.dcx"
+  ],
+  "Steps": [
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 302,
+      "Type": "n",
+      "Bytes": "VFBGAKcAAAABAAAAAAMCADAAAACkAAAAawABACQAAAAAAAAAczAwMzAyX24AAAAARERTIHwAAAAHEAAABAAAAAQAAAAQAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFgxMAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAABiAAAAAwAAAAAAAAABAAAAAAAAAISRnqu4xdLf7PkGEyAtOkc=",
+      "Id": 300
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 302,
+      "Bytes": "VFBGAKcAAAABAAAAAAMCADAAAACkAAAAawABACQAAAAAAAAAczAwMzAyX2EAAAAARERTIHwAAAAHEAAABAAAAAQAAAAQAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFgxMAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAABiAAAAAwAAAAAAAAABAAAAAAAAAISRnqu4xdLf7PkGEyAtOkc=",
+      "Id": 10000000
+    },
+    {
+      "Step": "stage",
+      "Kind": "model",
+      "Resource": 302,
+      "Bytes": "CA8WHSQrMjlAR05VXGNqcXh/ho0=",
+      "Id": 10000000
+    },
+    {
+      "Step": "stage",
+      "Kind": "anibnd",
+      "Resource": 302,
+      "Bytes": "CA8WHSQrMjlAR05VXGNqcXh/ho0=",
+      "Id": 301
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 302,
+      "Type": "n",
+      "Bytes": "VFBGAJMAAAABAAAAAAMCADAAAACQAAAABQABACQAAAAAAAAAczAwMzAyX24AAAAARERTIHwAAAAHEAAABAAAAAQAAAAQAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUNQAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAACAjZqntMHO2+j1Ag8cKTZD",
+      "Id": 310
+    },
+    {
+      "Step": "unstage",
+      "Kind": "texture",
+      "Name": "s00302_a"
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-next 20 f000000077 f1234567890 302 typed",
+        "+texture s00302_n sfxbnd_c2040.dcx|s00302_n.tpf, sfxbnd_commoneffects.dcx|s00302_n.tpf, sfxbnd_m10.dcx|s00302_n.tpf",
+        "+model s00302 sfxbnd_m10.dcx|s00302.flver",
+        "+anibnd s00302 sfxbnd_commoneffects.dcx|s00302.anibnd",
+        "+waiting model 302 s00302 s00302.flver adds sfxbnd_m10.dcx",
+        "+waiting anibnd 302 s00302 s00302.anibnd adds sfxbnd_commoneffects.dcx",
+        "+waiting texture 302 s00302_n s00302_n.tpf adds sfxbnd_commoneffects.dcx, sfxbnd_c2040.dcx, sfxbnd_m10.dcx",
+        "+next 20 f000000077 f1234567890 303 typed"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/sfxbnd_c2040.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 95d06481ae53",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "100000 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf"
+        ],
+        "project/sfx/sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 7c0098068eb3",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "1 2 N:\\GR\\sfx\\effect\\f000000301.fxr 224 6be16310ab75",
+          "2 2 N:\\GR\\sfx\\effect\\f000000310.fxr 2336 2a4f700c6921",
+          "100000 2 N:\\GR\\sfx\\tex\\s00300_a.tpf 212 04773f0b07a9",
+          "100001 2 N:\\GR\\sfx\\tex\\s00300_n.tpf 192 6fc84e012cd8",
+          "100002 2 N:\\GR\\sfx\\tex\\s00301_a.tpf 212 76a87a381c23",
+          "100003 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf",
+          "200000 2 N:\\GR\\sfx\\model\\s00300.flver 17 9b607794e8ab",
+          "300000 2 N:\\GR\\sfx\\hkx\\s00300.anibnd 16 9d073c85f565",
+          "300001 2 N:\\GR\\sfx\\hkx\\s00302.anibnd 20 5227c8e96bf3",
+          "400000 2 N:\\GR\\sfx\\ResourceList\\f000000300.ffxreslist 28 14c52a33e7e4",
+          "400001 2 N:\\GR\\sfx\\ResourceList\\f000000301.ffxreslist 0 cbf29ce48422",
+          "400002 2 N:\\GR\\sfx\\ResourceList\\f000000310.ffxreslist 20 c80ae3198e62"
+        ],
+        "project/sfx/sfxbnd_m10.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 af28346f82a5",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "1 2 N:\\GR\\sfx\\effect\\f010000000.fxr 1024 4b70f5d35006",
+          "100000 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf",
+          "200000 2 N:\\GR\\sfx\\model\\s00302.flver 20 5227c8e96bf3",
+          "400000 2 N:\\GR\\sfx\\ResourceList\\f000000300.ffxreslist 14 4b3a2d9658c4",
+          "400001 2 N:\\GR\\sfx\\ResourceList\\f010000000.ffxreslist 1 af63f54c8602"
+        ]
+      },
+      "Index": [
+        "-texture s00302_n sfxbnd_c2040.dcx|s00302_n.tpf, sfxbnd_commoneffects.dcx|s00302_n.tpf, sfxbnd_m10.dcx|s00302_n.tpf",
+        "-model s00302 sfxbnd_m10.dcx|s00302.flver",
+        "-anibnd s00302 sfxbnd_commoneffects.dcx|s00302.anibnd",
+        "-waiting model 302 s00302 s00302.flver adds sfxbnd_m10.dcx",
+        "-waiting anibnd 302 s00302 s00302.anibnd adds sfxbnd_commoneffects.dcx",
+        "-waiting texture 302 s00302_n s00302_n.tpf adds sfxbnd_commoneffects.dcx, sfxbnd_c2040.dcx, sfxbnd_m10.dcx",
+        "+texture s00302_n sfxbnd_c2040.dcx|N:\\GR\\sfx\\tex\\s00302_n.tpf, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00302_n.tpf, sfxbnd_m10.dcx|N:\\GR\\sfx\\tex\\s00302_n.tpf",
+        "+model s00302 sfxbnd_m10.dcx|N:\\GR\\sfx\\model\\s00302.flver",
+        "+anibnd s00302 sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\hkx\\s00302.anibnd"
+      ]
+    },
+    {
+      "Step": "stage",
+      "Kind": "texture",
+      "Resource": 300,
+      "Type": "",
+      "Bytes": "VFBGAJMAAAABAAAAAAMCADAAAACQAAAABQABACQAAAAAAAAAczAwMzAwX2EAAAAARERTIHwAAAAHEAAABAAAAAQAAAAQAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAEAAAARFhUNQAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAACAjZqntMHO2+j1Ag8cKTZD",
+      "Id": 300
+    },
+    {
+      "Step": "stageFile",
+      "Kind": "model",
+      "Name": "s00300",
+      "File": "S00300.FLVER",
+      "Bytes": "DBMaISgvNj1E",
+      "Binders": [
+        "/sfx/sfxbnd_commoneffects.ffxbnd.dcx"
+      ]
+    },
+    {
+      "Step": "stageFile",
+      "Kind": "texture",
+      "Name": "other",
+      "File": "other.tpf",
+      "Bytes": "CRAXHiUsMzpB",
+      "Binders": [
+        "/sfx/sfxbnd_m10.ffxbnd.dcx"
+      ]
+    },
+    {
+      "Step": "save",
+      "Waiting": [
+        "-texture s00300_a sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf",
+        "+texture s00300_a sfxbnd_c2040.dcx|s00300_a.tpf, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf, sfxbnd_m10.dcx|s00300_a.tpf",
+        "+texture other sfxbnd_m10.dcx|other.tpf",
+        "+waiting texture 300 s00300_a s00300_a.tpf replaces sfxbnd_c2040.dcx, sfxbnd_commoneffects.dcx, sfxbnd_m10.dcx",
+        "+waiting model 300 s00300 S00300.FLVER replaces sfxbnd_commoneffects.dcx",
+        "+waiting texture -1 other other.tpf adds sfxbnd_m10.dcx"
+      ],
+      "IsSaved": true,
+      "Written": {
+        "project/sfx/sfxbnd_c2040.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 6600255958b8",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "100000 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf",
+          "100001 2 N:\\GR\\sfx\\tex\\s00300_a.tpf 192 894ccf26f3eb"
+        ],
+        "project/sfx/sfxbnd_commoneffects.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 dc8e2185efef",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "1 2 N:\\GR\\sfx\\effect\\f000000301.fxr 224 6be16310ab75",
+          "2 2 N:\\GR\\sfx\\effect\\f000000310.fxr 2336 2a4f700c6921",
+          "100000 2 N:\\GR\\sfx\\tex\\s00300_a.tpf 192 894ccf26f3eb",
+          "100001 2 N:\\GR\\sfx\\tex\\s00300_n.tpf 192 6fc84e012cd8",
+          "100002 2 N:\\GR\\sfx\\tex\\s00301_a.tpf 212 76a87a381c23",
+          "100003 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf",
+          "200000 2 N:\\GR\\sfx\\model\\s00300.flver 9 1fb50a03f6c1",
+          "300000 2 N:\\GR\\sfx\\hkx\\s00300.anibnd 16 9d073c85f565",
+          "300001 2 N:\\GR\\sfx\\hkx\\s00302.anibnd 20 5227c8e96bf3",
+          "400000 2 N:\\GR\\sfx\\ResourceList\\f000000300.ffxreslist 28 14c52a33e7e4",
+          "400001 2 N:\\GR\\sfx\\ResourceList\\f000000301.ffxreslist 0 cbf29ce48422",
+          "400002 2 N:\\GR\\sfx\\ResourceList\\f000000310.ffxreslist 20 c80ae3198e62"
+        ],
+        "project/sfx/sfxbnd_m10.ffxbnd.dcx": [
+          "DCX_DFLT_10000_44_9 158980c8cf7c",
+          "0 2 N:\\GR\\sfx\\effect\\f000000300.fxr 3408 ae9cd9250fb5",
+          "1 2 N:\\GR\\sfx\\effect\\f010000000.fxr 1024 4b70f5d35006",
+          "100000 2 N:\\GR\\sfx\\tex\\s00302_n.tpf 192 22366ce58eaf",
+          "100001 2 N:\\GR\\sfx\\tex\\s00300_a.tpf 192 894ccf26f3eb",
+          "100002 2 N:\\GR\\sfx\\tex\\other.tpf 9 43308389aa2c",
+          "200000 2 N:\\GR\\sfx\\model\\s00302.flver 20 5227c8e96bf3",
+          "400000 2 N:\\GR\\sfx\\ResourceList\\f000000300.ffxreslist 14 4b3a2d9658c4",
+          "400001 2 N:\\GR\\sfx\\ResourceList\\f010000000.ffxreslist 1 af63f54c8602"
+        ]
+      },
+      "Index": [
+        "-texture s00300_a sfxbnd_c2040.dcx|s00300_a.tpf, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf, sfxbnd_m10.dcx|s00300_a.tpf",
+        "-texture other sfxbnd_m10.dcx|other.tpf",
+        "-waiting texture 300 s00300_a s00300_a.tpf replaces sfxbnd_c2040.dcx, sfxbnd_commoneffects.dcx, sfxbnd_m10.dcx",
+        "-waiting model 300 s00300 S00300.FLVER replaces sfxbnd_commoneffects.dcx",
+        "-waiting texture -1 other other.tpf adds sfxbnd_m10.dcx",
+        "+texture s00300_a sfxbnd_c2040.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf, sfxbnd_commoneffects.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf, sfxbnd_m10.dcx|N:\\GR\\sfx\\tex\\s00300_a.tpf",
+        "+texture other sfxbnd_m10.dcx|N:\\GR\\sfx\\tex\\other.tpf"
+      ]
+    }
+  ]
+}
