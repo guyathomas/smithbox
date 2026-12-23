@@ -1227,7 +1227,7 @@ internal sealed class HksCompiler
     private void ToRegister(Expression e, int register)
     {
         // There is no TESTSET, so a value of "and" or "or" has to be where it was tested
-        if (!Options.Unknown && e.HasJumps && register != F.FreeRegister && register != F.FreeRegister - 1)
+        if (!Options.Unknown && e.HasJumps && register < F.Locals.Count)
         {
             ToNextRegister(e);
             Free(e);
