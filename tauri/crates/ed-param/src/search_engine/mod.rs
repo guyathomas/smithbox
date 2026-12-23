@@ -23,8 +23,11 @@
 //! - `vars $x` looked for a variable named as the value of `x`.
 //! - A field can be written with `\s` for its spaces everywhere, as the message about an unknown field says, not only in `unique`.
 //!
-//! Not there yet: `fmg` needs the texts (script-text-core), `modifiedfilter` its tool (param-finders-compare). Both fail with
-//! `Unsupported`. The default row filter doesn't search the titles from the texts, as the C# does without a Text Editor.
+//! `modifiedfilter` works in the search of a list ([`RowSearch::run`]). A [`SearchContext`] doesn't have the rules of the filter, so
+//! in mass edit and in a rule of the filter itself it fails with `Unsupported`.
+//!
+//! Not there yet: `fmg` needs the texts (script-text-core) and fails with `Unsupported`. The default row filter doesn't search the
+//! titles from the texts, as the C# does without a Text Editor.
 
 mod context;
 mod fields;

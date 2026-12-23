@@ -1,0 +1,1433 @@
+[
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "weight",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|weight|Weight"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "weight",
+      "exact": false,
+      "communityNames": true,
+      "descriptions": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|weight|Weight",
+      "GrassTypeParam|dithering|Grid Dithering",
+      "GrassTypeParam|baseDensity|Base Density"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "WEIGHT",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|weight|Weight"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "weight",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|weight|Weight"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "id",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|pad_id|",
+      "EquipParamAccessory|refId|Reference ID",
+      "EquipParamAccessory|sfxVariationId|SFX Variation ID",
+      "EquipParamAccessory|behaviorId|Behavior ID",
+      "EquipParamAccessory|sortId|Sort ID",
+      "EquipParamAccessory|qwcId|QWC ID",
+      "EquipParamAccessory|equipModelId|Equip Model ID",
+      "EquipParamAccessory|iconId|Icon ID",
+      "EquipParamAccessory|trophySGradeId|Achievement Grade ID",
+      "EquipParamAccessory|trophySeqId|Achievement Sequential ID",
+      "EquipParamAccessory|sortGroupId|Sort Group ID",
+      "EquipParamAccessory|vagrantItemLotId|Vagrant Item Lot ID",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|compTrophySedId|Completion Achievement ID"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "id",
+      "exact": true,
+      "communityNames": true,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId01|Material ID [1]",
+      "EquipMtrlSetParam|materialId02|Material ID [2]",
+      "EquipMtrlSetParam|materialId03|Material ID [3]",
+      "EquipMtrlSetParam|materialId04|Material ID [4]",
+      "EquipMtrlSetParam|materialId05|Material ID [5]",
+      "EquipMtrlSetParam|materialId06|Material ID [6]",
+      "EquipMtrlSetParam|pad_id|",
+      "EquipParamAccessory|iconId|Icon ID",
+      "EquipParamAccessory|residentSpEffectId1|Passive SpEffect ID [1]",
+      "EquipParamAccessory|compTrophySedId|Completion Achievement ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemLotId|Vagrant Item Lot ID",
+      "EquipParamAccessory|sortGroupId|Sort Group ID",
+      "EquipParamAccessory|trophySeqId|Achievement Sequential ID",
+      "EquipParamAccessory|qwcId|QWC ID",
+      "EquipParamAccessory|residentSpEffectId4|Passive SpEffect ID [4]",
+      "EquipParamAccessory|equipModelId|Equip Model ID",
+      "EquipParamAccessory|residentSpEffectId2|Passive SpEffect ID [2]",
+      "EquipParamAccessory|sortId|Sort ID",
+      "EquipParamAccessory|behaviorId|Behavior ID",
+      "EquipParamAccessory|sfxVariationId|SFX Variation ID",
+      "EquipParamAccessory|refId|Reference ID",
+      "EquipParamAccessory|trophySGradeId|Achievement Grade ID",
+      "EquipParamAccessory|residentSpEffectId3|Passive SpEffect ID [3]",
+      "GrassTypeParam|lodRange|LOD Range ID",
+      "SpEffectSetParam|spEffectId1|SpEffect ID [1]",
+      "SpEffectSetParam|spEffectId2|SpEffect ID [2]",
+      "SpEffectSetParam|spEffectId3|SpEffect ID [3]",
+      "SpEffectSetParam|spEffectId4|SpEffect ID [4]"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "id",
+      "exact": true,
+      "communityNames": true,
+      "descriptions": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId01|Material ID [1]",
+      "EquipMtrlSetParam|materialId02|Material ID [2]",
+      "EquipMtrlSetParam|materialId03|Material ID [3]",
+      "EquipMtrlSetParam|materialId04|Material ID [4]",
+      "EquipMtrlSetParam|materialId05|Material ID [5]",
+      "EquipMtrlSetParam|materialId06|Material ID [6]",
+      "EquipMtrlSetParam|pad_id|",
+      "EquipParamAccessory|trophySGradeId|Achievement Grade ID",
+      "EquipParamAccessory|residentSpEffectId1|Passive SpEffect ID [1]",
+      "EquipParamAccessory|compTrophySedId|Completion Achievement ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemLotId|Vagrant Item Lot ID",
+      "EquipParamAccessory|sortGroupId|Sort Group ID",
+      "EquipParamAccessory|refCategory|Reference Type",
+      "EquipParamAccessory|trophySeqId|Achievement Sequential ID",
+      "EquipParamAccessory|qwcId|QWC ID",
+      "EquipParamAccessory|iconId|Icon ID",
+      "EquipParamAccessory|equipModelId|Equip Model ID",
+      "EquipParamAccessory|residentSpEffectId2|Passive SpEffect ID [2]",
+      "EquipParamAccessory|sortId|Sort ID",
+      "EquipParamAccessory|behaviorId|Behavior ID",
+      "EquipParamAccessory|sfxVariationId|SFX Variation ID",
+      "EquipParamAccessory|refId|Reference ID",
+      "EquipParamAccessory|residentSpEffectId4|Passive SpEffect ID [4]",
+      "EquipParamAccessory|residentSpEffectId3|Passive SpEffect ID [3]",
+      "GrassTypeParam|lodRange|LOD Range ID",
+      "SpEffectSetParam|spEffectId1|SpEffect ID [1]",
+      "SpEffectSetParam|spEffectId2|SpEffect ID [2]",
+      "SpEffectSetParam|spEffectId3|SpEffect ID [3]",
+      "SpEffectSetParam|spEffectId4|SpEffect ID [4]"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialCate05|Material Category [5]",
+      "EquipMtrlSetParam|materialId01|Material ID [1]",
+      "EquipMtrlSetParam|materialId02|Material ID [2]",
+      "EquipMtrlSetParam|materialId03|Material ID [3]",
+      "EquipMtrlSetParam|materialId04|Material ID [4]",
+      "EquipMtrlSetParam|materialId05|Material ID [5]",
+      "EquipMtrlSetParam|materialId06|Material ID [6]",
+      "EquipMtrlSetParam|pad_id|",
+      "EquipMtrlSetParam|itemNum01|Material Amount [1]",
+      "EquipMtrlSetParam|itemNum02|Material Amount [2]",
+      "EquipMtrlSetParam|itemNum03|Material Amount [3]",
+      "EquipMtrlSetParam|itemNum04|Material Amount [4]",
+      "EquipMtrlSetParam|itemNum05|Material Amount [5]",
+      "EquipMtrlSetParam|itemNum06|Material Amount [6]",
+      "EquipMtrlSetParam|pad_num|",
+      "EquipMtrlSetParam|materialCate01|Material Category [1]",
+      "EquipMtrlSetParam|materialCate02|Material Category [2]",
+      "EquipMtrlSetParam|isDisableDispNum04|Disable Display Number [4]",
+      "EquipMtrlSetParam|materialCate04|Material Category [4]",
+      "EquipMtrlSetParam|materialCate06|Material Category [6]",
+      "EquipMtrlSetParam|pad_cate|",
+      "EquipMtrlSetParam|isDisableDispNum01|Disable Display Number [1]",
+      "EquipMtrlSetParam|isDisableDispNum02|Disable Display Number [2]",
+      "EquipMtrlSetParam|isDisableDispNum03|Disable Display Number [3]",
+      "EquipMtrlSetParam|materialCate03|Material Category [3]",
+      "EquipMtrlSetParam|isDisableDispNum05|Disable Display Number [5]",
+      "EquipMtrlSetParam|isDisableDispNum06|Disable Display Number [6]",
+      "EquipMtrlSetParam|pad|",
+      "EquipParamAccessory|refId|Reference ID",
+      "EquipParamAccessory|disableParamReserve2|",
+      "EquipParamAccessory|basicPrice|Basic Price",
+      "EquipParamAccessory|disableParam_NT|Disable Param - Network Test",
+      "EquipParamAccessory|behaviorId|Behavior ID",
+      "EquipParamAccessory|disableParamReserve1|",
+      "EquipParamAccessory|sellValue|Sell Value",
+      "EquipParamAccessory|sortId|Sort ID",
+      "EquipParamAccessory|qwcId|QWC ID",
+      "EquipParamAccessory|showLogCondType|Show in Acquisition Log",
+      "EquipParamAccessory|showDialogCondType|Acquisition Dialog Condition",
+      "EquipParamAccessory|rarity|Rarity",
+      "EquipParamAccessory|pad2|",
+      "EquipParamAccessory|saleValue|Shop Price",
+      "EquipParamAccessory|accessoryGroup|Accessory Group",
+      "EquipParamAccessory|isDrop|Can Drop",
+      "EquipParamAccessory|isDisableGet|Cannot Be Obtained",
+      "EquipParamAccessory|compTrophySedId|Completion Achievement ID",
+      "EquipParamAccessory|residentSpEffectId1|Passive SpEffect ID [1]",
+      "EquipParamAccessory|residentSpEffectId2|Passive SpEffect ID [2]",
+      "EquipParamAccessory|residentSpEffectId3|Passive SpEffect ID [3]",
+      "EquipParamAccessory|residentSpEffectId4|Passive SpEffect ID [4]",
+      "EquipParamAccessory|pad1|",
+      "EquipParamAccessory|pad3|",
+      "EquipParamAccessory|isDiscard|Can Discard",
+      "EquipParamAccessory|disableMultiDropShare|Cannot Drop for Others",
+      "EquipParamAccessory|isEquipOutBrake|Is Destroyed on Unequip",
+      "EquipParamAccessory|equipModelId|Equip Model ID",
+      "EquipParamAccessory|iconId|Icon ID",
+      "EquipParamAccessory|shopLv|Shop Level",
+      "EquipParamAccessory|trophySGradeId|Achievement Grade ID",
+      "EquipParamAccessory|trophySeqId|Achievement Sequential ID",
+      "EquipParamAccessory|equipModelCategory|Equip Model Category",
+      "EquipParamAccessory|equipModelGender|Equip Model Gender",
+      "EquipParamAccessory|accessoryCategory|Accessory Category",
+      "EquipParamAccessory|refCategory|Reference Type",
+      "EquipParamAccessory|spEffectCategory|SpEffect Category",
+      "EquipParamAccessory|sortGroupId|Sort Group ID",
+      "EquipParamAccessory|vagrantItemLotId|Vagrant Item Lot ID",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|isDeposit|Can Store in Chest",
+      "EquipParamAccessory|sfxVariationId|SFX Variation ID",
+      "EquipParamAccessory|weight|Weight",
+      "GrassTypeParam|lodRange|LOD Range ID",
+      "GrassTypeParam|model1Name|Model Name [1]",
+      "GrassTypeParam|scaleHeightMin|Height Scale - Min",
+      "GrassTypeParam|scaleBaseMax|Width Scale - Max",
+      "GrassTypeParam|scaleBaseMin|Width Scale - Min",
+      "GrassTypeParam|inclinationJitter|Random Tilt",
+      "GrassTypeParam|inclinationMax|Maximum Tilt Angle",
+      "GrassTypeParam|normalInfluence|Slope Alignment %",
+      "GrassTypeParam|billboardTextureName|Billboard Texture Name",
+      "GrassTypeParam|flatTextureName|Flat Texture Name",
+      "GrassTypeParam|model0Name|Model Name [0]",
+      "GrassTypeParam|baseDensity|Base Density",
+      "GrassTypeParam|distributionType|Placement Method",
+      "GrassTypeParam|pad0|",
+      "GrassTypeParam|lod2ClusterType|LOD 2 - Cluster Type",
+      "GrassTypeParam|lod1ClusterType|LOD 1 - Cluster Type",
+      "GrassTypeParam|lod0ClusterType|LOD 0 - Cluster Type",
+      "GrassTypeParam|scaleHeightMax|Height Scale - Max",
+      "GrassTypeParam|colorShade1_g|Color Shade [1] G",
+      "GrassTypeParam|colorShade1_r|Color Shade [1] R",
+      "GrassTypeParam|colorShade2_r|Color Shade [2] R",
+      "GrassTypeParam|simpleModelName|Simple Model Name",
+      "GrassTypeParam|pad|",
+      "GrassTypeParam|dithering|Grid Dithering",
+      "GrassTypeParam|spacing|Grid Spacing",
+      "GrassTypeParam|orientationRange|Direction Range",
+      "GrassTypeParam|orientationAngle|Direction",
+      "GrassTypeParam|windCycle|Wind Speed",
+      "GrassTypeParam|colorShade1_b|Color Shade [1] B",
+      "GrassTypeParam|pad1|",
+      "GrassTypeParam|castShadow|Cast Shadow",
+      "GrassTypeParam|flatRadius|Plane Distance",
+      "GrassTypeParam|flatSlant|Plane Angle",
+      "GrassTypeParam|flatBladeCount|Number of Planes",
+      "GrassTypeParam|flatSplitType|Plane Split Type",
+      "GrassTypeParam|colorShade2_b|Color Shade [2] B",
+      "GrassTypeParam|colorShade2_g|Color Shade [2] G",
+      "GrassTypeParam|windAmplitude|Wind Amplitude",
+      "SpEffectSetParam|spEffectId3|SpEffect ID [3]",
+      "SpEffectSetParam|spEffectId1|SpEffect ID [1]",
+      "SpEffectSetParam|spEffectId2|SpEffect ID [2]",
+      "SpEffectSetParam|spEffectId4|SpEffect ID [4]"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|disableParam_NT|Disable Param - Network Test"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "is drop",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|isDisableDispNum01|Disable Display Number [1]",
+      "EquipMtrlSetParam|isDisableDispNum02|Disable Display Number [2]",
+      "EquipMtrlSetParam|isDisableDispNum03|Disable Display Number [3]",
+      "EquipMtrlSetParam|isDisableDispNum04|Disable Display Number [4]",
+      "EquipMtrlSetParam|isDisableDispNum05|Disable Display Number [5]",
+      "EquipMtrlSetParam|isDisableDispNum06|Disable Display Number [6]",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|isDeposit|Can Store in Chest",
+      "EquipParamAccessory|isEquipOutBrake|Is Destroyed on Unequip",
+      "EquipParamAccessory|disableMultiDropShare|Cannot Drop for Others",
+      "EquipParamAccessory|isDiscard|Can Discard",
+      "EquipParamAccessory|isDrop|Can Drop",
+      "EquipParamAccessory|isDisableGet|Cannot Be Obtained"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "is drop",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|disableParam_NT|Disable Param - Network Test",
+      "EquipParamAccessory|disableParamReserve1|",
+      "EquipParamAccessory|disableParamReserve2|",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|isDeposit|Can Store in Chest",
+      "EquipParamAccessory|isEquipOutBrake|Is Destroyed on Unequip",
+      "EquipParamAccessory|disableMultiDropShare|Cannot Drop for Others",
+      "EquipParamAccessory|isDiscard|Can Discard",
+      "EquipParamAccessory|isDrop|Can Drop",
+      "EquipParamAccessory|isDisableGet|Cannot Be Obtained"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "material cate",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId01|Material ID [1]",
+      "EquipMtrlSetParam|materialId02|Material ID [2]",
+      "EquipMtrlSetParam|materialId03|Material ID [3]",
+      "EquipMtrlSetParam|materialId04|Material ID [4]",
+      "EquipMtrlSetParam|materialId05|Material ID [5]",
+      "EquipMtrlSetParam|materialId06|Material ID [6]",
+      "EquipMtrlSetParam|materialCate01|Material Category [1]",
+      "EquipMtrlSetParam|materialCate02|Material Category [2]",
+      "EquipMtrlSetParam|materialCate03|Material Category [3]",
+      "EquipMtrlSetParam|materialCate04|Material Category [4]",
+      "EquipMtrlSetParam|materialCate05|Material Category [5]",
+      "EquipMtrlSetParam|materialCate06|Material Category [6]",
+      "EquipMtrlSetParam|pad_cate|"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "nt",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "effect the",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId05|Material ID [5]",
+      "EquipMtrlSetParam|isDisableDispNum02|Disable Display Number [2]",
+      "EquipMtrlSetParam|materialId04|Material ID [4]",
+      "EquipMtrlSetParam|materialId03|Material ID [3]",
+      "EquipMtrlSetParam|materialId02|Material ID [2]",
+      "EquipMtrlSetParam|materialId01|Material ID [1]",
+      "EquipMtrlSetParam|isDisableDispNum03|Disable Display Number [3]",
+      "EquipMtrlSetParam|isDisableDispNum04|Disable Display Number [4]",
+      "EquipMtrlSetParam|isDisableDispNum05|Disable Display Number [5]",
+      "EquipMtrlSetParam|isDisableDispNum06|Disable Display Number [6]",
+      "EquipMtrlSetParam|materialId06|Material ID [6]",
+      "EquipMtrlSetParam|isDisableDispNum01|Disable Display Number [1]",
+      "EquipParamAccessory|refId|Reference ID",
+      "EquipParamAccessory|weight|Weight",
+      "EquipParamAccessory|disableParamReserve1|",
+      "EquipParamAccessory|disableParam_NT|Disable Param - Network Test",
+      "EquipParamAccessory|behaviorId|Behavior ID",
+      "EquipParamAccessory|basicPrice|Basic Price",
+      "EquipParamAccessory|sellValue|Sell Value",
+      "EquipParamAccessory|qwcId|QWC ID",
+      "EquipParamAccessory|equipModelId|Equip Model ID",
+      "EquipParamAccessory|shopLv|Shop Level",
+      "EquipParamAccessory|trophySGradeId|Achievement Grade ID",
+      "EquipParamAccessory|trophySeqId|Achievement Sequential ID",
+      "EquipParamAccessory|equipModelCategory|Equip Model Category",
+      "EquipParamAccessory|spEffectCategory|SpEffect Category",
+      "EquipParamAccessory|disableParamReserve2|",
+      "EquipParamAccessory|sfxVariationId|SFX Variation ID",
+      "EquipParamAccessory|sortGroupId|Sort Group ID",
+      "EquipParamAccessory|residentSpEffectId4|Passive SpEffect ID [4]",
+      "EquipParamAccessory|residentSpEffectId3|Passive SpEffect ID [3]",
+      "EquipParamAccessory|residentSpEffectId2|Passive SpEffect ID [2]",
+      "EquipParamAccessory|residentSpEffectId1|Passive SpEffect ID [1]",
+      "EquipParamAccessory|compTrophySedId|Completion Achievement ID",
+      "EquipParamAccessory|isDisableGet|Cannot Be Obtained",
+      "EquipParamAccessory|accessoryGroup|Accessory Group",
+      "EquipParamAccessory|saleValue|Shop Price",
+      "EquipParamAccessory|equipModelGender|Equip Model Gender",
+      "EquipParamAccessory|rarity|Rarity",
+      "EquipParamAccessory|showLogCondType|Show in Acquisition Log",
+      "EquipParamAccessory|isDrop|Can Drop",
+      "EquipParamAccessory|isDiscard|Can Discard",
+      "EquipParamAccessory|isEquipOutBrake|Is Destroyed on Unequip",
+      "EquipParamAccessory|isDeposit|Can Store in Chest",
+      "EquipParamAccessory|vagrantItemEneDropItemLotId|Vagrant Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantBonusEneDropItemLotId|Vagrant Bonus Enemy Drop Lot ID",
+      "EquipParamAccessory|vagrantItemLotId|Vagrant Item Lot ID",
+      "EquipParamAccessory|showDialogCondType|Acquisition Dialog Condition",
+      "EquipParamAccessory|accessoryCategory|Accessory Category",
+      "GrassTypeParam|lodRange|LOD Range ID",
+      "GrassTypeParam|model1Name|Model Name [1]",
+      "GrassTypeParam|lod1ClusterType|LOD 1 - Cluster Type",
+      "GrassTypeParam|distributionType|Placement Method",
+      "GrassTypeParam|baseDensity|Base Density",
+      "GrassTypeParam|flatTextureName|Flat Texture Name",
+      "GrassTypeParam|billboardTextureName|Billboard Texture Name",
+      "GrassTypeParam|normalInfluence|Slope Alignment %",
+      "GrassTypeParam|inclinationMax|Maximum Tilt Angle",
+      "GrassTypeParam|scaleHeightMin|Height Scale - Min",
+      "GrassTypeParam|scaleBaseMax|Width Scale - Max",
+      "GrassTypeParam|flatSplitType|Plane Split Type",
+      "GrassTypeParam|flatSlant|Plane Angle",
+      "GrassTypeParam|flatRadius|Plane Distance",
+      "GrassTypeParam|windAmplitude|Wind Amplitude",
+      "GrassTypeParam|windCycle|Wind Speed",
+      "GrassTypeParam|orientationAngle|Direction",
+      "GrassTypeParam|orientationRange|Direction Range",
+      "GrassTypeParam|dithering|Grid Dithering",
+      "GrassTypeParam|scaleHeightMax|Height Scale - Max",
+      "SpEffectSetParam|spEffectId3|SpEffect ID [3]",
+      "SpEffectSetParam|spEffectId1|SpEffect ID [1]",
+      "SpEffectSetParam|spEffectId2|SpEffect ID [2]",
+      "SpEffectSetParam|spEffectId4|SpEffect ID [4]"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "sell price",
+      "exact": false,
+      "communityNames": true,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|basicPrice|Basic Price",
+      "EquipParamAccessory|sellValue|Sell Value",
+      "EquipParamAccessory|saleValue|Shop Price"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "e_i",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "e_i",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "model0Name",
+      "exact": false,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [
+      "GrassTypeParam",
+      "Nothing"
+    ],
+    "Results": [
+      "GrassTypeParam|model0Name|Model Name [0]"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "weight",
+      "exact": false,
+      "communityNames": true,
+      "descriptions": true
+    },
+    "Targets": [
+      "equipparamaccessory"
+    ],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "shade1",
+      "exact": true,
+      "communityNames": false,
+      "descriptions": false
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|colorShade1_r|Color Shade [1] R",
+      "GrassTypeParam|colorShade1_g|Color Shade [1] G",
+      "GrassTypeParam|colorShade1_b|Color Shade [1] B"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldNames",
+      "text": "nothing at-all",
+      "exact": false,
+      "communityNames": true,
+      "descriptions": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|refId|Reference ID",
+      "GrassTypeParam|lod2ClusterType|LOD 2 - Cluster Type"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "300",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId01|Material ID [1]|300",
+      "EquipParamAccessory|100|Sword|refId|Reference ID|300",
+      "EquipParamAccessory|200||refId|Reference ID|300",
+      "EquipParamAccessory|400||sellValue|Sell Value|300",
+      "EquipParamAccessory|400||equipModelId|Equip Model ID|300",
+      "GrassTypeParam|1|grass|lodRange|LOD Range ID|300",
+      "SpEffectSetParam|100|set|spEffectId1|SpEffect ID [1]|300"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "300",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId01|Material ID [1]|300",
+      "EquipParamAccessory|100|Sword|refId|Reference ID|300",
+      "EquipParamAccessory|200||refId|Reference ID|300",
+      "EquipParamAccessory|400||sellValue|Sell Value|300",
+      "GrassTypeParam|1|grass|lodRange|LOD Range ID|300",
+      "SpEffectSetParam|100|set|spEffectId1|SpEffect ID [1]|300"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "1",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|100|Sword|weight|Weight|1",
+      "EquipParamAccessory|100|Sword|isDrop|Can Drop|1",
+      "EquipParamAccessory|200||sellValue|Sell Value|1"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "1",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": true
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|100|Sword|weight|Weight|1",
+      "EquipParamAccessory|200||sellValue|Sell Value|1"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "0.1",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|100|Sword of Night|weight|Weight|0.1",
+      "GrassTypeParam|1|grass|baseDensity|Base Density|0.1"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": " 300 ",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId01|Material ID [1]|300",
+      "EquipParamAccessory|100|Sword|refId|Reference ID|300",
+      "EquipParamAccessory|200||refId|Reference ID|300",
+      "EquipParamAccessory|400||sellValue|Sell Value|300",
+      "EquipParamAccessory|400||equipModelId|Equip Model ID|300",
+      "GrassTypeParam|1|grass|lodRange|LOD Range ID|300",
+      "SpEffectSetParam|100|set|spEffectId1|SpEffect ID [1]|300"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "300.0",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "-1",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [
+      "SpEffectSetParam",
+      "EquipMtrlSetParam"
+    ],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId02|Material ID [2]|-1",
+      "EquipMtrlSetParam|200|second|itemNum01|Material Amount [1]|-1"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "-1.5",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|200||weight|Weight|-1.5"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "+300",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId01|Material ID [1]|300",
+      "EquipParamAccessory|100|Sword|refId|Reference ID|300",
+      "EquipParamAccessory|200||refId|Reference ID|300",
+      "EquipParamAccessory|400||sellValue|Sell Value|300",
+      "EquipParamAccessory|400||equipModelId|Equip Model ID|300",
+      "GrassTypeParam|1|grass|lodRange|LOD Range ID|300",
+      "SpEffectSetParam|100|set|spEffectId1|SpEffect ID [1]|300"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "1e10",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "NaN",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "grass_a",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|1|grass|model0Name|Model Name [0]|grass_a",
+      "GrassTypeParam|2||billboardTextureName|Billboard Texture Name|grass_a"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "Grass_A",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "99999999999",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "x",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|1|grass|billboardTextureName|Billboard Texture Name|",
+      "GrassTypeParam|1|grass|simpleModelName|Simple Model Name|",
+      "GrassTypeParam|1|grass|model1Name|Model Name [1]|",
+      "GrassTypeParam|2||flatTextureName|Flat Texture Name|",
+      "GrassTypeParam|2||simpleModelName|Simple Model Name|",
+      "GrassTypeParam|2||model1Name|Model Name [1]|"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "255",
+      "range": false,
+      "start": "",
+      "end": "",
+      "firstOnly": true
+    },
+    "Targets": [
+      "GrassTypeParam"
+    ],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "100",
+      "end": "120",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100|first|materialId01|Material ID [1]|100",
+      "EquipMtrlSetParam|300||itemNum01|Material Amount [1]|100",
+      "GrassTypeParam|2||windCycle|Wind Speed|120",
+      "SpEffectSetParam|100|set|spEffectId2|SpEffect ID [2]|100",
+      "SpEffectSetParam|200||spEffectId1|SpEffect ID [1]|100"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "100",
+      "end": "120",
+      "firstOnly": true
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100|first|materialId01|Material ID [1]|100",
+      "EquipMtrlSetParam|300||itemNum01|Material Amount [1]|100",
+      "GrassTypeParam|2||windCycle|Wind Speed|120",
+      "SpEffectSetParam|100|set|spEffectId2|SpEffect ID [2]|100",
+      "SpEffectSetParam|200||spEffectId1|SpEffect ID [1]|100"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "120",
+      "end": "100",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "0.05",
+      "end": "0.5",
+      "firstOnly": false
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|100|Sword of Night|weight|Weight|0.1",
+      "EquipParamAccessory|1000|Mine|weight|Weight|0.5",
+      "EquipParamAccessory|1000|Twice|weight|Weight|0.5",
+      "EquipParamAccessory|-5|10% up & <more>|weight|Weight|0.5"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "-2",
+      "end": "-1",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|200|second|materialId02|Material ID [2]|-1",
+      "EquipMtrlSetParam|200|second|itemNum01|Material Amount [1]|-1",
+      "EquipParamAccessory|100|Sword of Night|sellValue|Sell Value|-1",
+      "EquipParamAccessory|200||weight|Weight|-1.5",
+      "GrassTypeParam|2||flatSlant|Plane Angle|-2"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "grass_a",
+      "end": "grass_b",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|1|grass|model0Name|Model Name [0]|grass_a",
+      "GrassTypeParam|2||model0Name|Model Name [0]|grass_b",
+      "GrassTypeParam|2||billboardTextureName|Billboard Texture Name|grass_a"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "250",
+      "end": "1000",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100|first|materialId02|Material ID [2]|500",
+      "EquipMtrlSetParam|200|second|materialId01|Material ID [1]|300",
+      "EquipParamAccessory|100|Sword|refId|Reference ID|300",
+      "EquipParamAccessory|200||refId|Reference ID|300",
+      "EquipParamAccessory|400||sellValue|Sell Value|300",
+      "EquipParamAccessory|400||equipModelId|Equip Model ID|300",
+      "EquipParamAccessory|1010||basicPrice|Basic Price|1000",
+      "GrassTypeParam|1|grass|lodRange|LOD Range ID|300",
+      "SpEffectSetParam|100|set|spEffectId1|SpEffect ID [1]|300"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "a",
+      "end": "5",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "",
+      "end": "",
+      "firstOnly": false
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|1|grass|billboardTextureName|Billboard Texture Name|",
+      "GrassTypeParam|1|grass|simpleModelName|Simple Model Name|",
+      "GrassTypeParam|1|grass|model1Name|Model Name [1]|",
+      "GrassTypeParam|2||flatTextureName|Flat Texture Name|",
+      "GrassTypeParam|2||simpleModelName|Simple Model Name|",
+      "GrassTypeParam|2||model1Name|Model Name [1]|"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "FieldValues",
+      "text": "",
+      "range": true,
+      "start": "-Infinity",
+      "end": "Infinity",
+      "firstOnly": true
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|100|Sword|weight|Weight|1",
+      "EquipParamAccessory|100|Sword of Night|weight|Weight|0.1",
+      "EquipParamAccessory|200||weight|Weight|-1.5",
+      "EquipParamAccessory|300|[Boss] Key 鍵|weight|Weight|0",
+      "EquipParamAccessory|400||weight|Weight|1E-07",
+      "EquipParamAccessory|500|sword (old)|weight|Weight|-0",
+      "EquipParamAccessory|1000|Mine|weight|Weight|0.5",
+      "EquipParamAccessory|1000|Twice|weight|Weight|0.5",
+      "EquipParamAccessory|-5|10% up & <more>|weight|Weight|0.5"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "Sword",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|400|Sword",
+      "EquipParamAccessory|100|Sword",
+      "EquipParamAccessory|100|Sword of Night"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "sword",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|500|sword (old)"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "Sword Key",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|400|Sword",
+      "EquipParamAccessory|100|Sword",
+      "EquipParamAccessory|100|Sword of Night",
+      "EquipParamAccessory|300|[Boss] Key 鍵"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100|first",
+      "EquipMtrlSetParam|200|second",
+      "EquipMtrlSetParam|400|Sword",
+      "EquipParamAccessory|100|Sword",
+      "EquipParamAccessory|100|Sword of Night",
+      "EquipParamAccessory|300|[Boss] Key 鍵",
+      "EquipParamAccessory|500|sword (old)",
+      "EquipParamAccessory|1000|Mine",
+      "EquipParamAccessory|1000|Twice",
+      "EquipParamAccessory|-5|10% up & <more>",
+      "GrassTypeParam|1|grass",
+      "SpEffectSetParam|100|set"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "Sword",
+      "index": 1
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|100|Sword of Night"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "",
+      "index": 0
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100|first",
+      "EquipParamAccessory|100|Sword",
+      "GrassTypeParam|1|grass",
+      "SpEffectSetParam|100|set"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "of",
+      "index": null
+    },
+    "Targets": [
+      "EquipParamAccessory"
+    ],
+    "Results": [
+      "EquipParamAccessory|100|Sword of Night"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "鍵",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|300|[Boss] Key 鍵"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "[Boss]",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|300|[Boss] Key 鍵"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "ight",
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|100|Sword of Night"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "Sword",
+      "index": null
+    },
+    "Targets": [
+      "SpEffectSetParam"
+    ],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "nobody",
+      "index": null
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "RowNames",
+      "text": "Sword",
+      "index": 99
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": 100,
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|100",
+      "EquipParamAccessory|100",
+      "SpEffectSetParam|100"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": 100,
+      "index": 1
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|100"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": 100,
+      "index": 0
+    },
+    "Targets": [
+      "EquipParamAccessory",
+      "SpEffectSetParam"
+    ],
+    "Results": [
+      "EquipParamAccessory|100",
+      "SpEffectSetParam|100"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": -5,
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|-5"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": 7,
+      "index": null
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "RowIds",
+      "id": 1000,
+      "index": null
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|1000"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "100 200"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId01"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "300"
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|lodRange",
+      "EquipMtrlSetParam|materialId01",
+      "EquipParamAccessory|refId",
+      "EquipParamAccessory|sellValue",
+      "EquipParamAccessory|equipModelId",
+      "SpEffectSetParam|spEffectId1"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "1 0.1"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory|weight"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "-1 100"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|itemNum01"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "grass_a grass_b"
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|model0Name"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "0 1 -1"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|itemNum01",
+      "EquipParamAccessory|sellValue"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "100 x"
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "200 200 100"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam|materialId01"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "ValueSets",
+      "text": "0.1"
+    },
+    "Targets": [],
+    "Results": [
+      "GrassTypeParam|baseDensity",
+      "EquipParamAccessory|weight"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "100 200"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam",
+      "EquipParamAccessory",
+      "SpEffectSetParam"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "100"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam",
+      "EquipParamAccessory",
+      "SpEffectSetParam"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "100 200 300 400"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam",
+      "EquipParamAccessory"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "1000"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "100 7"
+    },
+    "Targets": [],
+    "Results": []
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "-5"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipParamAccessory"
+    ]
+  },
+  {
+    "Search": {
+      "kind": "IdSets",
+      "text": "100 100"
+    },
+    "Targets": [],
+    "Results": [
+      "EquipMtrlSetParam",
+      "EquipParamAccessory",
+      "SpEffectSetParam"
+    ]
+  }
+]

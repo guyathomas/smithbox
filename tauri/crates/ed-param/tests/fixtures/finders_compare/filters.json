@@ -1,0 +1,386 @@
+[
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": []\n}",
+    "Active": false,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": null
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [
+        0,
+        1
+      ],
+      "EquipMtrlSetParam": [
+        0,
+        1,
+        3
+      ],
+      "EquipParamAccessory": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": [
+        0
+      ]
+    },
+    "Totals": [
+      12
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": false,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": false,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": null
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": false,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": false,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": null
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": null,\n      \"RowSelector\": null\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [
+        0,
+        1
+      ],
+      "EquipMtrlSetParam": [
+        0,
+        1,
+        3
+      ],
+      "EquipParamAccessory": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": [
+        0
+      ]
+    },
+    "Totals": [
+      12
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      6
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \" EquipParamAccessory \",\n      \"RowSelector\": \"  id 100 \"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        1
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"Equip.*\",\n      \"RowSelector\": \"prop weight .*\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      6
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"equip.*\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"id 100\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"name .*Night.*\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        1
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1,
+      1
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 1,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"id 100\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"name .*Night.*\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        1
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1,
+      1
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 1,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"Equip.*\",\n      \"RowSelector\": \"\"\n    },\n    {\n      \"Enabled\": false,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"id 100\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"!id 100\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [
+        1,
+        3
+      ],
+      "EquipParamAccessory": [
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      9,
+      0,
+      9
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 1,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipParamAccessory\",\n      \"RowSelector\": \"\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipMtrlSetParam\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      6,
+      3
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"param Equip.*\",\n      \"RowSelector\": \"modified \\u0026\\u0026 added\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [
+        4
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"modified\",\n      \"RowSelector\": \"prop nothing 1\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"id 400\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [
+        3
+      ],
+      "EquipParamAccessory": [
+        4
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0,
+      2
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"Equip(\",\n      \"RowSelector\": \"\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"id (\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0,
+      0
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"modifiedfilter\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"added\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"conflicts\"\n    },\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"vanillaprop weight 1\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [
+        1
+      ],
+      "EquipMtrlSetParam": [
+        3
+      ],
+      "EquipParamAccessory": [
+        1,
+        2,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1,
+      6,
+      2
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"\",\n      \"RowSelector\": \"name Sword\\u0027s \\u003CKey\\u003E \\u0026 \\u0022\\u9375\\u0022 \\u002B \\u0060x\\u0060\\\\/\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"EquipMtrlSetParam\",\n      \"RowSelector\": \"semijoin materialId01 EquipParamAccessory ID name .*Key.*\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [
+        1
+      ],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      1
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"!Equip.*\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [
+        0,
+        1
+      ],
+      "EquipMtrlSetParam": [
+        0,
+        1,
+        3
+      ],
+      "EquipParamAccessory": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "SpEffectSetParam": [
+        0
+      ]
+    },
+    "Totals": [
+      12
+    ]
+  },
+  {
+    "File": "{\n  \"Enabled\": true,\n  \"MatchMode\": 0,\n  \"Rules\": [\n    {\n      \"Enabled\": true,\n      \"ParamSelector\": \"auxparam other .*\",\n      \"RowSelector\": \"\"\n    }\n  ]\n}",
+    "Active": true,
+    "Rows": {
+      "GrassTypeParam": [],
+      "EquipMtrlSetParam": [],
+      "EquipParamAccessory": [],
+      "SpEffectSetParam": []
+    },
+    "Totals": [
+      0
+    ]
+  }
+]
