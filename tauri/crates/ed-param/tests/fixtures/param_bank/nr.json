@@ -1,0 +1,146 @@
+{
+  "Game": "NR",
+  "Settings": {},
+  "IsWrong": false,
+  "Files": {
+    "game/param/eventparam/eventparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAwsAAAFVRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAGUKAHJPOS5AeTGun+M14rMsCtnBIKMlHL6DLBDvRAk1JrZjDmngxwJv5/5eoyN78E5Aatsp+K3fKvVW9zz17/7/49t/9tUNbV9ezTvbFk6Gtmk6A9ubV6bIsQmocIFOzxp3d0KPjlQzUXnz+EvUElwNXSlqsVXORXSSRQ7M6HwRG5oPpgzfM/S9IUH2P0D+f+rb2Zb//zdadPf///+FwuH/AZ9603/e8Xrp988d86O+9fnTrM8fFv3oRR//+rj+96t+3f/+0K8v/+Xfr/z6kccklf+Bf8Ms5fGiqmBP51+wLQtpfwL49N0YAwcyqJFgi4IVFES1bgegEgmZDsEEzplEQlEpf8rLA9CjdFceKT3wmRO6rGOwsJFXQti3ixRHZTxSPp6kGXkpbWObYt9t3u5s8VZsflIgxXt8HIaNO2/jzbzOnxnUSV6OYKq7ZSAKAAAAAAAAAAAAAAAAAAAA",
+    "game/param/systemparam/systemparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAvsAAAFaRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAI0KAEaQPDowkbMGgevIjjWJMRs0BU90JdjITQcHx4JLKZbtOSTZKD450f2LfQd/t1TJuRgmskrfQ+iJv+r6bcsUKQAjADIAw/bU7669T6sWR+1devxr/8F57raACYmyGoBUO3HCB34M4BHc9lBiNAUfCg383P/bh29NOr3jj9VREnnIr0FOTXI6unrs1iOXe5/pN7PTycoiKwgrZASim5UbhgPH2CNis4M+M0IdYxFoPLueyQSUAGy3bWktKTr/KqnLwf8B500vrLudir4OfwH8725WaarElUiaFiNFytxYXbBKU0ZJA1N7gciJrTUNHp+Sgm3VOEeiLqCRbK9CSTlFqTQGAG+0GgOsYE1Jy84iD+qcXfncuXmOyPJZK4/Jvt6dYPCyCoJj8AjdqflLVbL1TKXpSLT2GzDlQMgaHWbJWIiXYUCThuGYduoMO0Bh6AEucwYAAAAAAAAAAAAA",
+    "game/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAC2QV3dr3XT1lU53vvbaiFEZXdyPBo/pUCHPD+y2SnikU4MhIaF4BlNFs08Vw/vI1luCa/wkwH1WfwFtjlZi3tabqcY8vUqrlTTMocO1hAKxsqIfRmP3gJ0ulaiu1/EvDpftIwbT63YZr7jlHpQkebreGAoKRTg3yLlaBSVUo7lCtT5reHt710iGIEeTFv3F3ufru2vd7dIaUYEMFtkAiovtjlwGac3CaL1/noMWI/ix2JYss0ifuJRJAnNtoLuVYvU96wgatZ/QGpYe6Svs5mf7UxYbRyZagYBlqh/5atHt4gaIIfiej45avIiScS2Tjd7Da8jxIrnuMXGLpoTko7LBSMBYuiXEdPtxAIrl68quhiOjLfunxgK2a6Sl8HAPB3ZLa4TvJ0ir78p3j1TSmpkVnrlcnrl1OdrJf33sDDMilT9ERUCDBa9dSxMRcXm+CG9YfsmYNRVwi+raX/9canElHkYefqGKtBHA6mPmXkuDcl0/qNYpgW5HpVHuR6eHq/LmtQBa/7AOMVGS6uv+r8CuNaPCemeLwjPOkUSmXN6zkRaVWAzh4GQLWGcI0m4/ab8T1UrM3aeijcDUUSmroJS3eXue369U8adDtv7KaWdLwO8jEzkt6Z1Ady5D0hdqvW/iH6MwwD90GQzSgSaY2CS4nvG7kGpOE2Qk9vi1vz/bRMar6xqN+E5BqDJ5gqWQR8DErwlmvvKRZ0X1Y5h90Rs="
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "DefeatBossSoulParam",
+        "Type": "DEFEAT_BOSS_SOUL_PARAM_ST",
+        "Rows": [
+          "100:DefeatBossSoulParam 0",
+          "100:DefeatBossSoulParam 1",
+          "200:DefeatBossSoulParam 2",
+          "300:",
+          "500:DefeatBossSoulParam 4"
+        ],
+        "Data": "f42d08469cf2c380",
+        "Changed": []
+      },
+      {
+        "Name": "SfxBlockResShareParam",
+        "Type": "SFX_BLOCK_RES_SHARE_PARAM",
+        "Rows": [
+          "100:SfxBlockResShareParam 0",
+          "100:SfxBlockResShareParam 1",
+          "200:SfxBlockResShareParam 2",
+          "300:",
+          "500:SfxBlockResShareParam 4"
+        ],
+        "Data": "5b4e81a4d787d466",
+        "Changed": []
+      },
+      {
+        "Name": "SubstoryLinkParam",
+        "Type": "SUBSTORY_LINK_PARAM_ST",
+        "Rows": [
+          "100:SubstoryLinkParam 0",
+          "100:SubstoryLinkParam 1",
+          "200:SubstoryLinkParam 2",
+          "300:",
+          "500:SubstoryLinkParam 4"
+        ],
+        "Data": "2c7d69974a5cf742",
+        "Changed": []
+      },
+      {
+        "Name": "WorldMapPointIconParam",
+        "Type": "WORLD_MAP_POINT_ICON_PARAM_ST",
+        "Rows": [
+          "100:WorldMapPointIconParam 0",
+          "100:WorldMapPointIconParam 1",
+          "200:WorldMapPointIconParam 2",
+          "300:",
+          "500:WorldMapPointIconParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  },
+  "Edits": [
+    {
+      "Param": "SfxBlockResShareParam",
+      "Data": "ACA44405",
+      "Name": "renamed 名"
+    },
+    {
+      "Param": "DefeatBossSoulParam",
+      "Data": "571EC4DFF16F6CEF",
+      "Name": "renamed 名"
+    }
+  ],
+  "Saved": {
+    "project/param/eventparam/eventparam.parambnd.dcx": "RENYAAABEAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAvsAAAFlRENQAFpTVEQAAAAgDwAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACCi1L/0AAOUKAGaSQDowkbMGoITGgtPpkYKw2mKEcRyPwfCCiQxM3N8uvVDWf43Enrh1CrU30C2son5A0isq3hgUK3w7IyJTLQAlAD0Ad/X7a+/7+j21N7nocIi9QY/+2gPEPEczgYeVyW5dwGpLK3y+T8N3iNsOjiMxs/+fwzn4uf+3of/fNWuLPaur11NP6dYap5fHjp0unqs+H/dGDzYUCs5UKkowUDOttOblJGHCYQR1A+uAcMBIQASKWstp5WKjmmUBdIo1oNlObbIy0PECML+lzUJk/kU+bgHoVe+ru92augZ/hr+7TQV3pz5Hv7s+VzeVpiiUCEtmxIlUmmVJEk1TSD6QIwuls3GRESogsNAMnTEsj9HQ+AhEldmK4WR3OWYnwMjMbCaGxDGesXbZCDhglBWHQDGOFqZxew7QnUpc4r1MV/40GC+E8WSwyLZdweAmJkZ323DK4RgeaBlwMK6rBQAAAAAAAAAAAAAAAAAAAA==",
+    "project/regulation.bin": "AAAAAAAAAAAAAAAAAAAAAC2QV3dr3XT1lU53vvbaiFEM61v0u12WkOOTlQLDSW1LRWsOiEklxVv1FvskyLhrtv4u/Tstd8ugHI6DEFE1gGLdrEgwHU6GYQe1ffCwec+L6Z7DEyjF/LPyNEIpC8xzKQSlqMxOR8Yk1BS385yoVB7OPaEGdeW7O8bbsUGTMZhvjawpCxLmFcj3OKs2SWHFBvJMP98IgYi+5ZHbyBVYl2ErgP7U1QeTlWFxA82gAjbfUEgeqS6/AwaqeNj01cg/7xSGCQtKmN9QF6CqpDG86/Svcnf71ZpDVb0NEq8LPsGb7iJej+fbFH8aQSpq3Yh6GCCxBJb7dOLcCGGXD7plZ8h2bOt/NvttCsq0IXkj0E1T5E73DsQfoUP9bnAd7Q9VM2yFjyrkJiw9WTULThlBHIcXsfSHfLxXsw7dSth+hlhNUXluLxRRCKBM1v2ZLUiTPi8kBMvnw4rH6iRhtezzF7lVfu35/S5CGZhJ+j6zKBm9WDAxVk/fJl+29w40feQjB6tM8xFfrhvMt43Ei2AEQNkU6BqF8q3LMUvTv2f7qrHBQeXTkhoX6ifNEt/yRs8aT/uFLQ3NfnpkTEb51XlI6SEueQ28ZG2mby74dXx+c4JQ6ScKEthKdJQ94zhCmvwfvYrtDRq3PQr7qW7E8tC69A7oBVlxeuuFp7YxfVP7Ab8yw0T1oHzEsEG2yudrenTDKzlw/SrSG+6Vp/fKL3ZZ8Olp4IPo2Wk2e/gS7o7V5Ohk"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "DefeatBossSoulParam",
+        "Type": "DEFEAT_BOSS_SOUL_PARAM_ST",
+        "Rows": [
+          "100:renamed 名",
+          "100:DefeatBossSoulParam 1",
+          "200:DefeatBossSoulParam 2",
+          "300:",
+          "500:DefeatBossSoulParam 4"
+        ],
+        "Data": "e028146e7f555025",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "SfxBlockResShareParam",
+        "Type": "SFX_BLOCK_RES_SHARE_PARAM",
+        "Rows": [
+          "100:renamed 名",
+          "100:SfxBlockResShareParam 1",
+          "200:SfxBlockResShareParam 2",
+          "300:",
+          "500:SfxBlockResShareParam 4"
+        ],
+        "Data": "f4205149b604713b",
+        "Changed": [
+          2
+        ]
+      },
+      {
+        "Name": "SubstoryLinkParam",
+        "Type": "SUBSTORY_LINK_PARAM_ST",
+        "Rows": [
+          "100:SubstoryLinkParam 0",
+          "100:SubstoryLinkParam 1",
+          "200:SubstoryLinkParam 2",
+          "300:",
+          "500:SubstoryLinkParam 4"
+        ],
+        "Data": "2c7d69974a5cf742",
+        "Changed": []
+      },
+      {
+        "Name": "WorldMapPointIconParam",
+        "Type": "WORLD_MAP_POINT_ICON_PARAM_ST",
+        "Rows": [
+          "100:WorldMapPointIconParam 0",
+          "100:WorldMapPointIconParam 1",
+          "200:WorldMapPointIconParam 2",
+          "300:",
+          "500:WorldMapPointIconParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 4
+  }
+}

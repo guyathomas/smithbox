@@ -1,0 +1,157 @@
+{
+  "Game": "ER",
+  "Settings": {
+    "ParamEditor_Allow_Unmodified_Save": true
+  },
+  "IsWrong": false,
+  "Files": {
+    "game/param/systemparam/systemparam.parambnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAA+sAAAH5RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGJgYGBgcIh8HQ2MDQwMDAQAXKT2CEqiphAdMGUD5I/f////8XgjQzMDDAaJj6DiQ13FCzYPQDZgaG58wMDF8YGBj8GKwY9BncGRwZfBlcGfQZUhgSGUoYEhn0GQoYEhmKGBIZchn0GYIYUhnKGFIZihiSGBwZShkqGIIZUhnyGFIYnBhKGYoZAuBq4xmCGSoZihlKGFIZchn0kEwh1q58hhKGDLBdegxJDJkMeWA3B0D9BfKmAAcHA5QLpkH4zqGaRBD/7dzVB0D8CFi4MbCCaRgfK2hlP70DTSgFSsPESxlRxW9A6c1Q8RNQ/g8o/REqrgOlJaC0PjSevkD5FlDaECp+d5MCl1jqvBm205wtz97ZKv7wjMUbD4nZayoNLp0vq0paz1kaL/erfW6Kyr+7qxzjfUXCZUSeqVQlB/wJE5ZkTtzrdPc3U8+HBelibdGB7v9svh/b76UV7lZxpnr9U42JTmzCpvdcn/CevKM/5ZxCXKj+HMuSuSdkDznf/Ov1ZGZdMN/kI7vvXV8uUB10cGL8yqrCCTF7L0YeYZpuOyv+RQCT1vWla9ROBLmGuQY5xTuGRsQHu/q5xDuFBscHOAY5+sYHh5CdTBQYDBgYKNBtSJFuI3DAk68fmo9RQV5+iUKiQkFiUWIuAKq1xlY=",
+    "game/regulation.bin": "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"
+  },
+  "Loaded": {
+    "Params": [
+      {
+        "Name": "ChrModelParam",
+        "Type": "CHR_MODEL_PARAM_ST",
+        "Rows": [
+          "100:ChrModelParam 0",
+          "100:ChrModelParam 1",
+          "200:ChrModelParam 2",
+          "300:",
+          "500:ChrModelParam 4"
+        ],
+        "Data": "50e4a4a03d08316e",
+        "Changed": []
+      },
+      {
+        "Name": "PostureControlParam_WepRight",
+        "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+        "Rows": [
+          "100:PostureControlParam_WepRight 0",
+          "100:PostureControlParam_WepRight 1",
+          "200:PostureControlParam_WepRight 2",
+          "300:",
+          "500:PostureControlParam_WepRight 4"
+        ],
+        "Data": "a4fc6ac8a01b1235",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam 0",
+          "100:ReverbAuxSendBusParam 1",
+          "200:ReverbAuxSendBusParam 2",
+          "300:",
+          "500:ReverbAuxSendBusParam 4"
+        ],
+        "Data": "329d7722cbe1305f",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam_System",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam_System 0",
+          "100:ReverbAuxSendBusParam_System 1",
+          "200:ReverbAuxSendBusParam_System 2",
+          "300:",
+          "500:ReverbAuxSendBusParam_System 4"
+        ],
+        "Data": "7544c8bd8cfba34d",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:SeActivationRangeParam 0",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  },
+  "Edits": [],
+  "Saved": {
+    "project/regulation.bin": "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"
+  },
+  "LoadedAgain": {
+    "Params": [
+      {
+        "Name": "ChrModelParam",
+        "Type": "CHR_MODEL_PARAM_ST",
+        "Rows": [
+          "100:ChrModelParam 0",
+          "100:ChrModelParam 1",
+          "200:ChrModelParam 2",
+          "300:",
+          "500:ChrModelParam 4"
+        ],
+        "Data": "50e4a4a03d08316e",
+        "Changed": []
+      },
+      {
+        "Name": "PostureControlParam_WepRight",
+        "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+        "Rows": [
+          "100:PostureControlParam_WepRight 0",
+          "100:PostureControlParam_WepRight 1",
+          "200:PostureControlParam_WepRight 2",
+          "300:",
+          "500:PostureControlParam_WepRight 4"
+        ],
+        "Data": "a4fc6ac8a01b1235",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam 0",
+          "100:ReverbAuxSendBusParam 1",
+          "200:ReverbAuxSendBusParam 2",
+          "300:",
+          "500:ReverbAuxSendBusParam 4"
+        ],
+        "Data": "329d7722cbe1305f",
+        "Changed": []
+      },
+      {
+        "Name": "ReverbAuxSendBusParam_System",
+        "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+        "Rows": [
+          "100:ReverbAuxSendBusParam_System 0",
+          "100:ReverbAuxSendBusParam_System 1",
+          "200:ReverbAuxSendBusParam_System 2",
+          "300:",
+          "500:ReverbAuxSendBusParam_System 4"
+        ],
+        "Data": "7544c8bd8cfba34d",
+        "Changed": []
+      },
+      {
+        "Name": "SeActivationRangeParam",
+        "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+        "Rows": [
+          "100:SeActivationRangeParam 0",
+          "100:SeActivationRangeParam 1",
+          "200:SeActivationRangeParam 2",
+          "300:",
+          "500:SeActivationRangeParam 4"
+        ],
+        "Data": "8b22681080916108",
+        "Changed": []
+      }
+    ],
+    "Stays": {},
+    "VanillaCount": 5
+  }
+}
