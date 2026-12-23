@@ -1,7 +1,6 @@
 use std::cmp::Reverse;
 
-use sb_containers::{decompress_with, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, ReadOptions};
-use sb_io::{Reader, SoulsFile};
+use sb_containers::{decompress_with, read_file_with, BinderFile, Bnd3, Bnd4, Bxf3, Bxf4, ReadOptions};
 
 use crate::reader::{GameFileReader, READERS};
 use crate::work::Work;
@@ -96,11 +95,9 @@ impl Checker<'_> {
 
     /// The files in a binder. None for any other file.
     fn open(&self, data: &[u8], split_data: Option<&[u8]>) -> Result<Vec<BinderFile>, ReadError> {
-        let mut reader = Reader::new(false, data);
-        reader.ignore_asserts = self.options.ignore_asserts;
         Ok(match (data.get(..4), split_data) {
-            (Some(b"BND4"), _) => Bnd4::read_from(&mut reader)?.files,
-            (Some(b"BND3"), _) => Bnd3::read_from(&mut reader)?.files,
+            (Some(b"BND4"), _) => read_file_with::<Bnd4>(data, self.options)?.0.files,
+            (Some(b"BND3"), _) => read_file_with::<Bnd3>(data, self.options)?.0.files,
             (Some(b"BHF3"), Some(split_data)) => Bxf3::read_with(data, split_data, self.options)?.files,
             (Some(b"BHF4"), Some(split_data)) => Bxf4::read_with(data, split_data, self.options)?.files,
             _ => Vec::new(),

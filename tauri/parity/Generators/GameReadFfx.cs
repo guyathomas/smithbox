@@ -118,6 +118,7 @@ public sealed class GameReadFfx : IFixtureGenerator
         Add("no resources in the effect", d => I32(d, Effect(d) + 6, (uint)(Resources(d) - Effect(d) + 9)));
         Add("a parameter without a type", d => I32(d, Second(d) + 18 + 6, 13));
         Add("parameters of unknown types", d => { I32(d, Second(d) + 28, 0); I32(d, After(d, Second(d) + 18) + 10, 96); });
+        Add("the last type of a parameter", d => I32(d, Second(d) + 28, 95));
         Add("more parameters than fit", d => I32(d, Second(d) + 10, uint.MaxValue));
         Add("more states than fit", d => I32(d, States(d) + 10, 0x1000));
         Add("another object instead of an action", d => d[Action(d)] = d[Trigger(d)]);

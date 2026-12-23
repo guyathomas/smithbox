@@ -4,6 +4,7 @@ use std::fmt::Display;
 use crate::checker::{file_name, without_end};
 use crate::formats::binder3::AnibndFile;
 use crate::reader::GameFileReader;
+use crate::work::Work;
 use crate::{GameFile, GameReadReport, ReadError};
 
 /// Effects (FXR) as the games from Dark Souls III on read them. These games check each file themselves and refuse it as a whole.
@@ -392,6 +393,7 @@ impl Effect<'_, '_> {
     /// Whether the game goes on to the node's children.
     fn check_node(&mut self, at: i64) -> Result<bool, ReadError> {
         if !self.seen.insert(at) {
+            self.file.count(Work::MESSAGE)?;
             self.report.fatal(
                 "FXR-SharedNode",
                 at,
@@ -469,6 +471,7 @@ impl Effect<'_, '_> {
             let config = self.file.u32(at)?;
             // ER 1420D63E0 compares with the wrong count
             if config < states && config >= configs {
+                self.file.count(Work::MESSAGE)?;
                 self.report.wrong(
                     "FXR-StateMap",
                     at,
@@ -498,6 +501,7 @@ impl Effect<'_, '_> {
     }
 
     fn check_condition(&mut self, at: i64, state: i64) -> Result<(), ReadError> {
+        self.file.count(3 * Work::MESSAGE)?;
         let operator = self.file.u16(at)?;
         // ER 142107DE0
         if operator > 11 {

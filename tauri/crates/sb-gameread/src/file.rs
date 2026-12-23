@@ -91,6 +91,16 @@ impl<'a> GameFile<'a> {
         Ok(length.map(|length| &rest[..length * unit]))
     }
 
+    /// Tells whether the UTF-16 text at an offset ends in the file. This takes no longer for many long texts.
+    pub fn text_ends(self) -> impl Fn(i64) -> bool {
+        // A text ends at the next terminator, so there is one unless the last of the even or the odd places is before it
+        let last_ends = [0, 1].map(|odd| {
+            let last = self.rest(odd).as_chunks().0.iter().rposition(|unit| *unit == [0, 0]);
+            last.map(|last| odd + last as i64 * 2)
+        });
+        move |offset| offset >= 0 && last_ends[(offset & 1) as usize].is_some_and(|last| offset <= last)
+    }
+
     numbers!(u8: u8, u16: u16, i16: i16, u32: u32, i32: i32, i64: i64, f32: f32);
 
     /// Whether the file begins with these bytes.

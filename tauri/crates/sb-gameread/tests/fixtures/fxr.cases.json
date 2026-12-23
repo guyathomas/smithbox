@@ -860,71 +860,52 @@
     "Name": "two versions of the effect",
     "Reader": "FxrGameReader",
     "Game": "ER",
-    "As": "f000000001.fxr",
-    "File": "sb-gameread/fxr/ER.fxr",
-    "Length": 2576,
+    "As": "f1.fxr",
+    "File": "sb-gameread/fxr/two_versions.fxr",
+    "Length": 560,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a second version without states and with another first node",
+    "Reader": "FxrGameReader",
+    "Game": "ER",
+    "As": "f1.fxr",
+    "File": "sb-gameread/fxr/two_versions.fxr",
+    "Length": 560,
     "Edits": [
       {
-        "At": 20,
-        "Bytes": "02"
-      },
-      {
-        "At": 104,
-        "Bytes": "02"
-      },
-      {
-        "At": 168,
+        "At": 356,
         "Bytes": "00"
+      },
+      {
+        "At": 416,
+        "Bytes": "9808"
       }
     ],
     "Report": [
-      "- Fatal FXR-Data 168 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "- Fatal FXR-Root 416 The first node has type 2200, but the game only plays an effect that starts with a node of type 2000. The effect won't show.",
+      "- Wrong FXR-NoState 352 The effect has no states. The game ends it as soon as it starts.",
       "broken"
     ]
   },
   {
-    "Name": "two versions of the effect that share their nodes",
+    "Name": "two versions of the effect that share a node",
     "Reader": "FxrGameReader",
     "Game": "ER",
-    "As": "f000000001.fxr",
-    "File": "sb-gameread/fxr/ER.fxr",
-    "Length": 2576,
+    "As": "f1.fxr",
+    "File": "sb-gameread/fxr/two_versions.fxr",
+    "Length": 560,
     "Edits": [
       {
-        "At": 20,
-        "Bytes": "02"
-      },
-      {
-        "At": 104,
-        "Bytes": "02"
-      },
-      {
-        "At": 432,
-        "Bytes": "D007"
-      },
-      {
-        "At": 440,
-        "Bytes": "00"
-      },
-      {
-        "At": 448,
-        "Bytes": "03"
-      },
-      {
         "At": 456,
-        "Bytes": "0000"
-      },
-      {
-        "At": 464,
-        "Bytes": "E002"
-      },
-      {
-        "At": 472,
-        "Bytes": "B001"
+        "Bytes": "D001"
       }
     ],
     "Report": [
-      "- Fatal FXR-Data 168 A list of states points to 2 states that are not in the file's list of them. The game refuses the whole file, or crashes, and the effect won't show.",
+      "- Fatal FXR-SharedNode 464 A node is below itself, or in two places. If it is below itself, the game never finishes loading the effect.",
       "broken"
     ]
   },
@@ -2341,7 +2322,7 @@
     ]
   },
   {
-    "Name": "a value at -1",
+    "Name": "values at 0",
     "Reader": "FxrGameReader",
     "Game": "ER",
     "As": "f000000001.fxr",
@@ -2350,11 +2331,11 @@
     "Edits": [
       {
         "At": 264,
-        "Bytes": "FFFFFFFFFFFFFFFF"
+        "Bytes": "0000"
       },
       {
         "At": 320,
-        "Bytes": "FFFFFFFFFFFFFFFF"
+        "Bytes": "0000"
       }
     ],
     "Report": [
@@ -2364,7 +2345,7 @@
     ]
   },
   {
-    "Name": "a value at 65536",
+    "Name": "values outside the file",
     "Reader": "FxrGameReader",
     "Game": "ER",
     "As": "f000000001.fxr",
@@ -2373,11 +2354,11 @@
     "Edits": [
       {
         "At": 264,
-        "Bytes": "000001"
+        "Bytes": "FFFFFFFFFFFFFFFF"
       },
       {
         "At": 320,
-        "Bytes": "000001"
+        "Bytes": "0D0A"
       }
     ],
     "Report": [
@@ -2575,6 +2556,49 @@
       }
     ],
     "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a BND3 with IDs, Names1, Compression",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/sizes.bnd3",
+    "Length": 116,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 112 f2.fxr has no resource list (f000000002.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a BND3 that says it has no names",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/sizes.bnd3",
+    "Length": 116,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "44"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "a BND3 with IDs, Names2",
+    "Reader": "FfxbndGameReader",
+    "Game": "ER",
+    "As": "sfxbnd_commoneffects.ffxbnd",
+    "File": "sb-gameread/fxr/no_sizes.bnd3",
+    "Length": 116,
+    "Edits": [],
+    "Report": [
+      "- Wrong FXR-ResourceList 112 f2.fxr has no resource list (f000000002.ffxreslist) in this archive. The game doesn't load the effect without one, so it won't show.",
       "loads"
     ]
   }

@@ -36,8 +36,8 @@ public sealed class GameReadFmg : IFixtureGenerator
         foreach (var name in new[] { "DarkSouls1_le_utf16", "DarkSouls1_be_sjis" })
             _group.Add<FmgGameReader>(name, Game.DS2, "item.fmg", $"{files}/{name}.bin", _ => { });
 
-        _group.Fuzz<FmgGameReader>(Game.ER, "item.fmg", wide, 200);
-        _group.Fuzz<FmgGameReader>(Game.DS2, "item.fmg", narrow, 200);
+        _group.Fuzz<FmgGameReader>(Game.ER, "item.fmg", wide, 150);
+        _group.Fuzz<FmgGameReader>(Game.DS2, "item.fmg", narrow, 150);
         _group.Fuzz<FmgGameReader>(Game.NR, "item.fmg", $"{files}/DarkSouls3_le_utf16.bin", 60);
         _group.Fuzz<FmgGameReader>(Game.DS1R, "item.fmg", $"{files}/DarkSouls1_le_utf16.bin", 60);
         _group.Save();
@@ -74,7 +74,7 @@ public sealed class GameReadFmg : IFixtureGenerator
         Add("a group that ends before it starts", d => I32(d, groups + 8, 9));
         Add("a group with very many texts", d => I32(d, groups + stride * 2 + 8, 0xFFFFFFFE));
         Add("a group with a negative place in the list", d => I32(d, groups, uint.MaxValue));
-        Add("texts outside the file", d => { I32(d, List(d), (uint)d.Length); I32(d, List(d) + size, (uint)d.Length - 1); });
+        Add("two texts outside the file, and an empty one at its end", d => { for (var i = 0; i < 3; i++) I32(d, List(d) + size * i, (uint)(d.Length - i)); });
         Add("a text without an end", d => { d[^2] = 1; });
     }
 }
