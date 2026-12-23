@@ -14,6 +14,7 @@ sb-project.workspace = true
 sb-settings.workspace = true
 ed-param.workspace = true
 ed-project.workspace = true
+ed-projectile.workspace = true
 ed-text.workspace = true
 sb-servers.workspace = true
 serde.workspace = true

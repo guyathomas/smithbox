@@ -26,6 +26,7 @@ sb-servers = { path = "crates/sb-servers" }
 sb-settings = { path = "crates/sb-settings" }
 ed-param = { path = "crates/ed-param" }
 ed-project = { path = "crates/ed-project" }
+ed-projectile = { path = "crates/ed-projectile" }
 ed-text = { path = "crates/ed-text" }
 headless = { path = "headless" }
 

@@ -1,0 +1,3825 @@
+{
+  "Regulation": "AAAAAAAAAAAAAAAAAAAAAHdFb3IAQU0ncjJIwjQbDc7DPIAPtZ4pbGk9zobtYyI4KjcF+Sppn8dofVaCmLjxz5l9hzLN54Dcc8ksVbe/EpDLhL/b3vFYKKFnUCtAZrY3unCXNKyu8651hwCHM5dszbXI2nNUJpqga8qE2nHucx9/CXZhu+cofudR6E3soj8AWYEvNFENZ19QUVHZa0yY9LAHVIVuwRNj7VJv2O4lSxhkv9tqogqIF93q0akWVDky32EVZ0ZCj+FpRIDw68GsQCie7BxwmhvuJXzgaMVktu7pmRdTT4GORwvIp7ht5Dy1JYae67/BqOuUdNDXrYM3zlsesM4rffsY818K81LZ5BvllpJ8smL5DXUkz7Sdsk027pguPeHvh3WBVCcIM9dcqn1aIcj7hFD3zueyx7/jlBb9YBALHMvo7iOTuFyHHjFkYRpc+JRujaJM69l6bWtHYHFgOH4S8aicSywCGaaHLsiZU4Uv3MBq1+ZpHTAn5zG4KLJPHm9HK51GqwVB4zmKaprzjVj6aQuPPmogyNnReevIt+6KPt7EEM+I1/BKuhVF+2WEvz9ttenWuHa3B8+ncBbPFO2rpVo/vFVqVvFDI2IN/aaKlnKukxMeBBCwZYG07C7Sj7jVW+zPgT1MyqSoYc9n4jWwe3Gsy+HAUluf0dGoYk8Afv4EhAtZi5Er9zGZILaIRz7n8BdNfqg4S7sBZP0xPsHwzjUJwCc+Mpv9UtQt0Q3Q75SpNmusWa/9Hg9RK2aKKo92hbzQkLJ7AnYW04klI7bOGF9XE7TLib7RpDj00psSOfAqVjEmLgVkl9v5j7IDft+VepLXduoQzuLFarrudeIv2fKkiu11lDu9bjAfxJ4zuV8uFCxYxSvqZrPdhUU0LZDj7m9HJHKHCFpK8nDsXKwyzROUTjAWlHTo9xeVn4+um0lc6lET43vaLaSc55AsUtWZqXcBevTBxPRByn8Emw2BhIipbByKiPeI0/XKA8Jh/4pYAE3STJOrcGAVdZakKhrZnP3sXa2cOwYit1FmH4dkee6ezbqTZj7whNikar/oWFkhi9steaSOJwXYBNBFmDIx0iFT/hS/w3DiBY+ROK31mpiDOCzb6SmW50LAeUUaxzTRy6FQ8ZqM2b9+hHhIBnUXUhtqZRIRMUc7sB+nlIUfIDqDEcmszixsvCg=",
+  "Shown": [
+    "Bullet",
+    "Bullet_Other",
+    "Magic",
+    "MagicEnemy"
+  ],
+  "Spells": "Magic",
+  "Steps": [
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        100
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.25
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0.25,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.25,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0.25,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.5
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0.75,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        5
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_Loop",
+        false
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.75
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0.75,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        5
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 1.1999996,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.1
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0.1,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "stop"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.1
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        100
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "seek",
+        0.6
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.6,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.1
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.6,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "Bullet",
+        100,
+        "life",
+        0.3
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.5000002,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "Bullet",
+        101,
+        "life",
+        0
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.31666672,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.31666672,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.32s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.31666672,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 0.30s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.30s 101",
+            "Description": "Chained from 100.\nExpired at 0.50s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.31666672,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_SimulateTarget",
+        true
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0.31666672,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.75s 101",
+            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 2
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        300
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 300,
+        "Label": "300 Self",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 60.015923,
+        "Tracks": [
+          {
+            "Label": "0.00s 300 Self",
+            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s."
+          }
+        ],
+        "Warnings": 10,
+        "Ignored": 4,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        400
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 400,
+        "Label": "400 Lost",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.6000001,
+        "Tracks": [
+          {
+            "Label": "0.00s 400 Lost",
+            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain."
+          },
+          {
+            "Label": "0.20s 101",
+            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.40s 101",
+            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 32,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.0166664,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the target at 1.02s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 1
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        100
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the target at 0.75s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.75s 101",
+            "Description": "Chained from 100.\nExpired at 0.95s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 2
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_UseEnemyAttacks",
+        true
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the target at 0.65s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the target at 0.70s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.65s 101",
+            "Description": "Chained from 100.\nExpired at 0.85s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.70s 101",
+            "Description": "Chained from 100.\nExpired at 0.90s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 4
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_SimulateWall",
+        true
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_Speed",
+        0.5
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.3
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 77"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "AtkParam_Npc",
+        1000,
+        "atkFire",
+        78
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Dart",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Dart",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "edit",
+        "Bullet",
+        100,
+        "Name",
+        "Renamed"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Renamed",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_SimulateTarget",
+        false
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Renamed",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 2.50 m.\nFire 78"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_UseEnemyAttacks",
+        false
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Renamed",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.7333333,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.53s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nHit the wall at 0.50s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.50s 101",
+            "Description": "Chained from 100.\nExpired at 0.70s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.53s 101",
+            "Description": "Chained from 100.\nExpired at 0.73s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_SimulateWall",
+        false
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Renamed",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_Loop",
+        true
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 100,
+        "Label": "100 Renamed",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet_Other",
+        100
+      ],
+      "State": {
+        "Param": "Bullet_Other",
+        "Id": 100,
+        "Label": "100 Other",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.9999997,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Other",
+            "Description": "Fired directly.\nExpired at 1.00s."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        101
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 101,
+        "Label": "101",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.2,
+        "Tracks": [
+          {
+            "Label": "0.00s 101",
+            "Description": "Fired directly.\nExpired at 0.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        300
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 300,
+        "Label": "300 Self",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 60.015923,
+        "Tracks": [
+          {
+            "Label": "0.00s 300 Self",
+            "Description": "Fired directly.\nStill active when the simulation stopped at 60.02s."
+          }
+        ],
+        "Warnings": 10,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        400
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 400,
+        "Label": "400 Lost",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.6000001,
+        "Tracks": [
+          {
+            "Label": "0.00s 400 Lost",
+            "Description": "Fired directly.\nExpired at 0.50s.\nIts launch condition wasn't met, so it didn't chain."
+          },
+          {
+            "Label": "0.20s 101",
+            "Description": "Emitted by 400.\nExpired at 0.40s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "0.40s 101",
+            "Description": "Emitted by 400.\nExpired at 0.60s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 32,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Magic",
+        10
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.2
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "enable",
+        200,
+        true
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": true
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.2
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": true
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "enable",
+        100,
+        false
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": false
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": true
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "enable",
+        200,
+        false
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": false,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": false
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "advance",
+        0.2
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": false,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": false
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": false,
+        "Time": 0.1,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": false
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "enable",
+        100,
+        true
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "set",
+        "ProjectileEditor_Auto_Play_On_Select",
+        false
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 10,
+        "Label": "10 Both casts",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "100 Renamed",
+            "Enabled": true
+          },
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": false
+          }
+        ],
+        "HasResult": true,
+        "Duration": 1.1999996,
+        "Tracks": [
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "0.00s 100 Renamed",
+            "Description": "Fired directly.\nExpired at 1.00s.\nAttack 1000, reach 0.70 m.\nPhys 120  Magic 30 (55%)"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          },
+          {
+            "Label": "1.00s 101",
+            "Description": "Chained from 100.\nExpired at 1.20s.\nAttack 1001, reach 0.00 m.\nHoly 80%  Stamina 12"
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Magic",
+        20
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 20,
+        "Label": "20 Charged only",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "200 Heavy (Charged)",
+            "Enabled": true
+          },
+          {
+            "Label": "999 ()",
+            "Enabled": true
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 4,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Magic",
+        30
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 30,
+        "Label": "30 No bullets",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Magic",
+        40
+      ],
+      "State": {
+        "Param": "Magic",
+        "Id": 40,
+        "Label": "40",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [
+          {
+            "Label": "999",
+            "Enabled": true
+          }
+        ],
+        "HasResult": true,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 4,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "MagicEnemy",
+        1
+      ],
+      "State": {
+        "Param": "MagicEnemy",
+        "Id": 1,
+        "Label": "1 Enemy spell",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "delete",
+        "Bullet",
+        101
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "toggle"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": true,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "delete",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": null,
+        "Id": null,
+        "Label": null,
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": null,
+        "Id": null,
+        "Label": null,
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": false,
+        "Duration": 0,
+        "Tracks": [],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "replace",
+        "Bullet",
+        200
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "undo"
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    },
+    {
+      "Step": [
+        "select",
+        "Bullet",
+        999
+      ],
+      "State": {
+        "Param": "Bullet",
+        "Id": 200,
+        "Label": "200 Heavy",
+        "Playing": false,
+        "Time": 0,
+        "SpellBullets": [],
+        "HasResult": true,
+        "Duration": 0.5000002,
+        "Tracks": [
+          {
+            "Label": "0.00s 200 Heavy",
+            "Description": "Fired directly.\nHit the ground at 0.50s.\nAttack 1002, reach 0.00 m.\nAttacker's power\nIts launch condition wasn't met, so it didn't chain."
+          }
+        ],
+        "Warnings": 0,
+        "Ignored": 0,
+        "Damage": 0
+      }
+    }
+  ],
+  "Damage": [
+    {
+      "Game": "ER",
+      "Flat": [
+        100,
+        0.4,
+        0.4,
+        -3,
+        1.5,
+        1234.5
+      ],
+      "Correction": [
+        0,
+        -3,
+        1234.5,
+        2.5,
+        99.6,
+        0
+      ],
+      "Text": "Phys 100  Magic 0  Fire 0 (1235%)  Lightning 3%  Holy 2 (100%)  Stamina 1235"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        2.5,
+        2.5,
+        2.5,
+        0.5,
+        0,
+        -3
+      ],
+      "Correction": [
+        1.5,
+        99.6,
+        2.5,
+        99.6,
+        1.5,
+        2.5
+      ],
+      "Text": "Phys 3 (2%)  Magic 3 (100%)  Fire 3 (3%)  Lightning 1 (100%)  Holy 2%  Stamina 3%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        99.6,
+        0,
+        0,
+        100,
+        1234.5,
+        0
+      ],
+      "Correction": [
+        100,
+        1234.5,
+        0.5,
+        99.6,
+        0.4,
+        100
+      ],
+      "Text": "Phys 100  Magic 1235%  Fire 1%  Lightning 100 (100%)  Dark 1235 (0%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        99.6,
+        1234.5,
+        99.6,
+        0,
+        100
+      ],
+      "Correction": [
+        0.5,
+        1.5,
+        -3,
+        100,
+        100,
+        0
+      ],
+      "Text": "Phys 1%  Magic 100 (2%)  Fire 1235  Lightning 100  Stamina 100"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        -3,
+        0.5,
+        100,
+        0.5,
+        0,
+        100
+      ],
+      "Correction": [
+        0.4,
+        0.5,
+        99.6,
+        0,
+        99.6,
+        0.4
+      ],
+      "Text": "Phys 0%  Magic 1 (1%)  Fire 100 (100%)  Lightning 1  Holy 100%  Stamina 100 (0%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1234.5,
+        1.5,
+        2.5,
+        2.5,
+        0,
+        100
+      ],
+      "Correction": [
+        1.5,
+        1.5,
+        1234.5,
+        2.5,
+        0.4,
+        -3
+      ],
+      "Text": "Phys 1235 (2%)  Magic 2 (2%)  Fire 3 (1235%)  Lightning 3 (3%)  Dark 0%  Stamina 100"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        2.5,
+        100,
+        2.5,
+        1234.5,
+        1.5
+      ],
+      "Correction": [
+        1.5,
+        100,
+        99.6,
+        99.6,
+        1.5,
+        -3
+      ],
+      "Text": "Phys 2%  Magic 3  Fire 100 (100%)  Lightning 3 (100%)  Holy 1235 (2%)  Stamina 2"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0.4,
+        1234.5,
+        0.5,
+        100,
+        -3,
+        1.5
+      ],
+      "Correction": [
+        0.4,
+        2.5,
+        0,
+        -3,
+        -3,
+        0
+      ],
+      "Text": "Phys 0 (0%)  Magic 1235 (3%)  Fire 1  Lightning 100  Stamina 2"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        -3,
+        0.5,
+        0,
+        1234.5,
+        100
+      ],
+      "Correction": [
+        0,
+        100,
+        1.5,
+        1.5,
+        0.4,
+        99.6
+      ],
+      "Text": "Fire 1 (2%)  Lightning 2%  Dark 1235 (0%)  Stamina 100 (100%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        100,
+        1234.5,
+        -3,
+        0.5,
+        0,
+        100
+      ],
+      "Correction": [
+        0.5,
+        1.5,
+        1234.5,
+        2.5,
+        1.5,
+        1.5
+      ],
+      "Text": "Phys 100 (1%)  Magic 1235 (2%)  Fire 1235%  Lightning 1 (3%)  Holy 2%  Stamina 100 (2%)"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0.5,
+        2.5,
+        99.6,
+        1234.5,
+        2.5,
+        1.5
+      ],
+      "Correction": [
+        0.5,
+        1234.5,
+        0.4,
+        0.5,
+        100,
+        2.5
+      ],
+      "Text": "Phys 1 (1%)  Magic 3 (1235%)  Fire 100 (0%)  Lightning 1235 (1%)  Holy 3  Stamina 2 (3%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        1.5,
+        99.6,
+        -3,
+        0,
+        -3
+      ],
+      "Correction": [
+        2.5,
+        1234.5,
+        0.5,
+        100,
+        0.4,
+        -3
+      ],
+      "Text": "Phys 3%  Magic 2 (1235%)  Fire 100 (1%)  Dark 0%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        99.6,
+        100,
+        2.5,
+        0.4,
+        2.5,
+        0
+      ],
+      "Correction": [
+        0.4,
+        1.5,
+        99.6,
+        2.5,
+        0,
+        100
+      ],
+      "Text": "Phys 100 (0%)  Magic 100 (2%)  Fire 3 (100%)  Lightning 0 (3%)  Holy 3"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        100,
+        2.5,
+        100,
+        -3,
+        0.4,
+        1234.5
+      ],
+      "Correction": [
+        1234.5,
+        1.5,
+        -3,
+        0,
+        0,
+        0.4
+      ],
+      "Text": "Phys 100 (1235%)  Magic 3 (2%)  Fire 100  Holy 0  Stamina 1235 (0%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1.5,
+        0,
+        2.5,
+        100,
+        99.6,
+        -3
+      ],
+      "Correction": [
+        0.5,
+        1234.5,
+        0,
+        0,
+        -3,
+        1.5
+      ],
+      "Text": "Phys 2 (1%)  Magic 1235%  Fire 3  Lightning 100  Dark 100  Stamina 2%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        -3,
+        2.5,
+        100,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        1.5,
+        0.4,
+        2.5,
+        0.5,
+        0.5,
+        2.5
+      ],
+      "Text": "Phys 2%  Magic 3 (0%)  Fire 100 (3%)  Lightning 1%  Holy 1%  Stamina 3%"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        -3,
+        99.6,
+        2.5,
+        -3,
+        0.4,
+        0
+      ],
+      "Correction": [
+        0.5,
+        100,
+        0,
+        99.6,
+        0.5,
+        0.5
+      ],
+      "Text": "Phys 1%  Magic 100  Fire 3  Lightning 100%  Holy 0 (1%)  Stamina 1%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        -3,
+        0,
+        99.6,
+        -3,
+        -3,
+        0
+      ],
+      "Correction": [
+        0.4,
+        0.5,
+        0,
+        99.6,
+        0.4,
+        0.5
+      ],
+      "Text": "Phys 0%  Magic 1%  Fire 100  Lightning 100%  Dark 0%  Stamina 1%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        -3,
+        1234.5,
+        0.4,
+        0,
+        -3,
+        99.6
+      ],
+      "Correction": [
+        1234.5,
+        2.5,
+        1234.5,
+        1234.5,
+        0,
+        0
+      ],
+      "Text": "Phys 1235%  Magic 1235 (3%)  Fire 0 (1235%)  Lightning 1235%  Stamina 100"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        99.6,
+        0.4,
+        1.5,
+        0.4,
+        1234.5,
+        0
+      ],
+      "Correction": [
+        0,
+        0.4,
+        1234.5,
+        1234.5,
+        1.5,
+        0
+      ],
+      "Text": "Phys 100  Magic 0 (0%)  Fire 2 (1235%)  Lightning 0 (1235%)  Holy 1235 (2%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        2.5,
+        1.5,
+        0,
+        99.6,
+        0.4,
+        0.5
+      ],
+      "Correction": [
+        0,
+        0.5,
+        99.6,
+        100,
+        0,
+        0.5
+      ],
+      "Text": "Phys 3  Magic 2 (1%)  Fire 100%  Lightning 100  Dark 0  Stamina 1 (1%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        2.5,
+        1234.5,
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        1234.5,
+        0.4,
+        0.5,
+        1.5,
+        2.5,
+        0
+      ],
+      "Text": "Phys 3 (1235%)  Magic 1235 (0%)  Fire 1 (1%)  Lightning 2%  Holy 3%"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        1234.5,
+        -3,
+        -3,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        1234.5,
+        -3,
+        0,
+        99.6,
+        0.4,
+        100
+      ],
+      "Text": "Phys 1235 (1235%)  Lightning 100%  Holy 0%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1.5
+      ],
+      "Correction": [
+        -3,
+        0,
+        100,
+        -3,
+        1.5,
+        0
+      ],
+      "Text": "Dark 1 (2%)  Stamina 2"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        2.5,
+        -3,
+        100,
+        -3,
+        0.4
+      ],
+      "Correction": [
+        0,
+        99.6,
+        1.5,
+        2.5,
+        0.4,
+        0.5
+      ],
+      "Text": "Magic 3 (100%)  Fire 2%  Lightning 100 (3%)  Holy 0%  Stamina 0 (1%)"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        -3,
+        99.6,
+        0,
+        2.5,
+        1234.5,
+        0.4
+      ],
+      "Correction": [
+        -3,
+        2.5,
+        0,
+        0.4,
+        100,
+        99.6
+      ],
+      "Text": "Magic 100 (3%)  Lightning 3 (0%)  Holy 1235  Stamina 0 (100%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        -3,
+        0,
+        0,
+        0,
+        0.5,
+        -3
+      ],
+      "Correction": [
+        0,
+        0.5,
+        0.4,
+        0.4,
+        1234.5,
+        -3
+      ],
+      "Text": "Magic 1%  Fire 0%  Lightning 0%  Dark 1 (1235%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        100,
+        0,
+        0.5,
+        0,
+        0
+      ],
+      "Correction": [
+        2.5,
+        0.5,
+        0,
+        -3,
+        0,
+        1.5
+      ],
+      "Text": "Phys 3%  Magic 100 (1%)  Lightning 1  Stamina 2%"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0.5,
+        0,
+        0,
+        0,
+        0.4,
+        100
+      ],
+      "Correction": [
+        0.4,
+        100,
+        0,
+        2.5,
+        -3,
+        0
+      ],
+      "Text": "Phys 1 (0%)  Lightning 3%  Holy 0  Stamina 100"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        99.6,
+        0.4,
+        1.5,
+        0,
+        0.4,
+        0
+      ],
+      "Correction": [
+        -3,
+        0.4,
+        99.6,
+        0.4,
+        0,
+        0.5
+      ],
+      "Text": "Phys 100  Magic 0 (0%)  Fire 2 (100%)  Lightning 0%  Dark 0  Stamina 1%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        -3,
+        0,
+        1.5,
+        0,
+        0.5
+      ],
+      "Correction": [
+        0,
+        0,
+        100,
+        0,
+        100,
+        2.5
+      ],
+      "Text": "Lightning 2  Stamina 1 (3%)"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        99.6,
+        99.6,
+        0.5,
+        0,
+        -3
+      ],
+      "Correction": [
+        100,
+        0,
+        0,
+        0,
+        2.5,
+        0.4
+      ],
+      "Text": "Magic 100  Fire 100  Lightning 1  Holy 3%  Stamina 0%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        99.6,
+        99.6,
+        2.5,
+        1234.5,
+        2.5,
+        -3
+      ],
+      "Correction": [
+        2.5,
+        1234.5,
+        2.5,
+        0,
+        -3,
+        99.6
+      ],
+      "Text": "Phys 100 (3%)  Magic 100 (1235%)  Fire 3 (3%)  Lightning 1235  Dark 3  Stamina 100%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        2.5,
+        0.4,
+        1.5,
+        0.5,
+        2.5
+      ],
+      "Correction": [
+        0,
+        0.4,
+        100,
+        0,
+        1.5,
+        0.5
+      ],
+      "Text": "Magic 3 (0%)  Fire 0  Lightning 2  Holy 1 (2%)  Stamina 3 (1%)"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        0.4,
+        0.5,
+        0,
+        0.5,
+        0
+      ],
+      "Correction": [
+        0,
+        -3,
+        -3,
+        100,
+        0.5,
+        0
+      ],
+      "Text": "Magic 0  Fire 1  Holy 1 (1%)"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        99.6,
+        0,
+        0.4,
+        1234.5,
+        1234.5
+      ],
+      "Correction": [
+        2.5,
+        0,
+        0,
+        0,
+        1.5,
+        -3
+      ],
+      "Text": "Phys 3%  Magic 100  Lightning 0  Dark 1235 (2%)  Stamina 1235"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        0.5,
+        0.5,
+        0,
+        99.6,
+        0
+      ],
+      "Correction": [
+        2.5,
+        0.4,
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "Text": "Phys 3%  Magic 1 (0%)  Fire 1 (1%)  Holy 100"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        100,
+        2.5,
+        100,
+        99.6,
+        0.4
+      ],
+      "Correction": [
+        0,
+        99.6,
+        0,
+        0,
+        1234.5,
+        0
+      ],
+      "Text": "Magic 100 (100%)  Fire 3  Lightning 100  Holy 100 (1235%)  Stamina 0"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1234.5,
+        -3,
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        2.5,
+        0,
+        -3,
+        0.4,
+        1.5,
+        99.6
+      ],
+      "Text": "Phys 1235 (3%)  Fire 1  Lightning 0%  Dark 2%  Stamina 100%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        0.4,
+        1.5,
+        1234.5,
+        0,
+        2.5
+      ],
+      "Correction": [
+        0,
+        2.5,
+        99.6,
+        0.5,
+        0,
+        1.5
+      ],
+      "Text": "Magic 0 (3%)  Fire 2 (100%)  Lightning 1235 (1%)  Stamina 3 (2%)"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        99.6,
+        100,
+        0.5,
+        1.5,
+        0,
+        1.5
+      ],
+      "Correction": [
+        0,
+        99.6,
+        -3,
+        100,
+        0,
+        0
+      ],
+      "Text": "Phys 100  Magic 100 (100%)  Fire 1  Lightning 2  Stamina 2"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        2.5,
+        0,
+        0,
+        -3,
+        0,
+        0
+      ],
+      "Correction": [
+        0.5,
+        0,
+        0,
+        0,
+        0,
+        0.4
+      ],
+      "Text": "Phys 3 (1%)  Stamina 0%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        1.5,
+        0,
+        99.6,
+        0,
+        0.5,
+        1234.5
+      ],
+      "Correction": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Text": "Phys 2  Fire 100  Holy 1  Stamina 1235"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        0.5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        2.5,
+        0,
+        0,
+        1.5,
+        0,
+        0
+      ],
+      "Text": "Phys 3%  Magic 1  Lightning 2%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1.5,
+        0,
+        0,
+        0.5,
+        0.4,
+        1.5
+      ],
+      "Correction": [
+        0,
+        0.4,
+        0,
+        0,
+        0.4,
+        0
+      ],
+      "Text": "Phys 2  Magic 0%  Lightning 1  Dark 0 (0%)  Stamina 2"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        0,
+        -3,
+        -3,
+        0.5,
+        -3
+      ],
+      "Correction": [
+        99.6,
+        0,
+        0,
+        1.5,
+        0,
+        -3
+      ],
+      "Text": "Phys 100%  Lightning 2%  Holy 1"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        0,
+        0.5,
+        0,
+        100,
+        0
+      ],
+      "Correction": [
+        0.4,
+        1.5,
+        0,
+        -3,
+        0,
+        0
+      ],
+      "Text": "Phys 0%  Magic 2%  Fire 1  Holy 100"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1234.5,
+        1.5,
+        0,
+        0,
+        0,
+        0.4
+      ],
+      "Correction": [
+        0,
+        0,
+        0,
+        1234.5,
+        0,
+        0
+      ],
+      "Text": "Phys 1235  Magic 2  Lightning 1235%  Stamina 0"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        1.5,
+        2.5,
+        0,
+        100,
+        0
+      ],
+      "Correction": [
+        0,
+        0,
+        1234.5,
+        1.5,
+        0,
+        -3
+      ],
+      "Text": "Magic 2  Fire 3 (1235%)  Lightning 2%  Holy 100"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0.4,
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        0,
+        99.6,
+        2.5,
+        0.5,
+        0,
+        0.5
+      ],
+      "Text": "Phys 0  Magic 100%  Fire 3%  Lightning 1%  Stamina 1%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0.4,
+        0,
+        0,
+        0,
+        1234.5,
+        0
+      ],
+      "Correction": [
+        0,
+        0,
+        0,
+        99.6,
+        0,
+        1234.5
+      ],
+      "Text": "Phys 0  Lightning 100%  Dark 1235  Stamina 1235%"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        0,
+        0,
+        0,
+        -3,
+        0.5
+      ],
+      "Correction": [
+        0.4,
+        0,
+        99.6,
+        1.5,
+        99.6,
+        0
+      ],
+      "Text": "Phys 0%  Fire 100%  Lightning 2%  Holy 100%  Stamina 1"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.5
+      ],
+      "Correction": [
+        -3,
+        0,
+        0,
+        0,
+        1.5,
+        0
+      ],
+      "Text": "Holy 2%  Stamina 2"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        1234.5,
+        1234.5,
+        1234.5,
+        1234.5,
+        0,
+        1.5
+      ],
+      "Correction": [
+        99.6,
+        2.5,
+        0,
+        0,
+        0.5,
+        2.5
+      ],
+      "Text": "Phys 1235 (100%)  Magic 1235 (3%)  Fire 1235  Lightning 1235  Dark 1%  Stamina 2 (3%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        1234.5,
+        99.6,
+        0,
+        0.4,
+        100,
+        0.5
+      ],
+      "Correction": [
+        0,
+        0,
+        1.5,
+        99.6,
+        0,
+        0
+      ],
+      "Text": "Phys 1235  Magic 100  Fire 2%  Lightning 0 (100%)  Holy 100  Stamina 1"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        0,
+        0,
+        0,
+        0,
+        1.5,
+        99.6
+      ],
+      "Correction": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        -3
+      ],
+      "Text": "Holy 2  Stamina 100"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        2.5,
+        100,
+        0,
+        0,
+        0.4
+      ],
+      "Correction": [
+        2.5,
+        0,
+        0,
+        0,
+        1234.5,
+        2.5
+      ],
+      "Text": "Phys 3%  Magic 3  Fire 100  Dark 1235%  Stamina 0 (3%)"
+    },
+    {
+      "Game": "ER",
+      "Flat": [
+        0,
+        1234.5,
+        0,
+        -3,
+        0,
+        -3
+      ],
+      "Correction": [
+        0.4,
+        0,
+        -3,
+        1.5,
+        0,
+        99.6
+      ],
+      "Text": "Phys 0%  Magic 1235  Lightning 2%  Stamina 100%"
+    },
+    {
+      "Game": "NR",
+      "Flat": [
+        99.6,
+        99.6,
+        0,
+        0.4,
+        1234.5,
+        0
+      ],
+      "Correction": [
+        0,
+        0,
+        1.5,
+        -3,
+        0.4,
+        1.5
+      ],
+      "Text": "Phys 100  Magic 100  Fire 2%  Lightning 0  Holy 1235 (0%)  Stamina 2%"
+    },
+    {
+      "Game": "DS3",
+      "Flat": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "Correction": [
+        0,
+        0,
+        0,
+        0.4,
+        0.4,
+        -3
+      ],
+      "Text": "Lightning 0%  Dark 0%"
+    }
+  ],
+  "Names": [
+    [
+      "Still",
+      "Forward",
+      "Map"
+    ],
+    [
+      "Still",
+      "Forward",
+      "Map"
+    ],
+    [
+      "Strafe",
+      "Down",
+      "Map"
+    ],
+    [
+      "Advance and Retreat",
+      "Up",
+      "Water"
+    ],
+    [
+      "Circle",
+      "Forward",
+      "Map"
+    ],
+    [
+      "Still",
+      "Forward",
+      "Map"
+    ]
+  ],
+  "Colors": [
+    [
+      1,
+      0.75,
+      0.25,
+      1
+    ],
+    [
+      0.35,
+      0.75,
+      1,
+      1
+    ],
+    [
+      0.45,
+      1,
+      0.5,
+      1
+    ],
+    [
+      1,
+      0.45,
+      0.65,
+      1
+    ],
+    [
+      0.75,
+      0.55,
+      1,
+      1
+    ],
+    [
+      1,
+      0.55,
+      0.3,
+      1
+    ],
+    [
+      1,
+      0.75,
+      0.25,
+      1
+    ],
+    [
+      0.35,
+      0.75,
+      1,
+      1
+    ],
+    [
+      1,
+      0.25,
+      0.25,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0.9,
+      0.35,
+      1
+    ],
+    [
+      0.75,
+      0.75,
+      0.85,
+      1
+    ]
+  ]
+}
