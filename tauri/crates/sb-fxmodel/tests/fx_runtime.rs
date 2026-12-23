@@ -48,9 +48,20 @@ fn lines(name: &str) -> Vec<Value> {
     serde_json::from_slice(&fixture(name)).unwrap_or_else(|e| panic!("{name}: {e}"))
 }
 
+/// The same for each NaN, and for 0 and -0.
+fn bits_of(value: f32) -> u32 {
+    if value == 0.0 {
+        0
+    } else if value.is_nan() {
+        1
+    } else {
+        value.to_bits()
+    }
+}
+
 /// FNV-1a over whole numbers.
-fn hash(values: impl Iterator<Item = u32>) -> String {
-    let hash = values.fold(2166136261, |hash: u32, value| (hash ^ value).wrapping_mul(16777619));
+fn hash(values: impl IntoIterator<Item = u32>) -> String {
+    let hash = values.into_iter().fold(2166136261, |hash: u32, value| (hash ^ value).wrapping_mul(16777619));
     format!("#{hash:08X}")
 }
 

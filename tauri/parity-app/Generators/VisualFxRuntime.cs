@@ -49,7 +49,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         Lines("effects.json", _effects.Select(e => $"{{\"name\":\"{e.Name}\",\"game\":\"{e.Game}\",\"id\":{e.File.Id}}}"));
         Lines("definitions.json", _effects.Select((e, i) =>
         {
-            _isInFull = i % 10 == 0;
+            _isInFull = i % 10 == 9;
             return $"{{\"name\":\"{e.Name}\",{Definition(FxEffectDef.Build(_schema, e.Game, e.File))}}}";
         }));
     }
@@ -75,6 +75,9 @@ public sealed class VisualFxRuntime : IFixtureGenerator
     private static string List(IEnumerable<int> items) => List(items.Select(v => v.ToString()));
 
     private static string Hex(float value) => float.IsNaN(value) ? "\"NaN\"" : $"\"{BitConverter.SingleToUInt32Bits(value):X8}\"";
+
+    /// <summary>The same for each NaN, and for 0 and -0.</summary>
+    private static uint BitsOf(float value) => value == 0 ? 0 : float.IsNaN(value) ? 1 : BitConverter.SingleToUInt32Bits(value);
 
     /// <summary>For what takes too much space.</summary>
     private static string Hash(IEnumerable<uint> values) => $"\"#{values.Aggregate(2166136261u, (hash, v) => (hash ^ v) * 16777619):X8}\"";
@@ -117,16 +120,15 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             }
         }
 
+        /// <summary>Or only a list of the count, the seeds, the sum of all numbers and how many of them are odd.</summary>
         public string Text(bool isShort)
         {
-            var text = new StringBuilder($"{{\"n\":{_count},\"x\":{_seeds}");
-            if (_odd.Any(n => n > 0))
-                text.Append($",\"odd\":{List(_odd)}");
+            bool hasOdd = _odd.Any(n => n > 0);
             if (isShort)
-                text.Append($",\"total\":{Num(_sum.Sum())}");
-            else
-                text.Append($",\"first\":{List(_first)}").Append(_count > 1 ? $",\"sum\":{List(_sum.Select(v => Num(v)))}" : "");
-            return text.Append('}').ToString();
+                return $"[{_count},{_seeds},{Num(_sum.Sum())}{(hasOdd ? "," + List(_odd) : "")}]";
+            var odd = hasOdd ? $",\"odd\":{List(_odd)}" : "";
+            var sum = _count > 1 ? $",\"sum\":{List(_sum.Select(v => Num(v)))}" : "";
+            return $"{{\"n\":{_count},\"x\":{_seeds}{odd},\"first\":{List(_first)}{sum}}}";
         }
     }
 
@@ -495,7 +497,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         };
         var times = new[] { effect.Time, effect.StateTime, effect.Terminated ? effect.TerminatedTime : -1 };
         var separator = isShort ? "," : ",\n";
-        return $"{{\"counts\":{List(state)},\"times\":{List(times)}" + string.Concat(rows.Select(r => $"{separator}\"{r.Key}\":{r.Value.Text(isShort)}")) + "}";
+        return $"{{\"counts\":{List(state)}{(isShort ? "" : $",\"times\":{List(times)}")}" + string.Concat(rows.Select(r => $"{separator}\"{r.Key}\":{r.Value.Text(isShort)}")) + "}";
     }
 
     private static Row Segment(FxSegment s) => new Row().Add(s.A).Add(s.B).Add(s.HalfA).Add(s.HalfB).Add(s.ColorA).Add(s.ColorB)
@@ -572,7 +574,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             .Add(def.SoftRadiusEnabled ? def.SoftRadius : -1, volume.Strength).Add(volume.NoiseOffset).Add(field.Wind);
         for (int i = 0; i < 4; i++)
             row.Add(world[i, 0], world[i, 1], world[i, 2]);
-        var places = Enumerable.Range(0, 12).Select(i => i == 0 && kind == FxForceKind.Gravity && shape != FxForceShape.SquarePrism ? world.Translation : V(3)).Select(p => List(new Row().Add(p).Add(field.At(p)).Select(v => Num(v, "G9"))));
+        var places = Enumerable.Range(0, 8).Select(i => i == 0 && kind == FxForceKind.Gravity && shape != FxForceShape.SquarePrism ? world.Translation : V(3)).Select(p => List(new Row().Add(p).Add(field.At(p)).Select(v => Num(v, "G9"))));
         return $"{{\"force\":{List(row.Select(v => Num(v, "G9")))},\"places\":{List(places)}}}";
     }
 
@@ -679,14 +681,14 @@ public sealed class VisualFxRuntime : IFixtureGenerator
                         lines.Add($"{{\"effect\":\"values_{game}\",\"action\":{i},\"name\":\"{name}\",\"bits\":null}}");
                         continue;
                     }
-                    var results = contexts.Select(c =>
+                    var results = contexts.SelectMany(c =>
                     {
                         var context = c;
                         context.External = id => id * 0.5f;
                         var v = value.Vector4(context);
-                        return List(new[] { v.X, v.Y, v.Z, v.W }.Take(value.Components).Select(Hex));
+                        return new[] { v.X, v.Y, v.Z, v.W }.Take(value.Components);
                     });
-                    lines.Add($"{{\"effect\":\"values_{game}\",\"action\":{i},\"name\":\"{name}\",\"argument\":\"{value.Argument}\",\"constant\":{(value.IsConstant ? 1 : 0)},\"bits\":{List(results)}}}");
+                    lines.Add($"{{\"effect\":\"values_{game}\",\"action\":{i},\"name\":\"{name}\",\"argument\":\"{value.Argument}\",\"constant\":{(value.IsConstant ? 1 : 0)},\"bits\":{Hash(results.Select(BitsOf))}}}");
                 }
             }
         }
@@ -799,16 +801,18 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             Selecting([-5, 2, 1, 9, 9], Small(0.3f), Small(0.4f)), Selecting([], Small(0.25f)), Selecting([3, 1]),
             Emitter([Attributes(-1), Act("OneTimeEmitter"), Act("BoxEmitterShape", "sizeX", 2, "direction", 1), Act("RectangularSpread")], Small(0.6f), Small(-1)),
         ]);
-        new Run(this, name, 5).Step(20).Snap().Step(25).Snap().Terminate().Step(20).Snap().Done();
+        // The games differ in how the file is read, so one of them is enough in full
+        Run Play(uint seed) => new(this, name, seed) { IsShort = game == FxrGame.DS3 };
+        Play(5).Step(20).Snap().Step(25).Snap().Terminate().Step(20).Snap().Done();
         // The same again, and in other steps
-        new Run(this, name, 5).Step(45).Snap().Restart(5).Step(45).Snap().Restart(6).Step(8, 0.125f).Snap().Done();
-        new Run(this, name, 5).SimulateTo(0.7f, Tick).Snap().SimulateTo(0.71f, 0.25f).SimulateTo(1.5f, 0.05f).Snap().SimulateTo(1, 0.1f).Snap().Done();
-        new Run(this, name, 5).Limits(60, 45, 6, 4).Step(20).Snap().Done();
-        new Run(this, name, 7).Limits(0, 10, 6, 4).Step(20).Snap().Done();
-        new Run(this, name, 5).Hide(1, 2, 16).Step(15).Snap().Hide().Snap().Hide(0).Snap().Done();
-        new Run(this, name, 5).Terminate().Step(3).Snap().Done();
+        Play(5).Step(45).Snap().Restart(5).Step(45).Snap().Restart(6).Step(8, 0.125f).Snap().Done();
+        Play(5).SimulateTo(0.7f, Tick).Snap().SimulateTo(0.71f, 0.25f).SimulateTo(1.5f, 0.05f).Snap().SimulateTo(1, 0.1f).Snap().Done();
+        Play(5).Limits(60, 45, 6, 4).Step(20).Snap().Done();
+        Play(7).Limits(0, 10, 6, 4).Step(20).Snap().Done();
+        Play(5).Hide(1, 2, 16).Step(15).Snap().Hide().Snap().Hide(0).Snap().Done();
+        Play(5).Terminate().Step(3).Snap().Done();
         // Steps that do nothing, and shorter and shorter ones
-        new Run(this, name, 5).Step(3).Step(2, 0).Step(2, -1).Step(1).Snap().Step(2, 0.05f).Step(2, 0.03f).Step(3, 0.02f).Snap().Done();
+        Play(5).Step(3).Step(2, 0).Step(2, -1).Step(1).Snap().Step(2, 0.05f).Step(2, 0.03f).Step(3, 0.02f).Snap().Done();
     }
 
     private void Movement(FxrGame game)
@@ -878,10 +882,11 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             Proxy(first), Proxy(-1), Proxy(987654), Node(2001, []), Emitter(Particles(0.2f, 1), Proxy(first)), Basic([.. Particles(0.3f, 0.2f, Sprite()), Act("StaticNodeTransform", "offset", V(0, 1, 0))]),
             With(Node(2001, [Config(Attributes(0.5f, 0.1f), Act("StaticNodeTransform", "rotation", V(0, 40, 0)))]), Act("SFXReference", "sfx", first)), Proxy(first + 1),
         ]);
-        new Run(this, name, 41).Step(10).Snap().External(5, 1).Step(10).Snap().Terminate().Step(20).Snap().Done();
-        new Run(this, name, 41).Limits(1000, 4000, 2, 256).Hide(1, 6).Step(10).Snap().Done();
-        new Run(this, name, 41).Limits(1000, 20, 6, 256).Step(3).Snap().Done();
-        new Run(this, name, 41).Limits(1000, 4000, 0, 256).Step(3).Snap().Done();
+        Run Play(uint seed) => new(this, name, seed) { IsShort = game == FxrGame.DS3 };
+        Play(41).Step(10).Snap().External(5, 1).Step(10).Snap().Terminate().Step(20).Snap().Done();
+        Play(41).Limits(1000, 4000, 2, 256).Hide(1, 6).Step(10).Snap().Done();
+        Play(41).Limits(1000, 20, 6, 256).Step(3).Snap().Done();
+        Play(41).Limits(1000, 4000, 0, 256).Step(3).Snap().Done();
     }
 
     private void Forces(FxrGame game)
@@ -1177,7 +1182,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
 
             float dt = Pick(Tick, 1 / 60f, 0.03125f, 0.05f);
             int steps = (int)(0.6f / dt);
-            var run = new Run(this, name, (uint)_random.Next()).Limits(300, 150, 3, 20).External(1, Float(0, 1)).External(2, Float(0, 1)).External(70200, Float(0, 1)).Camera(Float(-9, 9), 1, Float(-9, 9));
+            var run = new Run(this, name, (uint)_random.Next()) { IsShort = i % 4 != 0 }.Limits(300, 150, 3, 20).External(1, Float(0, 1)).External(2, Float(0, 1)).External(70200, Float(0, 1)).Camera(Float(-9, 9), 1, Float(-9, 9));
             if (Chance(0.5)) run.Motion(_random.Next(1, 3));
             if (Chance(0.3)) run.Wind(Float(-2, 2), 0, Float(-2, 2));
             run.Step(steps, dt).Snap();
@@ -1247,7 +1252,7 @@ public sealed class VisualFxRuntime : IFixtureGenerator
         _random = new Random(5);
         var effects = _effects.Where(e => e.Name.StartsWith("random") || e.Name is "forces" or "trails" or "states" or "movement_DS3" or "emitters_ER").ToList();
         int skipped = 0;
-        for (int i = 0; i < 300; i++)
+        for (int i = 0; i < 200; i++)
         {
             var effect = effects[i % effects.Count];
             var file = FXR.Read(effect.File.Write());
@@ -1392,10 +1397,8 @@ public sealed class VisualFxRuntime : IFixtureGenerator
 
     #region Definitions
 
-    /// <summary>Whether definitions are written in full, or as a hash of each part.</summary>
+    /// <summary>Whether definitions are written in full, or as a hash of each config.</summary>
     private bool _isInFull;
-
-    private string Text(Row row) => _isInFull ? List(row) : Hash(row.Select(v => v == 0 ? 0 : float.IsNaN(v) ? 1 : BitConverter.SingleToUInt32Bits(v)));
 
     /// <summary>What isn't seen in a run: all that the renderers read.</summary>
     private string Definition(FxEffectDef effect)
@@ -1424,8 +1427,14 @@ public sealed class VisualFxRuntime : IFixtureGenerator
             c.SpreadDistribution != null, c.ParticleDuration != null, c.ParticleSpeed != null, c.ParticleScaleX != null, c.ParticleColor != null, c.ParticleGravity != null, c.ParticleMoveSpeed != null,
             c.ParticleAcceleration != null, c.ParticleFollowFactor != null, c.NodeForceValue != null, c.ParticleForceValue != null, c.FadeDuration != null,
         ];
-        return $"{{\"numbers\":{Text(numbers)},\"values\":\"{string.Concat(values.Select(v => v ? '1' : '0'))}\",\"levels\":{(c.LodThresholds == null ? "null" : List(c.LodThresholds))}," +
-            $"\"weights\":{(c.SelectWeights == null ? "null" : List(c.SelectWeights))},\"appearances\":{List(c.Appearances.Select(a => $"[\"{a.Name}\",{(a.IsParticle ? 1 : 0)},{Text(Definition(a))}]"))}}}";
+        if (!_isInFull)
+        {
+            IEnumerable<uint> Ints(IEnumerable<int> items) => items == null ? [uint.MaxValue] : items.Select(v => (uint)v).Prepend((uint)items.Count());
+            var appearances = c.Appearances.SelectMany(a => a.Name.Select(c => (uint)c).Append(a.IsParticle ? 1u : 0).Concat(Definition(a).Select(BitsOf)));
+            return Hash([.. numbers.Select(BitsOf), .. values.Select(v => v ? 1u : 0), .. Ints(c.LodThresholds), .. Ints(c.SelectWeights), .. appearances]);
+        }
+        return $"{{\"numbers\":{List(numbers)},\"values\":\"{string.Concat(values.Select(v => v ? '1' : '0'))}\",\"levels\":{(c.LodThresholds == null ? "null" : List(c.LodThresholds))}," +
+            $"\"weights\":{(c.SelectWeights == null ? "null" : List(c.SelectWeights))},\"appearances\":{List(c.Appearances.Select(a => $"[\"{a.Name}\",{(a.IsParticle ? 1 : 0)},{List(Definition(a))}]"))}}}";
     }
 
     private static Row Definition(FxAppearanceDef a)

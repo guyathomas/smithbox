@@ -1,7 +1,7 @@
 //! Random numbers, noise, values and shapes, exactly where C# only adds and multiplies.
 
 use crate::snapshot::{is_close, number, Row};
-use crate::{lines, EFFECTS};
+use crate::{bits_of, hash as hash_of, lines, EFFECTS};
 use sb_fxmodel::fx_runtime::*;
 use sb_io::numerics::Matrix4x4;
 use sb_io::Vector3;
@@ -134,17 +134,16 @@ fn values_are_exact() {
         let appearance = &node.configs[0].appearances[line["action"].as_u64().unwrap() as usize];
         let FxAppearance::Billboard(def) = &appearance.content else { panic!("{line}") };
         let value = value_of(def, line["name"].as_str().unwrap()).as_ref();
-        let Some(expected) = line["bits"].as_array() else {
+        if line["bits"].is_null() {
             assert!(value.is_none(), "{line}");
             continue;
-        };
+        }
         let value = value.unwrap_or_else(|| panic!("no value: {line}"));
         assert_eq!(line["argument"], format!("{:?}", value.argument()), "{line}");
         assert_eq!(line["constant"], i32::from(value.is_constant()), "{line}");
-        for (expected, context) in expected.iter().zip(&contexts) {
-            let actual: Vec<_> = value.evaluate(context)[..value.components()].iter().map(|&v| hex(v)).collect();
-            assert_eq!(*expected, serde_json::json!(actual), "{line}");
-        }
+        let results: Vec<_> =
+            contexts.iter().flat_map(|context| value.evaluate(context).into_iter().take(value.components())).collect();
+        assert_eq!(line["bits"], hash_of(results.iter().copied().map(bits_of)), "{line}: {results:?}");
         count += 1;
     }
     assert!(count > 100);

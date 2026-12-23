@@ -1,7 +1,7 @@
 //! What the definition of an effect holds, also what isn't seen when it runs but the renderers read.
 
 use crate::snapshot::{is_close, number, Row};
-use crate::{hash, lines, EFFECTS};
+use crate::{bits_of, hash, lines, EFFECTS};
 use sb_fxmodel::fx_runtime::*;
 use serde_json::Value;
 
@@ -41,6 +41,10 @@ fn compare_node(name: &str, expected: &Value, node: &FxNodeDef) {
     assert_eq!(configs.len(), node.configs.len(), "{name}");
     for (expected, config) in configs.iter().zip(&node.configs) {
         assert!(config.source.is_some());
+        if expected.is_string() {
+            assert_eq!(*expected, hash(config_words(config)), "{name}: {config:?}");
+            continue;
+        }
         compare_row(name, &expected["numbers"], &config_row(config));
         assert_eq!(expected["values"], which_values(config), "{name}: {expected}");
         assert_eq!(expected["levels"], serde_json::json!(config.lod_thresholds), "{name}");
@@ -56,21 +60,25 @@ fn compare_node(name: &str, expected: &Value, node: &FxNodeDef) {
     }
 }
 
-/// The numbers, or a hash of them.
-fn compare_row(name: &str, expected: &Value, row: &Row) {
-    let Some(numbers) = expected.as_array() else {
-        let bits = |&v: &f32| {
-            if v == 0.0 {
-                0
-            } else if v.is_nan() {
-                1
-            } else {
-                v.to_bits()
-            }
-        };
-        assert_eq!(*expected, hash(row.0.iter().map(bits)), "{name}: {:?}", row.0);
-        return;
+/// All that is compared of a config, for those of which there is only a hash.
+fn config_words(config: &FxConfigDef) -> impl Iterator<Item = u32> {
+    let ints = |items: Option<&[i32]>| match items {
+        Some(items) => [items.len() as u32].into_iter().chain(items.iter().map(|&v| v as u32)).collect(),
+        None => vec![u32::MAX],
     };
+    let mut words: Vec<_> = config_row(config).0.into_iter().map(bits_of).collect();
+    words.extend(which_values(config).chars().map(|c| u32::from(c == '1')));
+    words.extend(ints(config.lod_thresholds.as_ref().map(<[i32; 5]>::as_slice)));
+    words.extend(ints(config.select_weights.as_deref()));
+    for appearance in &config.appearances {
+        words.extend(appearance.name.chars().map(u32::from).chain([appearance.is_particle.into()]));
+        words.extend(appearance_row(&appearance.content).0.into_iter().map(bits_of));
+    }
+    words.into_iter()
+}
+
+fn compare_row(name: &str, expected: &Value, row: &Row) {
+    let numbers = expected.as_array().unwrap();
     let is_same = numbers.len() == row.0.len()
         && numbers.iter().zip(&row.0).all(|(e, &a)| is_close(number(e), a.into(), number(e).abs(), 1e-5));
     assert!(is_same, "{name}: {expected} expected, but {:?}", row.0);

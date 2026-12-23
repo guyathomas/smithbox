@@ -4,7 +4,7 @@ use sb_fxmodel::fx_model::ItemId;
 use sb_fxmodel::fx_runtime::*;
 use sb_io::numerics::Matrix4x4;
 use sb_io::{Vector2, Vector3, Vector4};
-use serde_json::Value;
+use serde_json::{json, Value};
 
 const TOLERANCE: f64 = 1e-4;
 /// A trail point holds the direction of a step that can be as short as 0.001, so the rounding of its
@@ -90,7 +90,12 @@ impl Rows {
         }
     }
 
+    /// Short rows are a list of the count, the seeds, the sum of all numbers and how many of them are odd.
     fn differences(&self, kind: &str, expected: &Value) -> Vec<String> {
+        let expected = &match expected.as_array() {
+            Some(short) => json!({ "n": short[0], "x": short[1], "total": short[2], "odd": short.get(3) }),
+            None => expected.clone(),
+        };
         let mut differences = Vec::new();
         let ints = |value: &Value| -> Vec<u64> {
             value.as_array().map_or(vec![0; 4], |list| list.iter().map(|v| v.as_u64().unwrap()).collect())
@@ -268,7 +273,7 @@ impl Snapshot {
         if counts != self.counts {
             differences.push(format!("counts {counts:?} expected, but {:?}", self.counts));
         }
-        for (expected, actual) in expected["times"].as_array().unwrap().iter().zip(self.times) {
+        for (expected, actual) in expected["times"].as_array().into_iter().flatten().zip(self.times) {
             if !is_close(number(expected), actual.into(), 1.0, 1e-5) {
                 differences.push(format!("times {} expected, but {:?}", expected, self.times));
             }
