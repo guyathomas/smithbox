@@ -125,25 +125,30 @@ mod tests {
     use sb_containers::Game;
 
     use super::*;
-    use crate::testing;
+    use crate::work::Work;
+    use crate::{testing, GameReadProfile};
 
-    /// Every binding leads to one animation, whose blocks all start at the same place with a list of tracks without curves.
-    fn animation(bindings: u32, blocks: u32, tracks: u32) -> Vec<u8> {
+    /// Every binding leads to one animation, with blocks that start at these places in its curves.
+    fn animation(bindings: u32, blocks: &[u32], tracks: u32, curves: &[u8]) -> Vec<u8> {
         const COMPENDIUM: u64 = 0x45DC_5F39_AF7E_F4FB;
         const VARIANT: u32 = 0x10;
         const CONTAINER: u32 = 0x28;
         const BINDING: u32 = 0x80;
         const ANIMATION: u32 = 0xE0;
         const LISTS: u32 = 0x190;
+        const ONE: u32 = 1_f32.to_bits();
+        let count = blocks.len() as u32;
         let offsets = LISTS + bindings * 8;
-        let curves = offsets + blocks * 4;
+        let start = (offsets + count * 4).next_multiple_of(16);
 
-        let mut data = vec![0; (curves + tracks * 4) as usize];
+        let mut data = vec![0; start as usize];
+        data.extend(curves);
         let mut put = |at: u32, value: u32| data[at as usize..][..4].copy_from_slice(&value.to_le_bytes());
         let fields = ANIMATION + 0x18;
-        for (field, value) in [(0x08, tracks), (0x28, 1), (0x2C, blocks), (0x30, 2), (0x34, tracks * 4)] {
-            put(fields + field, value);
-        }
+        let numbers =
+            [(0x08, tracks), (0x28, 1), (0x2C, count), (0x30, 2), (0x34, tracks * 4), (0x3C, ONE), (0x40, ONE)];
+        numbers.iter().for_each(|(field, value)| put(fields + field, *value));
+        blocks.iter().zip(0..).for_each(|(block, index)| put(offsets + index * 4, *block));
         // Where the pointers are, with the number of the item they lead to
         let mut pointers = vec![(0, 2), (VARIANT + 0x10, 3), (CONTAINER + 0x38, 4), (BINDING + 0x20, 6)];
         pointers.extend([(fields + 0x48, 7), (fields + 0x58, 7), (fields + 0x88, 8)]);
@@ -159,8 +164,8 @@ mod tests {
             ("T*", LISTS, bindings),
             ("hkaAnimationBinding", BINDING, 1),
             ("hkaSplineCompressedAnimation", ANIMATION, 1),
-            ("int", offsets, blocks),
-            ("char", curves, tracks * 4),
+            ("int", offsets, count),
+            ("char", start, curves.len() as u32),
         ];
         let items = items.map(|(name, at, count)| {
             let number = names.iter().position(|known| *known == name).unwrap() as u32;
@@ -179,8 +184,44 @@ mod tests {
 
     #[test]
     fn a_file_that_leads_to_the_same_data_again_and_again_is_given_up() {
-        let read = |file: Vec<u8>| testing::read("HkxGameReader", Game::Er, "h000000.hkx", &file);
-        assert!(!read(animation(2, 3, 4)).unwrap().unwrap().broken);
-        assert!(matches!(read(animation(10_000, 10_000, 10_000)), Err(ReadError::Failed(_))));
+        let file = |bindings, tracks| animation(bindings, &[0], tracks, &vec![0; tracks as usize * 4]);
+        let small = testing::read("HkxGameReader", Game::Er, "h000000.hkx", &file(2, 4)).unwrap().unwrap();
+        assert_eq!(small.issues, []);
+        assert!(testing::gives_up("HkxGameReader", Game::Er, "h000000.hkx", &file(10_000, 10_000)));
+    }
+
+    #[test]
+    fn a_usual_animation_needs_little_of_the_work_that_a_file_may_take() {
+        // Every bone turns, and every fourth one moves too
+        const TRACKS: usize = 80;
+        let (mut blocks, mut curves) = (Vec::new(), Vec::new());
+        let curve = |curves: &mut Vec<u8>, points: u8, values: usize, point_size: usize| {
+            curves.extend([points - 1, 0, 3, 0, 0, 0]);
+            curves.extend(0..=points - 3);
+            curves.extend([points - 3; 3]);
+            let values = if values > 0 { curves.len().next_multiple_of(4) + values * 4 } else { curves.len() };
+            curves.resize((values + usize::from(points) * point_size).next_multiple_of(4), 0);
+        };
+        for _ in 0..8 {
+            let start = curves.len();
+            blocks.push(start as u32);
+            for track in 0..TRACKS {
+                curves.extend([1 << 2, if track % 4 == 0 { 0x70 } else { 0 }, 0xF0, 0]);
+            }
+            for track in 0..TRACKS {
+                let points = 4 + (track % 7) as u8;
+                if track % 4 == 0 {
+                    curve(&mut curves, points, 6, 3);
+                }
+                curve(&mut curves, points, 0, 5);
+            }
+        }
+        let file = animation(1, &blocks, TRACKS as u32, &curves);
+
+        let work = Work::new(file.len());
+        let mut report = GameReadReport::new("", GameReadProfile::of(Game::Er).unwrap(), "");
+        assert_eq!(HkxGameReader.check("h000000.hkx", GameFile::new(&file, &work), &mut report), Ok(()));
+        assert_eq!(report.issues, []);
+        assert_eq!(work.take(Work::LEAST + 4 * file.len() as i64), Ok(()));
     }
 }
