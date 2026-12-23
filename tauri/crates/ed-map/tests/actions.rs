@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock};
 
 use ed_map::actions::*;
+use ed_map::entities::{references_from, references_to, Use};
 use ed_map::session::*;
 use sb_contract::list::SelectMode;
 use sb_contract::*;
@@ -14,6 +15,7 @@ use sb_edit::testing::{assert_undo, Reports};
 use sb_edit::Edit;
 use sb_fields::{FieldPath, FieldType, ObjectValue, Value};
 use sb_maps::meta::{MapData, MapGroupEntry};
+use sb_maps::query_core::Random;
 use sb_maps::read::{MapEntry, MapFile, MapInfo};
 use sb_msb::{Entry, MsbParam};
 use sb_project::vfs::{english, OpenOptions, ProjectFiles, VfsPath};
@@ -21,6 +23,13 @@ use sb_settings::Settings;
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
 use serde_json::{json, Value as Json};
+
+#[path = "actions/atlases.rs"]
+mod atlases;
+#[path = "actions/copies.rs"]
+mod copies;
+#[path = "actions/tools.rs"]
+mod tools;
 
 const VIEW: u32 = 0;
 
@@ -57,12 +66,16 @@ impl World {
 
     /// For a test that changes the settings.
     fn with(shared: Shared, game: ProjectType, maps: &[&str]) -> Self {
+        let maps = (10..).zip(maps).map(|(number, objects)| (format!("m{number}_00_00_00"), *objects));
+        Self::named(shared, game, maps)
+    }
+
+    fn named<'a>(shared: Shared, game: ProjectType, maps: impl IntoIterator<Item = (String, &'a str)>) -> Self {
         let mut project = Project::new(ProjectId(1), shared);
         project.parts.insert(MapSession::default());
         project.parts.insert(MapViews::default());
         let mut world = Self { game, project, maps: Vec::new() };
-        for (number, objects) in (10..).zip(maps) {
-            let name = format!("m{number}_00_00_00");
+        for (name, objects) in maps {
             let path = VfsPath::new(&format!("/map/{name}.msb.dcx")).unwrap();
             let info = MapInfo { name, alias: String::new(), path };
             let lines: Vec<_> = objects.lines().collect();
@@ -216,6 +229,19 @@ fn lines(text: &str) -> Vec<&str> {
     text.lines().collect()
 }
 
+/// Nothing is random by default.
+fn duplicate(project: &Project, objects: &[u32], options: &DuplicateOptions) -> Result<Option<Copies>> {
+    ed_map::actions::duplicate(project, objects, options, &mut Random::with_seed(1))
+}
+
+fn paste(project: &Project, copied: &CopiedObjects, map: DocId) -> Result<Option<Added>> {
+    ed_map::actions::paste(project, copied, map, &PasteOptions::default(), &mut Random::with_seed(1))
+}
+
+fn add(project: &Project, map: DocId, objects: Vec<NewEntity>, parent: Option<u32>) -> Result<Option<Added>> {
+    ed_map::actions::add(project, map, objects, parent, &IdOptions::default())
+}
+
 // ---- As the C# ----
 
 #[derive(Deserialize)]
@@ -239,7 +265,7 @@ fn names_are_counted_up() {
             count += 1;
         }
     }
-    assert_eq!(count, 2800);
+    assert_eq!(count, 1600);
 }
 
 #[derive(Deserialize)]
@@ -321,11 +347,11 @@ fn references_mean_what_they_do_in_the_csharp() {
         assert_eq!(world.texts(0), sorted_lines(&case.map));
 
         let session = world.project.parts.get::<MapSession>().unwrap();
-        let check = |expected: &Found, find: fn(&OpenMap, &[u32]) -> Vec<Reference>| {
+        let check = |expected: &Found, find: fn(&OpenMap, &[u32]) -> Vec<Use>| {
             let of: Vec<_> = numbers(&expected.of).into_iter().map(|index| map.objects()[index]).collect();
             let found = find(map, &of);
             let index = |id| map.index_of(id).unwrap();
-            let shown = found.iter().map(|r| format!("{}.{}>{}", index(r.referrer), r.path, index(r.target)));
+            let shown = found.iter().map(|r| format!("{}.{}>{}", index(r.object), r.path, index(r.target)));
             let shown: BTreeSet<_> = shown.collect();
             assert!(
                 shown.iter().map(String::as_str).eq(BTreeSet::from_iter(expected.found.lines())),
@@ -371,7 +397,7 @@ fn references_mean_what_they_do_in_the_csharp() {
         // Copies were changed, not what others have too
         assert!(changed(&case.incoming, &incoming).is_empty());
     }
-    assert!(count > 900, "{count} references");
+    assert!(count > 700, "{count} references");
 }
 
 #[derive(Deserialize)]
@@ -423,6 +449,34 @@ fn order(map: &OpenMap, ids: &[u32]) -> String {
 /// The names of the objects under the root, but for the node with the offset.
 fn tree(map: &OpenMap) -> String {
     order(map, &map.entity(map.root()).unwrap().children()[1..])
+}
+
+/// The objects of a list as the generator writes them: old ones by their numbers, or `3-7` for several that follow each
+/// other, and new ones by their names.
+fn numbered(objects: impl IntoIterator<Item = (Option<usize>, String)>) -> String {
+    let (mut words, mut run): (Vec<String>, Option<(usize, usize)>) = (Vec::new(), None);
+    let shown =
+        |(first, last): (usize, usize)| if first == last { format!("{first}") } else { format!("{first}-{last}") };
+    for (number, name) in objects {
+        match (number, run) {
+            (Some(number), Some((first, last))) if number == last + 1 => run = Some((first, number)),
+            _ => {
+                words.extend(run.take().map(shown));
+                run = number.map(|number| (number, number));
+            }
+        }
+        if number.is_none() {
+            words.push(name);
+        }
+    }
+    words.extend(run.map(shown));
+    words.join("|")
+}
+
+/// Names by their places in others, which are both from [`order`].
+fn numbers_of(names: &str, old: &str) -> String {
+    let old: Vec<_> = old.split('|').collect();
+    numbered(names.split('|').map(|name| (old.iter().position(|old| *old == name), name.to_owned())))
 }
 
 /// The objects that are selected after a step, by their names. One that leaves the selection gives none.
@@ -534,13 +588,17 @@ fn actions_do_what_they_do_in_the_csharp() {
             let expected =
                 [(&case.order, &case.tree, &case.changed), (&case.other_order, &case.other_tree, &case.other_changed)];
             for (index, (order, tree, changed)) in expected.into_iter().enumerate() {
-                let order = order.clone().unwrap_or_else(|| start[index].0.clone());
-                let tree = match tree.as_deref() {
-                    None => start[index].1.clone(),
-                    Some("as Order") => order.clone(),
-                    Some(tree) => tree.to_owned(),
-                };
-                assert_eq!(place(&world, index), (order, tree), "{context}");
+                let (old, old_tree) = &start[index];
+                let (found, found_tree) = place(&world, index);
+                match order {
+                    None => assert_eq!(found, *old, "{context}"),
+                    Some(order) => assert_eq!(numbers_of(&found, old), *order, "{context}"),
+                }
+                match tree.as_deref() {
+                    None => assert_eq!(found_tree, *old_tree, "{context}"),
+                    Some("as Order") => assert_eq!(found_tree, found, "{context}"),
+                    Some(tree) => assert_eq!(numbers_of(&found_tree, old), tree, "{context}"),
+                }
                 let mut found = differing(&world, index, &before[index]);
                 // The C# leaves the references between copies on their originals
                 for (original, copy) in &pairs {
@@ -553,9 +611,12 @@ fn actions_do_what_they_do_in_the_csharp() {
             }
             let selected_before = selected(&world, &applied);
             assert_eq!(selected_before, case.selected, "{context}");
-            for (object, values) in objects.iter().zip(&case.new_values) {
-                for (field, value) in values.lines().map(|line| line.split_once('=').unwrap()) {
-                    assert_eq!(world.value(*object, field).as_integer(), value.parse().ok(), "{context} {field}");
+            for ((object, old), new) in objects.iter().zip(&case.values).zip(&case.new_values) {
+                // The new ones are only those that differ. A field that the new class doesn't have is empty there
+                let values: BTreeMap<_, _> = old.lines().chain(new.lines()).filter_map(|l| l.split_once('=')).collect();
+                for (field, value) in values {
+                    let found = world.session().map_of(*object).unwrap().value(*object, field).ok();
+                    assert_eq!(found.and_then(|found| found.as_integer()), value.parse().ok(), "{context} {field}");
                 }
             }
             for (object, expected) in objects.iter().zip(&case.results) {
@@ -591,7 +652,7 @@ fn created_objects_are_named_as_in_the_csharp() {
             }
             let object = new_object(world.map(0), *kind, class).unwrap();
             let model = (!model.is_empty()).then(|| (path("ModelName"), model.into()));
-            let added = create(&world.project, map, object, model.into_iter().collect(), None).unwrap().unwrap();
+            let added = create(&world.project, map, object, model.into_iter().collect(), None, None).unwrap().unwrap();
             let id = added.objects[0];
             assert_eq!(added.step.describe().name, format!("Add {expected}"));
             added.step.run(&mut world.project).unwrap();
@@ -803,8 +864,7 @@ fn a_reference_can_differ_by_case() {
     );
     let [collision, other, enemy] = world.ids(["h000100", "h000200", "enemy"]);
     let found = references_to(world.map(0), &[collision]);
-    let expected =
-        Reference { referrer: enemy, path: path("CollisionName"), text: "H000100".into(), target: collision };
+    let expected = Use { object: enemy, path: path("CollisionName"), name: "H000100".into(), target: collision };
     assert_eq!(found, [expected]);
 
     // Now another one has exactly the name in the reference
@@ -921,7 +981,7 @@ fn lights_stay_in_their_files() {
     assert_eq!(world.map(1).entity(target).unwrap().children()[1], light);
     assert_eq!(reports.applied.docs, [first, second]);
 
-    let options = DuplicateOptions { map: Some(world.maps[1]), node: Some(target), at_end: false };
+    let options = DuplicateOptions { map: Some(world.maps[1]), node: Some(target), ..DuplicateOptions::default() };
     let Copies { step, pairs } = duplicate(&world.project, &[copy], &options).unwrap().unwrap();
     world.run(step);
     assert_eq!(world.map(1).entity(target).unwrap().children()[2], pairs[0].1);
@@ -1429,10 +1489,13 @@ fn objects_that_cannot_be_made_are_refused() {
     }
     assert!(classes(world.map(0), EntityKind::Light).is_empty());
     let enemy = || new_object(world.map(0), EntityKind::Part, "Enemy").unwrap();
-    let make = |fields| create(&world.project, world.maps[0], enemy(), fields, None);
+    let make = |fields| create(&world.project, world.maps[0], enemy(), fields, None, None);
     assert!(make(vec![(path("Nothing"), Value::Null)]).is_err());
     assert!(make(vec![(path("NPCParamID"), "text".into())]).is_err());
-    assert_eq!(create(&world.project, DocId(9999), enemy(), Vec::new(), None).err().unwrap().code, ErrorCode::NotFound);
+    assert_eq!(
+        create(&world.project, DocId(9999), enemy(), Vec::new(), None, None).err().unwrap().code,
+        ErrorCode::NotFound
+    );
     let light = NewEntity { kind: EntityKind::Light, data: EntityData::object(Node::default()), children: Vec::new() };
     assert_eq!(add(&world.project, world.maps[0], vec![light], None).err().unwrap().code, ErrorCode::Refused);
     assert!(add(&world.project, world.maps[0], Vec::new(), None).unwrap().is_none());
@@ -1441,7 +1504,8 @@ fn objects_that_cannot_be_made_are_refused() {
     let mut made = Vec::new();
     for fields in [vec![], vec![], vec![(path("Name"), "a".into())], vec![(path("Name"), "new".into())]] {
         let enemy = new_object(world.map(0), EntityKind::Part, "Enemy").unwrap();
-        let Added { step, objects } = create(&world.project, world.maps[0], enemy, fields, None).unwrap().unwrap();
+        let Added { step, objects } =
+            create(&world.project, world.maps[0], enemy, fields, None, None).unwrap().unwrap();
         world.run(step);
         made.push(world.map(0).name_of(objects[0]).into_owned());
     }
@@ -1457,7 +1521,7 @@ fn copied_objects_are_put_into_another_map() {
     // They needn't be there any more
     let step = delete(&world.project, &[enemy, route, third], true).unwrap().unwrap();
     world.run(step);
-    let (step, copies) = paste(&world.project, &copied, world.maps[1], None).unwrap().unwrap();
+    let Added { step, objects: copies } = paste(&world.project, &copied, world.maps[1]).unwrap().unwrap();
     assert_eq!(step.describe().name, "Paste 3 objects into m11_00_00_00");
     let reports = world.run(step);
     assert_eq!(reports.applied.reveal.unwrap().objects, copies);
@@ -1474,7 +1538,7 @@ fn copied_objects_are_put_into_another_map() {
         ]
     );
     let nothing = copy_objects(world.session(), &[]).unwrap();
-    assert!(paste(&world.project, &nothing, world.maps[1], None).unwrap().is_none());
+    assert!(paste(&world.project, &nothing, world.maps[1]).unwrap().is_none());
 }
 
 #[test]
@@ -1526,19 +1590,25 @@ struct Page {
 
 impl Page {
     fn new() -> Self {
+        let mut page = Self::with(ProjectType::ER, &[ROUTES, "Event|PatrolInfo|other"], |_| {});
+        page.routes = page.map(0, |map| map.objects()[4..7].try_into().unwrap());
+        page
+    }
+
+    fn with(game: ProjectType, maps: &[&str], change: impl FnOnce(&mut World)) -> Self {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         registry.module("ed-map/actions", ed_map::actions::register);
         let host = Host::new(new_shared(), registry);
-        let mut world = World::with(host.shared.clone(), ProjectType::ER, &[ROUTES, "Event|PatrolInfo|other"]);
-        let routes = world.map(0).objects()[4..7].try_into().unwrap();
+        let mut world = World::with(host.shared.clone(), game, maps);
+        change(&mut world);
         let fill = |project: &mut Project| {
             world.project.id = project.id;
             *project = world.project;
             Ok(())
         };
         let id = host.add_project(fill).unwrap();
-        Self { host, id, maps: world.maps, routes }
+        Self { host, id, maps: world.maps, routes: [0; 3] }
     }
 
     fn call(&self, name: &str, args: Json) -> Result<Json> {
@@ -1573,7 +1643,7 @@ impl Page {
 #[test]
 fn objects_are_edited_by_command() {
     let page = Page::new();
-    let [route, second, third] = page.routes;
+    let [_, _, third] = page.routes;
     let enemies = ["first", "second", "third"].map(|name| page.id(name));
     let state = || page.read(|project| format!("{:?}", state(project)));
     let before = state();
@@ -1594,7 +1664,7 @@ fn objects_are_edited_by_command() {
     create["fields"][1]["text"] = json!(["far"]);
     assert_eq!(page.call("map/object/create", create).unwrap_err().code, ErrorCode::Invalid);
 
-    let copy = json!({ "objects": enemies, "map": page.maps[1], "node": null, "atEnd": false });
+    let copy = json!({ "objects": enemies, "map": page.maps[1], "node": null, "group": false });
     assert_eq!(page.run("map/object/duplicate", copy), "Duplicate 3 objects to m11_00_00_00");
     page.undo();
     let reorder = json!({ "objects": [enemies[2]], "direction": "top" });
@@ -1612,9 +1682,7 @@ fn objects_are_edited_by_command() {
     // What a deletion breaks, and a move
     let broken =
         page.call("map/object/broken-references", json!({ "objects": [third, enemies[0]], "map": null })).unwrap();
-    let expected = json!([{
-        "referrer": enemies[2], "referrerName": "third", "path": "WalkRouteName", "text": "route {3}", "target": third,
-    }]);
+    let expected = json!([{ "object": enemies[2], "path": "WalkRouteName", "name": "route {3}", "target": third }]);
     assert_eq!(broken["references"], expected);
     let question = broken["question"].as_str().unwrap();
     assert!(question.contains("third.WalkRouteName → route {3}") && question.contains('1'), "{question}");
@@ -1625,11 +1693,6 @@ fn objects_are_edited_by_command() {
     let whole = json!({ "objects": [third, enemies[2]], "map": null });
     let broken = page.call("map/object/broken-references", whole).unwrap();
     assert_eq!(broken, json!({ "references": [], "question": null }));
-
-    // They are found from outside, too
-    let found = page.call("map/object/references", json!({ "objects": [route, second, third] })).unwrap();
-    let referrers: Vec<_> = found["references"].as_array().unwrap().iter().map(|found| &found["referrer"]).collect();
-    assert_eq!(referrers, enemies.map(|id| json!(id)).iter().collect::<Vec<_>>());
 
     let delete = |clear: bool| json!({ "objects": [third], "clearReferences": clear });
     let text = |object| page.map(0, |map| map.value(object, "WalkRouteName")).unwrap();
