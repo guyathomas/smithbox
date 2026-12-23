@@ -9,12 +9,13 @@ use sb_params::format_f32;
 use sb_settings::settings::MaterialEditorSettings;
 use sb_settings::Localization;
 use serde::Serialize;
-use ts_rs::TS;
 
 use super::meta::MaterialMeta;
 use super::search::Search;
 use super::PropertySection;
-use crate::material::{is_blank, key_of, short_name, EntryList, EntryRef, Material, MaterialSource, Value, ValueType};
+use crate::material::{
+    is_blank, key_of, short_name, EntryList, EntryRef, Material, MaterialSource, ShaderInfo, Value, ValueType,
+};
 
 /// What a field shows.
 #[derive(Debug, Clone, PartialEq)]
@@ -28,7 +29,7 @@ pub enum Shown<'a> {
 }
 
 /// The decoration `material-entry` of a param, sampler or texture: what its menu needs.
-#[derive(Debug, Clone, Serialize, TS)]
+#[derive(Debug, Clone, Serialize)]
 pub struct EntryMark {
     pub list: EntryList,
     pub index: usize,
@@ -36,6 +37,14 @@ pub struct EntryMark {
     /// Against the entry of the game's material with the same name. It can be reverted when it is `Modified`. Always
     /// `None` when the material as a whole is new or as in the game.
     pub vanilla: VanillaStatus,
+}
+
+/// The decoration `material-uses` of a param, sampler or texture (`MaterialShaderPanel.DisplayUses`).
+#[derive(Debug, Clone, Serialize)]
+pub struct EntryUses {
+    /// The first use, with the number of the others: `Engine · Blend mode (+2)`.
+    pub text: String,
+    pub all: Vec<String>,
 }
 
 /// The fields of a material but its lists, in the order of C#.
@@ -86,6 +95,7 @@ pub struct Grid<'a> {
     pub settings: &'a MaterialEditorSettings,
     pub meta: &'a MaterialMeta,
     pub material: &'a Material,
+    pub shader: ShaderInfo,
     /// The game's, when the project changed it.
     pub vanilla: Option<&'a Material>,
     pub search: Option<Search>,
@@ -203,6 +213,12 @@ impl Grid<'_> {
             ..PropertyRow::new(format!("{}[{index}]", list.name()), Widget::Group, class)
         };
         row.cells[0].differs = matches!(status, VanillaStatus::Added | VanillaStatus::Modified);
+        let uses: Vec<_> = self.shader.uses(entry).iter().map(|of| of.text(&self.shader, self.words)).collect();
+        if let Some(first) = uses.first() {
+            let others = uses.len() - 1;
+            let text = if others == 0 { first.clone() } else { format!("{first} (+{others})") };
+            row.decorations.push(custom("material-uses", &EntryUses { text, all: uses }));
+        }
         let fields = entry_fields(entry);
         row.children = fields.len() as u32;
         self.mark_type(&mut row, &format!("{}.{class}", self.source().name()));

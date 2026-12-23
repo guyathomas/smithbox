@@ -4,6 +4,8 @@ using StudioCore;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MaterialEditor;
+using StudioCore.Interface;
+using StudioCore.Renderer;
 using System.Collections;
 using System.Numerics;
 using System.Reflection;
@@ -19,7 +21,7 @@ namespace Smithbox.Parity.VisualMaterialCoreFixtures;
 /// <summary>
 /// Materials, and what C# says of them: signatures, JSON, checks, kinds, searches (materials.json); small projects of
 /// several games with what C# loads, the edits made with its actions, and the files it saves (project_*.json); and what
-/// its scans find in models and textures (scans.json). File contents are in Base64.
+/// its scans find in models and textures (names.json). What it knows of each shader in the tables is in shaders.json. File contents are in Base64.
 /// </summary>
 public sealed class VisualMaterialCore : IFixtureGenerator
 {
@@ -32,6 +34,7 @@ public sealed class VisualMaterialCore : IFixtureGenerator
         var materials = Enumerable.Range(0, 18).Select(i => i % 2 == 0 ? (object)Make.Mtd(random) : Make.Matbin(random)).ToList();
         fixtures.Json("core/materials.json", Describe.All(materials, random, 60));
         fixtures.Json("core/names.json", Names.All(random));
+        fixtures.Json("core/shaders.json", Shaders.All());
         fixtures.Bytes("core/Usage.json", Encoding.UTF8.GetBytes(Cache(typeof(MaterialUsage), new
         {
             ScannedAt = "2026-01-02T03:04:05.1234567Z", Containers = 3, Flvers = 2, Uses = new Dictionary<string, object>
@@ -78,6 +81,8 @@ public sealed class VisualMaterialCore : IFixtureGenerator
         CFG.Current.Project.Project_Scan_Directory_For_Additions = true;
         // That is a tool of its own, and the projects here have a damaged file
         CFG.Current.Project.Project_Check_Files_On_Save = false;
+        LOC.Setup();
+        LOC.Load();
         StudioCore.Smithbox.SbLoggerFactory ??= LoggerFactory.Create(b => b.AddProvider(new ErrorLog()));
     }
 
@@ -466,8 +471,8 @@ public static class Names
     public static IEnumerable<byte[]> Packed()
     {
         BinderFile[] files = [new(Binder.FileFlags.Flag1, 0, "aeg_a.tpf.dcx", Array.Empty<byte>()), new(Binder.FileFlags.Flag1, 1, @"N:\x\AEG_N.tpf", Array.Empty<byte>())];
-        new BXF3 { Files = [.. files] }.Write(out byte[] old, out _);
-        new BXF4 { Files = [.. files] }.Write(out byte[] current, out _);
+        new BXF3 { Version = "07D7R6", Files = [.. files] }.Write(out byte[] old, out _);
+        new BXF4 { Version = "07D7R6", Files = [.. files] }.Write(out byte[] current, out _);
         return [old, current, old[..0x30], current[..0x50], Encoding.ASCII.GetBytes("BHFx"), Encoding.ASCII.GetBytes("BND4")];
     }
 }
@@ -568,7 +573,7 @@ public sealed class Project
         byte[] Bind(params (string name, byte[] bytes)[] files)
         {
             var entries = files.Select((f, i) => new BinderFile(Binder.FileFlags.Flag1, i, f.name, f.bytes)).ToList();
-            return IsOld ? new BND3 { Files = entries, BigEndian = Game == ProjectType.DES, BitBigEndian = Game == ProjectType.DES }.Write(Compression) : new BND4 { Files = entries }.Write(Compression);
+            return IsOld ? new BND3 { Files = entries, Version = "07D7R6", BigEndian = Game == ProjectType.DES, BitBigEndian = Game == ProjectType.DES }.Write(Compression) : new BND4 { Files = entries, Version = "07D7R6" }.Write(Compression);
         }
         var isBig = Game == ProjectType.DES;
         var body = Names.Flver(isBig, !isBig, 1, @"N:\x\c1000_Body.mtd", @"N:\x\C1000_BODY.matxml", @"N:\x\Glow.mtd", "");
@@ -585,7 +590,7 @@ public sealed class Project
         Put("parts/bd_m_1000.partsbnd.dcx", Bind(("bd_m_1000.flver", Names.Flver(false, true, 0, "new.matxml", "Glow.mtd")), ("broken.flver", [1, 2, 3]), ("bd_m_1000.tpf", Names.Tpf(0, 0, 1, true, "mine", "new_a"))));
         Put("chr/c1000.texbnd.dcx", Bind(("c1000.tpf", tpf)));
         Put("parts/common_body.tpf.dcx", DCX.Compress(Names.Tpf(0, 0, 0, false, "systex_dummyburn_em"), Compression));
-        new BXF4 { Files = [new(Binder.FileFlags.Flag1, 0, "aeg007_001_A.tpf.dcx", DCX.Compress(Names.Tpf(0, 0, 1, false, "aeg007_001_A"), Compression))] }.Write(out byte[] header, out byte[] data);
+        new BXF4 { Version = "07D7R6", Files = [new(Binder.FileFlags.Flag1, 0, "aeg007_001_A.tpf.dcx", DCX.Compress(Names.Tpf(0, 0, 1, false, "aeg007_001_A"), Compression))] }.Write(out byte[] header, out byte[] data);
         Put("map/m10/m10_0000.tpfbhd", header);
         Put("map/m10/m10_0000.tpfbdt", data);
     }
@@ -631,7 +636,9 @@ public sealed class Project
         Set("Textures", textures);
         vanilla.WaitUntilReady().Wait();
         var before = Dump(bank, vanilla, editor);
-        var missing = bank.BindersInLoadOrder().SelectMany(b => b.GetFiles()).Select(f => (f.Key, Missing: Describe.Missing(bank, MaterialVanilla.MaterialOf(f)))).Where(m => m.Missing.Length > 0).Select(m => new { m.Key, m.Missing }).ToArray();
+        // Without the values: when as many materials have one as another, it is by chance which of them C# takes
+        string[] Names(string[] missing) => missing.Select(m => string.Join("|", m.Split('|')[..2])).Order(StringComparer.Ordinal).ToArray();
+        var missing = bank.BindersInLoadOrder().SelectMany(b => b.GetFiles()).Select(f => (f.Key, Missing: Describe.Missing(bank, MaterialVanilla.MaterialOf(f)))).Where(m => m.Missing.Length > 0).Select(m => new { m.Key, Missing = Names(m.Missing) }).ToArray();
 
         usage.StartScan();
         textures.StartScan();
@@ -732,6 +739,9 @@ public sealed class Steps(MaterialEditorScreen editor, MaterialBank bank, Materi
     private void Set(MaterialFileWrapper file, string path, object value)
     {
         var (owner, property, index) = Find(MaterialVanilla.MaterialOf(file), path);
+        // The editor makes no step of an edit that changes nothing
+        if (MaterialEntries.ValueText(property.GetValue(owner)) == MaterialEntries.ValueText(value))
+            return;
         EditorAction action = MatParamTypeChange.Handles(owner, property.Name) ? new MatParamTypeChange(file, owner, Enum.Parse(property.PropertyType, (string)value))
             : MatKeyedTextChange.Handles(owner, property.Name) ? new MatKeyedTextChange(file, owner, property, (string)value)
             : new MatPropertyChange(null, file, property, owner, value, index);
@@ -762,7 +772,7 @@ public sealed class Steps(MaterialEditorScreen editor, MaterialBank bank, Materi
             if (isMtd)
             {
                 Set(first, "Textures[0].UVNumber", 3);
-                Set(first, "Textures[0].Extended", true);
+                Set(first, "Textures[1].Extended", false);
             }
             else
             {
@@ -822,5 +832,105 @@ public sealed class Steps(MaterialEditorScreen editor, MaterialBank bank, Materi
             Undo();
         }
         return Done;
+    }
+}
+
+/// <summary>What C# tells about the shaders that the tables of the program know.</summary>
+public static class Shaders
+{
+    /// <summary>How many shaders one hash is of.</summary>
+    private const int Group = 50;
+
+    public static object All()
+    {
+        var games = new SortedDictionary<string, object>(StringComparer.Ordinal);
+        var shown = new List<object>();
+        foreach (var game in Enum.GetValues<ProjectType>())
+        {
+            var table = Table(game);
+            var known = Known(table);
+            if (known.Count == 0)
+                continue;
+            var texts = known.Select(k => Dump(MaterialShaderInfo.Build(table, $@"N:\X\{k.shader}.spx", k.permutation))).ToList();
+            games[$"{game}"] = new { Shaders = known.Count, Hashes = texts.Chunk(Group).Select(g => Hash(string.Concat(g))).ToArray() };
+            // The ones with the most to tell, of every section
+            shown.AddRange(known.Zip(texts).GroupBy(k => string.Join(",", Sections(k.Second))).OrderByDescending(g => g.Key.Length).Take(4).Select(g => g.MaxBy(k => k.Second.Length)).Select(k => Shown(game, table, k.First)));
+        }
+        float[] numbers = [0, -0.0f, 1, 0.1f, 0.0004999f, 0.0005f, -0.0005f, -0.0004f, 0.00051f, 1.0005f, 2.4995f, 2.5005f, 1234.5678f, 12345.678f, 123456.78f, 1234567.8f, 12345678, 123456789, 1e20f, 3.4028235e38f, 1e-45f, 0.9995f, 0.99949f, 999.9996f, -7.25f, 1.0f / 3,
+            float.NaN, float.PositiveInfinity, float.NegativeInfinity, 0.0015f, 0.0025f, 16.0625f, 16.0615f, 4.0005f];
+        return new { Games = games, Shown = shown, Numbers = numbers.Select(n => new[] { $"{BitConverter.SingleToUInt32Bits(n)}", $"{n:0.###}" }).ToArray() };
+    }
+
+    private static MaterialShaderTable Table(ProjectType game)
+    {
+        var data = new MaterialData(new ProjectEntry { Descriptor = new ProjectDescriptor { ProjectType = game } });
+        var load = typeof(MaterialData).GetMethod("LoadShaderTable", BindingFlags.NonPublic | BindingFlags.Instance);
+        var table = ((Task<MaterialShaderTable>)load.Invoke(data, null)).Result;
+        // In Rust these don't have the order of the file, which only decides the order in which a param's uses are listed
+        static Dictionary<K, V> Sorted<K, V>(Dictionary<K, V> map, IComparer<K> order) => map.OrderBy(e => e.Key, order).ToDictionary(e => e.Key, e => e.Value);
+        foreach (var key in table.TextureInputs.Keys.ToList())
+            table.TextureInputs[key] = Sorted(table.TextureInputs[key], Comparer<int>.Default);
+        foreach (var key in table.Metallic.Keys.ToList())
+            table.Metallic[key] = Sorted(table.Metallic[key], Comparer<int>.Default);
+        foreach (var entry in table.Shaders.Values)
+            (entry.Params, entry.Textures) = (Sorted(entry.Params, StringComparer.Ordinal), Sorted(entry.Textures, StringComparer.Ordinal));
+        return table;
+    }
+
+    /// <summary>Every shader of the tables with every permutation, one of which nothing says anything.</summary>
+    private static List<(string shader, int permutation)> Known(MaterialShaderTable table)
+    {
+        object[] sections = [table.Shaders, table.TextureGroups, table.TextureInputs, table.Blends, table.Details, table.Magma, table.Water, table.Fur, table.Metallic, table.UvSets, table.EmissiveMasks];
+        return sections.SelectMany(s => ((IDictionary)s).Keys.Cast<string>()).Select(k => k.Split('@')).SelectMany(k => k.Length > 1 ? new[] { (k[0], int.Parse(k[1])), (k[0], 7) } : [(k[0], 0)])
+            .Distinct().OrderBy(k => k.Item1, StringComparer.Ordinal).ThenBy(k => k.Item2).ToList();
+    }
+
+    private static string Dump(MaterialShaderInfo info)
+    {
+        string Uses(List<MaterialShaderUse> uses) => string.Join("; ", uses.Select(u => $"{u.Section} {u.Detail} {u.Slot}"));
+        var text = new StringBuilder($"{info.ShaderName} {info.Known} {info.Deformer}\n");
+        foreach (var (name, uses) in info.ParamUses)
+            text.Append($"{name}: {Uses(uses)}\n");
+        foreach (var (slot, uses) in info.SlotUses.OrderBy(s => s.Key))
+            text.Append($"{slot}: {Uses(uses)}\n");
+        foreach (var (slot, group) in info.SlotGroups.OrderBy(s => s.Key))
+            text.Append($"{slot} {group}\n");
+        foreach (var (slot, set) in info.SlotUvSets.OrderBy(s => s.Key))
+            text.Append($"{slot} set {set}\n");
+        return text.ToString();
+    }
+
+    private static IEnumerable<string> Sections(string dump) =>
+        new[] { "Deformer", "TextureInput", "Blend", "Detail", "Magma", "Water", "Fur", "Metallic", "EmissiveMask", " set " }.Where(s => dump.Contains($"{s} ") || s == " set " && dump.Contains(s));
+
+    private static string Hash(string text) => $"{text.Aggregate(0xcbf29ce484222325, (hash, c) => (hash ^ c) * 0x100000001b3):x16}";
+
+    /// <summary>What the editor shows for a material with this shader (MaterialShaderPanel, whose table isn't apart from its drawing).</summary>
+    private static object Shown(ProjectType game, MaterialShaderTable table, (string shader, int permutation) of)
+    {
+        var info = MaterialShaderInfo.Build(table, of.shader, of.permutation);
+        var random = new Random(of.shader.Length);
+        var names = info.ParamUses.Keys.Take(12).Select((n, i) => i % 3 == 0 ? $"M_{i}__{n}" : i % 3 == 1 ? n : n.ToUpperInvariant())
+            .Concat(info.SlotGroups.Values.Distinct().Take(5).Select(g => $"{g}_CommonUV-UVParam")).Concat(["g_BlendMode", "g_TexScroll_0", "g_Other", "group_x_CommonUV-UVParam", ""]).ToList();
+        var material = new MATBIN { ShaderPath = $@"N:\X\{of.shader}.spx", SourcePath = "" };
+        material.Params = names.Select((n, i) => new MATBIN.Param { Name = n, Type = MATBIN.ParamType.Float2, Value = new[] { Make.Float(random), i + 0.5f } }).ToList();
+        material.Params.Add(new MATBIN.Param { Name = "GXFT_SATStaticSwitch", Type = MATBIN.ParamType.Int, Value = of.permutation });
+        material.Samplers = info.SlotUses.Keys.Concat([91, 2]).Select((s, i) => new MATBIN.Sampler { Type = $"{of.shader}__snp_Texture2D_{s}_Map_{i}", Path = "" }).Where((_, i) => i % 4 != 1).ToList();
+
+        var value = typeof(MaterialShaderPanel).GetMethod("ParamValue", BindingFlags.NonPublic | BindingFlags.Static);
+        var bySlot = material.Samplers.Select(s => s.Type).GroupBy(MaterialShaderInfo.SlotOf).ToDictionary(g => g.Key, g => g.First());
+        var slots = info.SlotGroups.Keys.Concat(info.SlotUses.Keys).Concat(bySlot.Keys).Distinct().OrderBy(x => x).ToList();
+        string Describe(MaterialShaderUse use) => MaterialShaderPanel.Describe(info, use);
+        return new
+        {
+            Game = $"{game}", Data = Convert.ToBase64String(material.Write()),
+            Slots = slots.Select(slot =>
+            {
+                var group = info.SlotGroups.GetValueOrDefault(slot);
+                var uses = info.UsesOfSlot(slot).Select(Describe).Concat(info.ParamUses.SelectMany(kv => kv.Value.Where(u => u.Slot == slot).Select(u => $"{Describe(u)}: {kv.Key}"))).Distinct();
+                return new object[] { slot, bySlot.GetValueOrDefault(slot), group, group == null ? null : value.Invoke(null, [material, $"{group}_CommonUV-UVParam"]), info.SlotUvSets.GetValueOrDefault(slot), string.Join("; ", uses) };
+            }).ToArray(),
+            Uses = material.Params.Select(p => info.UsesOfParam(p.Name)).Concat(material.Samplers.Select(s => info.UsesOfSlot(MaterialShaderInfo.SlotOf(s.Type)))).Select(uses => uses.Select(Describe).ToArray()).ToArray()
+        };
     }
 }

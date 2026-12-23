@@ -2,6 +2,7 @@
 
 mod checks;
 mod search;
+mod shader;
 mod transfer;
 
 use sb_contract::list::VanillaStatus;
@@ -17,6 +18,7 @@ use crate::scans::MaterialUsage;
 
 pub use checks::{check_file, CheckMaterials, CheckResults, CheckScope, FileProblem, MaterialProblem};
 pub use search::{MassEdit, ReplacePaths, ReplaceValues, SearchHit, SearchMaterials, SearchResults};
+pub use shader::{MaterialShader, MaterialSlot};
 pub use transfer::{ExportFile, ExportModified, Exported, ImportFile, OfEntryText};
 
 pub(crate) use search::LastSearches;
@@ -26,6 +28,7 @@ pub fn register(r: &mut Registry) {
     r.query("material/file", file);
     checks::register(r);
     search::register(r);
+    shader::register(r);
     transfer::register(r);
 }
 

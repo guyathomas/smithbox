@@ -7,6 +7,7 @@
 //! What the page draws itself comes as a `Custom` decoration:
 //!
 //! - `material-entry`, at each param, sampler or texture, for its menu: [`EntryMark`];
+//! - `material-uses`, at an entry that the shader is known to use, or that the renderer reads: [`EntryUses`];
 //! - `material-fix-key`, at a key that doesn't fit its text: `material/entry/fix-key` with the path of the row corrects it;
 //! - `material-texture`, at a path: the name of its texture, for `material/textures/find` and `material/textures/preview`;
 //! - `material-type`: the C# name of the type, with the setting for a type column.
@@ -27,9 +28,10 @@ use ts_rs::TS;
 
 use crate::bank::{MaterialBank, VanillaMaterials};
 use crate::edit::MaterialViews;
+use crate::material::ShaderInfo;
 
 pub use meta::MaterialMeta;
-pub use rows::EntryMark;
+pub use rows::{EntryMark, EntryUses};
 
 /// The fields of the material itself and its params.
 pub const PARAMETERS: &str = "material/parameters";
@@ -66,7 +68,8 @@ fn file_of(target: &Target) -> Result<u32> {
 
 impl PropertyProvider for MaterialProperties {
     fn rows(&self, project: &Project, target: &Target, open: &[String]) -> Result<Vec<PropertyRow>> {
-        let (binder, file, material) = project.parts.get::<MaterialBank>()?.material(file_of(target)?)?;
+        let bank = project.parts.get::<MaterialBank>()?;
+        let (binder, file, material) = bank.material(file_of(target)?)?;
         // The view can have been closed
         let views = project.parts.get::<MaterialViews>()?;
         let view = target.view.and_then(|view| views.get(view).ok());
@@ -75,6 +78,7 @@ impl PropertyProvider for MaterialProperties {
             settings: &project.shared.get::<Settings>().material_editor,
             meta: project.parts.get::<MaterialMeta>()?,
             material,
+            shader: ShaderInfo::of(material, bank.shaders()),
             vanilla: project.parts.get::<VanillaMaterials>()?.modified(binder, file).map(|material| &**material),
             search: search::Search::new(view.map(|view| view.search(self.0))),
             closed: open.iter().map(String::as_str).collect(),

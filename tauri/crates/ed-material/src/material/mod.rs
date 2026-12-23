@@ -7,6 +7,7 @@ mod keys;
 mod kinds;
 mod names;
 mod query;
+mod shader;
 mod templates;
 mod value;
 
@@ -24,6 +25,7 @@ pub use keys::key_of;
 pub use kinds::MaterialKinds;
 pub use names::{find_name, name_key, same_name, short_name, with_short_name};
 pub use query::{replace_in_path, Comparison, MaterialQuery, ValueOperation};
+pub use shader::{tiling_param, ShaderInfo, ShaderSlot, ShaderUse};
 pub use templates::{TemplateEntry, Templates};
 pub use value::{Value, ValueType};
 

@@ -175,6 +175,40 @@ path: string, comparison: Comparison,
 exact: boolean, };
 
 /**
+ * What the Shader Information tool shows, but for the missing entries, which `material/file` has.
+ */
+export type MaterialShader = { 
+/**
+ * The short name of the shader. Empty without one.
+ */
+name: string, 
+/**
+ * Whether the program knows what this shader does.
+ */
+isKnown: boolean, 
+/**
+ * How it moves the vertices. Null when it doesn't.
+ */
+deformer: string | null, slots: Array<MaterialSlot>, version: number, docs: Array<DocId>, };
+
+/**
+ * A texture slot of the shader or of the material.
+ */
+export type MaterialSlot = { slot: number, 
+/**
+ * The type of the material's sampler or texture. Null when the material has nothing for the slot.
+ */
+sampler: string | null, 
+/**
+ * The UV group of the slot, and the material's param that tiles it.
+ */
+group: string | null, tilingParam: string | null, 
+/**
+ * The value of that param. Null when the material doesn't have it.
+ */
+tiling: string | null, uvSet: string | null, uses: Array<string>, };
+
+/**
  * Which of the two formats a material has. The games up to Sekiro have MTDs, the later ones MATBINs, some both.
  */
 export type MaterialSource = "MTD" | "MATBIN";
@@ -259,6 +293,7 @@ export const kinds = {
   'material/search': 'task',
   'material/search/edit-values': 'edit',
   'material/search/edit-paths': 'edit',
+  'material/shader': 'query',
   'material/file/json': 'query',
   'material/entry/json': 'query',
   'material/file/export': 'task',
@@ -273,6 +308,7 @@ declare module '$lib/api' {
     'material/file': { args: OfFile; result: MaterialInfo }
     'material/search/edit-values': { args: ReplaceValues; result: MassEdit }
     'material/search/edit-paths': { args: ReplacePaths; result: MassEdit }
+    'material/shader': { args: OfFile; result: MaterialShader }
     'material/file/json': { args: OfFile; result: string }
     'material/entry/json': { args: OfEntryText; result: string }
     'material/modified-count': { args: OfBinder; result: number }

@@ -12,9 +12,10 @@ mod vanilla;
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
-use sb_contract::{AppError, DocId, Part, Registry, Result};
+use sb_contract::{AppError, DocId, Part, ProjectType, Registry, Result};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::Text;
+use sb_resources::material_definitions::{shader_table, MaterialDefinition, ShaderTable};
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
@@ -33,8 +34,9 @@ pub fn register(r: &mut Registry) {
 }
 
 /// The materials of an open project.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct MaterialBank {
+    game: ProjectType,
     /// The MTDs before the MATBINs, each in the order in which their names override each other.
     binders: Vec<Binder>,
     lookup: OnceLock<Lookup>,
@@ -53,14 +55,14 @@ struct Lookup {
 /// What has a short name.
 #[derive(Debug, Default)]
 struct Named {
-    /// The one that models get: the last one. `None` when it can't be read.
-    file: Option<u32>,
+    /// Those that can be read. Models get the last one.
+    files: Vec<u32>,
     binders: Vec<usize>,
 }
 
 impl MaterialBank {
-    fn new(binders: Vec<Binder>) -> Self {
-        Self { binders, lookup: OnceLock::new() }
+    fn new(game: ProjectType, binders: Vec<Binder>) -> Self {
+        Self { game, binders, lookup: OnceLock::new() }
     }
 
     pub fn binders(&self) -> &[Binder] {
@@ -83,7 +85,7 @@ impl MaterialBank {
                         named.binders.push(at);
                     }
                     if file.material().is_some() {
-                        named.file = Some(file.id);
+                        named.files.push(file.id);
                     }
                 }
             }
@@ -110,7 +112,7 @@ impl MaterialBank {
 
     /// The file that models get for a short name, of one kind.
     pub fn file_named(&self, source: MaterialSource, name: &str) -> Option<u32> {
-        self.named(source, name)?.file
+        self.named(source, name)?.files.last().copied()
     }
 
     /// The file that the path of a material in a model means. A MATBIN wins over an MTD.
@@ -118,6 +120,28 @@ impl MaterialBank {
         let name = short_name(path);
         let file = |source| self.file_named(source, name);
         file(MaterialSource::Matbin).or_else(|| file(MaterialSource::Mtd))
+    }
+
+    /// What the renderer does with the material of a short name, `None` without one (`MaterialBank.GetDefinition`). It is
+    /// made anew each time, which takes a few microseconds, so that it always fits what is edited.
+    pub fn definition(&self, name: &str) -> Option<MaterialDefinition> {
+        let material = |source| {
+            let files = self.named(source, name)?.files.iter().rev().filter_map(|file| self.material(*file).ok());
+            // C# tells upper and lower case apart here, though not where it looks for the file of a material
+            let mut files: Vec<_> =
+                files.map(|(_, file, material)| (short_name(&file.key) == name, material)).collect();
+            files.sort_by_key(|(is_exact, _)| !is_exact);
+            files.first().map(|(_, material)| *material)
+        };
+        match &**material(MaterialSource::Matbin).or_else(|| material(MaterialSource::Mtd))? {
+            Material::Matbin(matbin) => Some(MaterialDefinition::from_matbin(name, matbin, self.shaders())),
+            Material::Mtd(mtd) => Some(MaterialDefinition::from_mtd(name, mtd, self.shaders(), self.game)),
+        }
+    }
+
+    /// What is known about the shaders of the game. Loading the materials has read it.
+    pub fn shaders(&self) -> &'static ShaderTable {
+        shader_table(self.game)
     }
 
     /// Whether any file has this short name, also one that can't be read. Models can reach only one of them.

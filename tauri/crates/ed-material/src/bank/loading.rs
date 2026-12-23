@@ -10,6 +10,7 @@ use sb_edit::{wait_for_saves, DocKey, Edit, UnsavedRule};
 use sb_project::project_model::FileKind;
 use sb_project::project_model::{self, ProjectModel};
 use sb_project::vfs::{FileSystem, Source, Text, VfsPath};
+use sb_resources::material_definitions::shader_table;
 use sb_settings::{Localization, Settings};
 
 use super::binder::{Binder, Content};
@@ -46,7 +47,8 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         let model = project.parts.get::<ProjectModel>()?.clone();
         Ok((model, shared.get::<Settings>(), text_of(shared.get::<Localization>())))
     })?;
-    let containers = Containers::new(model.descriptor.project_type, &settings)?;
+    let game = model.descriptor.project_type;
+    let containers = Containers::new(game, &settings)?;
     let reading = Reading { containers, text: &text, cx };
 
     let mut wanted: Vec<_> = [(MaterialSource::Mtd, FileKind::Mtds), (MaterialSource::Matbin, FileKind::Matbins)]
@@ -79,11 +81,13 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         }
     });
     cx.progress(2, 3)?;
+    // Read here once, so that no command has to
+    shader_table(game);
 
     let templates = Templates::new(binders.iter().flat_map(|binder| binder.files()).filter_map(|file| file.material()));
     let (meta, usage, textures) =
         (MaterialMeta::load(&text), MaterialUsage::load(&model, &text), TextureIndex::load(&model, &text));
-    let mut read = Some((MaterialBank::new(binders), VanillaMaterials::new(&vanilla)));
+    let mut read = Some((MaterialBank::new(game, binders), VanillaMaterials::new(&vanilla)));
     cx.edit(|project| {
         if project.is_saving() {
             return Err(AppError::conflict("The project is being saved"));

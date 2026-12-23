@@ -12,8 +12,7 @@ mod usage;
 
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::{Bytes, Event, Project, Registry, Result, TaskContext};
-use sb_project::project_model::FileKind;
-use sb_project::project_model::ProjectModel;
+use sb_project::project_model::{FileKind, ProjectModel};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
