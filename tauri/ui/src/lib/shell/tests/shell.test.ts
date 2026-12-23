@@ -64,7 +64,8 @@ const show = async (editor: string, first: string) => {
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 
 const contains = (locator: Locator, text: string) =>
-  vi.waitFor(() => expect(locator.element().textContent).toContain(text))
+  // The component may still be loading, which takes long beside a build
+  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
 
 function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
   const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })

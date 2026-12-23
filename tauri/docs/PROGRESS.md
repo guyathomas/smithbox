@@ -64,8 +64,14 @@ the end of [wave-1.md](wave-1.md).
 | Text backend and MCP server | script-text-core, core-mcp-host | started |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | started |
 | Map loading (wave 3) | map-read, map-meta, map-query-core | started |
+| Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
+| Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
+| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
 
-Shared by several streams and merged: the arithmetic of .NET's `System.Numerics`, `sb_io::numerics` (#9).
+Shared by several streams:
+
+- The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
+- Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: #12
 
 ## Never tried yet
 
@@ -100,4 +106,5 @@ Last run on Windows that passed: 2026-12-23, #10.
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
 | Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
+| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate) | param-references, wave 3 |
 | References to a renamed map event must follow the new name | map-entities, wave 3 |
