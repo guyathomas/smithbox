@@ -39,6 +39,7 @@ Code that is wrong without a warning (`is_incomplete` says false):
 - **Where:** CLOSURE, up-values that are up-values of the enclosing function as well **Problem:** They are taken for registers of the enclosing function: in `deep` the function within a function assigns a parameter to itself. If that register has no value the whole file fails with "The given key 'REG1' was not present in the dictionary." A comment in the C# says that this case wasn't known. **Handled by:** Same, fixture `deep`.
 - **Where:** VARARG **Problem:** It assigns B registers, but if it is as in Lua 5.1, B is one more than the count. `local a, b = ...` gets a third local. **Handled by:** Same text kept.
 - **Where:** Values made with `and`/`or` **Problem:** `a = b and 1 or 2` becomes an `if` whose branches leave out the code after it in one of the cases. **Handled by:** Same text kept, fixture `values`.
+- **Where:** A local table that is put into itself (`local M = {} M.__index = M`) **Problem:** The element goes into the constructor, where the table has no value yet: `local f0_local0 = {__index = f0_local0}`, or `M = {__index = REG0}` with a name that doesn't exist. With more of them the C# can end the process with a stack overflow. **Handled by:** Same text kept. Instead of the overflow Rust returns "The function is nested too deeply." (Found by the check.)
 - **Where:** Strings **Problem:** Printed without escapes, and any string key as `.key` (as for Lua 5.0). They are read as UTF-8, so Shift-JIS strings would become U+FFFD. **Handled by:** Same text kept, fixture `strings`.
 
 Files that fail as a whole:
@@ -62,6 +63,7 @@ Smaller ones:
 - Everything in `luadec.md`, "Deliberate differences", applies here: right dominance frontiers in functions with 97 blocks or more, errors where the C# never ends, limits on depth and size, a thread with its own stack.
 - A count of more than 256 parameters gives "Register number out of bounds" without reserving memory. The C# gives the same message if it gets the memory (tried with 150 million), and "Exception of type 'System.OutOfMemoryException' was thrown." if it doesn't.
 - `decompile_function` tells the decompiler how many up-values the function has. In the C# the caller of `DecompileLuaFunction` has to set `UpValueCount`, or a function that assigns an up-value fails with "Reference to unbound upvalue". Smithbox only starts with the main function, which has none.
+- The C# leaves out names of local variables that start with "(" by the rules of a language, not by the first character. So a name that starts with a soft hyphen, U+200D or U+FEFF and then "(" isn't a name there, and "(" with an accent (U+0301) is one. Rust looks at the first character only. No identifier has any of these. The check of the core changes this for control characters before the "(", on its own branch.
 - The C# ends up in code for Lua 5.3 for a file with version 0x53, which always fails. `LuaFile::read` returns an Unsupported error for it.
 
 ## Api
@@ -96,7 +98,7 @@ Each in a commit of its own, because the core is checked on another branch at th
 - luadec_passes/{ssa_transform,eliminate_dead_assignments,detect_local_variables}.rs and luadec_core/exception.rs, "Fail as the C# does if a Havok Script file counts a negative number of parameters". Lua 5.0 has one byte for that count, so nothing changes for it.
 - src/lib.rs: the module.
 
-The check of the core also changes the start of `ssa_transform::run`, for the same damaged counts, so merging the two gives a conflict there. The version of this branch is the one to keep: a negative count gives the C#'s message about the capacity, and more than 256 fail with "Register number out of bounds" in both. Tried with that check's unfinished changes of 23 December: all tests of both branches pass, and 12,692 of the files below (scripts, random control flow, damaged ones) compare with the C# as they do with this branch alone.
+The check of the core (branch `lua-decompiler`, commit 965406b5) also changes the start of `ssa_transform::run`, for the same damaged counts, so merging the two gives a conflict there and nowhere else. The version of this branch is the one to keep: a negative count gives the C#'s message about the capacity, and more than 256 fail with "Register number out of bounds" in both. Tried by the check of this piece with that commit: all 33 tests of both branches pass, and 3,300 generated files give the C#'s results, 2,500 of them with the IR.
 
 ## New dependencies
 
@@ -104,12 +106,13 @@ None.
 
 ## Tests
 
-16 tests in tests/luadec_hks.rs (7) and tests/luadec_hks_limits.rs (9). The fixtures (412 KB) are written by parity-app/Generators/ScriptLuadecHks.cs. It has a compiler from a subset of Lua 5.1 to Havok Script, built like Lua's own compiler (the same registers, jumps and order), with options for what isn't known: debug information, the size of numbers, DATA after more instructions, the _R1 forms, GETGLOBAL_MEM, the count of parameters, and others.
+17 tests in tests/luadec_hks.rs (8) and tests/luadec_hks_limits.rs (9). The fixtures (444 KB) are written by parity-app/Generators/ScriptLuadecHks.cs. It has a compiler from a subset of Lua 5.1 to Havok Script, built like Lua's own compiler (the same registers, jumps and order), with options for what isn't known: debug information, the size of numbers, DATA after more instructions, the _R1 forms, GETGLOBAL_MEM, the count of parameters, and others.
 
 - Scripts: 25 written for this, most of them compiled in 3 ways, 83 files. 69 texts and 14 error messages are the C#'s, and so is the IR after every pass (2499 dumps, compared by hash, one script in full).
 - Functions on their own: 64, of 27 of the files.
 - Random instructions: 60 files with 4 functions each, text or error message and IR.
-- Every case of the switch in `GenerateIr` is in those files, with each kind of operand it treats in another way (a test checks this), and 5 of the instructions that the C# doesn't know. The damaged files have most of the others.
+- Every case of the switch in `GenerateIr` is in those files (a test checks this, with the main kinds of operands), and 5 of the instructions that the C# doesn't know.
+- Each of the 92 instructions with 8 sets of operands, with registers that are set before or not, with and without local variables, each pair of 16 instructions that work together, and a few longer sequences: 3,476 small files, text or error message and IR as one hash each. Added by the check, because many small changes to the translation went unnoticed without them. The test makes the same files as the generator, so the fixture only has the hashes.
 - Damaged files: 2000, same text, same error message, or an error in reading or printing like in the C#. For two of them the C# would take gigabytes, so only that Rust returns an error is checked.
 - Lua 5.0: the 107 programs of the Lua 5.0 decompiler through this one, since the application doesn't look at the version. Same result.
 - Limits: nested functions, expressions and conditions, small files of very large instructions, up to 4 billion parameters, wrong counts everywhere, jumps in a circle, 200,000 DATA instructions, most from a thread with a 256 KB stack.
