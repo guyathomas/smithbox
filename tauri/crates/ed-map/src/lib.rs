@@ -1,0 +1,13 @@
+//! The Map Editor.
+
+pub mod actions;
+pub mod entities;
+pub mod session;
+
+use sb_contract::Registry;
+
+pub fn register(r: &mut Registry) {
+    r.module("ed-map/session", session::register);
+    r.module("ed-map/entities", entities::register);
+    r.module("ed-map/actions", actions::register);
+}
