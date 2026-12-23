@@ -606,6 +606,8 @@ fn a_call_that_waited_only_does_what_is_still_wanted() {
     session.leave(&revert_call(77), || start.elapsed() > Duration::from_millis(100));
     let cancelled = json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 77 } });
     assert_eq!(session.post(&cancelled.to_string()).status, 202);
+    // It is only noted by then. The next message comes after it
+    session.request("ping", Value::Null);
     drop(hold);
     thread::sleep(Duration::from_millis(50));
     assert_eq!(steps(), 0);
