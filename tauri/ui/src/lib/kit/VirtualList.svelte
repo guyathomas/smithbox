@@ -116,9 +116,16 @@
     untrack(() => list.changed(what))
   })
 
+  /** An active row that the list has only once it is made anew, as after a paste. */
+  let missing: number | undefined
   $effect(() => {
-    if (active !== undefined && list.ready) void untrack(() => reveal(active))
+    if (active !== undefined && list.ready) void untrack(() => revealActive(active))
   })
+
+  async function revealActive(id: number) {
+    missing = id
+    if ((await reveal(id)) && missing === id) missing = undefined
+  }
 
   // Rust's answer moves the cursor to the active row, unless the user is ahead of it
   $effect(() => {
@@ -146,7 +153,10 @@
       cursor = index < 0 ? undefined : { index, id: mine === null ? undefined : cursor.id }
     }
     if (held) held = typeof theirs === 'number' ? { index: theirs, row: rowOf(theirs) ?? held.row } : undefined
-    if (because !== 'args') return
+    if (because !== 'args') {
+      if (missing !== undefined && missing === active) await revealActive(missing)
+      return
+    }
     // Clearing a search shows the selected row again
     await tick()
     const wanted = active ?? known
@@ -162,7 +172,8 @@
   /** Scrolls to a row if it is in the list, and says whether it is. */
   export async function reveal(id: number): Promise<boolean> {
     const index = await list.indexOf(id)
-    if (index === null) return false
+    // Rust may be ahead of what is shown here
+    if (index === null || index >= list.count) return false
     // The rows may not have been measured yet
     await tick()
     rows?.scrollTo(index)
