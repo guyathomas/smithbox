@@ -7,7 +7,7 @@ use std::sync::Arc;
 use sb_contract::{AppError, Result};
 use sb_fields::{FieldDesc, FieldPath, FieldType, Items, Node, Object, Step, TypeDesc, Value};
 use sb_io::encoding::to_lower_invariant;
-use sb_maps::read::MapEntry;
+use sb_maps::read::{MapEntry, MapFile};
 use sb_msb::{MsbParam, ParamId};
 
 use super::per_type::PerType;
@@ -179,10 +179,11 @@ pub fn follow_names(map: &OpenMap, renamed: &HashMap<u32, String>) -> Result<Vec
     }
     let Some((object, name)) = lost else { return Ok(values) };
     let referrer = map.name_of(object);
-    Err(AppError::refused(format!("\"{referrer}\" couldn't refer to \"{name}\", as another object has this name")))
+    Err(AppError::refused(format!("\"{referrer}\" couldn't find the object that it refers to by the name \"{name}\"")))
 }
 
-/// Which list a field refers to, and for events also which kind: they are numbered among those of their kind.
+/// Which list a field refers to, and for events also which kind: they are numbered among those of their kind. The kind
+/// of a part or region says nothing, as the `CollisionName` of an object in Dark Souls can be that of a map piece.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Scope {
     list: ParamId,
@@ -296,9 +297,17 @@ fn visit_items(items: &dyn Items, steps: &mut Vec<Step>, visitor: &mut Visit) {
     }
 }
 
-/// The parts, regions and events of a map by their names in lower case, each group in the order of the map.
+/// The parts, regions and events of a map by their names in lower case, each group in the order they are written: by
+/// kind first. The rules are those of `sb_msb`, which looks the names up when the map is saved.
 #[derive(Debug, Default)]
-struct Names(HashMap<(ParamId, String), Vec<Named>>);
+struct Names {
+    groups: HashMap<(ParamId, String), Vec<Named>>,
+    /// Whether events can share a name, and have a number in references then. Other lists have no name twice, unless
+    /// the user makes one, and only the first can be meant.
+    has_numbers: bool,
+    /// Dark Souls II: only the exact name counts, and means the last with it.
+    means_last: bool,
+}
 
 #[derive(Debug, Clone)]
 struct Named {
@@ -314,11 +323,19 @@ impl Names {
 
     /// `renamed` has the names to use instead of those that objects have.
     fn new(map: &OpenMap, renamed: &HashMap<u32, String>) -> Self {
-        let mut names = Self::default();
-        for (id, _, entry) in map.entries() {
+        use MapFile::{BB, DES, DS1, DS2, DS3, SDT};
+        let file = map.rest().as_ref();
+        let mut names = Self {
+            groups: HashMap::new(),
+            has_numbers: matches!(file, DES(_) | DS1(_) | BB(_) | DS3(_) | SDT(_)),
+            means_last: matches!(file, DS2(_)),
+        };
+        let mut entries: Vec<_> = map.entries().collect();
+        entries.sort_by_key(|(.., entry)| entry.kind_index());
+        for (id, _, entry) in entries {
             let name = renamed.get(&id).map_or(entry.name(), String::as_str);
             let named = Named { id, name: name.to_owned(), kind: entry.kind().name };
-            names.0.entry((MapEntry::param(entry), to_lower_invariant(name))).or_default().push(named);
+            names.groups.entry((MapEntry::param(entry), to_lower_invariant(name))).or_default().push(named);
         }
         names
     }
@@ -326,28 +343,32 @@ impl Names {
     /// The object that a reference finds when the map is saved: the first with the name, or else the first whose name
     /// only differs by case, or else the one with the number.
     fn find(&self, scope: &Scope, name: &str) -> Option<u32> {
-        let mut like = self.like(scope, name).peekable();
-        let first = like.peek().map(|named| named.id);
-        like.find(|named| named.name == name).map(|named| named.id).or(first).or_else(|| {
+        let like = || self.like(scope, name);
+        if self.means_last {
+            return like().filter(|named| named.name == name).last().map(|named| named.id);
+        }
+        let found = like().find(|named| named.name == name).or_else(|| like().next());
+        found.map(|named| named.id).or_else(|| {
             let (name, number) = name.strip_suffix('}')?.rsplit_once(" {")?;
             let mut called = self.like(scope, name).filter(|named| named.name == name);
-            called.nth(number.parse::<usize>().ok()?.checked_sub(1)?).map(|named| named.id)
+            let earlier = number.parse::<usize>().ok()?.checked_sub(1)?;
+            called.nth(earlier).filter(|_| self.has_numbers && scope.list == ParamId::Events).map(|named| named.id)
         })
     }
 
     /// What finds an object with this name. `None` when nothing does.
     fn reference_to(&self, scope: &Scope, target: u32, name: &str) -> Option<String> {
+        let finds = |reference: &str| self.find(scope, reference) == Some(target);
+        if !name.is_empty() && finds(name) {
+            return Some(name.to_owned());
+        }
         let earlier = self.like(scope, name).filter(|named| named.name == name).position(|named| named.id == target)?;
-        let reference = match earlier {
-            0 if !name.is_empty() => name.to_owned(),
-            earlier => format!("{name} {{{}}}", earlier + 1),
-        };
-        (self.find(scope, &reference) == Some(target)).then_some(reference)
+        Some(format!("{name} {{{}}}", earlier + 1)).filter(|numbered| finds(numbered))
     }
 
     /// The objects that a field can mean, with a name in any case.
     fn like<'a>(&'a self, scope: &'a Scope, name: &str) -> impl Iterator<Item = &'a Named> {
-        let group = self.0.get(&(scope.list, to_lower_invariant(name))).into_iter().flatten();
+        let group = self.groups.get(&(scope.list, to_lower_invariant(name))).into_iter().flatten();
         group.filter(|named| scope.kind.as_deref().is_none_or(|kind| named.kind == kind))
     }
 }
