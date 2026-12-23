@@ -10,15 +10,17 @@ license.workspace = true
 sb-containers.workspace = true
 sb-contract.workspace = true
 sb-io.workspace = true
+sb-edit.workspace = true
 sb-project.workspace = true
 sb-settings.workspace = true
 fancy-regex.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 
 [dev-dependencies]
-serde_json.workspace = true
+sb-core.workspace = true

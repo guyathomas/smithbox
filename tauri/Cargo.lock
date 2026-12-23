@@ -3231,6 +3231,8 @@ dependencies = [
  "parking_lot",
  "sb-containers",
  "sb-contract",
+ "sb-core",
+ "sb-edit",
  "sb-io",
  "sb-project",
  "sb-settings",
