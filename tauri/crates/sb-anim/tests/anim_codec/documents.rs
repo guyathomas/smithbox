@@ -2,10 +2,11 @@
 
 use crate::motion::MotionClip;
 use crate::{fixture, floats, hash, json, list, number, same};
-use sb_anim::edit::{self, NewBone, NewSkeleton, ReferenceFrameContent};
+use sb_anim::edit::{self, AnimationContent, NewBone, NewSkeleton, ReferenceFrameContent};
 use sb_anim::spline::{ClipShape, SplineEncodeSettings};
 use sb_anim::views::{bindings, reference_frames, skeletons, Animation, Binding, ReferenceFrame, Skeleton};
 use sb_anim::{replace_clip, ClipFormat, ClipOptions, QsTransform, WrittenClip};
+use sb_havok::file::read_compendium;
 use sb_havok::{profile, HavokDocument, HavokProfile, ObjectGraph, ObjectId};
 use sb_io::{Quaternion, Result, Vector3, Vector4};
 use serde_json::{json, Value};
@@ -28,14 +29,18 @@ const PROFILES: [(&str, &HavokProfile); 12] = [
     ("ac6", &profile::AC6),
 ];
 
-/// Goes through the games with the fixture's results for each.
-fn for_each_game(mut check: impl FnMut(&str, HavokDocument, &Value)) {
+/// Goes through the files with the fixture's results for each: one of every game, those whose parts are shared, and one
+/// with its types in a compendium.
+fn for_each_file(mut check: impl FnMut(&str, HavokDocument, &Value)) {
     let results = json("documents.json");
     let files = list(&results["Files"]);
     assert_eq!(files.len(), PROFILES.len());
-    for ((name, profile), result) in PROFILES.into_iter().zip(files) {
-        assert_eq!(result["Name"], name);
-        let document = HavokDocument::read(&fixture(&format!("{name}.hkx")), profile, None).unwrap();
+    let compendium = Arc::new(read_compendium(&fixture("er.compendium"), &profile::ER).unwrap());
+    for result in files.iter().chain(list(&results["Shared"])).chain([&results["Compendium"]]) {
+        let name = result["Name"].as_str().unwrap();
+        let game = name.trim_end_matches("_shared").trim_end_matches("_compendium");
+        let (_, profile) = PROFILES.into_iter().find(|&(name, _)| name == game).unwrap();
+        let document = HavokDocument::read(&fixture(&format!("{name}.hkx")), profile, Some(&compendium)).unwrap();
         check(name, document, result);
     }
 }
@@ -163,7 +168,7 @@ fn compare(expected: &Value, actual: &Value, path: &str) {
 
 #[test]
 fn views_match() {
-    for_each_game(|name, document, result| {
+    for_each_file(|name, document, result| {
         let objects = &document.objects;
         let container = edit::container_bindings(&document).ok().map(|bindings| {
             json!({
@@ -180,6 +185,11 @@ fn views_match() {
         });
         compare(&result["Views"], &actual, name);
     });
+}
+
+/// The last binding of the file, which is one of the second container's in the files whose parts are shared.
+fn elsewhere(document: &HavokDocument) -> ObjectId {
+    bindings(&document.objects).last().unwrap().id
 }
 
 /// The clip that goes into the files.
@@ -252,6 +262,10 @@ impl Edits {
                 self.replace(document, Some("second"), auto())
             }
             "new skeleton" => return add_actor(document, &mut Names::default()).map(|_| None),
+            "new actor with root motion" => {
+                add_actor(document, &mut Names::default())?;
+                self.replace(document, Some("actor"), ClipOptions { reference_frame: motion(), ..auto() })
+            }
             "new actor" => {
                 let mut names = Names::default();
                 let binding = add_actor(document, &mut names)?;
@@ -261,6 +275,29 @@ impl Edits {
             }
             "track names" => return set_names(document, 0, ["one", "two", "one"]),
             "track names without an animation" => return set_names(document, 2, ["one"]),
+            "binding without a name" => self.replace(document, None, auto()),
+            "binding without a name, with root motion" => {
+                self.replace(document, None, ClipOptions { reference_frame: motion(), ..auto() })
+            }
+            "first of two bindings" => self.replace(document, Some("twice"), auto()),
+            "both animations" => {
+                self.replace(document, None, ClipOptions { reference_frame: motion(), ..auto() })?;
+                self.replace(document, Some("twice"), ClipOptions { reference_frame: motion(), ..auto() })
+            }
+            "too many float slots" => self.replace(document, Some("floats"), auto()),
+            "skeleton of another container" => self.replace(document, Some("elsewhere"), auto()),
+            "binding of another container" => {
+                let content = match edit::writes_spline(document) {
+                    true => AnimationContent::Spline(Default::default()),
+                    false => AnimationContent::Interleaved(Default::default()),
+                };
+                let binding = elsewhere(document);
+                return edit::replace_animation(document, binding, content, None).map(|_| None);
+            }
+            "track names of another container" => {
+                let binding = elsewhere(document);
+                return edit::set_track_names(document, binding, &["one".into()]).map(|()| None);
+            }
             other => panic!("no edit called {other}"),
         };
         written.map(Some)
@@ -304,7 +341,7 @@ fn add_actor(document: &mut HavokDocument, names: &mut Names) -> Result<ObjectId
 #[test]
 fn edited_files_match() {
     let edits = Edits { clip: MotionClip::new(&json("documents.json")["Clip"]) };
-    for_each_game(|game, original, result| {
+    for_each_file(|game, original, result| {
         for expected in list(&result["Edits"]) {
             let name = expected["Name"].as_str().unwrap();
             let mut document = original.clone();

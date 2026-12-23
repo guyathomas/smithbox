@@ -87,6 +87,28 @@ fn compare<C, const N: usize>(
     assert!(read > 100, "only {read} could be read");
 }
 
+/// The hashes of a clip's values, and of its data once the layout has read it and written it again.
+fn hashes(case: &SplineCase) -> [Option<u32>; 2] {
+    let values = read(case).map(|blocks| case.hash(&blocks));
+    [values.ok(), read_layout(case).ok().map(|written| hash(&written.data))]
+}
+
+#[test]
+fn odd_splines_match() {
+    // How many can be read, and how many the layout can read and write
+    let mut read = [0; 2];
+    for (number, item) in items("spline_odd.bin").iter().enumerate() {
+        let mut values = Values(item);
+        let actual = hashes(&SplineCase::read(&mut values));
+        let expected = [values.u32(), values.u32()];
+        assert_eq!(expected, actual.map(|hash| hash.unwrap_or(0)), "clip {number}");
+        for (read, hash) in read.iter_mut().zip(actual) {
+            *read += usize::from(hash.is_some());
+        }
+    }
+    assert_eq!(read, [13, 10]);
+}
+
 #[test]
 fn damaged_splines_match() {
     compare("spline_damaged.bin", SplineCase::all(), |case, numbers| {
@@ -115,8 +137,7 @@ fn damaged_splines_match() {
             float_block_offsets: shift(&case.float_block_offsets, numbers),
             times: vec![0.0, 0.5, 1.0, 6.25, 300.0, f32::NAN],
         };
-        let values = read(&damaged).map(|blocks| damaged.hash(&blocks));
-        [values.ok(), read_layout(&damaged).ok().map(|written| hash(&written.data))]
+        hashes(&damaged)
     });
 }
 
@@ -158,7 +179,7 @@ fn counts_beyond_the_data_are_refused() {
     for mut case in QuantizedCase::all() {
         let Some((codec, fields)) = case.des else { continue };
         for field in 0..fields.len() {
-            for value in [i32::MIN, -1, 1 << 16, 1 << 24, i32::MAX - 1, i32::MAX] {
+            for value in [i32::MIN, -1, 0, 1 << 16, 1 << 24, i32::MAX - 1, i32::MAX] {
                 let mut fields = fields;
                 fields[field] = value;
                 case.des = Some((codec, fields));
@@ -169,6 +190,51 @@ fn counts_beyond_the_data_are_refused() {
                 }
             }
         }
+    }
+}
+
+#[test]
+fn counts_of_quantized_clips_are_checked_before_memory_is_taken() {
+    let error = |case, (codec, mut fields): (Codec, [i32; 13]), changes: &[(usize, i32)]| {
+        changes.iter().for_each(|&(field, value)| fields[field] = value);
+        let case = QuantizedCase { des: Some((codec, fields)), ..case };
+        within(1 << 16, || case.decode()).unwrap_err().to_string()
+    };
+    let (tracks, frames, dynamic_values) = (0, 1, 4);
+    for case in QuantizedCase::all() {
+        let Some(des) = case.des else { continue };
+        let copy = || QuantizedCase { des: None, data: case.data.clone() };
+        for field in [tracks, dynamic_values] {
+            let message = error(copy(), des, &[(field, 1 << 16), (frames, 1)]);
+            assert_eq!(message, "The quantized animation data ends early.");
+        }
+        // Without tracks there are still the values that move
+        if des.1[dynamic_values] > 0 {
+            let message = error(copy(), des, &[(tracks, 0), (frames, i32::MAX)]);
+            assert!(message.contains("more than any clip needs"), "{message}");
+        }
+    }
+
+    // 65535 frames of 65535 values that no track has
+    let mut data = vec![0; 0x100];
+    for at in [0x06, 0x14] {
+        data[at..at + 2].copy_from_slice(&u16::MAX.to_le_bytes());
+    }
+    let message = QuantizedCase { des: None, data }.decode().unwrap_err().to_string();
+    assert!(message.contains("65535 frames of 65535 values"), "{message}");
+}
+
+#[test]
+fn blocks_have_at_least_one_frame() {
+    for case in QuantizedCase::all() {
+        let Some((codec, mut fields)) = case.des else { continue };
+        let decode = |block_size| {
+            fields[2] = block_size;
+            decode(&QuantizedCase { des: Some((codec, fields)), data: case.data.clone() }).map_err(|e| e.to_string())
+        };
+        let [one, none, negative] = [1, 0, -5].map(decode).map(|poses| poses.map(|poses| hash_of(&poses)));
+        assert_eq!(one, none);
+        assert_eq!(one, negative);
     }
 }
 

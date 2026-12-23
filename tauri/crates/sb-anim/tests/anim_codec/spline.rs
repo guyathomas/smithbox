@@ -20,19 +20,20 @@ pub struct SplineCase {
 
 impl SplineCase {
     pub fn all() -> impl Iterator<Item = Self> {
-        items("spline.bin").into_iter().map(|item| {
-            let mut values = Values(&item);
-            Self {
-                big_endian: values.byte() != 0,
-                track_count: values.i32(),
-                float_count: values.i32(),
-                block_count: values.i32(),
-                data: values.bytes().to_vec(),
-                block_offsets: values.u32s(),
-                float_block_offsets: values.u32s(),
-                times: (0..values.u32()).map(|_| values.f32()).collect(),
-            }
-        })
+        items("spline.bin").into_iter().map(|item| Self::read(&mut Values(&item)))
+    }
+
+    pub fn read(values: &mut Values) -> Self {
+        Self {
+            big_endian: values.byte() != 0,
+            track_count: values.i32(),
+            float_count: values.i32(),
+            block_count: values.i32(),
+            data: values.bytes().to_vec(),
+            block_offsets: values.u32s(),
+            float_block_offsets: values.u32s(),
+            times: (0..values.u32()).map(|_| values.f32()).collect(),
+        }
     }
 
     pub fn animation(&self) -> SplineAnimation<'_> {
@@ -205,6 +206,15 @@ fn layouts_have_the_same_fields() {
         let expected: Vec<Block> = list(expected).iter().map(block).collect();
         assert_eq!(expected, layout::read(&case.animation()).unwrap());
     }
+}
+
+#[test]
+fn layouts_of_too_few_control_points_are_refused() {
+    // The first odd clips have splines of -1 control points. For a rotation the C# takes that for none.
+    let odd: Vec<_> = items("spline_odd.bin").iter().map(|item| SplineCase::read(&mut Values(item))).collect();
+    let error = layout::read(&odd[0].animation()).unwrap_err();
+    assert_eq!(error.to_string(), "A spline has a negative number of control points.");
+    assert!(layout::read(&odd[1].animation()).unwrap()[0].transforms[0].rotation.points.is_empty());
 }
 
 #[test]

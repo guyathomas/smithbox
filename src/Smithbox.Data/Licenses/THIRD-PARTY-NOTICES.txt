@@ -38,6 +38,10 @@ HavokLib (hkaSplineDecompressor, adapted in SplineCompressedAnimation.cs)
   GPL-3.0-or-later. Copyright (C) 2016-2019 Lukas Cone.
   https://github.com/PredatorCZ/HavokLib
 
+HavokLib (hkaSplineDecompressor, adapted in tauri/crates/sb-anim/src/spline/decode.rs)
+  GPL-3.0-or-later. Copyright (C) 2016-2019 Lukas Cone.
+  https://github.com/PredatorCZ/HavokLib
+
 SoapstoneLib
   MIT. Copyright (c) 2022 thefifthmatt.
   https://github.com/soulsmods/SoapstoneLib

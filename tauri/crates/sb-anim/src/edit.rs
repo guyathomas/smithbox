@@ -285,8 +285,8 @@ fn container(document: &HavokDocument) -> Result<ObjectId> {
 /// The container, if the binding is one of its own.
 fn container_of(document: &HavokDocument, binding: ObjectId, message: &str) -> Result<ObjectId> {
     let container = container(document)?;
-    let is_own = pointers(&document.objects[container], "bindings").any(|id| id == binding);
-    if !is_own || Binding::of(&document.objects, binding).is_none() {
+    let mut own = pointers(&document.objects[container], "bindings");
+    if !own.any(|id| id == binding) {
         return Err(Error::invalid_operation(message));
     }
     Ok(container)
