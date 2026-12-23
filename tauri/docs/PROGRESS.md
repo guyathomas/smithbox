@@ -4,10 +4,11 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Now:** wave 1, the first version that runs, is complete. The maintainer tests it on Windows with real game files; what to check is at
-the end of [wave-1.md](wave-1.md).
+**Now:** wave 1 is complete: the Param Editor works from end to end. Wave 2 and the first part of wave 3 are being written in threads that
+run side by side.
 
-**Next:** the faults that this test finds, and wave 2, of which the parts below already run side by side.
+**Next:** all waves of `waves.md` in order, to the finished port without .NET. The maintainer's checks on Windows come later and hold up
+nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
 
 ## Waves
 
@@ -18,8 +19,8 @@ the end of [wave-1.md](wave-1.md).
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 0 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 0 of 59 | |
+| 2 | Engines, shared services, renderer core | 2 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -52,28 +53,67 @@ the end of [wave-1.md](wave-1.md).
 | Stream | Packages | State |
 |---|---|---|
 | Lua | script-lua50-compiler, script-luadec-core, -passes, -hks, script-lua-lang | started |
-| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | started |
+| Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
 | Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | started |
 | Sound | script-sound-formats | started |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
-| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | started |
+| Settings, shortcut, alias and enum pages | core-preferences-ui, core-metadata-ui | settings and shortcuts merged, #16 |
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | started |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | started |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | started |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17 |
+| Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
+| Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
+| Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | started |
 
-Shared by several streams and merged: the arithmetic of .NET's `System.Numerics`, `sb_io::numerics` (#9).
+Shared by several streams:
 
-## Never tried yet
+- The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
+- Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
+- How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
 
-- A real game file. Everything is compared with what the C# writes from made-up data.
-- A real Oodle library (Kraken compression: Sekiro, Elden Ring, Armored Core VI, Nightreign).
-- The program in its Windows window. A run of `tauri.yml` builds it and runs the tests on Windows, without opening it.
+## To verify by the maintainer
 
-The maintainer tests these with the first usable Windows build. What to check is at the end of [wave-1.md](wave-1.md).
+Nothing here holds up the work. Everything was compared with what the C# writes from made-up data, on Linux. "Rests on it" is
+what would have to change if the check fails. Each pull request adds its own lines.
+
+### On Windows, with the program
+
+| # | What to try | Rests on it |
+|---|---|---|
+| W1 | The program starts, shows the existing projects and the theme, and closes with the question about unsaved changes | every editor |
+| W2 | In a text field: Tab, Enter and a click elsewhere keep the text, Escape drops it. A button pressed right after typing works at the first click | every editor |
+| W3 | Fast keys in a large param: arrows then Delete, search then Ctrl+A. Copy and paste rows | param tools, later lists |
+| W4 | The program minimised for some minutes with unsaved changes, then closed from the taskbar: does it still ask? | app-host |
+| W5 | Saving while another program has the file open, and while the C# Smithbox has the same project open | every save |
+| W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
+| W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
+| W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
+
+### With real game files, for each game you have
+
+| # | What to try | Rests on it |
+|---|---|---|
+| G1 | A new project in an empty folder loads its params without warnings in the log | everything that reads the game |
+| G2 | Change one value and save: the C# program shows that value as the only difference | every save of params |
+| G3 | Add, duplicate, delete and move rows, save, open in the C# program | param tools |
+| G4 | The game starts with that project and shows the change | every save |
+| G5 | The games' own effects, face files and textures survive a save byte for byte. The formats are tested with made-up files only (`formats/`). There is no editor for them yet; a test that reads an installed game is planned | wave 3 and later |
+| G6 | A map of each game, opened and saved without a change, is the same as the original | everything that writes maps |
+| G7 | Which version the event list of Nightreign's maps has: C# writes 80 as 78, the Rust keeps it | nothing; it tells whether C# loses data |
+| G8 | Collision files of each game show their triangles in the right place, and none is refused for being too large (the limit of 16,777,216 triangles is a guess) | collision and navigation tools, map viewport |
+| G9 | Nav meshes of Dark Souls III and later survive an edit and a save, and the C# program opens them | every nav mesh edit |
+
+### With the real Oodle library
+
+| # | What to try | Rests on it |
+|---|---|---|
+| O1 | Elden Ring, Sekiro, Armored Core VI and Nightreign open: Kraken is read | all editors for these games |
+| O2 | The same games accept a saved file: Kraken is written | all saves for these games |
+| O3 | A map of Armored Core VI can be saved. Without the library that fails with a message and writes nothing | saving any map of that game |
 
 ## What the local checks can't show
 
@@ -100,4 +140,8 @@ Last run on Windows that passed: 2026-12-23, #10.
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
 | Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
+| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate) | param-references, wave 3 |
+| Settings that have a page but no effect yet: project load log, fonts, Scale by DPI, locking the panels, the search field's minimise button and fixed width, title headers | core-app-host, core-ui-kit, core-shell-ui |
+| Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
+| The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
 | References to a renamed map event must follow the new name | map-entities, wave 3 |

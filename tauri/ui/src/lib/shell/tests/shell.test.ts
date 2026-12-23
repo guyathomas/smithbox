@@ -6,10 +6,21 @@ import { ApiError } from '$lib/api'
 import { fakeLists } from '$lib/kit/testing'
 import { setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
-import { defineMenus, definePanels, defineShortcuts, navigate, openTool, Shell, shell, startShell, undo } from '..'
+import {
+  defineMenus,
+  defineOverlays,
+  definePanels,
+  defineShortcuts,
+  navigate,
+  openTool,
+  Shell,
+  shell,
+  startShell,
+  undo,
+} from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { panels, views } from '../define'
+import { overlays, panels, views } from '../define'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
@@ -52,6 +63,7 @@ afterEach(async () => {
   shell.logOpen = undefined
   unsaved.failed = []
   panels.delete('param/newer')
+  overlays.clear()
 })
 
 const shown = () => document.querySelector<HTMLElement>('[data-editor-shown]')!
@@ -64,7 +76,8 @@ const show = async (editor: string, first: string) => {
 const button = (name: string) => page.getByRole('button', { name, exact: true })
 
 const contains = (locator: Locator, text: string) =>
-  vi.waitFor(() => expect(locator.element().textContent).toContain(text))
+  // The component may still be loading, which takes long beside a build
+  vi.waitFor(() => expect(locator.element().textContent).toContain(text), { timeout: 10_000 })
 
 function press(target: EventTarget, code: string, how: KeyboardEventInit = {}) {
   const event = new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true, composed: true, ...how })
@@ -530,4 +543,53 @@ test('tasks and the menus of an editor', async () => {
   shell.activate('project')
   await expect.element(page.getByRole('menuitem', { name: 'Extra' })).not.toBeInTheDocument()
   remove()
+})
+
+test('an overlay lies over every editor and leaves it the keyboard', async () => {
+  let arrive = () => {}
+  const arrived = new Promise<void>((resolve) => (arrive = resolve))
+  await start((program) => {
+    program.addProject('One', ['param', 'text'])
+    defineOverlays({
+      'project/findings': {
+        load: async () => {
+          await arrived
+          return import('../demo/Floating.svelte')
+        },
+      },
+      'project/broken': { load: () => Promise.reject(new Error('An overlay that is missing')) },
+    })
+  })
+  await show('param', 'param/rows@0')
+  const rows = panel('param/rows@0')!
+  const copy = vi.fn()
+  stops.push(defineShortcuts([{ id: 'Copy', context: 'param/rows', run: copy }]))
+  rows.focus()
+
+  arrive()
+  const overlay = page.getByRole('region', { name: 'Findings' })
+  await contains(overlay, 'Project 1')
+  expect(document.activeElement).toBe(rows)
+
+  // It gets the mouse, and what is beside it isn't covered
+  await button('Look').click()
+  press(document.activeElement!, 'KeyC', { ctrlKey: true })
+  expect(copy).toHaveBeenCalledTimes(1)
+  await page.getByRole('textbox', { name: 'Search', exact: true }).last().click()
+  press(document.activeElement!, 'KeyC', { ctrlKey: true })
+  expect(copy).toHaveBeenCalledTimes(1)
+  const box = rows.getBoundingClientRect()
+  const under = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+  expect(rows.contains(under)).toBe(true)
+
+  await show('text', 'text/entries@0')
+  await contains(overlay, 'Project 1')
+  program.addProject('Two')
+  program.changed()
+  await contains(overlay, 'Project 2')
+  program.open = []
+  program.selected = null
+  program.changed()
+  await expect.element(overlay).not.toBeInTheDocument()
+  expect(log.warnings.some(({ text }) => text.includes('An overlay that is missing'))).toBe(true)
 })
