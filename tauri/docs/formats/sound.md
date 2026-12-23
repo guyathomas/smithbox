@@ -43,8 +43,8 @@ sb-sound, in tauri/crates. Knows nothing of projects, archives or playback.
   three bytes of the file (ArgumentException isn't caught there, other errors are). **Handled by:** Rust goes on searching.
 - **Where:** FevFile.cs, ReadSoundDefs and ReadLegacySoundDefs **Problem:** The table of definitions is searched for byte by
   byte. In a damaged one every definition can look like the start of another table, and each is read to the place where they
-  break off. A file of 512 KB made for it takes 12 to 30 seconds, one of 2 MB 8 minutes. **Handled by:** Rust remembers how
-  many definitions can be read from a place, and finds the same table or none.
+  break off. A file of 512 KB made for it takes about 25 seconds, and one of twice the size four times that. **Handled by:**
+  Rust remembers how many definitions can be read from a place, and finds the same table or none.
 - **Where:** WwiseBank.cs, WwiseBankWriter.cs, SoundBanksInfo.cs **Problem:** Chunks, objects, wems and lists of a damaged file
   can be in the same place, so that half a megabyte takes gigabytes or minutes. **Handled by:** Rust returns an error once they
   have more than four times the file's size (sections that share their banks 16 times), or more events than there is room for.
