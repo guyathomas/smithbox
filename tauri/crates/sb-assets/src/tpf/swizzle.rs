@@ -275,6 +275,9 @@ pub(super) fn ps5_deswizzle(data: Vec<u8>, width: i64, height: i64, size: Elemen
     Ok(image)
 }
 
+/// The most bytes that a blank image of a negative width and height may have.
+const MAX_NEGATIVE_SIZE: usize = 1 << 20;
+
 /// Cuts an image of the given size out of the top left of a wider one.
 pub(super) fn extract_tile(
     data: &[u8],
@@ -283,8 +286,10 @@ pub(super) fn extract_tile(
     height: i64,
     size: ElementSize,
 ) -> Result<Vec<u8>> {
-    let bytes = size.image_size(width, height);
-    let mut image = vec![0; usize::try_from(bytes).map_err(|_| Error::invalid_data("Negative texture size"))?];
+    let bytes = usize::try_from(size.image_size(width, height)).ok();
+    // Two negative sides have a positive product, which no data limits. SoulsFormats makes a blank image of them
+    let bytes = bytes.filter(|&bytes| bytes <= data.len().max(MAX_NEGATIVE_SIZE));
+    let mut image = vec![0; bytes.ok_or_else(|| Error::invalid_data("Negative texture size"))?];
     if size.bytes == 0 {
         return Ok(image);
     }

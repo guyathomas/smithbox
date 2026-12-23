@@ -44,6 +44,16 @@ public sealed class BhvFixtures : IFixtureGenerator
             b.Strings.Add("追加");
             b.StructDs.RemoveAt(0);
         });
+        // A version that is known to have existed but isn't read, with animations of the next size
+        files.SaveEdited("6_base", b =>
+        {
+            b.Version = 7;
+            b.Animations = [new byte[0x60]];
+            b.StructCSize = -1;
+            b.StructCs.Clear();
+            b.Strings = null;
+        });
+        files.SaveEdited("5_empty", b => b.StructDs.Add(new() { Unk10 = 1 }));
         files.SaveDamaged(new Random(3), 90);
     }
 

@@ -15,6 +15,7 @@ public sealed class ConsoleTextureFixtures : IFixtureGenerator
     public void Generate(Fixtures fixtures)
     {
         fixtures.Bytes("console_textures/headerize.txt", Encoding.ASCII.GetBytes(string.Join('\n', Headerize())));
+        fixtures.Bytes("console_textures/every_platform.txt", Encoding.ASCII.GetBytes(string.Join('\n', EveryPlatform())));
         fixtures.Bytes("console_textures/astc.txt", Encoding.ASCII.GetBytes(string.Join('\n', Astc())));
     }
 
@@ -51,30 +52,8 @@ public sealed class ConsoleTextureFixtures : IFixtureGenerator
         var cases = new List<string>();
 
         void Case(TPF.TPFPlatform platform, int dxgi, TPF.TexType type, int width, int height, int mips, int count, int unk2,
-            int length)
-        {
-            var texture = new TPF.Texture(platform)
-            {
-                // Any format number that goes with the DXGI format, which only the header depends on
-                Format = Headerizer.textureFormatMap.Where(p => (int)p.Value == dxgi).Select(p => (byte?)p.Key).FirstOrDefault() ?? 255,
-                Type = type, Mipmaps = (byte)mips, Bytes = data[..length],
-                Header = new()
-                {
-                    Width = (short)width, Height = (short)height, TextureCount = count, Unk2 = unk2, DXGIFormat = dxgi
-                }
-            };
-            string result;
-            try
-            {
-                var dds = texture.Headerize();
-                result = $"{dds.Length} {Hash(dds)}";
-            }
-            catch (Exception)
-            {
-                result = "error";
-            }
-            cases.Add($"{(int)platform} {texture.Format} {dxgi} {(int)type} {width} {height} {mips} {count} {unk2} {length} {result}");
-        }
+            int length) =>
+            cases.Add(Line(platform, dxgi, type, width, height, mips, count, unk2, data[..length]));
 
         (int, int)[] sizes =
         [
@@ -127,7 +106,89 @@ public sealed class ConsoleTextureFixtures : IFixtureGenerator
         return cases;
     }
 
+    /// <summary>The parameters of a texture, and the length and hash of the DDS file that C# makes of it.</summary>
+    private static string Line(TPF.TPFPlatform platform, int dxgi, TPF.TexType type, int width, int height, int mips, int count,
+        int unk2, byte[] data)
+    {
+        var texture = new TPF.Texture(platform)
+        {
+            // Any format number that goes with the DXGI format, which only the header depends on
+            Format = Headerizer.textureFormatMap.Where(p => (int)p.Value == dxgi).Select(p => (byte?)p.Key).FirstOrDefault() ?? 255,
+            Type = type, Mipmaps = (byte)mips, Bytes = data,
+            Header = new()
+            {
+                Width = (short)width, Height = (short)height, TextureCount = count, Unk2 = unk2, DXGIFormat = dxgi
+            }
+        };
+        string result;
+        try
+        {
+            var dds = texture.Headerize();
+            result = $"{dds.Length} {Hash(dds)}";
+        }
+        catch (Exception)
+        {
+            result = "error";
+        }
+        return $"{(int)platform} {texture.Format} {dxgi} {(int)type} {width} {height} {mips} {count} {unk2} {data.Length} {result}";
+    }
+
+    /// <summary>
+    /// Textures that are odd in some way but that C# makes a file of, however little is in it: formats of unknown size,
+    /// more images or mipmaps than bytes, no width or height, and images whose data is missing.
+    /// </summary>
+    private static List<string> EveryPlatform()
+    {
+        var random = new Random(22);
+        var data = new Noise(1).Bytes(0x40000);
+        var cases = new List<string>();
+        TPF.TPFPlatform[] platforms =
+        [
+            TPF.TPFPlatform.PC, TPF.TPFPlatform.PS3, TPF.TPFPlatform.PS4, TPF.TPFPlatform.Xbox360, TPF.TPFPlatform.PS5,
+            TPF.TPFPlatform.NintendoSwitch2
+        ];
+        // 133 and 250 have no known size, and 66 has 1 bit per pixel
+        int[] formats = [133, 250, 66, 28, 71, 98, 61];
+        foreach (var platform in platforms)
+        {
+            foreach (int dxgi in formats)
+            {
+                Case(platform, dxgi, TPF.TexType.Texture, 64, 64, 1, 1000, 0, 0x100);
+                Case(platform, dxgi, TPF.TexType.Texture, 64, 64, 200, 1, 0, 0x80);
+                Case(platform, dxgi, TPF.TexType.Cubemap, 0, 0, 0, 0, 0, 4);
+                Case(platform, dxgi, TPF.TexType.Texture, 2, 2, 0, 300, 0, 0x20);
+                Case(platform, dxgi, TPF.TexType.Cubemap, 64, 64, 1, 6, 1, 0x6000);
+            }
+        }
+        // Each has its own alignment on Xbox 360, or none
+        for (int dxgi = 1; dxgi < 132; dxgi++)
+            Case(TPF.TPFPlatform.Xbox360, dxgi, TPF.TexType.Texture, 60, 100, 1, 1, 0, 0x40000);
+        // The highest block, then most of the data missing
+        Case(TPF.TPFPlatform.NintendoSwitch2, 71, TPF.TexType.Texture, 128, 128, 3, 1, 22, 0x40000);
+        foreach (int dxgi in new[] { 71, 28, 134, 183 })
+        {
+            Case(TPF.TPFPlatform.NintendoSwitch2, dxgi, TPF.TexType.Texture, 128, 128, 4, 1, 3, 0x100);
+            Case(TPF.TPFPlatform.NintendoSwitch2, dxgi, TPF.TexType.Texture, 64, 64, 3, 40, 2, 0x4000);
+        }
+
+        int[] sides = [1, 2, 4, 7, 8, 16, 60, 64, 100, 128];
+        int[] counts = [0, 0, 1, 1, 2, 6, 8, 100];
+        for (int i = 0; i < 300; i++)
+        {
+            int Pick(int[] from) => from[random.Next(from.Length)];
+            Case(platforms[i % platforms.Length], random.Next(3) == 0 ? random.Next(1, 200) : Pick(formats), (TPF.TexType)random.Next(4),
+                Pick(sides), Pick(sides), random.Next(6), Pick(counts), random.Next(5),
+                random.Next(2) == 0 ? random.Next(4, 0x4000) : 0x40000);
+        }
+        return cases;
+
+        void Case(TPF.TPFPlatform platform, int dxgi, TPF.TexType type, int width, int height, int mips, int count, int unk2,
+            int length) =>
+            cases.Add(Line(platform, dxgi, type, width, height, mips, count, unk2, data[..length]));
+    }
+
     private const int BlocksPerRow = 64;
+
     private const int Seeds = 1;
 
     private static List<string> Astc()

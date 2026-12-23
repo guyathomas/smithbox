@@ -50,6 +50,18 @@ public sealed class MqbFixtures : IFixtureGenerator
             mqb.Cuts[0].Timelines[0].Events.Reverse();
             mqb.Cuts[0].Timelines[0].Parameters.Insert(0, new() { Name = "New" });
         });
+        // Values that a file read from disk doesn't have
+        files.SaveEdited("DarkSouls2Scholar_be", mqb =>
+        {
+            mqb.Name = new string('長', 40);
+            mqb.Resources[0].Name = "cut\0off";
+            mqb.Resources[1].Parameters.Insert(0, new()
+            {
+                Name = "p", MemberCount = -1, Type = DataType.String, Value = "nul\0inside",
+                Sequences = { new() { PointType = 3, ValueIndex = -8, Points = { new() { Unk10 = 1, Unk14 = 2 } } } }
+            });
+            mqb.Cuts[1].Timelines[0].Events[0].Unk20 = 5;
+        });
         files.SaveDamaged(new Random(1), 60);
     }
 

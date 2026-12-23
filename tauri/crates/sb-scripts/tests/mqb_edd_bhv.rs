@@ -278,6 +278,38 @@ fn edited_mqb_matches() {
 }
 
 #[test]
+fn unusual_mqb_values_match() {
+    check_edit("mqb", "DarkSouls2Scholar_be", |mqb: &mut Mqb| {
+        mqb.name = "長".repeat(40);
+        mqb.resources[0].name = "cut\0off".into();
+        let point = Point { unk10: 1.0, unk14: 2.0, ..Point::default() };
+        let parameter = Parameter {
+            name: "p".into(),
+            member_count: -1,
+            value: ParameterValue::String("nul\0inside".into()),
+            sequences: vec![Sequence { point_type: 3, value_index: -8, points: vec![point], ..Sequence::default() }],
+        };
+        mqb.resources[1].parameters.insert(0, parameter);
+        mqb.cuts[1].timelines[0].events[0].unk20 = 5;
+    });
+}
+
+#[test]
+fn mqb_headers_and_lengths_are_checked() {
+    let text = ParameterValue::String("text".into());
+    let data = mqb_with(Parameter { name: "name".into(), value: text, ..Parameter::default() }).to_bytes().unwrap();
+    let name: Vec<u8> = "name".encode_utf16().flat_map(u16::to_le_bytes).collect();
+    let length = data.windows(8).position(|w| w == name).unwrap() + 0x48;
+    assert_eq!(get(&data, length), 0x10);
+    // The long format of another version, a header size, and strings of no or an odd length. None of these are asserts
+    for (position, value) in [(4, 0xFF0000), (0xC, 0x28), (length, 0), (length, 0xE)] {
+        let mut damaged = data.clone();
+        put(&mut damaged, position, &[value]);
+        assert!(read::<Mqb>(&damaged, true).is_err(), "{position:X} {value:X}");
+    }
+}
+
+#[test]
 fn damaged_mqb_matches() {
     check_damaged("mqb", 700, |mqb: &Mqb| mqb.to_bytes());
     check_fails_cleanly::<Mqb>("mqb");
@@ -398,6 +430,26 @@ fn edd_matches() {
 }
 
 #[test]
+fn edd_versions_and_unused_descriptions_are_checked() {
+    let data = fixture("edd/v2_short.bin");
+    let edd = read::<Edd>(&data, false).unwrap();
+    // As in C#, later versions are read like the second without asserts
+    let mut later = data.clone();
+    put(&mut later, 8, &[3, 3]);
+    assert!(read::<Edd>(&later, false).is_err());
+    assert!(read::<Edd>(&later, true).unwrap() == Edd { version: 3, ..edd });
+
+    // The first state's numbers of pass commands and conditions
+    let is_count = |i: &usize| (4..=16).step_by(4).map(|n| get(&data, i + n)).eq([get(&data, i + 4), 2, u32::MAX, 0]);
+    let conditions = (0..data.len() - 20).step_by(4).filter(|i| get(&data, *i) == 2).find(is_count).unwrap();
+    for position in [conditions, conditions + 8] {
+        let mut unused = data.clone();
+        put(&mut unused, position, &[1]);
+        assert!(read::<Edd>(&unused, false).is_err_and(|e| e.to_string().contains("nothing uses")));
+    }
+}
+
+#[test]
 fn damaged_edd_matches() {
     check_damaged("edd", 200, |edd: &Edd| Ok(edd_text(edd).into_bytes()));
     check_fails_cleanly::<Edd>("edd");
@@ -427,6 +479,35 @@ fn edited_bhv_matches() {
         bhv.strings.as_mut().unwrap().push("追加".into());
         bhv.struct_ds.remove(0);
     });
+}
+
+#[test]
+fn bhv_of_a_version_in_between_matches() {
+    check_edit("bhv", "6_base", |bhv: &mut Bhv| {
+        bhv.version = 7;
+        bhv.animations = vec![vec![0; bhv.animation_size()]];
+        bhv.struct_c_size = -1;
+        bhv.struct_cs.clear();
+        bhv.strings = None;
+    });
+}
+
+#[test]
+fn bhv_with_struct_ds_but_no_preamble_matches() {
+    check_edit("bhv", "5_empty", |bhv: &mut Bhv| bhv.struct_ds.push(StructD { unk10: 1, ..StructD::default() }));
+}
+
+#[test]
+fn bhv_is_told_by_its_header() {
+    let data = Bhv::default().to_bytes().unwrap();
+    assert!(Bhv::is(&data));
+    // The version, the value after it and the length
+    for position in [0, 2, 4] {
+        let mut other = data.clone();
+        other[position] ^= 0x80;
+        assert!(!Bhv::is(&other));
+    }
+    assert!(!Bhv::is(&data[..0x3F]));
 }
 
 #[test]

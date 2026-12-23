@@ -65,12 +65,12 @@ fn assert_same(wrong: &[String]) {
     assert!(wrong.is_empty(), "{} differ:\n{}", wrong.len(), wrong[..wrong.len().min(30)].join("\n"));
 }
 
-#[test]
-fn console_textures_match() {
+/// Compares each texture of a file, and returns how many C# makes something of, by platform.
+fn check_textures(name: &str) -> [usize; 11] {
     let data = noise(1, 0x40000);
     let mut wrong = Vec::new();
-    let (mut succeeded, mut too_short) = ([0; 11], 0);
-    for line in fixture("headerize.txt").lines() {
+    let mut succeeded = [0; 11];
+    for line in fixture(name).lines() {
         let split = line.match_indices(' ').nth(9).unwrap().0;
         let (input, expected) = (&line[..split], &line[split + 1..]);
         let numbers: Vec<i32> = input.split(' ').map(|n| n.parse().unwrap()).collect();
@@ -95,11 +95,6 @@ fn console_textures_match() {
         succeeded[platform as usize] += usize::from(expected != "error");
         let actual = match texture.headerize() {
             Ok(dds) => format!("{} {}", dds.len(), hash(&dds)),
-            // C# leaves such textures mostly blank
-            Err(e) if platform == 10 && expected != "error" && e.to_string().contains("much too short") => {
-                too_short += 1;
-                continue;
-            }
             Err(_) => "error".to_owned(),
         };
         if actual != expected {
@@ -107,8 +102,20 @@ fn console_textures_match() {
         }
     }
     assert_same(&wrong);
-    let [_, xbox360, .., ps5, _, switch2] = succeeded;
-    assert!(xbox360 > 300 && ps5 > 300 && switch2 - too_short > 500, "{xbox360} {ps5} {switch2} {too_short}");
+    succeeded
+}
+
+#[test]
+fn console_textures_match() {
+    let [_, xbox360, .., ps5, _, switch2] = check_textures("headerize.txt");
+    assert!(xbox360 > 300 && ps5 > 300 && switch2 > 500, "{xbox360} {ps5} {switch2}");
+}
+
+/// Nothing that C# opens may fail, whatever it is.
+#[test]
+fn odd_textures_of_every_platform_match() {
+    let succeeded = check_textures("every_platform.txt");
+    assert!([0, 1, 2, 4, 8, 10].iter().all(|&platform| succeeded[platform] > 30), "{succeeded:?}");
 }
 
 /// Every block mode with each number of partitions.
@@ -223,11 +230,13 @@ fn damaged_switch2_headers_fail() {
     };
     let header = TexHeader { width: 64, height: 64, dxgi_format: 71, ..TexHeader::default() };
     assert!(headerize(header.clone(), 0x800).is_ok());
-    // Half the data is enough, with the rest left blank
-    assert!(headerize(header.clone(), 0x400).is_ok());
-    assert!(headerize(header.clone(), 0x3FF).is_err());
+    // What is missing is left blank, unless there is too much of it
+    assert!(headerize(header.clone(), 0x10).is_ok());
+    let large = TexHeader { width: 0x4000, height: 0x4000, dxgi_format: 98, ..header.clone() };
+    assert!(headerize(large.clone(), 0x10).is_ok());
+    assert!(headerize(TexHeader { texture_count: 2, ..large }, 0x10).is_err());
     assert!(headerize(TexHeader { texture_count: i32::MAX, ..header.clone() }, 0x800).is_err());
-    for unk2 in [-1, 22, i32::MAX, i32::MIN] {
+    for unk2 in [-1, 23, i32::MAX, i32::MIN] {
         assert!(headerize(TexHeader { unk2, ..header.clone() }, 0x800).is_err());
     }
     for dxgi_format in [-1, 0, 66, 1000] {
@@ -236,7 +245,23 @@ fn damaged_switch2_headers_fail() {
 }
 
 #[test]
+fn textures_of_negative_sizes_stay_small() {
+    for platform in [Platform::Ps4, Platform::Ps5] {
+        let headerize = |side: i16| {
+            let header = TexHeader { width: side, height: side, dxgi_format: 28, ..TexHeader::default() };
+            let bytes = vec![1; 0x1000].into();
+            Texture { platform, mipmaps: 1, bytes, header: Some(header), ..Texture::default() }.headerize()
+        };
+        // C# makes a blank image of the first
+        assert!(headerize(-16).is_ok());
+        assert!(headerize(i16::MIN).is_err());
+    }
+}
+
+#[test]
 fn damaged_console_textures_fail_cleanly() {
+    const PLATFORMS: [Platform; 6] =
+        [Platform::Xbox360, Platform::Ps5, Platform::NintendoSwitch2, Platform::Pc, Platform::Ps3, Platform::Ps4];
     let data = noise(2, 0x8000);
     let numbers: Vec<u64> = noise(3, 8 * 12 * 6000).as_chunks().0.iter().map(|b| u64::from_le_bytes(*b)).collect();
     let mut succeeded = 0;
@@ -245,7 +270,7 @@ fn damaged_console_textures_fail_cleanly() {
         let number = |n: usize| (numbers[n] >> 32 >> (numbers[n] % 32)) as i32;
         let length = numbers[0] as usize % data.len();
         let texture = Texture {
-            platform: [Platform::Xbox360, Platform::Ps5, Platform::NintendoSwitch2][i % 3],
+            platform: PLATFORMS[i % 6],
             format: numbers[1] as u8,
             r#type: (numbers[2] as u8 % 4).try_into().unwrap(),
             mipmaps: numbers[3] as u8 >> (numbers[4] % 8),
@@ -264,8 +289,9 @@ fn damaged_console_textures_fail_cleanly() {
         PEAK.set(before);
         succeeded += usize::from(texture.headerize().is_ok());
         let used = (PEAK.get() - before) as usize;
-        // A byte of ASTC is up to 36 of the result, which is copied once
-        assert!(used < (4 << 20) + 160 * length, "{i}: {used} bytes for {length}");
+        // A byte of ASTC is up to 36 of the result, which is copied once. On Switch 2 up to 256 MB may be blank, twice
+        let least = if texture.platform == Platform::NintendoSwitch2 { 520 << 20 } else { 4 << 20 };
+        assert!(used < least + 160 * length, "{i}: {used} bytes for {length}");
     }
     assert!(succeeded > 500, "{succeeded}");
 }
