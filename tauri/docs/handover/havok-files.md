@@ -8,13 +8,13 @@ crate `tauri/crates/ed-havok`. There are no commands and no pages yet, so the pr
 
 | Package | Where in `ed-havok/src` | State |
 |---|---|---|
-| havok-doc-model | `doc_model` | done, two second readers, in PR 1 below. Its undo was rewritten since; that is in the second part |
+| havok-doc-model | `doc_model` | done, two second readers, pull request 69. Its undo was rewritten in pull request 73 |
 | havok-bhv-backend | `bhv_backend` | done, two second readers, all findings fixed |
 | havok-bank | `bank` | done, two second readers, findings fixed but for those under "Open" |
 | havok-behavior-core | `behavior_core` | written and compared with C#; see "Checks" |
 | havok-behavior-ops | `behavior_ops` | written and compared with C#; see "Checks" |
 
-STATE_OF_BRANCHES
+The first three are merged. havok-behavior-core and havok-behavior-ops are on the branch `claude/unfinished-havok-behavior`, without a pull request.
 
 The next packages are those with a page: havok-editor-ui, then havok-properties-ui, havok-behavior-views-ui, havok-behavior-actions-ui and havok-behavior-tools,
 and beside them havok-bhv-ui (`docs/packages.tsv`, `docs/map-havok.md`, `docs/map-havok-2.md`). havok-editor-ui is the next step: without it nobody can try any of
@@ -76,7 +76,8 @@ OPEN_FINDINGS
 
 ## Checks
 
-CHECKS
+The merged packages were each read by two agents that hadn't written them. On the branch, a second reader has gone through the first parts of
+havok-behavior-core, and its findings are the last commit there. No record says that the rest was read.
 
 ## To verify by the maintainer
 

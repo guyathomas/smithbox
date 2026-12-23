@@ -4,7 +4,7 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Now:** wrapped up on 2026-12-23. No package was begun after that; what was under way is merged or listed under [Not merged](#not-merged).
+**Now:** the pull requests that were open on 2026-12-23 are joined with main. What is left is under [Not merged](#not-merged).
 
 **Next:** see "What comes next" in [HANDOVER.md](HANDOVER.md). The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -18,8 +18,8 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 19 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 10 of 59 | |
+| 2 | Engines, shared services, renderer core | 34 of 42 | |
+| 3 | Editor backends, param tools, first viewport | 30 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -53,28 +53,40 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 | Area | Merged | Ready or unfinished, see below | Page |
 |---|---|---|---|
-| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66 | param-ui-mass-edit | [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
+| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75 | | [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
 | Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43 | | [code editor and timeline](handover/code-editor-and-timeline.md) |
 | Running game, file checks | core-game-link #47, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md) |
 | Text, MCP server | script-text-core #31, core-mcp-host #49 | | |
-| 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58 | renderer-scene-core, renderer-resources | [3D view](handover/3d-view.md) |
+| 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70 | renderer-scene-core, renderer-resources | [3D view](handover/3d-view.md) |
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67 | map-actions | [maps](handover/map-editor.md) |
-| Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35 | maptools-recast, maptools-nav-* | [navigation](handover/navigation-mesh.md) |
+| Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56 | maptools-nav-rules, -nvm, -ngp and -generate | [navigation](handover/navigation-mesh.md) |
 | Event scripts, talk scripts | script-emevd-core #64, script-esd-dlse-edd #40, script-esd-core #62 | | [event scripts](handover/event-scripts.md), [talk scripts](handover/talk-scripts.md) |
 | Time acts | script-tae-data #36, script-tae-edit #68 | | [packages/script-tae-edit.md](packages/script-tae-edit.md) |
-| GPARAM | | script-gparam-core | [GPARAM](handover/gparam.md) |
-| Lua | script-lua50-compiler #29, script-lua-lang #37 | script-luadec-*, script-lua-sim | |
-| Sound | script-sound-formats #11 | script-sound-backend | [sound](handover/sound.md) |
+| GPARAM | script-gparam-core #57 | | [GPARAM](handover/gparam.md) |
+| Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72 | | [Lua](handover/lua.md) |
+| Sound | script-sound-formats #11, script-sound-backend #38 | | [sound](handover/sound.md) |
 | Models | visual-model-core #23, visual-model-edits #54 | | [models](handover/model-backend.md) |
-| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65 | visual-fx-model, visual-fx-runtime, visual-fx-core | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
-| Animation and textures | | havok-anim-codec, visual-texture-codec | |
-| Havok files | | havok-doc-model, havok-bank, havok-bhv-backend, havok-behavior-core, havok-behavior-ops | [Havok files](handover/havok-files.md) |
+| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71 | visual-fx-runtime: its first part is in #71, the builder for the older games is missing | [effects](handover/effects-fbx.md), [projectiles](handover/projectile-simulation.md) |
+| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70 | | [animation and textures](handover/animation-textures.md) |
+| Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73 | havok-behavior-core, havok-behavior-ops | [Havok files](handover/havok-files.md) |
 
 Shared by several areas:
 
 - The arithmetic of .NET's `System.Numerics`, `sb_io::numerics`: merged, #9
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
+
+## Not merged
+
+None of these has a pull request. Each needs main merged into it, a check by an agent that didn't write it, and `ci/check.sh`.
+
+| Branch | Packages | State |
+|---|---|---|
+| `claude/unfinished-map-actions` | map-actions | Written and tested. Community names and groups of the user aren't saved yet. [Next steps](handover/map-editor.md) |
+| `claude/unfinished-renderer-scene-core` | renderer-scene-core | Written and tested. [3D view](handover/3d-view.md) |
+| `claude/unfinished-renderer-resources` | renderer-resources | Every part has code, only some of it is tested, nothing is compared with the C#. [3D view](handover/3d-view.md) |
+| `claude/unfinished-havok-behavior` | havok-behavior-core, havok-behavior-ops | Written and compared with the C#. [Havok files](handover/havok-files.md) |
+| none | maptools-nav-rules, -nvm, -ngp and -generate | Only in `unfinished.patch`, which isn't in this repository. [Navigation](handover/navigation-mesh.md) |
 
 ## To verify by the maintainer
 
