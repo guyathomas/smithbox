@@ -191,23 +191,62 @@ pub struct Choice {
 
 /// Something beside or under a value.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
-#[serde(tag = "kind")]
+#[serde(tag = "kind", rename_all_fields = "camelCase")]
 pub enum Decoration {
+    /// Under the name of the field: what its value stands for, such as `<NpcParam>`.
+    Label {
+        text: String,
+        /// False when another field of the object says that the value isn't one of these now.
+        active: bool,
+    },
     Hint {
         text: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        tip: Option<String>,
     },
     Warning {
         text: String,
     },
-    /// What the value refers to. `command` goes there.
+    /// What the value refers to.
     Reference {
         text: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        tip: Option<String>,
+        /// Goes there. Null when it refers to nothing that exists.
         command: Option<String>,
+        /// Goes there in a new view, where that can be done.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        new_view: Option<String>,
     },
     /// An entry in the context menu.
     Menu {
         label: String,
-        command: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        tip: Option<String>,
+        /// Null for one that only says something. It is grey.
+        command: Option<String>,
+    },
+    /// An entry in the context menu that opens a list of values to pick from. `sb-core` answers for the link
+    /// (`references/choices`).
+    Pick {
+        label: String,
+        #[ts(type = "unknown")]
+        link: serde_json::Value,
+    },
+    /// An entry in the context menu that reads what wasn't read yet, to find what the value refers to, and then goes there
+    /// (`references/search`).
+    Search {
+        label: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        #[ts(optional)]
+        tip: Option<String>,
+        #[ts(type = "unknown")]
+        link: serde_json::Value,
+        id: i32,
     },
     /// A component that the editor registered under this name.
     Custom {
@@ -215,6 +254,20 @@ pub enum Decoration {
         #[ts(type = "unknown")]
         data: serde_json::Value,
     },
+}
+
+impl Decoration {
+    pub fn hint(text: impl Into<String>) -> Self {
+        Self::Hint { text: text.into(), tip: None }
+    }
+
+    pub fn reference(text: impl Into<String>, command: impl Into<String>) -> Self {
+        Self::Reference { text: text.into(), tip: None, command: Some(command.into()), new_view: None }
+    }
+
+    pub fn menu(label: impl Into<String>, command: impl Into<String>) -> Self {
+        Self::Menu { label: label.into(), tip: None, command: Some(command.into()) }
+    }
 }
 
 /// An edit in the grid. Text is parsed in Rust, by the type of the field.
