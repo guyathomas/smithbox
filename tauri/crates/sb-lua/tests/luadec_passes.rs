@@ -60,7 +60,7 @@ fn text_and_ir_are_those_of_the_csharp() {
 #[test]
 fn edge_cases_are_those_of_the_csharp() {
     let programs = programs_of("luadec_passes/edge_programs.json");
-    assert_eq!(compare(programs, fixture("luadec_passes/edge_expected.json")), (25, 2, 839));
+    assert_eq!(compare(programs, fixture("luadec_passes/edge_expected.json")), (26, 3, 899));
 }
 
 /// The generator's random numbers

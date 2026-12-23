@@ -160,5 +160,17 @@
     "Text": "local f0_local0 = Infinity\nlocal f0_local1 = LEVEL\nlocal f0_local2 = f0_local1\nf0_local1 = f0_local1.getn\nlocal f0_local3 = \"x\"\nf0_local2 = TARGET\nf0_local3 = print\nif f0_local2 <= f0_local3 then\n    f0_local2 = 17\n    if not f0_local2 then\n    else\n        f0_local3 = os\n        if not (f0_local1 or not (f0_local0.x[1010614.2919921875][11] and f0_local2 and f0_local1)) or f0_local3 ~= 1000000000000000 or not math(f0_local1, 5811100) then\n            f0_local1 = 4294967296\n        else\n            f0_local1 = \"end\"\n        end\n        \n    end\nend\nf0_local2 = unpack\n",
     "Error": null,
     "IrHashes": "21c18b8e 699e155e 430afb76 96e43beb 339dc741 3f3e40a6 54056e06 ef6faad9 212b7f03 032ede3d 0f898767 c1bb093d 58a5cf0a 007a102f 6afa19f9 4d8cbeb9 6b45018e 56e44940 1723a9ca 253b70ec d12f2862 fc9c027f e970bdb3 1df3bb75 acdaee74 57dd43ab 8da55302 3c98c7a9 a09d2db4 1804cca7 2a601128 2d8f38fb 63152d53"
+  },
+  {
+    "Name": "order_of_latches",
+    "Text": null,
+    "Error": "Exception occurred!\nPass: build-ast\nFunction ID: 7\n\nIndex was out of range. Must be non-negative and less than the size of the collection. (Parameter 'index')",
+    "IrHashes": "6da5d4a1 1caeae31 46bdc778 122698cf a6c506dd 361aef6c bde8661a b6ac8472 43394526 98505461 eaeef69b eb3aa2ac 52b4b9f1 e7e250a7 64651abd 8f4e9aca ccbb4e74 879392f7 121f4c9e 82115dac d0ff5966 9fa5bc13 d92b2a01 ef3b6ae7 69f4fc64 d4a525ad 5cbba396"
+  },
+  {
+    "Name": "closure_counts_twice",
+    "Text": "local f0_local0 = nil\nlocal f0_local1 = nil\nlocal f0_local2 = nil\nlocal f0_local3 = f0_local2:x(\"x\", x)\nlocal f0_local4 = x\n\nlocal f0_local5 = function ()\n    \nend\n\n\n",
+    "Error": null,
+    "IrHashes": "3f72745f 41b2ac4f f96fdc78 b624d391 f8792428 dee23d31 772fc642 7b86e03b 8fa13f25 c4ca4a0b 293787d9 69111095 09559b1a 58fdec44 6d781e66 22cd6ba6 ec386409 45dbf82b f1455055 affd6117 7b02608d 6cd57194 970110b8 70192f62 2f4f702f bec854de 91651961 8da479a6 2e7b2310 22263475 94b9d69a abec7207 5c45e26f"
   }
 ]
