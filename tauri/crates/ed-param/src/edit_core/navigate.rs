@@ -11,7 +11,8 @@ use crate::bank::ParamBanks;
 /// - `select/<view>/<param>[/<row ID>[/addOnly]]` and `view/..`, where the view is a number, `-1` for the active one, or
 ///   `new`. A row that isn't there leaves none selected;
 /// - `back` and `search/<text>`, in the active view;
-/// - `menu/ctrlVPopup`, which only the page acts on. The other menus come with their packages.
+/// - `menu/ctrlVPopup` and `menu/massEdit[Single]CSV(Export|Import)/..`, which only open a window of the page. The other
+///   menus come with their packages.
 pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
     match command {
         ["select" | "view", view, param, rest @ ..] => select(project, view, param, rest),
@@ -24,7 +25,11 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
             // A slash is a part of it
             ParamViews::update(project, view, |view| view.set_row_search(text.join("/")))
         }
-        ["menu", "ctrlVPopup"] => Ok(()),
+        ["menu", "ctrlVPopup" | "massEditCSVImport"] => Ok(()),
+        // The rows, the field with the rows, or the field
+        ["menu", "massEditCSVExport", _]
+        | ["menu", "massEditSingleCSVExport", _, _]
+        | ["menu", "massEditSingleCSVImport", _] => Ok(()),
         _ => Err(AppError::unsupported(format!("There is no \"param/{}\"", command.join("/")))),
     }
 }

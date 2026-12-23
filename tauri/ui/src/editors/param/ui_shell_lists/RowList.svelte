@@ -13,12 +13,13 @@
     SearchField,
     t,
     TextField,
-    VanillaMark,
     VirtualList,
     type DropWhere,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, keyText, navigate, openPanel, report, useView } from '$lib/shell'
   import type { ClipboardInfo } from '../../../bindings/ed-param/edit_core'
+  import Marked from '../finders_compare/Marked.svelte'
+  import { rowMarks } from '../finders_compare/marks.svelte'
   import UsedBy from '../references/UsedBy.svelte'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
@@ -37,6 +38,7 @@
   const panel = $derived(answer.value)
   const param = $derived(panel?.param ?? null)
   const outdated = listOutdated(api.id, () => view.view)
+  const marks = rowMarks(() => param)
 
   // They change only with the param
   const answered = resource(
@@ -312,14 +314,18 @@
   {:else}
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
-      <VanillaMark status={row.vanilla} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</VanillaMark>
+      <Marked {marks} {row} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</Marked>
       {#if column === 1 && row.cells[3] !== undefined}<span class="text">&lt;{row.cells[3]}&gt;</span>{/if}
     </span>
   {/if}
 {/snippet}
 
 {#snippet cells(row: ListRow, pinned: boolean)}
-  <span class={['line', isComparing && 'comparing', hasBackground && 'marked']} data-status={row.vanilla}>
+  <span
+    class={['line', isComparing && 'comparing', hasBackground && 'marked']}
+    data-status={row.vanilla}
+    data-filtered={marks.of(row.id)?.filter}
+  >
     {@render cell(row, 0, pinned)}
     {@render cell(row, 1, pinned)}
     {#if isComparing}<span class="kit-cut">{row.cells[2]}</span>{/if}
@@ -415,7 +421,13 @@
       <VirtualList
         bind:this={list}
         source="param/rows"
-        args={{ view: view.view, param, search: searched, pins: pinsApart ? [] : panel.pins }}
+        args={{
+          view: view.view,
+          param,
+          search: searched,
+          pins: pinsApart ? [] : panel.pins,
+          round: searched ? marks.round : 0,
+        }}
         label={t('PARAM_Window_Rows')}
         row={line}
         active={panel.active?.row}
@@ -514,6 +526,10 @@
 
   .marked[data-status='Added'] {
     background: color-mix(in srgb, var(--ImGui_Vanilla_Added_Text) 25%, transparent);
+  }
+
+  .marked[data-filtered='true'] {
+    background: color-mix(in srgb, var(--ParamRowModifiedFilterBackgroundColor) 70%, transparent);
   }
 
   .text {

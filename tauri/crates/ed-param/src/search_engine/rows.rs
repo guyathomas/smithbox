@@ -11,6 +11,7 @@ use super::fields::{find, FieldSearch};
 use super::language::{self, nested, Command, Condition, Given, Outcome, Test};
 use crate::bank::{Against, Bank, ParamDoc};
 use crate::edit_core::ParamField;
+use crate::finders_compare::{filtered_rows, not_here};
 use crate::references::RowTexts;
 
 pub(super) const COMMANDS: &[Command] = &[
@@ -97,18 +98,28 @@ impl RowSearch {
     pub fn run(&self, project: &Project, view: u32, doc: DocId) -> Result<Vec<u32>> {
         let cx = SearchContext::new(project, view)?;
         let doc = cx.banks.doc(doc).ok_or_else(|| AppError::not_found("The param isn't open any more"))?;
-        let rows = self.run_on(&cx, doc, RowRef::all(doc))?;
+        let rows = self.run_in(&cx, Some(project), doc, RowRef::all(doc))?;
         Ok(rows.iter().filter_map(RowRef::uid).collect())
     }
 
-    /// Those of the given rows of a param that match.
+    /// Those of the given rows of a param that match. `modifiedfilter` is an error here, because the context doesn't have it.
     pub fn run_on<'a>(
         &self,
         cx: &'a SearchContext<'a>,
         doc: &'a ParamDoc,
         rows: Vec<RowRef<'a>>,
     ) -> Result<Vec<RowRef<'a>>> {
-        language::prepare(cx, &self.conditions, self.lenient, |given| filter(given, doc))?.run(rows)
+        self.run_in(cx, None, doc, rows)
+    }
+
+    fn run_in<'a>(
+        &self,
+        cx: &'a SearchContext<'a>,
+        project: Option<&'a Project>,
+        doc: &'a ParamDoc,
+        rows: Vec<RowRef<'a>>,
+    ) -> Result<Vec<RowRef<'a>>> {
+        language::prepare(cx, &self.conditions, self.lenient, |given| filter(given, project, doc))?.run(rows)
     }
 }
 
@@ -202,14 +213,17 @@ fn key(value: &Value) -> String {
     }
 }
 
-fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
+fn filter<'a>(given: Given<'a>, project: Option<&'a Project>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
     let cx = given.cx;
     let banks = cx.banks;
     Ok(match given.name {
         "all" => Box::new(|_| Ok(true)),
         "modified" => is_changed(cx, doc, Against::Vanilla),
         "auxmodified" => is_changed(cx, doc, Against::Project),
-        "modifiedfilter" => return Err(cx.unsupported("PARAM_SE_Error_No_Modified_Filter").into()),
+        "modifiedfilter" => {
+            let rows = filtered_rows(project.ok_or_else(|| not_here(&cx.texts))?, doc)?;
+            Box::new(move |row| Ok(row.uid().is_some_and(|uid| rows.contains(&uid))))
+        }
         "named" => Box::new(|row| Ok(row.name.is_some_and(|name| !name.is_empty()))),
         "selected" => {
             let selected: HashSet<_> = cx.selected.iter().copied().collect();
@@ -274,7 +288,7 @@ fn filter<'a>(given: Given<'a>, doc: &'a ParamDoc) -> Outcome<RowTest<'a>> {
             }
             cx.depth.fetch_add(1, Relaxed);
             let search = RowSearch::parse(&given.args[3], given.lenient);
-            let rows = search.run_on(cx, target, RowRef::all(target));
+            let rows = search.run_in(cx, project, target, RowRef::all(target));
             cx.depth.fetch_sub(1, Relaxed);
             let rows = nested(rows)?;
             let field = find_field(cx, target, &given.args[2], "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field")?;

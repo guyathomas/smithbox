@@ -2,7 +2,7 @@ use std::sync::atomic::AtomicU32;
 use std::sync::Arc;
 
 use indexmap::IndexMap;
-use sb_contract::{AppError, ErrorCode, Part, Project, Result};
+use sb_contract::{AppError, Part, Project, Result};
 use sb_params::{Column, DetachedRow, Param, Value};
 use sb_settings::localization::Argument;
 use sb_settings::{Localization, Settings};
@@ -53,10 +53,6 @@ impl<'a> SearchContext<'a> {
 
     pub(super) fn invalid(&self, key: &str, args: &[&dyn Argument]) -> AppError {
         AppError::invalid(self.texts.format(key, args))
-    }
-
-    pub(super) fn unsupported(&self, key: &str) -> AppError {
-        AppError::new(ErrorCode::Unsupported, self.texts.get(key))
     }
 
     pub(super) fn pattern_error(&self, error: &PatternError) -> AppError {

@@ -1,0 +1,1961 @@
+[
+  {
+    "Text": "",
+    "Separator": ",",
+    "Records": []
+  },
+  {
+    "Text": "",
+    "Separator": ";",
+    "Records": []
+  },
+  {
+    "Text": "",
+    "Separator": "\t",
+    "Records": []
+  },
+  {
+    "Text": "",
+    "Separator": " ",
+    "Records": []
+  },
+  {
+    "Text": "\n",
+    "Separator": ",",
+    "Records": []
+  },
+  {
+    "Text": "\n",
+    "Separator": ";",
+    "Records": []
+  },
+  {
+    "Text": "\n",
+    "Separator": "\t",
+    "Records": []
+  },
+  {
+    "Text": "\n",
+    "Separator": " ",
+    "Records": []
+  },
+  {
+    "Text": "ID,Name\n1,a\n",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID",
+          "Name"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1",
+          "a"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\n1,a\n",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\n1,a\n",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\n1,a\n",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\r\n1,a\r\n2,b",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID",
+          "Name"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1",
+          "a"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2",
+          "b"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\r\n1,a\r\n2,b",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\r\n1,a\r\n2,b",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "ID,Name\r\n1,a\r\n2,b",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ID,Name"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1,a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a,b\n\n\r\n  \nc,d",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a",
+          "b"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 5,
+        "Fields": [
+          "c",
+          "d"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a,b\n\n\r\n  \nc,d",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 5,
+        "Fields": [
+          "c,d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a,b\n\n\r\n  \nc,d",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 4,
+        "Fields": [
+          "  "
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 5,
+        "Fields": [
+          "c,d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a,b\n\n\r\n  \nc,d",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 4,
+        "Fields": [
+          "",
+          "",
+          ""
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 5,
+        "Fields": [
+          "c,d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": " a , b\t,\tc ",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a",
+          "b",
+          "c"
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": " a , b\t,\tc ",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a , b\t,\tc"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": " a , b\t,\tc ",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          " a , b",
+          ",",
+          "c "
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": " a , b\t,\tc ",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "",
+          "a",
+          ",",
+          "b\t,\tc",
+          ""
+        ],
+        "Quoted": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"a,b\",\"c\"\"d\",\"\"",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b",
+          "c\"d",
+          ""
+        ],
+        "Quoted": [
+          true,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"a,b\",\"c\"\"d\",\"\"",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b,\"c\"\"d\",\"\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"a,b\",\"c\"\"d\",\"\"",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b,\"c\"\"d\",\"\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"a,b\",\"c\"\"d\",\"\"",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a,b,\"c\"\"d\",\"\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"two\nlines\",x\n2,y,z\n",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "two\nlines",
+          "x"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2",
+          "y",
+          "z"
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"two\nlines\",x\n2,y,z\n",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"two"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "lines\",x"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,y,z"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"two\nlines\",x\n2,y,z\n",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"two"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "lines\",x"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,y,z"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"two\nlines\",x\n2,y,z\n",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"two"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "lines\",x"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,y,z"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,  \"quoted\",x",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "quoted",
+          "x"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,  \"quoted\",x",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,  \"quoted\",x"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,  \"quoted\",x",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,  \"quoted\",x"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,  \"quoted\",x",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,",
+          "",
+          "quoted,x"
+        ],
+        "Quoted": [
+          false,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\"b,c",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "ab",
+          "c"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\"b,c",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\"b,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\"b,c",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\"b,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\"b,c",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\"b,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\" b,c",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "a b",
+          "c"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\" b,c",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\" b,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\" b,c",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\" b,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\" b,c",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a\"",
+          "b,c"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\"b,c\"\"d",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a\"b",
+          "c\"\"d"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\"b,c\"\"d",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a\"b,c\"\"d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\"b,c\"\"d",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a\"b,c\"\"d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\"b,c\"\"d",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "a\"b,c\"\"d"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": ",,\n,\n",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "",
+          "",
+          ""
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "",
+          ""
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": ",,\n,\n",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ",,"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          ","
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": ",,\n,\n",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ",,"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          ","
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": ",,\n,\n",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ",,"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          ","
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\n1",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ""
+        ],
+        "Quoted": [
+          true
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\n1",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ""
+        ],
+        "Quoted": [
+          true
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\n1",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ""
+        ],
+        "Quoted": [
+          true
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\n1",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          ""
+        ],
+        "Quoted": [
+          true
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "1"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\"\"",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\"\"",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\"\"",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\"\"\"\"",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "\""
+        ],
+        "Quoted": [
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"\"\"x\"\"\",2",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "\"x\"",
+          "2"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"\"\"x\"\"\",2",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"\"\"x\"\"\",2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"\"\"x\"\"\",2",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"\"\"x\"\"\",2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"\"\"x\"\"\",2",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"\"\"x\"\"\",2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\rb,c",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ab",
+          "c"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\rb,c",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ab,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\rb,c",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ab,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "a\rb,c",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "ab,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "null,\"null\"",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "null",
+          "null"
+        ],
+        "Quoted": [
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "null,\"null\"",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "null,\"null\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "null,\"null\"",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "null,\"null\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "null,\"null\"",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "null,\"null\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"  a  \",  b  ",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "  a  ",
+          "b"
+        ],
+        "Quoted": [
+          false,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"  a  \",  b  ",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"  a  \",  b"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"  a  \",  b  ",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"  a  \",  b  "
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"  a  \",  b  ",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"",
+          "",
+          "a",
+          "",
+          ",  b  "
+        ],
+        "Quoted": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "名,\"前\n名\"\n2",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "名",
+          "前\n名"
+        ],
+        "Quoted": [
+          false,
+          true
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "名,\"前\n名\"\n2",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "名,\"前"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "名\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "名,\"前\n名\"\n2",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "名,\"前"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "名\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "名,\"前\n名\"\n2",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "名,\"前"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "名\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1;2;\"3;4\"",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1;2;\"3;4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1;2;\"3;4\"",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "2",
+          "3;4"
+        ],
+        "Quoted": [
+          false,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1;2;\"3;4\"",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1;2;\"3;4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1;2;\"3;4\"",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1;2;\"3;4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1\t2\t\"3\t4\"\n",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1\t2\t\"3\t4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1\t2\t\"3\t4\"\n",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1\t2\t\"3\t4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1\t2\t\"3\t4\"\n",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "2",
+          "3\t4"
+        ],
+        "Quoted": [
+          false,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1\t2\t\"3\t4\"\n",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1\t2\t\"3\t4\""
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "x\t y \tz",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "x\t y \tz"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "x\t y \tz",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "x\t y \tz"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "x\t y \tz",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "x",
+          " y ",
+          "z"
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "x\t y \tz",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "x\t",
+          "y",
+          "\tz"
+        ],
+        "Quoted": [
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\n\n5,6",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 3,
+        "Fields": [
+          "5",
+          "6"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\n\n5,6",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 3,
+        "Fields": [
+          "5,6"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\n\n5,6",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 3,
+        "Fields": [
+          "5,6"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "\n\n5,6",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 3,
+        "Fields": [
+          "5,6"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\r\nb\"\r\n2,c",
+    "Separator": ",",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1",
+          "a\r\nb"
+        ],
+        "Quoted": [
+          false,
+          true
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2",
+          "c"
+        ],
+        "Quoted": [
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\r\nb\"\r\n2,c",
+    "Separator": ";",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "b\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\r\nb\"\r\n2,c",
+    "Separator": "\t",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "b\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "Text": "1,\"a\r\nb\"\r\n2,c",
+    "Separator": " ",
+    "Records": [
+      {
+        "Line": 1,
+        "Fields": [
+          "1,\"a"
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 2,
+        "Fields": [
+          "b\""
+        ],
+        "Quoted": [
+          false
+        ]
+      },
+      {
+        "Line": 3,
+        "Fields": [
+          "2,c"
+        ],
+        "Quoted": [
+          false
+        ]
+      }
+    ]
+  }
+]

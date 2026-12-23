@@ -3,7 +3,8 @@
   import { onAnyEvent, platform } from '$lib/api'
   import { MenuBar, t, type MenuItem } from '$lib/kit'
   import type { Steps } from '../../bindings/sb-edit/save_undo'
-  import { menus as defined, panelsOf } from './define'
+  import { menus as defined, panelsOf, type Context } from './define'
+  import { groupBy } from './group'
   import LogLine from './LogLine.svelte'
   import Notice from './Notice.svelte'
   import ProjectSwitcher from './ProjectSwitcher.svelte'
@@ -136,6 +137,22 @@
     return items[0] === '-' ? items.slice(1) : items
   }
 
+  /** Those with the same label are one menu, in the order they were defined, with a line between the parts. */
+  function ownMenus(context: Context) {
+    const byLabel = groupBy(
+      more.flatMap(({ more = [] }) => more),
+      ({ label }) => label,
+    )
+    return [...byLabel].map(([label, parts]) => ({
+      label: t(label),
+      items: () =>
+        parts
+          .map(({ items }) => items(context))
+          .filter((items) => items.length)
+          .flatMap((items, index) => (index ? ['-' as const, ...items] : items)),
+    }))
+  }
+
   const link = (key: string) => () => void platform.openLink(t(key)).catch(report)
   const help = (): MenuItem[] => [
     { label: t('HELP_Action_Go_To_Wiki'), tip: t('HELP_Action_Go_To_Wiki_TT'), onselect: link('HELP_Wiki_Link') },
@@ -157,11 +174,7 @@
     { label: t('EDITOR_Menubar_Header_File'), items: file },
     ...(context?.api ? [{ label: t('EDITOR_Menubar_Header_Edit'), items: edit }] : []),
     ...(shell.dock && view().length ? [{ label: t('EDITOR_Menubar_Header_View'), items: view }] : []),
-    ...(context
-      ? more.flatMap(({ more = [] }) =>
-          more.map(({ label, items }) => ({ label: t(label), items: () => items(context) })),
-        )
-      : []),
+    ...(context ? ownMenus(context) : []),
     { label: t('PROGRAM_Menu_Header_Help'), items: help },
   ])
 </script>

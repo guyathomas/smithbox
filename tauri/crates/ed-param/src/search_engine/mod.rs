@@ -23,7 +23,8 @@
 //! - `vars $x` looked for a variable named as the value of `x`.
 //! - A field can be written with `\s` for its spaces everywhere, as the message about an unknown field says, not only in `unique`.
 //!
-//! Not there yet: `modifiedfilter` needs its tool (param-finders-compare) and fails with `Unsupported`.
+//! `modifiedfilter` works in the search of a list ([`RowSearch::run`]). A [`SearchContext`] doesn't have the rules of the filter, so
+//! in mass edit and in a rule of the filter itself it fails with `Unsupported`.
 
 mod context;
 mod fields;
