@@ -463,10 +463,10 @@ public sealed class Inputs
 
     /// <summary>
     /// Four ways to fill each in. The few recipes of characters have parts that seldom come together, so those get more. So
-    /// does Bloodborne's unlit shader, which has a rule of its own for its color
+    /// do two of Bloodborne's shaders, whose rules need several textures or params of an MTD
     /// </summary>
     public int Variants(string shader) =>
-        _game == "BB" && shader == "GXFlver_Col" ? 400 : _hints.TryGetValue(shader, out var hints) && hints.ByName ? 40 : 4;
+        _game == "BB" && shader is "GXFlver_Col" or "GXFlver_ColDifSpcMulMask" ? 400 : _hints.TryGetValue(shader, out var hints) && hints.ByName ? 40 : 4;
 
     private static void Walk(Hints hints, string kind, string property, JsonElement value)
     {
@@ -721,6 +721,8 @@ public sealed class MadeUpTables(string seed)
         // The paint takes the blend away, which leaves a double face
         yield return ("Blends", "GXFlver_Painted_Df", JsonNode.Parse("""{ "Albedo": 0, "Layers": [{ "Albedo": 1, "Source": "Mask.r" }] }"""));
         yield return ("Paint", "GXFlver_Painted_Df", new JsonObject());
+        // A channel that isn't one is the first
+        yield return ("Details", "C[Stacked]", JsonNode.Parse("""{ "StackWeightMap": 2, "Stack": [{ "Albedo": 0, "Channel": "x" }, { "Albedo": 1, "Channel": "g" }] }"""));
         // The table's deformer comes before that of the name
         yield return ("Shaders", "C[Swaying][VA_Frame]", JsonNode.Parse("""{ "Deformer": "Sway" }"""));
     }

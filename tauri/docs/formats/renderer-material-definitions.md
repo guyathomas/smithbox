@@ -57,12 +57,12 @@ Definitions serialize with the C# names (JSON has no NaN: it becomes `null`).
 
 Generator: `parity-app/Generators/RendererMaterialDefinitions.cs`. Generator and test (`tests/inputs/mod.rs`) make the same materials from the shipped
 tables: every shader of every table with every permutation, and 70 names for the rules about names, for all 13 games. Each has four materials: all
-values set, some left out, other types and hard values (NaN, infinities, huge), and an MTD. Shaders of `_ChrCustomize` have 40, BB's `GXFlver_Col` 400.
+values set, some left out, other types and hard values (NaN, infinities, huge), and an MTD. Shaders of `_ChrCustomize` have 40, two of BB's 400.
 
-- 23,440 definitions of 5,194 shaders and permutations with every public field, floats by their bits, and 755,000 routes with their reasons.
+- 23,836 definitions of 5,194 shaders and permutations with every public field, floats by their bits, and 774,000 routes with their reasons.
   `<GAME>.txt` has a hash of each definition and one of each shader's routes. 36 definitions, which have every part between them, are whole in
   `full.jsonl`.
-- 2,324 definitions of made-up tables (`made_up.jsonl`), for the rules that no shipped table reaches.
+- 2,328 definitions of made-up tables (`made_up.jsonl`), for the rules that no shipped table reaches.
 - The merged tables of each game and of made-up files, the numbers the shaders take, number texts, expressions, the features by setting and mode,
   the wind (to one step of a float, as each system has its own sine), a .metaparam and cut off versions of it.
 

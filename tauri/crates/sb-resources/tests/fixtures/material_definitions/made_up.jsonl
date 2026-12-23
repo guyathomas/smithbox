@@ -336,4 +336,5 @@
 {"Section":"Blends","Key":"C[Adjusted]","Entry":{"Albedo":0,"AlbedoColorAdjust":"-1","AlbedoColorAdjustIf":"1","Layers":[{"Albedo":1,"Source":"Mask.r"}]}}
 {"Section":"Blends","Key":"GXFlver_Painted_Df","Entry":{"Albedo":0,"Layers":[{"Albedo":1,"Source":"Mask.r"}]}}
 {"Section":"Paint","Key":"GXFlver_Painted_Df","Entry":{}}
+{"Section":"Details","Key":"C[Stacked]","Entry":{"StackWeightMap":2,"Stack":[{"Albedo":0,"Channel":"x"},{"Albedo":1,"Channel":"g"}]}}
 {"Section":"Shaders","Key":"C[Swaying][VA_Frame]","Entry":{"Deformer":"Sway"}}
