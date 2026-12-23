@@ -574,7 +574,8 @@ impl ExpressionRef {
     }
 
     /// Fails if an expression contains itself. That can happen when it stands in several places (Havok Script) and one of
-    /// them is within a value that is moved to another. The C# overflows its stack then.
+    /// them is within a value that is moved to another. The C# overflows its stack then. Also fails if there are far too
+    /// many expressions in this one, counting each as often as it stands there, which can double with each move.
     pub fn check_tree(self, ir: &Ir) -> Result<()> {
         use ExpressionKind::*;
         let children = |expression: Self| match &ir[expression].kind {
@@ -586,20 +587,28 @@ impl ExpressionRef {
             UnaryOp(op) => vec![op.expression],
             FunctionCall(call) => [&[call.function], &call.args[..]].concat(),
         };
-        // Whether each expression found so far is on the way to the current one
-        let mut found = HashMap::from([(self, true)]);
-        let mut stack = vec![(self, children(self))];
-        while let Some((expression, rest)) = stack.last_mut() {
+        let max_size = ir.expressions.len().max(100_000);
+        // The size of each expression found so far, or none if it is on the way to the current one
+        let mut found = HashMap::from([(self, None)]);
+        let mut stack = vec![(self, children(self), 1)];
+        while let Some((expression, rest, size)) = stack.last_mut() {
+            if *size > max_size {
+                return Err(Exception::stopped("The function is too large."));
+            }
             let Some(child) = rest.pop() else {
-                found.insert(*expression, false);
+                let size = *size;
+                found.insert(*expression, Some(size));
                 stack.pop();
+                if let Some((_, _, parent_size)) = stack.last_mut() {
+                    *parent_size += size;
+                }
                 continue;
             };
             match found.get(&child) {
-                Some(false) => {}
+                Some(Some(child_size)) => *size += child_size,
                 None if stack.len() < MAX_DEPTH as usize => {
-                    found.insert(child, true);
-                    stack.push((child, children(child)));
+                    found.insert(child, None);
+                    stack.push((child, children(child), 1));
                 }
                 _ => return Err(Exception::too_deep()),
             }

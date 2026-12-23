@@ -5,7 +5,11 @@ use std::collections::VecDeque;
 /// Gives each definition of a register its own name (static single assignment form). Where definitions meet, phi
 /// functions choose between them.
 pub fn run(ir: &mut Ir, context: &mut FunctionContext, function: FunctionRef) -> Result<bool> {
-    let register_count = ir[function].register_count.max(0) as u32;
+    // A damaged Havok Script file can have any count of parameters, which this starts from
+    let register_count = match ir[function].register_count {
+        count @ 0..=256 => count as u32,
+        _ => return Err(Exception::new("Register number out of bounds")),
+    };
     let mut all_registers = IdentifierSet::with_capacity(register_count as usize);
     for register in 0..register_count {
         all_registers.insert(Identifier::register(register)?);

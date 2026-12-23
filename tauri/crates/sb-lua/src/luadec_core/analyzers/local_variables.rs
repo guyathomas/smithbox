@@ -31,7 +31,7 @@ impl LocalVariablesAnalyzer {
             uses: Vec::new(),
             defines_set: IdentifierSet::with_capacity(2),
         };
-        visitor.visit(ir[function].begin_block, ir[function].parameter_count - 1, 0)?;
+        visitor.visit(ir[function].begin_block, ir[function].parameter_count.wrapping_sub(1), 0)?;
         Ok(visitor.locals)
     }
 

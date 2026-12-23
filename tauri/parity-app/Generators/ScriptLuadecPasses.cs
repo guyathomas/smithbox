@@ -110,6 +110,7 @@ public sealed class ScriptLuadecPasses : IFixtureGenerator
             files.Add(Describe($"lua50_{i}", RandomLua50(random), false));
         for (var i = 0; i < 6; i++)
             files.Add(Describe($"hks_{i}", RandomHks(random, i % 2 == 0), false));
+        files.Add(Describe("odd_names", OddNames(), false));
         return files;
     }
 
@@ -219,6 +220,34 @@ public sealed class ScriptLuadecPasses : IFixtureGenerator
             for (var i = 0; i < count; i++)
                 item();
         }
+    }
+
+    /// <summary>
+    /// A function of locals whose names have an odd character before or after a parenthesis. The names of the compiler's own
+    /// variables begin with one, and LuaFile compares by the rules of a language.
+    /// </summary>
+    private static byte[] OddNames()
+    {
+        var w = new BinaryWriter(new MemoryStream());
+        w.Write([0x1B, (byte)'L', (byte)'u', (byte)'a', 0x50, 1, 4, 8, 4, 6, 8, 9, 9, 8]);
+        w.Write(3.14159265358979E7);
+        w.Write(new byte[8 + 4 + 4 + 4]); // Name, line, numbers of a byte each, line numbers
+        byte[] odd = [0x01, 0x09, 0x0B, 0x1F, 0x20, 0x7F, 0x80, 0xA0, 0xA1, 0xDE, 0xDF, 0xFF];
+        byte[][] names =
+        [
+            .. odd.Select(b => new[] { b, (byte)'(', (byte)'x' }),
+            .. odd.Select(b => new[] { (byte)'(', b, (byte)'x' })
+        ];
+        w.Write(names.Length);
+        for (var i = 0; i < names.Length; i++)
+        {
+            w.Write(names[i].Length + 1L);
+            w.Write([.. names[i], 0]);
+            w.Write(i);
+            w.Write(i + 1);
+        }
+        w.Write(new byte[4 * 4]); // Names of upvalues, constants, functions, instructions
+        return ((MemoryStream)w.BaseStream).ToArray();
     }
 
     /// <summary>A Havok Script file, which is big endian. The functions start at 0xEE.</summary>
