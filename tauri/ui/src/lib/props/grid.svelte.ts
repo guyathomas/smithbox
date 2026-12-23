@@ -17,13 +17,27 @@ export class GridEdits {
     readonly onnavigate: () => ((command: string) => void) | undefined,
   ) {}
 
-  #send(command: 'props/edit' | 'props/live', place: Place, edit: PropertyEdit) {
-    return this.api.call(command, { target: place.target, history: place.history, edit })
+  /** The `props/live` calls on their way. The host runs calls side by side, and a late one would show its value after the end. */
+  #running?: Promise<unknown>
+
+  async #send(command: 'props/edit' | 'props/live', place: Place, edit: PropertyEdit) {
+    if (command === 'props/edit' && this.#running) await this.#running
+    const call = this.api.call(command, { target: place.target, history: place.history, edit })
+    if (command === 'props/live') {
+      const running = Promise.allSettled([this.#running, call]).then(() => {
+        if (this.#running === running) this.#running = undefined
+      })
+      this.#running = running
+    }
+    return call
   }
 
   edit = (text: Texts, place: Place) => this.#send('props/edit', place, { kind: 'Set', path: place.path, text })
   live = (text: Texts, place: Place) => this.#send('props/live', place, { kind: 'Set', path: place.path, text })
-  cancel = (place: Place) => this.api.call('live/cancel', place.history)
+  cancel = async (place: Place) => {
+    if (this.#running) await this.#running
+    return this.api.call('live/cancel', place.history)
+  }
   change = (edit: PropertyEdit, place: Place) => this.#send('props/edit', place, edit)
 
   /** A drag of a number field. */

@@ -205,7 +205,7 @@ pub(super) fn move_to_backup(disk: &Disk, paths: &[VfsPath]) -> io::Result<Vec<P
     let _naming = NAMING.lock();
     let mut moved: Vec<(PathBuf, PathBuf)> = Vec::new();
     for path in paths {
-        let Some((file, _)) = disk.file(path)? else { continue };
+        let Some((file, _)) = disk.named_file(path)? else { continue };
         let relative = file.strip_prefix(&disk.root).map_err(io::Error::other)?;
         let to = free_name(|time| {
             // The number goes last: the C# program looks for nothing here, but people sort by it

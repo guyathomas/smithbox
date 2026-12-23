@@ -44,6 +44,16 @@ impl Disk {
         find(&self.root, &path.parts().collect::<Vec<_>>(), &|found| found.is_file())
     }
 
+    /// As [`file`](Self::file), with the name as it is on disk. Windows takes any case, and would rename a file that is replaced.
+    pub fn named_file(&self, path: &VfsPath) -> io::Result<Option<(PathBuf, Metadata)>> {
+        let Some(found) = self.file(path)? else { return Ok(None) };
+        if !cfg!(any(windows, target_os = "macos")) {
+            return Ok(Some(found));
+        }
+        let named = find_in_any_case(&self.root, &path.parts().collect::<Vec<_>>(), &|found| found.is_file())?;
+        Ok(Some(named.unwrap_or(found)))
+    }
+
     pub fn folder(&self, path: &VfsPath) -> io::Result<Option<PathBuf>> {
         let folder = find(&self.root, &path.parts().collect::<Vec<_>>(), &|found| found.is_dir())?;
         Ok(folder.map(|(folder, _)| folder))
@@ -51,7 +61,7 @@ impl Disk {
 
     /// Where to write a file: over the one that is there, or into the folder that is there.
     pub fn place(&self, path: &VfsPath) -> io::Result<(PathBuf, Option<Metadata>)> {
-        if let Some((file, metadata)) = self.file(path)? {
+        if let Some((file, metadata)) = self.named_file(path)? {
             return Ok((file, Some(metadata)));
         }
         let mut missing = vec![path.file_name().to_owned()];

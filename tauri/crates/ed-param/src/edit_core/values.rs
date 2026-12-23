@@ -1,5 +1,3 @@
-use std::borrow::Cow;
-
 use sb_contract::{AppError, Result};
 use sb_core::props;
 use sb_fields::{FieldType, Value as FieldValue};
@@ -162,24 +160,15 @@ pub fn parse_field(field: &ParamField, text: &str, rules: InputRules, words: &Lo
             Value::parse_bytes(text.trim(), length as usize)
                 .map_err(|_| AppError::invalid(words.format("PARAM_Edit_Invalid_Bytes", &[&text.trim(), &length])))
         }
-        _ if field.is_f32() => match props::parse(&FieldType::F32, &decimal_point(text, words)?, words)? {
+        _ if field.is_f32() => match props::parse(&FieldType::F32, text, words)? {
             FieldValue::F32(shown) if rules.inverted_percentage => Ok(Value::F32(1.0 - shown / 100.0)),
             FieldValue::F32(value) => Ok(Value::F32(value)),
             _ => Err(AppError::internal("A number has another type")),
         },
-        _ => match props::parse(&FieldType::F64, &decimal_point(text, words)?, words)? {
+        _ => match props::parse(&FieldType::F64, text, words)? {
             FieldValue::F64(value) => Ok(Value::F64(value)),
             _ => Err(AppError::internal("A number has another type")),
         },
-    }
-}
-
-/// A comma is a decimal point here, as in the fields of C#. The parser takes it for one between thousands: 1,5 would be 15.
-fn decimal_point<'a>(text: &'a str, words: &Localization) -> Result<Cow<'a, str>> {
-    match text.matches([',', '.']).count() {
-        _ if !text.contains(',') => Ok(text.into()),
-        1 => Ok(text.replace(',', ".").into()),
-        _ => Err(AppError::invalid(words.format("PROPS_Invalid_Number", &[&text.trim()]))),
     }
 }
 

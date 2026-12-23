@@ -178,7 +178,7 @@ pub fn recover<R>(root: &Path, reserve: impl Fn(&[VfsPath]) -> R) -> io::Result<
         let name = path.file_name().and_then(|name| name.to_str()).unwrap_or_default();
         let id = name.strip_prefix(PREFIX).and_then(|name| name.strip_suffix(".json")).filter(|id| is_id(id));
         let Some(id) = id.map(str::to_owned) else { continue };
-        let mut file = match File::open(&path) {
+        let mut file = match operations::open(&path) {
             Ok(file) => file,
             // Its save is done
             Err(error) if is_missing(&error) => continue,

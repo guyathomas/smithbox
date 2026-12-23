@@ -1,5 +1,7 @@
 //! Values as text and back. Numbers cross to the page as text only, and only Rust calculates with them.
 
+use std::borrow::Cow;
+
 use sb_contract::{AppError, Result};
 use sb_fields::{EnumRepr, FieldType, Value};
 use sb_settings::settings::Localization;
@@ -60,10 +62,16 @@ pub fn parse(field: &FieldType, text: &str, words: &Localization) -> Result<Valu
             None => words.format("PROPS_Invalid_Bytes", &[&shown]),
         })
     };
+    let text = match ty {
+        FieldType::F32 | FieldType::F64 => {
+            decimal_point(text).ok_or_else(|| AppError::invalid(words.format("PROPS_Invalid_Number", &[&shown])))?
+        }
+        _ => text.into(),
+    };
     let result = match ty {
         FieldType::Array(element, count) if **element == FieldType::U8 => bytes(Some(*count)),
         FieldType::List(element) if **element == FieldType::U8 => bytes(None),
-        _ => field.parse(text).map_err(|_| match (ty, integer_range(ty)) {
+        _ => field.parse(&text).map_err(|_| match (ty, integer_range(ty)) {
             (FieldType::Enum(_), _) => words.format("PROPS_Invalid_Option", &[&shown]),
             (_, Some((min, max))) => {
                 words.format("PROPS_Invalid_Integer", &[&shown, &min.to_string(), &max.to_string()])
@@ -74,6 +82,16 @@ pub fn parse(field: &FieldType, text: &str, words: &Localization) -> Result<Valu
         }),
     };
     result.map_err(AppError::invalid)
+}
+
+/// A comma is a decimal point here, as in the fields of C#. [`FieldType::parse`] takes it for one between thousands: 1,5 would
+/// be 15. None when it isn't clear which one is meant.
+fn decimal_point(text: &str) -> Option<Cow<'_, str>> {
+    match text.matches([',', '.']).count() {
+        _ if !text.contains(',') => Some(text.into()),
+        1 => Some(text.replace(',', ".").into()),
+        _ => None,
+    }
 }
 
 /// `00 FF 1a`, `00ff1a`, `0x00, 0xFF` and `0 ff`.

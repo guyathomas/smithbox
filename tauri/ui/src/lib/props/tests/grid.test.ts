@@ -1,11 +1,13 @@
 import { expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import type { Widget } from '$lib/api'
+import type { ProjectApi, Widget } from '$lib/api'
 import { mockBackend } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import type { ComponentProps } from 'svelte'
 import { defineParts } from '..'
+import { GridEdits } from '../grid.svelte'
+import type { Place } from '../parts'
 import { fakeProps, refusal, type FakeRow } from '../testing'
 import Grid from './Grid.svelte'
 
@@ -342,4 +344,29 @@ test('a change in its view asks again', async () => {
   fake.objects[1] = [{ path: 'MP', widget: number, value: ['1'] }]
   mock.emit({ kind: 'view-changed', project: 1, editor: 'test', view: 0, change: 'Filter' })
   await expect.element(field('MP')).toBeVisible()
+})
+
+test('the end of a drag waits for the live value before it', async () => {
+  const finished: string[] = []
+  const waiting: (() => void)[] = []
+  const call = (command: string) =>
+    new Promise<void>((resolve) => {
+      const done = () => {
+        finished.push(command)
+        resolve()
+      }
+      if (command === 'props/live') waiting.push(done)
+      else done()
+    })
+  const edits = new GridEdits({ call } as unknown as ProjectApi, () => undefined)
+  const place = { path: 'HP', target: {}, history: {} } as unknown as Place
+  for (const phase of ['done', 'cancel'] as const) {
+    const live = edits.step(1, place, 0, 'live')
+    const end = edits.step(2, place, 0, phase)
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(finished).toEqual([])
+    waiting.pop()!()
+    await Promise.all([live, end])
+    expect(finished.splice(0)).toEqual(['props/live', phase === 'done' ? 'props/edit' : 'live/cancel'])
+  }
 })

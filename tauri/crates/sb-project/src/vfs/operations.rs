@@ -49,6 +49,17 @@ pub fn remove(path: &Path) -> io::Result<()> {
     fs::remove_file(path)
 }
 
+/// Waits a moment for a file that is in use. Windows also refuses one that is just being removed, and then it is missing.
+pub fn open(path: &Path) -> io::Result<File> {
+    for wait in [5, 10, 20, 50, 100, 200] {
+        match File::open(path) {
+            Err(error) if is_in_use(&error) => std::thread::sleep(Duration::from_millis(wait)),
+            result => return result,
+        }
+    }
+    File::open(path)
+}
+
 /// Another program has the file open. Windows also says "access denied" for that, as it does for a read-only file.
 pub fn is_in_use(error: &io::Error) -> bool {
     cfg!(windows) && matches!(error.raw_os_error(), Some(5 | 32 | 33))

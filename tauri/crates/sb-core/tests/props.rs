@@ -376,6 +376,19 @@ fn every_value_reads_its_own_text() {
 }
 
 #[test]
+fn a_comma_is_a_decimal_point() {
+    let world = World::new();
+    world.set(&[0], "Float", &["1,5"]).unwrap();
+    world.set(&[0], "Double", &["-0,25"]).unwrap();
+    world.set(&[0], "Two", &["2,5", "3.5"]).unwrap();
+    let object = world.object(0);
+    assert_eq!((object.float, object.double, object.two.x, object.two.y), (1.5, -0.25, 2.5, 3.5));
+    for text in ["1,000.5", "1,000,000", "1.000,5"] {
+        assert_eq!(world.set(&[0], "Float", &[text]).unwrap_err().code, ErrorCode::Invalid, "{text}");
+    }
+}
+
+#[test]
 fn a_set_value_is_one_step_that_can_be_undone() {
     let world = World::new();
     world.set(&[0], "Children[1].ID", &["99"]).unwrap();
