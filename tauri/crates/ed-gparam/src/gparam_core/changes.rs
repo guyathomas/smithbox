@@ -1,10 +1,8 @@
-use std::borrow::Cow;
-
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, Project, Result};
 
 use super::doc::{GparamDoc, Objects};
 use super::edits::gone;
-use super::extras::{ListChanges, ListsBefore};
+use super::extras::ListChanges;
 use super::files::GparamFiles;
 use super::value::Value;
 
@@ -64,7 +62,7 @@ pub(super) enum Step {
         unk40: f32,
         unk50: f32,
     },
-    /// Only for [`FileEdit::lists_before`].
+    /// Only for a [`Merge`].
     Lists {
         state: u32,
     },
@@ -111,17 +109,21 @@ impl Step {
         changed.into_iter().chain([owner]).flatten()
     }
 
-    fn states(&self) -> impl Iterator<Item = u32> {
-        let states = match self {
-            Self::Header { state, .. } | Self::Lists { state } => [Some(*state), None],
-            Self::Show { old, new } => [Some(*old), Some(*new)],
-            _ => match self.place() {
-                Some(Place::File(state)) => [Some(state), None],
-                _ => [None; 2],
-            },
-        };
-        states.into_iter().flatten()
+    /// The state that it needs. An import needs nothing of what it replaces.
+    fn state(&self) -> Option<u32> {
+        match (self, self.place()) {
+            (Self::Header { state, .. } | Self::Lists { state } | Self::Show { new: state, .. }, _) => Some(*state),
+            (_, Some(Place::File(state))) => Some(state),
+            _ => None,
+        }
     }
+}
+
+/// The first and the last edit of a merge, with the edits that change something between them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Merge {
+    Begin,
+    End,
 }
 
 /// What an edit does to one file.
@@ -132,8 +134,7 @@ pub(super) struct FileEdit {
     pub are_ids_changed: bool,
     /// What the steps put in, until the document has it.
     pub objects: Objects,
-    /// In place of what is in the file when the edit is applied.
-    pub lists_before: Option<ListsBefore>,
+    pub merge: Option<Merge>,
     done: Option<Done>,
     was_done_before: bool,
 }
@@ -165,10 +166,10 @@ impl FileEdit {
     }
 
     /// Whether the document has all that the steps name. It hasn't after it was read again, or while the undone edit of another
-    /// view has it.
+    /// view has it, or the field, group or file that it is in.
     fn is_known(&self, doc: &GparamDoc) -> bool {
-        let is_known = |id| self.objects.has(id) || doc.has_object(id);
-        self.steps.iter().all(|step| step.objects().chain(step.states()).all(is_known))
+        let is_known = |id| doc.has_object(&self.objects, id);
+        self.steps.iter().all(|step| step.objects().chain(step.state()).all(is_known))
     }
 
     fn apply(&mut self, doc: &mut GparamDoc) {
@@ -176,9 +177,14 @@ impl FileEdit {
         let before = doc.content();
         let is_exact = !self.steps.iter().any(|step| doc.is_there(step));
         let state = self.steps.iter().find_map(|step| doc.state_of_step(step)).filter(|_| self.are_ids_changed);
-        let lists = state.map(|state| match &self.lists_before {
-            Some(lists) => (state, Cow::Borrowed(lists)),
-            None => (state, Cow::Owned(doc.before_change(state, &self.steps))),
+        if self.merge == Some(Merge::Begin) {
+            // Anew for each redo, as another view may have changed the file since
+            state.into_iter().for_each(|state| doc.begin_merge(state));
+            return;
+        }
+        let lists = state.map(|state| {
+            let begun = self.merge.and_then(|_| doc.end_merge(state));
+            (state, begun.unwrap_or_else(|| doc.before_change(state, &self.steps)))
         });
         let mut undo: Vec<_> = self.steps.iter().filter_map(|step| doc.apply(step)).collect();
         undo.reverse();
@@ -220,8 +226,8 @@ impl FileEdit {
 /// action in `Actions/*.cs`; run it with `Edit::execute`, or with `Edit::live` while a value is dragged. Several in an
 /// `Edit::group` are one step, and each of them is made from what those before it left.
 ///
-/// `GparamMergeAction.cs` isn't here, as it needs the comparison of `script-gparam-merge`. It can be such a group, with
-/// [`rebuild_lists`](Self::rebuild_lists) as the last one.
+/// `GparamMergeAction.cs` isn't here, as it needs the comparison of `script-gparam-merge`. It can be such a group, from
+/// [`begin_merge`](Self::begin_merge) to [`end_merge`](Self::end_merge).
 ///
 /// When two views edit the same file, each has a history of its own, and an undo leaves alone what the other view did to
 /// other rows, fields and groups. When both changed the same one, it puts back what it found, as in C#: after an ID was set in

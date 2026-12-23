@@ -953,6 +953,53 @@ fn the_lists_of_ids_with_two_views() {
     assert_eq!(w.gparam(doc), start);
 }
 
+/// The rows with an ID that an edit brings into the list, or takes out, are changed by the other view.
+#[test]
+fn a_row_that_the_game_ignores_in_another_view() {
+    let mut start = gparam(
+        GparamVersion::V5,
+        vec![group(
+            "a",
+            vec![
+                field("x", &[float(1, 0.0, 0.0), float(2, 0.0, 0.0), float(3, 0.0, 0.0)]),
+                field("y", &[float(1, 0.0, 0.0)]),
+            ],
+        )],
+    );
+    start.unk_param_extras = vec![UnkParamExtra { group_index: 0, ids: vec![1, 2], unk0c: 0 }];
+    let world = || {
+        let (w, doc) = World::of(ProjectType::ER, &start);
+        let (_, a) = ids(&w, doc, 0);
+        w.run(HISTORY, |project| GparamEdit::add_rows(project, a[1].0, vec![float(3, 0.0, 0.0)])).unwrap();
+        assert_eq!(w.lists(doc)[0], [1, 2, 3]);
+        let new = w.doc(doc, |doc| doc.rows(a[1].0).last().unwrap().0);
+        (w, doc, a[0].1[2], new)
+    };
+
+    // It has another ID when the row with the old one comes back
+    let (w, doc, ignored, new) = world();
+    w.run(HISTORY, |project| GparamEdit::delete_rows(project, &[new])).unwrap();
+    w.run(OTHER_VIEW, |project| GparamEdit::set_ids(project, &[ignored], 9)).unwrap();
+    assert_eq!(w.lists(doc)[0], [1, 2, 9]);
+    w.undo(HISTORY);
+    let mut list = w.lists(doc).remove(0);
+    list.sort_unstable();
+    assert_eq!(list, [1, 2, 3, 9]);
+    w.undo(OTHER_VIEW);
+    w.undo(HISTORY);
+    assert_eq!(w.gparam(doc), start);
+
+    // The ID stays for it when the new row goes, but not after the undo. Another time makes no difference
+    let (w, doc, ignored, new) = world();
+    w.run(OTHER_VIEW, |project| GparamEdit::delete_rows(project, &[new])).unwrap();
+    assert_eq!(w.lists(doc)[0], [1, 2, 3]);
+    w.run(OTHER_VIEW, |project| GparamEdit::set_times(project, &[ignored], 5.0)).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc)[0], [1, 2]);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+}
+
 /// What a view does to the list of groups or the header belongs to the content that it did it to.
 #[test]
 fn an_import_in_another_view() {
@@ -993,6 +1040,33 @@ fn an_import_in_another_view() {
     assert_eq!(keys(&w, doc), ["c"]);
     w.undo(OTHER_VIEW);
     assert_eq!(keys(&w, doc), ["b", "c"]);
+
+    // A redo replaces what the other view has imported and edited since, and an undo brings that back
+    let (w, doc) = World::of(ProjectType::ER, &start);
+    w.run(HISTORY, |project| import(project, doc)).unwrap();
+    w.undo(HISTORY);
+    let two = gparam(GparamVersion::V5, vec![group("two", vec![field("x", &[float(0, 0.0, 0.0)])])]);
+    w.run(OTHER_VIEW, |project| GparamEdit::import_file(project, doc, two)).unwrap();
+    let (_, fields) = ids(&w, doc, 0);
+    w.run(OTHER_VIEW, |project| GparamEdit::set_rows(project, vec![(fields[0].1[0], float(0, 0.0, 42.0))])).unwrap();
+    let edited = w.gparam(doc);
+    w.redo(HISTORY);
+    assert_eq!(keys(&w, doc), ["b", "c"]);
+    w.undo(HISTORY);
+    assert_eq!(w.gparam(doc), edited);
+    (0..2).for_each(|_| w.undo(OTHER_VIEW));
+    assert_eq!(w.gparam(doc), start);
+
+    // Also when what it replaced the first time isn't there any more
+    let (w, doc) = World::of(ProjectType::ER, &start);
+    w.run(OTHER_VIEW, |project| GparamEdit::import_file(project, doc, sample(GparamVersion::V5))).unwrap();
+    w.run(HISTORY, |project| import(project, doc)).unwrap();
+    w.undo(HISTORY);
+    w.undo(OTHER_VIEW);
+    w.redo(HISTORY);
+    assert_eq!(keys(&w, doc), ["b", "c"]);
+    w.undo(HISTORY);
+    assert_eq!(w.gparam(doc), start);
 }
 
 /// As in C#, an undo gives what the edit found. But a view can always take out what it put in.
@@ -1069,6 +1143,30 @@ fn a_redo_for_what_another_view_took_back() {
     w.redo(HISTORY);
     w.redo(OTHER_VIEW);
     assert_eq!(w.gparam(doc), both);
+
+    // The row is known, but its field isn't there
+    let (w, doc) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let (a, _) = ids(&w, doc, 0);
+    w.run(HISTORY, |project| GparamEdit::import_field(project, a, field("new", &[float(0, 0.0, 0.0)]), None)).unwrap();
+    let new = ids(&w, doc, 0).1.last().unwrap().0;
+    w.run(HISTORY, |project| GparamEdit::add_rows(project, new, vec![float(7, 0.0, 0.0)])).unwrap();
+    let row = w.doc(doc, |doc| doc.rows(new).last().unwrap().0);
+    w.undo(HISTORY);
+    w.redo(HISTORY);
+    let added = w.gparam(doc);
+    w.run(OTHER_VIEW, |project| GparamEdit::set_ids(project, &[row], 9)).unwrap();
+    let both = w.gparam(doc);
+    w.undo(OTHER_VIEW);
+    (0..2).for_each(|_| w.undo(HISTORY));
+    w.edit(|project| {
+        assert_eq!(project.redo(OTHER_VIEW).unwrap_err().code, ErrorCode::NotFound);
+        Ok(())
+    });
+    (0..2).for_each(|_| w.redo(HISTORY));
+    w.redo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), both);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), added);
 }
 
 #[test]
@@ -1237,6 +1335,77 @@ fn parts_of_another_file() {
 }
 
 /// `GparamMerge.Apply` makes the lists once, from those that the file had before it.
+/// Makes an edit for a group with these fields and rows.
+type Item<'a> = &'a dyn Fn(&Project, u32, &[(u32, Vec<u32>)]) -> Result<Option<GparamEdit>>;
+
+fn merge_into(world: &World, doc: DocId, items: &[Item<'_>]) {
+    let (group, fields) = ids(world, doc, 0);
+    world.edit(|project| {
+        project.group(HISTORY, Description::new("Merge"), |project| {
+            let begin = GparamEdit::begin_merge(project, doc)?.unwrap();
+            project.execute(HISTORY, Box::new(begin))?;
+            for item in items {
+                let edit = item(project, group, &fields)?.unwrap();
+                project.execute(HISTORY, Box::new(edit))?;
+            }
+            let end = GparamEdit::end_merge(project, doc)?.unwrap();
+            project.execute(HISTORY, Box::new(end)).map(drop)
+        })
+    });
+}
+
+#[test]
+fn a_merge_and_another_view() {
+    let mut start = gparam(
+        GparamVersion::V5,
+        vec![
+            group("a", vec![field("x", &[float(1, 0.0, 0.0), float(2, 0.0, 0.0), float(3, 0.0, 0.0)])]),
+            group("b", vec![field("z", &[float(1, 0.0, 0.0), float(4, 0.0, 0.0)])]),
+        ],
+    );
+    let list = |group_index, ids: &[i32], unk0c| UnkParamExtra { group_index, ids: ids.to_vec(), unk0c };
+    start.unk_param_extras = vec![list(0, &[1, 2], 0), list(1, &[1], 9)];
+    let world = || {
+        let (w, doc) = World::of(ProjectType::ER, &start);
+        let (a, b) = (ids(&w, doc, 0).1.remove(0), ids(&w, doc, 1));
+        (w, doc, a, b)
+    };
+    let value: Item<'_> =
+        &|project, _, fields| GparamEdit::set_rows(project, vec![(fields[0].1[2], float(3, 0.0, 7.0))]);
+    let add: Item<'_> = &|project, _, fields| GparamEdit::add_rows(project, fields[0].0, vec![float(7, 0.0, 0.0)]);
+
+    // The undo takes the ID out of the list again, whatever else has changed
+    let (w, doc, _, b) = world();
+    merge_into(&w, doc, &[value]);
+    assert_eq!(w.lists(doc), [vec![1, 2, 3], vec![1]]);
+    let set = |project: &Project| GparamEdit::set_rows(project, vec![(b.1[0].1[0], float(1, 0.0, 5.0))]);
+    w.run(OTHER_VIEW, set).unwrap();
+    w.undo(HISTORY);
+    assert_eq!(w.lists(doc), [vec![1, 2], vec![1]]);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+
+    // A redo begins with what is there then
+    let (w, doc, a, _) = world();
+    merge_into(&w, doc, &[add]);
+    assert_eq!(w.lists(doc)[0], [1, 2, 7]);
+    w.undo(HISTORY);
+    w.run(OTHER_VIEW, |project| GparamEdit::set_rows(project, vec![(a.1[2], float(3, 0.0, 5.0))])).unwrap();
+    assert_eq!(w.lists(doc)[0], [1, 2]);
+    w.redo(HISTORY);
+    assert_eq!(w.lists(doc)[0], [1, 2, 7]);
+
+    // Also for a group that wasn't there the first time
+    let (w, doc, _, b) = world();
+    w.run(OTHER_VIEW, |project| GparamEdit::delete_groups(project, &[b.0])).unwrap();
+    merge_into(&w, doc, &[add]);
+    w.undo(HISTORY);
+    w.undo(OTHER_VIEW);
+    assert_eq!(w.gparam(doc), start);
+    w.redo(HISTORY);
+    assert_eq!(w.gparam(doc).unk_param_extras, [list(0, &[1, 2, 7], 0), list(1, &[1], 9)]);
+}
+
 #[test]
 fn the_lists_of_ids_after_a_merge() {
     let mut start = gparam(
@@ -1251,21 +1420,9 @@ fn the_lists_of_ids_after_a_merge() {
     );
     let list = |ids: &[i32]| UnkParamExtra { group_index: 0, ids: ids.to_vec(), unk0c: 0 };
     start.unk_param_extras = vec![list(&[1, 2])];
-    type Item<'a> = &'a dyn Fn(&Project, u32, &[(u32, Vec<u32>)]) -> Result<Option<GparamEdit>>;
     let merge = |start: &Gparam, items: &[Item<'_>]| {
         let (w, doc) = World::of(ProjectType::ER, start);
-        let (a, fields) = ids(&w, doc, 0);
-        w.edit(|project| {
-            project.group(HISTORY, Description::new("Merge"), |project| {
-                let before = project.parts.get::<GparamFiles>()?.doc(doc).unwrap().lists_before();
-                for item in items {
-                    let edit = item(project, a, &fields)?.unwrap();
-                    project.execute(HISTORY, Box::new(edit))?;
-                }
-                let edit = GparamEdit::rebuild_lists(project, doc, before)?.unwrap();
-                project.execute(HISTORY, Box::new(edit)).map(drop)
-            })
-        });
+        merge_into(&w, doc, items);
         let merged = w.gparam(doc);
         w.undo(HISTORY);
         assert_eq!(&w.gparam(doc), start);

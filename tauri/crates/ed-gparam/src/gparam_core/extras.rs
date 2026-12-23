@@ -34,10 +34,9 @@ fn entry(field: &str, row: &ValueRow) -> Entry {
     (field.to_owned(), row.id, float_key(row.time_of_day), row.value.key())
 }
 
-/// The lists of a file at some moment, with what they leave out (`GparamUtils.UnlistedValues`). See
-/// [`GparamEdit::rebuild_lists`](super::GparamEdit::rebuild_lists).
+/// The lists of a file at some moment, with what they leave out (`GparamUtils.UnlistedValues`).
 #[derive(Debug, Clone)]
-pub struct ListsBefore(HashMap<u32, GroupBefore>);
+pub(super) struct ListsBefore(HashMap<u32, GroupBefore>);
 
 #[derive(Debug, Clone)]
 struct GroupBefore {
@@ -49,21 +48,25 @@ struct GroupBefore {
 #[derive(Debug, Default)]
 pub(super) struct ListChanges {
     groups: Vec<(u32, Listed)>,
-    /// The groups in which the edit itself changed something.
+    /// The groups in which the edit changed something, if only in the list.
     changed: Vec<u32>,
-    /// Rows that the game uses now and didn't before, or the other way round, with what it was before.
-    rows: Vec<(u32, bool)>,
+    rows: Vec<RowBefore>,
     /// Those of the file, when the edit put others in their place.
     file_lists: Option<Vec<UnkParamExtra>>,
 }
 
-impl GparamDoc {
-    /// Take it before a change that is made of several edits.
-    pub fn lists_before(&self) -> ListsBefore {
-        self.lists_of(self.groups().iter().copied())
-    }
+/// Whether the game used a row before an edit.
+#[derive(Debug)]
+struct RowBefore {
+    row: u32,
+    was_used: bool,
+    /// The ID that it had. When it has another one after the undo, another view gave it that, which has decided whether the
+    /// game uses it.
+    id: Option<i32>,
+}
 
-    fn lists_of(&self, groups: impl Iterator<Item = u32>) -> ListsBefore {
+impl GparamDoc {
+    pub(super) fn lists_of(&self, groups: impl Iterator<Item = u32>) -> ListsBefore {
         let groups = groups.map(|group| {
             let listed = self.listed(group).cloned().unwrap_or_default();
             let ids: HashSet<_> = listed.ids.iter().copied().collect();
@@ -106,6 +109,15 @@ impl GparamDoc {
         };
         let (groups, changed) = self.groups_for(state, undo);
         let mut touched = self.touched_rows(undo);
+        let old_ids = undo.iter().filter_map(|step| match step {
+            Step::Id { row, id } => Some((*row, *id)),
+            _ => None,
+        });
+        let old_ids: HashMap<_, _> = old_ids.collect();
+        let before_of = |doc: &Self, row| {
+            let id = old_ids.get(&row).copied().or_else(|| doc.id_of(row));
+            RowBefore { row, was_used: doc.is_used(row), id }
+        };
         let file_lists = self.set_file_lists(state, None);
         let mut changes = ListChanges { changed, file_lists, ..ListChanges::default() };
         for group in groups {
@@ -119,27 +131,36 @@ impl GparamDoc {
                 let is_touched = touched.contains_key(&row);
                 // An ID stays in the list when the only row that it was there for goes. Then the game uses the others with it
                 let is_used = is_touched || self.is_used(row) || !used.contains(&content.id);
-                (row, is_used && listed.contains(&content.id))
+                (row, content.id, is_used && listed.contains(&content.id))
             });
+            let old: HashSet<_> = self.listed(group).into_iter().flat_map(|list| list.ids.iter().copied()).collect();
+            let rows = rows.map(|(row, id, is_used)| (row, is_used, !old.contains(&id) && listed.contains(&id)));
             let rows: Vec<_> = rows.collect();
-            for (row, is_used) in rows {
-                self.use_row(row, is_used, touched.remove(&row), &mut changes);
+            let count = changes.rows.len();
+            for (row, is_used, is_newly_listed) in rows {
+                // One that the edit puts in keeps what it gets here: when another view deleted it, and the undo of this edit
+                // comes first, it is there again after the undo of that. And the game may use one only because the edit lists
+                // its ID for another. When another view deletes that, the ID stays for this one, but not after the undo
+                let is_new = touched.remove(&row);
+                if is_new.map_or(is_newly_listed || is_used != self.is_used(row), |is_new| !is_new) {
+                    changes.rows.push(before_of(self, row));
+                }
+                self.set_used(row, is_used);
+            }
+            // The last edit of a merge has no steps that would tell
+            if (changes.rows.len() > count || old != listed) && !changes.changed.contains(&group) {
+                changes.changed.push(group);
             }
             changes.groups.extend(self.set_listed(group, list).map(|old| (group, old)));
         }
         // In a field that another view removed
-        touched.into_iter().for_each(|(row, is_new)| self.use_row(row, true, Some(is_new), &mut changes));
-        changes
-    }
-
-    /// `is_new` is for a row that the edit changes, and says whether it puts it in. Such a row keeps what it gets here: when
-    /// another view deleted it, and the undo of this edit comes first, it is there again after the undo of that.
-    fn use_row(&mut self, row: u32, is_used: bool, is_new: Option<bool>, changes: &mut ListChanges) {
-        let was_used = self.is_used(row);
-        self.set_used(row, is_used);
-        if is_new.map_or(was_used != is_used, |is_new| !is_new) {
-            changes.rows.push((row, was_used));
+        for (row, is_new) in touched {
+            if !is_new {
+                changes.rows.push(before_of(self, row));
+            }
+            self.set_used(row, true);
         }
+        changes
     }
 
     fn new_list(&self, group: u32, before: Option<&GroupBefore>) -> Listed {
@@ -166,7 +187,7 @@ impl GparamDoc {
 
     /// Puts everything back as it was, when nothing else changed since the edit.
     pub(super) fn restore_lists(&mut self, state: u32, changes: ListChanges) {
-        changes.rows.into_iter().for_each(|(row, is_used)| self.set_used(row, is_used));
+        changes.rows.iter().for_each(|before| self.set_used(before.row, before.was_used));
         for (group, listed) in changes.groups {
             self.set_listed(group, listed);
         }
@@ -175,7 +196,11 @@ impl GparamDoc {
 
     /// Takes back only what the edit did, after another view changed the file too.
     pub(super) fn take_back_lists(&mut self, changes: ListChanges) {
-        changes.rows.into_iter().for_each(|(row, is_used)| self.set_used(row, is_used));
+        for before in &changes.rows {
+            if before.id == self.id_of(before.row) {
+                self.set_used(before.row, before.was_used);
+            }
+        }
         let old_lists: HashMap<_, _> = changes.groups.into_iter().collect();
         for group in changes.changed {
             let Some(now) = self.listed(group) else { continue };

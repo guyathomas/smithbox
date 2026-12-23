@@ -28,7 +28,7 @@ GparamEdit::add_groups, add_fields (from annotations), add_rows, duplicate_rows(
     set_values(rows, &Value, Change), set_ids, set_times, set_rows(Vec<(row, ValueRow)>)       // of any fields and files
     import_row(.., RowPlace), import_field, import_group, import_file, replace_rows_by_id
     insert_group, insert_field, insert_rows (at an index, as they are), set_group_texts, set_field_texts, set_header   // for a merge
-    rebuild_lists(.., doc.lists_before())                                                      // the last one of a merge
+    begin_merge, end_merge                                                                     // the first and last one of a merge
 
 GparamAnnotations                                          // a Part: names, descriptions, types and enums, by language
 ```
@@ -40,7 +40,7 @@ only deleted, it runs without a visible change. Several edits as one step: `proj
 it left. A dragged value: `take_back()`, make the edit, `live(..)`.
 
 The file has a list for each group of the IDs that the game uses (`unk_param_extras`). Every edit keeps the lists right; only a
-merge has more to do. Take `lists_before()` first, run the edits in one `project.group(..)`, and end it with `rebuild_lists`: C#
+merge has more to do. Run its edits in one `project.group(..)`, with `begin_merge` as the first and `end_merge` as the last one: C#
 makes the lists once for the whole merge, and a merged value for an ID that the game ignored makes the game use it.
 
 ## What differs from C#
@@ -60,8 +60,10 @@ Two views of one file, each with its own undo steps:
   row was out of the file in the meantime, its ID may come back at the end of the list, which makes no difference to the game.
 - The list of groups and the header belong to the content that they were changed in, so an undo doesn't reach into a file that
   the other view imported since.
-- A redo for a row that the other view has taken back is refused with `NotFound` and stays in the list of steps.
-- When both changed the same thing, an undo gives what its edit found, as in C#.
+- A redo for a row that the other view has taken back, or whose field or group it has, is refused with `NotFound` and stays in the
+  list of steps. When that view had already undone and redone its step once, the redo can be accepted; it shows when the row is back.
+- When both changed the same thing, an undo gives what its edit found, as in C#. The same goes for whether the game uses an ID when
+  both changed rows that have it.
 
 ## Left to others
 

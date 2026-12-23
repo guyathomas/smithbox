@@ -12,9 +12,8 @@ use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
 use super::annotations::{FieldAnnotation, GroupAnnotation};
-use super::changes::{FileEdit, GparamEdit, Place, Step};
+use super::changes::{FileEdit, GparamEdit, Merge, Place, Step};
 use super::doc::{GparamDoc, Objects};
-use super::extras::ListsBefore;
 use super::files::GparamFiles;
 use super::value::{float_key, Change, Value, ValueRow, ValueType};
 
@@ -467,8 +466,29 @@ impl GparamEdit {
 /// For a merge, which takes over parts of another file: as they are, and without looking whether their keys or IDs are there
 /// already. An index is the place of the first one; what is behind the end goes to the end.
 ///
-/// A merge is an `Edit::group` of these, with [`rebuild_lists`](Self::rebuild_lists) as the last one.
+/// A merge is an `Edit::group` that starts with [`begin_merge`](Self::begin_merge), has any of these, and ends with
+/// [`end_merge`](Self::end_merge).
+///
+/// The two make the lists of the IDs that the game uses from those that the file had at the beginning, as if all changes since
+/// then were one (`GparamUtils.RebuildParamExtras`). Each edit already does so for itself, but C# does it once for all of a
+/// merge, also when nothing but the header changed: a value that it adds for an ID that the game ignores makes the game use the
+/// ID, and one that goes and comes back keeps its place.
 impl GparamEdit {
+    pub fn begin_merge(project: &Project, doc: DocId) -> Result<Option<Self>> {
+        Self::merge(project, doc, Merge::Begin)
+    }
+
+    pub fn end_merge(project: &Project, doc: DocId) -> Result<Option<Self>> {
+        Self::merge(project, doc, Merge::End)
+    }
+
+    fn merge(project: &Project, doc: DocId, merge: Merge) -> Result<Option<Self>> {
+        let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
+        let mut edit = FileEdit::of_ids(vec![Step::Lists { state: doc.shown_state() }], Objects::default());
+        edit.merge = Some(merge);
+        Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
+    }
+
     pub fn insert_group(project: &Project, doc: DocId, group: gparam::Param, index: usize) -> Result<Option<Self>> {
         let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
         let mut objects = Objects::for_file(doc.header());
@@ -524,17 +544,6 @@ impl GparamEdit {
         let is_same = old.unk0d == unk0d && bits(old.unk40, old.unk50) == bits(unk40, unk50);
         let step = (!is_same).then_some(Step::Header { state: doc.shown_state(), unk0d, unk40, unk50 });
         let edit = FileEdit::new(step.into_iter().collect(), Objects::default());
-        Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
-    }
-
-    /// Makes the lists of the IDs that the game uses from those that the file had `before`, as if all changes since then were
-    /// one (`GparamUtils.RebuildParamExtras`). Each edit already does so for itself, but C# does it once for all of a merge,
-    /// also when nothing but the header changed: a value that it adds for an ID that the game ignores makes the game use the
-    /// ID, and one that goes and comes back keeps its place.
-    pub fn rebuild_lists(project: &Project, doc: DocId, before: ListsBefore) -> Result<Option<Self>> {
-        let doc = files(project)?.doc(doc).ok_or_else(|| gone(project))?;
-        let mut edit = FileEdit::of_ids(vec![Step::Lists { state: doc.shown_state() }], Objects::default());
-        edit.lists_before = Some(before);
         Ok(finish(project, "GPARAM_Action_Name_Import_File", vec![(doc.id, edit)]))
     }
 }

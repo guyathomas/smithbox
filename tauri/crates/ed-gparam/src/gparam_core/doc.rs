@@ -9,7 +9,7 @@ use sb_project::project_model::FileEntry;
 use sb_scripts::gparam::{self, Gparam, GparamVersion, UnkParamExtra};
 
 use super::changes::{Place, Step};
-use super::extras::Listed;
+use super::extras::{Listed, ListsBefore};
 use super::files::Loaded;
 use super::value::{ValueRow, ValueType};
 
@@ -132,11 +132,17 @@ impl Objects {
         Ok(ids)
     }
 
-    pub fn has(&self, id: u32) -> bool {
-        self.rows.contains_key(&id)
-            || self.fields.contains_key(&id)
-            || self.groups.contains_key(&id)
-            || self.states.contains_key(&id)
+    /// Whether an object is here or in `other`, and all that it belongs to as well.
+    pub fn has(&self, other: &Self, id: u32) -> bool {
+        if let Some(row) = self.rows.get(&id).or_else(|| other.rows.get(&id)) {
+            self.has(other, row.field)
+        } else if let Some(field) = self.fields.get(&id).or_else(|| other.fields.get(&id)) {
+            self.has(other, field.group)
+        } else if let Some(group) = self.groups.get(&id).or_else(|| other.groups.get(&id)) {
+            self.has(other, group.state)
+        } else {
+            self.states.contains_key(&id) || other.states.contains_key(&id)
+        }
     }
 
     pub fn blocks(&self) -> &[Range<u32>] {
@@ -201,6 +207,8 @@ pub struct GparamDoc {
     /// A number for what is in it: another one after each edit, and the old one again when it is exactly as it was.
     content: u64,
     last_content: u64,
+    /// The lists of IDs that a state had when a merge into it began.
+    merge: Option<(u32, ListsBefore)>,
     /// How often the file was about to be saved. [`GparamFiles`](super::GparamFiles) has it too.
     pub(super) saves: Arc<AtomicU64>,
 }
@@ -218,6 +226,7 @@ impl GparamDoc {
             statuses: OnceLock::new(),
             content: 0,
             last_content: 0,
+            merge: None,
             saves: Arc::default(),
         })
     }
@@ -396,9 +405,19 @@ impl GparamDoc {
         self.content
     }
 
-    /// Also one that was removed, but not one that an undone edit took back.
-    pub(super) fn has_object(&self, id: u32) -> bool {
-        self.objects.has(id)
+    /// Whether an object is there with all that it belongs to, here or in `objects`. Also one that was removed, but not one
+    /// that an undone edit has taken back out of the document.
+    pub(super) fn has_object(&self, objects: &Objects, id: u32) -> bool {
+        self.objects.has(objects, id)
+    }
+
+    pub(super) fn begin_merge(&mut self, state: u32) {
+        self.merge = Some((state, self.lists_of(self.groups_of(state).iter().copied())));
+    }
+
+    /// The lists from the beginning of the merge.
+    pub(super) fn end_merge(&mut self, state: u32) -> Option<ListsBefore> {
+        self.merge.take().filter(|(begun, _)| *begun == state).map(|(_, lists)| lists)
     }
 
     pub(super) fn shown_state(&self) -> u32 {
@@ -427,7 +446,7 @@ impl GparamDoc {
         match step {
             Step::Insert { place, object, .. } => has(*place, object),
             Step::Replace { place, old, new } => has(*place, new) && !has(*place, old),
-            Step::Show { old, .. } => self.state != *old,
+            Step::Show { new, .. } => self.state == *new,
             _ => false,
         }
     }
@@ -503,10 +522,14 @@ impl GparamDoc {
                 }
             }
             Step::Lists { state } => Step::Lists { state: *state },
-            // As in C#, whatever another view imported meanwhile
+            // As in C#, the way back leads to what is there now, which another view may have imported
             Step::Show { old, new } => {
+                let found = if self.state == *new { *old } else { self.state };
+                if ![new, &found].iter().all(|state| self.objects.states.contains_key(state)) {
+                    return None;
+                }
                 self.state = *new;
-                Step::Show { old: *new, new: *old }
+                Step::Show { old: *new, new: found }
             }
         })
     }
@@ -585,6 +608,10 @@ impl GparamDoc {
     /// Whether the game uses a row, going by the list of the group.
     pub(super) fn is_used(&self, row: u32) -> bool {
         self.objects.rows.get(&row).is_some_and(|row| row.is_used)
+    }
+
+    pub(super) fn id_of(&self, row: u32) -> Option<i32> {
+        Some(self.objects.rows.get(&row)?.content.id)
     }
 
     pub(super) fn set_used(&mut self, row: u32, is_used: bool) {
