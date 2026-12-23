@@ -4,6 +4,7 @@ import { keyText } from '$lib/shell'
 import type { DuplicateTarget } from '../../../bindings/ed-param/edit_core'
 import type { ParamsPanel, RowPinChange, RowsPanel, RowText } from '../../../bindings/ed-param/ui_shell_lists'
 import type { Settings } from '../../../bindings/sb-settings/settings'
+import { nameMenu } from '../data_transfer/rowMenu'
 
 export const paramSettings = [
   'ParamEditor_Param_List_Display_Community_Names',
@@ -245,6 +246,7 @@ export function rowMenu(
         },
       ],
     },
+    nameMenu(),
     {
       label: t('PARAM_RowWindow_Context_Info_Header'),
       items: [
