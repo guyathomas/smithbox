@@ -76,7 +76,11 @@ pub(crate) fn reveal(project: &mut Project, view: u32, rows: &[u32]) {
     // The view can have been closed since
     let _ = ParamViews::update(project, view, |view| {
         view.select_param(doc);
-        view.select_row(rows.first().copied());
+        match view.active_row() {
+            // As after a deletion: going back to nothing being selected is no use
+            None => view.set_active(rows.first().copied()),
+            Some(_) => view.select_row(rows.first().copied()),
+        }
         view.select(&rows, SelectMode::Add, None);
     });
 }

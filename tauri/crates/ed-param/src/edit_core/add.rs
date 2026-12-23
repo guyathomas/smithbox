@@ -1,5 +1,7 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
+use indexmap::map::Entry;
+use indexmap::IndexMap;
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
 use sb_io::encoding::to_lower_invariant;
 use sb_params::{Column, DetachedRow, Param, Value};
@@ -103,7 +105,15 @@ impl InsertRows {
     fn plan(&mut self, project: &Project) -> Result<Done> {
         let words = project.shared.get::<Localization>();
         let doc = project.parts.get::<ParamBanks>()?.doc(self.doc).ok_or_else(gone)?;
-        let count = doc.rows().len() + self.rows.len();
+        let mut plan = Plan::new(doc);
+        let added = match self.place {
+            Place::ById(IfTaken::Replace) => {
+                let new = self.rows.iter().map(|row| row.id).filter(|id| !plan.has(*id));
+                new.collect::<HashSet<_>>().len()
+            }
+            _ => self.rows.len(),
+        };
+        let count = doc.rows().len() + added;
         if count > MOST_ROWS {
             return Err(AppError::refused(words.format("PARAM_Edit_Too_Many_Rows", &[&doc.name, &count, &MOST_ROWS])));
         }
@@ -112,7 +122,6 @@ impl InsertRows {
             return Err(AppError::invalid(words.format("PARAM_Edit_Other_Row_Size", &[&doc.name])));
         }
         let too_far = || AppError::invalid(words.get("PARAM_PasteMenu_ID_Out_Of_Range"));
-        let mut plan = Plan::new(doc);
         let mut all = Vec::with_capacity(self.rows.len());
         for (at, mut row) in std::mem::take(&mut self.rows).into_iter().enumerate() {
             let (id, uid) = (row.id, project.new_id());
@@ -131,10 +140,9 @@ impl InsertRows {
                 Place::ById(IfTaken::Replace) if is_taken => {
                     let index = plan.first(id);
                     let old = plan.uids[index];
-                    if !all.contains(&old) {
+                    if plan.replace(old, row) {
                         all.push(old);
                     }
-                    plan.replace(old, row);
                     continue;
                 }
                 Place::ById(IfTaken::Next(step)) if is_taken => {
@@ -199,7 +207,7 @@ struct Plan {
     counts: HashMap<i32, usize>,
     is_sorted: bool,
     new: HashMap<u32, DetachedRow>,
-    replaced: Vec<(u32, DetachedRow)>,
+    replaced: IndexMap<u32, DetachedRow>,
 }
 
 impl Plan {
@@ -210,7 +218,7 @@ impl Plan {
             *counts.entry(*id).or_default() += 1;
         }
         let is_sorted = ids.is_sorted();
-        Self { uids: doc.rows().to_vec(), ids, counts, is_sorted, new: HashMap::new(), replaced: Vec::new() }
+        Self { uids: doc.rows().to_vec(), ids, counts, is_sorted, new: HashMap::new(), replaced: IndexMap::new() }
     }
 
     fn has(&self, id: i32) -> bool {
@@ -242,13 +250,21 @@ impl Plan {
         self.new.insert(uid, row);
     }
 
-    fn replace(&mut self, uid: u32, row: DetachedRow) {
+    /// Whether the row was neither new nor replaced before.
+    fn replace(&mut self, uid: u32, row: DetachedRow) -> bool {
         if let Some(new) = self.new.get_mut(&uid) {
             *new = row;
-        } else if let Some((_, old)) = self.replaced.iter_mut().find(|(old, _)| *old == uid) {
-            *old = row;
-        } else {
-            self.replaced.push((uid, row));
+            return false;
+        }
+        match self.replaced.entry(uid) {
+            Entry::Occupied(mut old) => {
+                old.insert(row);
+                false
+            }
+            Entry::Vacant(place) => {
+                place.insert(row);
+                true
+            }
         }
     }
 
@@ -266,13 +282,15 @@ fn move_references(param: &Param, row: &mut DetachedRow, fields: &[Column], by: 
     if by == 0 {
         return Ok(());
     }
+    // What isn't a number of an ID stays as it is
+    let rounded = |value: f64| Some(value.round_ties_even()).filter(|v| v.abs() < 1e18).map(|v| v as i64);
     for column in fields {
         let value = column.read(&row.data, param.big_endian)?;
         let old = match &value {
             Value::Bytes(_) => continue,
             Value::Text(text) => sb_params::parse_integer::<i64>(text).ok(),
-            Value::F32(value) => Some(f64::from(*value).round_ties_even() as i64),
-            Value::F64(value) => Some(value.round_ties_even() as i64),
+            Value::F32(value) => rounded((*value).into()),
+            Value::F64(value) => rounded(*value),
             value => value.to_string().parse().ok(),
         };
         let Some(old) = old.filter(|old| *old != -1) else { continue };

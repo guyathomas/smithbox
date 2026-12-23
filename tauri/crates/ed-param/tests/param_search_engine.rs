@@ -328,3 +328,108 @@ fn describes_every_filter() {
     assert!(GivenRowSearch::handles("!selection && id 1") && !GivenRowSearch::handles("param X"));
     assert!(VarSearch::handles("vars x") && !VarSearch::handles("selection"));
 }
+
+/// What someone is in the middle of typing is searched for as well.
+#[test]
+fn takes_any_text() {
+    let parts = [
+        "id",
+        "name",
+        "prop",
+        "propref",
+        "propwhere",
+        "modified",
+        "added",
+        "mergeable",
+        "conflicts",
+        "fmg",
+        "vanillaprop",
+        "auxprop",
+        "auxmodified",
+        "semijoin",
+        "semijoinrange",
+        "param",
+        "field",
+        "unique",
+        "idrange",
+        "proprange",
+        "selection",
+        "clipboard",
+        "vars",
+        "original",
+        "sub",
+        "other",
+        " ",
+        " ",
+        " ",
+        " ",
+        ":",
+        ":",
+        ";",
+        "&&",
+        "!",
+        "$",
+        "$x",
+        "$half",
+        "{",
+        "}",
+        "(",
+        ")",
+        "[",
+        "]",
+        "[^",
+        "-",
+        "\\",
+        "*",
+        "+",
+        "?",
+        "{2,",
+        "|",
+        "^",
+        ".",
+        ",",
+        "0",
+        "1",
+        "-1",
+        "99999999999999999999",
+        "NaN",
+        "é",
+        "😀",
+        "İ",
+        "\t",
+        "(?",
+        "<",
+        ">",
+        "\\p{L}",
+        "\\u",
+        "sellValue",
+        "EquipParamAccessory",
+    ];
+    let help = help();
+    let parts: Vec<_> = parts.into_iter().chain(help.iter().map(|command| command.name)).collect();
+    let world = World::new(&fixture().files);
+    let mut dice = 0x5EED_u32;
+    let mut below = |count: usize| {
+        dice ^= dice << 13;
+        dice ^= dice >> 17;
+        dice ^= dice << 5;
+        dice as usize % count
+    };
+    let rounds = std::env::var("ROUNDS").map_or(1000, |rounds| rounds.parse().unwrap());
+    world.read(|project, banks| {
+        let doc = banks.primary.get("EquipParamAccessory").unwrap();
+        let cx = context(project, &[doc.row_uid(0)]);
+        for _ in 0..rounds {
+            let text: String = (0..1 + below(8)).map(|_| parts[below(parts.len())]).collect();
+            for lenient in [true, false] {
+                let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                    let _ = ParamSearch::parse(&text, lenient).run_in(&cx);
+                    let _ = RowSearch::parse(&text, lenient).run(project, 0, doc.id);
+                    let _ = FieldSearch::parse(&text, lenient).run(project, 0, doc.row_uid(0));
+                    let _ = VarSearch::parse(&text, lenient).run(&cx);
+                }));
+                assert!(caught.is_ok(), "{text:?}");
+            }
+        }
+    });
+}
