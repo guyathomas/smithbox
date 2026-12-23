@@ -20,7 +20,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
 | 2 | Engines, shared services, renderer core | 16 of 42 | |
-| 3 | Editor backends, param tools, first viewport | 6 of 59 | |
+| 3 | Editor backends, param tools, first viewport | 7 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
 | 6 | Merges, running game, servers, game ports, release | 0 of 25 | |
@@ -64,7 +64,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Running game, reading files as the game does | core-game-link, core-game-read-formats, core-game-read-havok | started |
 | Text backend and MCP server | script-text-core, core-mcp-host | script-text-core merged, #31 |
 | Viewport camera, selection, resource definitions | renderer-math-camera, renderer-undo-selection, renderer-locators, renderer-material-definitions | renderer-locators merged, #21; camera and material definitions merged, #26 |
-| Map loading (wave 3) | map-read, map-meta, map-query-core | map-read and map-meta merged, #17; map-query-core is written, #33 |
+| Map loading (wave 3) | map-read, map-meta, map-query-core | merged, #17 and #33; fields of the files beside a map merged, #44 |
 | Mass edit and param tables (wave 3) | param-mass-edit-engine, param-ui-tables, param-ui-mass-edit | started |
 | Finders, comparison, CSV (wave 3) | param-finders-compare, param-data-transfer | started |
 | Upgrader, delta patches, Armored Core assembly (wave 3) | param-upgrader, param-delta-patcher, param-ac-assembly | merged, #39 |
