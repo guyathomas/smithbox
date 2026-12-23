@@ -1,12 +1,13 @@
 //! Changes of structure, against C# and for what stays of the items.
 
+use crate::older::items::{copy, Change, Items};
+use crate::older::{assert_is_fixture, bytes, rows, text as texts, undo};
 use crate::support::{check, hash, Rng};
 use crate::text::{self, actions, whole};
-use crate::{bytes, file, fixture, make, open, open_own, rows};
+use crate::{dlse, dlse_mut, file, make, open, open_own};
 use sb_fx::ffxdlse::{FfxDlse, FfxGame, Param, ParamList, State, StreamFormat, DES_BODY_TYPES};
-use sb_fxmodel::fx_model::{DlseEffect, DlseTemplates, FxEffect, FxVariant, ItemId, Place};
+use sb_fxmodel::fx_model::{DlseEffect, DlseTemplates, FxEffect, ItemId};
 use sb_io::{Result, SoulsFile};
-use std::collections::HashMap;
 
 #[test]
 fn changes_random_effects() {
@@ -19,34 +20,26 @@ fn changes_random_effects() {
         let mut rng = Rng(500 + seed);
         let (last, steps) = row[1..].split_last().unwrap();
         for (i, expected) in steps.iter().enumerate() {
-            let before = Items::of(&effect);
+            let before = items(&effect);
             let change = change(&mut effect, &templates, &mut rng);
-            let after = Items::of(&effect);
+            let after = items(&effect);
             match change {
                 Some(change) => {
                     done[change.kind] += 1;
                     let effect = FxEffect::from(effect.clone());
                     assert_eq!(&bytes(&effect), expected, "{seed}, step {i}, {change:?}");
                     before.check(&after, &change);
+                    assert!(change.added >= 0 || after.contents.len() < before.contents.len());
                 }
                 None => assert_eq!(expected, "-", "{seed}, step {i}"),
             }
             // What was read again has the same shape
-            let again = Items::of(&open_own(effect.file().clone()));
+            let again = items(&open_own(effect.file().clone()));
             assert_eq!(again.shape, after.shape, "{seed}, step {i}");
         }
         check(&format!("dlse-structure-{seed}"), last, &text::effect(&effect.into()));
     }
     assert!(done.iter().all(|&count| count > 5), "{done:?}");
-}
-
-#[derive(Debug)]
-pub struct Change {
-    kind: usize,
-    /// How many items of its own kind there are more, without those in it.
-    added: i32,
-    /// The action with a value of another type.
-    retyped: Option<ItemId>,
 }
 
 /// One change, the same as the C# generator makes. None if there is nothing to change so.
@@ -63,7 +56,7 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
     let root = one.root.unwrap();
     if one.states.is_empty() {
         effect.add_state(root).unwrap();
-        return Some(Change { kind: 0, added: 1, retyped: None });
+        return Some(Change { added: 1, ..Change::new(0) });
     }
 
     let index = a % one.states.len();
@@ -74,14 +67,14 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
     let lists: Vec<Vec<ItemId>> = with_calls.map(|id| model.action(id).unwrap().calls).collect();
     let calls = lists.get(a % lists.len().max(1));
     let call = |i: usize| calls.map(|calls| calls[i % calls.len()]);
-    let mut change = Change { kind, added: 0, retyped: None };
+    let mut change = Change::new(kind);
     let mut add = |result: Result<ItemId>, added| {
         change.added = added;
         result.unwrap();
     };
     match kind {
         0 => add(effect.add_state(root), 1),
-        1 => add(copy(effect, state.id, DlseEffect::duplicate_state), 1),
+        1 => add(copy(effect, state.id, DlseEffect::duplicate_state, DlseEffect::place), 1),
         2 if one.states.len() == 1 => {
             effect.remove_state(state.id).unwrap_err();
             return None;
@@ -93,7 +86,7 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
         }
         3 if index == b % one.states.len() => return None,
         3 => effect.swap_states(state.id, one.states[b % one.states.len()].id).unwrap(),
-        4 => add(copy(effect, exit(b)?, DlseEffect::duplicate_exit), 1),
+        4 => add(copy(effect, exit(b)?, DlseEffect::duplicate_exit, DlseEffect::place), 1),
         5 => add(effect.remove_exit(exit(b)?).map(|()| state.id), -1),
         6 => add(effect.insert_exit(state.id, usize::MAX, templates.new_exit()?), 1),
         7 => {
@@ -101,7 +94,7 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
             let (&id, _) = types.get_index(b % types.len().max(1))?;
             add(effect.insert_action(state.id, usize::MAX, templates.new_action(id).unwrap()), 1);
         }
-        8 => add(copy(effect, action(b)?, DlseEffect::duplicate_action), 1),
+        8 => add(copy(effect, action(b)?, DlseEffect::duplicate_action, DlseEffect::place), 1),
         9 => add(effect.remove_action(action(b)?).map(|()| state.id), -1),
         10 | 14 => {
             let list = if kind == 10 { &state.actions } else { calls? };
@@ -111,7 +104,7 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
             }
             effect.move_action(list[from], to).unwrap();
         }
-        11 | 12 => add(copy(effect, call(b)?, DlseEffect::duplicate_action), 1),
+        11 | 12 => add(copy(effect, call(b)?, DlseEffect::duplicate_action, DlseEffect::place), 1),
         13 if calls?.len() == 1 => {
             effect.remove_action(call(b)?).unwrap_err();
             return None;
@@ -120,19 +113,6 @@ pub fn change(effect: &mut DlseEffect, templates: &DlseTemplates, rng: &mut Rng)
         _ => change.retyped = Some(change_type(effect, &actions(&model, one), b, c)?),
     }
     Some(change)
-}
-
-/// Duplicates an item. The copy has to be after it.
-fn copy(
-    effect: &mut DlseEffect,
-    id: ItemId,
-    duplicate: fn(&mut DlseEffect, ItemId) -> Result<ItemId>,
-) -> Result<ItemId> {
-    let place = effect.place(id).unwrap();
-    let copy = duplicate(effect, id)?;
-    assert_eq!(effect.place(id), Some(place));
-    assert_eq!(effect.place(copy), Some(Place { index: place.index + 1, ..place }));
-    Ok(copy)
 }
 
 fn change_type(effect: &mut DlseEffect, actions: &[ItemId], number: usize, file_type: usize) -> Option<ItemId> {
@@ -150,68 +130,46 @@ fn change_type(effect: &mut DlseEffect, actions: &[ItemId], number: usize, file_
     Some(*action)
 }
 
-/// All items, each with what a change of something else doesn't change.
-struct Items {
-    contents: HashMap<ItemId, String>,
-    /// The kinds of the items and where they are, without the ids.
-    shape: Vec<String>,
-}
-
-impl Items {
-    fn of(effect: &DlseEffect) -> Self {
-        let model = FxEffect::from(effect.clone());
-        let mut contents = HashMap::new();
-        let mut shape = Vec::new();
-        let mut add = |id, content: String| {
-            let place = effect.place(id).unwrap();
-            assert_eq!(model.kind_of(id), Some(place.kind));
-            shape.push(format!("{:?} {} {content}", place.kind, place.index));
-            assert!(contents.insert(id, content).is_none(), "an id is there twice");
-        };
-        for one in whole(&model) {
-            add(one.root.unwrap(), String::new());
-            for state in &one.states {
-                assert_eq!(model.state(state.id).as_ref(), Some(state));
-                add(state.id, String::new());
-                for exit in &state.transitions {
-                    assert_eq!(model.exit(exit.id).as_ref(), Some(exit));
-                    add(exit.id, format!("{:?}", exit.condition));
-                }
+/// All items. A value that calls an action is the place of that action.
+fn items(effect: &DlseEffect) -> Items {
+    let model = FxEffect::from(effect.clone());
+    let mut items = Items::default();
+    for one in whole(&model) {
+        let root = one.root.unwrap();
+        items.add(&model, effect.place(root), root, String::new());
+        items.add_states(&model, &one.states, |id| effect.place(id));
+        for id in actions(&model, &one) {
+            let type_id = model.action(id).unwrap().type_id;
+            let values = if effect.is_call_list(id) { Vec::new() } else { texts::action(&model, id) };
+            items.add(&model, effect.place(id), id, format!("{type_id} {}", values.join("\n")));
+            for (i, value) in model.values(id).unwrap().iter().enumerate() {
+                let Some(call) = texts::called(value) else { continue };
+                let place = effect.place(call).unwrap();
+                assert_eq!((place.parent, place.index), (Some(id), i));
             }
-            add_actions(effect, &model, &one, &mut add);
-        }
-        Self { contents, shape }
-    }
-
-    /// Those that are still there are the same, and only as many came or went as should.
-    fn check(&self, after: &Self, change: &Change) {
-        let kept = self.contents.keys().filter(|id| after.contents.contains_key(id)).count();
-        for (id, content) in &self.contents {
-            let now = after.contents.get(id);
-            assert!(now.is_none_or(|now| now == content || change.retyped == Some(*id)), "{content} became {now:?}");
-        }
-        let (before, after) = (self.contents.len(), after.contents.len());
-        match change.added {
-            0 => assert_eq!((before, after), (kept, kept)),
-            1 => assert!(before == kept && after > kept),
-            _ => assert!(before > kept && after == kept),
         }
     }
+    items
 }
 
-fn add_actions(effect: &DlseEffect, model: &FxEffect, one: &FxVariant, add: &mut impl FnMut(ItemId, String)) {
-    for id in actions(model, one) {
-        let type_id = model.action(id).unwrap().type_id;
-        let values = if effect.is_call_list(id) { Vec::new() } else { text::action(model, id) };
-        add(id, format!("{type_id} {}", values.join("\n")));
-        for (i, call) in model.values(id).unwrap().iter().enumerate() {
-            let call = text::called(call);
-            assert_eq!(
-                call.map(|call| (effect.place(call).unwrap().parent, effect.place(call).unwrap().index)),
-                call.map(|_| (Some(id), i))
-            );
-        }
+/// In any order, with changes of values between them.
+#[test]
+fn changes_are_undone_and_redone() {
+    let mut done = [0; 2];
+    for seed in 0..30 {
+        let effect = open_own(make::random(seed));
+        let mut templates = DlseTemplates::new(effect.file().format);
+        templates.add(effect.file()).unwrap();
+        let format = undo::Format {
+            change: &|effect, rng| change(dlse_mut(effect), &templates, rng).is_some(),
+            items: |effect| items(dlse(effect)),
+            actions: text::all_actions,
+            exits: |effect| text::exits(&whole(effect)),
+        };
+        let counts = undo::check(&mut Rng(seed), effect.into(), &format);
+        done = [done[0] + counts[0], done[1] + counts[1]];
     }
+    assert!(done.iter().all(|&count| count > 100), "{done:?}");
 }
 
 /// An effect whose first list has one value.
@@ -282,7 +240,7 @@ fn new_items_are_the_most_common() {
             templates.exit_count(),
             alone(State { triggers: vec![exit], ..State::default() })
         ));
-        assert_eq!(lines.join("\n") + "\n", fixture(&format!("templates_{name}.txt")));
+        assert_is_fixture(&lines, &format!("templates_{name}.txt"));
         assert!(templates.new_action(424242).is_none());
     }
     let empty = DlseTemplates::new(StreamFormat::DES);

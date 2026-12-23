@@ -27,7 +27,6 @@ ed-fx (module core). It is new, with the line in the workspace, in `headless` an
 - **Item:** The commands and queries of the page, and the start of the index by the page **Reason:** They belong to the package of the effect list. It calls `index` in a task.
 - **Item:** `SaveScope::Current` **Reason:** Only the views know the open effect. `save` takes the entries to save; `Editor::save` saves everything for now. As in C#, the files of deleted effects, tables and imports go with every save, whatever is chosen.
 - **Item:** `GameReadGuard` (`Project_Check_Files_On_Save`) **Reason:** It is a duty of the project's files, not of this editor. The generator turns it off, because it refuses made-up binders.
-- **Item:** The effects of Dark Souls and Bloodborne beyond opening and saving **Reason:** `Fxr1Effect` is a stub in this branch. The bank only uses the neutral API, so the real one needs no change here.
 
 ## C# bugs
 
@@ -105,7 +104,7 @@ Kept as in C#, although it can do harm: when only some effects are saved, the fi
 
 ## Left for the next agent
 
-1. The real `Fxr1Effect` in place of the stub, and the real texture codec for `TextureCodec`. Neither is on main yet.
+1. The real texture codec for `TextureCodec`. It isn't on main yet.
 2. `SaveScope::Current`, in the package that knows the views. See "Found and left" in `fx-core-check.md` first.
 
 `fx-core-check.md` has what a second agent found and changed, and more traps.
@@ -123,4 +122,4 @@ Traps:
 - Time and memory of the index with real binders. Elden Ring's are hundreds of MB.
 - Binders with Oodle compression: the library isn't here, so all fixtures use the others. Reading, writing and the check of what was compressed are those of the param bank.
 - Encoding of textures: C# uses DirectXTex, which doesn't run here. Which format is asked for is tested with a simple codec.
-- Reading the effects of Dark Souls and Bloodborne, which is a stub in this branch.
+- Changing effects of Dark Souls and Bloodborne in the bank. While it was written and checked, their model was a stub that could only open and save them. The tests pass with the real one, but none was added for it.

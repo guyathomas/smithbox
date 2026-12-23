@@ -169,3 +169,21 @@ fn states_and_exits_are_replaced_in_place() {
     assert!(effect.duplicate_state(exits[0]).is_err());
     assert!(everything(&effect) == before);
 }
+
+#[test]
+fn states_are_not_undone_without_the_maps_they_had() {
+    let mut effect = open("empty_ER", FxrGame::Er);
+    let map = FxrAction { r#type: 199, section10s: vec![vec![0]], ..FxrAction::default() };
+    let (ids, _) = effect.insert_actions(effect.node_ids().id, 0, vec![map]).unwrap();
+    let (_, undo) = effect.add_state();
+    let cleared = effect.edit_action(ids[0], |action| {
+        action.section10s.clear();
+        Ok(())
+    });
+    let before = everything(&effect);
+    assert!(effect.apply(undo.clone()).is_err());
+    assert_eq!(everything(&effect), before);
+    let _ = effect.apply(cleared.unwrap()).unwrap();
+    let _ = effect.apply(undo).unwrap();
+    assert_eq!(effect.fxr().states.len(), 1);
+}

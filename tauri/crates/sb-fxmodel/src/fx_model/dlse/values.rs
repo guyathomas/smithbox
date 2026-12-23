@@ -2,9 +2,10 @@
 
 use super::describe::Found;
 use super::DlseEffect;
-use crate::fx_model::{FxContent, FxCurveContent, FxEnumMember, FxFileType, FxValue, FxValueKind, ItemId};
+use crate::fx_model::older::{self, curve_content, describe_type, hermite_key, key, Shape};
+use crate::fx_model::{FxContent, FxValue, FxValueKind, ItemId};
 use sb_fx::ffxdlse::{ActionView, FfxGame, FfxSchema, Param, ParamBody, ParamDef, PrimitiveColor};
-use sb_fx::fxr3::{FxrCurve, FxrKeyframe, FxrPropertyFunction as Function, FxrValueType};
+use sb_fx::fxr3::FxrCurve;
 
 impl DlseEffect {
     pub(super) fn describe_values(&self, action: ItemId) -> Option<Vec<FxValue>> {
@@ -39,28 +40,14 @@ impl Slot<'_> {
     fn describe(&self, param: &Param) -> FxValue {
         let ActionView { schema, game, .. } = *self.view;
         let (kind, components) = kind_of(&param.body);
-        let members = self.def.and_then(|def| Some(&schema.enums.get(def.enum_name.as_ref()?)?.members));
-        let member = |m: &sb_fx::ffxdlse::EnumMemberDef| FxEnumMember {
-            name: m.name.clone(),
-            value: m.value,
-            description: m.desc.clone(),
-        };
         FxValue {
-            name: self.name.clone(),
             kind,
             components,
-            is_unknown: self.name.starts_with("unk") || self.name.starts_with("param"),
-            is_stored: true,
-            description: self.def.and_then(|def| def.desc.clone()),
-            enum_name: self.def.filter(|_| members.is_some()).and_then(|def| def.enum_name.clone()),
-            enum_members: members.into_iter().flatten().map(member).collect(),
             resource: self.resource(param).map(String::from),
-            texture_type: None,
-            argument: None,
-            is_converted: false,
             is_color: is_color(&param.body),
             file_type: Some(describe_type(schema, param.file_type(), game)),
             content: self.content(param),
+            ..older::describe_value(schema, self.def, &self.name)
         }
     }
 
@@ -106,11 +93,6 @@ impl Slot<'_> {
             }
         }
     }
-}
-
-/// The type of a param as the file has it.
-pub(super) fn describe_type(schema: &FfxSchema, file_type: i32, game: FfxGame) -> FxFileType {
-    FxFileType { id: file_type, name: schema.value_type(file_type, game).and_then(|def| def.name.clone()) }
 }
 
 fn kind_of(body: &ParamBody) -> (FxValueKind, usize) {
@@ -173,15 +155,9 @@ fn numbers(body: &ParamBody) -> Option<Vec<f64>> {
     })
 }
 
-fn curve_content(curve: FxrCurve) -> FxContent {
-    let modifier_types = Vec::new();
-    FxContent::Curve(FxCurveContent { curve, display_factors: [1.0; 4], modifier_types, is_shape_fixed: true })
-}
-
-/// A sequence as a curve. How it goes from key to key and whether it loops is only in the type.
+/// A sequence as a curve.
 pub(super) fn curve(param: &Param, schema: &FfxSchema, game: FfxGame) -> Option<FxrCurve> {
-    let key = |position, value: &[f32]| FxrKeyframe { position, value: value.to_vec(), r#in: None, out: None };
-    let keyframes = match &param.body {
+    let keys = match &param.body {
         ParamBody::Param5 { tick_ints } | ParamBody::Param6 { tick_ints } => {
             tick_ints.iter().map(|k| key(k.tick, &[k.int as f32])).collect()
         }
@@ -189,48 +165,29 @@ pub(super) fn curve(param: &Param, schema: &FfxSchema, game: FfxGame) -> Option<
             tick_floats.iter().map(|k| key(k.tick, &[k.float])).collect()
         }
         ParamBody::Param13 { tick_float3s } => {
-            let tangent = |float| Some(vec![float]);
-            let keys = tick_float3s.iter();
-            keys.map(|k| FxrKeyframe { r#in: tangent(k.float2), out: tangent(k.float3), ..key(k.tick, &[k.float1]) })
-                .collect()
+            tick_float3s.iter().map(|k| hermite_key(k.tick, &[k.float1], &[k.float2], &[k.float3])).collect()
         }
         ParamBody::Param17 { tick_colors }
         | ParamBody::Param18 { tick_colors }
         | ParamBody::Param19 { tick_colors }
         | ParamBody::Param20 { tick_colors } => tick_colors.iter().map(|k| key(k.tick, &channels(&k.color))).collect(),
-        ParamBody::Param21 { tick_color3s } => {
-            let tangent = |color| Some(channels(color).to_vec());
-            let keys = tick_color3s.iter();
-            keys.map(|k| FxrKeyframe {
-                r#in: tangent(&k.color2),
-                out: tangent(&k.color3),
-                ..key(k.tick, &channels(&k.color1))
-            })
-            .collect()
-        }
+        ParamBody::Param21 { tick_color3s } => tick_color3s
+            .iter()
+            .map(|k| hermite_key(k.tick, &channels(&k.color1), &channels(&k.color2), &channels(&k.color3)))
+            .collect(),
         _ => return None,
     };
-    let (function, r#loop) = match schema.scheme_type(param.file_type(), game) {
-        3 | 9 | 17 => (Function::Stepped, false),
-        4 | 10 | 18 => (Function::Stepped, true),
-        6 | 12 | 20 => (Function::Linear, true),
-        13 | 21 => (Function::Hermite, false),
-        14 | 22 => (Function::Hermite, true),
-        _ => (Function::Linear, false),
-    };
-    let value_type = if is_color(&param.body) { FxrValueType::Vector4 } else { FxrValueType::Scalar };
-    Some(FxrCurve { function, r#loop, value_type, keyframes, ..FxrCurve::default() })
+    Some(Shape::of_type(schema.scheme_type(param.file_type(), game)).curve(is_color(&param.body), keys))
 }
 
-/// The ints of a param, also of one that is wrapped, if they are shown rounded: those of a sequence, whose curve only
-/// has floats, and those of a pair, which the comparison writes with nine digits.
+/// The ints of a param, also of one that is wrapped, if they are shown rounded.
 pub(super) fn exact_ints(param: &Param) -> Option<String> {
-    let ints: Vec<i32> = match &param.body {
-        ParamBody::Param5 { tick_ints } | ParamBody::Param6 { tick_ints } => tick_ints.iter().map(|k| k.int).collect(),
-        ParamBody::Param79 { int1, int2 } => vec![*int1, *int2],
-        ParamBody::Param82 { param, .. } | ParamBody::Param84 { param, .. } => return exact_ints(param),
-        _ => return None,
-    };
-    let is_rounded = |&int: &i32| f64::from(int as f32) != f64::from(int);
-    ints.iter().any(is_rounded).then(|| ints.iter().map(i32::to_string).collect::<Vec<_>>().join(" "))
+    match &param.body {
+        ParamBody::Param5 { tick_ints } | ParamBody::Param6 { tick_ints } => {
+            older::exact_ints(&tick_ints.iter().map(|k| k.int).collect::<Vec<_>>())
+        }
+        ParamBody::Param79 { int1, int2 } => older::exact_ints(&[*int1, *int2]),
+        ParamBody::Param82 { param, .. } | ParamBody::Param84 { param, .. } => exact_ints(param),
+        _ => None,
+    }
 }

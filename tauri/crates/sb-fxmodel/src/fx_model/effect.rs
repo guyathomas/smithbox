@@ -1,6 +1,6 @@
 use super::{
     DlseEffect, DlseSnapshot, FxAction, FxConfig, FxContent, FxFormat, FxItemKind, FxNode, FxState, FxTransition,
-    FxValue, FxVariant, Fxr1Effect, Fxr1Snapshot, FxrEffect, FxrSnapshot, ItemId, ValuePath,
+    FxValue, FxVariant, Fxr1Effect, Fxr1Snapshot, FxrEffect, FxrSnapshot, ItemId, Place, ValuePath,
 };
 use sb_fx::fxr3::FxrCurve;
 use sb_io::{Error, Result};
@@ -9,6 +9,8 @@ use sb_io::{Error, Result};
 ///
 /// Its items are found by [`ItemId`]. One that isn't in the effect, or no longer, gives None or an error. What only one
 /// format has is on that format's own type.
+///
+/// A clone has the same ids, and snapshots fit both. So any change can be undone by putting back a clone from before it.
 #[derive(Debug, Clone)]
 #[allow(clippy::large_enum_variant)] // There is one for each open effect
 pub enum FxEffect {
@@ -137,6 +139,15 @@ impl FxEffect {
 
     pub fn kind_of(&self, id: ItemId) -> Option<FxItemKind> {
         self.model().kind_of(id)
+    }
+
+    /// Where an item is. In FXR1 it can be in several places, of which this is the first.
+    pub fn place(&self, id: ItemId) -> Option<Place> {
+        match self {
+            Self::Fxr(effect) => effect.place(id),
+            Self::Dlse(effect) => effect.place(id),
+            Self::Fxr1(effect) => effect.place(id),
+        }
     }
 
     pub fn node(&self, id: ItemId) -> Option<FxNode> {

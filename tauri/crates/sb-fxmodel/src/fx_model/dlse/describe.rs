@@ -4,8 +4,8 @@ use super::ids::{ActionIds, Call, EffectIds, ListKind, ListPath, StateIds};
 use super::walk::{self, Whole};
 use super::{exits, values, DlseEffect};
 use crate::fx_model::{
-    FxAction, FxActionRole, FxItemKind, FxNode, FxNodeKind, FxResourceListKind, FxState, FxTransition, FxVariant,
-    ItemId, Place,
+    older, FxAction, FxActionRole, FxItemKind, FxNode, FxNodeKind, FxResourceListKind, FxState, FxTransition,
+    FxVariant, ItemId, Place,
 };
 use sb_fx::ffxdlse::{ActionView, FxEffect as Effect, ResourceSet, State, Trigger};
 
@@ -94,21 +94,12 @@ impl DlseEffect {
             ListKind::Effect(number) => (-i32::from(number), FxActionRole::EffectParams(number)),
             ListKind::Action(number) | ListKind::EffectCall(number) => (number, FxActionRole::Action),
         };
-        // The schema's names for the lists of the effect are only its keys
-        let named = view.def.filter(|_| role == FxActionRole::Action);
-        let slot = named.map(|def| &def.category).filter(|category| !category.is_empty());
         Some(FxAction {
-            id,
-            type_id,
-            name: named.map(|def| def.name.clone()),
-            slot: slot.cloned(),
-            is_appearance: slot.is_some_and(|slot| slot == "Appearance"),
-            description: view.def.and_then(|def| def.desc.clone()),
             has_layout: view.slots.is_some(),
             is_typed: view.fits(),
             calls: ids.calls.iter().flatten().map(|call| call.id).collect(),
             target_effect: if let ListKind::EffectCall(effect) = kind { Some(effect) } else { None },
-            role,
+            ..older::describe_action(id, type_id, role, view.def)
         })
     }
 

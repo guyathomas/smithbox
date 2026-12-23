@@ -7,9 +7,14 @@ use crate::fx_model::{
     ConfigIds, FxAction, FxActionRole, FxConfig, FxConfigKind, FxExpression, FxExpressionKind, FxItemKind, FxNode,
     FxNodeKind, FxState, FxTransition, ItemId,
 };
-use sb_fx::fxr3::{FxrAction, FxrConfig, FxrModifier, FxrNode, FxrOperand, FxrProperty, FxrStateCondition};
+use sb_fx::fxr3::{FxrAction, FxrConfig, FxrCurve, FxrModifier, FxrNode, FxrOperand, FxrProperty, FxrStateCondition};
 
 impl FxrEffect {
+    /// The ids of the effects that the proxies play, in the order of the tree.
+    pub(in crate::fx_model) fn proxied_effects(&self) -> impl Iterator<Item = i32> + '_ {
+        self.fxr.root.walk().filter(|node| node.r#type == PROXY_NODE).map(proxied_effect)
+    }
+
     pub(super) fn view<'a>(&'a self, action: &'a FxrAction) -> View<'a, &'a FxrAction> {
         View::new(&self.schema, action, self.game, self.fxr.component_bounds_from_last)
     }
@@ -79,13 +84,20 @@ impl FxrEffect {
         if let Some(exit) = self.exit(id) {
             return exit_details(exit);
         }
+        if id == self.nodes.id {
+            return vec![("Header".into(), format!("{:?} {}", self.fxr.version, self.fxr.minor))];
+        }
         let Some(action) = self.action(id) else { return Vec::new() };
         let mut details = vec![("Header".into(), format!("{} {} {}", action.unk02, action.unk03, action.unk04))];
         let view = self.view(action);
         for (i, place) in view.places().enumerate() {
-            let modifiers = view.property(&place).map_or(&[][..], |property| &property.modifiers);
-            if !modifiers.is_empty() {
-                let modifiers: Vec<String> = modifiers.iter().map(|modifier| modifier_text(modifier)).collect();
+            let Some(property) = view.property(&place) else { continue };
+            if !is_curve(property) {
+                details.push((format!("{i} {place}/Stored"), property_text(property)));
+            }
+            if !property.modifiers.is_empty() {
+                let modifiers: Vec<String> =
+                    property.modifiers.iter().map(|modifier| modifier_text(modifier)).collect();
                 details.push((format!("{i} {place}/Modifiers"), modifiers.join(" ")));
             }
         }
@@ -113,6 +125,7 @@ fn config_kind(r#type: i16) -> FxConfigKind {
     }
 }
 
+/// The id of the effect that a node plays, or -1.
 fn proxied_effect(node: &FxrNode) -> i32 {
     let action = node.actions.iter().find(|action| action.r#type == PROXY_ACTION);
     action.and_then(|action| action.fields1.first()).map_or(-1, |&word| word as i32)
@@ -152,13 +165,27 @@ fn expression(kind: FxExpressionKind, index: i32) -> FxExpression {
 
 fn exit_details(exit: &FxrStateCondition) -> Vec<(String, String)> {
     let mut details = vec![("Unknown".into(), exit.unk1.to_string())];
+    // The comparison writes every negative one as the end
+    if exit.target_state < -1 {
+        details.push(("Target".into(), exit.target_state.to_string()));
+    }
     for (name, operand) in [("Left", &exit.left), ("Right", &exit.right)] {
-        // The condition's own text has those of the other types
-        if operand.has_value && !matches!(operand.r#type, -4 | -3) {
-            details.push((name.into(), operand.raw_value.to_string()));
-        }
+        // What the text of the condition doesn't tell
+        let text = match (operand.r#type, operand.has_value) {
+            (-3, false) => "(none)".into(),
+            (-4 | -3, _) | (_, false) => continue,
+            _ => operand.raw_value.to_string(),
+        };
+        details.push((name.into(), text));
     }
     details
+}
+
+/// Whether the curve that is shown of a property has all that it stores.
+fn is_curve(property: &FxrProperty) -> bool {
+    let mut stored = FxrProperty::default();
+    let encoded = FxrCurve::decode(property).and_then(|mut curve| curve.encode_into(&mut stored, false));
+    encoded.is_ok() && stored.fields == property.fields
 }
 
 fn modifier_text(modifier: &FxrModifier) -> String {

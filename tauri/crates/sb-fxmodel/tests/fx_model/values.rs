@@ -185,3 +185,23 @@ fn an_effect_serialises_for_the_interface() {
     assert_eq!(path, ValuePath::from(3));
     assert_eq!(fxr(&effect).fxr(), &Fxr::clone(fxr(&effect).fxr()));
 }
+
+/// Any NaN is the same as another one, but its bits stay.
+#[test]
+fn numbers_set_to_themselves_keep_their_bits() {
+    let mut count = 0;
+    for def in &fxr_schema().actions {
+        let words = vec![0x7F80_0001; 40];
+        let action = FxrAction { r#type: def.r#type as i16, fields1: words, ..FxrAction::default() };
+        let (mut effect, id) = one(FxrGame::Er, action);
+        let before = effect.to_bytes().unwrap();
+        for (i, value) in effect.values(id).unwrap().into_iter().enumerate() {
+            if let FxContent::Numbers(numbers) = value.content {
+                effect.set_numbers(id, i, &numbers).unwrap();
+                count += usize::from(numbers.iter().any(|number| number.is_nan()));
+                assert_eq!(effect.to_bytes().unwrap(), before, "{} {}", def.name, value.name);
+            }
+        }
+    }
+    assert!(count > 50, "{count}");
+}

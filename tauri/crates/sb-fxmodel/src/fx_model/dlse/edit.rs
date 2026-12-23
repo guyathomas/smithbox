@@ -2,10 +2,11 @@
 
 use super::values::curve;
 use super::{no_such_item, no_such_value, DlseEffect};
-use crate::fx_model::{curves, ItemId, ValuePath};
+use crate::fx_model::older::{first, first_of_tangent, has_other_keys, int_keys, set_numbers, Number};
+use crate::fx_model::{ItemId, ValuePath};
 use sb_fx::ffxdlse::{Param, ParamBody, PrimitiveColor, TickColor, TickColor3, TickFloat, TickFloat3, TickInt};
 use sb_fx::fxr3::{FxrCurve, FxrKeyframe};
-use sb_io::{Error, Result};
+use sb_io::Result;
 
 impl DlseEffect {
     fn param_mut(&mut self, action: ItemId, path: ValuePath) -> Result<&mut Param> {
@@ -22,24 +23,16 @@ impl DlseEffect {
         if numbers.is_empty() {
             return Err(no_such_value());
         }
-        if numbers.len() != shown.len() {
-            return Err(Error::invalid_operation(format!("The value has {} numbers", numbers.len())));
-        }
-        numbers.into_iter().zip(shown).for_each(|(number, &shown)| number.set(shown));
-        Ok(())
+        set_numbers(numbers, shown)
     }
 
     pub(super) fn change_curve(&mut self, action: ItemId, path: ValuePath, shown: &FxrCurve) -> Result<()> {
         let (schema, game) = (self.schema.clone(), self.game);
         let param = self.param_mut(action, path)?;
         let old = curve(param, &schema, game).ok_or_else(no_such_value)?;
-        if curves::is_same(&old, shown) {
-            return Ok(());
+        if has_other_keys(&old, shown)? {
+            set_keys(&mut param.body, &shown.keyframes);
         }
-        if (old.function, old.r#loop, old.value_type) != (shown.function, shown.r#loop, shown.value_type) {
-            return Err(Error::invalid_operation("Only the keys of this curve can be changed"));
-        }
-        set_keys(&mut param.body, &shown.keyframes);
         Ok(())
     }
 
@@ -47,24 +40,6 @@ impl DlseEffect {
         let ParamBody::Param2 { ints } = &mut self.param_mut(action, path)?.body else { return Err(no_such_value()) };
         *ints = list.to_vec();
         Ok(())
-    }
-}
-
-/// A number of a constant.
-enum Number<'a> {
-    Int(&'a mut i32),
-    Float(&'a mut f32),
-}
-
-impl Number<'_> {
-    /// One that is as it was isn't converted, so that it stays exactly the same.
-    fn set(self, shown: f64) {
-        let is_same = |old: f64| old == shown || old.to_bits() == shown.to_bits();
-        match self {
-            Self::Int(int) if !is_same((*int).into()) => *int = shown.round_ties_even() as i32,
-            Self::Float(float) if !is_same((*float).into()) => *float = shown as f32,
-            _ => {}
-        }
     }
 }
 
@@ -92,22 +67,23 @@ fn numbers_mut(body: &mut ParamBody) -> Vec<Number<'_>> {
 
 /// Changes a sequence to other keys. What they lack is 0.
 fn set_keys(body: &mut ParamBody, keys: &[FxrKeyframe]) {
-    let value = |key: &FxrKeyframe| key.value.first().copied().unwrap_or(0.0);
-    let tangent = |tangent: &Option<Vec<f32>>| tangent.as_ref().and_then(|t| t.first()).copied().unwrap_or(0.0);
     match body {
         ParamBody::Param5 { tick_ints } | ParamBody::Param6 { tick_ints } => {
-            let key = |(i, key): (usize, &FxrKeyframe)| TickInt { tick: key.position, int: int_of(tick_ints, i, key) };
-            *tick_ints = keys.iter().enumerate().map(key).collect();
+            let ints = int_keys(tick_ints.iter().map(|k| (k.tick, k.int)), keys);
+            *tick_ints = ints.into_iter().map(|(tick, int)| TickInt { tick, int }).collect();
         }
         ParamBody::Param9 { tick_floats } | ParamBody::Param11 { tick_floats } | ParamBody::Param12 { tick_floats } => {
-            *tick_floats = keys.iter().map(|key| TickFloat { tick: key.position, float: value(key) }).collect();
+            let key = |key: &FxrKeyframe| {
+                let [float] = first(&key.value);
+                TickFloat { tick: key.position, float }
+            };
+            *tick_floats = keys.iter().map(key).collect();
         }
         ParamBody::Param13 { tick_float3s } => {
-            let key = |key: &FxrKeyframe| TickFloat3 {
-                tick: key.position,
-                float1: value(key),
-                float2: tangent(&key.r#in),
-                float3: tangent(&key.out),
+            let key = |key: &FxrKeyframe| {
+                let ([float1], [float2]) = (first(&key.value), first_of_tangent(&key.r#in));
+                let [float3] = first_of_tangent(&key.out);
+                TickFloat3 { tick: key.position, float1, float2, float3 }
             };
             *tick_float3s = keys.iter().map(key).collect();
         }
@@ -118,16 +94,16 @@ fn set_keys(body: &mut ParamBody, keys: &[FxrKeyframe]) {
             tick_colors.resize(keys.len(), TickColor::default());
             for (old, key) in tick_colors.iter_mut().zip(keys) {
                 old.tick = key.position;
-                set_color(&mut old.color, &key.value);
+                set_color(&mut old.color, first(&key.value));
             }
         }
         ParamBody::Param21 { tick_color3s } => {
             tick_color3s.resize(keys.len(), TickColor3::default());
             for (old, key) in tick_color3s.iter_mut().zip(keys) {
                 old.tick = key.position;
-                set_color(&mut old.color1, &key.value);
-                set_color(&mut old.color2, key.r#in.as_deref().unwrap_or_default());
-                set_color(&mut old.color3, key.out.as_deref().unwrap_or_default());
+                set_color(&mut old.color1, first(&key.value));
+                set_color(&mut old.color2, first_of_tangent(&key.r#in));
+                set_color(&mut old.color3, first_of_tangent(&key.out));
             }
         }
         _ => {}
@@ -135,17 +111,6 @@ fn set_keys(body: &mut ParamBody, keys: &[FxrKeyframe]) {
 }
 
 /// Keeps the object's version.
-fn set_color(color: &mut PrimitiveColor, channels: &[f32]) {
-    let channel = |i: usize| channels.get(i).copied().unwrap_or(0.0);
-    (color.r, color.g, color.b, color.a) = (channel(0), channel(1), channel(2), channel(3));
-}
-
-/// The int of a key. A large one is shown rounded, so if there was a key that showed the same number, it is that one's.
-fn int_of(old: &[TickInt], index: usize, key: &FxrKeyframe) -> i32 {
-    let shown = key.value.first().copied().unwrap_or(0.0);
-    let is_same = |old: &&TickInt| old.int as f32 == shown;
-    let is_same_key = |old: &&TickInt| is_same(old) && old.tick == key.position;
-    let at_index = old.get(index);
-    let same_key = at_index.filter(is_same_key).or_else(|| old.iter().find(is_same_key));
-    same_key.or(at_index.filter(is_same)).map_or_else(|| shown.round_ties_even() as i32, |old| old.int)
+fn set_color(color: &mut PrimitiveColor, channels: [f32; 4]) {
+    [color.r, color.g, color.b, color.a] = channels;
 }

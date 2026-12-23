@@ -1,14 +1,15 @@
 //! What is better than in C# on purpose, and what is refused.
 
+use crate::older::{curve, edit, numbers};
 use crate::support::Rng;
 use crate::text::{self, actions, whole};
-use crate::{edit, file, make, open_own, with_action};
+use crate::{dlse, dlse_mut, file, make, open_own, with_action};
 use sb_fx::ffxdlse::{
     Action, Evaluatable, EvaluatableBody, FfxDlse, FxEffect as Effect, Param, ParamBody, ParamList, PrimitiveColor,
     State, StreamFormat, TickFloat, TickInt, Trigger, Variant, MAX_DEPTH,
 };
 use sb_fxmodel::fx_model::{
-    self, usage, DlseEffect, DlseTemplates, FxContent, FxEffect, FxExpressionKind, FxItemKind, ItemId, ValuePath,
+    self, usage, DlseTemplates, FxContent, FxEffect, FxExpressionKind, FxItemKind, ItemId, ValuePath,
 };
 use sb_io::SoulsFile;
 use std::collections::HashSet;
@@ -22,21 +23,6 @@ fn with_params(params: Vec<Param>) -> (FxEffect, ItemId) {
     let effect = FxEffect::from(open_own(with_action(StreamFormat::DS2, 424242, ParamList::new(params))));
     let action = effect.states()[0].actions[0];
     (effect, action)
-}
-
-fn dlse(effect: &FxEffect) -> &DlseEffect {
-    let FxEffect::Dlse(effect) = effect else { panic!() };
-    effect
-}
-
-fn dlse_mut(effect: &mut FxEffect) -> &mut DlseEffect {
-    let FxEffect::Dlse(effect) = effect else { panic!() };
-    effect
-}
-
-fn curve(effect: &FxEffect, action: ItemId, path: impl Into<ValuePath>) -> sb_fx::fxr3::FxrCurve {
-    let FxContent::Curve(content) = effect.value(action, path).unwrap().content else { panic!() };
-    content.curve
 }
 
 /// C# rounds all ints of a sequence when one key changes, and leaves them so when that is undone.
@@ -109,9 +95,8 @@ fn a_snapshot_is_without_the_calls() {
     effect.set_numbers(calls[0], 0, &[3.0]).unwrap();
     effect.set_numbers(calls[1], 0, &[4.0]).unwrap();
     effect.restore(&snapshots[0]).unwrap();
-    let number = |effect: &FxEffect, id, index| effect.value(id, index).unwrap().content;
-    assert_eq!(number(&effect, action, 2), FxContent::Numbers(vec![1.0]));
-    assert_eq!(number(&effect, calls[1], 0), FxContent::Numbers(vec![4.0]));
+    assert_eq!(numbers(&effect, action, 2), [1.0]);
+    assert_eq!(numbers(&effect, calls[1], 0), [4.0]);
     snapshots[1..].iter().for_each(|snapshot| effect.restore(snapshot).unwrap());
     assert_eq!(effect.to_bytes().unwrap(), first);
     assert_eq!(dlse(&effect).action(action).unwrap().id, 424242);
@@ -303,7 +288,7 @@ fn wrong_changes_of_values_are_refused() {
     assert!(effect.node(action).is_none() && effect.state(action).is_none() && effect.config(action).is_none());
 
     // The same number again leaves what no conversion does, such as a signalling NaN
-    let FxContent::Numbers(shown) = effect.value(action, 4).unwrap().content else { panic!() };
+    let shown = numbers(&effect, action, 4);
     effect.set_numbers(action, 4, &shown).unwrap();
     let mut shown = curve(&effect, action, 5);
     shown.keyframes[0].value[0] = f32::NAN;
@@ -328,6 +313,7 @@ fn wrong_changes_of_exits_are_refused() {
 
     let mut parts = Vec::new();
     edit::add_parts(&effect.exit(exit).unwrap().condition, Vec::new(), &mut parts);
+    let mut parts: Vec<_> = parts.into_iter().map(|(part, path)| (part.kind, path)).collect();
     parts.extend([vec![2], vec![0, 1], vec![1, 1, 0], vec![usize::MAX]].map(|part| (FxExpressionKind::Unknown, part)));
     for (kind, part) in &parts {
         let is_binary = matches!(kind, FxExpressionKind::And | FxExpressionKind::Compare);

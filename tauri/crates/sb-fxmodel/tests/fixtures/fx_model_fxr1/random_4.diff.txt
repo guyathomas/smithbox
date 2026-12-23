@@ -1,0 +1,5 @@
+State 0/Action 1 NodeAcceleration/0 speedZ = [Int] 0 -> [Int] 960
+Root/Action -1/1 unk01 = [IntArray] -2147483648 -> [IntArray] 81 68048 -2147483648
+Root/Action -2/0 effect00 = [IntArray] -2147483648 -> [IntArray] 81 68048 -2147483648
+Root/Action -2/1 param01 = [Tick2] -56.7734375 0 -> [Tick2] -821.76001 890.135986
+Root/Action -2/2 param02 = [Color32LinearCyclicSequence] Linear loop [2] 53.3828125:-48.390625,1,0,57.4140625 44.1640625:-62.25,9.84375,0.71875,65.28125 -> [Color32LinearCyclicSequence] Linear loop [1] 53.6328125:-48.390625,1,0,57.4140625

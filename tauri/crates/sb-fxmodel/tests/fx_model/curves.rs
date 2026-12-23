@@ -245,3 +245,15 @@ fn curves_without_keys_do_no_harm() {
     let converted = curves::convert(&empty, Function::ComponentHermite);
     assert_eq!(curves::keys(&converted, 0).len(), 1);
 }
+
+#[test]
+fn the_only_key_stays() {
+    for function in [Function::Linear, Function::ComponentHermite] {
+        let mut curve = curves::convert(&FxrCurve { constant: Some(vec![3.0]), ..FxrCurve::default() }, function);
+        assert!(!curves::remove_key(&mut curve, 0, 0));
+        curves::add_key(&mut curve, 0, 1.0);
+        assert!(!curves::remove_key(&mut curve, 0, 2));
+        assert!(curves::remove_key(&mut curve, 0, 0));
+        assert_eq!(curves::keys(&curve, 0).len(), 1);
+    }
+}

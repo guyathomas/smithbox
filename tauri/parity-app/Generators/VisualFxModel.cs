@@ -98,11 +98,13 @@ public sealed class VisualFxModel : IFixtureGenerator
                 var effect = Open(file, game);
                 var label = $"effects-{file}-{game}";
                 var actions = string.Join(' ', FxModelUsage.Actions(effect).Select(a => a.TypeId));
+                // Those that the app uses for this format
+                var targets = string.Join(' ', FxUsage.Targets(effect.Fxr));
+                var resources = string.Join(' ', FxUsage.ResourceNames(effect.Fxr, _schema, game).Order(StringComparer.Ordinal));
                 lines.Add(string.Join(' ', file, game,
                     Hash.Of(label, ModelText.Effect(effect)),
                     Hash.Of(label + "-flat", CompareText.Flatten(effect)),
-                    Hash.Of(label + "-actions", [actions]),
-                    string.Join(',', FxModelUsage.Resources(effect).Order(StringComparer.Ordinal))).TrimEnd());
+                    Hash.Of(label + "-uses", [actions, targets, resources])));
             }
         Text("effects", lines);
     }
