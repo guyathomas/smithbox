@@ -902,3 +902,22 @@ fn speed_with_a_regulation_like_that_of_elden_ring() {
         println!("loaded in {loading:?}, saved in {:?}", start.elapsed());
     }
 }
+
+/// C# makes the loose file from `Data0.bdt` each time and drops what only the loose one has.
+#[test]
+fn what_only_the_loose_file_of_ds3_has_stays() {
+    const FILE: &str = "project/param/gameparam/gameparam_dlc2.parambnd.dcx";
+    let world = world_of("ds3_loose", |_| ());
+    let (mut binder, compression) = sb_containers::read_file::<Bnd4>(&bytes_of(&world, FILE)).unwrap();
+    for name in ["Unreadable.param", "Unknown.param"] {
+        let (name, bytes) = (Some(name.to_owned()), b"mine".to_vec());
+        binder.files.push(sb_containers::BinderFile { name, bytes, ..binder.files[0].clone() });
+    }
+    fs::write(world.folder.join(FILE), sb_containers::write_file(&binder, compression).unwrap()).unwrap();
+    world.load().unwrap();
+    world.change("GameProgressParam");
+    assert!(world.save().failed.is_empty());
+    let (binder, _) = sb_containers::read_file::<Bnd4>(&bytes_of(&world, FILE)).unwrap();
+    let kept = binder.files.iter().filter(|file| file.bytes == b"mine");
+    assert_eq!(kept.count(), 2);
+}

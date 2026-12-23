@@ -86,7 +86,8 @@ public sealed class ParamBank : IFixtureGenerator
         const string graphics = "param/graphicsconfig/graphicsconfig.parambnd.dcx", events = "param/eventparam/eventparam.parambnd.dcx";
         yield return new("bb", ProjectType.BB, [Bnd4(gameParam, Dcx10000, "ResidentFxParam:ResidentFxParam", "ItemLotLvdepParam:ItemLotLvdepParam")], [], ["ItemLotLvdepParam"]);
         yield return new("sdt", ProjectType.SDT, [Bnd4(gameParam, Dcx10000, "BulletCreateLimitParam:BulletCreateLimitParam", "HitMaterialSpecialSettingParam:HitMaterialSpecialSettingParam!"),
-            Bnd4(graphics, Dcx10000, "Gconfig_AAQuality:Gconfig_AAQuality")], [], ["HitMaterialSpecialSettingParam", "Gconfig_AAQuality"]);
+            Bnd4(graphics, Dcx10000, "Gconfig_AAQuality:Gconfig_AAQuality"), Loose("map/m10_00_00_00/m10_00_00_00_farmodel.param.dcx", Dcx10000, "m10_00_00_00_farmodel:HitMaterialSpecialSettingParam")], [],
+            ["HitMaterialSpecialSettingParam", "Gconfig_AAQuality", "m10_00_00_00_farmodel"]);
 
         string[] er = ["SeActivationRangeParam:SeActivationRangeParam", "ReverbAuxSendBusParam:ReverbAuxSendBusParam", "ChrModelParam:ChrModelParam",
             "PostureControlParam_WepRight:PostureControlParam_WepRight", "Unknown:ReverbAuxSendBusParam!NOT_A_TYPE"];
@@ -188,6 +189,14 @@ public sealed class ParamBank : IFixtureGenerator
         }
 
         var isSaved = bank.Save().Result;
+        // It has the time it was made as its version
+        var loose = Path.Join(temp, "project", "param", "gameparam", "gameparam_dlc2.parambnd.dcx");
+        if (File.Exists(loose))
+        {
+            var binder = BND4.Read(File.ReadAllBytes(loose));
+            binder.Version = "";
+            File.WriteAllBytes(loose, binder.Write());
+        }
         if (!isSaved && !one.IsWrong)
             throw new Exception($"{one.Name} wasn't saved");
         var saved = Read(temp).Where(f => !f.Key.EndsWith(".prev") && inputs.GetValueOrDefault(f.Key) != f.Value).ToDictionary();
