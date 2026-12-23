@@ -4,6 +4,7 @@ import { keyText } from '$lib/shell'
 import type { DuplicateTarget } from '../../../bindings/ed-param/edit_core'
 import type { ParamsPanel, RowPinChange, RowsPanel, RowText } from '../../../bindings/ed-param/ui_shell_lists'
 import type { Settings } from '../../../bindings/sb-settings/settings'
+import { searchForReferences } from '../finders_compare/find'
 
 export const paramSettings = [
   'ParamEditor_Param_List_Display_Community_Names',
@@ -227,6 +228,16 @@ export function rowMenu(
         pin('Unpin', 'PARAM_RowWindow_Context_Action_Unpin', !panel.pins.length),
         pin('Clear', 'PARAM_RowWindow_Context_Action_Unpin_All', !panel.pins.length),
         pin('ClearAll', 'PARAM_RowWindow_Context_Action_Unpin_All_Params', !panel.hasPins),
+      ],
+    },
+    {
+      label: t('PARAM_RowWindow_Context_Search_Header'),
+      items: [
+        {
+          label: t('PARAM_QuickSearch_Search_For_References'),
+          tip: t('PARAM_QuickSearch_Search_For_References_TT'),
+          onselect: () => searchForReferences(row.cells[0] ?? ''),
+        },
       ],
     },
     {
