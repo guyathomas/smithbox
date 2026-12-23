@@ -5,12 +5,19 @@
 
 use std::ops::Deref;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use sb_render::gpu_core::{Gpu, GpuOptions, Image};
 
-/// A card for one test, which fails if anything was done wrong with it
-pub struct TestGpu(Arc<Gpu>);
+/// A card for one test, which fails if anything was done wrong with it. Only one is there at a time: the Vulkan validation
+/// layers sometimes crash when a card is opened while another is used. So a test that opens a second one before it has
+/// dropped the first waits for ever.
+pub struct TestGpu {
+    gpu: Arc<Gpu>,
+    expects_errors: AtomicBool,
+    _alone: MutexGuard<'static, ()>,
+}
 
 /// `None`, and the test is to be left out, where there is no card at all. With `SMITHBOX_REQUIRE_GPU`, as in CI, it fails.
 pub fn gpu() -> Option<TestGpu> {
@@ -21,8 +28,11 @@ pub fn open(validation: bool) -> Option<TestGpu> {
     // Fails when it is set already, by another test
     let _ = log::set_logger(&DriverErrors);
     log::set_max_level(log::LevelFilter::Error);
+    static ALONE: Mutex<()> = Mutex::new(());
+    // It is poisoned after a test that failed, which says nothing about this one
+    let alone = ALONE.lock().unwrap_or_else(PoisonError::into_inner);
     match Gpu::open(GpuOptions { validation, ..Default::default() }) {
-        Ok(gpu) => Some(TestGpu(gpu)),
+        Ok(gpu) => Some(TestGpu { gpu, expects_errors: false.into(), _alone: alone }),
         Err(error) if std::env::var("SMITHBOX_REQUIRE_GPU").is_ok_and(|value| !value.is_empty()) => panic!("{error}"),
         Err(error) => {
             eprintln!("left out: {error}");
@@ -53,10 +63,9 @@ impl log::Log for DriverErrors {
 
 impl TestGpu {
     /// The errors so far, for tests that make some. They no longer fail the test then.
-    pub fn take_errors(self) -> Vec<String> {
-        let errors = self.0.errors();
-        std::mem::forget(self);
-        errors
+    pub fn take_errors(&self) -> Vec<String> {
+        self.expects_errors.store(true, SeqCst);
+        self.errors()
     }
 
     pub fn encoder(&self) -> wgpu::CommandEncoder {
@@ -89,15 +98,15 @@ impl Deref for TestGpu {
     type Target = Arc<Gpu>;
 
     fn deref(&self) -> &Arc<Gpu> {
-        &self.0
+        &self.gpu
     }
 }
 
 impl Drop for TestGpu {
     fn drop(&mut self) {
-        if !std::thread::panicking() {
-            assert_eq!(self.0.errors(), Vec::<String>::new());
-            assert_eq!(self.0.lost(), None);
+        if !std::thread::panicking() && !self.expects_errors.load(SeqCst) {
+            assert_eq!(self.errors(), Vec::<String>::new());
+            assert_eq!(self.lost(), None);
             assert_eq!(*DRIVER_ERRORS.lock().unwrap(), Vec::<String>::new());
         }
     }

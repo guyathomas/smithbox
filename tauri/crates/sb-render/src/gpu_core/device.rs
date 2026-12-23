@@ -110,13 +110,21 @@ impl Problems {
 impl Gpu {
     /// Opens the best card that has all that is needed: discrete ones first, as the C# does, software last.
     pub fn open(options: GpuOptions) -> Result<Arc<Self>, GpuError> {
-        let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
-        descriptor.backends = options.backends;
-        // Without the check of indirect draws DX12 also ignores their first instance and base vertex
-        let release = InstanceFlags::VALIDATION_INDIRECT_CALL;
-        descriptor.flags = if options.validation { InstanceFlags::debugging() } else { release }.with_env();
-        let instance = wgpu::Instance::new(descriptor);
-        let mut adapters = pollster::block_on(instance.enumerate_adapters(options.backends));
+        // Without its check of indirect draws wgpu also ignores their first instance and base vertex on DX12. Elsewhere the
+        // check is only a cost, of a third of a millisecond for 10,000 draws.
+        let dx12 = (Backends::DX12, InstanceFlags::VALIDATION_INDIRECT_CALL);
+        let others = (!Backends::DX12, InstanceFlags::empty());
+        let mut adapters = Vec::new();
+        for (backends, release) in [others, dx12] {
+            let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
+            descriptor.backends = options.backends & backends;
+            if descriptor.backends.is_empty() {
+                continue;
+            }
+            descriptor.flags = if options.validation { InstanceFlags::debugging() } else { release }.with_env();
+            let backends = descriptor.backends;
+            adapters.extend(pollster::block_on(wgpu::Instance::new(descriptor).enumerate_adapters(backends)));
+        }
         adapters.sort_by_key(|adapter| rank(&adapter.get_info()));
 
         let mut rejected = Vec::new();
@@ -304,6 +312,24 @@ mod tests {
             missing(features, &few, REQUIRED_FLAGS - DownlevelFlags::VERTEX_STORAGE),
             ["TEXTURE_BINDING_ARRAY", "VERTEX_STORAGE", "8 bind groups (has 4)"]
         );
+    }
+
+    #[test]
+    fn the_fastest_card_comes_first() {
+        let best = [
+            (DeviceType::DiscreteGpu, Backend::Vulkan),
+            (DeviceType::DiscreteGpu, Backend::Dx12),
+            (DeviceType::IntegratedGpu, Backend::Vulkan),
+            (DeviceType::IntegratedGpu, Backend::Dx12),
+            (DeviceType::VirtualGpu, Backend::Vulkan),
+            (DeviceType::Other, Backend::Vulkan),
+            (DeviceType::Cpu, Backend::Vulkan),
+            (DeviceType::Cpu, Backend::Dx12),
+        ];
+        let mut cards = best;
+        cards.reverse();
+        cards.sort_by_key(|&(kind, backend)| rank(&wgpu::AdapterInfo::new(kind, backend)));
+        assert_eq!(cards, best);
     }
 
     #[test]

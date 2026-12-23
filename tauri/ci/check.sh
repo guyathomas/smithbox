@@ -4,6 +4,7 @@
 # Needs the libraries in docs/HANDOVER.md, `pnpm install --frozen-lockfile` in ui/, and a Chromium: Playwright's own, or the
 # one that PLAYWRIGHT_CHROMIUM names. Browser tests use port 1431. A sparse checkout needs these folders of
 # src/Smithbox.Data/Assets: Aliases, EMEVD, File Dictionaries, Fonts, Localization, PARAM, TAE, Themes, UXM Dictionaries.
+# The tests of the 3D view need a graphics card, for which Mesa's software one is enough. Without any they are skipped.
 cd "$(dirname "$0")/.." || exit 1
 root=$PWD
 logs=$(mktemp -d)
@@ -38,6 +39,14 @@ page() {
   step ui-build pnpm build
 }
 
+if [ -n "$(find /usr/share/vulkan/icd.d /etc/vulkan/icd.d -name '*.json' 2> /dev/null)" ]; then
+  # Then they fail instead of being skipped
+  export SMITHBOX_REQUIRE_GPU=1
+else
+  no_card="SKIPPED 3D tests: no graphics card (apt install mesa-vulkan-drivers vulkan-validationlayers)"
+  echo "$no_card"
+fi
+
 step packages sh ci/check-packages.sh
 step names sh ci/check-names.sh
 step format cargo fmt --all --check
@@ -50,6 +59,8 @@ step headless cargo build --locked -p headless
 wait
 (cd ui && step browser pnpm e2e --trace off)
 
+# Again, where it is seen
+[ -z "$no_card" ] || echo "$no_card"
 if [ -s "$failed" ]; then
   echo "Not ready to merge."
   exit 1
