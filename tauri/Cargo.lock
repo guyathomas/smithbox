@@ -3242,6 +3242,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sb-hkgeom"
+version = "3.0.0"
+dependencies = [
+ "sb-havok",
+ "sb-io",
+ "serde_json",
+]
+
+[[package]]
 name = "sb-io"
 version = "3.0.0"
 dependencies = [
