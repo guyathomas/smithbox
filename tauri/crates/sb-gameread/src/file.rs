@@ -72,7 +72,7 @@ impl<'a> GameFile<'a> {
         while self.u16(end)? != 0 {
             end += 2;
         }
-        let units = self.span(offset, end - offset)?.chunks_exact(2).map(|unit| u16::from_le_bytes([unit[0], unit[1]]));
+        let units = self.span(offset, end - offset)?.as_chunks().0.iter().map(|unit| u16::from_le_bytes(*unit));
         Ok(char::decode_utf16(units).map(|unit| unit.unwrap_or(char::REPLACEMENT_CHARACTER)).collect())
     }
 
