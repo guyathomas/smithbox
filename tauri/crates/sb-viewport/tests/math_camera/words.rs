@@ -97,7 +97,9 @@ impl Words {
 
     pub fn compare(&mut self, name: &str, actual: &[f32], expected: &[f32], tolerance: f32) {
         let is_same = |(a, e): (&f32, &f32)| {
-            a.to_bits() == e.to_bits() || (a.is_nan() && e.is_nan()) || (a - e).abs() <= tolerance * e.abs().max(1.0)
+            a.to_bits() == e.to_bits()
+                || (a.is_nan() && e.is_nan())
+                || (tolerance > 0.0 && (a - e).abs() <= tolerance * e.abs().max(1.0))
         };
         if !actual.iter().zip(expected).all(is_same) {
             self.wrong.push(format!("{name}, case {}: {expected:?} in C#, {actual:?} here", self.case));

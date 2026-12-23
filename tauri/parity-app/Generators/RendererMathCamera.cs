@@ -9,6 +9,7 @@ using Silk.NET.SDL;
 using SoulsFormats;
 using StudioCore.Application;
 using StudioCore.Editors.Common;
+using StudioCore.Editors.MapEditor;
 using StudioCore.Editors.Viewport;
 using StudioCore.Keybinds;
 using StudioCore.Renderer;
@@ -21,7 +22,7 @@ namespace Smithbox.Parity.RendererMathCameraFixtures;
 
 /// <summary>
 /// The maths of the renderer and the viewport, and whole sessions with the camera. The files are lists of 32-bit words:
-/// the inputs of a case, then what C# makes of them. crates/sb-viewport/tests/math_camera.rs reads them in the same order.
+/// the inputs of a case, then what C# makes of them. crates/sb-viewport/tests/math_camera reads them in the same order.
 /// </summary>
 public sealed class RendererMathCamera : IFixtureGenerator
 {
@@ -115,6 +116,9 @@ public sealed class RendererMathCamera : IFixtureGenerator
     private Matrix4x4 NextMatrix(float range) => new Transform(NextVector(range), NextRotation(),
         new Vector3(Between(0.2f, 3), Between(0.2f, 3), Between(0.2f, 3))).WorldMatrix;
 
+    /// <summary>Whole numbers, so that sides and corners often meet exactly</summary>
+    private Vector3 NextWhole() => new(_random.Next(-2, 3), _random.Next(-2, 3), _random.Next(-2, 3));
+
     private BoundingBox NextBox(float range, float size)
     {
         var center = NextVector(range);
@@ -157,6 +161,16 @@ public sealed class RendererMathCamera : IFixtureGenerator
             _words.Add(placed.WorldMatrix, placed.CameraViewMatrixLH, placed.Position, placed.Rotation, placed.Scale);
         }
 
+        // Half a turn, which is 180 and never -180 degrees
+        Quaternion[] halfTurns = [new(1, 0, 0, 0), new(0, 1, 0, 0), new(0, 0, 1, 0)];
+        foreach (var turn in halfTurns)
+            _words.Add(turn, Transform.QuaternionToEuler(turn));
+        foreach (var turn in halfTurns)
+        {
+            var matrix = new Matrix4x4(2 * turn.X - 1, 0, 0, 0, 0, 2 * turn.Y - 1, 0, 0, 0, 0, 2 * turn.Z - 1, 0, 0, 0, 0, 1);
+            _words.Add(matrix, EulerUtils.MatrixToEulerXZY(matrix));
+        }
+
         // Where X and Y turn about the same axis
         foreach (var m12 in new[] { 1f, -1f, 0.9999999f, -0.9999999f, 0.99999f, 1.0001f, float.NaN })
         {
@@ -168,19 +182,22 @@ public sealed class RendererMathCamera : IFixtureGenerator
     private void Boxes()
     {
         float[] special = [0f, -0f, float.NaN, float.PositiveInfinity, float.NegativeInfinity, 1e30f];
-        for (var i = 0; i < 100; i++)
+        var frustum = new BoundingFrustum(ViewportUtils.CreateOrthographic(Device, true, 2, 2, -1, 1));
+        for (var i = 0; i < 200; i++)
         {
-            var a = NextBox(5, i % 7 == 0 ? 0 : 3);
-            var b = i % 5 == 0 ? new BoundingBox(new Vector3(a.Max.X, a.Min.Y, a.Min.Z), a.Max + Vector3.One) : NextBox(5, 3);
+            var isWhole = i >= 100;
+            var a = isWhole ? new BoundingBox(NextWhole(), NextWhole()) : NextBox(5, i % 7 == 0 ? 0 : 3);
+            var b = isWhole ? new BoundingBox(NextWhole(), NextWhole())
+                : i % 5 == 0 ? new BoundingBox(new Vector3(a.Max.X, a.Min.Y, a.Min.Z), a.Max + Vector3.One) : NextBox(5, 3);
             if (i % 20 == 19)
                 b.Min.Y = float.NaN;
             var matrix = NextMatrix(5);
-            var gap = i % 2 == 0 ? 0.01f : 1;
+            var gap = isWhole ? i % 3 : i % 2 == 0 ? 0.01f : 1;
 
             var points = new Vector3[5];
             for (var p = 0; p < points.Length; p++)
             {
-                points[p] = NextVector(10);
+                points[p] = isWhole ? NextWhole() : NextVector(10);
                 if (i % 4 == 0 && _random.Next(3) == 0)
                     points[p][_random.Next(3)] = special[_random.Next(special.Length)];
             }
@@ -191,7 +208,7 @@ public sealed class RendererMathCamera : IFixtureGenerator
 
             _words.Add(a.GetCenter(), a.GetVolume(), BoundingBox.GetOverlapingVolume(a, b), BoundingBox.Transform(a, matrix),
                 BoundingBox.Combine(a, b), a.Intersects(b), StudioMath.BoundsIntersect(a.Max, a.Min, b.Max, b.Min, gap),
-                BoundingBox.CreateFromVertices(points));
+                BoundingBox.CreateFromVertices(points), frustum.Contains(ref b) != ContainmentType.Disjoint);
         }
     }
 
@@ -214,14 +231,34 @@ public sealed class RendererMathCamera : IFixtureGenerator
             if (i % 16 == 15)
                 origin.X = box.Min.X;
 
-            var ray = new Ray(origin, direction);
             var radius = Between(0.1f, 4);
             var normal = i % 9 == 0 ? new Vector3(-direction.Y, direction.X, 0) : NextVector(1);
             var v1 = target + NextVector(6);
             var v2 = target + NextVector(6);
             var v3 = i % 11 == 0 ? v2 : target + NextVector(6);
-            _words.Add(origin, direction, box, target, radius, normal, v1, v2, v3);
+            Test(origin, direction, box, target, radius, normal, v1, v2, v3);
+        }
 
+        for (var i = 0; i < 400; i++)
+        {
+            var direction = Vector3.Zero;
+            while (direction == Vector3.Zero)
+                direction = NextWhole();
+            var origin = NextWhole();
+            // Triangles that are almost too small, and ones that almost touch the origin
+            var size = i % 4 == 0 ? 0.0005f : 1;
+            if (i % 4 == 0)
+                origin = -direction;
+            if (i % 4 == 1)
+                origin -= direction * 6e-7f;
+            Test(origin, direction, new BoundingBox(NextWhole(), NextWhole()), NextWhole(), _random.Next(4), NextWhole(), NextWhole() * size,
+                NextWhole() * size, NextWhole() * size);
+        }
+
+        void Test(Vector3 origin, Vector3 direction, BoundingBox box, Vector3 target, float radius, Vector3 normal, Vector3 v1, Vector3 v2, Vector3 v3)
+        {
+            _words.Add(origin, direction, box, target, radius, normal, v1, v2, v3);
+            var ray = new Ray(origin, direction);
             var hit = ViewportUtils.RayBoxIntersection(ref ray, ref box, out var distance);
             _words.Add(hit, distance, ray.Intersects(box));
             hit = ViewportUtils.RaySphereIntersection(ref ray, target, radius, out distance);
@@ -248,6 +285,8 @@ public sealed class RendererMathCamera : IFixtureGenerator
             var orthographicNear = i < odd.Length ? near : Next(5000);
             var (angle, scaling, focus) = (Next(3), Between(0, 2), Next(50));
             var matrix = NextMatrix(10);
+            if (i % 4 == 0)
+                (matrix.M14, matrix.M24, matrix.M34) = (Next(1), Next(1), Next(1));
 
             _words.Add(fov, aspect, near, far, size, orthographicNear, angle, scaling, focus, matrix);
             _words.Add(ViewportUtils.CreatePerspective(Device, true, fov, aspect, near, far));
@@ -349,6 +388,7 @@ public sealed class RendererMathCamera : IFixtureGenerator
                 1 => NextBox(20, 0.5f),
                 2 => new BoundingBox(NextVector(5), new Vector3(float.NaN)),
                 3 => new BoundingBox(Vector3.One, -Vector3.One),
+                4 => new BoundingBox(Vector3.Zero, new Vector3(3, 0, 5)),
                 _ => new BoundingBox(),
             };
             var framing = NextBox(3, 1);
@@ -420,8 +460,13 @@ public sealed class RendererMathCamera : IFixtureGenerator
             var (viewport, camera) = CreateViewport(rect);
             camera.ViewMode = (ViewMode)(i % 3);
             camera.CameraTransform.Position = NextVector(20);
-            // At times both forward and up are nearest to Y
-            camera.CameraTransform.Rotation = i % 6 == 2 ? Transform.EulerToQuaternion(new Vector3(0.75f, 0.8f, 0)) : NextRotation();
+            // At times both forward and up are nearest to Y, or forward is as close to X as to Y
+            camera.CameraTransform.Rotation = (i % 12) switch
+            {
+                2 or 8 => Transform.EulerToQuaternion(new Vector3(0.75f, 0.8f, 0)),
+                5 => new Quaternion(0.5f, -0.5f, 0, MathF.Sqrt(0.5f)),
+                _ => NextRotation(),
+            };
             camera.OrthographicSize = Between(0.1f, 80);
             camera.FocusDistance = Between(-5, 40);
             camera.SliceEnabled = i % 2 == 0;
@@ -439,7 +484,8 @@ public sealed class RendererMathCamera : IFixtureGenerator
                 camera.ObliqueScaling, camera.FovOverrideDegrees ?? 0, camera.Shake);
 
             camera.UpdateProjectionMatrix(true);
-            _words.Add(camera.IsSlicing, camera.CameraTransform.CameraViewMatrixLH, camera.DrawnViewMatrix, camera.ProjectionMatrix);
+            _words.Add(camera.IsSlicing, Vector3.Transform(Vector3.UnitZ, camera.CameraTransform.RotationMatrix),
+                camera.CameraTransform.CameraViewMatrixLH, camera.DrawnViewMatrix, camera.ProjectionMatrix);
             for (var b = 0; b < 64; b += 32)
             {
                 var shown = 0;
@@ -448,11 +494,12 @@ public sealed class RendererMathCamera : IFixtureGenerator
                 _words.Add(shown);
             }
 
-            for (var p = 0; p < 10; p++)
+            // The last ones are straight ahead: too close, before the near clip distance, and behind the far one
+            float[] ahead = [0.0005f, settings.Viewport_Perspective_Near_Clip * 0.8f, settings.Viewport_Perspective_Far_Clip * 1.1f];
+            for (var p = 0; p < 13; p++)
             {
-                var point = p < 6
-                    ? camera.CameraTransform.Position + Vector3.Transform(new Vector3(Next(8), Next(8), Between(0, 25)), camera.CameraTransform.Rotation)
-                    : NextVector(40);
+                var point = p is >= 6 and < 10 ? NextVector(40) : camera.CameraTransform.Position + Vector3.Transform(
+                    p < 6 ? new Vector3(Next(8), Next(8), Between(0, 25)) : new Vector3(0, 0, ahead[p - 10]), camera.CameraTransform.Rotation);
                 var screen = viewport.WorldToScreen(point, out var inFront);
                 _words.Add(point, screen, inFront);
             }
@@ -462,6 +509,14 @@ public sealed class RendererMathCamera : IFixtureGenerator
                 var screen = p == 0 ? Vector2.Zero : new Vector2(Between(-20, rect.Width + 20), Between(-20, rect.Height + 20));
                 var ray = viewport.GetRay(screen.X, screen.Y);
                 _words.Add(screen, ray.Origin, ray.Direction);
+            }
+
+            for (var p = 0; p < 4; p++)
+            {
+                object[] picked = [viewport, new Vector2(Between(0, rect.Width), Between(0, rect.Height)), Between(0.01f, 1), null];
+                if (!(bool)typeof(MapRulerTool).GetMethod("Unproject", Any).Invoke(null, picked))
+                    throw new InvalidDataException("There is no point at this depth.");
+                _words.Add(picked[1], picked[2], picked[3]);
             }
 
             for (var p = 0; p < 4; p++)
@@ -486,7 +541,7 @@ public sealed class RendererMathCamera : IFixtureGenerator
             Framed();
 
             settings.Viewport_Oblique_Snap_To_Axis = false;
-            camera.FocusDistance = i % 5 == 0 ? -distance : distance;
+            camera.FocusDistance = (i % 5) switch { 0 => -distance, 1 => 0, _ => distance };
             camera.SetProjectionType((ViewMode)((i + 1) % 3));
             Framed();
             camera.SnapToNearestAxis();
@@ -730,7 +785,7 @@ public sealed class Sessions(Random random, Words words)
 
     /// <summary>What a session does: chances for each frame, in percent</summary>
     private sealed record Style(ViewMode Start, MouseButton[] Buttons, int View, int Wheel, int Modifier, int Command, bool Slice = false,
-        bool Custom = false, int Reset = 1, int MoreButtons = 1);
+        bool Custom = false, int Reset = 1, int MoreButtons = 1, bool Small = false);
 
     public void Write()
     {
@@ -744,6 +799,7 @@ public sealed class Sessions(Random random, Words words)
             new(ViewMode.Orthographic, [MouseButton.Right, MouseButton.Middle], 6, 10, 10, 10, Slice: true, Custom: true),
             new(ViewMode.Perspective, Enum.GetValues<MouseButton>().Where(b => (int)b < 5).ToArray(), 8, 15, 15, 8, Slice: true, Reset: 10, MoreButtons: 20),
             new(ViewMode.Oblique, [MouseButton.Right, MouseButton.Middle, MouseButton.Button2], 5, 10, 8, 10, Custom: true),
+            new(ViewMode.Orthographic, [MouseButton.Right, MouseButton.Middle], 2, 25, 20, 3, Slice: true, Small: true),
         ];
         words.Add(styles.Length, Frames);
         foreach (var style in styles)
@@ -783,6 +839,12 @@ public sealed class Sessions(Random random, Words words)
             settings.Viewport_Orthographic_Zoom_To_Cursor = false;
             settings.Viewport_Preset_View_Switch_To_Orthographic = false;
             settings.Viewport_Oblique_Snap_To_Axis = false;
+        }
+        if (style.Small)
+        {
+            // Close to the smallest that the camera allows
+            settings.Viewport_DefaultOrthographicSize = 0.2f;
+            settings.Viewport_Slice_Half_Depth = 0.06f;
         }
         words.Add(settings.Viewport_Camera_FOV, settings.Viewport_Camera_Sensitivity, settings.Viewport_Camera_MoveSpeed_Slow,
             settings.Viewport_Camera_MoveSpeed_Normal, settings.Viewport_Camera_MoveSpeed_Fast, settings.Viewport_DefaultOrthographicSize,
@@ -824,8 +886,10 @@ public sealed class Sessions(Random random, Words words)
                 pointer += motion;
             // Now and then over the edge of the viewport
             pointer = Vector2.Clamp(pointer, new Vector2(_rect.X - 30, _rect.Y - 30), new Vector2(_rect.X + _rect.Width + 30, _rect.Y + _rect.Height + 30));
-            if (Chance(3))
-                pointer = new Vector2(_rect.X + random.Next(-3, 4) * _rect.Width / 4 + _rect.Width / 2, _rect.Y + _rect.Height / 2);
+            // To the sides, where one pixel decides, and to the middle
+            if (Chance(style.Small ? 30 : 3))
+                pointer = new Vector2(_rect.X + random.Next(-3, 4) * _rect.Width / 4 + _rect.Width / 2,
+                    _rect.Y + random.Next(-3, 4) * _rect.Height / 4 + _rect.Height / 2);
 
             _snapshot.MousePosition = pointer;
             _snapshot.WheelDelta = Chance(style.Wheel) ? random.Next(4) switch { 0 => 1, 1 => -1, 2 => 2.5f, _ => -0.25f } : 0;
@@ -967,7 +1031,7 @@ public sealed class Sessions(Random random, Words words)
                 log.Add(preset);
                 break;
             case 6:
-                var half = Between(-1, 30);
+                var half = Chance(30) ? 9000 : Between(-1, 30);
                 _camera.SetSliceHalfDepth(half);
                 log.Add(half);
                 break;

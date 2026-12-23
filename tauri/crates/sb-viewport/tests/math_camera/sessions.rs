@@ -130,24 +130,24 @@ fn sessions() {
 
             read_changed(&mut data, &mut state);
             let expected = floats(&state[..20]);
-            let numbers = [
-                camera.orthographic_size,
-                camera.focus_distance,
-                camera.slice_half_depth(),
+            let sizes = [camera.orthographic_size, camera.focus_distance, camera.slice_half_depth()];
+            // Only multiplied, or just set
+            let exact = [
                 camera.oblique_angle,
                 camera.oblique_scaling,
                 camera.speed_fast,
                 camera.speed_normal,
                 camera.speed_slow,
-                settings.Viewport_Slice_Half_Depth,
-                settings.Viewport_DefaultObliqueAngle,
-                settings.Viewport_DefaultObliqueScaling,
             ];
+            let saved = [settings.Viewport_DefaultObliqueAngle, settings.Viewport_DefaultObliqueScaling];
             data.compare("the position", &camera.transform.position.list(), &expected[..3], POSITION);
             let [x, y, z, w] = [3, 4, 5, 6].map(|i| expected[i]);
             let rotation = same_side(camera.transform.rotation, Quaternion::new(x, y, z, w));
             data.compare("the rotation", &rotation.list(), &expected[3..7], ROTATION);
-            data.compare("the sizes and speeds", &numbers, &expected[7..18], SIZE);
+            data.compare("the sizes", &sizes, &expected[7..10], SIZE);
+            data.compare("the oblique view and the speeds", &exact, &expected[10..15], 0.0);
+            data.compare("the saved slice", &[settings.Viewport_Slice_Half_Depth], &expected[15..16], SIZE);
+            data.compare("the saved oblique view", &saved, &expected[16..18], 0.0);
             if frame_words[6] != 0 {
                 let place = update.capture.unwrap_or(Vector2::ZERO);
                 data.compare("where the pointer is held", &place.list(), &expected[18..], 0.0);

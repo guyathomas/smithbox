@@ -9,7 +9,7 @@ mod words;
 
 use std::sync::Arc;
 
-use sb_io::{Color, Matrix4x4, Vector2, Vector3};
+use sb_io::{Color, Matrix4x4, Quaternion, Vector2, Vector3};
 use sb_msb::Shape;
 use sb_settings::{Binding, KeybindId, Keybinds, MousebindId, RenderFilter, ViewportSettings};
 use sb_viewport::*;
@@ -52,10 +52,16 @@ fn transforms() {
         data.exact("Rotation of a matrix", placed.rotation);
         data.exact("Scale of a matrix", placed.scale);
     }
+    // Half a turn is 180 here, and -180 is wrong
+    for case in 0..3 {
+        data.case = format!("half a turn {case}");
+        let turn = data.quaternion();
+        data.close("QuaternionToEuler", quaternion_to_euler(turn), LIBRARY);
+    }
     while !data.is_empty() {
         let matrix = data.matrix();
-        data.case = format!("M12 = {}", matrix.m12);
-        data.angles("MatrixToEulerXZY", matrix_to_euler_xzy(&matrix));
+        data.case = format!("{matrix:?}");
+        data.close("MatrixToEulerXZY", matrix_to_euler_xzy(&matrix), LIBRARY);
     }
     data.finish();
 }
@@ -63,7 +69,8 @@ fn transforms() {
 #[test]
 fn boxes() {
     let mut data = Words::open("boxes");
-    for case in 0..100 {
+    let frustum = Frustum::new(&orthographic(2.0, 2.0, -1.0, 1.0));
+    for case in 0..200 {
         data.case = case.to_string();
         let (a, b, matrix, gap) = (data.bounds(), data.bounds(), data.matrix(), data.float());
         let points: [Vector3; 5] = std::array::from_fn(|_| data.vector3());
@@ -77,6 +84,8 @@ fn boxes() {
         data.same("Intersects", a.intersects(b), intersects);
         data.same("BoundsIntersect", a.is_near(b, gap), is_near);
         data.exact("CreateFromVertices", BoundingBox::from_points(points).unwrap());
+        let is_shown = data.flag();
+        data.same("BoundingFrustum.Contains", frustum.shows(&b), is_shown);
     }
     data.finish();
     assert_eq!(BoundingBox::from_points([]), None);
@@ -86,7 +95,7 @@ fn boxes() {
 fn rays() {
     let mut data = Words::open("rays");
     let mut hits = [0; 4];
-    for case in 0..240 {
+    for case in 0..640 {
         data.case = case.to_string();
         let ray = Ray::new(data.vector3(), data.vector3());
         let bounds = data.bounds();
@@ -128,12 +137,49 @@ fn rays() {
 #[test]
 fn ray_along_a_side() {
     let bounds = BoundingBox::new(Vector3::ZERO, Vector3::ONE);
-    let hit = |origin, direction| Ray::new(origin, direction).hit_box(&bounds);
+    let swapped = BoundingBox::new(Vector3::ONE, Vector3::ZERO);
+    let hit = |origin, direction| {
+        let hit = Ray::new(origin, direction).hit_box(&bounds);
+        assert_eq!(hit, Ray::new(origin, direction).hit_box(&swapped));
+        hit
+    };
     assert_eq!(hit(Vector3::new(0.0, 5.0, 0.5), -Vector3::UNIT_Y), Some(4.0));
     assert_eq!(hit(Vector3::new(1.0, 5.0, 0.5), -Vector3::UNIT_Y), Some(4.0));
     assert_eq!(hit(Vector3::new(0.0, 5.0, 3.0), -Vector3::UNIT_Y), None);
     let flat = BoundingBox::new(Vector3::ZERO, Vector3::new(0.0, 1.0, 1.0));
     assert_eq!(Ray::new(Vector3::new(0.0, 0.5, -2.0), Vector3::UNIT_Z).hit_box(&flat), Some(2.0));
+    assert_eq!(hit(Vector3::splat(5.0), Vector3::ZERO), None);
+}
+
+#[test]
+fn a_ray_hits_nothing_that_is_nan() {
+    let nan = Vector3::new(f32::NAN, 0.5, 0.5);
+    let bounds = BoundingBox::new(Vector3::ZERO, Vector3::ONE);
+    for direction in [Vector3::UNIT_X, Vector3::UNIT_Y, Vector3::ONE] {
+        let ray = Ray::new(Vector3::splat(0.5), direction);
+        assert!(ray.hit_box(&bounds).is_some());
+        for bounds in [BoundingBox::new(nan, Vector3::ONE), BoundingBox::new(Vector3::ZERO, nan)] {
+            assert_eq!(ray.hit_box(&bounds), None);
+        }
+        let lost = Ray::new(nan, direction);
+        assert_eq!(lost.hit_box(&bounds), None);
+        assert_eq!(lost.hit_sphere(Vector3::ZERO, 1.0), None);
+        assert_eq!(lost.hit_plane(Vector3::ZERO, direction), None);
+        assert_eq!(lost.hit_triangle([Vector3::UNIT_X, Vector3::UNIT_Y, Vector3::UNIT_Z]), None);
+    }
+}
+
+/// A distance means the same point in the space of the object and in the world.
+#[test]
+fn a_ray_in_the_space_of_an_object() {
+    let half = std::f32::consts::FRAC_1_SQRT_2;
+    let turned = Quaternion::new(0.0, half, 0.0, half);
+    let world = Transform::new(Vector3::new(5.0, 0.0, 2.0), turned, Vector3::splat(2.0)).world_matrix();
+    let ray = Ray::new(Vector3::new(5.0, 0.5, -10.0), Vector3::new(0.0, 0.0, 3.0));
+    let bounds = BoundingBox::new(Vector3::ZERO, Vector3::ONE).transform(&world);
+    let in_world = ray.hit_box(&bounds).unwrap();
+    let in_object = ray.transform(&world.invert().unwrap()).hit_box(&BoundingBox::new(Vector3::ZERO, Vector3::ONE));
+    assert!((in_world - 10.0 / 3.0).abs() < 1e-5 && (in_object.unwrap() - in_world).abs() < 1e-5, "{in_object:?}");
 }
 
 #[test]
@@ -167,6 +213,7 @@ fn colors() {
         let expected = [color(data.word()), color(data.word())];
         data.same("GetTransparencyColor", [transparent(channels, alpha), with_alpha(bytes, alpha)], expected);
     }
+
     data.finish();
 
     // C# throws for these
@@ -269,6 +316,7 @@ fn views() {
         let view = camera.view(&settings);
         let is_slicing = data.flag();
         data.same("IsSlicing", view.is_slicing, is_slicing);
+        data.exact("the direction", view.forward);
         data.exact("CameraViewMatrixLH", view.view);
         data.exact("DrawnViewMatrix", view.drawn_view);
         data.close("ProjectionMatrix", view.projection, LIBRARY * 2.0);
@@ -279,7 +327,7 @@ fn views() {
             [0, 32].map(|from| (0..32).fold(0, |bits, bit| bits | u32::from(frustum.shows(&boxes[from + bit])) << bit));
         data.same("Frustum.Contains", shown, expected);
 
-        for point in 0..10 {
+        for point in 0..13 {
             data.case = format!("{case}, point {point}");
             let (screen, in_front) = view.world_to_screen(data.vector3());
             data.close("WorldToScreen", screen, 5e-5);
@@ -292,6 +340,12 @@ fn views() {
             data.close("GetRay, the origin", ray.origin, 5e-5);
             data.close("GetRay, the direction", ray.direction, 5e-6);
         }
+        for number in 0..4 {
+            data.case = format!("{case}, depth {number}");
+            let point = view.point_at(data.vector2(), data.float()).unwrap();
+            data.close("Unproject", point, 1e-4);
+        }
+        assert_eq!(view.point_at(Vector2::ZERO, 0.0), None);
 
         for _ in 0..4 {
             let pointer = data.vector2();
@@ -315,7 +369,11 @@ fn views() {
         framed("FramePosition", &camera);
 
         let settings = ViewportSettings { Viewport_Oblique_Snap_To_Axis: false, ..settings };
-        camera.focus_distance = if case % 5 == 0 { -distance } else { distance };
+        camera.focus_distance = match case % 5 {
+            0 => -distance,
+            1 => 0.0,
+            _ => distance,
+        };
         camera.set_view_mode(ViewMode::ALL[(case + 1) % 3], &settings);
         framed("SetProjectionType", &camera);
         camera.snap_to_nearest_axis();
@@ -390,6 +448,22 @@ fn input() {
         data.same("the answers", answers, expected);
     }
     data.finish();
+}
+
+/// 0 is no key and 99 no button: what the page sends for ones that it doesn't know must not set off a binding to nothing.
+#[test]
+fn a_binding_to_nothing_does_nothing() {
+    let mut keybinds = Keybinds::default();
+    keybinds.keys.set(KeybindId::Reset, vec![Binding::new(0, false, false, false)]);
+    keybinds.mouse.set(MousebindId::Viewport_Picking_Action, vec![Binding::new(99, false, false, false)]);
+    let mut input = Input::new(Arc::new(keybinds));
+    for down in [true, false] {
+        let changes = vec![InputChange::Key { key: 0, down }, InputChange::Button { button: 99, down }];
+        input.advance(&InputFrame { changes, ..InputFrame::default() });
+        let (key, button) = (KeybindId::Reset, MousebindId::Viewport_Picking_Action);
+        assert!(!input.is_down(key) && !input.is_pressed(key) && !input.is_released(key));
+        assert!(!input.is_mouse_down(button) && !input.is_mouse_pressed(button));
+    }
 }
 
 #[test]
@@ -475,7 +549,8 @@ fn names() {
 
 #[test]
 fn flags() {
-    assert!(filters_overlap(RenderFilter::All, RenderFilter::Grass));
+    let characters = RenderFilter(RenderFilter::Character.0 | RenderFilter::Region.0);
+    assert!(filters_overlap(characters, RenderFilter(RenderFilter::Region.0 | RenderFilter::Light.0)));
     assert!(!filters_overlap(RenderFilter::Region, RenderFilter::Light));
     let kinds = ResourceType::FLVER | ResourceType::TEXTURE;
     assert!(kinds.has(ResourceType::TEXTURE) && !kinds.has(ResourceType::NAVMESH));
@@ -495,17 +570,32 @@ fn odd_values_do_no_harm() {
             let mut camera = ViewportCamera::new(ViewportRect::new(0, 0, 0, 0), &settings);
             camera.set_view_mode(mode, &settings);
             let before = camera.clone();
-            camera.frame_box(BoundingBox::new(Vector3::ZERO, Vector3::splat(nan)), Vector3::ZERO, 5.0, &settings);
+            camera.frame_box(BoundingBox::new(Vector3::ZERO, Vector3::splat(nan)), Vector3::ONE, 5.0, &settings);
+            camera.frame_box(BoundingBox::default(), Vector3::splat(nan), 5.0, &settings);
             camera.fit_box(BoundingBox::new(Vector3::ZERO, Vector3::splat(f32::INFINITY)), &settings);
             camera.frame_position(Vector3::ZERO, nan, &settings);
             assert_eq!(format!("{before:?}"), format!("{camera:?}"));
 
             let view = camera.view(&settings);
+            assert_eq!(view.point_at(Vector2::new(5.0, 5.0), 0.5), None);
             let _ = view.world_to_screen(Vector3::splat(nan));
             let ray = view.ray(Vector2::new(5.0, nan));
             assert!(ray.direction.length() > 0.9, "{mode:?}: {ray:?}");
         }
     }
+    let settings = ViewportSettings::default();
+    for rect in [ViewportRect::new(0, 0, 100, 0), ViewportRect::new(0, 0, 0, 100)] {
+        let projection = ViewportCamera::new(rect, &settings).view(&settings).projection;
+        assert!(projection.m11.is_normal() && projection.m22.is_normal(), "{projection:?}");
+    }
+
+    let mut input = Input::default();
+    let pointer = Vector2::new(3.0, 4.0);
+    input.advance(&InputFrame { dt: 0.1, pointer, ..InputFrame::default() });
+    let lost = Vector2::new(5.0, nan);
+    input.advance(&InputFrame { dt: nan, pointer: lost, motion: lost, wheel: f32::INFINITY, changes: Vec::new() });
+    assert_eq!((input.dt, input.pointer, input.motion, input.wheel), (0.0, pointer, Vector2::new(5.0, 0.0), 0.0));
+
     assert!(!ViewportRect::new(i32::MAX, i32::MAX, i32::MAX, i32::MAX).has_pointer(Vector2::new(nan, 1e30)));
     assert_eq!(Transform::from_matrix(Matrix4x4::IDENTITY), Transform::default());
 }
