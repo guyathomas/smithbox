@@ -16,6 +16,7 @@
   import { defineShortcuts, keyText, report, useView } from '$lib/shell'
   import Marked from '../finders_compare/Marked.svelte'
   import { paramMarks } from '../finders_compare/marks.svelte'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
   import { paramCog, paramMenu, paramSettings, type Filter, type ParamActions } from './menus'
   import { listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
 
@@ -106,6 +107,7 @@
           tip={error ?? t('PARAM_ParamWindow_Search_Hint_TT', keyText('ParamEditor_Focus_Searchbar'))}
         />
       </div>
+      <Autofill {api} part="Params" onfill={(text) => void search(text).catch(report)} />
       <IconButton
         icon="Filter"
         label={t('PARAM_ParamWindow_CogMenu_Filter_Modified_Action')}

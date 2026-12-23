@@ -22,6 +22,8 @@
   import Marked from '../finders_compare/Marked.svelte'
   import { rowMarks } from '../finders_compare/marks.svelte'
   import UsedBy from '../references/UsedBy.svelte'
+  import Autofill from '../ui_mass_edit/Autofill.svelte'
+  import { massEditRows } from '../ui_mass_edit/popup'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
@@ -156,6 +158,7 @@
       if (panel?.paramName) used = { param: panel.paramName, id: Number(row.cells[0]) }
     },
     goToText: (row) => run(goToText(row)),
+    massEdit: (how) => onSelected(async () => massEditRows(api, view.view, how)),
   }
 
   async function undoAll() {
@@ -380,6 +383,7 @@
           tip={error ?? t('PARAM_RowWindow_Search_TT', keyText('ParamEditor_Focus_Searchbar'))}
         />
       </div>
+      <Autofill {api} part="Rows" onfill={(text) => void search(text).catch(report)} />
       <IconButton
         icon="AngleDoubleLeft"
         label={t('PARAM_RowWindow_CogMenu_GoTo_Action')}
