@@ -329,10 +329,14 @@ public sealed class VisualFbx : IFixtureGenerator
             lines.Add($"{Dump.Transform(t)} {Dump.Transform(u)} {Dump.Matrix(a)} {Dump.Matrix(product)} {Dump.Matrix(inverse)}");
         }
 
-        // Without an inverse
-        var flat = new InterchangeTransform(Vector3.One, Quaternion.Identity, new Vector3(1, 0, 1));
-        Matrix4x4.Invert(flat.ToMatrix(), out var none);
-        lines.Add($"{Dump.Transform(flat)} {Dump.Transform(InterchangeTransform.Identity)} {Dump.Matrix(flat.ToMatrix())} {Dump.Matrix(flat.ToMatrix())} {Dump.Matrix(none)}");
+        // Without an inverse, and with one by a determinant of about 1e-30, 1e-39 (which has fewer digits) and 1e-48
+        foreach (var scale in new[] { new Vector3(1, 0, 1), new Vector3(1e-10f), new Vector3(1e-13f), new Vector3(1e-16f) })
+        {
+            var small = new InterchangeTransform(Vector3.One, Quaternion.Identity, scale).ToMatrix();
+            Matrix4x4.Invert(small, out var inverse);
+            lines.Add($"{Dump.Transform(new InterchangeTransform(Vector3.One, Quaternion.Identity, scale))} {Dump.Transform(InterchangeTransform.Identity)} {Dump.Matrix(small)} {Dump.Matrix(small)} {Dump.Matrix(inverse)}");
+        }
+
         Lines("numerics.txt", lines);
 
         // Matrices of any numbers, as only a damaged file has them
@@ -402,6 +406,23 @@ public sealed class VisualFbx : IFixtureGenerator
         }
 
         lines.Add($"to {Dump.Quaternion(default)} {Dump.Vector(default)} {Dump.Vector(FbxEuler.ToXyzDegrees(default(Quaternion)))} {Dump.Vector(FbxEuler.ToXyzDegrees(default, default))}");
+
+        // Zeros of either sign, in every order
+        var angles = new[] { 0f, -0f, -90f };
+        for (var i = 0; i < 27 * 6; i++)
+        {
+            var degrees = new Vector3(angles[i % 3], angles[i / 3 % 3], angles[i / 9 % 3]);
+            lines.Add($"from {Dump.Vector(degrees)} {i / 27} {Dump.Quaternion(FbxEuler.FromDegrees(degrees, i / 27))}");
+        }
+
+        // Frames before that are as far from one set of angles as from another
+        for (var i = 0; i < 32; i++)
+        {
+            var q = Make.HalfTurns[i % 4];
+            var previous = new Vector3(90 * (i / 4 % 2 + 1), 90 * (i / 8 % 2 + 1), 90 * (i / 16 * 4 + 1));
+            lines.Add($"to {Dump.Quaternion(q)} {Dump.Vector(previous)} {Dump.Vector(FbxEuler.ToXyzDegrees(q))} {Dump.Vector(FbxEuler.ToXyzDegrees(q, previous))}");
+        }
+
         Lines("euler.txt", lines);
     }
 
@@ -416,7 +437,7 @@ public sealed class VisualFbx : IFixtureGenerator
             ["version6"] = new FbxDocument { Version = 6100 }.Write(),
             ["no_objects"] = new FbxDocument().Write(),
         };
-        for (var seed = 0; seed < 44; seed++)
+        for (var seed = 0; seed < 60; seed++)
             files[$"random{seed:D2}"] = new SceneMaker((ulong)seed).Document().Write(seed % 4 == 0 ? 7500 : 7100);
 
         var hashes = new List<string>();
@@ -496,7 +517,7 @@ public sealed class VisualFbx : IFixtureGenerator
     private void Exports()
     {
         var lines = new List<string>();
-        for (var seed = 0; seed < 60; seed++)
+        for (var seed = 0; seed < 120; seed++)
         {
             var (skeleton, clips, settings) = Make.Export((ulong)seed);
             var doc = FbxAnimationExport.Build(skeleton, clips, settings, out var result);
@@ -815,7 +836,55 @@ internal static class Make
         };
         for (var m = rng.Below(3); m > 0; m--)
             settings.Meshes.Add(Mesh(rng, count));
+        if (seed >= 60)
+            MakeUnusual(rng, skeleton, clips, settings);
         return (skeleton, clips, settings);
+    }
+
+    /// <summary>No turn, and half a turn about each axis.</summary>
+    public static readonly Quaternion[] HalfTurns = [new(0, 0, 0, 1), new(1, 0, 0, 0), new(0, 1, 0, 0), new(0, 0, 1, 0)];
+
+    /// <summary>What a clip or a mesh of the game wouldn't have, but the export has a case for.</summary>
+    private static void MakeUnusual(Rng rng, InterchangeSkeleton skeleton, List<InterchangeClip> clips, FbxExportSettings settings)
+    {
+        foreach (var clip in clips)
+        {
+            clip.FrameRate = rng.Pick(120, 100, 50, 48, 30.0004, 30.004, 23.976, 1000);
+            if (clip.Tracks.Length == skeleton.Joints.Count && rng.OneIn(2))
+                clip.Tracks = [.. clip.Tracks, Track(rng, clip.FrameCount, false)];
+            for (var j = 0; j < clip.Tracks.Length; j++)
+            {
+                var isScaled = j < skeleton.Joints.Count && skeleton.Joints[j].Rest.Scale != Vector3.One;
+                var kind = rng.Below(4);
+                var scale = 1 + rng.Pick(1, 8, 16) / 8388608f;
+                for (var f = 0; f < (clip.Tracks[j]?.Length ?? 0); f++)
+                {
+                    ref var pose = ref clip.Tracks[j]![f];
+                    if (kind == 0)
+                        pose.Rotation = rng.Pick(HalfTurns);
+                    else if (kind == 1)
+                        pose.Translation.Y = f % 2 == 0 ? 0f : -0f;
+                    else if (kind == 2 && !isScaled)
+                        pose.Scale = new Vector3(scale, 1, 1);
+                }
+            }
+        }
+
+        foreach (var mesh in settings.Meshes)
+        {
+            for (var i = 0; i < mesh.Weights.Length; i++)
+            {
+                if (rng.OneIn(16))
+                    mesh.Weights[i] = float.NaN;
+            }
+
+            // A matrix of zeros has no inverse
+            for (var j = 0; j < mesh.JointBind.Length; j++)
+            {
+                if (rng.OneIn(3))
+                    mesh.JointBind[j] = default(Matrix4x4);
+            }
+        }
     }
 
     private static InterchangeClip Clip(Rng rng, InterchangeSkeleton skeleton)
@@ -902,6 +971,8 @@ internal static class AsciiCases
         Add("version_header", "; FBX 7.5.0\nFBXHeaderExtension: {\n FBXVersion: 7300\n}");
         Add("version_header_double", "FBXHeaderExtension: {\n FBXVersion: 7400.9, 1\n}\nFBXHeaderExtension: { FBXVersion: 1 }");
         Add("version_header_text", "; FBX 7.1.0\nFBXHeaderExtension: { FBXVersion: \"7300\" }");
+        foreach (var version in new[] { "4294974696", "-7400", "1e300", "2147483648.5" })
+            Add($"version_header_{version}", $"FBXHeaderExtension: {{ FBXVersion: {version} }}");
         Add("numbers", "A: 1, -2, +3, 2147483647, 2147483648, -2147483649, 9223372036854775807, 9223372036854775808, 00012, -0\n" +
                        "B: 1.5, -0.0, 1e5, 1E-400, 1e999, -1e999, .5, 5., 1.5E+3, 1.e2, 0.1, 123456789012345678901234567890, 2.2250738585072011e-308");
         Add("special_numbers", "A: 1.#INF, -1.#INF, -1.#IND, 1.#QNAN, -nan, +NaN, +Infinity, -infinity, -1.#inf00, 1.#SNAN");

@@ -7,5 +7,6 @@ mod damaged;
 mod dump;
 mod exports;
 mod make;
+mod nodes;
 mod numerics;
 mod scenes;

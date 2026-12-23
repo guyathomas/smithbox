@@ -109,6 +109,20 @@ fn nesting_is_limited() {
 }
 
 #[test]
+fn nodes_with_children_need_an_end_marker() {
+    let parent = FbxNode { children: vec![FbxNode::new("B").with(1)], ..FbxNode::new("A") };
+    let document = FbxDocument { nodes: vec![parent], ..FbxDocument::default() };
+    let mut file = document.to_bytes().unwrap();
+    assert!(FbxDocument::from_bytes(&file).is_ok());
+    // Without the 13 zeros at the end of A
+    let end = u32::from_le_bytes(*file[27..].first_chunk().unwrap());
+    file.drain(end as usize - 13..end as usize);
+    file[27..31].copy_from_slice(&(end - 13).to_le_bytes());
+    let error = FbxDocument::from_bytes(&file).unwrap_err().to_string();
+    assert!(error.contains("has no end marker"), "{error}");
+}
+
+#[test]
 fn names_have_255_bytes_at_most() {
     let document = |length| FbxDocument { nodes: vec![FbxNode::new("n".repeat(length))], ..FbxDocument::default() };
     assert!(document(255).to_bytes().is_ok());
@@ -148,6 +162,8 @@ fn array_sizes_are_checked() {
         assert!(array(count, 1, &zeros(10)[..30]).is_err(), "{count}");
         assert!(array(count, 0, &[0; 8]).is_err(), "{count}");
     }
+    // As much as deflate can make of so few bytes
+    assert_eq!(array(1_000_000, 1, &zeros(1_000_000)).unwrap(), vec![0f64; 1_000_000].into());
     // Without values, the stream isn't looked at
     assert_eq!(array(0, 1, &[1, 2, 3]).unwrap(), Vec::<f64>::new().into());
 }

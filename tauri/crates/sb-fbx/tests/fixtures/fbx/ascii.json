@@ -76,6 +76,46 @@
     ]
   },
   {
+    "Name": "version_header_4294974696",
+    "Bytes": "FBXHeaderExtension: { FBXVersion: 4294974696 }",
+    "Tree": [
+      "version 7400 binary False unusual 0 footer none",
+      "\"FBXHeaderExtension\"",
+      " \"FBXVersion\" L:4294974696",
+      "}"
+    ]
+  },
+  {
+    "Name": "version_header_-7400",
+    "Bytes": "FBXHeaderExtension: { FBXVersion: -7400 }",
+    "Tree": [
+      "version -7400 binary False unusual 0 footer none",
+      "\"FBXHeaderExtension\"",
+      " \"FBXVersion\" I:-7400",
+      "}"
+    ]
+  },
+  {
+    "Name": "version_header_1e300",
+    "Bytes": "FBXHeaderExtension: { FBXVersion: 1e300 }",
+    "Tree": [
+      "version -1 binary False unusual 0 footer none",
+      "\"FBXHeaderExtension\"",
+      " \"FBXVersion\" D:$7E37E43C8800759C",
+      "}"
+    ]
+  },
+  {
+    "Name": "version_header_2147483648.5",
+    "Bytes": "FBXHeaderExtension: { FBXVersion: 2147483648.5 }",
+    "Tree": [
+      "version -2147483648 binary False unusual 0 footer none",
+      "\"FBXHeaderExtension\"",
+      " \"FBXVersion\" D:$41E0000000100000",
+      "}"
+    ]
+  },
+  {
     "Name": "numbers",
     "Bytes": "A: 1, -2, +3, 2147483647, 2147483648, -2147483649, 9223372036854775807, 9223372036854775808, 00012, -0\nB: 1.5, -0.0, 1e5, 1E-400, 1e999, -1e999, .5, 5., 1.5E+3, 1.e2, 0.1, 123456789012345678901234567890, 2.2250738585072011e-308",
     "Tree": [

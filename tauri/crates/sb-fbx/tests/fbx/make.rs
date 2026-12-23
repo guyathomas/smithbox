@@ -5,7 +5,12 @@ use sb_fbx::interchange::{
     InterchangeClip, InterchangeHandedness, InterchangeJoint, InterchangeMesh, InterchangeSkeleton,
     InterchangeTransform,
 };
+use sb_fbx::Matrix4x4;
 use sb_io::{Quaternion, Vector2, Vector3};
+
+/// No turn, and half a turn about each axis.
+const HALF_TURNS: [[f32; 4]; 4] =
+    [[0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]];
 
 /// What an export is given.
 pub struct Input {
@@ -83,7 +88,52 @@ pub fn input(seed: u64) -> Input {
     let root_motion_node = !rng.one_in(4);
     let creator = if rng.one_in(3) { "Someone else" } else { "Smithbox" };
     let meshes = (0..rng.below(3)).map(|_| mesh(&mut rng, count)).collect();
-    Input { skeleton, clips, meshes, handedness, root_motion_node, creator }
+    let mut input = Input { skeleton, clips, meshes, handedness, root_motion_node, creator };
+    if seed >= 60 {
+        make_unusual(&mut rng, &mut input);
+    }
+    input
+}
+
+/// What a clip or a mesh of the game wouldn't have, but the export has a case for.
+fn make_unusual(rng: &mut Rng, input: &mut Input) {
+    let joints = &input.skeleton.joints;
+    for clip in &mut input.clips {
+        clip.frame_rate = rng.pick(&[120.0, 100.0, 50.0, 48.0, 30.0004, 30.004, 23.976, 1000.0]);
+        if clip.tracks.len() == joints.len() && rng.one_in(2) {
+            clip.tracks.push(Some(track(rng, clip.frame_count, false)));
+        }
+        for (joint, track) in clip.tracks.iter_mut().enumerate() {
+            let is_scaled = joints.get(joint).is_some_and(|joint| joint.rest.scale != Vector3::new(1.0, 1.0, 1.0));
+            let kind = rng.below(4);
+            let scale = 1.0 + rng.pick(&[1.0, 8.0, 16.0]) / 8388608.0;
+            for (frame, pose) in track.iter_mut().flatten().enumerate() {
+                match kind {
+                    0 => {
+                        let [x, y, z, w] = rng.pick(&HALF_TURNS);
+                        pose.rotation = Quaternion::new(x, y, z, w);
+                    }
+                    1 => pose.translation.y = if frame % 2 == 0 { 0.0 } else { -0.0 },
+                    2 if !is_scaled => pose.scale = Vector3::new(scale, 1.0, 1.0),
+                    _ => {}
+                }
+            }
+        }
+    }
+    for mesh in &mut input.meshes {
+        for weight in mesh.weights.iter_mut().flatten() {
+            if rng.one_in(16) {
+                // C#'s NaN has another sign than Rust's
+                *weight = -f32::NAN;
+            }
+        }
+        // A matrix of zeros has no inverse
+        for bind in &mut mesh.joint_bind {
+            if rng.one_in(3) {
+                *bind = Some(Matrix4x4 { rows: [[0.0; 4]; 4] });
+            }
+        }
+    }
 }
 
 fn clip(rng: &mut Rng, skeleton: &InterchangeSkeleton) -> InterchangeClip {
