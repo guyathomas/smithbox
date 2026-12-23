@@ -7,6 +7,7 @@ import { fakeLists } from '$lib/kit/testing'
 import { setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
 import {
+  asksAboutHeld,
   defineMenus,
   defineOverlays,
   definePanels,
@@ -14,6 +15,7 @@ import {
   defineTools,
   navigate,
   openTool,
+  saveAll,
   Shell,
   shell,
   startShell,
@@ -602,6 +604,54 @@ test('files that can’t be saved are shown', async () => {
   await contains(page.getByRole('dialog'), 'Another program has the file open.')
 })
 
+test('a held file is in the box about a save only if nothing asks about it', async () => {
+  await start((program) => {
+    program.addProject('One')
+    const names = ['NpcParam', 'Bullet']
+    program.setUnsaved(
+      1,
+      names.map((name, at) => ({ editor: 'param', name, doc: at + 1 })),
+    )
+    program.held.add('NpcParam')
+  })
+  await show('param', 'param/rows@0')
+  const box = () => document.querySelector('dialog[open]')?.textContent ?? ''
+  const save = async () => {
+    unsaved.failed = []
+    await saveAll()
+  }
+
+  await save()
+  await vi.waitFor(() => expect(box()).toContain('NpcParam was not saved'))
+  // It is still unsaved, so closing the project asks
+  expect(shell.unsaved.get(1)?.map(({ name }) => name)).toEqual(['NpcParam'])
+
+  // What asks in another project doesn't count, nor what can't
+  const asked = vi.fn(async () => true)
+  stops.push(asksAboutHeld(2, asked))
+  await save()
+  await vi.waitFor(() => expect(box()).toContain('NpcParam was not saved'))
+  expect(asked).not.toHaveBeenCalled()
+  for (const cannot of [async () => false, () => Promise.reject(new Error('gone'))]) {
+    const end = asksAboutHeld(1, cannot)
+    await save()
+    await vi.waitFor(() => expect(box()).toContain('NpcParam was not saved'))
+    end()
+  }
+
+  const end = asksAboutHeld(1, asked)
+  await save()
+  await vi.waitFor(() => expect(asked).toHaveBeenCalledTimes(1))
+  await vi.waitFor(() => expect(box()).toBe(''))
+  // Others that failed are still shown
+  program.setUnsaved(1, [...program.unsaved[1]!, { editor: 'param', name: 'Bullet', doc: 2 }])
+  program.broken.add('Bullet')
+  await save()
+  await vi.waitFor(() => expect(box()).toContain('Another program has the file open.'))
+  expect(box()).not.toContain('NpcParam')
+  end()
+})
+
 test('a view menu with nothing but the layout has no line above it', async () => {
   const load = () => import('../demo/Note.svelte')
   await start(() =>
@@ -640,6 +690,18 @@ test('tasks and the menus of an editor', async () => {
   await page.getByRole('menuitem', { name: 'Extra' }).click()
   await page.getByRole('menuitem', { name: 'Item 1' }).click()
   expect(run).toHaveBeenCalledOnce()
+
+  // Another package adds to the same menu, one has nothing to add now
+  const others = [[], [{ label: 'More', onselect: run }]].map((items) =>
+    defineMenus({ editor: 'param', more: [{ label: 'Extra', items: () => items }] }),
+  )
+  await expect.poll(() => page.getByRole('menuitem', { name: 'Extra' }).elements().length).toBe(1)
+  await page.getByRole('menuitem', { name: 'Extra' }).click()
+  await expect.element(page.getByRole('menuitem', { name: 'More' })).toBeInTheDocument()
+  const parts = page.getByRole('menu').element().querySelectorAll('[role="menuitem"], [role="separator"]')
+  expect([...parts].map((part) => part.textContent?.trim())).toEqual(['Item 1', '', 'More'])
+  await userEvent.keyboard('{Escape}')
+  others.forEach((take) => take())
   shell.activate('project')
   await expect.element(page.getByRole('menuitem', { name: 'Extra' })).not.toBeInTheDocument()
   remove()

@@ -1,0 +1,8 @@
+/* The colours of the C# program's timelines that no theme has. */
+:root {
+  --timeline-playhead: rgb(100% 25% 25%);
+  --timeline-range: rgb(35% 75% 100% / 0.16);
+  --timeline-range-edge: rgb(35% 75% 100% / 0.8);
+  /* For the frames before the start and after the end of playback */
+  --timeline-outside: rgb(35% 35% 35% / 0.55);
+}

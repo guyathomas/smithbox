@@ -227,7 +227,7 @@ the Rendering tool's settings.
 |---|---|
 | bindless tables | `TEXTURE_BINDING_ARRAY` + `SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING` (Vulkan, DX12, Metal); raise `max_binding_array_elements_per_shader_stage` |
 | unfilled slots | `PARTIALLY_BOUND_BINDING_ARRAY`, which wgpu 31 has on Vulkan, DX12 and Metal. Where a card lacks it, fill every slot with the default texture |
-| table updates | bind groups can't be changed: rebuild at most once a frame, start small and double. Measured with wgpu 31 without a graphics card: a table of 4,096 textures costs 1.5 ms to make and 0.4 to 0.9 ms in every pass that binds it, one of 32,768 costs 17 ms and 6 to 9 ms. So keep tables as small as the map needs, and bind them in few passes |
+| table updates | bind groups can't be changed: rebuild at most once a frame, start small and double. Measured with wgpu 31 without a graphics card: a table of 4,096 textures costs 1.5 ms to make and 0.4 to 0.9 ms in every pass that binds it, one of 32,768 costs 17 ms and 6 to 9 ms. So keep tables as small as the map needs, and bind them in few passes. The size counts too, not only the textures: on Vulkan wgpu-hal reserves room for 64 groups as soon as a layout is made, which is 2.1 million descriptors for 32,768 textures, and some drivers allow about 1 million in all pools. On DX12 it writes the whole table for every new group, however few textures there are |
 | 8 sets | raise `max_bind_groups`; or merge 5 into 2, and 6 and 7 into 1 |
 | 5 colour targets | about 40 bytes per sample, over the default 32: raise the limit; `RG11B10UFLOAT_RENDERABLE` |
 | multi-draw indirect with FirstInstance | `INDIRECT_FIRST_INSTANCE`; multi-draw where native, else a loop |

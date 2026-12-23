@@ -1,0 +1,605 @@
+{
+  "Json": {
+    "BehaviorParam.json": "ewogICJOYW1lIjogIkJlaGF2aW9yUGFyYW0iLAogICJFbnRyaWVzIjogWwogICAgewogICAgICAiSUQiOiAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiUGxhaW4iCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDUsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDEyLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIiwKICAgICAgICAibnVsbCIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMTAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiYSwgYiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAic2VtaTtjb2xvbiIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "CameraParam.json": "ewogICJOYW1lIjogIkNhbWVyYVBhcmFtIiwKICAiRW50cmllcyI6IFsKICAgIHsKICAgICAgIklEIjogMTAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJQbGFpbiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IC0zMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIiIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "FarModelParam.json": "ewogICJOYW1lIjogIkZhck1vZGVsUGFyYW0iLAogICJFbnRyaWVzIjogWwogICAgewogICAgICAiSUQiOiAxMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIlBsYWluIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAyMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogLTMwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIgogICAgICBdCiAgICB9CiAgXQp9",
+    "ItemLotParam.json": "ewogICJOYW1lIjogIkl0ZW1Mb3RQYXJhbSIsCiAgIkVudHJpZXMiOiBbCiAgICB7CiAgICAgICJJRCI6IDEwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiUGxhaW4iCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDIwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAtMzAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0KICBdCn0=",
+    "MenuPropertyLayoutParam.json": "ewogICJOYW1lIjogIk1lbnVQcm9wZXJ0eUxheW91dFBhcmFtIiwKICAiRW50cmllcyI6IFsKICAgIHsKICAgICAgIklEIjogMTAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJQbGFpbiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IC0zMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIiIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "QwcChangeParam.json": "ewogICJOYW1lIjogIlF3Y0NoYW5nZVBhcmFtIiwKICAiRW50cmllcyI6IFsKICAgIHsKICAgICAgIklEIjogMTAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJQbGFpbiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IC0zMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIiIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "ResourceItemParam.json": "ewogICJOYW1lIjogIlJlc291cmNlSXRlbVBhcmFtIiwKICAiRW50cmllcyI6IFsKICAgIHsKICAgICAgIklEIjogMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIlBsYWluIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAxLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAyLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAzLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAibnVsbCIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMTAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiYSwgYiIsCiAgICAgICAgInNlbWk7Y29sb24iLAogICAgICAgICJzYXkgXCJoaVwiIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiA1MCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgInR3b1xubGluZXMiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDYwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiICBsZWFkIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAtNywKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgInRyYWlsICIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMzAwLAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAidGFiXHRoZXJlIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiAyMTQ3NDgzNjQ3LAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAi5ZCN5YmNIgogICAgICBdCiAgICB9LAogICAgewogICAgICAiSUQiOiA0LAogICAgICAiRW50cmllcyI6IFsKICAgICAgICAiLTUiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IDUsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJQbGFpbiIKICAgICAgXQogICAgfQogIF0KfQ==",
+    "ToughnessParam.json": "ewogICJOYW1lIjogIlRvdWdobmVzc1BhcmFtIiwKICAiRW50cmllcyI6IFsKICAgIHsKICAgICAgIklEIjogMTAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICJQbGFpbiIKICAgICAgXQogICAgfSwKICAgIHsKICAgICAgIklEIjogMjAsCiAgICAgICJFbnRyaWVzIjogWwogICAgICAgICIiCiAgICAgIF0KICAgIH0sCiAgICB7CiAgICAgICJJRCI6IC0zMCwKICAgICAgIkVudHJpZXMiOiBbCiAgICAgICAgIiIKICAgICAgXQogICAgfQogIF0KfQ=="
+  },
+  "Text": {
+    "BehaviorParam.txt": "CiMjQmVoYXZpb3JQYXJhbQowOztQbGFpbgo1OzsKMTI7OztudWxsCjEwMDs7YSwgYgoyMDA7O3NlbWk7Y29sb24=",
+    "CameraParam.txt": "CiMjQ2FtZXJhUGFyYW0KMTA7O1BsYWluCjIwOzsKLTMwOzs=",
+    "FarModelParam.txt": "CiMjRmFyTW9kZWxQYXJhbQoxMDs7UGxhaW4KMjA7OwotMzA7Ow==",
+    "ItemLotParam.txt": "CiMjSXRlbUxvdFBhcmFtCjEwOztQbGFpbgoyMDs7Ci0zMDs7",
+    "MenuPropertyLayoutParam.txt": "CiMjTWVudVByb3BlcnR5TGF5b3V0UGFyYW0KMTA7O1BsYWluCjIwOzsKLTMwOzs=",
+    "QwcChangeParam.txt": "CiMjUXdjQ2hhbmdlUGFyYW0KMTA7O1BsYWluCjIwOzsKLTMwOzs=",
+    "ResourceItemParam.txt": "CiMjUmVzb3VyY2VJdGVtUGFyYW0KMDs7UGxhaW4KMTs7CjI7OwozOztudWxsCjEwMDs7YSwgYjtzZW1pO2NvbG9uO3NheSAiaGkiCjUwOzt0d28KbGluZXMKNjA7OyAgbGVhZAotNzs7dHJhaWwgCjMwMDs7dGFiCWhlcmUKMjE0NzQ4MzY0Nzs75ZCN5YmNCjQ7Oy01CjU7O1BsYWlu",
+    "ToughnessParam.txt": "CiMjVG91Z2huZXNzUGFyYW0KMTA7O1BsYWluCjIwOzsKLTMwOzs="
+  },
+  "One": {
+    "ResourceItemParam.txt": "CiMjUmVzb3VyY2VJdGVtUGFyYW0KMDs7UGxhaW4KMTs7CjI7OwozOztudWxsCjEwMDs7YSwgYjtzZW1pO2NvbG9uO3NheSAiaGkiCjUwOzt0d28KbGluZXMKNjA7OyAgbGVhZAotNzs7dHJhaWwgCjMwMDs7dGFiCWhlcmUKMjE0NzQ4MzY0Nzs75ZCN5YmNCjQ7Oy01CjU7O1BsYWlu"
+  },
+  "Imports": [
+    {
+      "Kind": "Json",
+      "Files": {
+        "ResourceItemParam.json": "{\"Name\":\"ResourceItemParam\",\"Entries\":[{\"ID\":1,\"Entries\":[\"one\"]},{\"ID\":100,\"Entries\":[\"a\",\"\",\"c\",\"d\"]},{\"ID\":9,\"Entries\":[\"none\"]},{\"ID\":1,\"Entries\":[\"again\"]},{\"ID\":2,\"Entries\":[\"two, \\\"2\\\"\"]}]}",
+        "BehaviorParam.json": "{\"Name\":\"BehaviorParam\",\"Entries\":[{\"ID\":12,\"Entries\":[\"x\",\"y\"]},{\"ID\":5,\"Entries\":[]}]}"
+      },
+      "EmptyOnly": false,
+      "Param": null,
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:one",
+          "2:two, \"2\"",
+          "3:null",
+          "100:a",
+          "100:",
+          "100:c",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:x",
+          "12:y",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Json",
+      "Files": {
+        "ResourceItemParam.json": "{\"Name\":\"ResourceItemParam\",\"Entries\":[{\"ID\":1,\"Entries\":[\"one\"]},{\"ID\":100,\"Entries\":[\"a\",\"\",\"c\",\"d\"]},{\"ID\":9,\"Entries\":[\"none\"]},{\"ID\":1,\"Entries\":[\"again\"]},{\"ID\":2,\"Entries\":[\"two, \\\"2\\\"\"]}]}",
+        "BehaviorParam.json": "{\"Name\":\"BehaviorParam\",\"Entries\":[{\"ID\":12,\"Entries\":[\"x\",\"y\"]},{\"ID\":5,\"Entries\":[]}]}"
+      },
+      "EmptyOnly": false,
+      "Param": "BehaviorParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:",
+          "2:",
+          "3:null",
+          "100:a, b",
+          "100:semi;colon",
+          "100:say \"hi\"",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:x",
+          "12:y",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "App",
+      "Files": {},
+      "EmptyOnly": false,
+      "Param": "ResourceItemParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:None",
+          "1:Spirit Emblem",
+          "2:Unused",
+          "3:Unused",
+          "100:a, b",
+          "100:semi;colon",
+          "100:say \"hi\"",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:Regenerative Power",
+          "5:Regenerative Power Fragment"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Json",
+      "Files": {
+        "ResourceItemParam.json": "{\"Name\":\"ResourceItemParam\",\"Entries\":[{\"ID\":1,\"Entries\":[\"one\"]},{\"ID\":100,\"Entries\":[\"a\",\"\",\"c\",\"d\"]},{\"ID\":9,\"Entries\":[\"none\"]},{\"ID\":1,\"Entries\":[\"again\"]},{\"ID\":2,\"Entries\":[\"two, \\\"2\\\"\"]}]}",
+        "BehaviorParam.json": "{\"Name\":\"BehaviorParam\",\"Entries\":[{\"ID\":12,\"Entries\":[\"x\",\"y\"]},{\"ID\":5,\"Entries\":[]}]}"
+      },
+      "EmptyOnly": true,
+      "Param": null,
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:one",
+          "2:two, \"2\"",
+          "3:null",
+          "100:a, b",
+          "100:semi;colon",
+          "100:say \"hi\"",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:x",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Json",
+      "Files": {
+        "ResourceItemParam.json": "{\"Name\":\"ResourceItemParam\",\"Entries\":[{\"ID\":1,\"Entries\":[\"one\"]},{\"ID\":100,\"Entries\":[\"a\",\"\",\"c\",\"d\"]},{\"ID\":9,\"Entries\":[\"none\"]},{\"ID\":1,\"Entries\":[\"again\"]},{\"ID\":2,\"Entries\":[\"two, \\\"2\\\"\"]}]}",
+        "BehaviorParam.json": "{\"Name\":\"BehaviorParam\",\"Entries\":[{\"ID\":12,\"Entries\":[\"x\",\"y\"]},{\"ID\":5,\"Entries\":[]}]}"
+      },
+      "EmptyOnly": true,
+      "Param": "BehaviorParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:",
+          "2:",
+          "3:null",
+          "100:a, b",
+          "100:semi;colon",
+          "100:say \"hi\"",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:x",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "App",
+      "Files": {},
+      "EmptyOnly": true,
+      "Param": "ResourceItemParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:Spirit Emblem",
+          "2:Unused",
+          "3:null",
+          "100:a, b",
+          "100:semi;colon",
+          "100:say \"hi\"",
+          "50:two\nlines",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Csv",
+      "Files": {
+        "names.csv": "1,one\n100,hundred\nx,no\n77,none\nline\n2,\n\n60,\"q\"\n"
+      },
+      "EmptyOnly": false,
+      "Param": "ResourceItemParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:Plain",
+          "1:one",
+          "2:",
+          "3:null",
+          "100:hundred",
+          "100:hundred",
+          "100:hundred",
+          "50:two\nlines",
+          "60:\"q\"",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Text",
+      "Files": {
+        "ResourceItemParam.txt": "0 zero\n1   one\n2\nno number\n100 a b\n\n100 c\n50 fifty\n",
+        "BehaviorParam.txt": "0 b0\r\n5 b5\r\n"
+      },
+      "EmptyOnly": false,
+      "Param": null,
+      "After": {
+        "ResourceItemParam": [
+          "0:zero",
+          "1:one",
+          "2:",
+          "3:null",
+          "100:a b",
+          "100:semi;colon",
+          "100:c",
+          "50:fifty",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:b0",
+          "5:b5",
+          "12:",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    },
+    {
+      "Kind": "Text",
+      "Files": {
+        "ResourceItemParam.txt": "0 zero\n1   one\n2\nno number\n100 a b\n\n100 c\n50 fifty\n",
+        "BehaviorParam.txt": "0 b0\r\n5 b5\r\n"
+      },
+      "EmptyOnly": false,
+      "Param": "ResourceItemParam",
+      "After": {
+        "ResourceItemParam": [
+          "0:zero",
+          "1:one",
+          "2:",
+          "3:null",
+          "100:a b",
+          "100:semi;colon",
+          "100:c",
+          "50:fifty",
+          "60:  lead",
+          "-7:trail ",
+          "300:tab\there",
+          "2147483647:名前",
+          "4:-5",
+          "5:Plain"
+        ],
+        "BehaviorParam": [
+          "0:Plain",
+          "5:",
+          "12:",
+          "12:null",
+          "100:a, b",
+          "200:semi;colon"
+        ],
+        "CameraParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "FarModelParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ItemLotParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "MenuPropertyLayoutParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "QwcChangeParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ],
+        "ToughnessParam": [
+          "10:Plain",
+          "20:",
+          "-30:"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3232 @@
+[
+  {
+    "Game": "DES",
+    "Name": "des",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSBD+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSBD+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSBD+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSBD+Part+Object|Objects a",
+        "Part|SoulsFormats.MSBD+Part+Object|Objects b",
+        "Part|SoulsFormats.MSBD+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSBD+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSBD+Part+Player|Players a",
+        "Part|SoulsFormats.MSBD+Part+Player|Players b",
+        "Part|SoulsFormats.MSBD+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSBD+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSBD+Part+Protoboss|Protobosses a",
+        "Part|SoulsFormats.MSBD+Part+Protoboss|Protobosses b",
+        "Part|SoulsFormats.MSBD+Part+Navmesh|Navmeshes a",
+        "Part|SoulsFormats.MSBD+Part+Navmesh|Navmeshes b",
+        "Part|SoulsFormats.MSBD+Part+DummyObject|DummyObjects a",
+        "Part|SoulsFormats.MSBD+Part+DummyObject|DummyObjects b",
+        "Part|SoulsFormats.MSBD+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSBD+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSBD+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSBD+Part+ConnectCollision|ConnectCollisions b",
+        "Region|SoulsFormats.MSBD+Region|Regions a",
+        "Region|SoulsFormats.MSBD+Region|Regions b",
+        "Event|SoulsFormats.MSBD+Event+Light|Lights a",
+        "Event|SoulsFormats.MSBD+Event+Light|Lights b",
+        "Event|SoulsFormats.MSBD+Event+Sound|Sounds a",
+        "Event|SoulsFormats.MSBD+Event+Sound|Sounds b",
+        "Event|SoulsFormats.MSBD+Event+SFX|SFX a",
+        "Event|SoulsFormats.MSBD+Event+SFX|SFX b",
+        "Event|SoulsFormats.MSBD+Event+Wind|Wind a",
+        "Event|SoulsFormats.MSBD+Event+Wind|Wind b",
+        "Event|SoulsFormats.MSBD+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSBD+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSBD+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSBD+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSBD+Event+Message|Messages a",
+        "Event|SoulsFormats.MSBD+Event+Message|Messages b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSBD+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSBD+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSBD+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSBD+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSBD+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSBD+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSBD+Model+Player|c9000",
+        "Models|SoulsFormats.MSBD+Model+Player|c0000",
+        "Models|SoulsFormats.MSBD+Model+Collision|h900009",
+        "Models|SoulsFormats.MSBD+Model+Collision|h900001",
+        "Models|SoulsFormats.MSBD+Model+Navmesh|n900009",
+        "Models|SoulsFormats.MSBD+Model+Navmesh|n900001",
+        "Models|SoulsFormats.MSBD+Model+DummyObject|o90_D9",
+        "Models|SoulsFormats.MSBD+Model+DummyObject|o90_D1",
+        "Models|SoulsFormats.MSBD+Model+DummyEnemy|c90D9",
+        "Models|SoulsFormats.MSBD+Model+DummyEnemy|c90D1"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 33,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 4,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 5,
+        "To": 8,
+        "Name": "copy 4"
+      },
+      {
+        "Kind": "Move",
+        "Index": 7,
+        "To": 4,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 6,
+        "To": 31,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 8,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 9,
+        "To": 12,
+        "Name": "copy 8"
+      },
+      {
+        "Kind": "Move",
+        "Index": 11,
+        "To": 8,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 10,
+        "To": 29,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 12,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 13,
+        "To": 16,
+        "Name": "copy 12"
+      },
+      {
+        "Kind": "Move",
+        "Index": 15,
+        "To": 12,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 14,
+        "To": 27,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 16,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 17,
+        "To": 20,
+        "Name": "copy 16"
+      },
+      {
+        "Kind": "Move",
+        "Index": 19,
+        "To": 16,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 18,
+        "To": 25,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 20,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 21,
+        "To": 24,
+        "Name": "copy 20"
+      },
+      {
+        "Kind": "Move",
+        "Index": 23,
+        "To": 20,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 22,
+        "To": 23,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 24,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 25,
+        "To": 28,
+        "Name": "copy 24"
+      },
+      {
+        "Kind": "Move",
+        "Index": 27,
+        "To": 24,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 26,
+        "To": 21,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 28,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 29,
+        "To": 32,
+        "Name": "copy 28"
+      },
+      {
+        "Kind": "Move",
+        "Index": 31,
+        "To": 28,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 30,
+        "To": 19,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "DS1",
+    "Name": "ds1",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB1+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB1+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB1+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB1+Part+Object|Objects a",
+        "Part|SoulsFormats.MSB1+Part+Object|Objects b",
+        "Part|SoulsFormats.MSB1+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSB1+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSB1+Part+Player|Players a",
+        "Part|SoulsFormats.MSB1+Part+Player|Players b",
+        "Part|SoulsFormats.MSB1+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB1+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB1+Part+Navmesh|Navmeshes a",
+        "Part|SoulsFormats.MSB1+Part+Navmesh|Navmeshes b",
+        "Part|SoulsFormats.MSB1+Part+DummyObject|DummyObjects a",
+        "Part|SoulsFormats.MSB1+Part+DummyObject|DummyObjects b",
+        "Part|SoulsFormats.MSB1+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSB1+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSB1+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB1+Part+ConnectCollision|ConnectCollisions b",
+        "Region|SoulsFormats.MSB1+Region|Regions a",
+        "Region|SoulsFormats.MSB1+Region|Regions b",
+        "Event|SoulsFormats.MSB1+Event+Light|Lights a",
+        "Event|SoulsFormats.MSB1+Event+Light|Lights b",
+        "Event|SoulsFormats.MSB1+Event+Sound|Sounds a",
+        "Event|SoulsFormats.MSB1+Event+Sound|Sounds b",
+        "Event|SoulsFormats.MSB1+Event+SFX|SFX a",
+        "Event|SoulsFormats.MSB1+Event+SFX|SFX b",
+        "Event|SoulsFormats.MSB1+Event+Wind|Wind a",
+        "Event|SoulsFormats.MSB1+Event+Wind|Wind b",
+        "Event|SoulsFormats.MSB1+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSB1+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSB1+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSB1+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSB1+Event+Message|Messages a",
+        "Event|SoulsFormats.MSB1+Event+Message|Messages b",
+        "Event|SoulsFormats.MSB1+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSB1+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSB1+Event+SpawnPoint|SpawnPoints a",
+        "Event|SoulsFormats.MSB1+Event+SpawnPoint|SpawnPoints b",
+        "Event|SoulsFormats.MSB1+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB1+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB1+Event+Navmesh|Navmeshes a",
+        "Event|SoulsFormats.MSB1+Event+Navmesh|Navmeshes b",
+        "Event|SoulsFormats.MSB1+Event+Environment|Environments a",
+        "Event|SoulsFormats.MSB1+Event+Environment|Environments b",
+        "Event|SoulsFormats.MSB1+Event+PseudoMultiplayer|PseudoMultiplayers a",
+        "Event|SoulsFormats.MSB1+Event+PseudoMultiplayer|PseudoMultiplayers b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB1+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB1+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB1+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSB1+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSB1+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSB1+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSB1+Model+Player|c9000",
+        "Models|SoulsFormats.MSB1+Model+Player|c0000",
+        "Models|SoulsFormats.MSB1+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB1+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB1+Model+Navmesh|n900009",
+        "Models|SoulsFormats.MSB1+Model+Navmesh|n900001"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 43,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 5,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 6,
+        "To": 9,
+        "Name": "copy 5"
+      },
+      {
+        "Kind": "Move",
+        "Index": 8,
+        "To": 5,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 7,
+        "To": 41,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 10,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 11,
+        "To": 14,
+        "Name": "copy 10"
+      },
+      {
+        "Kind": "Move",
+        "Index": 13,
+        "To": 10,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 12,
+        "To": 38,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 15,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 16,
+        "To": 19,
+        "Name": "copy 15"
+      },
+      {
+        "Kind": "Move",
+        "Index": 18,
+        "To": 15,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 17,
+        "To": 36,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 20,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 21,
+        "To": 24,
+        "Name": "copy 20"
+      },
+      {
+        "Kind": "Move",
+        "Index": 23,
+        "To": 20,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 22,
+        "To": 33,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 25,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 26,
+        "To": 29,
+        "Name": "copy 25"
+      },
+      {
+        "Kind": "Move",
+        "Index": 28,
+        "To": 25,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 27,
+        "To": 31,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 30,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 31,
+        "To": 34,
+        "Name": "copy 30"
+      },
+      {
+        "Kind": "Move",
+        "Index": 33,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 32,
+        "To": 28,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 35,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 36,
+        "To": 39,
+        "Name": "copy 35"
+      },
+      {
+        "Kind": "Move",
+        "Index": 38,
+        "To": 35,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 37,
+        "To": 26,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 40,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 41,
+        "To": 44,
+        "Name": "copy 40"
+      },
+      {
+        "Kind": "Move",
+        "Index": 43,
+        "To": 40,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 42,
+        "To": 23,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "DS2S",
+    "Name": "ds2s",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB2+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB2+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB2+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB2+Part+Object|Objects a",
+        "Part|SoulsFormats.MSB2+Part+Object|Objects b",
+        "Part|SoulsFormats.MSB2+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB2+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB2+Part+Navmesh|Navmeshes a",
+        "Part|SoulsFormats.MSB2+Part+Navmesh|Navmeshes b",
+        "Part|SoulsFormats.MSB2+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB2+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSB2+Part+WarpCollision|WarpCollisions a",
+        "Part|SoulsFormats.MSB2+Part+WarpCollision|WarpCollisions b",
+        "Region|SoulsFormats.MSB2+Region+Region0|Region0s a",
+        "Region|SoulsFormats.MSB2+Region+Region0|Region0s b",
+        "Region|SoulsFormats.MSB2+Region+Light|Lights a",
+        "Region|SoulsFormats.MSB2+Region+Light|Lights b",
+        "Region|SoulsFormats.MSB2+Region+StartPoint|StartPoints a",
+        "Region|SoulsFormats.MSB2+Region+StartPoint|StartPoints b",
+        "Region|SoulsFormats.MSB2+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSB2+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSB2+Region+SFX|SFXs a",
+        "Region|SoulsFormats.MSB2+Region+SFX|SFXs b",
+        "Region|SoulsFormats.MSB2+Region+Wind|Winds a",
+        "Region|SoulsFormats.MSB2+Region+Wind|Winds b",
+        "Region|SoulsFormats.MSB2+Region+EnvLight|EnvLights a",
+        "Region|SoulsFormats.MSB2+Region+EnvLight|EnvLights b",
+        "Region|SoulsFormats.MSB2+Region+Fog|Fogs a",
+        "Region|SoulsFormats.MSB2+Region+Fog|Fogs b",
+        "Event|SoulsFormats.MSB2+Event+Light|Lights a",
+        "Event|SoulsFormats.MSB2+Event+Light|Lights b",
+        "Event|SoulsFormats.MSB2+Event+Shadow|Shadows a",
+        "Event|SoulsFormats.MSB2+Event+Shadow|Shadows b",
+        "Event|SoulsFormats.MSB2+Event+Fog|Fogs a",
+        "Event|SoulsFormats.MSB2+Event+Fog|Fogs b",
+        "Event|SoulsFormats.MSB2+Event+MapColor|BGColors a",
+        "Event|SoulsFormats.MSB2+Event+MapColor|BGColors b",
+        "Event|SoulsFormats.MSB2+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB2+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB2+Event+Warp|Warps a",
+        "Event|SoulsFormats.MSB2+Event+Warp|Warps b",
+        "Event|SoulsFormats.MSB2+Event+CheapMode|CheapModes a",
+        "Event|SoulsFormats.MSB2+Event+CheapMode|CheapModes b",
+        "PartPose|SoulsFormats.MSB2+PartPose|",
+        "PartPose|SoulsFormats.MSB2+PartPose|"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB2+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB2+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB2+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSB2+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSB2+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB2+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB2+Model+Navmesh|n900009",
+        "Models|SoulsFormats.MSB2+Model+Navmesh|n900001"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 41,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 5,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 6,
+        "To": 9,
+        "Name": "copy 5"
+      },
+      {
+        "Kind": "Move",
+        "Index": 8,
+        "To": 5,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 7,
+        "To": 39,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 10,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 11,
+        "To": 14,
+        "Name": "copy 10"
+      },
+      {
+        "Kind": "Move",
+        "Index": 13,
+        "To": 10,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 12,
+        "To": 36,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 15,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 16,
+        "To": 19,
+        "Name": "copy 15"
+      },
+      {
+        "Kind": "Move",
+        "Index": 18,
+        "To": 15,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 17,
+        "To": 34,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 20,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 21,
+        "To": 24,
+        "Name": "copy 20"
+      },
+      {
+        "Kind": "Move",
+        "Index": 23,
+        "To": 20,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 22,
+        "To": 31,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 25,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 26,
+        "To": 29,
+        "Name": "copy 25"
+      },
+      {
+        "Kind": "Move",
+        "Index": 28,
+        "To": 25,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 27,
+        "To": 29,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 30,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 31,
+        "To": 34,
+        "Name": "copy 30"
+      },
+      {
+        "Kind": "Move",
+        "Index": 33,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 32,
+        "To": 26,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 35,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 36,
+        "To": 39,
+        "Name": "copy 35"
+      },
+      {
+        "Kind": "Move",
+        "Index": 38,
+        "To": 35,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 37,
+        "To": 24,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "BB",
+    "Name": "bb",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSBB+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSBB+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSBB+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSBB+Part+Object|Objects a",
+        "Part|SoulsFormats.MSBB+Part+Object|Objects b",
+        "Part|SoulsFormats.MSBB+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSBB+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSBB+Part+Player|Players a",
+        "Part|SoulsFormats.MSBB+Part+Player|Players b",
+        "Part|SoulsFormats.MSBB+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSBB+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSBB+Part+Navmesh|Navmeshes a",
+        "Part|SoulsFormats.MSBB+Part+Navmesh|Navmeshes b",
+        "Part|SoulsFormats.MSBB+Part+DummyObject|DummyObjects a",
+        "Part|SoulsFormats.MSBB+Part+DummyObject|DummyObjects b",
+        "Part|SoulsFormats.MSBB+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSBB+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSBB+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSBB+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSBB+Part+Other|Others a",
+        "Part|SoulsFormats.MSBB+Part+Other|Others b",
+        "Region|SoulsFormats.MSBB+Region|Regions a",
+        "Region|SoulsFormats.MSBB+Region|Regions b",
+        "Event|SoulsFormats.MSBB+Event+Sound|Sounds a",
+        "Event|SoulsFormats.MSBB+Event+Sound|Sounds b",
+        "Event|SoulsFormats.MSBB+Event+SFX|SFX a",
+        "Event|SoulsFormats.MSBB+Event+SFX|SFX b",
+        "Event|SoulsFormats.MSBB+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSBB+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSBB+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSBB+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSBB+Event+Message|Messages a",
+        "Event|SoulsFormats.MSBB+Event+Message|Messages b",
+        "Event|SoulsFormats.MSBB+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSBB+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSBB+Event+SpawnPoint|SpawnPoints a",
+        "Event|SoulsFormats.MSBB+Event+SpawnPoint|SpawnPoints b",
+        "Event|SoulsFormats.MSBB+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSBB+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSBB+Event+Navmesh|Navmeshes a",
+        "Event|SoulsFormats.MSBB+Event+Navmesh|Navmeshes b",
+        "Event|SoulsFormats.MSBB+Event+Environment|Environments a",
+        "Event|SoulsFormats.MSBB+Event+Environment|Environments b",
+        "Event|SoulsFormats.MSBB+Event+WindSFX|WindSFX a",
+        "Event|SoulsFormats.MSBB+Event+WindSFX|WindSFX b",
+        "Event|SoulsFormats.MSBB+Event+PatrolInfo|PatrolInfo a",
+        "Event|SoulsFormats.MSBB+Event+PatrolInfo|PatrolInfo b",
+        "Event|SoulsFormats.MSBB+Event+DarkLock|DarkLocks a",
+        "Event|SoulsFormats.MSBB+Event+DarkLock|DarkLocks b",
+        "Event|SoulsFormats.MSBB+Event+PlatoonInfo|PlatoonInfo a",
+        "Event|SoulsFormats.MSBB+Event+PlatoonInfo|PlatoonInfo b",
+        "Event|SoulsFormats.MSBB+Event+MultiSummon|MultiSummons a",
+        "Event|SoulsFormats.MSBB+Event+MultiSummon|MultiSummons b",
+        "Event|SoulsFormats.MSBB+Event+Other|Others a",
+        "Event|SoulsFormats.MSBB+Event+Other|Others b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSBB+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSBB+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSBB+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSBB+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSBB+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSBB+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSBB+Model+Item|c90I9",
+        "Models|SoulsFormats.MSBB+Model+Item|c90I1",
+        "Models|SoulsFormats.MSBB+Model+Player|c9000",
+        "Models|SoulsFormats.MSBB+Model+Player|c0000",
+        "Models|SoulsFormats.MSBB+Model+Collision|h900009",
+        "Models|SoulsFormats.MSBB+Model+Collision|h900001",
+        "Models|SoulsFormats.MSBB+Model+Navmesh|n900009",
+        "Models|SoulsFormats.MSBB+Model+Navmesh|n900001",
+        "Models|SoulsFormats.MSBB+Model+Other|m910009",
+        "Models|SoulsFormats.MSBB+Model+Other|m910001"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 51,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 6,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 7,
+        "To": 10,
+        "Name": "copy 6"
+      },
+      {
+        "Kind": "Move",
+        "Index": 9,
+        "To": 6,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 8,
+        "To": 48,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 12,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 13,
+        "To": 16,
+        "Name": "copy 12"
+      },
+      {
+        "Kind": "Move",
+        "Index": 15,
+        "To": 12,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 14,
+        "To": 45,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 19,
+        "To": 22,
+        "Name": "copy 18"
+      },
+      {
+        "Kind": "Move",
+        "Index": 21,
+        "To": 18,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 20,
+        "To": 42,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 24,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 25,
+        "To": 28,
+        "Name": "copy 24"
+      },
+      {
+        "Kind": "Move",
+        "Index": 27,
+        "To": 24,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 26,
+        "To": 39,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 30,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 31,
+        "To": 34,
+        "Name": "copy 30"
+      },
+      {
+        "Kind": "Move",
+        "Index": 33,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 32,
+        "To": 36,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 36,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 37,
+        "To": 40,
+        "Name": "copy 36"
+      },
+      {
+        "Kind": "Move",
+        "Index": 39,
+        "To": 36,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 38,
+        "To": 33,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 42,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 43,
+        "To": 46,
+        "Name": "copy 42"
+      },
+      {
+        "Kind": "Move",
+        "Index": 45,
+        "To": 42,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 44,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 48,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 49,
+        "To": 52,
+        "Name": "copy 48"
+      },
+      {
+        "Kind": "Move",
+        "Index": 51,
+        "To": 48,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 50,
+        "To": 27,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "DS3",
+    "Name": "ds3",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB3+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB3+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB3+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB3+Part+Object|Objects a",
+        "Part|SoulsFormats.MSB3+Part+Object|Objects b",
+        "Part|SoulsFormats.MSB3+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSB3+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSB3+Part+Player|Players a",
+        "Part|SoulsFormats.MSB3+Part+Player|Players b",
+        "Part|SoulsFormats.MSB3+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB3+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB3+Part+DummyObject|DummyObjects a",
+        "Part|SoulsFormats.MSB3+Part+DummyObject|DummyObjects b",
+        "Part|SoulsFormats.MSB3+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSB3+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSB3+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB3+Part+ConnectCollision|ConnectCollisions b",
+        "Region|SoulsFormats.MSB3+Region+InvasionPoint|InvasionPoints a",
+        "Region|SoulsFormats.MSB3+Region+InvasionPoint|InvasionPoints b",
+        "Region|SoulsFormats.MSB3+Region+EnvironmentMapPoint|EnvironmentMapPoints a",
+        "Region|SoulsFormats.MSB3+Region+EnvironmentMapPoint|EnvironmentMapPoints b",
+        "Region|SoulsFormats.MSB3+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSB3+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSB3+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSB3+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSB3+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSB3+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSB3+Region+SpawnPoint|SpawnPoints a",
+        "Region|SoulsFormats.MSB3+Region+SpawnPoint|SpawnPoints b",
+        "Region|SoulsFormats.MSB3+Region+Message|Messages a",
+        "Region|SoulsFormats.MSB3+Region+Message|Messages b",
+        "Region|SoulsFormats.MSB3+Region+PatrolRoute|PatrolRoutes a",
+        "Region|SoulsFormats.MSB3+Region+PatrolRoute|PatrolRoutes b",
+        "Region|SoulsFormats.MSB3+Region+MovementPoint|MovementPoints a",
+        "Region|SoulsFormats.MSB3+Region+MovementPoint|MovementPoints b",
+        "Region|SoulsFormats.MSB3+Region+WarpPoint|WarpPoints a",
+        "Region|SoulsFormats.MSB3+Region+WarpPoint|WarpPoints b",
+        "Region|SoulsFormats.MSB3+Region+ActivationArea|ActivationAreas a",
+        "Region|SoulsFormats.MSB3+Region+ActivationArea|ActivationAreas b",
+        "Region|SoulsFormats.MSB3+Region+Event|Events a",
+        "Region|SoulsFormats.MSB3+Region+Event|Events b",
+        "Region|SoulsFormats.MSB3+Region+Logic|Logic a",
+        "Region|SoulsFormats.MSB3+Region+Logic|Logic b",
+        "Region|SoulsFormats.MSB3+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes a",
+        "Region|SoulsFormats.MSB3+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes b",
+        "Region|SoulsFormats.MSB3+Region+WindArea|WindAreas a",
+        "Region|SoulsFormats.MSB3+Region+WindArea|WindAreas b",
+        "Region|SoulsFormats.MSB3+Region+MufflingBox|MufflingBoxes a",
+        "Region|SoulsFormats.MSB3+Region+MufflingBox|MufflingBoxes b",
+        "Region|SoulsFormats.MSB3+Region+MufflingPortal|MufflingPortals a",
+        "Region|SoulsFormats.MSB3+Region+MufflingPortal|MufflingPortals b",
+        "Region|SoulsFormats.MSB3+Region+Other|Others a",
+        "Region|SoulsFormats.MSB3+Region+Other|Others b",
+        "Event|SoulsFormats.MSB3+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSB3+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSB3+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSB3+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSB3+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSB3+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSB3+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB3+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB3+Event+PseudoMultiplayer|PseudoMultiplayers a",
+        "Event|SoulsFormats.MSB3+Event+PseudoMultiplayer|PseudoMultiplayers b",
+        "Event|SoulsFormats.MSB3+Event+PatrolInfo|PatrolInfo a",
+        "Event|SoulsFormats.MSB3+Event+PatrolInfo|PatrolInfo b",
+        "Event|SoulsFormats.MSB3+Event+PlatoonInfo|PlatoonInfo a",
+        "Event|SoulsFormats.MSB3+Event+PlatoonInfo|PlatoonInfo b",
+        "Event|SoulsFormats.MSB3+Event+Other|Others a",
+        "Event|SoulsFormats.MSB3+Event+Other|Others b",
+        "PartPose|SoulsFormats.MSB3+PartsPose|",
+        "PartPose|SoulsFormats.MSB3+PartsPose|"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB3+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB3+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB3+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSB3+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSB3+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSB3+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSB3+Model+Player|c9000",
+        "Models|SoulsFormats.MSB3+Model+Player|c0000",
+        "Models|SoulsFormats.MSB3+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB3+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB3+Model+Other|m910009",
+        "Models|SoulsFormats.MSB3+Model+Other|m910001"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 67,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 9,
+        "To": 12,
+        "Name": "copy 8"
+      },
+      {
+        "Kind": "Move",
+        "Index": 11,
+        "To": 8,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 10,
+        "To": 63,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 16,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 17,
+        "To": 20,
+        "Name": "copy 16"
+      },
+      {
+        "Kind": "Move",
+        "Index": 19,
+        "To": 16,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 18,
+        "To": 59,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 24,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 25,
+        "To": 28,
+        "Name": "copy 24"
+      },
+      {
+        "Kind": "Move",
+        "Index": 27,
+        "To": 24,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 26,
+        "To": 55,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 32,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 33,
+        "To": 36,
+        "Name": "copy 32"
+      },
+      {
+        "Kind": "Move",
+        "Index": 35,
+        "To": 32,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 34,
+        "To": 51,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 40,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 41,
+        "To": 44,
+        "Name": "copy 40"
+      },
+      {
+        "Kind": "Move",
+        "Index": 43,
+        "To": 40,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 42,
+        "To": 47,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 48,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 49,
+        "To": 52,
+        "Name": "copy 48"
+      },
+      {
+        "Kind": "Move",
+        "Index": 51,
+        "To": 48,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 50,
+        "To": 43,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 56,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 57,
+        "To": 60,
+        "Name": "copy 56"
+      },
+      {
+        "Kind": "Move",
+        "Index": 59,
+        "To": 56,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 58,
+        "To": 39,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 64,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 65,
+        "To": 68,
+        "Name": "copy 64"
+      },
+      {
+        "Kind": "Move",
+        "Index": 67,
+        "To": 64,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 66,
+        "To": 35,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "SDT",
+    "Name": "sdt",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSBS+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSBS+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSBS+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSBS+Part+Object|Objects a",
+        "Part|SoulsFormats.MSBS+Part+Object|Objects b",
+        "Part|SoulsFormats.MSBS+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSBS+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSBS+Part+Player|Players a",
+        "Part|SoulsFormats.MSBS+Part+Player|Players b",
+        "Part|SoulsFormats.MSBS+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSBS+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSBS+Part+DummyObject|DummyObjects a",
+        "Part|SoulsFormats.MSBS+Part+DummyObject|DummyObjects b",
+        "Part|SoulsFormats.MSBS+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSBS+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSBS+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSBS+Part+ConnectCollision|ConnectCollisions b",
+        "Region|SoulsFormats.MSBS+Region+InvasionPoint|InvasionPoints a",
+        "Region|SoulsFormats.MSBS+Region+InvasionPoint|InvasionPoints b",
+        "Region|SoulsFormats.MSBS+Region+EnvironmentMapPoint|EnvironmentMapPoints a",
+        "Region|SoulsFormats.MSBS+Region+EnvironmentMapPoint|EnvironmentMapPoints b",
+        "Region|SoulsFormats.MSBS+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSBS+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSBS+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSBS+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSBS+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSBS+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSBS+Region+SpawnPoint|SpawnPoints a",
+        "Region|SoulsFormats.MSBS+Region+SpawnPoint|SpawnPoints b",
+        "Region|SoulsFormats.MSBS+Region+PatrolRoute|PatrolRoutes a",
+        "Region|SoulsFormats.MSBS+Region+PatrolRoute|PatrolRoutes b",
+        "Region|SoulsFormats.MSBS+Region+WarpPoint|WarpPoints a",
+        "Region|SoulsFormats.MSBS+Region+WarpPoint|WarpPoints b",
+        "Region|SoulsFormats.MSBS+Region+ActivationArea|ActivationAreas a",
+        "Region|SoulsFormats.MSBS+Region+ActivationArea|ActivationAreas b",
+        "Region|SoulsFormats.MSBS+Region+Event|Events a",
+        "Region|SoulsFormats.MSBS+Region+Event|Events b",
+        "Region|SoulsFormats.MSBS+Region+Logic|Logic a",
+        "Region|SoulsFormats.MSBS+Region+Logic|Logic b",
+        "Region|SoulsFormats.MSBS+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes a",
+        "Region|SoulsFormats.MSBS+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes b",
+        "Region|SoulsFormats.MSBS+Region+WindArea|WindAreas a",
+        "Region|SoulsFormats.MSBS+Region+WindArea|WindAreas b",
+        "Region|SoulsFormats.MSBS+Region+MufflingBox|MufflingBoxes a",
+        "Region|SoulsFormats.MSBS+Region+MufflingBox|MufflingBoxes b",
+        "Region|SoulsFormats.MSBS+Region+MufflingPortal|MufflingPortals a",
+        "Region|SoulsFormats.MSBS+Region+MufflingPortal|MufflingPortals b",
+        "Region|SoulsFormats.MSBS+Region+SoundSpaceOverride|SoundSpaceOverrides a",
+        "Region|SoulsFormats.MSBS+Region+SoundSpaceOverride|SoundSpaceOverrides b",
+        "Region|SoulsFormats.MSBS+Region+MufflingPlane|MufflingPlanes a",
+        "Region|SoulsFormats.MSBS+Region+MufflingPlane|MufflingPlanes b",
+        "Region|SoulsFormats.MSBS+Region+PartsGroupArea|PartsGroupAreas a",
+        "Region|SoulsFormats.MSBS+Region+PartsGroupArea|PartsGroupAreas b",
+        "Region|SoulsFormats.MSBS+Region+AutoDrawGroupPoint|AutoDrawGroupPoints a",
+        "Region|SoulsFormats.MSBS+Region+AutoDrawGroupPoint|AutoDrawGroupPoints b",
+        "Region|SoulsFormats.MSBS+Region+Other|Others a",
+        "Region|SoulsFormats.MSBS+Region+Other|Others b",
+        "Event|SoulsFormats.MSBS+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSBS+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSBS+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSBS+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSBS+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSBS+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSBS+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSBS+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSBS+Event+PatrolInfo|PatrolInfo a",
+        "Event|SoulsFormats.MSBS+Event+PatrolInfo|PatrolInfo b",
+        "Event|SoulsFormats.MSBS+Event+PlatoonInfo|PlatoonInfo a",
+        "Event|SoulsFormats.MSBS+Event+PlatoonInfo|PlatoonInfo b",
+        "Event|SoulsFormats.MSBS+Event+ResourceItemInfo|ResourceItemInfo a",
+        "Event|SoulsFormats.MSBS+Event+ResourceItemInfo|ResourceItemInfo b",
+        "Event|SoulsFormats.MSBS+Event+GrassLodParam|GrassLodParams a",
+        "Event|SoulsFormats.MSBS+Event+GrassLodParam|GrassLodParams b",
+        "Event|SoulsFormats.MSBS+Event+SkitInfo|SkitInfo a",
+        "Event|SoulsFormats.MSBS+Event+SkitInfo|SkitInfo b",
+        "Event|SoulsFormats.MSBS+Event+PlacementGroup|PlacementGroups a",
+        "Event|SoulsFormats.MSBS+Event+PlacementGroup|PlacementGroups b",
+        "Event|SoulsFormats.MSBS+Event+PartsGroup|PartsGroups a",
+        "Event|SoulsFormats.MSBS+Event+PartsGroup|PartsGroups b",
+        "Event|SoulsFormats.MSBS+Event+Talk|Talks a",
+        "Event|SoulsFormats.MSBS+Event+Talk|Talks b",
+        "Event|SoulsFormats.MSBS+Event+AutoDrawGroupCollision|AutoDrawGroupCollisions a",
+        "Event|SoulsFormats.MSBS+Event+AutoDrawGroupCollision|AutoDrawGroupCollisions b",
+        "Event|SoulsFormats.MSBS+Event+Other|Others a",
+        "Event|SoulsFormats.MSBS+Event+Other|Others b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSBS+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSBS+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSBS+Model+Object|o90_O9",
+        "Models|SoulsFormats.MSBS+Model+Object|o90_O1",
+        "Models|SoulsFormats.MSBS+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSBS+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSBS+Model+Player|c9000",
+        "Models|SoulsFormats.MSBS+Model+Player|c0000",
+        "Models|SoulsFormats.MSBS+Model+Collision|h900009",
+        "Models|SoulsFormats.MSBS+Model+Collision|h900001"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 81,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 10,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 11,
+        "To": 14,
+        "Name": "copy 10"
+      },
+      {
+        "Kind": "Move",
+        "Index": 13,
+        "To": 10,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 12,
+        "To": 76,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 20,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 21,
+        "To": 24,
+        "Name": "copy 20"
+      },
+      {
+        "Kind": "Move",
+        "Index": 23,
+        "To": 20,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 22,
+        "To": 71,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 30,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 31,
+        "To": 34,
+        "Name": "copy 30"
+      },
+      {
+        "Kind": "Move",
+        "Index": 33,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 32,
+        "To": 66,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 40,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 41,
+        "To": 44,
+        "Name": "copy 40"
+      },
+      {
+        "Kind": "Move",
+        "Index": 43,
+        "To": 40,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 42,
+        "To": 61,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 51,
+        "To": 54,
+        "Name": "copy 50"
+      },
+      {
+        "Kind": "Move",
+        "Index": 53,
+        "To": 50,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 52,
+        "To": 56,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 60,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 61,
+        "To": 64,
+        "Name": "copy 60"
+      },
+      {
+        "Kind": "Move",
+        "Index": 63,
+        "To": 60,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 62,
+        "To": 51,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 70,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 71,
+        "To": 74,
+        "Name": "copy 70"
+      },
+      {
+        "Kind": "Move",
+        "Index": 73,
+        "To": 70,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 72,
+        "To": 46,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "ER",
+    "Name": "er",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSBE+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSBE+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSBE+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSBE+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSBE+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSBE+Part+Player|Players a",
+        "Part|SoulsFormats.MSBE+Part+Player|Players b",
+        "Part|SoulsFormats.MSBE+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSBE+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSBE+Part+DummyAsset|DummyAssets a",
+        "Part|SoulsFormats.MSBE+Part+DummyAsset|DummyAssets b",
+        "Part|SoulsFormats.MSBE+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSBE+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSBE+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSBE+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSBE+Part+Asset|Assets a",
+        "Part|SoulsFormats.MSBE+Part+Asset|Assets b",
+        "Region|SoulsFormats.MSBE+Region+InvasionPoint|InvasionPoints a",
+        "Region|SoulsFormats.MSBE+Region+InvasionPoint|InvasionPoints b",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapPoint|EnvironmentMapPoints a",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapPoint|EnvironmentMapPoints b",
+        "Region|SoulsFormats.MSBE+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSBE+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSBE+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSBE+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSBE+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSBE+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSBE+Region+SpawnPoint|SpawnPoints a",
+        "Region|SoulsFormats.MSBE+Region+SpawnPoint|SpawnPoints b",
+        "Region|SoulsFormats.MSBE+Region+Message|Messages a",
+        "Region|SoulsFormats.MSBE+Region+Message|Messages b",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes a",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapEffectBox|EnvironmentMapEffectBoxes b",
+        "Region|SoulsFormats.MSBE+Region+WindArea|WindAreas a",
+        "Region|SoulsFormats.MSBE+Region+WindArea|WindAreas b",
+        "Region|SoulsFormats.MSBE+Region+Connection|Connections a",
+        "Region|SoulsFormats.MSBE+Region+Connection|Connections b",
+        "Region|SoulsFormats.MSBE+Region+PatrolRoute22|PatrolRoute22s a",
+        "Region|SoulsFormats.MSBE+Region+PatrolRoute22|PatrolRoute22s b",
+        "Region|SoulsFormats.MSBE+Region+BuddySummonPoint|BuddySummonPoints a",
+        "Region|SoulsFormats.MSBE+Region+BuddySummonPoint|BuddySummonPoints b",
+        "Region|SoulsFormats.MSBE+Region+RollingObjectOverride|RollingObjectOverrides a",
+        "Region|SoulsFormats.MSBE+Region+RollingObjectOverride|RollingObjectOverrides b",
+        "Region|SoulsFormats.MSBE+Region+OcclusionBox|OcclusionBoxes a",
+        "Region|SoulsFormats.MSBE+Region+OcclusionBox|OcclusionBoxes b",
+        "Region|SoulsFormats.MSBE+Region+OcclusionPortal|OcclusionPortals a",
+        "Region|SoulsFormats.MSBE+Region+OcclusionPortal|OcclusionPortals b",
+        "Region|SoulsFormats.MSBE+Region+SoundRegion|SoundRegions a",
+        "Region|SoulsFormats.MSBE+Region+SoundRegion|SoundRegions b",
+        "Region|SoulsFormats.MSBE+Region+MufflingPlane|MufflingPlanes a",
+        "Region|SoulsFormats.MSBE+Region+MufflingPlane|MufflingPlanes b",
+        "Region|SoulsFormats.MSBE+Region+PatrolRoute|PatrolRoutes a",
+        "Region|SoulsFormats.MSBE+Region+PatrolRoute|PatrolRoutes b",
+        "Region|SoulsFormats.MSBE+Region+WorldMapPoint|WorldMapPoints a",
+        "Region|SoulsFormats.MSBE+Region+WorldMapPoint|WorldMapPoints b",
+        "Region|SoulsFormats.MSBE+Region+WeatherLotRegion|WeatherLotRegions a",
+        "Region|SoulsFormats.MSBE+Region+WeatherLotRegion|WeatherLotRegions b",
+        "Region|SoulsFormats.MSBE+Region+AutoDrawGroupPoint|AutoDrawGroupPoints a",
+        "Region|SoulsFormats.MSBE+Region+AutoDrawGroupPoint|AutoDrawGroupPoints b",
+        "Region|SoulsFormats.MSBE+Region+GroupPlacementPoint|GroupPlacementPoints a",
+        "Region|SoulsFormats.MSBE+Region+GroupPlacementPoint|GroupPlacementPoints b",
+        "Region|SoulsFormats.MSBE+Region+WorldMapDiscoveryPoint|WorldMapDiscoveryPoints a",
+        "Region|SoulsFormats.MSBE+Region+WorldMapDiscoveryPoint|WorldMapDiscoveryPoints b",
+        "Region|SoulsFormats.MSBE+Region+WorldMapReentryPoint|WorldMapReentryPoints a",
+        "Region|SoulsFormats.MSBE+Region+WorldMapReentryPoint|WorldMapReentryPoints b",
+        "Region|SoulsFormats.MSBE+Region+Hitset|Hitsets a",
+        "Region|SoulsFormats.MSBE+Region+Hitset|Hitsets b",
+        "Region|SoulsFormats.MSBE+Region+FastTravelOverride|FastTravelOverrides a",
+        "Region|SoulsFormats.MSBE+Region+FastTravelOverride|FastTravelOverrides b",
+        "Region|SoulsFormats.MSBE+Region+WeatherCreateAssetPoint|WeatherCreateAssetPoints a",
+        "Region|SoulsFormats.MSBE+Region+WeatherCreateAssetPoint|WeatherCreateAssetPoints b",
+        "Region|SoulsFormats.MSBE+Region+PlayRegion|PlayRegions a",
+        "Region|SoulsFormats.MSBE+Region+PlayRegion|PlayRegions b",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapOutput|EnvironmentMapOutputs a",
+        "Region|SoulsFormats.MSBE+Region+EnvironmentMapOutput|EnvironmentMapOutputs b",
+        "Region|SoulsFormats.MSBE+Region+RideJump|RideJumps a",
+        "Region|SoulsFormats.MSBE+Region+RideJump|RideJumps b",
+        "Region|SoulsFormats.MSBE+Region+SoundDummy|SoundDummies a",
+        "Region|SoulsFormats.MSBE+Region+SoundDummy|SoundDummies b",
+        "Region|SoulsFormats.MSBE+Region+FallPreventionRemoval|FallPreventionRemovals a",
+        "Region|SoulsFormats.MSBE+Region+FallPreventionRemoval|FallPreventionRemovals b",
+        "Region|SoulsFormats.MSBE+Region+NavmeshCutting|NavmeshCuttings a",
+        "Region|SoulsFormats.MSBE+Region+NavmeshCutting|NavmeshCuttings b",
+        "Region|SoulsFormats.MSBE+Region+MapPlaceNameOverride|MapPlaceNameOverrides a",
+        "Region|SoulsFormats.MSBE+Region+MapPlaceNameOverride|MapPlaceNameOverrides b",
+        "Region|SoulsFormats.MSBE+Region+RideJumpoff|RideJumpoffs a",
+        "Region|SoulsFormats.MSBE+Region+RideJumpoff|RideJumpoffs b",
+        "Region|SoulsFormats.MSBE+Region+DisableHorseOverride|DisableHorseOverrides a",
+        "Region|SoulsFormats.MSBE+Region+DisableHorseOverride|DisableHorseOverrides b",
+        "Region|SoulsFormats.MSBE+Region+DlcRideJump|DlcRideJumps a",
+        "Region|SoulsFormats.MSBE+Region+DlcRideJump|DlcRideJumps b",
+        "Region|SoulsFormats.MSBE+Region+DlcRideJumpoff|DlcRideJumpoffs a",
+        "Region|SoulsFormats.MSBE+Region+DlcRideJumpoff|DlcRideJumpoffs b",
+        "Region|SoulsFormats.MSBE+Region+Other|Others a",
+        "Region|SoulsFormats.MSBE+Region+Other|Others b",
+        "Event|SoulsFormats.MSBE+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSBE+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSBE+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSBE+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSBE+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSBE+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSBE+Event+Navmesh|Navmeshes a",
+        "Event|SoulsFormats.MSBE+Event+Navmesh|Navmeshes b",
+        "Event|SoulsFormats.MSBE+Event+PseudoMultiplayer|PseudoMultiplayers a",
+        "Event|SoulsFormats.MSBE+Event+PseudoMultiplayer|PseudoMultiplayers b",
+        "Event|SoulsFormats.MSBE+Event+PlatoonInfo|PlatoonInfo a",
+        "Event|SoulsFormats.MSBE+Event+PlatoonInfo|PlatoonInfo b",
+        "Event|SoulsFormats.MSBE+Event+PatrolInfo|PatrolInfo a",
+        "Event|SoulsFormats.MSBE+Event+PatrolInfo|PatrolInfo b",
+        "Event|SoulsFormats.MSBE+Event+Mount|Mounts a",
+        "Event|SoulsFormats.MSBE+Event+Mount|Mounts b",
+        "Event|SoulsFormats.MSBE+Event+SignPool|SignPools a",
+        "Event|SoulsFormats.MSBE+Event+SignPool|SignPools b",
+        "Event|SoulsFormats.MSBE+Event+RetryPoint|RetryPoints a",
+        "Event|SoulsFormats.MSBE+Event+RetryPoint|RetryPoints b",
+        "Event|SoulsFormats.MSBE+Event+OnlinePseudoMultiplayer|OnlinePseudoMultiplayers a",
+        "Event|SoulsFormats.MSBE+Event+OnlinePseudoMultiplayer|OnlinePseudoMultiplayers b",
+        "Event|SoulsFormats.MSBE+Event+Other|Others a",
+        "Event|SoulsFormats.MSBE+Event+Other|Others b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSBE+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSBE+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSBE+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSBE+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSBE+Model+Player|c9000",
+        "Models|SoulsFormats.MSBE+Model+Player|c0000",
+        "Models|SoulsFormats.MSBE+Model+Collision|h900009",
+        "Models|SoulsFormats.MSBE+Model+Collision|h900001",
+        "Models|SoulsFormats.MSBE+Model+Asset|AEG900_A9",
+        "Models|SoulsFormats.MSBE+Model+Asset|AEG900_A1"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 115,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 15,
+        "To": 18,
+        "Name": "copy 14"
+      },
+      {
+        "Kind": "Move",
+        "Index": 17,
+        "To": 14,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 16,
+        "To": 108,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 28,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 29,
+        "To": 32,
+        "Name": "copy 28"
+      },
+      {
+        "Kind": "Move",
+        "Index": 31,
+        "To": 28,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 30,
+        "To": 101,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 42,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 43,
+        "To": 46,
+        "Name": "copy 42"
+      },
+      {
+        "Kind": "Move",
+        "Index": 45,
+        "To": 42,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 44,
+        "To": 94,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 56,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 57,
+        "To": 60,
+        "Name": "copy 56"
+      },
+      {
+        "Kind": "Move",
+        "Index": 59,
+        "To": 56,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 58,
+        "To": 87,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 70,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 71,
+        "To": 74,
+        "Name": "copy 70"
+      },
+      {
+        "Kind": "Move",
+        "Index": 73,
+        "To": 70,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 72,
+        "To": 80,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 84,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 85,
+        "To": 88,
+        "Name": "copy 84"
+      },
+      {
+        "Kind": "Move",
+        "Index": 87,
+        "To": 84,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 86,
+        "To": 73,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 98,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 99,
+        "To": 102,
+        "Name": "copy 98"
+      },
+      {
+        "Kind": "Move",
+        "Index": 101,
+        "To": 98,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 100,
+        "To": 66,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 112,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 113,
+        "To": 116,
+        "Name": "copy 112"
+      },
+      {
+        "Kind": "Move",
+        "Index": 115,
+        "To": 112,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 114,
+        "To": 59,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "NR",
+    "Name": "nr",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB_NR+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB_NR+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB_NR+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB_NR+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSB_NR+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSB_NR+Part+Player|Players a",
+        "Part|SoulsFormats.MSB_NR+Part+Player|Players b",
+        "Part|SoulsFormats.MSB_NR+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB_NR+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB_NR+Part+DummyAsset|DummyAssets a",
+        "Part|SoulsFormats.MSB_NR+Part+DummyAsset|DummyAssets b",
+        "Part|SoulsFormats.MSB_NR+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSB_NR+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSB_NR+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB_NR+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSB_NR+Part+Asset|Assets a",
+        "Part|SoulsFormats.MSB_NR+Part+Asset|Assets b",
+        "Region|SoulsFormats.MSB_NR+Region+EntryPoint|EntryPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+EntryPoint|EntryPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+EnvMapPoint|EnvMapPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+EnvMapPoint|EnvMapPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+RespawnPoint|RespawnPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+RespawnPoint|RespawnPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSB_NR+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSB_NR+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSB_NR+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSB_NR+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSB_NR+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSB_NR+Region+ReturnPoint|ReturnPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+ReturnPoint|ReturnPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+Message|Messages a",
+        "Region|SoulsFormats.MSB_NR+Region+Message|Messages b",
+        "Region|SoulsFormats.MSB_NR+Region+EnvMapEffectBox|EnvMapEffectBoxs a",
+        "Region|SoulsFormats.MSB_NR+Region+EnvMapEffectBox|EnvMapEffectBoxs b",
+        "Region|SoulsFormats.MSB_NR+Region+WindPlacement|WindPlacements a",
+        "Region|SoulsFormats.MSB_NR+Region+WindPlacement|WindPlacements b",
+        "Region|SoulsFormats.MSB_NR+Region+MapConnection|MapConnections a",
+        "Region|SoulsFormats.MSB_NR+Region+MapConnection|MapConnections b",
+        "Region|SoulsFormats.MSB_NR+Region+SourceWaypoint|SourceWaypoints a",
+        "Region|SoulsFormats.MSB_NR+Region+SourceWaypoint|SourceWaypoints b",
+        "Region|SoulsFormats.MSB_NR+Region+BuddySummonPoint|BuddySummonPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+BuddySummonPoint|BuddySummonPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+RollingObjectOverride|RollingObjectOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+RollingObjectOverride|RollingObjectOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+OcclusionBox|OcclusionBoxes a",
+        "Region|SoulsFormats.MSB_NR+Region+OcclusionBox|OcclusionBoxes b",
+        "Region|SoulsFormats.MSB_NR+Region+OcclusionPortal|OcclusionPortals a",
+        "Region|SoulsFormats.MSB_NR+Region+OcclusionPortal|OcclusionPortals b",
+        "Region|SoulsFormats.MSB_NR+Region+SoundRegion|SoundRegions a",
+        "Region|SoulsFormats.MSB_NR+Region+SoundRegion|SoundRegions b",
+        "Region|SoulsFormats.MSB_NR+Region+MufflingPlane|MufflingPlanes a",
+        "Region|SoulsFormats.MSB_NR+Region+MufflingPlane|MufflingPlanes b",
+        "Region|SoulsFormats.MSB_NR+Region+PatrolPoint|PatrolPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+PatrolPoint|PatrolPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapPoint|WorldMapPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapPoint|WorldMapPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+WeatherLotRegion|WeatherLotRegions a",
+        "Region|SoulsFormats.MSB_NR+Region+WeatherLotRegion|WeatherLotRegions b",
+        "Region|SoulsFormats.MSB_NR+Region+AutoDrawGroupSample|AutoDrawGroupSamples a",
+        "Region|SoulsFormats.MSB_NR+Region+AutoDrawGroupSample|AutoDrawGroupSamples b",
+        "Region|SoulsFormats.MSB_NR+Region+GroupPlacementPoint|GroupPlacementPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+GroupPlacementPoint|GroupPlacementPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapDiscoveryPoint|WorldMapDiscoveryPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapDiscoveryPoint|WorldMapDiscoveryPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapReentryPoint|WorldMapReentryPoints a",
+        "Region|SoulsFormats.MSB_NR+Region+WorldMapReentryPoint|WorldMapReentryPoints b",
+        "Region|SoulsFormats.MSB_NR+Region+HitSetting|HitSettings a",
+        "Region|SoulsFormats.MSB_NR+Region+HitSetting|HitSettings b",
+        "Region|SoulsFormats.MSB_NR+Region+FastTravelOverride|FastTravelOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+FastTravelOverride|FastTravelOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+WeatherAssetGeneration|WeatherAssetGenerations a",
+        "Region|SoulsFormats.MSB_NR+Region+WeatherAssetGeneration|WeatherAssetGenerations b",
+        "Region|SoulsFormats.MSB_NR+Region+PlayRegion|PlayRegions a",
+        "Region|SoulsFormats.MSB_NR+Region+PlayRegion|PlayRegions b",
+        "Region|SoulsFormats.MSB_NR+Region+MidRangeEnvMapOutput|MidRangeEnvMapOutputs a",
+        "Region|SoulsFormats.MSB_NR+Region+MidRangeEnvMapOutput|MidRangeEnvMapOutputs b",
+        "Region|SoulsFormats.MSB_NR+Region+RideJump|RideJumps a",
+        "Region|SoulsFormats.MSB_NR+Region+RideJump|RideJumps b",
+        "Region|SoulsFormats.MSB_NR+Region+SoundDummy|SoundDummys a",
+        "Region|SoulsFormats.MSB_NR+Region+SoundDummy|SoundDummys b",
+        "Region|SoulsFormats.MSB_NR+Region+FallPreventionOverride|FallPreventionOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+FallPreventionOverride|FallPreventionOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+NavmeshCutting|NavmeshCuttings a",
+        "Region|SoulsFormats.MSB_NR+Region+NavmeshCutting|NavmeshCuttings b",
+        "Region|SoulsFormats.MSB_NR+Region+MapPlaceNameOverride|MapPlaceNameOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+MapPlaceNameOverride|MapPlaceNameOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+BigJumpExit|BigJumpExits a",
+        "Region|SoulsFormats.MSB_NR+Region+BigJumpExit|BigJumpExits b",
+        "Region|SoulsFormats.MSB_NR+Region+MountOverride|MountOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+MountOverride|MountOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+SmallBaseAttach|SmallBaseAttachs a",
+        "Region|SoulsFormats.MSB_NR+Region+SmallBaseAttach|SmallBaseAttachs b",
+        "Region|SoulsFormats.MSB_NR+Region+BirdRoute|BirdRoutes a",
+        "Region|SoulsFormats.MSB_NR+Region+BirdRoute|BirdRoutes b",
+        "Region|SoulsFormats.MSB_NR+Region+ClearInfo|ClearInfos a",
+        "Region|SoulsFormats.MSB_NR+Region+ClearInfo|ClearInfos b",
+        "Region|SoulsFormats.MSB_NR+Region+RespawnOverride|RespawnOverrides a",
+        "Region|SoulsFormats.MSB_NR+Region+RespawnOverride|RespawnOverrides b",
+        "Region|SoulsFormats.MSB_NR+Region+UserEdgeRemovalInner|UserEdgeRemovalInners a",
+        "Region|SoulsFormats.MSB_NR+Region+UserEdgeRemovalInner|UserEdgeRemovalInners b",
+        "Region|SoulsFormats.MSB_NR+Region+UserEdgeRemovalOuter|UserEdgeRemovalOuters a",
+        "Region|SoulsFormats.MSB_NR+Region+UserEdgeRemovalOuter|UserEdgeRemovalOuters b",
+        "Region|SoulsFormats.MSB_NR+Region+DlcRideJump|DlcRideJumps a",
+        "Region|SoulsFormats.MSB_NR+Region+DlcRideJump|DlcRideJumps b",
+        "Region|SoulsFormats.MSB_NR+Region+Other|Others a",
+        "Region|SoulsFormats.MSB_NR+Region+Other|Others b",
+        "Event|SoulsFormats.MSB_NR+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSB_NR+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSB_NR+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSB_NR+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSB_NR+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSB_NR+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSB_NR+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB_NR+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB_NR+Event+PseudoMultiplayer|PseudoMultiplayers a",
+        "Event|SoulsFormats.MSB_NR+Event+PseudoMultiplayer|PseudoMultiplayers b",
+        "Event|SoulsFormats.MSB_NR+Event+PatrolInfo|PatrolInfos a",
+        "Event|SoulsFormats.MSB_NR+Event+PatrolInfo|PatrolInfos b",
+        "Event|SoulsFormats.MSB_NR+Event+PlatoonInfo|PlatoonInfos a",
+        "Event|SoulsFormats.MSB_NR+Event+PlatoonInfo|PlatoonInfos b",
+        "Event|SoulsFormats.MSB_NR+Event+PatrolRoute|PatrolRoutes a",
+        "Event|SoulsFormats.MSB_NR+Event+PatrolRoute|PatrolRoutes b",
+        "Event|SoulsFormats.MSB_NR+Event+Riding|Ridings a",
+        "Event|SoulsFormats.MSB_NR+Event+Riding|Ridings b",
+        "Event|SoulsFormats.MSB_NR+Event+SignPuddle|SignPuddles a",
+        "Event|SoulsFormats.MSB_NR+Event+SignPuddle|SignPuddles b",
+        "Event|SoulsFormats.MSB_NR+Event+RetryPoint|RetryPoints a",
+        "Event|SoulsFormats.MSB_NR+Event+RetryPoint|RetryPoints b",
+        "Event|SoulsFormats.MSB_NR+Event+BirdRoute|BirdRoutes a",
+        "Event|SoulsFormats.MSB_NR+Event+BirdRoute|BirdRoutes b",
+        "Event|SoulsFormats.MSB_NR+Event+TalkInfo|TalkInfos a",
+        "Event|SoulsFormats.MSB_NR+Event+TalkInfo|TalkInfos b",
+        "Event|SoulsFormats.MSB_NR+Event+TeamFight|TeamFights a",
+        "Event|SoulsFormats.MSB_NR+Event+TeamFight|TeamFights b",
+        "Event|SoulsFormats.MSB_NR+Event+Other|Others a",
+        "Event|SoulsFormats.MSB_NR+Event+Other|Others b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB_NR+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB_NR+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB_NR+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSB_NR+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSB_NR+Model+Player|c9000",
+        "Models|SoulsFormats.MSB_NR+Model+Player|c0000",
+        "Models|SoulsFormats.MSB_NR+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB_NR+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB_NR+Model+UniqueCharacter|c90U9",
+        "Models|SoulsFormats.MSB_NR+Model+UniqueCharacter|c90U1",
+        "Models|SoulsFormats.MSB_NR+Model+UniqueAsset|AEG900_U9",
+        "Models|SoulsFormats.MSB_NR+Model+UniqueAsset|AEG900_U1",
+        "Models|SoulsFormats.MSB_NR+Model+Asset|AEG900_A9",
+        "Models|SoulsFormats.MSB_NR+Model+Asset|AEG900_A1"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 133,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 17,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 18,
+        "To": 21,
+        "Name": "copy 17"
+      },
+      {
+        "Kind": "Move",
+        "Index": 20,
+        "To": 17,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 19,
+        "To": 125,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 34,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 35,
+        "To": 38,
+        "Name": "copy 34"
+      },
+      {
+        "Kind": "Move",
+        "Index": 37,
+        "To": 34,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 36,
+        "To": 116,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 51,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 52,
+        "To": 55,
+        "Name": "copy 51"
+      },
+      {
+        "Kind": "Move",
+        "Index": 54,
+        "To": 51,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 53,
+        "To": 108,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 68,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 69,
+        "To": 72,
+        "Name": "copy 68"
+      },
+      {
+        "Kind": "Move",
+        "Index": 71,
+        "To": 68,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 70,
+        "To": 99,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 85,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 86,
+        "To": 89,
+        "Name": "copy 85"
+      },
+      {
+        "Kind": "Move",
+        "Index": 88,
+        "To": 85,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 87,
+        "To": 91,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 102,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 103,
+        "To": 106,
+        "Name": "copy 102"
+      },
+      {
+        "Kind": "Move",
+        "Index": 105,
+        "To": 102,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 104,
+        "To": 82,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 120,
+        "To": 123,
+        "Name": "copy 119"
+      },
+      {
+        "Kind": "Move",
+        "Index": 122,
+        "To": 119,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 121,
+        "To": 74,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "AC6",
+    "Name": "ac6",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB_AC6+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB_AC6+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB_AC6+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB_AC6+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSB_AC6+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSB_AC6+Part+Player|Players a",
+        "Part|SoulsFormats.MSB_AC6+Part+Player|Players b",
+        "Part|SoulsFormats.MSB_AC6+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB_AC6+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB_AC6+Part+DummyAsset|DummyAssets a",
+        "Part|SoulsFormats.MSB_AC6+Part+DummyAsset|DummyAssets b",
+        "Part|SoulsFormats.MSB_AC6+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSB_AC6+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSB_AC6+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB_AC6+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSB_AC6+Part+Asset|Assets a",
+        "Part|SoulsFormats.MSB_AC6+Part+Asset|Assets b",
+        "Region|SoulsFormats.MSB_AC6+Region+EntryPoint|EntryPoints a",
+        "Region|SoulsFormats.MSB_AC6+Region+EntryPoint|EntryPoints b",
+        "Region|SoulsFormats.MSB_AC6+Region+EnvMapPoint|EnvMapPoints a",
+        "Region|SoulsFormats.MSB_AC6+Region+EnvMapPoint|EnvMapPoints b",
+        "Region|SoulsFormats.MSB_AC6+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSB_AC6+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSB_AC6+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSB_AC6+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSB_AC6+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSB_AC6+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSB_AC6+Region+EnvMapEffectBox|EnvMapEffectBoxes a",
+        "Region|SoulsFormats.MSB_AC6+Region+EnvMapEffectBox|EnvMapEffectBoxes b",
+        "Region|SoulsFormats.MSB_AC6+Region+WindPlacement|WindPlacements a",
+        "Region|SoulsFormats.MSB_AC6+Region+WindPlacement|WindPlacements b",
+        "Region|SoulsFormats.MSB_AC6+Region+MufflingBox|MufflingBoxes a",
+        "Region|SoulsFormats.MSB_AC6+Region+MufflingBox|MufflingBoxes b",
+        "Region|SoulsFormats.MSB_AC6+Region+MufflingPortal|MufflingPortals a",
+        "Region|SoulsFormats.MSB_AC6+Region+MufflingPortal|MufflingPortals b",
+        "Region|SoulsFormats.MSB_AC6+Region+SoundOverride|SoundOverrides a",
+        "Region|SoulsFormats.MSB_AC6+Region+SoundOverride|SoundOverrides b",
+        "Region|SoulsFormats.MSB_AC6+Region+Patrol|Patrols a",
+        "Region|SoulsFormats.MSB_AC6+Region+Patrol|Patrols b",
+        "Region|SoulsFormats.MSB_AC6+Region+FeMapDisplay|FeMapDisplays a",
+        "Region|SoulsFormats.MSB_AC6+Region+FeMapDisplay|FeMapDisplays b",
+        "Region|SoulsFormats.MSB_AC6+Region+OperationalArea|OperationalAreas a",
+        "Region|SoulsFormats.MSB_AC6+Region+OperationalArea|OperationalAreas b",
+        "Region|SoulsFormats.MSB_AC6+Region+AiInformationSharing|AiInformationSharings a",
+        "Region|SoulsFormats.MSB_AC6+Region+AiInformationSharing|AiInformationSharings b",
+        "Region|SoulsFormats.MSB_AC6+Region+AiTarget|AiTargets a",
+        "Region|SoulsFormats.MSB_AC6+Region+AiTarget|AiTargets b",
+        "Region|SoulsFormats.MSB_AC6+Region+WwiseEnvironmentSound|WwiseEnvironmentSounds a",
+        "Region|SoulsFormats.MSB_AC6+Region+WwiseEnvironmentSound|WwiseEnvironmentSounds b",
+        "Region|SoulsFormats.MSB_AC6+Region+NaviGeneration|NaviGenerations a",
+        "Region|SoulsFormats.MSB_AC6+Region+NaviGeneration|NaviGenerations b",
+        "Region|SoulsFormats.MSB_AC6+Region+TopdownView|TopdownViews a",
+        "Region|SoulsFormats.MSB_AC6+Region+TopdownView|TopdownViews b",
+        "Region|SoulsFormats.MSB_AC6+Region+CharacterFollowing|CharacterFollowings a",
+        "Region|SoulsFormats.MSB_AC6+Region+CharacterFollowing|CharacterFollowings b",
+        "Region|SoulsFormats.MSB_AC6+Region+NavmeshCostControl|NavmeshCostControls a",
+        "Region|SoulsFormats.MSB_AC6+Region+NavmeshCostControl|NavmeshCostControls b",
+        "Region|SoulsFormats.MSB_AC6+Region+ArenaControl|ArenaControls a",
+        "Region|SoulsFormats.MSB_AC6+Region+ArenaControl|ArenaControls b",
+        "Region|SoulsFormats.MSB_AC6+Region+ArenaAppearance|ArenaAppearances a",
+        "Region|SoulsFormats.MSB_AC6+Region+ArenaAppearance|ArenaAppearances b",
+        "Region|SoulsFormats.MSB_AC6+Region+GarageCamera|GarageCameras a",
+        "Region|SoulsFormats.MSB_AC6+Region+GarageCamera|GarageCameras b",
+        "Region|SoulsFormats.MSB_AC6+Region+JumpEdgeRestriction|JumpEdgeRestrictions a",
+        "Region|SoulsFormats.MSB_AC6+Region+JumpEdgeRestriction|JumpEdgeRestrictions b",
+        "Region|SoulsFormats.MSB_AC6+Region+CutscenePlayback|CutscenePlaybacks a",
+        "Region|SoulsFormats.MSB_AC6+Region+CutscenePlayback|CutscenePlaybacks b",
+        "Region|SoulsFormats.MSB_AC6+Region+FallPreventionWallRemoval|FallPreventionWallRemovals a",
+        "Region|SoulsFormats.MSB_AC6+Region+FallPreventionWallRemoval|FallPreventionWallRemovals b",
+        "Region|SoulsFormats.MSB_AC6+Region+BigJump|BigJumps a",
+        "Region|SoulsFormats.MSB_AC6+Region+BigJump|BigJumps b",
+        "Region|SoulsFormats.MSB_AC6+Region+Other|Others a",
+        "Region|SoulsFormats.MSB_AC6+Region+Other|Others b",
+        "Event|SoulsFormats.MSB_AC6+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSB_AC6+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSB_AC6+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSB_AC6+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSB_AC6+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB_AC6+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB_AC6+Event+PlatoonInfo|PlatoonInfo a",
+        "Event|SoulsFormats.MSB_AC6+Event+PlatoonInfo|PlatoonInfo b",
+        "Event|SoulsFormats.MSB_AC6+Event+PatrolRoute|PatrolRoutes a",
+        "Event|SoulsFormats.MSB_AC6+Event+PatrolRoute|PatrolRoutes b",
+        "Event|SoulsFormats.MSB_AC6+Event+MapGimmick|MapGimmicks a",
+        "Event|SoulsFormats.MSB_AC6+Event+MapGimmick|MapGimmicks b",
+        "Event|SoulsFormats.MSB_AC6+Event+Other|Others a",
+        "Event|SoulsFormats.MSB_AC6+Event+Other|Other events b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB_AC6+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB_AC6+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB_AC6+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSB_AC6+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSB_AC6+Model+Player|c9000",
+        "Models|SoulsFormats.MSB_AC6+Model+Player|c0000",
+        "Models|SoulsFormats.MSB_AC6+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB_AC6+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB_AC6+Model+Asset|AEG900_A9",
+        "Models|SoulsFormats.MSB_AC6+Model+Asset|AEG900_A1"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 83,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 10,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 11,
+        "To": 14,
+        "Name": "copy 10"
+      },
+      {
+        "Kind": "Move",
+        "Index": 13,
+        "To": 10,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 12,
+        "To": 78,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 20,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 21,
+        "To": 24,
+        "Name": "copy 20"
+      },
+      {
+        "Kind": "Move",
+        "Index": 23,
+        "To": 20,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 22,
+        "To": 73,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 30,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 31,
+        "To": 34,
+        "Name": "copy 30"
+      },
+      {
+        "Kind": "Move",
+        "Index": 33,
+        "To": 30,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 32,
+        "To": 68,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 40,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 41,
+        "To": 44,
+        "Name": "copy 40"
+      },
+      {
+        "Kind": "Move",
+        "Index": 43,
+        "To": 40,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 42,
+        "To": 63,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 50,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 51,
+        "To": 54,
+        "Name": "copy 50"
+      },
+      {
+        "Kind": "Move",
+        "Index": 53,
+        "To": 50,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 52,
+        "To": 58,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 60,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 61,
+        "To": 64,
+        "Name": "copy 60"
+      },
+      {
+        "Kind": "Move",
+        "Index": 63,
+        "To": 60,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 62,
+        "To": 53,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 70,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 71,
+        "To": 74,
+        "Name": "copy 70"
+      },
+      {
+        "Kind": "Move",
+        "Index": 73,
+        "To": 70,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 72,
+        "To": 48,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 81,
+        "To": 84,
+        "Name": "copy 80"
+      },
+      {
+        "Kind": "Move",
+        "Index": 83,
+        "To": 80,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 82,
+        "To": 43,
+        "Name": ""
+      }
+    ]
+  },
+  {
+    "Game": "DB_NT",
+    "Name": "db_nt",
+    "Objects": {
+      "Objects": [
+        "Part|SoulsFormats.MSB_DB_NT+Part+MapPiece|MapPieces a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+MapPiece|MapPieces b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+MapPiece|removed",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Enemy|Enemies a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Enemy|Enemies b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Player|Players a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Player|Players b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Collision|Collisions a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+Collision|Collisions b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+DummyAsset|DummyAssets a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+DummyAsset|DummyAssets b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+DummyEnemy|DummyEnemies a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+DummyEnemy|DummyEnemies b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+ConnectCollision|ConnectCollisions a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+ConnectCollision|ConnectCollisions b",
+        "Part|SoulsFormats.MSB_DB_NT+Part+PrefabAsset|PrefabAssets a",
+        "Part|SoulsFormats.MSB_DB_NT+Part+PrefabAsset|PrefabAssets b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EntryPoint|EntryPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EntryPoint|EntryPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EnvMapPoint|EnvMapPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EnvMapPoint|EnvMapPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RespawnPoint|RespawnPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RespawnPoint|RespawnPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Sound|Sounds a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Sound|Sounds b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SFX|SFX a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SFX|SFX b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WindSFX|WindSFX a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WindSFX|WindSFX b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+ReturnPoint|ReturnPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+ReturnPoint|ReturnPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Message|Messages a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Message|Messages b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown11|Unknown11s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown11|Unknown11s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown13|Unknown13s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown13|Unknown13s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown14|Unknown14s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown14|Unknown14s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown15|Unknown15s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown15|Unknown15s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown16|Unknown16s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown16|Unknown16s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EnvMapEffectBox|EnvMapEffectBoxs a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+EnvMapEffectBox|EnvMapEffectBoxs b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WindPlacement|WindPlacements a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WindPlacement|WindPlacements b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown20|Unknown20s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown20|Unknown20s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapConnection|MapConnections a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapConnection|MapConnections b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SourceWaypoint|SourceWaypoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SourceWaypoint|SourceWaypoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+StaticWaypoint|StaticWaypoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+StaticWaypoint|StaticWaypoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapGridLayerConnection|MapGridLayerConnections a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapGridLayerConnection|MapGridLayerConnections b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BuddySummonPoint|BuddySummonPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BuddySummonPoint|BuddySummonPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RollingObjectOverride|RollingObjectOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RollingObjectOverride|RollingObjectOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingBox|MufflingBoxs a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingBox|MufflingBoxs b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingPortal|MufflingPortals a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingPortal|MufflingPortals b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SoundOverride|SoundOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SoundOverride|SoundOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingPlane|MufflingPlanes a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MufflingPlane|MufflingPlanes b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+PatrolPoint|PatrolPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+PatrolPoint|PatrolPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPoint|MapPoints a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPoint|MapPoints b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapInfoOverride|MapInfoOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapInfoOverride|MapInfoOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+AutoDrawGroupSample|AutoDrawGroupSamples a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+AutoDrawGroupSample|AutoDrawGroupSamples b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MassPlacement|MassPlacements a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MassPlacement|MassPlacements b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPointDiscoveryOverride|MapPointDiscoveryOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPointDiscoveryOverride|MapPointDiscoveryOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPointParticipationOverride|MapPointParticipationOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapPointParticipationOverride|MapPointParticipationOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+HitSetting|HitSettings a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+HitSetting|HitSettings b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+FastTravelOverride|FastTravelOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+FastTravelOverride|FastTravelOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WeatherAssetGeneration|WeatherAssetGenerations a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+WeatherAssetGeneration|WeatherAssetGenerations b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+PlayArea|PlayAreas a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+PlayArea|PlayAreas b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MidRangeEnvMapOutput|MidRangeEnvMapOutputs a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MidRangeEnvMapOutput|MidRangeEnvMapOutputs b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapVisibilityOverride|MapVisibilityOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapVisibilityOverride|MapVisibilityOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BigJump|BigJumps a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BigJump|BigJumps b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SoundDummy|SoundDummys a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SoundDummy|SoundDummys b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+FallPreventionOverride|FallPreventionOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+FallPreventionOverride|FallPreventionOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+NavmeshCutting|NavmeshCuttings a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+NavmeshCutting|NavmeshCuttings b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapNameOverride|MapNameOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MapNameOverride|MapNameOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BigJumpExit|BigJumpExits a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BigJumpExit|BigJumpExits b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MountOverride|MountOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+MountOverride|MountOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SmallBaseAttach|SmallBaseAttachs a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+SmallBaseAttach|SmallBaseAttachs b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BirdRoute|BirdRoutes a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+BirdRoute|BirdRoutes b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+ClearInfo|ClearInfos a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+ClearInfo|ClearInfos b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RespawnOverride|RespawnOverrides a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+RespawnOverride|RespawnOverrides b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+UserEdgeRemovalInner|UserEdgeRemovalInners a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+UserEdgeRemovalInner|UserEdgeRemovalInners b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+UserEdgeRemovalOuter|UserEdgeRemovalOuters a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+UserEdgeRemovalOuter|UserEdgeRemovalOuters b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown60|Unknown60s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown60|Unknown60s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown61|Unknown61s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown61|Unknown61s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown62|Unknown62s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown62|Unknown62s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown64|Unknown64s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown64|Unknown64s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown65|Unknown65s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown65|Unknown65s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown66|Unknown66s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown66|Unknown66s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown67|Unknown67s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown67|Unknown67s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown68|Unknown68s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown68|Unknown68s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown69|Unknown69s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown69|Unknown69s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown71|Unknown71s a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Unknown71|Unknown71s b",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Other|Others a",
+        "Region|SoulsFormats.MSB_DB_NT+Region+Other|Others b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Treasure|Treasures a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Treasure|Treasures b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Generator|Generators a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Generator|Generators b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+ObjAct|ObjActs a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+ObjAct|ObjActs b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+MapOffset|MapOffsets a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+MapOffset|MapOffsets b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PatrolInfo|PatrolInfos a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PatrolInfo|PatrolInfos b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PlatoonInfo|PlatoonInfos a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PlatoonInfo|PlatoonInfos b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PatrolRoute|PatrolRoutes a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+PatrolRoute|PatrolRoutes b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+SignPuddle|SignPuddles a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+SignPuddle|SignPuddles b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+BirdRoute|BirdRoutes a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+BirdRoute|BirdRoutes b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+TeamFight|TeamFights a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+TeamFight|TeamFights b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown28|Unknown28s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown28|Unknown28s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown30|Unknown30s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown30|Unknown30s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown31|Unknown31s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown31|Unknown31s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown32|Unknown32s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown32|Unknown32s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown33|Unknown33s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown33|Unknown33s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown34|Unknown34s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown34|Unknown34s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown35|Unknown35s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown35|Unknown35s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown36|Unknown36s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown36|Unknown36s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown37|Unknown37s a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Unknown37|Unknown37s b",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Other|Others a",
+        "Event|SoulsFormats.MSB_DB_NT+Event+Other|Others b"
+      ],
+      "Models": [
+        "Models|SoulsFormats.MSB_DB_NT+Model+MapPiece|m900009",
+        "Models|SoulsFormats.MSB_DB_NT+Model+MapPiece|m900001",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Enemy|c90E9",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Enemy|c90E1",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Player|c9000",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Player|c0000",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Collision|h900009",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Collision|h900001",
+        "Models|SoulsFormats.MSB_DB_NT+Model+DummyEnemy|c90D9",
+        "Models|SoulsFormats.MSB_DB_NT+Model+DummyEnemy|c90D1",
+        "Models|SoulsFormats.MSB_DB_NT+Model+DummyAsset|AEG900_D9",
+        "Models|SoulsFormats.MSB_DB_NT+Model+DummyAsset|AEG900_D1",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Asset|AEG900_A9",
+        "Models|SoulsFormats.MSB_DB_NT+Model+Asset|AEG900_A1"
+      ],
+      "Root": "MapRoot|m24_01_00_00",
+      "Children": "-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 178 179 180 181 182",
+      "Grandchildren": 0,
+      "Offset": "Editor|m24_01_00_00"
+    },
+    "Edits": [
+      {
+        "Kind": "Remove",
+        "Index": 2,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 0,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 1,
+        "To": 4,
+        "Name": "copy 0"
+      },
+      {
+        "Kind": "Move",
+        "Index": 3,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 2,
+        "To": 179,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 23,
+        "To": 26,
+        "Name": "copy 22"
+      },
+      {
+        "Kind": "Move",
+        "Index": 25,
+        "To": 22,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 24,
+        "To": 168,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 44,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 45,
+        "To": 48,
+        "Name": "copy 44"
+      },
+      {
+        "Kind": "Move",
+        "Index": 47,
+        "To": 44,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 46,
+        "To": 157,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 66,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 67,
+        "To": 70,
+        "Name": "copy 66"
+      },
+      {
+        "Kind": "Move",
+        "Index": 69,
+        "To": 66,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 68,
+        "To": 146,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 88,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 89,
+        "To": 92,
+        "Name": "copy 88"
+      },
+      {
+        "Kind": "Move",
+        "Index": 91,
+        "To": 88,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 90,
+        "To": 135,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 110,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 111,
+        "To": 114,
+        "Name": "copy 110"
+      },
+      {
+        "Kind": "Move",
+        "Index": 113,
+        "To": 110,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 112,
+        "To": 124,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 132,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 133,
+        "To": 136,
+        "Name": "copy 132"
+      },
+      {
+        "Kind": "Move",
+        "Index": 135,
+        "To": 132,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 134,
+        "To": 113,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 154,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 155,
+        "To": 158,
+        "Name": "copy 154"
+      },
+      {
+        "Kind": "Move",
+        "Index": 157,
+        "To": 154,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 156,
+        "To": 102,
+        "Name": ""
+      },
+      {
+        "Kind": "Remove",
+        "Index": 176,
+        "To": 0,
+        "Name": ""
+      },
+      {
+        "Kind": "Copy",
+        "Index": 177,
+        "To": 180,
+        "Name": "copy 176"
+      },
+      {
+        "Kind": "Move",
+        "Index": 179,
+        "To": 176,
+        "Name": ""
+      },
+      {
+        "Kind": "Move",
+        "Index": 178,
+        "To": 91,
+        "Name": ""
+      }
+    ]
+  }
+]

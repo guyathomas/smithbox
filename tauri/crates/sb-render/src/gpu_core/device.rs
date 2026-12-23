@@ -80,7 +80,13 @@ pub struct Gpu {
     problems: Arc<Problems>,
     /// Larger buffers can't be made
     #[cfg(test)]
-    pub(super) largest_buffer: std::sync::atomic::AtomicU64,
+    pub(crate) largest_buffer: std::sync::atomic::AtomicU64,
+    /// No texture can be made
+    #[cfg(test)]
+    pub(crate) no_textures: std::sync::atomic::AtomicBool,
+    /// Features that the card is said not to have
+    #[cfg(test)]
+    pub(crate) hidden: Mutex<Features>,
 }
 
 #[derive(Default)]
@@ -151,10 +157,11 @@ impl Gpu {
         device.on_uncaptured_error(Arc::new(move |error: wgpu::Error| handler.report(error.to_string())));
         let handler = problems.clone();
         device.set_device_lost_callback(move |reason, message| {
+            // Nobody has to be told when it was asked for
             if reason != wgpu::DeviceLostReason::Destroyed {
                 tracing::error!("The graphics card stopped answering: {message}");
-                let _ = handler.lost.set(message);
             }
+            let _ = handler.lost.set(message);
         });
         // Which of the two has the version depends on the backend
         let driver = [info.driver.as_str(), info.driver_info.as_str()].join(" ");
@@ -166,11 +173,19 @@ impl Gpu {
             problems,
             #[cfg(test)]
             largest_buffer: u64::MAX.into(),
+            #[cfg(test)]
+            no_textures: false.into(),
+            #[cfg(test)]
+            hidden: Features::empty().into(),
         }
     }
 
     /// Whether a feature that not every card has can be used
     pub fn has(&self, feature: Features) -> bool {
+        #[cfg(test)]
+        if self.hidden.lock().intersects(feature) {
+            return false;
+        }
         self.device.features().contains(feature)
     }
 
@@ -192,8 +207,16 @@ impl Gpu {
     /// Waits until everything submitted so far is done. False if the card is gone. Use it instead of `device.poll`, which
     /// panics then.
     pub fn wait(&self) -> bool {
-        let done = guarded(|| self.device.poll(wgpu::PollType::wait_indefinitely()));
-        matches!(done, Some(Ok(_)))
+        self.poll(wgpu::PollType::wait_indefinitely())
+    }
+
+    /// As [`Gpu::wait`], for one submission. Other threads can go on submitting.
+    pub fn wait_for(&self, submission: wgpu::SubmissionIndex) -> bool {
+        self.poll(wgpu::PollType::Wait { submission_index: Some(submission), timeout: None })
+    }
+
+    fn poll(&self, what: wgpu::PollType) -> bool {
+        matches!(guarded(|| self.device.poll(what)), Some(Ok(_)))
     }
 
     /// Makes a buffer, or `None` when there is no memory for it.
@@ -208,6 +231,17 @@ impl Gpu {
         let scope = self.device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
         let buffer = self.device.create_buffer(descriptor);
         pollster::block_on(scope.pop()).is_none().then_some(buffer)
+    }
+
+    /// Makes a texture, or `None` when there is no memory for it.
+    pub(crate) fn create_texture(&self, descriptor: &wgpu::TextureDescriptor) -> Option<wgpu::Texture> {
+        #[cfg(test)]
+        if self.no_textures.load(std::sync::atomic::Ordering::SeqCst) {
+            return None;
+        }
+        let scope = self.device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
+        let texture = self.device.create_texture(descriptor);
+        pollster::block_on(scope.pop()).is_none().then_some(texture)
     }
 }
 

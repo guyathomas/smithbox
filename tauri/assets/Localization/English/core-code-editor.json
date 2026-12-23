@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "CODE_Find_Failed", "Text": "The search could not be started." },
+    {
+      "Key": "CODE_Not_Applied",
+      "Text": "What was typed in the text editor could not be applied. It is lost."
+    }
+  ]
+}

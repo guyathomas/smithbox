@@ -1,5 +1,5 @@
-use crate::util::{assert_zeros, count, len32, read_array, to_i32, Budget};
-use sb_io::{Error, Reader, Result, SoulsFile, Vector3, Writer};
+use crate::util::{assert_zeros, count, file_enum, len32, read_array, to_i32, Budget};
+use sb_io::{Reader, Result, SoulsFile, Vector3, Writer};
 use serde::{Deserialize, Serialize};
 
 /// Offsets in the file are relative to the end of the header.
@@ -43,21 +43,29 @@ pub struct Volume {
     pub properties: Vec<Property>,
 }
 
+file_enum! {
+    /// Which value of a property is stored.
+    PropertyType: i32 {
+        Int = 0,
+        /// Only seen on property 10 in NR.
+        Enum = 1,
+        Float = 2,
+        Bool = 3,
+    }
+}
+
+/// A value of one type. Writing drops those of the other types, which are 0 after reading.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct Property {
     /// Its meaning is unknown.
     pub id: i32,
-    pub value: PropertyValue,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-pub enum PropertyValue {
-    Int(i32),
-    /// Only seen on property 10 in NR.
-    Enum(i32),
-    Float(f32),
-    /// 0 or 1 in all known files.
-    Bool(u8),
+    pub r#type: PropertyType,
+    /// For `Int` and `Enum`.
+    pub int_value: i32,
+    /// For `Float`.
+    pub float_value: f32,
+    /// For `Bool`. 0 or 1 in all known files.
+    pub byte_value: u8,
 }
 
 impl Default for Fvb {
@@ -86,7 +94,7 @@ impl Default for Volume {
 
 impl Default for Property {
     fn default() -> Self {
-        Self { id: 0, value: PropertyValue::Int(-1) }
+        Self { id: 0, r#type: PropertyType::Int, int_value: -1, float_value: 0.0, byte_value: 0 }
     }
 }
 
@@ -227,14 +235,14 @@ impl Volume {
         offsets.properties = data_offset(bw)?;
         let mut value_offset = i64::from(offsets.properties) + self.properties.len() as i64 * 0x10;
         for property in &self.properties {
-            bw.write_i32s(&[property.id, property.value.type_id(), to_i32(value_offset)?, 0]);
-            value_offset += property.value.size();
+            bw.write_i32s(&[property.id, property.r#type as i32, to_i32(value_offset)?, 0]);
+            value_offset += property.value_size();
         }
         for property in &self.properties {
-            match property.value {
-                PropertyValue::Int(value) | PropertyValue::Enum(value) => bw.write_i32(value),
-                PropertyValue::Float(value) => bw.write_f32(value),
-                PropertyValue::Bool(value) => bw.write_u8(value),
+            match property.r#type {
+                PropertyType::Int | PropertyType::Enum => bw.write_i32(property.int_value),
+                PropertyType::Float => bw.write_f32(property.float_value),
+                PropertyType::Bool => bw.write_u8(property.byte_value),
             }
         }
         Ok(offsets)
@@ -257,38 +265,26 @@ impl Volume {
 impl Property {
     fn read(br: &mut Reader) -> Result<Self> {
         let id = br.read_i32()?;
-        let r#type = br.read_i32()?;
+        let r#type = PropertyType::try_from(br.read_i32()?)?;
         let value_offset = br.read_i32()?;
         br.assert_i32(&[0])?;
-        let value = br.at(HEADER_SIZE + i64::from(value_offset), |br| {
-            Ok(match r#type {
-                0 => PropertyValue::Int(br.read_i32()?),
-                1 => PropertyValue::Enum(br.read_i32()?),
-                2 => PropertyValue::Float(br.read_f32()?),
-                3 => PropertyValue::Bool(br.read_u8()?),
-                _ => return Err(Error::invalid_data(format!("0x{type:X} is not a known fog property type"))),
-            })
+        let mut property = Self { id, r#type, int_value: 0, float_value: 0.0, byte_value: 0 };
+        br.at(HEADER_SIZE + i64::from(value_offset), |br| {
+            match r#type {
+                PropertyType::Int | PropertyType::Enum => property.int_value = br.read_i32()?,
+                PropertyType::Float => property.float_value = br.read_f32()?,
+                PropertyType::Bool => property.byte_value = br.read_u8()?,
+            }
+            Ok(())
         })?;
-        Ok(Self { id, value })
-    }
-}
-
-impl PropertyValue {
-    fn type_id(self) -> i32 {
-        match self {
-            Self::Int(_) => 0,
-            Self::Enum(_) => 1,
-            Self::Float(_) => 2,
-            Self::Bool(_) => 3,
-        }
+        Ok(property)
     }
 
     /// The number of bytes the value takes in the file.
-    fn size(self) -> i64 {
-        if matches!(self, Self::Bool(_)) {
-            1
-        } else {
-            4
+    fn value_size(&self) -> i64 {
+        match self.r#type {
+            PropertyType::Bool => 1,
+            _ => 4,
         }
     }
 }

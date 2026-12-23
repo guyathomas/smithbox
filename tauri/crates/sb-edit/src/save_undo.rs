@@ -21,4 +21,4 @@ pub use documents::{DocKey, Documents, UnsavedRule};
 pub use history::{Edit, Replaced, TakenHistory};
 pub use ids::{IdBlocks, IdMap};
 pub use recovery::{is_recovering, recover, Crashed};
-pub use save::{save, wait_for_saves, PendingFile, SaveFiles};
+pub use save::{edit_and_save, save, wait_for_saves, PendingFile, SaveFiles};

@@ -1,0 +1,86 @@
+[
+  {
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Hashes": "fe3acc18fe3acc18e3025458fe3acc1871c2242ffe3acc1865fe988bfe3acc18cba7955c5cbafb3e710a1633fe3acc18f143faa2168ea7f7fe3acc18fe3acc18e8a38f6b0c91a73ab13902568f0bd98ffe3acc18fe3acc18fe3acc18fe3acc18fe3acc189508f413f58f33f4e30254588a5eb3d2fe3acc18e1650db77716fc0cf8485efbfe3acc18a65ccf15fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1812cd0226fe3acc18fe3acc18fe3acc18fe3acc187d83d80dcc9f85bdfe3acc18fe3acc1896c4133ead8419a3fe3acc18d109dd42d1e67d07fe3acc186ec89b4b18f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Hashes": "fe3acc18fe3acc18e3025458fe3acc180cedefe8fe3acc18c36b058ff9225e8ccba7955c5cbafb3e710a1633ee22063a1c243fa0168ea7f719a9ec11fe3acc188153c31a0c91a73a930abae4fe3acc18fe3acc18fe3acc18f58f33f4fe3acc18fe3acc189508f413f58f33f4e302545804557171e468971ce1650db7fe3acc18e01e53b6fe3acc18a65ccf154cc813e1fe3acc18fff8741efe3acc18972715f5f94b221bfe3acc18fe3acc180d3d8301fe3acc187596691ecc9f85bdfe3acc18fe3acc1896c4133ead8419a3fe3acc1877a308714b3e2582fe3acc186ec89b4b18f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v6.gparam",
+    "Hashes": "fe3acc18fe3acc18e3025458fe3acc18109bafd8fe3acc185129b58363b271c7cba7955c5cbafb3e36de29bafe3acc18b6e16202168ea7f7fe3acc18fe3acc18d160001f0c91a73a6f5e55fefe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18f58f33f4e30254588a5eb3d29fae0777e1650db71d78eec8e7b2efaafe3acc18fe3acc18fe3acc1865c760fefe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18cc9f85bd22a357fafe3acc18fe3acc18ad8419a3fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1818f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "AC6",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v4.gparam",
+    "Hashes": "fe3acc1878567e1ce3025458fe3acc184c87e5fc318f6cb5c72b0e93fe3acc18cba7955c5cbafb3e710a1633fe3acc189e8b222f168ea7f7fe3acc18fe3acc188e14dc130c91a73a4ac7507afe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18f58f33f4e30254588a5eb3d2fe3acc18e1650db7fe3acc182daef7d0fe3acc18fe3acc18fe3acc18fe3acc18520ea97efe3acc18fe3acc18fe3acc18fe3acc18fe3acc18c2339459fe3acc18fe3acc18cc9f85bdfe3acc18fe3acc18fe3acc18ad8419a3fe3acc18fe3acc1840d8eba7fe3acc18fe3acc1818f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v5.gparam",
+    "Hashes": "fe3acc18fe3acc18e3025458fe3acc1836b71b2ffe3acc18c36b058ff9225e8ccba7955c5cbafb3e710a1633e98a4656dfb66433168ea7f73c1a5396fe3acc181ff4f7f00c91a73a930abae4fe3acc18fe3acc18fe3acc18f58f33f4fe3acc18fe3acc1809415656f58f33f4e302545859a4bbb5e468971ce1650db7fe3acc18e01e53b6fe3acc1820b23d834cc813e1fe3acc18da0ce80efe3acc18972715f529fbefcbfe3acc18fe3acc187371b29ffe3acc187596691ecc9f85bdfe3acc18fe3acc18ce9662b6ad8419a3fe3acc18425703a4a300d6c6fe3acc186ec89b4b18f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "DS3",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v3.gparam",
+    "Hashes": "fe3acc18fe3acc18e3025458fe3acc1871c2242ffe3acc1865fe988bfe3acc18cba7955c5cbafb3e710a1633fe3acc189cf52ce3168ea7f7fe3acc18fe3acc18e8a38f6b0c91a73ac37d09ecdd352686fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1809415656f58f33f4e30254588a5eb3d2fe3acc18e1650db704de2f46f8485efbfe3acc1820b23d83fe3acc18fe3acc18fe3acc18fe3acc18fe3acc1866cbb171fe3acc18fe3acc18fe3acc18fe3acc18f670c58bcc9f85bdfe3acc18fe3acc18ce9662b6ad8419a3fe3acc18515e5ecff5522b29fe3acc186ec89b4b18f49719fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Hashes": "fe3acc18fe3acc182fb2c784fe3acc18fe3acc184720e75c3adf6f3cfe3acc18e5d11e8fdb44ba62ffe2f524fe3acc18fe3acc1826515673fe3acc1861d11534fe3acc180c91a73af58f33f4fe3acc18fe3acc18fe3acc188cc27cd4725fbfa6fe3acc18fe3acc18f58f33f4fe3acc18fe3acc18fe3acc18cb0c5fc8fe3acc184b5504595bd348adfe3acc18fe3acc189824aedbf58f33f4fe3acc1848dc26b6fe3acc18fe3acc18fe3acc181db87e27be320195fe3acc18b9871f45fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18a40d0384fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "DS2",
+    "As": "m10.gparam",
+    "File": "sb-gameread/gparam/v2.gparam",
+    "Hashes": "fe3acc18fe3acc182fb2c784fe3acc18fe3acc184720e75c3adf6f3cfe3acc18e5d11e8fdb44ba62ffe2f524fe3acc18fe3acc1826515673fe3acc1861d11534fe3acc180c91a73af58f33f4fe3acc18fe3acc18fe3acc188cc27cd4725fbfa6fe3acc18fe3acc18f58f33f4fe3acc18fe3acc18fe3acc18cb0c5fc8fe3acc184b5504595bd348adfe3acc18fe3acc189824aedbf58f33f4fe3acc1848dc26b6fe3acc18fe3acc18fe3acc181db87e27be320195fe3acc18b9871f45fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18a40d0384fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18fe3acc18"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "ER",
+    "As": "m10.gparam",
+    "File": "sb-scripts/gparam/V5.bin",
+    "Hashes": "2c45f8395dbda8555e659b5d2c45f839126f95d1391af1cf02ff6836b70076b21390c5ab22450f15f6132ab62c45f839c1e4983cd7dc87723bbd47223fd57dea1aa37fa03a6a6e1e104f8f122c45f83940db26c511f15b18104f8f128efea8c82c45f839406e0480f58f33f44a28c4742c45f8395bd19b7c3fa595b62c45f839ed510fb94f910eb7701c52bf9fc470355bb4124524f8ca742c45f839f319538a"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "NR",
+    "As": "m10.gparam",
+    "File": "sb-scripts/gparam/V6.bin",
+    "Hashes": "17b8b36317b8b363e6537c5317b8b3635d07a728199f0f9f27239b7aa16b3fb0f1bccbf9cce0cd4d8804dda417b8b363259707d48c13b8b71d1e8adc6f4eab4ec5d79a0c1be6242257898ea7ca625d7d17b8b363d03ef6a563a8d7dcc522410817b8b36317b8b363f58f33f4c7e97efd17b8b36317b8b363dead2e85a26fcda1e05ee04eea311fcabb2b7c2b17b8b3631f6603eb6526f91e17b8b363418530ab"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "SDT",
+    "As": "m10.gparam",
+    "File": "sb-scripts/gparam/V3.bin",
+    "Hashes": "fdddc9dbeb9547a31a15fd51fdddc9dbff86b79edbe1701fa6798149e58bfe50c7945ef1b0b17d222e45e3f3fdddc9dbe5bdfe24b9f55a41aead4febf5802f1d870a024ea222d401c47240e0ed377fe4133c4840317e1c86f58f33f4786f5e60fdddc9db4028f12cf58f33f43bb37a803794e3e5fdddc9db9e46b456fdddc9db0f0b615097614c81760e6a49fdddc9db938679801b25f9d8fdddc9dbc8358b40"
+  },
+  {
+    "Reader": "GparamGameReader",
+    "Game": "DS2S",
+    "As": "m10.gparam",
+    "File": "sb-scripts/gparam/V2.bin",
+    "Hashes": "c88191085bbc87995f004436c8819108c881910841009ae019b14fea721cf0f5571a1c21d740ca076dc168912a8205903a62bc0295e1b776b604085d726d3caacbf14d56b1741ba46a978c6ac8819108c8819108c88191086f4c4476dcaa2891c8819108c8819108f58f33f4c8819108fe520356fe3acc18015202cec88191083237fa05d72c9202a4f14dc9c8819108e7cf8ae0f58f33f4f53bcd3d994421a0"
+  }
+]

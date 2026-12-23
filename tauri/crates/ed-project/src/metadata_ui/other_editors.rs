@@ -1,6 +1,8 @@
 //! For the editors that name what they show in the project's aliases, such as sounds, effects and models
 //! (`SaveIndividualAlias` in `ProjectAliasMenu.cs`).
 
+use std::cell::Cell;
+
 use sb_contract::{DocId, Project, Result, SaveReport, TaskContext};
 use sb_edit::Edit;
 use sb_project::project_model::{AliasEntry, AliasType, ProjectModel};
@@ -25,7 +27,8 @@ pub fn alias_doc(project: &Project, of: AliasType) -> Result<DocId> {
 /// unsaved; the same name again tries once more. Nothing is written when that is the name in the file.
 pub fn save_alias(cx: &TaskContext, of: AliasType, id: &str, name: &str, tags: &[&str]) -> Result<SaveReport> {
     let name = name.trim();
-    let doc = cx.edit(|project| {
+    let is_new = Cell::new(false);
+    let edit_alias = |project: &mut Project| {
         let doc = alias_doc(project, of)?;
         // The one that is shown for this id, also when there are more in other letters
         let shown = project.parts.get::<ProjectModel>()?.aliases.find(of, id).map(|alias| alias.id.clone());
@@ -48,8 +51,15 @@ pub fn save_alias(cx: &TaskContext, of: AliasType, id: &str, name: &str, tags: &
                 })
             })
         })?;
-        Ok((changes.is_some() || project.documents().is_unsaved(doc)).then_some(doc))
-    })?;
-    let Some(doc) = doc else { return Ok(SaveReport::default()) };
-    sb_edit::save(cx, |project| Ok(vec![pending_file(project, Metadata::of(project)?.list(doc)?)?]))
+        is_new.set(changes.is_some());
+        Ok(())
+    };
+    // In one turn: a reload between the edit and the save would put the old name back, and that would be saved
+    sb_edit::edit_and_save(cx, edit_alias, |project| {
+        let doc = alias_doc(project, of)?;
+        if !is_new.get() && !project.documents().is_unsaved(doc) {
+            return Ok(Vec::new());
+        }
+        Ok(vec![pending_file(project, Metadata::of(project)?.list(doc)?)?])
+    })
 }

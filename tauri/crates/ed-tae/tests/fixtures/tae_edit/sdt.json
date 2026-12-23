@@ -1,0 +1,6006 @@
+{
+  "Start": {
+    "c0000/a000": "730139b734636dd4",
+    "c0000/a033": "d3025fa9b8557ba8",
+    "c3000/a000": "b85455d569ab128e",
+    "c3000/a001": "9ac486c65fa1e57f",
+    "c3000/a002": "8ab9aadd158b1757",
+    "c3001/a000": "7fe42be600134250",
+    "o000001/a00": "6642fbbd5f075469"
+  },
+  "Steps": [
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "chract",
+        "field": "DummyPolyID",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "",
+        "field": "DirectionType",
+        "value": "",
+        "exact": true
+      },
+      "Labels": [
+        "20 3d0dfec07e6471a3",
+        "c0000  a000  a000_000020  [1] AttackBehavior  DirectionType = 0",
+        "c0000  a000  a000_003001  [1] AttackBehavior  DirectionType = 0",
+        "c0000  a033  a033_003001  [1] AttackBehavior  DirectionType = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "_003",
+        "event": "",
+        "field": "time",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [129] PlaySound_BySlot  Start Time = 0.5",
+        "a000  a000_003000  [1] AttackBehavior  Start Time = 0",
+        "a000  a000_003000  [1] AttackBehavior  Start Time = 1",
+        "a000  a000_003000  [129] PlaySound_BySlot  Start Time = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "3000",
+        "event": "",
+        "field": "",
+        "value": "0",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  ID = 3000",
+        "a000  a000_003000  [129] PlaySound_BySlot  Start Time = 0.5",
+        "a000  a000_003000  [1] AttackBehavior  Start Time = 0",
+        "a000  a000_003000  [1] AttackBehavior  AttackType = Standard (0)",
+        "a000  a000_003000  [129] PlaySound_BySlot  Start Time = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "",
+        "field": "DirectionType",
+        "value": "",
+        "exact": true
+      },
+      "Labels": [
+        "a000  a000_003000  [1] AttackBehavior  DirectionType = 0",
+        "a000  a000_003000  [1] AttackBehavior  DirectionType = 0",
+        "a000  a000_004000  [1] AttackBehavior  DirectionType = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "",
+        "field": "Enable",
+        "value": "7",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "3000",
+        "event": "bulletbeha",
+        "field": "a",
+        "value": "1",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "",
+        "field": "a",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "15 a94273452006245f",
+        "c0000  a000  a000_003000  File Name = A000_003000.hkt",
+        "c0000  a000  a000_003000  [2] BulletBehavior  Start Time = 0",
+        "c0000  a000  a000_003000  [2] BulletBehavior  Start Time = 1.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "A000",
+        "event": "",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_000010",
+        "a000  a000_000020",
+        "a000  a000_003000",
+        "a000  a000_003001",
+        "a000  a000_003002"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "A000",
+        "event": "",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_000010",
+        "a000  a000_000020",
+        "a000  a000_003000",
+        "a000  a000_003001",
+        "a000  a000_003002"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "3000",
+        "event": "",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000",
+        "a000  a000_003005  (Import HKX Source: 1003000)",
+        "a001  a001_003000",
+        "a001  a001_003005  (Import HKX Source: 1003000)",
+        "a002  a002_003000",
+        "a002  a002_003005  (Import HKX Source: 1003000)"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "ChrActionFlag",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "1",
+        "event": "",
+        "field": "",
+        "value": "7",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "3000",
+        "event": "",
+        "field": "AnimFileName",
+        "value": "1",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "walk",
+        "event": "",
+        "field": "ID",
+        "value": "",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "_003",
+        "event": "",
+        "field": "BehaviorJudgeID",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "1",
+        "event": "[1",
+        "field": "a",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "12 22648a2d9bb796f1",
+        "a000  a000_003001  [129] PlaySound_BySlot  Start Time = 0",
+        "a000  a000_003005  [1] AttackBehavior  Start Time = 1.5",
+        "a000  a000_003005  [1] AttackBehavior  Start Time = 0.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 4,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "attackb",
+        "field": "time",
+        "value": "255",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "ChrActionFlag",
+        "field": "StateInfo",
+        "value": "",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "attackb",
+        "field": "StateInfo",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "playsoun",
+        "field": "",
+        "value": "1",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "[1",
+        "field": "",
+        "value": "3",
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [129] PlaySound_BySlot  End Time = 3",
+        "a000  a000_004000  [1] AttackBehavior  End Time = 3"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 4,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "ChrActionFlag",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a033_003000  [0] ChrActionFlag",
+        "a033_003001  [0] ChrActionFlag",
+        "a033_003002  [0] ChrActionFlag",
+        "a033_003003  [0] ChrActionFlag",
+        "a033_003004  [0] ChrActionFlag",
+        "a033_003004  [0] ChrActionFlag",
+        "a033_003005  [0] ChrActionFlag"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "ChrActionFlag",
+        "field": "time",
+        "value": "2",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "c0000  a000  a000_003000",
+        "c3000  a000  a000_003000",
+        "c3001  a000  a000_003000"
+      ]
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": null,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgD",
+            "operator": "MultiplyBy",
+            "value": " 4 ",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": 1,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "Subtract",
+            "value": "-1",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "Add",
+            "value": "2.5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": null,
+        "event": "chract",
+        "conditions": [
+          {
+            "field": "ArgD",
+            "isPicked": true,
+            "comparison": "Contains",
+            "value": "3",
+            "value2": "1"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "EndTime",
+            "operator": "DivideBy",
+            "value": "0.5",
+            "inFrames": false
+          },
+          {
+            "field": "Offset",
+            "operator": "Set",
+            "value": "True",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "FlagType",
+            "isPicked": true,
+            "comparison": "LessOrEqual",
+            "value": "1",
+            "value2": "7"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003001  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a001  a001_003000  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a001  a001_003001  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a001  a001_003005  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a002  a002_003001  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a002  a002_003001  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a002  a002_003001  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)",
+        "a002  a002_003005  [0] ChrActionFlag  FlagType = 0: Do Nothing (0)"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "Set",
+            "value": "True",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "Set",
+            "value": "1",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|The event type has no field Nothing",
+        "1|The event type has no field Nothing",
+        "2|The event type has no field Nothing",
+        "3|The event type has no field Nothing",
+        "4|The event type has no field Nothing",
+        "5|The event type has no field Nothing",
+        "6|The event type has no field Nothing",
+        "7|The event type has no field Nothing"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "walk",
+        "eventType": 1,
+        "event": "",
+        "conditions": [
+          {
+            "field": "StartTime",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "100",
+            "value2": " 4 "
+          },
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "GreaterOrEqual",
+            "value": "0",
+            "value2": "1.5"
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "Set",
+            "value": "abc",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 129,
+        "event": "chract",
+        "conditions": [
+          {
+            "field": "AnimFileName",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "7",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AnimFileName",
+            "operator": "Set",
+            "value": "1.4",
+            "inFrames": false
+          },
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "MultiplyBy",
+            "value": "3e9",
+            "inFrames": false
+          },
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "Add",
+            "value": "1.4",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 2,
+        "event": "bulletb",
+        "conditions": [
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "Contains",
+            "value": "-1",
+            "value2": "1"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "ResetToDefault",
+            "value": "0x10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 4,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 2,
+        "event": "[1",
+        "conditions": [
+          {
+            "field": "StateInfo",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "3",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "9 36ea324437a61499",
+        "a000  a000_003000  [2] BulletBehavior  StateInfo = 0",
+        "a000  a000_003000  [2] BulletBehavior  StateInfo = 0",
+        "a000  a000_003000  [2] BulletBehavior  StateInfo = 0"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "Subtract",
+            "value": "2.5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [
+        "9 6aa844f6c7b914f0",
+        "0|a000  a000_003000  [2] BulletBehavior  Unk04: 0 -> -3",
+        "1|a000  a000_003000  [2] BulletBehavior  Unk04: 0 -> -3",
+        "2|a000  a000_003000  [2] BulletBehavior  Unk04: 0 -> -3"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 5,
+      "Applied": 9,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "a76ec27e5facc0aa",
+        "c0000/a033": "618c80747ab58a78"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 0,
+        "event": "bulletb",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [
+        "19 084a5960fd34ee4a",
+        "c0000  a000  a000_000010",
+        "c0000  a000  a000_000020",
+        "c0000  a000  a000_003001"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "AtLeast",
+            "value": "-3",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "6|The animation has no Import HKX Source, because its mini header is the other type"
+      ],
+      "Unchanged": 18,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "SelectedEvents",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "hkt",
+        "eventType": 129,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_003001  [129] PlaySound_BySlot"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "SoundID",
+            "operator": "AtMost",
+            "value": "2.5",
+            "inFrames": false
+          },
+          {
+            "field": "DummyPolyID",
+            "operator": "DivideBy",
+            "value": "True",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"True\" isn't a number"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "A000",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StartTime",
+            "operator": "DivideBy",
+            "value": "-1",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "walk",
+        "eventType": 4,
+        "event": "",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "Less",
+            "value": "1",
+            "value2": "1e3"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AttachmentType",
+            "operator": "MultiplyBy",
+            "value": "255",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 129,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_003001  [129] PlaySound_BySlot"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "EndTime",
+            "operator": "Add",
+            "value": "2",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [
+        "0|a000_003001  [129] PlaySound_BySlot  End Time: 4 (120f) -> 4.0666666 (122f)"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c3000/a000": "f6ed4fab2dd23917"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 2,
+        "event": "",
+        "conditions": [
+          {
+            "field": "StartTime",
+            "isPicked": true,
+            "comparison": "Between",
+            "value": " 4 ",
+            "value2": ""
+          },
+          {
+            "field": "time",
+            "isPicked": false,
+            "comparison": "Between",
+            "value": "-1",
+            "value2": "100"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "DummyPolyID",
+            "operator": "Set",
+            "value": "255",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": 2,
+        "event": "1",
+        "conditions": [
+          {
+            "field": "StartTime",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "1",
+            "value2": ""
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "BehaviorJudgeID",
+            "operator": "AtLeast",
+            "value": "7",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": 129,
+        "event": "attackb",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a002_003005  [129] PlaySound_BySlot"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "EndTime",
+            "operator": "Add",
+            "value": "15",
+            "inFrames": false
+          },
+          {
+            "field": "StartTime",
+            "operator": "MultiplyBy",
+            "value": "2",
+            "inFrames": true
+          },
+          {
+            "field": "SoundType",
+            "operator": "ResetToDefault",
+            "value": "0x10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|The field has no default value"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "a000_003000",
+        "eventType": 1,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "c3000  a000  a000_003000  [1] AttackBehavior",
+        "c3001  a000  a000_003000  [1] AttackBehavior",
+        "c3001  a000  a000_003000  [1] AttackBehavior"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AttackType",
+            "operator": "Set",
+            "value": "True",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"True\" isn't a valid s32",
+        "1|\"True\" isn't a valid s32",
+        "2|\"True\" isn't a valid s32"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "SelectedEvents",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "ArgD",
+            "isPicked": true,
+            "comparison": "GreaterOrEqual",
+            "value": "255",
+            "value2": "1"
+          },
+          {
+            "field": "time",
+            "isPicked": false,
+            "comparison": "Contains",
+            "value": "3",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "BehaviorJudgeID",
+            "operator": "AtMost",
+            "value": "2.5",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "AtMost",
+            "value": "-129",
+            "inFrames": false
+          },
+          {
+            "field": "BehaviorJudgeID",
+            "operator": "ResetToDefault",
+            "value": "300",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "a000_003000",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "FlagType",
+            "isPicked": true,
+            "comparison": "Between",
+            "value": "1",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "FlagType",
+            "operator": "Set",
+            "value": "39: Set_0x78_7",
+            "inFrames": false
+          },
+          {
+            "field": "EndTime",
+            "operator": "AtLeast",
+            "value": "x",
+            "inFrames": false
+          },
+          {
+            "field": "FlagType",
+            "operator": "ResetToDefault",
+            "value": "49: Set_0x78_11",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "BehaviorJudgeID",
+            "isPicked": false,
+            "comparison": "Equals",
+            "value": "255",
+            "value2": "255"
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AttackType",
+            "operator": "ResetToDefault",
+            "value": "Parry",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 1,
+        "event": "bulletb",
+        "conditions": [
+          {
+            "field": "StartTime",
+            "isPicked": true,
+            "comparison": "Contains",
+            "value": "0.5",
+            "value2": "7"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003005  [1] AttackBehavior  Start Time = 0.5",
+        "a001  a001_003005  [1] AttackBehavior  Start Time = 0.5"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "DirectionType",
+            "operator": "Add",
+            "value": "-129",
+            "inFrames": false
+          },
+          {
+            "field": "Nothing",
+            "operator": "Subtract",
+            "value": "0x10",
+            "inFrames": false
+          },
+          {
+            "field": "Times",
+            "operator": "SetLength",
+            "value": "0.5",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|-129 is out of range for a u8",
+        "1|-129 is out of range for a u8"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "chract",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "24 e5478995c7cefa65",
+        "c0000  a000  a000_000010  [0] ChrActionFlag",
+        "c0000  a000  a000_000020  [0] ChrActionFlag",
+        "c0000  a000  a000_000020  [0] ChrActionFlag"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgA",
+            "operator": "Add",
+            "value": "True",
+            "inFrames": false
+          },
+          {
+            "field": "DummyPolyID",
+            "operator": "AtLeast",
+            "value": "2.5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "24 97c9c38d8489f9f5",
+        "0|\"True\" isn't a number",
+        "1|\"True\" isn't a number",
+        "2|\"True\" isn't a number"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 4,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": null,
+        "event": "bulletb",
+        "conditions": [
+          {
+            "field": "ID",
+            "isPicked": false,
+            "comparison": "Equals",
+            "value": "3",
+            "value2": "7"
+          },
+          {
+            "field": "ID",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": "0.5",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "MultiplyBy",
+            "value": "1.4",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "[1",
+        "conditions": [
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "Less",
+            "value": "255",
+            "value2": ""
+          },
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "NotEquals",
+            "value": "1.5",
+            "value2": "1e3"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "Scale",
+            "value": "2",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "1",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": "255",
+            "value2": ""
+          },
+          {
+            "field": "Source",
+            "isPicked": false,
+            "comparison": "Equals",
+            "value": "1e3",
+            "value2": "1"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "DummyPolyID",
+            "operator": "ResetToDefault",
+            "value": "abc",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 0,
+        "event": "ChrActionFlag",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "NotEquals",
+            "value": "1.5",
+            "value2": ""
+          },
+          {
+            "field": "StateInfo",
+            "isPicked": true,
+            "comparison": "Greater",
+            "value": "2",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgA",
+            "operator": "Add",
+            "value": "255",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 2,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "SetLength",
+            "value": "x",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "_003",
+        "eventType": 1,
+        "event": "",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "Between",
+            "value": "2",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [1] AttackBehavior  End Time = 4",
+        "a000  a000_003000  [1] AttackBehavior  End Time = 4"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "Set",
+            "value": "1e10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"1e10\" isn't a valid s32",
+        "1|\"1e10\" isn't a valid s32"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": "1.5",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgC",
+            "operator": "AtMost",
+            "value": "1e10",
+            "inFrames": false
+          },
+          {
+            "field": "ArgD",
+            "operator": "DivideBy",
+            "value": "-129",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 1,
+        "event": "",
+        "conditions": [
+          {
+            "field": "Unk04",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "-1",
+            "value2": "7"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "ResetToDefault",
+            "value": "1",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "_003",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "12 2dc6bee4b154f642",
+        "a000_003000  [4] BulletBehavior_Midair",
+        "a000_003000  [1] AttackBehavior",
+        "a000_003000  [4] BulletBehavior_Midair"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StateInfo",
+            "operator": "AtMost",
+            "value": "300",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 12,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 1,
+        "event": "chract",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_000020  [1] AttackBehavior",
+        "a000_003001  [1] AttackBehavior"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "SetLength",
+            "value": "0.5",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [
+        "0|a000_000020  [1] AttackBehavior  End Time: 4 (120f) -> 1.5166667 (45.5f)",
+        "1|a000_003001  [1] AttackBehavior  End Time: 4 (120f) -> 1.0166667 (30.5f)"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 2,
+      "Applied": 2,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "5190e7bd2f16cf6e"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_000010  [4] BulletBehavior_Midair",
+        "a000_000010  [4] BulletBehavior_Midair",
+        "a000_000010  [0] ChrActionFlag",
+        "a000_000010  [129] PlaySound_BySlot"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Unk12",
+            "operator": "Add",
+            "value": "2.5",
+            "inFrames": false
+          },
+          {
+            "field": "EndTime",
+            "operator": "Add",
+            "value": "15",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [
+        "3|a000_000010  [129] PlaySound_BySlot  End Time: 4 (120f) -> 19 (570f)",
+        "3|a000_000010  [129] PlaySound_BySlot  Unk12: 0 -> 3"
+      ],
+      "Skips": [
+        "0|The event type has no field Unk12",
+        "1|The event type has no field Unk12",
+        "2|The event type has no field Unk12"
+      ],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "28a7f85fc424306b"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 129,
+        "event": "",
+        "conditions": [
+          {
+            "field": "Unk12",
+            "isPicked": true,
+            "comparison": "LessOrEqual",
+            "value": "0",
+            "value2": "1"
+          },
+          {
+            "field": "time",
+            "isPicked": false,
+            "comparison": "LessOrEqual",
+            "value": "0",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [129] PlaySound_BySlot  Unk12 = 0, Start Time = 0"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StateInfo",
+            "operator": "Add",
+            "value": "abc",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"abc\" isn't a number"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "1",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "7",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ImportUnknown",
+            "operator": "AtMost",
+            "value": "1.4",
+            "inFrames": false
+          },
+          {
+            "field": "AllowDelayLoad",
+            "operator": "Set",
+            "value": "x",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "3000",
+        "eventType": 0,
+        "event": "bulletbeha",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [
+        "c0000  a033  a033_003000  (ID: 3000)",
+        "c0000  a033  a033_003003  (Import HKX Source: 3000)"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ImportUnknown",
+            "operator": "DivideBy",
+            "value": "-3",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|The animation has no Unknown, because its mini header is the other type",
+        "1|The animation has no Unknown, because its mini header is the other type"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "walk",
+        "eventType": 129,
+        "event": "playsoun",
+        "conditions": [
+          {
+            "field": "SoundID",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "2",
+            "value2": ""
+          },
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "Less",
+            "value": "0.5",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "EndTime",
+            "operator": "AtMost",
+            "value": "x",
+            "inFrames": false
+          },
+          {
+            "field": "StartTime",
+            "operator": "Set",
+            "value": "15",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgD",
+            "operator": "DivideBy",
+            "value": "abc",
+            "inFrames": false
+          },
+          {
+            "field": "Enable",
+            "operator": "Set",
+            "value": "7",
+            "inFrames": false
+          },
+          {
+            "field": "Enable",
+            "operator": "Toggle",
+            "value": "300",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "hkt",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "36 5e1b0c8c61f7d39f",
+        "a000  a000_003000  [4] BulletBehavior_Midair",
+        "a000  a000_003000  [1] AttackBehavior",
+        "a000  a000_003000  [4] BulletBehavior_Midair"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgC",
+            "operator": "Add",
+            "value": "1e10",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "AtLeast",
+            "value": "1e10",
+            "inFrames": false
+          },
+          {
+            "field": "Unk04",
+            "operator": "Set",
+            "value": "True",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "36 2cd282e42a30798f",
+        "0|The event type has no field ArgC",
+        "1|The event type has no field ArgC",
+        "2|The event type has no field ArgC"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "_003",
+        "eventType": 0,
+        "event": "attackb",
+        "conditions": [
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "1.5",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgA",
+            "operator": "Set",
+            "value": "1",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "SelectedEvents",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 2,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Enable",
+            "operator": "Toggle",
+            "value": "1.5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 4,
+        "event": "1",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "Scale",
+            "value": "x",
+            "inFrames": true
+          },
+          {
+            "field": "AttachmentType",
+            "operator": "MultiplyBy",
+            "value": "2.5",
+            "inFrames": false
+          },
+          {
+            "field": "Unk04",
+            "operator": "Add",
+            "value": "0x10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 1,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_004000  [1] AttackBehavior"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "AtLeast",
+            "value": "",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|The event type has no field Nothing"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 1,
+        "event": "bulletbeha",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a001_003000"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AnimFileName",
+            "operator": "Set",
+            "value": "a.hkt",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [
+        "0|a001_003000  File Name: \"A001_003000.hkt\" -> \"a.hkt\""
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c3000/a001": "aaf0d3399767e06d"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "SelectedEvents",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "ArgC",
+            "isPicked": false,
+            "comparison": "Contains",
+            "value": "255",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StateInfo",
+            "operator": "DivideBy",
+            "value": "abc",
+            "inFrames": false
+          },
+          {
+            "field": "Unk04",
+            "operator": "Subtract",
+            "value": "abc",
+            "inFrames": false
+          },
+          {
+            "field": "Nothing",
+            "operator": "DivideBy",
+            "value": "True",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "_003",
+        "eventType": null,
+        "event": "chract",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "Scale",
+            "value": "2",
+            "inFrames": true
+          },
+          {
+            "field": "Times",
+            "operator": "Scale",
+            "value": "x",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 4,
+        "event": "1",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [
+        "a000  a000_003000  [4] BulletBehavior_Midair",
+        "a000  a000_003000  [4] BulletBehavior_Midair",
+        "a000  a000_003001  [4] BulletBehavior_Midair",
+        "a000  a000_003001  [4] BulletBehavior_Midair",
+        "a001  a001_003000  [4] BulletBehavior_Midair",
+        "a001  a001_003001  [4] BulletBehavior_Midair",
+        "a002  a002_003000  [4] BulletBehavior_Midair"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "DivideBy",
+            "value": "1e10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 7,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "_003",
+        "eventType": 0,
+        "event": "",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AllowDelayLoad",
+            "operator": "Toggle",
+            "value": "x",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 5,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "StateInfo",
+            "isPicked": true,
+            "comparison": "GreaterOrEqual",
+            "value": "1e3",
+            "value2": ""
+          },
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "Greater",
+            "value": "0",
+            "value2": "2"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StartTime",
+            "operator": "AtMost",
+            "value": "0.5",
+            "inFrames": false
+          },
+          {
+            "field": "ArgD",
+            "operator": "Set",
+            "value": "2",
+            "inFrames": false
+          },
+          {
+            "field": "ArgD",
+            "operator": "Subtract",
+            "value": "100",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "Between",
+            "value": " 4 ",
+            "value2": " 4 "
+          },
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "Equals",
+            "value": "1",
+            "value2": "0"
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [
+        "a002  a002_003005  [0] ChrActionFlag  End Time = 4, Start Time = 1"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ArgC",
+            "operator": "Subtract",
+            "value": "0x10",
+            "inFrames": false
+          },
+          {
+            "field": "ArgA",
+            "operator": "Add",
+            "value": "",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"0x10\" isn't a number"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 2,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [
+        "a000  a000_003000",
+        "a033  a033_003002",
+        "a033  a033_003003",
+        "a033  a033_003004",
+        "a033  a033_003005"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "IsLoopByDefault",
+            "operator": "Set",
+            "value": "x",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"x\" isn't a valid bool",
+        "1|The animation has no Loop By Default, because its mini header is the other type",
+        "2|\"x\" isn't a valid bool",
+        "3|\"x\" isn't a valid bool",
+        "4|\"x\" isn't a valid bool"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "SelectedEvents",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "hkt",
+        "eventType": 1,
+        "event": "",
+        "conditions": [
+          {
+            "field": "DirectionType",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": " 4 ",
+            "value2": "0.5"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Times",
+            "operator": "SetLength",
+            "value": "x",
+            "inFrames": true
+          },
+          {
+            "field": "EndTime",
+            "operator": "DivideBy",
+            "value": "-1",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": 0,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a001  a001_003000  [0] ChrActionFlag",
+        "a001  a001_003005  [0] ChrActionFlag",
+        "a002  a002_003000  [0] ChrActionFlag",
+        "a002  a002_003000  [0] ChrActionFlag",
+        "a002  a002_003005  [0] ChrActionFlag"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StateInfo",
+            "operator": "DivideBy",
+            "value": "",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"\" isn't a number",
+        "1|\"\" isn't a number",
+        "2|\"\" isn't a number",
+        "3|\"\" isn't a number",
+        "4|\"\" isn't a number"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 2,
+        "event": "",
+        "conditions": [
+          {
+            "field": "ImportFromAnimID",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "1.5",
+            "value2": "7"
+          },
+          {
+            "field": "ImportFromAnimID",
+            "isPicked": false,
+            "comparison": "Contains",
+            "value": "7",
+            "value2": ""
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "IsLoopByDefault",
+            "operator": "Toggle",
+            "value": "True",
+            "inFrames": false
+          },
+          {
+            "field": "AnimFileName",
+            "operator": "Set",
+            "value": "5",
+            "inFrames": false
+          },
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "AtLeast",
+            "value": "5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "A000",
+        "eventType": 0,
+        "event": "",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": false,
+            "comparison": "Less",
+            "value": "1",
+            "value2": "3"
+          }
+        ],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "FlagType",
+            "operator": "Set",
+            "value": "True",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "DivideBy",
+            "value": "-129",
+            "inFrames": false
+          },
+          {
+            "field": "StateInfo",
+            "operator": "DivideBy",
+            "value": "-1",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "_003",
+        "eventType": 2,
+        "event": "attackb",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": true,
+            "comparison": "Between",
+            "value": "1e3",
+            "value2": "0.5"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "ImportHKXSourceAnimID",
+            "operator": "DivideBy",
+            "value": "-3",
+            "inFrames": false
+          },
+          {
+            "field": "AnimFileName",
+            "operator": "Set",
+            "value": "1.4",
+            "inFrames": false
+          },
+          {
+            "field": "AnimFileName",
+            "operator": "Set",
+            "value": "1.4",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "3000",
+        "eventType": null,
+        "event": "playsoun",
+        "conditions": [
+          {
+            "field": "AttackType",
+            "isPicked": false,
+            "comparison": "LessOrEqual",
+            "value": "100",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "Nothing",
+            "operator": "Subtract",
+            "value": "0x10",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": 2,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "AttachmentType",
+            "operator": "Add",
+            "value": "2",
+            "inFrames": false
+          },
+          {
+            "field": "EndTime",
+            "operator": "Set",
+            "value": "0.5",
+            "inFrames": true
+          },
+          {
+            "field": "EndTime",
+            "operator": "AtMost",
+            "value": "15",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "a000_003000",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [2] BulletBehavior",
+        "a000  a000_003000  [2] BulletBehavior",
+        "a000  a000_003000  [129] PlaySound_BySlot",
+        "a000  a000_003000  [2] BulletBehavior"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "StartTime",
+            "operator": "AtMost",
+            "value": "1",
+            "inFrames": true
+          }
+        ]
+      },
+      "Rows": [
+        "1|a000  a000_003000  [2] BulletBehavior  Start Time: 1.5 (45f) -> 0.033333335 (1f)"
+      ],
+      "Skips": [],
+      "Unchanged": 3,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "8ef48d3ae4a6e588"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": 129,
+        "event": "bulletb",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_000010  [129] PlaySound_BySlot",
+        "a000  a000_003001  [129] PlaySound_BySlot",
+        "a033  a033_003001  [129] PlaySound_BySlot"
+      ],
+      "Edit": {
+        "kind": "edit",
+        "steps": [
+          {
+            "field": "DummyPolyID",
+            "operator": "Set",
+            "value": "abc",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|\"abc\" isn't a valid s32",
+        "1|\"abc\" isn't a valid s32",
+        "2|\"abc\" isn't a valid s32"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "walk",
+        "event": "",
+        "field": "a",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "",
+        "field": "time",
+        "value": "100",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "walk",
+        "event": "",
+        "field": "",
+        "value": "2",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 5,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "[1",
+        "field": "Unk12",
+        "value": "0",
+        "exact": false
+      },
+      "Labels": [
+        "10 9c72108cc7f85bd4",
+        "a000  a000_000010  [129] PlaySound_BySlot  Unk12 = 0",
+        "a000  a000_000020  [129] PlaySound_BySlot  Unk12 = 0",
+        "a000  a000_003000  [129] PlaySound_BySlot  Unk12 = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "bulletb",
+        "field": "AttachmentType",
+        "value": "0",
+        "exact": false
+      },
+      "Labels": [
+        "a000_004000  [2] BulletBehavior  AttachmentType = 0",
+        "a000_004000  [2] BulletBehavior  AttachmentType = 0",
+        "a000_004000  [2] BulletBehavior  AttachmentType = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "bulletbeha",
+        "field": "",
+        "value": "2",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "_003",
+        "event": "",
+        "field": "",
+        "value": " 4 ",
+        "exact": false
+      },
+      "Labels": [
+        "a000_003000  [1] AttackBehavior  End Time = 4",
+        "a000_003000  [1] AttackBehavior  End Time = 4",
+        "a000_003000  [129] PlaySound_BySlot  End Time = 4"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "chract",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a001_003000  [0] ChrActionFlag",
+        "a001_003001  [0] ChrActionFlag",
+        "a001_003005  [0] ChrActionFlag"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "",
+        "field": "time",
+        "value": "1",
+        "exact": false
+      },
+      "Labels": [
+        "17 b632541a31db1ac5",
+        "a000  a000_000010  [4] BulletBehavior_Midair  Start Time = 1.5",
+        "a000  a000_000020  [1] AttackBehavior  Start Time = 1.5",
+        "a000  a000_000020  [0] ChrActionFlag  Start Time = 1.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "",
+        "field": "",
+        "value": " 4 ",
+        "exact": false
+      },
+      "Labels": [
+        "a000_003000  [1] AttackBehavior  End Time = 4",
+        "a000_003000  [1] AttackBehavior  End Time = 4",
+        "a000_003000  [129] PlaySound_BySlot  End Time = 4",
+        "a000_004000  ID = 4000",
+        "a000_004000  [2] BulletBehavior  End Time = 4",
+        "a000_004000  [2] BulletBehavior  End Time = 4"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "bulletbeha",
+        "field": "time",
+        "value": "",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "[1",
+        "field": "time",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "38 d3906fc41250f816",
+        "c0000  a000  a000_000010  [129] PlaySound_BySlot  Start Time = 0.5",
+        "c0000  a000  a000_000020  [1] AttackBehavior  Start Time = 1.5",
+        "c0000  a000  a000_000020  [129] PlaySound_BySlot  Start Time = 0.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "3000",
+        "event": "[1",
+        "field": "",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "1",
+        "field": "time",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "38 d3906fc41250f816",
+        "c0000  a000  a000_000010  [129] PlaySound_BySlot  Start Time = 0.5",
+        "c0000  a000  a000_000020  [1] AttackBehavior  Start Time = 1.5",
+        "c0000  a000  a000_000020  [129] PlaySound_BySlot  Start Time = 0.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "walk",
+        "event": "chract",
+        "field": "",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 4,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "1",
+        "event": "",
+        "field": "",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "11 f618ba7a6ff53d82",
+        "c0000  a000  a000_000010",
+        "c0000  a000  a000_003001",
+        "c0000  a033  a033_003001"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "",
+        "field": "a",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "55 117a6019747d74b5",
+        "a000  a000_000010  File Name = A000_000010.hkt",
+        "a000  a000_000010  [4] BulletBehavior_Midair  Start Time = 1.5",
+        "a000  a000_000010  [4] BulletBehavior_Midair  Start Time = 0.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "a000_003000",
+        "event": "",
+        "field": "",
+        "value": "0",
+        "exact": false
+      },
+      "Labels": [
+        "a000_003000  ID = 3000",
+        "a000_003000  [4] BulletBehavior_Midair  Start Time = 0.5",
+        "a000_003000  [1] AttackBehavior  AttackType = Standard (0)",
+        "a000_003000  [4] BulletBehavior_Midair  DummyPolyID = 0",
+        "a000_003000  [2] BulletBehavior  DummyPolyID = 0"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "",
+        "field": "ID",
+        "value": "",
+        "exact": true
+      },
+      "Labels": [
+        "9 875395c55b430f91",
+        "a000  a000_003000  ID = 3000",
+        "a000  a000_003001  ID = 3001",
+        "a000  a000_003005  ID = 3005"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "",
+        "event": "bulletb",
+        "field": "",
+        "value": "3",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 1,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "1",
+        "event": "playsoun",
+        "field": "Unk04",
+        "value": "7",
+        "exact": false
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "_003",
+        "event": "bulletb",
+        "field": "time",
+        "value": "",
+        "exact": false
+      },
+      "Labels": [
+        "a002_003000  [2] BulletBehavior  Start Time = 0.5",
+        "a002_003000  [4] BulletBehavior_Midair  Start Time = 1",
+        "a002_003001  [2] BulletBehavior  Start Time = 0.5"
+      ]
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "hkt",
+        "event": "bulletb",
+        "field": "AnimFileName",
+        "value": "",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "search",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Query": {
+        "animation": "A000",
+        "event": "[1",
+        "field": "",
+        "value": "-1",
+        "exact": true
+      },
+      "Labels": []
+    },
+    {
+      "Do": "filter",
+      "Texts": [
+        "|1642a74373bb6be1|44",
+        " |1642a74373bb6be1|44",
+        "0|1642a74373bb6be1|44",
+        "1|6b54ea71af95ef15|0",
+        "1.0|6b54ea71af95ef15|0",
+        "-1|6b54ea71af95ef15|0",
+        "true|6b54ea71af95ef15|0",
+        "[1|c76ba9642946a487|16",
+        "[1]|f4ba77eaff2512cb|6",
+        "1|6b54ea71af95ef15|0",
+        "BulletBehavior|3e070a708a45c329|16",
+        "=|6b54ea71af95ef15|0",
+        "=1|6b54ea71af95ef15|0",
+        "x=|6b54ea71af95ef15|0",
+        "ArgA 1|6b54ea71af95ef15|0",
+        "ArgA=0|c9a888eb2d1cd1b7|12",
+        "ARGA = 1.0|6b54ea71af95ef15|0",
+        "ArgA  0|c9a888eb2d1cd1b7|12",
+        "ArgA|6b54ea71af95ef15|0",
+        "BehaviorJudgeID 1|6b54ea71af95ef15|0",
+        "BehaviorJudgeID=0|b3bd2549ffa70813|22",
+        "BEHAVIORJUDGEID = 1.0|6b54ea71af95ef15|0",
+        "BehaviorJudgeID  0|b3bd2549ffa70813|22",
+        "BehaviorJudgeID|6b54ea71af95ef15|0",
+        "AttachmentType 1|6b54ea71af95ef15|0",
+        "AttachmentType=0|3e070a708a45c329|16",
+        "ATTACHMENTTYPE = 1.0|6b54ea71af95ef15|0",
+        "AttachmentType  0|3e070a708a45c329|16",
+        "AttachmentType|6b54ea71af95ef15|0",
+        "BehaviorJudgeID 1|6b54ea71af95ef15|0",
+        "BehaviorJudgeID=0|b3bd2549ffa70813|22",
+        "BEHAVIORJUDGEID = 1.0|6b54ea71af95ef15|0",
+        "BehaviorJudgeID  0|b3bd2549ffa70813|22",
+        "BehaviorJudgeID|6b54ea71af95ef15|0",
+        "Unk12 1|6b54ea71af95ef15|0",
+        "Unk12=0|b096220d10341505|10",
+        "UNK12 = 1.0|6b54ea71af95ef15|0",
+        "Unk12  0|b096220d10341505|10",
+        "Unk12|6b54ea71af95ef15|0"
+      ]
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "1",
+        "eventType": null,
+        "event": "[1",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 0,
+        "placement": "InEachAnimation",
+        "start": "0.5",
+        "end": "1",
+        "skipExisting": true,
+        "steps": [
+          {
+            "field": "StateInfo",
+            "operator": "Add",
+            "value": "0",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a002_003005  [0] ChrActionFlag",
+        "a002_003005  [129] PlaySound_BySlot",
+        "a002_003005  [1] AttackBehavior",
+        "a002_003005  [1] AttackBehavior"
+      ],
+      "Edit": {
+        "kind": "create",
+        "eventType": 1,
+        "placement": "InEachAnimation",
+        "start": "0",
+        "end": "1",
+        "skipExisting": true,
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "Set",
+            "value": "abc",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "0|The animation already has an event of this type"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "A000",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "EndTime",
+            "isPicked": true,
+            "comparison": "NotEquals",
+            "value": "2",
+            "value2": "255"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "48 cd503e2e5fc63360",
+        "c0000  a000  a000_000010  [4] BulletBehavior_Midair  End Time = 4",
+        "c0000  a000  a000_000010  [4] BulletBehavior_Midair  End Time = 3",
+        "c0000  a000  a000_000010  [0] ChrActionFlag  End Time = 4"
+      ],
+      "Edit": {
+        "kind": "create",
+        "eventType": 0,
+        "placement": "AlongsideEachEvent",
+        "start": "0.5",
+        "end": "2",
+        "skipExisting": false,
+        "steps": [
+          {
+            "field": "FlagType",
+            "operator": "ResetToDefault",
+            "value": "88: SetBool32_0x7C_19",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [
+        "48 21388ba614de2721",
+        "0|The field has no default value",
+        "1|The field has no default value",
+        "2|The field has no default value"
+      ],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "a000_003000",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_003000"
+      ],
+      "Edit": {
+        "kind": "create",
+        "eventType": 129,
+        "placement": "InEachAnimation",
+        "start": "0",
+        "end": "0",
+        "skipExisting": false,
+        "steps": []
+      },
+      "Rows": [
+        "0|a000_003000  + [129] PlaySound_BySlot  0 (0f) -> 0 (0f)"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "539a01c311ec61af"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "hkt",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "StateInfo",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": "1",
+            "value2": "0.5"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 129,
+        "placement": "AlongsideEachEvent",
+        "start": "0",
+        "end": "1",
+        "skipExisting": true,
+        "steps": []
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "hkt",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "ID",
+            "isPicked": true,
+            "comparison": "GreaterOrEqual",
+            "value": "3",
+            "value2": "255"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000_004000  (File Name: A000_004000.hkt, ID = 4000)"
+      ],
+      "Edit": {
+        "kind": "create",
+        "eventType": 4,
+        "placement": "InEachAnimation",
+        "start": "1",
+        "end": "1",
+        "skipExisting": false,
+        "steps": []
+      },
+      "Rows": [
+        "0|a000_004000  + [4] BulletBehavior_Midair  1 (30f) -> 1 (30f)"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c3001/a000": "dc53687d0f27e618"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "DummyPolyID",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "0",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [129] PlaySound_BySlot  DummyPolyID = 0",
+        "a000  a000_003000  [129] PlaySound_BySlot  DummyPolyID = 0",
+        "a000  a000_004000  [2] BulletBehavior  DummyPolyID = 0",
+        "a000  a000_004000  [2] BulletBehavior  DummyPolyID = 0",
+        "a000  a000_004000  [2] BulletBehavior  DummyPolyID = 0",
+        "a000  a000_004000  [4] BulletBehavior_Midair  DummyPolyID = 0"
+      ],
+      "Edit": {
+        "kind": "create",
+        "eventType": 1,
+        "placement": "AlongsideEachEvent",
+        "start": "1",
+        "end": "2",
+        "skipExisting": true,
+        "steps": []
+      },
+      "Rows": [
+        "0|a000  a000_003000  [129] PlaySound_BySlot  + [1] AttackBehavior  1.5 (45f) -> 5 (150f)",
+        "1|a000  a000_003000  [129] PlaySound_BySlot  + [1] AttackBehavior  1 (30f) -> 6 (180f)",
+        "2|a000  a000_004000  [2] BulletBehavior  + [1] AttackBehavior  1.5 (45f) -> 6 (180f)",
+        "3|a000  a000_004000  [2] BulletBehavior  + [1] AttackBehavior  2.5 (75f) -> 6 (180f)",
+        "4|a000  a000_004000  [2] BulletBehavior  + [1] AttackBehavior  1 (30f) -> 5 (150f)",
+        "5|a000  a000_004000  [4] BulletBehavior_Midair  + [1] AttackBehavior  2 (60f) -> 3 (90f)"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 2,
+      "Applied": 6,
+      "Stale": 0,
+      "Changes": {
+        "c3001/a000": "2890988a98a22100"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          4,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "hkt",
+        "eventType": null,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 2,
+        "placement": "InEachAnimation",
+        "start": "0",
+        "end": "0",
+        "skipExisting": false,
+        "steps": [
+          {
+            "field": "Unk04",
+            "operator": "MultiplyBy",
+            "value": "2.5",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 1,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "walk",
+        "eventType": null,
+        "event": "chract",
+        "conditions": [
+          {
+            "field": "StartTime",
+            "isPicked": true,
+            "comparison": "Between",
+            "value": "1.5",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 1,
+        "placement": "AlongsideEachEvent",
+        "start": "0.5",
+        "end": "0",
+        "skipExisting": false,
+        "steps": [
+          {
+            "field": "Source",
+            "operator": "Set",
+            "value": "-129",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          8,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": null,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 0,
+        "placement": "InEachAnimation",
+        "start": "1",
+        "end": "2",
+        "skipExisting": true,
+        "steps": []
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          4,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "walk",
+        "eventType": null,
+        "event": "chract",
+        "conditions": [
+          {
+            "field": "ImportFromAnimID",
+            "isPicked": false,
+            "comparison": "Greater",
+            "value": "3",
+            "value2": ""
+          },
+          {
+            "field": "ImportFromAnimID",
+            "isPicked": true,
+            "comparison": "Equals",
+            "value": "255",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 2,
+        "placement": "InEachAnimation",
+        "start": "1",
+        "end": "2",
+        "skipExisting": false,
+        "steps": [
+          {
+            "field": "AttachmentType",
+            "operator": "AtMost",
+            "value": "0",
+            "inFrames": false
+          }
+        ]
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          5,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "create",
+        "eventType": 4,
+        "placement": "InEachAnimation",
+        "start": "0.5",
+        "end": "2",
+        "skipExisting": true,
+        "steps": []
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 3,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "_003",
+        "eventType": null,
+        "event": "ChrActionFlag",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_003001",
+        "a000_003002"
+      ],
+      "Edit": {
+        "kind": "copy",
+        "offset": "1",
+        "takeNextFree": false
+      },
+      "Rows": [
+        "1|a000_003002 -> a000_003003"
+      ],
+      "Skips": [
+        "0|The new ID is already in use"
+      ],
+      "Unchanged": 0,
+      "Animations": 1,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "984bdff1fcc32f9e"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "_003",
+        "eventType": null,
+        "event": "playsoun",
+        "conditions": [
+          {
+            "field": "ImportFromAnimID",
+            "isPicked": false,
+            "comparison": "Between",
+            "value": "1",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "copy",
+        "offset": "5",
+        "takeNextFree": true
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "playsoun",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003001",
+        "a001  a001_003000",
+        "a002  a002_003005  (Import HKX Source: 1003000)"
+      ],
+      "Edit": {
+        "kind": "copy",
+        "offset": "-3001",
+        "takeNextFree": false
+      },
+      "Rows": [
+        "0|a000  a000_003001 -> a000_000000",
+        "1|a001  a001_003000 -> a001_999999",
+        "2|a002  a002_003005 -> a002_000004"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 3,
+      "Applied": 3,
+      "Stale": 0,
+      "Changes": {
+        "c3000/a000": "745175109f9b7a1b",
+        "c3000/a001": "3ad046fe08b77754",
+        "c3000/a002": "14133d63ef0bcfed"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentAnimation",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          8,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "attackb",
+        "conditions": [
+          {
+            "field": "",
+            "isPicked": true,
+            "comparison": "GreaterOrEqual",
+            "value": "0.5",
+            "value2": "0"
+          },
+          {
+            "field": "AnimFileName",
+            "isPicked": false,
+            "comparison": "Between",
+            "value": "100",
+            "value2": ""
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "copy",
+        "offset": "1",
+        "takeNextFree": false
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3000",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "playsoun",
+        "conditions": [],
+        "exact": true
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "copy",
+        "offset": "-3001",
+        "takeNextFree": false
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "hkt",
+        "eventType": null,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "12 e0d0bd7d643eb92c",
+        "a000  a000_000010  (File Name: A000_000010.hkt)",
+        "a000  a000_000020  (File Name: A000_000020.hkt)",
+        "a000  a000_003000  (File Name: A000_003000.hkt)"
+      ],
+      "Edit": {
+        "kind": "copy",
+        "offset": "1",
+        "takeNextFree": true
+      },
+      "Rows": [
+        "12 51123c9b4e189427",
+        "0|a000  a000_000010 -> a000_000011",
+        "1|a000  a000_000020 -> a000_000021",
+        "2|a000  a000_003000 -> a000_003004"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 12,
+      "Applied": 12,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "b88e791427e68bf1",
+        "c0000/a033": "0517ced155000efb"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c0000",
+        "Entry": 0,
+        "Animation": 2,
+        "Events": [
+          4,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "walk",
+        "eventType": null,
+        "event": "",
+        "conditions": [
+          {
+            "field": "ID",
+            "isPicked": true,
+            "comparison": "Contains",
+            "value": "255",
+            "value2": ""
+          },
+          {
+            "field": "ID",
+            "isPicked": false,
+            "comparison": "GreaterOrEqual",
+            "value": "7",
+            "value2": "0"
+          }
+        ],
+        "exact": false
+      },
+      "Labels": [],
+      "Edit": {
+        "kind": "copy",
+        "offset": "1000",
+        "takeNextFree": false
+      },
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 0,
+      "Stale": 0,
+      "Changes": {},
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 2,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "1",
+        "eventType": null,
+        "event": "1",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003001",
+        "a000  a000_003005  (Import HKX Source: 1003000)",
+        "a001  a001_999999",
+        "a001  a001_003000",
+        "a001  a001_003001",
+        "a001  a001_003005",
+        "a002  a002_000004  (Import HKX Source: 1003000)",
+        "a002  a002_003005  (Import HKX Source: 1003000)"
+      ],
+      "Edit": {
+        "kind": "copy",
+        "offset": "1",
+        "takeNextFree": true
+      },
+      "Rows": [
+        "0|a000  a000_003001 -> a000_003002",
+        "1|a000  a000_003005 -> a000_003006",
+        "2|a001  a001_999999 -> a001_000000",
+        "3|a001  a001_003000 -> a001_003002",
+        "4|a001  a001_003001 -> a001_003003",
+        "5|a001  a001_003005 -> a001_003006",
+        "6|a002  a002_000004 -> a002_000005",
+        "7|a002  a002_003005 -> a002_003006"
+      ],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 8,
+      "Applied": 8,
+      "Stale": 0,
+      "Changes": {
+        "c3000/a000": "1e411c15c03642c5",
+        "c3000/a001": "a50e07dbfe972795",
+        "c3000/a002": "80b0fec122c0fe28"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 1,
+        "Events": [
+          8,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "_003",
+        "eventType": 129,
+        "event": "chract",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [129] PlaySound_BySlot",
+        "a000  a000_003000  [129] PlaySound_BySlot"
+      ],
+      "Edit": null,
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 2,
+      "Stale": 0,
+      "Changes": {
+        "c3001/a000": "e8262a601da4d9b2"
+      },
+      "IsUndone": true
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentTimeAct",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          5,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Animations",
+        "animation": "",
+        "eventType": 4,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000_004000"
+      ],
+      "Edit": null,
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c3001/a000": "7ec04ed1f981f0ed"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "CurrentSource",
+        "Source": "c3000",
+        "Entry": 2,
+        "Animation": 1,
+        "Events": [
+          3,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "a000_003000",
+        "eventType": 1,
+        "event": "playsoun",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "a000  a000_003000  [1] AttackBehavior"
+      ],
+      "Edit": null,
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 1,
+      "Stale": 0,
+      "Changes": {
+        "c3000/a000": "3c7b7d8454e7976d"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "massEdit",
+      "Scope": {
+        "Kind": "AllSources",
+        "Source": "c3001",
+        "Entry": 0,
+        "Animation": 0,
+        "Events": [
+          5,
+          0
+        ]
+      },
+      "Filter": {
+        "target": "Events",
+        "animation": "A000",
+        "eventType": 2,
+        "event": "",
+        "conditions": [],
+        "exact": false
+      },
+      "Labels": [
+        "c0000  a000  a000_003000  [2] BulletBehavior",
+        "c0000  a000  a000_003000  [2] BulletBehavior",
+        "c0000  a000  a000_003000  [2] BulletBehavior",
+        "c3000  a000  a000_003000  [2] BulletBehavior",
+        "c3000  a000  a000_003005  [2] BulletBehavior",
+        "c3000  a000  a000_003005  [2] BulletBehavior"
+      ],
+      "Edit": null,
+      "Rows": [],
+      "Skips": [],
+      "Unchanged": 0,
+      "Animations": 0,
+      "Applied": 6,
+      "Stale": 0,
+      "Changes": {
+        "c0000/a000": "c6771578d7212696",
+        "c3000/a000": "96f0de4268b8d23c"
+      },
+      "IsUndone": false
+    },
+    {
+      "Do": "link",
+      "Link": "retime/c0000/3000/1.5/0/4/0.033333335",
+      "Changes": {
+        "c0000/a000": "c8e8a505280c6c79"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "retime/C0000/3001/0.5/-0.8/1/0.016666668",
+      "Changes": {
+        "c0000/a000": "7685f6bbbf5583c9"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "retimemap/c0000/3002/0:0;1:2;2:2.5;4:3/3/0.033333335",
+      "Changes": {
+        "c0000/a000": "ba5c8b3d700fccc7"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "retime/c0000/33003002/2/0/3/0.033333335",
+      "Changes": {},
+      "Errors": [
+        "a033_003002 imports its events from another animation, so they weren't retimed. Retime that animation's events instead."
+      ]
+    },
+    {
+      "Do": "link",
+      "Link": "retime/c3000/1003000/1/0.7/2/0.05",
+      "Changes": {
+        "c3000/a001": "455d6f8c88963106"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "addevent/c0000/3000/0/1/0.5/1.25",
+      "Changes": {
+        "c0000/a000": "4908e825f85dc090"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "addevent/c0000/3001/0/300/0.5/0.25",
+      "Changes": {},
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "addevent/c0000/3001/0/100000/0.5/1",
+      "Changes": {
+        "c0000/a000": "85ad50fbbf8f203f"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "addevent/c0000/3001/98765/1/0.5/1",
+      "Changes": {},
+      "Errors": [
+        "The game's time act templates have no event 98765, so it wasn't added."
+      ]
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c0000/3000/3100",
+      "Changes": {
+        "c0000/a000": "7716f12903058372"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c0000/3000/3001",
+      "Changes": {},
+      "Errors": [
+        "a000_003001 already has a time act entry, so none was made."
+      ]
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c0000/33003002/3101",
+      "Changes": {
+        "c0000/a000": "df95b8d9c9d69d39"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c0000/3000/33000050",
+      "Changes": {
+        "c0000/a033": "e6f40ef5c110bbd1"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c0000/3000/70000050",
+      "Changes": {},
+      "Errors": [
+        "There is no time act for category 70, so no entry was made for a070_000050. Add the time act first."
+      ]
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c3000/1003005/1003006",
+      "Changes": {
+        "c3000/a001": "c49bab167e614e41"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "link",
+      "Link": "copyanim/c3000/3000/2000001",
+      "Changes": {
+        "c3000/a002": "64bef473e7557540"
+      },
+      "Errors": []
+    },
+    {
+      "Do": "revertEvents",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {}
+    },
+    {
+      "Do": "revertAnimation",
+      "Entry": 0,
+      "Animation": 1,
+      "Changes": {
+        "c0000/a000": "8cfec554852c6c49"
+      }
+    },
+    {
+      "Do": "revertEvents",
+      "Entry": 0,
+      "Animation": 2,
+      "Changes": {
+        "c0000/a000": "e9e9b0801b16e49d"
+      }
+    },
+    {
+      "Do": "revertAnimation",
+      "Entry": 0,
+      "Animation": 3,
+      "Changes": {
+        "c0000/a000": "41ad5428157857cb"
+      }
+    },
+    {
+      "Do": "revertEvents",
+      "Entry": 0,
+      "Animation": 4,
+      "Changes": {
+        "c0000/a000": "3d8a42eec0a19527"
+      }
+    },
+    {
+      "Do": "revertAnimation",
+      "Entry": 0,
+      "Animation": 5,
+      "Changes": {}
+    },
+    {
+      "Do": "revertEvents",
+      "Entry": 0,
+      "Animation": 6,
+      "Changes": {}
+    },
+    {
+      "Do": "revertAnimation",
+      "Entry": 0,
+      "Animation": 7,
+      "Changes": {}
+    },
+    {
+      "Do": "restore",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "1070bf3fe720acce"
+      }
+    },
+    {
+      "Do": "disorder",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "3442d841373a0e72"
+      }
+    },
+    {
+      "Do": "group",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "f832e4fda856c35c"
+      }
+    },
+    {
+      "Do": "sort",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "d08c4d24ca83cab2"
+      }
+    },
+    {
+      "Do": "revertTimeAct",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "a939c60dcd49a8aa"
+      }
+    },
+    {
+      "Do": "revertTimeAct",
+      "Entry": 1,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a033": "d3025fa9b8557ba8"
+      }
+    },
+    {
+      "Do": "undoAll",
+      "Entry": 0,
+      "Animation": 0,
+      "Changes": {
+        "c0000/a000": "4d2f8147a41f3e75",
+        "c3000/a000": "b85455d569ab128e",
+        "c3000/a001": "9ac486c65fa1e57f",
+        "c3000/a002": "8ab9aadd158b1757",
+        "c3001/a000": "7fe42be600134250"
+      }
+    }
+  ],
+  "Fields": [
+    "0|580d65fe12575e3d",
+    "1|cd5c5efc52992a7e",
+    "2|81a052322ee4dd06",
+    "4|81a052322ee4dd06",
+    "5|7aa34ecd1e75242d",
+    "9|e0f53ac8da4f336a",
+    "16|cbf29ce484222325",
+    "17|cbf29ce484222325",
+    "24|36eed8b26f899004",
+    "32|39d33da9d231c1d2",
+    "33|ea3fd4e829ede502",
+    "34|a54619153c0f1a1c",
+    "35|a54619153c0f1a1c",
+    "64|58f3e7a0aabadc4d",
+    "65|1123ac44c629c92c",
+    "66|3bc079b93b3f8374",
+    "67|3bc079b93b3f8374",
+    "95|6c415b64735843c5",
+    "96|5e0b56dcc8b75046",
+    "99|96ce39745c5789dc",
+    "100|6184e5908fec0f7c",
+    "101|08b650202b652890",
+    "108|6184e5908fec0f7c",
+    "109|6184e5908fec0f7c",
+    "110|08b650202b652890",
+    "112|17bc8264aa1e014b",
+    "114|9d913cfa8a2c3e64",
+    "115|9d913cfa8a2c3e64",
+    "116|341f961aae9d1584",
+    "117|53a28289d0b03012",
+    "118|9fcf99769b4c413c",
+    "119|1a375236a87a7864",
+    "120|cabf67455677fdb1",
+    "121|b87d315403fe5b84",
+    "122|7d1a261814eb7659",
+    "123|15e2f2e75d0f70ba",
+    "128|9423b4d3c44af36a",
+    "129|1ec8f2f2ec3a07a0",
+    "130|deb7a1ce0b33a197",
+    "131|07eac70e41bebe8d",
+    "132|9423b4d3c44af36a",
+    "137|7b90ab18c03192b0",
+    "138|b47ef63543ab8f6f",
+    "139|25b5c418d1afadd7",
+    "144|6cbad17351a7641e",
+    "145|9b03572bc51fe8a9",
+    "146|cc1c9f8ce50d2998",
+    "147|c17a4d15cca06aee",
+    "150|c65e95d11929da79",
+    "151|a55102cd3301855a",
+    "152|6b390e7310311363",
+    "153|d15b7429bbe20556",
+    "154|cbf29ce484222325",
+    "155|66c2ce8d80084f1c",
+    "156|13ae3c93b78faba5",
+    "170|20a3ef90ebe04941",
+    "192|1ab623c7a43dfecc",
+    "193|c7f54294e0334548",
+    "195|cbf29ce484222325",
+    "196|9ee7daa6d22c6bb5",
+    "197|c177648941d840c0",
+    "224|703c089cc64afe4d",
+    "225|dd5cc366bfcbf274",
+    "226|3780de4663d22724",
+    "227|da0e344c718b4d3a",
+    "228|d67c3675f0f79ec1",
+    "229|c029e7c998682581",
+    "230|dd5cc366bfcbf274",
+    "231|a270c684b42bfb6b",
+    "232|7f73bab1c822cb1d",
+    "233|177ada95dad6aa7f",
+    "234|a241022705330ca8",
+    "235|c543d4854b6cd6eb",
+    "236|466b6f312db55d82",
+    "237|aca28c6f5caf42e1",
+    "238|de670b7932202c2b",
+    "300|1027cea3bf0147b6",
+    "301|20a3ef90ebe04941",
+    "302|3bc079b93b3f8374",
+    "304|659a7c7eaf46e97b",
+    "305|9a834ed7ab77c710",
+    "306|5dd00fd2238519ab",
+    "307|f1616f928efe995b",
+    "308|55f9d1272d5f655e",
+    "310|0dbbc5110d4e6d4a",
+    "311|3d3a6180458cbd09",
+    "312|779003f34afc8a6e",
+    "313|72737765cd48264b",
+    "314|0dbbc5110d4e6d4a",
+    "320|33616405e571d665",
+    "330|cbf29ce484222325",
+    "331|e20d139c839c92a0",
+    "332|cbf29ce484222325",
+    "340|cbf29ce484222325",
+    "401|21ba64f0161193ec",
+    "500|41642d6c875a5307",
+    "510|cbf29ce484222325",
+    "520|cbf29ce484222325",
+    "521|20a3ef90ebe04941",
+    "522|7dd310969d60521b",
+    "600|3190725efbebd423",
+    "601|30a20c7eb26c9a6a",
+    "602|4b4b14b06bcd786f",
+    "603|0a09aa1a2e6075a7",
+    "604|cbf29ce484222325",
+    "605|7ca7749ab5fd775a",
+    "606|fd06f05f3066c44e",
+    "607|e1196186bf10a052",
+    "700|65a23ee490f19fe5",
+    "703|ef93d2efcb273d9b",
+    "704|b89f5a2ad5f8da65",
+    "705|e57a25e10ea8014e",
+    "706|f9745cd3ab75b974",
+    "707|cbf29ce484222325",
+    "708|ce497fa7cf4efa26",
+    "709|cbf29ce484222325",
+    "710|fe75508cd7a458ff",
+    "711|c543d4854b6cd6eb",
+    "712|108877f230b17963",
+    "713|c543d4854b6cd6eb",
+    "714|b034a2775d4d1878",
+    "715|0f8ef3c072423ab7",
+    "716|05cd0d2991c43408",
+    "717|20a3ef90ebe04941",
+    "720|e181dc11c421b630",
+    "730|3ce63e6a9284c348",
+    "731|20a3ef90ebe04941",
+    "750|cbf29ce484222325",
+    "760|51d80cac95c697fa",
+    "770|fa0888eddaf25d4b",
+    "771|e0f53ac8da4f336a",
+    "772|fa0888eddaf25d4b",
+    "780|1da602b1e9b7234b",
+    "781|0e65c7ada8b816ae",
+    "782|cbf29ce484222325",
+    "785|1984521e8893cacb",
+    "790|cbf29ce484222325",
+    "791|cbf29ce484222325",
+    "792|88ee0f75b2a52a3f",
+    "793|f39d15adf94965cc",
+    "794|cbf29ce484222325",
+    "795|5cfd1229482ca26a",
+    "796|3409d4944644ec27",
+    "797|6edbb839a11acc94",
+    "798|359ac8d68166a594",
+    "799|cbf29ce484222325",
+    "800|fb4dcc59ab60e5dd",
+    "900|55f9d1272d5f655e",
+    "901|cbf29ce484222325",
+    "902|cbf29ce484222325",
+    "903|20a3ef90ebe04941",
+    "904|cbf29ce484222325",
+    "905|cbf29ce484222325",
+    "910|cbf29ce484222325",
+    "911|cbf29ce484222325",
+    "912|cbf29ce484222325",
+    "913|cbf29ce484222325",
+    "920|73e77df66159c956",
+    "921|3fb93bda92f4f046",
+    "922|294edcf4749b01b2",
+    "930|3d3a6180458cbd09",
+    "931|e0f53ac8da4f336a",
+    "932|8172374df3d2c917",
+    "933|cbf29ce484222325",
+    "934|2b3e781f5b94df59",
+    "935|466c51a4b337c2b5",
+    "936|466c51a4b337c2b5",
+    "940|5fa9fc7c1658bbe5",
+    "942|e0f53ac8da4f336a",
+    "943|cbf29ce484222325",
+    "944|78a23e5501618f59",
+    "945|f5421a6598373628",
+    "946|c7049b487d680db3",
+    "947|55f9d1272d5f655e",
+    "950|cbf29ce484222325",
+    "951|cbf29ce484222325",
+    "952|cbf29ce484222325",
+    "953|cbf29ce484222325",
+    "954|ffb49f406eeb6fb6",
+    "960|647e1a0f70b13870",
+    "961|10200e5d3d152745",
+    "970|18852ce554c546a2",
+    "10130|65484da160b3f04d",
+    "10137|0d6c68878a2d1890",
+    "10138|d59b927968ad15f4"
+  ]
+}

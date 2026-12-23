@@ -1,0 +1,749 @@
+[
+  {
+    "Name": "64-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "32-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1). Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "64-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS2S",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 2). Dark Souls II doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "32-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS2S",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "64-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS2",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 2). Dark Souls II doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "32-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS2",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "64-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 2). Dark Souls Remastered doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "32-bit offsets",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg.bak",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "ITEM.FMG",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 39,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 0 The text file is too short to have a header. The game reads past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "console byte order",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 1,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 2, console byte order). Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an unknown version",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 3). Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "not in UTF-16",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Encoding 8 The text is stored with one or two bytes per letter. The game always reads it as UTF-16, so it shows the wrong letters.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no groups",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "00"
+      },
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more groups than fit",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Groups 12 The file says it has 4294967295 groups of texts, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no list of texts",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 24 The file has no list of texts. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a list of texts outside the file",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "F7"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 40 The offsets of the texts 10 to 13 are outside the file. The game crashes when it looks one up.",
+      "- Fatal FMG-Texts 56 The offsets of the texts 100 to 100 are outside the file. The game crashes when it looks one up.",
+      "- Fatal FMG-Texts 72 The offsets of the texts 1000 to 1002 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups out of order",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 60,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Order 56 The texts 13 to 100 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "- Fatal FMG-Texts 56 The offsets of the texts 13 to 100 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group that ends before it starts",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 48,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Order 40 The texts 10 to 9 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with very many texts",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 80,
+        "Bytes": "FEFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 72 The offsets of the texts 1000 to -2 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with a negative place in the list",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 40,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 40 The offsets of the texts 10 to 13 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two texts outside the file, and an empty one at its end",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "1601"
+      },
+      {
+        "At": 96,
+        "Bytes": "1501"
+      },
+      {
+        "At": 104,
+        "Bytes": "1401"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 88 The text 10 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 96 The text 11 is outside the file, or has no end. The game reads on until it finds one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a text without an end",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 276,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 144 The text 1002 is outside the file, or has no end. The game reads on until it finds one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "another file",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg.bak",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [],
+    "Report": [
+      "not for this reader"
+    ]
+  },
+  {
+    "Name": "shorter than its header",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "ITEM.FMG",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 27,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 0 The text file is too short to have a header. The game reads past its end.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "console byte order",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 1,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1, console byte order). Dark Souls Remastered doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an unknown version",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 2,
+        "Bytes": "03"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 3). Dark Souls Remastered doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "not in UTF-16",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 8,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Encoding 8 The text is stored with one or two bytes per letter. The game always reads it as UTF-16, so it shows the wrong letters.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "no groups",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "00"
+      },
+      {
+        "At": 20,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "more groups than fit",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 12,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Groups 12 The file says it has 4294967295 groups of texts, but they do not fit in it.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "no list of texts",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "00"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 20 The file has no list of texts. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a list of texts outside the file",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 20,
+        "Bytes": "BF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 191 The text 10 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 195 The text 11 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 199 The text 12 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 203 The text 13 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 207 The text 100 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Texts 52 The offsets of the texts 1000 to 1002 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "groups out of order",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 44,
+        "Bytes": "0D"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Order 40 The texts 13 to 100 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "- Fatal FMG-Texts 40 The offsets of the texts 13 to 100 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group that ends before it starts",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 36,
+        "Bytes": "09"
+      }
+    ],
+    "Report": [
+      "- Wrong FMG-Order 28 The texts 10 to 9 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "a group with very many texts",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 60,
+        "Bytes": "FEFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 52 The offsets of the texts 1000 to -2 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a group with a negative place in the list",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 28,
+        "Bytes": "FFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 28 The offsets of the texts 10 to 13 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "two texts outside the file, and an empty one at its end",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 64,
+        "Bytes": "DE"
+      },
+      {
+        "At": 68,
+        "Bytes": "DD"
+      },
+      {
+        "At": 72,
+        "Bytes": "DC"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 64 The text 10 is outside the file, or has no end. The game reads on until it finds one.",
+      "- Fatal FMG-Text 68 The text 11 is outside the file, or has no end. The game reads on until it finds one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a text without an end",
+    "Reader": "FmgGameReader",
+    "Game": "DS1R",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/narrow.fmg",
+    "Length": 222,
+    "Edits": [
+      {
+        "At": 220,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 92 The text 1002 is outside the file, or has no end. The game reads on until it finds one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "an offset of the texts that wraps around",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 24,
+        "Bytes": "F8FFFFFFFFFFFF7F"
+      },
+      {
+        "At": 56,
+        "Bytes": "01"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Texts 40 The offsets of the texts 10 to 13 are outside the file. The game crashes when it looks one up.",
+      "- Fatal FMG-Texts 56 The offsets of the texts 100 to 100 are outside the file. The game crashes when it looks one up.",
+      "- Fatal FMG-Texts 72 The offsets of the texts 1000 to 1002 are outside the file. The game crashes when it looks one up.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "a negative offset of a text",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-gameread/fmg/wide.fmg",
+    "Length": 278,
+    "Edits": [
+      {
+        "At": 88,
+        "Bytes": "FEFFFFFFFFFFFFFF"
+      }
+    ],
+    "Report": [
+      "- Fatal FMG-Text 88 The text 10 is outside the file, or has no end. The game reads on until it finds one.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DarkSouls3_le_utf16_empty",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-scripts/fmg/DarkSouls3_le_utf16_empty.bin",
+    "Length": 40,
+    "Edits": [],
+    "Report": [
+      "loads"
+    ]
+  },
+  {
+    "Name": "DemonsSouls_le_utf16",
+    "Reader": "FmgGameReader",
+    "Game": "ER",
+    "As": "item.fmg",
+    "File": "sb-scripts/fmg/DemonsSouls_le_utf16.bin",
+    "Length": 276,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 0). Elden Ring doesn't check this and will likely crash.",
+      "broken"
+    ]
+  },
+  {
+    "Name": "DarkSouls1_le_utf16",
+    "Reader": "FmgGameReader",
+    "Game": "DS2",
+    "As": "item.fmg",
+    "File": "sb-scripts/fmg/DarkSouls1_le_utf16.bin",
+    "Length": 318,
+    "Edits": [],
+    "Report": [
+      "- Wrong FMG-Order 40 The texts 21 to 23 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "- Wrong FMG-Order 52 The texts 1000 to 1000 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "- Wrong FMG-Order 64 The texts 7000 to 7000 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "- Wrong FMG-Order 76 The texts 2147483644 to 2147483647 are out of order. The game expects rising IDs without repeats, so some texts will be missing.",
+      "loads"
+    ]
+  },
+  {
+    "Name": "DarkSouls1_be_sjis",
+    "Reader": "FmgGameReader",
+    "Game": "DS2",
+    "As": "item.fmg",
+    "File": "sb-scripts/fmg/DarkSouls1_be_sjis.bin",
+    "Length": 276,
+    "Edits": [],
+    "Report": [
+      "- Fatal FMG-Format 1 The text file is in the format of another game (version 1, console byte order). Dark Souls II doesn't check this and will likely crash.",
+      "broken"
+    ]
+  }
+]

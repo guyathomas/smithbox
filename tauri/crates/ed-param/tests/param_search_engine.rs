@@ -206,7 +206,7 @@ fn instead(case: &Case, cases: &[Case]) -> Option<Result<Vec<String>, String>> {
         ("propwhere nothing weight", _) if is_rows => {
             failed(r#"there is no field named "nothing" (use \s for spaces)"#)
         }
-        ("modifiedfilter", _) if is_rows => failed("the Modified Filter isn't there yet"),
+        ("modifiedfilter", _) if is_rows => failed("the Modified Filter can't be used here"),
         ("!sword", true) if is_rows => {
             let found = of_csharp("sword", true);
             Some(Ok(case.found.iter().filter(|row| !found.contains(row)).cloned().collect()))
@@ -300,10 +300,15 @@ fn says_why_it_cannot_search() {
     world.read(|project, banks| {
         let doc = banks.primary.get("EquipParamAccessory").unwrap().id;
         let error = |text: &str| RowSearch::parse(text, true).run(project, 0, doc).unwrap_err();
+        let cx = SearchContext::new(project, 0).unwrap();
+        let param = banks.primary.get("EquipParamAccessory").unwrap();
         for text in ["modifiedfilter", "!modifiedfilter", "all && semijoin refId EquipParamAccessory ID modifiedfilter"]
         {
-            assert_eq!(error(text).code, ErrorCode::Unsupported, "{text}");
+            let found = RowSearch::parse(text, true).run_on(&cx, param, RowRef::all(param));
+            assert_eq!(found.map(|rows| rows.len()).unwrap_err().code, ErrorCode::Unsupported, "{text}");
         }
+        // In a list it works, but there are no rules here
+        assert!(RowSearch::parse("modifiedfilter", true).run(project, 0, doc).unwrap().is_empty());
         let nested = "semijoin ID EquipParamAccessory ID ";
         assert!(RowSearch::parse(&(nested.repeat(20) + "all"), true).run(project, 0, doc).is_ok());
         assert!(error(&(nested.repeat(5000) + "all")).message.contains("too many searches"));

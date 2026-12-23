@@ -719,10 +719,13 @@ fn links() {
     assert_eq!(world.view(0, |view| view.row_search().to_owned()), "id 1/2");
     go("back").unwrap();
     go("menu/ctrlVPopup").unwrap();
+    for window in ["CSVImport", "CSVExport/AllRows", "SingleCSVImport/refId", "SingleCSVExport/Name/2"] {
+        go(&format!("menu/massEdit{window}")).unwrap();
+    }
 
     assert_eq!(go("select/new/Nothing/1").unwrap_err().code, ErrorCode::NotFound);
     assert_eq!(world.read(|project, _| project.parts.get::<ParamViews>().unwrap().open_views().count()), 2);
-    for wrong in ["", "select", "select/-1", "nothing", "menu/x"] {
+    for wrong in ["", "select", "select/-1", "nothing", "menu/x", "menu/massEditSingleCSVImport"] {
         assert_eq!(go(wrong).unwrap_err().code, ErrorCode::Unsupported, "{wrong}");
     }
 }

@@ -180,9 +180,22 @@ struct Started {
 /// files is a report of nothing. An edit that comes while they are written stays unsaved. A file that fails doesn't hold
 /// the others: the answer is only an error when nothing was written at all.
 pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<PendingFile>>) -> Result<SaveReport> {
+    edit_and_save(cx, |_| Ok(()), prepare)
+}
+
+/// Like [`save`], after an edit that belongs to it. The turn to save is taken before the edit, so [`Edit::is_saving`] is
+/// true from then on, and nothing that reads the files again can put the old state back before the new one is written.
+pub fn edit_and_save(
+    cx: &TaskContext,
+    edit: impl FnOnce(&mut Project) -> Result<()>,
+    prepare: impl FnOnce(&Project) -> Result<Vec<PendingFile>>,
+) -> Result<SaveReport> {
     let turn = turn(cx)?;
     let _turn = turn.take(cx)?;
-    cx.edit(|project| project.take_back())?;
+    cx.edit(|project| {
+        project.take_back()?;
+        edit(project)
+    })?;
 
     let mut prepare = Some(prepare);
     let mut start = |project: &Project| match prepare.take() {
@@ -205,7 +218,7 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
     let mut report = SaveReport::default();
     let mut saved = Vec::new();
     let mut unsaved_docs = HashSet::new();
-    // Of the files that failed, what they were to hold, when something of it was written
+    // Of the files that failed, what they were to hold, when something of it was written or may still be
     let mut half_written = Vec::new();
     reservation.run(|| {
         for (done, (mut job, states)) in started.jobs.into_iter().enumerate() {
@@ -219,7 +232,8 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
                 Err(error) => {
                     tracing::error!("Couldn't save {}: {error}", job.name);
                     unsaved_docs.extend(job.docs);
-                    if files.has_changed.get() {
+                    // The user may have a held file written later, and nothing here hears of that
+                    if files.has_changed.get() || error.code == ErrorCode::Held {
                         half_written.extend(states);
                     }
                     report.failed.push(FailedFile { name: job.name, error });

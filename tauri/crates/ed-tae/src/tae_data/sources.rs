@@ -7,7 +7,8 @@ use sb_contract::{AppError, DocId, Part, Result, VanillaStatus};
 use sb_edit::IdBlocks;
 use sb_project::vfs::VfsPath;
 
-use super::model::{Animation, Event, Ids, TimeAct, TimeActEntry};
+use super::model::{Animation, Event, Ids, TimeActEntry};
+use super::objects::Removed;
 use super::rules::{SourceKind, SourceRules};
 use super::vanilla::{AnimationDiff, DiffCache, EntryDiff, VanillaSource};
 use super::Text;
@@ -20,7 +21,7 @@ pub struct TimeActBanks {
     assets: Vec<u32>,
     behaviors: Vec<u32>,
     /// The time act and animation that an id is in, by blocks. An id stays with its owner when the object is removed.
-    owners: IdBlocks<Owner>,
+    pub(super) owners: IdBlocks<Owner>,
     /// The source that each view shows.
     shown: HashMap<u32, u32>,
     pub scan: Scan,
@@ -61,16 +62,17 @@ pub struct TimeActSource {
 pub struct OpenSource {
     pub doc: DocId,
     /// By binder ID.
-    entries: Vec<TimeActEntry>,
+    pub(super) entries: Vec<TimeActEntry>,
     /// Animation files that were imported, by their full IDs. The next save writes them.
-    pending: BTreeMap<i64, Arc<PendingAnimationFile>>,
+    pub(super) pending: BTreeMap<i64, Arc<PendingAnimationFile>>,
     /// Time acts were added, removed or renamed.
     structure: Mark,
     /// It was changed at some point, saved or not. The undo history needs its objects, so it stays open.
-    was_edited: bool,
+    pub(super) was_edited: bool,
     /// `None` until it is read, or when it can't be.
     vanilla: Option<Arc<VanillaSource>>,
     diffs: DiffCache,
+    pub(super) removed: Removed,
     /// See [`animation_files_version`](Self::animation_files_version).
     written_files: u32,
 }
@@ -107,11 +109,11 @@ impl Mark {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Owner {
-    source: u32,
-    entry: u32,
+pub(super) struct Owner {
+    pub source: u32,
+    pub entry: u32,
     /// `None` for the time act itself.
-    animation: Option<u32>,
+    pub animation: Option<u32>,
 }
 
 /// Where an object is.
@@ -237,6 +239,7 @@ impl OpenSource {
             was_edited: false,
             vanilla: None,
             diffs: DiffCache::default(),
+            removed: Removed::default(),
             written_files: 0,
         }
     }
@@ -294,7 +297,7 @@ impl OpenSource {
         self.entries.iter_mut().find(|entry| entry.uid == uid)
     }
 
-    fn changed_structure(&mut self) {
+    pub(super) fn changed_structure(&mut self) {
         self.structure.touch();
         self.was_edited = true;
     }
@@ -440,138 +443,12 @@ impl TimeActBanks {
     }
 }
 
-/// For actions. Each of these counts as a change, also in an undo.
-impl TimeActBanks {
-    /// Makes the objects of a time act findable that is about to be added.
-    pub fn own_entry(&mut self, source: u32, entry: &TimeActEntry) {
-        self.owners.insert(entry.uid..entry.uid + 1, Owner { source, entry: entry.uid, animation: None });
-        for animation in entry.time_act.iter().flat_map(|time_act| &time_act.animations) {
-            self.own_animation(source, entry.uid, animation);
-        }
-    }
-
-    /// Makes an animation findable that is about to be added, with its events.
-    pub fn own_animation(&mut self, source: u32, entry: u32, animation: &Animation) {
-        let owner = Owner { source, entry, animation: Some(animation.uid) };
-        self.owners.insert(animation.uid..animation.uid + 1, owner);
-        // The ids of its groups are in between
-        let mut events = animation.events.iter().map(|event| event.uid);
-        let Some(first) = events.next() else { return };
-        let mut block = first..first + 1;
-        for uid in events {
-            if uid == block.end {
-                block.end += 1;
-            } else {
-                self.owners.insert(std::mem::replace(&mut block, uid..uid + 1), owner);
-            }
-        }
-        self.owners.insert(block, owner);
-    }
-
-    /// Makes an event findable that is about to be added to an animation.
-    pub fn own_event(&mut self, animation: u32, event: u32) -> Result<()> {
-        let owner = *self.owners.get(animation).ok_or_else(gone)?;
-        self.owners.insert(event..event + 1, owner);
-        Ok(())
-    }
-
-    pub fn doc_of(&self, uid: u32) -> Option<DocId> {
-        let source = self.source_of(uid).unwrap_or(uid);
-        self.sources.get(&source)?.open().map(|open| open.doc)
-    }
-
-    fn open_of(&mut self, source: u32) -> Result<&mut OpenSource> {
-        self.open_mut(source).ok_or_else(gone)
-    }
-
-    /// Changes a time act that could be read.
-    pub fn edit_time_act<R>(&mut self, entry: u32, edit: impl FnOnce(&mut TimeAct) -> Result<R>) -> Result<R> {
-        let source = self.source_of(entry).ok_or_else(gone)?;
-        let open = self.open_of(source)?;
-        let entry = open.entry_mut(entry).ok_or_else(gone)?;
-        let result = edit(entry.time_act.as_mut().ok_or_else(gone)?)?;
-        entry.touch();
-        open.was_edited = true;
-        Ok(result)
-    }
-
-    /// Changes an animation, or its events and groups.
-    pub fn edit_animation<R>(&mut self, uid: u32, edit: impl FnOnce(&mut Animation) -> Result<R>) -> Result<R> {
-        let entry = self.owners.get(uid).map(|owner| owner.entry).ok_or_else(gone)?;
-        self.edit_time_act(entry, |time_act| edit(time_act.animation_mut(uid).ok_or_else(gone)?))
-    }
-
-    pub fn edit_event<R>(&mut self, uid: u32, edit: impl FnOnce(&mut Event) -> Result<R>) -> Result<R> {
-        let animation = self.owners.get(uid).and_then(|owner| owner.animation).ok_or_else(gone)?;
-        self.edit_animation(animation, |animation| {
-            let event = animation.events.iter_mut().find(|event| event.uid == uid);
-            edit(event.ok_or_else(gone)?)
-        })
-    }
-
-    /// Adds a time act at a place, or in the order of the binder IDs without one. Gives the place.
-    pub fn insert_entry(&mut self, source: u32, entry: TimeActEntry, at: Option<usize>) -> Result<usize> {
-        let open = self.open_of(source)?;
-        let count = open.entries.len();
-        let by_id = || open.entries.iter().position(|other| other.file.file_id > entry.file.file_id);
-        let at = at.filter(|at| *at <= count).or_else(by_id).unwrap_or(count);
-        open.entries.insert(at, entry);
-        open.changed_structure();
-        Ok(at)
-    }
-
-    /// Takes a time act out. Gives it with the place it was at.
-    pub fn remove_entry(&mut self, uid: u32) -> Result<(TimeActEntry, usize)> {
-        let source = self.source_of(uid).ok_or_else(gone)?;
-        let open = self.open_of(source)?;
-        let at = open.entries.iter().position(|entry| entry.uid == uid).ok_or_else(gone)?;
-        open.changed_structure();
-        Ok((open.entries.remove(at).taken_out(), at))
-    }
-
-    /// Puts a time act in the place of another, which it gives back. It is written again.
-    pub fn replace_entry(&mut self, uid: u32, mut entry: TimeActEntry) -> Result<TimeActEntry> {
-        let source = self.source_of(uid).ok_or_else(gone)?;
-        let open = self.open_of(source)?;
-        let old = open.entries.iter_mut().find(|entry| entry.uid == uid).ok_or_else(gone)?;
-        entry.touch();
-        let old = std::mem::replace(old, entry);
-        open.changed_structure();
-        Ok(old.taken_out())
-    }
-
-    /// Gives a time act another name and category, and puts it in order.
-    pub fn rename_entry(&mut self, uid: u32, name: &str, category: i32) -> Result<()> {
-        let source = self.source_of(uid).ok_or_else(gone)?;
-        let (mut entry, _) = self.remove_entry(uid)?;
-        entry.file = entry.file.sibling(name, category, entry.file.bytes.clone());
-        // Under its new ID, because the file with the old one is removed
-        entry.touch();
-        self.insert_entry(source, entry, None).map(drop)
-    }
-
-    /// Adds an imported animation file, or removes the one with this full ID. Gives the one that was there.
-    pub fn set_pending(
-        &mut self,
-        source: u32,
-        id: i64,
-        file: Option<Arc<PendingAnimationFile>>,
-    ) -> Result<Option<Arc<PendingAnimationFile>>> {
-        let open = self.open_of(source)?;
-        open.was_edited = true;
-        Ok(match file {
-            Some(file) => open.pending.insert(id, file),
-            None => open.pending.remove(&id),
-        })
-    }
-}
-
 /// What a new object needs of a project, in one step: `with_ids(project, count, |ids| ...)`.
 pub fn with_ids<R>(project: &sb_contract::Project, count: usize, make: impl FnOnce(&mut Ids) -> R) -> Result<R> {
     let count = u32::try_from(count).map_err(|error| AppError::internal(error.to_string()))?;
     Ok(make(&mut Ids::new(project.ids(count))))
 }
 
-fn gone() -> AppError {
+pub(super) fn gone() -> AppError {
     AppError::not_found("It isn't there any more")
 }

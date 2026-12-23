@@ -1,0 +1,264 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_DataTransfer_Invalid_Delimiter",
+      "Text": "A quote or a line break can't be the delimiter. Choose another character in the CSV settings."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Open_Quote",
+      "Text": "The quote that begins in line {0} is never closed. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_File_Without_Param",
+      "Text": "This project has no param for {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Read_File_FAIL",
+      "Text": "Failed to read {0}: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Write_FAIL",
+      "Text": "Failed to write {0}: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Not_Text",
+      "Text": "{0} isn't a text file in UTF-8. Save it as \"CSV UTF-8\" or as text in UTF-8."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Invalid_File_Name",
+      "Text": "A file can't be called \"{0}\"."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Other_Param",
+      "Text": "Another param is shown now, so its selected rows aren't those of this one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Export_Rows_Before",
+      "Text": "Rows in it that weren't asked for: {0}. They have the same ID as one behind them, which an import can only find with them."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Exported_Files",
+      "Text": "Wrote {0} files to {1}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Imported_Files",
+      "Text": "Imported {0} files."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Second_File",
+      "Text": "Another file is for {0} too, so this one was left out."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Lines_Repeated",
+      "Text": "Lines for a row that another line is for too: {0}. The last one counts."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Lines_Skipped",
+      "Text": "Lines that were left out because they aren't complete or valid: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Rows_Ignored",
+      "Text": "Lines that were left out because their row is there already: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Rows_Missing",
+      "Text": "Lines that were left out because the param doesn't have their row: {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Field_Twice",
+      "Text": "The CSV has the field {0} twice. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Known_Field",
+      "Text": "The CSV has no field of {0}. Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Unknown_Fields",
+      "Text": "{0} doesn't have these fields of the CSV, so they were left out: {1}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Value_Without_Field",
+      "Text": "The value {0} is in a column without a name, so others may be in wrong columns too."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Number_Range",
+      "Text": "It can be a whole number from {0} to {1}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Text_Too_Long",
+      "Text": "The text is too long, or has characters that the field can't hold."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Error_In_Line",
+      "Text": "Line {0}: {1} Nothing was imported."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Other_Delimiter",
+      "Text": "Its delimiter seems to be {0}, but the CSV settings have {1}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Import_Into",
+      "Text": "Import into {0}."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Input",
+      "Text": "Enter or paste a CSV first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Input_Too_Long",
+      "Text": "The CSV is too long to show here ({0}). It can be imported as it is."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Clear_Input",
+      "Text": "Clear"
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Folder",
+      "Text": "Set the folder first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Field",
+      "Text": "Choose the field first."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Fields",
+      "Text": "Choose at least one field to include."
+    },
+    {
+      "Key": "PARAM_DataTransfer_No_Modified_Rows",
+      "Text": "No row differs from the game's."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Output_Size",
+      "Text": "{0}: {1} rows, {2}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Output_Too_Long",
+      "Text": "This is too long to show here. Copy it to the clipboard or export it to a file."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Not_Kept",
+      "Text": "This export isn't kept any more, because there was another long one after it. Export it again."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Files_Left_Out",
+      "Text": "Files that were left out: {0}"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Ignore_Missing_Rows",
+      "Text": "Ignore Missing Rows"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Ignore_Missing_Rows_TT",
+      "Text": "Leave out lines whose row the param doesn't have. Otherwise nothing is imported when there is one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Skip_Invalid_Lines",
+      "Text": "Skip Invalid Lines"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Skip_Invalid_Lines_TT",
+      "Text": "Leave out lines that aren't complete or valid. Otherwise nothing is imported when there is one."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Only_Vanilla_Names",
+      "Text": "Replace Unchanged Names Only"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Checkbox_Only_Vanilla_Names_TT",
+      "Text": "When enabled, only rows that are called as in the game get the imported name."
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Comma",
+      "Text": "Comma (,)"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Semicolon",
+      "Text": "Semicolon (;)"
+    },
+    {
+      "Key": "PARAM_DataTransfer_Delimiter_Tab",
+      "Text": "Tab (\\t)"
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Import",
+      "Text": "Import Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Export",
+      "Text": "Export Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Step_Edit",
+      "Text": "Edit Row Names"
+    },
+    {
+      "Key": "PARAM_RowNames_Changed",
+      "Text": "Changed {0} names."
+    },
+    {
+      "Key": "PARAM_RowNames_Changed_In_Param",
+      "Text": "Changed {0} names in {1}."
+    },
+    {
+      "Key": "PARAM_RowNames_Changed_In_Params",
+      "Text": "Changed {0} names in {1} params."
+    },
+    {
+      "Key": "PARAM_RowNames_Names_Lost",
+      "Text": "Rows that have no name now, because the file has none for them: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Missing_IDs",
+      "Text": "IDs that the param doesn't have: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Without_Row",
+      "Text": "Names that were left out because the param has no row for them: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_Shifted_Lines",
+      "Text": "Lines whose ID isn't that of the row in their place: {0}. Their names may belong to other rows; undo the import if they do."
+    },
+    {
+      "Key": "PARAM_RowNames_Without_Alias",
+      "Text": "Rows whose value has no alias: {0}."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Aliases",
+      "Text": "The values of {0} have no aliases."
+    },
+    {
+      "Key": "PARAM_RowNames_Unchanged",
+      "Text": "No names changed."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Languages",
+      "Text": "Smithbox has no row names for this game."
+    },
+    {
+      "Key": "PARAM_RowNames_Delimiter_TT",
+      "Text": "Separates the ID from the name in a file without a header. One with a header is read like an exported CSV."
+    },
+    {
+      "Key": "PARAM_RowNames_Enter_Text",
+      "Text": "Enter a text first."
+    },
+    {
+      "Key": "PARAM_RowNames_Invalid_Index",
+      "Text": "The insertion index has to be a whole number from 0 up."
+    },
+    {
+      "Key": "PARAM_RowNames_Text_To_Remove",
+      "Text": "Text to Remove"
+    },
+    {
+      "Key": "PARAM_RowNames_Inherit_Alias_Hint",
+      "Text": "Fill in the names of the selected rows from the aliases of a field's values, such as the names of particles."
+    },
+    {
+      "Key": "PARAM_RowNames_No_Alias_Fields",
+      "Text": "This param has no field whose values have aliases."
+    }
+  ]
+}

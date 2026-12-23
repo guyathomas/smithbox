@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    { "Key": "PARAM_ME_Error_Needs_Number", "Text": "\"{0}\" isn't a number, so this can't be computed" },
+    { "Key": "PARAM_ME_Error_Not_Whole", "Text": "\"{0}\" isn't a whole number" },
+    { "Key": "PARAM_ME_Error_Out_Of_Range", "Text": "{0} doesn't fit here. It has to be from {1} to {2}" },
+    { "Key": "PARAM_ME_Error_Round_Digits", "Text": "\"{0}\" isn't a number of digits. It has to be from 0 to 15" },
+    { "Key": "PARAM_ME_Error_Replace_Nothing", "Text": "there is no text to replace. Use + or prepend to add one" },
+    { "Key": "PARAM_ME_Error_Needs_Row", "Text": "variables have no param and no rows, so this can't be used for them" },
+    { "Key": "PARAM_ME_Error_No_Rows", "Text": "there are no rows to take a value from" },
+    { "Key": "PARAM_ME_Error_Not_Comparable", "Text": "the values of the field \"{0}\" have no order" },
+    { "Key": "PARAM_ME_Error_Nothing_Shown", "Text": "no param is shown, so no rows are selected" },
+    { "Key": "PARAM_ME_Error_Other_Project", "Text": "only params of another project match, and those can't be changed. Their rows can be copied and pasted" },
+    { "Key": "PARAM_ME_Error_Too_Many_Copies", "Text": "{0} rows would be copied. {1} is the most" },
+    { "Key": "PARAM_ME_Result_Other_Versions", "Text": "Some fields were left as they are, because the other version of the param doesn't have them:" }
+  ]
+}

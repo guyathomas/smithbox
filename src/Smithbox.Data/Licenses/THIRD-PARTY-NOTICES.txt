@@ -165,6 +165,9 @@ The Tauri rewrite (tauri/, not part of the released program yet) uses these Rust
   crunchy                                        MIT           Copyright 2017-2023 Eira Fransham
   cfg_aliases                                    MIT           Copyright (c) 2020 Katharos Technology
   tracing-attributes                             MIT           Copyright (c) 2019 Tokio Contributors
+  tungstenite                                    MIT OR Apache-2.0  Copyright (c) 2017 Alexey Galakhov; 2016 Jason Housley
+  data-encoding                                  MIT           Copyright (c) 2015-2020 Julien Cretin; 2017-2020 Google Inc.
+  chacha20, sha1                                 MIT OR Apache-2.0  The RustCrypto Project Developers
   objc2-encode, objc2-foundation (macOS)         MIT           Mads Marquart
   redox_syscall (Redox)                          MIT           Copyright (c) 2017 Redox OS Developers
   allocator-api2, arrayvec, document-features, half, litrs, macro_rules_attribute, macro_rules_attribute-proc_macro,

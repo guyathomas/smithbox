@@ -15,6 +15,11 @@ default = ["built-page"]
 # Shows the page that is built into the program. Without it the page comes from `pnpm dev`
 built-page = ["tauri/custom-protocol"]
 
+# Measures how fast the pictures of the 3D view get to the page
+[[example]]
+name = "frame_speed"
+test = true
+
 [build-dependencies]
 tauri-build.workspace = true
 
@@ -32,6 +37,10 @@ tauri.workspace = true
 tauri-runtime-wry.workspace = true
 tokio.workspace = true
 tracing.workspace = true
+
+[dev-dependencies]
+sb-render.workspace = true
+ts-rs.workspace = true
 
 # Its default draws the dialogs with GTK 3 of its own, which clashes with Tauri's
 [target.'cfg(target_os = "linux")'.dependencies]

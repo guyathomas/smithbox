@@ -11,10 +11,11 @@
     SearchField,
     t,
     tooltip,
-    VanillaMark,
     VirtualList,
   } from '$lib/kit'
   import { defineShortcuts, keyText, report, useView } from '$lib/shell'
+  import Marked from '../finders_compare/Marked.svelte'
+  import { paramMarks } from '../finders_compare/marks.svelte'
   import { paramCog, paramMenu, paramSettings, type Filter, type ParamActions } from './menus'
   import { listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
 
@@ -27,6 +28,7 @@
   })
   const panel = $derived(answer.value)
   const outdated = listOutdated(api.id, () => view.view)
+  const marks = paramMarks()
 
   /** The headings that the user closed. */
   let closed = $state<number[]>([])
@@ -76,7 +78,7 @@
   {#if row.cells[3]}
     <span class="about" {@attach tooltip({ text: row.cells[3], wide: true })}><Icon name="QuestionCircle" /></span>
   {/if}
-  <span class="kit-cut"><VanillaMark status={row.vanilla}>{row.cells[0]}</VanillaMark></span>
+  <span class="kit-cut"><Marked {marks} {row}>{row.cells[0]}</Marked></span>
 {/snippet}
 
 {#if answer.error && !panel}
@@ -141,7 +143,13 @@
       <VirtualList
         bind:this={list}
         source="param/params"
-        args={{ view: view.view, search: panel.search, closed, pins: pinsApart ? [] : panel.pins }}
+        args={{
+          view: view.view,
+          search: panel.search,
+          closed,
+          pins: pinsApart ? [] : panel.pins,
+          round: panel.search ? marks.round : 0,
+        }}
         label={t('PARAM_Window_Params')}
         row={param}
         multiple={false}
