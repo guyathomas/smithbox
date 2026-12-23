@@ -72,7 +72,11 @@ export class EditorDock {
   }
 
   get history(): HistoryId {
-    return { editor: this.editor, view: this.view }
+    return this.historyOf(this.view)
+  }
+
+  historyOf(view: number): HistoryId {
+    return { editor: this.editor, view: viewsOf.get(this.editor)?.sharedHistory ? 0 : view }
   }
 
   get context(): Context {

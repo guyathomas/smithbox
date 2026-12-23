@@ -5,10 +5,10 @@ import { tick } from 'svelte'
 import { fakeLists } from '$lib/kit/testing'
 import { setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
-import { defineMenus, definePanels, defineShortcuts, navigate, openTool, Shell, shell, startShell } from '..'
+import { defineMenus, definePanels, defineShortcuts, navigate, openTool, Shell, shell, startShell, undo } from '..'
 import { clearLog, log } from '../log.svelte'
 import { texts } from '../demo/assets'
-import { panels } from '../define'
+import { panels, views } from '../define'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
@@ -186,6 +186,20 @@ test('the layout survives a restart', async () => {
   expect(panel('param/newer@0')!.clientHeight).toBeLessThan(300)
   shell.dock!.reset()
   await vi.waitFor(() => expect(panel('param/params@0')).not.toBeNull())
+})
+
+test('the views of an editor can share a history', async () => {
+  await start((program) => program.addProject('One'))
+  await show('param', 'param/rows@0')
+  await shell.dock!.addView()
+  const view = shell.dock!.view
+  expect(view).toBeGreaterThan(0)
+  expect(shell.dock!.context.history).toEqual({ editor: 'param', view })
+  const own = views.get('param')!
+  views.set('param', { ...own, sharedHistory: true })
+  expect(shell.dock!.context).toMatchObject({ view, history: { editor: 'param', view: 0 } })
+  await undo()
+  expect(program.mock.calls.findLast((call) => call.name === 'edit/undo')?.args).toEqual({ editor: 'param', view: 0 })
 })
 
 test('a damaged layout gives the one it begins with', async () => {
