@@ -6,17 +6,22 @@
 
 mod animations;
 mod character;
+mod cross_file;
 mod duplicate;
 mod edit;
 mod events;
+mod paste;
 mod placement;
 mod states;
+mod variable_snapshot;
 
 pub use character::open_character_file;
+pub use cross_file::{GeneratorSnapshot, PastePlan, Pasted};
 pub use duplicate::{Duplicate, NewAction};
 pub use edit::{BehaviorEdit, Context, Operation};
 pub use events::Event;
 pub use placement::Placement;
+pub use variable_snapshot::VariableSnapshot;
 
 use sb_contract::Registry;
 

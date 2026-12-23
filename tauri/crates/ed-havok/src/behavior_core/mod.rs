@@ -14,6 +14,7 @@ mod symbols;
 
 pub(crate) use bindings::same;
 pub use bindings::PathProblem;
+pub(crate) use copier::for_registry;
 pub use copier::Copier;
 pub use events::{EventUse, EventUseKind};
 pub use names::Names;

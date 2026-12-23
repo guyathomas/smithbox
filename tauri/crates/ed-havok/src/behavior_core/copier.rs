@@ -1,7 +1,8 @@
 use std::collections::{HashMap, HashSet};
 
-use sb_contract::Result;
-use sb_havok::{HavokDocument, ObjectId, Record, Value};
+use sb_contract::{AppError, Result};
+use sb_havok::reflection::{Type, TypeRegistry};
+use sb_havok::{Array, HavokDocument, Items, ObjectId, Record, Value};
 
 use super::symbols::{Behavior, Symbols};
 use crate::doc_model::{gone, pointers, Draft, Place};
@@ -53,6 +54,46 @@ fn is_effect(record: &Record) -> bool {
     record.ty().is_a("hkbTransitionEffect")
 }
 
+/// A copy with the classes of another game, when that has a registry of its own. A field that a class doesn't have there is left out,
+/// and one that it has more gets its default value, as when C# saves an object of one game in the file of another.
+pub(crate) fn for_registry(record: &Record, from: &TypeRegistry, to: &'static TypeRegistry) -> Result<Record> {
+    if std::ptr::eq(from, to) {
+        return Ok(record.clone());
+    }
+    let identity = &record.ty().data().identity;
+    let ty = to.get(identity).ok_or_else(|| AppError::unsupported(format!("The other game has no {identity}")))?;
+    with_type(record, ty)
+}
+
+fn with_type(record: &Record, ty: Type<'static>) -> Result<Record> {
+    let mut copy = Record::new(ty)?;
+    for (name, value) in record.fields() {
+        if let Some(index) = ty.field_index(name) {
+            copy.set(name, value_with_type(value, ty.field_type(&ty.fields()[index]))?)?;
+        }
+    }
+    Ok(copy)
+}
+
+fn value_with_type(value: &Value, ty: Type<'static>) -> Result<Value> {
+    Ok(match (value, ty.inherited_sub_type()) {
+        (Value::Record(record), _) => with_type(record, ty)?.into(),
+        (Value::Array(array), Some(element)) => {
+            let items = match &array.items {
+                Items::Records(records) => {
+                    Items::Records(records.iter().map(|record| with_type(record, element)).collect::<Result<_>>()?)
+                }
+                Items::Values(values) => {
+                    Items::Values(values.iter().map(|value| value_with_type(value, element)).collect::<Result<_>>()?)
+                }
+                items => items.clone(),
+            };
+            Value::Array(Box::new(Array { items, flags: array.flags }))
+        }
+        _ => value.clone(),
+    })
+}
+
 impl<'a> Copier<'a> {
     pub fn new(behavior: Behavior<'a>, keep_shared: bool) -> Self {
         let into = Into::SameFile { keep_shared: keep_shared.then_some(behavior.symbols) };
@@ -60,7 +101,8 @@ impl<'a> Copier<'a> {
     }
 
     /// For copies in another file, which have nothing of this one. Where the function gives an object of the other file, that is
-    /// used instead of a copy.
+    /// used instead of a copy, and what is below the original isn't looked into. The game of the other file must have the same
+    /// version of Havok, but its classes can have other fields.
     pub fn to_other_file(source: &'a HavokDocument, instead: impl Fn(ObjectId) -> Option<ObjectId> + 'a) -> Self {
         let into = Into::OtherFile { instead: Box::new(instead) };
         Self { source, into, always: HashSet::new(), copies: HashMap::new() }
@@ -81,6 +123,7 @@ impl<'a> Copier<'a> {
             Into::SameFile { keep_shared: Some(_) } => Some(Part::new(self.source, original, record)),
             _ => None,
         };
+        let (from, to) = (self.source.objects.registry(), draft.document().objects.registry());
         let mut new: Vec<ObjectId> = Vec::new();
         let mut found = match original.as_object() {
             Some(object) => vec![object],
@@ -107,7 +150,7 @@ impl<'a> Copier<'a> {
                     }
                 }
             }
-            self.copies.insert(id, draft.add(object.clone()));
+            self.copies.insert(id, draft.add(for_registry(object, from, to)?));
             new.push(id);
             found.extend(pointers(object));
         }
@@ -130,7 +173,7 @@ impl<'a> Copier<'a> {
                 Value::Pointer(pointer)
             }
             None => {
-                let mut copy = record.clone();
+                let mut copy = for_registry(record, from, to)?;
                 copy.visit_pointers_mut(&mut |pointer| lead(pointer));
                 copy.into()
             }

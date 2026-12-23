@@ -5,7 +5,7 @@ use sb_contract::{ProjectType, Result};
 use sb_havok::Value;
 
 use super::edit::Operation;
-use crate::behavior_core::{same, Behavior, Copier};
+use crate::behavior_core::{same, text, Behavior, Copier};
 use crate::doc_model::{gone, Place};
 
 /// A name of an animation: `a000_003000` of the category 0 with the id 3000.
@@ -93,23 +93,16 @@ impl Operation<'_> {
         let mut copier = Copier::new(behavior, true);
         let clip = copier.copy(&mut self.draft, template)?;
         let new = copier.copy_of(template).ok_or_else(gone)?;
-        self.play(&new, template, &animation, category)?;
+        self.play(&new, &animation, category)?;
         self.draft.push(&generators, clip)?;
         Ok(new)
     }
 
     /// Makes the copy of a clip play another animation: the name of that, its own name, and the number that the animation has in
     /// the file (`RetargetClip`).
-    pub(super) fn play(&mut self, copy: &Place, original: &Place, animation: &str, category: i64) -> Result<()> {
+    pub(super) fn play(&mut self, copy: &Place, animation: &str, category: i64) -> Result<()> {
+        self.rename_clip(copy, animation)?;
         let behavior = self.behavior;
-        let (name, before) = (behavior.text(original, "name"), behavior.text(original, "animationName"));
-        let new = Value::from(animation);
-        // Named like the original, which mostly has the name of its animation in its own. If not, the two names are one text, which
-        // is once in the file.
-        let name = replace_name(name, before, animation).map_or_else(|| new.clone(), Value::from);
-        self.draft.set_field(copy, "name", name)?;
-        self.draft.set_field(copy, "animationName", new)?;
-
         let plays_it = |clip: &&Place| same(behavior.text(clip, "animationName"), animation);
         let known = behavior.symbols.clips.iter().find(plays_it);
         if self.record(copy).and_then(|clip| clip.get("animationInternalId")).is_none() {
@@ -121,6 +114,17 @@ impl Operation<'_> {
             None => self.animation_number(animation, category)?,
         };
         self.draft.set_field(copy, "animationInternalId", number)
+    }
+
+    /// Gives the copy of a clip the name of another animation, and changes its own name with it.
+    pub(super) fn rename_clip(&mut self, copy: &Place, animation: &str) -> Result<()> {
+        let clip = self.record(copy).ok_or_else(gone)?;
+        let name = replace_name(text(clip, "name"), text(clip, "animationName"), animation);
+        let new = Value::from(animation);
+        // Named like before, which mostly has the name of its animation in its own. If not, the two names are one text, which is
+        // once in the file.
+        self.draft.set_field(copy, "name", name.map_or_else(|| new.clone(), Value::from))?;
+        self.draft.set_field(copy, "animationName", new)
     }
 
     /// The number of an animation that no clip played before the edit. It is added to the names of the animations, unless this edit
