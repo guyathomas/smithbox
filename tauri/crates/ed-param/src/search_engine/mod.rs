@@ -23,8 +23,7 @@
 //! - `vars $x` looked for a variable named as the value of `x`.
 //! - A field can be written with `\s` for its spaces everywhere, as the message about an unknown field says, not only in `unique`.
 //!
-//! Not there yet: `fmg` needs the texts (script-text-core), `modifiedfilter` its tool (param-finders-compare). Both fail with
-//! `Unsupported`. The default row filter doesn't search the titles from the texts, as the C# does without a Text Editor.
+//! Not there yet: `modifiedfilter` needs its tool (param-finders-compare) and fails with `Unsupported`.
 
 mod context;
 mod fields;

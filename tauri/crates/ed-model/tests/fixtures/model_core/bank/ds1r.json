@@ -1,0 +1,121 @@
+{
+  "Game": "DS1R",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/map/m10_00_00_00/m2080B0A10.flver.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAqAAAACuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/MJcw1i8GHgYWBicGBiYEhggABGNIwKGuxhGCYvAFWEXT12MTBgYmBgYUJwBXCpA8khqQOB/////0d2C4RPWwCyA+aXC4wQfz2A0h9gEowMDMxQJhsOc0D+hKkBAQMGBgYFSHDAwQKkQEPzOgMPAwODEJoZ5IBcMNZjyGUoYUgBs40YDBgsGAwYnBgMGBwZDMEuwwcYMdyGG9RD0w4yHwZA4sh8CAAA3M8enQ==",
+    "game/obj/o0100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADfsAAAOBRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7VZNb+NEGH7GduzJV2txQMvNqrISu8smTlfssr0Qt2k3Fd00coYKTsFNpo23sV3Z3sKukKgQB457AXHMFXFZ8Qv2zoUjx+UPoL1yKhrHTkNoJbIScKCPNPa8X/P6Gc37jtfbzTvmveY9+y4QA8gB+IZgigaAUwkYE2AA4LtUzvSGAnAAP83oxzIwVoF3xDpkIgv9c/EuALcJUCepDKAI4FUZeCZykIncXqtt2Z0HtYETO7XtNtu07d1d1vvU9e+s1oL9R7XArJvm5Fk9GJ3wcKGQXv01gqrDo88Wy7K6cEh13/XPdx/Y2tnbtLGDEiQYEvBJqidz4884fT8bmV1PnS72v1iXQAIU6VzUL/MTthk/gbOzs7PZb5nI/yxEjozLz2TC62X6fpUZCCCnU/WSdQTPzEfABGBMtmMKURMZ5qijBOCNuTVeB14yqvAQJ/UXwEQdZvI9GZn53Jfji/RszMoZhH5WnuDq/C2G/8/566H+L5w/QB4z64HZAPRu84O9VbP+ruiTDeC9psWs+dwZX2VOnzTXZCa9ZB93NhvA16zDbPzHaAC/sC6zh0d2EMQ7/ISPNgI/dlyfhxgeWWHoPEHMEFujUdB34kBo/+q6ttZ2PD7Yc0LX8WMMj6aWFneOz2PZTbiJvRuHrn/YiZPl+EEW2A/8KDb6Qye8OTHwkPt9Ptjdf8T7Im7difhU+ND14/pdPPYj99DnAyMaBmEMES14maxtPdQBIkmyrCjIQSWSrIEijwKKQiqUUMYSlpN9+Hyry2x/hkYEryfuTHi9yH3K4fX6zrHTd+Mnlj/YGjmHEYQ7+iMnigR/nKQ0ooRd6oXjOITHva77lE8DQ36wETz2xS+PyD1m67tNghuaTgkMSBJuUVmnMllBTlqhqrxSUmXc1sg1KisVaLkK1dSKThXc1wjRkUNRlSlVkX/xpaIoGm7IlBKtgjzFLbVAKaEVFPPIy5QWSiKNlL9Oy4XrhXIRReFQwn2N0tNnKC9hCfkXDUWSlpEfK4Q0gAprdVs54rypfSvjxx9+XXZ/C36XLG2tqH1lvvV9woGyjtUEcLzdbn7UAJrbbPPh7Fkj6fUt2oYMGHo6XwaMt9NeJObVVC/ydthGS9RY1mq0tNeI2GuJRn5+SX22Fq7P3uoFFXJVr1f1elWv8gX1StO5uNf+br36QWw4hhcM+OgPsWfjNg=="
+  },
+  "Counts": {
+    "MapPieces": 1502,
+    "Characters": 189,
+    "Assets": 752,
+    "Parts": 1233,
+    "Collisions": 34
+  },
+  "Containers": [
+    {
+      "List": "MapPieces",
+      "Path": "/map/m10_00_00_00/m2080B0A10.flver.dcx",
+      "Name": "m2080B0A10",
+      "Map": "m10_00_00_00",
+      "Models": [
+        "m2080B0A10"
+      ]
+    },
+    {
+      "List": "Assets",
+      "Path": "/obj/o0100.objbnd.dcx",
+      "Name": "o0100",
+      "Map": null,
+      "Models": [
+        "o0100",
+        "o0100_1"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/map/m10_00_00_00/m2080B0A10.flver.dcx|m2080B0A10",
+      "Mark": "m2080B0A10",
+      "Vanilla": "m2080B0A10",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/obj/o0100.objbnd.dcx|o0100",
+      "Mark": "o0100",
+      "Vanilla": "o0100",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": {
+        "Name": "o0100",
+        "Binder": null,
+        "Mark": "o0100"
+      },
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/obj/o0100.objbnd.dcx|o0100_1",
+      "Mark": "o0100_1",
+      "Vanilla": "o0100_1",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/obj/o0100.objbnd.dcx|o0100_1",
+          "Kind": "Move",
+          "Value": 1
+        },
+        {
+          "Model": "/obj/o0100.objbnd.dcx|o0100_1",
+          "Kind": "Dummy",
+          "Value": 100
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/obj/o0100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAADjsAAAOtRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7Va/b9tGFP7ujhJPP2wLHYp0IwwFaJJGohw0abyUsmVHRh1ZkBijnRRaOluMRdIgGbcJCtQoOnTM0qKj1qJL0L/Ae5eOHd1/oOjaycVRpKwoclAHbdLBH3DivV/3+A7ve9RKo3ZLv1O707oNhABSAL4jGMMAcESBIQF6AH6IZak/poCmAALAL7Es9UMGnKSBD+Q5ZCRL/XMGHGWBmwSokJEs9TkA+jzwTOYgI7mxXF5vNe+Ve1ZolTca5lqrtbVldj633VtLZW/nUdnTK7o++i3tDg6Ff6GQTuU1gkr9/S8ulmXpwiGlHds9u31gfXN7rYVN5EGhUeBhrCdT60UcfZysxF6InWb7z9ZFoIBCz8TCeX7SNuEncXp6ejr5LiP5v4XMkdTyKxnVdRI//0wMBGDxNn3OObLOxEdCB6CNrmMMyYkEU6UjD+CdqTNeB060SnAQRvzzoKMCPXqfpJjp3Ofjq7g3JuUEUj8pv9x/D+P+I2+y/16BHl7sp1ndZVCg9sr+PbuP5v+sfyWf5F6Lnzr9d/tX8uLt9W8HlTfQvwAbmtV7ugEU2rVPtpf0yodyzhrAR7WqWZ3OndSrTOmj4Rzt6In5WXPNAL41m2YLbxkG8JvZNlv9/ZbnhZviUAxWPTe0bFf46O9Xfd96gtBEWB0MvK4VelL7suvycsNyRG/b8m3LDdHfH1vqwjo4izWvw47s7dC33b1mGB0ndpPArucGodbtW/71kUH4wu2K3tbOI9GVcStWIMbCA9sNK7fx2A3sPVf0tKDv+SFktKxLNxvV+wWAUMqYoiCFNKFMBUcGWeSklM1jDvNYiO7hy/W22XInygjgdOQ3F04nsJ8KOJ2udWB17fBJ1e2tD6y9ANId3YEVBLJ+HMZlBFF1sRcOQh+OcNr2UzEO9MXuqvfYlX+ZZO6hubJVI7imFjiBBkpxg7MCZ2QRKbrI02wxn2a4qZIrnClFqKkiV9PFAldwVyWkgBRyacZ5GpnjrxVFUXGNcU7UIjIcN9JZzgkvIpdBhnGezcs0NHOVz2WvZudyyEmHPO6qnB89w9w85pE5NhRKF5AZKoQYQNGst+spYr2rfs/w80+/L9h/eH/RqrqcU7/R3/sxqoGbzWoNwMFGo/apAdQ2zLX7k71G4vEpxwYDtEK8XwC09+NZJPelWC/zNs3VuuRYMmrUeNbI2CuRhj0/h5/1C/OzszSDIZd8veTrJV/ZDL7yeC+/a/+Ur64XapbmeD0x+BshpOea"
+      },
+      "Unsaved": []
+    },
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/map/m10_00_00_00/m2080B0A10.flver.dcx|m2080B0A10",
+          "Kind": "Move",
+          "Value": 2
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/map/m10_00_00_00/m2080B0A10.flver.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAqAAAACvRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/MJcw1i8GHgYWBicGBiYEhggABGNIwKGuxhGCYvAFWEXT12MTBgYmBgYUJwBTBVOMDlkNSBwP////8juwXCpy0A2QHzywVGiL8eQOkPMAlGBgZmKJMNhzkgf8LUgIABAwODAiQ44GABUqCheZ2Bh4GBQQjNDHJALhjrMeQylDCkgNlGDAYMFgwGDE4MBgyODIZgl+EDjBhuww3qoWkHmQ8DIHFkPgQAAFweHt0="
+      },
+      "Unsaved": []
+    }
+  ]
+}
