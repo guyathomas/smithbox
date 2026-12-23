@@ -1,7 +1,8 @@
 # Port: lua-sim
 
-What the agent that wrote it reported. Package script-lua-sim: a battle goal read from an AI script, the situation it is in, what
-its acts and interrupts do, and the simulation that lets it fight.
+What the agent that wrote it reported, with the corrections of the one that checked it (`lua-sim-check.md`). Package
+script-lua-sim: a battle goal read from an AI script, the situation it is in, what its acts and interrupts do, and the simulation that
+lets it fight.
 
 ## Crate
 
@@ -63,14 +64,15 @@ param-bank as a dependency of this package, so no trait was needed there.
   allows 200. The terms of a sum or of `and` and `or` aren't levels, nor are the branches of an `elseif` chain: 1,000 of each give what the
   C# gives. 300 minus signs or `..` in a row don't: the C# still answers, and here the run is cut off. `evaluate` and
   `run_interrupt` say so in their last note, `LuaSimMessage::TooMuch`. `plan_act` and `plan_function` give the steps found until then.
-  An Activate with 100,000 conditions isn't cut off. The answers `update` asks the scene for in a cycle share one such limit.
+  An Activate with 100,000 conditions isn't cut off. `LuaSituation::new` reads the values of the script's own locals under the same
+  limits, and nothing says so when it is cut off there. The answers `update` asks the scene for in a cycle share one such limit.
 - At most 200,000 uses of SpEffects are listed for a goal, and a local's uses are noted on at most 200,000 inputs.
 - `LuaSimMessage::TooMuch` has the key `LUA_Situation_Too_Much`, which the C#'s texts don't have. It needs a text in
   `assets/Localization` when the editor is ported. In English: "The script does too much to be followed to its end".
 - Why a script has no battle goal is an error (`LuaNoBattleGoal`), what fired an interrupt an enum (`LuaFiredBy`), and the source of an
   animation offset a message. In the C# these are texts.
-- The scene and the character are arguments (`LuaWorld`) instead of properties. The simulation stops when there is no scene, where the
-  C# asks Viewer.Self.
+- The scene and the character are arguments (`LuaWorld`) instead of properties. The simulation stops and no interrupt fires when there
+  is no scene, where the C# asks Viewer.Self. See "For the packages on top" for what that wants of the caller.
 - `LuaNpc` holds what the row said when it was read, and the ids of the rows. The C#'s refers to the rows, so it sees edits of the
   NpcThinkParam row at once; `think_param` does here, too. The rest is read once in both.
 - A param field that doesn't fit an int counts as 0, where the C# throws an OverflowException.
@@ -95,6 +97,7 @@ LuaSituation::new(Arc<LuaBattleGoal>, Arc<LuaLibrary>)
     plan_function(&world, Option<ExprId>, target_distance, odds_act) -> Vec<LuaActStep>
     run_interrupt(&world, kind, sp_effect, target_distance) -> LuaInterruptResult
     scene_value(&world, query) / npc_value(&world, query) -> Option<LuaAnswer>
+    keep_values_of(&earlier)                                                      // the values of the inputs, after an edit
 LuaSituationInput { key, label, detail, line, kind: LuaInputKind, number, boolean, choice, choices, scene_query, npc_query, from_npc, … }
 trait LuaScene { distance, target_angle_from_self, self_angle_from_target }
 trait LuaNpcState { map_hit_radius, has_sp_effect, think_param, target_has_sp_effect, is_target_guarding, team_role }
@@ -133,7 +136,9 @@ LuaSimMessage, LuaNoBattleGoal, LuaFiredBy: key(), and arguments() for those tha
 - `are_effects_ready` is LuaTimeAct's answer, true when the effects of the TAE are turned off.
 - LuaBattleView evaluates again only when something it lists has changed, and plans an act when its row is drawn. A run can take a
   fraction of a second for a script made for it, so that is worth keeping.
-- A new situation takes over the values of the last one's inputs by their `key` (LuaBattleView.Rebuild). That isn't here.
+- After an edit, `keep_values_of` gives a new situation the values of the last one's inputs, as LuaBattleView.Rebuild does.
+- LuaBattleView gives its situation the viewer as the scene also when it shows no character. So pass a scene to `evaluate`, `plan_act`
+  and `scene_value` always, but none to the `update` of the simulation and the interrupts, and to `fire`, while there is no character.
 - None of the types implement serde's traits.
 
 ## Changed existing
@@ -151,13 +156,13 @@ sb-project, sb-settings, serde and serde_json.
 
 ## Tests
 
-`cargo test -p ed-lua --locked`: 24 passed, 6 in `tests/sim.rs`, 10 in `tests/sim_hostile.rs` and 8 in `tests/sim_npc.rs`.
+`cargo test -p ed-lua --locked`: 27 passed, 9 in `tests/sim.rs`, 10 in `tests/sim_hostile.rs` and 8 in `tests/sim_npc.rs`.
 `cargo test -p sb-lua --locked` still passes (20). `cargo clippy -p ed-lua -p sb-lua --all-targets --locked -- -D warnings` and
 `cargo fmt --all --check` are clean.
 
-Fixtures (475 KB, from `parity-app/Generators/ScriptLuaSim.cs`; a second run gave the same bytes):
+Fixtures (485 KB, from `parity-app/Generators/ScriptLuaSim.cs`; a second run gave the same bytes):
 
-- `goals.json`: 58 cases of 25 written scripts (3 of them twice) and 30 short random ones, with everything the C# says about each: the
+- `goals.json`: 62 cases of 29 written scripts (3 of them twice) and 30 short random ones, with everything the C# says about each: the
   goal with its acts, rows and SpEffects, the inputs, and for a few random situations the weights, chances, notes, answers of the
   scene and the character, the plan of every act and an interrupt. Both programs pick the inputs, scenes and characters with the same
   small random number generator. Two of the scripts end with the exception named under "C# bugs"; they are compared up to there.
@@ -173,7 +178,8 @@ Fixtures (475 KB, from `parity-app/Generators/ScriptLuaSim.cs`; a second run gav
 on a thread with 512 KB of stack. The tests take 4 to 11 s here.
 
 Of 134 small changes made to the code one at a time, 129 made a test fail. From reading them, the other 5 change nothing that can be
-seen. At first about 50 went unnoticed; 8 of the 25 written scripts were added for those.
+seen. At first about 50 went unnoticed; 8 of the 29 written scripts were added for those. The tests had more gaps than that says: of 45
+other changes the check made, 17 went unnoticed. 4 scripts and a test were added for them.
 
 Compared outside the repository, with the generator's own code writing what the C# says, and the Rust built from the committed code: no
 difference in
