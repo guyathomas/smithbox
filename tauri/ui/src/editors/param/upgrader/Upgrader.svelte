@@ -54,11 +54,6 @@
   <EmptyState title={t('PARAM_Upgrader_Not_Supported')} />
 {:else if upgrade}
   <div class="page">
-    {#if upgrade.isNeeded}
-      <p class="warning">
-        {t('PARAM_Upgrader_Version_Mismatch_Hint', upgrade.projectVersion, upgrade.gameVersion)}
-      </p>
-    {/if}
     <p class="hint">{t('PARAM_Upgrader_Hint')}</p>
 
     <h3>{t('PARAM_Upgrader_Header_Version')}</h3>
