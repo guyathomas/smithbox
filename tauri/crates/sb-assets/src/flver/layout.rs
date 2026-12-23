@@ -81,6 +81,13 @@ pub struct LayoutMember {
     pub index: i32,
 }
 
+/// With zeros, as a new one is in C#.
+impl Default for LayoutMember {
+    fn default() -> Self {
+        Self::new(LayoutType::Float1, LayoutSemantic::Position, 0)
+    }
+}
+
 impl LayoutMember {
     pub const NOT_STORED: i16 = i16::MIN;
 

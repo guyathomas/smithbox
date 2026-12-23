@@ -1,0 +1,1024 @@
+{
+  "Types": {
+    "SoulsFormats.FLVER+Dummy": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Forward",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Upward",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "ReferenceID",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "ParentBoneIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "AttachBoneIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "Color",
+          "Type": "Color",
+          "CanSet": true,
+          "Default": "0, 0, 0, 0"
+        },
+        {
+          "Name": "FollowAttachBone",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "UseUpwardVector",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk30",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk34",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+LayoutMember": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Stream",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "SpecialModifier",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Type",
+          "Type": "SoulsFormats.FLVER+LayoutType",
+          "CanSet": true,
+          "Default": "Float1"
+        },
+        {
+          "Name": "Semantic",
+          "Type": "SoulsFormats.FLVER+LayoutSemantic",
+          "CanSet": true,
+          "Default": "Position"
+        },
+        {
+          "Name": "Index",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Size",
+          "Type": "int",
+          "CanSet": false,
+          "Default": "4"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+Node": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Name",
+          "Type": "string",
+          "CanSet": true,
+          "Default": ""
+        },
+        {
+          "Name": "ParentIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "FirstChildIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "NextSiblingIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "PreviousSiblingIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "Translation",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Rotation",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Scale",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "1, 1, 1"
+        },
+        {
+          "Name": "BoundingBoxMin",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "BoundingBoxMax",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Flags",
+          "Type": "SoulsFormats.FLVER+Node+NodeFlags",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+Vertex": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "Position",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "BoneWeights",
+          "Type": "SoulsFormats.FLVER+VertexBoneWeights",
+          "CanSet": true,
+          "Default": "[0, 0, 0, 0]"
+        },
+        {
+          "Name": "BoneIndices",
+          "Type": "SoulsFormats.FLVER+VertexBoneIndices",
+          "CanSet": true,
+          "Default": "[0, 0, 0, 0]"
+        },
+        {
+          "Name": "Normal",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "NormalW",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "UVs",
+          "Type": "List<Vector3>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Tangents",
+          "Type": "List<Vector4>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Bitangent",
+          "Type": "Vector4",
+          "CanSet": true,
+          "Default": "0, 0, 0, 0"
+        },
+        {
+          "Name": "Colors",
+          "Type": "List<SoulsFormats.FLVER+VertexColor>",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+VertexBoneIndices": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Length",
+          "Type": "int",
+          "CanSet": false,
+          "Default": "4"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+VertexBoneWeights": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Length",
+          "Type": "int",
+          "CanSet": false,
+          "Default": "4"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+VertexColor": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "A",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "R",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "G",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "B",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Header",
+          "Type": "SoulsFormats.FLVER2+FLVERHeader",
+          "CanSet": true,
+          "Default": null
+        },
+        {
+          "Name": "Dummies",
+          "Type": "List<SoulsFormats.FLVER+Dummy>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Materials",
+          "Type": "List<SoulsFormats.FLVER2+Material>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "GXLists",
+          "Type": "List<SoulsFormats.FLVER2+GXList>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Nodes",
+          "Type": "List<SoulsFormats.FLVER+Node>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Meshes",
+          "Type": "List<SoulsFormats.FLVER2+Mesh>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "BufferLayouts",
+          "Type": "List<SoulsFormats.FLVER2+BufferLayout>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Skeletons",
+          "Type": "SoulsFormats.FLVER2+SkeletonSet",
+          "CanSet": true,
+          "Default": null
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+BufferLayout": {
+      "Base": null,
+      "Items": "SoulsFormats.FLVER+LayoutMember",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Size",
+          "Type": "int",
+          "CanSet": false,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+FLVERHeader": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BigEndian",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "Version",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "131092"
+        },
+        {
+          "Name": "BoundingBoxMin",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "BoundingBoxMax",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        },
+        {
+          "Name": "Unicode",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "true"
+        },
+        {
+          "Name": "Unk4A",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk4B",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "Unk4C",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk5C",
+          "Type": "byte",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk5D",
+          "Type": "byte",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk68",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "SpecialModifier",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk74",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+FaceSet": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Flags",
+          "Type": "SoulsFormats.FLVER2+FaceSet+FSFlags",
+          "CanSet": true,
+          "Default": "None"
+        },
+        {
+          "Name": "TriangleStrip",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "CullBackfaces",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "true"
+        },
+        {
+          "Name": "Unk06",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Indices",
+          "Type": "List<int>",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+GXItem": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "ID",
+          "Type": "string",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk04",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "100"
+        },
+        {
+          "Name": "Data",
+          "Type": "byte[0]",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+GXList": {
+      "Base": null,
+      "Items": "SoulsFormats.FLVER2+GXItem",
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "TerminatorID",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "2147483647"
+        },
+        {
+          "Name": "TerminatorLength",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+Material": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Name",
+          "Type": "string",
+          "CanSet": true,
+          "Default": ""
+        },
+        {
+          "Name": "MTD",
+          "Type": "string",
+          "CanSet": true,
+          "Default": ""
+        },
+        {
+          "Name": "Textures",
+          "Type": "List<SoulsFormats.FLVER2+Texture>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "GXIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "Index",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+Mesh": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "UseBoneWeights",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "Dynamic",
+          "Type": "byte",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "MaterialIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "NodeIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "BoneIndices",
+          "Type": "List<int>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "FaceSets",
+          "Type": "List<SoulsFormats.FLVER2+FaceSet>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "VertexBuffers",
+          "Type": "List<SoulsFormats.FLVER2+VertexBuffer>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Vertices",
+          "Type": "List<SoulsFormats.FLVER+Vertex>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "BoundingBox",
+          "Type": "SoulsFormats.FLVER2+Mesh+BoundingBoxes",
+          "CanSet": true,
+          "Default": null
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+Mesh+BoundingBoxes": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "Min",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "-3.4028235E+38, -3.4028235E+38, -3.4028235E+38"
+        },
+        {
+          "Name": "Max",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "3.4028235E+38, 3.4028235E+38, 3.4028235E+38"
+        },
+        {
+          "Name": "Unk",
+          "Type": "Vector3",
+          "CanSet": true,
+          "Default": "0, 0, 0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+SkeletonSet": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BaseSkeleton",
+          "Type": "List<SoulsFormats.FLVER2+SkeletonSet+Bone>",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "AllSkeletons",
+          "Type": "List<SoulsFormats.FLVER2+SkeletonSet+Bone>",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+SkeletonSet+Bone": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "ParentIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "FirstChildIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "NextSiblingIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "PreviousSiblingIndex",
+          "Type": "short",
+          "CanSet": true,
+          "Default": "-1"
+        },
+        {
+          "Name": "NodeIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+Texture": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "ParamName",
+          "Type": "string",
+          "CanSet": true,
+          "Default": ""
+        },
+        {
+          "Name": "Path",
+          "Type": "string",
+          "CanSet": true,
+          "Default": ""
+        },
+        {
+          "Name": "TilingScale",
+          "Type": "Vector2",
+          "CanSet": true,
+          "Default": "1, 1"
+        },
+        {
+          "Name": "TilingTypeU",
+          "Type": "SoulsFormats.FLVER2+Texture+TilingType",
+          "CanSet": true,
+          "Default": "None"
+        },
+        {
+          "Name": "TilingTypeV",
+          "Type": "SoulsFormats.FLVER2+Texture+TilingType",
+          "CanSet": true,
+          "Default": "None"
+        },
+        {
+          "Name": "Unk14",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk18",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "Unk1C",
+          "Type": "float",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+VertexBuffer": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": false,
+      "Fields": [
+        {
+          "Name": "EdgeCompressed",
+          "Type": "bool",
+          "CanSet": true,
+          "Default": "false"
+        },
+        {
+          "Name": "BufferIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        },
+        {
+          "Name": "LayoutIndex",
+          "Type": "int",
+          "CanSet": true,
+          "Default": "0"
+        }
+      ]
+    }
+  },
+  "Enums": {
+    "SoulsFormats.FLVER+LayoutSemantic": {
+      "Type": "uint",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Position",
+          "Value": 0
+        },
+        {
+          "Name": "BoneWeights",
+          "Value": 1
+        },
+        {
+          "Name": "BoneIndices",
+          "Value": 2
+        },
+        {
+          "Name": "Normal",
+          "Value": 3
+        },
+        {
+          "Name": "UV",
+          "Value": 5
+        },
+        {
+          "Name": "Tangent",
+          "Value": 6
+        },
+        {
+          "Name": "Bitangent",
+          "Value": 7
+        },
+        {
+          "Name": "VertexColor",
+          "Value": 10
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+LayoutType": {
+      "Type": "uint",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "Float1",
+          "Value": 0
+        },
+        {
+          "Name": "Float2",
+          "Value": 1
+        },
+        {
+          "Name": "Float3",
+          "Value": 2
+        },
+        {
+          "Name": "Float4",
+          "Value": 3
+        },
+        {
+          "Name": "Color",
+          "Value": 16
+        },
+        {
+          "Name": "UByte4",
+          "Value": 17
+        },
+        {
+          "Name": "Byte4",
+          "Value": 18
+        },
+        {
+          "Name": "UByte4Norm",
+          "Value": 19
+        },
+        {
+          "Name": "Byte4Norm",
+          "Value": 20
+        },
+        {
+          "Name": "Short2",
+          "Value": 21
+        },
+        {
+          "Name": "Short4",
+          "Value": 22
+        },
+        {
+          "Name": "UShort2",
+          "Value": 23
+        },
+        {
+          "Name": "UShort4",
+          "Value": 24
+        },
+        {
+          "Name": "Short4Norm",
+          "Value": 26
+        },
+        {
+          "Name": "Half2",
+          "Value": 45
+        },
+        {
+          "Name": "Half4",
+          "Value": 46
+        },
+        {
+          "Name": "Byte4E",
+          "Value": 47
+        },
+        {
+          "Name": "EdgeCompressed",
+          "Value": 240
+        }
+      ]
+    },
+    "SoulsFormats.FLVER+Node+NodeFlags": {
+      "Type": "int",
+      "Flags": true,
+      "Options": [
+        {
+          "Name": "Disabled",
+          "Value": 1
+        },
+        {
+          "Name": "DummyOwner",
+          "Value": 2
+        },
+        {
+          "Name": "Mesh",
+          "Value": 4
+        },
+        {
+          "Name": "Bone",
+          "Value": 8
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+FaceSet+FSFlags": {
+      "Type": "uint",
+      "Flags": true,
+      "Options": [
+        {
+          "Name": "None",
+          "Value": 0
+        },
+        {
+          "Name": "LodLevel1",
+          "Value": 16777216
+        },
+        {
+          "Name": "LodLevel2",
+          "Value": 33554432
+        },
+        {
+          "Name": "LodLevelEx",
+          "Value": 67108864
+        },
+        {
+          "Name": "EdgeCompressed",
+          "Value": 1073741824
+        },
+        {
+          "Name": "MotionBlur",
+          "Value": 2147483648
+        }
+      ]
+    },
+    "SoulsFormats.FLVER2+Texture+TilingType": {
+      "Type": "byte",
+      "Flags": false,
+      "Options": [
+        {
+          "Name": "None",
+          "Value": 0
+        },
+        {
+          "Name": "Repeat",
+          "Value": 1
+        },
+        {
+          "Name": "MirrorRepeat",
+          "Value": 2
+        },
+        {
+          "Name": "Clamp",
+          "Value": 3
+        },
+        {
+          "Name": "Border",
+          "Value": 4
+        },
+        {
+          "Name": "MirrorOnce",
+          "Value": 5
+        }
+      ]
+    }
+  }
+}
