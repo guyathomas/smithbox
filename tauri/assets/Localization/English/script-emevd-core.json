@@ -1,0 +1,7 @@
+{
+  "Entries": [
+    { "Key": "EMEVD_History_Edit_Argument", "Text": "Edit Argument" },
+    { "Key": "EMEVD_History_Change_Parameter", "Text": "Change Parameter" },
+    { "Key": "EMEVD_History_Change_Rest", "Text": "Change Rest Behavior" }
+  ]
+}
