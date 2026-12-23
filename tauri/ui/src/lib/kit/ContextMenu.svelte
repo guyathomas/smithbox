@@ -1,5 +1,5 @@
-<!-- The menu of whatever is inside, by a right click, Shift+F10 or the menu key. A field that is being typed in keeps the
-     menu of the system. -->
+<!-- The menu of whatever is inside, by a right click, Shift+F10 or the menu key. A field that has the focus keeps the menu of
+     the system. -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import { isTextEntry } from './focus'
@@ -12,10 +12,12 @@
     /** Asked when the menu opens. An empty one opens nothing. */
     items: (event: MouseEvent) => MenuItem[]
     label: string
+    /** The keys open this menu also in a field: what is in the menu of the system has keys of its own. */
+    fields?: boolean
     children: Snippet
   }
 
-  let { items, label, children }: Props = $props()
+  let { items, label, fields = false, children }: Props = $props()
 
   let open = $state(false)
   let entries = $state.raw<MenuItem[]>([])
@@ -23,12 +25,13 @@
 
   function show(event: MouseEvent) {
     const target = event.target as Element
-    if (isTextEntry(target) && target === document.activeElement) return
+    const isByKey = event.button !== 2
+    if (isTextEntry(target) && target === document.activeElement && !(fields && isByKey)) return
     event.preventDefault()
     event.stopPropagation()
     entries = items(event)
     const box = target.getBoundingClientRect()
-    anchor = event.button === 2 && (event.clientX || event.clientY) ? pointAnchor(event.clientX, event.clientY) : box
+    anchor = !isByKey && (event.clientX || event.clientY) ? pointAnchor(event.clientX, event.clientY) : box
     open = entries.length > 0
   }
 </script>
