@@ -3,6 +3,7 @@
  * the `draggable` attribute (architecture/ui.md §3).
  */
 import type { Attachment } from 'svelte/attachments'
+import { endPress } from './steady'
 
 export interface DragMove {
   /** The way from where the button went down, in pixels. */
@@ -99,6 +100,7 @@ function follow(element: HTMLElement, options: DragOptions, first: PointerEvent,
 
   function begin() {
     moving = true
+    endPress()
     carried = options.data?.(first)
     // The pointer stays with this element also outside the window
     if (element.isConnected) element.setPointerCapture(first.pointerId)

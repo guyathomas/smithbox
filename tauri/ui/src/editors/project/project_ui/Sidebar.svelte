@@ -108,7 +108,9 @@
   >
     {#if isOpen && project.open === shell.selected}<span class="marker"><Icon name="Circle" /></span>{/if}
     <span class="kit-cut">{name || guid}</span>
-    {#if inOpen}<span class="short">({t(`EDITOR_Short_Project_Type_${project.gameFolder}`)})</span>{/if}
+    {#if inOpen}<span class="short">
+        ({t(`EDITOR_Short_Project_Type_${project.gameFolder === 'NONE' ? 'Undefined' : project.gameFolder}`)})
+      </span>{/if}
     {#if editor.drafts.has(guid)}<span class="draft" role="img" aria-label={t('KIT_Unsaved')}></span>{/if}
   </button>
 {/snippet}

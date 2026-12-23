@@ -5,7 +5,7 @@
 import { SvelteMap } from 'svelte/reactivity'
 import { onDestroy } from 'svelte'
 import { ApiError, onEvent, projectApi, startAppTask, type OpenProjectInfo, type ProjectId } from '$lib/api'
-import { finishEdits, t } from '$lib/kit'
+import { confirm, finishEdits, t } from '$lib/kit'
 import type { ListedProject } from '../../bindings/sb-core/app_host'
 import { editorInfo } from './editors'
 import { groupBy } from './group'
@@ -196,7 +196,30 @@ export const removeProject = ({ configuration: { guid, name }, open }: ListedPro
     (discard) => startAppTask('project/remove', { guid, discard }).done,
   )
 
-export const exitProgram = () =>
-  guarded('Exit', shell.open.map(subject), (discard) => startAppTask('app/exit', { discard }).done)
+const exit = (discard: boolean) => startAppTask('app/exit', { discard }).done
+
+export async function exitProgram(): Promise<boolean> {
+  try {
+    return await guarded('Exit', shell.open.map(subject), exit)
+  } catch (reason) {
+    const error = ApiError.from(reason)
+    if (error.code === 'Cancelled' || busy) return false
+    report(reason)
+    // A failure must not keep the window open for ever. The C# program then closes without asking
+    busy = true
+    try {
+      const agreed = await confirm({
+        title: t('SHELL_Exit'),
+        text: t('SHELL_Exit_Failed', error.message),
+        accept: t('UNSAVED_Action_Discard_Exit'),
+        danger: true,
+      })
+      if (agreed) await exit(true)
+      return agreed
+    } finally {
+      busy = false
+    }
+  }
+}
 
 export const watchClosing = () => onEvent('close-requested', () => void exitProgram().catch(report))

@@ -100,7 +100,7 @@
 
   function key(event: KeyboardEvent) {
     // Nothing gets out to what is behind. Only what the dialog itself doesn't need
-    if (event.key === 'Escape' && !event.isComposing) {
+    if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) {
       event.preventDefault()
       // It may be inside another dialog
       event.stopPropagation()

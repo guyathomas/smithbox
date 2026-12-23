@@ -27,7 +27,8 @@ export function finishEdits() {
 document.addEventListener(
   'pointerdown',
   (event) => {
-    if (event.button === 0 && (event.target as Element | null)?.closest?.('[data-cancel]')) active?.cancel()
+    if (event.button === 0 && (event.target as Element | null)?.closest?.('[data-cancel]:not([aria-disabled])'))
+      active?.cancel()
   },
   true,
 )

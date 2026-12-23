@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { page, userEvent, type Locator } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { tick } from 'svelte'
+import { ApiError } from '$lib/api'
 import { fakeLists } from '$lib/kit/testing'
 import { setTexts, startKit } from '$lib/kit'
 import type { KeybindId } from '../../../bindings/sb-settings/settings'
@@ -286,6 +287,52 @@ test('nothing unsaved needs no question, and an edit between question and answer
   await button('Cancel').click()
   expect(await done).toBe(false)
   expect(program.open.length).toBe(1)
+})
+
+test('a check that fails doesn’t keep the program open', async () => {
+  await start((program) => program.addProject('One'))
+  program.mock.use({
+    'files/unsaved': () => {
+      throw new ApiError({ code: 'Internal', message: 'No answer', details: null })
+    },
+  })
+  const dialog = page.getByRole('dialog', { name: 'Exit' })
+  program.mock.emit({ kind: 'close-requested' })
+  await contains(dialog, 'No answer')
+  // Still one question
+  expect(await exitProgram()).toBe(false)
+  await button('Cancel').click()
+  await expect.element(dialog).not.toBeInTheDocument()
+  expect(program.exited).toBe(false)
+  const exited = exitProgram()
+  await dialog.getByRole('button', { name: texts.UNSAVED_Action_Discard_Exit }).click()
+  expect(await exited).toBe(true)
+  expect(program.exited).toBe(true)
+})
+
+test('an older list of projects doesn’t close what was opened meanwhile', async () => {
+  await start()
+  const answers: (() => void)[] = []
+  const old = { projects: [], open: [], selected: null, loading: null }
+  program.mock.use({
+    'project/list': () =>
+      new Promise((resolve) => {
+        const now = answers.length ? { ...old, open: program.open, selected: program.selected } : old
+        answers.push(() => resolve(now))
+      }),
+  })
+  const first = shell.refreshProjects()
+  await vi.waitFor(() => expect(answers).toHaveLength(1))
+  const { id } = program.addProject('One')
+  program.changed()
+  await vi.waitFor(() => expect(answers).toHaveLength(2))
+  answers[1]!()
+  await vi.waitFor(() => expect(shell.available).toHaveLength(1))
+  await show('param', 'param/rows@0')
+  answers[0]!()
+  await first
+  expect(shell.open.map((project) => project.id)).toEqual([id])
+  expect(panel('param/rows@0')).not.toBeNull()
 })
 
 test('two projects are open at once, each with its own panels', async () => {

@@ -18,13 +18,15 @@
 
   let { checked, mixed = false, target, onchange, label, disabled = false, tip, children }: Props = $props()
 
-  let sent = $state.raw<{ checked: boolean; base: boolean }>()
-  const shown = $derived(sent && sent.base === checked ? sent.checked : checked)
+  let sent = $state.raw<{ checked: boolean; base: boolean; about: string }>()
+  const about = $derived(JSON.stringify(target))
+  const waiting = $derived(sent && sent.base === checked && sent.about === about ? sent : undefined)
+  const shown = $derived(waiting?.checked ?? checked)
   const text = $derived([tip, typeof disabled === 'string' ? disabled : ''].filter(Boolean).join('\n\n'))
 
   async function change(event: Event & { currentTarget: HTMLInputElement }) {
     const box = event.currentTarget
-    const mine = (sent = { checked: box.checked, base: checked })
+    const mine = (sent = { checked: box.checked, base: checked, about })
     try {
       const result = onchange?.(box.checked, $state.snapshot(target) as T)
       if (result instanceof Promise) {
@@ -46,7 +48,7 @@
     type="checkbox"
     class="kit-check"
     checked={shown}
-    indeterminate={mixed && !sent}
+    indeterminate={mixed && !waiting}
     aria-label={label}
     aria-disabled={disabled ? 'true' : undefined}
     onclick={(event) => disabled && event.preventDefault()}

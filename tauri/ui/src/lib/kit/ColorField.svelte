@@ -5,6 +5,7 @@
   import { t } from './backend.svelte'
   import { fromHex, fromHsv, toCss, toHex, toHsv, type Color, type Hsv } from './color'
   import { drag } from './drag'
+  import { finishEdits } from './edit.svelte'
   import { latest } from './latest'
   import Popup from './Popup.svelte'
   import TextField from './TextField.svelte'
@@ -30,7 +31,8 @@
   /** The hue is kept by itself: a grey has none, and it would jump. */
   let hsv = $state<Hsv>({ h: 0, s: 0, v: 0 })
   let a = $state(1)
-  let changed = $state(false)
+  /** What was picked. No state: while the component is taken down, state reads as it was before. */
+  let last: Color | undefined
   let held: { target: T; start: Color } | undefined
 
   const picked = $derived(fromHsv(hsv, a))
@@ -42,25 +44,32 @@
     held = { target: $state.snapshot(target) as T, start: { ...value } }
     hsv = toHsv(value)
     a = value.a
-    changed = false
+    last = undefined
     open = true
   }
 
   function pick(next: Partial<Hsv>, nextAlpha = a) {
     const inside = (part: number) => Math.max(0, Math.min(part, 1))
-    hsv = { h: Math.max(0, Math.min(next.h ?? hsv.h, 359.9)), s: inside(next.s ?? hsv.s), v: inside(next.v ?? hsv.v) }
+    const now = {
+      h: Math.max(0, Math.min(next.h ?? hsv.h, 359.9)),
+      s: inside(next.s ?? hsv.s),
+      v: inside(next.v ?? hsv.v),
+    }
+    hsv = now
     a = inside(nextAlpha)
-    changed = true
-    if (held) live.call(fromHsv(hsv, a), held.target)
+    last = fromHsv(now, inside(nextAlpha))
+    if (held) live.call(last, held.target)
   }
 
   function finish() {
+    // What is typed in the picker belongs to the colour
+    if (held) finishEdits()
     const done = held
     held = undefined
     open = false
     live.clear()
-    if (done && changed) void oncommit?.(fromHsv(hsv, a), done.target)
-    changed = false
+    if (done && last) void oncommit?.(last, done.target)
+    last = undefined
   }
 
   function closed(reason: string) {
@@ -68,8 +77,8 @@
     const done = held
     held = undefined
     live.clear()
-    if (done && changed) oncancel?.(done.target)
-    changed = false
+    if (done && last) oncancel?.(done.target)
+    last = undefined
   }
 
   function hex(text: string) {
@@ -83,19 +92,19 @@
     const box = square.getBoundingClientRect()
     pick({ s: (x - box.left) / box.width, v: 1 - (y - box.top) / box.height })
   }
-  let start: { hsv: Hsv; changed: boolean } | undefined
+  let start: { hsv: Hsv; last: Color | undefined } | undefined
   const dragging = drag({
     threshold: 0,
     cursor: 'crosshair',
     start: (event) => {
-      start = { hsv: { ...hsv }, changed }
+      start = { hsv: { ...hsv }, last }
       pickAt(event.clientX, event.clientY)
     },
     move: ({ x, y }) => pickAt(x, y),
     cancel: () => {
       if (!start) return
       pick(start.hsv)
-      changed = start.changed
+      last = start.last
     },
   })
 
