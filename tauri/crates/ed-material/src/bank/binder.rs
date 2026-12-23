@@ -113,6 +113,12 @@ impl MaterialFile {
         self.saved.as_ref().filter(|saved| saved.saves == binder.saves).map(|saved| &saved.place)
     }
 
+    pub(super) fn change(&mut self, change: &mut Change, touched: &mut Touched) -> Option<Change> {
+        let Content::Material(material) = &mut self.content else { return None };
+        let entries = self.entries.get_or_insert_with(|| Box::new(EntryIds::new(material)));
+        entries.change(Arc::make_mut(material), change, touched)
+    }
+
     fn update(&mut self, saves: u32) {
         let is_saved =
             |saved: &Saved| saved.saves == saves && saved.place.key == self.key && saved.content.is_same(&self.content);
@@ -154,11 +160,8 @@ impl Binder {
     }
 
     pub(super) fn change(&mut self, index: usize, change: &mut Change, touched: &mut Touched) -> Option<Change> {
-        let file = &mut self.files[index];
-        let Content::Material(material) = &mut file.content else { return None };
-        let entries = file.entries.get_or_insert_with(|| Box::new(EntryIds::new(material)));
-        let back = entries.change(Arc::make_mut(material), change, touched)?;
-        file.update(self.saves);
+        let back = self.files[index].change(change, touched)?;
+        self.files[index].update(self.saves);
         Some(back)
     }
 
@@ -191,8 +194,9 @@ impl Binder {
         self.files.remove(index)
     }
 
-    /// Notes that the files of `written`, a copy of this binder from before, are on the disk now, in this order.
-    pub(super) fn saved(&mut self, written: &Self) {
+    /// Notes that the files of `written`, a copy of this binder from before, are on the disk now, in this order. Those that
+    /// were removed since are in `gone`.
+    pub(super) fn saved<'a>(&'a mut self, written: &Self, gone: impl Iterator<Item = &'a mut MaterialFile>) {
         self.saves += 1;
         self.is_own = true;
         let mut places = Places::default();
@@ -202,7 +206,7 @@ impl Binder {
             (file.id, saved)
         };
         let mut saved: HashMap<_, _> = written.files.iter().map(on_disk).collect();
-        for file in &mut self.files {
+        for file in self.files.iter_mut().chain(gone) {
             file.saved = saved.remove(&file.id);
             file.update(self.saves);
         }

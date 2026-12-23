@@ -41,6 +41,8 @@ pub struct MaterialBank {
     game: ProjectType,
     /// The MTDs before the MATBINs, each in the order in which their names override each other.
     binders: Vec<Binder>,
+    /// Files that were removed, with their binder: steps of other views can still change them before they come back.
+    gone: HashMap<u32, (DocId, MaterialFile)>,
     lookup: OnceLock<Lookup>,
 }
 
@@ -64,7 +66,7 @@ struct Named {
 
 impl MaterialBank {
     fn new(game: ProjectType, binders: Vec<Binder>) -> Self {
-        Self { game, binders, lookup: OnceLock::new() }
+        Self { game, binders, gone: HashMap::new(), lookup: OnceLock::new() }
     }
 
     pub fn binders(&self) -> &[Binder] {
@@ -156,24 +158,38 @@ impl MaterialBank {
         self.named(source, name).map_or(0, |named| named.binders.len())
     }
 
+    /// The document of the binder that a file is in, or was in before it was removed.
+    pub(crate) fn doc_of(&self, file: u32) -> Option<DocId> {
+        self.find(file).map(|(binder, ..)| binder.doc).or_else(|| Some(self.gone.get(&file)?.0))
+    }
+
     /// Changes a material and gives the change that takes it back, for the same entry when that has moved since. Only
     /// actions call this and the next ones; one that fails has changed nothing.
     pub(crate) fn change(&mut self, file: u32, change: &mut Change, touched: &mut Touched) -> Result<Change> {
-        let (binder, index) = *self.lookup().places.get(&file).ok_or_else(gone)?;
-        let gone = || AppError::not_found("What this changes isn't in the material any more");
-        self.binders[binder].change(index, change, touched).ok_or_else(gone)
+        let place = self.lookup().places.get(&file).copied();
+        let back = match (place, self.gone.get_mut(&file)) {
+            (Some((binder, index)), _) => self.binders[binder].change(index, change, touched),
+            (None, Some((_, file))) if touched.is_known() => file.change(change, touched),
+            _ => return Err(gone()),
+        };
+        back.ok_or_else(|| AppError::not_found("What this changes isn't in the material any more"))
     }
 
     /// Gives a file another name and gives the old one.
     pub(crate) fn rename(&mut self, file: u32, key: Arc<str>) -> Result<Arc<str>> {
-        let (binder, index) = *self.lookup().places.get(&file).ok_or_else(gone)?;
+        let place = self.lookup().places.get(&file).copied();
         self.lookup = OnceLock::new();
-        Ok(self.binders[binder].rename(index, key))
+        match (place, self.gone.get_mut(&file)) {
+            (Some((binder, index)), _) => Ok(self.binders[binder].rename(index, key)),
+            (None, Some((_, file))) => Ok(std::mem::replace(&mut file.key, key)),
+            (None, None) => Err(gone()),
+        }
     }
 
     /// Behind the end is the end: steps of other views can have removed files since the index was taken.
     pub(crate) fn insert(&mut self, doc: DocId, index: usize, file: MaterialFile) -> Result<()> {
         let binder = self.binders.iter_mut().find(|binder| binder.doc == doc).ok_or_else(gone)?;
+        let file = self.gone.remove(&file.id).map_or(file, |(_, file)| file);
         binder.insert(index.min(binder.files().len()), file);
         self.lookup = OnceLock::new();
         Ok(())
@@ -183,7 +199,9 @@ impl MaterialBank {
         let (at, index) = *self.lookup().places.get(&file).ok_or_else(gone)?;
         self.lookup = OnceLock::new();
         let binder = &mut self.binders[at];
-        Ok((binder.doc, index, binder.remove(index)))
+        let removed = binder.remove(index);
+        self.gone.insert(file, (binder.doc, removed.clone()));
+        Ok((binder.doc, index, removed))
     }
 }
 

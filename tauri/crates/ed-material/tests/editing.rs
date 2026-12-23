@@ -743,7 +743,7 @@ fn a_step_finds_its_entry_after_steps_of_another_view() {
     undo_in(&world, 1).unwrap();
     assert_eq!(values(&world, file), begin);
 
-    // What the other view removed or replaced has to come back first
+    // What the other view removed or replaced is changed where it waits to come back
     let material = world.get("material/file/json", json!({ "file": file }));
     let others: [&dyn Fn(); 3] = [&|| remove(1, 1), &|| paste(1, 1, true), &|| {
         world.run("material/file/paste", json!({ "view": 1, "file": file, "text": material }));
@@ -752,12 +752,32 @@ fn a_step_finds_its_entry_after_steps_of_another_view() {
         set_param(&world, 0, file, 1, "20");
         other();
         let before = values(&world, file);
-        assert_eq!(code(undo_in(&world, 0)), ErrorCode::NotFound);
+        undo_in(&world, 0).unwrap();
         assert_eq!(values(&world, file), before);
         undo_in(&world, 1).unwrap();
-        undo_in(&world, 0).unwrap();
         assert_eq!(values(&world, file), begin);
+        world.redo();
+        assert_eq!(values(&world, file), "a=1 b=20 c=3 d=4");
+        undo_in(&world, 0).unwrap();
     }
+
+    // One that was added can only go when it is there
+    paste(0, 2, false);
+    remove(1, 2);
+    assert_eq!(code(undo_in(&world, 0)), ErrorCode::NotFound);
+    assert_eq!(values(&world, file), begin);
+    undo_in(&world, 1).unwrap();
+    undo_in(&world, 0).unwrap();
+    assert_eq!(values(&world, file), begin);
+
+    // A step of a view can always be taken back when what it changed was added by another one, and went with that
+    paste(0, 0, false);
+    set_param(&world, 1, file, 0, "10");
+    undo_in(&world, 0).unwrap();
+    set_param(&world, 0, file, 0, "5");
+    undo_in(&world, 1).unwrap();
+    undo_in(&world, 0).unwrap();
+    assert_eq!(values(&world, file), begin);
 }
 
 #[test]

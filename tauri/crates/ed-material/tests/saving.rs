@@ -232,6 +232,28 @@ fn an_edit_during_a_save_stays_unsaved() {
     assert_eq!(written("c1000_Body.matbin"), signature(&common::read(&body_bytes)));
 }
 
+/// It is on the disk then, so nothing is unsaved when it comes back.
+#[test]
+fn a_file_that_is_deleted_during_a_save_comes_back_saved() {
+    let world = project("er");
+    let body = matbin(&world, "c1000_Body");
+    set_shader(&world, matbin(&world, "Glow"), "other");
+    let (host, id) = (Arc::downgrade(&world.host), world.id);
+    let args = Mutex::new(Some(json!({ "view": 0, "file": body })));
+    hook(&world, move |_| match args.lock().take() {
+        Some(args) => {
+            let call = Call { name: "material/file/delete".to_owned(), project: Some(id), args };
+            host.upgrade().unwrap().call(call).map(drop)
+        }
+        None => Ok(()),
+    });
+    assert!(world.save().failed.is_empty());
+    assert_eq!(world.unsaved().len(), 1);
+    world.undo();
+    assert!(world.unsaved().is_empty());
+    assert!(world.read(|_, bank| !bank.find(body).unwrap().2.is_modified()));
+}
+
 #[test]
 fn loading_waits_for_a_save() {
     let world = Arc::new(project("er"));

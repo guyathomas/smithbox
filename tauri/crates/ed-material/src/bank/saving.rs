@@ -68,9 +68,10 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         let (name, doc, path, saved) =
             (binder.path.relative().to_owned(), binder.doc, binder.path.clone(), binder.clone());
         PendingFile::new(name, vec![doc], vec![path], move |files| save.run(files, &binder)).on_saved(move |project| {
-            let bank = project.parts.get_mut::<MaterialBank>().ok();
-            if let Some(binder) = bank.and_then(|bank| bank.binders.iter_mut().find(|binder| binder.doc == doc)) {
-                binder.saved(&saved);
+            let Ok(bank) = project.parts.get_mut::<MaterialBank>() else { return };
+            if let Some(binder) = bank.binders.iter_mut().find(|binder| binder.doc == doc) {
+                let gone = bank.gone.values_mut().filter(|(of, _)| *of == doc).map(|(_, file)| file);
+                binder.saved(&saved, gone);
             }
         })
     };

@@ -4,7 +4,7 @@ use std::sync::Arc;
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
 
 use super::MaterialViews;
-use crate::bank::{MaterialBank, MaterialFile, Touched, EDITOR};
+use crate::bank::{gone, MaterialBank, MaterialFile, Touched, EDITOR};
 use crate::material::Change;
 
 /// One step of the Material Editor. Each of its changes takes the place of what it replaces, so that the action always
@@ -38,15 +38,15 @@ impl FileChange {
 
     /// Makes the change and becomes the one that takes it back. After an error neither has happened.
     fn flip(&mut self, bank: &mut MaterialBank, touched: &mut Touched) -> Result<DocId> {
-        let doc = |bank: &MaterialBank, file| bank.find(file).map_or(DocId(0), |(binder, ..)| binder.doc);
+        let doc = |bank: &MaterialBank, file| bank.doc_of(file).ok_or_else(gone);
         Ok(match self {
             Self::Content(file, change) => {
                 *change = bank.change(*file, change, touched)?;
-                doc(bank, *file)
+                doc(bank, *file)?
             }
             Self::Rename(file, key) => {
                 *key = bank.rename(*file, key.clone())?;
-                doc(bank, *file)
+                doc(bank, *file)?
             }
             Self::Insert(doc, index, file) => {
                 let (doc, id) = (*doc, file.id);
