@@ -1,0 +1,527 @@
+{
+  "Folder": [
+    "c2010.anibnd.dcx",
+    "c2010_div01.anibnd.dcx",
+    "C2010_Div00.anibnd",
+    "c2010_a.anibnd.dcx",
+    "c2010_B.anibnd.dcx",
+    "c2010_.anibnd",
+    "c20101.anibnd.dcx",
+    "c2010.chrbnd.dcx",
+    "c2010.anibnd",
+    "xc2010.anibnd",
+    "c2010x_a.anibnd",
+    "c2010_a.b.anibnd.dcx",
+    "c2010_a_b.anibnd.dcx",
+    "c2010_aab.anibnd.dcx",
+    "c2010.anibnd.dcx.bak",
+    "c0000.anibnd.dcx",
+    "c0000_a00_hi.anibnd.dcx",
+    "c0000_a00_lo.anibnd.dcx",
+    "c0000_a100_hi.anibnd.dcx",
+    "c2010_éa.anibnd.dcx",
+    "c2010_ßa.anibnd.dcx",
+    "c2010_ıa.anibnd.dcx",
+    "c2010_ſa.anibnd.dcx",
+    "c2010_\uD83D\uDE00.anibnd.dcx",
+    "c2010_ａa.anibnd.dcx"
+  ],
+  "Binders": [
+    {
+      "Model": "c2010",
+      "Files": [
+        "/chr/c2010.anibnd.dcx",
+        "/chr/c2010_.anibnd",
+        "/chr/c2010_a.anibnd.dcx",
+        "/chr/c2010_a.b.anibnd.dcx",
+        "/chr/c2010_B.anibnd.dcx",
+        "/chr/c2010_éa.anibnd.dcx",
+        "/chr/c2010_ßa.anibnd.dcx",
+        "/chr/c2010_ıa.anibnd.dcx",
+        "/chr/c2010_ſa.anibnd.dcx",
+        "/chr/c2010_ａa.anibnd.dcx",
+        "/chr/c2010_\uD83D\uDE00.anibnd.dcx",
+        "/chr/c2010_aab.anibnd.dcx",
+        "/chr/c2010_a_b.anibnd.dcx",
+        "/chr/C2010_Div00.anibnd",
+        "/chr/c2010_div01.anibnd.dcx"
+      ]
+    },
+    {
+      "Model": "C2010",
+      "Files": [
+        "/chr/c2010.anibnd.dcx",
+        "/chr/c2010_.anibnd",
+        "/chr/c2010_a.anibnd.dcx",
+        "/chr/c2010_a.b.anibnd.dcx",
+        "/chr/c2010_B.anibnd.dcx",
+        "/chr/c2010_éa.anibnd.dcx",
+        "/chr/c2010_ßa.anibnd.dcx",
+        "/chr/c2010_ıa.anibnd.dcx",
+        "/chr/c2010_ſa.anibnd.dcx",
+        "/chr/c2010_ａa.anibnd.dcx",
+        "/chr/c2010_\uD83D\uDE00.anibnd.dcx",
+        "/chr/c2010_aab.anibnd.dcx",
+        "/chr/c2010_a_b.anibnd.dcx",
+        "/chr/C2010_Div00.anibnd",
+        "/chr/c2010_div01.anibnd.dcx"
+      ]
+    },
+    {
+      "Model": "c0000",
+      "Files": [
+        "/chr/c0000.anibnd.dcx",
+        "/chr/c0000_a00_hi.anibnd.dcx",
+        "/chr/c0000_a00_lo.anibnd.dcx",
+        "/chr/c0000_a100_hi.anibnd.dcx"
+      ]
+    },
+    {
+      "Model": "c3000",
+      "Files": []
+    },
+    {
+      "Model": "c.010",
+      "Files": []
+    }
+  ],
+  "Sets": [
+    {
+      "Model": "c2041",
+      "Character": [
+        "c2041",
+        "c2040",
+        "c2000"
+      ],
+      "Asset": [
+        "c2041"
+      ]
+    },
+    {
+      "Model": "C2040",
+      "Character": [
+        "C2040",
+        "C2000"
+      ],
+      "Asset": [
+        "C2040"
+      ]
+    },
+    {
+      "Model": "c2000",
+      "Character": [
+        "c2000"
+      ],
+      "Asset": [
+        "c2000"
+      ]
+    },
+    {
+      "Model": "c0000",
+      "Character": [
+        "c0000"
+      ],
+      "Asset": [
+        "c0000"
+      ]
+    },
+    {
+      "Model": "c1230",
+      "Character": [
+        "c1230",
+        "c1200"
+      ],
+      "Asset": [
+        "c1230"
+      ]
+    },
+    {
+      "Model": "c123",
+      "Character": [
+        "c123"
+      ],
+      "Asset": [
+        "c123"
+      ]
+    },
+    {
+      "Model": "c12345",
+      "Character": [
+        "c12345"
+      ],
+      "Asset": [
+        "c12345"
+      ]
+    },
+    {
+      "Model": "x1234",
+      "Character": [
+        "x1234"
+      ],
+      "Asset": [
+        "x1234"
+      ]
+    },
+    {
+      "Model": "c12a4",
+      "Character": [
+        "c12a4"
+      ],
+      "Asset": [
+        "c12a4"
+      ]
+    },
+    {
+      "Model": "",
+      "Character": [
+        ""
+      ],
+      "Asset": [
+        ""
+      ]
+    }
+  ],
+  "Nested": [
+    {
+      "Files": [],
+      "Index": -1
+    },
+    {
+      "Files": [
+        "a.flver"
+      ],
+      "Index": -1
+    },
+    {
+      "Files": [
+        "N:\\a\\AEG001_420_1.anibnd",
+        "N:\\a\\aeg001_420.ANIBND.dcx",
+        "x.anibnd"
+      ],
+      "Index": 1
+    },
+    {
+      "Files": [
+        "N:\\aeg001_420.anibnd\\b.flver",
+        "c.anibnd_old",
+        "aeg001_420.anibnd"
+      ],
+      "Index": 2
+    },
+    {
+      "Files": [
+        "AEG001_420.flver",
+        "b.anibnd"
+      ],
+      "Index": 1
+    }
+  ],
+  "Animations": [
+    {
+      "Game": "DES",
+      "Id": -1,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": -1,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": -1,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 0,
+      "Name": "a.hkx",
+      "Is": true
+    },
+    {
+      "Game": "DES",
+      "Id": 0,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 0,
+      "Name": "A.HKX.dcx",
+      "Is": true
+    },
+    {
+      "Game": "DES",
+      "Id": 999999,
+      "Name": "a.hkx",
+      "Is": true
+    },
+    {
+      "Game": "DES",
+      "Id": 999999,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 999999,
+      "Name": "A.HKX.dcx",
+      "Is": true
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 999999999,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 999999999,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 999999999,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000000,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000000,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 1000000000,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 2147483647,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 2147483647,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "DES",
+      "Id": 2147483647,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": -1,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": -1,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": -1,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 0,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 0,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 0,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999999,
+      "Name": "a.hkx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999999,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 999999999,
+      "Name": "A.HKX.dcx",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000000,
+      "Name": "a.hkx",
+      "Is": true
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000000,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 1000000000,
+      "Name": "A.HKX.dcx",
+      "Is": true
+    },
+    {
+      "Game": "ER",
+      "Id": 2147483647,
+      "Name": "a.hkx",
+      "Is": true
+    },
+    {
+      "Game": "ER",
+      "Id": 2147483647,
+      "Name": "N:\\x.hkx\\a.hkt",
+      "Is": false
+    },
+    {
+      "Game": "ER",
+      "Id": 2147483647,
+      "Name": "A.HKX.dcx",
+      "Is": true
+    }
+  ],
+  "HasAnimations": [
+    {
+      "Game": "DES",
+      "File": "des/chr/c2040.anibnd.dcx",
+      "Has": true
+    },
+    {
+      "Game": "DES",
+      "File": "des/chr/c2049.anibnd.dcx",
+      "Has": false
+    },
+    {
+      "Game": "DS1",
+      "File": "ds1/chr/c2000.anibnd",
+      "Has": true
+    },
+    {
+      "Game": "DS1",
+      "File": "ds1/chr/c2041.anibnd",
+      "Has": false
+    },
+    {
+      "Game": "DS3",
+      "File": "ds3/chr/c2050_b.anibnd.dcx",
+      "Has": true
+    },
+    {
+      "Game": "DS3",
+      "File": "ds3/asset/o000100.objbnd.dcx",
+      "Has": false
+    }
+  ],
+  "SkeletonIds": [
+    4000000,
+    1000000
+  ],
+  "Supported": [
+    "DES",
+    "DS1",
+    "DS1R",
+    "DS3",
+    "BB",
+    "SDT",
+    "ER",
+    "AC6",
+    "NR",
+    "DB_NT",
+    "DB"
+  ],
+  "Legacy": [
+    "DES",
+    "DS1",
+    "DS1R"
+  ]
+}

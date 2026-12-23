@@ -470,6 +470,39 @@ test('what a value leads to is asked for again when anything changed', async () 
   other('Live')
   other('Replace')
   await vi.waitFor(() => expect(asked()).toBe(before + 1))
+
+  // Many quick changes are one request, and one more for those that came while it ran
+  const answers: (() => void)[] = []
+  const rows = fake.handlers['props/rows']!
+  mock.use({
+    'props/rows': async (args, context) => {
+      await new Promise<void>((resolve) => answers.push(resolve))
+      return rows(args, context)
+    },
+  })
+  for (let at = 0; at < 100; at++) other('Replace')
+  await vi.waitFor(() => expect(answers).toHaveLength(1))
+  for (let at = 0; at < 100; at++) {
+    other('Replace')
+    if (at % 25 === 0) await new Promise((resolve) => setTimeout(resolve))
+  }
+  expect(asked()).toBe(before + 2)
+  answers[0]!()
+  await vi.waitFor(() => expect(answers).toHaveLength(2))
+  answers[1]!()
+  mock.use({ 'props/rows': rows })
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  expect(asked()).toBe(before + 3)
+
+  // A value that refers to nothing yet: there can be a row for it now
+  fake.objects[1] = [{ path: 'Id', widget: number, value: ['1'], decorations: [{ kind: 'IsReference' }] }]
+  fake.changed(mock)
+  await expect.element(field('Id')).toBeVisible()
+  expect(page.container.querySelector('[data-column="0"]')).toHaveAttribute('data-mark', 'reference')
+  const once = asked()
+  other('Replace')
+  await vi.waitFor(() => expect(asked()).toBe(once + 1))
+
   // Without a link there is nothing to ask for
   fake.objects[1] = [{ path: 'HP', widget: number, value: ['1'] }]
   fake.changed(mock)
@@ -534,6 +567,33 @@ test('a search for what a value leads to runs once, and ends with its object', a
   await field('Ref').click({ button: 'right' })
   await expect.element(entry).not.toHaveAttribute('aria-disabled', 'true')
   expect(onnavigate).not.toHaveBeenCalled()
+  await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+})
+
+test('an entry of the menu can start a task, but not twice at a time', async () => {
+  const args = { link: { kind: 'Effect' }, id: 7 }
+  const action = { kind: 'Action', label: 'Show the file', command: 'references/search', args } as const
+  const { page, field, mock } = await setup([{ ...smoke, decorations: [action] }])
+  let end: { resolve: () => void; reject: (error: Error) => void }
+  mock.use({
+    'references/search': () => new Promise((resolve, reject) => (end = { resolve: () => resolve(null), reject })),
+  })
+  const entry = page.getByRole('menuitem', { name: 'Show the file' })
+  const started = () => mock.calls.filter(({ name }) => name === 'references/search')
+  await field('Ref').click({ button: 'right' })
+  await entry.click()
+  await vi.waitFor(() => expect(started().map((call) => call.args)).toEqual([args]))
+  await field('Ref').click({ button: 'right' })
+  await expect.element(entry).toHaveAttribute('aria-disabled', 'true')
+  await userEvent.keyboard('{Escape}')
+  // A failure is shown at the field, and then it can run again
+  end!.reject(refusal('There is no such file'))
+  await expect.element(page.getByRole('alert')).toHaveTextContent('There is no such file')
+  await field('Ref').click({ button: 'right' })
+  await expect.element(entry).not.toHaveAttribute('aria-disabled', 'true')
+  await entry.click()
+  await vi.waitFor(() => expect(started()).toHaveLength(2))
+  end!.resolve()
   await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
 })
 

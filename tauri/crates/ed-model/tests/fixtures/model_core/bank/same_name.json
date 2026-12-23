@@ -1,0 +1,61 @@
+{
+  "Game": "DS3",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/obj/o000100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABjsAAAFaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZK9SgNBFIW/2UQJaCEi1ltYWEiMIEZsFIlWIUUKsfQniT8kWUkW2/goPoDga6iNeQALKwsrrS1W7vwk6xoNKjbiWWbvnjtnZ+6ZueulwiIaihSwZgi5fCFfXoIZy0+UVYVpHZctF30URdGOZ7iLor8CLj7RdFNwDTzENGN2PxdzozCnYFZBiRXmCdjjWMecfhb0O8mz1KhzSpUWw/+sUxmyQkDIof0WbFv/YmUik9HRnKLJTd88Hsj33eVLW/LP/sit5DeLWxtlikzh4Xv981aJ8RZnq2705t19DNSDuaUB8CDtipXaP9LJXEyHvZ94LYb/LmQP56+rjNd7G5/chEL3rmDU1Z5YR7jTCHI2F7d4HjvIhHXGgcnEGt9BQ48sDUIqQI0jWrQJewr1bu8+OrYX4txB8p3//voi/np/tamyT0BTM2PmJ/3VDEJ/128ElWr9Fc2Wcp4="
+  },
+  "Counts": {
+    "MapPieces": 7252,
+    "Characters": 165,
+    "Assets": 1170,
+    "Parts": 2342,
+    "Collisions": 40
+  },
+  "Containers": [
+    {
+      "List": "Assets",
+      "Path": "/obj/o000100.objbnd.dcx",
+      "Name": "o000100",
+      "Map": null,
+      "Models": [
+        "o000100",
+        "o000100"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/obj/o000100.objbnd.dcx|o000100",
+      "Mark": "second",
+      "Vanilla": "first",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/obj/o000100.objbnd.dcx|o000100",
+          "Kind": "Move",
+          "Value": 1
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/obj/o000100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABjsAAAFQRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZK9SgNREIW/u4khoIWIWG9hYSFxBTFio0i0CilSiKU/GxVJsmIW2/goPoDga6iNeQALKwsrrS1W5v6YzRIMEexylruzZ+7ZOzN3ZqdWWUNDkQO2DSEoV8r1dVi0/FJZVZzXdsNy0SdJkhx6hjsr+gfg7hdNLwePwFtKM23jORsUYFnBkoIam6wQccyFtoF+VvU7y0uc0uSaBleM/rNJOOKEiJhz+y04sPVLKbPForbmFo1v4en9TL5f7r864v/0p57Fv1fd361TZR4P3+vft8qsQdxsufWz7/oxVA+mS0PgQd4lK7kPjWX3Ujpsf9K5GP6/kBiuvp4ytb5a++E2FHp2BQWXe+Yc4U4jCKwvXeJt6iIzpTMDzGXO+AtaepVoERMCHRqcENHWzBSTjd1Hd6A/hjuIvzuZrzExmS/Gmq92FPtHfisKG81vHwB0cA=="
+      },
+      "Unsaved": []
+    }
+  ]
+}

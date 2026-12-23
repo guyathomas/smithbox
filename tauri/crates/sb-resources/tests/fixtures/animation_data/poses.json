@@ -1,0 +1,1524 @@
+[
+  {
+    "Model": "0_2000D",
+    "Game": "ER",
+    "Name": "C2000D",
+    "Retarget": false,
+    "MappedNodeCount": 7,
+    "Poses": [
+      {
+        "Clip": 1,
+        "Frame": "-0.5",
+        "Layers": []
+      },
+      {
+        "Clip": 0,
+        "Frame": "2.6030803",
+        "Layers": []
+      },
+      {
+        "Clip": 1,
+        "Frame": "8.7484455",
+        "Layers": []
+      },
+      {
+        "Clip": -1,
+        "Frame": "8.522158",
+        "Layers": [
+          {
+            "Clip": 4,
+            "Frame": "6.458447",
+            "Weight": "0.104576826",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "6.8578935",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 0.25 0 1 0.25 0 2 2"
+          },
+          {
+            "Clip": 4,
+            "Frame": "10.948625",
+            "Weight": "-0.19739926",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 2 0 0 1"
+          },
+          {
+            "Clip": 3,
+            "Frame": "7.7039027",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "2 0.25 0"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "18.915483",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "16.137451",
+            "Weight": "-0.21115291",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "2 0.25 0 0"
+          },
+          {
+            "Clip": 2,
+            "Frame": "18.031237",
+            "Weight": "-0.66686",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.25 0 1 1 2 2 0.25 0.25"
+          },
+          {
+            "Clip": 2,
+            "Frame": "5.2194905",
+            "Weight": "-0.2635131",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "16.435116",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 1 1 0"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "9.759348",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "8.680716",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "19.813604",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 1 0.25 0.25 1 0.25 0.25"
+          },
+          {
+            "Clip": 2,
+            "Frame": "10.68371",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0.25 0 0 1 2 0.25 1 0.25"
+          },
+          {
+            "Clip": 3,
+            "Frame": "10.955408",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "3.6043167",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "19.91732",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "12.901545",
+            "Weight": "0",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 1 0"
+          },
+          {
+            "Clip": 2,
+            "Frame": "15.232263",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "10.974083",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "-0.5",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "5.4303026",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "13.144364",
+            "Weight": "0",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "2 0.25 2 0"
+          },
+          {
+            "Clip": 0,
+            "Frame": "14.56999",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "8.400766",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "6.7894006",
+            "Weight": "-0.8465264",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 0.25 1"
+          },
+          {
+            "Clip": 2,
+            "Frame": "19.785032",
+            "Weight": "-0.9090028",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0.25 2 2 0.25 0 2"
+          },
+          {
+            "Clip": 3,
+            "Frame": "12.022621",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 2 1 0"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "6.5741587",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "1.4421201",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 0.25 0 1"
+          },
+          {
+            "Clip": 0,
+            "Frame": "6.9048667",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 1 0.25 2 1"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "5.3941393",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "3.313768",
+            "Weight": "0.59040534",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "10.426466",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "13.136411",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "11.933195",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "1.218729",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "11.671707",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "17.873848",
+            "Weight": "0.30927515",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 2 1 0.25 0.25 2 0 1"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "11.906481",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "5.6619287",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 0 1"
+          },
+          {
+            "Clip": 2,
+            "Frame": "11.011183",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 1 0.25 2"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "10.529011",
+            "Weight": "1E-09",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "NaN 1 1"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "15.172327",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 0 NaN"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "NaN",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "18.59066",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "NaN 1 NaN 0.5 0.5"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "NaN",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "5.9471083",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "NaN NaN 0 0 0 0 0.5"
+          },
+          {
+            "Clip": 0,
+            "Frame": "7.3538327",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "3.007691",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0.5 0 0.5 1"
+          },
+          {
+            "Clip": 2,
+            "Frame": "1.1031485",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 1 1 1 1"
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "12.229276",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0 1 0.5 0 NaN"
+          },
+          {
+            "Clip": 1,
+            "Frame": "18.742722",
+            "Weight": "Infinity",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "18.09469",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 0 0.5 0.5 NaN 1"
+          },
+          {
+            "Clip": 1,
+            "Frame": "0.6619835",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "1.6449642",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0.5 0 NaN NaN 1 0.5 1 1"
+          },
+          {
+            "Clip": 2,
+            "Frame": "5.1516676",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "11.82457",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "16.032469",
+            "Weight": "Infinity",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Model": "0_2000E",
+    "Game": "ER",
+    "Name": "C2000E",
+    "Retarget": true,
+    "MappedNodeCount": 7,
+    "Poses": [
+      {
+        "Clip": 2,
+        "Frame": "10.958273",
+        "Layers": []
+      },
+      {
+        "Clip": 0,
+        "Frame": "5.9912014",
+        "Layers": []
+      },
+      {
+        "Clip": -1,
+        "Frame": "13.217838",
+        "Layers": []
+      },
+      {
+        "Clip": 1,
+        "Frame": "19.65688",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "3.9421844",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "0.45813322",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.25 2 2"
+          },
+          {
+            "Clip": 0,
+            "Frame": "17.046225",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "2.5073004",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "-0.5",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "0.2887702",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "13.805334",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "0.042362213",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0.25 1 0 1 0.25"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "11.043617",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "13.452525",
+            "Weight": "0",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.25 2 0 1 1 1 2"
+          },
+          {
+            "Clip": 3,
+            "Frame": "18.577099",
+            "Weight": "0",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "6.0172725",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "1.7928958",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 1 0.25 0.25 1 1 0 2"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "-0.5",
+        "Layers": [
+          {
+            "Clip": 4,
+            "Frame": "2.8219533",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0 1 1"
+          },
+          {
+            "Clip": 2,
+            "Frame": "2.0248628",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "2 0 1"
+          },
+          {
+            "Clip": 4,
+            "Frame": "8.255642",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "2 1 0 0 0 2 1 1"
+          },
+          {
+            "Clip": 4,
+            "Frame": "3.9656377",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "2 0.25 2"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "3.3742595",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "1.3739276",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "19.022999",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 0 1 2 2 1 0.25"
+          },
+          {
+            "Clip": 2,
+            "Frame": "8.683062",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "10.754871",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "16.544056",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "9.049931",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 2 0"
+          },
+          {
+            "Clip": 3,
+            "Frame": "8.134618",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0 2 1 0 0.25"
+          },
+          {
+            "Clip": 1,
+            "Frame": "13.133497",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "7.8092813",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 2 1 0.25 0 0"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "18.76696",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "8.224165",
+            "Weight": "-0.6192157",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "2 0 1 0.25 2 0.25 0 2"
+          },
+          {
+            "Clip": 4,
+            "Frame": "8.894219",
+            "Weight": "0.4805081",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 1 1 1 0 1 0.25"
+          },
+          {
+            "Clip": 1,
+            "Frame": "8.3344",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "2 2 1 1"
+          },
+          {
+            "Clip": 0,
+            "Frame": "19.227484",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "1.5329719",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "11.302638",
+            "Weight": "-0.8515134",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0.25 1 2 1"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "11.549986",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "17.53915",
+            "Weight": "0",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 0.25 0"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "-0.5",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "14.698811",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 1 2 0.25"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "15.514557",
+            "Weight": "Infinity",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "10.961922",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "4.0048957",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "10.662348",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 NaN 0 0 1 NaN 1 NaN"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "Infinity",
+        "Layers": [
+          {
+            "Clip": 4,
+            "Frame": "10.119562",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 0.5 NaN NaN NaN NaN"
+          },
+          {
+            "Clip": 1,
+            "Frame": "0.9965801",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 4,
+            "Frame": "0.3733468",
+            "Weight": "NaN",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0.5 NaN 1"
+          },
+          {
+            "Clip": 4,
+            "Frame": "8.387799",
+            "Weight": "Infinity",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0.5 1 1 0.5"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "16.683245",
+            "Weight": "Infinity",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 0 0.5 1"
+          },
+          {
+            "Clip": 1,
+            "Frame": "18.243404",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "9.409397",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0.5 0.5 0.5 0 1 0.5 1 0.5"
+          },
+          {
+            "Clip": 3,
+            "Frame": "7.901695",
+            "Weight": "Infinity",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "0 0.5 0 0 NaN 1"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "Infinity",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "8.452311",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 0.5 0.5 0.5 0"
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "Infinity",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "14.504187",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "1.2252164",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "7.757585",
+            "Weight": "1E-09",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "2.9230428",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Model": "0_20014",
+    "Game": "ER",
+    "Name": "C20014",
+    "Retarget": false,
+    "MappedNodeCount": 7,
+    "Poses": [
+      {
+        "Clip": 1,
+        "Frame": "5.814266",
+        "Layers": []
+      },
+      {
+        "Clip": 0,
+        "Frame": "-0.5",
+        "Layers": []
+      },
+      {
+        "Clip": 1,
+        "Frame": "15.999765",
+        "Layers": []
+      },
+      {
+        "Clip": 2,
+        "Frame": "19.019207",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "18.519646",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "13.348212",
+            "Weight": "-0.75810647",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "6.4818525",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 2 2"
+          },
+          {
+            "Clip": 0,
+            "Frame": "19.070667",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0 0.25 0"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "-0.5",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "2.176342",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "15.982671",
+            "Weight": "-0.25",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0.25 2 1 0.25"
+          },
+          {
+            "Clip": 0,
+            "Frame": "9.606382",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "9.340591",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "2 0 0"
+          }
+        ]
+      },
+      {
+        "Clip": 4,
+        "Frame": "12.950826",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "4.348004",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "7.8788924",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "1 1 0.25 1 0 0.25 1 2"
+          },
+          {
+            "Clip": 4,
+            "Frame": "4.9651003",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.25 0 0 1 2"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "4.997401",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "12.543037",
+            "Weight": "0",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "2 1 1 0 1 1 2"
+          },
+          {
+            "Clip": 4,
+            "Frame": "19.867214",
+            "Weight": "0",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "9.887447",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "0.61989784",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "7.966032",
+            "Weight": "0.6193274",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "2 0.25 2 1"
+          },
+          {
+            "Clip": 1,
+            "Frame": "11.825638",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "7.83206",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "0.45503378",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "2 2 0.25 0 1"
+          },
+          {
+            "Clip": 4,
+            "Frame": "1.5901327",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 2 0.25"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "13.754852",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "6.159401",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "3.9957905",
+            "Weight": "0.29357708",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0.25 0 2 0.25 0 2 0"
+          },
+          {
+            "Clip": 4,
+            "Frame": "12.320574",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0 0.25 0 0 0 2 1 0.25"
+          },
+          {
+            "Clip": 2,
+            "Frame": "7.1854186",
+            "Weight": "-0.77124536",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 1 0.25 0.25 1"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "3.6326551",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "6.46518",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 2 2 0"
+          },
+          {
+            "Clip": 1,
+            "Frame": "13.479288",
+            "Weight": "-0.43961895",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0.25 2 0.25 0.25 0 0.25"
+          }
+        ]
+      },
+      {
+        "Clip": 3,
+        "Frame": "10.447166",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "8.297048",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "0 1 0.25 1 1 0 1 1"
+          },
+          {
+            "Clip": 1,
+            "Frame": "8.006625",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "1.409955",
+            "Weight": "0",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 2,
+            "Frame": "17.720036",
+            "Weight": "0.19465661",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 1 1"
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "7.0513844",
+        "Layers": [
+          {
+            "Clip": 0,
+            "Frame": "17.196823",
+            "Weight": "0",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "2 1 0.25"
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "2.6595807",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "8.723375",
+            "Weight": "-0.25",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "6.8247676",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "9.622927",
+            "Weight": "1.75",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "18.628704",
+            "Weight": "1.75",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "5.8537817",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0 NaN NaN NaN 1 0.5"
+          },
+          {
+            "Clip": 0,
+            "Frame": "1.9308186",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "12.44628",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 0.5 NaN"
+          }
+        ]
+      },
+      {
+        "Clip": 1,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 4,
+            "Frame": "19.072094",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "12.001343",
+            "Weight": "NaN",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "10.673671",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0 NaN NaN NaN NaN 0 0.5"
+          },
+          {
+            "Clip": 1,
+            "Frame": "13.289752",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          }
+        ]
+      },
+      {
+        "Clip": 2,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 3,
+            "Frame": "9.768071",
+            "Weight": "0.5",
+            "Additive": true,
+            "Underlay": true,
+            "BoneWeights": "1 0.5 0 1 0 NaN NaN NaN"
+          },
+          {
+            "Clip": 1,
+            "Frame": "17.855207",
+            "Weight": "1E-09",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.5 0.5 0 0 1"
+          },
+          {
+            "Clip": 0,
+            "Frame": "14.349761",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 1,
+            "Frame": "9.360828",
+            "Weight": "1E-09",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "0.5 NaN NaN 0 NaN"
+          }
+        ]
+      },
+      {
+        "Clip": 0,
+        "Frame": "2",
+        "Layers": [
+          {
+            "Clip": 1,
+            "Frame": "11.110864",
+            "Weight": "1",
+            "Additive": false,
+            "Underlay": true,
+            "BoneWeights": "0.5 0 0.5"
+          },
+          {
+            "Clip": 3,
+            "Frame": "8.471594",
+            "Weight": "Infinity",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": "1 0.5 1"
+          },
+          {
+            "Clip": 3,
+            "Frame": "12.770467",
+            "Weight": "1",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 3,
+            "Frame": "4.4184995",
+            "Weight": "1E-09",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "1 0.5 1 1 NaN"
+          }
+        ]
+      },
+      {
+        "Clip": -1,
+        "Frame": "3.5",
+        "Layers": [
+          {
+            "Clip": 2,
+            "Frame": "8.195915",
+            "Weight": "NaN",
+            "Additive": true,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 4,
+            "Frame": "11.381831",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": null
+          },
+          {
+            "Clip": 0,
+            "Frame": "4.195311",
+            "Weight": "0.5",
+            "Additive": false,
+            "Underlay": false,
+            "BoneWeights": "NaN NaN NaN"
+          }
+        ]
+      }
+    ]
+  }
+]

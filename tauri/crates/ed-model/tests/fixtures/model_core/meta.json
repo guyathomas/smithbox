@@ -1,0 +1,1665 @@
+{
+  "Program": {
+    "CLM2": {
+      "SoulsFormats.CLM2": [
+        {
+          "Field": "Meshes",
+          "Name": "Meshes",
+          "Description": "Each of these corresponds to a mesh in the FLVER.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Compression",
+          "Name": "Compression",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.CLM2+Mesh": [
+        {
+          "Field": "Entries",
+          "Name": "Entries",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.CLM2+Mesh+Entry": [
+        {
+          "Field": "Unk00",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk02",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    },
+    "EDGE": {
+      "SoulsFormats.EDGE": [
+        {
+          "Field": "ID",
+          "Name": "ID",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Edges",
+          "Name": "Edges",
+          "Description": "Edges defined in this file.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.EDGE+Edge": [
+        {
+          "Field": "V1",
+          "Name": "Start Point",
+          "Description": "The starting point of the edge.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "V2",
+          "Name": "End Point",
+          "Description": "The ending point of the edge.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "V3",
+          "Name": "Pull Point",
+          "Description": "Only for wires, the point you're actually pulled towards.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk2C",
+          "Name": "Unknown",
+          "Description": "Only for wires, unknown, always 1.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk30",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Type",
+          "Name": "Type",
+          "Description": "What type of edge this is.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "VariationID",
+          "Name": "Variation ID",
+          "Description": "For wires, a relative ID in WireVariationParam; for walls, unknown.",
+          "ParamRef": "WireVariationParam",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk36",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    },
+    "FLVER": {
+      "SoulsFormats.FLVER+Dummy": [
+        {
+          "Field": "Position",
+          "Name": "Position",
+          "Description": "Location of the dummy point.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Forward",
+          "Name": "Forward",
+          "Description": "Vector indicating the dummy point's forward direction.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Upward",
+          "Name": "Upward",
+          "Description": "Vector indicating the dummy point's upward direction.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "ReferenceID",
+          "Name": "Reference ID",
+          "Description": "Indicates the type of dummy point this is (hitbox, sfx, etc).",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "ParentBoneIndex",
+          "Name": "Parent Bone Index",
+          "Description": "Index of a bone that the dummy point is initially transformed to before binding to the attach bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "AttachBoneIndex",
+          "Name": "Attach Bone Index",
+          "Description": "Index of the bone that the dummy point follows physically.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Color",
+          "Name": "Color",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "FollowAttachBone",
+          "Name": "Follow Attach Bone",
+          "Description": "Whether the dummy follows the attach bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "UseUpwardVector",
+          "Name": "Use Upward Vector",
+          "Description": "If false, the upward vector is not read.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk30",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk34",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER+LayoutMember": [
+        {
+          "Field": "Stream",
+          "Name": "Stream",
+          "Description": "The index of this member into the current layout.\n\nUsed to combine members into a single layout.\n\nPrimarily used in edge-compressed PS3 models due to positions needing to be separate.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "SpecialModifier",
+          "Name": "Special Modifier",
+          "Description": "Value of -32768 denotes this member isn't stored with the vertex buffer due to Speedtree.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Type",
+          "Name": "Layout Type",
+          "Description": "Format used to store this member.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Semantic",
+          "Name": "Layout Semantic",
+          "Description": "Vertex property being stored.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Index",
+          "Name": "Index",
+          "Description": "For semantics that may appear more than once such as UVs, which one this member is.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Size",
+          "Name": "Size",
+          "Description": "The size of this member's ValueType, in bytes.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER+Node": [
+        {
+          "Field": "Name",
+          "Name": "Name",
+          "Description": "The name of this node.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "ParentIndex",
+          "Name": "Parent Index",
+          "Description": "Index of this node's parent, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "FirstChildIndex",
+          "Name": "First Child Index",
+          "Description": "Index of this node's first child, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NextSiblingIndex",
+          "Name": "Next Sibling Index",
+          "Description": "Index of the next child of this node's parent, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "PreviousSiblingIndex",
+          "Name": "Previous Sibling Index",
+          "Description": "Index of the previous child of this node's parent, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Translation",
+          "Name": "Translation",
+          "Description": "Translation of this bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Rotation",
+          "Name": "Rotation",
+          "Description": "Rotation of this bone; euler radians in XZY order.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Scale",
+          "Name": "Scale",
+          "Description": "Scale of this bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoundingBoxMin",
+          "Name": "Bounding Box: Minimum Extent",
+          "Description": "Minimum extent of the vertices weighted to this bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoundingBoxMax",
+          "Name": "Bounding Box: Maximum Extent",
+          "Description": "Maximum extent of the vertices weighted to this bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Flags",
+          "Name": "Flags",
+          "Description": "A set of flags denoting the properties of a node.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER+Vertex": [
+        {
+          "Field": "Position",
+          "Name": "Position",
+          "Description": "Where the vertex is.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoneWeights",
+          "Name": "Bone Weights",
+          "Description": "Weight of the vertex's attachment to bones; must be 4 length.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoneIndices",
+          "Name": "Bone Indices",
+          "Description": "Bones the vertex is weighted to, indexing the parent mesh's bone indices; must be 4 length.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Normal",
+          "Name": "Normal",
+          "Description": "Vector pointing away from the surface.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NormalW",
+          "Name": "NormalW",
+          "Description": "Fourth component of the normal, read without transforming into a float; used as a bone index for binding to a single bone.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "UVs",
+          "Name": "UVs",
+          "Description": "Texture coordinates of the vertex.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Tangents",
+          "Name": "Tangents",
+          "Description": "Vector pointing perpendicular to the normal.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Bitangent",
+          "Name": "Bitangent",
+          "Description": "Vector pointing perpendicular to the normal and tangent.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Colors",
+          "Name": "Colors",
+          "Description": "Data used for alpha, blending, etc.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2": [
+        {
+          "Field": "",
+          "Name": "",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+BufferLayout": [
+        {
+          "Field": "Size",
+          "Name": "Size",
+          "Description": "The total size of all ValueTypes in this layout. Accounts for Speedtree members which do NOT add to this size.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+FaceSet": [
+        {
+          "Field": "Flags",
+          "Name": "Flags",
+          "Description": "FaceSet Flags on this FaceSet.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "TriangleStrip",
+          "Name": "Is Triangle Strip",
+          "Description": "Whether vertices are defined as a triangle strip or individual triangles.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "CullBackfaces",
+          "Name": "Cull Backfaces",
+          "Description": "Whether triangles can be seen through from behind.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk06",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Indices",
+          "Name": "Indices",
+          "Description": "Indices to vertices in a mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "EdgeIndexGroups",
+          "Name": "Edge Index Groups",
+          "Description": "Edge compression information useful for edge compressed vertex buffers.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        }
+      ],
+      "SoulsFormats.FLVER2+GXList": [
+        {
+          "Field": "TerminatorID",
+          "Name": "Terminator ID",
+          "Description": "Value indicating the terminating item; typically int.MaxValue, sometimes -1.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "TerminatorLength",
+          "Name": "Terminator Length",
+          "Description": "The length in bytes of the terminator data block; most likely not important, but varies in original files.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+GXList+GXItem": [
+        {
+          "Field": "ID",
+          "Name": "ID",
+          "Description": "In DS2, ID is just a number; in other games, it's 4 ASCII characters.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk04",
+          "Name": "Unknown",
+          "Description": "Unknown; typically 100.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Data",
+          "Name": "Data",
+          "Description": "Raw parameter data, usually just a bunch of floats.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+Material": [
+        {
+          "Field": "Name",
+          "Name": "Name",
+          "Description": "Identifies the mesh that uses this material, may include keywords that determine hideable parts.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "MTD",
+          "Name": "Material",
+          "Description": "Virtual path to an MTD file or a Matxml file in games since ER.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Textures",
+          "Name": "Textures",
+          "Description": "Textures used by this material.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "GXIndex",
+          "Name": "GX Index",
+          "Description": "Index to the flver's list of GX lists.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Index",
+          "Name": "Index",
+          "Description": "Index of the material in the material list. Used since Sekiro during cutscenes.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+Mesh": [
+        {
+          "Field": "UseBoneWeights",
+          "Name": "Enable Bone Weights",
+          "Description": "Determines how the mesh is skinned. If it is true the mesh is assumed to be in bind pose and is skinned using the FLVER.Vertex.BoneIndices and FLVER.Vertex.BoneWeights of the vertices.\n\nIf it is false each FLVER.Vertex specifies a single node to bind to using its FLVER.Vertex.NormalW.\n\nThe mesh is assumed to not be in bind pose and the transform of the bound node is applied to each vertex.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Dynamic",
+          "Name": "Dynamic",
+          "Description": "Indicates whether the mesh is already in bind pose or not, among other things (probably).",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "MaterialIndex",
+          "Name": "Material Index",
+          "Description": "Index in the flver's material list to apply to this mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": true,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NodeIndex",
+          "Name": "Node Index",
+          "Description": "Index of the node representing this mesh in the nodes list.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoneIndices",
+          "Name": "Bone Indices",
+          "Description": "Indexes of bones in the bone collection which may be used by vertices in this mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "FaceSets",
+          "Name": "Face Sets",
+          "Description": "Triangles in this mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "VertexBuffers",
+          "Name": "Vertex Buffers",
+          "Description": "Vertex buffers in this mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "Vertices",
+          "Name": "Vertices",
+          "Description": "Points making up the mesh's shape.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        }
+      ],
+      "SoulsFormats.FLVER2+Mesh+BoundingBoxes": [
+        {
+          "Field": "Min",
+          "Name": "Minimum Extent",
+          "Description": "Minimum extent of the mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Max",
+          "Name": "Maximum Extent",
+          "Description": "Maximum extent of the mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk",
+          "Name": "Unknown",
+          "Description": "Unknown; only present in Sekiro.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+SkeletonSet": [
+        {
+          "Field": "BaseSkeleton",
+          "Name": "Base Skeleton",
+          "Description": "Contains the standard skeleton hierarchy, which corresponds to the node hierarchy.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "AllSkeletons",
+          "Name": "All Skeletons",
+          "Description": "Contains all skeleton hierarchies including that of the control rig and the ragdoll bones.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+SkeletonSet+Bone": [
+        {
+          "Field": "ParentIndex",
+          "Name": "Parent Bone Index",
+          "Description": "Index of the parent bone, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "FirstChildIndex",
+          "Name": "First Child Bone Index",
+          "Description": "Index of the bone's first child, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NextSiblingIndex",
+          "Name": "Next Sibling Bone Index",
+          "Description": "Index of the bone's sibling, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "PreviousSiblingIndex",
+          "Name": "Previous Sibling Bone Index",
+          "Description": "Index of the bone's sibling, or -1 for none.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NodeIndex",
+          "Name": "Bone Index",
+          "Description": "Index of the node in the FLVER2.Nodes list",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": true,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+Texture": [
+        {
+          "Field": "ParamName",
+          "Name": "Param Name",
+          "Description": "Indicates the param name of this texture map which much match to one inside the material file.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Path",
+          "Name": "Path",
+          "Description": "Network path to the texture file to use.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "TilingScale",
+          "Name": "Tiling Scale",
+          "Description": "Scale of the texture when a tiling type is used.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "TilingTypeU",
+          "Name": "Tiling Type: U",
+          "Description": "The tiling type for the U component of the texture coordinates.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "TilingTypeV",
+          "Name": "Tiling Type: V",
+          "Description": "The tiling type for the V component of the texture coordinates.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk14",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk18",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk1C",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.FLVER2+VertexBuffer": [
+        {
+          "Field": "EdgeCompressed",
+          "Name": "Is Edge Compressed",
+          "Description": "Whether or not the buffer is edge compressed.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BufferIndex",
+          "Name": "Buffer Index",
+          "Description": " The index of this buffer into the current vertex stream.\n\nUsed to combine buffers into a single vertex stream.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "LayoutIndex",
+          "Name": "Layout Index",
+          "Description": "Index to a layout in the FLVER's layout collection.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    },
+    "GRASS": {
+      "SoulsFormats.GRASS": [
+        {
+          "Field": "BoundingVolumeHierarchy",
+          "Name": "Bounding Volume Hierarchy",
+          "Description": "A recursive subdivision of space for efficient culling or collision testing.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "Vertices",
+          "Name": "Vertices",
+          "Description": "Points making up the grass mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        },
+        {
+          "Field": "Faces",
+          "Name": "Faces",
+          "Description": "Triangular patches of grass.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": true
+        }
+      ],
+      "SoulsFormats.GRASS+BoundingBox": [
+        {
+          "Field": "Min",
+          "Name": "Minimum Extent",
+          "Description": "Minimum extent of the mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Max",
+          "Name": "Maximum Extent",
+          "Description": "Maximum extent of the mesh.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.GRASS+Face": [
+        {
+          "Field": "VertexIndexA",
+          "Name": "Vertex Index: A",
+          "Description": "Index of the first vertex in the triangle.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "VertexIndexB",
+          "Name": "Vertex Index: B",
+          "Description": "Index of the second vertex in the triangle.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "VertexIndexC",
+          "Name": "Vertex Index: C",
+          "Description": "Index of the third vertex in the triangle.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Normal",
+          "Name": "Normal",
+          "Description": "Normal of the triangle.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.GRASS+Vertex": [
+        {
+          "Field": "Position",
+          "Name": "Position",
+          "Description": "Position of the vertex, relative to the parent model.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "GrassDensities",
+          "Name": "Grass Densities",
+          "Description": "Densities of the six possible grass types; usual range is 0 to 1 but higher is supported.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.GRASS+Volume": [
+        {
+          "Field": "StartChildIndex",
+          "Name": "Start Child Index",
+          "Description": "Index of first child volume.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "EndChildIndex",
+          "Name": "End Child Index",
+          "Description": "Index of last child volume, exclusive.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "StartFaceIndex",
+          "Name": "Start Face Index",
+          "Description": "Index of first contained face.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "EndFaceIndex",
+          "Name": "End Face Index",
+          "Description": "Index of last contained face, exclusive.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk10",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "BoundingBox",
+          "Name": "Bounding Box",
+          "Description": "Space contained within the volume.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    },
+    "HKXPWV": {
+      "SoulsFormats.HKXPWV": [
+        {
+          "Field": "BoneMapEntries",
+          "Name": "Bone Map Entries",
+          "Description": "List of items which affect bone map entries in the HKX.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "AnimBoneEntries",
+          "Name": "Anim Bone Entries",
+          "Description": "List of items which affect bones in the animation skeleton.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "RagdollBoneEntries",
+          "Name": "Ragdoll Bone Entries",
+          "Description": "List of items which affect ragdoll bones.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.HKXPWV+AnimBoneEntry": [
+        {
+          "Field": "SkeletonParamID",
+          "Name": "Skeleton Param ID",
+          "Description": "ID of the SkeletonParam entry referenced by this animation bone.",
+          "ParamRef": "SkeletonParam",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk2",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.HKXPWV+BoneMapEntry": [
+        {
+          "Field": "UnknownValueA",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "UnknownValueB",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "SoulsFormats.HKXPWV+RagdollBoneEntry": [
+        {
+          "Field": "RagdollParamID",
+          "Name": "Ragdoll Param ID",
+          "Description": "ID of the RagdollParam entry referenced by this ragdoll bone. -1 to not reference an entry.",
+          "ParamRef": "RagdollParam",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "DamageAnimID",
+          "Name": "Damage Anim ID",
+          "Description": "The animation ID to play when this ragdoll bone is damaged.\nPlays animation a99_XXXX in the TAE.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "NPCPartGroupIndex",
+          "Name": "NPC Part Group Index",
+          "Description": "Defines which NPC part group (if any) this ragdoll bone's collider is assigned.\nUsed for NPC part events in EMEVD or enemy weak points.",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unknown",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "UnknownBB",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk0C",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Unk10",
+          "Name": "Unknown",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    }
+  },
+  "Odd": {
+    "FLVER/a.json": "{ \"Type\": \"A\", \"Fields\": [ { \"Field\": \"X\", \"Name\": \"first\" }, { \"Field\": \"X\", \"Name\": \"second\" }, { \"Field\": \"Y\" }, { \"Name\": \"nameless\" } ] }",
+    "FLVER/bom.json": "\uFEFF{ \"Type\": \"B\", \"Fields\": [ { \"Field\": \"ü\", \"Name\": \"\\u00fc ü\", \"ParamRef\": \"P\", \"DummyRef\": true, \"NodeRef\": true, \"MeshRef\": true, \"MaterialRef\": true, \"IsMeshData\": true } ] }",
+    "FLVER/unknown.json": "{ \"type\": \"lower\", \"Type\": \"C\", \"Other\": [1, { \"a\": null }], \"Fields\": [ { \"field\": \"X\", \"Field\": \"Z\", \"Extra\": 1.5 } ] }",
+    "FLVER/twice.json": "{ \"Type\": \"no\", \"Type\": \"D\", \"Fields\": [ { \"Field\": \"1\" } ], \"Fields\": [ { \"Field\": \"2\", \"Field\": \"3\" } ] }",
+    "FLVER/no_type.json": "{ \"Fields\": [] }",
+    "FLVER/null_type.json": "{ \"Type\": null }",
+    "FLVER/null_bool.json": "{ \"Type\": \"E\", \"Fields\": [ { \"NodeRef\": null } ] }",
+    "FLVER/number.json": "{ \"Type\": 1 }",
+    "FLVER/broken.json": "{ \"Type\": \"F\", }",
+    "FLVER/comment.json": "{ /* no */ \"Type\": \"G\" }",
+    "FLVER/list.json": "[ \"H\" ]",
+    "FLVER/null.json": "null",
+    "FLVER/empty.json": "",
+    "FLVER/deeper/c.json": "{ \"Type\": \"I\" }",
+    "Wrong/broken.json": "{",
+    "loose.json": "{ \"Type\": \"J\" }"
+  },
+  "Read": {
+    "FLVER": {
+      "": [],
+      "A": [
+        {
+          "Field": "X",
+          "Name": "first",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "X",
+          "Name": "second",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "Y",
+          "Name": "",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        },
+        {
+          "Field": "",
+          "Name": "nameless",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "B": [
+        {
+          "Field": "ü",
+          "Name": "ü ü",
+          "Description": "",
+          "ParamRef": "P",
+          "DummyRef": true,
+          "NodeRef": true,
+          "MeshRef": true,
+          "MaterialRef": true,
+          "IsMeshData": true
+        }
+      ],
+      "C": [
+        {
+          "Field": "Z",
+          "Name": "",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ],
+      "D": [
+        {
+          "Field": "3",
+          "Name": "",
+          "Description": "",
+          "ParamRef": "",
+          "DummyRef": false,
+          "NodeRef": false,
+          "MeshRef": false,
+          "MaterialRef": false,
+          "IsMeshData": false
+        }
+      ]
+    }
+  },
+  "Failed": [
+    "Failed to read the model meta file: FLVER/broken.json",
+    "Failed to read the model meta file: FLVER/comment.json",
+    "Failed to read the model meta file: FLVER/empty.json",
+    "Failed to read the model meta file: FLVER/list.json",
+    "Failed to read the model meta file: FLVER/null.json",
+    "Failed to read the model meta file: FLVER/null_bool.json",
+    "Failed to read the model meta file: FLVER/null_type.json",
+    "Failed to read the model meta file: FLVER/number.json",
+    "Failed to read the model meta file: Wrong/broken.json"
+  ],
+  "Lookups": [
+    {
+      "Type": "A",
+      "Field": "X",
+      "Name": "first",
+      "Description": "",
+      "IsMeshData": false,
+      "HasEntry": true
+    },
+    {
+      "Type": "A",
+      "Field": "Y",
+      "Name": "",
+      "Description": "",
+      "IsMeshData": false,
+      "HasEntry": true
+    },
+    {
+      "Type": "A",
+      "Field": "Other",
+      "Name": "Other",
+      "Description": "",
+      "IsMeshData": false,
+      "HasEntry": false
+    },
+    {
+      "Type": "B",
+      "Field": "ü",
+      "Name": "ü ü",
+      "Description": "",
+      "IsMeshData": true,
+      "HasEntry": true
+    },
+    {
+      "Type": "C",
+      "Field": "Z",
+      "Name": "",
+      "Description": "",
+      "IsMeshData": false,
+      "HasEntry": true
+    }
+  ]
+}
