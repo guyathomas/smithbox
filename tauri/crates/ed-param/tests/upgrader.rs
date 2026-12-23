@@ -966,10 +966,12 @@ fn views_after_an_upgrade() {
     assert_eq!(selected(&second), expected(*accessories, rows));
     first.select_param(*materials);
     assert_eq!(selected(&first), expected(*materials, other_rows));
+    let mut before = Vec::new();
     while second.can_go_back() {
         second.back(|_| true);
-        assert_ne!(second.param(), Some(*gone));
+        before.push(second.param().unwrap());
     }
+    assert!(before.contains(materials) && !before.contains(gone), "{before:?}");
 }
 
 /// Merging an older regulation needs the versions too.
