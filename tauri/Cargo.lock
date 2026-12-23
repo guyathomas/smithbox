@@ -3365,6 +3365,16 @@ dependencies = [
 [[package]]
 name = "sb-resources"
 version = "3.0.0"
+dependencies = [
+ "sb-assets",
+ "sb-contract",
+ "sb-io",
+ "sb-params",
+ "sb-settings",
+ "serde",
+ "serde_json",
+ "tracing",
+]
 
 [[package]]
 name = "sb-scripts"
@@ -3400,6 +3410,16 @@ dependencies = [
  "regex",
  "sb-io",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sb-viewport"
+version = "3.0.0"
+dependencies = [
+ "sb-io",
+ "sb-msb",
+ "sb-settings",
  "serde_json",
 ]
 
