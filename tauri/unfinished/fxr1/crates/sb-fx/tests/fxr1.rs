@@ -80,9 +80,12 @@ fn files_have_the_same_values() {
     for name in names() {
         let expected = expected(&name);
         let file = read(&name);
-        let mut differences = Vec::new();
-        compare(&expected["value"], &serde_json::to_value(&file).unwrap(), "", &mut differences);
-        assert!(differences.is_empty(), "{name}: {:#?}", &differences[..differences.len().min(20)]);
+        // C# has none for files it reads something twice in
+        if !expected["value"].is_null() {
+            let mut differences = Vec::new();
+            compare(&expected["value"], &serde_json::to_value(&file).unwrap(), "", &mut differences);
+            assert!(differences.is_empty(), "{name}: {:#?}", &differences[..differences.len().min(20)]);
+        }
         assert_eq!(Fxr1::is(&fixture(&format!("{name}.bin"))), expected["matches"], "{name}");
         assert_eq!(serde_json::from_value::<Fxr1>(serde_json::to_value(&file).unwrap()).unwrap(), file, "{name}");
     }

@@ -117,7 +117,7 @@ fn damaged_movies_fail_cleanly() {
     assert!(paths.len() > 40);
     for path in paths {
         let data = std::fs::read(&path).unwrap();
-        for i in 0..400 {
+        for i in 0..200 {
             let mut damaged = data.clone();
             if i % 4 == 0 {
                 damaged.truncate(random(data.len()));

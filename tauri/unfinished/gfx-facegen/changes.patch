@@ -1,0 +1,13 @@
+diff --git a/tauri/README.md b/tauri/README.md
+index cd6cb6e1..4ef9a718 100644
+--- a/tauri/README.md
++++ b/tauri/README.md
+@@ -15,6 +15,8 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
+ | `crates/sb-scripts` | EMEVD, ESD, TAE, FMG, GPARAM |
+ | `crates/sb-assets` | FLVER, TPF, MTD, MATBIN |
+ | `crates/sb-havok` | Havok packfiles and tagfiles |
++| `crates/sb-gfx` | Scaleform movies (GFX) |
++| `crates/sb-facegen` | FaceGen models (TRI, EGM, EGT, CTL) and FLVER2TRI |
+ | `parity` | C# program that writes the test fixtures with the original libraries |
+ 
+ ## Building and testing

@@ -29,7 +29,8 @@ Kraken compression (Sekiro, Elden Ring, AC6, Nightreign) was only tested with a 
 
 ### `unfinished/`
 
-A copy of work in progress. It isn't part of the build, was not reviewed, and may not compile. Each folder has the new
+A copy of work in progress. It isn't part of the build and may not compile. `nav`, `mapfiles` and `ffxdlse` are written
+and were being checked by a second agent; the others were still being written. Each folder has the new
 files at their paths under `tauri/`, and `changes.patch` for edits to existing files (its paths start at the repository
 root).
 
@@ -90,7 +91,14 @@ measured. Do that before building on it (`renderer-presenter`).
   3.0.0-alpha.7, tauri-plugin-dialog 3.0.0-alpha.4; on npm @tauri-apps/api 3.0.0-alpha.4, @tauri-apps/cli 3.0.0-alpha.7.
 - Tauri 3 makes the application choose its runtime: `tauri::Builder::default().runtime(tauri_runtime_wry::Wry::default())`.
 
-### What a fresh Linux machine needs
+### Setting up a fresh Linux machine
 
-.NET SDK 10.0 (the C# reference data), Rust (the version in `../rust-toolchain.toml` installs itself), Node 22, and for
-the application `libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev build-essential`.
+Only the C# reference data needs .NET, and only the application needs the libraries. Rust installs the version in
+`../rust-toolchain.toml` by itself.
+
+```
+apt-get update && apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev build-essential
+curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+bash /tmp/dotnet-install.sh --channel 10.0 --install-dir /root/.dotnet
+ln -sf /root/.dotnet/dotnet /usr/local/bin/dotnet
+```

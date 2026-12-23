@@ -1,3 +1,370 @@
+diff --git a/tauri/crates/sb-assets/Cargo.toml b/tauri/crates/sb-assets/Cargo.toml
+index a1ee8476..25249aa5 100644
+--- a/tauri/crates/sb-assets/Cargo.toml
++++ b/tauri/crates/sb-assets/Cargo.toml
+@@ -10,6 +10,7 @@ license.workspace = true
+ sb-io.workspace = true
+ serde.workspace = true
+ sb-containers.workspace = true
++rayon = "1.10"
+ # Not used here, but ENFL files go through sb-containers: .NET 10 compresses with zlib-ng 2.2, which gives other bytes for
+ # about one in a hundred files than 2.3. This is the last version on the zlib-rs that ports 2.2
+ flate2 = { version = "=1.1.8", default-features = false, features = ["zlib-rs"] }
+diff --git a/tauri/crates/sb-assets/src/tpf/dds.rs b/tauri/crates/sb-assets/src/tpf/dds.rs
+index c10757f2..55835b0d 100644
+--- a/tauri/crates/sb-assets/src/tpf/dds.rs
++++ b/tauri/crates/sb-assets/src/tpf/dds.rs
+@@ -45,6 +45,7 @@ impl DxgiFormat {
+     pub const R16G16B16A16_SNORM: Self = Self(13);
+     pub const R32G32_FLOAT: Self = Self(16);
+     pub const R8G8B8A8_UNORM: Self = Self(28);
++    pub const R8G8B8A8_UNORM_SRGB: Self = Self(29);
+     pub const R16G16_FLOAT: Self = Self(34);
+     pub const R32_FLOAT: Self = Self(41);
+     pub const R16_FLOAT: Self = Self(54);
+diff --git a/tauri/crates/sb-assets/src/tpf/headerizer.rs b/tauri/crates/sb-assets/src/tpf/headerizer.rs
+index d0a3d125..df5564cd 100644
+--- a/tauri/crates/sb-assets/src/tpf/headerizer.rs
++++ b/tauri/crates/sb-assets/src/tpf/headerizer.rs
+@@ -1,8 +1,10 @@
+ //! Turns console textures, which are stored without a header and in the console's own order, into DDS files, and DDS
+ //! files into those.
+ 
+-use super::swizzle::{extract_tile, ps3_deswizzle, ps4_deswizzle, ps4_swizzle, ElementSize};
+-use super::{Dds, DxgiFormat, HeaderDxt10, PixelFormat, Platform, TexType, Texture};
++use super::swizzle::{
++    extract_tile, ps3_deswizzle, ps4_deswizzle, ps4_swizzle, ps5_deswizzle, xbox360_deswizzle, ElementSize,
++};
++use super::{switch2, Dds, DxgiFormat, HeaderDxt10, PixelFormat, Platform, TexType, Texture};
+ use sb_io::{Error, Reader, Result, Writer};
+ use std::sync::Arc;
+ 
+@@ -81,7 +83,8 @@ fn is_dx10(format: DxgiFormat) -> bool {
+     matches!(format.0 & 0xFF, 29 | 72 | 75 | 78 | 86 | 91 | 93..=99)
+ }
+ 
+-/// Gives the texture's data a DDS header, unless it already has one or is a GNF file. Works for PC, PS3 and PS4.
++/// Gives the texture's data a DDS header, unless it already has one or is a GNF file. Works for every
++/// platform but the Xbox One.
+ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
+     match texture.bytes.get(..4) {
+         Some(b"DDS ") => return Ok((texture.bytes.clone(), HeaderizedType::Dds)),
+@@ -98,6 +101,10 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
+         return Err(Error::invalid_operation("Cannot headerize a texture with an unknown format."));
+     }
+ 
++    if texture.platform == Platform::NintendoSwitch2 {
++        return Ok((switch2::headerize(texture, header)?.into(), HeaderizedType::Dds));
++    }
++
+     let format = texture.format;
+     let (width, height) = (i32::from(header.width), i32::from(header.height));
+     let depth = match (header.texture_count, texture.r#type) {
+@@ -157,14 +164,21 @@ pub fn headerize(texture: &Texture) -> Result<(Arc<[u8]>, HeaderizedType)> {
+     let images = match texture.platform {
+         Platform::Pc | Platform::Ps3 => read_ps3_images(br, &layout, format)?,
+         Platform::Ps4 => read_ps4_images(br, &layout, texture.r#type)?,
+-        platform => {
+-            return Err(Error::unsupported(format!("Textures of {platform:?} can't be turned into DDS files yet")))
++        Platform::Xbox360 => read_xbox360_images(br, &layout)?,
++        Platform::Ps5 => read_ps5_images(br, &layout)?,
++        Platform::Xbone | Platform::NintendoSwitch2 => {
++            return Err(Error::unsupported("Xbox One textures can't be turned into DDS files"))
+         }
+     };
+     if let Some(image) = images.first() {
+         dds.dw_mip_map_count = image.len() as i32;
+     }
+-    Ok((dds.write(&images.concat().concat())?.into(), HeaderizedType::Dds))
++    let mut pixels = images.concat().concat();
++    if texture.platform == Platform::Ps5 {
++        // SoulsFormats adds this for textures that somehow don't have enough data
++        pixels.resize(pixels.len() + 0x100, 0);
++    }
++    Ok((dds.write(&pixels)?.into(), HeaderizedType::Dds))
+ }
+ 
+ fn pixel_format(format: u8, dxgi_format: DxgiFormat) -> PixelFormat {
+@@ -209,14 +223,17 @@ struct PixelLayout {
+     size: ElementSize,
+ }
+ 
++fn pad_to_block(value: i64, size: ElementSize) -> i64 {
++    ((value + size.block - 1).div_euclid(size.block) * size.block).max(size.block)
++}
++
+ fn read_ps3_images(br: &mut Reader, layout: &PixelLayout, format: u8) -> Result<Vec<Image>> {
+     let size = layout.size;
+-    let pad_to_block = |value: i64| ((value + size.block - 1).div_euclid(size.block) * size.block).max(size.block);
+     let read_image = |_| {
+         br.pad(0x80)?;
+         let read_mip = |level: i32| {
+             let scale = 1i64 << level.min(31);
+-            let (width, height) = (pad_to_block(layout.width / scale), pad_to_block(layout.height / scale));
++            let (width, height) = (pad_to_block(layout.width / scale, size), pad_to_block(layout.height / scale, size));
+             let mip = read_bytes(br, size.image_size(width, height).max(size.bytes))?;
+             if layout.dxgi_format == DxgiFormat::R8G8B8A8_UNORM || matches!(format, 9 | 26) {
+                 ps3_deswizzle(mip, width, height, size)
+@@ -245,12 +262,14 @@ pub(super) fn write_ps3_images(images: &[Image]) -> Result<Vec<u8>> {
+     bw.finish()
+ }
+ 
++/// As in SoulsFormats, a size of zero or below is taken up to a tile as well.
++fn pad_to_tile(value: i64, tile: i64) -> i64 {
++    (if value % tile != 0 { value + tile - value % tile } else { value }).max(tile)
++}
++
+ /// The size a PS4 mipmap is swizzled at: whole tiles of 8 x 8 elements.
+ fn swizzled_size(width: i64, height: i64, size: ElementSize) -> (i64, i64, i64) {
+-    let tile = 8 * size.block;
+-    // As in SoulsFormats, a size of zero or below is taken up to a tile as well
+-    let pad = |value: i64| (if value % tile != 0 { value + tile - value % tile } else { value }).max(tile);
+-    let (width, height) = (pad(width), pad(height));
++    let (width, height) = (pad_to_tile(width, 8 * size.block), pad_to_tile(height, 8 * size.block));
+     (width, height, size.image_size(width, height))
+ }
+ 
+@@ -304,6 +323,82 @@ fn read_ps4_images(br: &mut Reader, layout: &PixelLayout, r#type: TexType) -> Re
+     Ok(images)
+ }
+ 
++/// The images one after another, without padding. Only the largest mipmaps are right: small ones share a tile, which
++/// SoulsFormats doesn't know either.
++fn read_xbox360_images(br: &mut Reader, layout: &PixelLayout) -> Result<Vec<Image>> {
++    let size = layout.size;
++    let read_image = |_| {
++        let read_mip = |level: i32| {
++            let scale = 1i64 << level.min(31);
++            let (width, height) = (pad_to_block(layout.width / scale, size), pad_to_block(layout.height / scale, size));
++            let mip = read_bytes(br, size.image_size(width, height).max(size.bytes))?;
++            let mip = xbox360_deswizzle(mip, width, height, layout.dxgi_format, size)?;
++            extract_tile(&mip, width, width, height, size)
++        };
++        (0..layout.mip_count).map(read_mip).collect()
++    };
++    (0..layout.depth).map(read_image).collect()
++}
++
++/// A mipmap's part of an image on PS5, counted from the end.
++struct Ps5Mip {
++    width: i64,
++    height: i64,
++    buffer_length: i64,
++    /// The length of this buffer and those after it.
++    buffer_end: i64,
++}
++
++/// The images one after another, in parts of the same length. Each has its largest mipmap last, in a buffer half as
++/// long as the image. Each next one has half the length, halved again if that is 0x400 or at least 0x10000.
++fn read_ps5_images(br: &mut Reader, layout: &PixelLayout) -> Result<Vec<Image>> {
++    let &PixelLayout { mut width, mut height, depth, mip_count, size, .. } = layout;
++    let slice_length = br.length() / depth;
++    let mut buffer_length = if mip_count > 1 { slice_length / 2 } else { slice_length };
++    buffer_length = buffer_length.max(size.image_size(width, height));
++
++    let mut mips = Vec::new();
++    let mut buffer_end = 0;
++    for level in 0..mip_count {
++        if level != 0 && buffer_length != 0x100 {
++            buffer_length /= 2;
++            if buffer_length == 0x400 || buffer_length >= 0x10000 {
++                buffer_length /= 2;
++            }
++        }
++        // Tiles of 8 x 8 pixels here, not blocks
++        let (tile_width, tile_height) = (pad_to_tile(width, 8), pad_to_tile(height, 8));
++        buffer_length = buffer_length.max(size.image_size(tile_width, tile_height));
++        buffer_end += buffer_length;
++        if buffer_end > slice_length {
++            return Err(Error::invalid_data("The texture is too short for its mipmaps"));
++        }
++        mips.push(Ps5Mip { width, height, buffer_length, buffer_end });
++        width = next_mip_size(width, size.block);
++        height = next_mip_size(height, size.block);
++    }
++
++    let read_image = |image: i64| {
++        let read_mip = |mip: &Ps5Mip| {
++            let &Ps5Mip { width, height, buffer_length, buffer_end } = mip;
++            br.set_position(slice_length * (depth - image) - buffer_end);
++            let mut data = read_bytes(br, buffer_length)?;
++            if size.image_size(width, height) <= size.bytes {
++                data.resize(size.bytes as usize, 0);
++                return Ok(data);
++            }
++            let (tile_width, tile_height) = (pad_to_tile(width, 8), pad_to_tile(height, 8));
++            data = ps5_deswizzle(data, tile_width, tile_height, size)?;
++            if (tile_width, tile_height) != (width, height) {
++                data = extract_tile(&data, tile_width, width, height, size)?;
++            }
++            Ok(data)
++        };
++        mips.iter().map(read_mip).collect()
++    };
++    (0..depth).map(read_image).collect()
++}
++
+ /// The inverse of [`read_ps4_images`].
+ pub(super) fn write_ps4_images(mut images: Vec<Image>, dds: &Dds, r#type: TexType) -> Result<Vec<u8>> {
+     if r#type == TexType::Cubemap && images.len() < 8 {
+diff --git a/tauri/crates/sb-assets/src/tpf/mod.rs b/tauri/crates/sb-assets/src/tpf/mod.rs
+index c1d06a25..0b7a9472 100644
+--- a/tauri/crates/sb-assets/src/tpf/mod.rs
++++ b/tauri/crates/sb-assets/src/tpf/mod.rs
+@@ -1,10 +1,13 @@
+ //! TPF, a texture container used throughout the series. Extension: .tpf
+ 
++mod astc;
+ mod dds;
+ mod headerizer;
+ mod layout;
+ mod swizzle;
++mod switch2;
+ 
++pub use astc::{decode as decode_astc, AstcFormat};
+ pub use dds::{Dds, DxgiFormat, HeaderDxt10, PixelFormat};
+ pub use headerizer::{headerize, texture_format, HeaderizedType};
+ pub use layout::{DataSizeRule, TpfLayout};
+diff --git a/tauri/crates/sb-assets/src/tpf/swizzle.rs b/tauri/crates/sb-assets/src/tpf/swizzle.rs
+index 4c46314b..8a77d59c 100644
+--- a/tauri/crates/sb-assets/src/tpf/swizzle.rs
++++ b/tauri/crates/sb-assets/src/tpf/swizzle.rs
+@@ -1,6 +1,6 @@
+-//! The order consoles store texels in: a Z-order curve through the whole image on PS3, and through tiles of 8 x 8 on
+-//! PS4. The results match those of the DrSwizzler library that SoulsFormats uses, also for sizes that aren't powers
+-//! of two and for data that is too short.
++//! The order consoles store texels in: a Z-order curve through the whole image on PS3, through tiles of 8 x 8 on PS4, and
++//! nested tiles on Xbox 360 and PS5. The results match those of the DrSwizzler library that SoulsFormats uses, also for
++//! sizes that aren't powers of two and for data that is too short.
+ //!
+ //! Sizes here are in elements: blocks for compressed formats, else pixels.
+ 
+@@ -156,6 +156,125 @@ pub(super) fn ps4_swizzle(
+     Ok(tiled_data)
+ }
+ 
++/// The sizes in pixels that a texture's sides are multiples of on Xbox 360. SoulsFormats knows none for other formats.
++fn xbox360_alignment(format: DxgiFormat) -> Option<(i64, i64)> {
++    match format.0 {
++        60..=65 => Some((64, 64)),
++        48..=51 => Some((64, 32)),
++        27..=32 | 87 | 90 | 91 => Some((32, 32)),
++        70..=78 => Some((128, 128)),
++        _ => None,
++    }
++}
++
++/// Where an element is in tiles of 32 x 32, which the memory's banks make this complicated.
++fn xbox360_offset(x: i64, y: i64, columns: i64, bytes_log2: u32) -> i64 {
++    let tiles_per_row = (columns + 31) / 32;
++    let macro_tile = ((x >> 5) + (y >> 5) * tiles_per_row) << (bytes_log2 + 7);
++    let micro_tile = ((x & 7) + ((y & 0xE) << 2)) << bytes_log2;
++    let offset = macro_tile + ((micro_tile & !0xF) << 1) + (micro_tile & 0xF) + ((y & 1) << 4);
++    let bank = (((y & 8) >> 2) + (x >> 3)) & 3;
++    let address = ((offset & !0x1FF) << 3) + ((y & 0x10) << 7) + ((offset & 0x1C0) << 2) + (bank << 6) + (offset & 0x3F);
++    address >> bytes_log2
++}
++
++/// The data is big endian too. The result is as long as whole tiles are, and its rows as long as the image's.
++pub(super) fn xbox360_deswizzle(
++    mut data: Vec<u8>,
++    width: i64,
++    height: i64,
++    format: DxgiFormat,
++    size: ElementSize,
++) -> Result<Vec<u8>> {
++    if size.bytes < data.len() as i64 {
++        let align = |value: i64, to: i64| (value + to - 1) / to * to;
++        let (tiled_width, tiled_height) = match xbox360_alignment(format) {
++            Some((x, y)) => (align(width, x), align(height, y)),
++            None => (0, 0),
++        };
++        let (columns, tiled_columns, rows) =
++            (width / size.block, tiled_width / size.block, tiled_height / size.block);
++        let bytes = size.bytes as usize;
++        let mut image = if rows == 0 { Vec::new() } else { size.image(tiled_width, tiled_height, 0)? };
++        let columns_and_rows = (0..rows).flat_map(|y| (0..columns).map(move |x| (x, y)));
++        for (element, (x, y)) in image.chunks_exact_mut(bytes.max(1)).zip(columns_and_rows) {
++            let start = size.index(xbox360_offset(x, y, tiled_columns, size.bytes.ilog2()));
++            // What the data doesn't have stays empty, also a part of an element
++            let source = data.get(start..).unwrap_or_default();
++            let count = source.len().min(bytes);
++            element[..count].copy_from_slice(&source[..count]);
++        }
++        data = image;
++    }
++    if data.len() % 2 != 0 {
++        return Err(Error::invalid_data("A texture's data has an odd length"));
++    }
++    data.chunks_exact_mut(2).for_each(|pair| pair.swap(0, 1));
++    Ok(data)
++}
++
++/// Calls with the column and row of each element of a PS5 tile, in the order they are stored.
++fn for_each_in_ps5_tile(size: ElementSize, mut action: impl FnMut(i64, i64) -> Result<bool>) -> Result<bool> {
++    // Cells of 4 columns for pixels, and of 1 to 4 columns by 4 rows for blocks
++    if size.block == 1 {
++        for cell in 0..512 {
++            let cell = morton(cell, 32, 16);
++            for i in 0..32 {
++                if !action(cell % 32 * 4 + i % 4, cell / 32 * 8 + i / 4)? {
++                    return Ok(false);
++                }
++            }
++        }
++        return Ok(true);
++    }
++    let columns = match size.bytes {
++        8 => 2,
++        4 => 4,
++        _ => 1,
++    };
++    for cell in 0..256 / columns {
++        let cell = morton(cell, 16, 16 / columns);
++        for i in 0..16 {
++            for column in 0..columns {
++                if !action((cell / 16 * 4 + i / 4) * columns + column, cell % 16 * 4 + i % 4)? {
++                    return Ok(false);
++                }
++            }
++        }
++    }
++    Ok(true)
++}
++
++pub(super) fn ps5_deswizzle(data: Vec<u8>, width: i64, height: i64, size: ElementSize) -> Result<Vec<u8>> {
++    if size.bytes >= data.len() as i64 {
++        return Ok(data);
++    }
++    let mut image = size.image(width, height, 0)?;
++    let (columns, rows) = (width / size.block, height / size.block);
++    let tile = if size.block == 1 { 128 } else { 64 };
++    let mut position = 0;
++    for tile_y in 0..(rows + tile - 1) / tile {
++        for tile_x in 0..(columns + tile - 1) / tile {
++            let is_complete = for_each_in_ps5_tile(size, |x, y| {
++                // The last 16 bytes are never read, which leaves an element empty if there is nothing after it
++                if position + 16 >= data.len() {
++                    return Ok(false);
++                }
++                let (x, y) = (tile_x * tile + x, tile_y * tile + y);
++                if x < columns && y < rows {
++                    copy(&data, position, &mut image, size.index(y * columns + x), size.bytes as usize)?;
++                }
++                position += size.bytes as usize;
++                Ok(true)
++            })?;
++            if !is_complete {
++                return Ok(image);
++            }
++        }
++    }
++    Ok(image)
++}
++
+ /// Cuts an image of the given size out of the top left of a wider one.
+ pub(super) fn extract_tile(
+     data: &[u8],
 diff --git a/tauri/crates/sb-scripts/src/lib.rs b/tauri/crates/sb-scripts/src/lib.rs
 index 008e1418..683171b3 100644
 --- a/tauri/crates/sb-scripts/src/lib.rs

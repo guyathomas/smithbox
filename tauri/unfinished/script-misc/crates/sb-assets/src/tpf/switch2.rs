@@ -106,7 +106,7 @@ pub(super) fn headerize(texture: &Texture, header: &TexHeader) -> Result<Vec<u8>
             }
             let linear = deswizzle(texture.bytes.get(start as usize..).unwrap_or_default(), mip);
             match astc {
-                Some(astc) => pixels.extend(astc::decode(&linear, mip.width, mip.height, astc)),
+                Some(astc) => pixels.extend(astc::decode(&linear, mip.width, mip.height, astc)?),
                 None => pixels.extend(linear),
             }
         }

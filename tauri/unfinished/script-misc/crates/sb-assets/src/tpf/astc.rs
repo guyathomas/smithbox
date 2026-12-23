@@ -3,6 +3,7 @@
 
 use super::DxgiFormat;
 use rayon::prelude::*;
+use sb_io::{Error, Result};
 
 const BLOCK_BYTES: usize = 16;
 const ERROR_COLOR: [u8; 4] = [0xFF, 0, 0xFF, 0xFF];
@@ -27,6 +28,7 @@ const BLOCK_SIZES: [(usize, usize); 14] = [
 
 /// What a DXGI format number says about ASTC data.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct AstcFormat {
     pub block_width: usize,
     pub block_height: usize,
@@ -44,12 +46,16 @@ impl AstcFormat {
 }
 
 /// Decodes the blocks of an image, row after row, to R8G8B8A8. Texels of blocks that are missing stay 0.
-pub fn decode(data: &[u8], width: usize, height: usize, format: AstcFormat) -> Vec<u8> {
-    let mut image = vec![0; width * height * 4];
+pub fn decode(data: &[u8], width: usize, height: usize, format: AstcFormat) -> Result<Vec<u8>> {
+    let length = width.checked_mul(height).and_then(|texels| texels.checked_mul(4));
+    let length = length
+        .filter(|&length| length <= i32::MAX as usize)
+        .ok_or_else(|| Error::invalid_data(format!("A texture is too large: {width} x {height}")))?;
+    let mut image = vec![0; length];
     let blocks_per_row = width.div_ceil(format.block_width);
     let row_length = blocks_per_row * BLOCK_BYTES;
     if image.is_empty() {
-        return image;
+        return Ok(image);
     }
 
     let decode_row = |(blocks, texels): (&[u8], &mut [u8])| decode_block_row(blocks, texels, width, format);
@@ -59,7 +65,7 @@ pub fn decode(data: &[u8], width: usize, height: usize, format: AstcFormat) -> V
     } else {
         data.chunks(row_length).zip(image.chunks_mut(texel_rows_length)).for_each(decode_row);
     }
-    image
+    Ok(image)
 }
 
 fn decode_block_row(blocks: &[u8], image: &mut [u8], width: usize, format: AstcFormat) {

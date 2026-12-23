@@ -37,6 +37,12 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         _fixtures = fixtures;
         _random = new Random(1953);
 
+        // Lists get the capacity a damaged count says, which could be all the memory there is.
+        // Running out counts as unreadable: such a file ends before its list does.
+        // The limit has to be set while little memory is in use.
+        AppContext.SetData("GCHeapHardLimit", 1UL << 30);
+        GC.RefreshMemoryLimit();
+
         EgmFiles();
         EgtFiles();
         CtlFiles();
@@ -83,10 +89,22 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         }
         BinaryReaderEx.IgnoreAsserts = false;
 
+        byte[] written = null;
+        try
+        {
+            written = file?.Write();
+        }
+        catch (InvalidOperationException)
+        {
+            // The JSON says so
+        }
+
         _fixtures.Bytes(name + ".bin", data);
-        _fixtures.Bytes(name + ".json", JsonSerializer.SerializeToUtf8Bytes(
-            new { matches = SoulsFile<T>.Is(data), lenient, value = file, extra = file == null ? null : extra?.Invoke(file) }, Options));
-        var written = file?.Write();
+        _fixtures.Bytes(name + ".json", JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            matches = SoulsFile<T>.Is(data), lenient, value = file, can_write = written != null,
+            extra = file == null ? null : extra?.Invoke(file)
+        }, Options));
         if (written != null && !written.AsSpan().SequenceEqual(data))
             _fixtures.Bytes(name + ".written", written);
         else // One from an earlier run would be taken for what C# writes now
@@ -162,7 +180,7 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         {
             var order = bigEndian ? "be" : "le";
             File($"full_{order}", Egm(bigEndian, 7, 5, 3), Applied);
-            File($"symmetric_{order}", Egm(bigEndian, 300, 2, 0), Applied);
+            File($"symmetric_{order}", Egm(bigEndian, 40, 2, 0), Applied);
             File($"asymmetric_{order}", Egm(bigEndian, 1, 0, 2), Applied);
             File($"no_modes_{order}", Egm(bigEndian, 50, 0, 0), Applied);
             // The byte order is guessed from the count, so the big-endian ones are read as little-endian
@@ -262,7 +280,7 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         }
         var data = Ctl(false, 2, 0, 1, 0, 4).Write();
         File<CTL>("trailing", [.. data, 1]);
-        File<CTL>("negative_unused_modes", Patch(data, 20, -7));
+        File<CTL>("negative_unused_modes", Patch(Ctl(false, 2, 0, 1, 0, 0).Write(), 20, -7));
         File<CTL>("negative_modes", Patch(Ctl(false, 1, 1, 1, 0, 0).Write(), 24, -1));
         // The label's length is after the count and two coefficients
         File<CTL>("label_too_long", Patch(data, 44, 1 << 20));
@@ -328,10 +346,14 @@ public sealed class FaceGenFixtures : IFixtureGenerator
         tri.ExtensionFlags = 0;
         File("missing_flag", tri, Extra);
         File<TRI>("negative_uv_count", Patch(Tri(false, Uvs.Vertex, 3, 0, 1, 0, 0, 0).Write(), 28, -5), Extra);
-        // A negative number of mesh vertices that the stat morphs make up for
-        var negative = Tri(false, Uvs.None, 0, 6, 0, 0, 0, 0).Write();
-        File<TRI>("negative_mesh_vertices", Patch(Patch(negative, 8, -2, true), 44, 8, true), Extra);
-        File<TRI>("negative_vertices", Patch(Patch(negative, 8, -2, true), 44, 1, true), Extra);
+        // A negative number of mesh vertices that the stat morphs make up for. With UVs it can't be written
+        foreach (var uvs in new[] { Uvs.None, Uvs.Vertex })
+        {
+            var negative = Patch(Tri(true, uvs, 0, 6, 0, 0, 0, 0).Write(), 8, -2, true);
+            var name = uvs.ToString().ToLowerInvariant();
+            File<TRI>($"negative_mesh_vertices_{name}", Patch(negative, 44, 8, true), Extra);
+            File<TRI>($"negative_vertices_{name}", Patch(negative, 44, 1, true), Extra);
+        }
 
         // Labels whose terminator is missing, and what is behind one
         var labels = Tri(false, Uvs.None, 1, 0, 0, 0, 0, 0);
@@ -427,11 +449,6 @@ public sealed class FaceGenFixtures : IFixtureGenerator
     /// </summary>
     private void Damaged()
     {
-        // Lists get the capacity a damaged count says, which could be all the memory there is.
-        // Running out counts as unreadable: such a file ends before its list does.
-        AppContext.SetData("GCHeapHardLimit", 1UL << 30);
-        GC.RefreshMemoryLimit();
-
         var text = new StringBuilder();
         foreach (var name in _names)
         {

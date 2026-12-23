@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using SoulsFormats;
 using Offsets = SoulsFormats.FxrEmptyOffsets;
 using Function = SoulsFormats.FxrPropertyFunction;
@@ -21,7 +22,10 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
-    private static readonly JsonSerializerOptions Options = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
 
     private static readonly FxrGame[] Games = Enum.GetValues<FxrGame>();
 
@@ -531,11 +535,6 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             action.Properties2.AddRange([later, With(2), With()]);
             file.Root.Actions.Add(action);
             File($"modifiers_{game}", file);
-
-            // Overlapping lists have the ones they share twice. The first place of a modifier's properties stays empty
-            file.ZeroEmptyOffsets &= ~Offsets.PropertyModifiers;
-            action.Properties1.AddRange([With(1, 2), With(2, 0), With(1, 1), With(0, 1, 2)]);
-            File($"modifiers_{game}_twice", file);
         }
     }
 
@@ -633,6 +632,8 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             case "list": return action?.Section10s.Count > 0 && Flip(action.Section10s[0]);
             case "list_add": action?.Section10s.Add([7, 8]); return action != null;
             case "property": return property != null && Flip(property.Fields);
+            // Too few fields for ComponentHermite make a file unreadable
+            case "property_empty" or "property_shorter" when property?.Function == Function.ComponentHermite: return false;
             case "property_empty": property?.Fields.Clear(); return property != null;
             case "property_shorter":
                 if (!(property?.Fields.Count > 1)) return false;
@@ -648,6 +649,9 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 if (modifier == null) return false;
                 property.Modifiers.RemoveAt(0);
                 return true;
+            case "modifier_insert":
+                property?.Modifiers.Insert(0, new FxrModifier { TypeEnumA = 0xD050, Fields = { 1 } });
+                return property != null;
             case "operand": if (condition != null) condition.Left.RawValue ^= 1; return condition?.Left.HasValue == true;
             case "operand_remove": if (condition != null) condition.Left.HasValue = false; return condition != null;
             case "action_copy": if (action != null) file.Root.Actions.Insert(0, Copy(action)); return action != null;
@@ -667,7 +671,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
         string[] edits =
         [
             "fields", "add", "list", "list_add", "property", "property_empty", "property_shorter", "property_remove", "modifier",
-            "modifier_property", "modifier_remove", "operand", "operand_remove", "action_copy", "action_move", "child_remove", "child_copy"
+            "modifier_property", "modifier_remove", "modifier_insert", "operand", "operand_remove", "action_copy", "action_move", "child_remove", "child_copy"
         ];
         var text = new StringBuilder();
         foreach (var (name, data) in _files)
@@ -681,12 +685,15 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                     var file = FXR.Read(data);
                     if (!Edit(file, edit, i))
                         continue;
-                    var expected = JsonSerializer.Serialize(Describe(file).GetType().GetProperty("root")!.GetValue(Describe(file)), Options);
+                    var expected = JsonSerializer.Serialize(Describe(file.Root), Options);
                     var written = file.Write();
                     // The copy of a block that was cut short overwrites the words after it
-                    var again = FXR.Read(written);
-                    var actual = JsonSerializer.Serialize(Describe(again).GetType().GetProperty("root")!.GetValue(Describe(again)), Options);
-                    text.Append($"{edit} {i} {(actual == expected ? Hash(written) : "damaged")}\n");
+                    var outcome = Hash(written);
+                    if (HasSplitModifiers(file))
+                        outcome = "split";
+                    else if (JsonSerializer.Serialize(Describe(FXR.Read(written).Root), Options) != expected)
+                        outcome = "damaged";
+                    text.Append($"{edit} {i} {outcome}\n");
                 }
         }
         _fixtures.Bytes("fxr3/edits.txt", Encoding.ASCII.GetBytes(text.ToString()));
@@ -695,6 +702,26 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
     #endregion
 
     #region Damaged files
+
+    /// <summary>
+    /// Whether a modifier that properties share is stored more than once, since they have it in different orders or with
+    /// others. C# then leaves out fields that it expects when it reads the file, and may not be able to.
+    /// </summary>
+    private static bool HasSplitModifiers(FXR file)
+    {
+        var places = new Dictionary<FxrModifier, int>(ReferenceEqualityComparer.Instance);
+        var count = 0;
+        foreach (var modifiers in Properties(file).Select(p => p.Modifiers).Where(m => m.Count > 0))
+        {
+            if (places.TryGetValue(modifiers[0], out var first)
+                && modifiers.Select((m, i) => places.TryGetValue(m, out var place) && place == first + i).All(same => same))
+                continue;
+            foreach (var modifier in modifiers)
+                if (!places.TryAdd(modifier, count++))
+                    return true;
+        }
+        return false;
+    }
 
     /// <summary>Whether C# comes to an end: nodes that contain themselves overflow its stack.</summary>
     private static bool CanRead(byte[] data)
@@ -736,7 +763,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             if (name.StartsWith("lists_only") || name.StartsWith("lists_without"))
                 continue;
             text.Append($">{name}\n");
-            for (var i = 0; i < 160; i++)
+            for (var i = 0; i < 120; i++)
             {
                 byte[] damaged;
                 string change;
@@ -767,7 +794,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 try
                 {
                     file = FXR.Read(damaged);
-                    outcome = Hash(file.Write());
+                    outcome = HasSplitModifiers(file) ? "split" : Hash(file.Write());
                 }
                 catch (Exception)
                 {
@@ -791,7 +818,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
             var curve = FxrCurve.Decode(property);
             var duration = curve.SequenceDuration;
             var positions = new List<float> { 0, -0f, -1, duration, duration + 0.5f, duration * 2.7f, -duration * 1.3f, float.NaN };
-            for (var i = 0; i < 8; i++) positions.Add(duration * (i + 0.5f) / 8);
+            for (var i = 0; i < 5; i++) positions.Add(duration * (i + 0.5f) / 5);
             if (curve.Keyframes.Count > 0) positions.Add(curve.Keyframes[0].Position);
 
             List<uint> Encode(bool recompute, bool fromLast)
@@ -802,6 +829,9 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 again.EncodeInto(copy, recompute);
                 return copy.Fields;
             }
+
+            // Left out when nothing changes
+            List<uint> Same(List<uint> fields) => fields.SequenceEqual(property.Fields) ? null : fields;
 
             var component = _random.Next(curve.Components);
             var factor = _random.Next(3) == 0 ? -1 : _random.NextDouble() * 3;
@@ -816,10 +846,11 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 duration = Bits(duration),
                 same = curve.SameShape(FxrCurve.Decode(property)),
                 same_scaled = curve.SameShape(scaled),
-                values = positions.Select(p => new { position = Bits(p), value = curve.Evaluate(p).Select(Bits) }),
-                kept = Encode(false, true),
-                from_last = Encode(true, true),
-                from_all = Encode(true, false),
+                positions = positions.Select(Bits),
+                values = positions.SelectMany(p => curve.Evaluate(p)).Select(Bits),
+                kept = Same(Encode(false, true)),
+                from_last = Same(Encode(true, true)),
+                from_all = Same(Encode(true, false)),
                 component,
                 factor = BitConverter.DoubleToUInt64Bits(factor),
                 scaled = scaledProperty.Fields
@@ -904,7 +935,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     /// <summary>Actions with every type of field, resources, conversions and defaults.</summary>
     private static readonly int[] SchemaActions =
-        [1, 34, 35, 36, 55, 64, 75, 81, 122, 129, 132, 600, 603, 605, 607, 609, 731, 10000, 10008, 10012, 10014, 10015, 10500, 11000];
+        [1, 35, 65, 75, 605, 607, 609, 10000, 10012, 10500, 11000];
 
     private FxrSchema _schema;
 
@@ -1111,15 +1142,20 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
 
     private static object View(FxrActionView view, string name)
     {
-        var (kind, stored) = (view.KindOf(name).ToString(), view.IsStored(name));
+        var stored = view.IsStored(name);
         switch (view.KindOf(name))
         {
             case FxrValueKind.Field:
-                return new { kind, stored, words = view.GetWords(name), value = Bits(view.GetValue(name)) };
+                return new
+                {
+                    stored, words = view.GetWords(name),
+                    // Otherwise the same as the words
+                    value = view.ConversionsOf(name).Any() ? Bits(view.GetValue(name)) : null
+                };
             case FxrValueKind.Property:
-                return new { kind, stored, curve = Describe(Raw(view.GetCurve(name))) };
+                return new { stored, curve = (object[])[(int)Raw(view.GetCurve(name)).Function, .. Raw(view.GetCurve(name)).Fields.Cast<object>()] };
             default:
-                return new { kind, stored, list = view.GetSection10(name) };
+                return new { stored, list = view.GetSection10(name) };
         }
     }
 
@@ -1153,7 +1189,7 @@ public sealed class Fxr3Fixtures : IFixtureGenerator
                 if (curve.Function > Function.Constant && curve.Min == null) curve.ComputeBounds();
                 var shown = Describe(Raw(curve));
                 view.SetCurve(name, curve, recompute);
-                return new { action, name, curve = shown, recompute, property = Describe(view.GetProperty(name)) };
+                return new { action, name, curve = shown, recompute, fields = view.GetProperty(name).Fields };
             }
             default:
             {

@@ -29,7 +29,7 @@ pub struct Gfx {
     /// Bytes after the root's End tag. None in the games' files.
     pub after_end: Vec<u8>,
     /// The PC movies are filled up with zeroes to a multiple of 16 bytes, which the header's length doesn't count. 0
-    /// for no padding.
+    /// for no padding, which is also what a movie that happens to need none is read as.
     pub padding_alignment: u32,
     /// Bytes past the header's length that aren't such padding. Not written if there is an alignment, or if the movie is
     /// compressed.

@@ -67,16 +67,17 @@ impl F2tr {
 struct Budget(u64);
 
 impl Budget {
-    fn take(&mut self, count: usize, size: u64) -> Result<usize> {
-        let left = (count as u64).checked_mul(size).and_then(|size| self.0.checked_sub(size));
-        self.0 =
-            left.ok_or_else(|| Error::invalid_data("The entries overlap too much. The file is likely damaged."))?;
-        Ok(count)
+    fn take(&mut self, size: usize) -> Result<()> {
+        self.0 = self
+            .0
+            .checked_sub(size as u64)
+            .ok_or_else(|| Error::invalid_data("The entries overlap too much. The file is likely damaged."))?;
+        Ok(())
     }
 
     fn get_name(&mut self, br: &mut Reader, offset: i64) -> Result<String> {
         let name = br.get_utf16(offset)?;
-        self.take(name.len(), 1)?;
+        self.take(name.len())?;
         Ok(name)
     }
 }
@@ -106,9 +107,16 @@ impl Entry {
         };
 
         let name = budget.get_name(br, name_offset)?;
-        let indices = br.get_i16s(indices_offset, budget.take(index_count, 2)?)?;
-        let [extra_data, extra_data2] = extra_offsets
-            .map(|offset| (offset != 0).then(|| br.get_i32s(offset, budget.take(index_count, 4)?)).transpose());
+        let indices = br.get_i16s(indices_offset, index_count)?;
+        budget.take(index_count * 2)?;
+        let [extra_data, extra_data2] = extra_offsets.map(|offset| -> Result<_> {
+            if offset == 0 {
+                return Ok(None);
+            }
+            let data = br.get_i32s(offset, index_count)?;
+            budget.take(index_count * 4)?;
+            Ok(Some(data))
+        });
         Ok(Self { name, indices, extra_data: extra_data?, extra_data2: extra_data2? })
     }
 
@@ -144,9 +152,10 @@ impl Group {
         br.assert_i32(&[0])?;
 
         let name = budget.get_name(br, name_offset)?;
-        let point_count = budget.take(count(point_count)?, 16)?;
+        let point_count = count(point_count)?;
         let read_point = |br: &mut Reader| Ok(Point { position: br.read_vector3()?, index: br.read_i32()? });
         let points = br.at(points_offset, |br| (0..point_count).map(|_| read_point(br)).collect())?;
+        budget.take(point_count * 16)?;
         Ok(Self { name, id, points })
     }
 

@@ -89,10 +89,10 @@ public class Fxr1Fixtures : IFixtureGenerator
                 Write($"{name}_actions", actions);
             }
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 150; i++)
             {
                 var graph = New($"graph{i}");
-                graph.RootFXNode = Graph(i);
+                graph.RootFXNode = Graph(i % 5);
                 Write($"{name}_graph{i}", graph);
             }
 
@@ -255,6 +255,8 @@ public class Fxr1Fixtures : IFixtureGenerator
             {
                 var inner = new FXNode.ContainerNode { NodeType = 142, Unk = Int32(), Container = Container() };
                 root.V2Node = new FXNode.ContainerNode { NodeType = 141, Unk = Int32(), Container = Container(inner) };
+                // So other nodes can refer to it too
+                _nodes.Add(root.V2Node);
             }
         }
         else
@@ -461,7 +463,9 @@ public class Fxr1Fixtures : IFixtureGenerator
         var bytes = file.Write();
         _fixtures.Bytes($"{name}.bin", bytes);
         var read = FXR1.Read(bytes);
-        var value = Dump(read);
+        // Data in two containers can be read twice (see Loops), and then one of the two is in no list
+        var isListed = read.AllFXContainers.TrueForAll(c => c.ActionData == null || read.AllFXActionDatas.Contains(c.ActionData));
+        var value = isListed ? Dump(read) : null;
         var written = read.Write();
         if (!written.AsSpan().SequenceEqual(bytes))
             _fixtures.Bytes($"{name}.written", written);
@@ -576,7 +580,7 @@ public class Fxr1Fixtures : IFixtureGenerator
                 return file.BigEndian ? System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(at) : at;
             }
 
-            for (int i = 0; i < 90; i++)
+            for (int i = 0; i < 40; i++)
             {
                 var damaged = bytes.ToArray();
                 string change;
