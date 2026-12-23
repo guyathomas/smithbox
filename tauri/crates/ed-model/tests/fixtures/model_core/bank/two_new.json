@@ -1,0 +1,98 @@
+{
+  "Game": "ER",
+  "IsHigh": false,
+  "AllowsUnmodified": false,
+  "Files": {
+    "game/asset/aeg/aeg001/aeg001_061.geombnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAABiAAAAEfRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZS9SgNBFIW/mYgESbHYaWWROkwgJKU/ZGMTRILYplEr00iwjaVlHkHbPIWldr6IkjdYuTszZrLZEZTY5cDl/uxZ7py7d/bkrNsih0IDRzbBdLqdQRvqLkc5N97K/bsrCz/LsmwqLwPeC/8VePyBM63AGzADjkk5xWBoMsTQpkmDG26555q7CGO4wpq79tIiqVZz7yHxxfPOTKQ8fex9Sq3Xv0wH9NlHc64X+lXBlvFw6O37uZ9PKR/s1FZxoKEeHDIhDhOKcTMNz2Lz/4X08PrmymnV1ifBt6+4cDuiS3LPERhXCyW+qIX3cQyF0VADdgs9/oJRbg1GjLmKbOEy7D0qx8TtTph7SH2y2cdfYrOPaelfcV37+AWe+l/l"
+  },
+  "Counts": {
+    "MapPieces": 5986,
+    "Characters": 426,
+    "Assets": 19002,
+    "Parts": 3046,
+    "Collisions": 2883
+  },
+  "Containers": [
+    {
+      "List": "Assets",
+      "Path": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx",
+      "Name": "aeg001_061",
+      "Map": null,
+      "Models": [
+        "AEG001_061",
+        "AEG001_061_1"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061",
+      "Mark": "AEG001_061",
+      "Vanilla": "AEG001_061",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061_1",
+      "Mark": "AEG001_061_1",
+      "Vanilla": "AEG001_061_1",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061",
+          "Kind": "NewGrass",
+          "Value": 1
+        },
+        {
+          "Model": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061_1",
+          "Kind": "NewGrass",
+          "Value": 2
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/asset/aeg/aeg001/aeg001_061.geombnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAB0gAAAFrRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZW9SgNBFIW/3YQQxCKIRbSySGEVNiCJ2EQl0SZICGIbBH8aA5IEwSp5BB9BW7Gwt0mpjbWlL2CwsF+5OzPuJNkNKtrlwHD33DnL/dk7s9t7lTUCOCSATUXwSpVSowg5zeuOVnWTgc1qLnrf9/0rV3FjRf8I3E3RvCbgCXi2NC86nrHnKbhPwgewRZVdPDwKNPEoUiDPCWdccEw7RtH8lirPKW0O6dAJ4q7r+iTVTDodWNUl5du/mbuV5+u3paH4Lx82huLfqR1UG9RYxqXuhv10xtYo+mWzvvZNvyP1oL7CJFZcyJlkJXfi4Vk6dP/tXBT/X0gMU9+7o2t1lc1YTZfZFKRi6hJuNAJP++wSB05ozXMcxlrDPLAwFuM3aAUrT4suRzGzOApnIpcQPT07NjcQf282jz/EbB6jb9C/mkcHWAUW9b0m/xc5U1nNjbURfVTtOHH+OI29P00T7pl7P/r9fvkTUg92DQ=="
+      },
+      "Unsaved": [
+        "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061_1"
+      ]
+    },
+    {
+      "Only": null,
+      "Edits": [
+        {
+          "Model": "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061",
+          "Kind": "Grass",
+          "Value": 3
+        }
+      ],
+      "Sidecars": null,
+      "Saved": {
+        "project/asset/aeg/aeg001/aeg001_061.geombnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAB0gAAAFuRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja7ZU9S8NQFIafpKUUcSjiUJ0cOjiFFKQVl1ZpdSlSirgWwY/FgrRFcGp/gj9BV3Fwd3HUxdnRP2BxcI+c5F5zmyZFRbe+cDn3PXnD+ci5N1u7tTV8WKSAakBwy7VyqwQFxZuWUvXTvs0rLnrP87xLO+Daiv4RuJ2ieU3BE/BsaF5UPG3PMnCXhg9gkzo7uLgUaeNSoojDMaecc0Q3QdH+lsrhhC4H9Oj5cddVfZJqLpv1bdClwLd3PXcj+6u3pZH4L+43RuLfbuzXWzRYxqZph/20Imscw4peX891v2P1EHyFSazYUNDJSu4kwzV0qP6buQT8fyExdH3vlqrVDmzOaLrMpiCTUJdwrRG4ymeW+GCFVu+TEGkN88BCJMZv0PGXQ4c+hwmzOA5rIpcQAzU7JtcQ/2A2jz/EbB7jb9C/mkcLWAUW1b0m/xc5U3nFtTURf1Sr+mqNwIxv7pO00zThM33vx78/rHwCLxx1zg=="
+      },
+      "Unsaved": [
+        "/asset/aeg/aeg001/aeg001_061.geombnd.dcx|AEG001_061_1"
+      ]
+    }
+  ]
+}
