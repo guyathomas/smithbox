@@ -135,7 +135,7 @@ jobs:
           data=../src/Smithbox.Data
           mkdir -p "$out/Assets"
           cp target/release/smithbox.exe "$out/Smithbox.exe"
-          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts; do
+          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts "Game Link" "Character Reloader"; do
             cp -r "$data/Assets/$folder" "$out/Assets/"
           done
           if [ -d assets ]; then cp -r assets "$out/Assets/Tauri"; fi
