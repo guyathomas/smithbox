@@ -459,6 +459,31 @@ impl Record {
         Ok(())
     }
 
+    /// The bytes a file had for a member that isn't serialized, by its Havok name: none when all were zero. `None` if
+    /// there is no such member.
+    pub fn unserialized(&self, member: &str) -> Option<&[u8]> {
+        match &self.values[self.unserialized_index(member)?] {
+            Value::Unserialized(bytes) => Some(bytes),
+            _ => None,
+        }
+    }
+
+    /// Sets the bytes of a member that isn't serialized. Packfiles keep them, as they do the ones they were read with.
+    pub fn set_unserialized(&mut self, member: &str, bytes: &[u8]) -> Result<()> {
+        let index = self.unserialized_index(member).ok_or_else(|| self.no_field(member))?;
+        let size = self.ty.field_type(&self.ty.fields()[index]).byte_size();
+        if !bytes.is_empty() && bytes.len() != size {
+            return Err(self.wrong_type(member, &format!("{size} bytes"), &bytes.len().to_string()));
+        }
+        self.values[index] =
+            Value::Unserialized(if bytes.iter().any(|&b| b != 0) { bytes.into() } else { Box::default() });
+        Ok(())
+    }
+
+    fn unserialized_index(&self, member: &str) -> Option<usize> {
+        self.ty.fields().iter().rposition(|f| !f.is_serialized() && &*f.name == member)
+    }
+
     fn value(&self, field: &str) -> Result<&Value> {
         self.get(field).ok_or_else(|| self.no_field(field))
     }
