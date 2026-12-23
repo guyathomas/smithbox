@@ -26,7 +26,7 @@ fn material(index: usize) -> BinderFile {
         let value = match at % 5 {
             0 => ParamValue::Float(float(at)),
             1 => ParamValue::Float3([float(at), 1.0, 0.5]),
-            2 => ParamValue::Bool(index % 3 == 0),
+            2 => ParamValue::Bool(index.is_multiple_of(3)),
             3 => ParamValue::Int((index % 7) as i32),
             _ => ParamValue::Float5([float(at), 1.0, 0.5, 1.0, 2.0]),
         };

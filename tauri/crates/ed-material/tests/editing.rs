@@ -485,6 +485,12 @@ fn links_show_the_material_that_a_model_gets() {
     assert_eq!(edited("Glow").as_deref(), Some("Edited"));
     assert_eq!(edited("glow").as_deref(), Some("Edited"));
     assert_eq!(edited("nothing"), None);
+    let first = matbin(&world, "Glow");
+    assert_ne!(first, glow);
+    world.set(first, json!({ "kind": "Set", "path": "ShaderPath", "text": ["x\\First.spx"] })).unwrap();
+    world.run("material/file/rename", json!({ "view": 0, "file": first, "name": "GLOW" }));
+    assert_eq!(edited("GLOW").as_deref(), Some("First"), "the one with exactly this name comes first");
+    assert_eq!(edited("glow").as_deref(), Some("Edited"));
 
     let eye = matbin(&world, "c1000_eye");
     let reveal_in = |view: u32| {

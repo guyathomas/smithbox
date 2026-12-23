@@ -6,11 +6,13 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::Arc;
+use std::time::Duration;
 
 use common::{content, project, signature, World};
-use ed_material::bank::{unload, MaterialEditor};
+use ed_material::bank::{unload, MaterialEditor, VanillaMaterials};
 use ed_material::edit::{history, EditMaterials};
-use ed_material::material::{check, Change, EntryField, EntryList, Field, FieldValue, Value};
+use ed_material::material::{check, Change, EntryField, EntryList, Field, FieldValue, Finding, Severity, Value};
+use parking_lot::Mutex;
 use sb_assets::{matbin, Matbin};
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4, DcxType};
@@ -119,6 +121,12 @@ fn a_binder_with_an_error_is_not_saved() {
     let expected = "Not saved: allmaterialbnd has materials with errors (c1000_Body). \
                     Fix them, or see Problems in the Tools window.";
     assert_eq!(failed.error.message, expected);
+    // The error isn't one of the warnings
+    let is_warning = |finding: &Finding| finding.severity == Severity::Warning;
+    let warnings = |file| check(&world.material(file)).iter().filter(|finding| is_warning(finding)).count();
+    let warnings = warnings(mtd) + warnings(matbin(&world, "Glow"));
+    let expected = format!("Saved with {warnings} warnings in modified materials. See Problems in the Tools window.");
+    assert_eq!(report.warnings, if warnings > 0 { vec![expected] } else { vec![] });
     assert_eq!(disk(&world, MTDS), before[MTDS]);
     assert_ne!(disk(&world, MATBINS), before[MATBINS]);
     assert_eq!(world.unsaved().len(), 1);
@@ -225,7 +233,48 @@ fn an_edit_during_a_save_stays_unsaved() {
 }
 
 #[test]
-fn closing_or_loading_during_a_save() {
+fn loading_waits_for_a_save() {
+    let world = Arc::new(project("er"));
+    set_shader(&world, matbin(&world, "Glow"), "other");
+    let (host, id) = (Arc::downgrade(&world.host), world.id);
+    let loading = Arc::new(Mutex::new(None));
+    let started = loading.clone();
+    hook(&world, move |_| {
+        let cx = TaskContext::detached(&host.upgrade().unwrap(), Some(id));
+        let thread = std::thread::spawn(move || MaterialEditor.load(&cx));
+        // It would be done if it didn't wait
+        for _ in 0..100 {
+            std::thread::sleep(Duration::from_millis(5));
+            if thread.is_finished() {
+                break;
+            }
+        }
+        *started.lock() = Some(thread);
+        Ok(())
+    });
+    assert!(world.save().failed.is_empty());
+    loading.lock().take().unwrap().join().unwrap().unwrap();
+    assert_eq!(world.material(matbin(&world, "Glow")).shader_path(), "other");
+}
+
+#[test]
+fn what_is_as_in_the_game_is_in_memory_once() {
+    let world = project("er");
+    world.read(|project, bank| {
+        let vanilla = project.parts.get::<VanillaMaterials>().unwrap();
+        let files = bank.binders().iter().flat_map(|binder| binder.files().iter().map(move |file| (binder, file)));
+        let (mut once, mut twice) = (0, 0);
+        for (binder, file) in files {
+            let (Some(own), Some(game)) = (file.material(), vanilla.find(binder, file)) else { continue };
+            assert_eq!(Arc::ptr_eq(own, game), own.is_same(game), "{}", file.key);
+            *if own.is_same(game) { &mut once } else { &mut twice } += 1;
+        }
+        assert!(once > 0 && twice > 0);
+    });
+}
+
+#[test]
+fn closing_during_a_save() {
     let world = project("er");
     set_shader(&world, matbin(&world, "Glow"), "other");
     let (host, id) = (Arc::downgrade(&world.host), world.id);
