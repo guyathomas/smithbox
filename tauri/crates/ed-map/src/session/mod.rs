@@ -4,32 +4,56 @@
 //! Whoever changes a map does so in an action, with [`MapSession::edit`], and names what it touched in the `Changes` of the
 //! action ([`OpenMap::changes_of`]).
 
+mod banks;
+mod commands;
 mod edit;
+mod editor;
 mod entity;
 mod kinds;
+mod loading;
+mod navigate;
 mod nested;
+mod offset;
 mod open_map;
+mod saving;
+mod selection;
+mod services;
+mod snapshot;
 #[cfg(test)]
 mod tests;
+mod unloading;
 mod views;
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
+use parking_lot::Mutex;
+use sb_contract::services::open_maps::MapSnapshot;
 use sb_contract::{AppError, DocId, Part, Project, Registry, Result};
 use sb_edit::{DocKey, Edit, UnsavedRule};
 use sb_maps::read::{MapFile, MapInfo};
 use sb_project::vfs::VfsPath;
 
+pub use banks::{MapBank, MapSource, Publish, WithMsb, WriteWithMsb};
+pub use commands::{map_items, views, MapItem, MapState, OpenMapInfo, ViewInfo};
 pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};
 pub use kinds::{EntityKind, FileKind};
+pub use loading::{load_map, load_maps, LoadOptions, LoadProgress, MapLoads};
+pub use navigate::navigate;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
+pub use saving::{save_maps, MissingName, SaveError};
+pub use selection::select;
+pub use services::{HeldMaps, TaskMaps};
+pub use unloading::{close_view, unload_all, unload_maps, Unloaded, UnsavedAnswer};
 pub use views::{history, MapView, MapViews};
 
 /// The editor's id, also for the keys of its documents.
 pub const EDITOR: &str = "map";
 
-pub fn register(_r: &mut Registry) {}
+pub fn register(r: &mut Registry) {
+    commands::register(r);
+}
 
 /// The maps that are open in the Map Editor.
 #[derive(Debug, Default)]
@@ -38,6 +62,9 @@ pub struct MapSession {
     maps: Vec<OpenMap>,
     /// The map that each object is in.
     homes: HashMap<u32, DocId>,
+    save_errors: HashMap<DocId, SaveError>,
+    /// The maps that somebody read, as they were after this many changes.
+    snapshots: Mutex<HashMap<DocId, (u64, Arc<MapSnapshot>)>>,
 }
 
 impl Part for MapSession {}
@@ -129,6 +156,15 @@ impl MapSession {
         Ok(doc)
     }
 
+    /// Moves a whole map to where the game shows it, such as a tile of the world of Elden Ring (`MapConnections_ER`).
+    /// Its root keeps its name. The place is only shown and never saved: it is no step to undo, and the map doesn't
+    /// become unsaved.
+    pub fn place(&mut self, map: DocId, node: Node) -> Result<()> {
+        let mut edit = self.edit(map)?;
+        let (root, name) = (edit.map().root(), edit.map().name().to_owned());
+        edit.replace(root, EntityData::object(Node { name, ..node })).map(drop)
+    }
+
     /// Closes a map with all its files, whether they are saved or not. Drops the steps that touched it and gives their
     /// number.
     pub fn close(project: &mut Project, map: DocId) -> Result<usize> {
@@ -140,6 +176,8 @@ impl MapSession {
         let session = project.parts.get_mut::<Self>()?;
         session.maps.retain(|open| open.id != map);
         session.homes.retain(|_, home| *home != map);
+        session.save_errors.remove(&map);
+        session.snapshots.get_mut().remove(&map);
         Ok(dropped)
     }
 }
