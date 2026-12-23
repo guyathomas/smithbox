@@ -1,7 +1,7 @@
 # Port: havok-anim-codec
 
 Havok animation clips: read them, play them, encode new ones and put them into a document. Crate `sb-anim`, which depends on
-`sb-havok` and `sb-io` only. Reference data: `parity-app/Generators/HavokAnimCodec.cs`.
+`sb-havok` and `sb-io` only, and calculates with `sb_io::numerics`. Reference data: `parity-app/Generators/HavokAnimCodec.cs`.
 
 ## Ported
 
@@ -45,10 +45,10 @@ layout::read(&spline)?, layout::write(&blocks)?   // the stored values, to chang
   so the renderer has to replace it, as `HavokSplineClip.Sample` does.
 - The samplers are `FnMut`: called block by block, track by track, with the time going up. Everything is sampled again with
   shorter blocks if the tolerance isn't met.
-- `frame_count` and `track_count` may come from a damaged file (up to 2^31). Whoever encodes has to check them against what the clip
-  holds, because every frame of every track is sampled.
-- Names given to `add_skeleton_binding` and `set_track_names` are `Arc<str>`. Pass the same one for a bone and its track, and the file has it
-  once, as from C#.
+- `frame_count` and `track_count` may come from a damaged file. `encode` and `replace_clip` refuse more than 2^25 transforms, but
+  below that every frame of every track is sampled, so whoever encodes has to check them against what the clip holds.
+- Names given to `add_skeleton_binding` and `set_track_names` are `Arc<str>`. Pass the same one for a bone and its track, and the
+  file has it once, as from C#.
 
 ## C# bugs
 
@@ -64,7 +64,8 @@ layout::read(&spline)?, layout::write(&blocks)?   // the stored values, to chang
 ## Deliberate differences
 
 - Limits, each with an error that says so: a quantized clip has at most 2^26 values, the blocks of a spline clip may use the same data
-  twice but not more, and those of a wavelet clip four times. New clips are at most 4 GB as a spline and 2 GB interleaved.
+  twice but not more, and those of a wavelet clip four times. A new clip has at most 2^25 transforms and floats
+  (frames times tracks). What `replace_animation` stores is at most 4 GB for a spline and 2 GB interleaved.
 - An annotation list belongs to one animation in `sb-havok`. If the old animation stays in the file because something else points at it,
   C# writes the list once into a tagfile and here each animation has its own. The content is the same.
 - `replace_animation` with a kind of clip the file can't hold gives the clip writer's message, not one with a C# class name. Through
@@ -73,12 +74,12 @@ layout::read(&spline)?, layout::write(&blocks)?   // the stored values, to chang
 
 ## Verified
 
-- Bit for bit against C# in the fixtures: 85 encoded clips (bytes and all numbers; the error ratio to 1e-12, because it comes from an
+- Bit for bit against C# in the fixtures: 89 encoded clips (bytes and all numbers; the error ratio to 1e-12, because it comes from an
   arc tangent), 40 spline clips of random content in both byte orders (POLAR32, THREECOMP40 and 48, uncompressed, 8 and 16 bits,
-  degrees 0 to 4), 30 delta, wavelet and hkaQuantizedAnimation clips, 1,750 damaged copies of those, and 17 edits of a file of each
+  degrees 0 to 4), 30 delta, wavelet and hkaQuantizedAnimation clips, 1,750 damaged copies of those, and 18 edits of a file of each
   of the twelve games' registries.
-- The same comparison, once, with 3,000 other clips to encode (half of them with NaN, infinite and denormal samples or odd tolerances) and
-  more than 300,000 damaged copies: no difference but the limits above.
+- The same comparison, once, with 4,000 other clips to encode (half of them with NaN, infinite and denormal samples or odd tolerances) and
+  more than 600,000 damaged copies: no difference but the limits above.
 - 100 tracks of 600 frames encode in 0.35 to 0.4 s (C#: 1.6 to 2.5 s). Reading is 5 times as fast, playing 4 to 6 times.
 
 ## Not verified
