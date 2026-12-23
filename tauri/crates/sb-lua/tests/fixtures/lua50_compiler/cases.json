@@ -49,6 +49,14 @@
       "length": 190
     },
     {
+      "source": "local a, b x, b[a], a = 1, 2, 3",
+      "length": 219
+    },
+    {
+      "source": "local a, b x, a[b], a, b = 1, 2",
+      "length": 234
+    },
+    {
       "source": "x = f(), 1",
       "length": 152
     },
@@ -433,6 +441,18 @@
       "length": 171
     },
     {
+      "source": "while a and b and c do if x and y then x = 1 end end",
+      "length": 297
+    },
+    {
+      "source": "while a or b or c do x = d and y and z end",
+      "length": 310
+    },
+    {
+      "source": "while (a or b or c) and d do x = a or b or c or d end",
+      "length": 336
+    },
+    {
       "source": "repeat until a",
       "length": 124
     },
@@ -502,7 +522,8 @@
     },
     {
       "source": "for i = 1, 2 do for j = i, 3 do x = i + j end end",
-      "length": 385
+      "length": 385,
+      "hash": "ad0129bcb734130e"
     },
     {
       "source": "for i = 1, 2 do g = function() return i end end",
@@ -543,7 +564,8 @@
     },
     {
       "source": "for a, b, c, d in f, s, i do g(a, b, c, d) end",
-      "length": 369
+      "length": 369,
+      "hash": "6843e980ca8b5273"
     },
     {
       "source": "for k in next, t do break end",
@@ -1364,7 +1386,8 @@
     },
     {
       "source": "local a, b, c a = b + c a = a + 1 a = b .. c a = b == c a = b and c a = b or c a = not b a = -b a = b.c a = b[c] a = b:c() a = b()",
-      "length": 371
+      "length": 371,
+      "hash": "dfa19dbce38c724e"
     },
     {
       "source": "local a, b, c = 1, 2, 3 a = b a = a a = (b) a = nil a = true a = {} a = 'x' a = 1 a = a and a a = a or a a = not a",
@@ -1693,7 +1716,8 @@
     },
     {
       "source": "local a function f() a = a + 1 return function() a = a + 1 return a end end",
-      "length": 372
+      "length": 372,
+      "hash": "42ce63d82048bee3"
     },
     {
       "source": "local a, a function f() return a end",
@@ -1733,7 +1757,8 @@
     },
     {
       "source": "do local a function f() return a end end do local a function g() return a end end",
-      "length": 375
+      "length": 375,
+      "hash": "3bbe19a5eebe0655"
     },
     {
       "source": "local a do local b f = function() return a, b end end",
@@ -1761,7 +1786,8 @@
     },
     {
       "source": "local a, b, c f = function() return c end g = function() return b, a end",
-      "length": 395
+      "length": 395,
+      "hash": "de5dcf6906f652dc"
     },
     {
       "source": "local a f = function() local a = a return a end",
@@ -2327,6 +2353,18 @@
     },
     {
       "source": "x = 33187258138621.009765625",
+      "length": 125
+    },
+    {
+      "source": "x = 35184372088832.05078125",
+      "length": 125
+    },
+    {
+      "source": "x = 35184372088832.16015625",
+      "length": 125
+    },
+    {
+      "source": "x = 35184372088832.17578125",
       "length": 125
     },
     {
@@ -3690,7 +3728,8 @@
         "k$ = a,",
         "}"
       ],
-      "length": 379
+      "length": 379,
+      "hash": "36f8936858d4e5a6"
     },
     {
       "parts": [
@@ -3736,7 +3775,8 @@
         "[a] = 1,",
         "}"
       ],
-      "length": 376
+      "length": 376,
+      "hash": "5b42946368ffc9a1"
     },
     {
       "parts": [
@@ -3773,7 +3813,8 @@
         "[a] = 1,",
         "}"
       ],
-      "length": 392
+      "length": 392,
+      "hash": "e901bd6d3609f4cb"
     },
     {
       "parts": [
@@ -3820,7 +3861,8 @@
         "a,",
         "}"
       ],
-      "length": 383
+      "length": 383,
+      "hash": "70e9bb499b617d59"
     },
     {
       "parts": [
@@ -3859,7 +3901,8 @@
         "a,",
         "}"
       ],
-      "length": 391
+      "length": 391,
+      "hash": "a9895dc94412f2be"
     },
     {
       "parts": [
@@ -4190,6 +4233,86 @@
       ],
       "length": 278174,
       "hash": "001dd03a2cba65a7"
+    },
+    {
+      "parts": [
+        "x = {",
+        254,
+        "$.5,",
+        "} x = a + 1000 y = a == nil x = 2000 .. a a.b = 3000 a[4000] = nil z = a.c a:d()"
+      ],
+      "length": 4817,
+      "hash": "725a1cc2ce07114b"
+    },
+    {
+      "parts": [
+        "local t = {",
+        254,
+        "$.5,",
+        "} t = t[1000] + 2000 t.a = t.b t = t < 3000 t[nil] = nil"
+      ],
+      "length": 4619,
+      "hash": "b15efc91e3e67ef6"
+    },
+    {
+      "parts": [
+        "x = {",
+        255,
+        "$.5,",
+        "} x = a + 1000 y = a == nil x = 2000 .. a a.b = 3000 a[4000] = nil z = a.c a:d()"
+      ],
+      "length": 4842,
+      "hash": "aba08afa89e814fe"
+    },
+    {
+      "parts": [
+        "local t = {",
+        255,
+        "$.5,",
+        "} t = t[1000] + 2000 t.a = t.b t = t < 3000 t[nil] = nil"
+      ],
+      "length": 4636,
+      "hash": "29c5b4eb7d95d8f1"
+    },
+    {
+      "parts": [
+        "x = {",
+        256,
+        "$.5,",
+        "} x = a + 1000 y = a == nil x = 2000 .. a a.b = 3000 a[4000] = nil z = a.c a:d()"
+      ],
+      "length": 4867,
+      "hash": "30aacf48be4c957f"
+    },
+    {
+      "parts": [
+        "local t = {",
+        256,
+        "$.5,",
+        "} t = t[1000] + 2000 t.a = t.b t = t < 3000 t[nil] = nil"
+      ],
+      "length": 4661,
+      "hash": "e76fba07a6d0547d"
+    },
+    {
+      "parts": [
+        "x = {",
+        257,
+        "$.5,",
+        "} x = a + 1000 y = a == nil x = 2000 .. a a.b = 3000 a[4000] = nil z = a.c a:d()"
+      ],
+      "length": 4892,
+      "hash": "55d50806452dded1"
+    },
+    {
+      "parts": [
+        "local t = {",
+        257,
+        "$.5,",
+        "} t = t[1000] + 2000 t.a = t.b t = t < 3000 t[nil] = nil"
+      ],
+      "length": 4685,
+      "hash": "2c43a31796d3fc30"
     },
     {
       "parts": [
@@ -4609,6 +4732,87 @@
         " function g() x = a1 end end"
       ],
       "error": "100000_battle.lua:1: too many upvalues (limit=32) near `function'"
+    },
+    {
+      "parts": [
+        "x = 9007199254740993.",
+        750,
+        "0",
+        "1"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 9007199254740993.",
+        751,
+        "0",
+        "1"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 9007199254740993.",
+        752,
+        "0",
+        "1"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 0.",
+        5198,
+        "0",
+        "1e5199"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 1",
+        5199,
+        "0",
+        "e-5199"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 0.",
+        5199,
+        "0",
+        "1e5200"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 1",
+        5200,
+        "0",
+        "e-5200"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 0.",
+        5200,
+        "0",
+        "1e5201"
+      ],
+      "length": 125
+    },
+    {
+      "parts": [
+        "x = 1",
+        5201,
+        "0",
+        "e-5201"
+      ],
+      "length": 125
     },
     {
       "parts": [
@@ -5909,16 +6113,6 @@
     {
       "parts": [
         "while a",
-        46,
-        " + b$",
-        " do x = 1 end"
-      ],
-      "length": 1492,
-      "hash": "594a47d2217a3bbe"
-    },
-    {
-      "parts": [
-        "while a",
         24,
         " and b == $",
         " do x = 1 end"
@@ -5935,16 +6129,6 @@
       ],
       "length": 1046,
       "hash": "cfcf7f557cfa3364"
-    },
-    {
-      "parts": [
-        "while a",
-        48,
-        " + b$",
-        " do x = 1 end"
-      ],
-      "length": 1550,
-      "hash": "f05cb1b2cca9c766"
     },
     {
       "parts": [
@@ -5969,15 +6153,6 @@
     {
       "parts": [
         "while a",
-        50,
-        " + b$",
-        " do x = 1 end"
-      ],
-      "error": "100000_battle.lua:1: `while' condition too complex near `do'"
-    },
-    {
-      "parts": [
-        "while a",
         26,
         " and b == $",
         " do x = 1 end"
@@ -5994,15 +6169,6 @@
       ],
       "length": 1120,
       "hash": "29654eabfd1810b8"
-    },
-    {
-      "parts": [
-        "while a",
-        52,
-        " + b$",
-        " do x = 1 end"
-      ],
-      "error": "100000_battle.lua:1: `while' condition too complex near `do'"
     },
     {
       "parts": [
@@ -6027,15 +6193,6 @@
     {
       "parts": [
         "while a",
-        64,
-        " + b$",
-        " do x = 1 end"
-      ],
-      "error": "100000_battle.lua:1: `while' condition too complex near `do'"
-    },
-    {
-      "parts": [
-        "while a",
         33,
         " and b == $",
         " do x = 1 end"
@@ -6047,15 +6204,6 @@
         "while a",
         33,
         " or b$",
-        " do x = 1 end"
-      ],
-      "error": "100000_battle.lua:1: `while' condition too complex near `do'"
-    },
-    {
-      "parts": [
-        "while a",
-        66,
-        " + b$",
         " do x = 1 end"
       ],
       "error": "100000_battle.lua:1: `while' condition too complex near `do'"
@@ -6081,7 +6229,56 @@
     {
       "parts": [
         "while a",
-        68,
+        47,
+        " + b$",
+        " do x = 1 end"
+      ],
+      "length": 1521,
+      "hash": "af466302cb47e6b1"
+    },
+    {
+      "parts": [
+        "while - a",
+        47,
+        " + b$",
+        " do x = 1 end"
+      ],
+      "length": 1529,
+      "hash": "6156ccfc1ad98806"
+    },
+    {
+      "parts": [
+        "while a",
+        48,
+        " + b$",
+        " do x = 1 end"
+      ],
+      "length": 1550,
+      "hash": "f05cb1b2cca9c766"
+    },
+    {
+      "parts": [
+        "while - a",
+        48,
+        " + b$",
+        " do x = 1 end"
+      ],
+      "length": 1558,
+      "hash": "430956c032722e26"
+    },
+    {
+      "parts": [
+        "while a",
+        49,
+        " + b$",
+        " do x = 1 end"
+      ],
+      "error": "100000_battle.lua:1: `while' condition too complex near `do'"
+    },
+    {
+      "parts": [
+        "while - a",
+        49,
         " + b$",
         " do x = 1 end"
       ],
@@ -8024,12 +8221,14 @@
     {
       "source": "x = \"\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ\"",
       "latin1": true,
-      "length": 379
+      "length": 379,
+      "hash": "3b9e1e9b5d0bae94"
     },
     {
       "source": "x = [[\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ\n]]",
       "latin1": true,
-      "length": 379
+      "length": 379,
+      "hash": "36a01bc30fb0effa"
     },
     {
       "source": "x = 1 --\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\u000B\f\r\u000E\u000F\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001A\u001B\u001C\u001D\u001E\u001F !#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008A\u008B\u008C\u008D\u008E\u008F\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009A\u009B\u009C\u009D\u009E\u009F\u00A0¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ\ny = 2",
@@ -8625,80 +8824,54 @@
     },
     {
       "parts": [
-        "x = y ",
-        962,
+        "x ",
+        959,
         "a"
       ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
+      "error": "100000_battle.lua:1: `=' expected near `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'"
     },
     {
       "parts": [
-        "x = y ",
-        963,
+        "x ",
+        960,
         "a"
       ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
+      "error": "100000_battle.lua:1: `=' expected near `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
       "parts": [
-        "x = y ",
-        964,
-        "a"
-      ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
-    },
-    {
-      "parts": [
-        "x = y ",
-        965,
-        "a"
-      ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
-    },
-    {
-      "parts": [
-        "x = y ",
-        966,
-        "a"
-      ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
-    },
-    {
-      "parts": [
-        "x = y ",
+        "x ",
         2000,
         "a"
       ],
-      "error": "100000_battle.lua:1: `=' expected near `<eof>'"
+      "error": "100000_battle.lua:1: `=' expected near `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
       "parts": [
-        "x = y ",
-        "\"",
+        "x = 1 \"",
         2000,
         "a",
         "\""
       ],
-      "length": 2153,
-      "hash": "d019f4cdec2b760a"
+      "error": "100000_battle.lua:1: unexpected symbol near `\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     },
     {
       "parts": [
         "x = 1 '",
         600,
-        "能",
+        "攻",
         "'"
       ],
-      "error": "100000_battle.lua:1: unfinished string near `<eof>'"
+      "error": "100000_battle.lua:1: unexpected symbol near `'攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻"
     },
     {
       "parts": [
         "x = 1 'a",
         600,
-        "能",
+        "攻",
         "'"
       ],
-      "error": "100000_battle.lua:1: unfinished string near `<eof>'"
+      "error": "100000_battle.lua:1: unexpected symbol near `'a攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻攻?"
     },
     {
       "source": "x =",

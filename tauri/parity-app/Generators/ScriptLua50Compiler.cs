@@ -14,7 +14,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
     private const string DefaultChunk = "@100000_battle.lua";
 
     /// <summary>Longer bytecode is only stored as its length and hash</summary>
-    private const int MaxStored = 400;
+    private const int MaxStored = 360;
 
     private Encoding ShiftJis;
     private readonly MemoryStream Bytecode = new();
@@ -114,7 +114,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
     private static readonly string[] Statements =
     [
         "", ";", "return", "return;", "x = 1", "x = 1; y = 2;", "x, y = 1, 2", "x, y = y, x", "x, y, z = 1", "x, y = 1, 2, 3", "x, y = f()",
-        "x, y, z = 1, f()", "x = f(), 1", "x, y = f(), g(), h()", "a.b, a[1], a.b.c = 1, 2, 3", "a.b.c.d = a.b.c", "a[b][c] = d[e][f]",
+        "x, y, z = 1, f()", "local a, b x, b[a], a = 1, 2, 3", "local a, b x, a[b], a, b = 1, 2", "x = f(), 1", "x, y = f(), g(), h()", "a.b, a[1], a.b.c = 1, 2, 3", "a.b.c.d = a.b.c", "a[b][c] = d[e][f]",
         "local a", "local a, b, c", "local a = 1", "local a, b = 1", "local a, b, c = 1, f()", "local a, b = f(), 2, 3", "local a, b = nil",
         "local a = nil local b local c, d", "local a; a = nil; local b; b = nil, 1", "local a local b = a a = b b = 1 a = b + 1",
         "local a = a local a = a a = a", "local t, i = {}, 1 t.x, i, t[i], t = i, t, 2, 3", "local a, b = {}, {} a[b], b, a = 1, 2, 3",
@@ -135,6 +135,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "while a do if b then break end x = 1 end", "while a do while b do if c then break end end break end", "while a do local b = a break end",
         "while f(a, 1) do g() end", "while a do local b = function() return a end if b then break end end",
         "while (a or b) and c == d do do break end end", "while a do local x f = function() x = 1 end end", "while a ~= nil do a = a.next end",
+        "while a and b and c do if x and y then x = 1 end end", "while a or b or c do x = d and y and z end", "while (a or b or c) and d do x = a or b or c or d end",
         "repeat until a", "repeat x = 1 until x == 2", "repeat local a = f() until b", "repeat break until a", "repeat until true", "repeat until nil",
         "repeat until false", "repeat if a then break end until b and c", "repeat local a f = function() return a end until x",
         "repeat until not (a or b)", "repeat repeat until a until b", "repeat do local a f = function() return a end break end until x",
@@ -249,7 +250,7 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         "0.2", "0.3", "1e23", "8.5", "100000.0", "0.1000000000000000055511151231257827",
         // Halfway between two numbers: the C runtime rounds some of these up instead of to the even one
         "31909950893850.158203125", "319099508938501582.03125e-4", "31909950893850.15820312500000001", "31909950893850.158203124999999", "33187258138621.009765625",
-        "17592186044416.001953125", "17592186044416.005859375", "17592186044417.001953125", "54823505775419.61328125", "54823505775419.00390625", "47944751729444.5195312500",
+        "35184372088832.05078125", "35184372088832.16015625", "35184372088832.17578125", "17592186044416.001953125", "17592186044416.005859375", "17592186044417.001953125", "54823505775419.61328125", "54823505775419.00390625", "47944751729444.5195312500",
         "8796093022208.0009765625", "140737488355329.0078125",
         "0x10", "0x", "1x", "1a", "1.5.5", "1..5", "1...5", "1.", "1.5.", "1e", "1e+", "1e-", "1ee3", "1e3e3", "1e3.5", ".5.5", "..5", "...5", ".", ".e3", "5.e",
         "1_000", "1f", "inf", "nan", "1#INF", "1.#INF", "0b1", "1e3x", "3 4",
@@ -293,8 +294,8 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         foreach (var n in new[] { 100, 255, 256, 257, 1000, 5000 })
             Add(("x = {", 1), ("$,k$ = $,", n), ("}", 1));
 
-        // Constants that an operand still reaches, and those it doesn't: the 262nd is the first
-        foreach (var n in new[] { 258, 259, 260, 261, 262, 263, 300 })
+        // Constants that an operand still reaches, and those it doesn't: the 263rd is the first
+        foreach (var n in new[] { 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 300 })
         {
             Add(("x = {", 1), ("$.5,", n), ("} x = a + 1000 y = a == nil x = 2000 .. a a.b = 3000 a[4000] = nil z = a.c a:d()", 1));
             Add(("local t = {", 1), ("$.5,", n), ("} t = t[1000] + 2000 t.a = t.b t = t < 3000 t[nil] = nil", 1));
@@ -318,6 +319,15 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         {
             Add(("local b", 1), (", a$", n - 1), (" function f() x = b", 1), (" x = a$", n - 1), (" end", 1));
             Add(("local b", 1), (", a$", n - 1), (" function f() x = b", 1), (" x = a$", n - 1), (" function g() x = a1 end end", 1));
+        }
+
+        // Digits and exponents that the C runtime still takes into account, and those it doesn't
+        foreach (var n in new[] { 750, 751, 752 })
+            Add(("x = 9007199254740993.", 1), ("0", n), ("1", 1));
+        foreach (var n in new[] { 5199, 5200, 5201 })
+        {
+            Add(("x = 0.", 1), ("0", n - 1), ($"1e{n}", 1));
+            Add(("x = 1", 1), ("0", n), ($"e-{n}", 1));
         }
 
         // Registers
@@ -356,7 +366,12 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
         {
             Add(("while a", 1), (" and b == $", n), (" do x = 1 end", 1));
             Add(("while a", 1), (" or b$", n), (" do x = 1 end", 1));
-            Add(("while a", 1), (" + b$", n * 2), (" do x = 1 end", 1));
+        }
+        // 97 to 102 instructions, of which 100 are allowed
+        foreach (var n in new[] { 47, 48, 49 })
+        {
+            Add(("while a", 1), (" + b$", n), (" do x = 1 end", 1));
+            Add(("while - a", 1), (" + b$", n), (" do x = 1 end", 1));
         }
 
         // Jumps to one place, and jumps over a lot of code
@@ -435,11 +450,11 @@ public sealed class ScriptLua50Compiler : IFixtureGenerator
             Add("names", [("x = ", 1)], name);
         }
         // Only 1000 bytes of a message are read
-        foreach (var n in new[] { 962, 963, 964, 965, 966, 2000 })
-            Add("names", [("x = y ", 1), ("a", n)]);
-        Add("names", [("x = y ", 1), ("\"", 1), ("a", 2000), ("\"", 1)]);
-        Add("names", [("x = 1 '", 1), ("能", 600), ("'", 1)]);
-        Add("names", [("x = 1 'a", 1), ("能", 600), ("'", 1)]);
+        foreach (var n in new[] { 959, 960, 2000 })
+            Add("names", [("x ", 1), ("a", n)]);
+        Add("names", [("x = 1 \"", 1), ("a", 2000), ("\"", 1)]);
+        Add("names", [("x = 1 '", 1), ("攻", 600), ("'", 1)]);
+        Add("names", [("x = 1 'a", 1), ("攻", 600), ("'", 1)]);
         Add("names", [("x =", 1)], "@430000_敵の行動.lua");
         Add("names", [("x =", 1)], "@" + string.Concat(Enumerable.Repeat("敵の行動", 20)) + ".lua");
         Add("names", [("x =", 1)], "@a" + string.Concat(Enumerable.Repeat("敵の行動", 20)) + ".lua");

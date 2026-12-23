@@ -870,7 +870,6 @@ impl Parser<'_> {
             let mut nv = ExpDesc::VOID;
             self.primaryexp(&mut nv)?;
             if nv.k == ExpKind::Local && registers.remove(&nv.info) {
-                registers.insert(self.fs.freereg);
                 self.check_conflict(&mut lh, &nv)?;
             }
             if nv.k == ExpKind::Indexed {
