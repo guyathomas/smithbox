@@ -1,0 +1,77 @@
+@0 01e64e a352a1 f8ec4b 9309c4 ccb14e
+C[AMSN][VA_Frame]@0 085f8b c7215d f0462f 9dfa59 c86c84
+C[Sky]@0 a678ca 1657ae da1988 c0bf7b 530c3b
+C[va_frame]@0 753aef f03e3f d1e5c4 2f6df6 d9448a
+C[xVA_Frame]@0 d70cbc 3b36b2 06078b 51bbb4 397324
+DS_1Phn_ColDif@0 c4e538 08fb43 bc967a 893610 0806fd
+DS_Phn_Col@0 9a63fe c0d412 8efc77 e6a6a0 e34db0
+DS_Phn_ColDifSpcBmp@0 123e05 899787 978b30 33dd61 124559
+DS_Phn_Colored@0 9df95d 4bb870 47d157 179fac ac8fd3
+DS_Phn_Colé@0 5868b1 c70ad3 6e79fa 1cd172 562a41
+FRPG_Foliage_ColDif@0 3ed91b 371625 5ffd74 ed307d e01230
+FRPG_Ghost_Dif@0 12bb8a 0296fd 8c5f78 8d7568 17e420
+FRPG__ColDif@0 f1e418 5d9f5a 9ff9f0 8c04ff 2c01e4
+Fujir_Test_OpacityBlend@0 485c41 e02217 a4bd78 d87181 84286f
+Fur_FDP@0 a2adf9 8e2a2c 2eafd7 2c1a62 f79291
+GXFlver_ColDifSpcBumpIbl_Bloody_Df@0 ee259a 864d16 483458 7e5c9c fb6bd0
+GXFlver_ColDifSpcMulMask@0 fbefc6 d9f969 d979ce cbc6ff 864579
+GXFlver_ColDif_Df_Cloth@0 c93e5f 422b36 f3786f b418b3 946ad1
+GXFlver_ColDif_Dfx@0 4151e6 986410 6c3a69 edcad3 5ed0a7
+GXFlver_ColDif_Dfx_Df@0 8a7169 43aac4 ffdc26 0cd139 536e4b
+GXFlver_ColDif_DirtMask@0 ebe0a0 b774bf 878098 5b0b05 545e62
+GXFlver_EyeIbl@0 b2de5c 8a3c81 8796d5 65f816 3db17e a7967d eb4388 f792d5 eb9a31 c854a2 5934e8 35e2dc 67e25e e6575d e1bc09 533986 2929a5 90cb99 5d46be 325c62 5eae42 5c8414 de0205 d1f4d2 3189b4 2e9399 1fcee5 bd5f60 b96cc8 1d259b c27b17 e0cc6e 94a129 8f096b 14c6fe 0a6ed3 c2d2cc 550985 23f130 dbf592 74dac2
+GXFlver_FgFaceIbl@0 311e9c c842bc 2da118 dcddc2 b55141
+GXFlver_FgFaceIbl_Bloody@0 d0c2b0 112bec c3cbf3 b581c2 37a08b 5ef03a 367d8b a6fa90 168583 3968c3 d56c4b 734b59 032887 199463 c6cf70 8546e4 2922c4 68802d e22b95 79615b d8dfa2 a38f58 9073d1 fe950f d46a51 974a38 3ca901 4bf625 d13128 7b065e ce3499 46b2a0 47f198 bac14d c20704 eb7848 24cf70 0c44c9 7de599 2fbd2e 6ea9d2
+GXFlver_FgFaceSSSIbl_Bloody@0 b2afe0 a4e846 9c0348 65e89a 423d49 640cb7 cc35c4 a736d3 5e7eb1 27020a bd9f5e 796778 7057b3 ceb075 1e9137 7ebfcb 9ebb8c 6998ae e42ad5 594efd f5b8fe 7566fa 0a03c5 854144 def2d9 09c57a 7308a5 567421 f8c748 cfe1e9 c8e10f e1757c b6ad69 d3505d 3a4de0 73f40e 9e1593 4e2004 4c1c65 03ace4 765fca
+GXFlver_SkinIbl_Bloody@0 955de7 e94bc4 6fa150 b90175 a3ed0a d4e2ba 967e3c d1e5b0 b3c17f ede84a 9bb347 10fc58 791911 3cdb41 5a43f6 fdbb8d 76c409 5484f1 d35bae 4d4de5 557ccd 514378 6f5dea 702661 8876ab 41b938 39a84e 7db2f1 e05e8e de921e 40a03e 793af0 468caa 718c09 5db871 e7581b f65651 bde836 a7ba13 8eaab1 0e00f7
+GXFlver_SkinSSSIbl_Bloody@0 ab5f63 bb5a60 fe12a0 69ee10 221d01 07742f 040df4 3e3be3 1f55ff 2b415e d1faba 1e1562 345d69 478beb bc6a93 fb384c 58db74 8702d2 de7824 3c61c5 c0aea0 93c0c1 cdfd3c 46d4cd 2b38b4 f072c2 423003 abae90 54159d 913701 620049 3fbb4f 6e87a2 4aff0a 8e0ba2 b318b6 32be74 5c272e cb1dfd d4b0ab bd0611
+GXFlver_Water_Normal@0 e1e9eb 73f464 86b001 e2a181 c4cb4b
+M[AMSN][Mb2]@0 9bb319 9fab3a bc8394 58a0a5 be6f85
+M[AMSN][Mb3][Ov_N]@0 6b9d41 077fcd e69623 a180c8 f3a3c1
+M[Atmosphere]_x@0 1d650b 5da290 0aefbb b12967 95c429
+M[BurningSky]@0 d013a3 5b0d75 b55d72 585885 aeead7
+M[Clouds]_01@0 428a22 9a3c85 dd54bf 1f6a11 4a4aba
+M[CrystalLiquid]@0 eb2251 942b4c 2b1153 658f85 5e35a3
+M[CutScene][Water]@0 c9d38f a43c73 bc49c3 9e2358 81d131
+M[Cutscene][Lake]@0 92937a 30b934 3306f7 616c7f 7b0b01
+M[DistantClouds]@0 26c026 f45cd2 544f83 845499 e5c720
+M[Flame]@0 e3991a 59d1f9 5c333d 614564 c5c2bb
+M[Flow]_PoisonWater@0 29df18 e519f3 af9494 b20bfc 1dc4e1
+M[Flow]_WaterFall@0 9c897a 717f60 6c43fc 18f24b 34dbb5
+M[Flow]_Water_Foam@0 594e4f 6584c4 d7833d 919818 c93613
+M[Interaction]_Tessellation_PoisonWater@0 dbafcb 63bc71 ef3629 82029e 2a67b8
+M[Interaction]_Water@0 db423b 88ebcd 1d8b25 4bfb2f 39eb92
+M[Lake]@0 75d41f b99286 ab329f cda2f8 60c7b5
+M[LandScape]_CloudFog@0 8c29da 1a4787 42227e ff342c df2a60
+M[LandScape]_Fog@0 534ddd 472a4c a7ea9c 457d90 343b2f
+M[LandScape]_GroundFog@0 289627 b7cac5 1ecf56 f6e2a7 a3a108
+M[Mb1]@0 4fc8d3 3ac891 81d27d 32af7b 2b5402
+M[Mb2x][Mb4]@0 984199 16f6b0 3c73ae 27e2e3 0460ac
+M[Mb5@0 e29b8d b82a6f c8e903 7d90d9 e5c731
+M[Mb9]@0 57b34e 0c8ec7 e16de5 6c18bf c5d003
+M[Oil_Liquid]@0 524edc 804525 45a193 81ee7e 500410
+M[PlacidLake]@0 4abbca b22152 354fe5 813345 cd03ff
+M[Sea2]@0 074f60 a1124d 0c86a6 5313d5 c07d43
+M[Sea]@0 16fa7f e01a9a 9a0ead a96837 d99b49
+M[Sea_of_Clouds]@0 711c4b 5a14a8 1963ba 05a82f 6590ab
+M[SkyWater]@0 68cc3b 6c5b44 700208 01f969 113f90
+M[Sky]@0 1777e3 c80427 7a7510 8841fa 8ba242
+M[Swamp2]@0 5edeff 72caa9 c98efb 7a7f0a dd74a5
+M[Swamp]_a@0 b9d1cb 772305 1cb310 d53384 eead57
+M[WaterFall]@0 98a2b1 8b2e02 b47a09 f2ef7c 454f82
+M[WaterFall_Foam]@0 375b7a e5dd13 215972 0c5f15 41236a
+M[Water][Mb2]@0 aa6c65 744266 3cacbf 8a0ee8 6412e8
+M[[Mb2]]@0 a79a4f 5c3dc8 8a4961 42f32d e25cbd
+M[][A]@0 2a2038 accd7f e28aed b79526 94445e
+M[m11_05_WorldTree][Flame]@0 01a035 b056d9 9f6b9c 80a958 acb881
+M[m11_05_WorldTree][Sky]@0 beaa8c ffb30f 92f96d e248a3 2c95fd
+M[mb2]@0 705c0f 16125d f7a7a9 f0fade ff2ddc
+SAT_Equip@0 fcddf9 b06631 fe14bb a55f19 d7cd99
+SAT_HairIbl2@0 dea39d 3db606 af738e 4241d7 5b1625 c8084b 3c2067 ce15a5 9c956e b081b8 62f4b3 48eeed b93a6d 045f56 0eb2ae efac2e b92747 e25a78 9164be bf8ba7 614ebd 62e861 56597b 90c5e8 157b39 2d5419 3363f0 4fa12e 01d4db e19fb0 91ce50 9bfc5b 1441b0 9857f7 f352e1 04b279 044885 d5e538 508a5d 35f3de 817dae
+SAT_HairIbl2_cloth@0 e72b52 d2c36b 184cdf 95a6bb a4a60b bd1a61 9e2232 f8c603 829180 2c8752 9eb322 d37353 e51c03 210450 37ff0a 3eb724 b49aea 784324 59b0fc 8edf60 62966f 198e2b 6a6b3a d1aa14 c35e35 8d8db1 e92708 afc948 c274ca ddf4c3 b1d967 50db7a ece16e 527e86 fea988 7c41dd bfdd26 850bd6 6ea35d e64a94 f826e1
+SAT_MultiBlend2_A_Equip@0 420a1b e25824 cbd8c6 939166 8dfc1a
+XFRPG_Foliage_ColDif@0 944a03 641227 00cb43 80ee06 ce11d0
+XGXFlver_MulMask@0 7fff62 70f0b4 a0a138 7da5d9 ad542f
+m[Sky]@0 2b5937 426513 8e5b50 67d8e2 dc8552
+name with spaces@0 19637d ca992f 2ef52f ec4c22 4cb18a
+name.with.dots@0 7fa8d9 b7b301 f7638e b2e23f 335a6c

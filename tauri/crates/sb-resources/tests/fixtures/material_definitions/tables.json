@@ -1,0 +1,67 @@
+{
+  "AC6": {
+    "Shaders": "1 d125a6",
+    "TextureGroups": "350 986709",
+    "TextureInputs": "816 016b33",
+    "Blends": "220 74af0d",
+    "Details": "229 c7e627",
+    "Water": "26 b24317",
+    "Metallic": "106 2ca247",
+    "UvSets": "292 4f99b2",
+    "Paint": "4 d8a6fa",
+    "Laser": "1 37c760"
+  },
+  "BB": {
+    "Slots": "9 e94f5a"
+  },
+  "DB": {},
+  "DB_NT": {
+    "TextureGroups": "435 4c9899"
+  },
+  "DES": {
+    "Slots": "10 0a3690"
+  },
+  "DS1": {
+    "Slots": "11 1831a2"
+  },
+  "DS1R": {
+    "Slots": "15 316864"
+  },
+  "DS2": {},
+  "DS2S": {},
+  "DS3": {
+    "Fur": "1 870384",
+    "Slots": "7 2c97db"
+  },
+  "ER": {
+    "Shaders": "22 f116dc",
+    "TextureGroups": "861 ee1d62",
+    "TextureInputs": "882 e6a382",
+    "Blends": "157 408430",
+    "Details": "512 6a4f97",
+    "Magma": "14 4b988e",
+    "Water": "48 804a90",
+    "Fur": "30 a0349c",
+    "Slots": "10 7b8573",
+    "Metallic": "256 9429ee",
+    "UvSets": "675 417f09",
+    "EmissiveMasks": "6 223f92"
+  },
+  "NR": {
+    "Shaders": "19 a495cb",
+    "TextureGroups": "1113 631cfe",
+    "TextureInputs": "899 a797ad",
+    "Blends": "192 51c64d",
+    "Details": "498 bef206",
+    "Magma": "10 e63b8e",
+    "Water": "50 113d80",
+    "Fur": "28 f32c1f",
+    "Metallic": "187 def6b5",
+    "UvSets": "618 e68767",
+    "EmissiveMasks": "20 bded15"
+  },
+  "SDT": {
+    "TextureGroups": "15 cf0beb",
+    "Blends": "1 0b2ae4"
+  }
+}
