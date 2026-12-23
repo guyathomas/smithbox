@@ -39,6 +39,7 @@ Crates arrive one milestone at a time: one listed here without a folder hasn't b
 | `crates/sb-core` | Opening projects, logs, the property grid's commands, filters |
 | `crates/ed-param` | Param Editor |
 | `crates/ed-project` | Project Editor |
+| `crates/ed-emevd` | EMEVD Editor |
 | `headless` | Puts all commands together, and serves them and the interface to a browser, for development and tests |
 | `app` | The Tauri program |
 | `ui` | The interface (Svelte) |

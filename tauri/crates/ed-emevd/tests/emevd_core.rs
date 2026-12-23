@@ -8,12 +8,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use ed_emevd::emevd_core::edits::{self, LinePlace, NewValue};
 use ed_emevd::emevd_core::*;
 use ed_project::metadata_ui::ProjectEditor;
-use sb_containers::{Bnd4, DcxType};
+use sb_containers::{oodle, Bnd4, DcxType};
 use sb_contract::services::open_maps::MapSnapshot;
 use sb_contract::services::used_by::Subject;
 use sb_contract::services::{OpenMaps, UsedBy};
@@ -104,13 +104,18 @@ impl World {
             fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
             fs::write(folder.join(path), data).unwrap();
         }
+        let data = folder.join("game");
+        Self::open(folder, |folder| Self::model(game, folder, &data, Some(files.keys())))
+    }
+
+    fn open(folder: PathBuf, model: impl FnOnce(&Path) -> ProjectModel) -> Self {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         ed_emevd::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
         sb_settings::load_from(&host.shared, &folder.join("settings"));
-        let model = Self::model(game, &folder, files.keys());
+        let model = model(&folder);
         let fill = |project: &mut Project| {
             project.parts.insert(model.files.clone());
             project.parts.insert(model);
@@ -120,15 +125,22 @@ impl World {
         Self { host, id, folder }
     }
 
-    fn model<'a>(game: ProjectType, folder: &Path, files: impl Iterator<Item = &'a String>) -> ProjectModel {
+    /// The files of the game, or only `files`.
+    fn model<'a>(
+        game: ProjectType,
+        folder: &Path,
+        data: &Path,
+        files: Option<impl Iterator<Item = &'a String>>,
+    ) -> ProjectModel {
         let descriptor = Descriptor {
             project_type: game,
             project_path: folder.join("project").display().to_string(),
-            data_path: folder.join("game").display().to_string(),
+            data_path: data.display().to_string(),
             enable_emevd_editor: true,
             ..Descriptor::default()
         };
         let (mut model, _) = ProjectModel::open(&descriptor, &Settings::default(), &english(), |_| Ok(())).unwrap();
+        let Some(files) = files else { return model };
         // Without the hundreds of files that the game has: those of Demon's Souls have no events
         let nothing = Descriptor { project_type: ProjectType::DES, ..descriptor };
         model.locator = ProjectModel::open(&nothing, &Settings::default(), &english(), |_| Ok(())).unwrap().0.locator;
@@ -1294,4 +1306,153 @@ fn entities_come_from_the_open_map() {
         entity(3_999_996_461, "ConnectCollisions b", "ConnectCollision", "Part: ConnectCollision", false),
     ];
     expected.iter().for_each(|entity| assert_eq!(named(&entity.name), *entity));
+}
+
+/// The console prints what can't be read, instructions that the layouts don't have, and events that nesting would change. Set
+/// `SMITHBOX_GAME_DATA` to a file with lines such as `ER=C:\Games\ELDEN RING\Game` (`game_data.txt`). The games aren't changed:
+/// the project is in a folder of its own.
+#[test]
+#[ignore = "needs installed games"]
+fn installed_games_survive_a_save() {
+    let list = fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
+    for line in list.lines() {
+        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
+        else {
+            continue;
+        };
+        let game = ProjectType::GAMES.into_iter().find(|game| game.folder() == name);
+        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
+        oodle::set_folder(Some(path.into()));
+        let folder = std::env::temp_dir().join(format!("emevd-core-real-{}-{name}", std::process::id()));
+        fs::create_dir_all(folder.join("project")).unwrap();
+        let none = None::<std::iter::Empty<&String>>;
+        let world = World::open(folder, |folder| World::model(game, folder, Path::new(path), none));
+        let start = Instant::now();
+        if let Err(error) = load(&world.cx()) {
+            println!("{name}: {error}");
+            continue;
+        }
+        world.read_all();
+        let reading = start.elapsed();
+        let states = |world: &World| -> BTreeMap<String, Vec<String>> {
+            world.read(|_, data| {
+                let read = data.files().iter().filter(|file| file.content().is_some());
+                read.map(|file| (file.path.as_str().to_owned(), state(data, &file.name))).collect()
+            })
+        };
+        let before = states(&world);
+        let changes = world.read(|_, data| {
+            let mut changes = Vec::new();
+            let mut missing = 0;
+            let (mut events, mut lines, mut unknown, mut nested) = (0, 0, BTreeMap::<String, usize>::new(), 0);
+            for file in data.files() {
+                let Some(content) = file.content() else {
+                    let problem = file.problem().unwrap();
+                    if problem.code == ErrorCode::NotFound {
+                        missing += 1;
+                    } else {
+                        println!("{name}: {}: {problem:?}", file.name);
+                    }
+                    continue;
+                };
+                for event in content.events() {
+                    assert_eq!(content.status(event), VanillaStatus::Unchanged, "{name}: an empty project is the game");
+                    let script = data.script(content, event.event());
+                    for line in script.lines.iter().filter(|line| line.args.is_none()) {
+                        *unknown.entry(key_of(line.instruction.bank, line.instruction.id)).or_default() += 1;
+                    }
+                    (events, lines) = (events + 1, lines + script.lines.len());
+                    let compiled = compile(&script, &decompile(&script));
+                    let is_same = compiled.order.iter().copied().eq(0..script.lines.len())
+                        && compiled
+                            .skip_counts
+                            .iter()
+                            .all(|(line, count)| script.lines[*line].skip_count == Some(*count));
+                    if !is_same {
+                        println!("{name}: {} › {}: nesting doesn't give the same lines", file.name, event.event().id);
+                    }
+                    nested += usize::from(is_same);
+                }
+                let line = content.events().iter().find_map(|event| {
+                    let index = event.event().instructions.iter().position(|line| !line.arg_data.is_empty())?;
+                    Some((event.lines()[index], event.event().instructions[index].arg_data[0] ^ 1))
+                });
+                changes.extend(line.map(|(line, byte)| (line, 0, NewValue::Bytes(vec![byte]))));
+            }
+            println!(
+                "{name}: {} files, {events} events ({nested} nest well), {lines} lines, read in {reading:?}",
+                before.len()
+            );
+            println!("{name}: {missing} files aren't there, lines that no layout fits: {unknown:?}");
+            changes
+        });
+        world.edit(|project| {
+            let step = edits::set_args(project, &changes, "All".to_owned())?.unwrap();
+            project.execute(HISTORY, Box::new(step))
+        });
+        let edited = states(&world);
+        let start = Instant::now();
+        let report = world.save(SaveScope::All);
+        println!("{name}: {} saved in {:?}", report.saved.len(), start.elapsed());
+        assert!(report.failed.is_empty(), "{name}: {report:?}");
+        world.edit(unload);
+        load(&world.cx()).unwrap();
+        world.read_all();
+        assert!(states(&world) == edited && edited != before, "{name}: something else than what was edited is changed");
+    }
+    oodle::set_folder(None);
+}
+
+/// `cargo test --release -p ed-emevd --test emevd_core -- --ignored --nocapture speed`
+#[test]
+#[ignore = "a measurement"]
+fn speed_with_the_events_of_a_large_game() {
+    // 400 files with 100 events of 60 lines, and a common_func that is as large as the game's
+    let case = case("ER");
+    let files = case.files();
+    let (path, data) =
+        files.iter().find(|(path, _)| path.starts_with("game/") && path.ends_with("m10_00_00_00.emevd.dcx")).unwrap();
+    let (data, compression) = sb_containers::decompress(data).unwrap();
+    let small = Emevd::from_bytes(&data).unwrap();
+    let make = |events: i64| {
+        let mut file = small.clone();
+        let old = std::mem::take(&mut file.events);
+        let lines: Vec<_> = old.iter().flat_map(|event| event.instructions.clone()).cycle().take(60).collect();
+        file.events = (0..events)
+            .map(|id| {
+                let mut event = Event::new(id, RestBehaviorType::Default);
+                event.instructions = lines.clone();
+                event
+            })
+            .collect();
+        sb_containers::compress(&file.to_bytes().unwrap(), compression).unwrap()
+    };
+    let map = make(100);
+    let mut large: BTreeMap<String, Vec<u8>> = (0..400)
+        .map(|index| (path.replace(MAP, &format!("m60_{:02}_{:02}_00", index / 100, index % 100)), map.clone()))
+        .collect();
+    large.insert(path.replace(MAP, "common_func"), make(2000));
+    let world = World::new(ProjectType::ER, &large);
+    let time = |name: &str, run: &mut dyn FnMut()| {
+        let start = Instant::now();
+        run();
+        println!("{name}: {:?}", start.elapsed());
+    };
+    time("load, with common_func", &mut || load(&world.cx()).unwrap());
+    time("read 400 files", &mut || world.read_all());
+    let service = world.host.shared.services::<dyn UsedBy>();
+    let subject = Subject::ParamRow { param: "SpEffectParam".to_owned(), id: 123_456 };
+    time("who uses a param row", &mut || drop(service[0].uses(&world.cx(), &subject).unwrap()));
+    let (file, event) = (world.file("common_func"), world.event("common_func", 1000));
+    let line = world.line("common_func", 1000, 30);
+    time("emevd/files", &mut || drop(world.ok("emevd/files", Value::Null)));
+    time("emevd/file, 2000 events", &mut || drop(world.ok("emevd/file", json!({ "file": file }))));
+    time("emevd/event, 60 lines", &mut || drop(world.ok("emevd/event", json!({ "event": event }))));
+    time("change a value", &mut || {
+        let change = json!({ "line": line, "offset": 0, "value": { "Bytes": [9] } });
+        world.ok("emevd/args/set", json!({ "view": VIEW, "changes": [change] }));
+    });
+    time("delete a line", &mut || drop(world.ok("emevd/lines/delete", json!({ "view": VIEW, "lines": [line] }))));
+    time("undo", &mut || drop(world.undo()));
+    time("save", &mut || drop(world.save(SaveScope::All)));
 }
