@@ -6,6 +6,7 @@ import { setTexts, startKit, type Colors } from '$lib/kit'
 import { themes } from '$lib/kit/gallery/assets'
 import { startShell } from '$lib/shell'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
+import type { McpStatus } from '../../../bindings/sb-servers/mcp_host'
 import type { Settings } from '../../../bindings/sb-settings/settings'
 import { CUSTOM, memoryLimits } from './memory'
 import { fit, parse } from './number'
@@ -20,10 +21,12 @@ let theme: { name: string; colors: Colors }
 let refuse: boolean
 /** What the next dialog gives. */
 let picked: string | null
+let mcp: McpStatus
 let stops: (() => void)[] = []
 
 async function start(prepare: () => void = () => {}) {
   refuse = false
+  mcp = { running: false, url: 'http://127.0.0.1:22730/mcp', error: null, bridge: null, groups: [] }
   theme = { name: '', colors: { ...themes['Dark']! } }
   const changed = (keys: string[]) => program.mock.emit({ kind: 'settings-changed', keys })
   program = fakeProgram({
@@ -71,6 +74,7 @@ async function start(prepare: () => void = () => {}) {
       reloaderVersions: ['1.16.0', '1.16.1'],
     }),
     'settings/reload-param-meta': () => null,
+    'mcp/status': () => mcp,
   })
   program.settings = newSettings() as unknown as Record<string, unknown>
   prepare()
@@ -160,6 +164,32 @@ test('a number is kept within what it may be, and Escape gives it up', async () 
   await userEvent.tab()
   await expect.element(page.getByText(texts.PROPS_Invalid_Number!.replace('{0}', 'many'))).toBeVisible()
   expect(changes()).toHaveLength(1)
+})
+
+test('the MCP server tells by itself how it is, and what assistants need can be copied', async () => {
+  await start()
+  const button = (key: string) => page.getByRole('button', { name: texts[key]!, exact: true })
+  const status = page.getByRole('status').filter({ hasText: /./ })
+  await expect.element(status).toHaveTextContent(texts.PREF_Mcp_Status_Stopped!)
+  await expect.element(button('PREF_Mcp_Copy_Stdio_Config')).not.toBeInTheDocument()
+
+  // Why it doesn't run is only of interest when it should
+  mcp = { ...mcp, error: 'The port is taken.' }
+  await vi.waitFor(() => expect(calls('mcp/status').length).toBeGreaterThan(2), 5000)
+  await expect.element(status).toHaveTextContent(texts.PREF_Mcp_Status_Stopped!)
+  await checkbox('PREF_Mcp_Enable_Server').click()
+  await expect.element(status).toHaveTextContent('The port is taken.')
+
+  mcp = { ...mcp, running: true, error: null, bridge: 'C:\\Smithbox\\Smithbox.Mcp.exe' }
+  await expect.element(status, { timeout: 5000 }).toHaveTextContent(`Running at ${mcp.url}`)
+  await button('PREF_Mcp_Copy_Url').click()
+  await button('PREF_Mcp_Copy_Stdio_Config').click()
+  await vi.waitFor(() => expect(calls('platform/write-clipboard')).toHaveLength(2))
+  const [address, setup] = calls('platform/write-clipboard') as [string, string]
+  expect(address).toBe(mcp.url)
+  expect(JSON.parse(setup)).toEqual({
+    mcpServers: { smithbox: { command: mcp.bridge, args: ['--port', String(program.settings.Mcp_Port)] } },
+  })
 })
 
 test('Ctrl and an arrow key count from what was typed', async () => {

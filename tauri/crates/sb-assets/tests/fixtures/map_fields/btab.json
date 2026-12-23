@@ -1,0 +1,85 @@
+{
+  "Types": {
+    "SoulsFormats.BTAB": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "BigEndian",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "LongFormat",
+          "Type": "bool",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "false",
+          "Attributes": []
+        },
+        {
+          "Name": "Entries",
+          "Type": "List<SoulsFormats.BTAB+Entry>",
+          "Set": "Public",
+          "IsNull": true,
+          "Default": null,
+          "Attributes": []
+        }
+      ]
+    },
+    "SoulsFormats.BTAB+Entry": {
+      "Base": null,
+      "Items": null,
+      "IsAbstract": false,
+      "CanCreate": true,
+      "Fields": [
+        {
+          "Name": "PartName",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "",
+          "Attributes": []
+        },
+        {
+          "Name": "MaterialName",
+          "Type": "string",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "",
+          "Attributes": []
+        },
+        {
+          "Name": "AtlasID",
+          "Type": "int",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0",
+          "Attributes": []
+        },
+        {
+          "Name": "UVOffset",
+          "Type": "Vector2",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "0, 0",
+          "Attributes": []
+        },
+        {
+          "Name": "UVScale",
+          "Type": "Vector2",
+          "Set": "Public",
+          "IsNull": false,
+          "Default": "1, 1",
+          "Attributes": []
+        }
+      ]
+    }
+  },
+  "Enums": {}
+}

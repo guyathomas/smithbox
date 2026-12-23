@@ -166,7 +166,7 @@ Editor with textures, camera and picking, without the lighting, shadow, fog and 
 ### 10.1 Notes and how to prove each
 
 - **math-camera**: C# generator writes JSON of matrices, Euler conversions, frustum tests, camera moves; compare to 1e-5.
-- **undo-selection**: port `UndoStackTests`; a unit test for the forward order of compound undo.
+- **undo-selection**: port `UndoStackTests`; a unit test that a compound undoes the last action first (`undo-order.md`).
 - **gpu-core**: headless tests on lavapipe. Allocator tested against a C# trace of allocate and free.
 - **presenter**: the only package whose result is numbers. Report per platform: fps, latency, CPU, at 720p, 1080p, 1440p.
 - **scene-core, pipeline**: sort keys, instance bytes, draw grouping and culled sets as fixtures; `SceneParam` byte layout against C#.

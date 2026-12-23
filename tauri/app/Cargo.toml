@@ -21,6 +21,7 @@ tauri-build.workspace = true
 [dependencies]
 sb-contract.workspace = true
 sb-core.workspace = true
+sb-servers.workspace = true
 sb-settings.workspace = true
 headless.workspace = true
 # Only here for its feature: the crate itself comes with `headless`

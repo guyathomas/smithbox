@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
 use sb_containers::DcxType;
@@ -56,6 +57,35 @@ impl ParamDoc {
     pub(super) fn set_ids(&mut self, id: DocId, rows: std::ops::Range<u32>) {
         self.id = id;
         self.rows = Arc::new(rows.collect());
+    }
+
+    /// The document with another content, for one that replaces its file. A row keeps the id of the one with its ID, the
+    /// second with that ID the id of the second one, and so on. The others get new ones, which are given too.
+    pub(super) fn with_param(
+        &self,
+        param: Arc<Param>,
+        new_ids: impl FnOnce(u32) -> std::ops::Range<u32>,
+    ) -> (Self, std::ops::Range<u32>) {
+        let mut counts: HashMap<i32, usize> = HashMap::new();
+        let known = param.rows().iter().map(|row| {
+            let nth = counts.entry(row.id).and_modify(|count| *count += 1).or_insert(0);
+            self.rows_with_id(row.id).nth(*nth).map(|index| self.rows[index])
+        });
+        let known: Vec<_> = known.collect();
+        let added = new_ids(known.iter().filter(|id| id.is_none()).count() as u32);
+        let mut free = added.clone();
+        let rows = known.into_iter().filter_map(|id| id.or_else(|| free.next())).collect();
+        let doc = Self {
+            param,
+            rows: Arc::new(rows),
+            changes: self.changes + 1,
+            by_uid: OnceLock::new(),
+            by_id: OnceLock::new(),
+            name: self.name.clone(),
+            origin: self.origin.clone(),
+            ..*self
+        };
+        (doc, added)
     }
 
     /// Its `param_type` is the type to look the paramdef, META and so on up with. The file can have another.
