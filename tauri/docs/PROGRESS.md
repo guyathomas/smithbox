@@ -19,7 +19,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | 0 | Elden Ring maps, effects, remaining file formats | 12 of 12 | Merged: #6 |
 | 0b | Maps of the other nine games | 6 of 6 | Merged: #8 |
 | 1 | Foundation, window, project screen, Param Editor | 16 of 16 written and checked | Merged: #7, #10 |
-| 2 | Engines, shared services, renderer core | 2 of 42 | |
+| 2 | Engines, shared services, renderer core | 3 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 2 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 0 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 0 of 36 | |
@@ -56,7 +56,7 @@ nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-mainta
 | Havok geometry and collision | havok-geometry-read, havok-geometry-build, maptools-collision-geometry | havok-geometry-read merged, #18 |
 | Recast and nav mesh | maptools-recast, then maptools-nav-* after havok-geometry-read | started |
 | Animation and textures | havok-anim-codec, visual-texture-codec | started |
-| Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | started |
+| Effects and FBX | visual-fx-model, visual-fx-runtime, visual-fbx | visual-fbx merged, #19 |
 | Sound | script-sound-formats | started |
 | 3D frame speed | renderer-gpu-core, renderer-presenter | started |
 | Code editor and timeline | core-code-editor, core-timeline | started |
@@ -92,6 +92,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W6 | A setting, a theme and shortcuts changed here stay after a restart, and the C# Smithbox reads the same files | settings |
 | W7 | Shortcuts can be bound to Ctrl+Shift with a key, a function key, held Space and the mouse's back button | shortcuts |
 | W8 | The folder and file buttons beside the path settings open the system's dialogs | every file dialog |
+| W9 | The tests of `sb-fbx` pass on Windows, where they compare angles by a tolerance. The next build started by hand shows it | nothing in the program yet |
 
 ### With real game files, for each game you have
 
@@ -106,6 +107,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G7 | Which version the event list of Nightreign's maps has: C# writes 80 as 78, the Rust keeps it | nothing; it tells whether C# loses data |
 | G8 | Collision files of each game show their triangles in the right place, and none is refused for being too large (the limit of 16,777,216 triangles is a guess) | collision and navigation tools, map viewport |
 | G9 | Nav meshes of Dark Souls III and later survive an edit and a save, and the C# program opens them | every nav mesh edit |
+| G10 | An animation with a mesh, exported to FBX, opens in Blender, and an animation saved by Blender can be imported. A joint whose rest pose is scaled keeps the clip's scale, which C# leaves out. Can be tried once the Animation Editor has its export | FBX export and import |
 
 ### With the real Oodle library
 
