@@ -683,7 +683,15 @@
       "delete_rows",
       "set_row_id_and_name",
       "find_row_references",
-      "render_icon"
+      "render_icon",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text"
     ]
   },
   {
@@ -710,7 +718,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -730,7 +738,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -757,7 +766,15 @@
       "get_file_info",
       "read_file",
       "get_project_info",
-      "list_aliases"
+      "list_aliases",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text"
     ]
   },
   {
@@ -784,7 +801,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -803,7 +820,9 @@
       "allowEdits": true,
       "allowSaving": true,
       "allowFileAccess": false,
-      "toolGroups": []
+      "toolGroups": [
+        "text"
+      ]
     }
   },
   {
@@ -884,6 +903,14 @@
       "read_file",
       "get_project_info",
       "list_aliases",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text",
       "list_params",
       "describe_param",
       "list_rows",
@@ -924,7 +951,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -944,7 +971,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -1090,7 +1118,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -1192,6 +1220,14 @@
       "read_file",
       "get_project_info",
       "list_aliases",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text",
       "list_params",
       "describe_param",
       "list_rows",
@@ -1232,7 +1268,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -1252,7 +1288,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -1362,7 +1399,15 @@
       "get_file_info",
       "read_file",
       "get_project_info",
-      "list_aliases"
+      "list_aliases",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text"
     ]
   },
   {
@@ -1389,7 +1434,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -1408,7 +1453,9 @@
       "allowEdits": true,
       "allowSaving": true,
       "allowFileAccess": false,
-      "toolGroups": []
+      "toolGroups": [
+        "text"
+      ]
     }
   },
   {
@@ -1490,6 +1537,14 @@
       "read_file",
       "get_project_info",
       "list_aliases",
+      "list_text_files",
+      "list_fmgs",
+      "get_text",
+      "search_text",
+      "set_text",
+      "delete_text",
+      "change_text_id",
+      "duplicate_text",
       "list_params",
       "describe_param",
       "list_rows",
@@ -1503,15 +1558,7 @@
       "delete_rows",
       "set_row_id_and_name",
       "find_row_references",
-      "render_icon",
-      "list_text_files",
-      "list_fmgs",
-      "get_text",
-      "search_text",
-      "set_text",
-      "delete_text",
-      "change_text_id",
-      "duplicate_text"
+      "render_icon"
     ]
   },
   {
@@ -1538,7 +1585,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -2397,7 +2444,7 @@
         "MapNames": 9,
         "MapPieces": 5067
       },
-      "files": 8754
+      "files": 8755
     }
   },
   {
@@ -2793,6 +2840,7 @@
       "folders": [
         ".smithbox",
         "chr",
+        "msg",
         "other",
         "param",
         "script"
@@ -2823,6 +2871,7 @@
       "folders": [
         ".smithbox",
         "chr",
+        "msg",
         "other",
         "param",
         "script"
@@ -6560,7 +6609,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -6580,7 +6629,8 @@
       "allowSaving": false,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -6914,7 +6964,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -6938,7 +6988,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -7102,7 +7153,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -7126,7 +7177,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -7415,7 +7467,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -7439,7 +7491,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -7585,7 +7638,8 @@
       }
     },
     "Value": {
-      "params": "Saved 2 modified param(s)."
+      "params": "Saved 2 modified param(s).",
+      "text": "No unsaved text changes."
     }
   },
   {
@@ -7612,7 +7666,7 @@
       },
       "editors": {
         "params": true,
-        "text": false,
+        "text": true,
         "maps": false,
         "gparams": false,
         "timeacts": false,
@@ -7632,7 +7686,8 @@
       "allowSaving": true,
       "allowFileAccess": false,
       "toolGroups": [
-        "params"
+        "params",
+        "text"
       ]
     }
   },
@@ -7675,5 +7730,2263 @@
     "Value": {
       "undone": "AI edit: revert AtkParam_Npc row 101 to vanilla"
     }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": null,
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': A text file is required. Use list_text_files to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": " ",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': A text file is required. Use list_text_files to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "nothing",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': Text file 'nothing' not found. Use list_text_files to see the paths."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "item",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': 'item' matches 2 files (one per language). Use the full path: /msg/engus/item.msgbnd.dcx, /msg/frafr/item.msgbnd.dcx"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "ITEM.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': 'ITEM.msgbnd.dcx' matches 2 files (one per language). Use the full path: /msg/engus/item.msgbnd.dcx, /msg/frafr/item.msgbnd.dcx"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "own",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG '10' not found in /msg/engus/own.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "/MSG/ENGUS/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        },
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102,
+          "vanilla": ""
+        },
+        {
+          "id": 400,
+          "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+          "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the …"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        },
+        {
+          "id": 301
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg\\engus\\menu.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG '10' not found in /msg/engus/menu.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": " menu ",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG '10' not found in /msg/engus/menu.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": null,
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': An FMG is required (its ID or name). Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": " ",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': An FMG is required (its ID or name). Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        },
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102,
+          "vanilla": ""
+        },
+        {
+          "id": 400,
+          "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+          "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the …"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        },
+        {
+          "id": 301
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": " goodsname.FMG ",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        },
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102,
+          "vanilla": ""
+        },
+        {
+          "id": 400,
+          "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+          "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the …"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        },
+        {
+          "id": 301
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG 'GoodsName' not found in /msg/engus/item.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "99",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG '99' not found in /msg/engus/item.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "-1",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': FMG '-1' not found in /msg/engus/item.msgbnd.dcx. Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "20",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsInfo.fmg",
+      "added": [],
+      "modified": [],
+      "removed": [],
+      "counts": {
+        "added": 0,
+        "modified": 0,
+        "removed": 0
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "extra.fmg",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Extra.fmg",
+      "status": "added",
+      "message": "The game has no such FMG."
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "own",
+      "fmg": "Own.fmg",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/own.msgbnd.dcx",
+      "fmg": "Own.fmg",
+      "status": "added",
+      "message": "The game has no such FMG."
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null,
+      "limit": 1
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null,
+      "limit": 0
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "100"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 100,
+      "status": "modified",
+      "current": "Better sword",
+      "vanilla": "Sword"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": " 101 "
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 101,
+      "status": "modified",
+      "current": "a text now"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "102"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 102,
+      "status": "modified",
+      "vanilla": ""
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "200"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 200,
+      "status": "unchanged",
+      "current": "Shield\nof two lines",
+      "vanilla": "Shield\nof two lines"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "300"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 300,
+      "status": "removed",
+      "vanilla": "Only in the game"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "301"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 301,
+      "status": "removed"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "400"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 400,
+      "status": "modified",
+      "current": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+      "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the game"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "900"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 900,
+      "status": "added",
+      "current": "Added"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "901"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 901,
+      "status": "added",
+      "current": ""
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "999"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 999,
+      "status": "missing"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "x"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'compare_vanilla': 'x' is not a valid entry ID."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": " "
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        },
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102,
+          "vanilla": ""
+        },
+        {
+          "id": 400,
+          "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+          "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the …"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        },
+        {
+          "id": 301
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "added": [],
+      "modified": [
+        {
+          "id": 500,
+          "text": "changed",
+          "vanilla": "second"
+        }
+      ],
+      "removed": [],
+      "counts": {
+        "added": 0,
+        "modified": 1,
+        "removed": 0
+      }
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": "500"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": 500,
+      "status": "modified",
+      "current": "changed",
+      "vanilla": "second"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": "600"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": 600,
+      "status": "unchanged",
+      "current": "last",
+      "vanilla": "last"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": "700"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": 700,
+      "status": "unchanged",
+      "current": "alone",
+      "vanilla": "alone"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/frafr/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/frafr/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "status": "added",
+      "message": "The game has no such FMG."
+    }
+  },
+  {
+    "Settings": {
+      "Mcp_Allow_Edits": false,
+      "Mcp_Allow_Saving": false
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "100"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': Edits are turned off in Smithbox (Settings > System > MCP Server > Allow edits). Ask the user to turn them on."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'undo': Edits are turned off in Smithbox (Settings > System > MCP Server > Allow edits). Ask the user to turn them on."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "save",
+    "Arguments": {
+      "target": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'save': Saving is turned off in Smithbox (Settings > System > MCP Server > Allow saving). Ask the user to save in Smithbox, or to turn saving on."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Settings": {
+      "Mcp_Allow_Edits": true,
+      "Mcp_Allow_Saving": true
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'undo': There is nothing to undo."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "save",
+    "Arguments": {
+      "target": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "text": "No unsaved text changes."
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": null,
+      "fmg": null,
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': A text file is required. Use list_text_files to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "item",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': 'item' matches 2 files (one per language). Use the full path: /msg/engus/item.msgbnd.dcx, /msg/frafr/item.msgbnd.dcx"
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": null,
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': An FMG is required (its ID or name). Use list_fmgs to see them."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "extra.fmg",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': The game has no such FMG; nothing to revert to."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "20",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": false,
+      "message": "Already as the game has it (entries the game doesn't have are left alone)."
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "900"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": false,
+      "message": "Already as the game has it (entries the game doesn't have are left alone)."
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "999"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': Neither the project nor the game has entry 999."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "x"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': 'x' is not a valid entry ID."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "200"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": false,
+      "message": "Already as the game has it (entries the game doesn't have are left alone)."
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "100"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": true,
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entriesReverted": 1,
+      "entriesRestored": 0
+    }
+  },
+  {
+    "Call": "get_status",
+    "Arguments": null,
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "smithboxVersion": "3.0.0",
+      "project": {
+        "name": "Test",
+        "game": "SDT",
+        "projectFolder": "<temp>/project",
+        "loading": false
+      },
+      "editors": {
+        "params": true,
+        "text": true,
+        "maps": false,
+        "gparams": false,
+        "timeacts": false,
+        "emevd": false,
+        "esd": false,
+        "lua": false,
+        "materials": false,
+        "behaviors": false,
+        "cutscenes": false,
+        "fx": false,
+        "havok": false,
+        "models": false,
+        "textures": false
+      },
+      "unsaved": {
+        "params": [
+          "AtkParam_Npc"
+        ],
+        "text": [
+          "/msg/engus/item.msgbnd.dcx"
+        ]
+      },
+      "allowEdits": true,
+      "allowSaving": true,
+      "allowFileAccess": false,
+      "toolGroups": [
+        "params",
+        "text"
+      ]
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "100"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 100,
+      "status": "unchanged",
+      "current": "Sword",
+      "vanilla": "Sword"
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "300"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": true,
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entriesReverted": 0,
+      "entriesRestored": 1
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "300"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 300,
+      "status": "unchanged",
+      "current": "Only in the game",
+      "vanilla": "Only in the game"
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "301"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": true,
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entriesReverted": 0,
+      "entriesRestored": 1
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "(unnamed action)"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": "301"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "item": 301,
+      "status": "removed"
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": " TEXT "
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "(unnamed action)"
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "(unnamed action)"
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'undo': There is nothing to undo."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "get_status",
+    "Arguments": null,
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "smithboxVersion": "3.0.0",
+      "project": {
+        "name": "Test",
+        "game": "SDT",
+        "projectFolder": "<temp>/project",
+        "loading": false
+      },
+      "editors": {
+        "params": true,
+        "text": true,
+        "maps": false,
+        "gparams": false,
+        "timeacts": false,
+        "emevd": false,
+        "esd": false,
+        "lua": false,
+        "materials": false,
+        "behaviors": false,
+        "cutscenes": false,
+        "fx": false,
+        "havok": false,
+        "models": false,
+        "textures": false
+      },
+      "unsaved": {
+        "params": [
+          "AtkParam_Npc"
+        ],
+        "text": [
+          "/msg/engus/item.msgbnd.dcx"
+        ]
+      },
+      "allowEdits": true,
+      "allowSaving": true,
+      "allowFileAccess": false,
+      "toolGroups": [
+        "params",
+        "text"
+      ]
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": true,
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entriesReverted": 4,
+      "entriesRestored": 2
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [],
+      "removed": [],
+      "counts": {
+        "added": 2,
+        "modified": 0,
+        "removed": 0
+      }
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": false,
+      "message": "Already as the game has it (entries the game doesn't have are left alone)."
+    }
+  },
+  {
+    "Call": "get_status",
+    "Arguments": null,
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "smithboxVersion": "3.0.0",
+      "project": {
+        "name": "Test",
+        "game": "SDT",
+        "projectFolder": "<temp>/project",
+        "loading": false
+      },
+      "editors": {
+        "params": true,
+        "text": true,
+        "maps": false,
+        "gparams": false,
+        "timeacts": false,
+        "emevd": false,
+        "esd": false,
+        "lua": false,
+        "materials": false,
+        "behaviors": false,
+        "cutscenes": false,
+        "fx": false,
+        "havok": false,
+        "models": false,
+        "textures": false
+      },
+      "unsaved": {
+        "params": [
+          "AtkParam_Npc"
+        ],
+        "text": [
+          "/msg/engus/item.msgbnd.dcx"
+        ]
+      },
+      "allowEdits": true,
+      "allowSaving": true,
+      "allowFileAccess": false,
+      "toolGroups": [
+        "params",
+        "text"
+      ]
+    }
+  },
+  {
+    "Call": "save",
+    "Arguments": {
+      "target": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "text": "Saved 1 text file(s)."
+    }
+  },
+  {
+    "Call": "get_status",
+    "Arguments": null,
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "smithboxVersion": "3.0.0",
+      "project": {
+        "name": "Test",
+        "game": "SDT",
+        "projectFolder": "<temp>/project",
+        "loading": false
+      },
+      "editors": {
+        "params": true,
+        "text": true,
+        "maps": false,
+        "gparams": false,
+        "timeacts": false,
+        "emevd": false,
+        "esd": false,
+        "lua": false,
+        "materials": false,
+        "behaviors": false,
+        "cutscenes": false,
+        "fx": false,
+        "havok": false,
+        "models": false,
+        "textures": false
+      },
+      "unsaved": {
+        "params": [
+          "AtkParam_Npc"
+        ]
+      },
+      "allowEdits": true,
+      "allowSaving": true,
+      "allowFileAccess": false,
+      "toolGroups": [
+        "params",
+        "text"
+      ]
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "(unnamed action)"
+    }
+  },
+  {
+    "Call": "compare_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "editor": "text",
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "added": [
+        {
+          "id": 900,
+          "text": "Added"
+        },
+        {
+          "id": 901,
+          "text": ""
+        }
+      ],
+      "modified": [
+        {
+          "id": 100,
+          "text": "Better sword",
+          "vanilla": "Sword"
+        },
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102,
+          "vanilla": ""
+        },
+        {
+          "id": 400,
+          "text": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名changed",
+          "vanilla": "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789\uD83D\uDCA0名of the …"
+        }
+      ],
+      "removed": [
+        {
+          "id": 300,
+          "vanilla": "Only in the game"
+        },
+        {
+          "id": 301
+        }
+      ],
+      "counts": {
+        "added": 2,
+        "modified": 4,
+        "removed": 2
+      }
+    }
+  },
+  {
+    "Call": "save",
+    "Arguments": {
+      "target": "all"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "params": "Saved 1 modified param(s).",
+      "text": "Saved 1 text file(s)."
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "reverted": true,
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "Twice.fmg",
+      "entriesReverted": 3,
+      "entriesRestored": 0
+    }
+  },
+  {
+    "Call": "revert_to_vanilla",
+    "Arguments": {
+      "editor": "text",
+      "file": "msg/frafr/item.msgbnd.dcx",
+      "fmg": "10",
+      "item": null
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'revert_to_vanilla': The game has no such FMG; nothing to revert to."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
   }
 ]

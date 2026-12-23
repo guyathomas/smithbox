@@ -34,9 +34,9 @@ pub use tool::{Hints, Kind, Reply, Tool, ToolCall, ToolError, ToolResult};
 pub fn register(r: &mut Registry) {
     r.app_query("mcp/status", status);
     r.service::<dyn EditorPart>(Arc::new(params::ParamPart));
+    r.service::<dyn EditorPart>(Arc::new(text::TextPart));
     r.service::<dyn ToolSource>(Arc::new(tools::CoreTools));
     r.service::<dyn ToolSource>(Arc::new(params::ParamReferences));
-    text::register(r);
 }
 
 /// What the settings page shows beside the settings `Mcp_…`. There is no event for it: ask again about once a second while

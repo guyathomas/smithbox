@@ -6,6 +6,7 @@ using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ParamEditor;
+using StudioCore.Editors.TextEditor;
 using StudioCore.Logger;
 using StudioCore.Utilities;
 using StudioCore.Utilities.MCP;
@@ -45,6 +46,7 @@ public sealed class CoreMcpHost : IFixtureGenerator
             Directory.CreateSymbolicLink(beside, Path.Join(data, "Assets"));
         Startup.Current ??= new Startup();
         CFG.Current = new CFG();
+        KeepSettings();
         StudioCore.Smithbox.SbLoggerFactory = new Microsoft.Extensions.Logging.LoggerFactory([new TaskLogsProvider()],
             new Microsoft.Extensions.Logging.LoggerFilterOptions { MinLevel = Microsoft.Extensions.Logging.LogLevel.Debug });
 
@@ -113,6 +115,15 @@ public sealed class CoreMcpHost : IFixtureGenerator
         }
     }
 
+    /// <summary>The Text Editor's save also writes the settings of the program, which are those of whoever runs this.</summary>
+    private static void KeepSettings()
+    {
+        var untouched = (HashSet<string>)typeof(ConfigFiles).GetField("ProtectedFiles", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+        var folder = ProjectUtils.GetConfigurationFolder();
+        // The empty name is that of the keys, whose file is unknown without a window
+        untouched.UnionWith(["", .. new[] { "Startup", "Configuration", "Interface" }.Select(name => Path.Combine(folder, $"{name}.json"))]);
+    }
+
     private static Client Start()
     {
         var probe = new TcpListener(IPAddress.Loopback, 0);
@@ -136,6 +147,12 @@ public sealed class CoreMcpHost : IFixtureGenerator
         {
             [$"game/{GameParam}"] = BuildParams(false),
             [$"project/{GameParam}"] = BuildParams(true),
+            ["game/msg/engus/item.msgbnd.dcx"] = Items(false),
+            ["project/msg/engus/item.msgbnd.dcx"] = Items(true),
+            ["game/msg/engus/menu.msgbnd.dcx"] = Texts(("Menu.fmg", 200, Fmg((1, "Start")))),
+            ["project/msg/engus/own.msgbnd.dcx"] = Texts(("Own.fmg", 1, Fmg((1, "Own")))),
+            ["game/msg/frafr/item.msgbnd.dcx"] = Texts(("GoodsName.fmg", 10, Fmg((100, "épée"), (200, "bouclier")))),
+            ["project/msg/frafr/item.msgbnd.dcx"] = Texts(("GoodsName.fmg", 10, Fmg((100, "épée"), (200, "autre bouclier")))),
             ["game/chr/c3000.chrbnd.dcx"] = Character(3000, "game"),
             ["project/chr/c3000.chrbnd.dcx"] = Character(3000, "project"),
             ["game/chr/c3010.chrbnd.dcx"] = Character(3010, "game"),
@@ -169,6 +186,34 @@ public sealed class CoreMcpHost : IFixtureGenerator
         }
         return files.ToDictionary(f => f.Key, f => Convert.ToBase64String(f.Value));
     }
+
+    /// <summary>`Twice.fmg` has several texts for one ID, and the game has no `Extra.fmg`.</summary>
+    private static byte[] Items(bool isProject)
+    {
+        var start = string.Concat(Enumerable.Repeat("0123456789", 15)) + "💠名";
+        var names = isProject
+            ? Fmg((100, "Better sword"), (101, "a text now"), (102, null), (200, "Shield\nof two lines"), (400, start + "changed"), (900, "Added"), (901, ""))
+            : Fmg((100, "Sword"), (101, null), (102, ""), (200, "Shield\nof two lines"), (300, "Only in the game"), (301, null), (400, start + "of the game"));
+        var twice = isProject
+            ? Fmg((500, "first"), (500, "changed"), (600, "changed"), (600, "last"), (700, "alone"))
+            : Fmg((500, "first"), (500, "second"), (600, "first"), (600, "last"), (700, "alone"));
+        var files = new List<(string, int, FMG)> { ("GoodsName.fmg", 10, names), ("GoodsInfo.fmg", 20, Fmg((100, "About it"))), ("Twice.fmg", 30, twice) };
+        if (isProject)
+            files.Add(("Extra.fmg", 40, Fmg((1, "new"))));
+        return Texts([.. files]);
+    }
+
+    private static FMG Fmg(params (int Id, string Text)[] entries)
+    {
+        var fmg = new FMG(FMG.FMGVersion.DarkSouls3);
+        fmg.Entries.AddRange(entries.Select(e => new FMG.Entry(fmg, e.Id, e.Text)));
+        return fmg;
+    }
+
+    private static byte[] Texts(params (string Name, int Id, FMG Fmg)[] fmgs) => new BND4
+    {
+        Files = fmgs.Select(f => new BinderFile(Binder.FileFlags.Flag1, f.Id, $"N:/GAME/data/msg/{f.Name}", f.Fmg.Write())).ToList(), Version = "13010000"
+    }.Write(DCXType.DCX_DFLT_10000_44_9);
 
     private static TPF Textures(string name) => new() { Textures = [new(name, 0, 0, Dds(), TPF.TPFPlatform.PC)] };
 
@@ -453,6 +498,7 @@ public sealed class CoreMcpHost : IFixtureGenerator
             Compare();
             Permissions();
             Edits();
+            Texts();
             return steps.ToArray();
         }
 
@@ -651,6 +697,69 @@ public sealed class CoreMcpHost : IFixtureGenerator
             Call("undo", new { editor = "params" });
         }
 
+        private void Texts()
+        {
+            const string Items = "msg/engus/item.msgbnd.dcx";
+            void Compare(string file, string fmg = null, string item = null, int? limit = null) =>
+                Call("compare_vanilla", limit == null ? (object)new { editor = "text", file, fmg, item } : new { editor = "text", file, fmg, item, limit });
+            void Revert(string file, string fmg = null, string item = null) => Call("revert_to_vanilla", new { editor = "text", file, fmg, item });
+
+            foreach (var file in new[] { null, " ", "nothing", "item", "ITEM.msgbnd.dcx", "own", "/MSG/ENGUS/item.msgbnd.dcx", "msg\\engus\\menu.msgbnd.dcx", " menu " })
+                Compare(file, "10");
+            foreach (var fmg in new[] { null, " ", "10", " goodsname.FMG ", "GoodsName", "99", "-1" })
+                Compare(Items, fmg);
+            Compare(Items, "20");
+            Compare(Items, "extra.fmg");
+            Compare("own", "Own.fmg");
+            Compare(Items, "10", limit: 1);
+            Compare(Items, "10", limit: 0);
+            foreach (var item in new[] { "100", " 101 ", "102", "200", "300", "301", "400", "900", "901", "999", "x", " " })
+                Compare(Items, "10", item);
+            Compare(Items, "Twice.fmg");
+            foreach (var item in new[] { "500", "600", "700" })
+                Compare(Items, "Twice.fmg", item);
+            Compare("msg/frafr/item.msgbnd.dcx", "10");
+
+            Set(edits: false, saving: false);
+            Revert(Items, "10", "100");
+            Call("undo", new { editor = "text" });
+            Call("save", new { target = "text" });
+            Set(edits: true, saving: true);
+
+            Call("undo", new { editor = "text" });
+            Call("save", new { target = "text" });
+            Revert(null);
+            Revert("item", "10");
+            Revert(Items);
+            Revert(Items, "extra.fmg");
+            Revert(Items, "20");
+            foreach (var item in new[] { "900", "999", "x", "200" })
+                Revert(Items, "10", item);
+            Revert(Items, "10", "100");
+            Call("get_status");
+            Compare(Items, "10", "100");
+            Revert(Items, "10", "300");
+            Compare(Items, "10", "300");
+            Revert(Items, "10", "301");
+            Call("undo", new { editor = "text" });
+            Compare(Items, "10", "301");
+            Call("undo", new { editor = " TEXT " });
+            Call("undo", new { editor = "text" });
+            Call("undo", new { editor = "text" });
+            Call("get_status");
+            Revert(Items, "10");
+            Compare(Items, "10");
+            Revert(Items, "10");
+            Call("get_status");
+            Call("save", new { target = "text" });
+            Call("get_status");
+            Call("undo", new { editor = "text" });
+            Compare(Items, "10");
+            Call("save", new { target = "all" });
+            Revert(Items, "Twice.fmg");
+            Revert("msg/frafr/item.msgbnd.dcx", "10");
+        }
+
         private void Set(bool edits, bool saving)
         {
             CFG.Current.Program.Mcp_Allow_Edits = edits;
@@ -728,7 +837,15 @@ public sealed class CoreMcpHost : IFixtureGenerator
         view.Project = entry;
         view.ParamTableWindow = new ParamTableWindow(screen, entry, view);
         screen.ViewHandler.ActiveView = view;
+        view.RowDecorators = new ParamRowDecorators(screen, entry, view);
+        CFG.Current.ParamEditor.ParamEditor_Row_List_Display_Decorators = false;
         entry.Handler.ParamEditor = screen;
+
+        var text = entry.Handler.TextData = new TextData(entry);
+        text.Setup().Wait();
+        // Which the program does beside opening the project. The game's copies of the other languages stay unread
+        text.PrimaryBank.PreloadOtherLanguages();
+        entry.Handler.TextEditor = new TextEditorScreen(entry);
         return entry;
     }
     #endregion

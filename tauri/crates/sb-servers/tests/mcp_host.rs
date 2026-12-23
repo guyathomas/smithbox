@@ -98,7 +98,8 @@ fn later(r: &mut Registry) {
         let names = names.map(|name| &*name.leak()).collect();
         r.service::<dyn ToolSource>(Arc::new(Later(group.key.leak(), names)));
     }
-    for (name, _) in EDITORS.iter().filter(|(name, _)| *name != "params") {
+    let is_missing = |name: &str| !["params", "text"].contains(&name);
+    for (name, _) in EDITORS.iter().filter(|(name, _)| is_missing(name)) {
         r.service::<dyn EditorPart>(Arc::new(Later(name, Vec::new())));
     }
     r.service::<dyn ToolSource>(Arc::new(Captures));
@@ -135,19 +136,22 @@ struct Step {
 
 impl Step {
     /// What the Rust server answers instead, on purpose.
-    fn change(&mut self, tool: &str, unsaved: bool) {
+    fn change(&mut self, tool: &str, ours: &Value) {
         if tool == "get_status" {
             if let Some(Value::Array(groups)) = self.value.pointer_mut("/toolGroups") {
                 groups.retain(|group| group == "params");
             }
             // In C#, a param stays unsaved after everything was undone
-            if !unsaved && self.value["unsaved"].is_object() {
-                self.value["unsaved"] = json!({});
+            if let Some(Value::Object(unsaved)) = self.value.pointer_mut("/unsaved") {
+                unsaved.retain(|editor, _| editor != "params" || ours["unsaved"][editor].is_array());
             }
         }
-        // The C# program forgets to name this step
+        // The C# program forgets to name these steps
         if self.value["undone"] == "(unnamed action)" {
-            self.value["undone"] = "Reset Param to Vanilla".into();
+            let is_text = self.arguments["editor"] != "params";
+            assert_eq!(ours["undone"].as_str().unwrap().starts_with("AI edit: revert GoodsName.fmg"), is_text);
+            assert_eq!(ours["undone"] == "Reset Param to Vanilla", !is_text);
+            self.value["undone"] = ours["undone"].clone();
         }
     }
 }
@@ -159,6 +163,13 @@ fn is_different(tool: &str, arguments: &Value) -> bool {
         "list_files" => ["/CHR", "/chr/c3000.chrbnd.dcx"].iter().any(|folder| arguments["folder"] == *folder),
         "get_file_info" => arguments["path"] == "/CHR/C3010.chrbnd.dcx",
         "list_aliases" => ["1", "99", "Characters,Assets"].iter().any(|kind| arguments["type"] == *kind),
+        "compare_vanilla" | "revert_to_vanilla" if arguments["editor"] == "text" => {
+            let is_other_language = arguments["file"].as_str().is_some_and(|file| file.starts_with("msg/frafr"));
+            // Of several entries with the same ID, C# compares all with the game's last one
+            let is_repeated =
+                arguments["fmg"] == "Twice.fmg" && !["500", "700"].iter().any(|id| arguments["item"] == *id);
+            is_other_language || is_repeated
+        }
         _ => false,
     }
 }
@@ -216,8 +227,7 @@ fn tools_answer_like_those_of_the_c_sharp_program() {
             thread::sleep(Duration::from_millis(5));
             (answer, value) = call();
         }
-        let unsaved = tool == "get_status" && value["unsaved"] != json!({});
-        step.change(&tool, unsaved);
+        step.change(&tool, &value);
         // The folder separator of Windows
         step.value = serde_json::from_str(&step.value.to_string().replace(r"\\", "/")).unwrap();
         let is_same = answer == step.answer && value == step.value;
@@ -229,6 +239,62 @@ fn tools_answer_like_those_of_the_c_sharp_program() {
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn texts_of_other_languages_and_with_the_same_id() {
+    let world = World::new();
+    // Damaged, which shows when somebody asks for it
+    for name in ["project/msg/deude/item.msgbnd.dcx", "game/msg/itait/item.msgbnd.dcx"] {
+        let path = world.folder.0.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, b"BND4").unwrap();
+    }
+    let files = [("project/msg/frafr", "project/msg/itait"), ("game/msg/frafr", "game/msg/deude")];
+    for (from, to) in files.map(|(from, to)| (world.folder.0.join(from), world.folder.0.join(to))) {
+        fs::create_dir_all(&to).unwrap();
+        fs::copy(from.join("item.msgbnd.dcx"), to.join("item.msgbnd.dcx")).unwrap();
+    }
+    world.open();
+    let session = world.session();
+    let of = |file: &str, fmg: &str| json!({ "editor": "text", "file": file, "fmg": fmg });
+    let compare = |file: &str, fmg: &str| session.value("compare_vanilla", of(file, fmg))["modified"].clone();
+    let revert = |file: &str, fmg: &str| {
+        let answer = session.value("revert_to_vanilla", of(file, fmg));
+        (answer["entriesReverted"].clone(), answer["entriesRestored"].clone())
+    };
+
+    // C# only reads the game's copy when the user opens the file, and says that the game doesn't have it
+    let french = "msg/frafr/item.msgbnd.dcx";
+    assert_eq!(compare(french, "10"), json!([{ "id": 200, "text": "autre bouclier", "vanilla": "bouclier" }]));
+    assert_eq!(revert(french, "10"), (json!(1), json!(0)));
+    assert_eq!(compare(french, "10"), json!([]));
+    for (language, whose) in [("deude", ""), ("itait", "The game's ")] {
+        let (text, is_error) = session.tool("compare_vanilla", of(&format!("/msg/{language}/item.msgbnd.dcx"), "10"));
+        let problem = format!("{whose}/msg/{language}/item.msgbnd.dcx can't be read. Check the Smithbox log.");
+        assert_eq!((text, is_error), (format!("An error occurred invoking 'compare_vanilla': {problem}"), true));
+    }
+
+    // The first with an ID is compared with the first of the game, and so on. C# takes the game's last for all, so that it
+    // would also change the first text of 500, which is as in the game
+    let (items, changed) = ("msg/engus/item.msgbnd.dcx", json!("changed"));
+    let both = json!([
+        { "id": 500, "text": changed, "vanilla": "second" }, { "id": 600, "text": changed, "vanilla": "first" }
+    ]);
+    assert_eq!(compare(items, "Twice.fmg"), both);
+    let one = |id: &str| {
+        let mut arguments = of(items, "Twice.fmg");
+        arguments["item"] = id.into();
+        let answer = session.value("compare_vanilla", arguments);
+        ["status", "current", "vanilla"].map(|key| answer[key].as_str().unwrap_or_default().to_owned())
+    };
+    assert_eq!(one("600"), ["modified", "changed", "first"]);
+    assert_eq!(revert(items, "Twice.fmg"), (json!(2), json!(0)));
+    assert_eq!((one("500"), one("600")), (["unchanged", "first", "first"].map(str::to_owned), one("500")));
+    // One step
+    let undone = session.value("undo", json!({ "editor": "text" }));
+    assert_eq!(undone["undone"], "AI edit: revert Twice.fmg to vanilla");
+    assert_eq!(compare(items, "Twice.fmg"), both);
 }
 
 #[test]

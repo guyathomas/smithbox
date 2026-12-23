@@ -84,6 +84,7 @@ pub fn registry(register: impl FnOnce(&mut Registry)) -> Registry {
     sb_edit::register(&mut registry);
     sb_core::register(&mut registry);
     ed_param::register(&mut registry);
+    ed_text::register(&mut registry);
     sb_servers::register(&mut registry);
     register(&mut registry);
     registry
