@@ -40,15 +40,18 @@ impl Clone for Made {
 }
 
 impl Made {
+    fn known<T: Any + Send + Sync>(&self, number: u64) -> Option<Arc<T>> {
+        let made = self.0.lock().get(&TypeId::of::<T>()).filter(|(made_for, _)| *made_for == number)?.1.clone();
+        made.downcast().ok()
+    }
+
     fn get<T: Any + Send + Sync>(&self, number: u64, make: impl FnOnce() -> T) -> Arc<T> {
-        let key = TypeId::of::<T>();
-        let made = self.0.lock().get(&key).filter(|(made_for, _)| *made_for == number).map(|(_, made)| made.clone());
-        if let Some(made) = made.and_then(|made| made.downcast().ok()) {
+        if let Some(made) = self.known(number) {
             return made;
         }
         // Not locked, because making it can ask for something else that is made
         let made = Arc::new(make());
-        self.0.lock().insert(key, (number, made.clone()));
+        self.0.lock().insert(TypeId::of::<T>(), (number, made.clone()));
         made
     }
 }
@@ -106,6 +109,11 @@ impl HavokDoc {
     /// Something that is made out of the document and kept until objects are added or removed. There is one of each type.
     pub fn by_structure<T: Any + Send + Sync>(&self, make: impl FnOnce(&HavokDocument) -> T) -> Arc<T> {
         self.made.get(self.structure, || make(&self.document))
+    }
+
+    /// What [`by_structure`](Self::by_structure) has kept, for a task that otherwise makes it outside of the project's lock.
+    pub(crate) fn known_by_structure<T: Any + Send + Sync>(&self) -> Option<Arc<T>> {
+        self.made.known(self.structure)
     }
 
     /// Something that is made out of the document and kept until anything in it changes. There is one of each type.

@@ -1,3 +1,6 @@
+use std::collections::{HashMap, HashSet};
+
+use indexmap::IndexMap;
 use sb_settings::Localization;
 
 use super::bindings::{same, PathProblem};
@@ -82,16 +85,18 @@ impl Behavior<'_> {
     }
 
     fn check_indices(&self, meta: &HavokMeta, problems: &mut Vec<Problem>) {
+        // Of each machine that was asked for. Going through its states for every transition takes long when it has many
+        let mut states: HashMap<Place, HashSet<i32>> = HashMap::new();
         for object in self.symbols.objects() {
             let Some(record) = self.record(object) else { continue };
             for (field, role) in &*meta.index_fields(self.document.profile.sdk, record.ty()) {
                 let Some(index) = int(record, &record.ty().fields()[*field].name) else { continue };
                 let role = self.role_in(object, *role);
                 let is_known = match role {
-                    IndexRole::State => {
-                        let machine = self.owning_state_machine(object);
-                        machine.is_some_and(|machine| self.state_name(&machine, index).is_some())
-                    }
+                    IndexRole::State => self.owning_state_machine(object).is_some_and(|machine| {
+                        let ids = |machine: &Place| self.state_names(machine).map(|(id, _)| id).collect();
+                        states.entry(machine).or_insert_with_key(ids).contains(&index)
+                    }),
                     _ => index == -1 || self.names(role).is_some_and(|names| names.get(index).is_some()),
                 };
                 if !is_known {
@@ -137,12 +142,9 @@ impl Behavior<'_> {
     fn check_state_ids(&self, problems: &mut Vec<Problem>) {
         for machine in self.symbols.objects().iter().filter(|object| self.record(object).is_some_and(is_state_machine))
         {
-            let mut ids: Vec<(i32, Vec<String>)> = Vec::new();
+            let mut ids: IndexMap<i32, Vec<String>> = IndexMap::new();
             for (id, name) in self.state_names(machine) {
-                match ids.iter_mut().find(|(known, _)| *known == id) {
-                    Some((_, states)) => states.push(name.to_owned()),
-                    None => ids.push((id, vec![name.to_owned()])),
-                }
+                ids.entry(id).or_default().push(name.to_owned());
             }
             for (id, states) in ids.into_iter().filter(|(_, states)| states.len() > 1) {
                 problems.push(Problem { object: machine.clone(), kind: ProblemKind::SameId { id, states } });

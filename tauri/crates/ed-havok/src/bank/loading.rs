@@ -208,18 +208,25 @@ pub(super) fn missing(source: &Source, file: &str) -> AppError {
     AppError::not_found((source.text)("EDITOR_Data_Failed_Locate_Internal_File", &[file]))
 }
 
-/// Reads the game's copy of an open file, for [`HavokBank::comparison`]. Does nothing when that was done.
+/// Reads the game's copy of an open file, for [`HavokBank::comparison`]. Does nothing when that was done. When it can't be read,
+/// that is in the log and there is no comparison, until another call tries again.
 pub fn load_original(cx: &TaskContext, file: u32) -> Result<()> {
+    let is_wanted = |binder: &HavokBinder| {
+        binder.doc(file).is_some() && binder.original(file).is_none_or(|original| original.document.is_err())
+    };
     let wanted = cx.read(|project| {
         let (binder, entry) = project.parts.get::<HavokBank>()?.file(file)?;
-        let is_wanted = binder.doc(file).is_some() && !binder.originals.contains_key(&file);
-        Ok(is_wanted.then(|| (Source::of(project), binder.path.clone(), entry.name.clone())))
+        Ok(is_wanted(binder).then(|| (Source::of(project), binder.path.clone(), entry.name.clone())))
     })?;
     let Some((source, path, name)) = wanted else { return Ok(()) };
-    let document = source?.read_exact(From::Game, &path, &name)?.map(Arc::new);
+    let source = source?;
+    let document = source.read_original(&path, &name).map(|document| document.map(Arc::new));
+    if let Err(error) = &document {
+        tracing::error!("{} {error}", (source.text)("HAVOK_Changes_Read_Failed", &[&name]));
+    }
     cx.edit(|project| {
         let binder = project.parts.get_mut::<HavokBank>()?.binder_mut(&path)?;
-        if binder.doc(file).is_some() {
+        if is_wanted(binder) {
             binder.originals.insert(file, Original::new(document));
         }
         Ok(())
@@ -227,17 +234,18 @@ pub fn load_original(cx: &TaskContext, file: u32) -> Result<()> {
 }
 
 impl HavokBank {
-    /// How an open file compares with the game's copy, its unsaved changes included. `None` before [`load_original`], and when
-    /// the file isn't open.
+    /// How an open file compares with the game's copy, its unsaved changes included. `None` before [`load_original`], when that
+    /// couldn't read it, and when the file isn't open.
     pub fn comparison(&self, project: &Project, file: u32) -> Option<Arc<Comparison>> {
         let binder = self.binder_of(file).ok()?;
         let original = binder.originals.get(&file)?;
+        let vanilla = original.document.as_ref().ok()?;
         let doc = project.parts.get::<HavokDocs>().ok()?.get(binder.doc(file)?).ok()?;
         let mut last = original.comparison.lock();
         if let Some((_, comparison)) = last.as_ref().filter(|(changes, _)| *changes == doc.changes()) {
             return Some(comparison.clone());
         }
-        let comparison = Arc::new(Comparison::new(doc.document(), original.document.clone()));
+        let comparison = Arc::new(Comparison::new(doc.document(), vanilla.clone()));
         *last = Some((doc.changes(), comparison.clone()));
         Some(comparison)
     }

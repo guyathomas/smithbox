@@ -32,6 +32,9 @@ public sealed class HavokBehaviorCompare : IFixtureGenerator
     /// <summary>What has to be as long as a list of names.</summary>
     private static readonly string[] Lists = ["m_eventInfos", "m_variableInfos", "m_variableBounds", "m_characterPropertyInfos", "m_wordVariableValues"];
 
+    /// <summary>What a binding can lead to: fields that the game makes itself, and names like theirs.</summary>
+    private static readonly string[] Runtime = ["isActive", "currentStateId", "ISACTIVE", "CurrentStateID", "m_isActive", "isActive ", "currentState", "currentStateId/x"];
+
     private static readonly BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
 
     public string Crate => "ed-havok";
@@ -61,6 +64,7 @@ public sealed class HavokBehaviorCompare : IFixtureGenerator
                     return new { File = game + variant, Edits = edits, Changes = ours.Against(Read(variant)), Problems = ours.Problems() };
                 }).ToList(),
                 Lengths = Lists.SelectMany(list => new[] { false, true }.Select(all => Lengths(Read, list, all))).ToList(),
+                Bindings = Runtime.Select(path => Binding(Read, path)).ToList(),
                 Nameless = Nameless(Read("_mod"), Read("_mod"), game[0]),
                 Enums = Enums(profile, Read("").Classes)
             });
@@ -74,6 +78,14 @@ public sealed class HavokBehaviorCompare : IFixtureGenerator
     {
         var file = read("");
         file.Shorten(list, all);
+        return file.Problems().Except(read("").Problems()).ToList();
+    }
+
+    /// <summary>The problems that come when the first binding of a file leads to a path.</summary>
+    private static List<string> Binding(Func<string, Behavior> read, string path)
+    {
+        var file = read("");
+        file.Bind(path);
         return file.Problems().Except(read("").Problems()).ToList();
     }
 
@@ -244,6 +256,12 @@ public sealed class HavokBehaviorCompare : IFixtureGenerator
                 if (all) list.Clear();
                 else list.RemoveAt(list.Count - 1);
             }
+        }
+
+        public void Bind(string path)
+        {
+            var binding = Objects().First(o => HavokBehaviorSymbols.GetValue(o, "m_memberPath") is string);
+            binding.GetType().GetField("m_memberPath").SetValue(binding, path);
         }
 
         /// <summary>Only the first state machine keeps its name.</summary>

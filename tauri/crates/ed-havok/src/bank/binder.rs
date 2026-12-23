@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering::SeqCst};
-use std::sync::{Arc, OnceLock};
+use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_containers::binder::FileFlags;
@@ -12,7 +12,7 @@ use sb_project::vfs::VfsPath;
 use super::container::{is_loose, Container};
 use super::names::is_dcx_name;
 use super::Category;
-use crate::behavior_core::{Behavior, Symbols};
+use crate::behavior_core::GameBehavior;
 use crate::doc_model::Comparison;
 
 /// A binder with Havok files, or a loose file, whose list was read. It has all files of the binder, also those of other
@@ -69,24 +69,16 @@ pub(super) enum Stored {
 /// The game's copy of an open file.
 #[derive(Debug)]
 pub(crate) struct Original {
-    /// `None` when the game doesn't have the file.
-    pub document: Option<Arc<HavokDocument>>,
+    /// `None` when the game doesn't have the file, and an error when it can't be read.
+    pub document: Result<Option<Arc<HavokDocument>>>,
     /// The last comparison, for the state of the document with this number.
     pub comparison: Mutex<Option<(u64, Arc<Comparison>)>>,
-    /// Its symbols, once they were needed. `None` when it is no behavior file.
-    symbols: OnceLock<Option<Symbols>>,
+    pub behavior: Arc<GameBehavior>,
 }
 
 impl Original {
-    pub(super) fn new(document: Option<Arc<HavokDocument>>) -> Self {
-        Self { document, comparison: Mutex::default(), symbols: OnceLock::new() }
-    }
-
-    /// `None` when it is no behavior file.
-    pub fn behavior(&self) -> Option<Behavior<'_>> {
-        let document = self.document.as_deref()?;
-        let symbols = self.symbols.get_or_init(|| Symbols::new(document)).as_ref()?;
-        Some(Behavior::new(document, symbols))
+    pub(super) fn new(document: Result<Option<Arc<HavokDocument>>>) -> Self {
+        Self { document, comparison: Mutex::default(), behavior: Arc::default() }
     }
 }
 

@@ -24,6 +24,7 @@ pub use animations::{category_size, format_animation_name, parse_animation_name,
 pub(crate) use bindings::same;
 pub use bindings::PathProblem;
 pub use bookmarks::{Bookmark, Bookmarks};
+pub(crate) use change_index::GameBehavior;
 pub use change_index::{load_changes, ChangeIndex, FileChanges};
 pub(crate) use copier::for_registry;
 pub use copier::Copier;
