@@ -74,7 +74,6 @@ Nothing in the program shows a 3D view yet.
   already the fewest that work, and less optimization saves only 16 seconds.
 - **Page tests** of two worktrees meet on the ports 23315 and 1431. `pnpm vitest run --api.port=<number>` helps for the first, and
   `unshare -n` with the loopback interface brought up for both.
-
 - **Merging main into an unfinished branch** gives conflicts in all files of the presenter and the textures, because the branches have the
   commits from before pull requests 46 and 58 were squashed. Take main's version of everything but the package itself. The least work
   is a new branch from main with the package's own files taken over:
