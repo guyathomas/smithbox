@@ -78,7 +78,7 @@ fn read_request(reader: &mut impl BufRead) -> io::Result<Result<Request, &'stati
     let (Some(method), Some(path)) = (words.next(), words.next()) else { return Ok(Err("400 Bad Request")) };
     let (method, path) = (method.to_owned(), path.split('?').next().unwrap_or_default().to_owned());
 
-    let (mut length, mut local) = (0, false);
+    let (mut length, mut local, mut foreign) = (0, false, false);
     loop {
         let mut line = String::new();
         if head.read_line(&mut line)? == 0 {
@@ -89,12 +89,13 @@ fn read_request(reader: &mut impl BufRead) -> io::Result<Result<Request, &'stati
         match name.to_ascii_lowercase().as_str() {
             "content-length" => length = value.parse().unwrap_or(u64::MAX),
             "host" => local = is_local(value),
-            // Another site in the same browser must not call commands
-            "origin" if !value.strip_prefix("http://").is_some_and(is_local) => return Ok(Err("403 Forbidden")),
+            // Another site in the same browser must not call commands. Answered after the whole head: a client that is still
+            // sending when the connection closes may never see why
+            "origin" => foreign |= !value.strip_prefix("http://").is_some_and(is_local),
             _ => {}
         }
     }
-    if !local {
+    if !local || foreign {
         return Ok(Err("403 Forbidden"));
     }
     if length > MAX_BODY {
