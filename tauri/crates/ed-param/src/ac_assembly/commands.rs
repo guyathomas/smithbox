@@ -24,6 +24,7 @@ const LINK: &str = "assemDataID";
 const NAME_LENGTH: usize = 64;
 
 pub fn register(r: &mut Registry) {
+    r.query("param/ac-assembly/available", |project, (): ()| is_available(project));
     r.query("param/ac-assembly/panel", panel);
     r.edit("param/ac-assembly/create", create);
     r.edit("param/ac-assembly/link", link);
@@ -56,8 +57,6 @@ pub struct TypedId {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct AcPanel {
-    /// Only Armored Core VI has designs.
-    pub is_available: bool,
     /// Whether `param/ac-assembly/load` has read them.
     pub is_loaded: bool,
     pub is_unsaved: bool,
@@ -154,7 +153,7 @@ pub struct AcOtherSlot {
 fn panel(project: &Project, args: Of) -> Result<AcPanel> {
     let banks = project.parts.get::<ParamBanks>()?;
     let view = project.parts.get::<ParamViews>()?.get(args.view)?;
-    let mut panel = AcPanel { version: project.version(), is_available: is_available(project)?, ..AcPanel::default() };
+    let mut panel = AcPanel { version: project.version(), ..AcPanel::default() };
     let Ok(designs) = project.parts.get::<Designs>() else { return Ok(panel) };
     let params = [PARAM].into_iter().chain(Slot::KNOWN.iter().map(|slot| slot.param));
     let docs: BTreeSet<_> = params.filter_map(|name| banks.primary.get(name)).map(|doc| doc.id).collect();

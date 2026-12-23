@@ -572,8 +572,8 @@
     "Int32": null,
     "UInt32": null,
     "UInt64": null,
-    "Single": "7FC00000",
-    "Double": "7FF8000000000000"
+    "Single": "FFC00000",
+    "Double": "FFF8000000000000"
   },
   {
     "Text": "nan",
@@ -584,8 +584,8 @@
     "Int32": null,
     "UInt32": null,
     "UInt64": null,
-    "Single": "7FC00000",
-    "Double": "7FF8000000000000"
+    "Single": "FFC00000",
+    "Double": "FFF8000000000000"
   },
   {
     "Text": "-NaN",
@@ -596,8 +596,8 @@
     "Int32": null,
     "UInt32": null,
     "UInt64": null,
-    "Single": "7FC00000",
-    "Double": "7FF8000000000000"
+    "Single": "FFC00000",
+    "Double": "FFF8000000000000"
   },
   {
     "Text": "+NaN",
@@ -608,8 +608,8 @@
     "Int32": null,
     "UInt32": null,
     "UInt64": null,
-    "Single": "7FC00000",
-    "Double": "7FF8000000000000"
+    "Single": "FFC00000",
+    "Double": "FFF8000000000000"
   },
   {
     "Text": "Infinity",
