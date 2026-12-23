@@ -11,7 +11,10 @@ const GOB_HEIGHT: i64 = 8;
 const GOB_SIZE: i64 = GOB_WIDTH * GOB_HEIGHT;
 
 /// The highest block height that SoulsFormats can calculate with. The games have at most 4 or 5.
-const MAX_BLOCK_HEIGHT_LOG2: i32 = 21;
+const MAX_BLOCK_HEIGHT_LOG2: i32 = 22;
+
+/// The largest result, in bytes, that may be mostly blank because its data is missing.
+const MAX_BLANK_SIZE: i64 = 1 << 28;
 
 /// The size of a format's smallest unit: a block of texels, or a single one.
 #[derive(Debug, Clone, Copy)]
@@ -91,19 +94,30 @@ pub(super) fn headerize(texture: &Texture, header: &TexHeader) -> Result<Vec<u8>
     let alignment = GOB_SIZE << base_log2;
     let image_stride = image_size.div_ceil_positive(alignment) * alignment;
 
-    // Missing data leaves a part of the texture blank, but when most of it is missing the size is wrong
-    let linear_size: i64 = mips.iter().map(|mip| mip.row_bytes * mip.rows).sum();
-    if linear_size.saturating_mul(image_count) > texture.bytes.len() as i64 * 2 {
+    // Missing data leaves a part of the texture blank. When most of it is missing the size is likely wrong, but the
+    // number of images may be too, with the first ones intact. Only what would take up a lot of memory fails
+    let sum = |size: &dyn Fn(&Mip) -> i64| mips.iter().map(size).sum::<i64>().saturating_mul(image_count);
+    let linear_size = sum(&|mip| mip.row_bytes * mip.rows);
+    let result_size = if astc.is_some() { sum(&|mip| (mip.width * mip.height * 4) as i64) } else { linear_size };
+    let last_start =
+        ((image_count - 1).saturating_mul(image_stride)).saturating_add(mips.last().map_or(0, |mip| mip.offset));
+    if result_size.max(last_start) > i32::MAX.into() {
+        return Err(Error::invalid_data("The texture is too large"));
+    }
+    if result_size > MAX_BLANK_SIZE && linear_size > texture.bytes.len() as i64 * 2 {
         return Err(Error::invalid_data("The texture's data is much too short for its size"));
     }
 
-    let mut pixels = Vec::new();
+    let mut pixels = Vec::with_capacity(result_size as usize);
     for image in 0..image_count {
+        let image_start = image * image_stride;
+        if image > 0 && image_start - image_stride >= texture.bytes.len() as i64 {
+            // The image before was blank already, and this one is the same
+            pixels.extend_from_within(pixels.len() - result_size as usize / image_count as usize..);
+            continue;
+        }
         for mip in &mips {
-            let start = image * image_stride + mip.offset;
-            if start > i32::MAX.into() {
-                return Err(Error::invalid_data("The texture is too large"));
-            }
+            let start = image_start + mip.offset;
             let linear = deswizzle(texture.bytes.get(start as usize..).unwrap_or_default(), mip);
             match astc {
                 Some(astc) => pixels.extend(astc::decode(&linear, mip.width, mip.height, astc)?),
