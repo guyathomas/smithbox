@@ -60,7 +60,8 @@ pub fn plan(layouts: Layouts, event: &Event, query: &MassQuery) -> Vec<PlannedCh
             && arg.def.arg_type != ArgType::F32
             && line.param(arg.offset).is_none()
             && query.role.is_none_or(|role| arg.def.role == role)
-            && param.is_none_or(|param| line.param_name_in_file(arg).is_some_and(|name| name.eq_ignore_ascii_case(param)))
+            && param
+                .is_none_or(|param| line.param_name_in_file(arg).is_some_and(|name| name.eq_ignore_ascii_case(param)))
             && [int_of(arg.value), signed(arg.value)].iter().any(|value| (query.from..=query.to).contains(value))
     };
     let script = Script::new(layouts, event);

@@ -462,10 +462,8 @@ fn edits_and_the_saved_binder_as_in_csharp() {
 fn the_panel_of_a_row_with_a_design() {
     let world = World::showing(1200);
     let panel = world.panel();
-    assert_eq!(
-        (&panel["isAvailable"], &panel["isLoaded"], &panel["isUnsaved"]),
-        (&json!(true), &json!(true), &json!(false))
-    );
+    assert_eq!((&panel["isLoaded"], &panel["isUnsaved"]), (&json!(true), &json!(false)));
+    assert_eq!(world.tool("available", Json::Null).unwrap(), true);
     assert_eq!(panel["row"], json!({ "row": world.row(1200), "id": 1200, "name": "Raven", "assemDataId": 1200 }));
     assert_eq!((&panel["create"], &panel["error"]), (&Json::Null, &Json::Null));
     let design = &panel["design"];
@@ -875,6 +873,6 @@ fn other_games_have_no_designs() {
     let files = [(format!("game/{params}"), fs::read(game.join(params)).unwrap())];
     let world = World::of(ProjectType::SDT, files.into());
     world.load_params();
-    assert_eq!(world.panel()["isAvailable"], false);
+    assert_eq!(world.tool("available", Json::Null).unwrap(), false);
     assert_eq!(world.task("load").unwrap_err().message, "Only Armored Core VI has design files.");
 }

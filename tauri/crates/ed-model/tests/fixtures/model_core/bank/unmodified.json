@@ -1,0 +1,84 @@
+{
+  "Game": "DS3",
+  "IsHigh": false,
+  "AllowsUnmodified": true,
+  "Files": {
+    "game/chr/c1000.chrbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAxAAAAD2RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZI9TgMxEIU/b1YoRYoV4gAUqaNFipIyCAWqiCIFNRI/SpE00Srt7kEotqTkGJQcgSNwg0VjzxBjQoPEs6zxm3m251m+uJ6P8XA44DwQyul8upzAUPmzRlflPjbKRd91XXebBW7xBXgF7oE7zij9GPHImh0PbHV/q1G2Ff2+78Eg66fJcBWluFrcXC5ZcELGabbv1yXzO5qZza+6ig7rIbg8gAxy9SgoftNJLdKh7xT3Evj/Qu4wf28ueH3X+GEFBz1dHlnvyTnCTSMoNRdbbKOHTKwzAI6TM/6CjZ8jNlTJ3zK4H3fvUetfiLlB8jWfYAouGQ==",
+    "game/obj/o000100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAxAAAAD1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZKxagJBEIa/vYhYWBxiLRbWcgHJlQmiVmJhEVKmSFIpgXCk1UextMxjWPoIPoJvcDK7s7ouZyPkP2Zn/5m52fmXHc5GAywMBnhxhCwf5fMn6CnfqjdFzfq1cqkvy7J8Txz3/g/YAR/AN5n9Hu3a54sFv3zyA2y0j/yWNhp2Bg/ZDzpveRBiMn0dz5nSJqGbXOY1kV1j/eztnNei6npwKiuQQE01CtJbdZIL6tB7Cmdx/H8hZ3h9e+O0HtQffcLAg27rfvaoj3BfI8g0FkrcBBcZSacJtKIe92Bprc+SouJtOTHx2Res9C2E3EPiK05gbS50"
+  },
+  "Counts": {
+    "MapPieces": 7252,
+    "Characters": 165,
+    "Assets": 1170,
+    "Parts": 2342,
+    "Collisions": 40
+  },
+  "Containers": [
+    {
+      "List": "Characters",
+      "Path": "/chr/c1000.chrbnd.dcx",
+      "Name": "c1000",
+      "Map": null,
+      "Models": [
+        "c1000"
+      ]
+    },
+    {
+      "List": "Assets",
+      "Path": "/obj/o000100.objbnd.dcx",
+      "Name": "o000100",
+      "Map": null,
+      "Models": [
+        "o000100"
+      ]
+    }
+  ],
+  "Sidecars": null,
+  "Models": [
+    {
+      "Model": "/chr/c1000.chrbnd.dcx|c1000",
+      "Mark": "c1000",
+      "Vanilla": "c1000",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    },
+    {
+      "Model": "/obj/o000100.objbnd.dcx|o000100",
+      "Mark": "o000100",
+      "Vanilla": "o000100",
+      "Clm2": null,
+      "Hkxpwv": null,
+      "Edge": null,
+      "Grass": null,
+      "Acb": null,
+      "IsEdgeOfMap": false,
+      "Collision": null,
+      "EdgePlacements": []
+    }
+  ],
+  "Meanwhile": {},
+  "Rounds": [
+    {
+      "Only": null,
+      "Edits": [],
+      "Sidecars": null,
+      "Saved": {},
+      "Unsaved": []
+    },
+    {
+      "Only": "/obj/o000100.objbnd.dcx|o000100",
+      "Edits": [],
+      "Sidecars": null,
+      "Saved": {
+        "project/obj/o000100.objbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAxAAAAD1RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjatZKxagJBEIa/vYhYWBxiLRbWcgHJlQmiVmJhEVKmSFIpgXCk1UextMxjWPoIPoJvcDK7s7ouZyPkP2Zn/5m52fmXHc5GAywMBnhxhCwf5fMn6CnfqjdFzfq1cqkvy7J8Txz3/g/YAR/AN5n9Hu3a54sFv3zyA2y0j/yWNhp2Bg/ZDzpveRBiMn0dz5nSJqGbXOY1kV1j/eztnNei6npwKiuQQE01CtJbdZIL6tB7Cmdx/H8hZ3h9e+O0HtQffcLAg27rfvaoj3BfI8g0FkrcBBcZSacJtKIe92Bprc+SouJtOTHx2Res9C2E3EPiK05gbS50"
+      },
+      "Unsaved": []
+    }
+  ]
+}

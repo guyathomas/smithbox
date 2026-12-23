@@ -6,6 +6,7 @@ use std::{env, fs, process};
 use headless::{demo, platform, server};
 use sb_contract::{Host, Registry, Shared};
 use sb_core::app_host::{self, crash, log};
+use sb_servers::mcp_host;
 
 const USAGE: &str = "headless [--port 1430] [--ui <folder>] [--data <folder>] [--demo]
   --port   where to listen on 127.0.0.1; 0 takes a free one
@@ -16,6 +17,9 @@ const USAGE: &str = "headless [--port 1430] [--ui <folder>] [--data <folder>] [-
 fn main() -> ExitCode {
     log::init();
     crash::install(env!("CARGO_PKG_VERSION"), |title, text| eprintln!("{title}\n{text}"));
+    if let Some(code) = mcp_host::capture(env::args_os().skip(1), env!("CARGO_PKG_VERSION"), headless::host) {
+        return ExitCode::from(code);
+    }
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {
@@ -63,6 +67,7 @@ fn run() -> Result<(), String> {
     sb_settings::load_all(&shared);
     let host = Host::new(shared, registry);
     app_host::start(&host, env!("CARGO_PKG_VERSION"));
+    mcp_host::start(&host, env!("CARGO_PKG_VERSION"));
 
     let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|error| format!("Port {port}: {error}"))?;
     println!("http://{}", listener.local_addr().map_err(|error| error.to_string())?);

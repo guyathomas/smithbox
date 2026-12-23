@@ -12,7 +12,7 @@
   import ErrorPanel from './ErrorPanel.svelte'
   import { isTextEntry, newId } from './focus'
   import Icon from './Icon.svelte'
-  import { listOf, type Outdated } from './list.svelte'
+  import { heldBack, listOf, type Outdated } from './list.svelte'
   import MenuList from './MenuList.svelte'
   import type { MenuItem } from './menu'
   import { pointAnchor, type Anchor } from './place'
@@ -90,7 +90,10 @@
       following = mine
     },
   })
-  onDestroy(() => list.end())
+  onDestroy(() => {
+    round++
+    list.end()
+  })
 
   const id = newId('list')
   let rows = $state<ReturnType<typeof Rows>>()
@@ -201,6 +204,11 @@
     list.retry()
   }
 
+  /** As if the user pressed it here, such as Enter in a search field above the list. */
+  export function pressKey(key: string) {
+    handle(new KeyboardEvent('keydown', { key }))
+  }
+
   const canStop = (row: ListRow) => !row.heading || row.open !== null
 
   type Extend = 'select' | 'range' | 'toggle'
@@ -218,21 +226,38 @@
     void list.select({ kind: 'One', id: row.id }, how === 'toggle' && multiple ? 'Toggle' : 'Replace')
   }
 
-  let step = 0
-  /** The new rows, if others were asked for: a key pressed right after a search is for what it finds. */
-  async function current() {
-    while (list.rebuilding || following) await (list.rebuilding ?? following)
+  /** Goes up when the keys that still wait are of no use any more: after a click, and when a search fails. */
+  let round = 0
+  /** What the last key does, until it is done. */
+  let turn: Promise<void> | undefined
+  const waits = () => !!(turn || list.rebuilding || following || heldBack())
+
+  /**
+   * Does what a key is for once the keys before it are done and the rows are there that were asked for last: right after a
+   * search it is for what that finds, and for nothing when it fails. At once when there is nothing to wait for.
+   */
+  function inTurn(act: () => unknown) {
+    const before = round
+    const earlier = heldBack()
+    const run = async () => {
+      if (earlier) await earlier
+      while (list.rebuilding || following) {
+        await (list.rebuilding ?? following)
+        if (list.error) round++
+      }
+      if (before === round) await act()
+    }
+    const mine = list.step(turn ? turn.then(run, run) : run())
+    turn = mine
+    const over = () => {
+      if (turn === mine) turn = undefined
+    }
+    mine.then(over, over)
   }
 
   /** Goes to an index, or to the next row in that direction that isn't a heading. */
-  const go = (index: () => number, direction: 1 | -1, how: Extend) => list.step(goNow(index, direction, how))
-
-  async function goNow(index: () => number, direction: 1 | -1, how: Extend) {
-    const mine = ++step
-    if (list.rebuilding || following) {
-      await current()
-      if (mine !== step) return
-    }
+  async function go(index: () => number, direction: 1 | -1, how: Extend) {
+    const mine = round
     const last = list.count - 1
     if (last < 0) return
     const start = Math.max(0, Math.min(index(), last))
@@ -250,28 +275,27 @@
       }
       row = await list.fetch(at)
     }
-    if (!row || mine !== step) return
+    if (!row || mine !== round) return
     if (way === direction) rows?.scrollTo(at)
     choose(row, at, how)
   }
 
   /** The branch a row is in. */
   async function goToParent(from: number, depth: number) {
-    const mine = ++step
+    const mine = round
     for (let end = from; end > 0; end -= 200) {
       const first = Math.max(0, end - 200)
       const above = await list.fetchMany(first, end - first)
       const at = above.findLastIndex((row) => row.depth < depth)
-      if (mine !== step) return
+      if (mine !== round) return
       if (at >= 0) return go(() => first + at, -1, 'select')
     }
   }
 
   let typed = ''
   let typedAt = 0
-  const typeAhead = (letter: string) => list.step(typeAheadNow(letter))
 
-  async function typeAheadNow(letter: string) {
+  function typeAhead(letter: string) {
     const now = performance.now()
     const more = now - typedAt < 800 && typed !== ''
     typedAt = now
@@ -279,12 +303,12 @@
     const again = more && typed === letter
     typed = more && !again ? typed + letter : letter
     const text = typed
-    const mine = ++step
-    await current()
-    if (mine !== step) return
-    const from = cursor ? cursor.index + (text.length === 1 ? 1 : 0) : 0
-    const at = await list.find(text, from)
-    if (at !== null && mine === step) await goNow(() => at, 1, 'select')
+    inTurn(async () => {
+      const mine = round
+      const from = cursor ? cursor.index + (text.length === 1 ? 1 : 0) : 0
+      const at = await list.find(text, from)
+      if (at !== null && mine === round) await go(() => at, 1, 'select')
+    })
   }
 
   function key(event: KeyboardEvent) {
@@ -302,60 +326,87 @@
     if (alt) return false
     if (ctrl) {
       if (key.toLowerCase() === 'a' && !shift && multiple && selectable) {
-        void list.select({ kind: 'All' }, 'Replace')
+        inTurn(() => void list.select({ kind: 'All' }, 'Replace'))
         return true
       }
       if (key !== ' ' || !cursor) return false
     }
-    const at = () => cursor?.index ?? -1
     const how = shift ? 'range' : 'select'
-    const here = cursor && rowOf(cursor.index)
+    const page = () => rows?.pageSize() ?? 1
+    const move = (index: () => number, direction: 1 | -1) => {
+      inTurn(() => go(index, direction, how))
+      return true
+    }
     switch (key) {
       case 'ArrowDown':
-        void go(() => at() + 1, 1, how)
-        return true
+        return move(() => at() + 1, 1)
       case 'ArrowUp':
-        void go(() => at() - 1, -1, how)
-        return true
+        return move(() => at() - 1, -1)
       case 'PageDown':
-        void go(() => at() + (rows?.pageSize() ?? 1), 1, how)
-        return true
+        return move(() => at() + page(), 1)
       case 'PageUp':
-        void go(() => at() - (rows?.pageSize() ?? 1), -1, how)
-        return true
+        return move(() => at() - page(), -1)
       case 'Home':
-        void go(() => 0, 1, how)
-        return true
+        return move(() => 0, 1)
       case 'End':
-        void go(() => list.count - 1, -1, how)
-        return true
+        return move(() => list.count - 1, -1)
       case 'ArrowRight':
-        if (!here || here.open === null) return false
-        if (!here.open) ontoggle?.(here, true)
-        else if (tree) void go(() => at() + 1, 1, how)
-        return true
       case 'ArrowLeft':
-        if (!here) return false
-        if (here.open) ontoggle?.(here, false)
-        else if (tree && here.depth) void goToParent(at(), here.depth)
-        else return false
-        return true
+        return withRow(tree || !!ontoggle, (row) => turnTo(row, key === 'ArrowRight', how))
       case 'Enter':
-        if (!here) return false
-        if (here.heading) ontoggle?.(here, !here.open)
-        else if (onactivate) onactivate(here)
-        else return false
-        return true
+        return withRow(!!(onactivate || ontoggle), (row) => {
+          if (row.heading) ontoggle?.(row, !row.open)
+          else if (onactivate) onactivate(row)
+          else return false
+          return true
+        })
       case ' ':
         // Within a word it belongs to the word
-        if (typed && !ctrl && performance.now() - typedAt < 800) void typeAhead(' ')
-        else if (here?.heading) ontoggle?.(here, !here.open)
-        else if (here) choose(here, at(), ctrl ? 'toggle' : how)
+        if (typed && !ctrl && performance.now() - typedAt < 800) typeAhead(' ')
+        else {
+          withRow(true, (row) => {
+            if (row.heading) ontoggle?.(row, !row.open)
+            else choose(row, at(), ctrl ? 'toggle' : how)
+            return true
+          })
+        }
         return true
     }
     if (key.length !== 1) return false
     // A letter alone may be a shortcut only where the list has nothing to search
-    void typeAhead(key)
+    typeAhead(key)
+    return true
+  }
+
+  const at = () => cursor?.index ?? -1
+
+  /**
+   * Does something with the row that the keyboard is at, and says whether the key was for the list. When that row isn't known
+   * yet, it is if the list has a use for the key at all.
+   */
+  function withRow(hasUse: boolean, act: (row: ListRow) => boolean | Promise<void>): boolean {
+    if (!waits()) {
+      const row = rowOf(at())
+      const done = !!row && act(row)
+      if (done instanceof Promise) inTurn(() => done)
+      return done !== false
+    }
+    if (!hasUse) return false
+    inTurn(async () => {
+      const mine = round
+      const row = rowOf(at()) ?? (await list.fetch(at()))
+      if (row && mine === round) await act(row)
+    })
+    return true
+  }
+
+  /** Right opens a branch or goes into it, Left closes it or goes to the one it is in. */
+  function turnTo(row: ListRow, isRight: boolean, how: Extend): boolean | Promise<void> {
+    if (isRight) {
+      if (row.open === null) return false
+      if (row.open) return !tree || go(() => at() + 1, 1, how)
+    } else if (!row.open) return tree && row.depth > 0 && goToParent(at(), row.depth)
+    ontoggle?.(row, isRight)
     return true
   }
 
@@ -378,7 +429,7 @@
     if (event.button !== 0 || inControl(event)) return
     const at = rowFrom(event)
     if (!at) return
-    step++
+    round++
     if (at.row.open !== null && (at.row.heading || (event.target as Element).closest('[data-twisty]'))) {
       cursor = { index: at.index, id: at.row.id }
       ontoggle?.(at.row, !at.row.open)
@@ -408,6 +459,7 @@
     if (!menu || (isTextEntry(event.target as Element) && event.target === document.activeElement)) return
     event.preventDefault()
     event.stopPropagation()
+    round++
     // From the keyboard it belongs to the row the keyboard is at
     const byKey = event.target === element && (event.button !== 2 || event.clientX === 0)
     const at = byKey && cursor ? { index: cursor.index, row: rowOf(cursor.index) } : rowFrom(event)
@@ -510,7 +562,7 @@
     <ErrorPanel error={list.error} onretry={list.retry} />
   {:else}
     {#if list.error}<ErrorPanel error={list.error} onretry={list.retry} compact />{/if}
-    {#if list.ready && !list.count && empty}<div class="empty">{@render empty()}</div>{/if}
+    {#if list.ready && !list.count && !list.error && empty}<div class="empty">{@render empty()}</div>{/if}
     <Rows
       bind:this={rows}
       bind:element
@@ -564,13 +616,15 @@
     outline-offset: -1px;
   }
 
+  /* Over the rows, which take all of the space also when there are none. They get what isn't for a button in it */
   .empty {
     position: absolute;
+    z-index: 1;
     inset: 0;
     pointer-events: none;
   }
 
-  .empty > :global(*) {
+  .empty :global(:is(button, a, input, label)) {
     pointer-events: auto;
   }
 

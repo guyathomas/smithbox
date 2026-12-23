@@ -57,8 +57,8 @@ param row 240 ms, an event for a page 0.8 ms, a change below 0.5 ms. Without Kra
 
 ## What differs from C#
 
-- **Comments are written with every save** of their file. C# writes them only when a comment was changed: after lines were moved or deleted,
-  they belong to other lines. A comments file that can't be read is kept as `.bak`.
+- **Comments move with their lines** in the file, too. C# writes them only when a comment was changed: after lines were moved or deleted, they
+  belong to other lines.
 - **An undo never fails** because another view deleted what it changes.
 - **Events with the same ID** are compared in pairs. C# compares all of them with the first one of the game.
 - The state of an event is known at once. When the game's copy of the file can't be read, its events are `NoVanilla` (C#: `Added`).
@@ -72,8 +72,20 @@ param row 240 ms, an event for a page 0.8 ms, a change below 0.5 ms. Without Kra
 - Regions of old games, which have no kinds, are `Region` in the list of entities (C#: `MSB1: Region`).
 - Templates that are taken away go to `.backup`, as every file that this program replaces.
 - Paths inside the regulation have a slash in front in messages.
+- **Undoing a step that was done again** brings back what another view did in between. C# restores what was there before the first time, and
+  the file can count as saved then without being as on the disk.
+- A comments file that couldn't be read, or that another program changed since, is kept as `.bak` when comments are written over it.
+- An argument can't be infinite or no number. An undo selects what it changed, also after Change ID.
+- Inlining a call with a parameter of negative or huge size gives no answer; C# throws (`EmevdInline.cs:52`). Parameters of lines past 2^32
+  don't move to the first lines (`EmevdStructureEdit.cs:499`).
 
-@@LOGIC@@
+## What is compared with C#
+
+- `emevd_core.rs` with `ScriptEmevdData`: small projects of all 11 games with what C# finds, reads, edits, comments and saves there.
+- `emevd_logic.rs` with `ScriptEmevdCore`: 599 made-up events with everything that C# makes of them, 5360 random edits with their result or
+  refusal, 31,000 answers on the control flow. Larger runs that aren't committed had 240,000 events and 2.1 million edits.
+- Not compared: `wrap_defs`, the selection after an edit of lines, `is_current` of a planned mass edit.
+- Changing tens of thousands of lines at once takes long, as in C#: 10 s to delete 30,000 of 60,000 lines, up to 90 s to duplicate them.
 
 ## Left to the others
 
