@@ -178,8 +178,8 @@ impl AnimationReader {
     }
 }
 
-/// The most bytes the clips of a scene may take: a minute at 30 frames a second with 150 characters of 100 bones. A small
-/// damaged file can have many large clips, or bind the same one to every skeleton.
+/// The most bytes the clips of a scene may take: a minute at 30 frames a second with 150 characters of 100 bones. A
+/// small damaged file can have many large clips, or bind the same one to every skeleton.
 const MAX_SCENE_SIZE: usize = 1 << 30;
 
 /// The profile to read a file with. Reading fails with the same error, but there it can't be told from others.

@@ -31,7 +31,7 @@ namespace Smithbox.Parity.RendererAnimationData;
 public sealed class RendererAnimationData : IFixtureGenerator
 {
     /// <summary>How many random cases there are of each kind. With more of them it is a longer search.</summary>
-    private const int Motions = 8, ModelsPerVersion = 1, PosedModels = 3, PosesPerModel = 14, Cameras = 4;
+    private const int Motions = 8, ModelsPerVersion = 1, PosedModels = 3, PosesPerModel = 14, OddPosesPerModel = 6, Cameras = 4;
 
     public string Crate => "sb-resources";
 
@@ -45,7 +45,7 @@ public sealed class RendererAnimationData : IFixtureGenerator
         Clips.Write(fixtures);
         RootMotions.Write(fixtures, Motions);
         Models.Write(fixtures, ModelsPerVersion);
-        Poses.Write(fixtures, PosedModels, PosesPerModel);
+        Poses.Write(fixtures, PosedModels, PosesPerModel, OddPosesPerModel);
         Packages.Write(fixtures);
         Names.Write(fixtures);
         Sibcams.Write(fixtures, Cameras);
@@ -881,16 +881,19 @@ internal static class Models
 /// <summary>Models posed by clips with layers over and under them.</summary>
 internal static class Poses
 {
-    public static void Write(Fixtures fixtures, int models, int posesPerModel)
+    public static void Write(Fixtures fixtures, int models, int posesPerModel, int oddPosesPerModel)
     {
         (string, short)[] bones = [("Master", -1), ("Spine", 2), ("Pelvis", 0), ("L_Arm", 1), ("L_Hand", 3), ("Pelvis", 40), ("Weapon", -1)];
         SkeletonSpec Skeleton(string name) => Clips.Skeleton(name, 20, bones);
+        // Thirds, which the way there and back from another bone rounds
+        BoneSpec Third(BoneSpec bone) => bone with { Pose = bone.Pose with { Translation = bone.Pose.Translation / 3 } };
+        var own = Clips.Skeleton("own", 21, ("L_Hand", 1), ("L_Arm", -1), ("Master", -1), ("Nothing", 2), ("Pelvis", 2), ("Pelvis", 2));
 
         // The same bones every time, so that each clip fits the first skeleton
         var data = Clips.Compress(new HavokFileBuilder(HavokProfile.DS3).Build(
             [
                 Skeleton("normal"), Skeleton("interleaved"), Skeleton("parent space"), Skeleton("child space"), Skeleton("whole body"),
-                Clips.Skeleton("own", 21, ("L_Hand", 1), ("L_Arm", -1), ("Master", -1), ("Nothing", 2), ("Pelvis", 2), ("Pelvis", 2))
+                own with { Bones = own.Bones.Select(Third).ToArray() }
             ],
             [
                 new("normal", new ClipSpec(ClipKind.Spline, 4, 0, 20, 30) { Damaged = true }, [0, 4, 3, 2], []),
@@ -903,7 +906,7 @@ internal static class Poses
         var scene = HavokAnimationReader.ReadScene(ProjectType.DS3, data, null);
         var clips = scene.Select(t => t.Clip).Where(c => c != null).ToList();
 
-        var numbers = new Numbers(6);
+        Numbers usual = new(6), odd = new(7);
         var values = new Values();
         var results = new List<object>();
         for (var i = 0; i < models; i++)
@@ -913,13 +916,17 @@ internal static class Poses
             var pose = new ModelPose(rig, scene[0].Skeleton, i % 2 == 1 ? scene[^1].Skeleton : null);
             foreach (var world in pose.NodeWorld) values.Add(world);
 
-            var poses = Enumerable.Range(0, posesPerModel).Select(p =>
+            var poses = Enumerable.Range(0, posesPerModel + oddPosesPerModel).Select(p =>
             {
+                var isOdd = p >= posesPerModel;
+                var numbers = isOdd ? odd : usual;
                 var clip = numbers.Next(clips.Count + 1) - 1;
-                var frame = numbers.OneIn(8) ? -0.5f : MathF.Abs(numbers.Float(20));
+                var frame = isOdd ? numbers.Pick(2, 3.5f, float.NaN, float.PositiveInfinity) : numbers.OneIn(8) ? -0.5f : MathF.Abs(numbers.Float(20));
+                float Weight() => isOdd ? numbers.Pick(1, 0.5f, float.NaN, float.PositiveInfinity, 1e-9f) : numbers.Pick(0, 1, 0.5f, 1.75f, -0.25f, numbers.Float(1));
+                float BoneWeight() => isOdd ? numbers.Pick(0, 1, 0.5f, float.NaN) : numbers.Pick(0, 1, 0.25f, 2);
                 var layers = Enumerable.Range(0, p < 3 ? 0 : 1 + numbers.Next(4)).Select(_ => (Clip: numbers.Next(clips.Count), Layer: new PoseLayer(null,
-                    MathF.Abs(numbers.Float(20)), numbers.Pick(0, 1, 0.5f, 1.75f, -0.25f, numbers.Float(1)), numbers.OneIn(2),
-                    numbers.OneIn(2) ? null : Enumerable.Range(0, 3 + numbers.Next(6)).Select(_ => numbers.Pick(0, 1, 0.25f, 2)).ToArray(), numbers.OneIn(3)))).ToList();
+                    MathF.Abs(numbers.Float(20)), Weight(), numbers.OneIn(2),
+                    numbers.OneIn(2) ? null : Enumerable.Range(0, 3 + numbers.Next(6)).Select(_ => BoneWeight()).ToArray(), numbers.OneIn(3)))).ToList();
                 pose.Apply(clip < 0 ? null : clips[clip], frame, layers.Select(l => l.Layer with { Clip = clips[l.Clip] }).ToArray());
                 foreach (var world in pose.NodeWorld) values.Add(world);
                 return new
@@ -1079,7 +1086,7 @@ internal static class Names
         [
             "c2010.anibnd.dcx", "c2010_div01.anibnd.dcx", "C2010_Div00.anibnd", "c2010_a.anibnd.dcx", "c2010_B.anibnd.dcx", "c2010_.anibnd", "c20101.anibnd.dcx", "c2010.chrbnd.dcx",
             "c2010.anibnd", "xc2010.anibnd", "c2010x_a.anibnd", "c2010_a.b.anibnd.dcx", "c2010_a_b.anibnd.dcx", "c2010_aab.anibnd.dcx", "c2010.anibnd.dcx.bak", "c0000.anibnd.dcx",
-            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx", "c2010_éa.anibnd.dcx", "c2010_ßa.anibnd.dcx", "c2010_ıa.anibnd.dcx", "c2010_\U0001F600.anibnd.dcx",
+            "c0000_a00_hi.anibnd.dcx", "c0000_a00_lo.anibnd.dcx", "c0000_a100_hi.anibnd.dcx", "c2010_éa.anibnd.dcx", "c2010_ßa.anibnd.dcx", "c2010_ıa.anibnd.dcx", "c2010_ſa.anibnd.dcx", "c2010_\U0001F600.anibnd.dcx",
             "c2010_ａa.anibnd.dcx"
         ];
         var folder = Directory.CreateTempSubdirectory("animation_data").FullName;

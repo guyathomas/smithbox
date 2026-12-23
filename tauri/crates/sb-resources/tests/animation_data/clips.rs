@@ -203,6 +203,8 @@ fn parts_that_are_not_finite() {
     for frame in [0.0, 10.0, 20.0] {
         assert_eq!(clip.sample(1, frame), QsTransform::IDENTITY);
     }
+    // Nor does a track that the clip doesn't have move anything
+    assert_eq!(clip.sample(100, 0.0), QsTransform::IDENTITY);
     // At no time at all, the parts that move are lost and the others stay
     for track in 0..6 {
         let QsTransform { translation: t, rotation: r, scale: s } = clip.sample(track, f32::NAN);

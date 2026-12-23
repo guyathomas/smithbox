@@ -278,6 +278,14 @@ fn damaged_binders_are_errors() {
     let mut files = Files::of("ds1");
     let whole = files.try_read(&VfsPath::new("/chr/c2000.anibnd").unwrap()).unwrap().unwrap();
     files.add("/chr/c2000.anibnd", whole[..100].to_vec());
-    let load = AnimationPackage::load(&files, ProjectType::DS1, &OPTIONS, &character("c2000", &container));
-    assert!(load.is_err());
+    let load = |files: &Files, model: AnimatedModel| AnimationPackage::load(files, ProjectType::DS1, &OPTIONS, &model);
+    assert!(load(&files, character("c2000", &container)).is_err());
+
+    // Its own binder counts even if it plays the animations of another
+    let container = VfsPath::new("/chr/c2041.chrbnd").unwrap();
+    let model = AnimatedModel { animation_source: Some("c2000"), ..character("c2041", &container) };
+    let mut files = Files::of("ds1");
+    assert!(load(&files, model).is_ok_and(|package| package.is_some()));
+    files.add("/chr/c2041.anibnd", whole[..100].to_vec());
+    assert!(load(&files, model).is_err());
 }

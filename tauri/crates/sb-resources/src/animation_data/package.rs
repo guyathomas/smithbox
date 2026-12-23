@@ -107,12 +107,13 @@ pub fn find_character_binders(files: &dyn FileSystem, container: &VfsPath, model
     names.iter().map(|file| folder.join(&file.name)).collect()
 }
 
-/// What .NET compares by when it ignores case. `to_uppercase` has two letters for some, such as ß.
+/// What .NET compares by when it ignores case. Letters stay as they are if they become several, as ß does, or one of
+/// the ASCII letters, as ı does.
 fn to_upper(text: &str) -> String {
     let upper = |c: char| {
         let mut upper = c.to_uppercase();
         match (upper.next(), upper.next()) {
-            (Some(upper), None) if c != 'ı' => upper,
+            (Some(upper), None) if c.is_ascii() || !upper.is_ascii() => upper,
             _ => c,
         }
     };

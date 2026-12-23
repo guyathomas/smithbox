@@ -3,7 +3,7 @@
 use crate::{file, game, integer, json, list, number, numbers, text, Match, Values, OPTIONS};
 use sb_assets::flver::flver0::{self, Flver0};
 use sb_assets::flver::flver2::{self, Flver2};
-use sb_assets::flver::{Node, Vertex};
+use sb_assets::flver::{BufferLayout, LayoutMember, LayoutSemantic, LayoutType, Node, Vertex};
 use sb_contract::ProjectType;
 use sb_io::Vector3;
 use sb_resources::animation_data::{parents_first, rigid_vertex_node, MeshSkin, Model, ModelRig, SkinVertex};
@@ -148,6 +148,28 @@ fn models_that_are_not_whole() {
     let mesh = flver2::Mesh { vertex_buffers: buffers, ..flver2::Mesh::default() };
     let flver = Flver2 { meshes: vec![mesh], ..Flver2::default() };
     assert_eq!(ModelRig::from_flver2(&flver).unwrap().meshes[0].skin, MeshSkin::RigidMesh);
+}
+
+/// Weights are scaled to add up to 255, without those of nodes that don't exist.
+#[test]
+fn odd_weights() {
+    let layout = BufferLayout(vec![LayoutMember::new(LayoutType::UByte4, LayoutSemantic::BoneIndices, 0)]);
+    let weights = |bone_weights: [f32; 4]| {
+        let vertices = vec![Vertex { bone_indices: [0, 1, 2, 7], bone_weights, ..Vertex::default() }];
+        let vertex_buffers = vec![flver2::VertexBuffer::default()];
+        let mesh = flver2::Mesh { use_bone_weights: true, vertices, vertex_buffers, ..flver2::Mesh::default() };
+        let header = flver2::Header { version: 0x20014, ..flver2::Header::default() };
+        let flver = Flver2 { header, buffer_layouts: vec![layout.clone()], meshes: vec![mesh], ..chain(3, |_| -1) };
+        let rig = ModelRig::from_flver2(&flver).unwrap();
+        let MeshSkin::Skinned(vertices) = &rig.meshes[0].skin else { panic!() };
+        assert_eq!((vertices[0].indices01, vertices[0].indices23), (0x1_0000, 2));
+        vertices[0].weights.to_le_bytes()
+    };
+    assert_eq!(weights([1.0, 0.5, 0.5, f32::NAN]), [128, 64, 64, 0]);
+    assert_eq!(weights([1.0, 1.0, 1.0, f32::INFINITY]), [85, 85, 85, 0]);
+    // Without a positive sum there are none at all
+    assert_eq!(weights([-1.0, 0.0, 0.0, 1.0]), [0; 4]);
+    assert_eq!(weights([f32::NAN, 1.0, 1.0, 0.0]), [0; 4]);
 }
 
 /// The one named after the model, in either format.

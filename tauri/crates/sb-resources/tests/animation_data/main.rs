@@ -7,6 +7,7 @@ mod damaged;
 mod models;
 mod packages;
 mod poses;
+mod scenes;
 mod sibcam;
 
 use sb_containers::ReadOptions;
@@ -25,6 +26,11 @@ fn path(name: &str) -> PathBuf {
 
 fn file(name: &str) -> Vec<u8> {
     std::fs::read(path(name)).unwrap_or_else(|error| panic!("{name}: {error}"))
+}
+
+/// A file without its DCX.
+fn unpacked(name: &str) -> Vec<u8> {
+    sb_containers::unwrap_dcx(&file(name), &OPTIONS).unwrap().0.into_owned()
 }
 
 fn json(name: &str) -> Value {
