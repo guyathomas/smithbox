@@ -14,6 +14,7 @@ use sb_settings::{Localization, Settings};
 use super::files::Role;
 use super::reading::{read_bank, Reading};
 use super::{names, pending_files, text_of, Bank, ParamBanks, ParamDoc, Which};
+use crate::ac_assembly;
 use crate::assets::ParamAssets;
 use crate::edit_core::{navigate, reveal, Clipboard, ParamViews};
 
@@ -144,6 +145,7 @@ fn close(project: &mut Project) -> Result<Option<ParamBanks>> {
     for doc in open {
         project.close_doc(doc)?;
     }
+    ac_assembly::close(project)?;
     project.parts.remove::<Clipboard>();
     project.parts.remove::<ParamAssets>();
     Ok(project.parts.remove::<ParamBanks>())
@@ -235,6 +237,7 @@ impl Editor for ParamEditor {
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
+        ac_assembly::mark_unsaved(project);
         let Ok(banks) = project.parts.get::<ParamBanks>() else { return };
         for doc in banks.primary.ids() {
             project.mark_unsaved(doc);
