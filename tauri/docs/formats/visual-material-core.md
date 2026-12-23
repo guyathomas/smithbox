@@ -12,6 +12,8 @@ Crate `ed-material`. C#: `Editors/Material Editor/{Actions,Data,Utils,Enums,JSON
 - `bank`: `MaterialBank`, a part of the project. Each binder is a document, each file in it has an id that stays when it is renamed, or deleted and
   back. `VanillaMaterials` has the game's. Loading and saving.
 - `edit`: `EditMaterials`, the one action, which is a list of changes that each know their way back; and the views.
+  Every material and entry has a number (`bank/entries.rs`), by which a step finds it again after steps of other views.
+  What was removed or replaced waits in the bank, where steps of other views still change it, until it comes back.
 - `props`: the two property providers. `scans`: which model uses a material, where textures are, small pictures. `analysis`: summary, checks,
   search with mass edit, JSON files, shader panel.
 
@@ -51,7 +53,7 @@ The link `material/select/<path>` selects the file that a model with this path u
 - The lists of binders and files are yours to add, as list providers in this crate that read `MaterialBank`, with the filters by kind
   (`MaterialKinds::of`), "Modified Only" (`VanillaMaterials::status`) and the marks for shared names (`binders_with_name`).
 - `edit-values` and `edit-paths` work on the last search *of that view*. An entry that moved is found by its name, one that is gone is counted as
-  skipped. Search again to show new values.
+  skipped. Search again to show new values. Closing the view forgets the search.
 - A picture is the width and height of the texture as two little-endian u32, and then a PNG of at most `size` pixels. An error stays until the
   call has `reload`. 48 pictures are kept, one container is read at a time.
 - `Usage.json` and `Textures.json` in `.smithbox/Project/Material` are read with the materials. `isStale` is found out then.
@@ -64,6 +66,9 @@ and compression. A changed material with an error (`Param_Type_None`) stops its 
 Save" writes the selected material anew, not in automatic saves. Kraken is checked by unpacking it (`compress_for_save`).
 
 A file is modified when it differs from the disk, not when it was touched: a change made back by hand is none.
+
+Loading again reads once more when something was saved in the meantime, so that it never shows the state from before a save as the
+one on the disk.
 
 ## Bugs of the C# that lose data, fixed here
 
@@ -87,6 +92,9 @@ A file is modified when it differs from the disk, not when it was touched: a cha
 - A picture is never enlarged. Without a container in the file lists there is no link to the Texture Viewer.
 - Dragging a number steps by about a hundredth of the largest component. Lists can get an entry at any place, and every field can be reverted.
 - JSON where a list has `null` is an error with a message (C#: an exception).
+- Undoing the addition or replacement of an entry that another view has removed or replaced since is refused, with nothing
+  changed, until that view brings it back. C# changes whatever is there.
+- After steps of other views, an entry or a file can come back at another index, at most at the end.
 - `ParamRef` of the files in `Assets/MATERIAL` isn't read: nothing shows it.
 
 ## Compared with C#

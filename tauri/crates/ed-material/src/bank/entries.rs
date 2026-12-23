@@ -4,7 +4,7 @@ use crate::material::{Change, EntryList, Field, Material};
 
 /// A number for the material in a file and for each of its entries, which they keep wherever they are. A step of one view
 /// finds what it changed with them after steps of other views, also when those took it out of the file: it is changed
-/// then where it waits to come back. In C# a step holds the object itself.
+/// then where it waits to come back. In C# a step holds the object that it changes, but the index of one that it adds.
 #[derive(Debug, Clone)]
 pub(super) struct EntryIds {
     now: Numbers,
