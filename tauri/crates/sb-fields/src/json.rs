@@ -209,7 +209,12 @@ fn nan_bits(json: &Json, digits: usize) -> Option<u64> {
 fn float32(json: &Json) -> Option<f32> {
     match nan_bits(json, 8) {
         Some(bits) => Some(f32::from_bits(bits as u32)).filter(|value| value.is_nan()),
-        None => float(json).map(|value| value as f32),
+        None => {
+            let value = float(json)?;
+            let single = value as f32;
+            // A number that is too large isn't infinity
+            (value.is_infinite() || !single.is_infinite()).then_some(single)
+        }
     }
 }
 

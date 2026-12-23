@@ -42,6 +42,8 @@ The bugs of NR, DB_NT and AC6 were found with the generator; those games aren't 
 - Lists with a fixed length are arrays, so they can't have a wrong length
 - Values of enums that C# doesn't know are kept where C# keeps them, and refused where it refuses them
 - Counts and lists are checked against the size of the file before memory is taken
+- A list or index too large for its place in the file stops the file from being written; C# cuts it off
+- The regions of a composite shape are found in any case, like other names; C# finds only exact ones
 
 ## Api
 

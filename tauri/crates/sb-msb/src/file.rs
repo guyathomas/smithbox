@@ -170,6 +170,7 @@ pub struct WriteCx<'a> {
     unresolved: Vec<String>,
     collect_missing: bool,
     missing: Vec<MissingReference>,
+    too_large: Option<i32>,
 }
 
 impl<'a> WriteCx<'a> {
@@ -189,6 +190,7 @@ impl<'a> WriteCx<'a> {
             unresolved: Vec::new(),
             collect_missing,
             missing: Vec::new(),
+            too_large: None,
         }
     }
 
@@ -203,8 +205,15 @@ impl<'a> WriteCx<'a> {
         }
     }
 
-    /// Fails if a name wasn't found since the last call, or notes it if all are being collected.
+    /// Fails if a name wasn't found since the last call, or notes it if all are being collected. Also fails if an index
+    /// was too large for its place.
     pub fn end_entry(&mut self, param: ParamId, index: usize, referrer: impl Fn() -> String) -> Result<()> {
+        if let Some(index) = self.too_large.take() {
+            return Err(Error::invalid_operation(format!(
+                "\"{}\" references entry {index}, which is more than the file can store there",
+                referrer()
+            )));
+        }
         for name in std::mem::take(&mut self.unresolved) {
             let missing = MissingReference { param, index, referrer: referrer(), name };
             if !self.collect_missing {
@@ -291,6 +300,23 @@ impl<'a> WriteCx<'a> {
             self.unresolved.push(name.to_string());
             -1
         })
+    }
+
+    /// C# cuts such an index off, so that the reference silently leads to another entry.
+    #[doc(hidden)]
+    pub fn check_index<I: TryFrom<i32>>(&mut self, index: i32) {
+        if index != -1 && I::try_from(index).is_err() {
+            self.too_large = Some(index);
+        }
+    }
+
+    /// C# cuts such a count off, so that the rest of the entry is read from the wrong place.
+    #[doc(hidden)]
+    pub fn check_count<C: TryFrom<usize>>(&self, count: usize) -> Result<()> {
+        match C::try_from(count) {
+            Ok(_) => Ok(()),
+            Err(_) => Err(Error::invalid_operation(format!("A list has {count} items, more than the file can store"))),
+        }
     }
 
     pub(crate) fn bone_names(&self) -> &[String] {
@@ -455,7 +481,7 @@ macro_rules! index {
                 self.into()
             }
 
-            // Cut off if there are more entries than it can count, as in C#
+            // `check_index` refuses those that don't fit
             fn from_index(index: i32) -> Self {
                 index as Self
             }

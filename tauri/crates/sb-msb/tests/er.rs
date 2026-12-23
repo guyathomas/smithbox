@@ -1,6 +1,8 @@
 mod common;
 
 use sb_io::SoulsFile;
+use sb_msb::er::events::{Event, EventData};
+use sb_msb::er::regions::Region;
 use sb_msb::er::MapFile;
 use sb_msb::{Entry, Msb, Shape};
 
@@ -110,4 +112,35 @@ fn describes_attributes() {
     assert!(attribute("Parts", "ConnectCollision", "CollisionName", "NoRenderGroupInheritence").is_some());
     assert!(attribute("Parts", "Asset", "UnkModelMaskAndAnimID", "EldenRingAssetMask").is_some());
     assert_eq!(attribute("Parts", "Asset", "UnkT5C", "EldenRingAssetMask"), None);
+}
+
+#[test]
+fn regroups_like_csharp() {
+    let msb = MapFile::from_bytes(&common::fixture("er/shuffled.msb")).unwrap();
+    assert!(msb.to_bytes().unwrap() == common::fixture("er/shuffled.saved.msb"));
+}
+
+/// C# cuts these off and writes a file that means something else.
+#[test]
+fn refuses_what_can_not_be_stored() {
+    let mut msb = MapFile::default();
+    msb.regions.entries.push(Region::new_of(0));
+    msb.regions.entries[0].unk_a = vec![0; 0x8000];
+    assert!(msb.to_bytes().is_err());
+    msb.regions.entries[0].unk_a.pop();
+    assert!(msb.to_bytes().is_ok());
+
+    let mut msb = MapFile::default();
+    msb.regions.entries = vec![Region::new_of(0); 0x8001];
+    for (i, region) in msb.regions.entries.iter_mut().enumerate() {
+        region.name = format!("region {i}");
+    }
+    let mut event = Event::new_of(6);
+    let EventData::PatrolInfo(patrol) = &mut event.data else { unreachable!() };
+    patrol.walk_region_names[3] = Some("region 32767".into());
+    msb.events.entries.push(event);
+    assert!(msb.to_bytes().is_ok());
+    let EventData::PatrolInfo(patrol) = &mut msb.events.entries[0].data else { unreachable!() };
+    patrol.walk_region_names[3] = Some("region 32768".into());
+    assert!(msb.to_bytes().unwrap_err().to_string().contains("PatrolInfo Event: PatrolInfo"));
 }

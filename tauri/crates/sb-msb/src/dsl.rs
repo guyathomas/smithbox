@@ -622,29 +622,34 @@ macro_rules! write_op {
     };
     ($v:ident, $w:ident, $cx:ident; unread($field:ident = $value:expr)) => {};
     ($v:ident, $w:ident, $cx:ident; list($count:ident, $field:ident)) => {
-        $crate::file::write_list::<$count, _>($w, &$v.$field)
+        $cx.check_count::<$count>($v.$field.len())?;
+        $crate::file::write_list::<$count, _>($w, &$v.$field);
     };
     ($v:ident, $w:ident, $cx:ident; refs($file:ident, $param:ident.$kind:ident, $($field:ident),+)) => {
         $($crate::file::NameField::for_names(&$v.$field, |name| {
             let index = $cx.index_of($crate::ParamId::$param, Some(stringify!($kind)), name);
+            $cx.check_index::<$file>(index);
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
     ($v:ident, $w:ident, $cx:ident; refs($file:ident, $param:ident, $($field:ident),+)) => {
         $($crate::file::NameField::for_names(&$v.$field, |name| {
             let index = $cx.index_of($crate::ParamId::$param, None, name);
+            $cx.check_index::<$file>(index);
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
     ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident.$kind:ident, $($field:ident),+)) => {
         $($crate::file::NameField::for_names(&$v.$field, |name| {
             let index = $cx.index_in($crate::ParamId::$param, Some(stringify!($kind)), name);
+            $cx.check_index::<$file>(index);
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
     ($v:ident, $w:ident, $cx:ident; refs_in($file:ident, $param:ident, $($field:ident),+)) => {
         $($crate::file::NameField::for_names(&$v.$field, |name| {
             let index = $cx.index_in($crate::ParamId::$param, None, name);
+            $cx.check_index::<$file>(index);
             $crate::file::FileValue::write(&<$file as $crate::file::FileIndex>::from_index(index), $w);
         });)+
     };
@@ -652,11 +657,13 @@ macro_rules! write_op {
         $crate::write_op!($v, $w, $cx; refs($file, $param $(.$kind)?, $field))
     };
     ($v:ident, $w:ident, $cx:ident; ref_list($count:ident, $file:ident, $param:ident, $field:ident)) => {
+        $cx.check_count::<$count>($v.$field.len())?;
         $crate::file::FileValue::write(&($v.$field.len() as $count), $w);
         $crate::write_op!($v, $w, $cx; refs($file, $param, $field));
     };
     ($v:ident, $w:ident, $cx:ident; count($file:ident, $field:ident)) => {
-        $crate::file::FileValue::write(&($v.$field.len() as $file), $w)
+        $cx.check_count::<$file>($v.$field.len())?;
+        $crate::file::FileValue::write(&($v.$field.len() as $file), $w);
     };
     ($v:ident, $w:ident, $cx:ident; items($field:ident)) => {
         for item in &$v.$field {

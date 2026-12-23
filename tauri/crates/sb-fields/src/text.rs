@@ -1,45 +1,56 @@
 use crate::{EnumRepr, EnumValue, FieldError, FieldType, Result, Value};
 use sb_io::{Color, Quaternion, Vector2, Vector3, Vector4};
 use std::fmt;
+use std::str::FromStr;
 
 impl FieldType {
     /// The value a person typed. Vectors and colours are `1, 2, 3`, bools also 0 and 1, enums a name or number. Empty
     /// text is an empty string, or nothing where nothing is allowed and it isn't a string.
+    ///
+    /// As in the fields of the C# program, a single float can have a decimal comma, and full-width digits count. Unlike
+    /// there, a number that doesn't fit is refused, and so is one with something else after it.
     pub fn parse(&self, text: &str) -> Result<Value> {
         let invalid = || FieldError::mismatch(self, format!("\"{text}\""));
         let trimmed = text.trim();
+        let plain = half_width(trimmed);
+        let point = || if plain.contains('.') { plain.clone() } else { plain.replacen(',', ".", 1) };
         macro_rules! number {
             ($type:ty) => {
-                Value::from(trimmed.parse::<$type>().map_err(|_| invalid())?)
+                Value::from(plain.parse::<$type>().map_err(|_| invalid())?)
             };
         }
-        let float = |text: &str| text.trim().parse::<f32>().map_err(|_| invalid());
+        macro_rules! unsigned {
+            ($type:ty) => {
+                Value::from(if is_minus_zero(&plain) { 0 } else { plain.parse::<$type>().map_err(|_| invalid())? })
+            };
+        }
         Ok(match self {
-            Self::Bool => match trimmed {
+            Self::Bool => match plain.as_str() {
                 "0" => Value::Bool(false),
                 "1" => Value::Bool(true),
-                _ => Value::Bool(trimmed.to_ascii_lowercase().parse().map_err(|_| invalid())?),
+                _ => Value::Bool(plain.to_ascii_lowercase().parse().map_err(|_| invalid())?),
             },
             Self::I8 => number!(i8),
-            Self::U8 => number!(u8),
+            Self::U8 => unsigned!(u8),
             Self::I16 => number!(i16),
-            Self::U16 => number!(u16),
+            Self::U16 => unsigned!(u16),
             Self::I32 => number!(i32),
-            Self::U32 => number!(u32),
+            Self::U32 => unsigned!(u32),
             Self::I64 => number!(i64),
-            Self::U64 => number!(u64),
-            Self::F32 => number!(f32),
-            Self::F64 => number!(f64),
+            Self::U64 => unsigned!(u64),
+            Self::F32 => Value::F32(float(&point(), f32::is_infinite).ok_or_else(invalid)?),
+            Self::F64 => Value::F64(float(&point(), f64::is_infinite).ok_or_else(invalid)?),
             Self::String => Value::String(text.to_string()),
             Self::Enum(ty) => {
-                let value = ty.value_of(trimmed).or_else(|| trimmed.parse().ok()).ok_or_else(invalid)?;
+                let value = ty.value_of(trimmed).or_else(|| plain.parse().ok()).ok_or_else(invalid)?;
                 if !EnumRepr::contains(ty.repr, value) {
                     return Err(invalid());
                 }
                 EnumValue { ty: ty.clone(), value }.into()
             }
             Self::Vector2 | Self::Vector3 | Self::Vector4 | Self::Quaternion => {
-                let parts = trimmed.split(',').map(float).collect::<Result<Vec<_>>>()?;
+                let part = |text: &str| float(text.trim(), f32::is_infinite).ok_or_else(invalid);
+                let parts = plain.split(',').map(part).collect::<Result<Vec<_>>>()?;
                 match (self, parts.as_slice()) {
                     (Self::Vector2, &[x, y]) => Vector2::new(x, y).into(),
                     (Self::Vector3, &[x, y, z]) => Vector3::new(x, y, z).into(),
@@ -50,7 +61,7 @@ impl FieldType {
             }
             Self::Color => {
                 let part = |text: &str| text.trim().parse::<u8>().map_err(|_| invalid());
-                match *trimmed.split(',').map(part).collect::<Result<Vec<_>>>()? {
+                match *plain.split(',').map(part).collect::<Result<Vec<_>>>()? {
                     [r, g, b] => Color { r, g, b, a: 255 }.into(),
                     [r, g, b, a] => Color { r, g, b, a }.into(),
                     _ => return Err(invalid()),
@@ -64,6 +75,26 @@ impl FieldType {
             Self::Array(..) | Self::List(_) | Self::Object(_) | Self::AnyOf(..) => return Err(invalid()),
         })
     }
+}
+
+/// Refuses a number that is too large, which Rust and C# would make infinity.
+fn float<T: FromStr + Copy>(text: &str, is_infinite: fn(T) -> bool) -> Option<T> {
+    let value = text.parse().ok()?;
+    (!is_infinite(value) || !text.contains(|c: char| c.is_ascii_digit())).then_some(value)
+}
+
+/// .NET takes this for an unsigned number.
+fn is_minus_zero(text: &str) -> bool {
+    text.strip_prefix('-').is_some_and(|rest| !rest.is_empty() && rest.bytes().all(|b| b == b'0'))
+}
+
+/// Turns full-width characters, which Japanese keyboards type, into ASCII.
+fn half_width(text: &str) -> String {
+    let half = |c: char| match u32::from(c) {
+        code @ 0xFF01..=0xFF5E => char::from_u32(code - 0xFF01 + 0x21).unwrap_or(c),
+        _ => c,
+    };
+    text.chars().map(half).collect()
 }
 
 /// What a person reads, which `FieldType::parse` takes back for plain values. Floats are as short as they can be

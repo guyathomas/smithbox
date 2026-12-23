@@ -521,3 +521,88 @@ fn explains_errors() {
     assert_eq!(insert(&mut outer, "Mask", 0, None).unwrap_err().to_string(), "the number of items can't change");
     assert_eq!(FieldType::I16.parse("70000").unwrap_err().to_string(), "\"70000\" is not a valid short");
 }
+
+#[test]
+fn parses_numbers_like_the_input_fields() {
+    let parse = |ty: FieldType, text: &str| ty.parse(text).map(|value| value.to_string());
+    for (ty, text, expected) in [
+        (FieldType::F32, "1,5", "1.5"),
+        (FieldType::F64, " -0,25 ", "-0.25"),
+        (FieldType::F32, "１２．５", "12.5"),
+        (FieldType::F32, "1e3", "1000"),
+        (FieldType::F32, "inf", "inf"),
+        (FieldType::F32, "-0", "-0"),
+        (FieldType::I32, "+７", "7"),
+        (FieldType::U32, "-0", "0"),
+        (FieldType::U8, " +5 ", "5"),
+        (FieldType::Vector2, "1.5,2", "1.5, 2"),
+    ] {
+        assert_eq!(parse(ty, text).as_deref(), Ok(expected), "{text}");
+    }
+    for (ty, text) in [
+        (FieldType::F32, "1e39"),
+        (FieldType::F64, "-1e309"),
+        (FieldType::Vector2, "1, 1e39"),
+        (FieldType::F32, "1,234.5"),
+        (FieldType::F32, "1,2,3"),
+        (FieldType::F32, ""),
+        (FieldType::I32, "0x10"),
+        (FieldType::I32, "1,5"),
+        (FieldType::U32, "-1"),
+        (FieldType::U32, "-"),
+        (FieldType::I32, "12abc"),
+    ] {
+        assert!(parse(ty, text).is_err(), "{text}");
+    }
+    assert!(FieldType::F32.from_json(&json!(1e39)).is_err());
+    assert_eq!(FieldType::F32.from_json(&json!("Infinity")), Ok(Value::F32(f32::INFINITY)));
+}
+
+/// Two versions of a param have the same name but not the same fields.
+#[test]
+fn types_with_other_fields_are_not_the_same() {
+    let ty = |fields: &[&str]| {
+        let field = |name: &&str| FieldDesc {
+            name: name.to_string().into(),
+            ty: FieldType::I32,
+            default: Value::I32(0),
+            attributes: Vec::new(),
+            access: Access::ReadWrite,
+        };
+        let fields = fields.iter().map(field).collect();
+        TypeRef::Shared(Arc::new(TypeDesc { name: "Row".into(), variant_of: None, fields }))
+    };
+    let mut old = ObjectValue::new(ty(&["Hp", "Mp"]));
+    set(&mut old, "Hp", Value::I32(5)).unwrap();
+    let mut new = ObjectValue::new(ty(&["Mp", "Hp"]));
+    assert!(assign(&mut new, &old).is_err());
+    assert_eq!(diff(&old, &new, 9).len(), 1);
+    copy_matching(&old, &mut new);
+    assert_eq!(get(&new, "Hp"), Ok(Value::I32(5)));
+    let mut same = ObjectValue::new(ty(&["Hp", "Mp"]));
+    assign(&mut same, &old).unwrap();
+    assert_eq!(diff(&old, &same, 9), []);
+}
+
+#[test]
+fn edits_lists_in_lists_of_run_time_types() {
+    let list = |ty| FieldType::List(Box::new(ty));
+    let ty = list(list(FieldType::I32));
+    let field = FieldDesc {
+        name: "Rows".into(),
+        default: ty.default_value(),
+        ty,
+        attributes: Vec::new(),
+        access: Access::ReadWrite,
+    };
+    let desc = TypeDesc { name: "Table".into(), variant_of: None, fields: vec![field] };
+    let mut table = ObjectValue::new(TypeRef::Shared(Arc::new(desc)));
+    insert(&mut table, "Rows", 0, None).unwrap();
+    insert(&mut table, "Rows[0]", 0, None).unwrap();
+    insert(&mut table, "Rows[0]", 1, Some(Value::U8(4))).unwrap();
+    assert_eq!(get(&table, "Rows[0]"), Ok(Value::Array(vec![Value::I32(0), Value::I32(4)])));
+    assert_eq!(remove(&mut table, "Rows[0]", 0), Ok(Value::I32(0)));
+    assert!(insert(&mut table, "Rows[1]", 0, None).is_err());
+    assert!(insert(&mut table, "Rows[0]", 0, Some(Value::from("x"))).is_err());
+    assert_eq!(get(&table, "Rows[0][0]"), Ok(Value::I32(4)));
+}
