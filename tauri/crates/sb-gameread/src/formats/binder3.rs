@@ -1,5 +1,99 @@
+//! The archives of the first generation, BND3 and the BHF3 half of a BHD/BDT pair, as Dark Souls Remastered reads them
+//! (140D9D8E0, 140D9F1F0). Called by the readers for the newer ones, which know the games apart.
+
 use crate::checker::file_name;
-use crate::{GameFile, ReadError};
+use crate::formats::binder4::{self, Entry, Names};
+use crate::{GameFile, GameReadReport, ReadError};
+
+pub(super) fn check_archive(name: &str, file: GameFile, report: &mut GameReadReport) -> Result<(), ReadError> {
+    // 140D9D971: -2
+    if file.len() < 0x20 || !file.starts_with(b"BND3") {
+        report.fatal("BND-Magic", 0, "This is not a BND3 archive. The game refuses it.");
+        return Ok(());
+    }
+    let Some(entries) = check(file, report)? else { return Ok(()) };
+    for entry in &entries {
+        binder4::check_data(file, entry, report);
+        binder4::check_not_compressed(entry, report);
+    }
+    binder4::check_ids(name, &entries, report);
+    Ok(())
+}
+
+pub(super) fn check_header(file: GameFile, report: &mut GameReadReport) -> Result<(), ReadError> {
+    if file.len() < 0x20 || !file.starts_with(b"BHF3") {
+        report.fatal("BHD-Magic", 0, "This is not a BHF3 archive header. The game refuses it.");
+        return Ok(());
+    }
+    if let Some(entries) = check(file, report)? {
+        binder4::check_ranges(&entries, 0x10, report);
+    }
+    Ok(())
+}
+
+/// Checks what both kinds share, and gives the entries, or `None` when they can't be read.
+fn check(file: GameFile, report: &mut GameReadReport) -> Result<Option<Vec<Entry>>, ReadError> {
+    // 140D9D9B5: -14
+    if file.u8(0xD)? != 0 || file.u8(0xE)? != 0 {
+        report.fatal(
+            "BND-Endian",
+            0xD,
+            "The archive is written in the byte order of console files. The game refuses to open it.",
+        );
+        return Ok(None);
+    }
+
+    let count = i64::from(file.u32(0x10)?);
+    let format = file.u8(0xC)?;
+    let [ids, has_names, long_offsets, sizes] = [0x40, 0x30, 8, 4].map(|bits| format & bits != 0);
+    // 140DA5740: the format byte alone decides how long an entry is and where its fields are
+    let id_at = if long_offsets { 0x10 } else { 0xC };
+    let name_at = id_at + if ids { 4 } else { 0 };
+    let stride = name_at + if has_names { 4 } else { 0 } + if sizes { 4 } else { 0 };
+    if count == 0 {
+        return Ok(Some(Vec::new()));
+    }
+    if !file.has(0x20, count * stride) {
+        report.fatal(
+            "BND-Entries",
+            0x10,
+            format!("The archive says it holds {count} files, but their entries do not fit in it."),
+        );
+        return Ok(None);
+    }
+    // 140D9E090: -5
+    if !ids {
+        report.wrong(
+            "BND-Format",
+            0xC,
+            "The archive has no file IDs. The game picks most files inside models and animation archives by ID, so it finds \
+             none.",
+        );
+    }
+    if !has_names {
+        report.notice(
+            "BND-Format",
+            0xC,
+            "The archive has no file names. Where the game looks its files up by name, it finds none.",
+        );
+    }
+
+    let mut names = Names::new(file, false);
+    let mut entries = Vec::with_capacity(count as usize);
+    for index in 0..count {
+        let entry = 0x20 + index * stride;
+        let name = if has_names { names.read(entry + name_at, index, report)? } else { None };
+        entries.push(Entry {
+            offset: entry,
+            flags: file.u8(entry)?,
+            size: file.u32(entry + 4)?.into(),
+            data: if long_offsets { file.i64(entry + 8)? } else { file.u32(entry + 8)?.into() },
+            id: if ids { Some(file.u32(entry + id_at)?) } else { None },
+            name,
+        });
+    }
+    Ok(Some(entries))
+}
 
 /// A file in an anibnd.
 #[derive(Debug, Clone)]
