@@ -3715,6 +3715,8 @@ dependencies = [
  "sb-contract",
  "sb-core",
  "sb-io",
+ "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "thiserror 2.0.23",

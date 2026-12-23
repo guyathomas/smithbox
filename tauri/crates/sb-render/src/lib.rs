@@ -2,6 +2,7 @@
 
 pub mod gpu_core;
 pub mod presenter;
+pub mod scene_core;
 pub mod textures;
 
 use sb_contract::Registry;
