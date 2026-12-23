@@ -11,7 +11,8 @@ use crate::bank::ParamBanks;
 /// - `select/<view>/<param>[/<row ID>[/addOnly]]` and `view/..`, where the view is a number, `-1` for the active one, or
 ///   `new`. A row that isn't there leaves none selected;
 /// - `back` and `search/<text>`, in the active view;
-/// - `menu/ctrlVPopup`, which only the page acts on. The other menus come with their packages.
+/// - `menu/ctrlVPopup`, which only the page acts on. The other menus come with their packages;
+/// - `menu/massEditRegex[/<script>]`, likewise: the page opens the command palette with the script. A link never runs it.
 pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
     match command {
         ["select" | "view", view, param, rest @ ..] => select(project, view, param, rest),
@@ -25,6 +26,7 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
             ParamViews::update(project, view, |view| view.set_row_search(text.join("/")))
         }
         ["menu", "ctrlVPopup"] => Ok(()),
+        ["menu", "massEditRegex", ..] => Ok(()),
         _ => Err(AppError::unsupported(format!("There is no \"param/{}\"", command.join("/")))),
     }
 }

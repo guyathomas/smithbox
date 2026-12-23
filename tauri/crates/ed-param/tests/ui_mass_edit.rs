@@ -599,6 +599,28 @@ fn a_click_shows_the_row() {
 }
 
 #[test]
+fn a_link_with_a_script_does_not_run_it() {
+    let world = World::new();
+    world.select("MaterialEx", &[0]);
+    let changed = || {
+        let steps = world.call("edit/steps", json!({ "editor": "param", "view": 0 }));
+        (steps, world.read(|project, _| ParamEditor.unsaved(project).len()))
+    };
+    let before = changed();
+    let script = "selection: materialId: = 7; selection: Name: = a/b;";
+    let go = |link: &str| {
+        let command: Vec<_> = link.split('/').collect();
+        world.host.edit_project(world.id, |project| ParamEditor.navigate(project, &command)).unwrap();
+    };
+    go("menu/massEditRegex");
+    go(&format!("menu/massEditRegex/{script}"));
+    assert_eq!(changed(), before);
+    // It would have changed something
+    assert_eq!(world.call("param/mass-edit/apply", json!({ "view": 0, "script": script }))["changed"], 2);
+    assert_ne!(changed(), before);
+}
+
+#[test]
 fn a_filter_with_a_problem_finds_nothing() {
     let world = World::new();
     world.find("AllParams", &[], "");
