@@ -132,10 +132,11 @@ impl Program {
         let task = self.call(name, args);
         let end = Instant::now() + Duration::from_secs(20);
         loop {
-            let (status, answer) = call(self.address, json!({ "name": "task/result", "args": { "task": task } }));
-            if status != 200 || answer["state"] != "Running" {
-                return answer;
+            let answer = self.call("task/result", json!({ "task": task }));
+            if let Some(result) = answer.get("result") {
+                return result.clone();
             }
+            assert_eq!(answer["kind"], "Pending", "{name}: {answer}");
             assert!(Instant::now() < end, "{name} takes too long");
             std::thread::sleep(Duration::from_millis(10));
         }
@@ -172,11 +173,11 @@ fn a_project_from_start_to_end() {
     let list = program.call("project/list", json!(null));
     let id = &list["open"][0]["id"];
     let reloaded = program.task("project/reload", json!({ "project": id }));
-    assert_ne!(&reloaded["result"], id, "{reloaded}");
+    assert_ne!(&reloaded, id);
 
     program.task("test/answer-dialogs", json!([{ "kind": "Paths", "paths": ["/game"] }]));
-    assert_eq!(program.task("platform/pick-folder", json!({ "title": "Game" }))["result"], "/game");
-    assert_eq!(program.task("test/dialogs", json!(null))["result"], json!(["pick_folder Game"]));
+    assert_eq!(program.task("platform/pick-folder", json!({ "title": "Game" })), "/game");
+    assert_eq!(program.task("test/dialogs", json!(null)), json!(["pick_folder Game"]));
 
     program.task("app/exit", json!({}));
     assert_eq!(program.call("project/list", json!(null))["open"], json!([]));

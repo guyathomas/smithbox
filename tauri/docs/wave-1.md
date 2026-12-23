@@ -250,12 +250,37 @@ documents with one closed; an edit during a save; a live value during a save.
 `EditorCommandQueue.cs`, `EditorFaults.cs`, `Logger/*` but GUI, `TaskManager.cs`, `Platforms`, `OodleSetup.cs`, `CrashLogFile.cs`.
 
 - Start and end in the C# order, panic hook, log ring and file, crash recovery, autosave.
-- `project/list`, `project/open` (a task with the C# phases), `project/select`, `project/close`, `project/reload`, `project/save-descriptor`, `project/remove`.
-  Closing asks through `files/unsaved` first and says `Refused` when something is unsaved and `discard` wasn't given.
-- `files/unsaved`, `files/save { editor, scope }`, `files/save-all`; `log/lines`; `page/alive`; `navigate`. The commands `task/*` and `platform/*`
-  are in `sb-contract` already.
-- The service `Platform` for `app`, and a scripted one for tests. Oodle: point `sb_containers::oodle::set_folder` at the game folder instead of copying the DLL.
-- `app`: closing the window, the watchdog of §6, the macOS menu of §3.
+- `project/list`, `project/open { guid }` (an app task with the C# phases, gives the `ProjectId`), `project/select`, `project/close { project, discard? }`,
+  `project/reload { project, discard? }` (gives the new id), `project/save-descriptor`, `project/remove { guid, discard? }`. Closing says `Refused` when something is
+  unsaved and `discard` wasn't given. One project is opened or reloaded at a time.
+- `project/editors`: the editors of an open project, each with its availability and `Loading`, `Loaded` or `Failed`. Ask again after `projects-changed`.
+  `project/editor-shown { editor, view? }`: the page says which editor is shown; autosave saves that one.
+- `project/navigate "param/select/new/NpcParam/100"`: calls `Editor::navigate`, then sends the event `navigate` for the page to show the editor.
+- `files/unsaved` (of one project: `{ files, saving }`), `files/save { editor, scope }`, `files/save-all`; `log/lines { after? }`; `app/info`; `app/exit { discard? }`.
+- `page/alive { visible }` every 2 s; `page/error { place, message, stack? }` writes a crash log; `page/layout` and `page/save-layout` keep the page's
+  own text in `tauri-layout.json`. The commands `task/*` and `platform/*` are in `sb-contract` already.
+- The event `close-requested`: the user wants to close the window. The page asks about unsaved files, then calls `app/exit`. It comes only if
+  `page/alive` came within the last 6 s; otherwise boxes of the system ask. A page that says it is alive must answer this event, or the window can't be closed.
+- The service `Platform` in `app`, and `testing::ScriptedPlatform` for tests. `headless --demo` has the latter, with `test/answer-dialogs` and `test/dialogs`,
+  and keeps its data in a new folder; `--data <folder>` sets another one. Without `--demo`, `headless` uses the user's own data and has no dialogs.
+- Oodle: `sb_containers::oodle::set_folder` points at the game folder with the lowest version, instead of copying the DLL.
+- `app`: closing the window, the place of the window (`WindowPlacement.cs`), the watchdog of §6, the macOS menu of §3.
+
+For other crates, in `sb_core::app_host`:
+
+```rust
+descriptor(project) -> Result<Arc<Descriptor>>;  edit_descriptor(project, |d| ..) -> Result<()>   // pins and such; the file follows within a second
+create(&cx, &template) -> Result<Arc<Descriptor>>      // adds a project to the list, for ed-project; then `project/open`
+unsaved(project) -> Vec<UnsavedFile>;  text(shared) -> Text;  log_warning(&Warning)
+shared.get::<Projects>()                               // the list, open projects and the selected one
+crash::guarded(|| ..) -> Option<R>                     // for threads of your own: a panic outside it and outside commands ends the program
+testing::{start_in(&host, folder), auto_save(&host), ScriptedPlatform}
+```
+
+- An editor's `load` may run beside that of others, so it must not hold a lock while it waits. When it fails or panics, `unload` is called and
+  the other editors go on.
+- Log with `tracing`. The field `priority = "high"` also makes it a message box in the page; `details` holds what is only for a bug report.
+- `ProjectModel::check` is public now: `project/reload` uses it before it closes the project.
 
 **Used by** core-shell-ui, core-project-ui, all editors. **Tests**: open, edit, close with unsaved files, reload, on a synthetic project through
 `headless`; a panicking command leaves the project usable; a task whose project closes.

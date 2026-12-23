@@ -61,7 +61,7 @@ handler. No Chromium test shows this. So:
 
 **The window** is made in Rust, in `app`, with what §9 needs for the frame socket. It shows no page but its own, has the webview's
 own shortcuts off (`browser_accelerator_keys(false)`, WebView2 only) and lets sound play without a click. core-app-host adds the handler
-that asks about unsaved files before it closes. On macOS the default menu's Quit ends the program without asking, so `app` turns that menu off
+that asks about unsaved files before it closes (the event `close-requested`, or boxes of the system when the page is silent). On macOS the default menu's Quit ends the program without asking, so `app` turns that menu off
 (`enable_macos_default_menu(false)`) and adds its own, whose Quit runs the same question. Quit from the Dock and logging out
 can't be stopped until tao handles `applicationShouldTerminate:`; `RunEvent::Exit` then writes unsaved files to `.recovery`.
 

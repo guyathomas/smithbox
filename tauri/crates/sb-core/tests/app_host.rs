@@ -30,7 +30,7 @@ impl TempFolder {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let folder = env::temp_dir().join(format!("sb-core-{}-{}", std::process::id(), NEXT.fetch_add(1, SeqCst)));
         fs::create_dir_all(&folder).unwrap();
-        Self(folder.canonicalize().unwrap())
+        Self(folder)
     }
 
     /// Adds a project to the list.
