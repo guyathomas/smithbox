@@ -228,6 +228,50 @@ fn a_document_in_two_files_is_saved_when_both_are() {
     assert_eq!((world.text("h").as_deref(), world.text("d").as_deref()), (Some("h"), Some("d")));
 }
 
+/// One of its files has the new state then, so the state of the last save is in none of them.
+#[test]
+fn undoing_after_half_a_save_isnt_clean() {
+    let half: [fn(&SaveFiles) -> Result<()>; 2] = [
+        |_| Err(AppError::invalid("the second file")),
+        |files| {
+            files.write(&path("second"), b"2")?;
+            Err(AppError::invalid("the third file"))
+        },
+    ];
+    for (is_first_written, write) in half.into_iter().enumerate().map(|(i, write)| (i == 0, write)) {
+        let world = World::new();
+        let a = world.open("a", &[1]);
+        edit(&world, a, 5);
+        let run = |write: fn(&SaveFiles) -> Result<()>| {
+            save(&world.cx(), |_| {
+                let mut files = vec![PendingFile::new("second", vec![a], vec![path("second")], write)];
+                if is_first_written {
+                    files.insert(0, PendingFile::bytes("first", vec![a], path("first"), b"1".to_vec()));
+                }
+                Ok(files)
+            })
+            .unwrap()
+        };
+        assert_eq!(run(write).failed.len(), 1);
+        world.edit(|project| project.undo(MAIN));
+        assert!(world.is_unsaved(a));
+        assert_eq!(run(|_| Ok(())).failed, []);
+        assert!(!world.is_unsaved(a));
+    }
+}
+
+#[test]
+fn undoing_after_a_save_that_wrote_nothing_is_clean() {
+    let world = World::new();
+    let a = world.open("a", &[1]);
+    edit(&world, a, 5);
+    world.while_writing(|_| Err(AppError::invalid("too large")));
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(world.is_unsaved(a));
+    world.edit(|project| project.undo(MAIN));
+    assert!(!world.is_unsaved(a));
+}
+
 #[test]
 fn an_error_while_preparing_changes_nothing() {
     let world = World::new();
@@ -263,6 +307,95 @@ fn saves_of_one_document_take_turns() {
     });
     assert_eq!(world.text("a.txt").as_deref(), Some("[6]"));
     assert!(!world.is_unsaved(a));
+}
+
+/// Whatever happens in whatever order, a document without a mark is as in its file.
+#[test]
+fn no_mark_means_the_file_is_the_same() {
+    fn act(world: &World, docs: &[DocId; 3], dice: &Mutex<u32>, may_save: bool) {
+        let roll = |sides: u32| {
+            let mut state = dice.lock();
+            *state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+            (*state >> 16) % sides
+        };
+        let history = [MAIN, OTHER][roll(2) as usize];
+        let some = |count: u32| {
+            let first = roll(3) as usize;
+            (0..=roll(count) as usize).map(|n| docs[(first + n) % 3]).collect::<Vec<_>>()
+        };
+        let any_set = || set("any", &some(3), roll(4) as i32);
+        let kind = roll(if may_save { 14 } else { 13 });
+        if kind == 13 {
+            world.save();
+            return;
+        }
+        let _ = world.host.edit_project(world.id, |project| {
+            let step = |steps: Vec<StepInfo>| steps.last().map_or(StepId(0), |step| step.id);
+            match kind {
+                0..=2 => drop(project.execute(history, any_set())),
+                3 | 4 => drop(project.undo(history)),
+                5 | 6 => drop(project.redo(history)),
+                7 => drop(project.live(history, any_set())),
+                8 => drop(project.undo_to(history, step(project.steps(history).undo))),
+                9 => drop(project.redo_to(history, step(project.steps(history).redo))),
+                10 => {
+                    let fails = [Fails::Never, Fails::Error][roll(2) as usize];
+                    drop(project.group(history, Description::new("group"), |project| {
+                        project.execute(history, any_set())?;
+                        let _ = project.trial(|project| project.execute(history, any_set()));
+                        project.execute(history, failing(any_set(), fails, Fails::Never))
+                    }));
+                }
+                11 => match roll(3) {
+                    0 => drop(project.drop_touching(docs[roll(3) as usize])),
+                    1 => drop(project.keep_only(history, &some(2))),
+                    _ => {
+                        let taken = project.take(history)?;
+                        project.execute(history, any_set())?;
+                        project.restore(history, taken)?;
+                    }
+                },
+                _ => {
+                    let _ = project.trial(|project| project.execute(history, any_set()));
+                }
+            }
+            Ok(())
+        });
+    }
+
+    for seed in 0..60 {
+        let world = Arc::new(World::new());
+        let docs = ["a", "b", "c"].map(|name| {
+            std::fs::write(world.folder.join("project").join(format!("{name}.txt")), "[1]").unwrap();
+            world.open(name, &[1])
+        });
+        let dice = Arc::new(Mutex::new(seed));
+        // The save has no lock then, so edits can come. Some files fail
+        let (weak, during) = (Arc::downgrade(&world), dice.clone());
+        world.while_writing(move |_| {
+            let world = weak.upgrade().unwrap();
+            act(&world, &docs, &during, false);
+            let fails = *during.lock() >> 29 == 0;
+            if fails {
+                Err(AppError::invalid("no"))
+            } else {
+                Ok(())
+            }
+        });
+        for _ in 0..80 {
+            act(&world, &docs, &dice, true);
+            let is_live = world.host.edit_project(world.id, |project| project.take_back()).is_err();
+            assert!(!is_live);
+            for (doc, name) in docs.iter().zip(["a", "b", "c"]) {
+                let is_same =
+                    world.text(&format!("{name}.txt")) == Some(format!("{:?}", world.read(|p| values(p, *doc))));
+                assert!(is_same || world.is_unsaved(*doc), "{name}, seed {seed}");
+            }
+        }
+        world.host.shared.update::<WhileWriting, _>(|hook| hook.0 = None);
+        world.save();
+        assert!(docs.iter().all(|doc| !world.is_unsaved(*doc)));
+    }
 }
 
 #[test]

@@ -415,6 +415,17 @@ fn a_compound_that_fails_puts_everything_back() {
 }
 
 #[test]
+fn a_compound_that_panics_puts_everything_back() {
+    let (mut project, a, b) = project();
+    let before = snapshot(&project);
+    let actions = vec![set("1", &[a], 5), add(b, 3), failing(set("2", &[a], 6), Fails::Panic, Fails::Never)];
+    let run = AssertUnwindSafe(|| project.execute(MAIN, Box::new(compound(actions))));
+    assert!(catch_unwind(run).is_err());
+    assert_eq!(snapshot(&project), before);
+    assert_eq!(names(&project, MAIN), stacks(&[], &[]));
+}
+
+#[test]
 fn a_compound_that_cant_put_something_back_says_so() {
     let (mut project, a, b) = project();
     let actions = vec![

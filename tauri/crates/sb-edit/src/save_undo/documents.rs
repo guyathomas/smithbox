@@ -102,6 +102,15 @@ impl DocState {
     pub fn end_save(&mut self, state: u64) {
         self.saved = state;
     }
+
+    /// Only some of its files hold that state. Undoing back to the last save doesn't bring the others back, so nothing but a
+    /// save makes it clean.
+    pub fn end_half_save(&mut self, state: u64) {
+        if self.saved != state {
+            self.last += 1;
+            self.saved = self.last;
+        }
+    }
 }
 
 #[derive(Debug)]

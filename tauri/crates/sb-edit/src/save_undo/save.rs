@@ -1,4 +1,4 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
@@ -62,6 +62,8 @@ pub struct SaveFiles {
     files: ProjectFiles,
     options: WriteOptions,
     warnings: RefCell<Vec<String>>,
+    /// Whether the current file, or one written with it, is new on the disk.
+    has_changed: Cell<bool>,
 }
 
 impl SaveFiles {
@@ -75,11 +77,22 @@ impl SaveFiles {
     }
 
     pub fn write(&self, path: &VfsPath, data: &[u8]) -> Result<()> {
-        self.files.write(path, data, &self.options)
+        self.note(self.files.write(path, data, &self.options), &[(path, data)])
     }
 
     pub fn write_pair(&self, header: (&VfsPath, &[u8]), data: (&VfsPath, &[u8])) -> Result<()> {
-        self.files.write_pair(header, data, &self.options)
+        self.note(self.files.write_pair(header, data, &self.options), &[header, data])
+    }
+
+    /// A pair that failed can be half written, so look.
+    fn note(&self, result: Result<()>, written: &[(&VfsPath, &[u8])]) -> Result<()> {
+        let is_new = |(path, data): &(&VfsPath, &[u8])| {
+            self.files.project().try_read(path).is_ok_and(|found| found.as_deref() == Some(*data))
+        };
+        if result.is_ok() || written.iter().any(is_new) {
+            self.has_changed.set(true);
+        }
+        result
     }
 
     /// For the user, although the file is saved.
@@ -192,9 +205,12 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
     let mut report = SaveReport::default();
     let mut saved = Vec::new();
     let mut unsaved_docs = HashSet::new();
+    // Of the files that failed, what they were to hold, when something of it was written
+    let mut half_written = Vec::new();
     reservation.run(|| {
         for (done, (mut job, states)) in started.jobs.into_iter().enumerate() {
             let _ = cx.progress(done, count);
+            files.has_changed.set(false);
             match write(job.write, &files) {
                 Ok(()) => {
                     report.saved.push(job.name);
@@ -203,6 +219,9 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
                 Err(error) => {
                     tracing::error!("Couldn't save {}: {error}", job.name);
                     unsaved_docs.extend(job.docs);
+                    if files.has_changed.get() {
+                        half_written.extend(states);
+                    }
                     report.failed.push(FailedFile { name: job.name, error });
                 }
             }
@@ -214,10 +233,14 @@ pub fn save(cx: &TaskContext, prepare: impl FnOnce(&Project) -> Result<Vec<Pendi
 
     let noted = cx.edit(|project| {
         let (states, on_saved): (Vec<_>, Vec<_>) = saved.into_iter().unzip();
-        for (doc, state) in states.into_iter().flatten().filter(|(doc, _)| !unsaved_docs.contains(doc)) {
-            // Closed in the meantime when there is none
-            if let Some(document) = project.parts.get_or_default::<super::Documents>().state(doc) {
-                document.end_save(state);
+        let documents = project.parts.get_or_default::<super::Documents>();
+        let written = states.into_iter().flatten().map(|(doc, state)| (doc, state, unsaved_docs.contains(&doc)));
+        for (doc, state, is_half) in written.chain(half_written.into_iter().map(|(doc, state)| (doc, state, true))) {
+            match documents.state(doc) {
+                Some(document) if is_half => document.end_half_save(state),
+                Some(document) => document.end_save(state),
+                // Closed in the meantime
+                None => {}
             }
         }
         on_saved.into_iter().flatten().for_each(|run| run(project));
@@ -253,7 +276,13 @@ fn start(project: &Project, prepare: impl FnOnce(&Project) -> Result<Vec<Pending
     // old one would be read. This rarely waits, as other saves of the project have ended
     let paths: Vec<_> = jobs.iter().flat_map(|(file, _)| file.paths.iter().cloned()).collect();
     let reservation = files.reserve(&paths);
-    Ok(Started { jobs, writing: Some((SaveFiles { files, options, warnings: RefCell::default() }, reservation)) })
+    Ok(Started {
+        jobs,
+        writing: Some((
+            SaveFiles { files, options, warnings: RefCell::default(), has_changed: Cell::new(false) },
+            reservation,
+        )),
+    })
 }
 
 fn write(write: Write, files: &SaveFiles) -> Result<()> {

@@ -425,6 +425,19 @@ fn an_alias_file_that_is_broken_is_kept() {
     assert_eq!(folder.text(&format!("{copy}.prev")).unwrap(), "[{\"ID\":\"mine\"");
 }
 
+/// Only a name long enough to begin with a map stands for one.
+#[test]
+fn short_names_of_graphics_params_stand_for_no_map() {
+    let (folder, descriptor) = project(ProjectType::ER);
+    folder.put(
+        "project/.smithbox/Assets/Aliases/Gparams.json",
+        r#"[{"ID":"m99","Name":"Short"},{"ID":"m99_99","Name":"Map"}]"#,
+    );
+    let aliases = open(&descriptor, &Settings::default()).aliases;
+    let found = ["m99", "s99", "s99_99_0000"].map(|name| aliases.gparam(ProjectType::ER, name));
+    assert_eq!(found, [Some("Short"), None, Some("Map")]);
+}
+
 #[test]
 fn textures_have_the_names_of_their_models() {
     let (_folder, descriptor) = project(ProjectType::ER);

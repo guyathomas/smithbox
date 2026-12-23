@@ -1,5 +1,6 @@
 use std::collections::HashSet;
 use std::hash::Hash;
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
 
 use sb_contract::{Action, AppError, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
 
@@ -29,7 +30,7 @@ impl Compound {
         self.actions.is_empty()
     }
 
-    /// Runs the actions in this order; after a failure `back` is run for those that worked, the last one first.
+    /// Runs the actions in this order; after a failure, or a panic, `back` is run for those that worked, the last one first.
     fn run(
         &mut self,
         project: &mut Project,
@@ -39,22 +40,29 @@ impl Compound {
     ) -> Result<Changes> {
         let mut all = Merged::default();
         for (n, index) in order.iter().enumerate() {
-            let error = match run(&mut *self.actions[*index], project) {
-                Ok(changes) => {
+            let result = catch_unwind(AssertUnwindSafe(|| run(&mut *self.actions[*index], project)));
+            let error = match result {
+                Ok(Ok(changes)) => {
                     all.add(changes);
                     continue;
                 }
-                Err(error) => error,
+                Ok(Err(error)) => Ok(error),
+                Err(panic) => Err(panic),
             };
-            let results = order[..n].iter().rev().map(|index| back(&mut *self.actions[*index], project).err());
-            let failed: Vec<AppError> = results.collect::<Vec<_>>().into_iter().flatten().collect();
-            return Err(match failed.is_empty() {
-                true => error,
-                false => {
-                    broke(project, all.docs.list);
-                    with_failures(error, &failed)
+            let mut failed: Vec<AppError> = Vec::new();
+            for index in order[..n].iter().rev() {
+                match catch_unwind(AssertUnwindSafe(|| back(&mut *self.actions[*index], project))) {
+                    Ok(result) => failed.extend(result.err()),
+                    Err(_) => failed.push(AppError::internal("Something went wrong inside Smithbox")),
                 }
-            });
+            }
+            if !failed.is_empty() {
+                broke(project, all.docs.list);
+            }
+            match error {
+                Ok(error) => return Err(with_failures(error, &failed)),
+                Err(panic) => resume_unwind(panic),
+            }
         }
         Ok(all.into())
     }

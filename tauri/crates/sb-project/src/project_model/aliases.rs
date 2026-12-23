@@ -222,7 +222,7 @@ impl Aliases {
             0..6 => file.clone(),
             _ => file.chars().take(6).collect(),
         };
-        let map = start.replace('s', "m");
+        let map = if start.chars().count() < 6 { start.clone() } else { start.replace('s', "m") };
         let first = [&file, &start, &map].into_iter().filter_map(|id| self.position(AliasType::Gparams, id)).min()?;
         Some(self.list(AliasType::Gparams)[first].name.as_str()).filter(|name| !name.is_empty())
     }

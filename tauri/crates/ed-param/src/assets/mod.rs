@@ -340,15 +340,20 @@ fn load_defs(loader: &mut Loader, meta_from_project: bool) -> Defs {
 /// but looks for them in the wrong folder.
 fn project_meta(loader: &mut Loader, app: HashMap<String, File>) -> HashMap<String, File> {
     let Some(project) = loader.project else { return app };
+    let problems = loader.warnings.len();
     let mut files = by_name(loader.project_files(META, ".xml"));
-    let mut failed = false;
+    // When the folder couldn't be listed, the user's files may be there, and would be written over
+    let mut failed = loader.warnings.len() > problems;
     for (name, file) in app {
         if files.contains_key(&name) {
             continue;
         }
         let copied = (!failed).then(|| -> Result<VfsPath> {
             let path = VfsPath::new(&format!("{}/{}/{}", loader.project_folder, META.0, file.name()))?;
-            project.write(&path, &loader.bytes(&file)?, &WriteOptions::NO_COPIES)?;
+            // Another program may have put it there since
+            if !project.project().exists(&path) {
+                project.write(&path, &loader.bytes(&file)?, &WriteOptions::NO_COPIES)?;
+            }
             Ok(path)
         });
         let file = match copied {
@@ -432,8 +437,8 @@ fn load_table_params(loader: &mut Loader) -> IndexSet<String> {
     read.into_iter().flat_map(|file| file.params).collect()
 }
 
-/// Names of the project replace those of the app. C# only reads them when the app has names for the game, so that
-/// what a user of another game wrote doesn't come back.
+/// Names of the project replace those of the app. C# reads them only when the app has names for the game too, so names for
+/// other games were lost at the next start. Here they count for every game.
 fn load_table_names(loader: &mut Loader, language: &str) -> IndexMap<String, IndexMap<i32, String>> {
     let folder = format!("Param Table Names/{language}");
     // The setting is a text the user could have edited

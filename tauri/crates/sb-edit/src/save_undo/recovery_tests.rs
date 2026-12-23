@@ -90,14 +90,14 @@ fn saves_beside_the_project() {
     assert!(recovered[0].display().to_string().ends_with(" My_ mod"));
     assert_eq!(fs::read(recovered[0].join("good")).unwrap(), b"new");
 
-    // A save that hangs
+    // A save that hangs, with the file that is recovered
     let (host, id) = open(&root.join("c"), &["good"]);
     let hanging = TaskContext::detached(&host, Some(id));
     let (send, receive) = mpsc::channel::<()>();
     let (begin, begun) = mpsc::channel();
     let thread = std::thread::spawn(move || {
         save(&hanging, |_| {
-            Ok(vec![PendingFile::new("slow", vec![], vec![], move |_| {
+            Ok(vec![PendingFile::new("slow", vec![], vec![VfsPath::new("good").unwrap()], move |_| {
                 begin.send(()).unwrap();
                 let _ = receive.recv();
                 Ok(())

@@ -329,6 +329,21 @@ fn meta_of_the_project_is_only_used_when_it_replaces_the_apps() {
     assert_eq!(count(&project.0.join(folder)), count(&Assets::path("PARAM/DES/Param Meta")));
 }
 
+/// Its files could be there all the same, and copies of the app's would replace them.
+#[cfg(unix)]
+#[test]
+fn meta_isnt_copied_into_a_folder_that_cant_be_listed() {
+    let project = TempProject::new();
+    project.put(".smithbox/Assets/PARAM/DES/other.txt", "");
+    let folder = project.0.join(".smithbox/Assets/PARAM/DES/Param Meta");
+    std::os::unix::fs::symlink(&folder, &folder).unwrap();
+    let settings = ParamEditorSettings { Param_Editor_Enable_Param_Meta_Override: true, ..Default::default() };
+    let (assets, warnings) = load(ProjectType::DES, Some(&project.open()), &settings);
+    assert_eq!(warnings.len(), 1, "{warnings:?}");
+    let (app, _) = load(ProjectType::DES, None, &ParamEditorSettings::default());
+    assert_eq!(assets.meta, app.meta, "the app's are used meanwhile");
+}
+
 #[test]
 fn nothing_is_there() {
     let folder = TempProject::new();
