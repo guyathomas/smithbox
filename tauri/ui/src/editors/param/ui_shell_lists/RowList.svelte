@@ -13,6 +13,7 @@
     SearchField,
     t,
     TextField,
+    tooltip,
     VanillaMark,
     VirtualList,
     type DropWhere,
@@ -126,7 +127,13 @@
     edit: (row) => onSelected(() => askEdit(row)),
     copy: () => onSelected(copy),
     paste: () => onSelected(askPaste),
-    remove: () => onSelected(() => api.call('param/row/delete', selected())),
+    remove: () =>
+      onSelected(() =>
+        // The row that is selected then is one of the same table group
+        panel?.inGroups
+          ? api.call('param/table/delete-rows', { view: view.view })
+          : api.call('param/row/delete', selected()),
+      ),
     duplicate: () => onSelected(() => api.call('param/row/duplicate', selected())),
     duplicateWith: () => onSelected(askDuplicate),
     duplicateTo: (target) => onSelected(() => api.call('param/row/duplicate-to', { ...selected(), target })),
@@ -208,6 +215,7 @@
   const pinsApart = $derived(settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false)
   const hasBackground = $derived(settings.values.ParamEditor_Row_List_Display_Modified_Row_Bg ?? false)
   const isComparing = $derived(panel?.compareField != null)
+  const hasChances = $derived(panel?.hasChances ?? false)
 
   $effect(() =>
     onEvent('navigate', (event) => {
@@ -301,10 +309,17 @@
 {/snippet}
 
 {#snippet cells(row: ListRow, pinned: boolean)}
-  <span class={['line', isComparing && 'comparing', hasBackground && 'marked']} data-status={row.vanilla}>
+  <span
+    class={['line', isComparing && 'comparing', hasChances && 'chances', hasBackground && 'marked']}
+    data-status={row.vanilla}
+  >
     {@render cell(row, 0, pinned)}
     {@render cell(row, 1, pinned)}
     {#if isComparing}<span class="kit-cut">{row.cells[2]}</span>{/if}
+    {#if hasChances}
+      {const [chance, about] = $derived(row.cells.slice(isComparing ? 3 : 2))}
+      <span class={['chance', chance === '0%' && 'never']} {@attach tooltip(about)}>{chance}</span>
+    {/if}
   </span>
 {/snippet}
 
@@ -370,7 +385,7 @@
         onclick={actions.add}
       />
     </div>
-    <div class={['line', 'header', isComparing && 'comparing']}>
+    <div class={['line', 'header', isComparing && 'comparing', hasChances && 'chances']}>
       <span>{t('PARAM_RowWindow_Col_ID')}</span>
       <span class="name">
         <span class="kit-cut">{t('PARAM_RowWindow_Col_Name')}</span>
@@ -379,6 +394,11 @@
         </span>
       </span>
       {#if isComparing}<span class="kit-cut">{panel.compareField}</span>{/if}
+      {#if hasChances}
+        <span class="chance-title" {@attach tooltip(t('PARAM_RowWindow_Col_Chance_TT'))}>
+          {t('PARAM_RowWindow_Col_Chance')}
+        </span>
+      {/if}
     </div>
     {#if pinsApart && panel.pins.length}
       <div class="pins" style:height="calc({Math.min(panel.pins.length, pinnedShown) * rowHeight}rem + 2px)">
@@ -397,7 +417,7 @@
       <VirtualList
         bind:this={list}
         source="param/rows"
-        args={{ view: view.view, param, search: searched, pins: pinsApart ? [] : panel.pins }}
+        args={{ view: view.view, param, search: searched, pins: pinsApart ? [] : panel.pins, group: panel.group }}
         label={t('PARAM_Window_Rows')}
         row={line}
         active={panel.active?.row}
@@ -409,7 +429,11 @@
         ondrop={drop}
       >
         {#snippet empty()}
-          <EmptyState title={t(panel.total ? 'PARAM_RowWindow_No_Match' : 'PARAM_RowWindow_No_Rows')} />
+          {#if panel.inGroups && panel.group === null && panel.total}
+            <EmptyState title={t('PARAM_RowWindow_Select_Table_Group_Hint')} />
+          {:else}
+            <EmptyState title={t(panel.total ? 'PARAM_RowWindow_No_Match' : 'PARAM_RowWindow_No_Rows')} />
+          {/if}
         {/snippet}
       </VirtualList>
     </div>
@@ -462,6 +486,28 @@
 
   .comparing {
     grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) clamp(3rem, 25%, 8rem);
+  }
+
+  .chances {
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) 4.5rem;
+  }
+
+  .comparing.chances {
+    grid-template-columns: clamp(3.5rem, 30%, 6.5rem) minmax(0, 1fr) clamp(3rem, 25%, 8rem) 4.5rem;
+  }
+
+  .chance,
+  .chance-title {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chance {
+    color: var(--ImGui_AliasName_Text);
+  }
+
+  .never {
+    color: var(--kit-muted);
   }
 
   .header {

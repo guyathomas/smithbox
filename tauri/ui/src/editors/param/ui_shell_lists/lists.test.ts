@@ -44,6 +44,9 @@ const rows: RowsPanel = {
   hasPins: false,
   version: 1,
   docs: [7],
+  inGroups: false,
+  group: null,
+  hasChances: false,
 }
 
 async function setup(which: 'params' | 'rows' | 'history', change: object = {}, more: MockHandlers = {}) {
@@ -371,4 +374,32 @@ test('an ID that no row can have is said to be missing', async () => {
   await userEvent.keyboard('{Enter}')
   await expect.element(page.getByText('no 3000000000')).toBeVisible()
   expect(find).not.toHaveBeenCalled()
+})
+
+test('of a table group: the chance of each row, and Delete stays in the group', async () => {
+  const { page, mock, row, sent, lists } = await setup(
+    'rows',
+    { inGroups: true, group: 1, hasChances: true, compareField: 'weight' },
+    { 'param/table/delete-rows': () => null },
+  )
+  lists.rows['param/rows'] = [
+    { id: 11, cells: ['1', 'Wolf', '3', '100.000%', 'Weight 3'] },
+    { id: 12, cells: ['1', 'Dog', '0', '0%', 'Weight 0'] },
+  ]
+  lists.changed(mock)
+  await expect.element(page.getByText('PARAM_RowWindow_Col_Chance')).toBeVisible()
+  await expect.element(row('Wolf').getByText('100.000%')).not.toHaveClass('never')
+  await expect.element(row('Dog').getByText('0%')).toHaveClass('never')
+  await row('Wolf').click({ button: 'right' })
+  await page.getByText('PARAM_RowWindow_Context_Action_Delete').click()
+  await vi.waitFor(() => expect(sent('param/table/delete-rows')).toEqual([{ view: 0 }]))
+  expect(sent('param/row/delete')).toEqual([])
+  expect(sent('list/open')[0]).toMatchObject({ args: { group: 1 } })
+})
+
+test('without a table group the list says that one has to be chosen', async () => {
+  const { page, mock, lists } = await setup('rows', { inGroups: true, group: null })
+  lists.rows['param/rows'] = []
+  lists.changed(mock)
+  await expect.element(page.getByText('PARAM_RowWindow_Select_Table_Group_Hint')).toBeVisible()
 })
