@@ -9,7 +9,7 @@ use sb_edit::testing::assert_undo;
 use sb_edit::Edit;
 use sb_fxmodel::fx_model::FxEffect;
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 /// Everything of the bank that an undo has to bring back.
 fn snapshot(project: &Project) -> Vec<String> {
@@ -176,17 +176,19 @@ fn a_change_goes_up_in_the_versions() {
     assert!(numbers().2 > before.2);
 }
 
+type Change = Box<dyn FnOnce(&mut Project) -> Result<()> + Send>;
+
 /// What a user may do in a long session.
 struct Session {
     world: World,
     random: u32,
     samples: &'static [&'static str],
     places: &'static [&'static str],
-    /// Whether a new effect may take the id of a deleted one.
-    reuses_ids: bool,
     next_id: i32,
     /// Which of the places can't be written, from 1 up.
     fails: Arc<AtomicUsize>,
+    /// Done once, when a save writes its first file.
+    meanwhile: Arc<Mutex<Option<Change>>>,
 }
 
 impl Session {
@@ -194,11 +196,18 @@ impl Session {
         let world = World::of(name);
         let fails = Arc::new(AtomicUsize::new(0));
         let switch = fails.clone();
-        world.before_write(move |path| match places.get(switch.load(Relaxed).wrapping_sub(1)) {
-            Some(place) if *place == path => Err(AppError::internal("The disk is full")),
-            _ => Ok(()),
+        let meanwhile = Arc::new(Mutex::new(None::<Change>));
+        let (change, host, id) = (meanwhile.clone(), Arc::downgrade(&world.host), world.id);
+        world.before_write(move |path| {
+            if let Some(change) = change.lock().unwrap().take() {
+                host.upgrade().unwrap().edit_project(id, change)?;
+            }
+            match places.get(switch.load(Relaxed).wrapping_sub(1)) {
+                Some(place) if *place == path => Err(AppError::internal("The disk is full")),
+                _ => Ok(()),
+            }
         });
-        Self { world, random: seed, samples, places, reuses_ids: name.starts_with("er"), next_id: 1000, fails }
+        Self { world, random: seed, samples, places, next_id: 1000, fails, meanwhile }
     }
 
     fn next(&mut self, limit: usize) -> usize {
@@ -225,7 +234,7 @@ impl Session {
         let main = self.one_of(&mains);
         let name = self.one_of(self.samples);
         let bytes = sample(name);
-        match self.next(16) {
+        match self.next(18) {
             0..=2 => self.world.put(main, &bytes),
             3 => self.world.presence(&[main], false),
             4 | 5 => self.make_one(),
@@ -244,12 +253,45 @@ impl Session {
             15 => {
                 let fails = self.next(2 * self.places.len() + 1);
                 self.fails.store(fails, Relaxed);
+                let is_alone = self.next(2) == 0;
+                if !is_alone {
+                    let change = self.change(main, &bytes);
+                    *self.meanwhile.lock().unwrap() = Some(change);
+                }
                 let report = self.world.save();
                 let is_saved = self.world.unsaved().is_empty();
-                assert_eq!(report.failed.is_empty(), is_saved, "{report:?} {:?}", self.world.unsaved());
+                let is_right = report.failed.is_empty() == is_saved || (!is_alone && !is_saved);
+                assert!(is_right, "{report:?} {:?}", self.world.unsaved());
+                *self.meanwhile.lock().unwrap() = None;
                 self.fails.store(0, Relaxed);
             }
+            16 => self.world.edit(|project| reload(project, main)),
+            17 => {
+                let binder = self.one_of(self.places);
+                let state = || {
+                    let unsaved = self.world.unsaved();
+                    self.world.read(|bank| (bank.effects().map(FxEntry::id).collect::<Vec<_>>(), unsaved))
+                };
+                let before = state();
+                index_binder(&self.world.cx(), &self.world.binder(binder)).unwrap();
+                assert_eq!(state(), before, "the bank knew the binder");
+            }
             _ => {}
+        }
+    }
+
+    /// What the user does while a save runs.
+    fn change(&mut self, main: DocId, bytes: &[u8]) -> Change {
+        let effect = self.world.effect_for(main, bytes);
+        match self.next(6) {
+            0 | 1 => Box::new(|project| project.undo(HISTORY).map(drop)),
+            2 => Box::new(|project| project.redo(HISTORY).map(drop)),
+            3 => Box::new(move |project| {
+                project.execute(HISTORY, Box::new(Presence { main, add: false }))?;
+                close_unused(project).map(drop)
+            }),
+            4 => Box::new(move |project| project.execute(HISTORY, Box::new(Replace { doc: main, effect })).map(drop)),
+            _ => Box::new(move |project| reload(project, main)),
         }
     }
 
@@ -263,7 +305,7 @@ impl Session {
     fn new_id(&mut self) -> i32 {
         let deleted = self.world.read(|bank| bank.deleted().map(FxEntry::effect_id).collect::<Vec<_>>());
         let free: Vec<_> = deleted.into_iter().filter(|id| self.world.read(|bank| bank.get(*id).is_none())).collect();
-        if self.reuses_ids && !free.is_empty() {
+        if self.next(2) == 0 && !free.is_empty() {
             return self.one_of(&free);
         }
         self.next_id += 1;
@@ -316,7 +358,8 @@ fn long_sessions_end_with_the_files_as_they_should_be() {
     let er: &[&str] = &["small_ER.fxr", "rich_ER.fxr", "empty_ER.fxr", "mixed_ER.fxr", "modifiers_ER.fxr"];
     let ds2: &[&str] = &["ds2_random8.bin", "ds2_random9.bin", "ds2_random10.bin", "ds2_random3.bin"];
     let des: &[&str] = &["des_random3.bin", "des_random5.bin", "des_random6.bin", "des_v3.bin"];
-    for seed in 0..5 {
+    let seeds = std::env::var("ED_FX_SEEDS").ok().and_then(|seeds| seeds.parse().ok()).unwrap_or(5);
+    for seed in 0..seeds {
         for (name, samples, places) in
             [("er_files", er, &ER[..]), ("ds2_tables", ds2, &DS2[..]), ("des_files", des, &DES[..])]
         {
