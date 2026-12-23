@@ -1,0 +1,8 @@
+{"Game":"ER","Cases":[
+{"Animation":"a000_000002","Overrides":{},"Plays":true,"Plan":null},
+{"Animation":"a000_000003","Overrides":{},"Plays":true,"Plan":{"Path":"Deep › Too deep","Layers":[{"AnimationName":"a000_000001","Label":"s","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":1},{"AnimationName":"a000_000002","Label":"s","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":1},{"AnimationName":"a000_000002","Label":"Last","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":true,"Looping":true,"NotAdditive":1}],"Variables":[]}},
+{"Animation":"a000_000001","Overrides":{},"Plays":true,"Plan":{"Path":"Deep › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › s › Just within","Layers":[{"AnimationName":"a000_000002","Label":"s","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1},{"AnimationName":"a000_000002","Label":"Last","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1},{"AnimationName":"a000_000003","Label":"Too deep","Weight":1,"BlendDivisor":0,"BoneWeights":null,"Underlay":false,"Looping":true,"NotAdditive":1}],"Variables":[]}},
+{"Animation":"A000_000100","Overrides":{},"Plays":false,"Plan":null},
+{"Animation":"a000_123456","Overrides":{},"Plays":false,"Plan":null},
+{"Animation":"","Overrides":{},"Plays":false,"Plan":null}
+]}
