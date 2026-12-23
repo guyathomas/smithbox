@@ -786,6 +786,24 @@
       "412|m_wordVariableValues has 0 entries, but m_variableNames has 12"
     ]
   ],
+  "Bindings": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "27|Binding \"m_isActive\" doesn't lead to a field: no field m_isActive on CustomManualSelectorGenerator"
+    ],
+    [
+      "27|Binding \"isActive \" doesn't lead to a field: no field isActive  on CustomManualSelectorGenerator"
+    ],
+    [
+      "27|Binding \"currentState\" doesn't lead to a field: no field currentState on CustomManualSelectorGenerator"
+    ],
+    [
+      "27|Binding \"currentStateId/x\" doesn't lead to a field: no field currentStateId on CustomManualSelectorGenerator"
+    ]
+  ],
   "Nameless": {
     "Edits": [
       "422.m_value:-1=12",

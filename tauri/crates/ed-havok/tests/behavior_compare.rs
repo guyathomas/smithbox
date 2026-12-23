@@ -6,17 +6,19 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use ed_havok::bank::{binder_status, open_binder, open_file, Category, HavokBank, HavokEditor, BEHAVIOR};
 use ed_havok::behavior_core::{
     add_names, load_changes, Behavior, BehaviorChange, ChangeIndex, ChangeStatus, FieldChange, FileChanges, NameTable,
-    Revert, Subject, Symbols,
+    Problem, ProblemKind, Revert, Subject, Symbols,
 };
 use ed_havok::doc_model::{Draft, HavokAction, HavokDocs, HavokMeta, IndexRole, Order, Place, Step, Walk};
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4};
 use sb_contract::*;
 use sb_edit::Edit;
+use sb_havok::reflection::TypeKind;
 use sb_havok::{profile, HavokDocument, HavokProfile, ObjectId, Value};
 use sb_io::SoulsFile;
 use sb_params::format_f32;
@@ -56,6 +58,7 @@ struct Answers {
     changes: Vec<Compared>,
     edits: Vec<Edited>,
     lengths: Vec<Vec<String>>,
+    bindings: Vec<Vec<String>>,
     nameless: Nameless,
 }
 
@@ -310,6 +313,69 @@ fn lists_as_long_as_their_names() {
     }
 }
 
+/// Bindings to what only the running game has are right, and those to nearly the same are not.
+#[test]
+fn bindings_to_fields_of_the_running_game() {
+    let (meta, words) = (meta(), localization());
+    let paths = [
+        "isActive",
+        "currentStateId",
+        "ISACTIVE",
+        "CurrentStateID",
+        "m_isActive",
+        "isActive ",
+        "currentState",
+        "currentStateId/x",
+    ];
+    for (game, profile) in GAMES {
+        let file = File::read(game, profile);
+        let before = file.problems(&meta, &words);
+        let mut places = file.objects.iter().filter_map(|object| object.field(&file.document, "memberPath"));
+        let binding = places.next().unwrap();
+        for (path, expected) in paths.into_iter().zip(json::<Answers>(game).bindings) {
+            let mut draft = Draft::new(&file.document);
+            draft.set(&binding, path).unwrap();
+            let mut document = file.document.clone();
+            draft.finish().unwrap().apply_to(&mut document).unwrap();
+            let mut problems = File::new(document).problems(&meta, &words);
+            problems.retain(|problem| !before.contains(problem));
+            assert_eq!(problems, expected, "{game} {path}");
+        }
+    }
+}
+
+/// Going through all states for each transition would take minutes.
+#[test]
+fn a_state_machine_with_many_states() {
+    let meta = meta();
+    let mut file = File::read("er", &profile::ER);
+    let before = file.behavior().problems(&meta);
+    let document = &mut file.document;
+    let is_machine = |object: &&Place| object.record(document).unwrap().str("name").ok().flatten() == Some("Root_SM");
+    let machine = file.objects.iter().find(is_machine).unwrap().as_object().unwrap();
+    let ids = 100_000..120_000;
+    for id in ids.clone() {
+        let mut transition = document.objects.new_record("hkbStateMachine::TransitionInfo").unwrap();
+        // The one before it, and for the first one that isn't there
+        transition.set("toStateId", id - 1).unwrap();
+        let transitions = document.objects.create("hkbStateMachine::TransitionInfoArray").unwrap();
+        document.objects[transitions].list_mut("transitions").unwrap().push(transition);
+        let state = document.objects.create("hkbStateMachine::StateInfo").unwrap();
+        document.objects[state].set("stateId", id).unwrap();
+        document.objects[state].set("transitions", Value::Pointer(Some(transitions))).unwrap();
+        document.objects[machine].list_mut("states").unwrap().push(Value::Pointer(Some(state)));
+    }
+    let file = File::new(file.document);
+    let start = Instant::now();
+    let mut problems = file.behavior().problems(&meta);
+    assert!(start.elapsed() < Duration::from_secs(20), "{:?}", start.elapsed());
+    problems.retain(|problem| !before.contains(problem));
+    let missing = |problem: &&Problem| matches!(problem.kind, ProblemKind::NoName { role: IndexRole::State, .. });
+    let missing: Vec<_> = problems.iter().filter(missing).map(|problem| &problem.kind).collect();
+    let [ProblemKind::NoName { index, .. }] = missing[..] else { panic!("{} problems", missing.len()) };
+    assert_eq!(*index, ids.start - 1);
+}
+
 #[test]
 fn changes_against_another_file() {
     let (meta, words) = (meta(), localization());
@@ -489,6 +555,7 @@ impl World {
                 cx.shared().tasks().cancel(cx.shared().tasks().list()[0].id)?;
                 load_changes(&cx, file)
             });
+            r.task("test/changes", |cx, file: u32| load_changes(&cx, file));
         });
         let host = Host::new(Shared::default(), registry);
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -570,6 +637,12 @@ impl World {
 
     fn words(&self) -> Arc<Localization> {
         self.host.shared.get::<Localization>()
+    }
+
+    fn start(&self, command: &str, file: u32) -> TaskId {
+        let call = Call { name: command.to_owned(), project: Some(self.id), args: file.into() };
+        let Answer::Json(task) = self.host.call(call).unwrap() else { panic!("no task") };
+        TaskId(task.parse().unwrap())
     }
 
     /// The changes of a file as far as they are known.
@@ -672,6 +745,55 @@ fn what_a_save_does_besides() {
     assert!(!world.on_disk("project/action/eventnameid.txt").unwrap().contains("NotWanted"));
 }
 
+/// A file that is only written because the user wants the shown one written is as it was.
+#[test]
+fn a_save_of_a_file_without_changes() {
+    let files = [(FIRST, behavior("sdt_mod"))];
+    let world = World::new(&files, &files, &[("game/action/eventnameid.txt", b"Num = 0\n")]);
+    world.host.shared.update::<Settings, _>(|all| all.behavior_editor.BehaviorEditor_Allow_Unmodified_Save = true);
+    let file = world.open(FIRST);
+    open_file(&world.cx(), Some(VIEWS[0]), file).unwrap();
+    let save = || HavokEditor::Behavior.save(&world.cx(), SaveScope::Current { view: 0 }).unwrap();
+    let report = save();
+    assert_eq!((report.saved, report.warnings), (vec![BINDER.to_owned()], Vec::new()));
+    assert_eq!(world.on_disk("project/action/eventnameid.txt"), None);
+    // As soon as it has one it is checked
+    world.rename_event(0, file, 1, "NewEvent");
+    let report = save();
+    assert_eq!((&report.saved[..], report.warnings.len()), (&[BINDER, EVENTS].map(str::to_owned)[..], 1));
+}
+
+/// Nothing is said of a file that couldn't be written, and the game doesn't get to know its names.
+#[test]
+fn a_save_without_one_of_the_files() {
+    let files = [(FIRST, behavior("sdt_mod")), (SECOND, behavior("sdt_mod"))];
+    let world = World::new(&files, &files, &[("game/action/eventnameid.txt", b"Num = 0\n")]);
+    let [broken, good] = [FIRST, SECOND].map(|file| world.open(file));
+    world.rename_event(0, broken, 1, "NotWritten");
+    world.rename_event(0, good, 1, "Written");
+    world.change(0, broken, |behavior, draft| {
+        let types = profile::SDT.registry().types();
+        let known =
+            types.filter(|ty| ty.kind() == TypeKind::Record && ty.hash.is_none() && ty.is_a("hkReferencedObject"));
+        let unwritable = known.filter_map(|ty| draft.record(&ty.identity).ok()).next().expect("a class without a hash");
+        let object = draft.add(unwritable);
+        let mut variant = draft.record("hkRootLevelContainer::NamedVariant")?;
+        variant.set("variant", Value::Pointer(Some(object)))?;
+        draft.push_field(&behavior.document.root.into(), "namedVariants", variant).map(drop)
+    });
+    let report = world.save();
+    let words = world.words();
+    let is_check = |file: &str, warning: &String| {
+        let text = words.format("HAVOK_Save_Problems", &[&format!("c0000/{file}"), &"|"]);
+        warning.starts_with(text.split('|').next().unwrap())
+    };
+    let checks = ["c0000.hkx", "c0001.hkx"].map(|file| report.warnings.iter().filter(|w| is_check(file, w)).count());
+    assert_eq!((checks, report.warnings.len()), ([0, 1], 2), "{:?}", report.warnings);
+    let names = world.on_disk("project/action/eventnameid.txt").unwrap();
+    assert!(names.contains("\"Written\"") && !names.contains("NotWritten"), "{names}");
+    assert!(world.is_unsaved());
+}
+
 #[test]
 fn a_damaged_name_table() {
     let files = [(FIRST, behavior("sdt"))];
@@ -709,22 +831,24 @@ fn changes_of_an_open_file() {
     assert_eq!(first.changes, ours.behavior().changes_since(&theirs.behavior(), &meta()));
     assert!(Arc::ptr_eq(&first, &index(world.known(changed))), "kept until something changes");
 
-    // Two views change the file, and one of them takes it back
+    // Two views change the file, and one of them takes it back. Until it is compared again the last comparison counts
     let count = first.changes.len();
     let event = ours.behavior().names(IndexRole::Event).unwrap().index_of("Sound", 0).unwrap();
     world.rename_event(0, changed, event as usize, "Noise");
     let added = |changes: &FileChanges| changes.event(event) == VanillaStatus::Added;
-    assert!(added(&world.known(changed)));
+    let FileChanges::Outdated(last) = world.known(changed) else { panic!("{:?}", world.known(changed)) };
+    assert!(Arc::ptr_eq(&last, &first) && !added(&world.known(changed)));
+    assert!(added(&world.load(changed)) && added(&world.known(changed)));
     let variable =
         |behavior: &Behavior| behavior.symbols.string_data.field(behavior.document, "variableNames").unwrap();
     world.change(1, changed, |behavior, draft| draft.set(&variable(behavior).item(0), "Renamed"));
-    let changes = world.known(changed);
+    let changes = world.load(changed);
     assert_eq!((added(&changes), changes.variable(0)), (true, VanillaStatus::Added));
     world.edit(|project| project.undo(VIEWS[0]).map(drop));
-    let changes = world.known(changed);
+    let changes = world.load(changed);
     assert_eq!((added(&changes), changes.variable(0)), (false, VanillaStatus::Added));
     world.edit(|project| project.undo(VIEWS[1]).map(drop));
-    assert_eq!(index(world.known(changed)).changes.len(), count);
+    assert_eq!(index(world.load(changed)).changes.len(), count);
 
     // A file that is the game's is only compared once it is changed
     let same = world.open(SECOND);
@@ -738,7 +862,7 @@ fn changes_of_an_open_file() {
     assert_eq!(removed, 1);
     world.edit(|project| project.undo(VIEWS[0]).map(drop));
     // Still unsaved, but the same
-    assert_eq!(index(world.known(same)).changes, []);
+    assert_eq!(index(world.load(same)).changes, []);
 
     // One that only the project has
     let new = world.open(SCRIPT);
@@ -769,6 +893,7 @@ fn putting_back_is_one_step() {
     assert_eq!(changes(&world).changes, after.changes);
 }
 
+/// The game's copy can't be read, or it is no behavior file. Neither is tried again and again.
 #[test]
 fn games_files_that_cannot_be_compared() {
     let ours = [(FIRST, behavior("sdt_mod")), (SECOND, behavior("sdt_mod"))];
@@ -776,20 +901,84 @@ fn games_files_that_cannot_be_compared() {
     let world = World::new(&ours, &[(FIRST, b"damaged".to_vec()), (SECOND, no_behavior)], &[]);
     let [damaged, other] = [FIRST, SECOND].map(|file| world.open(file));
     assert!(matches!(world.load(other), FileChanges::Unavailable));
-    let error = load_changes(&world.cx(), damaged).unwrap_err();
-    let text = world.words().format("HAVOK_Changes_Read_Failed", &[&"c0000.hkx"]);
-    assert!(error.message.starts_with(&text), "{}", error.message);
     assert!(matches!(world.known(damaged), FileChanges::Unknown));
+    assert!(matches!(world.load(damaged), FileChanges::Unavailable));
     assert_eq!(world.known(damaged).event(0), VanillaStatus::None);
+    let comparison = |world: &World, file| {
+        world.read(|project| project.parts.get::<HavokBank>().unwrap().comparison(project, file).is_some())
+    };
+    assert!(!comparison(&world, damaged));
+    world.rename_event(0, damaged, 1, "NewEvent");
+    assert!(matches!(world.known(damaged), FileChanges::Unavailable));
+
+    // Only when it is asked to
+    fs::write(world.folder.join(format!("game{BINDER}")), binder(&[(FIRST, behavior("sdt"))])).unwrap();
+    assert!(matches!(world.known(damaged), FileChanges::Unavailable));
+    assert_eq!(world.load(damaged).event(1), VanillaStatus::Added);
+    assert!(comparison(&world, damaged));
+}
+
+#[test]
+fn a_damaged_binder_of_the_game() {
+    let world = World::new(&[(FIRST, behavior("sdt_mod"))], &[], &[]);
+    let file = world.open(FIRST);
+    fs::write(world.folder.join(format!("game{BINDER}")), b"damaged").unwrap();
+    assert!(matches!(world.load(file), FileChanges::Unavailable));
+}
+
+/// The binder of the game can have the same names in other letters.
+#[test]
+fn a_games_file_in_lower_case() {
+    let theirs = [(&*FIRST.to_lowercase(), behavior("sdt")), (&*SECOND.to_lowercase(), behavior("sdt_mod"))];
+    let world = World::new(&[FIRST, SECOND, SCRIPT].map(|name| (name, behavior("sdt_mod"))), &theirs, &[]);
+    let [changed, same, new] = [FIRST, SECOND, SCRIPT].map(|file| world.open(file));
+    let FileChanges::Compared(index) = world.load(changed) else { panic!("{:?}", world.known(changed)) };
+    let (ours, theirs) = (File::read("sdt_mod", &profile::SDT), File::read("sdt", &profile::SDT));
+    assert_eq!(index.changes, ours.behavior().changes_since(&theirs.behavior(), &meta()));
+    assert!(matches!(world.load(same), FileChanges::Unchanged));
+    // `c0000.hkx` in another folder is another file
+    assert!(matches!(world.load(new), FileChanges::New));
+}
+
+/// Edits don't wait for a comparison: once the files are read, it ends while something else has the project.
+#[test]
+fn a_comparison_without_the_project() {
+    let world = World::new(&[(FIRST, behavior("sdt_mod"))], &[(FIRST, behavior("sdt"))], &[]);
+    let file = world.open(FIRST);
+    let words = world.words();
+    let stages = ["HAVOK_Changes_Stage_Index", "HAVOK_Changes_Stage_Compare"].map(|key| words.get(key));
+    // Mostly it is done before it can be caught
+    for attempt in 0..1000 {
+        world.rename_event(0, file, 1, &format!("Event{attempt}"));
+        let id = world.start("test/changes", file);
+        let task = || world.host.shared.tasks().list().into_iter().find(|task| task.id == id).unwrap();
+        while !task().state.is_finished() {
+            let was_caught = world.edit(|_| {
+                if !stages.iter().any(|stage| task().message.starts_with(&**stage)) || task().state.is_finished() {
+                    return Ok(false);
+                }
+                let start = Instant::now();
+                while !task().state.is_finished() {
+                    assert!(start.elapsed() < Duration::from_secs(20), "it waits for the project");
+                    std::thread::yield_now();
+                }
+                Ok(true)
+            });
+            if was_caught {
+                assert!(matches!(world.known(file), FileChanges::Compared(_)));
+                return;
+            }
+        }
+    }
+    panic!("no task was slow enough");
 }
 
 #[test]
 fn a_cancelled_comparison() {
     let world = World::new(&[(FIRST, behavior("sdt_mod"))], &[(FIRST, behavior("sdt"))], &[]);
     let file = world.open(FIRST);
-    let call = Call { name: "test/cancelled".to_owned(), project: Some(world.id), args: file.into() };
-    let Answer::Json(task) = world.host.call(call).unwrap() else { panic!("no task") };
-    let error = world.host.shared.tasks().wait(TaskId(task.parse().unwrap())).unwrap_err();
+    let task = world.start("test/cancelled", file);
+    let error = world.host.shared.tasks().wait(task).unwrap_err();
     assert_eq!(error.code, ErrorCode::Cancelled);
     assert!(matches!(world.known(file), FileChanges::Unknown));
     assert!(matches!(world.load(file), FileChanges::Compared(_)));

@@ -92,6 +92,11 @@ impl Symbols {
         Some(symbols)
     }
 
+    /// Those of an open file, if [`of`](Self::of) has made them already.
+    pub(super) fn known(doc: &HavokDoc) -> Option<Option<Arc<Self>>> {
+        doc.known_by_structure::<Option<Arc<Self>>>().map(|symbols| Option::clone(&symbols))
+    }
+
     /// Those of an open file.
     pub fn of(doc: &HavokDoc) -> Option<Arc<Self>> {
         let symbols = doc.by_structure(|document| Self::new(document).map(Arc::new));
