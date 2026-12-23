@@ -7,7 +7,9 @@ use super::{
     FxParticle, FxValue,
 };
 use crate::fx_model::ItemId;
-use crate::numerics::{Matrix4x4, Vector3, Vector4};
+use crate::numerics::{clamp01, normalize_or_z, transform_normal};
+use sb_io::numerics::Matrix4x4;
+use sb_io::{Vector3, Vector4};
 use std::sync::Arc;
 
 /// A node of a running effect.
@@ -179,9 +181,9 @@ impl<'a> FxParticleOutput<'a> {
             direction = p.direction;
         }
         if p.is_attached {
-            direction = direction.transform_normal(self.node.world());
+            direction = transform_normal(direction, self.node.world());
         }
-        direction.normalize_or_z()
+        normalize_or_z(direction)
     }
 
     /// The colours of an appearance and the particle multiplied, and those of RGB and alpha.
@@ -193,7 +195,7 @@ impl<'a> FxParticleOutput<'a> {
         (rgb, alpha): (&Option<FxValue>, &Option<FxValue>),
     ) -> Vector4 {
         let own = self.node.config().map_or(Vector4::ONE, |config| vector4(&config.particle_color, context));
-        let color = vector4(first, context).clamp01() * vector4(second, context).clamp01() * third * own;
+        let color = clamp01(vector4(first, context)) * clamp01(vector4(second, context)) * third * own;
         let rgb = scalar(rgb, context, 1.0);
         let alpha = scalar(alpha, context, 1.0);
         Vector4::new(color.x * rgb, color.y * rgb, color.z * rgb, color.w * alpha * self.node.fade_alpha())

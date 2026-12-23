@@ -4,8 +4,10 @@ use super::gpu_def::random_vector;
 use super::node::{Node, Step};
 use super::value::scalar;
 use super::{FxConfigDef, FxEmitterKind, FxEvalContext, FxMoveKind, FxNodeKind, FxParticle, FxShapeKind, FxSpreadKind};
-use crate::numerics::{max, min, Matrix4x4, Vector3};
-use std::f32::consts::{PI, TAU};
+use crate::numerics::{from_axes, max, min, normalize_or_z, transform, transform_normal, translate, RADIANS};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
+use std::f32::consts::TAU;
 
 /// How many an emitter can have at once, and how often it can emit.
 struct Limits {
@@ -130,9 +132,9 @@ impl Node {
         let (position, direction) = match (is_attached, origin.is_global) {
             (true, true) => (origin.position, self.direction_to_local(direction)),
             (true, false) => (origin.position, direction),
-            (false, true) => (origin.position.transform(&self.world), direction),
+            (false, true) => (transform(origin.position, &self.world), direction),
             (false, false) => {
-                (origin.position.transform(&self.world), direction.transform_normal(&self.world).normalize_or_z())
+                (transform(origin.position, &self.world), normalize_or_z(transform_normal(direction, &self.world)))
             }
         };
         let velocity = if config.particle_move == FxMoveKind::Acceleration {
@@ -174,7 +176,7 @@ impl Node {
         let local = if origin.is_global { self.direction_to_local(origin.direction) } else { origin.direction };
         let direction = self.spread(config, context, local);
         // Its Z axis is the direction it is emitted in
-        let spawn_frame = look_along(direction) * Matrix4x4::from_translation(origin.position);
+        let spawn_frame = translate(&look_along(direction), origin.position);
 
         let picked = match config.select_weights.as_deref() {
             None | Some([]) => &def.children[..],
@@ -309,7 +311,6 @@ impl Node {
 
     /// A random direction in a cone or pyramid around another.
     fn spread(&mut self, config: &FxConfigDef, context: &FxEvalContext, direction: Vector3) -> Vector3 {
-        const DEGREE: f32 = PI / 180.0;
         let distribution = scalar(&config.spread_distribution, context, 0.0);
         let (u, v) = perpendicular(direction);
         let angle_x = scalar(&config.spread_angle_x, context, 30.0);
@@ -323,17 +324,17 @@ impl Node {
                 } else {
                     ellipse(angle_x, angle_y, around)
                 };
-                let tilt = most * DEGREE * distribute(self.random.unit().sqrt(), distribution);
+                let tilt = most * RADIANS * distribute(self.random.unit().sqrt(), distribution);
                 let side = u * around.cos() + v * around.sin();
-                (direction * tilt.cos() + side * tilt.sin()).normalize_or_z()
+                normalize_or_z(direction * tilt.cos() + side * tilt.sin())
             }
             FxSpreadKind::Rectangular => {
                 let (x, y) = (self.random.signed(), self.random.signed());
                 let tilt = |most: f32, random: f32| {
                     let angle = most * sign(random) * distribute(random.abs(), distribution);
-                    (angle.clamp(-89.0, 89.0) * DEGREE).tan()
+                    (angle.clamp(-89.0, 89.0) * RADIANS).tan()
                 };
-                (direction + u * tilt(angle_x, x) + v * tilt(angle_y, y)).normalize_or_z()
+                normalize_or_z(direction + u * tilt(angle_x, x) + v * tilt(angle_y, y))
             }
         }
     }
@@ -379,7 +380,7 @@ fn perpendicular(direction: Vector3) -> (Vector3, Vector3) {
 
 /// A rotation that takes Z to a direction.
 fn look_along(direction: Vector3) -> Matrix4x4 {
-    let direction = direction.normalize_or_z();
+    let direction = normalize_or_z(direction);
     let (u, v) = perpendicular(direction);
-    Matrix4x4::from_axes(u, v, direction)
+    from_axes(u, v, direction)
 }

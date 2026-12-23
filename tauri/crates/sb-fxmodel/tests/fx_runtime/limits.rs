@@ -5,6 +5,7 @@ use crate::play::Host;
 use crate::{Effect, EFFECTS};
 use sb_fx::fxr3::{Fxr, FxrAction, FxrNode, FxrProperty};
 use sb_fxmodel::fx_runtime::*;
+use sb_io::Vector3;
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};

@@ -5,6 +5,8 @@ use crate::{hash, Effect, EFFECTS};
 use sb_fx::fxr3::FxrGame;
 use sb_fxmodel::fx_model::ItemId;
 use sb_fxmodel::fx_runtime::*;
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;

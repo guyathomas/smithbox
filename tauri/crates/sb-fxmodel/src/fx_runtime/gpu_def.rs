@@ -1,6 +1,7 @@
 use super::read::Values;
 use super::{FxRandom, FxValue, FxViewDistances};
-use crate::numerics::{max, Vector3, Vector4};
+use crate::numerics::max;
+use sb_io::{Vector3, Vector4};
 use std::f32::consts::TAU;
 
 /// A particle system with an emitter of its own. The games run it on the GPU.

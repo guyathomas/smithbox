@@ -3,8 +3,9 @@ use super::{
     FxStateLogic, FxTracerDef, FxValue,
 };
 use crate::fx_model::ItemId;
-use crate::numerics::Vector3;
+
 use indexmap::IndexMap;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 /// An effect reduced to what the simulation and the renderers need. It is made once and never changed.

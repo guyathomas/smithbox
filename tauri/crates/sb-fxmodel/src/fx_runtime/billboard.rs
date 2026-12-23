@@ -1,7 +1,8 @@
 use super::read::Values;
 use super::value::{scalar, vector4};
 use super::{hash_unit, FxAxisSpeed, FxEvalContext, FxHost, FxParticleOutput, FxValue};
-use crate::numerics::{Vector2, Vector3, Vector4};
+use crate::numerics::{clamp01, transform_normal, RADIANS};
+use sb_io::{Vector2, Vector3, Vector4};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub enum FxBillboardKind {
@@ -318,7 +319,7 @@ impl FxBillboardDef {
         let node = at.node.world();
         let [x, y, z] = [0, 1, 2].map(|i| scalar(&self.offset[i], context, 0.0));
         let offset = Vector3::new(x, y, z);
-        let moved = at.position + offset.transform_normal(node);
+        let moved = at.position + transform_normal(offset, node);
         let position = if offset == Vector3::ZERO { at.position } else { moved };
         let [x, y, z] = [0, 1, 2].map(|i| self.angular_speed[i].angle(&self.rotation[i], context));
         let (layer_uvs, layer_colors) = self.layers(context);
@@ -331,8 +332,8 @@ impl FxBillboardDef {
             alpha_threshold: scalar(&self.alpha_threshold, context, 0.0) / 255.0,
             alpha_fade_threshold: scalar(&self.alpha_fade_threshold, context, 0.0) / 255.0,
             depth_offset: scalar(&self.depth_offset, context, 0.0),
-            node_right: Vector3::UNIT_X.transform_normal(node).normalize(),
-            node_up: Vector3::UNIT_Y.transform_normal(node).normalize(),
+            node_right: transform_normal(Vector3::UNIT_X, node).normalize(),
+            node_up: transform_normal(Vector3::UNIT_Y, node).normalize(),
             layer_uvs,
             layer_colors,
         })
@@ -383,14 +384,11 @@ impl FxBillboardDef {
         }
         if self.kind == FxBillboardKind::MultiTexture {
             let uvs = [0, 1, 2].map(|i| self.layers[i].uv(context));
-            return (uvs, [0, 1, 2].map(|i| vector4(&self.layers[i].color, context).clamp01()));
+            return (uvs, [0, 1, 2].map(|i| clamp01(vector4(&self.layers[i].color, context))));
         }
         ([WHOLE_TEXTURE; 3], [Vector4::ONE; 3])
     }
 }
-
-/// A degree in radians.
-pub(super) const RADIANS: f32 = std::f32::consts::PI / 180.0;
 
 /// A particle's own factor between the variation and 1.
 pub(super) fn vary(variation: f32, seed: u32, purpose: u32) -> f32 {

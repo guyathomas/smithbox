@@ -1,7 +1,8 @@
 use super::read::Values;
 use super::value::{scalar, vector4};
 use super::{FxHost, FxParticleOutput, FxValue};
-use crate::numerics::{max, Vector3};
+use crate::numerics::{max, transform_normal};
+use sb_io::Vector3;
 
 /// A light at each particle. Its colour's alpha is a part of its intensity.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -65,7 +66,7 @@ impl FxLightDef {
             let radius = max(scalar(&self.radius_x, context, 50.0), scalar(&self.radius_y, context, 50.0));
             let angle = radius.atan2(light.range) * 180.0 / std::f32::consts::PI;
             light.spot = Some(FxSpotCone {
-                direction: Vector3::UNIT_Z.transform_normal(at.node.world()).normalize(),
+                direction: transform_normal(Vector3::UNIT_Z, at.node.world()).normalize(),
                 degrees: angle.clamp(1.0, 89.0),
             });
         } else {

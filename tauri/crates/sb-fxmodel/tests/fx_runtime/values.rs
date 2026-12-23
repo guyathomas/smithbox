@@ -3,6 +3,8 @@
 use crate::snapshot::{is_close, number, Row};
 use crate::{lines, EFFECTS};
 use sb_fxmodel::fx_runtime::*;
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use serde_json::Value;
 use std::collections::HashSet;
 use std::sync::Arc;
@@ -88,7 +90,7 @@ fn compare_force(line: &Value) {
         soft_radius: Some(numbers[11]).filter(|&radius| radius >= 0.0),
     };
     let [x, y, z, position] = [19, 22, 25, 28].map(vector);
-    let world = Matrix4x4::from_axes(x, y, z) * Matrix4x4::from_translation(position);
+    let world = Matrix4x4::from_rows([x.extend(0.0), y.extend(0.0), z.extend(0.0), position.extend(1.0)]);
     let volume = |def, strength| FxForceVolume {
         def: Arc::new(def),
         world,

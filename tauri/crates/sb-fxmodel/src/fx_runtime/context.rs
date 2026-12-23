@@ -1,5 +1,6 @@
 use super::{FxEffectDef, FxForceField};
-use crate::numerics::{Matrix4x4, Vector3};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 /// What a running effect asks of the application. `()` has nothing to offer.

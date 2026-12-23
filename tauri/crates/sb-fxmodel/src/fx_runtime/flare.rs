@@ -4,7 +4,8 @@ use super::billboard::vary;
 use super::read::Values;
 use super::value::{scalar, vector4};
 use super::{hash_unit, FxHost, FxParticleOutput, FxValue};
-use crate::numerics::{max, min, Vector2, Vector3, Vector4};
+use crate::numerics::{clamp01, max, min};
+use sb_io::{Vector2, Vector3, Vector4};
 
 /// Rows of flares between a source and where the camera sees its reflection.
 #[derive(Debug, Clone, PartialEq)]
@@ -105,7 +106,7 @@ impl FxLensFlareDef {
         }
         width *= vary_x;
 
-        let mut color = vector4(&def.color, context).clamp01() * def.color_multiplier;
+        let mut color = clamp01(vector4(&def.color, context)) * def.color_multiplier;
         color.w *= at.node.fade_alpha();
         if !is_drawn(color, width, height) {
             return None;
@@ -194,7 +195,7 @@ impl FxLightShaftDef {
         } else {
             second.lerp(vector4(&self.color3, context), t * 2.0 - 1.0)
         };
-        let mut color = color.clamp01();
+        let mut color = clamp01(color);
         // The layers add up to about the weight
         color.w *= self.weight * 2.0 / self.layers as f32 * at.node.fade_alpha();
 

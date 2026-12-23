@@ -4,7 +4,9 @@ use super::node::{Node, Parent, Step};
 use super::value::scalar;
 use super::{FxEffectDef, FxForceVolume, FxHost, FxNodeKind, FxNodeRef, FxParticleOutput, FxRandom, FxRuntimeContext};
 use crate::fx_model::ItemId;
-use crate::numerics::{Matrix4x4, Vector3};
+use crate::numerics::{translate, without_translation};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 /// Where the root is in the list of nodes.
@@ -320,9 +322,9 @@ impl FxEffectInstance {
 
 fn add_forces(node: FxNodeRef, time: f32, host: &dyn FxHost, volumes: &mut Vec<FxForceVolume>) {
     let Some(config) = node.config().filter(|config| config.forces().next().is_some()) else { return };
-    let rotation = node.world().without_translation();
+    let rotation = without_translation(node.world());
     for at in node.particle_outputs() {
-        let world = rotation * Matrix4x4::from_translation(at.position);
+        let world = translate(&rotation, at.position);
         let Some(inverse) = world.invert() else { continue };
         let context = &at.context(host);
         for def in config.forces() {

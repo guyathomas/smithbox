@@ -4,6 +4,7 @@ use crate::lines;
 use crate::play::Player;
 use indexmap::IndexMap;
 use sb_fxmodel::fx_runtime::*;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 pub fn value(value: f32) -> Option<FxValue> {

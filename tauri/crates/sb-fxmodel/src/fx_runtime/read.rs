@@ -1,6 +1,7 @@
 use super::{FxAxisSpeed, FxEvalContext, FxValue};
-use crate::numerics::{Vector3, Vector4};
+
 use sb_fx::fxr3::{FxrAction, FxrActionView, FxrValueKind};
+use sb_io::{Vector3, Vector4};
 
 /// The values of an FXR action that has a layout, by name. One that is missing or has another type is the default.
 pub(super) struct Values<'a> {

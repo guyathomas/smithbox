@@ -1,10 +1,11 @@
-use super::billboard::RADIANS;
 use super::value::scalar;
 use super::{
     FxAppearance, FxConfigDef, FxEffectInstance, FxEmitterKind, FxEvalContext, FxGpuSystem, FxHost, FxMoveKind,
     FxNodeDef, FxNodeKind, FxParticle, FxProxyTarget, FxRandom, FxRuntimeContext, FxTerminationKind,
 };
-use crate::numerics::{max, Matrix4x4, Vector3};
+use crate::numerics::{from_rotation_zxy, max, multiply, normalize_or_z, transform_normal, translate, RADIANS};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 /// One of possibly many instances of a node of the definition.
@@ -186,7 +187,8 @@ impl Node {
             self.accelerate(config, step);
         }
         let previous = self.world;
-        self.world = self.local_transform(config, &*step.host) * self.parent_transform(config, &parent.world);
+        let parent = self.parent_transform(config, &parent.world);
+        self.world = multiply(&self.local_transform(config, &*step.host), &parent);
         let had_world = std::mem::replace(&mut self.has_world, true);
         if let Some(config) = config.filter(|_| had_world) {
             self.carry_particles(config, &previous, &*step.host);
@@ -215,7 +217,7 @@ impl Node {
     fn set_up(&mut self, config: &FxConfigDef, host: &dyn FxHost) {
         let offset = config.offset + config.offset_variance * super::gpu_def::random_vector(&mut self.random);
         let rotation = config.rotation + config.rotation_variance * super::gpu_def::random_vector(&mut self.random);
-        self.base_transform = Matrix4x4::from_rotation_zxy(rotation * RADIANS) * Matrix4x4::from_translation(offset);
+        self.base_transform = translate(&from_rotation_zxy(rotation * RADIANS), offset);
         self.duration = scalar(&config.duration, &self.context(host), -1.0);
     }
 
@@ -268,7 +270,7 @@ impl Node {
         self.spin += Vector3::new(x, y, z) * dt;
 
         if config.node_force_move != FxMoveKind::None && !step.context.forces.is_empty() {
-            let force = self.vector_to_local(step.context.forces.at(self.world.translation()));
+            let force = transform_normal(step.context.forces.at(self.world.translation()), &self.inverse());
             let factor =
                 scalar(&config.node_force_value, context, 0.0) * scalar(&config.node_force_multiplier, context, 1.0);
             if config.node_force_move == FxMoveKind::Speed {
@@ -283,10 +285,8 @@ impl Node {
     fn local_transform(&self, config: Option<&FxConfigDef>, host: &dyn FxHost) -> Matrix4x4 {
         let translation = config.and_then(|config| config.node_translation.as_ref());
         let translation = translation.map_or(Vector3::ZERO, |value| value.vector3(&self.context(host)));
-        Matrix4x4::from_rotation_zxy(self.spin * RADIANS)
-            * Matrix4x4::from_translation(self.displacement + translation)
-            * self.base_transform
-            * self.spawn_frame
+        let local = translate(&from_rotation_zxy(self.spin * RADIANS), self.displacement + translation);
+        multiply(&multiply(&local, &self.base_transform), &self.spawn_frame)
     }
 
     fn parent_transform(&mut self, config: Option<&FxConfigDef>, parent: &Matrix4x4) -> Matrix4x4 {
@@ -395,12 +395,12 @@ impl Node {
             || self.proxy.as_ref().is_some_and(|proxy| !proxy.is_finished())
     }
 
-    /// A vector of the world in the node's space. Its length stays, as nodes aren't scaled.
-    pub fn vector_to_local(&self, v: Vector3) -> Vector3 {
-        self.world.invert().map_or(v, |inverse| v.transform_normal(&inverse))
+    /// What takes the world to the node's space. Vectors keep their length, as nodes aren't scaled.
+    pub fn inverse(&self) -> Matrix4x4 {
+        self.world.invert().unwrap_or(Matrix4x4::IDENTITY)
     }
 
     pub fn direction_to_local(&self, direction: Vector3) -> Vector3 {
-        self.world.invert().map_or(direction, |inverse| direction.transform_normal(&inverse).normalize_or_z())
+        normalize_or_z(transform_normal(direction, &self.inverse()))
     }
 }

@@ -2,6 +2,8 @@
 
 use sb_fxmodel::fx_model::ItemId;
 use sb_fxmodel::fx_runtime::*;
+use sb_io::numerics::Matrix4x4;
+use sb_io::{Vector2, Vector3, Vector4};
 use serde_json::Value;
 
 const TOLERANCE: f64 = 1e-4;
@@ -48,7 +50,7 @@ impl Row {
     }
 
     fn matrix(self, m: &Matrix4x4) -> Self {
-        m.0.iter().fold(self, |row, line| row.add(&line[..3]))
+        m.rows().into_iter().fold(self, |row, line| row.vector(line.xyz()))
     }
 }
 

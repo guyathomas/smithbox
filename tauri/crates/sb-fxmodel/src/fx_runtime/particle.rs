@@ -1,7 +1,9 @@
 use super::node::{Node, Step};
 use super::value::scalar;
 use super::{FxConfigDef, FxForceField, FxHost, FxMoveKind, FxTracerDef};
-use crate::numerics::{Matrix4x4, Vector3};
+use crate::numerics::{multiply, normalize_or_z, transform, transform_normal};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct FxParticle {
@@ -64,7 +66,9 @@ struct Surroundings<'a> {
     dt: f32,
     time: f32,
     down: Vector3,
+    // For the particles that are attached
     down_in_node: Vector3,
+    to_node: Matrix4x4,
 }
 
 impl Node {
@@ -73,6 +77,8 @@ impl Node {
             return;
         }
         let down = -Vector3::UNIT_Y;
+        let has_attached = self.particles.iter().any(|p| p.is_attached);
+        let to_node = if has_attached { self.inverse() } else { Matrix4x4::IDENTITY };
         let surroundings = config.map(|config| Surroundings {
             config,
             tracer: config.tracer(),
@@ -81,7 +87,8 @@ impl Node {
             dt: step.dt,
             time: step.time,
             down,
-            down_in_node: self.direction_to_local(down),
+            down_in_node: normalize_or_z(transform_normal(down, &to_node)),
+            to_node,
         });
 
         let mut particles = std::mem::take(&mut self.particles);
@@ -129,7 +136,7 @@ impl Node {
         if config.particle_force_move != FxMoveKind::None && !around.forces.is_empty() {
             let mut force = around.forces.at(self.world_position(p));
             if p.is_attached {
-                force = self.vector_to_local(force);
+                force = transform_normal(force, &around.to_node);
             }
             let factor = scalar(&config.particle_force_value, context, 0.0)
                 * scalar(&config.particle_force_multiplier, context, 1.0);
@@ -156,7 +163,7 @@ impl Node {
             return;
         };
         let Some(inverse) = previous.invert() else { return };
-        let change = inverse * self.world;
+        let change = multiply(&inverse, &self.world);
         let shift = self.world.translation() - previous.translation();
 
         let mut particles = std::mem::take(&mut self.particles);
@@ -164,7 +171,7 @@ impl Node {
             let factor = factor.scalar(&self.particle_context(p, host));
             if factor != 0.0 {
                 let follows_rotation = config.particle_follow_rotation;
-                let carried = if follows_rotation { p.position.transform(&change) } else { p.position + shift };
+                let carried = if follows_rotation { transform(p.position, &change) } else { p.position + shift };
                 p.position += (carried - p.position) * factor;
             }
         }
@@ -173,7 +180,7 @@ impl Node {
 
     pub(super) fn world_position(&self, p: &FxParticle) -> Vector3 {
         if p.is_attached {
-            p.position.transform(&self.world)
+            transform(p.position, &self.world)
         } else {
             p.position
         }
@@ -186,7 +193,7 @@ impl Trail {
         let interval = tracer.segment_interval;
         if interval <= 0.0 || self.clock >= interval || self.points.is_empty() {
             self.clock = 0.0;
-            let axis = Vector3::UNIT_Z.transform_normal(node).normalize();
+            let axis = transform_normal(Vector3::UNIT_Z, node).normalize();
             let travel = match self.last {
                 Some(last) if last.distance_squared(position) > 1e-12 => (position - last).normalize(),
                 _ => axis,

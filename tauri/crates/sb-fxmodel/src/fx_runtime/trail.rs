@@ -3,7 +3,8 @@
 use super::read::Values;
 use super::value::{scalar, vector4};
 use super::{hash_signed, FxEvalContext, FxHost, FxParticleOutput, FxTrailPoint, FxValue};
-use crate::numerics::{max, Vector3, Vector4};
+use crate::numerics::{clamp01, max, transform_normal};
+use sb_io::{Vector3, Vector4};
 
 /// A strip through the points that a particle left behind, up to where it is.
 #[derive(Debug, Clone, PartialEq)]
@@ -204,7 +205,7 @@ impl FxTracerDef {
         let mut points: Vec<Point> = points.iter().map(Point::from).collect();
         points.push(Point {
             position: at.position,
-            axis: Vector3::UNIT_Z.transform_normal(at.node.world()).normalize(),
+            axis: transform_normal(Vector3::UNIT_Z, at.node.world()).normalize(),
             travel: at.travel(),
             index: last.index.wrapping_add(1),
         });
@@ -343,7 +344,7 @@ impl FxLineDef {
         let length = scalar(&self.length, context, 1.0) * scalar(&self.length_multiplier, context, 1.0);
         let multipliers = (&self.rgb_multiplier, &self.alpha_multiplier);
         // Unlike those of other appearances, the third colour can't be brighter than 1
-        let third = vector4(&self.color3, context).clamp01();
+        let third = clamp01(vector4(&self.color3, context));
         let color = at.color(context, [&self.color1, &self.color2], third, multipliers);
         if length == 0.0 || length.is_nan() || color.w <= 0.0 {
             return None;
@@ -361,8 +362,8 @@ impl FxLineDef {
             b: at.position,
             half_a: half,
             half_b: half,
-            color_a: color * vector4(&self.end_color, context).clamp01(),
-            color_b: color * vector4(&self.start_color, context).clamp01(),
+            color_a: color * clamp01(vector4(&self.end_color, context)),
+            color_b: color * clamp01(vector4(&self.start_color, context)),
             u0: 0.0,
             u1: 1.0,
             alpha_threshold: scalar(&self.alpha_threshold, context, 0.0) / 255.0,

@@ -1,8 +1,12 @@
-use super::billboard::{vary, RADIANS};
+use super::billboard::vary;
 use super::read::Values;
 use super::value::{scalar, vector4};
 use super::{FxAxisSpeed, FxEvalContext, FxHost, FxParticle, FxParticleOutput, FxValue};
-use crate::numerics::{max, min, Matrix4x4, Vector2, Vector3, Vector4};
+use crate::numerics::{
+    from_axes, from_rotation_zxy, max, min, multiply, normalize_or_z, transform_normal, translate, RADIANS,
+};
+use sb_io::numerics::Matrix4x4;
+use sb_io::{Vector2, Vector3, Vector4};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
 pub enum FxModelKind {
@@ -178,22 +182,22 @@ impl FxModelDef {
         }
 
         let [x, y, z] = [0, 1, 2].map(|i| self.angular_speed[i].angle(&self.rotation[i], context) * RADIANS);
-        let rotation = Matrix4x4::from_rotation_zxy(Vector3::new(x, y, z));
+        let rotation = from_rotation_zxy(Vector3::new(x, y, z));
         // Along its movement, it keeps its node's roll
         let up =
-            if self.orientation == 2 { Vector3::UNIT_Y.transform_normal(at.node.world()) } else { Vector3::UNIT_Y };
-        let mut local = Matrix4x4::from_scale(scale);
+            if self.orientation == 2 { transform_normal(Vector3::UNIT_Y, at.node.world()) } else { Vector3::UNIT_Y };
+        let mut world = Matrix4x4::from_scale(scale);
         if self.orientation == 2 && self.kind == FxModelKind::Model {
             // Such models are made along their Y axis
-            local = local * Matrix4x4::from_rotation_x(std::f32::consts::FRAC_PI_2);
+            world = multiply(&world, &Matrix4x4::from_rotation_x(std::f32::consts::FRAC_PI_2));
         }
-        let facing = look(self.forward(at, eye, forward), up);
+        world = multiply(&multiply(&world, &rotation), &look(self.forward(at, eye, forward), up));
         let moved = |offset, speed, multiplier| {
             scalar(offset, context, 0.0)
                 + scalar(speed, context, 0.0) * scalar(multiplier, context, 1.0) * context.particle_age
         };
         Some(FxModelInstance {
-            world: local * rotation * facing * Matrix4x4::from_translation(at.position),
+            world: translate(&world, at.position),
             color,
             uv_offset: Vector2::new(
                 moved(&self.offset_u, &self.speed_u, &self.speed_multiplier_u),
@@ -245,11 +249,11 @@ fn without(v: Vector3, axis: Vector3) -> Vector3 {
 
 /// A rotation that takes Z to a direction, with Y near another.
 fn look(forward: Vector3, up: Vector3) -> Matrix4x4 {
-    let forward = forward.normalize_or_z();
+    let forward = normalize_or_z(forward);
     let mut up = if up.length_squared() > 1e-12 { up.normalize() } else { Vector3::UNIT_Y };
     if up.dot(forward).abs() > 0.99 {
         up = if forward.y.abs() < 0.99 { Vector3::UNIT_Y } else { Vector3::UNIT_X };
     }
     let right = up.cross(forward).normalize();
-    Matrix4x4::from_axes(right, forward.cross(right), forward)
+    from_axes(right, forward.cross(right), forward)
 }

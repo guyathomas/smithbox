@@ -1,6 +1,8 @@
 use super::read::Values;
 use super::FxValue;
-use crate::numerics::{max, Matrix4x4, Vector3};
+use crate::numerics::{max, normalize_or_z, transform, transform_normal};
+use sb_io::numerics::Matrix4x4;
+use sb_io::Vector3;
 use std::sync::Arc;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -139,13 +141,13 @@ impl FxForceField {
     pub fn at(&self, position: Vector3) -> Vector3 {
         let mut sum = self.wind;
         for volume in &self.volumes {
-            let local = position.transform(&volume.inverse);
+            let local = transform(position, &volume.inverse);
             if !volume.def.shape.contains(local) {
                 continue;
             }
             sum += match volume.def.kind {
                 FxForceKind::Cancel => return Vector3::ZERO,
-                FxForceKind::Wind => Vector3::UNIT_Z.transform_normal(&volume.world).normalize_or_z() * volume.strength,
+                FxForceKind::Wind => normalize_or_z(transform_normal(Vector3::UNIT_Z, &volume.world)) * volume.strength,
                 FxForceKind::Gravity => volume.gravity(position),
                 FxForceKind::Turbulence => volume.turbulence(local),
             };
@@ -176,7 +178,7 @@ impl FxForceVolume {
             noise(point + Vector3::new(31.4, 7.1, 12.9)),
             noise(point + Vector3::new(-5.3, 23.8, -17.2)),
         );
-        direction.transform_normal(&self.world) * self.strength * fade
+        transform_normal(direction, &self.world) * self.strength * fade
     }
 }
 

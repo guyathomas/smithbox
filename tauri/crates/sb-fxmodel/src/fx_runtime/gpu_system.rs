@@ -1,8 +1,9 @@
-use super::billboard::RADIANS;
 use super::gpu_def::random_vector;
 use super::value::{scalar, vector4};
 use super::{FxEvalContext, FxGpuParticleDef, FxGpuRotation, FxGpuSize, FxHost, FxNodeRef, FxRandom};
-use crate::numerics::{max, Matrix4x4, Vector2, Vector3, Vector4};
+use crate::numerics::{from_rotation_zxy, max, transform, transform_normal, without_translation, RADIANS};
+use sb_io::numerics::Matrix4x4;
+use sb_io::{Vector2, Vector3, Vector4};
 use std::sync::Arc;
 
 /// A particle of a [`FxGpuSystem`], in the world.
@@ -78,9 +79,9 @@ impl FxGpuSystem {
 
     pub(super) fn update(&mut self, dt: f32, world: &Matrix4x4, emits: bool, context: &FxEvalContext) {
         let def = Arc::clone(&self.def);
-        let rotation = world.without_translation();
+        let rotation = without_translation(world);
         if emits && !self.is_at_limit() {
-            let emitter = Matrix4x4::from_rotation_zxy(def.emitter_rotation * RADIANS);
+            let emitter = from_rotation_zxy(def.emitter_rotation * RADIANS);
             self.emit_due(dt, &Frames { world: *world, rotation, emitter }, context);
         }
 
@@ -89,7 +90,7 @@ impl FxGpuSystem {
         self.move_particles(
             dt,
             &Motion {
-                acceleration: Vector3::new(x, y, z).transform_normal(&rotation) + gravity,
+                acceleration: transform_normal(Vector3::new(x, y, z), &rotation) + gravity,
                 angular_acceleration: scalar(&def.angular_acceleration_z, context, 0.0),
                 turn: if def.random_turns { scalar(&def.random_turn_angle, context, 0.0) * RADIANS } else { 0.0 },
             },
@@ -142,7 +143,7 @@ impl FxGpuSystem {
     /// The order in which the random numbers are drawn matters.
     fn new_particle(&mut self, frames: &Frames, context: &FxEvalContext) -> FxGpuParticle {
         let def = Arc::clone(&self.def);
-        let point = def.emission_point(&mut self.random).transform(&frames.emitter);
+        let point = transform(def.emission_point(&mut self.random), &frames.emitter);
         let position = point + def.offset + self.vector_between(def.offset_min, def.offset_max);
         let speed = def.speed + self.vector_between(def.speed_min, def.speed_max);
 
@@ -169,12 +170,12 @@ impl FxGpuSystem {
         };
         let angular_acceleration = self.between(def.angular_acceleration_min.z, def.angular_acceleration_max.z);
         let (min, max_color) = (def.color_min, def.color_max);
-        let color_offset = [(min.x, max_color.x), (min.y, max_color.y), (min.z, max_color.z), (min.w, max_color.w)]
+        let [r, g, b, a] = [(min.x, max_color.x), (min.y, max_color.y), (min.z, max_color.z), (min.w, max_color.w)]
             .map(|(min, max)| self.between(min, max));
         FxGpuParticle {
-            position: position.transform(&frames.world),
-            velocity: speed.transform_normal(&frames.emitter).transform_normal(&frames.rotation),
-            acceleration: acceleration.transform_normal(&frames.rotation),
+            position: transform(position, &frames.world),
+            velocity: transform_normal(transform_normal(speed, &frames.emitter), &frames.rotation),
+            acceleration: transform_normal(acceleration, &frames.rotation),
             age: 0.0,
             duration: max(def.duration, FxGpuParticleDef::FRAME_INTERVAL),
             size: Vector2::new(width, height),
@@ -183,7 +184,7 @@ impl FxGpuSystem {
             rotation,
             angular_speed,
             angular_acceleration,
-            color_offset: color_offset.into(),
+            color_offset: Vector4::new(r, g, b, a),
             frame: self.first_frame(),
             next_turn: self.between(0.0, def.turn_interval_max),
             seed: self.random.next_u32(),
@@ -233,9 +234,9 @@ impl FxGpuSystem {
         }
         if motion.turn > 0.0 && p.age >= p.next_turn {
             let axis = random_unit(&mut self.random);
-            let angle = self.random.signed() * motion.turn;
-            p.velocity = p.velocity.rotate(axis, angle);
-            p.acceleration = p.acceleration.rotate(axis, angle);
+            let turn = Matrix4x4::from_axis_angle(axis, self.random.signed() * motion.turn);
+            p.velocity = transform_normal(p.velocity, &turn);
+            p.acceleration = transform_normal(p.acceleration, &turn);
             let wait = self.def.turn_interval_max * self.random.unit();
             p.next_turn = p.age + max(wait, FxGpuParticleDef::FRAME_INTERVAL);
         }
@@ -262,7 +263,7 @@ impl FxGpuSystem {
         let mut rgb = Vector3::new(color.x, color.y, color.z) * def.rgb_multiplier;
         if def.desaturate > 0.0 {
             let grey = rgb.dot(Vector3::new(0.299, 0.587, 0.114));
-            rgb = rgb.lerp(Vector3::new(grey, grey, grey), def.desaturate.clamp(0.0, 1.0));
+            rgb = rgb.lerp(Vector3::splat(grey), def.desaturate.clamp(0.0, 1.0));
         }
         Vector4::new(rgb.x, rgb.y, rgb.z, color.w * def.alpha_multiplier * node.fade_alpha())
     }

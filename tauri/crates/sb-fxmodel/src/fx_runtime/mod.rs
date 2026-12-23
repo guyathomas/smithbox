@@ -25,7 +25,6 @@ mod trail;
 mod value;
 mod view;
 
-pub use crate::numerics::{Matrix4x4, Vector2, Vector3, Vector4};
 pub use billboard::{FxBillboardDef, FxBillboardInstance, FxBillboardKind, FxBillboardLayer, FxViewDistances};
 pub use context::{FxCounts, FxHost, FxRuntimeContext};
 pub use definition::*;

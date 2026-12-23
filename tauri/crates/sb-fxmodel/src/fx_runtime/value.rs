@@ -1,10 +1,10 @@
 use super::random::{hash_signed, hash_unit};
 use super::FxHost;
-use crate::numerics::{Vector3, Vector4};
+
 use sb_fx::fxr3::{
     curve_factor, FxrAction, FxrActionView, FxrCurve, FxrModifier, FxrProperty, FxrPropertyFunction, FxrValueType,
 };
-use sb_io::Result;
+use sb_io::{Result, Vector3, Vector4};
 use std::borrow::Cow;
 
 /// What a value's curve goes along.
@@ -168,7 +168,8 @@ impl FxValue {
     }
 
     pub fn vector4(&self, context: &FxEvalContext) -> Vector4 {
-        self.evaluate(context).into()
+        let [x, y, z, w] = self.evaluate(context);
+        Vector4::new(x, y, z, w)
     }
 }
 
