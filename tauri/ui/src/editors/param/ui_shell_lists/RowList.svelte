@@ -18,12 +18,13 @@
     VirtualList,
     type DropWhere,
   } from '$lib/kit'
-  import { defineMenus, defineShortcuts, keyText, openPanel, report, useView } from '$lib/shell'
+  import { defineMenus, defineShortcuts, keyText, navigate, openPanel, report, useView } from '$lib/shell'
   import type { ClipboardInfo } from '../../../bindings/ed-param/edit_core'
+  import UsedBy from '../references/UsedBy.svelte'
   import DuplicateDialog from './DuplicateDialog.svelte'
   import EditDialog from './EditDialog.svelte'
   import FindDialog from './FindDialog.svelte'
-  import { rowCog, rowMenu, rowMenubar, rowSettings, type Filter, type RowActions } from './menus'
+  import { gameText, rowCog, rowMenu, rowMenubar, rowSettings, type Filter, type RowActions } from './menus'
   import PasteDialog from './PasteDialog.svelte'
   import { history, listOutdated, panelOutdated, pinnedShown, rowHeight, settingsOf } from './shared'
 
@@ -120,6 +121,13 @@
     if (panel?.active) void list?.reveal(panel.active.row).catch(report)
   }
 
+  let used = $state.raw<{ param: string; id: number }>()
+
+  async function goToText(row: number) {
+    const link = await api.call('param/references/text-of-row', row)
+    if (link !== null) await navigate(link, api.id)
+  }
+
   const run = (done: Promise<unknown>) => void done.catch(report)
   const onSelected = (act: () => Promise<unknown>) => run(afterSelecting(act))
   const actions: RowActions = {
@@ -142,6 +150,10 @@
     compare: (row) => run(api.call('param/rows/compare', { view: view.view, row })),
     copyText: (text) => onSelected(() => copyText(text)),
     jump,
+    usedBy: (row) => {
+      if (panel?.paramName) used = { param: panel.paramName, id: Number(row.cells[0]) }
+    },
+    goToText: (row) => run(goToText(row)),
   }
 
   async function undoAll() {
@@ -210,6 +222,7 @@
     run(api.call('param/row/move', { view: view.view, rows: data.rows, target: row.id, after: where === 'after' }))
   }
 
+  const textOf = (row: ListRow) => panel && gameText(row, panel)
   const menu = (row: ListRow | undefined) => (panel ? rowMenu(row, panel, settings.values, targets, actions) : [])
 
   const pinsApart = $derived(settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false)
@@ -252,6 +265,11 @@
       id: 'ParamEditor_RowList_Sort_Rows',
       context: 'param',
       run: withRows(() => run(api.call('param/row/sort', { view: view.view }))),
+    },
+    {
+      id: 'ParamEditor_RowList_Inherit_Referenced_Row_Name',
+      context: 'param/rows',
+      run: withRows(() => onSelected(() => api.call('param/references/inherit-name', { view: view.view }))),
     },
   ])
 
@@ -306,6 +324,7 @@
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span class="kit-cut" onclick={(event) => void editInline(event, row, column, pinned)}>
       <VanillaMark status={row.vanilla} enabled={!hasBackground}>{row.cells[column] || '\u00a0'}</VanillaMark>
+      {#if column === 1 && textOf(row) !== undefined}<span class="text">&lt;{textOf(row)}&gt;</span>{/if}
     </span>
   {/if}
 {/snippet}
@@ -319,7 +338,7 @@
     {@render cell(row, 1, pinned)}
     {#if isComparing}<span class="kit-cut">{row.cells[2]}</span>{/if}
     {#if hasChances}
-      {const [chance, about] = $derived(row.cells.slice(isComparing ? 3 : 2))}
+      {const [chance, about] = $derived(row.cells.slice(3))}
       <span class={['chance', chance === '0%' && 'never']} {@attach tooltip(about)}>{chance}</span>
     {/if}
   </span>
@@ -442,6 +461,7 @@
   </div>
 {/if}
 
+{#if used}<UsedBy {...used} onclose={() => (used = undefined)} />{/if}
 <EditDialog row={edited?.row} count={edited?.rows.length ?? 1} onclose={() => (edited = undefined)} onapply={rename} />
 <PasteDialog
   bind:open={pasting}
@@ -543,6 +563,10 @@
 
   .marked[data-status='Added'] {
     background: color-mix(in srgb, var(--ImGui_Vanilla_Added_Text) 25%, transparent);
+  }
+
+  .text {
+    color: var(--ImGui_FmgRef_Text);
   }
 
   .inline {

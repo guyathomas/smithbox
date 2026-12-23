@@ -104,6 +104,40 @@ async function setup(which: 'params' | 'rows' | 'history', change: object = {}, 
   }
 }
 
+test('the text of the game after the name, and what refers to a row', async () => {
+  const use = { editor: 'param', text: 'Shop / equipId / 5 Bone', command: 'param/select/-1/Shop/5' }
+  const { page, sent, row, lists, mock } = await setup(
+    'rows',
+    {},
+    {
+      'param/references/text-of-row': () => 'text/select/English/item/11.fmg/1',
+      'param/references/uses': () => [use],
+      'project/navigate': () => null,
+    },
+  )
+  lists.rows['param/rows'] = [
+    { id: 11, cells: ['1', 'Wolf', '', 'Lone Wolf'] },
+    { id: 12, cells: ['2', 'Dog'] },
+  ]
+  lists.changed(mock)
+  await expect.element(row('Lone Wolf')).toHaveTextContent('1 Wolf <Lone Wolf>')
+  await expect.element(row('Dog')).toHaveTextContent('2 Dog')
+
+  const goTo = page.getByRole('menuitem', { name: 'PARAM_RowDecorator_Action_Go_To_Text' })
+  await row('Lone Wolf').click({ button: 'right' })
+  await goTo.click()
+  await vi.waitFor(() => expect(sent('project/navigate')).toEqual(['text/select/English/item/11.fmg/1']))
+  expect(sent('param/references/text-of-row')).toEqual([11])
+
+  await row('Dog').click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'PARAM_RowWindow_Context_Search_Header' }).click()
+  expect(goTo.query()).toBeNull()
+  await page.getByRole('menuitem', { name: 'PARAM_ReverseLookup_Search_for_References' }).click()
+  await page.getByRole('button', { name: use.text }).click()
+  expect(sent('param/references/uses')).toEqual([{ param: 'NpcParam', id: 2 }])
+  await vi.waitFor(() => expect(sent('project/navigate')).toHaveLength(2))
+})
+
 test('a search that fails keeps every param and says why', async () => {
   const { page, row } = await setup('params', { search: 'param (', searchError: 'missing )' })
   await expect.element(page.getByRole('alert')).toHaveTextContent('PARAM_SE_Error_Search_Header missing )')
@@ -384,13 +418,15 @@ test('of a table group: the chance of each row, and Delete stays in the group', 
     { 'param/table/delete-rows': () => null },
   )
   lists.rows['param/rows'] = [
-    { id: 11, cells: ['1', 'Wolf', '3', '100.000%', 'Weight 3'] },
+    { id: 11, cells: ['1', 'Wolf', '3', '100.000%', 'Weight 3', 'Lone Wolf'] },
     { id: 12, cells: ['1', 'Dog', '0', '0%', 'Weight 0'] },
   ]
   lists.changed(mock)
   await expect.element(page.getByText('PARAM_RowWindow_Col_Chance')).toBeVisible()
   await expect.element(row('Wolf').getByText('100.000%')).not.toHaveClass('never')
   await expect.element(row('Dog').getByText('0%')).toHaveClass('never')
+  await expect.element(row('Wolf')).toHaveTextContent('1 Wolf <Lone Wolf> 3 100.000%')
+  await expect.element(row('Dog')).toHaveTextContent('1 Dog 0 0%')
   await row('Wolf').click({ button: 'right' })
   await page.getByText('PARAM_RowWindow_Context_Action_Delete').click()
   await vi.waitFor(() => expect(sent('param/table/delete-rows')).toEqual([{ view: 0 }]))

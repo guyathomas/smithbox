@@ -493,8 +493,8 @@ fn chances_as_in_the_csharp() {
             .map(|row| {
                 let cells = cells(row);
                 let about: Vec<_> =
-                    cells[3].split(|c: char| !c.is_ascii_digit()).filter(|part| !part.is_empty()).collect();
-                format!("{} {}", cells[2], about.join(" "))
+                    cells[4].split(|c: char| !c.is_ascii_digit()).filter(|part| !part.is_empty()).collect();
+                format!("{} {}", cells[3], about.join(" "))
             })
             .filter(|chance| chance != " ")
             .collect();
@@ -673,7 +673,7 @@ fn the_group_follows_the_active_row() {
     let args = json!({ "view": 0, "param": world.doc(TABLE), "pinned": true });
     let (list, pinned) = world.open("param/rows", args);
     // It has no chance beside the rows of another group
-    assert_eq!(cells(&pinned[0]), ["200", "Low", "", ""]);
+    assert_eq!(cells(&pinned[0]), ["200", "Low", "", "", ""]);
     world
         .call("list/select", json!({ "list": list, "rows": { "kind": "One", "id": uids[6] }, "mode": "Replace" }))
         .unwrap();

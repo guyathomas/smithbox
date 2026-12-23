@@ -17,6 +17,7 @@ use super::{parsed, pins_changed};
 use crate::assets::ParamAssets;
 use crate::bank::{ParamBanks, ParamDoc};
 use crate::edit_core::{format_field, InputRules, ParamView, ParamViews, ReorderRows, HISTORY};
+use crate::references::RowTexts;
 use crate::search_engine::RowSearch;
 use crate::ui_fields::fields::Fields;
 use crate::ui_tables::{self, Chances};
@@ -107,6 +108,7 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     };
     let Some(doc) = shown(project, view)? else { return Ok(panel) };
     let (found, error) = found(project, args.view, doc, view.row_search())?;
+    panel.docs.extend(searched(project, doc, view.row_search()));
     panel.param = Some(doc.id);
     panel.param_name = doc.name.clone();
     panel.search = view.row_search().to_owned();
@@ -129,6 +131,14 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
         panel.has_chances = Chances::of(project, args.view, doc)?.is_some();
     }
     Ok(panel)
+}
+
+/// The texts that a search for rows looks in.
+fn searched(project: &Project, doc: &ParamDoc, search: &str) -> Vec<DocId> {
+    match search {
+        "" => Vec::new(),
+        _ => RowTexts::searched(project, &doc.name).docs().collect(),
+    }
 }
 
 /// The param whose rows a view shows.
@@ -326,8 +336,9 @@ fn step(project: &mut Project, args: StepRows) -> Result<Option<Changes>> {
     action.map(|action| project.execute(HISTORY, Box::new(action))).transpose()
 }
 
-/// The arguments of the list `param/rows`. The cells of a row are its ID, its name and the value of the field to compare,
-/// when there is one. In a table group whose rows have a weight, its chance and what that is made of come last.
+/// The arguments of the list `param/rows`. The cells of a row are its ID, its name, the value of the field to compare, and
+/// the game's text for the row. The last two are empty or missing when there are none. In a table group whose rows have a
+/// weight, the chance of the row and what that is made of are before the text.
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(default)]
 struct ListArgs {
@@ -353,7 +364,10 @@ impl ListSource for RowList {
                 pins
             }
         };
-        Ok(ListContent { rows, docs: vec![doc.id] })
+        let mut docs = vec![doc.id];
+        docs.extend(RowTexts::shown(project, &doc.name).docs());
+        docs.extend(searched(project, doc, &args.search));
+        Ok(ListContent { rows, docs })
     }
 
     fn rows(&self, project: &Project, args: &Json, ids: &[u32]) -> Result<Vec<ListRow>> {
@@ -371,6 +385,7 @@ impl ListSource for RowList {
             false => None,
         };
         let chances = Chances::of(project, args.view, doc)?;
+        let texts = RowTexts::shown(project, &doc.name);
         let row = |id: &u32| {
             let Some(index) = doc.index(*id) else { return ListRow::gone(*id) };
             let row = &doc.param().rows()[index];
@@ -380,7 +395,14 @@ impl ListSource for RowList {
                 let value = doc.param().value(index, &doc.param().columns()[*column]);
                 cells.push(value.map(|value| format_field(&value, rules)).unwrap_or_default());
             }
-            cells.extend(chances.iter().flat_map(|chances| chances.cells(index, &words)));
+            if let Some(chances) = &chances {
+                cells.resize(3, String::new());
+                cells.extend(chances.cells(index, &words));
+            }
+            if let Some(text) = texts.text(row.id) {
+                cells.resize(cells.len().max(3), String::new());
+                cells.push(text.to_owned());
+            }
             ListRow {
                 vanilla: banks.status(*id),
                 selected: is_shown && view.is_selected(*id),

@@ -21,6 +21,7 @@ impl Part for Variables {}
 
 /// Everything a search looks at. Make a new one for each search, because it also counts the time that patterns take.
 pub struct SearchContext<'a> {
+    pub(super) project: &'a Project,
     pub banks: &'a ParamBanks,
     pub assets: &'a ParamAssets,
     pub texts: Arc<Localization>,
@@ -38,6 +39,7 @@ impl<'a> SearchContext<'a> {
     /// `NotFound` when there is no such view.
     pub fn new(project: &'a Project, view: u32) -> Result<Self> {
         Ok(Self {
+            project,
             banks: project.parts.get()?,
             assets: project.parts.get()?,
             texts: project.shared.get(),

@@ -75,7 +75,7 @@ newView?: string, } | { "kind": "Menu", label: string, tip?: string,
 /**
  * Null for one that only says something. It is grey.
  */
-command: string | null, } | { "kind": "Action", label: string, tip?: string, command: string, args: unknown, } | { "kind": "Pick", label: string, link: unknown, } | { "kind": "Search", label: string, tip?: string, link: unknown, id: number, } | { "kind": "Custom", name: string, data: unknown, };
+command: string | null, } | { "kind": "IsReference" } | { "kind": "Action", label: string, tip?: string, command: string, args: unknown, } | { "kind": "Pick", label: string, link: unknown, } | { "kind": "Search", label: string, tip?: string, link: unknown, id: number, } | { "kind": "Custom", name: string, data: unknown, };
 
 /**
  * How the history list and the undo menu call a step.
