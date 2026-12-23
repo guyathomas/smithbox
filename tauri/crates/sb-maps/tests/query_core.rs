@@ -1259,8 +1259,8 @@ fn without_events(game: ProjectType, map: &MapFile, events: &[usize]) -> std::re
     Ok(read(game, &world.saved(FIRST)))
 }
 
-/// `bb/patrols` has the events Sound "path", and PatrolInfo "path", "path", "PATH", "last" and "path". Its enemies refer
-/// to the patrols 1, 2, 3, 4 and 5.
+/// `bb/patrols` has the events Sound "path", and PatrolInfo "path", "path", "PATH", "last" and "path". Its enemies
+/// refer to the patrols 1, 2, 3, 4 and 5, one each.
 #[test]
 fn events_with_the_same_name_stay_told_apart_after_a_deletion() {
     let game = ProjectType::BB;

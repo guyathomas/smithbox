@@ -1,5 +1,5 @@
 //! The references between the entries of a map file. They are names, which don't always find the same entry after
-//! another one is deleted: one that only differs by case can take its place, and so can the next one with the same name.
+//! another one is deleted: one that only differs by case can take its place, or the next one with the same name.
 //! Events can share a name, and a reference to one has a number: `path {2}` is the second `path`.
 
 use std::collections::{BTreeSet, HashMap};
@@ -153,8 +153,8 @@ impl<'a> Names<'a> {
     }
 }
 
-/// The error of a map that couldn't be written, with everything that refers to entries that aren't there instead of only
-/// the first.
+/// The error of a map that couldn't be written, with all that refers to entries that aren't there instead of the
+/// first alone.
 pub(super) fn explain(file: &MapFile, error: AppError) -> AppError {
     let missing: Vec<_> = file.missing_references().unwrap_or_default().iter().map(ToString::to_string).collect();
     refuse(&missing).err().unwrap_or(error)
