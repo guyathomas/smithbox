@@ -4,11 +4,10 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Now:** wave 1 is complete: the Param Editor works from end to end. Wave 2 and the first part of wave 3 are being written in threads that
-run side by side.
+**Now:** wrapped up on 2026-12-23. No package was begun after that; what was under way is merged or listed under [Not merged](#not-merged).
 
-**Next:** all waves of `waves.md` in order, to the finished port without .NET. The maintainer's checks on Windows come later and hold up
-nothing (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
+**Next:** see "What comes next" in [HANDOVER.md](HANDOVER.md). The maintainer's checks on Windows come later and hold up nothing
+(2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
 
 ## Waves
 
@@ -104,7 +103,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W10 | Models and textures are found when their names are in other case than in the game's list. Tested on Linux only | all loading of models and textures |
 | W11 | With the first viewport: the camera feels as in the C# program (speed, wheel, turning, framing). Dragging an orthographic view with the middle button starts with a jump, as in C# | one line in `controls.rs`, if the jump should go |
 | W12 | An alias file that another program holds open, or that is read-only: the page says so and keeps the change | aliases, enums and names given in other editors |
-| W13 | `Smithbox-Frame-Speed`, which comes with the next pull request of the 3D view, opens and draws on a real card with DX12, and on one with Vulkan . Let it run to the end and send back `Smithbox-Frame-Speed.txt`; "Many textures in one draw" must say right | the whole 3D view: only a card in software on Linux has drawn so far. Below 45 pictures a second at 1080p, renderer-native-surface is needed |
+| W13 | `Smithbox-Frame-Speed`, a download of `tauri.yml` beside the program, opens and draws on a real card with DX12, and on one with Vulkan. Let it run to the end and send back `Smithbox-Frame-Speed.txt`; "Many textures in one draw" must say right | the whole 3D view: only a card in software on Linux has drawn so far. Below 45 pictures a second at 1080p, renderer-native-surface is needed |
 | W14 | Param patches of the C# program show up in the list, and those exported here can be imported there; both use the same folder | patches |
 | W15 | In AC Assembly, dragging in the colour picker changes the swatches at once, and one undo takes the whole drag back | AC Assembly, later colour fields |
 | W16 | With the first viewport: a click, Shift or Ctrl with a click, and a box with Alt select what they should | selecting in the Map, Model and Time Act Editor |
@@ -112,6 +111,11 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W18 | Settings > System > MCP Server, turned on: the status says that it runs at `http://127.0.0.1:22730/mcp`, and the firewall doesn't ask. An assistant connects with "Copy Address", and one with "Copy Command Setup" | all MCP tools |
 | W19 | A project whose params are older than the game: the menu bar says so in one line, and the line goes away after the upgrade | nothing |
 | W20 | In the window of `Smithbox-Frame-Speed`: drag with the right and the left button and compare the feel with the C# program, also at a display scale other than 100% | renderer-presenter |
+| W21 | With the first script editor: text is applied on switching tabs, hiding the panel and Ctrl+S, and not on going to another program and back. Copy, cut and paste whole lines, also from the right-click menu; Find and Replace All with an expression | every script editor |
+| W22 | A German keyboard: `{` with AltGr, then Enter at once. An input method such as Japanese, in a script and in a text field | script editors, Text Editor |
+| W23 | Arabic game text with tags: caret, selection and wrapping | Text Editor |
+| W24 | With the first timeline: drag with Alt and with the middle button; Alt+Tab during a drag takes it back; no window menu or scrolling starts. Sharp at a display scale of 125 % and 150 %. An animation with tens of thousands of keys pans and zooms smoothly | Time Act, Animation and Cutscene Editor |
+| W25 | `cargo test -p sb-process -p ed-projectile` passes on Windows | the link to the running game; the Projectile Editor and casts in time acts |
 
 ### With real game files, for each game you have
 
@@ -164,6 +168,16 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G45 | A character, an object, a part and a map piece, saved without edits, still load in the game | Model Editor |
 | G46 | A Demon's Souls model has the same bytes when saved without edits, and loads after a material was renamed | Model Editor for that game |
 | G47 | The collisions beside models are read, above all those of Dark Souls II, and real binders have the names and layouts of the made-up ones | Model Editor |
+| G48 | Once an editor shows the tools, without EAC: Reload World, Quit Out and reloading characters in Elden Ring, Nightreign, Armored Core VI, Sekiro and Dark Souls III. The table is in `packages/core-game-link.md` | every tool that changes the running game |
+| G49 | Reload World at the title screen, close Smithbox at once, then load a save: the game neither quits nor loads by itself | the same |
+| G50 | One file of each kind in `packages/core-game-read.md`, saved without a change: the Game File Check window stays closed | every save of every editor: a wrong rule holds good files back |
+| G51 | A Dark Souls III project with "Param Save Compression" on "ZSTD [ER:SOTE]": saving a param opens the Game File Check window, and the file stays as it was until Save Anyway. With the setting "Check Saved Files for Game Problems" off it saves | the same |
+| G52 | The sides of a cube map of Bloodborne, Dark Souls III or Sekiro fit together, also in its smaller levels. Can be tried once textures can be seen | reflections in the 3D view |
+| G53 | GPARAM: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-gparam --test gparam_core -- --ignored --nocapture installed` | GPARAM Editor |
+| G54 | Talk scripts: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-esd --test esd_core_whole -- --ignored --nocapture installed` | ESD Editor, links to talk scripts |
+| G55 | Event scripts: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-emevd --test emevd_core -- --ignored --nocapture installed` | EMEVD Editor |
+| G56 | With their pages: a project whose GPARAM, talk scripts or event scripts were saved here opens in the C# program with the same change and comments, and the game shows it. The games to try are in `handover/` | every save of these files |
+| G57 | With the Projectile Editor's page: one bullet and one spell of each game beside the C# program have the same tracks, hits and times. Dark Souls III differs on purpose | Projectile Editor |
 
 ### With the real Oodle library
 
@@ -203,8 +217,13 @@ Last run on Windows that passed: 2026-12-23, #10.
 | The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
 | The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
 | Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
-| The row name tool can't take names from referenced rows and texts yet (Inherit, Proliferate). The backend can, with the task `param/references/take-names`; its window has no buttons for it | param-ui-shell-lists |
 | Settings that have a page but no effect yet: project load log, fonts, Scale by DPI, locking the panels, the search field's minimise button and fixed width, title headers | core-app-host, core-ui-kit, core-shell-ui |
 | Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
 | The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
+| The row name tool's page doesn't offer names from referenced rows and texts; the command `param/references/take-names` is there | param-data-transfer |
+| `vgmstream-cli.exe`, which decodes sounds, isn't in the repository (`*.exe` is ignored by git), so a build made from git can't play or export sounds. The maintainer has to add it (vgmstream r2168) | sound pages, release |
+| A `doc-changed` that comes while the first request for a newly selected object is on its way may be dropped, and a link then stays at "---". Found by reading `ui/src/lib/api/resource.svelte.ts` | core-app-host |
+| A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |
+| The npm package `codemirror` is no longer imported and can go | core-code-editor |
+| The Character Reloader is finished, but no package names it for the pages of the Time Act and Havok Editor, which have it in C# | script-tae-ui-lists, havok pages |
 | References to a renamed map event must follow the new name | map-entities, wave 3 |
