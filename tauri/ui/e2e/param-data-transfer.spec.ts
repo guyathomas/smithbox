@@ -122,6 +122,7 @@ test('with the tools beside the lists', async ({ page }) => {
   }
 
   // Names of the program for this game
+  await choose('The tool to show', 'Rows: Row Names')
   await expect(tools.getByRole('combobox', { name: 'Language: English' })).toBeVisible()
   await picture(page, '1-names-import')
   await tools.getByRole('tab', { name: 'Edit' }).click()
@@ -146,7 +147,7 @@ test('with the tools beside the lists', async ({ page }) => {
   await expect.poll(() => shown(list)).toEqual(original)
 
   // Export some fields, change the text and import it
-  await choose('Tools', 'Data: Data Transfer')
+  await choose('The tool to show', 'Data: Data Transfer')
   await tools.getByRole('tab', { name: 'Export' }).click()
   await button('Clear All').click()
   await tools.getByRole('checkbox', { name: 'Row Name' }).click()

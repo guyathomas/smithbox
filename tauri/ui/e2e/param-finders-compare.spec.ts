@@ -63,8 +63,8 @@ const openEditor = async (page: Page) => {
     fields: page.locator('[data-panel="param/fields@0"]'),
     tools: page.locator('[data-panel^="param/tools"]'),
     choose: async (tool: string) => {
-      await page.getByRole('combobox', { name: /Search & Edit/ }).click()
-      await page.getByRole('option', { name: tool }).click()
+      await page.getByRole('combobox', { name: 'The tool to show' }).click()
+      await page.getByRole('option', { name: `Search & Edit: ${tool}`, exact: true }).click()
     },
   }
 }
@@ -72,7 +72,8 @@ const openEditor = async (page: Page) => {
 test('a search leads to its results', async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
-  const { rows, fields, tools } = await openEditor(page)
+  const { rows, fields, tools, choose } = await openEditor(page)
+  await choose('Search')
   await picture(page, '0-tools')
   await tools.getByRole('tab', { name: 'Field Values' }).click()
   await tools.getByRole('textbox', { name: 'Value' }).fill('95')
