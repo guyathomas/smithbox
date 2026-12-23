@@ -1,0 +1,156 @@
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::Arc;
+
+use parking_lot::Mutex;
+use sb_containers::binder::FileFlags;
+use sb_containers::{BinderFile, DcxType};
+use sb_contract::{AppError, DocId, Result, VanillaStatus};
+use sb_havok::HavokDocument;
+use sb_project::vfs::VfsPath;
+
+use super::container::{is_loose, Container};
+use super::names::is_dcx_name;
+use super::Category;
+use crate::doc_model::Comparison;
+
+/// A binder with Havok files, or a loose file, whose list was read. It has all files of the binder, also those of other
+/// editors.
+#[derive(Debug)]
+pub struct HavokBinder {
+    pub path: VfsPath,
+    /// `c0000` of `/chr/c0000.behbnd.dcx`.
+    pub name: String,
+    /// That of the list it was opened from first.
+    pub category: Category,
+    /// The document that is unsaved when files were added, removed, renamed or compressed in another way.
+    pub id: DocId,
+    pub(super) entries: Arc<Vec<BinderEntry>>,
+    /// Where the contents of the files are, also of files that were deleted.
+    pub(super) stored: HashMap<u32, Stored>,
+    pub(super) open: BTreeMap<u32, DocId>,
+    pub(super) version: u64,
+    pub(super) statuses: Option<HashMap<String, VanillaStatus>>,
+    pub(super) originals: HashMap<u32, Original>,
+}
+
+/// A file in a binder.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BinderEntry {
+    /// An id of the project. A file keeps it when it is renamed, and when its deletion is undone.
+    pub uid: u32,
+    /// As in the binder, mostly with a folder: `N:\GR\data\...\c0000.hkx`.
+    pub name: Arc<str>,
+    /// That of the binder.
+    pub id: i32,
+    pub(super) flags: FileFlags,
+    pub(super) binder_compression: DcxType,
+    /// How the content is to be compressed. `None` for the way it is.
+    pub(super) compression: Option<DcxType>,
+}
+
+/// Where the content of a file is.
+#[derive(Debug, Clone)]
+pub(super) enum Stored {
+    /// In the binder on the disk, under this name. There can be several with it.
+    Disk { name: Arc<str>, nth: usize },
+    /// Added, or deleted and that was saved. It may not be compressed yet, although it has to be.
+    Memory(Arc<[u8]>),
+}
+
+/// The game's copy of an open file.
+#[derive(Debug)]
+pub(super) struct Original {
+    /// `None` when the game doesn't have the file.
+    pub document: Option<Arc<HavokDocument>>,
+    /// The last comparison, for the state of the document with this number.
+    pub comparison: Mutex<Option<(u64, Arc<Comparison>)>>,
+}
+
+/// The files of a container as entries, without ids of the project.
+pub(super) fn read_entries(container: &Container) -> Vec<(BinderEntry, Stored)> {
+    let mut seen: HashMap<Arc<str>, usize> = HashMap::new();
+    let entry = |file: &BinderFile| {
+        let name: Arc<str> = file.name.as_deref().unwrap_or_default().into();
+        let count = seen.entry(name.clone()).or_default();
+        let stored = Stored::Disk { name: name.clone(), nth: *count };
+        *count += 1;
+        let entry = BinderEntry {
+            uid: 0,
+            name,
+            id: file.id,
+            flags: file.flags,
+            binder_compression: file.compression_type,
+            compression: None,
+        };
+        (entry, stored)
+    };
+    container.files().iter().map(entry).collect()
+}
+
+/// Where the files of a container are in it, by name. Several can have the same one.
+pub(super) fn places(container: &Container) -> HashMap<&str, Vec<usize>> {
+    let mut places: HashMap<&str, Vec<usize>> = HashMap::with_capacity(container.files().len());
+    for (index, file) in container.files().iter().enumerate() {
+        places.entry(file.name.as_deref().unwrap_or_default()).or_default().push(index);
+    }
+    places
+}
+
+impl BinderEntry {
+    pub fn is_compressed(&self) -> bool {
+        is_dcx_name(&self.name)
+    }
+}
+
+impl HavokBinder {
+    /// The files that a category lists, in the order of the binder. Of several with the same name it is the first.
+    pub fn files(&self, category: Category) -> impl Iterator<Item = &BinderEntry> {
+        let mut seen = HashSet::new();
+        let listed = move |entry: &&BinderEntry| {
+            category.lists(self.path.as_str(), &entry.name) && seen.insert(entry.name.clone())
+        };
+        self.entries.iter().filter(listed)
+    }
+
+    pub fn file(&self, file: u32) -> Option<&BinderEntry> {
+        self.entries.iter().find(|entry| entry.uid == file)
+    }
+
+    /// The first file with this name.
+    pub fn find(&self, name: &str) -> Option<&BinderEntry> {
+        self.entries.iter().find(|entry| &*entry.name == name)
+    }
+
+    /// The document of a file, if it is open.
+    pub fn doc(&self, file: u32) -> Option<DocId> {
+        self.open.get(&file).copied()
+    }
+
+    /// Goes up when the list of files changes.
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
+    /// Demon's Souls and Dark Souls: a file of its own instead of a binder.
+    pub fn is_loose(&self) -> bool {
+        is_loose(&self.path)
+    }
+
+    pub(super) fn existing(&self, file: u32) -> Result<&BinderEntry> {
+        self.file(file).ok_or_else(gone)
+    }
+
+    /// `/chr/c0000.behbnd.dcx : N:\...\c0000.hkx`, as in the list of unsaved files.
+    pub(super) fn title(&self, entry: &BinderEntry) -> String {
+        format!("{} : {}", self.path, entry.name)
+    }
+
+    /// The files of the list whose documents are open.
+    pub(super) fn open_files(&self) -> impl Iterator<Item = (&BinderEntry, DocId)> {
+        self.entries.iter().filter_map(|entry| Some((entry, self.doc(entry.uid)?)))
+    }
+}
+
+pub(super) fn gone() -> AppError {
+    AppError::not_found("The file isn't in the binder any more")
+}

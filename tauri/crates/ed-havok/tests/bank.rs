@@ -1,0 +1,801 @@
+//! `tests/fixtures/bank` is made by `parity-app/Generators/HavokBankFiles.cs`: a small project of Sekiro, and what C# saves
+//! after lists of commands.
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
+use std::sync::Arc;
+
+use ed_havok::bank::{
+    binder_status, export, load_original, open_binder, open_file, refresh_statuses, set_object_name, Category,
+    Clipboard, FileChange, From, HavokBank, HavokEditor, Source, BEHAVIOR, HAVOK,
+};
+use ed_havok::doc_model::{Draft, HavokAction, HavokDocs, Place};
+use sb_containers::binder::FileFlags;
+use sb_containers::{BinderFile, Bnd4, Bxf4, DcxType};
+use sb_contract::*;
+use sb_edit::Edit;
+use sb_havok::{profile, HavokDocument, Value};
+use sb_io::SoulsFile;
+use sb_project::project_model::ProjectModel;
+use sb_project::vfs::{english, ProjectFiles, VfsPath};
+use sb_settings::Settings;
+use serde::Deserialize;
+
+/// Where the changes of the lists go, and those of the files: C# has no history for what the test does to the files.
+const LIST: HistoryId = HistoryId { editor: HAVOK, view: 0 };
+const FILE: HistoryId = HistoryId { editor: HAVOK, view: 1 };
+
+const BEHAVIORS: &str = "/chr/c0000.behbnd.dcx";
+const CHARACTERS: &str = "/chr/c0000.chrbnd.dcx";
+const COLLISIONS: &str = "/map/m10/m10.hkxbhd";
+const LOOSE: &str = "/map/m10/h0000.hkx";
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Fixture {
+    files: BTreeMap<String, String>,
+    cases: Vec<Case>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Case {
+    name: String,
+    binder: String,
+    commands: Vec<String>,
+    states: Vec<Vec<String>>,
+    statuses: BTreeMap<String, String>,
+}
+
+fn fixture() -> Fixture {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/bank/cases.json");
+    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
+}
+
+fn from_base64(text: &str) -> Vec<u8> {
+    let letters = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let value = |letter: u8| letters.iter().position(|l| *l == letter).unwrap() as u32;
+    let mut data = Vec::new();
+    for group in text.trim_end_matches('=').as_bytes().chunks(4) {
+        let bits = group.iter().fold(0, |bits, letter| bits << 6 | value(*letter)) << (6 * (4 - group.len()));
+        data.extend_from_slice(&bits.to_be_bytes()[1..group.len()]);
+    }
+    data
+}
+
+fn path(text: &str) -> VfsPath {
+    VfsPath::new(text).unwrap()
+}
+
+fn category(binder: &str) -> Category {
+    if binder.starts_with("/map") {
+        Category::Map_Collision
+    } else {
+        Category::Character
+    }
+}
+
+/// A project in a folder of its own.
+struct World {
+    host: Arc<Host>,
+    id: ProjectId,
+    folder: PathBuf,
+}
+
+impl World {
+    fn new(files: &BTreeMap<String, Vec<u8>>) -> Self {
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        let name = format!("havok-bank-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
+        let folder = std::env::temp_dir().join(name);
+        for part in ["game", "project"] {
+            fs::create_dir_all(folder.join(part)).unwrap();
+        }
+        for (path, data) in files {
+            fs::create_dir_all(folder.join(path).parent().unwrap()).unwrap();
+            fs::write(folder.join(path), data).unwrap();
+        }
+        let mut registry = Registry::default();
+        sb_edit::register(&mut registry);
+        registry.module("ed-havok/bank", ed_havok::bank::register);
+        let host = Host::new(Shared::default(), registry);
+        // For the texts, too
+        sb_settings::load_from(&host.shared, &folder.join("settings"));
+        let descriptor = Descriptor {
+            project_type: ProjectType::SDT,
+            project_path: folder.join("project").display().to_string(),
+            data_path: folder.join("game").display().to_string(),
+            ..Descriptor::default()
+        };
+        let fill = |project: &mut Project| {
+            let settings = project.shared.get::<Settings>();
+            let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
+            project.parts.insert(model.files.clone());
+            project.parts.insert(model);
+            Ok(())
+        };
+        let id = host.add_project(fill).unwrap();
+        let world = Self { host, id, folder };
+        HavokEditor::Havok.load(&world.cx()).unwrap();
+        world
+    }
+
+    /// The project of the fixture.
+    fn of_fixture() -> Self {
+        Self::new(&fixture().files.iter().map(|(path, data)| (path.clone(), from_base64(data))).collect())
+    }
+
+    fn cx(&self) -> TaskContext {
+        TaskContext::detached(&self.host, Some(self.id))
+    }
+
+    fn edit<R>(&self, edit: impl FnOnce(&mut Project) -> Result<R>) -> R {
+        self.host.edit_project(self.id, edit).unwrap()
+    }
+
+    fn read<R>(&self, read: impl FnOnce(&Project, &HavokBank) -> R) -> R {
+        self.host.read_project(self.id, |project| Ok(read(project, project.parts.get::<HavokBank>()?))).unwrap()
+    }
+
+    fn open(&self, binder: &str) {
+        open_binder(&self.cx(), Some(LIST), category(binder), &path(binder)).unwrap();
+    }
+
+    /// The first file with that name.
+    fn uid(&self, binder: &str, file: &str) -> u32 {
+        self.read(|_, bank| bank.binder(&path(binder)).unwrap().find(file).unwrap_or_else(|| panic!("{file}")).uid)
+    }
+
+    fn read_files(&self) -> ProjectFiles {
+        self.host.read_project(self.id, |project| project.parts.get::<ProjectFiles>().cloned()).unwrap()
+    }
+
+    fn names(&self, binder: &str) -> Vec<String> {
+        self.read(|_, bank| {
+            let binder = bank.binder(&path(binder)).unwrap();
+            binder.files(binder.category).map(|entry| entry.name.to_string()).collect()
+        })
+    }
+
+    /// Opens a file and gives its first variant another name.
+    fn rename_variant(&self, uid: u32, name: &str) -> DocId {
+        let doc = open_file(&self.cx(), None, uid).unwrap();
+        self.edit(|project| {
+            let shared = project.parts.get::<HavokDocs>()?.get(doc)?.shared();
+            let mut draft = Draft::new(&shared);
+            let variant = first_variant(&shared);
+            draft.set_field(&variant, "name", name)?;
+            let action = HavokAction::new(Description::new("edit"), doc, draft.finish()?);
+            project.execute(FILE, Box::new(action)).map(drop)
+        });
+        doc
+    }
+
+    fn change(&self, binder: &str, change: FileChange) -> Result<Vec<u32>> {
+        change.execute(&self.cx(), LIST, &path(binder))
+    }
+
+    fn save(&self, scope: SaveScope) -> SaveReport {
+        HavokEditor::Havok.save(&self.cx(), scope).unwrap()
+    }
+
+    fn undo(&self) {
+        self.edit(|project| project.undo(LIST).map(drop));
+    }
+
+    fn redo(&self) {
+        self.edit(|project| project.redo(LIST).map(drop));
+    }
+
+    fn unsaved(&self) -> Vec<String> {
+        self.read(|project, _| HavokEditor::Havok.unsaved(project).into_iter().map(|file| file.name).collect())
+    }
+
+    /// The files of a binder of the project on the disk.
+    fn saved(&self, binder: &str) -> Vec<BinderFile> {
+        let on_disk = |path: &str| fs::read(self.folder.join(format!("project{path}"))).unwrap();
+        if binder.ends_with("bhd") {
+            let data = binder.replace(".hkxbhd", ".hkxbdt");
+            return Bxf4::read(&on_disk(binder), &on_disk(&data)).unwrap().files;
+        }
+        if binder.contains(".hkx") {
+            return vec![BinderFile::new(FileFlags::FLAG1, 0, None, on_disk(binder))];
+        }
+        let data = on_disk(binder);
+        let plain = sb_containers::unwrap_dcx(&data, &Default::default()).unwrap().0;
+        Bnd4::from_bytes(&plain).unwrap().files
+    }
+
+    /// How the saved files compare with those of the game.
+    fn statuses(&self, binder: &str) -> BTreeMap<String, String> {
+        let binder = path(binder);
+        for _ in 0..2000 {
+            let files = self.read_files();
+            if self.read(|_, bank| bank.binder(&binder).unwrap().needs_statuses(&files)) {
+                refresh_statuses(&self.cx(), &binder).unwrap();
+            }
+            let statuses: BTreeMap<_, _> = self.read(|_, bank| {
+                let binder = bank.binder(&binder).unwrap();
+                let entries = binder.files(binder.category);
+                entries.map(|entry| (entry.name.to_string(), binder.status(&files, entry.uid))).collect()
+            });
+            if !statuses.values().any(|status| *status == VanillaStatus::None) {
+                return statuses.into_iter().map(|(name, status)| (name, format!("{status:?}"))).collect();
+            }
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        panic!("{binder}: no statuses");
+    }
+
+    fn described(&self, binder: &str) -> Vec<String> {
+        self.saved(binder).iter().map(describe).collect()
+    }
+
+    /// Runs a command of the fixture. The answer is what the generator notes.
+    fn run(&self, binder: &str, command: &str, edits: &mut u32) -> Vec<String> {
+        let (verb, rest) = command.split_once(' ').unwrap_or((command, ""));
+        let uids = |names: &str| names.split('|').map(|name| self.uid(binder, name)).collect::<Vec<_>>();
+        let change = match verb {
+            "edit" => {
+                self.rename_variant(self.uid(binder, rest), &format!("edit {edits}"));
+                *edits += 1;
+                None
+            }
+            "paste" => {
+                let (names, from) = rest.split_once(" from ").unwrap_or((rest, binder));
+                open_binder(&self.cx(), None, category(from), &path(from)).unwrap();
+                let uids: Vec<_> = names
+                    .split('|')
+                    .filter_map(|name| self.read(|_, bank| Some(bank.binder(&path(from))?.find(name)?.uid)))
+                    .collect();
+                // C# also "pastes" names that aren't in the binder, without effect
+                (!uids.is_empty())
+                    .then(|| FileChange::Paste(self.read(|_, bank| Clipboard::copy(bank, &uids)).unwrap()))
+            }
+            "delete" => Some(FileChange::Delete(uids(rest))),
+            "rename" => {
+                let (file, name) = rest.split_once(" to ").unwrap();
+                Some(FileChange::Rename { file: self.uid(binder, file), name: name.to_owned() })
+            }
+            "insert" => Some(FileChange::Insert(rest.split('|').map(|name| (name.to_owned(), vanilla())).collect())),
+            "compress" => Some(FileChange::Compress(uids(rest))),
+            "recompress" => {
+                let (names, kind) = rest.split_once(' ').unwrap();
+                Some(FileChange::Recompress(uids(names), serde_json::from_value(kind.into()).unwrap()))
+            }
+            "undo" => {
+                self.undo();
+                None
+            }
+            "redo" => {
+                self.redo();
+                None
+            }
+            "save" => {
+                let report = self.save(SaveScope::All);
+                assert!(report.warnings.is_empty(), "{:?}", report.warnings);
+                assert!(self.unsaved().is_empty(), "{:?}", self.unsaved());
+                return self.described(binder);
+            }
+            _ => panic!("{command}"),
+        };
+        if let Some(change) = change {
+            self.change(binder, change).unwrap();
+        }
+        // C# has one entry for each name
+        let mut names = self.names(binder);
+        let mut seen = std::collections::HashSet::new();
+        names.retain(|name| seen.insert(name.clone()));
+        names
+    }
+}
+
+impl Drop for World {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.folder);
+    }
+}
+
+fn first_variant(document: &HavokDocument) -> Place {
+    Place::parse(document, document.root, "namedVariants[0]").unwrap()
+}
+
+/// The file that the generator inserts.
+fn vanilla() -> Vec<u8> {
+    let files = fixture().files;
+    let binder = sb_containers::decompress(&from_base64(&files[&format!("game{BEHAVIORS}")])).unwrap().0;
+    Bnd4::from_bytes(&binder).unwrap().files.swap_remove(0).bytes
+}
+
+fn hash(data: &[u8]) -> u32 {
+    data.iter().fold(2_166_136_261u32, |hash, byte| (hash ^ u32::from(*byte)).wrapping_mul(16_777_619))
+}
+
+fn describe(file: &BinderFile) -> String {
+    let (plain, compression) = match sb_containers::is_dcx(&file.bytes) {
+        true => sb_containers::decompress(&file.bytes).unwrap(),
+        false => (file.bytes.clone(), DcxType::None),
+    };
+    let name_of = |kind| serde_json::to_value::<DcxType>(kind).unwrap().as_str().unwrap().to_owned();
+    let (kind, compression) = (name_of(file.compression_type), name_of(compression));
+    let name = file.name.as_deref().unwrap_or_default();
+    format!("{name}|{}|{}|{kind}|{compression}|{:08x}", file.id, file.flags.bits(), hash(&plain))
+}
+
+#[test]
+fn as_csharp() {
+    let fixture = fixture();
+    let files: BTreeMap<_, _> = fixture.files.iter().map(|(path, data)| (path.clone(), from_base64(data))).collect();
+    let check = |case: &Case| {
+        let world = World::new(&files);
+        world.open(&case.binder);
+        let mut edits = 0;
+        for (number, (command, expected)) in case.commands.iter().zip(&case.states).enumerate() {
+            let state = world.run(&case.binder, command, &mut edits);
+            assert_eq!(state, *expected, "{}, {number}: {command}\n{:#?}", case.name, case.commands);
+        }
+        assert_eq!(world.statuses(&case.binder), case.statuses, "{}", case.name);
+    };
+    std::thread::scope(|scope| {
+        for cases in fixture.cases.chunks(fixture.cases.len().div_ceil(4)) {
+            scope.spawn(move || cases.iter().for_each(check));
+        }
+    });
+}
+
+fn havok_fixture(name: &str) -> Vec<u8> {
+    fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("../sb-havok/tests/fixtures/tagfile").join(name)).unwrap()
+}
+
+/// A binder of the project with these files, uncompressed.
+fn binder(files: &[(&str, Vec<u8>)]) -> Vec<u8> {
+    let file = |(id, (name, data)): (usize, &(&str, Vec<u8>))| {
+        BinderFile::new(FileFlags::FLAG1, id as i32, Some((*name).to_owned()), data.clone())
+    };
+    Bnd4 { files: files.iter().enumerate().map(file).collect(), ..Bnd4::default() }.to_bytes().unwrap()
+}
+
+/// The name of the first variant in the saved file.
+fn saved_name(world: &World, binder: &str, file: &str) -> String {
+    let found = world.saved(binder).into_iter().find(|saved| saved.name.as_deref() == Some(file)).unwrap();
+    let plain = sb_containers::unwrap_dcx(&found.bytes, &Default::default()).unwrap().0.into_owned();
+    name_in(&HavokDocument::read(&plain, &profile::SDT, None).unwrap())
+}
+
+fn name_in(document: &HavokDocument) -> String {
+    let name = first_variant(document).field(document, "name").unwrap().value(document);
+    match name {
+        Some(Value::String(text)) => text.unwrap_or_default().to_string(),
+        other => panic!("{other:?}"),
+    }
+}
+
+/// Sets up a binder with paths as they are in the games.
+const PLAYER: &str = "/chr/c0000.behbnd.dcx";
+const GRAPH: &str = r"N:\NTC\data\Target\INTERROOT_win64\action\c0000\Export\Behaviors\c0000.hkx";
+const SCRIPT: &str = r"N:\NTC\data\Target\INTERROOT_win64\action\c0000\Export\Characters\c0000.hkx";
+
+fn player() -> World {
+    let names = [GRAPH, SCRIPT, "events.txt"];
+    let files = names.map(|name| (name, if name.ends_with("txt") { b"events".to_vec() } else { vanilla() }));
+    World::new(&[(format!("project{PLAYER}"), binder(&files)), (format!("game{PLAYER}"), binder(&files))].into())
+}
+
+#[test]
+fn names_with_folders() {
+    let world = player();
+    world.open(PLAYER);
+    let copied = [GRAPH, SCRIPT, "events.txt"].map(|name| world.uid(PLAYER, name));
+    let clipboard = world.read(|_, bank| Clipboard::copy(bank, &copied)).unwrap();
+    let pasted = world.change(PLAYER, FileChange::Paste(clipboard)).unwrap();
+    let inserted = FileChange::Insert(vec![(r"C:\Temp\c0000.hkx".to_owned(), vanilla())]);
+    world.change(PLAYER, inserted).unwrap();
+    world.change(PLAYER, FileChange::Rename { file: pasted[0], name: " c9999 ".to_owned() }).unwrap();
+    world.save(SaveScope::All);
+
+    let folder = |file: &str, name: &str| file.replace("c0000.hkx", name);
+    let expected = [
+        GRAPH.to_owned(),
+        SCRIPT.to_owned(),
+        "events.txt".to_owned(),
+        folder(GRAPH, "c9999.hkx"),
+        folder(SCRIPT, "c0000_1.hkx"),
+        "events_1.txt".to_owned(),
+        "c0000.hkx".to_owned(),
+    ];
+    let saved = world.saved(PLAYER);
+    assert_eq!(saved.iter().map(|file| file.name.clone().unwrap()).collect::<Vec<_>>(), expected);
+    assert_eq!(saved.iter().map(|file| file.id).collect::<Vec<_>>(), [0, 1, 2, 3, 4, 5, 6]);
+}
+
+#[test]
+fn refused_changes() {
+    let mut files: BTreeMap<_, _> = fixture().files.into_iter().map(|(p, data)| (p, from_base64(&data))).collect();
+    files.insert("project/chr/c1000.behbnd.dcx".to_owned(), binder(&[]));
+    let world = World::new(&files);
+    world.open(CHARACTERS);
+    let file = world.uid(CHARACTERS, "a.hkx");
+    let refused = |binder: &str, change: FileChange| {
+        let error = world.change(binder, change).unwrap_err();
+        assert!(world.unsaved().is_empty());
+        error
+    };
+    for name in ["", "  ", "a/b", r"a\b", "a:b", "B"] {
+        let error = refused(CHARACTERS, FileChange::Rename { file, name: name.to_owned() });
+        assert_eq!(error.code, ErrorCode::Refused, "{name}: {error:?}");
+    }
+    // Oodle isn't here
+    refused(CHARACTERS, FileChange::Recompress(vec![file], DcxType::DcxKrak));
+    assert_eq!(refused(CHARACTERS, FileChange::Delete(vec![9999])).code, ErrorCode::NotFound);
+    assert!(world.change(CHARACTERS, FileChange::Rename { file, name: "a".to_owned() }).unwrap().is_empty());
+    assert!(world.read(|project, _| project.docs_in_history().is_empty()));
+
+    world.open(LOOSE);
+    assert_eq!(refused(LOOSE, FileChange::Insert(vec![("a.hkx".to_owned(), vanilla())])).code, ErrorCode::Refused);
+    world.open("/chr/c1000.behbnd.dcx");
+    let insert = FileChange::Insert(vec![("a.hkx".to_owned(), vanilla())]);
+    assert_eq!(refused("/chr/c1000.behbnd.dcx", insert).code, ErrorCode::Refused);
+    let missing = open_binder(&world.cx(), Some(LIST), Category::Character, &path("/chr/c2000.behbnd.dcx"));
+    assert_eq!(missing.unwrap_err().code, ErrorCode::NotFound);
+}
+
+/// Other editors and programs save into the same binders.
+#[test]
+fn what_others_saved_stays() {
+    let world = player();
+    world.open(PLAYER);
+    let file =
+        |name: &str, id: i32, data: &[u8]| BinderFile::new(FileFlags::FLAG1, id, Some(name.to_owned()), data.to_vec());
+    let save_elsewhere = |change: &dyn Fn(&mut Vec<BinderFile>)| {
+        let mut files = world.saved(PLAYER);
+        change(&mut files);
+        let data = Bnd4 { files, ..Bnd4::default() }.to_bytes().unwrap();
+        fs::write(world.folder.join(format!("project{PLAYER}")), data).unwrap();
+    };
+    let contents = || -> Vec<(String, usize)> {
+        let short = |name: &str| name.rsplit('\\').next().unwrap().to_owned();
+        world.saved(PLAYER).iter().map(|file| (short(file.name.as_deref().unwrap()), file.bytes.len())).collect()
+    };
+    let havok = vanilla().len();
+
+    // Only a file changed here
+    world.rename_variant(world.uid(PLAYER, GRAPH), "vanillA");
+    save_elsewhere(&|files| {
+        files[2].bytes = b"other events".to_vec();
+        files.insert(0, file("first.txt", 9, b"1"));
+    });
+    world.save(SaveScope::All);
+    let expected = [("first.txt", 1), ("c0000.hkx", havok), ("c0000.hkx", havok), ("events.txt", 12)];
+    assert_eq!(contents(), expected.map(|(name, size)| (name.to_owned(), size)));
+    assert_eq!(saved_name(&world, PLAYER, GRAPH), "vanillA");
+    assert_eq!(saved_name(&world, PLAYER, SCRIPT), "vanilla");
+
+    // The list too
+    world.change(PLAYER, FileChange::Delete(vec![world.uid(PLAYER, SCRIPT)])).unwrap();
+    save_elsewhere(&|files| {
+        files[0].bytes = b"22".to_vec();
+        files.push(file("last.txt", 10, b"333"));
+    });
+    world.save(SaveScope::All);
+    let expected = [("c0000.hkx", havok), ("events.txt", 12), ("first.txt", 2), ("last.txt", 3)];
+    assert_eq!(contents(), expected.map(|(name, size)| (name.to_owned(), size)));
+    world.undo();
+    world.save(SaveScope::All);
+    let expected = [("c0000.hkx", havok), ("c0000.hkx", havok), ("events.txt", 12), ("first.txt", 2), ("last.txt", 3)];
+    assert_eq!(contents(), expected.map(|(name, size)| (name.to_owned(), size)));
+}
+
+/// Two views of one binder have a history each.
+#[test]
+fn steps_of_two_views() {
+    let world = World::of_fixture();
+    world.open(CHARACTERS);
+    let other = HistoryId { editor: HAVOK, view: 7 };
+    let [a, b, c] = ["a.hkx", "b.hkx", "sub/c.hkx"].map(|name| world.uid(CHARACTERS, name));
+    let rename = |file: u32, name: &str| FileChange::Rename { file, name: name.to_owned() };
+    let in_other = |change: FileChange| change.execute(&world.cx(), other, &path(CHARACTERS)).unwrap();
+    let is = |expected: &[&str]| assert_eq!(world.names(CHARACTERS), expected);
+
+    world.change(CHARACTERS, rename(a, "x")).unwrap();
+    in_other(FileChange::Delete(vec![b]));
+    let insert = FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())]);
+    world.change(CHARACTERS, insert).unwrap();
+    in_other(rename(c, "y"));
+    is(&["x.hkx", "sub/y.hkx", "sub/new.hkx"]);
+    world.undo();
+    is(&["x.hkx", "sub/y.hkx"]);
+    world.undo();
+    is(&["a.hkx", "sub/y.hkx"]);
+    world.save(SaveScope::All);
+    world.edit(|project| project.undo(other).map(drop));
+    world.edit(|project| project.undo(other).map(drop));
+    is(&["a.hkx", "b.hkx", "sub/c.hkx"]);
+    world.redo();
+    world.redo();
+    is(&["x.hkx", "b.hkx", "sub/c.hkx", "sub/new.hkx"]);
+    world.save(SaveScope::All);
+    let names: Vec<_> = world.saved(CHARACTERS).into_iter().map(|file| file.name.unwrap()).collect();
+    assert_eq!(names, ["x.hkx", "b.hkx", "sub/c.hkx", "sub/new.hkx"]);
+}
+
+#[test]
+fn closes_what_nothing_needs() {
+    let world = World::of_fixture();
+    let is_open = |binder: &str| world.read(|_, bank| bank.binder(&path(binder)).is_some());
+    let documents = || world.read(|project, _| project.parts.get::<HavokDocs>().map_or(0, |docs| docs.iter().len()));
+    world.open(CHARACTERS);
+    open_file(&world.cx(), Some(LIST), world.uid(CHARACTERS, "a.hkx")).unwrap();
+    open_file(&world.cx(), Some(LIST), world.uid(CHARACTERS, "b.hkx")).unwrap();
+    world.open(CHARACTERS);
+    assert_eq!(documents(), 1, "only the file that the view shows");
+    world.open(BEHAVIORS);
+    assert!(is_open(BEHAVIORS) && !is_open(CHARACTERS));
+    assert_eq!(documents(), 0);
+
+    // One with an unsaved change stays, and with one that can be undone
+    world.rename_variant(world.uid(BEHAVIORS, "c0000.hkx"), "x");
+    world.open(CHARACTERS);
+    assert!(is_open(BEHAVIORS));
+    world.save(SaveScope::All);
+    world.open(CHARACTERS);
+    assert!(is_open(BEHAVIORS) && documents() == 1);
+
+    // One that another view shows stays
+    let other = HistoryId { editor: HAVOK, view: 3 };
+    open_binder(&world.cx(), Some(other), Category::Map_Collision, &path(COLLISIONS)).unwrap();
+    world.open(LOOSE);
+    assert!(is_open(COLLISIONS) && is_open(LOOSE) && !is_open(CHARACTERS));
+    world.edit(|project| {
+        project.parts.get_mut::<HavokBank>()?.show(other, None);
+        Ok(())
+    });
+    world.open(LOOSE);
+    assert!(!is_open(COLLISIONS));
+
+    HavokEditor::Havok.load(&world.cx()).unwrap();
+    assert_eq!((world.read(|_, bank| bank.binders().len()), documents()), (0, 0));
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn saves_of_a_view() {
+    let world = World::of_fixture();
+    let current = SaveScope::Current { view: LIST.view };
+    let error = HavokEditor::Havok.save(&world.cx(), current).unwrap_err();
+    assert_eq!(error.code, ErrorCode::Refused);
+    sb_edit::automatic_save(|| HavokEditor::Havok.save(&world.cx(), current)).unwrap();
+
+    world.open(CHARACTERS);
+    world.rename_variant(world.uid(CHARACTERS, "a.hkx"), "x");
+    world.open(BEHAVIORS);
+    world.rename_variant(world.uid(BEHAVIORS, "c0000.hkx"), "y");
+    let titles = [format!("{BEHAVIORS} : c0000.hkx"), format!("{CHARACTERS} : a.hkx")];
+    assert_eq!(world.unsaved(), titles);
+    world.save(current);
+    assert_eq!(world.unsaved(), titles[1..]);
+    assert_eq!(saved_name(&world, BEHAVIORS, "c0000.hkx"), "y");
+    // Nothing else is unsaved in this binder
+    assert!(HavokEditor::Havok.save(&world.cx(), current).is_err(), "no file is selected");
+    open_file(&world.cx(), Some(LIST), world.uid(BEHAVIORS, "c0000.hkx")).unwrap();
+    let on_disk = world.folder.join(format!("project{BEHAVIORS}"));
+    fs::remove_file(&on_disk).unwrap();
+    world.save(current);
+    assert!(!on_disk.exists(), "an unmodified file was saved");
+
+    // Unless the user wants that
+    world.host.shared.update::<Settings, _>(|all| all.havok_editor.HavokEditor_Allow_Unmodified_Save = true);
+    world.save(current);
+    assert!(on_disk.exists());
+    world.edit(|project| {
+        HavokEditor::Havok.mark_unsaved(project);
+        Ok(())
+    });
+    assert_eq!(world.unsaved(), titles);
+    world.save(SaveScope::All);
+    assert!(world.unsaved().is_empty());
+}
+
+/// A class that a tagfile of the game can't hold, since its hash isn't known.
+fn unwritable(draft: &Draft) -> sb_havok::Record {
+    let types = profile::SDT.registry().types();
+    let known = |ty: &sb_havok::reflection::Type| {
+        ty.kind() == sb_havok::reflection::TypeKind::Record && ty.hash.is_none() && ty.is_a("hkReferencedObject")
+    };
+    let mut records = types.filter(known).filter_map(|ty| draft.record(&ty.identity).ok());
+    records.next().expect("a class without a hash")
+}
+
+#[test]
+fn a_file_that_cannot_be_written() {
+    let world = World::of_fixture();
+    world.open(CHARACTERS);
+    let [a, b] = ["a.hkx", "b.hkx"].map(|name| world.uid(CHARACTERS, name));
+    let doc = open_file(&world.cx(), None, a).unwrap();
+    world.edit(|project| {
+        let shared = project.parts.get::<HavokDocs>()?.get(doc)?.shared();
+        let mut draft = Draft::new(&shared);
+        let record = unwritable(&draft);
+        let object = draft.add(record);
+        draft.set_field(&first_variant(&shared), "variant", Value::Pointer(Some(object)))?;
+        let action = HavokAction::new(Description::new("edit"), doc, draft.finish()?);
+        project.execute(FILE, Box::new(action)).map(drop)
+    });
+    let title = format!("{CHARACTERS} : a.hkx");
+    let before = world.described(CHARACTERS);
+    let result = HavokEditor::Havok.save(&world.cx(), SaveScope::All);
+    assert!(result.map_or(true, |report| !report.warnings.is_empty()));
+    assert_eq!((world.unsaved(), world.described(CHARACTERS)), (vec![title.clone()], before.clone()));
+
+    // The others are saved, and so is the list
+    world.rename_variant(b, "saved");
+    world.change(CHARACTERS, FileChange::Insert(vec![("new.hkx".to_owned(), vanilla())])).unwrap();
+    let report = world.save(SaveScope::All);
+    assert!(report.warnings.iter().any(|warning| warning.contains("a.hkx")), "{:?}", report.warnings);
+    assert_eq!(world.unsaved(), [title]);
+    assert_eq!(saved_name(&world, CHARACTERS, "b.hkx"), "saved");
+    let after = world.described(CHARACTERS);
+    assert_eq!((after.len(), &after[0]), (4, &before[0]));
+
+    world.edit(|project| project.undo(FILE).map(drop));
+    world.edit(|project| project.undo(FILE).map(drop));
+    world.save(SaveScope::All);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn compared_with_the_game() {
+    let world = World::of_fixture();
+    world.open(BEHAVIORS);
+    let uid = world.uid(BEHAVIORS, "c0000.hkx");
+    let doc = open_file(&world.cx(), None, uid).unwrap();
+    let status = || {
+        world.read(|project, bank| {
+            let document = project.parts.get::<HavokDocs>().unwrap().get(doc).unwrap().document();
+            Some(bank.comparison(project, uid)?.status(document, &first_variant(document)))
+        })
+    };
+    assert_eq!(status(), None);
+    load_original(&world.cx(), uid).unwrap();
+    assert_eq!(status(), Some(VanillaStatus::Unchanged));
+    world.rename_variant(uid, "x");
+    assert_eq!(status(), Some(VanillaStatus::Modified));
+    world.edit(|project| project.undo(FILE).map(drop));
+    assert_eq!(status(), Some(VanillaStatus::Unchanged));
+
+    // The game has no such file
+    let added = world.uid(BEHAVIORS, "Characters/c0000.hkx");
+    let doc = open_file(&world.cx(), None, added).unwrap();
+    load_original(&world.cx(), added).unwrap();
+    let status = world.read(|project, bank| {
+        let document = project.parts.get::<HavokDocs>().unwrap().get(doc).unwrap().document();
+        bank.comparison(project, added).unwrap().status(document, &first_variant(document))
+    });
+    assert_eq!(status, VanillaStatus::Added);
+}
+
+#[test]
+fn names_of_objects() {
+    let world = player();
+    world.open(PLAYER);
+    let uid = world.uid(PLAYER, GRAPH);
+    let set = |object: &str, name: &str| set_object_name(&world.cx(), Category::Character, uid, object, name).unwrap();
+    set("Root", "Wurzel <ä>");
+    set("Idle", "Stand");
+    set("Idle", "Stand still");
+    let name = |object: &str| world.read(|_, bank| bank.names.name(GRAPH, object).map(str::to_owned));
+    let expected = [Some("Wurzel <ä>".to_owned()), Some("Stand still".to_owned()), None];
+    assert_eq!(["Root", "Idle", "Walk"].map(name), expected);
+    let file = world.folder.join("project/.smithbox/Project/HAVOK/Aliases/Character-c0000-c0000.json");
+    assert!(fs::read_to_string(&file).unwrap().contains("Wurzel <ä>"));
+    HavokEditor::Havok.load(&world.cx()).unwrap();
+    assert_eq!(["Root", "Idle", "Walk"].map(name), expected);
+}
+
+#[test]
+fn files_outside_of_the_editors() {
+    let world = player();
+    world.open(PLAYER);
+    let files = [GRAPH, "events.txt"].map(|name| world.uid(PLAYER, name));
+    world.rename_variant(files[0], "exported");
+    let folder = world.folder.join("exported");
+    fs::create_dir_all(&folder).unwrap();
+    let written = export(&world.cx(), &files, &folder).unwrap();
+    assert_eq!(written, ["c0000.hkx", "events.txt"].map(|name| folder.join(name)));
+    assert_eq!(fs::read(&written[1]).unwrap(), b"events");
+    let source = world.read(|project, _| Source::of(project)).unwrap();
+    let exported = source.read_external(&written[0], "", None).unwrap().unwrap();
+    assert_eq!(name_in(&exported), "exported");
+    assert_eq!(source.external_behaviors(&written[0]).unwrap(), ["c0000.hkx"]);
+
+    // The saved files
+    let binder = path(PLAYER);
+    assert_eq!(source.file_names(From::Project, &binder).unwrap(), [GRAPH, SCRIPT, "events.txt"]);
+    let read = |from, file: &str| source.read(from, &binder, file).unwrap().map(|document| name_in(&document));
+    assert_eq!(read(From::Project, GRAPH).as_deref(), Some("vanilla"));
+    assert_eq!(read(From::Game, "C0000.HKX").as_deref(), Some("vanilla"));
+    assert_eq!(read(From::Game, "c0001.hkx"), None);
+    assert_eq!(source.read(From::Game, &path("/chr/c0001.behbnd.dcx"), GRAPH).unwrap().map(drop), None);
+    let outside = world.folder.join(format!("game{PLAYER}"));
+    assert_eq!(source.external_behaviors(&outside).unwrap(), [GRAPH]);
+    assert!(source.external_behaviors(&world.folder.join("none")).is_err());
+
+    // One after another
+    let visited = |only_changed: bool| {
+        let mut names = Vec::new();
+        let visit = |name: &str, document: HavokDocument| {
+            names.push((name.to_owned(), name_in(&document)));
+            Ok(())
+        };
+        let failed = source.visit_behaviors(&binder, only_changed, |_| true, visit).unwrap();
+        assert!(failed.is_empty(), "{failed:?}");
+        names
+    };
+    assert_eq!(visited(false), [(GRAPH.to_owned(), "vanilla".to_owned())]);
+    assert_eq!(visited(true), []);
+    world.save(SaveScope::All);
+    assert_eq!(visited(true), [(GRAPH.to_owned(), "exported".to_owned())]);
+}
+
+/// Files without types of their own refer to those of a file beside them, also after a save.
+#[test]
+fn types_beside_the_file() {
+    let user = havok_fixture("sdt_uses_compendium.hkx");
+    let types = havok_fixture("sdt_compendium.hkx");
+    let binder_path = "/chr/c1000.anibnd.dcx";
+    let files = [(r"hkxa000.hkx", user.clone()), ("c1000.compendium", types)];
+    let world = World::new(&[(format!("project{binder_path}"), binder(&files))].into());
+    open_binder(&world.cx(), Some(LIST), Category::Animation, &path(binder_path)).unwrap();
+    let uid = world.uid(binder_path, r"hkxa000.hkx");
+    let doc = open_file(&world.cx(), Some(LIST), uid).unwrap();
+    world.edit(|project| {
+        project.mark_unsaved(doc);
+        Ok(())
+    });
+    world.save(SaveScope::All);
+    let saved = world.saved(binder_path);
+    assert!(sb_havok::HavokFileInfo::read(&saved[0].bytes).uses_compendium);
+    assert_eq!(saved[0].bytes, user);
+}
+
+/// Behaviors belong to the Behavior Editor, with a history and a save of their own.
+#[test]
+fn two_editors() {
+    let world = player();
+    HavokEditor::Behavior.load(&world.cx()).unwrap();
+    let view = HistoryId { editor: BEHAVIOR, view: 0 };
+    open_binder(&world.cx(), Some(view), Category::Behavior, &path(PLAYER)).unwrap();
+    world.rename_variant(world.uid(PLAYER, GRAPH), "x");
+    assert!(world.unsaved().is_empty());
+    let unsaved = world.read(|project, _| HavokEditor::Behavior.unsaved(project));
+    assert_eq!(unsaved.len(), 1);
+    assert_eq!((&*unsaved[0].editor, &*unsaved[0].name), (BEHAVIOR, &*format!("{PLAYER} : {GRAPH}")));
+    world.save(SaveScope::All);
+    assert_eq!(saved_name(&world, PLAYER, GRAPH), "vanilla");
+    HavokEditor::Behavior.save(&world.cx(), SaveScope::Current { view: 0 }).unwrap();
+    assert_eq!(saved_name(&world, PLAYER, GRAPH), "x");
+    HavokEditor::Havok.load(&world.cx()).unwrap();
+    assert!(world.read(|_, bank| bank.binder(&path(PLAYER)).is_some()));
+}
+
+#[test]
+fn statuses_of_binders() {
+    let world = World::of_fixture();
+    let status = |binder: &str| {
+        let files = world.read_files();
+        (0..2000)
+            .find_map(|_| {
+                std::thread::sleep(std::time::Duration::from_millis(5));
+                Some(binder_status(&files, &path(binder))).filter(|status| *status != VanillaStatus::None)
+            })
+            .unwrap()
+    };
+    assert_eq!(status(BEHAVIORS), VanillaStatus::Modified);
+    assert_eq!(status(CHARACTERS), VanillaStatus::Unchanged);
+    // Only the data of the pair differs
+    let data = world.folder.join("project/map/m10/m10.hkxbdt");
+    let mut changed = fs::read(&data).unwrap();
+    *changed.last_mut().unwrap() ^= 1;
+    fs::write(data, changed).unwrap();
+    assert_eq!(status(COLLISIONS), VanillaStatus::Modified);
+}
