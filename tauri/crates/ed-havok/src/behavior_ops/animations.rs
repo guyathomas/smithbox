@@ -31,7 +31,12 @@ impl AnimationName {
     }
 
     pub fn with_id(&self, id: i64) -> String {
-        format!("a{}_{}", digits(self.category, self.category_digits), digits(id, self.id_digits))
+        format!("{}_{}", self.folder(), digits(id, self.id_digits))
+    }
+
+    /// `a000`, the folder of the animations of the category.
+    pub fn folder(&self) -> String {
+        format!("a{}", digits(self.category, self.category_digits))
     }
 }
 
@@ -143,7 +148,7 @@ impl Operation<'_> {
         if let Some(number) = known {
             return Ok(number as i64);
         }
-        let folder = format!("a{}", digits(category, AnimationName::of(self.context.game, category).category_digits));
+        let folder = AnimationName::of(self.context.game, category).folder();
         let path = animation_path(last, animation, &folder);
         self.new_animations.push(path.clone());
         self.draft.push(&list, path).map(|number| number as i64)

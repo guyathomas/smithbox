@@ -1,0 +1,632 @@
+{
+  "Files": [
+    {
+      "Name": "ashofwar.json",
+      "Text": "{ \"NAME\": \"Own Ash\", \"kind\": \"category\", \"offsetTypes\": [\"swordartscategory\", \"99\"], \"CATEGORY\": { \"default\": 700 }, \"groups\": [ { \"name\": \"One\", \"ids\": [40000, 3000, 40000] }, { \"Name\": \"Two\", \"Default\": false, \"Ids\": [40005, 3000, 40010] } ] }"
+    },
+    {
+      "Name": "Any.json",
+      "Text": "// A comment\n{\n  \"Name\": \"Any\", /* one more, with \"text\" // in it */\n  \"Description\": \"// no comment, /* nor this */ \\\"[1,]\\\" \\\\\", // \"x\"\n  \"File\": null,\n  \"Reference\": { \"Default\": 20, },\n  \"Groups\": [\n    { \"Name\": \"Low\", \"Description\": \"a\", \"Ids\": [ 0, 3000, 3001, 9000, -1, 100, ] },\n    { \"Name\": \"High\", \"Ids\": [ 3000, 60000, 2101, 60001, 3000000000 ], \"Default\": true, },\n    { \"Default\": false, \"Ids\": null }, /**/\n  ],\n  \"Notes\": [ \"{Category}, {Reference}\", ],\n  \"Unknown\": { \"Name\": [ null, 1.5e3, true, { \"a\": [ ] } ] },\n} // the end"
+    },
+    {
+      "Name": "Partial.json",
+      "Text": "{ \"Name\": \"Partial\", \"Description\": null, \"Kind\": \"Category\", \"Category\": null, \"Reference\": {}, \"Id\": {}, \"Count\": { \"Max\": 7 }, \"Step\": null, \"Groups\": null, \"OffsetTypes\": null, \"Notes\": null, \"Snippet\": null }"
+    },
+    {
+      "Name": "Reference.json",
+      "Text": "{ \"Name\": \"_reference\", \"Reference\": { \"Default\": 3, \"Min\": 0, \"Required\": true }, \"OffsetTypes\": [ \"OffsetNone\" ], \"Step\": { \"Default\": -2 } }"
+    },
+    {
+      "Name": "Slot.json",
+      "Text": "{ \"Name\": \"a_b\", \"Kind\": \"STATE\", \"StateMachine\": \"Attack_SM\", \"TemplateMatch\": \"^(?<kind>[A-Z][a-z]+)(\\\\d+)$\", \"Snippet\": \"f{Id}()\\n\", \"Id\": { \"Default\": 3040, \"Max\": 9999 }, \"Count\": { \"Default\": 2, \"Min\": 1, \"Max\": 4 } }"
+    },
+    {
+      "Name": "Named.json",
+      "Text": "{ \"Name\": \"aBc\", \"Kind\": \"state\", \"StateMachine\": \"Event_SM\", \"TemplateMatch\": \"Event(?<id>[0-9]+)\" }"
+    },
+    {
+      "Name": "Odd.json",
+      "Text": "{ \"Name\": \"Zeta\", \"Kind\": \"State\", \"StateMachine\": \"Twice\", \"TemplateMatch\": \"^S(-?\\\\d*)$\" }"
+    },
+    {
+      "Name": "NoGroup.json",
+      "Text": "{ \"Name\": \"äb\", \"Kind\": \"State\", \"StateMachine\": \"Attack_SM\", \"TemplateMatch\": \"^Attack\\\\d+$\" }"
+    },
+    {
+      "Name": "Twice.json",
+      "Text": "{ \"Name\": \"first\", \"name\": \"Äa\", \"Notes\": [ \"a\" ], \"NOTES\": [], \"D\\u0065scription\": \"x\" }"
+    },
+    {
+      "Name": "Wide.utf16.json",
+      "Text": "{ \"Name\": \"Wide 日本\", \"Category\": { \"Default\": -5, \"Min\": -5, \"Max\": 2147483647, \"Required\": false } }"
+    },
+    {
+      "Name": "Bom.json",
+      "Text": "\uFEFF{ \"Name\": \"Bom\" }"
+    },
+    {
+      "Name": "other.txt",
+      "Text": "{ \"Name\": \"No template\" }"
+    },
+    {
+      "Name": "bad-null.json",
+      "Text": "null"
+    },
+    {
+      "Name": "bad-name.json",
+      "Text": "{}"
+    },
+    {
+      "Name": "bad-blank.json",
+      "Text": "{ \"Name\": \" \\t\" }"
+    },
+    {
+      "Name": "bad-kind.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"Other\" }"
+    },
+    {
+      "Name": "bad-machine.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"State\", \"TemplateMatch\": \"a\" }"
+    },
+    {
+      "Name": "bad-match.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"State\", \"StateMachine\": \"a\", \"TemplateMatch\": \" \" }"
+    },
+    {
+      "Name": "bad-pattern.json",
+      "Text": "{ \"Name\": \"x\", \"Kind\": \"State\", \"StateMachine\": \"a\", \"TemplateMatch\": \"^(a\" }"
+    },
+    {
+      "Name": "bad-list.json",
+      "Text": "[]"
+    },
+    {
+      "Name": "bad-end.json",
+      "Text": "{ \"Name\": \"x\" "
+    },
+    {
+      "Name": "bad-commas.json",
+      "Text": "{ \"Name\": \"x\",, }"
+    },
+    {
+      "Name": "bad-comma.json",
+      "Text": "{ \"Name\": \"x\", \"Notes\": [ , ] }"
+    },
+    {
+      "Name": "bad-first.json",
+      "Text": "{ , \"Name\": \"x\" }"
+    },
+    {
+      "Name": "bad-more.json",
+      "Text": "{ \"Name\": \"x\" }, "
+    },
+    {
+      "Name": "bad-behind.json",
+      "Text": "{ \"Name\": \"x\" } y"
+    },
+    {
+      "Name": "bad-comment.json",
+      "Text": "{ \"Name\": \"x\" } /* "
+    },
+    {
+      "Name": "bad-slash.json",
+      "Text": "{ \"Name\": \"x\" / }"
+    },
+    {
+      "Name": "bad-fraction.json",
+      "Text": "{ \"Name\": \"x\", \"Id\": { \"Default\": 1.5 } }"
+    },
+    {
+      "Name": "bad-text.json",
+      "Text": "{ \"Name\": \"x\", \"Id\": { \"Default\": \"1\" } }"
+    },
+    {
+      "Name": "bad-number.json",
+      "Text": "{ \"Name\": 1 }"
+    },
+    {
+      "Name": "bad-large.json",
+      "Text": "{ \"Name\": \"x\", \"Id\": { \"Default\": 3000000000 } }"
+    },
+    {
+      "Name": "bad-null-number.json",
+      "Text": "{ \"Name\": \"x\", \"Id\": { \"Min\": null } }"
+    },
+    {
+      "Name": "bad-ids.json",
+      "Text": "{ \"Name\": \"x\", \"Groups\": [ { \"Ids\": [ null ] } ] }"
+    },
+    {
+      "Name": "bad-groups.json",
+      "Text": "{ \"Name\": \"x\", \"Groups\": {} }"
+    },
+    {
+      "Name": "bad-empty.json",
+      "Text": ""
+    },
+    {
+      "Name": "bad-list-number.json",
+      "Text": "{ \"Name\": \"x\", \"Step\": [ 1, 2 ] }"
+    },
+    {
+      "Name": "bad-list-group.json",
+      "Text": "{ \"Name\": \"x\", \"Groups\": [ [] ] }"
+    },
+    {
+      "Name": "bad-list-empty.json",
+      "Text": "{ \"Name\": \"x\", \"Category\": [] }"
+    }
+  ],
+  "Templates": [
+    {
+      "Name": "aBc",
+      "Description": "",
+      "Kind": "state",
+      "IsState": true,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "Event_SM",
+      "TemplateMatch": "Event(?<id>[0-9]+)",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Any",
+      "Description": "// no comment, /* nor this */ \"[1,]\" \\",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "20 0 999 False",
+      "Groups": [
+        "Low|a|True|0,3000,3001,9000,-1,100",
+        "High||True|3000,60000,2101,60001,3000000000",
+        "||False|"
+      ],
+      "Notes": [
+        "{Category}, {Reference}"
+      ],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "a_b",
+      "Description": "",
+      "Kind": "STATE",
+      "IsState": true,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "Attack_SM",
+      "TemplateMatch": "^(?<kind>[A-Z][a-z]+)(\\d+)$",
+      "Id": "3040 0 9999 False",
+      "Count": "2 1 4 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "f{Id}()\n",
+      "FromProject": true
+    },
+    {
+      "Name": "Bom",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Game Event (NPC)",
+      "Description": "Adds event animation states to an NPC's EventSingle_SM in its c9997.hkx, copied from a vanilla event state (the first EventNNNNN with a clip of the category), each entered by a W_Event<ID> wildcard like the vanilla ones.",
+      "Kind": "State",
+      "IsState": true,
+      "File": "c9997.hkx",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [
+        "The new states are entered by their W_Event wildcards, as vanilla EventSingle_SM animations are (IDs {Ids}).",
+        "Add the animations to the NPC's anibnd, with their time acts."
+      ],
+      "StateMachine": "EventSingle_SM",
+      "TemplateMatch": "^Event(\\d+)$",
+      "Id": "20100 0 999999 False",
+      "Count": "1 1 50 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": false
+    },
+    {
+      "Name": "Game Event (Player)",
+      "Description": "Adds event animation states to the player's Event_SM in c0000.hkx, copied from a vanilla event state (Event60000 by default: one clip, plays to the end, returns to idle), each entered by a W_Event<ID> wildcard like the vanilla ones.",
+      "Kind": "State",
+      "IsState": true,
+      "File": "c0000.hkx",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [
+        "The new states are entered by their W_Event wildcards, as vanilla Event_SM animations are (IDs {Ids}).",
+        "Add the animations to c0000's anibnd, with their time acts."
+      ],
+      "StateMachine": "Event_SM",
+      "TemplateMatch": "^Event(\\d+)$",
+      "Id": "70000 0 999999 False",
+      "Count": "1 1 50 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": false
+    },
+    {
+      "Name": "New Idle",
+      "Description": "Registers a new idle (basic motion) category, copying an existing one: every selector in c0000.hkx that plays an animation of the reference category gets the new category's clip, copied from the reference's. Idle categories cover standing, walking, guarding, item use and more (a010 has over 200 animations), so the preview lists everything the reference has. Vanilla idle categories are a000, a002, a003 and a010-a017.",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "c0000.hkx",
+      "OffsetTypes": [],
+      "Category": "18 0 255 False",
+      "Reference": "10 0 255 True",
+      "Groups": [],
+      "Notes": [
+        "Set the weapon's EquipParamWeapon Weapon Motion Position - 1H / 2H (wepmotionOneHandId / wepmotionBothHandId) to {Category}.",
+        "Add the a{Category}_ animations to c0000's anibnd, with their time acts. Rows marked ! have no animation file yet: untick the ones you won't make."
+      ],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": false
+    },
+    {
+      "Name": "NPC Attack Slot",
+      "Description": "Adds attack slots to an NPC's Attack_SM in its c9997.hkx, copied from a vanilla attack state (Attack3000 by default), each entered by both of its wildcards (W_Attack<ID> and W_Event<ID>), as every vanilla slot is.",
+      "Kind": "State",
+      "IsState": true,
+      "File": "c9997.hkx",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [
+        "Add the functions below to the NPC's c9997.hks, as vanilla has them for Attack3000-Attack3039.",
+        "c9997.hks only runs AI attacks with IDs from ANIME_ID_ATTACK_BEGIN to ANIME_ID_ATTACK_END (3000-3039 in vanilla): raise ANIME_ID_ATTACK_END to cover {Ids}.",
+        "Add the animations to the NPC's anibnd, with their time acts."
+      ],
+      "StateMachine": "Attack_SM",
+      "TemplateMatch": "^Attack(\\d+)$",
+      "Id": "3040 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "function Attack{Id}_onActivate()\n    CallActionState({Id})\nend\n\nfunction Attack{Id}_onUpdate()\n    if AttackCommonFunction({Id}, STYLE_DEFAULT, TRUE) == TRUE then\n        return\n    end\nend\n",
+      "FromProject": false
+    },
+    {
+      "Name": "Own Ash",
+      "Description": "",
+      "Kind": "category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [
+        "swordartscategory",
+        "99"
+      ],
+      "Category": "700 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [
+        "One||True|40000,3000,40000",
+        "Two||False|40005,3000,40010"
+      ],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Partial",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "0 0 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999 False",
+      "Count": "0 0 7 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Weapon Moveset",
+      "Description": "Registers a new weapon attack category (aCCC_03XXXX) for the attack selectors (WeaponCategoryRight, WeaponCategoryHandStyle, WeaponCategoryLeft) in c0000.hkx. With a reference category (an existing weapon type), each new clip copies the reference's clip (looping jump loops, variable bindings), and the Reference Category source copies every attack that weapon type has..",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "c0000.hkx",
+      "OffsetTypes": [
+        "WeaponCategoryRight",
+        "WeaponCategoryHandStyle",
+        "WeaponCategoryLeft"
+      ],
+      "Category": "250 0 255 False",
+      "Reference": "25 -1 255 False",
+      "Groups": [
+        "Right hand|One-handed attacks: light combo, heavies, running, rolling, backstep, guard counter.|True|30000,30010,30020,30030,30040,30050,30200,30210,30300,30400,30500,30501,30505,30510,30515,30700",
+        "Both hands|Two-handed attacks.|True|32000,32010,32020,32030,32040,32050,32200,32210,32300,32400,32500,32501,32505,32510,32515,32700",
+        "Dual wield|Paired (power stance) attacks.|False|34000,34010,34020,34030,34200,34300,34400",
+        "Left hand|Off-hand attacks.|False|35000,35010,35020,35030,35040,35050",
+        "Backstab and riposte|Critical attacks (Throw_SM).|False|31700,31710,31719,31720,31730,31750,31760",
+        "Special heavies|Weapon-specific heavy attacks.|False|30600,30601,30605,30610,30615,32600,32601,32605,32610,32615",
+        "Warrior heavies|Weapon-specific warrior heavy attacks.|False|30620,30621,30625,30630,30635,32620,32621,32625,32630,32635",
+        "Jump attacks|Jump attacks (NewJump StateMachine), right, both and dual. Use a reference so the jump loops copy its looping clips.|False|31030,31040,31050,31060,31070,31230,31240,31250,31260,31270,33030,33040,33050,33060,33070,33230,33240,33250,33260,33270,34530,34540,34550,34560,34570",
+        "Jump swing variations|The jump attacks' landing swing variations.|False|31071,31072,31081,31082,31271,31272,31281,31282,33071,33072,33081,33082,33271,33272,33281,33282,34571,34572,34581,34582",
+        "Mounted|Attacks on Torrent (Ride_NoThrow_SM).|False|38000,38010,38020,38100,38110,38200,38300,39000,39010,39020,39100,39110,39200,39300"
+      ],
+      "Notes": [
+        "Set the weapon's EquipParamWeapon Weapon Motion Category (wepmotionCategory) to {Category}.",
+        "Add the a{Category}_ animations to c0000's anibnd, with their time acts."
+      ],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": false
+    },
+    {
+      "Name": "Wide 日本",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "-5 -5 2147483647 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Zeta",
+      "Description": "",
+      "Kind": "State",
+      "IsState": true,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "Twice",
+      "TemplateMatch": "^S(-?\\d*)$",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "_reference",
+      "Description": "",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [
+        "OffsetNone"
+      ],
+      "Category": "0 0 999 False",
+      "Reference": "3 0 999 True",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "-2 0 999 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "Äa",
+      "Description": "x",
+      "Kind": "Category",
+      "IsState": false,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "",
+      "TemplateMatch": "",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    },
+    {
+      "Name": "äb",
+      "Description": "",
+      "Kind": "State",
+      "IsState": true,
+      "File": "",
+      "OffsetTypes": [],
+      "Category": "0 0 999 False",
+      "Reference": "-1 -1 999 False",
+      "Groups": [],
+      "Notes": [],
+      "StateMachine": "Attack_SM",
+      "TemplateMatch": "^Attack\\d+$",
+      "Id": "0 0 999999 False",
+      "Count": "1 1 100 False",
+      "Step": "1 1 1000 False",
+      "Snippet": "",
+      "FromProject": true
+    }
+  ],
+  "Errors": [
+    "Template bad-behind.json ",
+    "Template bad-blank.json has no Name.",
+    "Template bad-comma.json ",
+    "Template bad-commas.json ",
+    "Template bad-comment.json ",
+    "Template bad-empty.json ",
+    "Template bad-end.json ",
+    "Template bad-first.json ",
+    "Template bad-fraction.json ",
+    "Template bad-groups.json ",
+    "Template bad-ids.json ",
+    "Template bad-kind.json: unknown Kind Other (Category or State).",
+    "Template bad-large.json ",
+    "Template bad-list-empty.json ",
+    "Template bad-list-group.json ",
+    "Template bad-list-number.json ",
+    "Template bad-list.json ",
+    "Template bad-machine.json: a State template needs StateMachine and TemplateMatch.",
+    "Template bad-match.json: a State template needs StateMachine and TemplateMatch.",
+    "Template bad-more.json ",
+    "Template bad-name.json has no Name.",
+    "Template bad-null-number.json ",
+    "Template bad-null.json has no Name.",
+    "Template bad-number.json ",
+    "Template bad-pattern.json ",
+    "Template bad-slash.json ",
+    "Template bad-text.json "
+  ],
+  "Names": [
+    {
+      "Name": "W_Attack3000",
+      "Template": "3000",
+      "Id": 41,
+      "Result": "W_Attack41"
+    },
+    {
+      "Name": "W_Attack3000",
+      "Template": "",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "W_Attack3000",
+      "Template": "300",
+      "Id": 41,
+      "Result": "W_Attack410"
+    },
+    {
+      "Name": "3000_30003000",
+      "Template": "3000",
+      "Id": 41,
+      "Result": "41_4141"
+    },
+    {
+      "Name": "3000_30003000",
+      "Template": "",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "3000_30003000",
+      "Template": "300",
+      "Id": 41,
+      "Result": "410_410410"
+    },
+    {
+      "Name": "",
+      "Template": "3000",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "",
+      "Template": "",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "",
+      "Template": "300",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "Attack300",
+      "Template": "3000",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "Attack300",
+      "Template": "",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "Attack300",
+      "Template": "300",
+      "Id": 41,
+      "Result": "Attack41"
+    },
+    {
+      "Name": "a",
+      "Template": "3000",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "a",
+      "Template": "",
+      "Id": 41,
+      "Result": null
+    },
+    {
+      "Name": "a",
+      "Template": "300",
+      "Id": 41,
+      "Result": null
+    }
+  ]
+}

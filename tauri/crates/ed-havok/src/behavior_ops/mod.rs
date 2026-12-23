@@ -16,7 +16,11 @@ mod modifiers;
 mod name_deletion;
 mod paste;
 mod placement;
+mod registration;
 mod states;
+mod template_animations;
+mod template_states;
+mod templates;
 mod variables;
 
 pub use binding::BindableMember;
@@ -29,6 +33,10 @@ pub use events::Event;
 pub use modifiers::ModifierHolders;
 pub use name_deletion::{DeletedEvent, EventDeletion, VariableDeletion};
 pub use placement::Placement;
+pub use registration::{RegisterRow, RegisterStatus, RegisterTarget};
+pub use template_animations::{Added, CategoryAnimations, CategoryInputs, CategoryRow, CategoryStatus, CategoryTarget};
+pub use template_states::{StateEvent, StateInputs, StateRow, TemplateState};
+pub use templates::{BehaviorTemplate, TemplateGroup, TemplateNumber};
 pub use variables::{VariableSnapshot, VariableType};
 
 use sb_contract::Registry;
