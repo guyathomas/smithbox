@@ -22,6 +22,7 @@ sb-containers.workspace = true
 sb-fields.workspace = true
 sb-io.workspace = true
 sb-msb.workspace = true
+sb-mapfiles = { path = "../sb-mapfiles" }
 sb-params.workspace = true
 ed-param.workspace = true
 indexmap.workspace = true
@@ -30,3 +31,6 @@ serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
+
+[dev-dependencies]
+sb-nav = { path = "../sb-nav" }

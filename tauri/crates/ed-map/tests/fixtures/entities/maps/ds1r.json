@@ -1,0 +1,240 @@
+{
+  "Game": "DS1R",
+  "Map": "ds1/full-be",
+  "Transforms": {
+    "Count": 76,
+    "Rounds": [
+      "0de628b4f95e7bb3",
+      "3d82e3f95f42a1e8",
+      "e49253906100d33d",
+      "1c60044d91490735",
+      "525e2012268d6575",
+      "3603a725ffbcb698",
+      "3903409a11d4db76",
+      "90e5d7da29b36e56",
+      "99390069f80d4cde",
+      "4580f8069696a3fe",
+      "5cea5ddc497ce953",
+      "9445fc2b4ff6f0c4"
+    ],
+    "Kinds": "48270e0e393256d1",
+    "Samples": {
+      "3": "4459549CC379D70AC3999C083F40189E3F28EDDD3BE82DC0BD1BB8243F80000040079DB23F68F5C3 C02A112EBEE1808B3FB6BE34 C02A112FBEE180963FB6BE34 C4349D7143772FDF43664B853E60468D3E60468DBF2C1DF7BF2C1DF73F8000003F8000003F800000 C3A9CD18448B904943012F0BBF7542003D5D77383D265DE7BE8E9DEE3F80000040079DB23F68F5C3 BEADD2B73F1C02B53D8C2297000000003F2682E1411B5170BE96D9CF000000004013C0DEBE74A9B9C04E13520000000043800F2C4584A07FC44A79593F800000 3E23DF8140941A633C33AA8300000000BE5341283BF55EEABE19490900000000C02423993DA4720E4062785100000000C4349D7143772FDF43664B853F800000 C4D450E0C30FBBC8C501CB6A3F444CD43DC325D8BEBB7F7EBF04BBED405E4EBD3FDC45813F9022FE Position=C4D450E0C30FBBC8C501CB6A Rotation=C2F2F62B4203DB7441FDD252 Scale=405E4EBD3FDC45813F9022FE Position=43FA0893445FF5B2C328F2F2 Rotation=41CA693F42ECAE38C0D031E6 keep",
+      "28": "0000000000000000000000000000000000000000000000003F8000003F8000003F8000003F800000 800000008000000000000000 800000008000000000000000 C4349D7143772FDF43664B853E60468D3E60468DBF2C1DF7BF2C1DF73F8000003F8000003F800000 C4349D7143772FDF43664B853E60468D3E60468DBF2C1DF7BF2C1DF73F8000003F8000003F800000 3E23DF8140941A633C33AA8300000000BE5341283BF55EEABE19490900000000C02423993DA4720E4062785100000000C4349D7143772FDF43664B853F800000 3E23DF8140941A633C33AA8300000000BE5341283BF55EEABE19490900000000C02423993DA4720E4062785100000000C4349D7143772FDF43664B853F800000 4410069F4528EDA6428D7CD8BDE44618BE46D0EB3F7844F83DC62B9E409063E73FA38A5F400E288F keep",
+      "53": "C40925E344166906444351AA3E488C4EBD34E3B03F3249D2BF305FB33F31EB85400831273FC00000 BFE55328BFB9691DBFAD847C BFE5532ABFB9691EBFAD847C 42E13F78C3CDE3B6414578D0BE530334BF43C8DABF1A9925BDB695A23F8000003F8000003F800000 4480F7C44320EA0043A4BA3A3F2F0DEC3F016F203E47C6243EFA27C23F31EB85400831273FC00000 3F9F02AEC00CEC1DBFEA097900000000BE0CDC203F584606BF302457000000004032397240A0DDB8C061847C000000004417160345E63A76C41032F23F800000 3F1AE4A03FB4730DBF94182700000000BFAD9E14407196EC400621CA000000004006DAA44011CDC2C0270D770000000042D435E8457F9B49C3D8937C3F800000 C34E8F92C424372543A67E23BE889D303BF2AB30BD9A36083F75F51240598D3A4095ACE84018A212 Position=C34E8F92C424372543A67E23 Rotation=BF0B32F3BCD70435BE18C644 Scale=40598D3A4095ACE84018A212 Position=C3B328D5C3ACB646C3FA3625 Rotation=3F4670E2C0339432BC3BC2AD keep"
+    }
+  },
+  "References": {
+    "Renamed": [
+      "40=Players b",
+      "47=ConnectCollisions b",
+      "40=Players a",
+      "6=ConnectCollisions b",
+      "7=Navmeshes a",
+      "29=Enemies a",
+      "45=Treasures a",
+      "24=Regions a",
+      "24=ConnectCollisions b",
+      "13=ConnectCollisions b",
+      "22=Collisions a",
+      "13=ConnectCollisions b",
+      "8=ConnectCollisions b",
+      "15=DummyEnemies a",
+      "30=Collisions b",
+      "35=ObjActs a",
+      "2=Navmeshes a",
+      "28=Lights a",
+      "16=Regions b",
+      "14=Regions b",
+      "19=Collisions b",
+      "0=ConnectCollisions b",
+      "38=ConnectCollisions b",
+      "22=Lights a"
+    ],
+    "From": {
+      "3": [
+        "Collisions b=9,19,30"
+      ],
+      "5": [
+        "Collisions b=9,19,30",
+        "Regions b=14,16,14,16,14,16,14,16,14,16"
+      ],
+      "9": [
+        "Environments b=43"
+      ],
+      "13": [
+        "Collisions b=9,19,30"
+      ],
+      "15": [
+        "Collisions b=9,19,30",
+        "Regions b=14,16,14,16,14,16,14,16,14,16"
+      ],
+      "17": [
+        "Collisions b=9,19,30"
+      ],
+      "21": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "23": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "25": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "27": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "29": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "31": [
+        "Regions b=14,16,14,16,14,16,14,16",
+        "ConnectCollisions b=0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47"
+      ],
+      "33": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "35": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47,0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "37": [
+        "Regions b=14,16,14,16",
+        "ConnectCollisions b=0,6,8,13,17,24,38,47"
+      ],
+      "39": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "41": [
+        "Regions b=14,16,14,16",
+        "ConnectCollisions b=0,6,8,13,17,24,38,47"
+      ],
+      "43": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ],
+      "45": [
+        "ConnectCollisions b=0,6,8,13,17,24,38,47",
+        "Regions b=14,16"
+      ]
+    },
+    "To": {
+      "0": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "6": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "8": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "9": "3,5,13,15,17",
+      "13": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "14": "5,15,21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "16": "5,15,21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "17": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "19": "3,5,13,15,17",
+      "24": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "30": "3,5,13,15,17",
+      "38": "21,23,25,27,29,31,33,35,37,39,41,43,45",
+      "43": "9",
+      "47": "21,23,25,27,29,31,33,35,37,39,41,43,45"
+    },
+    "Exact": [
+      "3 CollisionName 9",
+      "5 CollisionName 9",
+      "9 EnvLightMapSpotName 43",
+      "13 CollisionName 9",
+      "15 CollisionName 9",
+      "17 CollisionName 9",
+      "21 PartName 0",
+      "23 PartName 0",
+      "25 PartName 0",
+      "27 PartName 0",
+      "29 TreasurePartName 0",
+      "29 PartName 0",
+      "31 SpawnPartNames[0] 0",
+      "31 SpawnPartNames[2] 0",
+      "31 SpawnPartNames[3] 0",
+      "31 SpawnPartNames[5] 0",
+      "31 SpawnPartNames[6] 0",
+      "31 SpawnPartNames[8] 0",
+      "31 SpawnPartNames[9] 0",
+      "31 SpawnPartNames[10] 0",
+      "31 SpawnPartNames[12] 0",
+      "31 SpawnPartNames[13] 0",
+      "31 SpawnPartNames[15] 0",
+      "31 SpawnPartNames[16] 0",
+      "31 SpawnPartNames[18] 0",
+      "31 SpawnPartNames[19] 0",
+      "31 SpawnPartNames[20] 0",
+      "31 SpawnPartNames[22] 0",
+      "31 SpawnPartNames[23] 0",
+      "31 SpawnPartNames[25] 0",
+      "31 SpawnPartNames[26] 0",
+      "31 SpawnPartNames[28] 0",
+      "31 SpawnPartNames[29] 0",
+      "31 SpawnPartNames[30] 0",
+      "31 PartName 0",
+      "33 PartName 0",
+      "35 ObjActPartName 0",
+      "35 PartName 0",
+      "37 PartName 0",
+      "39 PartName 0",
+      "41 PartName 0",
+      "43 PartName 0",
+      "45 PartName 0"
+    ]
+  },
+  "Fields": {
+    "Names": "ActivateGoodsID AntiExposureRate AtlasID BakesIrradianceVolumeDirect BakesIrradianceVolumeIndirect BakesShadow BoundsMax BoundsMin BreakTerm ByteValue CachesShadow CastShadows CharaInitID Children Coefficients CollisionIndex CollisionName CollisionNumber CollisionPosition ColorMapName ConnectedNavmeshIndex ConnectedNavmeshes DamageAnimID Depth DiffuseColor DiffusePower DisableBonfireEntityID DisablePointLightEffect DisableStart DispGroups DofID DrawByReflectCam DrawGroups DrawOnlyReflectCam Edges EffectID End EntityID EnvLightMapSpotIndex EnvLightMapSpotName EventFlagID EventID FaceCount FaceDataIndex Flags08 FlickerBrightnessMult FlickerIntervalMax FlickerIntervalMin FloatValue FogID GateNodes GenType Guid Height HeightMapName Hidden HitFilterID HorizontalFov HostEntityID ID InChest InitAnimID InitialSpawnCount IntValue IrradianceVolumeDirectScale IrradianceVolumeIndirectScale IsShadowDest IsShadowOnly IsShadowSrc ItemLots LanternID LensFlareID LightID LightMask LightingModel LimitNum LockCamParamID1 LockCamParamID2 LodParamID M99Unk00 M99Unk04 M99Unk08 MapID MapNameID MaterialName MaxGenNum MaxInterval MaxNum MessageID MinGenNum MinInterval ModelID ModelName MovePointIndices MovePointNames NPCParamID Name NameID NavmeshID NavmeshRegionIndex NavmeshRegionName NearDistance NeighbourGateNodeCosts NetSyncType NodeSubID NvmGroups ObjActEntityID ObjActParamID ObjActPartIndex ObjActPartName ObjActState OverridesScatteringG PartIndex PartName PlatoonID PlayRegionID PointLightID PointMoveType Position PositionW Probes ProjectionTextureName Properties Radius ReflectPlaneHeight RegionIndex RegionName Rotation RotationW RotationY Scale ScaleW ScatterID ScatteringFlickerInfluence ScatteringG ScatteringScale ShadowColor ShadowDepthBias ShadowID ShadowIntensity ShadowModelCullFlip ShadowSpecLevel Shape SibPath SoundID SoundSpaceType SoundType SourceRadius SpawnPartIndices SpawnPartNames SpawnPointIndex SpawnPointIndices SpawnPointName SpawnPointNames SpecularColor SpecularPower Start StartDisabled TalkID TextureName3 ThinkParamID ToneCorrectID ToneMapID TranslucencyIntensity TranslucencyPower TreasurePartName Type UVOffset UVScale UniqueIdPart1 UniqueIdPart2 UniqueIdPart3 UniqueIdTime Unk0C Unk10 Unk14 Unk18 Unk1A Unk1C Unk20 Unk24 Unk28 Unk30 Unk34 Unk3C Unk44 Unk48 Unk4C Unk50 Unk54 Unk58 Unk5C Unk64 Unk68 Unk70 Unk84 Unk88 Unk90 Unk94 Unk95 Unk96 UnkA1 UnkE5 UnkE8 UnkEC UnkT00 UnkT02 UnkT04 UnkT08 UnkT0C UnkT0E UnkT10 UnkT14 UnkT1C UnkT27 UnkVector UseDepthBiasFloat UsesProjectionTexture VagrantEntityIDs VerticalFov ViewDistance Width WindSwingCycle0 WindSwingCycle1 WindSwingCycle2 WindSwingCycle3 WindSwingPow0 WindSwingPow1 WindSwingPow2 WindSwingPow3 WindVecMax WindVecMin unkShapeSubtractType",
+    "Found": [
+      {
+        "Inside": "",
+        "Objects": "0:26 2:33 4:38 6:26 8:43 10:27 12:33 14:38 16:29 20:8 22:9 24:8 26:19 28:11 30:19 32:10 34:13 36:9 38:9 40:9 42:13 44:10 46:60 49:2 51:2 53:11 55:4 60:5 62:17 64:19 66:6"
+      },
+      {
+        "Inside": "Shape.Radius",
+        "Objects": "18:5"
+      },
+      {
+        "Inside": "Shape.Height Shape.Radius",
+        "Objects": "19:5"
+      },
+      {
+        "Inside": "Edges[0].End Edges[0].Height Edges[0].Start Edges[0].UnkVector",
+        "Objects": "54:7"
+      }
+    ]
+  },
+  "Ids": {
+    "Enemies": "-1 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 5 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "EnemiesInGroups": "-1 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 5 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Assets": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 3 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Regions": "-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 19 -1 -1 -1 -1 18 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Collisions": "-1 -1 -1 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+    "Unique": {
+      "DisablePointLightEffect": "1 1 7 200 255",
+      "DofID": "1 1 7 200 255",
+      "DrawByReflectCam": "1 1 7 200 255",
+      "DrawOnlyReflectCam": "1 1 7 200 255",
+      "FogID": "1 1 7 200 255",
+      "HitFilterID": "1 1 7 200 255",
+      "InitialSpawnCount": "1 1 7 200 255",
+      "IsShadowDest": "1 1 7 200 255",
+      "IsShadowOnly": "1 1 7 200 255",
+      "IsShadowSrc": "1 1 7 200 255",
+      "LanternID": "1 1 7 200 255",
+      "LensFlareID": "1 1 7 200 255",
+      "LightID": "1 1 7 200 255",
+      "LightingModel": "1 1 7 200 255",
+      "LodParamID": "1 1 7 200 255",
+      "MaxNum": "0 2 7 200 255",
+      "ObjActState": "1 1 7 200 255",
+      "PointMoveType": "1 1 7 200 255",
+      "ScatterID": "1 1 7 200 255",
+      "ShadowID": "1 1 7 200 255"
+    }
+  }
+}

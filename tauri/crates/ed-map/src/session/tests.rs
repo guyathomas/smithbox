@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use sb_contract::list::SelectMode;
 use sb_contract::{ErrorCode, Project, ProjectId, Shared};
 use sb_edit::Edit;
@@ -215,6 +217,27 @@ fn a_file_beside_the_msb_is_a_document_of_its_own() {
     assert_eq!(MapSession::close(&mut project, id).unwrap(), 0);
     assert!(self::session(&mut project).maps().is_empty() && self::session(&mut project).map_of(light).is_err());
     assert_eq!(project.documents().ids().count(), 0);
+}
+
+#[test]
+fn what_is_worked_out_lasts_until_the_next_change() {
+    struct Names(Vec<String>);
+    struct Longest(usize);
+    let (mut project, id) = project();
+    let session = session(&mut project);
+    let look = |map: &OpenMap| map.derived(|map| Names(names(map)));
+    let map = session.map(id).unwrap();
+    let longest = |map: &OpenMap| map.derived(|map| Longest(look(map).0.iter().map(String::len).max().unwrap_or(0))).0;
+    assert_eq!(longest(map), 6);
+    let before = look(map);
+    assert!(Arc::ptr_eq(&before, &look(map)));
+    let copy = map.clone();
+    let part = map.objects()[0];
+
+    session.edit(id).unwrap().set(part, &"Name".parse().unwrap(), "AEG001_9000".into()).unwrap();
+    let map = session.map(id).unwrap();
+    assert_eq!((look(map).0[0].as_str(), longest(map)), ("AEG001_9000", 11));
+    assert_eq!((before.0[0].as_str(), look(&copy).0[0].as_str()), ("AEG001", "AEG001"));
 }
 
 #[test]
