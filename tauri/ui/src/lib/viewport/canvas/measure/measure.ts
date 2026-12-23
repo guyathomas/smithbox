@@ -1,0 +1,167 @@
+import type { ViewportId } from '../../../../bindings/sb-render/presenter'
+import { callApp } from '$lib/api'
+import { ViewportClient } from '../client'
+import { createPainter } from '../painter'
+import type { Picture } from '../picture'
+
+export interface Setup {
+  name: string
+  size: [number, number]
+  planes: boolean
+  /** Of the pictures' width and height */
+  scale?: number
+  ahead: number
+  commands?: boolean
+  desynchronized?: boolean
+}
+
+/** Times are in milliseconds. */
+export interface Result {
+  setup: Setup
+  /** Frames of the screen with a new picture, per second. */
+  fps: number
+  /** From something the user does until its picture is painted. */
+  latency: number
+  /** 19 of 20 are faster. */
+  latencySlow: number
+  /** The longest time without a new picture. */
+  gap: number
+  /** Recording the drawing, then the graphics card, then painting it on the page. */
+  draw: number
+  wait: number
+  paint: number
+}
+
+const sizes: [string, [number, number]][] = [
+  ['720p', [1280, 720]],
+  ['1080p', [1920, 1080]],
+  ['1440p', [2560, 1440]],
+]
+
+export const setups: Setup[] = [
+  ...sizes.flatMap(([name, size]) =>
+    [true, false].flatMap((planes) => [2, 1].map((ahead) => ({ name, size, planes, ahead }))),
+  ),
+  { name: '1080p, straight to the screen', size: [1920, 1080], planes: true, ahead: 2, desynchronized: true },
+  { name: '1080p, without the socket', size: [1920, 1080], planes: true, ahead: 2, commands: true },
+  { name: '2160p at half size', size: [3840, 2160], planes: true, scale: 0.5, ahead: 2 },
+]
+
+/** In a frame of the screen. */
+const MOVES = 4
+
+const frame = () => new Promise<number>(requestAnimationFrame)
+const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
+
+export function middle(numbers: number[], part = 0.5): number {
+  const sorted = [...numbers].sort((a, b) => a - b)
+  return sorted[Math.min(Math.floor(sorted.length * part), sorted.length - 1)] ?? NaN
+}
+
+/** Frames of the screen per second. */
+export async function refreshRate(): Promise<number> {
+  const times: number[] = []
+  for (let i = 0; i < 60; i++) times.push(await frame())
+  return 1000 / middle(times.slice(1).map((time, i) => time - times[i]!))
+}
+
+/** Turns the camera for a while, as a user does who drags. */
+export async function measure(
+  viewport: ViewportId,
+  canvas: HTMLCanvasElement,
+  setup: Setup,
+  { warmUp = 700, duration = 3000 } = {},
+): Promise<Result> {
+  const { size, planes, scale = 1, ahead, commands, desynchronized } = setup
+  await callApp('frame-speed/quality', { viewport, planes, scale })
+  const painter = createPainter(canvas, { desynchronized })
+  /** When each input happened, and up to which one was shown. */
+  const happened: number[] = []
+  let shown = 0
+  let last: Picture | undefined
+  let isMeasured = false
+  let isNew = false
+  const [latencies, draws, waits]: [number[], number[], number[]] = [[], [], []]
+
+  const client = new ViewportClient({
+    viewport,
+    ahead,
+    only: commands ? 'commands' : 'socket',
+    paint(picture) {
+      painter.paint(picture, size)
+      const now = performance.now()
+      if (isMeasured) {
+        for (let input = shown + 1; input <= picture.input; input++) latencies.push(now - happened[input]!)
+        draws.push(picture.drawTime)
+        waits.push(picture.waitTime)
+      }
+      shown = Math.max(shown, picture.input)
+      last = picture
+      isNew = true
+    },
+  })
+  const modifiers = { ctrl: false, shift: false, alt: false }
+  const at: [number, number] = [0, 0]
+  const act = (event: Parameters<typeof client.add>[0]) => {
+    happened[client.add(event)] = performance.now()
+  }
+
+  try {
+    client.resize(...size)
+    const started = performance.now()
+    while (!last) {
+      if (performance.now() - started > 15_000) throw new Error('No picture came')
+      await pause(20)
+    }
+    act({ kind: 'down', button: 0, at, modifiers })
+    const begin = (await frame()) + warmUp
+    let [before, previous, first] = [begin - warmUp, 0, 0]
+    const shownAt: number[] = []
+    for (;;) {
+      const now = await frame()
+      if (isNew && isMeasured) shownAt.push(now)
+      isNew = false
+      if (now >= begin && !isMeasured) {
+        isMeasured = true
+        first = now
+      }
+      if (isMeasured && now - first >= duration) {
+        previous = now
+        break
+      }
+      // A mouse moves several times between two frames of the screen. With one move, a picture that comes quickly would
+      // take it along, and there would be nothing to draw for the next frame
+      const y = Math.sin(now / 300) * 3
+      for (let i = 0; i < MOVES; i++) {
+        const later = ((i + Math.random()) / MOVES) * (now - before) * 0.9
+        setTimeout(() => act({ kind: 'move', at, by: [5 / MOVES, y / MOVES], modifiers }), later)
+      }
+      before = now
+    }
+    isMeasured = false
+    act({ kind: 'up', button: 0, at, modifiers })
+
+    const paints: number[] = []
+    for (let i = 0; i < 12; i++) {
+      await frame()
+      const start = performance.now()
+      painter.paint(last, size)
+      painter.finish()
+      paints.push(performance.now() - start)
+    }
+    const marks = [first, ...shownAt, previous]
+    return {
+      setup,
+      fps: (shownAt.length * 1000) / (previous - first),
+      latency: middle(latencies),
+      latencySlow: middle(latencies, 0.95),
+      gap: Math.max(...marks.slice(1).map((time, i) => time - marks[i]!)),
+      draw: middle(draws),
+      wait: middle(waits),
+      paint: middle(paints),
+    }
+  } finally {
+    client.close()
+    painter.close()
+  }
+}

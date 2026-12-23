@@ -7,11 +7,17 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+sb-contract.workspace = true
 sb-core.workspace = true
 parking_lot.workspace = true
 pollster = "1"
+serde.workspace = true
+serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
+ts-rs.workspace = true
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+uuid.workspace = true
 
 [dependencies.wgpu]
 version = "31"
