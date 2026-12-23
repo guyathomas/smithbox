@@ -1,0 +1,1048 @@
+{
+  "ProjectType": 7,
+  "ParamVersion": 13010000,
+  "Tag": null,
+  "Params": [
+    {
+      "Name": "Case00",
+      "Rows": [
+        {
+          "ID": 5,
+          "Index": 2,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "type",
+              "Value": "0x10"
+            },
+            {
+              "Field": "friendlyTarget",
+              "Value": "NaN"
+            },
+            {
+              "Field": "radius",
+              "Value": "-0"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": -2,
+          "Index": 1,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "friendlyTarget",
+              "Value": "-3"
+            },
+            {
+              "Field": "selfTarget",
+              "Value": "300"
+            },
+            {
+              "Field": "selfTarget",
+              "Value": "1e2"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 5,
+          "Index": 0,
+          "Name": "",
+          "Fields": [],
+          "State": 1
+        },
+        {
+          "ID": 0,
+          "Index": 1,
+          "Name": "",
+          "Fields": [],
+          "State": 2
+        },
+        {
+          "ID": -2,
+          "Index": 2,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "radius",
+              "Value": "-0"
+            }
+          ],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case01",
+      "Rows": [
+        {
+          "ID": 0,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "abc"
+            }
+          ],
+          "State": 7
+        },
+        {
+          "ID": -2,
+          "Index": 1,
+          "Name": "odd-2",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "1"
+            },
+            {
+              "Field": "ezStateBehaviorType_old",
+              "Value": "2147483648"
+            },
+            {
+              "Field": "refType",
+              "Value": " 7 "
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 0,
+          "Index": 3,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "refId",
+              "Value": "1.5"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 5,
+          "Index": 3,
+          "Name": "",
+          "Fields": [],
+          "State": 1
+        },
+        {
+          "ID": 0,
+          "Index": 1,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "0x10"
+            },
+            {
+              "Field": "refType",
+              "Value": "-0"
+            },
+            {
+              "Field": "category",
+              "Value": "1e2"
+            }
+          ],
+          "State": 7
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case02",
+      "Rows": [
+        {
+          "ID": 0,
+          "Index": 2,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": ""
+            },
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "abc"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 0,
+          "Index": 3,
+          "Name": " ",
+          "Fields": [],
+          "State": 2
+        },
+        {
+          "ID": 50,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "-0"
+            }
+          ],
+          "State": 7
+        },
+        {
+          "ID": 3,
+          "Index": 1,
+          "Name": "",
+          "Fields": [],
+          "State": 2
+        },
+        {
+          "ID": 5,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "dmy0",
+              "Value": "1,000"
+            },
+            {
+              "Field": "nearPartsItemType",
+              "Value": "0x10"
+            }
+          ],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case03",
+      "Rows": [
+        {
+          "ID": 3,
+          "Index": 2,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "lifeFrame",
+              "Value": " 7 "
+            },
+            {
+              "Field": "opposeTarget",
+              "Value": "0x10"
+            },
+            {
+              "Field": "opposeTarget",
+              "Value": "0x10"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 0,
+          "Index": 2,
+          "Name": null,
+          "Fields": [],
+          "State": 0
+        },
+        {
+          "ID": -2,
+          "Index": 3,
+          "Name": "odd-2",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": " 7 "
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 5,
+          "Index": 2,
+          "Name": "odd5",
+          "Fields": [
+            {
+              "Field": "opposeTarget",
+              "Value": "1,000"
+            },
+            {
+              "Field": "rank",
+              "Value": "300"
+            }
+          ],
+          "State": 7
+        },
+        {
+          "ID": 50,
+          "Index": 3,
+          "Name": "",
+          "Fields": [],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case04",
+      "Rows": [
+        {
+          "ID": 3,
+          "Index": 2,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "1"
+            },
+            {
+              "Field": "unknown",
+              "Value": "2147483648"
+            },
+            {
+              "Field": "unknown",
+              "Value": "1"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 0,
+          "Index": 2,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "behaviorJudgeId",
+              "Value": "NaN"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": -2,
+          "Index": 2,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "1"
+            },
+            {
+              "Field": "unknown",
+              "Value": "1,000"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 50,
+          "Index": 2,
+          "Name": " ",
+          "Fields": [],
+          "State": 1
+        },
+        {
+          "ID": 5,
+          "Index": 2,
+          "Name": "",
+          "Fields": [],
+          "State": 2
+        }
+      ],
+      "Groups": [
+        {
+          "ID": 5,
+          "State": 1,
+          "Rows": []
+        },
+        {
+          "ID": 0,
+          "State": 1,
+          "Rows": [
+            {
+              "ID": 0,
+              "Index": 0,
+              "Name": null,
+              "Fields": [
+                {
+                  "Field": "variationId",
+                  "Value": "-3"
+                },
+                {
+                  "Field": "pad0",
+                  "Value": "\u002B2"
+                }
+              ],
+              "State": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case05",
+      "Rows": [
+        {
+          "ID": 10,
+          "Index": 0,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "farPartsName",
+              "Value": " 7 "
+            },
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "1e2"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": -2,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearPartsName",
+              "Value": "-0"
+            },
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "abc"
+            },
+            {
+              "Field": "unknown",
+              "Value": "\u002B2"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 0,
+          "Index": 3,
+          "Name": null,
+          "Fields": [],
+          "State": 1
+        },
+        {
+          "ID": -2,
+          "Index": 0,
+          "Name": "odd-2",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "1"
+            },
+            {
+              "Field": "unknown",
+              "Value": "300"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 5,
+          "Index": 3,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "abc"
+            },
+            {
+              "Field": "nearParsMapID_Alt",
+              "Value": "300"
+            }
+          ],
+          "State": 1
+        }
+      ],
+      "Groups": [
+        {
+          "ID": 5,
+          "State": 7,
+          "Rows": []
+        }
+      ]
+    },
+    {
+      "Name": "Case06",
+      "Rows": [
+        {
+          "ID": 3,
+          "Index": 0,
+          "Name": "odd3",
+          "Fields": [
+            {
+              "Field": "rank",
+              "Value": "abc"
+            },
+            {
+              "Field": "lifeFrame",
+              "Value": "-0"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 10,
+          "Index": 2,
+          "Name": "",
+          "Fields": [],
+          "State": 0
+        },
+        {
+          "ID": -2,
+          "Index": 0,
+          "Name": "",
+          "Fields": [],
+          "State": 7
+        },
+        {
+          "ID": 3,
+          "Index": 1,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "selfTarget",
+              "Value": "abc"
+            },
+            {
+              "Field": "unknown",
+              "Value": "-0"
+            },
+            {
+              "Field": "lifeFrame",
+              "Value": ""
+            }
+          ],
+          "State": 7
+        },
+        {
+          "ID": 3,
+          "Index": -3,
+          "Name": "odd3",
+          "Fields": [
+            {
+              "Field": "rank",
+              "Value": " 7 "
+            },
+            {
+              "Field": "friendlyTarget",
+              "Value": "NaN"
+            },
+            {
+              "Field": "bSpEffectEnable",
+              "Value": "\u002B2"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case07",
+      "Rows": [
+        {
+          "ID": -2,
+          "Index": 1,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "1e2"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 10,
+          "Index": 1,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "category",
+              "Value": "\u002B2"
+            },
+            {
+              "Field": "category",
+              "Value": "NaN"
+            },
+            {
+              "Field": "wepCost",
+              "Value": "1.5"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 0,
+          "Index": 3,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "mp",
+              "Value": "-3"
+            },
+            {
+              "Field": "refType",
+              "Value": "-0"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 0,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "mp",
+              "Value": "0x10"
+            },
+            {
+              "Field": "unknown",
+              "Value": "300"
+            },
+            {
+              "Field": "mp",
+              "Value": "300"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 0,
+          "Index": 2,
+          "Name": "odd0",
+          "Fields": [],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case08",
+      "Rows": [
+        {
+          "ID": 0,
+          "Index": 0,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "farPartsName",
+              "Value": "-0"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 5,
+          "Index": 2,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "NaN"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 10,
+          "Index": 2,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Area",
+              "Value": "-3"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 10,
+          "Index": 0,
+          "Name": "odd10",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Alt",
+              "Value": "-3"
+            },
+            {
+              "Field": "nearPartsItemType",
+              "Value": "1"
+            },
+            {
+              "Field": "nearParsMapID_Map",
+              "Value": "1e2"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": -2,
+          "Index": 2,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "nearPartsName",
+              "Value": "1.5"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": [
+        {
+          "ID": 5,
+          "State": 2,
+          "Rows": [
+            {
+              "ID": 5,
+              "Index": 0,
+              "Name": "",
+              "Fields": [
+                {
+                  "Field": "nearPartsItemType",
+                  "Value": "0x10"
+                }
+              ],
+              "State": 2
+            },
+            {
+              "ID": 5,
+              "Index": 1,
+              "Name": null,
+              "Fields": [
+                {
+                  "Field": "farPartsName",
+                  "Value": "1e2"
+                },
+                {
+                  "Field": "nearParsMapID_Map",
+                  "Value": "\u002B2"
+                },
+                {
+                  "Field": "nearPartsItemType",
+                  "Value": "\u002B2"
+                }
+              ],
+              "State": 1
+            },
+            {
+              "ID": 5,
+              "Index": 2,
+              "Name": "odd5",
+              "Fields": [
+                {
+                  "Field": "nearPartsName",
+                  "Value": "2147483648"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        },
+        {
+          "ID": 0,
+          "State": 0,
+          "Rows": []
+        },
+        {
+          "ID": 60,
+          "State": 2,
+          "Rows": [
+            {
+              "ID": 60,
+              "Index": 0,
+              "Name": "odd60",
+              "Fields": [
+                {
+                  "Field": "nearParsMapID_Alt",
+                  "Value": "1"
+                }
+              ],
+              "State": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Case09",
+      "Rows": [
+        {
+          "ID": 3,
+          "Index": 1,
+          "Name": "odd3",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "1,000"
+            },
+            {
+              "Field": "selfTarget",
+              "Value": "0x10"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 3,
+          "Index": 2,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "bSpEffectEnable",
+              "Value": "1e2"
+            },
+            {
+              "Field": "rank",
+              "Value": "-3"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": -2,
+          "Index": 0,
+          "Name": "odd-2",
+          "Fields": [
+            {
+              "Field": "type",
+              "Value": "300"
+            },
+            {
+              "Field": "lifeFrame",
+              "Value": " 7 "
+            },
+            {
+              "Field": "bRestrictSamePlacementGroup",
+              "Value": "1e2"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 50,
+          "Index": 0,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "0x10"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": -2,
+          "Index": 3,
+          "Name": "odd-2",
+          "Fields": [
+            {
+              "Field": "unknown",
+              "Value": "abc"
+            },
+            {
+              "Field": "unknown",
+              "Value": "300"
+            },
+            {
+              "Field": "bCallFriend",
+              "Value": "-0"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case10",
+      "Rows": [
+        {
+          "ID": -2,
+          "Index": 2,
+          "Name": "",
+          "Fields": [],
+          "State": 0
+        },
+        {
+          "ID": 50,
+          "Index": 0,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "pad0",
+              "Value": "300"
+            },
+            {
+              "Field": "behaviorJudgeId",
+              "Value": "-0"
+            },
+            {
+              "Field": "ezStateBehaviorType_old",
+              "Value": " 7 "
+            }
+          ],
+          "State": 7
+        },
+        {
+          "ID": 5,
+          "Index": 3,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "refId",
+              "Value": "NaN"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 10,
+          "Index": 2,
+          "Name": null,
+          "Fields": [
+            {
+              "Field": "heroPoint",
+              "Value": ""
+            },
+            {
+              "Field": "category",
+              "Value": "abc"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 0,
+          "Index": 0,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "category",
+              "Value": "1,000"
+            },
+            {
+              "Field": "stamina",
+              "Value": ""
+            }
+          ],
+          "State": 7
+        }
+      ],
+      "Groups": []
+    },
+    {
+      "Name": "Case11",
+      "Rows": [
+        {
+          "ID": 50,
+          "Index": 3,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "1e2"
+            },
+            {
+              "Field": "unknown",
+              "Value": "NaN"
+            }
+          ],
+          "State": 0
+        },
+        {
+          "ID": 50,
+          "Index": 0,
+          "Name": " ",
+          "Fields": [
+            {
+              "Field": "nearPartsItemType",
+              "Value": "\u002B2"
+            },
+            {
+              "Field": "dmy0",
+              "Value": "abc"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 10,
+          "Index": 2,
+          "Name": "odd10",
+          "Fields": [
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "NaN"
+            },
+            {
+              "Field": "nearParsMapID_Alt",
+              "Value": "1e2"
+            },
+            {
+              "Field": "unknown",
+              "Value": "NaN"
+            }
+          ],
+          "State": 2
+        },
+        {
+          "ID": 10,
+          "Index": 1,
+          "Name": "odd10",
+          "Fields": [
+            {
+              "Field": "nearPartsName",
+              "Value": " 7 "
+            },
+            {
+              "Field": "nearParsMapID_Block",
+              "Value": "\u002B2"
+            }
+          ],
+          "State": 1
+        },
+        {
+          "ID": 3,
+          "Index": 1,
+          "Name": "",
+          "Fields": [
+            {
+              "Field": "farPartsName",
+              "Value": "-3"
+            }
+          ],
+          "State": 0
+        }
+      ],
+      "Groups": [
+        {
+          "ID": 5,
+          "State": 1,
+          "Rows": []
+        }
+      ]
+    },
+    {
+      "Name": "Unknown",
+      "Rows": [
+        {
+          "ID": 1,
+          "Index": 0,
+          "Name": null,
+          "Fields": [],
+          "State": 1
+        }
+      ],
+      "Groups": []
+    }
+  ]
+}
