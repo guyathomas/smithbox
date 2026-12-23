@@ -9,28 +9,53 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_containers::{unwrap_dcx, BinderFile, DcxType};
-use sb_contract::{AppError, DocId, HistoryId, Project, Result, SaveScope};
+use sb_contract::{AppError, DocId, HistoryId, Project, Result, SaveReport, SaveScope, Shared, TaskContext};
 use sb_edit::{is_automatic_save, Edit, PendingFile, SaveFiles};
 use sb_havok::HavokDocument;
 use sb_project::project_model::compress_for_save;
 use sb_project::vfs::VfsPath;
-use sb_settings::Settings;
+use sb_settings::{Localization, Settings};
 
 use super::binder::{gone, BinderEntry, Stored};
+use super::category::is_behavior_graph;
 use super::container::{paths, Container};
 use super::loading::{find_places, missing};
+use super::names::file_name;
 use super::source::{From, Source};
 use super::{HavokBank, HavokBinder, BEHAVIOR};
-use crate::doc_model::HavokDocs;
+use crate::behavior_core::{Behavior, SavedNames, Symbols};
+use crate::doc_model::{HavokDocs, HavokMeta};
 
-/// The binders of an editor with unsaved changes, or only the one that a view shows. The file that the view shows is saved in any
-/// case when the user wants that (`HavokEditor_Allow_Unmodified_Save`).
-pub fn pending_files(project: &Project, editor: &'static str, scope: SaveScope) -> Result<Vec<PendingFile>> {
+/// Saves the binders of an editor with unsaved changes, or only the one that a view shows. The file that the view shows is saved in
+/// any case when the user wants that (`HavokEditor_Allow_Unmodified_Save`).
+///
+/// Behavior files that changed are checked once they are written, and their names added to the name tables of the game
+/// (`HavokEditorScreen.ValidateSaved`).
+pub(super) fn save(cx: &TaskContext, editor: &'static str, scope: SaveScope) -> Result<SaveReport> {
+    let names = Arc::new(SavedNames::default());
+    let mut report = sb_edit::save(cx, |project| {
+        let mut files = pending_files(project, editor, scope, &names)?;
+        let settings = project.shared.get::<Settings>();
+        if editor == BEHAVIOR && !files.is_empty() && settings.behavior_editor.BehaviorEditor_Update_Name_Tables {
+            files.extend(names.files(&project.shared.get::<Localization>())?);
+        }
+        Ok(files)
+    })?;
+    names.finish(&mut report);
+    Ok(report)
+}
+
+fn pending_files(
+    project: &Project,
+    editor: &'static str,
+    scope: SaveScope,
+    names: &Arc<SavedNames>,
+) -> Result<Vec<PendingFile>> {
     let Ok(bank) = project.parts.get::<HavokBank>() else { return Ok(Vec::new()) };
     let source = Source::of(project)?;
     let SaveScope::Current { view } = scope else {
         let binders = bank.binders().filter(|binder| binder.is_in(editor));
-        let jobs = binders.map(|binder| Job::new(project, &source, binder, None));
+        let jobs = binders.map(|binder| Job::new(project, &source, binder, names, None));
         return Ok(jobs.collect::<Result<Vec<_>>>()?.into_iter().flatten().map(Job::into_file).collect());
     };
 
@@ -43,7 +68,7 @@ pub fn pending_files(project: &Project, editor: &'static str, scope: SaveScope) 
         BEHAVIOR => settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save,
         _ => settings.havok_editor.HavokEditor_Allow_Unmodified_Save,
     };
-    match Job::new(project, &source, binder, shown.file.filter(|_| is_always))? {
+    match Job::new(project, &source, binder, names, shown.file.filter(|_| is_always))? {
         Some(job) => Ok(vec![job.into_file()]),
         None if shown.file.is_none() => nothing_to_save(&source, "HAVOK_Data_Save_File_NO_FILE_SELECT"),
         None => {
@@ -73,12 +98,16 @@ struct Job {
     is_list_changed: bool,
     files: Vec<ChangedFile>,
     writes: Arc<AtomicU64>,
+    names: Arc<SavedNames>,
+    shared: Shared,
 }
 
 struct ChangedFile {
     uid: u32,
     doc: DocId,
     document: Arc<HavokDocument>,
+    /// A behavior that was edited, and is checked when it is written.
+    is_checked: bool,
 }
 
 /// What the bank has to know after a save.
@@ -100,13 +129,20 @@ struct WrittenFile {
 
 impl Job {
     /// `None` when there is nothing to write.
-    fn new(project: &Project, source: &Source, binder: &HavokBinder, always: Option<u32>) -> Result<Option<Self>> {
+    fn new(
+        project: &Project,
+        source: &Source,
+        binder: &HavokBinder,
+        names: &Arc<SavedNames>,
+        always: Option<u32>,
+    ) -> Result<Option<Self>> {
         let documents = project.documents();
         let is_list_changed = documents.is_unsaved(binder.id);
         let is_due = |(entry, doc): &(&BinderEntry, DocId)| documents.is_unsaved(*doc) || always == Some(entry.uid);
         let files = binder.open_files().filter(is_due).map(|(entry, doc)| {
             let document = project.parts.get::<HavokDocs>()?.get(doc)?.shared();
-            Ok(ChangedFile { uid: entry.uid, doc, document })
+            let is_checked = binder.category.editor() == BEHAVIOR && documents.is_unsaved(doc);
+            Ok(ChangedFile { uid: entry.uid, doc, document, is_checked: is_checked && is_behavior_graph(&entry.name) })
         });
         let files = files.collect::<Result<Vec<_>>>()?;
         if files.is_empty() && !is_list_changed {
@@ -122,6 +158,8 @@ impl Job {
             is_list_changed,
             files,
             writes: binder.writes.clone(),
+            names: names.clone(),
+            shared: project.shared.clone(),
         }))
     }
 
@@ -191,7 +229,22 @@ impl Job {
         let write = container.write(files, &self.path, &self.source.text);
         write.map_err(|error| self.source.explain("EDITOR_Data_Failed_Write_Container", self.path.as_str(), error))?;
         tracing::info!("{}", (self.source.text)("EDITOR_Data_Save_File", &[&self.name]));
+        let is_checked = |file: &&ChangedFile| file.is_checked && !written.failed.contains(&file.doc);
+        self.files.iter().filter(is_checked).for_each(|file| self.check(file, files));
         Ok(written)
+    }
+
+    /// Warns about the problems of a behavior that was written, and notes its names for the name tables.
+    fn check(&self, file: &ChangedFile, files: &SaveFiles) {
+        let Some(symbols) = Symbols::new(&file.document) else { return };
+        let behavior = Behavior::new(&file.document, &symbols);
+        let count = behavior.problems(&HavokMeta::of(&self.shared)).len();
+        if count > 0 {
+            let entry = self.entries.iter().find(|entry| entry.uid == file.uid);
+            let title = format!("{}/{}", self.name, entry.map_or("", |entry| file_name(&entry.name)));
+            files.warn((self.source.text)("HAVOK_Save_Problems", &[&title, &count.to_string()]));
+        }
+        self.names.add(&behavior);
     }
 
     /// The document as it was read: with its container, SDK, header and compendium, and compressed like the stored file.

@@ -16,7 +16,7 @@ fn split_folder(path: &str) -> (&str, &str) {
 }
 
 /// `Path.GetFileNameWithoutExtension`: `c0000.hkx` of `...\c0000.hkx.dcx`.
-pub(super) fn stem(path: &str) -> &str {
+pub(crate) fn stem(path: &str) -> &str {
     let name = file_name(path);
     name.rsplit_once('.').map_or(name, |(stem, _)| stem)
 }

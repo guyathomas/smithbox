@@ -6,7 +6,7 @@ use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{self, ProjectModel};
 use sb_settings::Localization;
 
-use super::{pending_files, HavokBank, ObjectNames, BEHAVIOR, HAVOK};
+use super::{saving, HavokBank, ObjectNames, BEHAVIOR, HAVOK};
 
 /// The two editors of Havok files, as the host knows them. They differ in the categories they have.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -70,7 +70,7 @@ impl Editor for HavokEditor {
     }
 
     fn save(&self, cx: &TaskContext, scope: SaveScope) -> Result<SaveReport> {
-        sb_edit::save(cx, |project| pending_files(project, self.id(), scope))
+        saving::save(cx, self.id(), scope)
     }
 
     fn mark_unsaved(&self, project: &mut Project) {
