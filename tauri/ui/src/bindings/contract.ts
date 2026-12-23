@@ -23,9 +23,13 @@ text: Array<string>,
  */
 mixed: boolean, 
 /**
- * The value isn't the one the column is compared with.
+ * The value isn't the one its column is compared with ([`ColumnKind`]).
  */
-differs: boolean, };
+differs: boolean, 
+/**
+ * In the first column: several projects changed this value, each to another one.
+ */
+conflict: boolean, };
 
 /**
  * The objects that changed, were added or were removed.
@@ -46,6 +50,11 @@ export type Choice = {
  * What the edit sends.
  */
 value: string, label: string, };
+
+/**
+ * What a column is compared with, and so its colours.
+ */
+export type ColumnKind = "Edited" | "Vanilla" | "Other" | "Compared";
 
 /**
  * Something beside or under a value.
@@ -170,7 +179,7 @@ export type PropertyColumn = {
 /**
  * Empty for the only column.
  */
-label: string, };
+label: string, kind: ColumnKind, };
 
 /**
  * An edit in the grid. Text is parsed in Rust, by the type of the field.

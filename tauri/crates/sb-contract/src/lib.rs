@@ -26,7 +26,8 @@ pub use game::{Descriptor, ProjectType};
 pub use host::{App, Host, Part, Parts, Project, ProjectId};
 pub use list::{ListId, ListRow, ListSource, ListWindow, VanillaStatus};
 pub use props::{
-    Cell, Decoration, Decorator, PropertyColumn, PropertyEdit, PropertyProvider, PropertyRow, Target, Widget,
+    Cell, ColumnKind, Decoration, Decorator, PropertyColumn, PropertyEdit, PropertyProvider, PropertyRow, Target,
+    Widget,
 };
 pub use registry::{in_command, Answer, Bytes, Call, CommandKind, Registry};
 pub use shared::{Registered, Shared};
