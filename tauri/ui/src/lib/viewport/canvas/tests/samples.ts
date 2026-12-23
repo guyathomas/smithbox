@@ -50,8 +50,8 @@ export function encode(sample: Sample): ArrayBuffer {
 export class FakeSocket {
   static readonly OPEN = 1
   static all: FakeSocket[] = []
-  /** What the next ones do. */
-  static works = true
+  /** What the next ones do. `undefined` is neither: they never answer. */
+  static works: boolean | undefined = true
 
   readyState = 0
   binaryType = ''
@@ -64,6 +64,7 @@ export class FakeSocket {
   constructor(readonly url: string) {
     FakeSocket.all.push(this)
     const { works } = FakeSocket
+    if (works === undefined) return
     queueMicrotask(() => {
       this.readyState = works ? 1 : 3
       if (works) this.onopen?.()

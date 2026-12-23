@@ -5,7 +5,11 @@
 //! `frame_speed --serve 1432 [--objects 200]` serves the page to a browser instead, to work on it
 //!
 //! Build the page first: `pnpm build:e2e` in tauri/ui. Measure a release build: `cargo build -p app --release --example
-//! frame_speed`.
+//! frame_speed`. `--serve` needs one with debug assertions, because in others the socket takes only the program's own
+//! windows.
+
+// Closing the console that Windows opens would end the program before it has saved anything
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod commands;
 #[path = "../../src/commands.rs"]
@@ -13,9 +17,10 @@ mod page;
 mod scene;
 mod tables;
 
-use std::net::TcpListener;
 use std::env;
+use std::net::TcpListener;
 use std::path::Path;
+use std::sync::atomic::Ordering::Relaxed;
 use std::sync::Arc;
 
 use sb_contract::{Host, Registry, Shared};
@@ -64,19 +69,21 @@ fn serve(host: &Arc<Host>, port: u32) {
 
 fn show(host: &Arc<Host>) {
     let page = Arc::new(page::Page::default());
+    let program = host.shared.get::<commands::Program>();
     host.subscribe(page.clone());
     tauri::Builder::default()
         .runtime(tauri_runtime_wry::Wry::default())
         .manage(host.clone())
         .manage(page)
         .invoke_handler(tauri::generate_handler![page::call, page::bytes, page::events])
-        .setup(|app| {
-            window(app, "main", PAGE, BROWSER_ARGS).maximized(true).build()?;
+        .setup(move |app| {
+            window(app, "main", PAGE, BROWSER_ARGS, None).maximized(true).build()?;
             // Two web views with other arguments can't share a folder
             let folder = env::temp_dir().join("smithbox-frame-speed");
-            let strict = window(app, "strict", &format!("{PAGE}#strict"), STRICT_ARGS).visible(false);
+            let strict = format!("{PAGE}#strict");
+            let strict = window(app, "strict", &strict, STRICT_ARGS, Some(program.clone())).visible(false);
             if let Err(error) = strict.data_directory(folder).build() {
-                eprintln!("The second window can't be opened: {error}");
+                program.tell(format!("the second window can't be opened: {error}"));
             }
             Ok(())
         })
@@ -90,13 +97,25 @@ fn show(host: &Arc<Host>) {
         .expect("the window can be opened");
 }
 
-fn window<'a>(app: &'a App, label: &str, page: &str, browser_args: &str) -> WebviewWindowBuilder<'a, DynRuntime, App> {
+/// `counted` is told how often the window's browser asks for a permission
+fn window<'a>(
+    app: &'a App,
+    label: &str,
+    page: &str,
+    browser_args: &str,
+    counted: Option<Arc<commands::Program>>,
+) -> WebviewWindowBuilder<'a, DynRuntime, App> {
     WebviewWindowBuilder::new(app, label, WebviewUrl::App(page.into()))
         .title("Smithbox - speed of the 3D view")
         .inner_size(1600.0, 900.0)
         .additional_browser_args(browser_args)
-        .on_permission_request(|_, kind| match kind {
-            PermissionKind::Other => PermissionResponse::Allow,
+        .on_permission_request(move |_, kind| match kind {
+            PermissionKind::Other => {
+                if let Some(program) = &counted {
+                    program.asked.fetch_add(1, Relaxed);
+                }
+                PermissionResponse::Allow
+            }
             _ => PermissionResponse::Default,
         })
 }

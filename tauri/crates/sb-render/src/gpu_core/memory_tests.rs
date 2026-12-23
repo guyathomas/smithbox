@@ -3,13 +3,18 @@
 use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
 use std::sync::Arc;
 
+use parking_lot::{Mutex, MutexGuard};
 use wgpu::BufferUsages;
 
 use super::*;
 
-fn gpu() -> Option<Arc<Gpu>> {
+/// A card, and what keeps other tests from using one meanwhile: the Vulkan validation layers sometimes crash when a card is
+/// opened while another is used. Give the first a name, so that it is kept until the test ends.
+pub(super) fn gpu() -> Option<(MutexGuard<'static, ()>, Arc<Gpu>)> {
+    static ALONE: Mutex<()> = Mutex::new(());
+    let alone = ALONE.lock();
     match Gpu::open(GpuOptions { validation: true, ..Default::default() }) {
-        Ok(gpu) => Some(gpu),
+        Ok(gpu) => Some((alone, gpu)),
         Err(error) if std::env::var("SMITHBOX_REQUIRE_GPU").is_ok_and(|value| !value.is_empty()) => panic!("{error}"),
         Err(_) => None,
     }
@@ -28,7 +33,7 @@ fn read(gpu: &Gpu, pool: &BufferPool, slot: &BufferSlot) -> Vec<u8> {
 
 #[test]
 fn a_pool_that_can_not_grow_says_so_and_can_grow_later() {
-    let Some(gpu) = gpu() else { return };
+    let Some((_alone, gpu)) = gpu() else { return };
     let pool = BufferPool::new(&gpu, "test", 1 << 20, BufferUsages::STORAGE).unwrap();
     let first = pool.allocate(1 << 19, 4).unwrap();
     first.write(&[1; 1 << 19]);
@@ -57,7 +62,7 @@ fn a_pool_that_can_not_grow_says_so_and_can_grow_later() {
 
 #[test]
 fn a_pool_does_not_grow_for_what_never_fits() {
-    let Some(gpu) = gpu() else { return };
+    let Some((_alone, gpu)) = gpu() else { return };
     let pool = BufferPool::new(&gpu, "test", 1024, BufferUsages::STORAGE).unwrap();
     let _first = pool.allocate(96, 96).unwrap();
     let limit = gpu.device.limits().max_storage_buffer_binding_size;
@@ -67,22 +72,24 @@ fn a_pool_does_not_grow_for_what_never_fits() {
 
 #[test]
 fn writes_wait_for_memory() {
-    let Some(gpu) = gpu() else { return };
+    let Some((_alone, gpu)) = gpu() else { return };
     let pool = BufferPool::new(&gpu, "test", 1024, BufferUsages::STORAGE).unwrap();
     let slot = pool.allocate(8, 4).unwrap();
     slot.write(&[1; 8]);
     gpu.largest_buffer.store(0, SeqCst);
     update(&gpu, &pool);
     slot.write_at(4, &[2; 4]);
+    assert_eq!(pool.waiting(), 12);
     gpu.largest_buffer.store(u64::MAX, SeqCst);
     update(&gpu, &pool);
+    assert_eq!(pool.waiting(), 0);
     assert_eq!(read(&gpu, &pool, &slot), [1, 1, 1, 1, 2, 2, 2, 2]);
     assert_eq!(gpu.errors(), ["no memory to fill test (8 bytes)"]);
 }
 
 #[test]
 fn a_mesh_without_memory_fails_and_the_next_ones_do_not() {
-    let Some(gpu) = gpu() else { return };
+    let Some((_alone, gpu)) = gpu() else { return };
     let pool = GeometryPool::new(&gpu);
     let called = Arc::new(AtomicUsize::new(0));
     let add = || {

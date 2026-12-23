@@ -1,8 +1,9 @@
 //! What the rest of the renderer is built on: the graphics card, memory shared by many meshes and materials, shaders and
 //! pipelines.
 //!
-//! A frame works in this order. Any thread allocates from the pools and writes to its slots. The render thread then calls
-//! [`BufferPool::update`] with the frame's encoder, before anything else, and draws.
+//! Any thread allocates from the pools and writes to its slots, at any time. The render thread first decides what the frame
+//! draws, then calls [`BufferPool::update`] with the frame's encoder, and then records the draws. The other way round, a
+//! mesh that a loading thread adds in between is drawn with what was in its slots before.
 //!
 //! A card can be lost at any time ([`Gpu::lost`]). Everything here then does nothing, without a panic, until all of it is
 //! made again with a new [`Gpu`].
@@ -14,6 +15,8 @@ mod free_list;
 mod geometry_pool;
 #[cfg(test)]
 mod memory_tests;
+#[cfg(test)]
+mod pipeline_tests;
 mod pipelines;
 mod preprocess;
 mod readback;

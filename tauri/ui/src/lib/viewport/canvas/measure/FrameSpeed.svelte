@@ -22,15 +22,16 @@
 
   async function run() {
     stage = 'running'
-    let wasHidden = false
-    const hide = () => (wasHidden ||= document.hidden)
+    const found: Report = { refresh: 0, results: [], tables: [], strict: null, wasHidden: false }
+    const hide = () => (found.wasHidden ||= document.hidden)
+    const save = async () => (place = await callApp('frame-speed/save', write(found)))
     document.addEventListener('visibilitychange', hide)
     try {
       doing = 'Opening the graphics card'
-      opened = await callApp('frame-speed/open')
+      opened = found.opened = await callApp('frame-speed/open')
       doing = 'Measuring the screen'
-      const refresh = await refreshRate()
-      const results: Report['results'] = []
+      found.refresh = await refreshRate()
+      const { results } = found
       for (const [i, setup] of setups.entries()) {
         doing = `${i + 1} of ${setups.length}: ${nameOf(setup)}`
         const canvas = document.createElement('canvas')
@@ -43,17 +44,19 @@
         } catch (error) {
           results.push({ setup, error: String(error) })
         }
+        await save()
       }
       holder?.replaceChildren()
       doing = 'Measuring tables of textures. The window can stand still for a while'
-      const tables = await callApp('frame-speed/tables')
-      const strict = await callApp('frame-speed/strict')
-      report = { opened, refresh, results, tables, strict, wasHidden }
-      place = await callApp('frame-speed/save', write(report))
+      found.strict = await callApp('frame-speed/strict')
+      found.tables = await callApp('frame-speed/tables')
+      await save()
+      report = found
       await choose()
       stage = 'done'
     } catch (error) {
-      failure = String(error)
+      failure = found.failure = String(error)
+      await save().catch(() => {})
     } finally {
       document.removeEventListener('visibilitychange', hide)
     }
@@ -75,6 +78,10 @@
   {#if failure}
     <h1>It didn't work</h1>
     <pre>{failure}</pre>
+    {#if place}
+      <p>What it found until then is in this file, which is what to send back:</p>
+      <pre>{place}</pre>
+    {/if}
   {:else if stage === 'start'}
     <h1>How fast is the new 3D view?</h1>
     <p>
@@ -92,7 +99,10 @@
         <h1>{isFastEnough(report) ? 'Fast enough' : 'Too slow'}</h1>
         <p>The numbers are saved in this file, which is what to send back:</p>
         <pre>{place}</pre>
-        <p>Then drag in the picture and turn the wheel. Does it follow the mouse as well as Smithbox does now?</p>
+        <p>
+          Then drag in the picture and turn the wheel. Does it follow the mouse as well as Smithbox does now? With the
+          right button the pointer disappears, and the picture should turn as fast as with the left one.
+        </p>
         <label>
           <input type="checkbox" bind:checked={planes} onchange={choose} />
           Smaller pictures while it moves

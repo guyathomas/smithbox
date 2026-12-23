@@ -1,14 +1,17 @@
 import type { Opened, TableSpeed } from '../../../../bindings/app/frame-speed'
 import type { Result, Setup } from './measure'
 
+/** Saved more than once while it grows, so that there is something to send back whatever happens. */
 export interface Report {
-  opened: Opened
+  opened?: Opened
   refresh: number
   results: (Result | { setup: Setup; error: string })[]
   tables: TableSpeed[]
   strict: string | null
   /** The window was hidden for a time, so the numbers are too low. */
   wasHidden: boolean
+  /** Why it ended early. */
+  failure?: string
 }
 
 const short = (value: number) => (value < 10 ? value.toFixed(1) : value.toFixed(0))
@@ -32,19 +35,20 @@ export function isFastEnough({ results, refresh }: Report): boolean {
 }
 
 export function write(report: Report): string {
-  const { opened, refresh, results, tables, strict, wasHidden } = report
+  const { opened, refresh, results, tables, strict, wasHidden, failure } = report
   const line = (name: string, cells: string[]) => name.padEnd(48) + cells.map((cell) => cell.padStart(9)).join('')
   return [
     'Smithbox: speed of the 3D view',
     '',
-    `Program   ${opened.version}`,
-    `Card      ${opened.card}`,
-    `Features  ${opened.features.join(', ')}`,
+    ...(opened
+      ? [`Program   ${opened.version}`, `Card      ${opened.card}`, `Features  ${opened.features.join(', ')}`]
+      : ['Card      none that can be used']),
     `Browser   ${navigator.userAgent}`,
     `Screen    ${screen.width} x ${screen.height} at ${devicePixelRatio}, ${refresh.toFixed(0)} Hz`,
-    `Scene     ${opened.objects} objects, ${opened.triangles} triangles`,
+    ...(opened ? [`Scene     ${opened.objects} objects, ${opened.triangles} triangles`] : []),
     `Socket with the browser's checks of the local network: ${strict ?? 'no answer'}`,
     ...(wasHidden ? ['The window was hidden for a time, so the numbers are too low.'] : []),
+    ...(failure ? [`It ended early: ${failure}`] : []),
     '',
     `Fast enough (45 fps at 1080p): ${isFastEnough(report) ? 'yes' : 'NO'}`,
     '',
@@ -55,7 +59,7 @@ export function write(report: Report): string {
     ...tables.map((table) =>
       line(
         `${table.textures} textures`,
-        [table.make, table.onePass, table.eightPasses].map((time) => time.toFixed(2)),
+        [table.make, table.onePass, table.eightPasses].map((time) => time?.toFixed(2) ?? 'failed'),
       ),
     ),
     '',

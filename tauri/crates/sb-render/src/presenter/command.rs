@@ -25,6 +25,8 @@ fn socket(app: &App, (): ()) -> Result<SocketAddress> {
 #[derive(Debug, Serialize, Deserialize, TS)]
 pub struct PictureArgs {
     pub viewport: ViewportId,
+    /// A number that the page has made up, so that no other page is taken for it
+    pub page: u32,
     /// The page has just begun to ask, so its counts start again
     pub first: bool,
     /// It had the viewport before. Then it doesn't take it from another page.
@@ -34,6 +36,7 @@ pub struct PictureArgs {
 
 /// A page that asks for each picture
 pub struct Asked {
+    page: u32,
     connection: Connection,
     pictures: Receiver<Vec<u8>>,
 }
@@ -59,10 +62,14 @@ fn picture(app: &App, args: PictureArgs) -> Result<Bytes> {
         let viewport = viewports.get(args.viewport).ok_or_else(gone)?;
         let (send, pictures) = mpsc::channel();
         let answers = Arc::new(Answers(send));
-        let connection = if args.again { viewport.reconnect(answers) } else { Some(viewport.connect(answers)) };
-        asked.insert(args.viewport, Asked { connection: connection.ok_or_else(gone)?, pictures });
+        // An answer can get lost, and then the page still has the viewport
+        let has_it = asked.get(&args.viewport).is_some_and(|asked| asked.page == args.page);
+        let takes_it = !args.again || has_it;
+        let connection = if takes_it { Some(viewport.connect(answers)) } else { viewport.reconnect(answers) };
+        let connection = connection.ok_or_else(gone)?;
+        asked.insert(args.viewport, Asked { page: args.page, connection, pictures });
     }
-    let page = asked.get(&args.viewport).ok_or_else(gone)?;
+    let page = asked.get(&args.viewport).filter(|asked| asked.page == args.page).ok_or_else(gone)?;
     let is_connected = page.connection.request(args.request);
     match page.pictures.try_recv() {
         Ok(picture) => Ok(Bytes(picture)),

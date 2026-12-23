@@ -106,11 +106,8 @@ impl Stones {
             entries: &[wgpu::BindGroupEntry { binding: 0, resource: camera_buffer.as_entire_binding() }],
         });
 
-        let mut desc = RenderPipelineDesc::new(
-            ShaderKey::new("Scene"),
-            vec![camera_layout, stone_layout.clone()],
-            TARGET_FORMAT,
-        );
+        let mut desc =
+            RenderPipelineDesc::new(ShaderKey::new("Scene"), vec![camera_layout, stone_layout.clone()], TARGET_FORMAT);
         desc.vertices = Some(VertexLayout {
             stride: VERTEX,
             step: wgpu::VertexStepMode::Vertex,
@@ -181,12 +178,8 @@ impl Stones {
         let focus = 1.0 / (0.9f32 / 2.0).tan();
         let aspect = size[0] as f32 / size[1] as f32;
         // Near is 1 and far away is 0
-        let projection = [
-            [focus / aspect, 0.0, 0.0, 0.0],
-            [0.0, focus, 0.0, 0.0],
-            [0.0, 0.0, 0.0, -1.0],
-            [0.0, 0.0, 0.1, 0.0],
-        ];
+        let projection =
+            [[focus / aspect, 0.0, 0.0, 0.0], [0.0, focus, 0.0, 0.0], [0.0, 0.0, 0.0, -1.0], [0.0, 0.0, 0.1, 0.0]];
         Camera { view: view.concat().try_into().unwrap(), projection: projection.concat().try_into().unwrap() }
     }
 }

@@ -36,6 +36,17 @@ export interface Tool {
   load: Load
 }
 
+/**
+ * Lies over whatever editor is shown, such as a window of its own that isn't in the way. It is there once for the project that
+ * is shown, from when that opens, and gets it with `useProject()`. It decides by itself when there is something to see.
+ *
+ * The editor below goes on: an overlay doesn't take the focus when it appears, and shortcuts stay with the panel that had the
+ * keyboard last, also after a click into the overlay.
+ */
+export interface Overlay {
+  load: Load
+}
+
 /** What a shortcut or a menu is about: the active editor with its active view. */
 export interface Context {
   /** Undefined in the Project and the Settings Editor. */
@@ -94,6 +105,7 @@ const editorOf = (id: string) => id.slice(0, id.indexOf('/'))
 
 export const panels = new SvelteMap<string, Panel>()
 export const tools = new SvelteMap<string, Tool>()
+export const overlays = new SvelteMap<string, Overlay>()
 export const views = new SvelteMap<string, Views>()
 export const menus = new SvelteMap<symbol, Menus & { owner?: PanelScope }>()
 export const shortcuts = new Map<symbol, Shortcut & { owner?: PanelScope }>()
@@ -137,6 +149,13 @@ export function defineTools<const T extends Record<string, Tool>>(add: T): T {
       })
     }
   }
+  return add
+}
+
+/** Ids are `<editor>/<name>`, of the package they come from. */
+export function defineOverlays<const T extends Record<string, Overlay>>(add: T): T {
+  check(Object.keys(add))
+  for (const [id, overlay] of Object.entries(add)) overlays.set(id, overlay)
   return add
 }
 

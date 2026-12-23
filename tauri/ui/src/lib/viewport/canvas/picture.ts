@@ -52,6 +52,8 @@ export function toRgba({ format, width, height, stride, pixels }: Picture): Uint
     for (let y = 0; y < height; y++) {
       rgba.set(pixels.subarray(y * stride, y * stride + width * 4), y * width * 4)
     }
+    // What a scene leaves there means nothing, but the browser would take it for transparency
+    for (let i = 3; i < rgba.length; i += 4) rgba[i] = 255
     return rgba
   }
   const blues = stride * height

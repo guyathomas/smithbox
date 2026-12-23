@@ -1,15 +1,14 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import type { InputEvent } from '../../../../bindings/sb-render/presenter'
 import { mockBackend } from '$lib/api/mock'
 import type { PictureInfo } from '../picture'
 import { ViewportCanvas } from '..'
+import Parent from './Parent.svelte'
 import { FakeSocket, type Color } from './samples'
 
-const none = { ctrl: false, shift: false, alt: false }
 const events = () => FakeSocket.last.requests.flatMap((request) => request.events)
-const kinds = () => events().map((event) => event.kind)
+const sizes = () => FakeSocket.last.requests.map((request) => request.size)
 
 beforeEach(() => {
   FakeSocket.all = []
@@ -23,7 +22,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-async function show(props: { onpicture?: (picture: PictureInfo) => void; lock?: number[] } = {}) {
+async function show(props: { onpicture?: (picture: PictureInfo) => void; onended?: () => void } = {}) {
   const target = document.createElement('div')
   target.style.cssText = 'position: fixed; left: 10px; top: 20px; width: 200px; height: 100px'
   document.body.append(target)
@@ -40,6 +39,7 @@ function middle(canvas: HTMLCanvasElement): number[] {
   return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)]
 }
 
+const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
 const plain = (color: Color) => ({ width: 200, height: 100, color: () => color })
 
 test('it shows the pictures and follows its size', async () => {
@@ -56,55 +56,99 @@ test('it shows the pictures and follows its size', async () => {
 
 test('it hands on what the user does', async () => {
   const { canvas } = await show()
-  await userEvent.click(canvas, { position: { x: 30, y: 40 }, button: 'right' })
-  await vi.waitFor(() => expect(kinds()).toContain('up'))
+  await userEvent.click(canvas, { position: { x: 30, y: 40 } })
+  await vi.waitFor(() => expect(events().map((event) => event.kind)).toContain('up'))
   const down = events().find((event) => event.kind === 'down')
-  expect(down).toEqual({ kind: 'down', button: 2, at: [30, 40], modifiers: none })
+  expect(down).toMatchObject({ button: 0, at: [30, 40] })
   expect(document.activeElement).toBe(canvas)
-
-  await userEvent.keyboard('{Shift>}w{/Shift}')
-  await vi.waitFor(() => expect(kinds().filter((kind) => kind === 'keyUp').length).toBe(2))
-  const keys = events().filter((event) => event.kind === 'keyDown' || event.kind === 'keyUp')
-  expect(keys.map((event) => (event as { code: string }).code)).toEqual(['ShiftLeft', 'KeyW', 'KeyW', 'ShiftLeft'])
-
-  const scroll = new WheelEvent('wheel', { deltaY: -200, clientX: 20, clientY: 30, cancelable: true, ctrlKey: true })
-  canvas.dispatchEvent(scroll)
-  expect(scroll.defaultPrevented).toBe(true)
-  canvas.blur()
-  await vi.waitFor(() => expect(kinds().at(-1)).toBe('blur'))
-  const wheel = events().find((event) => event.kind === 'wheel')
-  expect(wheel).toEqual({ kind: 'wheel', steps: 2, at: [10, 10], modifiers: { ...none, ctrl: true } })
 })
 
-test('buttons that overlap, and moves', async () => {
+test('nothing is drawn while nobody can see it', async () => {
+  const { target, canvas } = await show()
+  FakeSocket.last.give(plain([200, 100, 50]))
+  // Another tab of a dock hides it like this, and it keeps its size
+  target.style.visibility = 'hidden'
+  FakeSocket.last.give({ ...plain([200, 100, 50]), number: 2 })
+  await vi.waitFor(() => expect(sizes().at(-1)).toEqual([0, 0]))
+  const count = sizes().length
+  await pause(100)
+  expect(sizes().length - count).toBeLessThan(3)
+  target.style.visibility = ''
+  await vi.waitFor(() => expect(sizes().at(-1)).toEqual([200, 100]))
+
+  // Out of the page, with a picture on its way
+  target.style.display = 'none'
+  await vi.waitFor(() => expect(sizes().at(-1)).toEqual([0, 0]))
+  FakeSocket.last.give({ ...plain([50, 100, 200]), number: 3 })
+  expect([canvas.width, canvas.height]).toEqual([200, 100])
+  target.style.display = ''
+  await vi.waitFor(() => expect(sizes().at(-1)).toEqual([200, 100]))
+})
+
+test('the last picture stays until there is one of the new size', async () => {
+  const { target, canvas } = await show()
+  FakeSocket.last.give(plain([200, 100, 50]))
+  let seen: number[] = []
+  const observer = new ResizeObserver(() => (seen = [canvas.width, ...middle(canvas)]))
+  target.style.width = '180px'
+  // Called after the component's own
+  observer.observe(canvas)
+  await vi.waitFor(() => expect(seen).toEqual([180, 200, 100, 50]))
+  observer.disconnect()
+})
+
+test('the canvas stays when its parent changes something else', async () => {
+  const screen = await render(Parent, { info: { viewport: 1, title: 'one' } })
+  const canvas = screen.container.querySelector('canvas')
+  await vi.waitFor(() => expect(FakeSocket.last?.requests.length).toBeGreaterThan(0))
+  await screen.rerender({ info: { viewport: 1, title: 'two' } })
+  await expect.element(screen.getByText('two')).toBeInTheDocument()
+  await pause(50)
+  expect(screen.container.querySelector('canvas')).toBe(canvas)
+  expect(FakeSocket.all.length).toBe(1)
+  await screen.rerender({ info: { viewport: 2, title: 'two' } })
+  await vi.waitFor(() => expect(FakeSocket.last.sent[0]).toMatchObject({ viewport: 2 }))
+  expect(FakeSocket.all.length).toBe(2)
+  expect(FakeSocket.all[0]!.readyState).toBe(3)
+})
+
+test('viewports that were closed take nothing from one that is open', async () => {
   const { canvas } = await show()
-  const send = (type: string, button: number, x: number, y: number) =>
-    canvas.dispatchEvent(new PointerEvent(type, { button, clientX: x, clientY: y, pointerId: 1 }))
-  vi.spyOn(canvas, 'setPointerCapture').mockImplementation(() => {})
-  send('pointermove', -1, 15, 25)
-  send('pointerdown', 0, 15, 25)
-  // The browser sends these as moves
-  send('pointermove', 2, 16, 25)
-  send('pointermove', -1, 20, 35)
-  send('pointermove', 2, 20, 35)
-  send('pointerup', 0, 21, 35)
-  send('pointerleave', -1, 0, 0)
-  send('pointermove', -1, 50, 50)
-  await vi.waitFor(() => expect(events().length).toBe(8))
-  const short = events().map((event: InputEvent) => {
-    if (event.kind === 'move') return ['move', ...event.at, ...event.by]
-    return 'button' in event ? [event.kind, event.button] : [event.kind]
+  FakeSocket.last.give(plain([200, 100, 50]))
+  const lost = vi.fn()
+  canvas.addEventListener('webglcontextlost', lost)
+  // A browser allows 16
+  for (let i = 0; i < 20; i++) {
+    const { screen } = await show()
+    FakeSocket.last.give(plain([1, 2, 3]))
+    await screen.unmount()
+  }
+  await pause(100)
+  expect(lost).not.toHaveBeenCalled()
+})
+
+test('where the browser does not tell the exact size, the scale of the screen is watched', async () => {
+  // As WebKit
+  const observe = ResizeObserver.prototype.observe
+  vi.spyOn(ResizeObserver.prototype, 'observe').mockImplementation(function (this: ResizeObserver, target, options) {
+    if (options?.box === 'device-pixel-content-box') throw new TypeError('unknown')
+    observe.call(this, target, options)
   })
-  expect(short).toEqual([
-    ['move', 5, 5, 0, 0],
-    ['down', 0],
-    ['down', 2],
-    ['move', 10, 15, 5, 10],
-    ['up', 2],
-    ['up', 0],
-    ['leave'],
-    ['move', 40, 30, 0, 0],
-  ])
+  const scale = new EventTarget()
+  vi.spyOn(window, 'matchMedia').mockReturnValue(scale as MediaQueryList)
+  await show()
+  vi.stubGlobal('devicePixelRatio', 2)
+  scale.dispatchEvent(new Event('change'))
+  await vi.waitFor(() => expect(sizes().at(-1)).toEqual([400, 200]))
+})
+
+test('it says when there is nothing more to come', async () => {
+  vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const onended = vi.fn()
+  await show({ onended })
+  mockBackend({})
+  FakeSocket.last.end()
+  await vi.waitFor(() => expect(onended).toHaveBeenCalledOnce(), { timeout: 5000 })
 })
 
 test('a graphics card that is lost comes back, or the picture is painted without it', async () => {

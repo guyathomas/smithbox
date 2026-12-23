@@ -2,12 +2,12 @@
 //! (tauri/docs/architecture/viewport.md). Any web page the user has open could try to connect, so it takes only the
 //! program's own pages, and those that know a word that is made at each start.
 
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::net::{Ipv4Addr, Shutdown, SocketAddr, TcpListener, TcpStream};
 use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
 use std::sync::{Arc, Weak};
 use std::thread;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use sb_core::app_host::crash::guarded;
 use serde::{Deserialize, Serialize};
@@ -23,7 +23,8 @@ use super::{ViewportId, Viewports};
 
 /// To connect and say who it is
 const PATIENCE: Duration = Duration::from_secs(5);
-/// To take a part of a picture. A page that hangs for longer has to connect again
+/// To take a part of a picture. A page that hangs for a few times as long has to connect again: the system can take a little
+/// itself, and then the time begins anew
 const STALLED: Duration = Duration::from_secs(10);
 const MAX_CONNECTIONS: usize = 64;
 /// Of a message from the page
@@ -93,9 +94,9 @@ impl Server {
     fn serve(&self, stream: TcpStream) -> Result<(), String> {
         let text = |error: io::Error| error.to_string();
         stream.set_nodelay(true).map_err(text)?;
-        stream.set_read_timeout(Some(PATIENCE)).map_err(text)?;
         stream.set_write_timeout(Some(STALLED)).map_err(text)?;
         let writer = stream.try_clone().map_err(text)?;
+        let stream = Page { stream, until: Some(Instant::now() + PATIENCE) };
         let limits = WebSocketConfig::default().max_message_size(Some(MAX_MESSAGE)).max_frame_size(Some(MAX_MESSAGE));
         let check = |request: &Request, response: Response| self.check(request, response);
         let socket = tungstenite::accept_hdr_with_config(stream, check, Some(limits));
@@ -107,12 +108,14 @@ impl Server {
         }
         let viewport = self.viewports.upgrade().and_then(|viewports| viewports.get(hello.viewport));
         let viewport = viewport.ok_or("there is no such viewport")?;
+        // From here on it may be at rest for as long as it likes
+        socket.get_mut().until = None;
+        socket.get_ref().stream.set_read_timeout(None).map_err(text)?;
         let presenter = Arc::new(SocketPresenter(writer));
         let connection = if hello.again { viewport.reconnect(presenter) } else { Some(viewport.connect(presenter)) };
         let connection = connection.ok_or("another page has the viewport")?;
         // It is not to be kept open by its page
         drop(viewport);
-        socket.get_ref().set_read_timeout(None).map_err(text)?;
         let result = pass_on(&mut socket, &connection);
         connection.close();
         result
@@ -138,7 +141,37 @@ fn is_own_page(origin: &str) -> bool {
     matches!(origin, "http://tauri.localhost" | "tauri://localhost") || (cfg!(debug_assertions) && is_local())
 }
 
-fn pass_on(socket: &mut WebSocket<TcpStream>, connection: &Connection) -> Result<(), String> {
+/// A connection whose reads all end at a set time. The time limit of a socket begins anew with each read, so a page that
+/// says a little now and then could keep its place for ever.
+struct Page {
+    stream: TcpStream,
+    until: Option<Instant>,
+}
+
+impl Read for Page {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        if let Some(until) = self.until {
+            let left = until.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                return Err(io::ErrorKind::TimedOut.into());
+            }
+            self.stream.set_read_timeout(Some(left))?;
+        }
+        self.stream.read(buffer)
+    }
+}
+
+impl Write for Page {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        self.stream.write(bytes)
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        self.stream.flush()
+    }
+}
+
+fn pass_on(socket: &mut WebSocket<Page>, connection: &Connection) -> Result<(), String> {
     while let Some(request) = read::<FrameRequest>(socket)? {
         if !connection.request(request) {
             return Err("another page has the viewport, or it was closed".to_owned());
@@ -148,7 +181,7 @@ fn pass_on(socket: &mut WebSocket<TcpStream>, connection: &Connection) -> Result
 }
 
 /// The next message, or `None` at the end
-fn read<T: for<'a> Deserialize<'a>>(socket: &mut WebSocket<TcpStream>) -> Result<Option<T>, String> {
+fn read<T: for<'a> Deserialize<'a>>(socket: &mut WebSocket<Page>) -> Result<Option<T>, String> {
     loop {
         match socket.read() {
             Ok(Message::Text(text)) => return serde_json::from_str(&text).map(Some).map_err(|error| error.to_string()),
@@ -159,17 +192,23 @@ fn read<T: for<'a> Deserialize<'a>>(socket: &mut WebSocket<TcpStream>) -> Result
     }
 }
 
+/// What comes before a binary message. Browsers end the connection if the length isn't in the shortest form (RFC 6455, 5.2).
+fn message_start(length: usize) -> Vec<u8> {
+    const BINARY_AND_LAST: u8 = 0x82;
+    match (u8::try_from(length), u16::try_from(length)) {
+        (Ok(length @ ..=125), _) => vec![BINARY_AND_LAST, length],
+        (_, Ok(length)) => [&[BINARY_AND_LAST, 126][..], &length.to_be_bytes()].concat(),
+        _ => [&[BINARY_AND_LAST, 127][..], &(length as u64).to_be_bytes()].concat(),
+    }
+}
+
 /// Writes past tungstenite, which would copy each picture once more. What a server sends isn't masked, so a message is a
 /// few bytes and then the data itself.
 struct SocketPresenter(TcpStream);
 
 impl FramePresenter for SocketPresenter {
     fn present(&self, header: &[u8], pixels: &[u8]) -> io::Result<()> {
-        const BINARY_AND_LAST: u8 = 0x82;
-        const LENGTH_IN_8_BYTES: u8 = 127;
-        let mut start = Vec::with_capacity(10 + header.len());
-        start.extend([BINARY_AND_LAST, LENGTH_IN_8_BYTES]);
-        start.extend(((header.len() + pixels.len()) as u64).to_be_bytes());
+        let mut start = message_start(header.len() + pixels.len());
         start.extend(header);
         let mut stream = &self.0;
         stream.write_all(&start)?;
@@ -185,6 +224,20 @@ impl FramePresenter for SocketPresenter {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// tungstenite, which the other tests read with, also takes longer forms
+    #[test]
+    fn lengths_have_their_shortest_form() {
+        for (length, expected) in [
+            (0, vec![0x82, 0]),
+            (125, vec![0x82, 125]),
+            (126, vec![0x82, 126, 0, 126]),
+            (65_535, vec![0x82, 126, 255, 255]),
+            (65_536, vec![0x82, 127, 0, 0, 0, 0, 0, 1, 0, 0]),
+        ] {
+            assert_eq!(message_start(length), expected, "{length}");
+        }
+    }
 
     #[test]
     fn only_own_pages_may_connect() {

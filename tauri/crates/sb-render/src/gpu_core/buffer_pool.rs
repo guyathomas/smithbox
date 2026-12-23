@@ -134,6 +134,9 @@ impl BufferPool {
     ///
     /// The encoder must be submitted, before that of the next update and also if the frame fails. Otherwise the writes are
     /// lost, and with a buffer that was replaced all that is in the pool.
+    ///
+    /// Each place that touches no other written one is a copy of its own, which takes about a microsecond. So what changes
+    /// in every frame, such as thousands of objects that are dragged, belongs in one slot.
     pub fn update(&self, encoder: &mut wgpu::CommandEncoder) -> bool {
         let mut state = self.state.lock();
         let state = &mut *state;
@@ -189,6 +192,9 @@ impl BufferPool {
     }
 
     /// A bind group with the buffer alone, as binding 0. Ask in every frame: it is only made again when it must be.
+    ///
+    /// It has the whole buffer, so it is for storage. A uniform binding may only have 64 KiB: make one with
+    /// [`BufferPool::buffer`] and the slot's place.
     pub fn bind_group(&self, layout: &wgpu::BindGroupLayout) -> wgpu::BindGroup {
         let mut state = self.state.lock();
         if let Some((_, bind_group)) = state.bind_groups.iter().find(|(made_for, _)| made_for == layout) {
@@ -206,6 +212,12 @@ impl BufferPool {
     pub fn stats(&self) -> PoolStats {
         let state = self.state.lock();
         PoolStats { size: state.list.capacity(), used: state.used, slots: state.slots }
+    }
+
+    /// Bytes that wait for the next update
+    #[cfg(test)]
+    pub(super) fn waiting(&self) -> usize {
+        self.state.lock().bytes.len()
     }
 }
 

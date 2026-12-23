@@ -6,6 +6,8 @@ export interface Painter {
   paint(picture: Picture, size: readonly [number, number]): void
   /** Waits until what was painted is done. Slow: only for measuring. */
   finish(): void
+  /** A page can only have a few with WebGL, and a new one would take it from the oldest. */
+  close(): void
 }
 
 /** WebGL uploads without touching each pixel. A canvas that had WebGL once can't be painted without it. */
@@ -129,6 +131,10 @@ function webglPainter(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): Pa
     finish() {
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
     },
+    close() {
+      canvas.removeEventListener('webglcontextrestored', prepare)
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
+    },
   }
 }
 
@@ -152,6 +158,7 @@ function flatPainter(canvas: HTMLCanvasElement): Painter {
     finish() {
       context?.getImageData(0, 0, 1, 1)
     },
+    close() {},
   }
 }
 

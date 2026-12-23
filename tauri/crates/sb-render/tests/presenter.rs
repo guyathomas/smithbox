@@ -31,6 +31,7 @@ fn bindings() {
 struct TestScene {
     script: Arc<Mutex<Script>>,
     pipeline: wgpu::RenderPipeline,
+    small: wgpu::Buffer,
 }
 
 #[derive(Default)]
@@ -38,7 +39,17 @@ struct Script {
     /// What `advance` answers, and then `None`
     changes: VecDeque<Change>,
     inputs: Vec<InputEvent>,
+    /// The canvas that the last input was on
+    canvas: [u32; 2],
+    asked: usize,
+    draws: usize,
+    draw_time: Duration,
     panics: bool,
+    /// Pictures with a command that the card refuses
+    wrong: usize,
+    /// Its own viewport, which it can close, or be the last to have
+    own: Option<(Arc<Viewports>, Arc<Viewport>)>,
+    closes: bool,
 }
 
 const FILES: ShaderFiles = &[(
@@ -51,17 +62,34 @@ const FILES: ShaderFiles = &[(
 )];
 
 impl Scene for TestScene {
-    fn input(&mut self, _: [u32; 2], events: &[InputEvent]) {
-        self.script.lock().inputs.extend_from_slice(events);
+    fn input(&mut self, size: [u32; 2], events: &[InputEvent]) {
+        let mut script = self.script.lock();
+        script.canvas = size;
+        script.inputs.extend_from_slice(events);
     }
 
     fn advance(&mut self) -> Change {
         let mut script = self.script.lock();
+        script.asked += 1;
         assert!(!script.panics, "on purpose");
+        if script.closes {
+            let (viewports, viewport) = script.own.take().unwrap();
+            let id = viewport.id;
+            drop(viewport);
+            viewports.close(id);
+        }
         script.changes.pop_front().unwrap_or(Change::None)
     }
 
     fn draw(&mut self, encoder: &mut wgpu::CommandEncoder, target: &wgpu::TextureView, size: [u32; 2]) -> Camera {
+        let mut script = self.script.lock();
+        script.draws += 1;
+        std::thread::sleep(script.draw_time);
+        if script.wrong > 0 {
+            script.wrong -= 1;
+            encoder.copy_buffer_to_buffer(&self.small, 0, &self.small, 0, 64);
+        }
+        drop(script);
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
             color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                 view: target,
@@ -100,8 +128,16 @@ impl Setup {
     fn open(&self) -> (Arc<Viewport>, Arc<Mutex<Script>>) {
         let script = Arc::new(Mutex::new(Script::default()));
         let desc = RenderPipelineDesc::full_screen(ShaderKey::new("Gradient"), vec![], TARGET_FORMAT);
-        let scene = TestScene { script: script.clone(), pipeline: self.pipelines.render(&desc).unwrap() };
+        let usage = wgpu::BufferUsages::COPY_SRC | wgpu::BufferUsages::COPY_DST;
+        let small = wgpu::BufferDescriptor { label: None, size: 16, usage, mapped_at_creation: false };
+        let small = self.gpu.device.create_buffer(&small);
+        let scene = TestScene { script: script.clone(), pipeline: self.pipelines.render(&desc).unwrap(), small };
         (self.viewports.open(&self.gpu, &self.pipelines, || Box::new(scene)).unwrap(), script)
+    }
+
+    /// What holds the card. A viewport does so until both of its threads have ended.
+    fn users(&self) -> usize {
+        Arc::strong_count(&self.gpu)
     }
 
     fn call(&self, name: &str, args: serde_json::Value) -> sb_contract::Result<Answer> {
@@ -117,6 +153,8 @@ struct Picture {
     format: u32,
     stride: usize,
     is_final: bool,
+    /// To draw, and to wait for the card
+    times: [Duration; 2],
     camera: Vec<f32>,
     pixels: Vec<u8>,
 }
@@ -132,6 +170,7 @@ fn parse(bytes: &[u8]) -> Picture {
         format: number(5),
         stride: number(6) as usize,
         is_final: number(7) == 1,
+        times: [number(8), number(9)].map(|time| Duration::from_micros(time.into())),
         camera: (11..43).map(|index| f32::from_bits(number(index))).collect(),
         pixels: bytes[start..].to_vec(),
     }
@@ -242,6 +281,149 @@ fn draws_only_what_is_asked_for_and_new() {
 }
 
 #[test]
+fn a_canvas_that_was_hidden_gets_its_picture_again() {
+    let Some(setup) = Setup::new() else { return };
+    let (viewport, script) = setup.open();
+    let page = Direct::new(&viewport);
+    page.ask([50, 40], 9, 0, vec![]);
+    page.next();
+    // The page may have painted the picture at the size in between
+    for between in [[0, 0], [60, 40]] {
+        let draws = script.lock().draws;
+        page.ask(between, 0, 0, vec![]);
+        page.ask([50, 40], 9, 0, vec![]);
+        assert_eq!(page.next().size, [50, 40]);
+        page.nothing();
+        assert_eq!(script.lock().draws, draws + 1);
+    }
+    // No screen is as large as that
+    page.ask([100_000, 1], 9, 0, vec![]);
+    assert_eq!((page.next().size, script.lock().canvas), ([8192, 1], [8192, 1]));
+}
+
+#[test]
+fn a_wrong_picture_is_left_out_and_the_next_ones_come() {
+    let Some(setup) = Setup::new() else { return };
+    let (viewport, script) = setup.open();
+    let page = Direct::new(&viewport);
+    // More than can be on their way
+    script.lock().wrong = 5;
+    page.ask([50, 40], 1, 0, vec![]);
+    let picture = page.next();
+    assert_eq!((picture.number, picture.is_final, script.lock().draws), (1, true, 6));
+    assert!(viewport.is_open());
+    assert!(!setup.gpu.take_errors().is_empty());
+}
+
+#[test]
+fn a_viewport_ends_with_the_card() {
+    let Some(setup) = Setup::new() else { return };
+    let (viewport, script) = setup.open();
+    let page = Direct::new(&viewport);
+    page.ask([50, 40], 2, 0, vec![]);
+    page.next();
+    script.lock().changes.extend([Change::Moving; 100]);
+    viewport.changed();
+    page.next();
+    // wgpu panics here when another thread still reads a picture, which a card that is really lost doesn't do
+    std::thread::sleep(Duration::from_millis(100));
+    setup.gpu.device.destroy();
+    page.ask([50, 40], 1000, 0, vec![]);
+    let begun = Instant::now();
+    while viewport.is_open() {
+        assert!(begun.elapsed() < TIMEOUT);
+        viewport.changed();
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    drop(viewport);
+    setup.gpu.take_errors();
+}
+
+/// Waits until it is told to go on, as a page that is slow
+struct Slow {
+    go: Mutex<Receiver<()>>,
+    has_failed: Sender<()>,
+}
+
+impl FramePresenter for Slow {
+    fn present(&self, _: &[u8], _: &[u8]) -> io::Result<()> {
+        let _ = self.go.lock().recv();
+        let _ = self.has_failed.send(());
+        Err(io::ErrorKind::BrokenPipe.into())
+    }
+
+    fn stop(&self) {}
+}
+
+#[test]
+fn draws_while_pictures_are_on_their_way() {
+    let Some(setup) = Setup::new() else { return };
+    let (viewport, script) = setup.open();
+    let (go, wait) = mpsc::channel();
+    let (has_failed, failed) = mpsc::channel();
+    let page = viewport.connect(Arc::new(Slow { go: Mutex::new(wait), has_failed }));
+    script.lock().changes.extend([Change::Moving; 9]);
+    page.request(FrameRequest { size: [50, 40], pictures: 9, ..Default::default() });
+    let begun = Instant::now();
+    while script.lock().draws < 3 {
+        assert!(begun.elapsed() < TIMEOUT);
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    std::thread::sleep(REST);
+    assert_eq!(script.lock().draws, 3);
+
+    // Its page is gone then, so one that had the viewport may have it again
+    assert!(viewport.reconnect(Arc::new(DirectPresenter(Mutex::new(mpsc::channel().0)))).is_none());
+    drop(go);
+    failed.recv_timeout(TIMEOUT).unwrap();
+    let begun = Instant::now();
+    while viewport.reconnect(Arc::new(DirectPresenter(Mutex::new(mpsc::channel().0)))).is_none() {
+        assert!(begun.elapsed() < TIMEOUT);
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
+/// How long the threads of a viewport have to end when nobody waits for them
+#[track_caller]
+fn wait_for_users(setup: &Setup, users: usize) {
+    let begun = Instant::now();
+    while setup.users() > users {
+        assert!(begun.elapsed() < TIMEOUT, "its threads never end");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
+#[test]
+fn a_scene_can_close_its_viewport_or_be_the_last_to_have_it() {
+    let Some(setup) = Setup::new() else { return };
+    let (first, _) = setup.open();
+    setup.viewports.close(first.id);
+    drop(first);
+    let users = setup.users();
+    for closes in [true, false] {
+        let (viewport, script) = setup.open();
+        let page = Direct::new(&viewport);
+        page.ask([32, 32], 9, 0, vec![]);
+        page.next();
+        let weak = Arc::downgrade(&viewport);
+        if !closes {
+            setup.viewports.close(viewport.id);
+        }
+        {
+            let mut script = script.lock();
+            script.own = Some((setup.viewports.clone(), viewport));
+            script.closes = closes;
+            script.panics = !closes;
+        }
+        // The scene has the only one, so that nothing here keeps it
+        drop(script);
+        weak.upgrade().unwrap().changed();
+        wait_for_users(&setup, users);
+        assert!(weak.upgrade().is_none());
+    }
+}
+
+#[test]
 fn is_quick_while_moving_and_good_at_rest() {
     let Some(setup) = Setup::new() else { return };
     let (viewport, script) = setup.open();
@@ -257,10 +439,15 @@ fn is_quick_while_moving_and_good_at_rest() {
     let moving: Vec<_> = (0..4).map(|_| page.next()).collect();
     assert!(moving.iter().all(|picture| !picture.is_final && picture.format == PixelFormat::Planes as u32));
     assert_eq!((moving[0].stride, moving[0].pixels.len()), (80, 80 * (43 + 22)));
+    let moved = begun.elapsed();
     let last = page.next();
     assert!(last.is_final && begun.elapsed() >= Duration::from_millis(150));
     assert_eq!((last.number, &last.pixels), (6, &still.pixels));
+    // None waits for the time of rest, and the last one not for longer than that
+    assert!(moved < Duration::from_millis(400) && begun.elapsed() - moved < Duration::from_secs(1), "{moved:?}");
+    let asked = script.lock().asked;
     page.nothing();
+    assert_eq!(script.lock().asked, asked, "nothing is done at rest");
 
     let expected = colors(&still);
     assert_eq!((expected[74], expected[75 * 43 - 1]), ([253, 3, 2], [253, 253, 253]));
@@ -276,7 +463,15 @@ fn is_quick_while_moving_and_good_at_rest() {
     viewport.changed();
     let small = page.next();
     assert_eq!((small.size, small.format, small.is_final), ([38, 22], PixelFormat::Rgba as u32, false));
-    assert_eq!(page.next().size, [75, 43]);
+    assert_eq!(script.lock().canvas, [75, 43]);
+
+    // A page that has none yet gets a good one at once
+    let page = Direct::new(&viewport);
+    script.lock().draw_time = Duration::from_millis(100);
+    page.ask([75, 43], 100, 0, vec![]);
+    let first = page.next();
+    assert!(first.is_final && first.size == [75, 43]);
+    assert!(first.times[0] >= Duration::from_millis(100) && first.times[1] < first.times[0], "{:?}", first.times);
 }
 
 #[test]
@@ -342,11 +537,56 @@ fn say(socket: &mut Socket, message: &impl serde::Serialize) {
     let _ = socket.send(Message::text(serde_json::to_string(message).unwrap()));
 }
 
+/// The next picture, or `None` when the connection has ended
+#[track_caller]
 fn receive(socket: &mut Socket) -> Option<Picture> {
     match socket.read() {
         Ok(Message::Binary(bytes)) => Some(parse(&bytes)),
+        Err(tungstenite::Error::Io(error))
+            if matches!(error.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) =>
+        {
+            panic!("the connection hasn't ended")
+        }
         _ => None,
     }
+}
+
+/// Only so many may connect, those that are gone count no more, and those that never say who they are have to go. One that
+/// has said it may be quiet for as long as it likes.
+#[test]
+fn places_are_given_back() {
+    let Some(setup) = Setup::new() else { return };
+    let (viewport, _script) = setup.open();
+    let address = setup.viewports.socket().unwrap();
+    let hello = json!({ "token": address.token, "viewport": viewport.id, "again": false });
+    let mut quiet = connect(address.port, Some(PAGE)).unwrap();
+    say(&mut quiet, &hello);
+
+    for _ in 0..70 {
+        let mut socket = connect(address.port, Some(PAGE)).unwrap();
+        say(&mut socket, &json!({ "token": "", "viewport": viewport.id, "again": false }));
+        assert!(receive(&mut socket).is_none());
+    }
+
+    let begun = Instant::now();
+    let mut silent = Vec::new();
+    while let Ok(socket) = connect(address.port, Some(PAGE)) {
+        silent.push(socket);
+        assert!(silent.len() < 64);
+    }
+    assert!(silent.len() > 50, "{}", silent.len());
+    // Saying something without a meaning gains no time
+    while connect(address.port, Some(PAGE)).is_err() {
+        assert!(begun.elapsed() < TIMEOUT);
+        for socket in &mut silent {
+            let _ = socket.send(Message::Ping(Default::default()));
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    assert!((Duration::from_secs(4)..Duration::from_secs(10)).contains(&begun.elapsed()), "{:?}", begun.elapsed());
+
+    say(&mut quiet, &json!({ "size": [40, 30], "pictures": 1, "input": 0, "events": [] }));
+    assert_eq!(receive(&mut quiet).unwrap().size, [40, 30]);
 }
 
 #[test]
@@ -434,12 +674,12 @@ fn strangers_get_nothing() {
 fn a_page_without_the_socket_asks_for_each_picture() {
     let Some(setup) = Setup::new() else { return };
     let (viewport, script) = setup.open();
-    let ask = |first: bool, again: bool, pictures: u32| {
+    let ask = |page: u32, first: bool, again: bool, pictures: u32| {
         let request = json!({ "size": [60, 40], "pictures": pictures, "input": 1, "events": [] });
-        let args = json!({ "viewport": viewport.id, "first": first, "again": again, "request": request });
+        let args = json!({ "viewport": viewport.id, "page": page, "first": first, "again": again, "request": request });
         setup.call("viewport/picture", args).map(|answer| answer.into_bytes().unwrap())
     };
-    let picture = |first: bool, pictures: u32| ask(first, false, pictures);
+    let picture = |first: bool, pictures: u32| ask(1, first, false, pictures);
     let wait = |pictures: u32| {
         let begun = Instant::now();
         loop {
@@ -462,8 +702,11 @@ fn a_page_without_the_socket_asks_for_each_picture() {
     // Loaded again
     picture(true, 0).unwrap();
     assert_eq!(wait(1).number, 1);
-    // The page that had it before doesn't get it back
-    assert!(ask(true, true, 0).is_err());
+    // An answer got lost, so the page doesn't know that it has the viewport
+    ask(1, true, true, 0).unwrap();
+    assert_eq!(wait(1).number, 1);
+    // The page that had it before doesn't get it back, nor what is for this one
+    assert!(ask(2, true, true, 0).is_err() && ask(2, false, false, 9).is_err());
     script.lock().changes.push_back(Change::Still);
     viewport.changed();
     assert_eq!(wait(2).number, 2);

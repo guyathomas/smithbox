@@ -114,8 +114,13 @@ struct Shared {
     gpu: Arc<Gpu>,
     shaders: Shaders,
     render: Mutex<HashMap<RenderPipelineDesc, Entry>>,
+    /// Pipelines with the same groups share theirs, because DX12 binds all groups again after a change to another
+    pipeline_layouts: Mutex<HashMap<Vec<BindGroupLayout>, wgpu::PipelineLayout>>,
     queue: Mutex<Queue>,
     wake: Condvar,
+    /// How many render pipelines were compiled
+    #[cfg(test)]
+    made: std::sync::atomic::AtomicUsize,
 }
 
 #[derive(Default)]
@@ -135,8 +140,11 @@ impl Pipelines {
             gpu: gpu.clone(),
             shaders,
             render: Default::default(),
+            pipeline_layouts: Default::default(),
             queue: Default::default(),
             wake: Condvar::new(),
+            #[cfg(test)]
+            made: Default::default(),
         });
         // Half of the processors, since models are being loaded at the same time
         let count = thread::available_parallelism().map_or(1, |count| (count.get() / 2).clamp(1, 4));
@@ -198,6 +206,11 @@ impl Pipelines {
     /// Whether pipelines are being made on other threads, so meshes are missing or look as they did before
     pub fn is_building(&self) -> bool {
         self.shared.render.lock().values().any(|entry| matches!(entry, Entry::Building(_)))
+    }
+
+    #[cfg(test)]
+    pub(super) fn made(&self) -> usize {
+        self.shared.made.load(std::sync::atomic::Ordering::SeqCst)
     }
 
     /// A compute pipeline with the entry point `cs_main`, and its workgroup size. It isn't kept.
@@ -275,10 +288,11 @@ impl Shared {
         let group = group.ok_or_else(|| error(format!("it has no compute shader {ENTRY}")))?;
         let constants = constants.of(&shader);
         let constants: Vec<_> = constants.iter().map(|(id, value)| (id.as_str(), *value)).collect();
+        let layout = self.pipeline_layout(layouts.iter().copied().cloned().collect()).map_err(error)?;
         let pipeline = self.checked(|device| {
             device.create_compute_pipeline(&wgpu::ComputePipelineDescriptor {
                 label: Some(&key.to_string()),
-                layout: Some(&pipeline_layout(device, key, layouts)),
+                layout: Some(&layout),
                 module: &shader.module,
                 entry_point: Some(ENTRY),
                 compilation_options: wgpu::PipelineCompilationOptions { constants: &constants, ..Default::default() },
@@ -306,6 +320,9 @@ impl Shared {
     }
 
     fn make(&self, desc: &RenderPipelineDesc) -> Built {
+        #[cfg(test)]
+        self.made.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let error = |message| PipelineError::Pipeline { shader: desc.shader.to_string(), message };
         let shader = self.shaders.get(&desc.shader)?;
         let constants = desc.constants.of(&shader);
         let constants: Vec<_> = constants.iter().map(|(id, value)| (id.as_str(), *value)).collect();
@@ -315,11 +332,11 @@ impl Shared {
             step_mode: layout.step,
             attributes: &layout.attributes,
         });
-        let layouts: Vec<_> = desc.layouts.iter().collect();
+        let layout = self.pipeline_layout(desc.layouts.clone()).map_err(error)?;
         let pipeline = self.checked(|device| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some(&desc.shader.to_string()),
-                layout: Some(&pipeline_layout(device, &desc.shader, &layouts)),
+                layout: Some(&layout),
                 vertex: wgpu::VertexState {
                     module: &shader.module,
                     entry_point: Some(desc.vertex),
@@ -339,7 +356,23 @@ impl Shared {
                 cache: None,
             })
         });
-        pipeline.map_err(|message| PipelineError::Pipeline { shader: desc.shader.to_string(), message })
+        pipeline.map_err(error)
+    }
+
+    fn pipeline_layout(&self, layouts: Vec<BindGroupLayout>) -> Result<wgpu::PipelineLayout, String> {
+        let mut made = self.pipeline_layouts.lock();
+        if let Some(layout) = made.get(&layouts) {
+            return Ok(layout.clone());
+        }
+        let layout = self.checked(|device| {
+            device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+                label: Some("3D view"),
+                bind_group_layouts: &layouts.iter().map(Some).collect::<Vec<_>>(),
+                immediate_size: 0,
+            })
+        })?;
+        made.insert(layouts, layout.clone());
+        Ok(layout)
     }
 
     /// Takes a panic as an error: it is a fault in translating the shader, and shouldn't end the program or leave meshes
@@ -367,12 +400,4 @@ impl Shared {
             None => Ok(made),
         }
     }
-}
-
-fn pipeline_layout(device: &wgpu::Device, shader: &ShaderKey, layouts: &[&BindGroupLayout]) -> wgpu::PipelineLayout {
-    device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-        label: Some(&shader.to_string()),
-        bind_group_layouts: &layouts.iter().map(|layout| Some(*layout)).collect::<Vec<_>>(),
-        immediate_size: 0,
-    })
 }

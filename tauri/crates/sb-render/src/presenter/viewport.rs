@@ -86,6 +86,8 @@ struct State {
     page: Option<Page>,
     connections: u64,
     request: FrameRequest,
+    /// How often the canvas got another size. Each time it needs a new picture, also at a size it had before
+    resized: u64,
     /// Something changed that the scene must be asked about
     changed: bool,
     quality: MovingQuality,
@@ -111,6 +113,7 @@ pub struct Connection {
 struct Turn {
     page: Page,
     size: [u32; 2],
+    resized: u64,
     input: u32,
     events: Vec<InputEvent>,
     quality: MovingQuality,
@@ -142,9 +145,8 @@ impl Viewport {
         let mailbox = shared.clone();
         let copier = Copier::new(gpu.clone(), converter);
         let draw = move |gpu: Arc<Gpu>| {
-            let drawing =
-                Drawing { shared: mailbox.clone(), gpu, copier, scene: scene(), pending, free, targets: Vec::new() };
-            drawing.run();
+            let (shared, scene) = (mailbox.clone(), scene());
+            Drawing { shared, gpu, copier, scene, pending, free, unused: None, targets: Vec::new() }.run();
         };
         let name = |what| thread::Builder::new().name(format!("viewport {} {what}", id.0));
         let (drawing_gpu, mailbox) = (gpu.clone(), shared.clone());
@@ -210,11 +212,13 @@ impl Viewport {
 impl Drop for Viewport {
     fn drop(&mut self) {
         self.shared.close();
+        // The scene can be what had the last reference to self. The other thread then ends after this one, so waiting for it
+        // would never end.
+        if self.threads.iter().any(|thread| thread.thread().id() == thread::current().id()) {
+            return;
+        }
         for thread in self.threads.drain(..) {
-            // The scene can be what had the last reference to self
-            if thread.thread().id() != thread::current().id() {
-                let _ = thread.join();
-            }
+            let _ = thread.join();
         }
     }
 }
@@ -228,8 +232,9 @@ impl Connection {
         }
         let mut events = std::mem::take(&mut state.request.events);
         join(&mut events, request.events);
-        let [width, height] = request.size.map(|length| length.min(MAX_SIZE));
-        state.request = FrameRequest { size: [width, height], events, ..request };
+        let size = request.size.map(|length| length.min(MAX_SIZE));
+        state.resized += u64::from(state.request.size != size);
+        state.request = FrameRequest { size, events, ..request };
         drop(state);
         self.shared.wake.notify_all();
         true
@@ -281,8 +286,18 @@ struct Drawing {
     scene: Box<dyn Scene>,
     pending: Sender<Pending>,
     free: Receiver<Readback>,
+    /// Taken from `free`, but its picture was left out
+    unused: Option<Readback>,
     /// Of the last two sizes: at rest and while moving
     targets: Vec<Target>,
+}
+
+enum Drawn {
+    Sent,
+    /// The scene did something that the card refuses, or there was no memory. That was reported
+    LeftOut,
+    /// It is time to end
+    Ended,
 }
 
 impl Drawing {
@@ -292,22 +307,30 @@ impl Drawing {
             self.scene.input(turn.size, &turn.events);
             let change = self.scene.advance();
             let now = Instant::now();
-            let is_new = last.as_ref().is_none_or(|last| last.page != turn.page.number || last.size != turn.size);
+            let is_new = last.as_ref().is_none_or(|last| last.page != turn.page.number || last.resized != turn.resized);
             let moved = last.as_ref().and_then(|last| last.moved);
             let rests = moved.is_none_or(|moved| now - moved >= REST);
             let is_final = change != Change::Moving && (is_new || rests);
             let was_final = last.as_ref().is_some_and(|last| last.is_final);
             let draws = is_new || change != Change::None || (is_final && !was_final);
-            if draws && !self.draw(&turn, is_final) {
-                return;
-            }
-            last = Some(Shown {
+            let mut shown = Shown {
                 page: turn.page.number,
-                size: turn.size,
+                resized: turn.resized,
                 is_final: if draws { is_final } else { was_final },
                 moved: if change == Change::Moving { Some(now) } else { moved },
                 is_moving: change == Change::Moving,
-            });
+            };
+            if draws {
+                match self.draw(&turn, is_final) {
+                    Drawn::Sent => {}
+                    // Tried again after a while, as if something had moved
+                    Drawn::LeftOut => {
+                        shown = Shown { is_final: false, moved: Some(Instant::now()), is_moving: false, ..shown };
+                    }
+                    Drawn::Ended => return,
+                }
+            }
+            last = Some(shown);
         }
     }
 
@@ -318,12 +341,12 @@ impl Drawing {
             if state.closed {
                 return None;
             }
-            let State { page, request, changed, quality, .. } = &mut *state;
+            let State { page, request, resized, changed, quality, .. } = &mut *state;
             let has_room = request.size.iter().all(|&length| length > 0);
             let page = page.as_mut().filter(|page| has_room && page.drawn < request.pictures);
             let mut deadline = None;
             if let Some(page) = page {
-                let is_new = last.is_none_or(|last| last.page != page.number || last.size != request.size);
+                let is_new = last.is_none_or(|last| last.page != page.number || last.resized != *resized);
                 deadline = last.filter(|last| !last.is_final).and_then(|last| last.moved).map(|moved| moved + REST);
                 let rests = deadline.is_some_and(|deadline| deadline <= Instant::now());
                 let is_moving = last.is_some_and(|last| last.is_moving);
@@ -332,6 +355,7 @@ impl Drawing {
                     return Some(Turn {
                         page: page.clone(),
                         size: request.size,
+                        resized: *resized,
                         input: request.input,
                         events: std::mem::take(&mut request.events),
                         quality: *quality,
@@ -345,9 +369,8 @@ impl Drawing {
         }
     }
 
-    /// False when it is time to end
-    fn draw(&mut self, turn: &Turn, is_final: bool) -> bool {
-        let Ok(mut readback) = self.free.recv() else { return false };
+    fn draw(&mut self, turn: &Turn, is_final: bool) -> Drawn {
+        let Some(mut readback) = self.unused.take().or_else(|| self.free.recv().ok()) else { return Drawn::Ended };
         let begun = Instant::now();
         let (format, scale) =
             if is_final { (PixelFormat::Rgba, 1.0) } else { (turn.quality.format, turn.quality.scale) };
@@ -357,11 +380,21 @@ impl Drawing {
         let target = target(&self.gpu, &mut self.targets, size);
         let camera = self.scene.draw(&mut encoder, &target.view, size);
         let layout = self.copier.copy(&mut encoder, target, format, &mut readback);
-        // There is none when the card is lost
-        let Some(submission) = self.gpu.queue.submit([encoder.finish()]) else { return false };
-        let Some(layout) = layout else {
+        // There is no submission when a command is wrong, or the card is lost
+        let submission = self.gpu.queue.submit([encoder.finish()]);
+        if submission.is_none() {
+            // Which of the two it is, wgpu may only say when it is asked
+            let _ = self.gpu.device.poll(wgpu::PollType::Poll);
+        }
+        if self.gpu.lost().is_some() {
+            return Drawn::Ended;
+        }
+        if layout.is_none() {
             self.gpu.report("no memory to read a picture back".to_owned());
-            return false;
+        }
+        let (Some(submission), Some(layout)) = (submission, layout) else {
+            self.unused = Some(readback);
+            return Drawn::LeftOut;
         };
         readback.buffer().map_async(wgpu::MapMode::Read, ..layout.bytes, |_| {});
 
@@ -389,14 +422,15 @@ impl Drawing {
             camera,
         };
         let page = turn.page.clone();
-        self.pending.send(Pending { page, submission, readback, layout, header, submitted: Instant::now() }).is_ok()
+        let pending = Pending { page, submission, readback, layout, header, submitted: Instant::now() };
+        self.pending.send(pending).map_or(Drawn::Ended, |()| Drawn::Sent)
     }
 }
 
 /// What the page has, or will have when the last picture arrives
 struct Shown {
     page: u64,
-    size: [u32; 2],
+    resized: u64,
     is_final: bool,
     /// When something last moved
     moved: Option<Instant>,

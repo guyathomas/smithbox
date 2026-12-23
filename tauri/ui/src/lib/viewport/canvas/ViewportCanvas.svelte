@@ -7,7 +7,7 @@
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
   import { ViewportClient } from './client'
   import { listen } from './input'
-  import { createPainter, type Painter } from './painter'
+  import { createPainter } from './painter'
   import type { Picture, PictureInfo } from './picture'
 
   interface Props {
@@ -21,7 +21,9 @@
     children?: Snippet
   }
 
-  const { viewport, onpicture, onended, lock, children }: Props = $props()
+  const { viewport: given, onpicture, onended, lock, children }: Props = $props()
+  /** Whatever else changes in the object that the parent takes it from, the canvas stays. */
+  const viewport = $derived(given)
 
   /** A canvas that lost WebGL for good can't be painted in another way, so a new one takes its place. */
   let webgl = $state(true)
@@ -29,34 +31,73 @@
   const PATIENCE = 2000
 
   function show(canvas: HTMLCanvasElement) {
-    let painter: Painter = createPainter(canvas, { webgl })
+    const painter = createPainter(canvas, { webgl })
+    const stop = new AbortController()
     let size: [number, number] = [0, 0]
     let last: Picture | undefined
     let timer: ReturnType<typeof setTimeout> | undefined
+    let hidden: number | undefined
 
     const client = new ViewportClient({
       viewport,
       paint(picture) {
         last = picture
-        painter.paint(picture, size)
+        paint()
+        if (!isVisible()) rest()
         onpicture?.(picture)
       },
       ended: () => onended?.(),
     })
 
+    function paint() {
+      // Without a size the canvas would lose what it shows
+      if (last && size[0] && size[1]) painter.paint(last, size)
+    }
+
+    const isVisible = () => canvas.checkVisibility({ visibilityProperty: true })
+
+    /** Behind another tab of the dock it keeps its size, so nobody says that it can't be seen. */
+    function rest() {
+      if (hidden !== undefined) return
+      client.resize(0, 0)
+      const look = () => {
+        hidden = isVisible() ? undefined : requestAnimationFrame(look)
+        if (hidden === undefined) client.resize(...size)
+      }
+      hidden = requestAnimationFrame(look)
+    }
+
+    function resize(width: number, height: number) {
+      size = [width, height]
+      if (hidden === undefined) client.resize(width, height)
+      // Until the next picture comes. In WebKit the canvas is also empty after it was taken out of the page
+      paint()
+    }
+
     const observer = new ResizeObserver(([entry]) => {
       const exact = entry!.devicePixelContentBoxSize?.[0]
-      const box = entry!.contentRect
-      size = exact
-        ? [exact.inlineSize, exact.blockSize]
-        : [Math.round(box.width * devicePixelRatio), Math.round(box.height * devicePixelRatio)]
-      client.resize(...size)
+      if (exact) resize(exact.inlineSize, exact.blockSize)
+      else measure()
     })
+    function measure() {
+      const [width, height] = [canvas.clientWidth, canvas.clientHeight]
+      resize(Math.round(width * devicePixelRatio), Math.round(height * devicePixelRatio))
+    }
+    /** Without the exact size nothing tells either that the window went to a screen with another scale. */
+    function watchScale() {
+      const scale = matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
+      const change = () => {
+        measure()
+        watchScale()
+      }
+      scale.addEventListener('change', change, { once: true, signal: stop.signal })
+    }
     try {
       observer.observe(canvas, { box: 'device-pixel-content-box' })
     } catch {
       // WebKit doesn't have it
       observer.observe(canvas)
+      watchScale()
     }
 
     const lost = (event: Event) => {
@@ -66,25 +107,26 @@
     }
     const restored = () => {
       clearTimeout(timer)
-      if (last) painter.paint(last, size)
+      paint()
     }
-    canvas.addEventListener('webglcontextlost', lost)
-    canvas.addEventListener('webglcontextrestored', restored)
-    const stop = listen(canvas, { add: (event) => client.add(event), lock })
+    canvas.addEventListener('webglcontextlost', lost, { signal: stop.signal })
+    canvas.addEventListener('webglcontextrestored', restored, { signal: stop.signal })
+    const stopListening = listen(canvas, { add: (event) => client.add(event), lock: () => lock ?? [] })
 
     return () => {
       clearTimeout(timer)
-      stop()
+      if (hidden !== undefined) cancelAnimationFrame(hidden)
+      stopListening()
+      stop.abort()
       observer.disconnect()
       client.close()
-      canvas.removeEventListener('webglcontextlost', lost)
-      canvas.removeEventListener('webglcontextrestored', restored)
+      painter.close()
     }
   }
 </script>
 
 <div>
-  {#key [viewport, webgl]}
+  {#key `${viewport} ${webgl}`}
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <canvas tabindex="0" {@attach show}></canvas>
   {/key}

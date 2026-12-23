@@ -1,5 +1,6 @@
 mod common;
 
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{mpsc, Arc};
 use std::time::Duration;
@@ -69,10 +70,19 @@ fn a_pool_keeps_its_content_when_it_grows() {
     assert_eq!(read(&gpu, &pool, &large), [3; 5000]);
 
     let stats = pool.stats();
-    assert_eq!((stats.slots, stats.used), (2, 5096));
+    // By 10 MiB, so that it doesn't grow again with each slot
+    assert_eq!(stats, PoolStats { slots: 2, used: 5096, size: 1024 + (10 << 20) });
     assert_eq!(stats.size, pool.buffer().size());
     drop((small, large));
     assert_eq!(pool.stats(), PoolStats { slots: 0, used: 0, ..stats });
+}
+
+#[test]
+fn slots_begin_and_end_at_whole_words() {
+    let Some(gpu) = gpu() else { return };
+    let pool = pool(&gpu, 1024);
+    let slots = [pool.allocate(6, 6).unwrap(), pool.allocate(6, 6).unwrap()];
+    assert_eq!(slots.map(|slot| (slot.offset(), slot.size())), [(0, 8), (12, 8)]);
 }
 
 #[test]
@@ -136,6 +146,31 @@ fn a_pool_says_when_it_can_not_grow() {
     assert!(pool.allocate(4, 4).is_ok());
 }
 
+#[test]
+fn a_slot_can_only_be_written_inside() {
+    let Some(gpu) = gpu() else { return };
+    let slot = pool(&gpu, 1024).allocate(16, 4).unwrap();
+    for (start, length) in [(0, 20), (16, 4), (u64::MAX - 3, 4), (2, 4), (0, 3)] {
+        let write = || slot.write_at(start, &vec![0; length]);
+        assert!(catch_unwind(AssertUnwindSafe(write)).is_err(), "{length} bytes at {start}");
+    }
+}
+
+#[test]
+fn a_pool_has_a_bind_group_for_each_layout() {
+    let Some(gpu) = gpu() else { return };
+    let pipelines = pipelines(&gpu, &[]);
+    let pool = pool(&gpu, 1024);
+    let drawing = pipelines.layout("drawing", &[storage(0, true, ShaderStages::FRAGMENT)]);
+    let computing = pipelines.layout("computing", &[storage(0, false, ShaderStages::COMPUTE)]);
+    let groups = [pool.bind_group(&drawing), pool.bind_group(&computing)];
+    assert_ne!(groups[0], groups[1]);
+    assert_eq!([pool.bind_group(&drawing), pool.bind_group(&computing)], groups, "they are kept");
+    let _slot = pool.allocate(5000, 4).unwrap();
+    assert!(update(&gpu, &pool));
+    assert_ne!(pool.bind_group(&drawing), groups[0], "the buffer is another one");
+}
+
 fn storage(binding: u32, read_only: bool, visibility: ShaderStages) -> wgpu::BindGroupLayoutEntry {
     let ty = wgpu::BufferBindingType::Storage { read_only };
     let ty = wgpu::BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None };
@@ -151,35 +186,46 @@ fn a_compute_pass_covers_every_element() {
     let Some(gpu) = gpu() else { return };
     const FILES: ShaderFiles = &[(
         "Count.wgsl",
-        "@group(0) @binding(0) var<storage, read_write> cells: array<u32>;
+        "struct Cells { runs: atomic<u32>, cells: array<u32> }
+        @group(0) @binding(0) var<storage, read_write> list: Cells;
+        @group(1) @binding(0) var<storage, read> size: vec4<u32>;
         @id(7) override step: u32 = 1u;
-        @compute @workgroup_size(4, 4) fn cs_main(@builtin(global_invocation_id) id: vec3<u32>) {
-            if (id.x < 10u && id.y < 6u) { cells[id.y * 10u + id.x] += step; }
+        @compute @workgroup_size(4, 4, 2) fn cs_main(@builtin(global_invocation_id) id: vec3<u32>) {
+            atomicAdd(&list.runs, 1u);
+            if (all(id < size.xyz)) { list.cells[(id.z * size.y + id.y) * size.x + id.x] += step; }
         }",
     )];
     let pipelines = pipelines(&gpu, FILES);
     let layout = pipelines.layout("cells", &[storage(0, false, ShaderStages::COMPUTE)]);
+    let size_layout = pipelines.layout("size", &[storage(0, true, ShaderStages::COMPUTE)]);
     // 99 isn't in the shader, which is no mistake
     let constants = Constants::new().with(7, 3).with(99, true);
-    let pass = ComputePass::new(&pipelines, &ShaderKey::new("Count"), &constants, &[&layout]).unwrap();
+    let layouts = [&layout, &size_layout];
+    let pass = ComputePass::new(&pipelines, &ShaderKey::new("Count"), &constants, &layouts).unwrap();
 
-    let pool = pool(&gpu, 240);
-    let cells = pool.allocate(240, 4).unwrap();
-    cells.write(bytemuck::cast_slice(&[5u32; 60]));
+    let sizes = pool(&gpu, 16);
+    let size_slot = sizes.allocate(16, 16).unwrap();
+    size_slot.write(bytemuck::cast_slice(&[10u32, 6, 3, 0]));
+    let pool = pool(&gpu, 724);
+    let cells = pool.allocate(724, 4).unwrap();
+    cells.write(bytemuck::cast_slice(&[&[0u32][..], &[5; 180]].concat()));
     let mut encoder = gpu.encoder();
     pool.update(&mut encoder);
+    sizes.update(&mut encoder);
     let run = |encoder: &mut wgpu::CommandEncoder, size| {
         let mut compute = encoder.begin_compute_pass(&Default::default());
-        pass.dispatch(&mut compute, &[&pool.bind_group(&layout)], size);
+        pass.dispatch(&mut compute, &[&pool.bind_group(&layout), &sizes.bind_group(&size_layout)], size);
     };
-    run(&mut encoder, [10, 6, 1]);
-    run(&mut encoder, [10, 0, 1]);
+    run(&mut encoder, [10, 6, 3]);
+    run(&mut encoder, [10, 0, 3]);
     // What a shader wrote is kept when the buffer grows, also in the same encoder
     let _more = pool.allocate(1000, 4).unwrap();
     assert!(pool.update(&mut encoder));
-    run(&mut encoder, [10, 6, 1]);
+    run(&mut encoder, [10, 6, 3]);
     gpu.submit(encoder);
-    assert_eq!(read(&gpu, &pool, &cells), bytemuck::cast_slice::<u32, u8>(&[11; 60]));
+    // Twice 3 x 2 x 2 groups, and no more
+    let expected = [&[2 * 12 * 32u32][..], &[11; 180]].concat();
+    assert_eq!(read(&gpu, &pool, &cells), bytemuck::cast_slice::<u32, u8>(&expected));
 }
 
 /// `count` vertices of `stride` bytes and `count` 16-bit indices, all of one value
@@ -260,6 +306,32 @@ fn a_full_batch_is_sent_and_a_large_mesh_gets_its_own() {
 }
 
 #[test]
+fn a_batch_holds_what_was_asked_for_and_has_its_own_number() {
+    let Some(gpu) = gpu() else { return };
+    let pool = GeometryPool::with_sizes(&gpu, 100, 200);
+    let first = add(&pool, (vec![0; 60], 20, vec![0; 6]));
+    // From 84, the next multiple of 28, to 112
+    let second = add(&pool, (vec![0; 28], 28, vec![0; 6]));
+    assert!(first.buffers().is_some() && second.buffers().is_none());
+    pool.flush();
+    let third = add(&pool, (vec![0; 28], 28, vec![0; 6]));
+    let numbers = [first.batch(), second.batch(), third.batch()];
+    assert!(numbers[0] != numbers[1] && numbers[1] != numbers[2] && numbers[0] != numbers[2], "{numbers:?}");
+}
+
+#[test]
+fn a_mesh_has_its_buffers_when_it_says_that_it_is_uploaded() {
+    let Some(gpu) = gpu() else { return };
+    let pool = GeometryPool::new(&gpu);
+    let slot = Arc::new(add(&pool, mesh(3, 20, 1)));
+    let (send, receive) = mpsc::channel();
+    let seen = Arc::downgrade(&slot);
+    assert!(slot.when_uploaded(move || send.send(seen.upgrade().unwrap().buffers().is_some()).unwrap()));
+    pool.flush();
+    assert_eq!(receive.recv_timeout(TIMEOUT), Ok(true));
+}
+
+#[test]
 fn vertices_can_be_replaced() {
     let Some(gpu) = gpu() else { return };
     let pool = GeometryPool::new(&gpu);
@@ -268,6 +340,7 @@ fn vertices_can_be_replaced() {
     pool.flush();
     assert!(slot.update_vertices(&[9; 60]));
     assert!(!slot.update_vertices(&[8; 64]), "too many");
+    assert!(!slot.update_vertices(&[8; 6]), "not whole words");
     check_mesh(&gpu, &before, mesh(3, 20, 1));
     check_mesh(&gpu, &slot, (vec![9; 60], 20, vec![2; 6]));
 }
@@ -337,8 +410,9 @@ fn draw_scene(gpu: &TestGpu) {
 
     let geometry = GeometryPool::new(gpu);
     let _other = add(&geometry, mesh(3, 20, 0));
+    // Up to 1.9, because with 2 a column of pixels lies on the border of two texels, where cards differ
     let corners =
-        [(-0.25f32, 0.25f32, 0f32, 0f32), (0.25, 0.25, 2.0, 0.0), (0.25, -0.25, 2.0, 2.0), (-0.25, -0.25, 0.0, 2.0)];
+        [(-0.25f32, 0.25f32, 0f32, 0f32), (0.25, 0.25, 1.9, 0.0), (0.25, -0.25, 1.9, 1.9), (-0.25, -0.25, 0.0, 1.9)];
     let vertices: Vec<f32> = corners.iter().flat_map(|&(x, y, u, v)| [x, y, u, v]).collect();
     let square = geometry
         .add(bytemuck::cast_slice(&vertices).to_vec(), 16, bytemuck::cast_slice(&[0u16, 1, 2, 0, 2, 3]).to_vec())
@@ -523,6 +597,7 @@ fn dropping_the_pipelines_leaves_out_what_is_not_begun() {
     }
     drop(done);
     built.recv_timeout(TIMEOUT).unwrap();
+    assert!(pipelines.is_building());
     drop(pipelines);
     let in_time = built.try_iter().count();
     assert!(in_time < 190, "{in_time}");
@@ -581,12 +656,12 @@ fn callbacks_are_never_called_by_render() {
         assert!(matches!(pipelines.request(desc, callback), PipelineState::Building));
     }
     // The other threads begin at the front
-    for desc in descs.iter().rev() {
-        pipelines.render(desc).unwrap();
-    }
+    let rendered: Vec<_> = descs.iter().rev().map(|desc| pipelines.render(desc).unwrap()).collect();
     for _ in &descs {
         assert_ne!(built.recv_timeout(TIMEOUT).unwrap(), std::thread::current().id());
     }
+    let kept: Vec<_> = descs.iter().rev().map(|desc| pipelines.render(desc).unwrap()).collect();
+    assert_eq!(rendered, kept);
 }
 
 #[test]
@@ -639,6 +714,29 @@ fn a_broken_pipeline_is_reported_once() {
 }
 
 #[test]
+fn a_mistake_is_kept() {
+    let Some(gpu) = gpu() else { return };
+    let usage = BufferUsages::MAP_READ | BufferUsages::STORAGE;
+    let _ =
+        gpu.device.create_buffer(&wgpu::BufferDescriptor { label: None, size: 4, usage, mapped_at_creation: false });
+    assert_eq!(gpu.take_errors().len(), 1);
+}
+
+#[test]
+fn all_defines_count_in_any_order() {
+    const FILES: ShaderFiles = &[("Two.wgsl", "#if !(defined(A) && defined(B))\nbroken\n#endif")];
+    let key = ShaderKey::new("Two").with("A").with("B");
+    check_shader(&[FILES], &key).unwrap();
+    assert_eq!(key, ShaderKey::new("Two").with("B").with("A"));
+}
+
+#[test]
+#[should_panic(expected = "two shader files")]
+fn two_shader_files_can_not_have_one_name() {
+    let _ = check_shader(&[SHADERS, SHADERS], &ShaderKey::new("FullScreen"));
+}
+
+#[test]
 fn shaders_are_checked_without_a_card() {
     const FILES: ShaderFiles = &[(
         "Variant.wgsl",
@@ -649,7 +747,10 @@ fn shaders_are_checked_without_a_card() {
         #elif defined(INVALID)
             value = array<u32, 2>(1u, 2u)[3];
         #endif
-        }",
+        }
+        #ifdef NO_POSITION
+        @vertex fn vs_main() -> @location(0) vec4<f32> { return vec4<f32>(); }
+        #endif",
     )];
     let key = ShaderKey::new("Variant");
     check_shader(&[FILES], &key).unwrap();
@@ -659,6 +760,9 @@ fn shaders_are_checked_without_a_card() {
         let line = if define == "WRONG" { "Variant.wgsl:4" } else { "Variant.wgsl:6" };
         assert!(error.message.contains(line), "{error}");
     }
+    // This one is no mistake to the parser
+    let error = check_shader(&[FILES], &key.with("NO_POSITION")).unwrap_err();
+    assert!(error.message.contains("position"), "{error}");
     check_shader(&[SHADERS], &ShaderKey::new("FullScreen")).unwrap();
 
     const MISTAKES: ShaderFiles = &[
