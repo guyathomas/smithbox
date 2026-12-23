@@ -4,7 +4,10 @@
 mod describe;
 
 use describe::{check_names, differences, Fnv};
-use sb_lua::lua_lang::{compile, decompile, parse, shift_jis, structure, LuaArgument, LuaMessage, LuaNear};
+use sb_lua::lua_lang::{
+    chars, compile, decompile, parse, shift_jis, structure, tokenize, LuaArgument, LuaMessage, LuaNear, LuaParseResult,
+    LuaReferences, LuaSource,
+};
 use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -143,6 +146,7 @@ fn text_goes_to_and_from_bytecode() {
     let text = "local f1_local0 = ai:GetDist(TARGET_ENE_0)\r\nx = 1";
     assert_eq!(decompile::decompiled_text(text, true), "local targetDist = ai:GetDist(TARGET_ENE_0)\nx = 1");
     assert_eq!(decompile::decompiled_text(text, false), text.replace('\r', ""));
+    assert_eq!(decompile::decompiled_text("a = 1\r\n-- \r", false), "a = 1\n-- \r");
     assert!(compile::is_complete(text));
     assert!(!compile::is_complete("x = "));
     assert!(!compile::is_complete("-- Warning: block_1 was not used in code generation\nx = 1"));
@@ -154,4 +158,29 @@ fn text_goes_to_and_from_bytecode() {
     code.extend([7, 0]);
     let globals: Vec<_> = decompile::set_globals(&code, |i| ["a", "b"].get(i).copied()).collect();
     assert_eq!(globals, ["b", "a", "b"]);
+}
+
+/// What code that goes through scripts itself needs: the line and text of a part, and .NET's kinds of characters.
+#[test]
+fn parts_have_a_line_and_a_text() {
+    let parse = parse("x = '😀'\n\ngoal:AddSubGoal(\n  表, 2)");
+    let tree = parse.tree.as_ref().unwrap();
+    let call = tree.all_statements(tree.main()).flat_map(|stat| tree.calls(stat)).next().unwrap();
+    let argument = tree.call(call).unwrap().arguments[0];
+    assert_eq!((parse.line_of(&tree[call]), parse.line_of(&tree[argument])), (3, 4));
+    assert_eq!(parse.source_of(&tree[argument]), "表");
+
+    let source = LuaSource::new("a -- 😀\nb");
+    let texts: Vec<_> = tokenize(&source, None, true).iter().map(|token| source.text(token)).collect();
+    assert_eq!(texts, ["a", "-- 😀", "b", ""]);
+
+    assert!(chars::is_letter('Ａ') && chars::is_letter('表') && !chars::is_letter('1') && !chars::is_letter('𠮷'));
+    assert!(chars::is_digit('１') && !chars::is_digit('²') && chars::is_letter_or_digit('１'));
+    assert!(chars::is_upper('Ж') && !chars::is_upper('ж') && chars::is_lower('ж'));
+    assert!(chars::is_white_space('\u{3000}') && !chars::is_white_space('\u{200B}'));
+
+    // Views read a parse from more than one thread
+    fn shared<T: Send + Sync>() {}
+    shared::<LuaParseResult>();
+    shared::<LuaReferences>();
 }

@@ -83,7 +83,7 @@ impl LuaReferences {
             };
 
             for call in statements.iter().flat_map(|&stat| tree.calls(stat)) {
-                let line = parse.tokens.get(tree[call].first).map_or(0, |token| token.line);
+                let line = parse.line_of(&tree[call]);
                 let Some(c) = tree.call(call) else { continue };
 
                 // Functions passed as arguments (callbacks) are read as bodies of their own

@@ -1,4 +1,4 @@
-use super::chars::{is_digit_char, is_lower, is_upper, starts_with_culture, to_upper_invariant};
+use super::chars::{is_digit, is_lower, is_upper, starts_with_culture, to_upper_invariant};
 use super::lexer::{is_keyword, LuaToken, LuaTokenKind, KEYWORDS};
 use super::parser::{parse, LuaParseResult};
 use sb_io::encoding::to_lower_invariant;
@@ -27,7 +27,7 @@ enum DecompilerName {
 /// Whether the name is one the decompiler makes up: `^f\d+_(local|arg)\d+$`
 fn decompiler_name(name: &str) -> Option<DecompilerName> {
     let after_digits = |text: &str| {
-        let digits = text.len() - text.trim_start_matches(is_digit_char).len();
+        let digits = text.len() - text.trim_start_matches(is_digit).len();
         (digits > 0).then_some(digits)
     };
     let name = name.strip_prefix('f')?;

@@ -1,7 +1,7 @@
 //! `LuaScriptStructure`: text work for creating and duplicating battle and logic scripts. How a script registers its goals,
 //! renaming a copy for its new goal ID, the lines of the list scripts, and the minimal scripts a new goal starts from.
 
-use super::chars::{is_digit_char, starts_with_culture};
+use super::chars::{is_digit, starts_with_culture};
 use super::lexer::{is_keyword, LuaTokenKind};
 use super::parser::LuaParseResult;
 use super::syntax::{LuaExprKind, LuaStatKind};
@@ -103,12 +103,12 @@ fn find_id(s: &str, id: &str, from: usize) -> Option<(usize, usize)> {
     let mut previous = s[..from].chars().next_back();
     for (offset, c) in s[from..].char_indices() {
         let start = from + offset;
-        if !previous.is_some_and(is_digit_char) {
+        if !previous.is_some_and(is_digit) {
             let zeros = s[start..].bytes().take_while(|&b| b == b'0').count();
             // An ID of 0 is itself the last of the zeros
             let end = (0..=zeros).rev().map(|skip| start + skip).find_map(|at| {
                 let end = at + id.len();
-                (s[at..].starts_with(id) && !s[end..].starts_with(is_digit_char)).then_some(end)
+                (s[at..].starts_with(id) && !s[end..].starts_with(is_digit)).then_some(end)
             });
             if let Some(end) = end {
                 return Some((start, end));

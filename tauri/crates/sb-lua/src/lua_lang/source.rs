@@ -1,5 +1,7 @@
 //! A script's text, with positions counted as in the C# and in the page's editor: in UTF-16 units.
 
+use super::lexer::LuaToken;
+
 /// How many UTF-16 units apart the noted places in a text are.
 const STEP: usize = 32;
 
@@ -54,6 +56,11 @@ impl LuaSource {
         let from = self.byte_at(start, false);
         let to = self.byte_at(start.saturating_add(length), true);
         self.text.get(from..to).unwrap_or_default()
+    }
+
+    /// A token's text
+    pub fn text(&self, token: &LuaToken) -> &str {
+        self.slice(token.start, token.length)
     }
 
     /// Where a UTF-16 unit is in the text, in bytes; for one in the middle of a character, the character's start or end.

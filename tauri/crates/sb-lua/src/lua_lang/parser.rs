@@ -13,7 +13,7 @@ const MAX_DEPTH: usize = 10_000;
 /// enough of it for `MAX_DEPTH`.
 const SHALLOW_DEPTH: usize = 50;
 
-/// The parser needs less than 3 KB for one level in a debug build, and less than 1 KB in a release build. Only what is used
+/// The parser needs up to 4 KB for one level in a debug build, and less than 1 KB in a release build. Only what is used
 /// of this takes memory.
 const DEEP_STACK: usize = MAX_DEPTH * 8 * 1024;
 
@@ -64,7 +64,12 @@ impl LuaParseResult {
 
     /// A token's text
     pub fn text(&self, token: &LuaToken) -> &str {
-        self.source.slice(token.start, token.length)
+        self.source.text(token)
+    }
+
+    /// The line a node starts on
+    pub fn line_of(&self, node: &impl LuaNode) -> usize {
+        self.tokens.get(node.first()).map_or(0, |token| token.line)
     }
 
     /// A node's source text (from its first token's start to its last token's end)
@@ -225,7 +230,7 @@ impl<'a> Parser<'a> {
     }
 
     fn text(&self, token: &LuaToken) -> &'a str {
-        self.source.slice(token.start, token.length)
+        self.source.text(token)
     }
 
     fn check(&self, s: &str) -> bool {

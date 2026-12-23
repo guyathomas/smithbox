@@ -1,4 +1,4 @@
-use super::chars::{is_digit, is_letter, is_letter_or_digit, is_white_space};
+use super::chars::{class, CharClass};
 use super::problem::{LuaMessage, LuaProblem};
 use super::source::LuaSource;
 
@@ -87,7 +87,7 @@ impl Lexer<'_> {
                 continue;
             }
 
-            if is_white_space(c) {
+            if class(c) == CharClass::Space {
                 self.i += 1;
                 continue;
             }
@@ -117,8 +117,8 @@ impl Lexer<'_> {
                 continue;
             }
 
-            if is_letter(c) || c == u16::from(b'_') {
-                self.skip_while(|unit| is_letter_or_digit(unit) || unit == u16::from(b'_'));
+            if class(c).is_letter() || c == u16::from(b'_') {
+                self.skip_while(|unit| class(unit).is_letter_or_digit() || unit == u16::from(b'_'));
                 let text = self.source.slice(start, self.i - start);
                 match KEYWORDS.iter().find(|&&keyword| keyword == text) {
                     Some(keyword) => add(self, LuaTokenKind::Keyword, keyword),
@@ -127,12 +127,13 @@ impl Lexer<'_> {
                 continue;
             }
 
-            if is_digit(c) || c == u16::from(b'.') && self.src.get(self.i + 1).copied().is_some_and(is_digit) {
+            let is_digit = |i: usize| self.src.get(i).is_some_and(|&unit| class(unit) == CharClass::Digit);
+            if is_digit(self.i) || c == u16::from(b'.') && is_digit(self.i + 1) {
                 // Lua 5.0 numbers: digits, '.', exponent (no hex)
                 let mut previous = '\0';
                 while self.i < self.src.len() {
                     let d = self.peek(0);
-                    if !(is_letter_or_digit(self.src[self.i])
+                    if !(class(self.src[self.i]).is_letter_or_digit()
                         || d == '.'
                         || matches!(d, '+' | '-') && matches!(previous, 'e' | 'E'))
                     {

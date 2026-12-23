@@ -30,7 +30,7 @@ pub fn escape_trail_bytes(text: &str) -> String {
     let mut copied = 0;
 
     for token in tokenize(&source, None, false) {
-        let quoted = source.slice(token.start, token.length);
+        let quoted = source.text(&token);
         // [[long strings]] have no escapes
         if token.kind != LuaTokenKind::String || quoted.starts_with('[') {
             continue;

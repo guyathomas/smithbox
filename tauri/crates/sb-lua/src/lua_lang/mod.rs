@@ -5,7 +5,7 @@
 //! A script is a string here; its files are in Shift-JIS (`shift_jis`). Positions, lengths and columns count UTF-16 units,
 //! as in the C# and in the page's editor, and `LuaSource` turns them into text.
 
-mod chars;
+pub mod chars;
 pub mod compile;
 pub mod decompile;
 mod lexer;
